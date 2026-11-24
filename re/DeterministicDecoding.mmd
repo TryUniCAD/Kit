@@ -1,0 +1,258 @@
+%% SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+%% SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+
+%% This SPDX license identifier and copyright notice must not be
+%% removed, altered, or obscured. Doing so is a material breach of
+%% the PolyForm Strict License 1.0.0 and voids all licenses granted
+%% to you under it immediately and permanently.
+
+%% Scope and source references: re/DeterministicDecoding.md.
+%% Solid arrows are control or data flow; dotted arrows are evidence or feedback.
+%% Blue nodes exist in the repository; amber nodes are AutomationPlan design.
+%% Purple nodes propose hypotheses only; red nodes reject, retry, or park.
+%%{init: {"layout": "elk", "elk": {"mergeEdges": true}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 40}}}%%
+flowchart TB
+    subgraph Legend["Legend and scope"]
+        direction LR
+        Existing["Existing implementation or tooling"]
+        Planned["Planned automated stage or acceptance gate"]
+        Hypothesis["Optional nondeterministic hypothesis source"]
+        Failure["Failure handling / refusal / parked evidence"]
+        Boundary["Architecture map, not a claim of complete format coverage"]
+    end
+
+    subgraph Runtime["A. Existing production decoding — no CAD application or model API in this path"]
+        direction TB
+        Input["Source path / bytes / binary stream"] --> OpenApi["open_document / convert / adapter read<br/>ReadOptions: configuration, B-rep, mesh, strict"]
+        OpenApi --> Replay["Registry: replayable input<br/>preserve stream position during probing"]
+        Catalog["Discover and validate adapter contracts<br/>stable package and class ordering"] --> Select{"Explicit source format?"}
+        Replay --> Select
+        Select -->|yes| Lookup["Canonical format lookup"]
+        Select -->|no| Probe["Probe registered readers<br/>validate result ownership and confidence"]
+        Probe --> Rank{"Unique highest positive confidence?"}
+        Rank -->|no match / tied| SelectError["NotFoundError / AmbiguousError"]
+        Rank -->|yes| Dispatch["Dispatch to selected reader"]
+        Lookup --> Dispatch
+
+        subgraph Solidworks["SOLIDWORKS — SLDPRT / SLDASM"]
+            direction TB
+            SwArchive["SldprtArchive<br/>container signature, stream directory, decompression"] --> SwRoute{"Stored interchange / assembly / native part?"}
+            SwRoute -->|Kit document stream| SwEmbedded["Restore embedded document<br/>reconcile native source and retained payloads"]
+            SwRoute -->|component tree| SwAssembly["Assembly configuration, components, occurrences<br/>transforms, mates, referenced documents"]
+            SwRoute -->|native part| SwModel["NativePartModel<br/>configuration and resolved feature records<br/>class tags, references, dimensions and operations"]
+            SwModel --> SwProject["Project parameters, planes, sketches, selections<br/>ordered feature timeline and body ownership"]
+            SwProject --> SwGeometry["Extract native B-rep payloads<br/>decode supported Parasolid / OpenCascade geometry"]
+            SwGeometry --> SwDoc["CadDocument + source hash + provenance<br/>unresolved-record diagnostics + retained source"]
+            SwEmbedded --> SwDoc
+            SwAssembly --> SwDoc
+        end
+
+        subgraph Fusion["Fusion — F3D qualified partial projection"]
+            direction TB
+            FuOptions{"Explicit strict=False<br/>and consistent history selection?"}
+            FuOptions -->|no| FuRefuse["Reject partial-read request"]
+            FuOptions -->|yes| FuArchive["Bounded indexed ZIP<br/>Design BulkStream + metadata record spans<br/>member inflation, including supported Zstandard"]
+            FuArchive --> FuHistory["Read histories, timeline groups and parameters<br/>select one history or qualified local assembly"]
+            FuHistory --> FuProject["Project planes, sketch geometry and constraints<br/>profiles, formulas, Extrude and Revolve definitions"]
+            FuProject --> FuBodies["Qualified solids and topology<br/>body inputs, selections, Scale and assembly ownership"]
+            FuBodies --> FuDoc["CadDocument + partial diagnostics<br/>native source archive and selection metadata"]
+            FuArchive -. source census .-> FuProof["Separate ReadFusionSourceProof inspection<br/>member + record + auxiliary + binding claims"]
+            FuDoc -. exact projection scope .-> FuProof
+            FuProof --> FuLedger["ProofLedger keyed by source hash / history / owner<br/>unresolved, structural, observed, verified design / auxiliary<br/>observed references do not count as verified coverage"]
+        end
+
+        subgraph Freecad["FreeCAD — FCStd"]
+            direction TB
+            FcArchive["Validate ZIP members and Document.xml"] --> FcRoute{"Embedded Kit interchange document?"}
+            FcRoute -->|yes| FcRestore["Restore manifest; reconcile edited datums, Scale,<br/>features, Revolve, planes, formulas and sketches"]
+            FcRoute -->|no| FcNative["Read native object graph, expressions, sketches<br/>feature links, B-rep and assembly references"]
+            FcRestore --> FcDoc["Select configuration and geometry filters<br/>retain native evidence and annotate native reads"]
+            FcNative --> FcDoc
+        end
+
+        subgraph Catia["CATIA — CATPart / CATProduct"]
+            direction TB
+            CaArchive["V5_CFV2 extents, directories and declarations"] --> CaRoute{"Embedded Kit manifest?"}
+            CaRoute -->|yes| CaEmbedded["Restore embedded document and native evidence"]
+            CaRoute -->|no| CaNative["Decode declared OSMx symbol graphs<br/>part planes, body aliases, product tables<br/>recursive assembly and external references"]
+            CaNative --> CaDoc["CadDocument + provenance + native payloads<br/>part feature graph retained as NativeFeatureDefinition"]
+            CaEmbedded --> CaDoc
+        end
+
+        JsonRead["Kit JSON reader<br/>typed deserialization, configuration and geometry filters"]
+        Dispatch --> SwArchive
+        Dispatch --> FuOptions
+        Dispatch --> FcArchive
+        Dispatch --> CaArchive
+        Dispatch --> JsonRead
+        SwDoc --> Neutral
+        FuDoc --> Neutral
+        FcDoc --> Neutral
+        CaDoc --> Neutral
+        JsonRead --> Neutral
+        Neutral["Vendor-neutral CadDocument<br/>source, configurations, parameters, planes, sketches<br/>selections, feature history, bodies, B-rep, meshes<br/>assembly, payloads, provenance, capabilities, diagnostics"]
+        Neutral --> Validate["Registry always calls AssertValid<br/>references, feature definitions, B-rep topology<br/>assembly graphs, components, meshes and mates"]
+        Validate -->|invalid| InvalidDoc["Reject malformed or inconsistent document"]
+        Validate -->|valid| ReadResult["Return decoded document<br/>structural validity does not prove complete semantic coverage"]
+        ReadResult --> Consumer["SDK consumer / inspection / comparison"]
+        ReadResult --> WriteBoundary["Optional conversion boundary<br/>writer selection, eligibility, native emission or carrier policy<br/>WriteResult and transfer attestation"]
+    end
+
+    subgraph Research["B. Proposed deterministic discovery and generation loop — AutomationPlan design"]
+        direction TB
+        Schedule["Nightly scheduler<br/>priority weights, ship checklist and corpus backlog"] --> Planner["1. Score feature families by unlocked failures<br/>respect dependencies; tie-break by fewest open flags"]
+        Planner --> Grid["2. Full / orthogonal experiment grid<br/>parameters, levels, two control pairs<br/>20 percent held-back samples"]
+        Grid --> Author["3. Author controlled samples and ground truth<br/>parameters, body count, volume, centre of mass"]
+        Author --> Normalize["4. Normalize document names, timestamps, session stamps<br/>inflate body blobs and compare decoded B-rep"]
+        Normalize --> NoiseGate{"Both control pairs identical?"}
+        NoiseGate -->|yes| Segment["5. Trace object spans, class tags and map counter<br/>SOLIDWORKS: su_CArchive::ReadObject"]
+        Segment --> SpanGate{"Symbolic re-emit byte-identical?"}
+        SpanGate -->|yes| Align["6. Align object lists by class and size<br/>changed / inserted objects and shifted indices"]
+        Align --> Formula["7. Search fixed formula library in order<br/>parameter; units; affine; pairwise sum/product; trig<br/>B-rep facts; field copies; enums; IDs; stamps"]
+        Formula --> FormulaGate{"Exact fit on all samples,<br/>every grid slice and held-back set?"}
+        FormulaGate -->|yes| Coupling["8. Check confounding and cross-stream coupling<br/>ID, header and stamp consistency"]
+        Coupling --> SliceGate{"Meaning holds in every slice?"}
+        SliceGate -->|yes| FieldMap["9. Account for every changed object byte<br/>typed field / formula / proven constant / reference<br/>source spans and coverage report"]
+        FieldMap --> CoverageGate{"Any unexplained field or object?"}
+        CoverageGate -->|no| Generate["10. Generate typed reader, neutral mapping and writer<br/>format source; first-principles emission; zero donor bytes"]
+        Generate --> Prove["11. Run strict round trip and oracle acceptance gates"]
+        Prove --> Regress["12. Rerun every family's regression set"]
+        Regress -->|pass| Keep["Update matching research note<br/>commit verified family on working branch<br/>close family; never auto-push or write main"]
+        Keep --> Planner
+        Keep -. reader / writer integration after verification .-> Catalog
+    end
+
+    subgraph Evidence["C. Existing research tools and evidence — isolated development / test use"]
+        direction TB
+        Corpus["Controlled and real-world source corpus<br/>re/solidworks, re/Fusion and examples"]
+        SwRunner["Windows SOLIDWORKS oracle<br/>COM authoring from type-library signatures<br/>cdb traces; fresh-process measurement; healthy controls"]
+        FuRunner["Mac Fusion oracle / study dispatcher<br/>serial execution; live-capture authorization prerequisite"]
+        Ghidra["Static vendor-binary analysis<br/>Ghidra Serialize map, field layouts and vocabulary"]
+        TraceTools["Existing trace / segment / renumber tools<br/>archive grammar and symbolic reference reconstruction"]
+        BrepFacts["Existing self-contained geometry codecs<br/>Parasolid / OpenCascade topology and analytic facts"]
+        ProgramTools["Existing ProgramDecomposition machinery<br/>ProgramBuilder / ProgramRenderer / ProgramVerifier<br/>method ownership, contiguous spans, hashes and re-emitted bytes"]
+        Corpus -. input evidence .-> Planner
+        Corpus -. sampled inputs .-> Grid
+        Author -->|oracle job| SwRunner
+        Author -->|oracle job| FuRunner
+        SwRunner -. saved samples and measurements .-> Normalize
+        FuRunner -. saved samples and measurements .-> Normalize
+        TraceTools -. tooling .-> Segment
+        Ghidra -. serializer evidence .-> FieldMap
+        BrepFacts -. decoded body facts .-> Formula
+        ProgramTools -. reusable generation machinery .-> Generate
+    end
+
+    subgraph Escalation["D. Proposed optional hypothesis escalation — outside deterministic acceptance"]
+        direction TB
+        TierOne["Tier 1: structured candidate explanations<br/>field formulas, enums or formula-library extensions"]
+        TierTwo["Tier 2: budgeted tool investigation<br/>author, trace, align, decode, formula test<br/>Ghidra lookup and B-rep facts"]
+        ApiGate{"Schema valid, no final refusal,<br/>within per-flag and nightly caps?"}
+        Candidate["Candidate hypothesis or additional experiment<br/>never accepted on model confidence alone"]
+        Park["Tier 3: park family with full evidence<br/>planner proceeds to another family"]
+        CoverageGate -->|yes| TierOne
+        FormulaGate -->|no explanation| TierOne
+        TierOne --> ApiGate
+        ApiGate -->|valid| Candidate
+        Candidate --> Formula
+        Candidate -. new grid cells .-> Grid
+        TierOne -->|fails twice / inserted object| TierTwo
+        TierTwo --> ApiGate
+        TierTwo -->|budget exhausted / three failed hypothesis rounds| Park
+        ApiGate -->|F11: schema retry, fallback, then refusal or cap| ApiFailure["Park refusal / invalid output<br/>wait until next night when nightly cap is reached"]
+        ApiFailure --> Park
+        Park -. new formula, tool or neighbouring decode enables resume .-> Planner
+    end
+
+    subgraph Acceptance["E. Proposed support gate — independent proof obligations"]
+        direction TB
+        StrictRead["Read source X to N1<br/>strict neutral coverage: no NativeFeature or unowned byte"]
+        StrictRead --> Emit["Write N1 to X2 from typed neutral fields<br/>zero opaque or donor bytes"]
+        Emit --> Reread["Read X2 to N2"]
+        Reread --> Equality{"N1 equals N2 under defined neutral equality?<br/>ID / rename rules and float tolerance required"}
+        Equality -->|yes| OracleOpen["Fresh target application process<br/>healthy control before and after; open X2"]
+        OracleOpen --> Metrics{"Body count, volume and centre of mass match?<br/>feature tree matches node by node?"}
+        Metrics -->|yes| EditGate{"Driving dimension edit rebuilds?<br/>restoring dimension restores original geometry?"}
+        EditGate -->|yes| Accepted["Family passes support gate<br/>lossless + vendor loadable + application usable + parametric"]
+        Accepted --> Regress
+        Prove --> StrictRead
+        Emit -. diagnostic only .-> ByteDiff["Normalize X and X2; diff by object<br/>byte equality alone is not application proof"]
+        Accepted -. separate, nonblocking result .-> CrossCheck["Equivalent source in another format<br/>read A, write F, report cross-format check separately"]
+        OracleOpen -->|measurement job| SwRunner
+        OracleOpen -->|measurement job| FuRunner
+        ReadResult -. supplies current structural read only .-> StrictRead
+        WriteBoundary -. supplies existing writer / attestation only .-> Emit
+    end
+
+    subgraph Recovery["F. Proposed automatic failure protocols"]
+        direction TB
+        EnvFail["F1 Environment: restore snapshot and rerun controls<br/>three consecutive restores: circuit breaker<br/>offline work continues; retry oracle hourly"]
+        AuthorFail["F2 Authoring: regenerate call from type library<br/>then Tier 1; unreachable setting marks cells impossible"]
+        NoiseFail["F3 Noise: candidate span plus third control<br/>unconfirmed after two extra controls: park family"]
+        SpanFail["F4 Segmentation: retrace with stream-length filters<br/>diff last good spans; two failures: Tier 2"]
+        FieldFail["F5 Unexplained field: Tier 1, Tier 2, then park"]
+        ConfoundFail["F6 Confounding: add missing grid dimension<br/>more than 512 samples: park family"]
+        FixedFail["F7 Fixed point: diff neutral fields and owning programs<br/>two failures: Tier 2"]
+        OracleFail["F8 Oracle rejects: bisect streams then objects<br/>swaps are diagnosis in research harness only<br/>localized culprit returns to formula search; otherwise Tier 2"]
+        EditFail["F9 Edit gate: compare parameter / equation links<br/>two failures: Tier 2"]
+        RegressionFail["F10 Regression: revert pipeline's own commit<br/>new revert commit; quarantine; never auto-merge"]
+        RuntimeFail["F12 Proposed unsupported-input policy<br/>reject with feature and byte span; add corpus backlog"]
+        SwRunner -. unhealthy oracle .-> EnvFail
+        FuRunner -. unhealthy oracle .-> EnvFail
+        EnvFail --> Author
+        Author -->|authoring error| AuthorFail
+        AuthorFail --> Grid
+        AuthorFail --> TierOne
+        NoiseGate -->|no| NoiseFail
+        NoiseFail --> Normalize
+        NoiseFail -->|unconfirmed| Park
+        SpanGate -->|no| SpanFail
+        SpanFail --> Segment
+        SpanFail -->|two failures| TierTwo
+        FieldMap -. unexplained .-> FieldFail
+        FieldFail --> TierOne
+        SliceGate -->|no| ConfoundFail
+        ConfoundFail --> Grid
+        ConfoundFail -->|sample limit| Park
+        Equality -->|no| FixedFail
+        FixedFail --> Generate
+        FixedFail -->|two failures| TierTwo
+        OracleOpen -->|will not open| OracleFail
+        Metrics -->|no| OracleFail
+        OracleFail --> Formula
+        OracleFail -->|not localized| TierTwo
+        EditGate -->|no| EditFail
+        EditFail --> Generate
+        EditFail -->|two failures| TierTwo
+        Regress -->|fail| RegressionFail
+        RegressionFail --> Park
+        RuntimeFail --> Planner
+        Input -. proposed unsupported construct policy .-> RuntimeFail
+    end
+
+    subgraph State["G. Proposed persistent control plane and implementation backlog"]
+        direction TB
+        Ledger["Resumable, idempotent per-job run ledger under ignored tmp<br/>samples, parameters, traces, alignments, formulas, field maps<br/>proof results, failures, parked flags, usage totals and oracle health"]
+        Report["Morning report<br/>families closed; flags opened / parked; spend; oracle health"]
+        ModelWork["Neutral-model work from AutomationPlan<br/>missing typed feature definitions; semantic equality<br/>strict neutral-coverage policy; writer capability declarations<br/>per-field provenance; reconciliation with current implementation"]
+        Preconditions["One-time setup<br/>licensed Windows runner + snapshots + drop folder<br/>Fusion capture authorization; API credential if escalation enabled<br/>priority configuration, ship checklist and corpus"]
+        Ledger -. resume / persist every research and gate stage .-> Planner
+        Planner -. job status .-> Ledger
+        Park -. retained evidence .-> Ledger
+        Accepted -. proof receipt .-> Ledger
+        Ledger --> Report
+        ModelWork -. prerequisites .-> StrictRead
+        ModelWork -. prerequisites .-> Equality
+        Preconditions --> Schedule
+    end
+
+    classDef existing fill:#e8f1ff,stroke:#245a9c,color:#14263d
+    classDef planned fill:#fff4d6,stroke:#956a10,color:#332609
+    classDef hypothesis fill:#f2e9ff,stroke:#7742a3,color:#311647
+    classDef failure fill:#ffebeb,stroke:#ae3d3d,color:#4b1717
+    classDef note fill:#f3f4f6,stroke:#666b75,color:#262a31
+    class Existing,Input,OpenApi,Replay,Catalog,Select,Lookup,Probe,Rank,Dispatch,SwArchive,SwRoute,SwEmbedded,SwAssembly,SwModel,SwProject,SwGeometry,SwDoc,FuOptions,FuArchive,FuHistory,FuProject,FuBodies,FuDoc,FuProof,FuLedger,FcArchive,FcRoute,FcRestore,FcNative,FcDoc,CaArchive,CaRoute,CaEmbedded,CaNative,CaDoc,JsonRead,Neutral,Validate,ReadResult,Consumer,WriteBoundary,Corpus,SwRunner,FuRunner,Ghidra,TraceTools,BrepFacts,ProgramTools existing
+    class Planned,Schedule,Planner,Grid,Author,Normalize,NoiseGate,Segment,SpanGate,Align,Formula,FormulaGate,Coupling,SliceGate,FieldMap,CoverageGate,Generate,Prove,Regress,Keep,StrictRead,Emit,Reread,Equality,OracleOpen,Metrics,EditGate,Accepted,ByteDiff,CrossCheck,Ledger,Report,ModelWork,Preconditions planned
+    class Hypothesis,TierOne,TierTwo,ApiGate,Candidate hypothesis
+    class Failure,SelectError,FuRefuse,InvalidDoc,Park,ApiFailure,EnvFail,AuthorFail,NoiseFail,SpanFail,FieldFail,ConfoundFail,FixedFail,OracleFail,EditFail,RegressionFail,RuntimeFail failure
+    class Boundary note

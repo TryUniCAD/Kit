@@ -92,7 +92,7 @@ KSlashExtensions = frozenset(
 )
 
 # line styles stay declarative because extension lookup must not depend on branch order
-KLineStyles = {"#": KHashExtensions, "//": KSlashExtensions}
+KLineStyles = {"#": KHashExtensions, "//": KSlashExtensions, "%%": frozenset({".mmd"})}
 
 # block extensions stay explicit because these formats require wrapped comment delimiters
 KBlockExtensions = frozenset({".htm", ".html", ".markdown", ".md", ".svg", ".xml"})
@@ -144,10 +144,14 @@ def LoadCanon() -> list[str]:
     return NoticeText.splitlines()
 
 
-# line rendering stays centralized because comment prefixes must preserve blank notice lines exactly
+# line rendering preserves notice text because mermaid needs empty lines instead of bare comment tokens
 def RenderLines(CanonLines: list[str], PrefixText: str) -> list[str]:
     return [
-        PrefixText if LineText == "" else f"{PrefixText} {LineText}"
+        (
+            ("" if PrefixText == "%%" else PrefixText)
+            if LineText == ""
+            else f"{PrefixText} {LineText}"
+        )
         for LineText in CanonLines
     ]
 
