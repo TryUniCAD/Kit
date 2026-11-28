@@ -7,6 +7,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.FeatureFields import (
     KFeatureFields,
 )
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
+from convert.adapters.solidworks.Archive.Config.Master.MasterFieldRules import (
+    KMasterFields,
+)
 from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
 
 # the part owns this concrete body through a direct field selected by its flag
@@ -23,18 +26,7 @@ KMasterLayouts = MappingProxyType(
     {
         **KFeatureFields,
         **KConceptFields,
-        KMasterClass.NameValue: (
-            NativeField("Base", "moFeature_c"),
-            NativeField("Length", "n370", "i32", CountValue="f358"),
-            NativeField(
-                "Branch",
-                "n370",
-                BodyValue=(
-                    NativeField("Fail", "nonempty sheet metal master body list"),
-                ),
-                ModeValue="NotEquals",
-            ),
-        ),
+        KMasterClass.NameValue: KMasterFields,
     }
 )
 

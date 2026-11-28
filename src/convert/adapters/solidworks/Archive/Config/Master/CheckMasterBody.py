@@ -2,6 +2,9 @@ from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsup
 from convert.adapters.solidworks.Archive.Config.Master.CheckMasterList import (
     CheckMasterList,
 )
+from convert.adapters.solidworks.Archive.Config.Master.MasterFieldRules import (
+    KMasterOptionalTextError,
+)
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 
 
@@ -16,9 +19,7 @@ def CheckMasterBody(NodeValue: ArchiveNode) -> None:
             "SOLIDWORKS sheet metal master has an unsupported object link"
         )
     if Fields.get("has_f1e8") != 0 or "f1e8" in Fields:
-        raise BodyUnsupported(
-            "SOLIDWORKS sheet metal master has unsupported optional feature text"
-        )
+        raise BodyUnsupported(KMasterOptionalTextError)
     CheckMasterList(Fields.get("f60"))
     if Fields.get("has_list68") != 0 or "f68" in Fields or Fields.get("f358") != []:
         raise BodyUnsupported("SOLIDWORKS sheet metal master requires empty body lists")

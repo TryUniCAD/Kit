@@ -39,3 +39,14 @@ def TestConfigForms() -> None:
     assert "wrong concrete class" in Refusals["wrong_master"]
     assert "nonempty sheet metal master body list" in Refusals["populated_master"]
     assert "requires its modeled field" in Refusals["missing_density_field"]
+    assert all(
+        "unsupported optional feature text" in Refusals[Name]
+        for Name in (
+            "read_empty",
+            "read_populated",
+            "store_empty",
+            "store_populated",
+            "store_zero_flag",
+            "store_missing_text",
+        )
+    )
