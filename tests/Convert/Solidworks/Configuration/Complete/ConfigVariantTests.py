@@ -40,8 +40,8 @@ def TestConfigForms() -> None:
     assert "nonempty sheet metal master body list" in Refusals["populated_master"]
     assert "requires its modeled field" in Refusals["missing_density_field"]
     assert all(
-        "unsupported optional feature text" in Refusals[Name]
-        for Name in (
+        "unsupported optional feature text" in Refusals[CaseName]
+        for CaseName in (
             "read_empty",
             "read_populated",
             "store_empty",
