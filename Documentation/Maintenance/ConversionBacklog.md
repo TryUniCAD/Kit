@@ -883,6 +883,8 @@ wrong unit owner aliases. Current review and queue acceptance govern the
 archive delivery. The literal property call site and published native
 part writer use separate deliveries.
 [Ordinary graph evidence](../../re/solidworks/records/OrdinaryPartConfigGraph2026.md)
+The #121 generic codec backport applies the same optional master text refusal in both directions. The complete disclosed control and the separate authored wire replay exactly. Wider inherited variation keeps its independent native qualification exit.
+[Optional master text admission](../Changes/Solidworks/Archive/Configuration/SolidworksConfigMasterOptionalTextAdmission.md)
 
 ### B04-SW2026-CONFIG-FINISH-HELPER
 
