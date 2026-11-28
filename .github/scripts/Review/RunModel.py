@@ -6,7 +6,7 @@ from ObjectMap import ObjectMap
 from Runtime.RunProcess import RunProcess
 
 # the readonly container needs one private writable home instead of a shared system temporary path
-ScratchPath = "/review"
+KScratchPath = "/review"
 
 
 # account credentials belong only to the isolated model container and must never become review artifacts
@@ -40,7 +40,7 @@ def RunModel() -> None:
         "--memory=4g",
         "--cpus=2",
         "--tmpfs",
-        f"{ScratchPath}:rw,noexec,nosuid,size=256m",
+        f"{KScratchPath}:rw,noexec,nosuid,size=256m",
         "--interactive",
         "--mount",
         f"type=bind,src={AuthPath},dst=/auth",
@@ -51,11 +51,11 @@ def RunModel() -> None:
         "--env",
         "CODEX_HOME=/auth",
         "--env",
-        f"HOME={ScratchPath}",
+        f"HOME={KScratchPath}",
         "--env",
-        f"TMPDIR={ScratchPath}",
+        f"TMPDIR={KScratchPath}",
         "--workdir",
-        ScratchPath,
+        KScratchPath,
         "kit-review-runtime",
         "codex",
         "exec",
