@@ -320,7 +320,16 @@
         "ReviewedHead": "8227d854ac68f322723046f96bcb221734f1cab7",
         "ReviewNode": "PRR_kwDOTqO1f88AAAABa55p0g",
         "ActualStateVerification": "Now require the returned native review state to match its requested event before reporting success",
-        "ProcessAcceptance": "Full shared audit 46200887416 remains pending queue admission; no process-suite pass claimed"
+        "ProcessAcceptance": "Audit 46200887416 reached collection and failed on a PublicationTests module basename collision; renamed the new suite ReviewPublicationTests and retained both suites; full current revision audit still required"
+      },
+      "AuditRepair": {
+        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46200887416",
+        "SourceRevision": "8227d854ac68f322723046f96bcb221734f1cab7",
+        "FailedJob": 141152612784,
+        "Step": "Collect the complete test suite",
+        "Cause": "New publication test basename collided with existing research publication suite under pytest import mode",
+        "Repair": "Distinct ReviewPublicationTests basename with all fourteen process cases retained",
+        "EvidenceStatus": "No new process scenario ran in the failed audit; repaired revision requires complete remote collection and execution"
       }
     },
     {

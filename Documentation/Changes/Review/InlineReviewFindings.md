@@ -51,6 +51,9 @@ Pinned Black, Ruff, steering, production Pyright, Mypy, and planning freshness c
 A production preview of the recorded PR 398 report preserved its native verdict and canonical receipts.
 Its omitted patch correctly retained the finding in the summary; this was not a posted review.
 No new pytest case has run locally; process-suite execution remains pending remotely.
+Audit `46200887416` stopped at collection because the new publication test module shared an existing basename.
+The new suite is renamed to `ReviewPublicationTests.py`; both suites remain enabled.
+See [the collection collision](../../Gotchas/Ci/Collection/PytestBasenameCollision.md).
 Current-head remote CI, configured approval, and deployed inline-thread acceptance remain pending.
 No live approval, queue acceptance, native CAD acceptance, or rendered documentation conformance is claimed.
 
