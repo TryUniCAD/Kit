@@ -15,6 +15,8 @@ import pytest as Pytest
     (
         "schedule",
         "workflow_dispatch",
+        "push",
+        "pull_request_target",
         "quoted",
         "issue",
         "bot",
@@ -70,7 +72,8 @@ def CheckMentionCli(CaseName: str) -> None:
                 **OsTools.environ,
                 "GITHUB_EVENT_NAME": (
                     CaseName
-                    if CaseName in ("schedule", "workflow_dispatch")
+                    if CaseName
+                    in ("schedule", "workflow_dispatch", "push", "pull_request_target")
                     else "issue_comment"
                 ),
                 "GITHUB_EVENT_PATH": str(TempPath / "Event.json"),
@@ -84,8 +87,4 @@ def CheckMentionCli(CaseName: str) -> None:
             timeout=20,
         )
         assert Result.returncode == 0, Result.stderr
-        assert (TempPath / "Output.txt").read_text() == (
-            "allowed=true\n"
-            if CaseName in ("schedule", "workflow_dispatch")
-            else "allowed=false\n"
-        )
+        assert (TempPath / "Output.txt").read_text() == "allowed=false\n"

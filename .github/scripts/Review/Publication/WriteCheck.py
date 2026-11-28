@@ -4,7 +4,7 @@ from ApiCall import ApiCall
 from ObjectMap import ObjectMap
 
 
-# native checks must record approval eligibility so advisory or partial reviews do not cause repeated model runs
+# native checks must report the actual submitted review rather than anticipating successful approval
 def WriteCheck(
     RepoName: str,
     Context: dict[str, object],

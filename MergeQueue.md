@@ -41,9 +41,9 @@ execute through the complete suite.
 
 Load every entry in `Reviewers` from
 [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json).
-Follow automatic account review on PR opening, reopening, updates, and ready-for-review transitions.
-For explicit reassessment, post one complete `AccountReview.MentionCommands` entry as a new PR comment.
-Only comment-triggered entries use their exact `Comment`; never invoke removed reviewer slash commands.
+Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge,
+post one complete `AccountReview.MentionCommands` entry as a new PR comment.
+Opening or updating the PR does not request review; never invoke removed reviewer slash commands.
 Every configured reviewer must pass its
 native reports and submit an actual `APPROVED` review on the current head.
 Fix or answer blocking P1 and P2 findings with evidence; P3 suggestions remain advisory.

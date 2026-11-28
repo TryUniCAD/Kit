@@ -283,8 +283,24 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "ReviewerLatency",
+      "Name": "Immediate mention response and bounded review runtime",
+      "Status": "blocked",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": ["ReviewerInline"],
+      "Source": "Documentation/Changes/Review/MentionOnlyReview.md",
+      "Branch": "feat/reviewer-inline-findings-20261128",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
+      "Exit": "Observed immediate mention acknowledgement and review start under the selected hosting runtime; five minute review deadline with visible failure and no approval on timeout; no guarantee inferred from configuration alone",
+      "Blocker": "Current GitHub hosted jobs do not guarantee one second start; serverless hosting versus continued Actions choice requested and pending; no new hosting deployment or five minute total deadline implemented",
+      "Evidence": "PR409 comment 7247353908 posted 23:19:31Z and registered app eyes reaction 23:20:57Z; 86 second admission and setup delay observed"
+    },
+    {
       "Id": "ReviewerInline",
-      "Name": "Native inline findings and advisory approval policy",
+      "Name": "Native inline findings and mention driven advisory approval",
       "Status": "active",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
@@ -292,12 +308,20 @@
       "Parent": "AccountReviewer",
       "Dependencies": [],
       "Source": "Documentation/Changes/Review/InlineReviewFindings.md",
-      "Exit": "Real publication payload process maps findings to valid diff lines with native resolvable threads; P1 and P2 block while P3 remains advisory; current head CI and configured review pass; live deployment evidence remains separate",
+      "Exit": "Native inline findings and P3 advisory approval validated through actual publisher process; review starts only from authorized mentions; agents request near readiness approval or merge; current head CI and configured review pass; deployed acceptance remains separate",
       "Branch": "feat/reviewer-inline-findings-20261128",
-      "Blocker": "Native organization project lookup unavailable to current credential; project In Progress and assignee synchronization pending; source coverage work remains independently owned by PR 409",
-      "Evidence": "Pinned format lint steering production type checks and planning freshness passed; actual PR 398 report preview preserved its verdict and receipt; fourteen production process scenarios await remote execution; hosted inline UI and advisory approval remain unverified",
+      "Blocker": "Native project update unavailable; current delivery CI and model review pending; old deployed triggers remain active until this PR merges; then legacy unstarted requests require bounded migration cleanup without interrupting active credential rotation",
+      "Evidence": "Production publication preview and static checks recorded; real PR409 acknowledgement observed after 86 seconds; new mention only admission and publication scenarios await final remote audit",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
-      "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702"
+      "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702",
+      "TriggerPolicy": "User explicitly replaced automatic PR lifecycle and scheduled reviews with mention only; opening pushing editing or ready transitions alone must not start model execution; agents post a configured command when nearly ready seeking approval or preparing merge",
+      "AdditionalSource": "Documentation/Changes/Review/MentionOnlyReview.md",
+      "ReviewFindings": {
+        "ReviewedHead": "8227d854ac68f322723046f96bcb221734f1cab7",
+        "ReviewNode": "PRR_kwDOTqO1f88AAAABa55p0g",
+        "ActualStateVerification": "Now require the returned native review state to match its requested event before reporting success",
+        "ProcessAcceptance": "Full shared audit 46200887416 remains pending queue admission; no process-suite pass claimed"
+      }
     },
     {
       "Id": "ReviewerPresentation",

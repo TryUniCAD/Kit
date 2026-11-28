@@ -1,34 +1,17 @@
 name: Account review
 
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "3-58/5 * * * *"
   workflow_dispatch:
     inputs:
-      id:
-        description: Legacy successful PR CI workflow run ID
-        required: false
-        type: string
-      pull:
-        description: Pull request number to review independently of CI
-        required: false
-        type: string
       comment:
         description: Authorized PR conversation comment to process
-        required: false
+        required: true
         type: string
-      force:
-        description: Reassess an already reported snapshot
-        required: false
-        default: false
-        type: boolean
 
 permissions: {}
 
 concurrency:
-  group: account-review-request-${{ inputs.comment && format('comment-{0}', inputs.comment) || inputs.pull && format('pull-{0}', inputs.pull) || github.run_id }}
+  group: account-review-request-comment-${{ inputs.comment || github.run_id }}
   cancel-in-progress: false
   queue: max
 
@@ -50,7 +33,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Poll authorized mention requests
+      - name: Read the requested authorized mention
         id: poll
         env:
           GH_TOKEN: ${{ github.token }}

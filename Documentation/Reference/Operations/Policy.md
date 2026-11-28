@@ -56,9 +56,9 @@ Preserve the provenance record and license notices.
 
 Read each entry in `Reviewers` from [ReviewBot.json](../../../.agents/skills/standard-pr-practice/ReviewBot.json).
 Use its configured identity, report names, and trigger.
-Opening, reopening, updates, and ready-for-review transitions automatically request account review regardless of CI or conflicts.
-Use one complete `AccountReview.MentionCommands` entry in a new PR comment for explicit reassessment.
-Use an exact `Comment` request only for a comment-triggered reviewer.
+Review is mention only; opening or updating a PR does not start model review.
+When work is nearly ready, needs approval, or is being prepared for merge, post one complete `AccountReview.MentionCommands` entry as a new PR comment.
+Check for an existing current-head request before posting; request again after material repairs are ready.
 Do not invoke removed reviewers or slash commands.
 Verify each responding account or app and reviewed SHA.
 Fix or answer P1 and P2 findings from top-level and inline reports with evidence.

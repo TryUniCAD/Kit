@@ -83,7 +83,9 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
-  ReviewerInline["ReviewerInline: Native inline findings and advisory approval policy"]
+  ReviewerLatency["ReviewerLatency: Immediate mention response and bounded review runtime"]
+  ReviewerInline --> ReviewerLatency
+  ReviewerInline["ReviewerInline: Native inline findings and mention driven advisory approval"]
   ReviewerPresentation["ReviewerPresentation: Readable native review verdicts findings and verification"]
   ReviewerCoverage["ReviewerCoverage: Verified generated planning coverage for account reviews"]
   ReviewerHosted["ReviewerHosted: Hosted reviewer runtime and message lifecycle acceptance"]

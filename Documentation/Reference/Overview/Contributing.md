@@ -39,12 +39,12 @@ PR creation does not authorize merge or queue enrollment.
 
 Read each entry in `Reviewers` from [ReviewBot.json](../../../.agents/skills/standard-pr-practice/ReviewBot.json).
 The array is the only source of reviewer identities, report names, and request text.
-For `Trigger: schedule`, follow the automatic review workflow on each proposed head regardless of CI failures or merge conflicts.
-For explicit reassessment, use one complete `AccountReview.MentionCommands` entry from the same registry in a new PR comment.
-Opening, reopening, updating, or marking a PR ready automatically requests the configured account review.
-Use its workflow dispatch with input `pull` and optional `force` for a manual retry.
-For a comment-triggered entry, post `Comment` verbatim as a separate top-level request.
-Post once per accepted head unless that reviewer already has a request or review for the head.
+Review is mention only. Opening or updating a PR does not request model review.
+When work is nearly ready, needs approval, or is being prepared for merge,
+post one complete `AccountReview.MentionCommands` entry as a new PR comment.
+Check for an existing request on that head before posting.
+After material repairs are ready, request review again.
+A manual workflow retry accepts only input `comment` naming an authorized unhandled mention.
 Verify each responding account or app and reviewed SHA.
 Address actionable findings, including top-level and advisory reports.
 Answer false positives with specific evidence.

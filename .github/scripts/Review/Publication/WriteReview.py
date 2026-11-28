@@ -40,6 +40,12 @@ def WriteReview(
     if (
         ObjectMap(ReviewData["user"])["id"] != Reviewer["UserId"]
         or ReviewData["commit_id"] != Report["head"]
+        or ReviewData["state"]
+        != {
+            "APPROVE": "APPROVED",
+            "REQUEST_CHANGES": "CHANGES_REQUESTED",
+            "COMMENT": "COMMENTED",
+        }[str(Payload["event"])]
     ):
         raise ValueError("Unexpected review identity or revision")
     CheckPull(RepoName, Evidence)

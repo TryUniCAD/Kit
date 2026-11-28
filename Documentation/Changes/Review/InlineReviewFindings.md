@@ -7,6 +7,7 @@ GitHub shows the code context and a **Resolve conversation** control for authori
 Deleted files use the left side of the diff; other findings use the proposed right side.
 Findings outside a complete available diff hunk remain in the summary with source links.
 Explicit retries omit identical comments already posted by the registered reviewer on that head.
+Publication verifies the returned native state, author, and commit before reporting the check conclusion.
 Resolving a conversation does not replace a new code review or clear a real defect.
 
 P1 and P2 findings block approval.
@@ -17,9 +18,9 @@ The prompt requires evidence for blocking defects and excludes speculative risks
 Complete coverage, matching scope, a score of at least four, successful current CI, and mergeability still qualify approval.
 No protection or merge-queue requirement changes.
 
-Active root, research, Claude, skill, and contributor instructions all follow the registry's account reviewer.
-PR opening, reopening, source updates, description edits, and ready-for-review transitions dispatch automatic review.
-Explicit requests use one whole configured mention command in a new PR comment.
+Active root, research, Claude, skill, and contributor instructions follow [mention-only requests](MentionOnlyReview.md).
+Agents post the configured mention when work is nearly ready, needs approval, or is being prepared for merge.
+PR lifecycle events and commits no longer request review.
 The legacy review-scope file now follows the same procedure and includes documentation and research changes.
 No active tracked instruction invokes the removed review slash command.
 
@@ -28,7 +29,7 @@ No active tracked instruction invokes the removed review slash command.
 `AccountReview.BlockingPriorities` in the [reviewer registry](../../../.agents/skills/standard-pr-practice/ReviewBot.json) is `["P1", "P2"]`.
 The existing minimum score remains four.
 The native report records approval eligibility separately from CI readiness.
-Scheduled recovery retries eligible reports after CI passes, without repeatedly running an unchanged ineligible assessment.
+A fresh mention reassesses a neutral review once approval conditions are ready.
 Existing report and mention receipt markers remain unchanged.
 
 The offline publisher preview uses the same payload builder as native publication:

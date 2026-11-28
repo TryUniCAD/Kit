@@ -1,7 +1,8 @@
 {
   "Reviewers": [
     {
-      "Trigger": "schedule",
+      "Trigger": "comment",
+      "Comment": "@unifiedcad review",
       "Workflow": ".github/workflows/AccountReview.yml",
       "AppId": 5966452,
       "AppSlug": "unifiedcad",
@@ -22,6 +23,6 @@
     "Workflow": ".github/workflows/AccountReview.yml",
     "Model": "gpt-6.1-terra",
     "ReasoningEffort": "medium",
-    "RequestProtocol": 2
+    "RequestProtocol": 3
   }
 }

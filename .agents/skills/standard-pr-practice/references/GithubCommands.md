@@ -79,12 +79,7 @@ GitHub review submissions carry `commit_id`, comments can link their original/cu
 
 ## Trigger, answer, and resolve
 
-For `Trigger: schedule`, follow the configured automatic workflow on each proposed head through event dispatch and scheduled recovery regardless of CI failures or merge conflicts.
-For explicit reassessment, post one exact `AccountReview.MentionCommands` entry as the whole new PR comment.
-The commenter must have current write, maintain, or admin permission; verify the resulting workflow and reviewed revision.
-For a manual retry, dispatch the configured `Workflow` with input `pull` and optional `force`, or input `comment` for an authorized mention.
-The request example below explicitly reassesses the current PR through the configured mention.
-Automatic event dispatch does not require an additional comment for every update.
+Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge, post one whole configured mention as a new PR comment. Check for an existing request on the same head first. The commenter needs current write, maintain, or admin permission. Verify the resulting workflow and reviewed revision. Opening or updating the PR does not request review. A manual dispatch retry accepts only input `comment` naming an authorized unhandled mention.
 
 ```sh
 jq -je '.AccountReview.MentionCommands[0] | select(type == "string" and length > 0)' .agents/skills/standard-pr-practice/ReviewBot.json > /tmp/kit-review-comment.txt
