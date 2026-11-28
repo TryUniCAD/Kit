@@ -4,6 +4,19 @@
   "Purpose": "Refreshed open PR collision inventory with retained historical closed deliveries required by scope links; authors are contacts rather than scope owners; checks and approvals need fresh revision evidence",
   "PullRequests": [
     {
+      "number": 410,
+      "title": "feat(review): add native inline findings and advisory approvals",
+      "url": "https://github.com/TryUniCAD/Kit/pull/410",
+      "author": "jdharcourt",
+      "headBranch": "feat/reviewer-inline-findings-20261128",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "pending",
+      "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702"
+    },
+    {
       "number": 299,
       "title": "feat(fusion): read saved fixed-corner cuboids",
       "url": "https://github.com/TryUniCAD/Kit/pull/299",

@@ -295,7 +295,9 @@
       "Exit": "Real publication payload process maps findings to valid diff lines with native resolvable threads; P1 and P2 block while P3 remains advisory; current head CI and configured review pass; live deployment evidence remains separate",
       "Branch": "feat/reviewer-inline-findings-20261128",
       "Blocker": "Native organization project lookup unavailable to current credential; project In Progress and assignee synchronization pending; source coverage work remains independently owned by PR 409",
-      "Evidence": "Implementation and shared suite process validation in progress; no hosted inline thread or advisory approval claimed"
+      "Evidence": "Pinned format lint steering production type checks and planning freshness passed; actual PR 398 report preview preserved its verdict and receipt; fourteen production process scenarios await remote execution; hosted inline UI and advisory approval remain unverified",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
+      "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702"
     },
     {
       "Id": "ReviewerPresentation",
