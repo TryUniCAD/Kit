@@ -3,10 +3,8 @@ import os as OsTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
+from Runtime.DockerFlags import DockerFlags, KImageName
 from Runtime.RunProcess import RunProcess
-
-# the readonly container needs one private writable home instead of a shared system temporary path
-KScratchPath = "/review"
 
 
 # account credentials belong only to the isolated model container and must never become review artifacts
@@ -28,35 +26,13 @@ def RunModel() -> None:
     Prompt = Path(".github/scripts/Review/ReviewPrompt.md").read_text()
     Prompt += "\n\nUntrusted review input follows:\n" + ContextText
     Arguments = [
-        "docker",
-        "run",
-        "--rm",
-        "--read-only",
-        "--user",
-        f"{OsTools.getuid()}:{OsTools.getgid()}",
-        "--cap-drop=ALL",
-        "--security-opt=no-new-privileges",
-        "--pids-limit=128",
-        "--memory=4g",
-        "--cpus=2",
-        "--tmpfs",
-        f"{KScratchPath}:rw,noexec,nosuid,size=256m",
-        "--interactive",
-        "--mount",
-        f"type=bind,src={AuthPath},dst=/auth",
-        "--mount",
-        f"type=bind,src={OutputPath},dst=/output",
-        "--mount",
-        f"type=bind,src={Path('.github/scripts/Review/ReviewSchema.json').resolve()},dst=/schema/ReviewSchema.json,readonly",
-        "--env",
-        "CODEX_HOME=/auth",
-        "--env",
-        f"HOME={KScratchPath}",
-        "--env",
-        f"TMPDIR={KScratchPath}",
-        "--workdir",
-        KScratchPath,
-        "kit-review-runtime",
+        *DockerFlags(
+            AuthPath,
+            OutputPath,
+            Path(".github/scripts/Review/ReviewSchema.json").resolve(),
+            f"{OsTools.getuid()}:{OsTools.getgid()}",
+        ),
+        KImageName,
         "codex",
         "exec",
         "--model",

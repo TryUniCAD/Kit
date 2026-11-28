@@ -14,12 +14,22 @@ This change repairs each finding in the runtime itself; no scanner, rule, ignore
 The certificate bundle, its environment variables, the model pin, the container isolation flags and every CI gate are unchanged.
 The runtime TLS smoke now captures the exporter's standard output and still proves verified TLS to the account service.
 
+The production docker flags now live in `Runtime/DockerFlags.py`, shared by the runner and a new container smoke, `tests/Policy/Review/ContainerTests.py`.
+The smoke runs in the complete suite on the Linux shards.
+It builds the real image and checks that it declares `USER node` and the health check.
+It then runs the image with the exact production flags under the runner's UID.
+Inside the container it proves that `HOME` and `TMPDIR` are writable, `/tmp` is not, and the CA variables match.
+It also proves that the exported bundle alone verifies TLS to the account service, that the pinned client starts, and that `/auth` and `/output` are writable.
+It needs a Docker daemon.
+
 ## Verification
 
 - Bandit with the merge-queue command reported `B108` twice on `main` and exits 0 on this change.
 - Trivy 0.74.0 (checksum verified) with the merge-queue flags reported `DS-0002` and `DS-0026` on `main` and reports zero misconfigurations, vulnerabilities and secrets on this change.
 - CodeQL CLI 2.27.6 with the repository configuration and both query suites (222 JavaScript rules) reproduced the two `js/path-injection` results on `main` and reports zero on this change.
 - `tests/Policy/RuntimeTrustTests.py` passes; the exporter emits 118 authorities.
+- The in-container TLS probe succeeded locally with the exported bundle and failed with an empty bundle and with a single-authority bundle.
+- The container smoke needs Docker, which the authoring sandbox lacks; its revision-bound result comes from the merge-queue audit run linked in the PR.
 
 A hosted review on the rebuilt image still has to run after merge to confirm account execution end to end.
 
