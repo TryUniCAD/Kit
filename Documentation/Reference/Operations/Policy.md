@@ -55,10 +55,14 @@ Preserve the provenance record and license notices.
 ## Review and CI
 
 Read each entry in `Reviewers` from [ReviewBot.json](../../../.agents/skills/standard-pr-practice/ReviewBot.json).
-Use its configured identity, report names, and exact `Comment` request.
-Request each review once per accepted head unless that reviewer already has a request or review for the head.
+Use its configured identity, report names, and trigger.
+Opening, reopening, updates, and ready-for-review transitions automatically request account review regardless of CI or conflicts.
+Use one complete `AccountReview.MentionCommands` entry in a new PR comment for explicit reassessment.
+Use an exact `Comment` request only for a comment-triggered reviewer.
+Do not invoke removed reviewers or slash commands.
 Verify each responding account or app and reviewed SHA.
-Address findings from top-level, inline, and advisory reports.
+Fix or answer P1 and P2 findings from top-level and inline reports with evidence.
+P3 suggestions remain visible and advisory; independently enforced conversation-resolution rules still apply.
 Missing or invalid configuration blocks readiness.
 Do not guess a trigger or use an unconfigured fallback.
 

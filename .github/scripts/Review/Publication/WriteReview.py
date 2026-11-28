@@ -1,6 +1,11 @@
+from typing import cast
+
 from ApiCall import ApiCall
 from CheckPull import CheckPull
 from ObjectMap import ObjectMap
+from Publication.BuildReview import BuildReview
+from Publication.WriteCheck import WriteCheck
+from ReadPages import ReadPages
 
 
 # native findings and ratings must remain publishable even when external conditions forbid approval
@@ -9,41 +14,33 @@ def WriteReview(
     Context: dict[str, object],
     Report: dict[str, object],
     Reviewer: dict[str, object],
-    BodyText: str,
-    Verdict: str,
 ) -> None:
     Evidence = ObjectMap(Context["evidence"])
-    CheckData = ObjectMap(
-        ApiCall(
-            f"repos/{RepoName}/check-runs",
-            {
-                "name": str(ObjectMap(Context["settings"])["CheckName"]),
-                "head_sha": Report["head"],
-                "external_id": str(Evidence["review_id"]),
-                "status": "completed",
-                "conclusion": {
-                    "APPROVE": "success",
-                    "COMMENT": "neutral",
-                    "REQUEST_CHANGES": "failure",
-                }[Verdict],
-                "output": {
-                    "title": f"Soundness {Report['score']}/5",
-                    "summary": BodyText,
-                },
-            },
-        )
+    PullRoute = f"repos/{RepoName}/pulls/{Evidence['pull_number']}"
+    Publication = BuildReview(
+        Context, Report, ReadPages(f"{PullRoute}/files") if Report["findings"] else []
     )
-    if ObjectMap(CheckData["app"])["id"] != Reviewer["AppId"]:
-        raise ValueError("Unexpected publishing app identity")
+    Payload = ObjectMap(Publication["review"])
+    if Payload["comments"]:
+        Existing = ReadPages(f"{PullRoute}/comments")
+        Posted = {
+            (Entry.get("path"), Entry.get("line"), Entry.get("side"), Entry.get("body"))
+            for Entry in Existing
+            if ObjectMap(Entry["user"])["id"] == Reviewer["UserId"]
+            and Entry.get("commit_id") == Report["head"]
+        }
+        Payload["comments"] = [
+            Entry
+            for Entry in cast(list[dict[str, object]], Payload["comments"])
+            if (Entry["path"], Entry["line"], Entry["side"], Entry["body"])
+            not in Posted
+        ]
     CheckPull(RepoName, Evidence)
-    ReviewData = ObjectMap(
-        ApiCall(
-            f"repos/{RepoName}/pulls/{Evidence['pull_number']}/reviews",
-            {"commit_id": Report["head"], "event": Verdict, "body": BodyText},
-        )
-    )
+    ReviewData = ObjectMap(ApiCall(f"{PullRoute}/reviews", Payload))
     if (
         ObjectMap(ReviewData["user"])["id"] != Reviewer["UserId"]
         or ReviewData["commit_id"] != Report["head"]
     ):
         raise ValueError("Unexpected review identity or revision")
+    CheckPull(RepoName, Evidence)
+    WriteCheck(RepoName, Context, Report, Reviewer, Publication)

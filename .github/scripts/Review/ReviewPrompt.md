@@ -10,8 +10,10 @@ Do not require this review's future approval as evidence before evaluating a rep
 Do not claim to have run tests. CI evidence proves only its recorded checks.
 For CAD changes, preserve the separate native acceptance obligations in the supplied policy.
 
-Classify urgent defects as P1, ordinary actionable defects as P2, and minor actionable defects as P3.
-Include a changed file path, positive line number, concise title, and evidence for each finding.
+Classify urgent defects as P1, ordinary actionable defects as P2, and minor nonblocking suggestions as P3.
+P1 and P2 need a concrete introduced failure, security exposure, regression, or unsupported claim with evidence. Do not promote style preferences, optional polish, speculative risks, or unrelated parent work into blocking defects.
+P3 suggestions are advisory and may coexist with approval. A sound change with minor suggestions can score 4 or 5. Do not require perfection, extra refactors, or evidence for explicitly unclaimed future scope.
+Include a changed file path, positive line number, concise title, and evidence for each finding. Use an applicable line visible in the changed diff when possible, without inventing a location. For removed files, line numbers refer to the before version; otherwise they refer to the after version.
 Return an integer soundness score from 1 to 5: 1 unsafe, 2 major concerns, 3 unresolved concerns, 4 sound, 5 exceptionally well supported.
 The score is a review assessment, not a probability or guarantee.
 
@@ -24,6 +26,6 @@ Do not invent defects in omitted source or report CI status alone as a code defe
 
 Set complete=false when source, caller context, binary inspection, requirements, or verification evidence is insufficient for a reliable review.
 Set scope_matches=false for incomplete delivery or unexplained scope expansion.
-Do not hide findings to increase the score. A clean review needs no unresolved findings at any priority.
+Do not hide findings to increase the score. Approval permits advisory P3 suggestions but no unresolved P1 or P2 findings.
 Copy head and base exactly from evidence.head_sha and evidence.base_sha.
 Return only the JSON object required by the schema.

@@ -117,7 +117,13 @@ Registration, installation, configuration, and activation are separate from impl
 
 ## Approval policy
 
-Approval requires complete source coverage, a complete scope-matching review, a score of at least four, and zero unresolved findings at every priority.
+Approval requires complete source coverage, a complete scope-matching review, a score of at least four, and no unresolved P1 or P2 findings.
+P3 suggestions remain advisory and can accompany approval.
+Blocking findings need concrete evidence of a defect, regression, security exposure, or unsupported claim.
+Optional polish and unrelated unfinished parent work do not block a sound bounded delivery.
+Incomplete coverage or a score below four leaves a neutral review without approval; actual P1 or P2 defects request changes.
+Findings on valid diff lines appear as [native code conversations](../Changes/Review/InlineReviewFindings.md), with GitHub code context and conversation resolution.
+Other findings remain in the summary with source links.
 It also requires a non-draft mergeable PR, completed successful CI, and an immutable trusted CI receipt matching the current head and live target.
 The score alone never authorizes approval.
 Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.md) with priority-grouped findings and collapsible verification details; presentation never changes the approval decision.

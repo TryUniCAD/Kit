@@ -41,10 +41,13 @@ execute through the complete suite.
 
 Load every entry in `Reviewers` from
 [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json).
-Submit each `Comment` verbatim once per head unless that reviewer already has a
-request or review for that revision. Every configured reviewer must pass its
+Follow automatic account review on PR opening, reopening, updates, and ready-for-review transitions.
+For explicit reassessment, post one complete `AccountReview.MentionCommands` entry as a new PR comment.
+Only comment-triggered entries use their exact `Comment`; never invoke removed reviewer slash commands.
+Every configured reviewer must pass its
 native reports and submit an actual `APPROVED` review on the current head.
-Address every finding from its verified account or app. Missing, pending,
+Fix or answer blocking P1 and P2 findings with evidence; P3 suggestions remain advisory.
+Missing, pending,
 failed, stale, or dismissed evidence blocks readiness. Independently enforced
 GitHub requirements remain separate from the agent workflow.
 

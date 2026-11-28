@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-11-28",
-  "MainRevision": "141f396f183220e691194907cdcacb7ba56d9ce6",
+  "MainRevision": "2a11680d389beebd999619fb763b2c7df121b3b6",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -282,6 +282,21 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "ReviewerInline",
+      "Name": "Native inline findings and advisory approval policy",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/InlineReviewFindings.md",
+      "Exit": "Real publication payload process maps findings to valid diff lines with native resolvable threads; P1 and P2 block while P3 remains advisory; current head CI and configured review pass; live deployment evidence remains separate",
+      "Branch": "feat/reviewer-inline-findings-20261128",
+      "Blocker": "Native organization project lookup unavailable to current credential; project In Progress and assignee synchronization pending; source coverage work remains independently owned by PR 409",
+      "Evidence": "Implementation and shared suite process validation in progress; no hosted inline thread or advisory approval claimed"
+    },
     {
       "Id": "ReviewerPresentation",
       "Name": "Readable native review verdicts findings and verification",

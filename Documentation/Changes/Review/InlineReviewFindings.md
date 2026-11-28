@@ -1,0 +1,57 @@
+# Native inline findings and advisory approval
+
+## Behavior
+
+The reviewer attaches findings to applicable changed code lines in a native GitHub review.
+GitHub shows the code context and a **Resolve conversation** control for authorized users.
+Deleted files use the left side of the diff; other findings use the proposed right side.
+Findings outside a complete available diff hunk remain in the summary with source links.
+Explicit retries omit identical comments already posted by the registered reviewer on that head.
+Resolving a conversation does not replace a new code review or clear a real defect.
+
+P1 and P2 findings block approval.
+P3 suggestions are advisory and can accompany an approving review.
+A score below four, partial coverage, or an incomplete scope assessment produces a neutral review without approval.
+Those conditions alone no longer produce a change-requesting review.
+The prompt requires evidence for blocking defects and excludes speculative risks, optional polish, and unrelated parent work.
+Complete coverage, matching scope, a score of at least four, successful current CI, and mergeability still qualify approval.
+No protection or merge-queue requirement changes.
+
+Active root, research, Claude, skill, and contributor instructions all follow the registry's account reviewer.
+PR opening, reopening, source updates, description edits, and ready-for-review transitions dispatch automatic review.
+Explicit requests use one whole configured mention command in a new PR comment.
+The legacy review-scope file now follows the same procedure and includes documentation and research changes.
+No active tracked instruction invokes the removed review slash command.
+
+## Configuration and inspection
+
+`AccountReview.BlockingPriorities` in the [reviewer registry](../../../.agents/skills/standard-pr-practice/ReviewBot.json) is `["P1", "P2"]`.
+The existing minimum score remains four.
+The native report records approval eligibility separately from CI readiness.
+Scheduled recovery retries eligible reports after CI passes, without repeatedly running an unchanged ineligible assessment.
+Existing report and mention receipt markers remain unchanged.
+
+The offline publisher preview uses the same payload builder as native publication:
+
+```sh
+PYTHONPATH=.github/scripts/Review uv run --locked python -m Publication.BuildReview /tmp/Context.json /tmp/Report.json /tmp/Files.json
+```
+
+Use a recorded context, validated model report, and GitHub changed-file inventory with diff patches.
+The context must include trusted `settings`, `approval_gate`, and `repository_name` fields.
+The command emits JSON only; it does not authenticate, publish, approve, or execute proposed code.
+
+## Verification and remaining evidence
+
+Task `ReviewerInline` records ownership in `Documentation/Planning/Links.json`.
+Native project synchronization is unavailable to the current credential.
+Fourteen real Git and publisher-process scenarios are added to the existing complete merge-queue suite.
+Pinned Black, Ruff, steering, production Pyright, Mypy, and planning freshness checks passed locally.
+A production preview of the recorded PR 398 report preserved its native verdict and canonical receipts.
+Its omitted patch correctly retained the finding in the summary; this was not a posted review.
+No new pytest case has run locally; process-suite execution remains pending remotely.
+Current-head remote CI, configured approval, and deployed inline-thread acceptance remain pending.
+No live approval, queue acceptance, native CAD acceptance, or rendered documentation conformance is claimed.
+
+See [the API location constraint](../../Gotchas/Review/InlineDiffLocations.md)
+and [the reviewer guide](../../Tasks/AccountReviewer.md).

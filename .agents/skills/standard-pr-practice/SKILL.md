@@ -31,6 +31,11 @@ The model still assesses semantics and every other readiness gate remains requir
 Publish reviews with the actual native verdict, a score out of five, explicit coverage,
 findings grouped by P1/P2/P3 and collapsible revision and approval verification.
 Preserve the final canonical mention and snapshot receipts used for deduplication.
+Attach applicable findings to native diff conversations with code context and resolution controls.
+P1 and P2 findings block approval; P3 suggestions are advisory and may accompany approval.
+Require concrete evidence for blocking defects rather than optional polish or speculative concerns.
+Coverage, scope, minimum score, current CI, identity and revision checks still qualify approval.
+Partial coverage or a low score alone produces a neutral review without approval.
 
 ## Complete coding and quality standards
 
@@ -223,6 +228,11 @@ Open the PR with explicit base and head and a description of the final problem, 
 
 ## 2. Start CI and schedule review
 
+PR opening, reopening, source updates, description edits and ready-for-review
+transitions dispatch the configured account reviewer automatically.
+Use one complete `AccountReview.MentionCommands` entry from the registry for an
+explicit new PR comment request. Never invoke removed reviewer slash commands.
+
 Opening the PR begins CI and mergeability follow-up for the observed head/base pair. A newly opened PR with no results is waiting.
 
 For ordinary PRs, review is due at opening; workflow-triggered review executes on every proposed head independently of CI status. Large PRs also receive revision reviews while work continues; readiness still requires complete scope and every existing gate. Once review is due, inventory each configured reviewer's results and threads and follow [the review request procedure](references/ReviewFindings.md#request-review-for-the-current-head) for the current head and every accepted revision. Verify that the resulting review covers that head. Report an unavailable result without switching bots or changing repository settings.
@@ -255,7 +265,7 @@ Immediately before handoff, refresh PR identity, exact head/base SHAs, the full 
 
 - Every expected applicable CI check has completed successfully for the current revision, including external and non-required CI; any legitimate skip/neutral is explained from unchanged conditional configuration
 - Every entry in `Reviewers` has successful current-head native reports and an actual `APPROVED` review on the current head, with every reported finding either fixed or answered with concrete evidence; a comment, green reviewer check, stale approval, or human approval cannot substitute, and no invented score requirement is added
-- All actionable findings from every configured reviewer are addressed, including findings in top-level comments and outdated threads; no unresolved threads from the bot or unevaluated concerns remain, and no blocking verdict is silently dismissed. A green or neutral check alone cannot clear a report containing findings
+- All blocking P1 and P2 findings from every configured reviewer are fixed or answered with evidence, including top-level comments and outdated threads. P3 suggestions remain visible and advisory; separately enforced conversation-resolution requirements still apply. No blocking verdict is silently dismissed, and a green or neutral check alone cannot clear a blocking finding
 - GitHub reports `MERGEABLE` or `mergeable: true` for the fresh head/base pair; `UNKNOWN`/`null` is pending, and `BLOCKED` is investigated for approvals/checks rather than assumed to mean conflicts
 - Required approvals and repository merge requirements are satisfied before merging; before queue enrollment, every gate that can run outside the queue must pass, and applicable merge-group checks must pass before the queued PR merges
 

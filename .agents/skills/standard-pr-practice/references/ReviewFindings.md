@@ -1,6 +1,6 @@
 # Follow up on automated reviews
 
-Address every finding from every verified account or app listed in `Reviewers` loaded from [ReviewBot.json](../ReviewBot.json), including advisory findings, top-level comments, and findings in neutral checks. Every listed reviewer must pass and approve; one reviewer cannot clear another reviewer’s gate. Use [GithubCommands.md](GithubCommands.md) for paginated inventory, replies, and thread resolution.
+Read every finding from every verified account or app listed in `Reviewers` loaded from [ReviewBot.json](../ReviewBot.json), including advisory findings, top-level comments, and findings in neutral checks. Fix or answer P1 and P2 defects with evidence. P3 suggestions are advisory and may remain with approval; separately enforced conversation-resolution requirements still apply. Every listed reviewer must pass and approve; one reviewer cannot clear another reviewer’s gate. Use [GithubCommands.md](GithubCommands.md) for paginated inventory, replies, and thread resolution.
 
 ## Inventory the report and its revision
 
@@ -38,7 +38,7 @@ Poll in responsive intervals around 30–60 seconds and inspect new findings pro
 
 ## Verify completion
 
-Require every configured reviewer’s successful native reports and actual `APPROVED` review attributable to the current head, all reported findings fixed or answered with evidence, no unresolved review threads from any configured reviewer including outdated ones, and no outstanding blocking verdict. Track human-authored concerns and independently enforced conversation-resolution requirements separately; do not resolve someone else's threads through this bot-review workflow. Read the substance of each configured reviewer's own report and status indicator: a successful or neutral check with actionable findings is not a clean review. Keep approval and review evidence separate from `Pull Request / CI Agg`, whose allowlist is documented in [MergeQueue.md](../../../../MergeQueue.md). Do not add a duplicate reviewer approval workflow or invent a numeric score requirement.
+Require every configured reviewer’s successful native reports and actual `APPROVED` review attributable to the current head, all P1 and P2 findings fixed or answered with evidence, and no outstanding blocking verdict. P3 suggestions remain advisory. Track human-authored concerns and independently enforced conversation-resolution requirements separately; do not resolve someone else's threads through this bot-review workflow. Read the substance of each configured reviewer's own report and status indicator: a successful or neutral check cannot clear a blocking defect. Keep approval and review evidence separate from `Pull Request / CI Agg`, whose allowlist is documented in [MergeQueue.md](../../../../MergeQueue.md). Do not add a duplicate reviewer approval workflow or invent a numeric score requirement.
 
 Verify the responding GitHub account or app against each entry’s immutable `UserId` or `AppId` in [ReviewBot.json](../ReviewBot.json). Record its observed login, immutable
 user or app ID, and account type from GitHub metadata; do not assume the mention

@@ -1,3 +1,5 @@
+import json as JsonTools
+
 from ObjectMap import ObjectMap
 from ReadChecks import GetCheckId, ReadChecks
 from ReadPages import ReadPages
@@ -22,6 +24,14 @@ def HasReport(
         return False
     Latest = max(Matches, key=GetCheckId)
     if Latest["conclusion"] == "neutral":
+        try:
+            Receipt = ObjectMap(
+                JsonTools.loads(str(ObjectMap(Latest["output"]).get("text", "{}")))
+            )
+        except (ValueError, TypeError):
+            Receipt = {}
+        if Receipt.get("approval_eligible") is False:
+            return True
         return not ReadGate(RepoName, Evidence, PullData)["passed"]
     if Latest["conclusion"] != "success":
         return True

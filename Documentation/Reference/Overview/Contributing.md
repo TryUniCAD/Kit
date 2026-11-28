@@ -41,7 +41,8 @@ Read each entry in `Reviewers` from [ReviewBot.json](../../../.agents/skills/sta
 The array is the only source of reviewer identities, report names, and request text.
 For `Trigger: schedule`, follow the automatic review workflow on each proposed head regardless of CI failures or merge conflicts.
 For explicit reassessment, use one complete `AccountReview.MentionCommands` entry from the same registry in a new PR comment.
-Use its workflow dispatch with CI run input `id` for a manual retry.
+Opening, reopening, updating, or marking a PR ready automatically requests the configured account review.
+Use its workflow dispatch with input `pull` and optional `force` for a manual retry.
 For a comment-triggered entry, post `Comment` verbatim as a separate top-level request.
 Post once per accepted head unless that reviewer already has a request or review for the head.
 Verify each responding account or app and reviewed SHA.
@@ -54,10 +55,10 @@ Report unavailable review evidence separately from independently enforced GitHub
 Every configured reviewer must pass all its native reports and submit an actual `APPROVED` review on the current head.
 Missing, pending, failed, stale, or dismissed evidence blocks readiness.
 
-Automated review does not examine files in `Documentation/` or `re/`.
-[REVIEW.md](../../../REVIEW.md) and the [path configuration](../../../.greptile/config.json) set this scope.
+The configured account reviewer examines all changed paths, including `Documentation/` and `re/`.
+The [review instructions](../../../REVIEW.md) explain scope and advisory findings.
+The diff-size classification and legacy external path configuration do not exclude account-review sources.
 Use the [documentation review procedure](../../Maintenance/Review.md) for changes in `Documentation/`.
-See [review path exclusions](../../Changes/ReviewPathExclusions.md).
 
 ## Validation
 

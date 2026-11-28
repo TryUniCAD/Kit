@@ -140,6 +140,10 @@ read its complete standards index and every applicable rule before coding.
   [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json), the sole
   source of reviewer identities, report names, and trigger configuration.
   For `Trigger: schedule`, follow automatic review on each proposed head regardless of CI failures or merge conflicts.
+  PR opening reopening source updates description edits and ready for review
+  transitions automatically request the configured account reviewer. For an
+  explicit request post one whole configured mention command as a new PR comment.
+  Never invoke removed reviewers or their slash commands.
   Use the configured workflow dispatch with PR input `pull` and optional `force` for manual retries.
   Use configured `AccountReview.MentionCommands` for explicit reassessment on its current proposed head independently of CI status.
   Never invoke removed reviewers.
@@ -161,6 +165,13 @@ read its complete standards index and every applicable rule before coding.
   Present published reviews with a clear native verdict, a score out of five,
   explicit coverage, findings grouped by P1/P2/P3 and collapsible verification
   details. Preserve the canonical receipt markers used for request deduplication.
+  Attach applicable findings to native diff conversations with code context and
+  resolution controls. P1 and P2 findings block approval; P3 suggestions remain
+  advisory and may accompany approval. Require evidence for blocking defects,
+  not optional polish or speculative concerns. Coverage, scope, minimum score,
+  current CI and revision checks still qualify approval. Partial coverage or a
+  low score alone produces a neutral review without approval. Separately enforced
+  conversation-resolution requirements remain applicable.
 - `jdharcourt` and `odinglynn` are repository-policy administrators with merge
   privileges. Either may explicitly authorize agent queue enrollment, auto-merge,
   or merging under the existing readiness gates. Verify the requester’s GitHub
