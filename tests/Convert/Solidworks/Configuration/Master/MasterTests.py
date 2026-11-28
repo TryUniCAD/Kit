@@ -63,4 +63,9 @@ def TestMasterWire() -> None:
         "wide_null_f2f0",
         "wide_empty_count",
         "store_wide_empty_count",
+        "read_populated_feature_text",
+        "store_populated_feature_text",
+        "read_empty_feature_text",
+        "store_empty_feature_text",
+        "store_feature_text_with_zero_flag",
     ]

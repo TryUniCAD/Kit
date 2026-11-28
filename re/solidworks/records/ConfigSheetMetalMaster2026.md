@@ -133,3 +133,11 @@ requires independent native rebuild and edit evidence.
 [Reverse-engineering playbook](../../Playbook/README.md) ·
 [Direct owner gotcha](../../../Documentation/Gotchas/Conversion/Solidworks/Archive/DirectSheetMetalOwner.md) ·
 [Canonical widths gotcha](../../../Documentation/Gotchas/Conversion/Solidworks/Archive/DirectMasterWireWidths.md)
+
+## Optional feature text admission
+
+The installed SP04.1 `sldmodu.dll` SHA-256 is `2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99`. The `moFeature_c` store branch at RVA `0x9d0eaa` checks the native `+0x1e8` pointer. It writes a 0 or 1 byte at `0x9d0eb8` and writes a CString for a nonnull pointer at `0x9d0ecd`. The load branch from archive version `0x13a` reads the byte at `0x9d13d6` and reads the CString at `0x9d1435` for a nonzero value. The pinned SP05.2 model at `a7c48f805262e5147f3aebb9cf792b87b24b5b0e` records the same gate. Its serializer is recorded at VA `0x4bb11aa0` with the independently pinned SP05.2 module above. The exact SP05.2 image was unavailable for an instruction-level trace of this branch.
+
+The disclosed CircularProperties master places the presence byte at owner-relative [46, 47) and Config-0 [25370, 25371). Its value is zero. The independent authored wire also has a zero flag. Before the guard, placing authored text after a set flag exercised the SDK's optional branch and reproduced the edited bytes. Passing a typed string with a zero flag silently omitted it. The contrast derives neither a new legitimate CAD document nor an independent native witness.
+
+The bounded SDK gate now requires a zero flag and an absent string for both directions. The process checks refuse present empty and nonempty strings on both read and store and also refuse a supplied string paired with zero on store. Every refusal retains the map identities and part fields. The disclosed 149-byte native owner, the authored 155-byte process control and the independent 118-entry map process passed again. The synthetic scalar and Unicode coverage checks wire consistency. A reserved native witness for wider scalar, text and appearance variation remains open. The guard applies to the isolated master reader and writer. [Review finding](https://github.com/TryUniCAD/Kit/pull/225#pullrequestreview-6100321582)

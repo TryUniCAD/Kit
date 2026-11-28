@@ -9,7 +9,7 @@ from the modeled sheet-metal body list.
 
 The current scope requires an empty body list, empty inherited lists
 and two-byte encodings for the null object links and inherited list
-count. The direct master has its own concrete type
+count. [Optional inherited feature text](SolidworksEmptyMasterOptionalFeatureTextGuard.md) stays outside this profile. The direct master has its own concrete type
 and consumes bytes without taking an archive slot. Populated body
 orders, other resolved contexts and full Config-0 admission retain
 separate exits.

@@ -326,6 +326,8 @@ acceptance. Populated sheet-metal owners and complete Config-0
 admission in [PR #183](https://github.com/TryUniCAD/Kit/pull/183)
 retain separate exits.
 [Change entry](../Changes/Solidworks/Archive/Configuration/SolidworksConfigSheetMetalMaster.md)
+The isolated read and store now refuse present optional feature text. Broader inherited variation needs a reserved native witness before promotion.
+[Optional feature text guard](../Changes/Solidworks/Archive/Configuration/SolidworksEmptyMasterOptionalFeatureTextGuard.md)
 
 ### B04-SW2026-CONFIG-SHEET-METAL-POPULATED
 

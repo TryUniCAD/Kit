@@ -166,6 +166,28 @@ def width_refusals(part, maps):
     return refusals
 
 
+def feature_text_refusals(part, maps):
+    before = (maps.BaseValue, maps.Snapshot())
+    original_fields = deepcopy(part.FieldsValue)
+    reason = "unsupported optional feature text"
+    refusals = []
+    for label, text in (("populated", "master λ"), ("empty", "")):
+        wire, node = authored(optional_feature_text=text)
+        refusals.append(refuse(f"read_{label}_feature_text", reason,
+                               lambda: ReadCfgMaster(wire, 19000, part, maps)))
+        map_check(maps, before)
+        refusals.append(refuse(f"store_{label}_feature_text", reason,
+                               lambda: WriteCfgMaster(node, 19000, part, maps)))
+        map_check(maps, before)
+    _, node = authored()
+    node.FieldsValue["f1e8"] = ""
+    refusals.append(refuse("store_feature_text_with_zero_flag", reason,
+                           lambda: WriteCfgMaster(node, 19000, part, maps)))
+    map_check(maps, before)
+    require(part.FieldsValue == original_fields, "optional text refusal changed the enclosing part")
+    return refusals
+
+
 def direct_reader(payload, part, maps, factory=None):
     context = MakeMasterCtx(19000, part, maps)
     lead = b"prefix!"
@@ -274,6 +296,7 @@ def wire_case():
         refuse("store_alternate_context", "unsupported resolved flags",
                lambda: WriteCfgMaster(conditional, 19000, part, maps)),
         *width_refusals(part, maps),
+        *feature_text_refusals(part, maps),
     ]
     map_check(maps, before)
     flags = flag_case(node)
