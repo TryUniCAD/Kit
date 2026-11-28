@@ -17,13 +17,13 @@ def CheckRuntimeTls() -> None:
                     Path(__file__).resolve().parents[2]
                     / ".github/scripts/Review/Runtime/WriteTrust.cjs"
                 ),
-                str(TrustPath),
             ],
             check=False,
             capture_output=True,
             timeout=20,
         )
         assert Result.returncode == 0, Result.stderr
+        TrustPath.write_bytes(Result.stdout)
         TrustData = create_default_context(cafile=str(TrustPath))
         assert TrustData.cert_store_stats()["x509_ca"] > 0
         try:

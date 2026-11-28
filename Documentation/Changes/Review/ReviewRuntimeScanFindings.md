@@ -1,0 +1,28 @@
+# Clear review-runtime security findings from the merge queue
+
+PRs #399 to #408 added the account review runtime without a merge-group run.
+Their findings stayed on `main`, so every later merge-queue candidate failed Bandit, Trivy and CodeQL JavaScript analysis.
+This change repairs each finding in the runtime itself; no scanner, rule, ignore file or suppression changes.
+
+| Scanner | Finding on `main`                                                     | Repair                                                                                                                                                        |
+| ------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bandit  | `B108` hardcoded temporary directory at `RunModel.py` lines 40 and 53 | The read-only model container now gets a private `noexec` tmpfs at `/review`, used for `HOME`, `TMPDIR` and the working directory, instead of a shared `/tmp` |
+| Trivy   | `DS-0002` (HIGH) no non-root `USER` in the review `Dockerfile`        | The image ends with `USER node`; the workflow still overrides it with the runner's own UID and GID                                                            |
+| Trivy   | `DS-0026` (LOW) no `HEALTHCHECK`                                      | The image declares a `codex --version` health check, which proves the pinned client still starts                                                              |
+| CodeQL  | Two `js/path-injection` results in `WriteTrust.cjs` lines 7 and 8     | The exporter writes the certificate bundle to standard output; the image build redirects it to the fixed system path, so no path comes from `argv`            |
+
+The certificate bundle, its environment variables, the model pin, the container isolation flags and every CI gate are unchanged.
+The runtime TLS smoke now captures the exporter's standard output and still proves verified TLS to the account service.
+
+## Verification
+
+- Bandit with the merge-queue command reported `B108` twice on `main` and exits 0 on this change.
+- Trivy 0.74.0 (checksum verified) with the merge-queue flags reported `DS-0002` and `DS-0026` on `main` and reports zero misconfigurations, vulnerabilities and secrets on this change.
+- CodeQL CLI 2.27.6 with the repository configuration and both query suites (222 JavaScript rules) reproduced the two `js/path-injection` results on `main` and reports zero on this change.
+- `tests/Policy/RuntimeTrustTests.py` passes; the exporter emits 118 authorities.
+
+A hosted review on the rebuilt image still has to run after merge to confirm account execution end to end.
+
+See [container temporary paths](../../Gotchas/Review/ContainerTempPathScan.md),
+[runtime user scanning](../../Gotchas/Review/RuntimeUserScan.md)
+and [CodeQL local sources](../../Gotchas/Ci/CodeqlLocalSources.md).

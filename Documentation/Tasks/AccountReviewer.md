@@ -149,6 +149,8 @@ Unsupported model or reasoning settings fail the job without selecting another m
 The published review records the selected model and reasoning alongside its revision evidence.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.
 This restores native-client TLS trust without disabling certificate verification or downloading another authority bundle.
+The image runs as the non-root `node` user, and the workflow overrides it with the runner's own UID and GID.
+The read-only container writes only to its private `/review` tmpfs, which serves as `HOME`, `TMPDIR` and the working directory.
 
 ## If the task fails
 
