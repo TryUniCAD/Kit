@@ -1,0 +1,33 @@
+{
+  "head": "f502b2cda89fc69736e48218c458461310da5a99",
+  "historical_without_thin_suite": "a9d40f275bd32b602d4a28460eb7a73e21bcb577",
+  "cases": [
+    {
+      "name": "historical_absent_allowed",
+      "exit_code": 0,
+      "expected": 0,
+      "diagnostic": ""
+    },
+    {
+      "name": "present_without_cases_refuses",
+      "exit_code": 1,
+      "expected": 1,
+      "diagnostic": "::error::Required suite tests/Convert/Solidworks/RevolveWriting/ThinRevolveTests.py has no collected cases"
+    },
+    {
+      "name": "candidate_without_cases_refuses",
+      "exit_code": 1,
+      "expected": 1,
+      "diagnostic": ""
+    },
+    {
+      "name": "current_collected_suite_selected",
+      "exit_code": 0,
+      "expected": 0,
+      "diagnostic": ""
+    }
+  ],
+  "workflow_sha256": "17e27a39736b0cd47989cf85a89498a9076ce0b750a92ede2dc0acbf0131bec0",
+  "boundary": "actual workflow Bash, real historical Git objects, actual pytest-collected Windows and thin suite cases",
+  "native_cad_qualification_claimed": false
+}

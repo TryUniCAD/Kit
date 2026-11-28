@@ -1,0 +1,5 @@
+# Thin-revolve selection in historical audits
+
+PR #247 now maps the required thin-revolve suite pattern to its exact source path in the existing platform-selection fallback. A manual audit may continue only when the requested historical Git revision predates that suite. If the suite exists but has no collected case, selection still fails. Merge-group candidates cannot use the historical exception. Shared collection, planner, shards and report verification remain unchanged.
+
+The [process receipt](../../../../re/solidworks/measurements/2026/ThinAuditFallback20261128.json) records four actual workflow-shell scenarios against real Git objects and pytest collection: absent historical suite accepted, present but uncollected suite rejected, candidate fallback rejected, and the current collected suite selected. The historical revision was `a9d40f275bd32b602d4a28460eb7a73e21bcb577`. Current-head remote CI and configured approval remain pending; no native CAD acceptance or merge-group pass is claimed.

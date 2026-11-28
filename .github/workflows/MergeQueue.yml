@@ -475,6 +475,7 @@ jobs:
               '^tests/Policy/Shards/PlatformPlanTests\.py::') AuditSuite=tests/Policy/Shards/PlatformPlanTests.py ;;
               '^tests/Research/Inference/Authoring/Recipes/') AuditSuite=tests/Research/Inference/Authoring/Recipes ;;
               '^tests/Convert/Solidworks/Core/RevolveAxisTests\.py::') AuditSuite=tests/Convert/Solidworks/Core/RevolveAxisTests.py ;;
+              '^tests/Convert/Solidworks/RevolveWriting/ThinRevolveTests\.py::TestThinRevolve$') AuditSuite=tests/Convert/Solidworks/RevolveWriting/ThinRevolveTests.py ;;
               '^tests/Research/Inference/BuilderDevelopment/') AuditSuite=tests/Research/Inference/BuilderDevelopment ;;
               *) exit 1 ;;
             esac
