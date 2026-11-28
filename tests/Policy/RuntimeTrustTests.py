@@ -23,7 +23,7 @@ def CheckRuntimeTls() -> None:
             timeout=20,
         )
         assert Result.returncode == 0, Result.stderr
-        TrustPath.write_bytes(Result.stdout)
+        _ = TrustPath.write_bytes(Result.stdout)
         TrustData = create_default_context(cafile=str(TrustPath))
         assert TrustData.cert_store_stats()["x509_ca"] > 0
         try:
