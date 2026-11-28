@@ -263,3 +263,5 @@ The catalogue fixture roster and trusted native shell checks are described in
 The [abandoned workflow cleanup](Documentation/Changes/Ci/Scheduling/AbandonedWorkflowLanes.md) releases both known heavy workflow families.
 Deleted candidate branches can leave `WorkflowQuality.yml` jobs waiting on shared lanes after their native queue run stops.
 The same active-head, missing-ref, repository, event, and PR-entry checks protect current work.
+
+Historical manual audits allow the thin-revolve suite to be absent only when its exact path is missing from the audited Git tree. A present suite without collected cases remains a failure. See [thin historical audits](Documentation/Changes/Ci/Testing/ThinHistoricalAudits.md).
