@@ -37,6 +37,9 @@
           {
             "name": "Encoder Cuboid",
             "volume_mm3": 10044.344000000001,
+            "material": "Steel",
+            "density_kg_per_cm3": 0.00785,
+            "mass_kg": 0.0788481004,
             "center_mm": [
               8.2,
               13.55,
@@ -140,6 +143,9 @@
           {
             "name": "Encoder Cuboid",
             "volume_mm3": 10044.344000000001,
+            "material": "Steel",
+            "density_kg_per_cm3": 0.00785,
+            "mass_kg": 0.0788481004,
             "center_mm": [
               8.2,
               13.55,
@@ -253,6 +259,9 @@
           {
             "name": "Encoder Cuboid",
             "volume_mm3": 10044.344000000001,
+            "material": "Steel",
+            "density_kg_per_cm3": 0.00785,
+            "mass_kg": 0.0788481004,
             "center_mm": [
               8.2,
               13.55,
@@ -356,6 +365,9 @@
           {
             "name": "Encoder Cuboid",
             "volume_mm3": 10044.344000000001,
+            "material": "Steel",
+            "density_kg_per_cm3": 0.00785,
+            "mass_kg": 0.0788481004,
             "center_mm": [
               8.2,
               13.55,
@@ -474,6 +486,9 @@
             {
               "name": "Encoder Cuboid",
               "volume_mm3": 12577.652,
+              "material": "Kit Generic Material",
+              "density_kg_per_cm3": 0.001,
+              "mass_kg": 0.012577652,
               "center_mm": [
                 8.2,
                 13.549999999999997,
@@ -579,6 +594,9 @@
             {
               "name": "Encoder Cuboid",
               "volume_mm3": 10044.344000000001,
+              "material": "Kit Generic Material",
+              "density_kg_per_cm3": 0.001,
+              "mass_kg": 0.010044344,
               "center_mm": [
                 8.2,
                 13.55,
@@ -684,6 +702,9 @@
             {
               "name": "Encoder Cuboid",
               "volume_mm3": 12577.652,
+              "material": "Kit Generic Material",
+              "density_kg_per_cm3": 0.001,
+              "mass_kg": 0.012577652,
               "center_mm": [
                 8.2,
                 13.549999999999997,
@@ -787,6 +808,9 @@
             {
               "name": "Encoder Cuboid",
               "volume_mm3": 10044.344000000001,
+              "material": "Kit Generic Material",
+              "density_kg_per_cm3": 0.001,
+              "mass_kg": 0.010044344,
               "center_mm": [
                 8.2,
                 13.55,
@@ -893,6 +917,9 @@
         {
           "name": "Encoder Cuboid",
           "volume_mm3": 10044.344000000001,
+          "material": "Kit Generic Material",
+          "density_kg_per_cm3": 0.001,
+          "mass_kg": 0.010044344,
           "center_mm": [
             8.2,
             13.55,
@@ -996,6 +1023,9 @@
         {
           "name": "Encoder Cuboid",
           "volume_mm3": 10044.344000000001,
+          "material": "Kit Generic Material",
+          "density_kg_per_cm3": 0.001,
+          "mass_kg": 0.010044344,
           "center_mm": [
             8.2,
             13.55,

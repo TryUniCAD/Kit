@@ -1,5 +1,6 @@
 from math import isclose as IsClose
 
+from convert.adapters.Fusion.Measurement.FuseMeasureMaterial import CheckFuseMat
 from convert.adapters.Fusion.Measurement.IsFuseGeom import IsFuseGeom
 from convert.adapters.Fusion.Measurement.ReadFuseMeas import (
     ReadMeasList,
@@ -58,3 +59,4 @@ def CheckFuseCube(
         raise ValueError(
             "Fusion measurement disagrees with the expected cuboid geometry"
         )
+    CheckFuseMat(State, SpecValue, HeightMm)

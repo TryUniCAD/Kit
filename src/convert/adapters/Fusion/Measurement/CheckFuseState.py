@@ -1,3 +1,7 @@
+from convert.adapters.Fusion.Measurement.FuseMeasureMaterial import (
+    IsFuseMat,
+    ReadFuseMat,
+)
 from convert.adapters.Fusion.Measurement.IsFuseGeom import IsFuseGeom
 from convert.adapters.Fusion.Measurement.ReadFuseMeas import (
     ReadMeasList,
@@ -21,6 +25,7 @@ def ReadFuseState(Value: object) -> dict[str, object]:
             raise ValueError("Fusion measurement has invalid solid geometry")
         for Coordinate in Center:
             _ = ReadMeasNum(Coordinate)
+    _ = ReadFuseMat(State)
     _ = ReadMeasList(State.get("parameters"))
     _ = ReadMeasList(State.get("sketches"))
     return State
@@ -29,7 +34,11 @@ def ReadFuseState(Value: object) -> dict[str, object]:
 # state identity preserves inventory rows while comparing native geometry numerically
 def IsSameState(First: dict[str, object], Value: object) -> bool:
     Second = ReadFuseState(Value)
-    return all(
-        First[KeyText] == Second[KeyText]
-        for KeyText in ("features", "sketches", "parameters")
-    ) and IsFuseGeom(First["bodies"], Second["bodies"])
+    return (
+        all(
+            First[KeyText] == Second[KeyText]
+            for KeyText in ("features", "sketches", "parameters")
+        )
+        and IsFuseGeom(First["bodies"], Second["bodies"])
+        and IsFuseMat(First, Second)
+    )

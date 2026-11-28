@@ -70,7 +70,7 @@ def CheckCliConvert(TmpPath: FilePath) -> None:
     assert Source.read_bytes() == Original
 
 
-# the public cli must preserve dimension driven cuboid bytes across a native neutral roundtrip
+# the public cli refuses geometry only evidence after a native neutral roundtrip
 def TestCliRound(TmpPath: FilePath) -> None:
     Folder = FilePath(__file__).resolve().parents[3] / "re/Fusion/WriterMeasurement"
     Source = Folder / "edited.f3d"
@@ -95,13 +95,9 @@ def TestCliRound(TmpPath: FilePath) -> None:
         str(Receipt),
         "--json",
     )
-    assert Second.returncode == 0, Second.stderr
-    Report = LoadJson(Second.stdout)
-    assert Report["source_format"] == "interchange.json"
-    assert Report["destination_format"] == "fusion.f3d"
-    assert Report["vendor_loadable"] and Report["application_usable"]
-    assert "offline Fusion native measurement" in Report["acceptance"]
-    assert Restored.read_bytes() == Original
+    assert Second.returncode == 1
+    assert "independent control material" in Second.stderr
+    assert not Restored.exists()
     assert Source.read_bytes() == Original
 
 

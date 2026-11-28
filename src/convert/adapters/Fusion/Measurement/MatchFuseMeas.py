@@ -8,6 +8,7 @@ from convert.adapters.Fusion.Measurement.CheckFuseState import (
     IsSameState,
     ReadFuseState,
 )
+from convert.adapters.Fusion.Measurement.FuseMeasureMaterial import IsFuseMat
 from convert.adapters.Fusion.Measurement.FusionMeasOpt import KFusionMeasOpt
 from convert.adapters.Fusion.Measurement.IsFuseGeom import IsFuseGeom
 from convert.adapters.Fusion.Measurement.ReadFuseMeas import (
@@ -116,6 +117,10 @@ def MatchFuseMeas(Value: object, Payload: bytes) -> TypeMap[str, object]:
     )
     if len(set(StageHashes)) != len(StageHashes):
         raise ValueError("Fusion measurement requires distinct native stage evidence")
+    if not IsFuseMat(Rebuilt, Control):
+        raise ValueError(
+            "Fusion measurement does not preserve the independent control material"
+        )
     return FreezeMapping(
         {
             KFusionMeasOpt: FreezeMapping(

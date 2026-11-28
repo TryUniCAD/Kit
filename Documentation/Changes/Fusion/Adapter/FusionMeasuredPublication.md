@@ -14,10 +14,14 @@ still prepare a native candidate. Its result reports both acceptance flags as fa
 
 The supported receipt covers one constrained, untapered cuboid. Kit checks
 the candidate SHA-256, equivalent independent controls, distinct processes,
-body count, feature inventory, bounds, volume and centre of mass. It checks
+body count, feature inventory, bounds, volume, centre of mass, physical
+material name, density and mass. It checks
 the named height driver, rebuild, restoration and fresh reopen of both saves.
 It calculates expected initial and edited geometry from the validated
-candidate specification. Position comparisons use an absolute tolerance of
+candidate specification and derives expected mass from solid volume and its
+authored density. Native material labels must match exactly. Density in kg/cm³
+and mass in kg use absolute and relative tolerances of `1e-12` and `1e-8`.
+Position comparisons use an absolute tolerance of
 0.0000001 mm. Volume uses 0.00001 mm³. Both use a relative tolerance of 0.00000001.
 
 The caller determines whether to trust the unsigned offline receipt. Kit
@@ -28,8 +32,10 @@ the destination changes. Independent authoring can generate new data on each
 invocation. Measure the saved candidate and re-emit its strict readback.
 
 The [retained measurements](../../../../re/Fusion/WriterMeasurement/README.md)
-document two candidates previously measured in Fusion 2706.1.17. The shared
-integration cases cover the SDK and CLI, absent and incorrect evidence,
-wrong driving edits, reused process identity and nonempty destination streams.
-The focused Windows run with Python 3.14.6 passed all 32 affected integration
-and compatibility cases. The donor replay scan and scoped Python steering passed.
+document two candidates measured in Fusion 2706.1.17. Both have matching
+geometry and a different physical material from their controls. Both receipts
+are ineligible for strict publication. Fresh independent controls and candidates
+with matching required semantics remain necessary for native qualification.
+The shared integration cases cover exact candidate reproduction, SDK and CLI
+refusal, destination preservation, absent or invalid material measurements,
+wrong driving edits, reused process identity, and occupied streams.
