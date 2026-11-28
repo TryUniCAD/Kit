@@ -38,5 +38,62 @@
     "boundary": "real private git repositories and production context CLI",
     "model_execution": false,
     "account_authentication": false
+  },
+  "final_metadata_repair": {
+    "baseline_revision": "1e96211635d28ad1ce82ddd97c7021b93eccaa7a",
+    "cases": [
+      {
+        "case": "footerpatch",
+        "original_complete_bytes": 892955,
+        "padded_unrecovered_bytes": 900010,
+        "baseline_refused_without_context": true,
+        "fixed_context_bytes": 899428,
+        "input_complete": true,
+        "omitted_sources": [],
+        "body_characters": 1201,
+        "before_head_target_equal_git": true
+      },
+      {
+        "case": "footeromit",
+        "original_complete_bytes": 892319,
+        "padded_unrecovered_bytes": 900010,
+        "baseline_refused_without_context": true,
+        "fixed_context_bytes": 603081,
+        "input_complete": false,
+        "omitted_sources": ["Source02.txt"],
+        "body_characters": 1307,
+        "before_head_target_equal_git": true
+      }
+    ],
+    "implementation_sha256": {
+      ".github/scripts/Review/BuildContext.py": "d3a6273c5433ec40d14902bf4269bee481929ce210c2e6255385268b36e95ac5",
+      ".github/scripts/Review/ReadSourcesMut.py": "0e82ed3f068a50eb8036f7a9feec7cf326ee5dc8938543e5a5784548824f4539",
+      ".github/scripts/Review/Planning/PlanCoverage.py": "dbb18d1d10d3dbdb9141d48bace507ca4a24676b4e6cf1228e641e8cf6b1523c",
+      ".github/scripts/Review/Planning/BuildProof.py": "584e342da4c1af41a2fd50b3fbe96f5adfb2080bca7166a508a170e70fcc0868",
+      ".github/scripts/Review/Budget/AddSourceMut.py": "093f86b44405f3798ae23a51eb5a804569aa65df6e259cb224a8027d2564f35f",
+      ".github/scripts/Review/Budget/CoverContextMut.py": "9e37d2b4013e7b017b90647177a78f4b2e67cfaeb47b5024059ed6bb1303569c",
+      ".github/scripts/Review/Budget/FitContextMut.py": "f35b27da1dce1f5a6b9841a4e3b6d71d0584f88ffaae5dafbfa66b7cdf6085a8",
+      ".github/scripts/Review/Budget/TrimPatches.py": "1bd1da7fae26dae956de24df8cefb5a0aefb86a0de7cee9da6cec087141c0ed6"
+    },
+    "process_suite": {
+      "passed": 15,
+      "failed": 0,
+      "duration_seconds": 120.88,
+      "boundary": "real Git, production collector CLI and trusted planning reconstruction"
+    },
+    "initial_generated_suite": {
+      "passed": 0,
+      "failed": 7,
+      "reason": "sanitized Windows environment omitted writable temporary paths for SQLite sorting",
+      "fixed_by": "isolated TEMP and TMP, explicit UTF-8"
+    },
+    "same_frozen_pr225_input": {
+      "head": "9f2f570a1e83e93fd6b1e9df5c8fdd85c799b498",
+      "encoded_bytes": 789581,
+      "verified_snapshots": 120,
+      "omitted_file_count": 2,
+      "input_complete": false
+    },
+    "approval_claimed": false
   }
 }

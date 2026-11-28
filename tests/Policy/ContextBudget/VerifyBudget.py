@@ -31,13 +31,17 @@ def VerifySnapshots(
 def VerifyBudget(CaseName: str, Context: dict[str, object], ContentSize: int) -> None:
     Sources = CastValue(list[dict[str, object]], Context["files"])
     assert ContentSize <= 900000
-    assert Context["input_complete"] is (CaseName in ("small", "redundant"))
-    if CaseName == "redundant":
-        assert len(Sources) == 30 and any(Source["patch"] is None for Source in Sources)
+    assert Context["input_complete"] is (
+        CaseName in ("small", "redundant", "footerpatch")
+    )
+    if CaseName in ("redundant", "footerpatch"):
+        assert len(Sources) == (30 if CaseName == "redundant" else 3) and any(
+            Source["patch"] is None for Source in Sources
+        )
         assert not any("omitted" in Source for Source in Sources)
     if CaseName == "small":
         assert all(isinstance(Source["patch"], str) for Source in Sources)
-    if CaseName in ("binary", "oversized"):
+    if CaseName in ("binary", "oversized", "footeromit"):
         assert any("omitted" in Source for Source in Sources)
     if CaseName == "count":
         assert len(Sources) == 40 and Context["omitted_file_count"] == 1

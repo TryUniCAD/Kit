@@ -29,8 +29,12 @@ def WriteSources(
     FileNames: list[str] = []
     for Index in range(FileCount):
         FileName = f"Source{Index:02d}.txt"
-        RowCount = 2 if CaseName == "count" else 700
+        RowCount = (
+            2 if CaseName == "count" else 9000 if CaseName == "footeromit" else 700
+        )
         Payload = (f"{Marker}{Index:03d}abcde\n" * RowCount).encode()
+        if CaseName == "footerpatch":
+            Payload = ("staticrow\n" * 9000 + f"{Marker}{Index:03d}\n").encode()
         if Index == 0 and CaseName == "oversized":
             Payload = Marker.encode() * 160001
         if Index == 0 and CaseName == "binary":

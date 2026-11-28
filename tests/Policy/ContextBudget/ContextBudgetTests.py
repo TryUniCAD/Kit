@@ -9,12 +9,23 @@ from pytest import mark as MarkTests
 
 from tests.Policy.ContextBudget.MakeBudgetRepo import MakeBudgetRepo
 from tests.Policy.ContextBudget.MakeInput import MakeInput
+from tests.Policy.ContextBudget.PadFooterInput import PadFooterInput
 from tests.Policy.ContextBudget.VerifyBudget import VerifyBudget, VerifySnapshots
 
 
 # the shared suite exercises the actual collector in a fresh process against three real git revisions
 @MarkTests.parametrize(
-    "CaseName", ("small", "redundant", "oversized", "binary", "count", "policy")
+    "CaseName",
+    (
+        "small",
+        "redundant",
+        "oversized",
+        "binary",
+        "count",
+        "policy",
+        "footerpatch",
+        "footeromit",
+    ),
 )
 def CheckBudget(CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
@@ -27,6 +38,14 @@ def CheckBudget(CaseName: str) -> None:
         WriteCount = InputPath.write_text(JsonTools.dumps(InputData), encoding="utf-8")
         assert WriteCount > 0
         Result = RunCollector(RootPath, RepoPath, InputPath)
+        if CaseName.startswith("footer"):
+            assert Result.returncode == 0, Result.stderr
+            PadFooterInput(InputData, Result.stdout)
+            WriteCount = InputPath.write_text(
+                JsonTools.dumps(InputData), encoding="utf-8"
+            )
+            assert WriteCount > 0
+            Result = RunCollector(RootPath, RepoPath, InputPath)
         if CaseName == "policy":
             assert Result.returncode != 0 and "encoded input budget" in Result.stderr
             assert not Result.stdout
