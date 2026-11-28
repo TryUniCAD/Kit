@@ -338,7 +338,7 @@
       "Source": "Documentation/Changes/Review/HostedReviewerRuntime.md",
       "Exit": "Hosted model returns validated review data and the installed app publishes findings ratings and current head approval; real authorized mentions and source commits trigger unattended review and verified progress and completion reactions",
       "Branch": "feat/reviewer-live-smoke-20261128",
-      "Blocker": "Disposable negative control has a real uppercase JSON contract defect and intentionally failing formatting CI; current deployment must review it and react without approval; repair and clean approval remain pending",
+      "Blocker": "Negative head reviewed successfully despite failed CI with complete generated coverage; current positive repair prints 7 and removes failing CI control; automatic commit rereview and actual clean current head approval await remote evidence; native project synchronization unavailable",
       "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/46171114534",
       "DeploymentRevision": "2a11680d389beebd999619fb763b2c7df121b3b6",
       "RuntimeEvidence": {
@@ -435,7 +435,27 @@
         "Stage": "Negative control: uppercase input rejected and formatting CI deliberately fails",
         "Disposition": "Never merge this temporary fixture; repair both controls then verify automatic current head approval",
         "RuntimeRecovery": "https://github.com/TryUniCAD/Kit/actions/runs/46183035457"
-      }
+      },
+      "NegativeControl": {
+        "Head": "c81bca0b2889b3e04d71beea2d7e4b780c4aa59b",
+        "Base": "2a11680d389beebd999619fb763b2c7df121b3b6",
+        "ReviewNode": "PRR_kwDOTqO1f88AAAABa5mepw",
+        "CreatedAt": "2026-11-28T21:41:12Z",
+        "State": "CHANGES_REQUESTED",
+        "Score": 3,
+        "Coverage": "complete",
+        "ScopeMatches": true,
+        "Findings": [
+          "P2 uppercase JSON suffix contract failure",
+          "P3 ambiguous historical repair claim"
+        ],
+        "CiState": "unsuccessful; deliberate Black and naming controls",
+        "MentionComment": 7245143547,
+        "CompletionReaction": "-1",
+        "ReactionCreatedAt": "2026-11-28T21:48:06Z",
+        "GeneratedCoverage": "Exact trusted reconstruction verified"
+      },
+      "PositiveControl": "Normalize suffix and remove FormattingProbe.py; actual CLI exits 0 and prints 7; next source commit must prompt unattended rereview without a new mention or manual dispatch; no live approval claimed"
     },
     {
       "Id": "ReviewerContinuous",

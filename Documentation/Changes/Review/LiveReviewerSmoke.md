@@ -9,7 +9,9 @@ uv run --locked --no-sync python re/automation/ReviewSmoke/ReadCount.py re/autom
 ```
 
 The initial head `c9682038719ade0661f43b74bf69943d7a4b70d8` rejected this command instead of printing `7`.
-The repair normalized the suffix before comparing it. This post-deployment negative control deliberately reintroduces the case-sensitive check so the new runtime must independently identify the contract violation.
+Head `fa405f5b0710d5cc971985901232519a9acaba63` normalized the suffix before comparing it.
+Post-deployment negative head `c81bca0b2889b3e04d71beea2d7e4b780c4aa59b` deliberately restored the defect.
+The current positive control restores normalization after the deployed reviewer independently identified that defect.
 
 ## Verified hosted evidence
 
@@ -32,9 +34,12 @@ No CAD, production release or merge-queue acceptance is claimed.
 
 ## Post-deployment negative control
 
-The current protected deployment is recorded in the owning register.
-This revision also includes `tests/Policy/ReviewSmoke/FormattingProbe.py`, a harmless unformatted binding that deliberately fails ordinary formatting CI.
-The reviewer must still execute and react while CI is failing; approval must remain blocked.
-The uppercase JSON input currently exits instead of producing `7`.
-A following commit will restore normalization and remove the formatting control to verify automatic rereview and a genuine clean-head app approval after fresh CI.
-The planning input changes regenerate both large BoardData outputs so this trial exercises the deployed exact reconstruction path.
+Deployment `2a11680d389beebd999619fb763b2c7df121b3b6` reviewed negative head `c81bca0b2889b3e04d71beea2d7e4b780c4aa59b`.
+The [revision-bound review](https://github.com/TryUniCAD/Kit/pull/401) requested changes with a score of 3/5.
+It reported the uppercase defect as P2 and an ambiguous historical repair claim as P3.
+The published report recorded complete coverage, matching scope, and exact trusted generated reconstruction while CI was unsuccessful.
+This positive control fixes both findings and removes the temporary formatting and naming failure binding.
+The actual CLI command now prints `7` and exits successfully.
+The next source push must trigger rereview automatically without a new mention or manual force dispatch.
+A genuine clean current-head app approval after successful CI remains unverified.
+The planning input changes still regenerate both large BoardData outputs, exercising the deployed reconstruction path.
