@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from zlib import ZLIB_RUNTIME_VERSION
 from tarfile import open as open_tar
 from tempfile import TemporaryDirectory
 from types import ModuleType
@@ -37,10 +38,18 @@ def unpack_reference(reference, revision, root):
                            stdout=output, env=clean_env, timeout=90)
         with open_tar(archive) as payload:
             payload.extractall(root, filter='data')
-    sys.path[:0] = [str(root / 'src'), str(root / serial)]
+    tooling = 're/tooling/sw2026'
+    helpers = ('para/Partition.py', 'para/Schema.py', 'builders/EmptyPartition.py')
+    for relative in helpers:
+        target = root / tooling / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open('wb') as output:
+            subprocess.run([*git, 'cat-file', 'blob', f'{revision}:{tooling}/{relative}'],
+                           check=True, stdout=output, env=clean_env, timeout=30)
+    sys.path[:0] = [str(root / 'src'), str(root / serial), str(root / tooling)]
 
 
-def inspect_legacy(source, probe, legacy):
+def inspect_legacy(source, probe, legacy, transmit):
     from Classes import registry
     from Core import ArchiveError
     from defs import ResolvedCore
@@ -59,7 +68,7 @@ def inspect_legacy(source, probe, legacy):
         legacy.install_legacy_sketch_bend_rules(rules, probe.record_boundary(observations))
         legacy.install_legacy_mitered_flange(rules, probe.record_boundary(observations))
         legacy.install_legacy_ui_bend(rules, probe.record_boundary(observations))
-        legacy.install_legacy_flat_body_reader(rules, cache_observations)
+        legacy.install_legacy_flat_body_reader(rules, cache_observations, transmit)
         configured.append(rules)
         return rules
 
@@ -116,13 +125,16 @@ def main():
         parser.error('part is empty, oversized or differs from its supplied digest')
     provenance = dict(source_sha256=digest, reference_revision=probe.REFERENCE,
                       frozen_probe_sha256=probe_digest, legacy_rule_sha256=rule_digest,
+                      compression_runtime=ZLIB_RUNTIME_VERSION,
                       legacy_probe_sha256=probe.image(Path(__file__).read_bytes()))
     with TemporaryDirectory(prefix='KitLegacySheetMetal') as temporary:
         unpack_reference(args.reference, probe.REFERENCE, Path(temporary))
+        transmit, transmit_digest = local_module('LegacyFlatTransmit', 'LegacyFlatTransmit.py')
+        provenance['legacy_transmit_sha256'] = transmit_digest
         from Core import ArchiveError
 
         try:
-            result = inspect_legacy(source, probe, legacy)
+            result = inspect_legacy(source, probe, legacy, transmit)
         except (ArchiveError, ValueError, KeyError) as error:
             print(json.dumps(dict(provenance, research_only=True, exact_replay=False,
                                   error_type=type(error).__name__, diagnostic=str(error)[:350])))

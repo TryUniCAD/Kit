@@ -42,9 +42,9 @@ Compare the direct master's `n370/f358` membership and inherited links independe
 For a disclosed witness with a populated direct legacy master and CMgr mode zero, run the separate linked probe with the same independent digest and reference. It verifies the frozen probe itself and reports the legacy rule SHA-256 for each result. Exit 2 preserves the first unresolved read or store boundary. A complete linked read is reported separately from exact store. A successful exit requires both for that witness.
 
 ```sh
-python3.14 -I -B re/tooling/sw2026/sheetmetal/InspectLegacySheetMetal.py \
+python -I -B re/tooling/sw2026/sheetmetal/InspectLegacySheetMetal.py \
   --reference REFERENCE_REPOSITORY --part PRIVATE_FILE --sha256 RECEIPT_FILE_SHA256 \
   > PRIVATE_RESULT_JSON
 ```
 
-The [legacy linked findings](SheetMetalLegacyLinked2026.md) identify the plate's complete replay and the cover's next unresolved record. Keep the existing frozen modern tool and rule pins for its disclosed cases. The native oracle owner retains the sealed inputs.
+Use an interpreter with classic zlib 1.3.1 for exact replay of the disclosed cover packet. The [legacy linked findings](SheetMetalLegacyLinked2026.md) identify both complete legacy replays, the compression contrast and the remaining native acceptance work. Keep the existing frozen modern tool and rule pins for its disclosed cases. The native oracle owner retains the sealed inputs.

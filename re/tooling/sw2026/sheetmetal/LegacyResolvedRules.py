@@ -259,7 +259,19 @@ def describe_ui_bend_links(probe, observations):
     return rows
 
 
-def install_legacy_flat_body_reader(rules, observations):
+def pack_legacy_flat_body(payload):
+    from struct import pack
+    from convert.Geometry.Parasolid import EncodePartData, ParaHeaderData
+
+    header = ParaHeaderData(payload)
+    if (header is None or header.schema != 'SCH_3701250_37102_13006'
+            or header.description != ': TRANSMIT FILE created by modeller version 3701250'):
+        raise ValueError('legacy flat-pattern cache requires the native non-partition transmit profile')
+    frame = EncodePartData(payload)
+    return pack('<iB', len(frame) + 1, 0) + frame
+
+
+def install_legacy_flat_body_reader(rules, observations, transmit):
     from Core import ArchiveError
     from Schema import Fn
     from convert.Geometry.ParaFormatError import ParaFormatError
@@ -292,20 +304,34 @@ def install_legacy_flat_body_reader(rules, observations):
             if section.Start != 0 or section.End != len(frame) or not IsPayloadApiMut(section.Data):
                 raise ArchiveError('legacy flat-pattern body does not occupy one exact native frame')
             model = DecodeBrepMut(section.Data)
+            nodes = transmit.read_native_transmit(section.Data)
+            emitted = transmit.write_native_transmit(nodes)
         except (ParaFormatError, ValueError) as error:
             raise ArchiveError(f'legacy flat-pattern body failed typed geometry decode: {error}') from error
         if model is None or len(model.bodies) != 1:
             raise ArchiveError('legacy flat-pattern cache lacks one typed geometry body')
-        fields['legacy_flat_body'] = model
+        fields['legacy_flat_transmit'] = nodes
         archive.p = end
+        native_packet = archive.b[start:end]
+        recompressed = pack_legacy_flat_body(emitted)
         observations.append(dict(start=start, end=end, map_count=archive.count, feature_id=fields.get('f08'),
+                                 framing_replay_exact=native_packet == recompressed,
+                                 frame_bytes=len(frame), zipped_bytes=section.CompressedSize,
+                                 transmit_replay_exact=section.Data == emitted,
+                                 transmit_nodes=len(nodes), transmit_kinds=len({node.kind for node in nodes}),
+                                 packet_sha256=sha256(native_packet).hexdigest(),
+                                 recompressed_packet_sha256=sha256(recompressed).hexdigest(),
                                  sha256=sha256(section.Data).hexdigest(), body_count=len(model.bodies),
                                  face_count=len(model.faces), edge_count=len(model.edges), vertex_count=len(model.vertices)))
 
     def store(original, archive, fields, owner):
-        if fields.get('legacy_flat_body') is not None:
-            raise ArchiveError('legacy flat-pattern body typed cache has no exact store rule')
-        return original.store(archive, fields, owner)
+        if fields.get('legacy_flat_transmit') is None:
+            return original.store(archive, fields, owner)
+        try:
+            payload = transmit.write_native_transmit(fields['legacy_flat_transmit'])
+            archive.raw(pack_legacy_flat_body(payload))
+        except (ValueError, KeyError, OverflowError) as error:
+            raise ArchiveError(f'legacy flat-pattern body store refused: {error}') from error
 
     def register(name, operations, **options):
         if name == 'moFlatPattern_c':
