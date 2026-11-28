@@ -5,7 +5,7 @@ from pathlib import Path
 from ObjectMap import ObjectMap
 from Runtime.RunProcess import RunProcess
 
-# the read-only container needs one private writable home instead of a shared system temporary path
+# the readonly container needs one private writable home instead of a shared system temporary path
 ScratchPath = "/review"
 
 
