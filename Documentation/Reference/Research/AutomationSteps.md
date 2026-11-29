@@ -1024,15 +1024,3 @@ No shared decoder, worker or production support boundary changes.
 Exit requires sealed native hashes, independent edit/restore/rebuild/save/reopen measurements with healthy controls, deterministic committed-file comparisons and current-head CI and review.
 Full support-provider semantics, general reconstruction, independently edited axis/profile drivers and editable cross-format acceptance remain unfinished.
 This child does not close B02–B05 or infer unsupported grammar from absent public projection.
-
-#### CaptureRpcRecovery
-
-Status: active. Task `CaptureRpcRecovery` repairs PR #381 on `codex/capture-resilience`.
-The original PR author is usehoplite. jdharcourt owns this bounded review repair.
-Agent: T3 Code Codex session `d4a0abca-0c36-4016-86a6-6e5046edcfe1`, gpt-6.1-sol high. Runner: OpenAI.
-Dependencies: A03 durable attempt receipts and A08 supervisor ownership. No native resource is reserved.
-Scope: count recorded RPC failures separately from other retries, with the existing total attempt limit unchanged.
-Exit: real-process unrelated-failure and repeated-RPC scenarios, current-head CI and configured approval.
-Historical review head: `d7a7304c84b015e3c20e2ea336edfe508e2e713b`. New implementation evidence remains pending.
-Project access lacks project scopes. Native status, ownership and assignment synchronization remain pending.
-Native SOLIDWORKS capture acceptance and the parent automation scope remain open.

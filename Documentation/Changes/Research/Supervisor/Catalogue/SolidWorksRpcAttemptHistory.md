@@ -24,3 +24,24 @@ The first remote steering pass rejected the expanded fixture's declaration size.
 Failure sequences now live in a focused `SelectMode` module.
 The changed three-file steering check and Black check pass locally.
 The same process scenario passed after the split: one test in 23.37 seconds on Python 3.14.7.
+
+## Bounded task register
+
+#### CaptureRpcRecovery
+
+Status: active. Task `CaptureRpcRecovery` repairs PR #381 on `codex/capture-resilience`.
+The original PR author is usehoplite. jdharcourt owns this bounded review repair.
+Agent: T3 Code Codex session `d4a0abca-0c36-4016-86a6-6e5046edcfe1`, gpt-6.1-sol high. Runner: OpenAI.
+Dependencies: A03 durable attempt receipts and A08 supervisor ownership. No native resource is reserved.
+Scope: count recorded RPC failures separately from other retries, with the existing total attempt limit unchanged.
+Exit: real-process unrelated-failure and repeated-RPC scenarios, current-head CI and configured approval.
+Historical review head: `d7a7304c84b015e3c20e2ea336edfe508e2e713b`.
+The implemented code at `6ace52426b895d550f4a10813e359e8734ddabfa` passed the recorded process scenario and all nonreview PR checks.
+Current-head configured approval and merge-group acceptance remain pending.
+Project access lacks project scopes. Native status, ownership and assignment synchronization remain pending.
+Native SOLIDWORKS capture acceptance and the parent automation scope remain open.
+
+The task originally appeared as an appendix to the shared automation register at revision `6ace52426b895d550f4a10813e359e8734ddabfa`.
+This focused record retains that bounded scope without modifying the shared generator dependency.
+The current bot preparation failed before model review because its encoded input exceeded the supported budget.
+The recorded native report identifies mention `7256511379` and snapshot `7c7483299a8dea0f2614842778c64829534588f106c5efc2fe1f45706e4c9b75`.
