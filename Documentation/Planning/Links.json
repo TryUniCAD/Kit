@@ -995,7 +995,8 @@
       "Branch": "fix/reviewer-acceptance-balance-20261129",
       "Exit": "Trusted prompt uses materiality for findings, context and scope; configured score and publisher gates retained; current-head CI and review followed by separate live deployment observation",
       "Blocker": "Native project synchronization unavailable: credential lacks read:project scope",
-      "Coordination": "PR409 and PR414 own source-budget and generated-source coverage repairs; this change only adjusts the review prompt rubric"
+      "Coordination": "PR409 and PR414 own source-budget and generated-source coverage repairs; this change only adjusts the review prompt rubric",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/415"
     }
   ],
   "Dependencies": {
