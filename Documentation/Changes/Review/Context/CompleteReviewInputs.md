@@ -21,3 +21,7 @@ The whole-process regression uses real Git objects, collector, MCP reader and co
 The [input reproduction receipts](CompleteReviewInputs.json) record zero omitted source identities for PRs 396, 397, 403, 404, 405 and 406 at their exact heads. These are source-availability measurements, not model reviews or native CAD acceptance. Cold collection took approximately 325 seconds; subsequent collections reused verified blobs and took approximately 20–50 seconds. Generated outputs without an eligible reconstruction remain explicitly unqualified.
 
 Current-head CI, configured review, merge-group acceptance and protected default-branch deployment remain pending. Existing PRs cannot use this implementation until it is adopted by the trusted reviewer. Native project synchronization remains pending because the available credential lacks `read:project`.
+
+## Rename destination coverage
+
+The required live target identities include both the original and destination paths of a rename when present. The process fixture adds an independently changed target destination and verifies that its identity is required. The real collector process regression passed locally; the separate model-delivery finding remains open.
