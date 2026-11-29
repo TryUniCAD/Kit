@@ -91,11 +91,11 @@ const files = request.FileList.map((file) => {
       file.filename,
       file.status === "removed",
     ],
-    ["target", request.Evidence.base_sha, previous, false],
+    ["target", request.Evidence.base_sha, previous, true],
+    ["target_destination", request.Evidence.base_sha, file.filename, true],
   ]) {
     const id = identities.get(`${revision}\0${name}`);
-    if (!id && !absent && phase !== "target")
-      throw Error("Required changed source missing");
+    if (!id && !absent) throw Error("Required changed source missing");
     if (id) {
       if (!Object.hasOwn(request.GeneratedProof?.files || {}, file.filename))
         required.add(id);

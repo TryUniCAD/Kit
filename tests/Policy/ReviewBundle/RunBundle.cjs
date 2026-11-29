@@ -90,10 +90,14 @@ async function RunBundle() {
     git(["add", "."]);
     git(["commit", "-qm", "after"]);
     const head = git(["rev-parse", "HEAD"]);
+    write("Renamed.py", "independent target destination\n");
+    git(["add", "Renamed.py"]);
+    git(["commit", "-qm", "target destination"]);
+    const target = git(["rev-parse", "HEAD"]);
     write(
       "Request.json",
       JSON.stringify({
-        Evidence: { merge_base_sha: before, base_sha: before, head_sha: head },
+        Evidence: { merge_base_sha: before, base_sha: target, head_sha: head },
         Settings: { PolicyRevision: before },
         FileList: files,
       }),
@@ -107,6 +111,10 @@ async function RunBundle() {
     );
     const summary = collect("Bundle");
     assert.equal(summary.files.length, 87);
+    const renamed = summary.files.find((file) => file.path === "Renamed.py");
+    assert.ok(renamed.sources.target_destination);
+    const renameManifest = JSON.parse(fs.readFileSync(path.join(root,"Bundle/Manifest.json"),"utf8"));
+    assert.ok(renameManifest.required.includes(renamed.sources.target_destination));
     assert.ok(summary.bytes > 900000);
     const manifest = JSON.parse(
       fs.readFileSync(path.join(root, "Bundle/Manifest.json")),
