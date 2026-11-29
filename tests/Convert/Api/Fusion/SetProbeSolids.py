@@ -7,9 +7,9 @@ def SetProbeSolids(Value: object) -> None:
         Fields = TypeCast(dict[str, object], Value)
         Bodies = Fields.get("bodies")
         if isinstance(Bodies, list):
-            for Body in TypeCast(list[object], Bodies):
-                if isinstance(Body, dict):
-                    TypeCast(dict[str, object], Body)["solid"] = True
+            for Solid in TypeCast(list[object], Bodies):
+                if isinstance(Solid, dict):
+                    TypeCast(dict[str, object], Solid)["solid"] = True
         for Child in Fields.values():
             SetProbeSolids(Child)
     elif isinstance(Value, list):

@@ -88,6 +88,25 @@ def TestFuseRefuse(CaseText: str, Message: str) -> None:
     assert Target.getvalue() == b"existing output" and Target.tell() == 0
 
 
+# matching control and candidate archives cannot establish independent native acceptance
+def TestFuseControl() -> None:
+    Source = KMeasureRoot / "edited.f3d"
+    Receipt = LoadJson((KMeasureRoot / "edited-receipt.json").read_bytes())
+    SetProbeSolids(Receipt)
+    for StageText in ("before", "after"):
+        Receipt["controls"][StageText]["source_sha256"] = Receipt["candidate_sha256"]
+    Target = ByteStream(b"existing output")
+    with Raises(ValueError, match="equivalent fresh-process controls"):
+        _ = WriteDocument(
+            OpenDocument(Source),
+            Target,
+            destination_format="f3d",
+            allow_carrier=False,
+            values={"fusion_native_measurement": Receipt},
+        )
+    assert Target.getvalue() == b"existing output" and Target.tell() == 0
+
+
 # a generated archive cannot be embedded in an occupied destination stream
 def TestFuseExtent() -> None:
     Source = KMeasureRoot / "edited.f3d"

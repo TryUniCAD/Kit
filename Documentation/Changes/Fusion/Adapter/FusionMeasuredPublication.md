@@ -23,6 +23,9 @@ authored density. Native material labels must match exactly. Density in kg/cm³
 and mass in kg use absolute and relative tolerances of `1e-12` and `1e-8`.
 Position comparisons use an absolute tolerance of
 0.0000001 mm. Volume uses 0.00001 mm³. Both use a relative tolerance of 0.00000001.
+Both controls must also identify archive bytes distinct from the candidate.
+The SDK integration case checks that identical archive digests refuse publication
+without changing an occupied destination stream.
 
 The caller determines whether to trust the unsigned offline receipt. Kit
 checks the receipt and its binding to the generated data without launching

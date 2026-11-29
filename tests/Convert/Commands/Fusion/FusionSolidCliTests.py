@@ -22,10 +22,12 @@ from tests.Convert.Commands.CliProcess import CliProcess
     ),
 )
 @TestMark.parametrize("FlagName", ("false", "missing", "number", "null"))
-def CheckSolidReceipt(TmpPath: FilePath, StageName: str, FlagName: str) -> None:
-    Root = FilePath(__file__).resolve().parents[4] / "re/Fusion/WriterMeasurement"
-    Source = Root / "edited.f3d"
-    Receipt = LoadJson((Root / "edited-receipt.json").read_bytes())
+def CheckSolid(TmpPath: FilePath, StageName: str, FlagName: str) -> None:
+    FixtureRoot = (
+        FilePath(__file__).resolve().parents[4] / "re/Fusion/WriterMeasurement"
+    )
+    Source = FixtureRoot / "edited.f3d"
+    Receipt = LoadJson((FixtureRoot / "edited-receipt.json").read_bytes())
     Original = Source.read_bytes()
     SetProbeSolids(Receipt)
     if StageName in ("before", "after"):
@@ -34,11 +36,11 @@ def CheckSolidReceipt(TmpPath: FilePath, StageName: str, FlagName: str) -> None:
         State = Receipt["candidate"][StageName]
     else:
         State = Receipt["candidate"]["edits"][0][StageName]
-    Body = State["bodies"][0]
+    Solid = State["bodies"][0]
     if FlagName == "missing":
-        del Body["solid"]
+        del Solid["solid"]
     else:
-        Body["solid"] = {"false": False, "number": 1, "null": None}[FlagName]
+        Solid["solid"] = {"false": False, "number": 1, "null": None}[FlagName]
     ReceiptPath = TmpPath / "ProtocolReceipt.json"
     Encoded = DumpJson(Receipt).encode()
     _ = ReceiptPath.write_bytes(Encoded)

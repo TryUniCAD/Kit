@@ -57,6 +57,8 @@ def ReadMeasRun(
         or After.get("build") != Build
         or len(Processes) != 3
         or ReadMeasSha(Before.get("source_sha256")) != After.get("source_sha256")
+        or ReadMeasSha(Before.get("source_sha256"))
+        == ReadMeasSha(Candidate.get("source_sha256"))
         or not IsSameState(ReadFuseState(Before["rebuilt"]), After["rebuilt"])
     ):
         raise ValueError(
