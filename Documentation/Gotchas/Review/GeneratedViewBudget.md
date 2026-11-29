@@ -11,3 +11,9 @@ It still requires a current trusted base, unchanged generator and dependencies, 
 Increasing source limits or attaching hashes alone cannot establish coverage.
 
 See [behavior and verification](../../Changes/Review/GeneratedViewCoverage.md) and the [native review](https://github.com/TryUniCAD/Kit/pull/409#pullrequestreview-6103121445).
+
+The first PR #414 review also omitted `Tasks.md` while the extension itself awaited deployment.
+A small observation added to the shared PR inventory required three complete 50 KB inventory snapshots.
+The follow-up preserves that historical inventory byte-for-byte and stores the live bounded observation in `Documentation/Planning/ViewReviewObservation.json`, explicitly linked from the task record.
+The old observation remains pinned at `1f57a328cdeb0c14790c9b1207df82cc741c4538`.
+This preserves ownership and dated evidence while removing unrelated source duplication; it changes neither source caps nor the coverage gate.

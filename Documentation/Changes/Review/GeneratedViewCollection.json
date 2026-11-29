@@ -1,0 +1,41 @@
+{
+  "Scope": "ReviewerViewCoverage",
+  "SourceRevision": "1f57a328cdeb0c14790c9b1207df82cc741c4538",
+  "Python": "3.14.7",
+  "WorkingDocumentationChanged": true,
+  "TestAndPlannerCodeUnchanged": true,
+  "Collection": {
+    "Command": "python -m pytest --collect-only -q -p no:cacheprovider",
+    "Exit": 0,
+    "TestCount": 8224,
+    "Summary": "8224 tests collected in 6.83s",
+    "Sha256": "90853d0ad45da4e685699a89c412ab28936869e22e8bea7adea54649055db45c"
+  },
+  "Plan": {
+    "Command": "python -m tools.TestShards.PlanShards --collected /tmp/Kit414Collected.txt --max-tests 1200 --output /tmp/Kit414ShardPlan.json",
+    "Exit": 0,
+    "ShardCount": 7,
+    "ScheduledCount": 8224,
+    "ReusedCount": 0,
+    "Sha256": "97f670f60748e6d3f78892e99b7664e01df6c80490a0f53505e7450c967b7dd4"
+  },
+  "NewScenarios": [
+    {
+      "NodeId": "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[views]",
+      "Shard": 1,
+      "Occurrences": 1
+    },
+    {
+      "NodeId": "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewtamper]",
+      "Shard": 2,
+      "Occurrences": 1
+    },
+    {
+      "NodeId": "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewsymlink]",
+      "Shard": 3,
+      "Occurrences": 1
+    }
+  ],
+  "SharedWorkflow": ".github/workflows/MergeQueue.yml",
+  "Limits": "Actual local full collection and production shared planner execution; no complete suite execution or native merge-group acceptance is claimed"
+}

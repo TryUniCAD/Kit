@@ -31,3 +31,17 @@ Branch: `t3/unified-cad-pr-review`. Dependencies: existing `ReviewerCoverage` in
 Status: active. Exit: exact byte reconstruction and refusal scenarios, current-head CI and configured approval.
 Native project synchronization is unavailable because the available credential lacks project scopes.
 Remote CI, review, native queue acceptance and protected deployment remain separate pending stages.
+
+The first current-head review on `1f57a328cdeb0c14790c9b1207df82cc741c4538` reported incomplete coverage of `Tasks.md`, missing unchanged `BuildProof` context and missing shared-suite collection evidence, with no concrete introduced defect.
+All 69 PR checks later passed on that revision; the native report remained neutral and no approval was established.
+The follow-up keeps the trusted-base historical PR inventory unchanged and links the [bounded live observation](../../Planning/ViewReviewObservation.json) from the owning task.
+The superseded observation remains pinned by exact revision rather than restamping the global inventory.
+The PR description supplies unchanged proof helpers and the actual collection evidence separately from execution or queue acceptance.
+Source and test code are unchanged from the tested candidate; current-head remote CI, configured approval, native queue acceptance and deployment remain required.
+
+The complete unfiltered suite collected 8,224 tests on Python 3.14.7; the captured collection completed in 6.83 seconds.
+The existing `tools.TestShards.PlanShards` process then allocated all 8,224 cases across seven shards with no reused outcomes.
+Each of the three new view scenarios appears exactly once in that actual plan.
+The [collection and allocation receipt](GeneratedViewCollection.json) records commands, counts, scenario assignments and limits.
+The workflow's existing complete-suite collection and planner commands remain unchanged.
+This verifies scheduling through the shared planner, not complete-suite execution or native merge-group acceptance.
