@@ -1308,7 +1308,8 @@
       "PrerequisitePRs": [
         396
       ],
-      "IntegrationEvidence": "Documentation/Changes/Fusion/Readers/FusionReaderCompatibility.md"
+      "IntegrationEvidence": "Documentation/Changes/Fusion/Readers/FusionReaderCompatibility.md",
+      "HistoricalAuditRepair": "Historical Windows audit selection repaired after review of 8931f6853d76a618e1e7f90f057e1f34db72f587; twelve actual selector process cases passed. Documentation/Changes/Ci/Testing/HistoricalCadSuiteSelection.md. Current-head CI and complete review pending; native acceptance unclaimed. Codex root T3 session 35f4eae9-0c26-4494-81bc-446f70f8226e. Native project sync blocked by read:project access."
     },
     {
       "Id": "A11-GeneratedOffsetSpan20261127",
