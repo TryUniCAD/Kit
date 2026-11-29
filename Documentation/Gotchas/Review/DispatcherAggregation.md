@@ -6,6 +6,6 @@ After PR #402 added `ReviewRequest.yml`, the reviewer aggregation and CI report 
 Merge-group candidates reused earlier passing results, so only full audits exposed it.
 
 Name every reviewer workflow in `.agents/skills/standard-pr-practice/ReviewBot.json`; the request dispatcher is `AccountReview.RequestWorkflow`.
-The fixture excludes those workflows.
+The fixture still supplies those workflows' runs and jobs to the aggregator, failing, and excludes them only from the expected aggregate. It asserts that CI still passes and that none of them is reported.
 Do not add review workflows to the CI allowlist.
 See [the repair](../../Changes/Review/ReviewScriptCodeqlAggregation.md).
