@@ -79,3 +79,8 @@ PR #398 merged as `e6c899a0821977f34f7168ac04a731eee63a6144`. This follow-up int
 The accepted queue deliveries #364, #382 and #366 advanced main to `5a566e4e066d7cf606f6e8568b2515acc91f2ea2`. This follow-up integrates that revision so the trusted review base and merge base match. The reconstruction eligibility code and its process scenarios are unchanged from `8432215b48678be67c251cbd3ea4e8c1b5c6c433`; the accepted deliveries retain their own source and evidence. Native review and queue acceptance remain pending.
 
 At integrated candidate `74794a17db99d7aec59eec015baaeb7430601615`, all twelve real reconstruction and refusal process cases passed in 163.31 seconds on Python 3.14.7. Locked planning generation and freshness passed against the accepted queue base. Later observation formatting and this evidence paragraph do not alter production reconstruction code or scenarios; current-head remote CI, native review and queue acceptance remain pending.
+
+This follow-up integrates current main `da6ff081ae54bd782ab47ff19588c6e883993b0c` and regenerates planning output from its sources.
+The reconstruction implementation and scenarios remain unchanged.
+The prior merged output retained stale source-line metadata and source hashes; regeneration refreshes those recorded values.
+Current-candidate process verification, remote CI and native approval remain pending.
