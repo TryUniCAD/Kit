@@ -66,14 +66,14 @@
     "SignedPing": 200,
     "SecurityHeaders": ["Content-Security-Policy", "Strict-Transport-Security"]
   },
-  "Limits": "Three authorized mention-to-native-review trials and hosted public digest reuse passed; clean approval and nonapproving reassessment acceptance remain pending",
+  "Limits": "Five live acceptance trials verified finding publication, hosted public digest reuse, clean native approval and same-head approval withdrawal; accepted aggregate repair deployment and native queue acceptance remain pending; free runner latency is not guaranteed",
   "DeploymentVersion": "83279916-a626-4319-8b71-8cad447fe286",
   "AppKeyStored": true,
   "AppKeyAuthorization": "Explicit owner authorization on 2026-11-29",
   "AppTokenProbe": "Real local workerd signed a JWT and minted an installation token; synthetic inadmissible repository prevented all reactions dispatch reviews and model execution; private probe files deleted",
   "WebhookConfigured": true,
   "GitHubEventsObserved": ["commit_comment", "issue_comment"],
-  "Limit": "Three authorized mention-to-native-review trials and hosted public digest reuse passed; clean approval and nonapproving reassessment acceptance remain pending",
+  "Limit": "Five live acceptance trials verified finding publication, hosted public digest reuse, clean native approval and same-head approval withdrawal; accepted aggregate repair deployment and native queue acceptance remain pending; free runner latency is not guaranteed",
   "GitHubSignedPing": {
     "DeliveryId": "3856689270842466304",
     "HttpStatus": 200,
