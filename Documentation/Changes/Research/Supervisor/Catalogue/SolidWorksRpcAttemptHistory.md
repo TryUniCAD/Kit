@@ -45,3 +45,14 @@ The task originally appeared as an appendix to the shared automation register at
 This focused record retains that bounded scope without modifying the shared generator dependency.
 The current bot preparation failed before model review because its encoded input exceeded the supported budget.
 The recorded native report identifies mention `7256511379` and snapshot `7c7483299a8dea0f2614842778c64829534588f106c5efc2fe1f45706e4c9b75`.
+
+## Review coverage limit
+
+A local process replay used Git-derived patches and the proposed PR description at documentation revision `e7fc5e3789a7ceeacd6948bd69865b5dd00b8c1d`.
+It is not a byte-identical replay of the hosted review request.
+The trusted default collector returned 896,156 encoded bytes with incomplete coverage.
+The proposed PR #409 collector returned 890,285 bytes with incomplete coverage.
+Both verified the two large generated board files after the focused register move.
+Other generated views still exceeded the available context space.
+The focused record therefore improves coverage but does not establish automatic approval.
+Current-head configured review remains an explicit blocker.

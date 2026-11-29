@@ -297,7 +297,7 @@
       "Branch": "codex/capture-resilience",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/381",
       "Exit": "Real controller and supervisor process scenarios cover unrelated failure before first RPC loss and rejection after repeated RPC loss; current head CI and configured approval; native capture acceptance remains open",
-      "Blocker": "Current head code checks passed at 6ace524; bot preparation failed before model review with encoded input overflow; focused register delivery and fresh review pending; native project access unavailable",
+      "Blocker": "Code checks passed at 6ace524; hosted review preparation overflowed; focused register permits board reconstruction but local replay still has incomplete view coverage within the fixed context limit; fresh review and native project access remain unavailable",
       "Verification": "Actual controller and supervisor process scenario passed on Python 3.14.7 in 23.37 seconds at code revision 6ace52426b895d550f4a10813e359e8734ddabfa; all nonreview PR checks passed on that head; native CAD acceptance and queue execution remain unclaimed"
     },
     {
