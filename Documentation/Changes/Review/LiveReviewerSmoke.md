@@ -27,7 +27,7 @@ Scope `ReviewerHosted`, parent `AccountReviewer`, owner `jdharcourt`, runner Ope
 The [owning register](../../Planning/Links.json) records this temporary delivery, the separate merged runtime code delivery PR #407, exact tested revisions, evidence and outstanding requirements.
 Dependencies are the deployed protected default-branch runtime and installed app; native project synchronization remains blocked by unavailable project permission.
 This revision repairs the deliberate code defect and records the findings; it does not claim completion of the parent reviewer scope.
-Automatic commit rereview and a clean current-head app approval after matching CI remain pending live checks.
+Mention-triggered reassessment and a clean current-head app approval after matching CI remain pending live checks.
 Generated planning content can exceed source limits, in which case review must remain partial and approval must remain blocked.
 The fixture's own approval is not a prerequisite for assessing its code repair; approval publication is a separate live acceptance observation.
 No CAD, production release or merge-queue acceptance is claimed.
@@ -40,6 +40,17 @@ It reported the uppercase defect as P2 and an ambiguous historical repair claim 
 The published report recorded complete coverage, matching scope, and exact trusted generated reconstruction while CI was unsuccessful.
 This positive control fixes both findings and removes the temporary formatting and naming failure binding.
 The actual CLI command now prints `7` and exits successfully.
-The next source push must trigger rereview automatically without a new mention or manual force dispatch.
+After each repaired head passes CI, request reassessment with a whole configured mention command from the canonical reviewer registry.
 A genuine clean current-head app approval after successful CI remains unverified.
-The planning input changes still regenerate both large BoardData outputs, exercising the deployed reconstruction path.
+The planning input changes regenerate both large BoardData outputs.
+Treat those outputs as covered only when the live reviewer supplies exact trusted reconstruction receipts against the current default-branch merge base.
+
+## Cloudflare deployment trial
+
+The first trial on deployment `8e6feaca7855b83d9b916168739249e0e69d2ff4` reviewed positive head `4b9398aa460e8a3fab11388f4a62bdf417b084ac` through an actual signed comment webhook.
+[The request](https://github.com/TryUniCAD/Kit/pull/401#issuecomment-7254910734) received the app acknowledgement after three seconds.
+[Run 46255782018](https://github.com/TryUniCAD/Kit/actions/runs/46255782018) executed the configured model with priority service, persisted its rotated login and published native inline findings plus a failed check.
+The native review arrived after 159 seconds and identified the stale trigger instructions and unsupported generated-coverage claim above.
+The model step took nine seconds; the complete workflow finished after 200 seconds.
+The fixture now incorporates that deployment base and corrects those instructions.
+Exact generated reconstruction and clean approval still require a fresh review on its repaired head.
