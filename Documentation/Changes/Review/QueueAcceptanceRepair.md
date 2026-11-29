@@ -15,10 +15,10 @@ The image selects `/etc/ssl/certs` before export and restores `/` afterward.
 The process check runs that same exporter in a private directory, verifies TLS and proves argument rejection leaves no output.
 No root-only host file write is needed during verification.
 
-Reviewer paths now pass lexical containment before filesystem resolution and canonical containment before file access.
-The normalized form is used only for containment; the original path retains symlink and parent traversal semantics during canonical resolution.
-Alias candidates derive only from allowed roots and must resolve exactly to those roots.
-A known-root alias must resolve to its already permitted directory before it qualifies.
+Reviewer paths now canonicalize the original input with `realpath`, then verify containment before returning a usable path.
+This preserves symlink-parent semantics and handles native aliases without a separate alias table.
+The modeled `ResolveSafe` boundary returns only fully canonical, contained paths.
+The intermediate lexical helper and its model are removed; callers perform file-type checks after the complete boundary.
 The API method comes from a literal method allowlist before the real `gh` subprocess starts.
 The CodeQL models identify the top-level module and its member chain, as required by [Python API graphs](https://codeql.github.com/docs/codeql-language-guides/using-api-graphs-in-python/#module-imports).
 Every modeled boundary retains explicit containment or allowlist validation.
@@ -41,7 +41,9 @@ Pedantic Zizmor reported no findings in offline mode.
 Bandit 1.9.4 passed on the reviewer sources with the unchanged CI rule selection.
 Three added process regressions failed against the previous lexical guard and passed after preserving symlink-parent semantics.
 Remote audit 46266959022 passed Python CodeQL and Gitleaks on the earlier repair revision.
-It found a Bandit warning in the global alias table; the revised guard derives aliases only from allowed roots.
+It found a Bandit warning in the earlier alias table; canonical resolution now replaces that table.
+The later review identified an unsound intermediate lexical barrier model.
+Removing canonical containment in an isolated source copy makes all five escaping-channel process cases fail; both valid cases still pass.
 That earlier audit does not establish acceptance of this revised guard.
 
 The shared suite also gains a real Linux container smoke that builds the production image and obtains its exact isolation arguments from `ModelArguments`.

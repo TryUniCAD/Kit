@@ -49,7 +49,7 @@ KEdgePathBarriers = frozenset(
     (
         ("Security", "Member[ResolveInput].Member[ResolveInput].ReturnValue"),
         ("Security", "Member[ResolveChannel].Member[ResolveChannel].ReturnValue"),
-        ("Security", "Member[ResolveLexical].Member[ResolveLexical].ReturnValue"),
+        ("Security", "Member[ResolveSafe].Member[ResolveSafe].ReturnValue"),
         (
             "convert",
             "Member[Security].Member[PathBoundary].Member[ValidateLabel].ReturnValue",

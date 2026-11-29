@@ -50,5 +50,5 @@ extensions:
         - "Member[CheckModel].Member[CheckModel].ReturnValue"
         - "command-injection"
       - - "Security"
-        - "Member[ResolveLexical].Member[ResolveLexical].ReturnValue"
+        - "Member[ResolveSafe].Member[ResolveSafe].ReturnValue"
         - "path-injection"
