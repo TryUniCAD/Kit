@@ -1,6 +1,7 @@
 import subprocess as ProcessTools
 
 from Planning.BuildProof import BuildProof
+from Planning.ViewOutputs import KViewOutputs
 
 
 # exact derivation proof must replace omissions only for supported outputs on the current trusted base
@@ -21,11 +22,7 @@ def PlanCoverage(
     FileNames = [
         str(Source["path"])
         for Source in Sources
-        if Source["path"]
-        in (
-            "Documentation/Planning/Generated/BoardData.json",
-            "Documentation/Planning/Generated/BoardData.js",
-        )
+        if Source["path"] in KViewOutputs
         and Source["status"] == "modified"
         and "omitted" in Source
     ]
