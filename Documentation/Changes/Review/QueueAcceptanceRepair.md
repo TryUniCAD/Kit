@@ -16,7 +16,9 @@ The process check runs that same exporter in a private directory, verifies TLS a
 No root-only host file write is needed during verification.
 
 Reviewer paths now pass lexical containment before filesystem resolution and canonical containment before file access.
-Only verified macOS system aliases map to their fixed canonical paths.
+The normalized form is used only for containment; the original path retains symlink and parent traversal semantics during canonical resolution.
+Alias candidates derive only from allowed roots and must resolve exactly to those roots.
+A known-root alias must resolve to its already permitted directory before it qualifies.
 The API method comes from a literal method allowlist before the real `gh` subprocess starts.
 The CodeQL models identify the top-level module and its member chain, as required by [Python API graphs](https://codeql.github.com/docs/codeql-language-guides/using-api-graphs-in-python/#module-imports).
 Every modeled boundary retains explicit containment or allowlist validation.
@@ -30,12 +32,17 @@ This permission correction changes no branch rule or required approval count.
 ## Actual verification and limits
 
 The [receipt](QueueAcceptanceEvidence.json) records source hashes and process results.
-Thirty-two process and repository-policy checks passed locally with pinned Pytest 9.1.1 and Node 22.22.0.
+Thirty-five process and repository-policy checks passed locally with pinned Pytest 9.1.1 and Node 22.22.0.
 They cover valid and rejected report paths, output traversal and symlinks, hostile runner roots, API option injection and real exporter TLS.
 A clean Git probe first lacked the historical commit, then passed the actual Gitleaks fixture with scanner 8.30.1 after fetching it.
 Both unrelated-path and altered-checksum controls still returned rejection code 23.
 Strict Mypy, steering, explicit Ruff and Pyright passed; Pyright reported three existing unrecognized configuration settings.
 Pedantic Zizmor reported no findings in offline mode.
+Bandit 1.9.4 passed on the reviewer sources with the unchanged CI rule selection.
+Three added process regressions failed against the previous lexical guard and passed after preserving symlink-parent semantics.
+Remote audit 46266959022 passed Python CodeQL and Gitleaks on the earlier repair revision.
+It found a Bandit warning in the global alias table; the revised guard derives aliases only from allowed roots.
+That earlier audit does not establish acceptance of this revised guard.
 
 The local machine has no running Docker daemon or CodeQL CLI.
 A remote audit and current-head review are required before readiness.

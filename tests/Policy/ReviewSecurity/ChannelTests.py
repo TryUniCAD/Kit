@@ -9,7 +9,16 @@ import pytest as Pytest
 
 # production admission must reject escaping output channels before writing any runner command
 @Pytest.mark.parametrize(
-    "CaseName", ("inside", "outside", "traversal", "symlink", "hostile")
+    "CaseName",
+    (
+        "inside",
+        "outside",
+        "traversal",
+        "symlink",
+        "hostile",
+        "symlinkparent",
+        "parentescape",
+    ),
 )
 def CheckChannels(CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
@@ -32,6 +41,17 @@ def CheckChannels(CaseName: str) -> None:
         if CaseName == "symlink":
             (InsidePath / "Linked").symlink_to(OutsideName, target_is_directory=True)
             OutputPath = InsidePath / "Linked" / "Output.txt"
+        if CaseName in ("symlinkparent", "parentescape"):
+            TargetPath = (
+                InsidePath / "Nested"
+                if CaseName == "symlinkparent"
+                else Path(OutsideName)
+            )
+            (TargetPath / "Leaf").mkdir(parents=True)
+            (InsidePath / "Linked").symlink_to(
+                TargetPath / "Leaf", target_is_directory=True
+            )
+            OutputPath = InsidePath / "Linked" / ".." / "Output.txt"
         Result = ProcessTools.run(
             [SysTools.executable, str(RootPath / ".github/scripts/Review/Admit.py")],
             cwd=RootPath,
@@ -51,5 +71,9 @@ def CheckChannels(CaseName: str) -> None:
             check=False,
             timeout=20,
         )
-        assert (Result.returncode == 0) == (CaseName == "inside"), Result.stderr
-        assert OutputPath.exists() == (CaseName == "inside")
+        assert (Result.returncode == 0) == (
+            CaseName in ("inside", "symlinkparent")
+        ), Result.stderr
+        assert OutputPath.exists() == (CaseName in ("inside", "symlinkparent"))
+        if CaseName == "symlinkparent":
+            assert not (InsidePath / "Output.txt").exists()

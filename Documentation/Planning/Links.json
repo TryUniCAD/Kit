@@ -380,8 +380,14 @@
         ],
         "Repair": "Explicit immutable history fetch with unchanged detector controls; fixed certificate filename in controlled working directory; lexical then canonical path containment and module member models; literal API method allowlist",
         "Ownership": "This session owns necessary PR413 repairs; overlap with PR411 and PR412 recorded on shared PR without changing their branches",
-        "LocalVerification": "32 process and repository policy checks passed; isolated Git probe reproduced absent historical object then passed all actual Gitleaks controls; strict typing and steering passed",
-        "Remaining": "Current-head remote audit, bot approval and native merge-queue acceptance"
+        "LocalVerification": "35 process and repository policy checks passed; three symlink-parent regressions fail with old guard and pass with original-path canonical resolution; explicit history-fetch detector controls pass; strict typing and steering pass",
+        "Remaining": "Current-head remote audit, bot approval and native merge-queue acceptance",
+        "ReviewRepair": {
+          "PriorRevision": "632b835bc9ff5a65ce22e51032e27a38205a8dc5",
+          "Finding": "Normalized parent traversal before symlink resolution could select a different file",
+          "Repair": "Use normalized form only for containment and preserve original path for filesystem resolution; derive aliases solely from permitted roots",
+          "Verification": "Three real process controls reproduced the prior defect and pass after repair; prior remote CodeQL and Gitleaks passed, final audit pending"
+        }
       },
       "CountedApproval": {
         "ReviewNode": "PRR_kwDOTqO1f88AAAABa8IZaw",

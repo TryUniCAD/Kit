@@ -3,7 +3,7 @@
   "FailedRun": 46264727335,
   "SourceBase": "b6f30b6fc762d73730af1ea14b28de94a09d419d",
   "LocalProcessChecks": {
-    "Count": 32,
+    "Count": 35,
     "Result": "passed",
     "Modules": [
       "AccountReviewTests",
@@ -54,7 +54,7 @@
     },
     {
       "Path": ".github/scripts/Review/Security/ResolveLexical.py",
-      "Sha256": "64ef1013ded00c71da44a08dcc2cdbd1a1a0c2e12fd19435715f7bc8f8dc15b3"
+      "Sha256": "9d4798af283e01e39b8b9eede935292036d15f77dafa09680d9e387010e6efcb"
     },
     {
       "Path": "tests/Policy/RuntimeTrustTests.py",
@@ -62,7 +62,7 @@
     },
     {
       "Path": "tests/Policy/ReviewSecurity/ChannelTests.py",
-      "Sha256": "ef5c5e2575125ddd1d462921641898f0dc1b12c68566f3438555e839cb7745c9"
+      "Sha256": "4997d1d95e29159b0a926b35f677d4121017c9a0cf35ba063821151b2f005855"
     },
     {
       "Path": "tests/Policy/ReviewSecurity/RouteTests.py",
@@ -79,11 +79,38 @@
     {
       "Path": "tests/Policy/CodeqlPolicyTests.py",
       "Sha256": "de0dbc75d07e7086828559908424f1e0396e8267c2c45502f264b4673db4197d"
+    },
+    {
+      "Path": "tests/Policy/AccountReviewTests.py",
+      "Sha256": "3810903959ba0412b4e42a6a45c32b081569412ce06c797ccbdf42b58e080cd1"
+    },
+    {
+      "Path": "tests/Policy/ReviewSecurity/MakeLinkedInput.py",
+      "Sha256": "7f143a0d71dcf922c8ec538f8fd2604c41c56f3374338615aa280357bc5d7526"
     }
   ],
   "Limits": [
     "Remote CodeQL and container rebuild not yet verified on this revision",
     "Native queue acceptance remains required",
     "No CI query, rule, suppression or required-check configuration changed"
-  ]
+  ],
+  "SymlinkRegression": {
+    "PriorRevision": "632b835bc9ff5a65ce22e51032e27a38205a8dc5",
+    "Before": "All three real process controls failed against the prior lexical guard in an isolated source copy",
+    "After": "Input selection, output selection and canonical escape rejection pass in the complete 35-check run",
+    "Repair": "Use normalized paths only for containment; return the original absolute path for canonical resolution; derive and verify aliases solely from allowed roots"
+  },
+  "PriorRemoteAudit": {
+    "Run": 46266959022,
+    "Revision": "632b835bc9ff5a65ce22e51032e27a38205a8dc5",
+    "PythonCodeql": "passed",
+    "Gitleaks": "passed",
+    "Bandit": "Fixed alias table triggered B108; replaced with aliases derived from the allowed root paths",
+    "Limit": "Does not establish final revised source or native queue acceptance"
+  },
+  "LocalReviewBandit": {
+    "Version": "1.9.4",
+    "Scope": ".github/scripts/Review",
+    "Result": "passed with unchanged CI rule selection"
+  }
 }
