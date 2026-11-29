@@ -16,3 +16,9 @@ and marks `A08c-SolidWorksOpenRetry` complete for startup recovery; forced part-
 Their own change entries retain the measured evidence, and their remaining
 limits stay explicit: broader feature qualification, full decoding and
 conversion qualification, and the uninduced forced part-open failure.
+
+## Planning freshness follow-up
+
+The source correction changes the register inputs consumed by the current planning builder. Native queue candidate `a42472a45ac737758aa4aac000a50796523714c3` failed the valid production reconstruction scenario because its baseline generated views did not match those corrected inputs. A locked freshness check after integrating accepted main `5a566e4e066d7cf606f6e8568b2515acc91f2ea2` reproduced stale `Manifest.json`, `Tasks.jsonl`, `Claims.jsonl`, `BoardData.json` and `BoardData.js`. The repair regenerates the views from the combined source inputs and preserves exact before/after comparisons and every refusal assertion. It does not change the trusted generator or weaken acceptance.
+
+Task `AutomationRegisterFreshness` is active, owned by jdharcourt for this repair; usehoplite remains the original PR author. The [bounded observation](../../../Planning/RegisterRefreshObservation.json) and `Links.json` record the branch, delivery PR, dependencies and exit. Native project synchronization is unavailable. Current-head verification and native queue acceptance remain pending; the completed PR288 scopes retain their existing limits.
