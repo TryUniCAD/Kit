@@ -10,7 +10,7 @@ The new process evidence, native project status and assignment synchronization r
 
 Task ReviewerPatchBudget is owned by the Codex swarm root in chat 01a22333-c91a-7753-a913-6ea8091aebc5, on branch `codex/review-complete-source-budget`. Its scope is complete source retention within the fixed context budget, including final coverage metadata. The separate generated-planning coverage delivery in PR #408 retains its own ownership and evidence.
 
-Ordinary source coverage retains all before, proposed-head and live-target snapshots. The collector now reclaims only redundant patches when necessary. Patches remain available when the context already fits. The 900,000-byte total, forty-file limit, 160,000-byte per-source limit, binary refusals, trust boundary and actual approval requirements remain fixed. Unverified missing or oversized source is unfinished review and blocks approval. The exact trusted generated-source proof delivered in PR #408 remains intact.
+Ordinary source coverage retains all before, proposed-head and live-target snapshots. The collector now reclaims only redundant patches when necessary. Patches remain available when the context already fits. The 900,000-byte total, 160,000-byte per-source limit, binary refusals, trust boundary and actual approval requirements remain fixed. The later inventory repair raises the count limit to eighty. Unverified missing or oversized source is unfinished review and blocks approval. The exact trusted generated-source proof delivered in PR #408 remains intact.
 
 The measured PR #225 input at `c6c80926e1666229844a02bdba38221557372b50` has 39 source paths and no per-file or binary refusal. Complete sources and policy require 763,020 encoded bytes without duplicate patches, compared with 922,939 bytes with them. These measurements identify the defect. Scoped locked Mypy and Pyright report zero errors; Ruff, rationale and steering checks pass. Six real Git and production-CLI process scenarios passed in 29.92 seconds, covering complete and over-budget text, binary data, the forty-file cap and oversized policy. They retain three independent committed source revisions and run through the existing shared suite. No model result, approval or native CAD qualification is claimed.
 
@@ -34,7 +34,7 @@ Reclaiming the generated patch afterward could not restore the discarded snapsho
 Collection now retains the bounded set of source snapshots.
 Final fitting applies trusted generated reconstruction first, then removes redundant patches, then explicitly omits complete sources if needed.
 Related caller context uses the remaining encoded space after each fitting pass.
-The unchanged limits remain forty changed paths, 160,000 bytes per snapshot and 900,000 encoded context bytes.
+The byte limits remain 160,000 bytes per snapshot and 900,000 encoded context bytes. The current inventory limit is eighty changed paths; earlier forty-file measurements retain their recorded historical meaning.
 Unsupported or incomplete reconstruction still blocks approval.
 
 The new shared-suite process case uses actual Git objects and the maintained context CLI.

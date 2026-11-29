@@ -16,7 +16,13 @@ def MakeBudgetRepo(
     ConfigData = GitCommand(RootPath, "config", "user.email", "context@example.invalid")
     assert not ConfigData
     WritePolicies(RootPath, CaseName)
-    FileCount = {"redundant": 30, "count": 81, "many": 48, "policy": 1}.get(CaseName, 3)
+    FileCount = {
+        "redundant": 30,
+        "count": 81,
+        "many": 48,
+        "samebase": 45,
+        "policy": 1,
+    }.get(CaseName, 3)
     FileNames = WriteSources(RootPath, FileCount, "A", CaseName)
     BeforeSha = CommitSources(RootPath)
     ChangedNames = WriteSources(RootPath, FileCount, "B", CaseName)
@@ -28,7 +34,9 @@ def MakeBudgetRepo(
     HeadValue = CommitSources(RootPath)
     BranchData = GitCommand(RootPath, "checkout", "-b", "target", BeforeSha)
     assert not BranchData
-    TargetNames = WriteSources(RootPath, FileCount, "C", CaseName)
+    TargetNames = WriteSources(
+        RootPath, FileCount, "A" if CaseName == "samebase" else "C", CaseName
+    )
     assert TargetNames == FileNames
     TargetSha = CommitSources(RootPath)
     assert GitCommand(RootPath, "merge-base", HeadValue, TargetSha).strip() == BeforeSha

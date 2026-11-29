@@ -2,6 +2,7 @@ import json as JsonTools
 
 from Budget.CoverContextMut import CoverContextMut
 from Budget.TrimPatches import TrimPatches
+from Budget.ShareTargets import ShareTargets
 from Input.ReadRelations import ReadRelations
 
 
@@ -28,6 +29,10 @@ def FitContextMut(
         if Trimmed != Sources:
             Sources[:] = Trimmed
             continue
+        Shared = ShareTargets(Sources)
+        if Shared != Sources:
+            Sources[:] = Shared
+            continue
         for Source in reversed(Sources):
             if any(
                 isinstance(Source.get(Field), str)
@@ -42,6 +47,7 @@ def FitContextMut(
                         "omitted": "Complete source exceeds the review context budget",
                     }
                 )
+                _ = Source.pop("target_matches_before", None)
                 break
         else:
             raise ValueError("Review context exceeds the encoded input budget")

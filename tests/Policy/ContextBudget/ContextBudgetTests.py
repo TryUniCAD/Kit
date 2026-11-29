@@ -23,6 +23,7 @@ from tests.Policy.ContextBudget.VerifyBudget import VerifyBudget, VerifySnapshot
         "binary",
         "count",
         "many",
+        "samebase",
         "policy",
         "footerpatch",
         "footeromit",

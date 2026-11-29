@@ -1008,8 +1008,9 @@
         "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
         "Scope": "Eighty changed candidates with unchanged 900000-byte context and 160000-byte snapshot limits",
         "Source": "Documentation/Changes/Review/ExpandedSourceInventory.md",
-        "Verification": "Real Git/collector cases for 48 complete files and 81-file count boundary passed locally; all snapshots compared to three immutable Git revisions",
-        "Status": "current-head remote CI and approval pending"
+        "Verification": "All thirteen real Git/collector process scenarios passed locally in 43.84s, including all snapshots for 45 same-base paths, 48 complete paths and the 81-file inventory refusal",
+        "Status": "current-head remote CI and approval pending",
+        "Sharing": "When still over budget after patch removal, identical target and before text share the before bytes via an explicit host-verified reference; different targets remain full snapshots"
       }
     }
   ],

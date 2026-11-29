@@ -12,3 +12,11 @@ Both run through the existing shared merge-queue suite.
 All twelve real Git and production collector scenarios passed locally in 29.56 seconds.
 Steering, Mypy and scoped Pyright passed for the affected implementation and process cases.
 Current-head remote CI, configured approval and deployment remain pending.
+
+When patches have been removed and the input still exceeds budget, identical target and before snapshots share their complete before text.
+The trusted collector sets target_matches_before only after comparing both immutable snapshots.
+Different target text remains explicit; no source bytes or coverage are discarded by this representation.
+A forty-five-file real Git case checks every shared target against its independent Git snapshot.
+
+All thirteen collector process scenarios passed locally after snapshot sharing in 43.84 seconds.
+A separate disposable-source control disables only sharing to verify that its coverage gain is caused by this change.

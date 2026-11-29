@@ -27,9 +27,11 @@ def VerifySnapshots(
                 if FieldKey in ("before", "target")
                 else FileName
             )
-            assert Source[FieldKey] == GitCommand(
-                RootPath, "show", Revision + ":" + SourcePath
-            )
+            assert (
+                Source["before"]
+                if FieldKey == "target" and Source.get("target_matches_before")
+                else Source[FieldKey]
+            ) == GitCommand(RootPath, "show", Revision + ":" + SourcePath)
 
 
 # total size and missing source gates remain separate from eliminating duplicate patch text
@@ -37,7 +39,8 @@ def VerifyBudget(CaseName: str, Context: dict[str, object], ContentSize: int) ->
     Sources = CastValue(list[dict[str, object]], Context["files"])
     assert ContentSize <= 900000
     assert Context["input_complete"] is (
-        CaseName in ("small", "redundant", "footerpatch", "renamepatch", "many")
+        CaseName
+        in ("small", "redundant", "footerpatch", "renamepatch", "many", "samebase")
     )
     if CaseName in ("redundant", "footerpatch"):
         assert len(Sources) == (30 if CaseName == "redundant" else 3) and any(
@@ -52,6 +55,12 @@ def VerifyBudget(CaseName: str, Context: dict[str, object], ContentSize: int) ->
         assert len(Sources) == 80 and Context["omitted_file_count"] == 1
     if CaseName == "many":
         assert len(Sources) == 48 and Context["omitted_file_count"] == 0
+    if CaseName == "samebase":
+        assert len(Sources) == 45
+        assert all(
+            Source.get("target_matches_before") is True and Source["target"] is None
+            for Source in Sources
+        )
     if CaseName.startswith("rename"):
         Renamed = next(Source for Source in Sources if Source["status"] == "renamed")
         assert Renamed["path"] == "ZRenamed02.txt"
