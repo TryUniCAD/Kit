@@ -1,8 +1,8 @@
 import json as JsonTools
 import sys as SysTools
-from pathlib import Path
 
 from ReviewSources import ReviewSources
+from TrustedPath import TrustedPath
 from Input.MakeContext import MakeContext
 from Input.ReadSource import ReadSource
 from Planning.PlanCoverage import PlanCoverage
@@ -58,4 +58,4 @@ def BuildContext(
 
 
 if __name__ == "__main__":
-    print(BuildContext(**JsonTools.loads(Path(SysTools.argv[1]).read_text())))
+    print(BuildContext(**JsonTools.loads(TrustedPath(SysTools.argv[1]).read_text())))

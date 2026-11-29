@@ -6,6 +6,7 @@ from typing import cast
 from CheckPull import CheckPull
 from HasReport import HasReport
 from ObjectMap import ObjectMap
+from TrustedPath import TrustedPath
 
 
 # queued automatic requests must reuse published receipts without delaying acknowledgement or rotating stale account credentials
@@ -15,7 +16,7 @@ def SelectRuntime() -> None:
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     PullData = CheckPull(RepoName, Evidence)
     EventData = ObjectMap(
-        JsonTools.loads(Path(OsTools.environ["GITHUB_EVENT_PATH"]).read_text())
+        JsonTools.loads(TrustedPath(OsTools.environ["GITHUB_EVENT_PATH"]).read_text())
     )
     Inputs = ObjectMap(EventData.get("inputs", {}))
     Config = ObjectMap(
@@ -31,7 +32,7 @@ def SelectRuntime() -> None:
         or bool(Inputs.get("id"))
         or not HasReport(RepoName, Evidence, Settings, PullData)
     )
-    with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
+    with TrustedPath(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write(f"run={'true' if ShouldRun else 'false'}\n")
 
 

@@ -4,6 +4,7 @@ from pathlib import Path
 
 from CanComment import CanComment
 from ObjectMap import ObjectMap
+from TrustedPath import TrustedPath
 
 
 # public comment admission must complete with read only credentials before protected jobs can start
@@ -13,7 +14,7 @@ def AdmitRun() -> None:
     )
     EventData = ObjectMap(
         JsonTools.loads(
-            Path(
+            TrustedPath(
                 OsTools.environ.get(
                     "REVIEW_EVENT_PATH", OsTools.environ["GITHUB_EVENT_PATH"]
                 )
@@ -32,7 +33,7 @@ def AdmitRun() -> None:
             EventData,
             ObjectMap(Config["AccountReview"]),
         )
-    with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
+    with TrustedPath(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write(f"allowed={'true' if IsAllowed else 'false'}\n")
 
 

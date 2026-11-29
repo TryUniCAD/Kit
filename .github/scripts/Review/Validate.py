@@ -1,9 +1,9 @@
 import json as JsonTools
 import sys as SysTools
-from pathlib import Path
 from typing import cast
 
 from ObjectMap import ObjectMap
+from TrustedPath import TrustedPath
 
 
 # model output is untrusted and must not directly select a github approval action
@@ -60,6 +60,6 @@ def ValidateReport(Value: object, Context: dict[str, object]) -> dict[str, objec
 
 if __name__ == "__main__":
     ValidateReport(
-        JsonTools.loads(Path(SysTools.argv[1]).read_text()),
-        ObjectMap(JsonTools.loads(Path(SysTools.argv[2]).read_text())),
+        JsonTools.loads(TrustedPath(SysTools.argv[1]).read_text()),
+        ObjectMap(JsonTools.loads(TrustedPath(SysTools.argv[2]).read_text())),
     )

@@ -3,6 +3,7 @@ import os as OsTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
+from TrustedPath import TrustedPath
 from Runtime.RunProcess import RunProcess
 
 
@@ -10,7 +11,9 @@ from Runtime.RunProcess import RunProcess
 def RunModel() -> None:
     ContextText = Path("ReviewInput/Context.json").read_text()
     Runtime = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["review_runtime"])
-    AuthPath = Path(OsTools.environ["RUNNER_TEMP"]) / "ReviewAuth"
+    AuthPath = TrustedPath(
+        OsTools.path.join(OsTools.environ["RUNNER_TEMP"], "ReviewAuth")
+    )
     AuthPath.mkdir(mode=0o700)
     AuthFile = AuthPath / "auth.json"
     AuthFile.write_text(OsTools.environ["CODEX_AUTH_JSON"])

@@ -37,3 +37,6 @@ extensions:
       - - "convert"
         - "Member[Security].Member[ProgramBoundary].Member[GetFreecadPath].ReturnValue"
         - "command-injection"
+      - - "ApiRoute"
+        - "Member[ApiRoute].ReturnValue"
+        - "command-injection"

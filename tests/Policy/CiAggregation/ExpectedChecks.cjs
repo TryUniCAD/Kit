@@ -1,13 +1,30 @@
 const Fs = require("node:fs");
 const Path = require("node:path");
 const { ExpandGroups } = require("./ExpandGroups.cjs");
+const { ReadReviewers } = require("../../../.github/scripts/ReviewConfig.cjs");
 
 const WorkflowDir = Path.resolve(__dirname, "../../../.github/workflows");
+// Automated review stays outside CI aggregation, including its request dispatcher.
+const ReviewConfig = ReadReviewers();
+const ReviewWorkflows = new Set(
+  [
+    ...ReviewConfig.Reviewers.map((Reviewer) => Reviewer.Workflow),
+    ReviewConfig.AccountReview.Workflow,
+    ReviewConfig.AccountReview.RequestWorkflow,
+  ]
+    .filter(Boolean)
+    .map((WorkflowPath) => Path.basename(WorkflowPath)),
+);
 
 function ReadWorkflows(IsQueue, NativeCount) {
   const Workflows = [];
   for (const File of Fs.readdirSync(WorkflowDir).sort()) {
-    if (!/\.ya?ml$/.test(File) || File === "PullRequest.yml") continue;
+    if (
+      !/\.ya?ml$/.test(File) ||
+      File === "PullRequest.yml" ||
+      ReviewWorkflows.has(File)
+    )
+      continue;
     const Source = Fs.readFileSync(Path.join(WorkflowDir, File), "utf8");
     const [Header, Jobs] = Source.split(/^jobs:\s*$/m);
     const Triggers = Header.match(/^on:\n([\s\S]*?)(?=^\S)/m)?.[1] ?? "";

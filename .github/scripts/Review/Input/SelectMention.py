@@ -1,11 +1,11 @@
 import json as JsonTools
 import os as OsTools
-from pathlib import Path
 from typing import cast
 
 from ApiCall import ApiCall
 from IsCommand import IsCommand
 from ObjectMap import ObjectMap
+from TrustedPath import TrustedPath
 from ReadMention import ReadMention
 
 
@@ -16,7 +16,9 @@ def SelectMention(
     EventName = OsTools.environ["GITHUB_EVENT_NAME"]
     Inputs = ObjectMap(
         ObjectMap(
-            JsonTools.loads(Path(OsTools.environ["GITHUB_EVENT_PATH"]).read_text())
+            JsonTools.loads(
+                TrustedPath(OsTools.environ["GITHUB_EVENT_PATH"]).read_text()
+            )
         ).get("inputs", {})
     )
     CommentId = Inputs.get("comment") if EventName == "workflow_dispatch" else None
