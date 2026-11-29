@@ -87,6 +87,14 @@
     {
       "Path": "tests/Policy/ReviewSecurity/MakeLinkedInput.py",
       "Sha256": "7f143a0d71dcf922c8ec538f8fd2604c41c56f3374338615aa280357bc5d7526"
+    },
+    {
+      "Path": ".github/scripts/Review/ReviewPrompt.md",
+      "Sha256": "16279bee624d4d2fde8884094cafe5fa57e9e569355ba49f8194bdeab57715a0"
+    },
+    {
+      "Path": "tests/Policy/ReviewSecurity/ContainerTests.py",
+      "Sha256": "f2f51045c70eb8402ef18a86bf69a8abc2bf66ef929a48ed00b04cfabf793a95"
     }
   ],
   "Limits": [
@@ -112,5 +120,13 @@
     "Version": "1.9.4",
     "Scope": ".github/scripts/Review",
     "Result": "passed with unchanged CI rule selection"
+  },
+  "ContainerSmoke": {
+    "Source": "tests/Policy/ReviewSecurity/ContainerTests.py",
+    "ProductionArguments": "Runtime.ModelArguments.ModelArguments",
+    "Execution": "Existing queue planner and Linux shard suite",
+    "AccountCredentialsUsed": false,
+    "ModelExecuted": false,
+    "RemoteResult": "pending"
   }
 }

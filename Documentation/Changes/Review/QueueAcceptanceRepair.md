@@ -44,6 +44,11 @@ Remote audit 46266959022 passed Python CodeQL and Gitleaks on the earlier repair
 It found a Bandit warning in the global alias table; the revised guard derives aliases only from allowed roots.
 That earlier audit does not establish acceptance of this revised guard.
 
+The shared suite also gains a real Linux container smoke that builds the production image and obtains its exact isolation arguments from `ModelArguments`.
+It verifies private writable mounts, a read-only system path, client startup and HTTPS verification with the exported authorities.
+It uses empty authentication fixtures and performs no model request.
+This smoke runs through the existing queue planner and Linux shards, with remote execution still pending.
+
 The local machine has no running Docker daemon or CodeQL CLI.
 A remote audit and current-head review are required before readiness.
 Native merge-queue acceptance remains required before merge.

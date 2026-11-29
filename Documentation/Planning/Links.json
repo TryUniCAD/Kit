@@ -387,6 +387,12 @@
           "Finding": "Normalized parent traversal before symlink resolution could select a different file",
           "Repair": "Use normalized form only for containment and preserve original path for filesystem resolution; derive aliases solely from permitted roots",
           "Verification": "Three real process controls reproduced the prior defect and pass after repair; prior remote CodeQL and Gitleaks passed, final audit pending"
+        },
+        "ContainerAcceptance": {
+          "Module": "tests/Policy/ReviewSecurity/ContainerTests.py",
+          "Boundary": "Real image build and production ModelArguments isolation; writable private mounts, readonly system path, pinned client startup and verified account-service TLS without account credentials",
+          "Execution": "Existing native queue planner and Linux shard suite; no separate workflow or runner pool",
+          "Status": "Remote execution pending"
         }
       },
       "CountedApproval": {
@@ -397,6 +403,13 @@
         "AuthorCanPushToRepository": true,
         "ReviewDecision": "APPROVED",
         "QueueEntryObserved": true
+      },
+      "ReviewCalibration": {
+        "Source": "Documentation/Changes/Review/PragmaticReview.md",
+        "Request": "Practical review without being overly permissive",
+        "Behavior": "No concrete blocking defects and complete necessary source context normally scores four; specific defects or material unanswered behavior justify lower confidence; pending CI or unclaimed rollout alone does not reduce source coverage",
+        "RetainedGates": "P1 and P2 block; P3 advisory; score minimum four, complete coverage, current CI, revisions, scope, draft, conflict and deadline remain enforced",
+        "Deployment": "Updated trusted prompt requires merge to default branch before use"
       }
     },
     {
