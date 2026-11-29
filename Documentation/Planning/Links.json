@@ -295,7 +295,7 @@
       "Branch": "feat/reviewer-live-deployment-20261129",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/413",
       "Exit": "Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee",
-      "Blocker": "Live deployment, cached image reuse, finding publication, clean approval and same-head draft approval withdrawal are verified; accepted deployment and native queue acceptance of the PR413 aggregate repair remain pending; native project sync unavailable",
+      "Blocker": "Live runtime and counted app approval verified; native queue candidate failed Python CodeQL, TLS exporter process acceptance and historical Gitleaks fixture setup; repairs in PR413 await exact-head remote CI, review and native queue acceptance; native project sync unavailable",
       "RequestedRuntime": {
         "ModelSource": "AccountReview in canonical reviewer registry",
         "ServiceTier": "priority",
@@ -367,6 +367,30 @@
         "Repair": "Pass selected aggregate identity; ignore only older aggregates, reject a newer selection, keep all other native CI requirements",
         "LiveReadOnlyProbe": "Original gate false; repaired gate true with exact trusted CI evidence; negative head and older selection remain blocked",
         "Deployment": "pending accepted repair merge"
+      },
+      "QueueRepair": {
+        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46264727335",
+        "Candidate": "36b8c9039701137a1d631acd80fd7b56053ebcac",
+        "SourceBase": "b6f30b6fc762d73730af1ea14b28de94a09d419d",
+        "Source": "Documentation/Changes/Review/QueueAcceptanceRepair.md",
+        "Failures": [
+          "Python CodeQL 24 findings",
+          "RuntimeTrustTests obsolete exporter output argument",
+          "Gitleaks historical commit not fetched after squash"
+        ],
+        "Repair": "Explicit immutable history fetch with unchanged detector controls; fixed certificate filename in controlled working directory; lexical then canonical path containment and module member models; literal API method allowlist",
+        "Ownership": "This session owns necessary PR413 repairs; overlap with PR411 and PR412 recorded on shared PR without changing their branches",
+        "LocalVerification": "32 process and repository policy checks passed; isolated Git probe reproduced absent historical object then passed all actual Gitleaks controls; strict typing and steering passed",
+        "Remaining": "Current-head remote audit, bot approval and native merge-queue acceptance"
+      },
+      "CountedApproval": {
+        "ReviewNode": "PRR_kwDOTqO1f88AAAABa8IZaw",
+        "Head": "b6f30b6fc762d73730af1ea14b28de94a09d419d",
+        "AppInstallationContents": "write",
+        "PublisherTokenContents": "read",
+        "AuthorCanPushToRepository": true,
+        "ReviewDecision": "APPROVED",
+        "QueueEntryObserved": true
       }
     },
     {
@@ -799,7 +823,7 @@
       "Source": "Documentation/Tasks/AccountReviewer.md",
       "Exit": "Revision bound end to end review posts priority findings and a five point score and approves only complete clean current head reviews after verified PR CI",
       "Branch": "feat/codex-reviewer-20261128-setup",
-      "Blocker": "Live deployment, credential persistence, finding publication, clean approval and same-head draft approval withdrawal are verified; accepted deployment and native queue acceptance of PR413 aggregate repair remain pending; native project sync unavailable",
+      "Blocker": "App approval now satisfies GitHub after installation contents-write update; native queue failed Python CodeQL, TLS process check and Gitleaks fixture setup; PR413 repairs await exact-head remote verification, review and queue acceptance; native project sync unavailable",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/399",
       "VerificationRevision": "115109aa9a6b19d0592567dd8096c1b578e583cf",
       "SteeringRepair": {

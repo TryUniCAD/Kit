@@ -1,11 +1,13 @@
 from pathlib import Path
 
+from Security.ResolveLexical import ResolveLexical
+
 
 # runner channels may reach only the hosted command directory or local process fixtures
 def ResolveChannel(PathValue: str) -> Path:
     RootPath = Path.cwd().resolve(strict=True)
     RunnerRoot = Path("/home/runner/work/_temp").resolve()
-    ResultPath = Path(PathValue).resolve()
+    ResultPath = ResolveLexical(PathValue, (RootPath, RunnerRoot)).resolve()
     if not ResultPath.is_relative_to(RootPath) and not ResultPath.is_relative_to(
         RunnerRoot
     ):

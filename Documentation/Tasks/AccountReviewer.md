@@ -36,14 +36,14 @@ Do not place account credentials in chat, source control, artifacts, or logs.
 4. Limit app installation to the owning organization.
 5. Set these repository permissions.
 
-| Permission    | Access | Purpose                                                 |
-| ------------- | ------ | ------------------------------------------------------- |
-| Pull requests | Write  | Publish approving or change-requesting reviews          |
-| Checks        | Write  | Publish the app's own review report                     |
-| Actions       | Write  | Dispatch the protected reviewer and verify CI evidence  |
-| Contents      | Read   | Read repository identity and metadata                   |
-| Environments  | Write  | Persist the refreshed CI login as an environment secret |
-| Issues        | Write  | React to an admitted PR comment as the installed app    |
+| Permission    | Access | Purpose                                                  |
+| ------------- | ------ | -------------------------------------------------------- |
+| Pull requests | Write  | Publish approving or change-requesting reviews           |
+| Checks        | Write  | Publish the app's own review report                      |
+| Actions       | Write  | Dispatch the protected reviewer and verify CI evidence   |
+| Contents      | Write  | Make app approvals eligible for required-review counting |
+| Environments  | Write  | Persist the refreshed CI login as an environment secret  |
+| Issues        | Write  | React to an admitted PR comment as the installed app     |
 
 6. Register the app and install it on Kit only.
 7. Generate a private key and store it outside repository checkouts.
@@ -53,6 +53,12 @@ Do not place account credentials in chat, source control, artifacts, or logs.
 The Actions approval checkbox controls `GITHUB_TOKEN` and is not required for this app.
 The app tokens are restricted separately for credential persistence and review publication.
 The model container receives neither token nor the app private key.
+The app installation needs contents-write access for required-review eligibility.
+The publisher token retains contents-read access; GitHub evaluates the installed app permission for approval counting.
+Contents-write access permits code pushes, although the reviewer performs no code push.
+Accept the installation permission update after saving app permissions.
+Verify native approval and GitHub eligibility separately.
+See [the observed approval permission behavior](../Gotchas/Review/Runtime/ReadOnlyAppApproval.md).
 
 ## Seed account authentication
 

@@ -1,0 +1,89 @@
+{
+  "FailedCandidate": "36b8c9039701137a1d631acd80fd7b56053ebcac",
+  "FailedRun": 46264727335,
+  "SourceBase": "b6f30b6fc762d73730af1ea14b28de94a09d419d",
+  "LocalProcessChecks": {
+    "Count": 32,
+    "Result": "passed",
+    "Modules": [
+      "AccountReviewTests",
+      "MentionAdmissionTests",
+      "RuntimeTrustTests",
+      "CodeqlPolicyTests",
+      "ReviewSecurity/ChannelTests",
+      "ReviewSecurity/RouteTests"
+    ],
+    "Node": "22.22.0",
+    "Pytest": "9.1.1"
+  },
+  "GitleaksProcessProbe": {
+    "HarnessRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+    "PinnedRevision": "5414982f2d7171f7cecfd9d5c716376dfd7c8a55",
+    "PinnedCommitAvailableBeforeFetch": false,
+    "FixtureExitCode": 0,
+    "Controls": "Known path and digest accepted; same digest in another file and changed digest rejected with exit 23",
+    "Scanner": "8.30.1",
+    "PinnedSourceHashMatchesOriginalReceipt": true,
+    "OriginalReceipt": "Documentation/Changes/Review/CloudflareWebhookEvidence.json",
+    "ExecutedProbeScriptSha256": "64b9942e095e594e5eb2f1c45a26691efca795269505e2629e4737546fd26797"
+  },
+  "SourceHashes": [
+    {
+      "Path": ".github/CodeQL/extensions/KitPython/PythonModels.yml",
+      "Sha256": "b1cf2c11730dfca65b0b5b3fa087d9240e076d09507ca89e33987edd2eb3fd8e"
+    },
+    {
+      "Path": ".github/scripts/Review/ApiCall.py",
+      "Sha256": "bef9cbc8d42a2dcb16c3c7032fbd551c50cbfd6267bd3123ff3d00afc0c2534c"
+    },
+    {
+      "Path": ".github/scripts/Review/Runtime/WriteTrust.cjs",
+      "Sha256": "97291e1bd59492ea0464063b821fee56acd704142b02f737388967687217c740"
+    },
+    {
+      "Path": ".github/scripts/Review/Dockerfile",
+      "Sha256": "e91a4acf607989343ead8065a1cca4e0cba5aa71f8df4cc6255f6ae4e215509b"
+    },
+    {
+      "Path": ".github/scripts/Review/Security/ResolveInput.py",
+      "Sha256": "295d988d5857567fa5796ba6f3325836e646c447f2677d03cb59dad4e9004114"
+    },
+    {
+      "Path": ".github/scripts/Review/Security/ResolveChannel.py",
+      "Sha256": "0b06a0274bf3ea10b7425d657adea149acacdb9192ebb4f26a03b78fb643c7d9"
+    },
+    {
+      "Path": ".github/scripts/Review/Security/ResolveLexical.py",
+      "Sha256": "64ef1013ded00c71da44a08dcc2cdbd1a1a0c2e12fd19435715f7bc8f8dc15b3"
+    },
+    {
+      "Path": "tests/Policy/RuntimeTrustTests.py",
+      "Sha256": "ef7830a4675e2670d355e568e27989b0b035b084e26b9e58d2bf1fdb730a6a32"
+    },
+    {
+      "Path": "tests/Policy/ReviewSecurity/ChannelTests.py",
+      "Sha256": "ef5c5e2575125ddd1d462921641898f0dc1b12c68566f3438555e839cb7745c9"
+    },
+    {
+      "Path": "tests/Policy/ReviewSecurity/RouteTests.py",
+      "Sha256": "c26e423892b579adced8a2d8653c5c64e3f6f478fef59df65f6bc653e4c651db"
+    },
+    {
+      "Path": ".github/scripts/Review/Configure.py",
+      "Sha256": "edbd9bd952c59addf4f6c57f9eb4b7bde653cb1c2b9262d5559f516234d67e7e"
+    },
+    {
+      "Path": ".github/workflows/MergeQueue.yml",
+      "Sha256": "1f5fd575ade358933f0a7d805032fd5f9f8cd9745c19b10ebdd4b1a8100626f7"
+    },
+    {
+      "Path": "tests/Policy/CodeqlPolicyTests.py",
+      "Sha256": "de0dbc75d07e7086828559908424f1e0396e8267c2c45502f264b4673db4197d"
+    }
+  ],
+  "Limits": [
+    "Remote CodeQL and container rebuild not yet verified on this revision",
+    "Native queue acceptance remains required",
+    "No CI query, rule, suppression or required-check configuration changed"
+  ]
+}
