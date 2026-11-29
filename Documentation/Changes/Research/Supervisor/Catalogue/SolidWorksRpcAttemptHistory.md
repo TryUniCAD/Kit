@@ -76,3 +76,7 @@ An experiment using only PR #414's two eligibility modules with the unchanged tr
 The [process and context receipt](SolidWorksCaptureReviewContext.json) retains revisions, omissions, collector identities and limits.
 This experiment is not deployed policy and does not establish native approval.
 PR #414's approval, native queue acceptance and protected deployment therefore remain a review prerequisite; PR #381 is not a Git stack on that branch.
+
+## Integration with the deployed review repairs
+
+Integrated accepted main `78a22a3df6eafb54b6b2eba36e462bbec9e8f27c` without changing the RPC accounting implementation or recovery assertions. The real controller and supervisor process scenario passed in 27.86 seconds on Python 3.14.7. Planning views were regenerated and the locked freshness check passed. Fresh remote CI, review and native queue acceptance remain pending. This evidence does not claim Windows COM or native CAD acceptance.

@@ -24,6 +24,9 @@ def CreatePlan(TempPath: Path, CaseName: str) -> tuple[str, str, dict[str, str]]
     EnvState = {
         "PATH": OsTools.environ.get("PATH", OsTools.defpath),
         "SYSTEMROOT": OsTools.environ.get("SYSTEMROOT", ""),
+        "TEMP": str(TempPath),
+        "TMP": str(TempPath),
+        "PYTHONUTF8": "1",
         "GIT_DIR": GitDir,
         "GIT_WORK_TREE": str(TempPath),
         "GIT_INDEX_FILE": str(TempPath / "Index"),
@@ -41,8 +44,10 @@ def CreatePlan(TempPath: Path, CaseName: str) -> tuple[str, str, dict[str, str]]
         ["git", "add", "--", *FileNames], cwd=TempPath, env=EnvState, check=False
     )
     assert ProcessInfo.returncode == 0, ProcessInfo.stderr
-    if CaseName == "symlink":
-        FileName = "Documentation/Planning/Generated/BoardData.js"
+    if CaseName in ("symlink", "viewsymlink"):
+        FileName = "Documentation/Planning/Generated/" + (
+            "BoardData.js" if CaseName == "symlink" else "Gantt.svg"
+        )
         SourceBlob = ProcessTools.run(
             ["git", "rev-parse", f":{FileName}"],
             cwd=TempPath,
