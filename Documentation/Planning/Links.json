@@ -1001,7 +1001,9 @@
         "Source": "Documentation/Changes/Review/LatencyTarget.md",
         "Authorization": "Owner explicitly requests no timeout at five minutes; optimize speed",
         "Behavior": "Five minute target only; preparation and review share a runner; model twenty minute execution safety limit; CI and queue gates unchanged",
-        "Verification": "Local publisher process acceptance and policy checks; current-head CI and live deployment pending"
+        "Verification": "Local publisher process acceptance and policy checks; current-head CI and live deployment pending",
+        "QueueRepair": "Reload and reauthorize live comment after account queue; no request artifact dependency; separate protected acknowledgement outside account lock; completion can recover immutable workflow comment identity",
+        "QueueVerification": "25 publisher process and workflow policy checks passed locally; pedantic Zizmor passed; current-head remote CI and model review pending"
       }
     }
   ],

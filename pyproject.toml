@@ -93,6 +93,7 @@ dev = [
     "typing-extensions>=4.12",
     "types-pywin32>=312.0.0.20261104",
     "zizmor>=1.32.0",
+    "types-pyyaml==6.0.12.20250915",
 ]
 [tool.ruff]
 target-version = "py311"

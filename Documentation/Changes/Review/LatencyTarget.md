@@ -25,3 +25,12 @@ Remote workflow execution and live timing require deployment of the protected de
 Local verification: 24 publisher process cases passed, including late approval and late blocking findings.
 Steering passed for 18 affected Python files; scoped Pyright reported zero errors.
 The workflow Zizmor scan found no new findings, and generated planning freshness passed.
+
+## Queued request transport and acknowledgement
+
+The serialized review job reloads the original comment from GitHub and rechecks live authorization before preparation.
+Admission no longer publishes a request artifact, so its retention cannot expire while the account job waits.
+A separate protected acknowledgement job runs after credential-free admission and outside the account concurrency lock.
+It revalidates the comment before obtaining the reaction token and never reads account authentication.
+The completion reaction can recover the admitted comment identity from the immutable workflow event when no input snapshot exists.
+A workflow policy check verifies these graph and transport boundaries through the existing test suite.
