@@ -1,4 +1,5 @@
 import hashlib as HashTools
+import json as JsonTools
 import os as OsTools
 import subprocess as ProcessTools
 import sys as SysTools
@@ -17,14 +18,17 @@ def BuildProof(
     Sources: list[dict[str, object]],
     FileNames: list[str],
 ) -> dict[str, object]:
+    SourceNames = ObjectMap(
+        ObjectMap(
+            JsonTools.loads(
+                ReadBlob(Revision, "Documentation/Planning/Generated/Manifest.json")
+            )
+        )["SourceHashes"]
+    )
     ChangedInputs = {
         str(Source["path"]): Source
         for Source in Sources
-        if Source["path"]
-        in (
-            "Documentation/Planning/Links.json",
-            "Documentation/Planning/PullRequests.json",
-        )
+        if Source["path"] in SourceNames
     }
     if any("omitted" in Source for Source in ChangedInputs.values()):
         raise ValueError("Planning inputs lack full review coverage")
