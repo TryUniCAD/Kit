@@ -53,6 +53,9 @@ function FindReferences(manifest, args, readBlob) {
     scanned_from: args.start,
     scanned_to: cursor,
     total_sources: sources.length,
+    unavailable_sources: manifest.entries.filter(
+      (entry) => entry.revision === args.revision && entry.unavailable,
+    ).length,
     next: cursor < sources.length ? cursor : null,
   };
   if (Buffer.byteLength(JSON.stringify(result)) > 14000)

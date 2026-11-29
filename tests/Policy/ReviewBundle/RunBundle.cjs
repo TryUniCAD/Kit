@@ -63,6 +63,8 @@ async function RunBundle() {
       write(name, `${name}\n`);
     write("Old.py", "shared line\n".repeat(30) + "before rename\n");
     write("Deleted.py", "deleted source\n");
+    write("UnrelatedLarge.bin", "");
+    fs.truncateSync(path.join(root, "UnrelatedLarge.bin"), 134217729);
     git(["add", "."]);
     git(["commit", "-qm", "before"]);
     const before = git(["rev-parse", "HEAD"]);
@@ -120,12 +122,18 @@ async function RunBundle() {
       renameManifest.required.includes(renamed.sources.target_destination),
     );
     assert.ok(summary.bytes > 900000);
+    assert.equal(summary.required_unavailable_count, 0);
     const manifest = JSON.parse(
       fs.readFileSync(path.join(root, "Bundle/Manifest.json")),
     );
     assert.ok(
       Object.values(manifest.blobs).some((blob) => blob.bytes > 160000),
     );
+    const unavailable = manifest.entries.find(
+      (entry) => entry.path === "UnrelatedLarge.bin",
+    );
+    assert.match(unavailable.unavailable, /128 MiB/);
+    assert.equal(manifest.blobs[unavailable.oid].bytes, 134217729);
     const receipt = path.join(root, "Reads.jsonl");
     const child = spawn(
       "node",
@@ -154,6 +162,14 @@ async function RunBundle() {
         );
       });
     assert.ok((await call("initialize", {})).result.capabilities.tools);
+    assert.ok(
+      (
+        await call("tools/call", {
+          name: "read",
+          arguments: { id: unavailable.id, start: 0, length: 4096 },
+        })
+      ).error,
+    );
     assert.equal((await call("tools/list", {})).result.tools.length, 4);
     let referenceCursor = 0;
     const references = [];
@@ -272,6 +288,59 @@ async function RunBundle() {
     );
     assert.ok(prepared.bundle.required > 80);
     fs.rmSync(path.join(root, "ReviewInput"), { recursive: true, force: true });
+    const originalRequest = fs.readFileSync(
+      path.join(root, "Request.json"),
+      "utf8",
+    );
+    const oversizedRequest = JSON.parse(originalRequest);
+    oversizedRequest.FileList = [
+      { filename: "UnrelatedLarge.bin", status: "modified" },
+    ];
+    write("Request.json", JSON.stringify(oversizedRequest));
+    const oversized = collect("RequiredOversized");
+    assert.equal(oversized.required_unavailable_count, 1);
+    const oversizedReceipt = path.join(root, "OversizedReads.jsonl");
+    fs.writeFileSync(
+      oversizedReceipt,
+      JSON.stringify({ manifest: oversized.sha256 }) + "\n",
+    );
+    assert.throws(() =>
+      validate("RequiredOversized", oversizedReceipt, oversized.sha256),
+    );
+    const forged = fs.readFileSync(receipt, "utf8").trim().split("\n");
+    forged[0] = JSON.stringify({ manifest: oversized.sha256 });
+    forged.push(
+      JSON.stringify({ id: unavailable.id, start: 0, end: 134217729 }),
+    );
+    fs.writeFileSync(oversizedReceipt, forged.join("\n") + "\n");
+    assert.throws(() =>
+      validate("RequiredOversized", oversizedReceipt, oversized.sha256),
+    );
+    fs.mkdirSync(path.join(root, "ReviewInput"));
+    const unavailableContext = JSON.parse(
+      execFileSync(
+        process.env.KIT_BUNDLE_PYTHON,
+        [
+          "-c",
+          preparation.replace(
+            "files=ReadChanges(request['Evidence'])",
+            "files=request['FileList']",
+          ),
+          registry,
+        ],
+        {
+          cwd: root,
+          encoding: "utf8",
+          env: { ...process.env, PYTHONPATH: path.dirname(scripts) },
+          timeout: 120000,
+        },
+      ),
+    );
+    assert.equal(unavailableContext.input_complete, false);
+    assert.equal(unavailableContext.omitted_file_count, 1);
+    fs.rmSync(path.join(root, "ReviewInput"), { recursive: true, force: true });
+
+    fs.writeFileSync(path.join(root, "Request.json"), originalRequest);
     if (process.env.KIT_DIRECT_CODEX && process.env.KIT_DIRECT_CATALOG) {
       const request = JSON.parse(
         fs.readFileSync(path.join(root, "Request.json")),

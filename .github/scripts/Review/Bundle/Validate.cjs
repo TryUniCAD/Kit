@@ -54,7 +54,12 @@ for (const line of lines) {
 }
 for (const id of required) {
   const entry = entries.get(id);
-  if (!entry || entry.type !== "blob" || !manifest.blobs[entry.oid])
+  if (
+    !entry ||
+    entry.type !== "blob" ||
+    !manifest.blobs[entry.oid] ||
+    manifest.blobs[entry.oid].unavailable
+  )
     throw Error("Required source missing");
   const info = manifest.blobs[entry.oid];
   const reads = (ranges.get(entry.oid) || []).sort((a, b) => a[0] - b[0]);

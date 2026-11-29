@@ -296,7 +296,7 @@
       "Source": "Documentation/Changes/Review/Context/CompleteReviewInputs.md",
       "Branch": "fix/reviewer-complete-context-root-20261129",
       "Exit": "All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately",
-      "Blocker": "Administrator-authorized four-PR queue cycle: #385 merged at 7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61; #416 integrates new main and awaits refreshed CI/review/queue acceptance; #411 and #412 await sequential integration; native project sync lacks read:project",
+      "Blocker": "Four-PR merge cycle: #385 merged; #416 oversized optional source repair passes real-process checks (7.56s) and awaits refreshed runtime/CI/review/queue acceptance; #411/#412 await integration after #416; native project sync lacks read:project",
       "Evidence": "Documentation/Changes/Review/Context/CompleteReviewInputs.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/416",
       "VerificationRevision": "6f4ce46781a55b6de825d9486928b84994bc7531"

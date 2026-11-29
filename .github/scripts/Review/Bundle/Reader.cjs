@@ -45,6 +45,8 @@ function integer(value, maximum) {
 function blob(entry) {
   if (entry.type !== "blob" || !/^[a-f0-9]{40}$/.test(entry.oid))
     throw Error("Not a readable blob");
+  if (manifest.blobs[entry.oid]?.unavailable)
+    throw Error("Source is explicitly unavailable within trusted capacity");
   const bytes = zlib.gunzipSync(safeRead(`blobs/${entry.oid}`), {
     maxOutputLength: 134217728,
   });

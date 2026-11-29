@@ -50,6 +50,34 @@ for (const revision of revisions) {
     )
     .split("\0")
     .filter(Boolean);
+  const blobs = tree.filter((row) => row.split(" ")[1] === "blob");
+  const sizes = new Map(
+    blobs.length
+      ? execFileSync(
+          "git",
+          [
+            "cat-file",
+            "--batch-check=%(objectname) %(objecttype) %(objectsize)",
+          ],
+          {
+            input:
+              blobs.map((row) => row.split("\t")[0].split(" ")[2]).join("\n") +
+              "\n",
+            encoding: "utf8",
+            maxBuffer: 134217728,
+            timeout: 30000,
+          },
+        )
+          .trim()
+          .split("\n")
+          .map((row) => {
+            const match = /^([a-f0-9]{40}) (blob|commit) ([0-9]+)$/.exec(row);
+            if (!match || !Number.isSafeInteger(Number(match[3])))
+              throw Error("Invalid Git object size");
+            return [match[1], Number(match[3])];
+          })
+      : [],
+  );
   for (const row of tree) {
     const match = /^(\d+) (blob|commit) ([a-f0-9]{40})\t([\s\S]+)$/.exec(row);
     if (!match) throw Error("Unsupported Git tree entry");
@@ -65,11 +93,7 @@ for (const revision of revisions) {
     identities.set(`${revision}\0${name}`, id);
     objects.set(id, oid);
     if (type !== "blob" || manifest.blobs[oid]) continue;
-    const info = StoreBlob(oid, root, cache);
-    total += info.bytes;
-    if (total > 17179869184)
-      throw Error("Complete source bundle exceeds trusted storage capacity");
-    manifest.blobs[oid] = info;
+    manifest.blobs[oid] = { bytes: sizes.get(oid) };
   }
 }
 const required = new Set();
@@ -137,6 +161,30 @@ const policy = policies.map((name) => {
   return { path: name, id };
 });
 manifest.required = [...required];
+const needed = new Set(manifest.required.map((id) => objects.get(id)));
+for (const [oid, metadata] of Object.entries(manifest.blobs).sort(
+  (a, b) => Number(needed.has(b[0])) - Number(needed.has(a[0])),
+)) {
+  const unavailable =
+    metadata.bytes > 134217728
+      ? "Source exceeds the 128 MiB reader capacity"
+      : total + metadata.bytes > 17179869184
+        ? "Source exceeds the remaining bundle storage capacity"
+        : null;
+  if (unavailable) {
+    manifest.blobs[oid] = { ...metadata, text: false, unavailable };
+    continue;
+  }
+  manifest.blobs[oid] = StoreBlob(oid, root, cache);
+  total += metadata.bytes;
+}
+for (const entry of manifest.entries) {
+  if (manifest.blobs[entry.oid]?.unavailable)
+    entry.unavailable = manifest.blobs[entry.oid].unavailable;
+}
+const unavailable = manifest.entries.filter(
+  (entry) => required.has(entry.id) && entry.unavailable,
+);
 const content = JSON.stringify(manifest);
 fs.writeFileSync(path.join(root, "Manifest.json"), content, {
   flag: "wx",
@@ -149,6 +197,9 @@ process.stdout.write(
     blobs: Object.keys(manifest.blobs).length,
     bytes: total,
     required: manifest.required.length,
+    required_unavailable: unavailable,
+    required_unavailable_count: new Set(unavailable.map((entry) => entry.path))
+      .size,
     generated_unverified: manifest.generated_unverified,
     policy,
     files,

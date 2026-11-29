@@ -1,5 +1,5 @@
 Review the proposed change using the supplied input and the restricted review_source tools.
-The complete immutable repository snapshots are available in the source bundle, including changed files, dependencies, policies and committed evidence.
+The source bundle inventories the complete immutable repository snapshots, including changed files, dependencies, policies and committed evidence. Sources beyond trusted capacity are explicitly marked unavailable in inventory and reference discovery. If unavailable context is necessary for a material assessment, report incomplete coverage.
 Use inventory with query and revision to locate sources, read to consume complete before, after and target snapshots, search for literal references within a source, and references to find callers across all tracked text at a revision. Follow every relevant continuation cursor; a page is not an exhaustive search.
 The files inventory includes every changed path without a file-count cutoff. Null source identities mean that snapshot has no file, as for additions and deletions.
 Read every required source and policy identity in full using successive byte ranges before claiming complete coverage. Read returns readable UTF-8 text and exact base64 bytes; binary bytes alone do not establish semantic qualification.

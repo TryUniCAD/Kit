@@ -51,8 +51,8 @@ def BuildBundle(
     BundleData = ObjectMap(JsonTools.loads(Result.stdout))
     Context["bundle"] = BundleData
     Context["files"] = BundleData.pop("files")
-    Context["omitted_file_count"] = 0
-    Context["input_complete"] = True
+    Context["omitted_file_count"] = BundleData["required_unavailable_count"]
+    Context["input_complete"] = BundleData["required_unavailable_count"] == 0
     Context["policy"] = (
         "Read the required policy identities through the restricted source reader before reviewing"
     )
