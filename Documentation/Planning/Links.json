@@ -294,8 +294,13 @@
       "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md",
       "Branch": "t3/unified-cad-pr-review",
       "Exit": "Real context CLI verifies exact before and after bytes for DependencyTiers.svg Gantt.svg and Tasks.md with unchanged trusted generator and fully supplied changed inputs; negative tampering and dependency controls refuse coverage; current revision CI and configured approval",
-      "Blocker": "Implementation and process verification pending; native project scopes unavailable; shared queue baseline repairs remain separately owned by PR413",
-      "Boundary": "Extends deterministic view eligibility only; does not ship PR409 source budget changes or change source limits score requirements trust checks or queue gates"
+      "Blocker": "Local process verification passed at c0d50ee691b72b30775e4a55680f13cebb3b9650; current revision remote CI configured approval queue acceptance and deployment pending; native project scopes unavailable; shared queue baseline repairs remain separately owned by PR413",
+      "Boundary": "Extends deterministic view eligibility only; does not ship PR409 source budget changes or change source limits score requirements trust checks or queue gates",
+      "Verification": {
+        "Revision": "c0d50ee691b72b30775e4a55680f13cebb3b9650",
+        "Process": "10 passed in 88.26 seconds with Python 3.14.7; baseline two output eligibility fails the new pressure scenario in 15.01 seconds; regular output tampering and symlink refusal included",
+        "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md"
+      }
     },
     {
       "Id": "ReviewerCloudflare",
