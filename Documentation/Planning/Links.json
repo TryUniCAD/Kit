@@ -283,6 +283,21 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "ReviewerViewCoverage",
+      "Name": "Exact reconstruction for omitted generated planning views",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Parent": "ReviewerCoverage",
+      "Dependencies": ["ReviewerCoverage"],
+      "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md",
+      "Branch": "t3/unified-cad-pr-review",
+      "Exit": "Real context CLI verifies exact before and after bytes for DependencyTiers.svg Gantt.svg and Tasks.md with unchanged trusted generator and fully supplied changed inputs; negative tampering and dependency controls refuse coverage; current revision CI and configured approval",
+      "Blocker": "Implementation and process verification pending; native project scopes unavailable; shared queue baseline repairs remain separately owned by PR413",
+      "Boundary": "Extends deterministic view eligibility only; does not ship PR409 source budget changes or change source limits score requirements trust checks or queue gates"
+    },
+    {
       "Id": "ReviewerCloudflare",
       "Name": "Free webhook acknowledgement and fast hosted account review",
       "Status": "active",

@@ -1394,5 +1394,15 @@
       "checksState": "passing",
       "updatedAt": "2026-11-27T13:32:04Z"
     }
-  ]
+  ],
+  "BoundedSelectionObservation": {
+    "ObservedOn": "2026-11-29",
+    "ScopeId": "ReviewerViewCoverage",
+    "DefaultBranchRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+    "ParentDelivery": "https://github.com/TryUniCAD/Kit/pull/408",
+    "AffectedDelivery": "https://github.com/TryUniCAD/Kit/pull/409",
+    "AffectedHead": "6d0b5ef0eaf6b7d86711422e63f6946a27efa4ac",
+    "AffectedChecks": "69 passed with no pending or failed checks; bot review commented 3 of 5 incomplete for three omitted generated views",
+    "HistoricalInventory": "Existing rows retain their original observation; this bounded selection does not refresh their evidence"
+  }
 }

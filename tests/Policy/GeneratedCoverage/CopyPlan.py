@@ -28,6 +28,19 @@ def CopyPlan(
     LinkPath = TempPath / "Documentation/Planning/Links.json"
     LinkData = JsonTools.loads(LinkPath.read_text())
     LinkData["ExtraTasks"][0]["Blocker"] += " Coverage process boundary verification"
+    if CaseName.startswith("view"):
+        LinkData["ExtraTasks"].append(
+            {
+                "Id": "ViewProcessFixture",
+                "Name": "Generated view process fixture",
+                "Status": "active",
+                "Owner": "process fixture",
+                "Dependencies": [],
+                "Source": "Documentation/Planning/README.md",
+                "Exit": "Synthetic process input only",
+                "Area": "Infrastructure",
+            }
+        )
     WriteCount = LinkPath.write_text(JsonTools.dumps(LinkData, indent=2) + "\n")
     assert WriteCount > 0
     ProcessInfo = ProcessTools.run(
