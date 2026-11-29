@@ -14,7 +14,7 @@ explicit; no human owner was inferred for Hoplite. Runtime fields for the three
 known planning scopes retain Local Codex and the actual parent branch/session.
 Unclaimed future work remains unassigned.
 
-The cleanup removed 473 exact historical forecast pairs and preserved 142 manual
+The later cleanup run removed 473 exact historical forecast pairs and preserved 142 manual
 or unknown schedules. No feature delivery dates were inferred. The unassigned view
 uses native `no:assignee status:Todo` filtering.
 
@@ -35,3 +35,13 @@ missing records, duplicates, incomplete metadata, status mismatches or assigned 
 items. It records 142 In Progress, 4,754 Todo and 30 Done. PR #392 is now recorded
 as a merged delivery; broader feature qualification remains unchanged. Assignment
 readback verifies 123 mappings, with no blocked mappings and 48 explicit unknowns.
+
+## Preserved cleanup history
+
+[The earlier receipt](../../Planning/ForecastRemovalEarlier.json) is retained byte
+for byte from the original base, including its 115 removals, prior 502 and timeout.
+[The later receipt](../../Planning/ForecastRemoval.json) independently records 473
+additional removals. Its zero prior count describes that isolated run. The two
+item sets do not overlap: [the history manifest](../../Planning/ForecastRemovalHistory.json)
+records all 588 unique removals and hashes both receipts. The final summary now
+reports this cumulative total without replacing either run or its failure evidence.

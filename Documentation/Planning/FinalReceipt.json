@@ -83,10 +83,14 @@
   ],
   "UnknownHumanMappingPolicy": "Preserved unassigned; no inferred Hoplite human ownership",
   "ForecastRemoval": {
-    "ExactHistoricalPairsCleared": 473,
+    "ExactHistoricalPairsCleared": 588,
     "ManualOrUnknownSchedulesPreserved": 142,
     "Errors": [],
-    "Partial": {}
+    "Partial": {},
+    "EarlierReceiptPairs": 115,
+    "LaterReceiptPairs": 473,
+    "History": "Documentation/Planning/ForecastRemovalHistory.json",
+    "FailureHistory": "Documentation/Planning/ForecastRemovalEarlier.json"
   },
   "RuntimeScopes": [
     "PlanningViews",
