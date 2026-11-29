@@ -56,3 +56,16 @@ Both verified the two large generated board files after the focused register mov
 Other generated views still exceeded the available context space.
 The focused record therefore improves coverage but does not establish automatic approval.
 Current-head configured review remains an explicit blocker.
+
+## Focused review preparation
+
+The process scenario passed again on exact source revision `c5408dc7bf2b14ac0089bfef936a0fc3c44c3775`: one test in 18.94 seconds with Python 3.14.7.
+All 69 remote PR checks passed on that revision, while native review remained COMMENTED, 3/5 and incomplete.
+The eight omitted generated views and the missing caller context remained genuine approval blockers.
+
+The follow-up preserves the trusted-base historical PR inventory byte-for-byte and retains the superseded full snapshot at `c5408dc7bf2b14ac0089bfef936a0fc3c44c3775`.
+The [scoped forge observation](../../../../Planning/CaptureRepairObservation.json) records this task's live delivery, repair owner, checks and unfinished acceptance without restamping the broader inventory.
+The [focused recovery guide](../../../../Tasks/SolidWorksCaptureRecovery.md) retains the bounded usage and limits while the shared research CLI guide stays unchanged from the trusted base.
+See the [complete snapshot budget gotcha](../../../../Gotchas/Research/Planning/FocusedRepairGuides.md).
+No source or test code changes in this documentation follow-up.
+Context verification, current-head CI, native approval and merge-group acceptance remain pending.

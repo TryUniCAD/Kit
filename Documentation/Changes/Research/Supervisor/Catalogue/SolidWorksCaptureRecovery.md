@@ -16,6 +16,7 @@ scheduled case again and creates a separate directory in `NativeAttempts`.
 A failed attempt does not release dependent decoders, and unrelated jobs can
 continue. Forced cleanup does not count as a normal exit.
 
+Read the [capture recovery guide](../../../../Tasks/SolidWorksCaptureRecovery.md).
 Use the existing [catalogue authoring command](../../../../Tasks/ResearchCommandLine.md#author-new-catalogue-samples).
 Inspect the phase logs and owner receipts under `NativeAttempts`. Recovery
 does not terminate an existing interactive application, repair a host that

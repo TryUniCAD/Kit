@@ -294,8 +294,9 @@
       "Branch": "codex/capture-resilience",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/381",
       "Exit": "Real controller and supervisor process scenarios cover unrelated failure before first RPC loss and rejection after repeated RPC loss; current head CI and configured approval; native capture acceptance remains open",
-      "Blocker": "Source code and process tests unchanged from c5408dc; all 69 PR checks passed there; scoped inventory refresh and complete review context verification in progress; current-head configured approval and merge-group acceptance remain pending; native project scopes unavailable",
-      "Verification": "Actual controller and supervisor process scenario passed on Python 3.14.7 in 23.37 seconds at code revision 6ace52426b895d550f4a10813e359e8734ddabfa; all nonreview PR checks passed on that head; native CAD acceptance and queue execution remain unclaimed"
+      "Blocker": "Exact c5408dc process scenario passed again in 18.94 seconds and all 69 PR checks passed; focused guide and scoped forge observation preserve shared historical inventory without changing source code; context replay and fresh current-head review pending; native project scopes unavailable; native queue and CAD acceptance unclaimed",
+      "Verification": "Actual controller and supervisor process scenario passed on Python 3.14.7 in 23.37 seconds at code revision 6ace52426b895d550f4a10813e359e8734ddabfa; all nonreview PR checks passed on that head; native CAD acceptance and queue execution remain unclaimed",
+      "ForgeObservation": "Documentation/Planning/CaptureRepairObservation.json"
     },
     {
       "Id": "ReviewerCloudflare",
