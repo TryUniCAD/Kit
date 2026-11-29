@@ -287,15 +287,15 @@
       "Name": "Free webhook acknowledgement and fast hosted account review",
       "Status": "active",
       "Owner": "jdharcourt",
-      "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
+      "Agent": "T3 Code Codex session feat/reviewer-live-deployment-20261129",
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
       "Dependencies": ["ReviewerInline"],
       "Source": "Documentation/Changes/Review/CloudflareAccountReviewer.md",
-      "Branch": "feat/reviewer-inline-findings-20261128",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
+      "Branch": "feat/reviewer-live-deployment-20261129",
+      "DeliveryPR": "",
       "Exit": "Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee",
-      "Blocker": "Free Worker and app webhook configured; actual signed GitHub ping passed in 0.49 seconds; current head CI review and protected default branch merge precede dispatch activation and live comment review acceptance",
+      "Blocker": "Deployment is live; three hosted finding reviews and public digest reuse passed. Clean approval and subsequent nonapproving reassessment wait on the repaired never merge fixture current CI; project sync unavailable",
       "RequestedRuntime": {
         "ModelSource": "AccountReview in canonical reviewer registry",
         "ServiceTier": "priority",
@@ -304,7 +304,7 @@
         "ScopeReview": "Trace provided caller context and bounded project requirements without inventing broader acceptance or speculative defects"
       },
       "Hosting": "Cloudflare Workers Free webhook and standard public repository GitHub hosted runners; GHCR only stores public digest pinned runtime images; no paid containers or reserved runners",
-      "Verification": "SDK 1.9.6 disabled deployment version 3d30d6c6-eb89-4bb3-a4e5-c6b75c7806ff passes live health 200 unsigned 401 and signed ping 200 with security headers; seven local workerd scenarios pass; no model or paid runtime used",
+      "Verification": "Observed app acknowledgement in three and four seconds; native finding reviews in 159 and 164 seconds; isolated model and credential persistence passed; public image manifest and trusted source hashes verified without account credentials",
       "DeployedEvidence": "Documentation/Changes/Review/CloudflareWebhookEvidence.json",
       "CredentialAuthorization": "Owner explicitly authorized the existing app private signing key as a Cloudflare secret on 2026-11-29; Codex account auth remains GitHub only",
       "CiRepair": {
@@ -321,7 +321,25 @@
         "Repair": "Contained file channels and command values; seven day dependency cooldown and mature SDK; nonroot image and health check; public checksum classification with real detector controls",
         "Status": "Local process and static checks pass; current revision full security audit and native publisher API acceptance remain pending",
         "Evidence": "Documentation/Changes/Review/SecurityAuditRepair.md"
-      }
+      },
+      "LiveDeployment": {
+        "Source": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+        "WorkerVersion": "83279916-a626-4319-8b71-8cad447fe286",
+        "DispatchEnabled": true,
+        "Receipt": "Documentation/Changes/Review/CloudflareLiveDeployment.json",
+        "EvidenceBranch": "feat/reviewer-live-deployment-20261129",
+        "PublicImageVerified": true,
+        "CompletedFindingTrials": [46255782018, 46255982588, 46256777293],
+        "CleanApproval": "pending actual acceptance",
+        "HostedCachedImageReuseVerified": true
+      },
+      "ImplementationDelivery": {
+        "PullRequest": "https://github.com/TryUniCAD/Kit/pull/410",
+        "SourceRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+        "Branch": "feat/reviewer-inline-findings-20261128",
+        "Boundary": "Implementation merged; actual clean approval and reassessment acceptance remain open"
+      },
+      "LiveEvidenceSource": "Documentation/Changes/Review/CloudflareLiveDeployment.md"
     },
     {
       "Id": "ReviewerLatency",
@@ -336,8 +354,8 @@
       "Branch": "feat/reviewer-inline-findings-20261128",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
       "Exit": "Measured webhook acknowledgement and bounded model runtime with expiry preventing late approval; GitHub queue delay remains an explicit limitation; visible failure and credential persistence verified",
-      "Blocker": "Owner confirmed free webhook plus standard GitHub hosted runners; no free reserved runner capacity; live latency remains unmeasured and five minute successful completion cannot be guaranteed",
-      "Evidence": "Actual prior GitHub-hosted review took 260 seconds end to end with 18 seconds in model execution; Cloudflare migration timing remains unmeasured"
+      "Blocker": "Observed finding trials meet the requested review budget; clean approval and cached image path still need live acceptance; free runner scheduling remains variable",
+      "Evidence": "Actual signed Cloudflare trials acknowledged mentions in three and four seconds and published native reviews in 159 and 164 seconds; completed workflows took 200 and 196 seconds; no reserved runners or guaranteed latency"
     },
     {
       "Id": "ReviewerInline",

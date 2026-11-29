@@ -1,0 +1,100 @@
+{
+  "DeploymentSource": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+  "WorkerVersion": "83279916-a626-4319-8b71-8cad447fe286",
+  "WorkerUrl": "https://kit-review-webhook.jdharcourt123.workers.dev",
+  "DispatchEnabled": true,
+  "LegacyDispatcherEnabled": false,
+  "Execution": "Standard GitHub-hosted Actions runners",
+  "ModelConfiguration": "AccountReview in canonical ReviewBot.json",
+  "ImageBuildRun": 46255265676,
+  "Image": {
+    "Repository": "tryunicad/kit-review-runtime",
+    "ImageDigest": "sha256:0dd1d45612d5833955f12b92b7c69dbad5eb10577d9f67e6f00de64457c3d1f2",
+    "AnonymousManifestAccess": true,
+    "ManifestDigestMatches": true,
+    "User": "node",
+    "EnvironmentNames": [
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION",
+      "SSL_CERT_FILE",
+      "CODEX_CA_CERTIFICATE"
+    ],
+    "Healthcheck": ["CMD", "codex", "--version"],
+    "PrivateCredentialsUsed": false
+  },
+  "ImageSourceHashesVerified": true,
+  "SecretsOnCloudflare": [
+    "GitHub app private signing key",
+    "Webhook signing secret"
+  ],
+  "CodexAccountAuthOnCloudflare": false,
+  "AccountAuthInImageBuildInputs": false,
+  "Trials": [
+    {
+      "PullRequest": 401,
+      "Head": "4b9398aa460e8a3fab11388f4a62bdf417b084ac",
+      "Mention": 7254910734,
+      "MentionAt": "2026-11-29T11:08:48Z",
+      "AcknowledgedAt": "2026-11-29T11:08:51Z",
+      "DispatchAt": "2026-11-29T11:08:53Z",
+      "Run": 46255782018,
+      "ReviewNode": "PRR_kwDOTqO1f88AAAABa7516g",
+      "ReviewAt": "2026-11-29T11:11:27Z",
+      "ReviewSeconds": 159,
+      "WorkflowSeconds": 200,
+      "ModelSeconds": 9,
+      "State": "CHANGES_REQUESTED",
+      "Score": 3,
+      "Coverage": "incomplete",
+      "InlineFindings": 2,
+      "NativeCheck": "failure",
+      "LoginPersistence": "passed",
+      "Workflow": "success"
+    },
+    {
+      "PullRequest": 383,
+      "Head": "6c77c8065381dae493460a1d843ec4c304589198",
+      "Mention": 7254937575,
+      "MentionAt": "2026-11-29T11:11:08Z",
+      "AcknowledgedAt": "2026-11-29T11:11:12Z",
+      "Run": 46255982588,
+      "ReviewNode": "PRR_kwDOTqO1f88AAAABa76TEg",
+      "ReviewAt": "2026-11-29T11:13:52Z",
+      "ReviewSeconds": 164,
+      "WorkflowSeconds": 196,
+      "State": "CHANGES_REQUESTED",
+      "Score": 3,
+      "Coverage": "incomplete",
+      "NativeCheck": "failure",
+      "Workflow": "success"
+    },
+    {
+      "PullRequest": 398,
+      "Mention": 7255047014,
+      "AcknowledgedAt": "2026-11-29T11:20:45Z",
+      "Run": 46256777293,
+      "State": "CHANGES_REQUESTED",
+      "Head": "cc22eadb06daa508b51b2b4f513298ad95f3f33f",
+      "MentionAt": "2026-11-29T11:20:41Z",
+      "ReviewNode": "PRR_kwDOTqO1f88AAAABa78JRg",
+      "ReviewAt": "2026-11-29T11:23:21Z",
+      "ReviewSeconds": 160,
+      "WorkflowSeconds": 197,
+      "ModelSeconds": 11,
+      "Score": 3,
+      "Coverage": "incomplete",
+      "NativeCheck": "failure",
+      "Workflow": "success",
+      "ImagePath": "Verified public digest pulled successfully",
+      "ImageSetupSeconds": 20,
+      "ConflictingPRStillReviewed": true
+    }
+  ],
+  "AcceptanceStillPending": [
+    "Clean actual native approval",
+    "Actual non-approving reassessment after approval"
+  ],
+  "Limits": "Observed review timings do not guarantee free runner startup or completion; approval and parent completion are not claimed",
+  "HostedCachedImageReuseVerified": true
+}
