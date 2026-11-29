@@ -65,3 +65,11 @@ The reconstruction receipt now also retains actual before/after byte comparisons
 Black, Ruff, strict Mypy, Pyright and steering passed for the changed process harness; current-head remote checks and review remain separate pending gates.
 
 Restoring only the earlier five-path eligibility list makes the new positive pressure scenario fail with incomplete coverage in 21.70 seconds. The seven-path implementation was restored afterward.
+
+Additional exact rebuilds used Python 3.14.7, accepted base `638f5dadba5fcb9d540c06f1917916e84db5adb5`, the unchanged trusted generator and all 28 dependencies. Both builds exited zero. Each before and after byte stream was compared directly with its corresponding Git object; all comparisons were equal. Only the listed supported planning inputs changed.
+
+| proposed head                              | output          | before bytes / sha256                                                     | after bytes / sha256                                                      |
+| ------------------------------------------ | --------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `678a8a66b7971442e76202e9aa029a19b370bd8a` | `Gantt.html`    | 9203 / `d4aa0e6eb136ffbd06b4527d8e6d3e5a56e469225db819caf7855649e06bbf9b` | 9385 / `7a4ff20f2a838c7c2d9d2dd058e3db430ef79597f11e268ad52214ffbf1bea7e` |
+| `678a8a66b7971442e76202e9aa029a19b370bd8a` | `Manifest.json` | 2027 / `34af59072ee116f82d99c14fc515711d4dc7569532a42a03f29c7cebddf05c87` | 2027 / `da9231b4b1ee6501471a7fa2f2431edd2411f8fc64d2877cb19b120b986548c1` |
+| `151265849ffd7ffedacc7f91294b426d2c032395` | `Manifest.json` | 2027 / `34af59072ee116f82d99c14fc515711d4dc7569532a42a03f29c7cebddf05c87` | 2027 / `bf9ee7c423bd52127297234253fb26882f18e915789f129db5eeee9470c92412` |
