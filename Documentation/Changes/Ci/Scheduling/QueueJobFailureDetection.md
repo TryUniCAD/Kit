@@ -25,3 +25,8 @@ See [the open-run gotcha](../../../Gotchas/Ci/Scheduling/FailedJobOpenRun.md).
 ## Verification
 
 `tests/Policy/QueueAggregationTests.py::CheckPolling` runs `.github/scripts/CiReports.cjs` in a Node process against fake GitHub responses. In the new `job-failure` case, `Test suite / Shard (2)` fails while the workflow-runs read returns `304` and the queue run stays `in_progress`. `CI Agg` fails with exactly `CI failed: Test suite / Shard (2)`. The `plain` pacing expectations now include the job read. All 677 `tests/Policy` cases pass locally. Live timing needs a queue candidate after this change reaches `main`.
+
+The poller retains observed job failures across rate limits and delayed check
+visibility. It also detects skipped jobs unless the workflow allows that skip.
+The process polling fixtures exercise pagination and full-read rate limits,
+delayed checks, and both permitted and prohibited skips.

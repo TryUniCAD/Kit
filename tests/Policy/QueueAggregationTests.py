@@ -101,6 +101,8 @@ def TestQueueGate(CheckName: str, Verdict: str, CaseMode: str) -> None:
             False,
             ("CI failed: Merge queue acceptance", "poll 30 s", "detected 60 s"),
         ),
+        ("allowed-skip", True, ("gates 3; charged 1; reads 2",)),
+        *[(Name, False, ("CI failed: Test suite / Shard (2)",)) for Name in ("page-limit", "read-limit", "lag", "bad-skip")],
         (
             "job-failure",
             False,

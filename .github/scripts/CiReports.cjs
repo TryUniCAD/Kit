@@ -197,9 +197,7 @@ async function ConditionalRead(Github, Gate, Route, Parameters, Seed) {
 }
 
 // Queued jobs can hold a run open past the queue timeout, so a failed job must trigger a full read before its run completes.
-async function NewJobFailure(Github, Context, Gate, Run) {
-  Gate.failedJobs ??= new Set();
-  let Found = false;
+async function NewJobFailure(Github, Context, Gate, Run, Spec) {
   for (let Page = 1; ; Page += 1) {
     const { data: Data } = await ConditionalRead(
       Github,
@@ -217,15 +215,14 @@ async function NewJobFailure(Github, Context, Gate, Run) {
     for (const Job of Jobs) {
       if (
         Job.status !== "completed" ||
-        ["success", "skipped"].includes(Job.conclusion) ||
-        Gate.failedJobs.has(Job.id)
+        Job.conclusion === "success" ||
+        (Job.conclusion === "skipped" && Spec.skip?.includes(Job.name))
       )
         continue;
-      Gate.failedJobs.add(Job.id);
-      Found = true;
+      Gate.jobFailure = true;
     }
     if (Jobs.length < 100 || Page * 100 >= (Data.total_count ?? 0))
-      return Found;
+      return Gate.jobFailure ?? false;
   }
 }
 
@@ -265,10 +262,12 @@ async function QueueRunsSettled(Github, Context, Workflows, Gate) {
   for (const Run of Runs)
     if (
       Run.status !== "completed" &&
-      (await NewJobFailure(Github, Context, Gate, Run))
+      (await NewJobFailure(
+        Github, Context, Gate, Run, Workflows.get(Run.path?.split("@")[0]),
+      ))
     )
       Failed = true;
-  return Failed;
+  return Failed || Gate.jobFailure === true;
 }
 
 async function QueueDelay(Github, Context, Core, Gate) {
