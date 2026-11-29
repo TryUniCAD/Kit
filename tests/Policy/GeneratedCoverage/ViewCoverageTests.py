@@ -29,9 +29,11 @@ def CheckViews(TmpPath: Path, CaseName: str) -> None:
     assert ViewNames <= {Source["path"] for Source in Baseline["files"]}
     for Source in Baseline["files"]:
         if Source["path"] in ViewNames:
-            Source.update({"before": None, "after": None, "target": None})
+            Source.update(
+                {"before": None, "after": None, "target": None, "patch": None}
+            )
     Baseline["related_context"]["sources"] = []
-    BodyText = "b" * max(0, 896000 - len(JsonTools.dumps(Baseline).encode()))
+    BodyText = "b" * max(0, 880000 - len(JsonTools.dumps(Baseline).encode()))
     Result = RunViewContext(TmpPath, Revision, HeadSha, EnvState, BodyText)
     Context = JsonTools.loads(Result)
     assert len(Result.encode()) <= 900000

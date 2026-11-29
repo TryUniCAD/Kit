@@ -40,7 +40,13 @@ def RunViewContext(
                     "changed_files": len(FileNames),
                 },
                 "FileList": [
-                    {"filename": FileName, "status": "modified"}
+                    {
+                        "filename": FileName,
+                        "status": "modified",
+                        "patch": (
+                            "x" * 40000 if FileName.endswith("/Manifest.json") else None
+                        ),
+                    }
                     for FileName in FileNames
                 ],
                 "Settings": Settings,
