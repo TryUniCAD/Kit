@@ -128,6 +128,7 @@ jobs:
       queue: max
     outputs:
       run: ${{ steps.runtime.outputs.run }}
+      reused: ${{ steps.runtime.outcome == 'success' && steps.runtime.outputs.run == 'false' }}
       published: ${{ steps.publish.outcome == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 50
@@ -242,7 +243,7 @@ jobs:
           permission-pull-requests: write
           permission-checks: write
       - name: Publish failed native report when the workflow did not complete
-        if: needs.prepare.outputs.selected == 'true' && (needs.prepare.result != 'success' || (needs.prepare.outputs.ready == 'true' && needs.review.outputs.published != 'true'))
+        if: needs.prepare.outputs.selected == 'true' && (needs.prepare.result != 'success' || (needs.prepare.outputs.ready == 'true' && needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true'))
         env:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
         run: python .github/scripts/Review/FailReview.py
@@ -250,5 +251,5 @@ jobs:
         if: always() && steps.reaction-token.outcome == 'success'
         env:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
-          REVIEW_SUCCEEDED: ${{ needs.review.outputs.published == 'true' }}
+          REVIEW_SUCCEEDED: ${{ needs.review.outputs.published == 'true' || needs.review.outputs.reused == 'true' }}
         run: python .github/scripts/Review/ReactMention.py complete

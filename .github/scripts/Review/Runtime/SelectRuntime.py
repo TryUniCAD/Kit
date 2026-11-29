@@ -11,7 +11,6 @@ from Runtime.ReadDeadline import ReadDeadline
 # queued duplicate mention requests must not rotate account credentials after their native receipt exists
 def SelectRuntime() -> None:
     Context = ObjectMap(JsonTools.loads(Path("ReviewInput/Context.json").read_text()))
-    ReadDeadline(Context, 40)
     Evidence = ObjectMap(Context["evidence"])
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     PullData = CheckPull(RepoName, Evidence)
@@ -25,6 +24,8 @@ def SelectRuntime() -> None:
     )
     Settings = ObjectMap(Config["AccountReview"])
     ShouldRun = not HasMention(RepoName, str(Evidence["head_sha"]), CommentId, Settings)
+    if ShouldRun:
+        ReadDeadline(Context, 40)
     with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write(f"run={'true' if ShouldRun else 'false'}\n")
 

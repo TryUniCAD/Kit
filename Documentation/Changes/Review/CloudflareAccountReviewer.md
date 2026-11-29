@@ -8,6 +8,9 @@ It rechecks the comment, author, repository, installation, permissions and PR th
 An acknowledgement means review was queued, rather than that the model started.
 Failed dispatch replaces progress with a failure reaction and returns a retryable response.
 Workflow comment concurrency and native receipts deduplicate repeated deliveries.
+An already-handled receipt is a completed request rather than a failed new publication.
+Its completion reaction is read from the existing registered native review; no new approval is inferred.
+Expiry still blocks new model work, while receipt reuse does not become a timeout failure.
 
 Cloudflare holds the webhook secret and GitHub App signing key, but receives no Codex account authentication.
 Codex executes on standard GitHub-hosted Linux runners using the protected account environment.
