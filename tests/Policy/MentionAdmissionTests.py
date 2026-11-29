@@ -59,7 +59,7 @@ def CheckMentionCli(CaseName: str) -> None:
         Comment["body"] = "Please inspect this later"
     if CaseName == "long":
         Comment["body"] = Command + " " * 129
-    with TempTools.TemporaryDirectory() as TempName:
+    with TempTools.TemporaryDirectory(dir=RootPath) as TempName:
         TempPath = Path(TempName)
         WriteCount = (TempPath / "Event.json").write_text(JsonTools.dumps(EventData))
         assert WriteCount > 0

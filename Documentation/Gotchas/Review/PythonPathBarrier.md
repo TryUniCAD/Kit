@@ -7,6 +7,8 @@ Merge-group runs did not show the review-script findings, but full merge-queue a
 
 The Python query accepts a path only after a normalization call such as `os.path.realpath` followed by a guarding `startswith` check.
 Validate containment that way, as `.github/scripts/Review/TrustedPath.py` does.
+The query does not check where the prefix comes from, so a root taken from `RUNNER_TEMP` clears the alert without containing anything (`RUNNER_TEMP=/` accepts every path).
+Derive roots from trusted state, such as the script's own checkout and the runner layout beside it, and fail closed when the environment disagrees.
 Command-line injection has no such guard: only constant comparison or a modeled barrier on a strict allowlist validator clears it.
 Register any new validator in `PythonModels.yml` and in the barrier inventory in `tests/Policy/CodeqlPolicyTests.py`.
 Do not suppress or filter the query.

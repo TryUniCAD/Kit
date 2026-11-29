@@ -4,16 +4,14 @@ from pathlib import Path
 
 from ObjectMap import ObjectMap
 from Runtime.RunProcess import RunProcess
-from TrustedPath import TrustedPath
+from TrustedPath import RunnerTemp
 
 
 # account credentials belong only to the isolated model container and must never become review artifacts
 def RunModel() -> None:
     ContextText = Path("ReviewInput/Context.json").read_text()
     Runtime = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["review_runtime"])
-    AuthPath = TrustedPath(
-        OsTools.path.join(OsTools.environ["RUNNER_TEMP"], "ReviewAuth")
-    )
+    AuthPath = RunnerTemp() / "ReviewAuth"
     AuthPath.mkdir(mode=0o700)
     AuthFile = AuthPath / "auth.json"
     AuthFile.write_text(OsTools.environ["CODEX_AUTH_JSON"])

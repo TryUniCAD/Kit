@@ -40,7 +40,7 @@ def CheckReviewCli(CaseName: str) -> None:
                 "body": "Outside the reviewed change",
             }
         ]
-    with TempTools.TemporaryDirectory() as TempName:
+    with TempTools.TemporaryDirectory(dir=RootPath) as TempName:
         TempPath = Path(TempName)
         WriteCount = (TempPath / "Context.json").write_text(JsonTools.dumps(Context))
         assert WriteCount > 0
