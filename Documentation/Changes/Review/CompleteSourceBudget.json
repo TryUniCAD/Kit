@@ -95,5 +95,18 @@
       "input_complete": false
     },
     "approval_claimed": false
+  },
+  "RenameIdentityFollowup": {
+    "TestedRevision": "58b6577111ab7b436608a26da1e6cca0c86287d3",
+    "BeforeSourceRevision": "609e549aae5e14286261580e2958207f9b1c282f",
+    "BeforeCollectorBlob": "ebe232284aacb65fce1331a616c8167d0f1e4a26",
+    "BeforeControl": "All three real-Git rename cases failed on missing previous_path in1.24s; no limits or refusal assertions changed",
+    "AfterControl": "The same three cases passed1.26s; all20context/reconstruction process scenarios passed72.39s on Python3.14.7",
+    "ProcessCommand": "python -m pytest tests/Policy/ContextBudget tests/Policy/GeneratedCoverage/CoverageTests.py tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py tests/Policy/ReviewContextBudgetTests.py -q",
+    "Verified": "Real rename diff headers, old-path before/target blobs, new-path head blob, patch trimming, explicit budget omission and oversized-source refusal",
+    "AcceptedMainAfterTest": "da6ff081ae54bd782ab47ff19588c6e883993b0c; later accepted change is two documentation files only, without collector/test changes",
+    "StaticChecks": "Black Ruff strict Mypy Pyright and steering passed; three existing Pyright configuration notices retained",
+    "NativeCIAndQueue": "pending on published follow-up revision",
+    "NativeProjectSync": "unavailable"
   }
 }

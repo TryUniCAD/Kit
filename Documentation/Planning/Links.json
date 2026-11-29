@@ -989,7 +989,7 @@
       "Owner": "Codex swarm root 01a22333-c91a-7753-a913-6ea8091aebc5 retained; jdharcourt owns bounded omission repair",
       "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
       "Runner": "OpenAI",
-      "Blocker": "A historical review also reports rename identity lost after patch trimming; root is adding real rename pressure/refusal regression coverage before clearing that verdict. Current main integrated; native project sync unavailable.",
+      "Blocker": "Rename identity is now retained through trimming, generated receipts and explicit omissions; all20realcontext cases passed72.39s at58b6577111ab7b436608a26da1e6cca0c86287d3. Current-head remote CI, legacy review disposition, native queue acceptance and native project synchronization remain pending.",
       "FollowupEvidence": "Generated patch pressure reproduces incomplete coverage in the earlier collector; repaired collector and all seventeen context and reconstruction scenarios pass in 65.05 seconds on Python 3.14.7; scoped Mypy Black Ruff and steering pass; local Pyright bootstrap unavailable",
       "Dependencies": ["ReviewerHosted"],
       "Source": "Documentation/Changes/Review/CompleteSourceBudget.md",
@@ -997,7 +997,12 @@
       "Area": "Infrastructure",
       "Branch": "codex/review-complete-source-budget",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/409",
-      "IntegrationBase": "c6c52dc0c36b6a3a3b6c95691131605c31bc19d8"
+      "IntegrationBase": "da6ff081ae54bd782ab47ff19588c6e883993b0c",
+      "RenameVerification": {
+        "Revision": "58b6577111ab7b436608a26da1e6cca0c86287d3",
+        "Process": "20 passed72.39s Python3.14.7;3newrenamecases fail oldcollector and pass repairedcollector",
+        "Source": "Documentation/Changes/Review/RetainedRenamePaths.md"
+      }
     }
   ],
   "Dependencies": {
