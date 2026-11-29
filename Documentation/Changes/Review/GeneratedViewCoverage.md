@@ -49,3 +49,8 @@ This verifies scheduling through the shared planner, not complete-suite executio
 A separate production CLI replay at candidate `95fd2773d4e1110d0d52f99271744fee9376179c` used the unchanged default-branch reviewer at `8e6feaca7855b83d9b916168739249e0e69d2ff4`.
 It returned complete coverage with zero omissions in 885,924 encoded bytes; the earlier `1f57a328` input retained the `Tasks.md` omission under the same description.
 The collection receipt retains both context results and their limits; this local Git-derived request is not a byte-identical hosted request or native approval.
+
+PR #413 merged as `638f5dadba5fcb9d540c06f1917916e84db5adb5`.
+This delivery integrates that base while retaining its canonical path validation, review gates and deployed-runtime records.
+Generated conflicts are rebuilt from the merged source inputs with the unchanged generator.
+Earlier process and context receipts remain bound to their recorded revisions; the integrated head requires fresh checks and native review.
