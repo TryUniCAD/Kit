@@ -69,3 +69,10 @@ The [focused recovery guide](../../../../Tasks/SolidWorksCaptureRecovery.md) ret
 See the [complete snapshot budget gotcha](../../../../Gotchas/Research/Planning/FocusedRepairGuides.md).
 No source or test code changes in this documentation follow-up.
 Context verification, current-head CI, native approval and merge-group acceptance remain pending.
+
+Candidate `7b2eaa32d882a31885b3b7c8db6a914fd227c4a6` reduces the trusted collector's omissions to `Tasks.md` alone: 871,247 encoded bytes, still explicitly incomplete.
+The description also supplies the full unchanged `ResourceOccupancy.py` and `StoreRead.py` contracts, with pinned Git identities.
+An experiment using only PR #414's two eligibility modules with the unchanged trusted generator returns complete coverage in 871,613 bytes, including exact before/after reconstruction for `Tasks.md`.
+The [process and context receipt](SolidWorksCaptureReviewContext.json) retains revisions, omissions, collector identities and limits.
+This experiment is not deployed policy and does not establish native approval.
+PR #414's approval, native queue acceptance and protected deployment therefore remain a review prerequisite; PR #381 is not a Git stack on that branch.
