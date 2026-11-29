@@ -19,3 +19,5 @@ The old observation remains pinned at `1f57a328cdeb0c14790c9b1207df82cc741c4538`
 This preserves ownership and dated evidence while removing unrelated source duplication; it changes neither source caps nor the coverage gate.
 
 After main integration, PR #398 also omitted Manifest.json and PR #409 omitted Gantt.html. Exact reconstruction eligibility must cover those explicit outputs before claiming that this repair clears their full coverage gaps. Neither an earlier three-view receipt nor a generated filename alone establishes coverage of these additional files.
+
+Combining the view fixture with lossless sharing of identical target snapshots changes its pressure calculation. Counting a duplicated target that the collector can share leaves enough room for some raw views, so the test no longer exercises their reconstruction or tamper refusal. Size the pressure input using the shared representation while retaining all seven receipt assertions and every tamper refusal assertion. The initial combined run at `e2fb7bd59671af6053bb898d9eea67c1b463f815` exposed this interaction: 24 process cases passed and two pressure cases failed.
