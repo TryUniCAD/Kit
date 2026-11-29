@@ -28,6 +28,9 @@ at task start, at every planning state change and before handoff.
 Set the project's native Status to In Progress before work starts and to Done only
 after the claimed exit has revision-bound evidence. Keep blocked work explicit.
 Completed bounded children do not complete their parent feature or version matrix.
+Review each PR against its claimed bounded delivery. An unfinished parent scope or
+an explicitly unclaimed acceptance stage is not alone a defect in that delivery.
+Retain all applicable evidence requirements and never infer broader acceptance.
 Update native GitHub Assignees to the verified accounts responsible for claimed
 scopes and delivery PRs. Retain assignees on Done items for ownership history and
 update them explicitly at handoff. Keep the exact runtime/session in Agent and the
@@ -135,10 +138,18 @@ read its complete standards index and every applicable rule before coding.
   folder that it recorded is unchanged. Every other test executes on the candidate.
 - Read every entry in `Reviewers` from
   [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json), the sole
-  source of reviewer identities, report names, and exact request comments.
-  When review is due under the skill's timing rules, submit each entry's
-  `Comment` verbatim once per accepted head unless that reviewer already has
-  a request or review for that head. Verify every responding
+  source of reviewer identities, report names, and trigger configuration.
+  Review is mention only. Opening reopening pushing editing or marking a PR
+  ready does not itself start a model review. When the bounded work is nearly
+  ready needs approval or is being prepared for merge post one whole configured
+  `AccountReview.MentionCommands` entry as a new PR comment. Inspect an existing
+  current head request before posting to avoid duplicates. After repairs request
+  review again when the revision is ready. Code approval does not wait for CI;
+  all CI gates remain required before queue enrollment or merge.
+  A workflow dispatch retry must name an authorized unhandled comment with input
+  `comment`; bare PR numbers or legacy CI run inputs do not authorize review.
+  Never invoke removed reviewers or their slash commands.
+  Verify every responding
   account/app and reviewed SHA, and address all findings. Every configured
   reviewer must pass all its native reports and submit an actual `APPROVED`
   review on the current head before the PR is ready. Missing, pending, failed,
@@ -146,6 +157,22 @@ read its complete standards index and every applicable rule before coding.
   not substitute for approval. Keep reviewer names and identifiers only in that
   JSON. No human or code-owner approval is required by this workflow. Report
   unavailable review evidence and independently enforced requirements separately.
+  Large generated planning outputs count as covered only after exact reconstruction
+  with the unchanged trusted default-branch generator and fully reviewed changed
+  inputs. Require matching before and after bytes, a current trusted merge base,
+  and unchanged remaining generator dependencies. A filename, hash alone, omitted
+  source, failed rebuild, stale base or changed generator never establishes coverage.
+  Keep such reviews partial and block approval when these requirements are unmet.
+  Present published reviews with a clear native verdict, a score out of five,
+  explicit coverage, findings grouped by P1/P2/P3 and collapsible verification
+  details. Preserve the canonical receipt markers used for request deduplication.
+  Attach applicable findings to native diff conversations with code context and
+  resolution controls. P1 and P2 findings block approval; P3 suggestions remain
+  advisory and may accompany approval. Require evidence for blocking defects,
+  not optional polish or speculative concerns. Coverage, scope, minimum score,
+  revision checks still qualify approval. CI is an independent merge gate and does not block code approval. Partial coverage or a
+  low score alone produces a neutral review without approval. Separately enforced
+  conversation-resolution requirements remain applicable.
 - `jdharcourt` and `odinglynn` are repository-policy administrators with merge
   privileges. Either may explicitly authorize agent queue enrollment, auto-merge,
   or merging under the existing readiness gates. Verify the requester’s GitHub

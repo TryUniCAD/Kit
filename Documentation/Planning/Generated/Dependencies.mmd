@@ -74,6 +74,23 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  ReviewerViewCoverage["ReviewerViewCoverage: Exact reconstruction for omitted generated planning views"]
+  ReviewerCoverage --> ReviewerViewCoverage
+  ReviewerCloudflare["ReviewerCloudflare: Free webhook acknowledgement and fast hosted account review"]
+  ReviewerInline --> ReviewerCloudflare
+  ReviewerLatency["ReviewerLatency: Immediate mention response and bounded review runtime"]
+  ReviewerInline --> ReviewerLatency
+  ReviewerInline["ReviewerInline: Native inline findings and mention driven advisory approval"]
+  ReviewerPresentation["ReviewerPresentation: Readable native review verdicts findings and verification"]
+  ReviewerCoverage["ReviewerCoverage: Verified generated planning coverage for account reviews"]
+  ReviewerHosted["ReviewerHosted: Hosted reviewer runtime and message lifecycle acceptance"]
+  ReviewerContinuous["ReviewerContinuous: Review each proposed revision independently of approval gates"]
+  ReviewerLiveEvidence["ReviewerLiveEvidence: Live review base and mergeability qualification"]
+  ReviewerReactions["ReviewerReactions: Mention review lifecycle reactions"]
+  ReviewerRuntime["ReviewerRuntime: Explicit default review model and reasoning"]
+  ReviewerBranding["ReviewerBranding: Organization reviewer app name and logo"]
+  ReviewerMentions["ReviewerMentions: Trusted collaborator mention review requests"]
+  AccountReviewer["AccountReviewer: Account authenticated review and GitHub App approval"]
   PlanningViews["PlanningViews: Repository planning register and dependency Gantt"]
   FusionRevolveContrast["FusionRevolveContrast: Unequal two-sided construction-axis revolve contrasts"]
   UiInspector["UiInspector: Local decoded-document and evidence inspector"]
@@ -93,4 +110,7 @@ flowchart LR
   AgentDispatch["AgentDispatch: Direct local and Hoplite agent dispatch"]
   A03 --> AgentDispatch
   UiPlanning --> AgentDispatch
+  ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
+  ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
+  ReviewerHosted --> ReviewerPatchBudget
   A05c-FusionOffsetReader20261127["A05c-FusionOffsetReader20261127: Bounded signed offset circular SDK and CLI reader"]
