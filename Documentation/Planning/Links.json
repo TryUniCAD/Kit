@@ -995,7 +995,12 @@
       "Branch": "codex/automation-register-pr288-status",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/367",
       "ForgeObservation": "Documentation/Planning/RegisterRefreshObservation.json",
-      "Blocker": "Queue candidate a42472a45ac737758aa4aac000a50796523714c3 failed valid reconstruction with stale generated baseline; repair verification and native project synchronization pending"
+      "Blocker": "All seven real context reconstruction/refusal cases pass after regeneration; current-head remote CI, native queue acceptance and native project synchronization remain pending",
+      "Verification": {
+        "Revision": "392b2530afc937188f6fbb719e6ea0f2a36e0fad",
+        "Process": "7 passed in45.74s Python3.14.7 with unchanged production proof and all refusal assertions",
+        "Source": "Documentation/Changes/Research/Automation/RegisterFreshnessVerification.json"
+      }
     }
   ],
   "Dependencies": {
