@@ -25,16 +25,18 @@ PR #402 added `ReviewRequest.yml`, whose `pull_request_target` job is the accoun
 CI aggregation deliberately excludes automated review, so `CiReports.cjs` never reports it.
 The test fixture, however, expected every pull-request-triggered workflow.
 The reviewer registry now names the dispatcher as `AccountReview.RequestWorkflow`.
-The fixture excludes the registry's reviewer workflows in the same way it already excludes the aggregate workflow.
+The fixture still feeds every registry reviewer workflow run and job into the aggregator, as GitHub returns them, but with a `failure` conclusion. It excludes them only from the expected aggregate.
+The harness asserts that CI still passes and that no review job URL is reported, so a regression that lets the dispatcher affect CI health fails the suite.
 CI aggregation itself is unchanged.
 
 ## Verification
 
-- CodeQL CLI 2.27.6 with `--threat-model=local`, both repository Python suites and the repository model pack, run on the review scripts: 22 findings before, none after.
+- [Audit run 46210048376](https://github.com/TryUniCAD/Kit/actions/runs/46210048376) on `ed73abc` passed `Analyze python` ("CodeQL reported no findings") and the complete test suite. Later commits add only tests and this entry, and each later head needs its own audit.
+- Local CodeQL CLI 2.27.6 with `--threat-model=local`, both repository Python suites and the repository model pack, run on the review scripts at `ed73abc`: 22 findings before, none after.
   The remaining local `py/possible-timing-attack-against-hash` result is excluded by repository configuration.
   The earlier local `py/command-line-injection` result at `Runtime/RunProcess.py:9`, which CI did not report, is also gone because the credential directory no longer comes from an environment variable.
 - The new process-level `tests/Policy/Review/BoundaryTests.py` runs the real `Admit.py` with output paths inside the checkout, outside it, through traversal, through a symlink escape and with `RUNNER_TEMP=/`. Only the inside path is accepted, and nothing is written outside. It also runs the real `PollMentions.py` with a recording `gh` program on `PATH`: a valid repository reaches `gh` with the exact route, while option-like, traversal, encoded-traversal (`%2e%2e`) and encoded-separator (`%2f`) repository names are rejected before `gh` runs.
 - The CodeQL policy, reviewer aggregation, CI report, account review, mention admission, generated coverage and boundary tests pass locally. The two aggregation modules failed on `main` before this change.
-- The full merge-queue audit is pending. The PR records its run and exact revision once it completes; this entry claims no remote audit result.
+- The new `tests/Policy/Review/LayoutTests.py` rebuilds the GitHub runner layout (`<work>/Kit/Kit` and `<work>/_temp`) from the real sources. It runs the real `Admit.py`, `RunModel.py`, `Validate.py` and `SaveAuth.py` processes in workflow order, with recording `docker` and `gh` programs and the runner's event and file-command paths. It checks the output, the `0600` credential file under `_temp/ReviewAuth`, the exact `/auth` bind mount, the report validation, secret persistence through `gh secret set` and credential deletion. It also checks that a mismatched `RUNNER_TEMP` fails closed. A protected hosted review still runs only from the default branch after merge, so it is not claimed here.
 
 See [Python path barriers](../../Gotchas/Review/PythonPathBarrier.md) and [review dispatcher aggregation](../../Gotchas/Review/DispatcherAggregation.md).

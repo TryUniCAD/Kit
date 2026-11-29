@@ -1,0 +1,134 @@
+import json as JsonTools
+import os as OsTools
+import shutil as ShellTools
+import subprocess as ProcessTools
+import sys as SysTools
+import tempfile as TempTools
+from pathlib import Path
+
+# the hosted runner layout is rebuilt from these real repository sources
+KRootPath = Path(__file__).resolve().parents[3]
+
+# recording programs replace docker and gh so the real scripts run without credentials or network access
+KRecorderText = """import json, os, sys
+Arguments = sys.argv[1:]
+with open(os.environ["RECORD_LOG"], "a") as LogFile:
+    LogFile.write(json.dumps({"tool": os.path.basename(sys.argv[0]), "args": Arguments, "input": sys.stdin.read()}) + "\\n")
+for Index, Value in enumerate(Arguments):
+    if Value.startswith("type=bind,") and ",dst=/output" in Value:
+        Source = Value.split("src=", 1)[1].split(",dst=", 1)[0]
+        with open(os.path.join(Source, "Report.json"), "w") as ReportFile:
+            ReportFile.write(os.environ["RECORD_REPORT"])
+"""
+
+# the account file content is synthetic so persistence can be checked byte for byte
+KAuthText = JsonTools.dumps(
+    {"auth_mode": "chatgpt", "tokens": {"refresh_token": "layout"}}
+)
+
+# the model report must match the context revisions so validation exercises its accepting path
+KReport: dict[str, object] = {
+    "head": "a" * 40,
+    "base": "b" * 40,
+    "complete": True,
+    "scope_matches": True,
+    "score": 4,
+    "summary": "Hosted layout smoke",
+    "findings": [],
+}
+
+
+# the github runner keeps the checkout at work repo repo and file commands under work temp
+def BuildLayout(TempPath: Path) -> tuple[Path, Path, dict[str, str]]:
+    CheckoutPath = TempPath / "work" / "Kit" / "Kit"
+    RunnerPath = TempPath / "work" / "_temp"
+    for SourceName in (".github/scripts/Review", ".agents/skills/standard-pr-practice"):
+        _ = ShellTools.copytree(KRootPath / SourceName, CheckoutPath / SourceName)
+    (RunnerPath / "_github_workflow").mkdir(parents=True)
+    (RunnerPath / "_runner_file_commands").mkdir()
+    (TempPath / "tools").mkdir()
+    for ToolName in ("docker", "gh"):
+        _ = (TempPath / "tools" / ToolName).write_text(
+            f"#!{SysTools.executable}\n{KRecorderText}"
+        )
+        (TempPath / "tools" / ToolName).chmod(0o755)
+    _ = (RunnerPath / "_github_workflow/event.json").write_text("{}")
+    (CheckoutPath / "ReviewInput").mkdir()
+    _ = (CheckoutPath / "ReviewInput/Context.json").write_text(
+        JsonTools.dumps(
+            {
+                "evidence": {"head_sha": "a" * 40, "base_sha": "b" * 40},
+                "files": [{"path": "Source.py"}],
+                "review_runtime": {"model": "layout", "reasoning_effort": "low"},
+            }
+        )
+    )
+    return (
+        CheckoutPath,
+        RunnerPath,
+        {
+            **OsTools.environ,
+            "PATH": f"{TempPath / 'tools'}{OsTools.pathsep}{OsTools.environ['PATH']}",
+            "RUNNER_TEMP": str(RunnerPath),
+            "GITHUB_EVENT_NAME": "schedule",
+            "GITHUB_EVENT_PATH": str(RunnerPath / "_github_workflow/event.json"),
+            "GITHUB_OUTPUT": str(RunnerPath / "_runner_file_commands/set_output_1"),
+            "GITHUB_REPOSITORY": "TryUniCAD/Kit",
+            "CODEX_AUTH_JSON": KAuthText,
+            "RECORD_LOG": str(TempPath / "Calls.jsonl"),
+            "RECORD_REPORT": JsonTools.dumps(KReport),
+        },
+    )
+
+
+# each review step runs as its own process exactly as the workflow invokes it
+def RunStep(
+    CheckoutPath: Path, Environment: dict[str, str], StepArgs: list[str]
+) -> ProcessTools.CompletedProcess[str]:
+    return ProcessTools.run(
+        [
+            SysTools.executable,
+            str(CheckoutPath / ".github/scripts/Review" / StepArgs[0]),
+            *StepArgs[1:],
+        ],
+        cwd=CheckoutPath,
+        env=Environment,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=60,
+    )
+
+
+# every hosted review step must resolve its event output credential and report paths inside the github runner layout
+def CheckLayout() -> None:
+    with TempTools.TemporaryDirectory() as TempName:
+        CheckoutPath, RunnerPath, Environment = BuildLayout(Path(TempName))
+        for StepArgs in (
+            ["Admit.py"],
+            ["RunModel.py"],
+            ["Validate.py", "ReviewOutput/Report.json", "ReviewInput/Context.json"],
+        ):
+            Result = RunStep(CheckoutPath, Environment, StepArgs)
+            assert Result.returncode == 0, (StepArgs, Result.stderr)
+        AuthFile = RunnerPath / "ReviewAuth/auth.json"
+        assert AuthFile.read_text() == KAuthText
+        assert AuthFile.stat().st_mode & 0o777 == 0o600
+        Result = RunStep(CheckoutPath, Environment, ["SaveAuth.py"])
+        assert Result.returncode == 0, Result.stderr
+        assert not AuthFile.exists()
+        OutputText = Path(Environment["GITHUB_OUTPUT"]).read_text()
+        assert OutputText == "allowed=true\n"
+        Records = [
+            JsonTools.loads(LogLine)
+            for LogLine in Path(Environment["RECORD_LOG"]).read_text().splitlines()
+        ]
+        assert [Record["tool"] for Record in Records] == ["docker", "gh"]
+        AuthMount = f"type=bind,src={RunnerPath / 'ReviewAuth'},dst=/auth"
+        assert AuthMount in Records[0]["args"]
+        assert Records[1]["args"][:3] == ["secret", "set", "CODEX_AUTH_JSON"]
+        assert Records[1]["input"] == KAuthText
+        Environment["RUNNER_TEMP"] = str(Path(TempName) / "elsewhere")
+        Result = RunStep(CheckoutPath, Environment, ["RunModel.py"])
+        assert Result.returncode != 0
+        assert "disagrees with the checkout layout" in Result.stderr, Result.stderr

@@ -97,6 +97,8 @@ Aggregate({
       throw new Error(
         `CI jobs missing from the aggregate: ${Missing.map((Check) => Check.name).join(", ")}`,
       );
+    if (Inputs.ReviewUrls.some((Url) => Reported.has(Url)))
+      throw new Error("Automated review jobs leaked into the CI aggregate");
   })
   .catch((Failure) => {
     process.stderr.write(`${Failure.message}\n`);
