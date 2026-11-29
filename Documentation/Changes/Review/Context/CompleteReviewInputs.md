@@ -25,3 +25,7 @@ Current-head CI, configured review, merge-group acceptance and protected default
 ## Rename destination coverage
 
 The required live target identities include both the original and destination paths of a rename when present. The process fixture adds an independently changed target destination and verifies that its identity is required. The real collector process regression passed locally; the separate model-delivery finding remains open.
+
+## Removed reconstruction inputs
+
+Removed or unavailable changed planning inputs cannot participate in exact reconstruction. The verifier now rejects them explicitly before staging the rebuild, preserving the complete raw bundle for review instead of raising an uncaught missing-field error. The real-process regression removes the SDK scope register alongside changed generated outputs and verifies that reconstruction remains unqualified while the previous source remains readable. The removal and supported-input process checks both passed locally.

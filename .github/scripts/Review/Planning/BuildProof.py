@@ -30,7 +30,12 @@ def BuildProof(
         for Source in Sources
         if Source["path"] in SourceNames
     }
-    if any("omitted" in Source for Source in ChangedInputs.values()):
+    if any(
+        "omitted" in Source
+        or Source.get("status") == "removed"
+        or not isinstance(Source.get("after"), str)
+        for Source in ChangedInputs.values()
+    ):
         raise ValueError("Planning inputs lack full review coverage")
     with TemporaryDirectory(prefix="KitReviewPlanning") as WorkDir:
         RootPath = Path(WorkDir)
