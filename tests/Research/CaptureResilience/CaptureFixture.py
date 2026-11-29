@@ -9,6 +9,7 @@ from types import ModuleType
 from tests.Research.SessionRunner import ReadInput, WriteResult
 from tests.Research.Supervisor.SessionRoot import SessionRoot
 from tests.Research.SupervisorClient import KRepoRoot
+from tests.Research.CaptureResilience.SelectMode import SelectMode
 
 
 # use an actual child process in place of the windows launcher and its job handle
@@ -73,20 +74,9 @@ def RunCapture() -> int:
     Input = ReadInput(SessionPath, Packet["inputs"]["case"])
     assert Input == b"capture inputs"
     JobInfo = Packet["job"]
-    ModeName = JobInfo["options"]["mode"]
-    if ModeName in ("runner-rpc", "shutdown-rpc", "shutdown-always-rpc"):
-        if Packet["attempt"] == 1:
-            if ModeName == "runner-rpc":
-                return 42
-            ModeName = "shutdown"
-        elif Packet["attempt"] == 2 or ModeName == "shutdown-always-rpc":
-            ModeName = "rpc"
-        else:
-            ModeName = "ok"
-    elif Packet["attempt"] > 1 and ModeName != "always-rpc":
-        ModeName = "ok"
-    elif ModeName == "always-rpc":
-        ModeName = "rpc"
+    ModeName = SelectMode(JobInfo["options"]["mode"], Packet["attempt"])
+    if ModeName is None:
+        return 42
 
     _ = OsLayer.environ.setdefault("SystemRoot", str(SessionPath))
     System.path.insert(0, str(KRepoRoot / "re/automation"))

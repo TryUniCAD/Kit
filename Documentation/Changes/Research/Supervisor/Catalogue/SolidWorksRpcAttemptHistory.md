@@ -19,3 +19,8 @@ Remote PR CI and merge-group execution remain pending.
 No native SOLIDWORKS run or CAD acceptance is claimed.
 
 The bounded planning task is `CaptureRpcRecovery`, delivered through PR #381.
+
+The first remote steering pass rejected the expanded fixture's declaration size.
+Failure sequences now live in a focused `SelectMode` module.
+The changed three-file steering check and Black check pass locally.
+The same process scenario passed after the split: one test in 23.37 seconds on Python 3.14.7.
