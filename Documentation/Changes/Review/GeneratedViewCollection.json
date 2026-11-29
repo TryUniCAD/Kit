@@ -71,5 +71,19 @@
       }
     ],
     "Limits": "Not byte-identical to the hosted request; no native approval or deployed eligibility extension claimed"
+  },
+  "ExpandedCollection": {
+    "SourceRevision": "b2b6912406bfb564261265a363d9157f299dcda8",
+    "CollectedCount": 8241,
+    "ShardCount": 7,
+    "ReusedCount": 0,
+    "Cases": [
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[views]",
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewtamper]",
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewsymlink]",
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewmanifest]",
+      "tests/Policy/GeneratedCoverage/ViewCoverageTests.py::CheckViews[viewhtml]"
+    ],
+    "Limits": "Actual full collection and shared planner execution; fixture refinements preserve these case identifiers; complete suite execution and queue acceptance remain pending"
   }
 }

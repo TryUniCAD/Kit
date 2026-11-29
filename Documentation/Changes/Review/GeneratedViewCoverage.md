@@ -55,4 +55,13 @@ This delivery integrates that base while retaining its canonical path validation
 Generated conflicts are rebuilt from the merged source inputs with the unchanged generator.
 Earlier process and context receipts remain bound to their recorded revisions; the integrated head requires fresh checks and native review.
 
-The integrated reviews identified two additional omissions: PR #398 review6103646880 omits Manifest.json, and PR #409 review6103650922 also omits Gantt.html. Both outputs now use the same unchanged exact reconstruction proof. New real process refusal cases alter each output after generation. The existing revision-bound receipts retain their earlier scope; expanded pressure and refusal verification remains pending.
+The integrated reviews identified two additional omissions: PR #398 review6103646880 omits Manifest.json, and PR #409 review6103650922 also omits Gantt.html. Both outputs now use the same unchanged exact reconstruction proof. New real process refusal cases alter each output after generation. The existing revision-bound receipts retain their earlier scope; revision-bound expanded pressure and refusal verification is recorded below.
+
+At `21db2924958c1fc0ebf3ba0c445fbeb0f9c9aeb4`, the five expanded view-pressure/refusal scenarios passed in 95.23 seconds and the seven existing scenarios passed separately in 58.16 seconds.
+The real status-change fixture changes all supported views without changing unrelated dependency Markdown, so pressure exercises the seven eligible outputs together.
+An earlier task-addition fixture also changed unrelated Markdown and did not isolate that contract; its failed checks were not accepted as successful verification.
+Full shared collection/planning retained 8,241 cases across seven shards, including all five new-case identifiers exactly once without reuse.
+The reconstruction receipt now also retains actual before/after byte comparisons for the manifest on PR #398 and the HTML/manifest outputs on PR #409, using accepted base `638f5dad` and unchanged generator/dependencies.
+Black, Ruff, strict Mypy, Pyright and steering passed for the changed process harness; current-head remote checks and review remain separate pending gates.
+
+Restoring only the earlier five-path eligibility list makes the new positive pressure scenario fail with incomplete coverage in 21.70 seconds. The seven-path implementation was restored afterward.

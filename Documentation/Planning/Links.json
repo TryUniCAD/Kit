@@ -294,7 +294,7 @@
       "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md",
       "Branch": "t3/unified-cad-pr-review",
       "Exit": "Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval",
-      "Blocker": "Native review398 omitsManifest and409 additionallyomitsGanttHtml; extend bounded eligibility and real process controls; current-head CI native approval queue acceptance deployment and native project synchronization remain pending",
+      "Blocker": "Expanded scope verifies seven explicit outputs; five pressure and refusal process scenarios passed95.23s and seven existing scenarios passed58.16s at21db2924958c1fc0ebf3ba0c445fbeb0f9c9aeb4; actual398manifest and409html rebuilt before and after byte for byte; current-head CI native approval queue acceptance deployment and native project sync pending",
       "Boundary": "Explicit exact reconstruction eligibility for DependencyTiers.svg Gantt.svg Gantt.html Tasks.md and Manifest.json in addition to the existing two BoardData outputs; unchanged trusted generator complete inputs regular files and byte equality; no limits score gate or queue relaxation",
       "Verification": {
         "Revision": "c0d50ee691b72b30775e4a55680f13cebb3b9650",
