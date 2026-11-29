@@ -81,7 +81,6 @@ KCommandBarriers = frozenset(
             "convert",
             "Member[Security].Member[ProgramBoundary].Member[GetFreecadPath].ReturnValue",
         ),
-        ("Security", "Member[CheckRoute].Member[CheckRoute].ReturnValue"),
     )
 )
 

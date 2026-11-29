@@ -109,7 +109,7 @@ def RunStep(
 # every hosted review step must resolve its event output credential and report paths inside the github runner layout
 def CheckLayout() -> None:
     with TempTools.TemporaryDirectory() as TempName:
-        CheckoutPath, RunnerPath, Environment = BuildLayout(Path(TempName))
+        CheckoutPath, _, Environment = BuildLayout(Path(TempName))
         Refused = RunStep(CheckoutPath, Environment, ["Admit.py"])
         assert Refused.returncode != 0
         assert "escapes its fixed workspace roots" in Refused.stderr
@@ -142,11 +142,18 @@ def CheckLayout() -> None:
         assert AuthMount in Records[0]["args"]
         assert Records[1]["args"][:3] == ["secret", "set", "CODEX_AUTH_JSON"]
         assert Records[1]["input"] == KAuthText
-        AuthFile.parent.rmdir()
-        OutsidePath = Path(TempName) / "elsewhere"
-        OutsidePath.mkdir()
-        AuthFile.parent.symlink_to(OutsidePath, target_is_directory=True)
-        Result = RunStep(CheckoutPath, Environment, ["RunModel.py"])
-        assert Result.returncode != 0
-        assert not list(OutsidePath.iterdir())
-        assert "FileExistsError" in Result.stderr, Result.stderr
+        CheckSymlink(CheckoutPath, Environment, AuthFile, Path(TempName))
+
+
+# authentication storage must not follow a symlink outside the checkout
+def CheckSymlink(
+    CheckoutPath: Path, Environment: dict[str, str], AuthFile: Path, TempPath: Path
+) -> None:
+    AuthFile.parent.rmdir()
+    OutsidePath = TempPath / "elsewhere"
+    OutsidePath.mkdir()
+    AuthFile.parent.symlink_to(OutsidePath, target_is_directory=True)
+    Result = RunStep(CheckoutPath, Environment, ["RunModel.py"])
+    assert Result.returncode != 0
+    assert not list(OutsidePath.iterdir())
+    assert "FileExistsError" in Result.stderr, Result.stderr
