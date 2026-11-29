@@ -1,332 +1,20 @@
 {
-  "ObservedOn": "2026-11-29",
+  "ObservedOn": "2026-11-28",
   "Repository": "TryUniCAD/Kit",
   "Purpose": "Refreshed open PR collision inventory with retained historical closed deliveries required by scope links; authors are contacts rather than scope owners; checks and approvals need fresh revision evidence",
   "PullRequests": [
     {
-      "number": 413,
-      "title": "fix(review): ignore superseded CI aggregates before approval",
-      "url": "https://github.com/TryUniCAD/Kit/pull/413",
+      "number": 410,
+      "title": "feat(review): add native inline findings and advisory approvals",
+      "url": "https://github.com/TryUniCAD/Kit/pull/410",
       "author": "jdharcourt",
-      "headBranch": "feat/reviewer-live-deployment-20261129",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T13:14:04Z"
-    },
-    {
-      "number": 366,
-      "title": "feat(solidworks): prepare offline blind-boss milestone candidates and tests",
-      "url": "https://github.com/TryUniCAD/Kit/pull/366",
-      "author": "usehoplite",
-      "headBranch": "hoplite/olynthos-8e5509c7",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T13:12:47Z"
-    },
-    {
-      "number": 374,
-      "title": "docs(research): inventory SOLIDWORKS sketch streams",
-      "url": "https://github.com/TryUniCAD/Kit/pull/374",
-      "author": "usehoplite",
-      "headBranch": "codex/sketch-stream-inventory",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T13:12:45Z"
-    },
-    {
-      "number": 379,
-      "title": "test: verify solidworks analytic carriers offline",
-      "url": "https://github.com/TryUniCAD/Kit/pull/379",
-      "author": "usehoplite",
-      "headBranch": "hoplite/solidworks-brep-carriers",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T13:12:44Z"
-    },
-    {
-      "number": 382,
-      "title": "feat(research): report offline timings and verify advisor opt-in",
-      "url": "https://github.com/TryUniCAD/Kit/pull/382",
-      "author": "usehoplite",
-      "headBranch": "codex/offline-research-metrics",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T13:09:41Z"
-    },
-    {
-      "number": 381,
-      "title": "fix(research): recover owned SOLIDWORKS capture sessions",
-      "url": "https://github.com/TryUniCAD/Kit/pull/381",
-      "author": "usehoplite",
-      "headBranch": "codex/capture-resilience",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:08:31Z"
-    },
-    {
-      "number": 385,
-      "title": "fix(ci): fail queue CI Agg as soon as a candidate job fails",
-      "url": "https://github.com/TryUniCAD/Kit/pull/385",
-      "author": "usehoplite",
-      "headBranch": "hoplite/sybaris-29ba7c65",
+      "headBranch": "feat/reviewer-inline-findings-20261128",
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T13:06:56Z"
-    },
-    {
-      "number": 200,
-      "title": "Read bounded SOLIDWORKS configuration master bridge",
-      "url": "https://github.com/TryUniCAD/Kit/pull/200",
-      "author": "odinglyn0",
-      "headBranch": "codex/solidworks-config-direct-owner",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:54Z"
-    },
-    {
-      "number": 314,
-      "title": "feat(research): prepare ordered P03 constrained Boss intent",
-      "url": "https://github.com/TryUniCAD/Kit/pull/314",
-      "author": "Stephen316",
-      "headBranch": "codex/p03-constrained-boss-intent",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:51Z"
-    },
-    {
-      "number": 367,
-      "title": "docs(research): reconcile the automation register with merged PR 288",
-      "url": "https://github.com/TryUniCAD/Kit/pull/367",
-      "author": "usehoplite",
-      "headBranch": "codex/automation-register-pr288-status",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:33Z"
-    },
-    {
-      "number": 368,
-      "title": "docs(solidworks): add feature-family and version coverage table",
-      "url": "https://github.com/TryUniCAD/Kit/pull/368",
-      "author": "usehoplite",
-      "headBranch": "codex/solidworks-family-version-coverage",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:31Z"
-    },
-    {
-      "number": 369,
-      "title": "docs(research): record SOLIDWORKS sketch dimension field search",
-      "url": "https://github.com/TryUniCAD/Kit/pull/369",
-      "author": "usehoplite",
-      "headBranch": "codex/sketch-dimension-fields",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:30Z"
-    },
-    {
-      "number": 370,
-      "title": "docs(research): audit the November 25 capture-failure records",
-      "url": "https://github.com/TryUniCAD/Kit/pull/370",
-      "author": "usehoplite",
-      "headBranch": "codex/nov25-capture-failures",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:28Z"
-    },
-    {
-      "number": 371,
-      "title": "docs(solidworks): admit the 2026 captured controls",
-      "url": "https://github.com/TryUniCAD/Kit/pull/371",
-      "author": "usehoplite",
-      "headBranch": "codex/v2026-control-admission",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:27Z"
-    },
-    {
-      "number": 372,
-      "title": "docs(research): group committed SOLIDWORKS unresolved decodes",
-      "url": "https://github.com/TryUniCAD/Kit/pull/372",
-      "author": "usehoplite",
-      "headBranch": "codex/nov25-unresolved-decodes",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:25Z"
-    },
-    {
-      "number": 373,
-      "title": "docs(research): SOLIDWORKS sketch circle and relation field candidates",
-      "url": "https://github.com/TryUniCAD/Kit/pull/373",
-      "author": "usehoplite",
-      "headBranch": "codex/sketch-circle-relation-fields",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:23Z"
-    },
-    {
-      "number": 378,
-      "title": "docs(solidworks): identify unresolved feature definition evidence",
-      "url": "https://github.com/TryUniCAD/Kit/pull/378",
-      "author": "usehoplite",
-      "headBranch": "offline/feature-definitions",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:11Z"
-    },
-    {
-      "number": 380,
-      "title": "Verify SOLIDWORKS sketch dimension record bindings",
-      "url": "https://github.com/TryUniCAD/Kit/pull/380",
-      "author": "usehoplite",
-      "headBranch": "offline-sketch-dimension-records",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:10Z"
-    },
-    {
-      "number": 365,
-      "title": "chore(deps-dev): bump ruff from 0.17.5 to 0.17.6",
-      "url": "https://github.com/TryUniCAD/Kit/pull/365",
-      "author": "dependabot",
-      "headBranch": "dependabot/uv/ruff-0.17.6",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:04Z"
-    },
-    {
-      "number": 412,
-      "title": "fix(review): clear latent review-script CodeQL findings and aggregation fixture failure",
-      "url": "https://github.com/TryUniCAD/Kit/pull/412",
-      "author": "usehoplite",
-      "headBranch": "fix/review-latent-codeql-aggregate",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T12:57:58Z"
-    },
-    {
-      "number": 398,
-      "title": "docs(planning): publish completed project import receipts",
-      "url": "https://github.com/TryUniCAD/Kit/pull/398",
-      "author": "jdharcourt",
-      "headBranch": "feat/planning-import-receipts-20261128",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T12:04:16Z"
-    },
-    {
-      "number": 397,
-      "title": "feat(cad): qualify Fusion draft and rim reads with measured CLI parity",
-      "url": "https://github.com/TryUniCAD/Kit/pull/397",
-      "author": "jdharcourt",
-      "headBranch": "feat/decoded-cad-read-write-20261127",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T11:21:43Z"
-    },
-    {
-      "number": 383,
-      "title": "docs: audit solidworks later-phase coverage",
-      "url": "https://github.com/TryUniCAD/Kit/pull/383",
-      "author": "usehoplite",
-      "headBranch": "hoplite/tegea-f1d4ae13--later-phases",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T11:13:52Z"
-    },
-    {
-      "number": 411,
-      "title": "fix(review): clear runtime security findings blocking the merge queue",
-      "url": "https://github.com/TryUniCAD/Kit/pull/411",
-      "author": "usehoplite",
-      "headBranch": "fix/review-runtime-scan-findings",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T00:48:29Z"
-    },
-    {
-      "number": 409,
-      "title": "fix(review): retain complete sources before redundant patches",
-      "url": "https://github.com/TryUniCAD/Kit/pull/409",
-      "author": "Stephen316",
-      "headBranch": "codex/review-complete-source-budget",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T23:23:13Z"
+      "checksState": "pending",
+      "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702"
     },
     {
       "number": 299,
@@ -337,7 +25,7 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
+      "reviewDecision": "approved",
       "checksState": "failing",
       "updatedAt": "2026-11-28T23:06:03Z"
     },
@@ -420,6 +108,32 @@
       "updatedAt": "2026-11-28T22:38:41Z"
     },
     {
+      "number": 409,
+      "title": "fix(review): retain complete sources before redundant patches",
+      "url": "https://github.com/TryUniCAD/Kit/pull/409",
+      "author": "Stephen316",
+      "headBranch": "codex/review-complete-source-budget",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-28T22:31:35Z"
+    },
+    {
+      "number": 401,
+      "title": "test(review): temporary live JSON contract review fixture",
+      "url": "https://github.com/TryUniCAD/Kit/pull/401",
+      "author": "jdharcourt",
+      "headBranch": "feat/reviewer-live-smoke-20261128",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-28T22:14:38Z"
+    },
+    {
       "number": 232,
       "title": "feat(solidworks): read bounded part material visuals",
       "url": "https://github.com/TryUniCAD/Kit/pull/232",
@@ -441,9 +155,22 @@
       "baseBranch": "codex/fusion-saved-cuboid-snapshot-ownership",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
+      "reviewDecision": "approved",
       "checksState": "failing",
       "updatedAt": "2026-11-28T21:48:38Z"
+    },
+    {
+      "number": 398,
+      "title": "docs(planning): publish completed project import receipts",
+      "url": "https://github.com/TryUniCAD/Kit/pull/398",
+      "author": "jdharcourt",
+      "headBranch": "feat/planning-import-receipts-20261128",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-28T21:11:33Z"
     },
     {
       "number": 261,
@@ -636,9 +363,204 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
+      "reviewDecision": "approved",
       "checksState": "failing",
       "updatedAt": "2026-11-28T19:46:29Z"
+    },
+    {
+      "number": 383,
+      "title": "docs: audit solidworks later-phase coverage",
+      "url": "https://github.com/TryUniCAD/Kit/pull/383",
+      "author": "usehoplite",
+      "headBranch": "hoplite/tegea-f1d4ae13--later-phases",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:26Z"
+    },
+    {
+      "number": 382,
+      "title": "feat(research): report offline timings and verify advisor opt-in",
+      "url": "https://github.com/TryUniCAD/Kit/pull/382",
+      "author": "usehoplite",
+      "headBranch": "codex/offline-research-metrics",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:23Z"
+    },
+    {
+      "number": 381,
+      "title": "fix(research): recover owned SOLIDWORKS capture sessions",
+      "url": "https://github.com/TryUniCAD/Kit/pull/381",
+      "author": "usehoplite",
+      "headBranch": "codex/capture-resilience",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:21Z"
+    },
+    {
+      "number": 380,
+      "title": "Verify SOLIDWORKS sketch dimension record bindings",
+      "url": "https://github.com/TryUniCAD/Kit/pull/380",
+      "author": "usehoplite",
+      "headBranch": "offline-sketch-dimension-records",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:18Z"
+    },
+    {
+      "number": 379,
+      "title": "test: verify solidworks analytic carriers offline",
+      "url": "https://github.com/TryUniCAD/Kit/pull/379",
+      "author": "usehoplite",
+      "headBranch": "hoplite/solidworks-brep-carriers",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:15Z"
+    },
+    {
+      "number": 378,
+      "title": "docs(solidworks): identify unresolved feature definition evidence",
+      "url": "https://github.com/TryUniCAD/Kit/pull/378",
+      "author": "usehoplite",
+      "headBranch": "offline/feature-definitions",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:13Z"
+    },
+    {
+      "number": 374,
+      "title": "docs(research): inventory SOLIDWORKS sketch streams",
+      "url": "https://github.com/TryUniCAD/Kit/pull/374",
+      "author": "usehoplite",
+      "headBranch": "codex/sketch-stream-inventory",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:10Z"
+    },
+    {
+      "number": 373,
+      "title": "docs(research): SOLIDWORKS sketch circle and relation field candidates",
+      "url": "https://github.com/TryUniCAD/Kit/pull/373",
+      "author": "usehoplite",
+      "headBranch": "codex/sketch-circle-relation-fields",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:07Z"
+    },
+    {
+      "number": 372,
+      "title": "docs(research): group committed SOLIDWORKS unresolved decodes",
+      "url": "https://github.com/TryUniCAD/Kit/pull/372",
+      "author": "usehoplite",
+      "headBranch": "codex/nov25-unresolved-decodes",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:05Z"
+    },
+    {
+      "number": 371,
+      "title": "docs(solidworks): admit the 2026 captured controls",
+      "url": "https://github.com/TryUniCAD/Kit/pull/371",
+      "author": "usehoplite",
+      "headBranch": "codex/v2026-control-admission",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:46:02Z"
+    },
+    {
+      "number": 370,
+      "title": "docs(research): audit the November 25 capture-failure records",
+      "url": "https://github.com/TryUniCAD/Kit/pull/370",
+      "author": "usehoplite",
+      "headBranch": "codex/nov25-capture-failures",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:45:59Z"
+    },
+    {
+      "number": 369,
+      "title": "docs(research): record SOLIDWORKS sketch dimension field search",
+      "url": "https://github.com/TryUniCAD/Kit/pull/369",
+      "author": "usehoplite",
+      "headBranch": "codex/sketch-dimension-fields",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:45:56Z"
+    },
+    {
+      "number": 368,
+      "title": "docs(solidworks): add feature-family and version coverage table",
+      "url": "https://github.com/TryUniCAD/Kit/pull/368",
+      "author": "usehoplite",
+      "headBranch": "codex/solidworks-family-version-coverage",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:45:53Z"
+    },
+    {
+      "number": 367,
+      "title": "docs(research): reconcile the automation register with merged PR 288",
+      "url": "https://github.com/TryUniCAD/Kit/pull/367",
+      "author": "usehoplite",
+      "headBranch": "codex/automation-register-pr288-status",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:45:51Z"
+    },
+    {
+      "number": 366,
+      "title": "feat(solidworks): prepare offline blind-boss milestone candidates and tests",
+      "url": "https://github.com/TryUniCAD/Kit/pull/366",
+      "author": "usehoplite",
+      "headBranch": "hoplite/olynthos-8e5509c7",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:45:48Z"
     },
     {
       "number": 364,
@@ -654,6 +576,19 @@
       "updatedAt": "2026-11-28T19:45:45Z"
     },
     {
+      "number": 314,
+      "title": "feat(research): prepare ordered P03 constrained Boss intent",
+      "url": "https://github.com/TryUniCAD/Kit/pull/314",
+      "author": "Stephen316",
+      "headBranch": "codex/p03-constrained-boss-intent",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:45:42Z"
+    },
+    {
       "number": 240,
       "title": "Write and read measured SOLIDWORKS 2026 distance chamfers",
       "url": "https://github.com/TryUniCAD/Kit/pull/240",
@@ -667,6 +602,19 @@
       "updatedAt": "2026-11-28T19:45:39Z"
     },
     {
+      "number": 200,
+      "title": "Read bounded SOLIDWORKS configuration master bridge",
+      "url": "https://github.com/TryUniCAD/Kit/pull/200",
+      "author": "odinglyn0",
+      "headBranch": "codex/solidworks-config-direct-owner",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T19:45:30Z"
+    },
+    {
       "number": 330,
       "title": "fix(research): preserve P03 keyword dimension order",
       "url": "https://github.com/TryUniCAD/Kit/pull/330",
@@ -675,7 +623,7 @@
       "baseBranch": "codex/p03-constrained-boss-candidate",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
+      "reviewDecision": "approved",
       "checksState": "failing",
       "updatedAt": "2026-11-28T19:10:39Z"
     },
@@ -743,6 +691,32 @@
       "reviewDecision": "review-required",
       "checksState": "passing",
       "updatedAt": "2026-11-28T00:17:02Z"
+    },
+    {
+      "number": 397,
+      "title": "feat(cad): qualify Fusion draft and rim reads with measured CLI parity",
+      "url": "https://github.com/TryUniCAD/Kit/pull/397",
+      "author": "jdharcourt",
+      "headBranch": "feat/decoded-cad-read-write-20261127",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-28T00:00:33Z"
+    },
+    {
+      "number": 385,
+      "title": "fix(ci): fail queue CI Agg as soon as a candidate job fails",
+      "url": "https://github.com/TryUniCAD/Kit/pull/385",
+      "author": "usehoplite",
+      "headBranch": "hoplite/sybaris-29ba7c65",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-27T18:27:54Z"
     },
     {
       "number": 120,
@@ -1135,33 +1109,17 @@
       "updatedAt": "2026-11-27T17:31:12Z"
     },
     {
-      "number": 410,
-      "title": "feat(review): add native inline findings and advisory approvals",
-      "url": "https://github.com/TryUniCAD/Kit/pull/410",
-      "author": "jdharcourt",
-      "headBranch": "feat/reviewer-inline-findings-20261128",
+      "number": 365,
+      "title": "chore(deps-dev): bump ruff from 0.17.5 to 0.17.6",
+      "url": "https://github.com/TryUniCAD/Kit/pull/365",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/ruff-0.17.6",
       "baseBranch": "main",
-      "state": "merged",
+      "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "pending",
-      "VerificationRevision": "fc73122c4267f0689f6c79ead94e269615abe4a4",
-      "HistoricalObservedOn": "2026-11-28"
-    },
-    {
-      "number": 401,
-      "title": "test(review): temporary live JSON contract review fixture",
-      "url": "https://github.com/TryUniCAD/Kit/pull/401",
-      "author": "jdharcourt",
-      "headBranch": "feat/reviewer-live-smoke-20261128",
-      "baseBranch": "main",
-      "state": "closed",
-      "isDraft": false,
-      "reviewDecision": "changes-requested",
       "checksState": "failing",
-      "updatedAt": "2026-11-28T22:14:38Z",
-      "HistoricalObservedOn": "2026-11-28",
-      "VerificationRevision": "be50a9f8c90c19ee52e45604c417bfae8b4b46d9"
+      "updatedAt": "2026-11-27T08:35:15Z"
     },
     {
       "number": 408,
@@ -1174,8 +1132,7 @@
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "failing",
-      "VerificationRevision": "f23994a8f3e47fed26970fe7ebff5298d3ab2f4f",
-      "HistoricalObservedOn": "2026-11-28"
+      "VerificationRevision": "f23994a8f3e47fed26970fe7ebff5298d3ab2f4f"
     },
     {
       "number": 407,
@@ -1188,8 +1145,7 @@
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-28T18:02:03Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-28T18:02:03Z"
     },
     {
       "number": 402,
@@ -1202,8 +1158,7 @@
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-28T17:33:29Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-28T17:33:29Z"
     },
     {
       "number": 400,
@@ -1216,8 +1171,7 @@
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-28T16:01:40Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-28T16:01:40Z"
     },
     {
       "number": 399,
@@ -1230,8 +1184,7 @@
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-28T15:17:51Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-28T15:17:51Z"
     },
     {
       "number": 395,
@@ -1244,8 +1197,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-28T00:10:16Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-28T00:10:16Z"
     },
     {
       "number": 392,
@@ -1258,8 +1210,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T22:56:08Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T22:56:08Z"
     },
     {
       "number": 301,
@@ -1272,8 +1223,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T21:56:50Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T21:56:50Z"
     },
     {
       "number": 94,
@@ -1286,8 +1236,7 @@
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "failing",
-      "updatedAt": "2026-11-27T20:07:52Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T20:07:52Z"
     },
     {
       "number": 376,
@@ -1300,8 +1249,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:34Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T17:31:34Z"
     },
     {
       "number": 377,
@@ -1314,8 +1262,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:32Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T17:31:32Z"
     },
     {
       "number": 393,
@@ -1328,8 +1275,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:12Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T17:31:12Z"
     },
     {
       "number": 394,
@@ -1342,8 +1288,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:12Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T17:31:12Z"
     },
     {
       "number": 158,
@@ -1356,8 +1301,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "failing",
-      "updatedAt": "2026-11-27T17:29:27Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T17:29:27Z"
     },
     {
       "number": 391,
@@ -1370,8 +1314,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T16:43:56Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T16:43:56Z"
     },
     {
       "number": 387,
@@ -1384,8 +1327,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:40:07Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T15:40:07Z"
     },
     {
       "number": 390,
@@ -1398,8 +1340,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:37:49Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T15:37:49Z"
     },
     {
       "number": 386,
@@ -1412,8 +1353,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:26:41Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T15:26:41Z"
     },
     {
       "number": 388,
@@ -1426,8 +1366,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:24:13Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T15:24:13Z"
     },
     {
       "number": 389,
@@ -1440,8 +1379,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:22:45Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T15:22:45Z"
     },
     {
       "number": 375,
@@ -1454,8 +1392,21 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T13:32:04Z",
-      "HistoricalObservedOn": "2026-11-28"
+      "updatedAt": "2026-11-27T13:32:04Z"
     }
-  ]
+  ],
+  "BoundedSelectionObservation": {
+    "ObservedOn": "2026-11-29",
+    "ScopeId": "CaptureRpcRecovery",
+    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/381",
+    "ObservedHead": "c5408dc7bf2b14ac0089bfef936a0fc3c44c3775",
+    "ObservedBase": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+    "Author": "usehoplite",
+    "RepairOwner": "jdharcourt",
+    "Branch": "codex/capture-resilience",
+    "Checks": "All 69 PR checks passed at observed head; configured review COMMENTED 3/5 incomplete with eight omitted planning views; queue acceptance not established",
+    "HistoricalInventoryRevision": "c5408dc7bf2b14ac0089bfef936a0fc3c44c3775",
+    "HistoricalInventoryPath": "Documentation/Planning/PullRequests.json",
+    "Boundary": "Keep the trusted-base dated inventory and its original date; this scoped observation refreshes only the active repair and does not restamp the historical list or infer readiness of other deliveries"
+  }
 }

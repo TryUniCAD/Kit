@@ -289,15 +289,12 @@
       "Owner": "jdharcourt bounded repair; original PR author usehoplite retained",
       "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
       "Runner": "OpenAI",
-      "Dependencies": [
-        "A03",
-        "A08"
-      ],
+      "Dependencies": ["A03", "A08"],
       "Source": "Documentation/Changes/Research/Supervisor/Catalogue/SolidWorksRpcAttemptHistory.md",
       "Branch": "codex/capture-resilience",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/381",
       "Exit": "Real controller and supervisor process scenarios cover unrelated failure before first RPC loss and rejection after repeated RPC loss; current head CI and configured approval; native capture acceptance remains open",
-      "Blocker": "Code checks passed at 6ace524; hosted review preparation overflowed; focused register permits board reconstruction but local replay still has incomplete view coverage within the fixed context limit; fresh review and native project access remain unavailable",
+      "Blocker": "Source code and process tests unchanged from c5408dc; all 69 PR checks passed there; scoped inventory refresh and complete review context verification in progress; current-head configured approval and merge-group acceptance remain pending; native project scopes unavailable",
       "Verification": "Actual controller and supervisor process scenario passed on Python 3.14.7 in 23.37 seconds at code revision 6ace52426b895d550f4a10813e359e8734ddabfa; all nonreview PR checks passed on that head; native CAD acceptance and queue execution remain unclaimed"
     },
     {
