@@ -306,7 +306,15 @@
       "Hosting": "Cloudflare Workers Free webhook and standard public repository GitHub hosted runners; GHCR only stores public digest pinned runtime images; no paid containers or reserved runners",
       "Verification": "Real local workerd HTTPS smoke passed twice including typed production sources; strict Mypy and Pyright zero errors with runtime source availability warnings; no paid resources created; no local account authentication used",
       "DeployedEvidence": "Documentation/Changes/Review/CloudflareWebhookEvidence.json",
-      "CredentialAuthorization": "Owner explicitly authorized the existing app private signing key as a Cloudflare secret on 2026-11-29; Codex account auth remains GitHub only"
+      "CredentialAuthorization": "Owner explicitly authorized the existing app private signing key as a Cloudflare secret on 2026-11-29; Codex account auth remains GitHub only",
+      "CiRepair": {
+        "SourceRevision": "5414982f2d7171f7cecfd9d5c716376dfd7c8a55",
+        "BlackJob": "https://github.com/TryUniCAD/Kit/actions/runs/46205166598/job/141166062426",
+        "ZizmorJob": "https://github.com/TryUniCAD/Kit/actions/runs/46205166559/job/141166062827",
+        "Repair": "Document package write access and format 31 formerly excluded files; all 31 before and after syntax trees identical; unchanged steering migration baseline retained",
+        "LocalValidation": "Full Black check leaves 6246 files unchanged; pedantic Zizmor has no findings; formatted paths pass steering with existing baseline",
+        "Remaining": "Current repaired head remote CI and model review; default branch rollout and actual comment acceptance remain pending"
+      }
     },
     {
       "Id": "ReviewerLatency",

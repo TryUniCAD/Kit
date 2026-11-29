@@ -84,3 +84,7 @@ See the [dedicated login prerequisite](../../Gotchas/Review/AuthDirectoryCreatio
 
 Pinned package-manager files and runtime-discovered SDK type modules use exact ecosystem names in the path-policy tables; neighboring files remain subject to normal naming checks.
 See the [Worker redirect requirement](../../Gotchas/Review/WorkersRedirectMode.md) and [formatter path-segment repair](../../Gotchas/Ci/Formatting/BlackPathSegments.md).
+
+The first current-head CI run identified a missing image-publication permission rationale and 31 previously excluded formatter inputs.
+The workflow now explains its package write access, and the existing files were formatted with identical before/after syntax trees.
+The complete audit for the implementation revision is [run 46205230781](https://github.com/TryUniCAD/Kit/actions/runs/46205230781); final acceptance remains pending.
