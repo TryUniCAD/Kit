@@ -1,0 +1,7 @@
+# Retain later-phase audit evidence and separate configuration scopes
+
+PR #383 retains its offline audit boundary. The native property control contains only the active `modeled default` configuration. Its property-scope check does not establish native configuration switching. A separate saved neutral JSON control contains active and inactive variants with distinguishable attributes; the public CLI must change the active identity when `--configuration Alternate` is supplied and preserve the saved input bytes. Native multi-configuration capture and acceptance remain open in the capture backlog.
+
+The [audit](../../../../re/solidworks/LaterPhaseCoverage.md#retained-comparison-replay) links the [revision-bound receipt](../../../../re/solidworks/LaterPhaseEvidence/Receipt.json) and six complete comparison/refusal reports. They retain five native input hashes, canonical extracted-document hashes, exact commands, production and automation Git trees, runtime, units, tolerances and candidate limits. The unrelated controls measure ingestion only; no equivalent-model, conversion or native acceptance is claimed.
+
+Task `LaterPhaseAuditRepair` is owned by jdharcourt for this bounded repair, with usehoplite retained as original PR author. The owning audit records the branch, dependencies and exit; native project synchronization is unavailable. Process and static verification are recorded below after execution.
