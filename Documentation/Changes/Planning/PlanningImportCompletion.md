@@ -71,3 +71,7 @@ publishing a later run, preserve its checkpoint under a distinct receipt filenam
 and extend the manifest with that receipt hash and deduplicated item counts. Never
 replace either existing archive. Refresh live ownership and schedules before applying;
 manual or unknown schedules remain protected by the existing exact-match checks.
+
+[The complete revision-bound cleanup source](../../Planning/Evidence/ForecastCleanupSource.md)
+supplies the unchanged command behavior for review. This is source inspection, not
+a completed live smoke run or evidence of new project mutations.
