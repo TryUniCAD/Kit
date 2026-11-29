@@ -89,7 +89,7 @@ Admission, source collection and progress reactions can run while another accoun
 3. Configure mention-only review and agent requests near readiness, approval, or merge.
 4. Set repository variable `ACCOUNT_REVIEW_ENABLED` to `true` only after the configuration is accepted.
 5. Post a configured authorized mention on an open same-repository PR.
-6. Verify dispatch starts without waiting for CI; successful current CI is required only for approval.
+6. Verify dispatch starts without waiting for CI; CI is enforced independently before merge.
 7. Verify the app's review identity, reviewed head and base, findings, score, and native report.
 
 Post one complete `AccountReview.MentionCommands` entry from the registry as a new PR comment.
@@ -98,7 +98,7 @@ Agents request review when bounded work is nearly ready, needs approval, or is b
 Opening, pushing, editing, reopening, and ready-for-review transitions alone do not request it.
 No scheduled scans or unsolicited PR discovery run.
 After material repairs are ready, post a new mention to review the current head.
-If CI prevented approval of a neutral assessment, post a new mention after CI passes.
+Code approval does not wait for CI. A pending or failed CI result still prevents merge readiness.
 A retry through workflow dispatch requires input `comment` naming an authorized unhandled comment.
 Bare PR numbers, `force`, and legacy CI run IDs no longer authorize execution.
 
@@ -137,7 +137,7 @@ It also requires a non-draft mergeable PR, completed successful CI, and an immut
 The score alone never authorizes approval.
 Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.md) with priority-grouped findings and collapsible verification details; presentation never changes the approval decision.
 Malformed output, fork PRs, changed revisions, and unauthorized requests stop publication.
-CI failure, drafts, or conflicts permit review publication but forbid approval.
+CI failure permits code approval; drafts and conflicts permit review publication but forbid approval.
 CI evidence must match the live target branch ref, and GitHub must report the PR as mergeable.
 After the current aggregate and its immutable evidence are verified, superseded older aggregate attempts cannot override that receipt.
 A newer aggregate invalidates the selection; all other native Actions checks must still finish successfully or be skipped.
@@ -174,7 +174,7 @@ This restores native-client TLS trust without disabling certificate verification
 If token refresh fails, reseed the environment secret using a new dedicated login.
 If persistence fails, stop subsequent runs and reseed before retrying.
 If the PR changed, request review for the new snapshot.
-If CI evidence expired or is stale, refresh CI before approval; review can still run.
+Refresh expired or stale CI evidence before merge; code review and approval can still run.
 If the app identity is absent from the registry, complete verified configuration before activation.
 Do not restore the previous reviewer as an automatic fallback.
 
@@ -203,4 +203,4 @@ The reviewer requires a supported failure path and practical impact for blocking
 Minor discrepancies and speculative concerns remain advisory.
 Optional context and exhaustive edge-case proof do not alone make coverage incomplete.
 Missing changed source, material contract evidence and mandatory acceptance obligations still prevent approval.
-The minimum score remains four; complete coverage, scope, CI, revisions and security gates remain enforced.
+The minimum score remains four; complete coverage, scope, revisions and security gates remain enforced. CI remains an independent merge gate.
