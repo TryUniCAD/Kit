@@ -24,6 +24,9 @@ The canonical reviewer registry defines the model, medium reasoning, priority se
 The CLI receives the service tier explicitly, without a slower-model fallback.
 Expiry starts at the live GitHub comment timestamp, including runner and account-serialization delays.
 Expired requests cannot start model execution or publish approval.
+Preparation preserves the selected revision before enforcing expiry so failures retain a native report.
+Completed findings may publish after expiry with a non-approving verdict.
+A non-approving reassessment withdraws the app's earlier approval through verified dismissal or a native change-request verdict; other reviewers are unaffected.
 The model reserves time for graceful container shutdown, credential persistence and publication.
 GitHub startup and completion jobs can still run after expiry; this cannot guarantee successful completion or final acknowledgement within five minutes.
 
@@ -87,6 +90,7 @@ See the [dedicated login prerequisite](../../Gotchas/Review/AuthDirectoryCreatio
 
 Pinned package-manager files and runtime-discovered SDK type modules use exact ecosystem names in the path-policy tables; neighboring files remain subject to normal naming checks.
 See the [Worker redirect requirement](../../Gotchas/Review/WorkersRedirectMode.md) and [formatter path-segment repair](../../Gotchas/Ci/Formatting/BlackPathSegments.md).
+See [approval withdrawal](../../Gotchas/Review/Publication/ReassessmentApprovals.md) and [deadline reporting](../../Gotchas/Review/Publication/DeadlineFindings.md) for publication limits and pending live acceptance.
 
 The first current-head CI run identified a missing image-publication permission rationale and 31 previously excluded formatter inputs.
 The workflow now explains its package write access, and the existing files were formatted with identical before/after syntax trees.

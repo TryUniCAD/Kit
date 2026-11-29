@@ -21,7 +21,7 @@ def ApiCall(
         raise ValueError("Unexpected API route")
     Arguments = ["gh", "api", Route, "--hostname", "github.com"]
     if MethodName is not None:
-        if MethodName not in ("GET", "POST", "DELETE"):
+        if MethodName not in ("GET", "POST", "PUT", "DELETE"):
             raise ValueError("Unexpected API method")
         Arguments.extend(["--method", MethodName])
     if Payload is not None:

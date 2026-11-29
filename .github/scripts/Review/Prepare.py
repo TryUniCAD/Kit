@@ -21,12 +21,12 @@ def PrepareRun() -> None:
             OutputFile.write("selected=false\nready=false\n")
         return
     Context, Settings = Request
-    ReadDeadline(Context, 60)
     Evidence = ObjectMap(Context["evidence"])
     Path("ReviewInput").mkdir()
     Path("ReviewInput/Context.json").write_text(JsonTools.dumps(Context))
     with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write("selected=true\nready=false\n")
+    ReadDeadline(Context, 60)
     Evidence["merge_base_sha"] = ReadMergeBase(RepoName, Evidence)
     for Revision in (
         Evidence["head_sha"],

@@ -21,6 +21,8 @@ from tests.Policy.ReviewPublication.RunPreview import RunPreview
         "scope",
         "score",
         "pending",
+        "expired",
+        "expired-blocking",
         "added",
         "removed",
         "renamed",
@@ -40,16 +42,16 @@ def CheckPublisher(CaseName: str) -> None:
     ReviewData = cast(dict[str, object], Result["review"])
     Expected = (
         "REQUEST_CHANGES"
-        if CaseName in ("P1", "P2")
+        if CaseName in ("P1", "P2", "expired-blocking")
         else (
             "COMMENT"
-            if CaseName in ("partial", "scope", "score", "pending")
+            if CaseName in ("partial", "scope", "score", "pending", "expired")
             else "APPROVE"
         )
     )
     assert ReviewData["event"] == Expected
     assert Result["eligible"] is (
-        CaseName not in ("P1", "P2", "partial", "scope", "score")
+        CaseName not in ("P1", "P2", "partial", "scope", "score", "expired-blocking")
     )
     assert ReviewData["commit_id"] == Report["head"]
     assert str(ReviewData["body"]).endswith(
@@ -66,4 +68,8 @@ def CheckPublisher(CaseName: str) -> None:
     assert Comments[0]["side"] == ("LEFT" if CaseName == "removed" else "RIGHT")
     assert "@example" not in str(Comments[0]["body"])
     assert "<markup>" not in str(Comments[0]["body"])
-    assert ("advisory" in str(Comments[0]["body"])) is (CaseName not in ("P1", "P2"))
+    assert ("advisory" in str(Comments[0]["body"])) is (
+        CaseName not in ("P1", "P2", "expired-blocking")
+    )
+    if CaseName in ("expired", "expired-blocking"):
+        assert "deadline expired" in str(ReviewData["body"])
