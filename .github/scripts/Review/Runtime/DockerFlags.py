@@ -24,7 +24,7 @@ def DockerFlags(
         "--memory=4g",
         "--cpus=2",
         "--tmpfs",
-        f"{KScratchPath}:rw,noexec,nosuid,size=256m",
+        f"{KScratchPath}:rw,noexec,nosuid,size=256m,mode=1777",
         "--interactive",
         "--mount",
         f"type=bind,src={AuthPath},dst=/auth",

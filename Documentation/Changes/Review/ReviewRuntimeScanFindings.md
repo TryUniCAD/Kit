@@ -29,7 +29,9 @@ It needs a Docker daemon.
 - CodeQL CLI 2.27.6 with the repository configuration and both query suites (222 JavaScript rules) reproduced the two `js/path-injection` results on `main` and reports zero on this change.
 - `tests/Policy/RuntimeTrustTests.py` passes; the exporter emits 118 authorities.
 - The in-container TLS probe succeeded locally with the exported bundle and failed with an empty bundle and with a single-authority bundle.
-- The container smoke needs Docker, which the authoring sandbox lacks; its revision-bound result comes from the merge-queue audit run linked in the PR.
+- The container smoke needs Docker, which the authoring sandbox lacks, so it runs in merge-queue audit runs on the PR head.
+  The first audit on `7cf7f88` caught a root-owned `/review` tmpfs, now fixed with an explicit `mode=1777` (see [tmpfs mount mode](../../Gotchas/Review/TmpfsMountMode.md)).
+  The PR records the audit result for the current head.
 
 A hosted review on the rebuilt image still has to run after merge to confirm account execution end to end.
 

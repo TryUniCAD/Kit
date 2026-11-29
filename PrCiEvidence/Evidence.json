@@ -1,0 +1,14 @@
+{
+  "format": "pr-head-tree-v1",
+  "workflow_event": "pull_request_target",
+  "repository_id": 1,
+  "head_repository_id": 1,
+  "pull_number": 42,
+  "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "base_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "head_tree_sha": "cccccccccccccccccccccccccccccccccccccccc",
+  "base_is_ancestor": true,
+  "report_merge_sha": null,
+  "run_id": 500,
+  "run_attempt": null
+}
