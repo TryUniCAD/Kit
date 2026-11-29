@@ -15,3 +15,9 @@ All 28 real review route, channel, layout and CodeQL policy checks passed in 4.7
 The earlier [audit run 46210048376](https://github.com/TryUniCAD/Kit/actions/runs/46210048376) passed the listed CodeQL and suite checks at historical revision `ed73abc`; it does not establish acceptance of this integrated head.
 
 See [the route-name gotcha](../../../Gotchas/Review/Context/EncodedBranchNames.md), [Python path barriers](../../../Gotchas/Review/Context/PythonPathBarrier.md) and [dispatcher aggregation](../../../Gotchas/Review/Runtime/DispatcherAggregation.md).
+
+## Combined runtime dependency
+
+This branch also integrates PR #411 at `85d5af93bd2b8b305ac08ae6bff4f67cf07e0f28`, so the current model runner and container smoke use the same validated Docker flags, named-container timeout contract and fixed trust exporter. Merge #411 before this PR. Forty-nine aggregation fixture process checks passed in 4.29 seconds before this source-compatible integration; review and native queue acceptance still apply to the final head.
+
+After integration with PR #411, all 64 selected real route, layout, TLS and aggregation process checks passed in 6.99 seconds. The actual container smoke and scanners remain deferred to the native merge-group candidate.
