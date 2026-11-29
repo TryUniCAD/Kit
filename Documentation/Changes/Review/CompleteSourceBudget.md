@@ -51,3 +51,8 @@ No model approval or merge-group acceptance is claimed.
 Task: `ReviewerPatchBudget`. Delivery: PR #409.
 The original owner remains recorded. jdharcourt owns this bounded review repair through the current T3 Codex session.
 Native project synchronization is pending because the available credential lacks project scopes.
+
+PR #413's accepted main revision `638f5dadba5fcb9d540c06f1917916e84db5adb5` is integrated without changing source-retention behavior or its limits.
+The merge's generated conflicts were rebuilt, retaining canonical input validation and the fresh-CI approval behavior from main.
+Seventeen Git/context process scenarios passed in 91.06 seconds on staged source tree `89b93d5e70fcff34e5a45fc28db1b8f839291892`; subsequent evidence edits affect documentation and planning metadata only.
+The integrated head still needs current CI and native approval; omitted view coverage depends on the separately owned PR #414 deployment.
