@@ -9,7 +9,7 @@ def CheckQueueFlow() -> None:
     JobMaps = {
         MatchData[1]: MatchData[2]
         for MatchData in finditer(
-            r"^  ([a-z]+):\n(.*?)(?=^  [a-z]+:\n|\Z)", Workflow, DOTALL | MULTILINE
+            r"^  ([a-z]+):\n(.*?)(?=\n  [a-z]+:\n|\Z)", Workflow, DOTALL | MULTILINE
         )
     }
     assert "needs: admit" in JobMaps["acknowledge"]
