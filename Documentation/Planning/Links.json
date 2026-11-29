@@ -296,7 +296,7 @@
       "Source": "Documentation/Changes/Review/Context/CompleteReviewInputs.md",
       "Branch": "fix/reviewer-complete-context-root-20261129",
       "Exit": "All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately",
-      "Blocker": "Process and container checks pass at 8e74f337804d0ec091611395cf56415b83d5306f; current head CI and configured review pending; native project synchronization lacks read:project; queue acceptance and protected default branch adoption pending",
+      "Blocker": "Direct MCP repair under local verification atop PR 416 head e1033fa642493267f9264cd65209167ac0d4236b; native project synchronization lacks read:project; current-head CI, configured review, queue acceptance and protected default branch adoption pending",
       "Evidence": "Documentation/Changes/Review/Context/CompleteReviewInputs.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/416",
       "VerificationRevision": "8e74f337804d0ec091611395cf56415b83d5306f"

@@ -113,8 +113,12 @@ async function RunBundle() {
     assert.equal(summary.files.length, 87);
     const renamed = summary.files.find((file) => file.path === "Renamed.py");
     assert.ok(renamed.sources.target_destination);
-    const renameManifest = JSON.parse(fs.readFileSync(path.join(root,"Bundle/Manifest.json"),"utf8"));
-    assert.ok(renameManifest.required.includes(renamed.sources.target_destination));
+    const renameManifest = JSON.parse(
+      fs.readFileSync(path.join(root, "Bundle/Manifest.json"), "utf8"),
+    );
+    assert.ok(
+      renameManifest.required.includes(renamed.sources.target_destination),
+    );
     assert.ok(summary.bytes > 900000);
     const manifest = JSON.parse(
       fs.readFileSync(path.join(root, "Bundle/Manifest.json")),
@@ -268,6 +272,41 @@ async function RunBundle() {
     );
     assert.ok(prepared.bundle.required > 80);
     fs.rmSync(path.join(root, "ReviewInput"), { recursive: true, force: true });
+    if (process.env.KIT_DIRECT_CODEX && process.env.KIT_DIRECT_CATALOG) {
+      const request = JSON.parse(
+        fs.readFileSync(path.join(root, "Request.json")),
+      );
+      request.FileList = files.filter((file) =>
+        ["Large.md", "Escaped.md", "Evidence.bin"].includes(file.filename),
+      );
+      write("Request.json", JSON.stringify(request));
+      const direct = collect("DirectBundle");
+      fs.mkdirSync(path.join(root, "DirectAuth"));
+      const directReceipt = await require("./DirectClient.cjs")(
+        root,
+        scripts,
+        direct,
+        process.env.KIT_DIRECT_CATALOG,
+        process.env.KIT_DIRECT_CODEX,
+      );
+      assert.equal(
+        JSON.parse(validate("DirectBundle", directReceipt, direct.sha256))
+          .complete,
+        true,
+      );
+      const truncated = path.join(root, "DirectTruncated.jsonl");
+      fs.writeFileSync(
+        truncated,
+        fs
+          .readFileSync(directReceipt, "utf8")
+          .split("\n")
+          .slice(0, -3)
+          .join("\n") + "\n",
+      );
+      assert.throws(() => validate("DirectBundle", truncated, direct.sha256));
+      request.FileList = files;
+      write("Request.json", JSON.stringify(request));
+    }
     if (process.env.KIT_BUNDLE_DOCKER === "1") {
       for (const name of [
         "ReviewAuth",
@@ -399,7 +438,59 @@ async function RunBundle() {
       assert.ok(events.includes("initialize"));
       assert.ok(events.includes("tools/list"));
       assert.doesNotMatch(bootstrap.stderr, /Code Mode is unavailable/);
-      await require("./CodeHost.cjs")(prefix);
+      const container = execFileSync(
+        "docker",
+        ["create", "kit-review-runtime"],
+        { encoding: "utf8" },
+      ).trim();
+      try {
+        if (!process.env.KIT_DIRECT_CODEX)
+          execFileSync("docker", [
+            "cp",
+            `${container}:/usr/local/lib/node_modules/@openai/codex`,
+            path.join(root, "Codex"),
+          ]);
+        execFileSync("docker", [
+          "cp",
+          `${container}:/opt/kit-review/Models.json`,
+          path.join(root, "Models.json"),
+        ]);
+      } finally {
+        execFileSync("docker", ["rm", container]);
+      }
+      const directRequest = JSON.parse(
+        fs.readFileSync(path.join(root, "Request.json")),
+      );
+      directRequest.FileList = files.filter((file) =>
+        ["Large.md", "Escaped.md", "Evidence.bin"].includes(file.filename),
+      );
+      write("Request.json", JSON.stringify(directRequest));
+      const direct = collect("DirectBundle");
+      fs.mkdirSync(path.join(root, "DirectAuth"));
+      const directReceipt = await require("./DirectClient.cjs")(
+        root,
+        scripts,
+        direct,
+        path.join(root, "Models.json"),
+        process.env.KIT_DIRECT_CODEX || path.join(root, "Codex/bin/codex.js"),
+      );
+      assert.equal(
+        JSON.parse(validate("DirectBundle", directReceipt, direct.sha256))
+          .complete,
+        true,
+      );
+      const truncated = path.join(root, "DirectTruncated.jsonl");
+      fs.writeFileSync(
+        truncated,
+        fs
+          .readFileSync(directReceipt, "utf8")
+          .split("\n")
+          .slice(0, -3)
+          .join("\n") + "\n",
+      );
+      assert.throws(() => validate("DirectBundle", truncated, direct.sha256));
+      directRequest.FileList = files;
+      write("Request.json", JSON.stringify(directRequest));
     }
     const second = collect("BundleAgain");
     assert.equal(second.sha256, summary.sha256);

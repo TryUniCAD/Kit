@@ -25,6 +25,10 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
     )
     if EffortName is None or ServiceName is None:
         raise ValueError("Invalid review runtime configuration")
+    if Runtime["model"] != "gpt-6.1-terra":
+        raise ValueError(
+            "Configured review model is absent from the pinned direct catalog"
+        )
     BundleHash = str(Runtime.get("bundle_sha256", ""))
     if not RegexTools.fullmatch(r"[a-f0-9]{64}", BundleHash):
         raise ValueError("Review requires an immutable source bundle")
@@ -102,8 +106,12 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         "browser_use",
         "--disable",
         "computer_use",
-        "--enable",
+        "--disable",
+        "code_mode",
+        "--disable",
         "code_mode_host",
+        "-c",
+        'model_catalog_json="/opt/kit-review/Models.json"',
         "--disable",
         "multi_agent",
         "--disable",

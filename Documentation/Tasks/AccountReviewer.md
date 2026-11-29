@@ -145,7 +145,7 @@ The approval publisher no longer selects or verifies CI aggregate receipts.
 The merge workflow still requires every applicable CI check and native queue acceptance.
 An old `base.sha` in PR metadata does not establish the current target branch revision.
 Production input uses a [complete immutable source bundle](../Changes/Review/Context/CompleteReviewInputs.md), with every changed path and complete before, after and target identities.
-The restricted source reader provides full paged text/binary reads, literal searches and dependency discovery without shell, network or arbitrary host-file access.
+The restricted source reader provides full paged text/binary reads, literal searches and dependency discovery without shell, network or arbitrary host-file access. The pinned client discovers and calls these tools directly; code mode is disabled.
 The host verifies required read coverage before accepting a complete verdict. Verified immutable blob caches avoid repeated collection; they never reuse approvals or model conclusions.
 Generated planning views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md). All nineteen explicit generator outputs are eligible when the unchanged trusted generator reproduces both revisions from fully supplied changed inputs; a generated filename or cached hash alone never establishes coverage.
 This requires an unchanged trusted generator, unchanged other dependencies, fully supplied supported input changes, matching before and after bytes, and a current trusted base.
