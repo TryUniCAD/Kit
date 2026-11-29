@@ -1,28 +1,28 @@
 from pathlib import Path
+from re import DOTALL, MULTILINE, finditer
 
-from yaml import safe_load
 
-
-# workflow policy must preserve live admission and early acknowledgement without expiring request transport
+# normal workflow sections expose policy edges while actionlint and zizmor validate full yaml semantics
 def CheckQueueFlow() -> None:
     RootPath = Path(__file__).resolve().parents[3]
-    Workflow = safe_load((RootPath / ".github/workflows/AccountReview.yml").read_text())
-    JobMaps = Workflow["jobs"]
-    assert JobMaps["acknowledge"]["needs"] == "admit"
-    assert "concurrency" not in JobMaps["acknowledge"]
-    assert "CODEX_AUTH_JSON" not in str(JobMaps["acknowledge"])
-    assert "secrets." not in str(JobMaps["admit"])
-    assert JobMaps["review"]["needs"] == "admit"
-    assert set(JobMaps["react"]["needs"]) == {"admit", "acknowledge", "review"}
-    assert JobMaps["review"]["environment"] == "AccountReview"
-    assert JobMaps["review"]["concurrency"]["group"] == "account-review-auth"
-    Commands = [Stage.get("run", "") for Stage in JobMaps["review"]["steps"]]
+    Workflow = (RootPath / ".github/workflows/AccountReview.yml").read_text()
+    JobMaps = {
+        MatchData[1]: MatchData[2]
+        for MatchData in finditer(
+            r"^  ([a-z]+):\n(.*?)(?=^  [a-z]+:\n|\Z)", Workflow, DOTALL | MULTILINE
+        )
+    }
+    assert "needs: admit" in JobMaps["acknowledge"]
+    assert "concurrency:" not in JobMaps["acknowledge"]
+    assert "CODEX_AUTH_JSON" not in JobMaps["acknowledge"]
+    assert "secrets." not in JobMaps["admit"]
+    assert "needs: admit" in JobMaps["review"]
+    assert "needs: [admit, acknowledge, review]" in JobMaps["react"]
+    assert "environment: AccountReview" in JobMaps["review"]
+    assert "group: account-review-auth" in JobMaps["review"]
     assert (
-        Commands.index("python .github/scripts/Review/PollMentions.py")
-        < Commands.index("python .github/scripts/Review/Prepare.py")
-        < Commands.index("python .github/scripts/Review/RunModel.py")
+        JobMaps["review"].index("run: python .github/scripts/Review/PollMentions.py")
+        < JobMaps["review"].index("run: python .github/scripts/Review/Prepare.py")
+        < JobMaps["review"].index("run: python .github/scripts/Review/RunModel.py")
     )
-    for JobData in JobMaps.values():
-        for StepData in JobData["steps"]:
-            if str(StepData.get("uses", "")).startswith("actions/download-artifact@"):
-                assert StepData.get("with", {}).get("name") != "ReviewRequest"
+    assert "name: ReviewRequest" not in Workflow

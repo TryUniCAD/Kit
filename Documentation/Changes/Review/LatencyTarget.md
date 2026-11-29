@@ -35,3 +35,8 @@ It revalidates the comment before obtaining the reaction token and never reads a
 The completion reaction can recover the admitted comment identity from the immutable workflow event when no input snapshot exists.
 Completion waits for acknowledgement and review, so a delayed acknowledgement cannot overwrite the final reaction.
 A workflow policy check verifies these graph and transport boundaries through the existing test suite.
+
+The workflow policy case uses the standard library for the maintained workflow sections.
+Actionlint and Zizmor validate complete YAML semantics separately.
+The verification-only YAML typing dependency was removed, so this delivery no longer changes pyproject.toml or uv.lock.
+All 25 publisher process and workflow policy cases passed after that cleanup.
