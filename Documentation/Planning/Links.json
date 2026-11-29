@@ -438,6 +438,25 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "CaptureRpcRecovery",
+      "Name": "Count SOLIDWORKS RPC recovery independently of unrelated retries",
+      "Status": "active",
+      "Owner": "jdharcourt bounded repair; original PR author usehoplite retained",
+      "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Dependencies": [
+        "A03",
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/SolidWorksRpcAttemptHistory.md",
+      "Branch": "codex/capture-resilience",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/381",
+      "Exit": "Real controller and supervisor process scenarios cover unrelated failure before first RPC loss and rejection after repeated RPC loss; current head CI and configured approval; native capture acceptance remains open",
+      "Blocker": "Integrated accepted main 78a22a3df6eafb54b6b2eba36e462bbec9e8f27c with RPC-specific accounting preserved; recovery controller process passed 27.86s on Python3.14.7 and planning freshness passed. Fresh remote CI, review disposition and native merge-queue acceptance remain pending; native Windows COM/CAD qualification remains unclaimed.",
+      "Verification": "Actual controller and supervisor process scenario passed on Python 3.14.7 in 23.37 seconds at code revision 6ace52426b895d550f4a10813e359e8734ddabfa; all nonreview PR checks passed on that head; native CAD acceptance and queue execution remain unclaimed",
+      "ForgeObservation": "Documentation/Planning/CaptureRepairObservation.json"
+    },
+    {
       "Id": "ReviewerViewCoverage",
       "Name": "Exact reconstruction for omitted generated planning views",
       "Status": "active",

@@ -17,7 +17,7 @@ from tests.Convert.Integration.Fusion.DualSide.Admission.CheckAdmitDoc import (
 )
 
 
-# offset starts retain frame refusals while separately qualified zero-offset drafts need complete measured admission
+# offset starts retain frame refusals while separately qualified drafts need complete measured admission
 @MarkTests.parametrize("CaseIndex", (0, 1, 2))
 def CheckStartScope(CaseIndex: int) -> None:
     FixtureRoot = (
@@ -30,7 +30,7 @@ def CheckStartScope(CaseIndex: int) -> None:
     assert HashBytes(Source.read_bytes()).hexdigest() == Sample["sha256"]
     if Sample["reason"] == "taper":
         Qualified = tuple(
-            Case for Case in ReadAdmitCases() if Case.Digest == Sample["sha256"]
+            Entry for Entry in ReadAdmitCases() if Entry.Digest == Sample["sha256"]
         )
         assert len(Qualified) == 1
         CheckAdmitDoc(OpenDocument(Source), Qualified[0])

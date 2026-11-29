@@ -10,7 +10,7 @@ from convert.adapters.Fusion.Native.Graph.GraphChecks import ResolveField, SameN
 from convert.adapters.Fusion.Native.Graph.GraphValues import NumberValue
 from convert.adapters.Fusion.Native.Graph.IntegerValue import IntegerValue
 from convert.adapters.Fusion.Native.Graph.SelectExtrusion import SelectExtrusion
-from convert.adapters.Fusion.Native.Parameters.ReadParameters import CheckBinding
+from convert.adapters.Fusion.Native.Parameters.CheckBinding import CheckBinding
 from convert.Formats.Fusion.BrepCodec.Journal.Geometry.BodyNode import BodyNode
 from convert.Formats.Fusion.BrepCodec.Journal.Geometry.ConeNode import ConeNode
 from convert.Formats.Fusion.BrepCodec.Journal.JournalModel import JournalModel
