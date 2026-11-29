@@ -44,7 +44,7 @@ def ProjectSpan(
             or NumberValue(SecondTaper.Fields["value"]) != 0
         ):
             return ProjectDual(Model, Source, Graph, Context)
-    CheckGraph(Graph, Context)
+    CheckGraph(Graph, Context, AllowOffset=True)
     CheckScopes(Graph, Context, Model.Asset.AssetId)
     Shape = ReadCircle(Graph, Context)
     Parameters = ReadParameters(
