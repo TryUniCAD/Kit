@@ -90,7 +90,7 @@
     "EarlierReceiptPairs": 115,
     "LaterReceiptPairs": 473,
     "History": "Documentation/Planning/ForecastRemovalHistory.json",
-    "FailureHistory": "Documentation/Planning/ForecastRemoval.json",
+    "FailureHistory": "Documentation/Planning/ForecastRemovalEarlier.json",
     "LaterReceipt": "Documentation/Planning/ForecastRemovalLater.json"
   },
   "RuntimeScopes": [
