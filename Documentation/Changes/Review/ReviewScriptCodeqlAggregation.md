@@ -12,6 +12,7 @@ The repository configuration uses `threat-models: local`, so runner environment 
   Event, output, report and context paths pass through it, and the account credential directory now comes from the trusted temporary root directly.
 - The new `ApiRoute` validator requires every `gh api` route to fully match a strict grammar.
   Routes must start with `repos/`, `orgs/`, `apps/` or `users/`, and contain only literal path segments and simple query pairs, with no traversal.
+  Each path segment is percent-decoded and rejected if it is empty, `.`, `..`, or contains `/`, `\`, `?`, `#`, `%` or a control character. Each decoded query pair is rejected if it contains `#`, `\` or a control character. Encoded traversal (`%2e%2e`), encoded separators (`%2f`) and double encoding therefore cannot pass.
   It replaces the former prefix check in `ApiCall` and is registered as a command-injection barrier in `.github/CodeQL/extensions/KitPython/PythonModels.yml`, like the existing `convert.Security` validators.
   `tests/Policy/CodeqlPolicyTests.py` records it in the reviewed barrier inventory.
 
@@ -32,7 +33,7 @@ CI aggregation itself is unchanged.
 - CodeQL CLI 2.27.6 with `--threat-model=local`, both repository Python suites and the repository model pack, run on the review scripts: 22 findings before, none after.
   The remaining local `py/possible-timing-attack-against-hash` result is excluded by repository configuration.
   The earlier local `py/command-line-injection` result at `Runtime/RunProcess.py:9`, which CI did not report, is also gone because the credential directory no longer comes from an environment variable.
-- The new process-level `tests/Policy/Review/BoundaryTests.py` runs the real `Admit.py` with output paths inside the checkout, outside it, through traversal, through a symlink escape and with `RUNNER_TEMP=/`. Only the inside path is accepted, and nothing is written outside. It also runs the real `PollMentions.py` with a recording `gh` program on `PATH`: a valid repository reaches `gh` with the exact route, while option-like and traversal repository names are rejected before `gh` runs.
+- The new process-level `tests/Policy/Review/BoundaryTests.py` runs the real `Admit.py` with output paths inside the checkout, outside it, through traversal, through a symlink escape and with `RUNNER_TEMP=/`. Only the inside path is accepted, and nothing is written outside. It also runs the real `PollMentions.py` with a recording `gh` program on `PATH`: a valid repository reaches `gh` with the exact route, while option-like, traversal, encoded-traversal (`%2e%2e`) and encoded-separator (`%2f`) repository names are rejected before `gh` runs.
 - The CodeQL policy, reviewer aggregation, CI report, account review, mention admission, generated coverage and boundary tests pass locally. The two aggregation modules failed on `main` before this change.
 - The full merge-queue audit is pending. The PR records its run and exact revision once it completes; this entry claims no remote audit result.
 

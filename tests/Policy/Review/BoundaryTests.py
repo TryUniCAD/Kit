@@ -78,7 +78,13 @@ def CheckPaths(CaseName: str) -> None:
 # api routes from runner values must reach gh only when they match the strict route grammar
 @Pytest.mark.parametrize(
     "RepoName",
-    ("TryUniCAD/Kit", "TryUniCAD/Kit --method=DELETE", "TryUniCAD/../Kit"),
+    (
+        "TryUniCAD/Kit",
+        "TryUniCAD/Kit --method=DELETE",
+        "TryUniCAD/../Kit",
+        "TryUniCAD/%2e%2e",
+        "TryUniCAD%2fKit/x",
+    ),
 )
 def CheckRoutes(RepoName: str) -> None:
     with TempTools.TemporaryDirectory(dir=KRootPath) as TempName:
