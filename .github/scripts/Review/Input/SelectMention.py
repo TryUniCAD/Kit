@@ -5,8 +5,8 @@ from typing import cast
 from ApiCall import ApiCall
 from IsCommand import IsCommand
 from ObjectMap import ObjectMap
-from TrustedPath import TrustedPath
 from ReadMention import ReadMention
+from TrustedPath import TrustedPath
 
 
 # scheduled recovery and explicit comment dispatch need the same live authorization boundary
