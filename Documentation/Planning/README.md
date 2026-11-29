@@ -220,7 +220,9 @@ be assigned as a user; retain its contact and record the missing responsible acc
 
 The original 4,922-record import passed native readback. The
 [completion record](../Changes/Planning/PlanningImportCompletion.md) preserves its
-source hash, recovery evidence and limitations. The current
-[project snapshot](ProjectSnapshot.json) records later reconciliation against the
+source hash, recovery evidence and limitations. The
+[completion audit](ImportCompletionAudit.json) records later reconciliation against the
 repository inventory, including newly merged campaign claims. These are dated
 observations; refresh live ownership and delivery state before claiming work.
+The earlier [project snapshot](ProjectSnapshot.json) remains intact as historical
+evidence of the incomplete import before recovery.

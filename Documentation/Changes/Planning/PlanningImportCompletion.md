@@ -19,7 +19,7 @@ or unknown schedules. No feature delivery dates were inferred. The unassigned vi
 uses native `no:assignee status:Todo` filtering.
 
 See [the final receipt](../../Planning/FinalReceipt.json),
-[the native audit](../../Planning/ProjectSnapshot.json),
+[the native audit](../../Planning/ImportCompletionAudit.json),
 [assignment audit](../../Planning/AssignmentAudit.json) and
 [forecast removal history](../../Planning/ForecastRemovalHistory.json).
 These are dated external-state observations, not CAD acceptance, universal vendor
