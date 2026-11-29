@@ -4,7 +4,7 @@ from pathlib import Path
 KImageName = "kit-review-runtime"
 
 # the readonly container needs one private writable home instead of a shared system temporary path
-KScratchPath = "/review"
+KScratchPath = "/run/kit-review"
 
 
 # production runs and the container smoke must share one isolation boundary rather than drifting copies
@@ -24,7 +24,7 @@ def DockerFlags(
         "--memory=4g",
         "--cpus=2",
         "--tmpfs",
-        f"{KScratchPath}:rw,noexec,nosuid,size=256m,mode=1777",
+        f"{KScratchPath}:rw,noexec,nosuid,size=256m,mode=0700,uid={UserId.split(':')[0]},gid={UserId.split(':')[1]}",
         "--interactive",
         "--mount",
         f"type=bind,src={AuthPath},dst=/auth",

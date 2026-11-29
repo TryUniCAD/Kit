@@ -8,10 +8,9 @@ from ObjectMap import ObjectMap
 from CheckPull import CheckPull
 from Publication.WriteReview import WriteReview
 from Validate import ValidateReport
-from ReviewBody import ReviewBody
 
 
-# publishing must recheck live scope ci and identity outside the model runtime
+# publishing must recheck live scope and identity outside the model runtime
 def PublishRun() -> None:
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     Context = ObjectMap(JsonTools.loads(Path("ReviewInput/Context.json").read_text()))
@@ -39,30 +38,10 @@ def PublishRun() -> None:
         )
     Reviewer = Matches[0]
     Settings = ObjectMap(Config["AccountReview"])
-    IsClean = (
-        Report["complete"]
-        and Context["input_complete"]
-        and Report["scope_matches"]
-        and cast(int, Report["score"]) >= int(str(Settings["MinimumScore"]))
-        and not Report["findings"]
-    )
-    GateInfo = ReadGate(RepoName, Evidence, PullData)
-    Verdict = (
-        "APPROVE"
-        if IsClean and GateInfo["passed"]
-        else "COMMENT" if IsClean else "REQUEST_CHANGES"
-    )
-    Context["approval_gate"] = GateInfo
+    Context["approval_gate"] = ReadGate(PullData)
     Context["settings"] = Settings
     Context["repository_name"] = RepoName
-    WriteReview(
-        RepoName,
-        Context,
-        Report,
-        Reviewer,
-        ReviewBody(Report, Context, Verdict),
-        Verdict,
-    )
+    WriteReview(RepoName, Context, Report, Reviewer)
 
 
 if __name__ == "__main__":

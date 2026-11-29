@@ -83,6 +83,13 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  ReviewerViewCoverage["ReviewerViewCoverage: Exact reconstruction for omitted generated planning views"]
+  ReviewerCoverage --> ReviewerViewCoverage
+  ReviewerCloudflare["ReviewerCloudflare: Free webhook acknowledgement and fast hosted account review"]
+  ReviewerInline --> ReviewerCloudflare
+  ReviewerLatency["ReviewerLatency: Immediate mention response and bounded review runtime"]
+  ReviewerInline --> ReviewerLatency
+  ReviewerInline["ReviewerInline: Native inline findings and mention driven advisory approval"]
   ReviewerPresentation["ReviewerPresentation: Readable native review verdicts findings and verification"]
   ReviewerCoverage["ReviewerCoverage: Verified generated planning coverage for account reviews"]
   ReviewerHosted["ReviewerHosted: Hosted reviewer runtime and message lifecycle acceptance"]
@@ -112,6 +119,9 @@ flowchart LR
   AgentDispatch["AgentDispatch: Direct local and Hoplite agent dispatch"]
   A03 --> AgentDispatch
   UiPlanning --> AgentDispatch
+  ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
+  ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
+  ReviewerHosted --> ReviewerPatchBudget
 ```
 
 Source gates and detailed child prerequisites remain binding.
