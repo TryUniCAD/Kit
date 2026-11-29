@@ -3,6 +3,9 @@
 ## Purpose
 
 Run automated reviews on GitHub-hosted runners without an always-on server.
+The [free Cloudflare webhook](../Changes/Review/CloudflareAccountReviewer.md) acknowledges signed authorized mentions and dispatches the same protected runtime.
+GitHub Container Registry can store the public digest-pinned runtime image; standard GitHub runners execute it.
+No free reserved runner capacity or fixed startup latency is available.
 The GitHub App posts findings, a five-point soundness score, a native check, and a revision-bound review.
 The workflow never merges a PR or enrolls it in the merge queue.
 A metadata-only dispatcher requests review only after an authorized mention on an open PR.
@@ -28,7 +31,7 @@ Do not place account credentials in chat, source control, artifacts, or logs.
 
 1. Open [TryUniCAD app registration](https://github.com/organizations/TryUniCAD/settings/apps/new).
 2. Choose a unique app name and use the Kit repository URL as its homepage.
-3. Disable webhooks and user authorization during installation.
+3. Keep user authorization disabled; configure signed webhooks when deploying the free acknowledgement Worker.
 4. Limit app installation to the owning organization.
 5. Set these repository permissions.
 
@@ -36,7 +39,7 @@ Do not place account credentials in chat, source control, artifacts, or logs.
 | ------------- | ------ | ------------------------------------------------------- |
 | Pull requests | Write  | Publish approving or change-requesting reviews          |
 | Checks        | Write  | Publish the app's own review report                     |
-| Actions       | Read   | Verify successful aggregate CI evidence                 |
+| Actions       | Write  | Dispatch the protected reviewer and verify CI evidence  |
 | Contents      | Read   | Read repository identity and metadata                   |
 | Environments  | Write  | Persist the refreshed CI login as an environment secret |
 | Issues        | Write  | React to an admitted PR comment as the installed app    |
@@ -56,6 +59,7 @@ The model container receives neither token nor the app private key.
 2. Sign in with file-backed credential storage.
 
 ```sh
+mkdir -m 700 /private/tmp/KitReviewLogin
 CODEX_HOME=/private/tmp/KitReviewLogin codex -c 'cli_auth_credentials_store="file"' login
 ```
 
@@ -144,9 +148,11 @@ No model score guarantees that a change cannot introduce a defect.
 
 ## Review runtime
 
-`AccountReview.Model` and `AccountReview.ReasoningEffort` in the reviewer registry define the default runtime for every review trigger.
+`AccountReview.Model`, `AccountReview.ReasoningEffort`, and `AccountReview.ServiceTier` in the reviewer registry define the runtime for every review trigger.
 The runner passes both values explicitly to Codex instead of using the CLI default.
-The requested default is `gpt-6.1-terra` with `medium` reasoning.
+The requested default is `gpt-6.1-terra` with `medium` reasoning and `priority` fast service.
+The registry's 300-second deadline starts at the live mention timestamp and blocks late model execution or approval.
+Queue and completion delays can exceed that deadline; free hosting cannot guarantee a successful review within five minutes.
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.

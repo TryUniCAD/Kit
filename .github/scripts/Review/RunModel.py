@@ -4,11 +4,13 @@ from pathlib import Path
 
 from ObjectMap import ObjectMap
 from Runtime.RunProcess import RunProcess
+from Runtime.ReadDeadline import ReadDeadline
 
 
 # account credentials belong only to the isolated model container and must never become review artifacts
 def RunModel() -> None:
     ContextText = Path("ReviewInput/Context.json").read_text()
+    Remaining = ReadDeadline(ObjectMap(JsonTools.loads(ContextText)), 40)
     Runtime = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["review_runtime"])
     AuthPath = Path(OsTools.environ["RUNNER_TEMP"]) / "ReviewAuth"
     AuthPath.mkdir(mode=0o700)
@@ -28,6 +30,8 @@ def RunModel() -> None:
         "docker",
         "run",
         "--rm",
+        "--name",
+        f"kit-review-{OsTools.environ['GITHUB_RUN_ID']}-{OsTools.environ['GITHUB_RUN_ATTEMPT']}",
         "--read-only",
         "--user",
         f"{OsTools.getuid()}:{OsTools.getgid()}",
@@ -37,7 +41,7 @@ def RunModel() -> None:
         "--memory=4g",
         "--cpus=2",
         "--tmpfs",
-        "/tmp:rw,noexec,nosuid,size=256m",
+        f"/run/kit-review:rw,noexec,nosuid,size=256m,mode=0700,uid={OsTools.getuid()},gid={OsTools.getgid()}",
         "--interactive",
         "--mount",
         f"type=bind,src={AuthPath},dst=/auth",
@@ -48,9 +52,11 @@ def RunModel() -> None:
         "--env",
         "CODEX_HOME=/auth",
         "--env",
-        "HOME=/tmp",
+        "HOME=/run/kit-review",
+        "--env",
+        "TMPDIR=/run/kit-review",
         "--workdir",
-        "/tmp",
+        "/run/kit-review",
         "kit-review-runtime",
         "codex",
         "exec",
@@ -58,6 +64,8 @@ def RunModel() -> None:
         str(Runtime["model"]),
         "-c",
         f'model_reasoning_effort="{Runtime["reasoning_effort"]}"',
+        "-c",
+        f'service_tier="{Runtime["service_tier"]}"',
         "--ignore-user-config",
         "--ignore-rules",
         "--ephemeral",
@@ -108,7 +116,7 @@ def RunModel() -> None:
         "/output/Report.json",
         "-",
     ]
-    RunProcess(Arguments, Prompt)
+    RunProcess(Arguments, Prompt, Remaining)
 
 
 if __name__ == "__main__":

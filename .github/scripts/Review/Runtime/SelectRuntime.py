@@ -5,11 +5,13 @@ from pathlib import Path
 from CheckPull import CheckPull
 from HasMention import HasMention
 from ObjectMap import ObjectMap
+from Runtime.ReadDeadline import ReadDeadline
 
 
 # queued duplicate mention requests must not rotate account credentials after their native receipt exists
 def SelectRuntime() -> None:
     Context = ObjectMap(JsonTools.loads(Path("ReviewInput/Context.json").read_text()))
+    ReadDeadline(Context, 40)
     Evidence = ObjectMap(Context["evidence"])
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     PullData = CheckPull(RepoName, Evidence)

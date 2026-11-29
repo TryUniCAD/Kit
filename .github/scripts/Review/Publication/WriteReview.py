@@ -6,6 +6,7 @@ from ObjectMap import ObjectMap
 from Publication.BuildReview import BuildReview
 from Publication.WriteCheck import WriteCheck
 from ReadPages import ReadPages
+from Runtime.ReadDeadline import ReadDeadline
 
 
 # native findings and ratings must remain publishable even when external conditions forbid approval
@@ -36,6 +37,7 @@ def WriteReview(
             not in Posted
         ]
     CheckPull(RepoName, Evidence)
+    ReadDeadline(Context)
     ReviewData = ObjectMap(ApiCall(f"{PullRoute}/reviews", Payload))
     if (
         ObjectMap(ReviewData["user"])["id"] != Reviewer["UserId"]

@@ -10,9 +10,11 @@ def MakeContext(
         "title": PullData["title"],
         "body": PullData["body"],
         "mention_comment": RequestId,
+        "review_deadline": Settings["ReviewDeadline"],
         "review_runtime": {
             "model": Settings["Model"],
             "reasoning_effort": Settings["ReasoningEffort"],
+            "service_tier": Settings["ServiceTier"],
         },
         "policy_sha": Settings["PolicyRevision"],
         "input_complete": False,

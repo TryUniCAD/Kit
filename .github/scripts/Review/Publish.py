@@ -8,12 +8,14 @@ from ObjectMap import ObjectMap
 from CheckPull import CheckPull
 from Publication.WriteReview import WriteReview
 from Validate import ValidateReport
+from Runtime.ReadDeadline import ReadDeadline
 
 
 # publishing must recheck live scope ci and identity outside the model runtime
 def PublishRun() -> None:
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     Context = ObjectMap(JsonTools.loads(Path("ReviewInput/Context.json").read_text()))
+    ReadDeadline(Context)
     Report = ValidateReport(
         JsonTools.loads(Path("ReviewOutput/Report.json").read_text()), Context
     )

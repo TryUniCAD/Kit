@@ -9,6 +9,7 @@ from Input.ReadMergeBase import ReadMergeBase
 from Input.ReadRequest import ReadRequest
 from IsContextReady import IsContextReady
 from ObjectMap import ObjectMap
+from Runtime.ReadDeadline import ReadDeadline
 
 
 # failed preparation still needs revision metadata so native failure reports and reactions can complete
@@ -20,6 +21,7 @@ def PrepareRun() -> None:
             OutputFile.write("selected=false\nready=false\n")
         return
     Context, Settings = Request
+    ReadDeadline(Context, 60)
     Evidence = ObjectMap(Context["evidence"])
     Path("ReviewInput").mkdir()
     Path("ReviewInput/Context.json").write_text(JsonTools.dumps(Context))

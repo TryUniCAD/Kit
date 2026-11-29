@@ -1,0 +1,41 @@
+{
+  "Url": "https://kit-review-webhook.jdharcourt123.workers.dev",
+  "InitialDeploymentVersion": "3da306c6-961a-427e-a2cc-418cc4e52166",
+  "DispatchEnabled": false,
+  "WorkerSourceHashes": {
+    "AdmitMention.py": "259cbc28a78587169dee501e0bf2fa1aa00f49e3dc8de267476978bf01f70ed8",
+    "DispatchReview.py": "2c56dcdc9df30dce35606520e41b9421784da406b532a7b9008f2dc31ce10be2",
+    "Entry.py": "489a6b2c87d302e6d71b2d2bf172cfe2c56430468c9e1c5b96d122421ec85435",
+    "GithubCall.py": "c12efed96b67aea673c9ddb285589891b79e796163e90ee424a1980c8ae1a1d6",
+    "HandleWebhook.py": "5cd09e65b78776fa259d6db304c49e5466058e35114a8feb9d4993709a7050a0",
+    "ReadBody.py": "676d77308bc24923cb51c1feb5ad99e40cb05f45b909abea9c9f8e356bb86a86",
+    "ReadComment.py": "0886d7dea17afb20c3523561fc36ce91a8c680ec4b294617c9a3ebb727b5d050",
+    "ReadDelivery.py": "b4e512b307952e13a0eed15f3da333f4a36f472bf6c95735473cdb6203f092cf",
+    "ReadEvent.py": "df0c21fa70643a1391d7aa004439a6ebd03b12061983d4c7ef54cdb41d25bedd",
+    "ReadObject.py": "0283bf05a1e9a038c247a40d421536005a414b280d5287686cd7919c44d9a6f1",
+    "ReadPull.py": "3e25672c8ebee53eb1eabaf814dbd687080841f85200ae371abe90a95d1ffe09",
+    "ReadRegistry.py": "490d625f8fcb79132490938b0e3ab7c9cdcfcef8ae34a150039c8e1c8c2e7446",
+    "ReadResponse.py": "ea14bc31dd9160fc2a79fb3ac02127018e36d3f5baccd4f577dd71fb9a4a556e",
+    "ReadToken.py": "422e7e9751d2a0fb500d692f42ecb07698209e0e25acea9f84432285648b031d"
+  },
+  "LiveChecks": {
+    "Health": 200,
+    "UnsignedPost": 401,
+    "SignedPing": 200,
+    "SecurityHeaders": ["Content-Security-Policy", "Strict-Transport-Security"]
+  },
+  "Limits": "No real GitHub webhook delivery or app-attributed acknowledgement is claimed; account model runtime remains on GitHub Actions; activation requires default branch deployment of PR 410",
+  "DeploymentVersion": "06ea9181-0679-42df-95fe-59be9e8ad5df",
+  "AppKeyStored": true,
+  "AppKeyAuthorization": "Explicit owner authorization on 2026-11-29",
+  "AppTokenProbe": "Real local workerd signed a JWT and minted an installation token; synthetic inadmissible repository prevented all reactions dispatch reviews and model execution; private probe files deleted",
+  "WebhookConfigured": true,
+  "GitHubEventsObserved": ["commit_comment", "issue_comment"],
+  "Limit": "Dispatch remains disabled until PR 410 reaches the protected default branch; actual authorized issue-comment acknowledgement and review timing still need acceptance",
+  "GitHubSignedPing": {
+    "DeliveryId": "3856689270842466304",
+    "HttpStatus": 200,
+    "DurationSeconds": 0.49,
+    "DeliveredAt": "2026-11-29T00:08:10.651Z"
+  }
+}

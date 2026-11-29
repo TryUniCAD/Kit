@@ -3,17 +3,32 @@ from tempfile import TemporaryFile
 
 
 # hosted failures need actionable categories without exposing account credentials or untrusted model output
-def RunProcess(Arguments: list[str], Prompt: str) -> None:
+def RunProcess(Arguments: list[str], Prompt: str, Timeout: float) -> None:
     with TemporaryFile() as ErrorFile:
-        Result = ProcessTools.run(
-            Arguments,
-            input=Prompt,
-            text=True,
-            check=False,
-            timeout=1800,
-            stdout=ProcessTools.DEVNULL,
-            stderr=ErrorFile,
-        )
+        try:
+            Result = ProcessTools.run(
+                Arguments,
+                input=Prompt,
+                text=True,
+                check=False,
+                timeout=Timeout,
+                stdout=ProcessTools.DEVNULL,
+                stderr=ErrorFile,
+            )
+        except ProcessTools.TimeoutExpired:
+            ProcessTools.run(
+                [
+                    "docker",
+                    "stop",
+                    "--time=10",
+                    Arguments[Arguments.index("--name") + 1],
+                ],
+                timeout=20,
+                check=True,
+                stdout=ProcessTools.DEVNULL,
+                stderr=ProcessTools.DEVNULL,
+            )
+            raise TimeoutError("Model exceeded the request deadline") from None
         if Result.returncode == 0:
             return
         ErrorFile.seek(max(0, ErrorFile.tell() - 65536))

@@ -5,6 +5,7 @@ from pathlib import Path
 from ReviewSources import ReviewSources
 from Input.MakeContext import MakeContext
 from Input.ReadSource import ReadSource
+from Input.ReadRelations import ReadRelations
 from Planning.PlanCoverage import PlanCoverage
 
 
@@ -50,6 +51,11 @@ def BuildContext(
     )
     Context["input_complete"] = Context["omitted_file_count"] == 0 and not any(
         "omitted" in Source for Source in Sources
+    )
+    Context["related_context"] = ReadRelations(
+        Sources,
+        Evidence,
+        min(80000, 899000 - len(JsonTools.dumps(Context).encode())),
     )
     Content = JsonTools.dumps(Context)
     if len(Content.encode()) > 900000:

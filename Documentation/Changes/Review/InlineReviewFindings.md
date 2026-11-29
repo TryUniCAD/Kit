@@ -50,10 +50,14 @@ Fourteen real Git and publisher-process scenarios are added to the existing comp
 Pinned Black, Ruff, steering, production Pyright, Mypy, and planning freshness checks passed locally.
 A production preview of the recorded PR 398 report preserved its native verdict and canonical receipts.
 Its omitted patch correctly retained the finding in the summary; this was not a posted review.
-No new pytest case has run locally; process-suite execution remains pending remotely.
+No new pytest case has run locally.
 Audit `46200887416` stopped at collection because the new publication test module shared an existing basename.
 The new suite is renamed to `ReviewPublicationTests.py`; both suites remain enabled.
 See [the collection collision](../../Gotchas/Ci/Collection/PytestBasenameCollision.md).
+The repaired revision `689bd574eef0bf4a770b30a8d41110b2ebea684a` passed all fourteen publication process scenarios in [audit 46202395085](https://github.com/TryUniCAD/Kit/actions/runs/46202395085).
+Its complete-suite report also passed, including the required native platform shards.
+[The revision-bound receipt](InlineReviewEvidence.json) lists each scenario.
+The complete audit still failed Bandit on two container scratch-path literals; subsequent changes replace that scratch directory with a private container mount.
 Current-head remote CI, configured approval, and deployed inline-thread acceptance remain pending.
 No live approval, queue acceptance, native CAD acceptance, or rendered documentation conformance is claimed.
 

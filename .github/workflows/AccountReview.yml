@@ -151,9 +151,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: .github/scripts/Review
         run: python -m Runtime.SelectRuntime
-      - name: Build trusted isolated runtime
+      - name: Restore pinned isolated runtime or build the initial image
         if: steps.runtime.outputs.run == 'true'
-        run: docker build --tag kit-review-runtime .github/scripts/Review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: .github/scripts/Review
+        run: python -m Runtime.SelectImage
       - name: Review data without executing PR code
         if: steps.runtime.outputs.run == 'true'
         env:

@@ -283,9 +283,35 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "ReviewerCloudflare",
+      "Name": "Free webhook acknowledgement and fast hosted account review",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": ["ReviewerInline"],
+      "Source": "Documentation/Changes/Review/CloudflareAccountReviewer.md",
+      "Branch": "feat/reviewer-inline-findings-20261128",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
+      "Exit": "Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee",
+      "Blocker": "Free Worker and app webhook configured; actual signed GitHub ping passed in 0.49 seconds; current head CI review and protected default branch merge precede dispatch activation and live comment review acceptance",
+      "RequestedRuntime": {
+        "ModelSource": "AccountReview in canonical reviewer registry",
+        "ServiceTier": "priority",
+        "Reasoning": "medium retained",
+        "DeadlineSeconds": 300,
+        "ScopeReview": "Trace provided caller context and bounded project requirements without inventing broader acceptance or speculative defects"
+      },
+      "Hosting": "Cloudflare Workers Free webhook and standard public repository GitHub hosted runners; GHCR only stores public digest pinned runtime images; no paid containers or reserved runners",
+      "Verification": "Real local workerd HTTPS smoke passed twice including typed production sources; strict Mypy and Pyright zero errors with runtime source availability warnings; no paid resources created; no local account authentication used",
+      "DeployedEvidence": "Documentation/Changes/Review/CloudflareWebhookEvidence.json",
+      "CredentialAuthorization": "Owner explicitly authorized the existing app private signing key as a Cloudflare secret on 2026-11-29; Codex account auth remains GitHub only"
+    },
+    {
       "Id": "ReviewerLatency",
       "Name": "Immediate mention response and bounded review runtime",
-      "Status": "blocked",
+      "Status": "active",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
       "Runner": "OpenAI",
@@ -294,9 +320,9 @@
       "Source": "Documentation/Changes/Review/MentionOnlyReview.md",
       "Branch": "feat/reviewer-inline-findings-20261128",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
-      "Exit": "Observed immediate mention acknowledgement and review start under the selected hosting runtime; five minute review deadline with visible failure and no approval on timeout; no guarantee inferred from configuration alone",
-      "Blocker": "Current GitHub hosted jobs do not guarantee one second start; serverless hosting versus continued Actions choice requested and pending; no new hosting deployment or five minute total deadline implemented",
-      "Evidence": "PR409 comment 7247353908 posted 23:19:31Z and registered app eyes reaction 23:20:57Z; 86 second admission and setup delay observed"
+      "Exit": "Measured webhook acknowledgement and bounded model runtime with expiry preventing late approval; GitHub queue delay remains an explicit limitation; visible failure and credential persistence verified",
+      "Blocker": "Owner confirmed free webhook plus standard GitHub hosted runners; no free reserved runner capacity; live latency remains unmeasured and five minute successful completion cannot be guaranteed",
+      "Evidence": "Actual prior GitHub-hosted review took 260 seconds end to end with 18 seconds in model execution; Cloudflare migration timing remains unmeasured"
     },
     {
       "Id": "ReviewerInline",
@@ -329,8 +355,11 @@
         "Step": "Collect the complete test suite",
         "Cause": "New publication test basename collided with existing research publication suite under pytest import mode",
         "Repair": "Distinct ReviewPublicationTests basename with all fourteen process cases retained",
-        "EvidenceStatus": "No new process scenario ran in the failed audit; repaired revision requires complete remote collection and execution"
-      }
+        "EvidenceStatus": "All fourteen publication scenarios and complete shared suite report passed on repaired revision; overall audit failed two container scratch path Bandit findings now repaired; new Cloudflare and deadline changes require current revision audit",
+        "RepairedRevision": "689bd574eef0bf4a770b30a8d41110b2ebea684a",
+        "RepairedAudit": "https://github.com/TryUniCAD/Kit/actions/runs/46202395085"
+      },
+      "ProcessEvidence": "Documentation/Changes/Review/InlineReviewEvidence.json"
     },
     {
       "Id": "ReviewerPresentation",
@@ -476,7 +505,38 @@
         "active_account_run_cancelled": false,
         "recovery": "Rediscover current open PRs using fixed workflow after the hosted fixture succeeds"
       },
-      "FixtureDisposition": "Temporary PR 401 must never merge; preserve findings and later approval evidence then close it"
+      "FixtureDisposition": "Temporary PR 401 must never merge; preserve findings and later approval evidence then close it",
+      "AccountRecovery": {
+        "FailedRun": "https://github.com/TryUniCAD/Kit/actions/runs/46181042194",
+        "Failure": "account refresh failed",
+        "ExistingLocalLoginAlsoFailed": true,
+        "NewDedicatedLoginValidated": true,
+        "SameAccountVerifiedPrivately": true,
+        "SecretUpdatedAt": "2026-11-28T19:46:18Z",
+        "CredentialsDisplayed": false,
+        "OriginalAccountFileModified": false,
+        "AdmissionRestored": true,
+        "HostedTrial": "https://github.com/TryUniCAD/Kit/actions/runs/46183035457",
+        "HostedResult": "Model execution credential persistence and native publication passed; native review correctly withheld approval because generated sources remain omitted in the deployed version",
+        "QueueRecovery": {
+          "reason": "Confirmed account refresh failure; new admission temporarily disabled for safe recovery",
+          "cancelled_requests_without_active_account_job": [
+            46182044945, 46181993657
+          ],
+          "active_account_jobs_preserved": [],
+          "other_runs_skipped": [],
+          "active_account_refresh_cancelled": false
+        },
+        "WorkflowStatus": "queued",
+        "WorkflowConclusion": null,
+        "HostedHead": "fa405f5b0710d5cc971985901232519a9acaba63",
+        "HostedDeploymentRevision": "141f396f183220e691194907cdcacb7ba56d9ce6",
+        "NativeReviewNodeId": "PRR_kwDOTqO1f88AAAABa5QMew",
+        "NativeReviewAt": "2026-11-28T19:51:51Z",
+        "CiEvidenceRun": 46179099098,
+        "RecordSource": "b8ccef9e3fb1aff90a174307c3831f5537d6ef3b",
+        "RecordBoundary": "Historical credential recovery snapshot retained; it does not establish current head approval or Cloudflare acceptance"
+      }
     },
     {
       "Id": "ReviewerContinuous",

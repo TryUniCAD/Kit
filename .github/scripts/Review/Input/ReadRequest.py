@@ -1,5 +1,6 @@
 import json as JsonTools
 import os as OsTools
+from datetime import datetime
 from pathlib import Path
 from typing import cast
 
@@ -31,6 +32,10 @@ def ReadRequest(RepoName: str) -> tuple[dict[str, object], dict[str, object]] | 
         "UserId": Reviewer["UserId"],
         "PolicyRevision": OsTools.environ["GITHUB_SHA"],
         "TrustedRequest": "comment" in EventData,
+        "ReviewDeadline": datetime.fromisoformat(
+            str(ObjectMap(EventData["comment"])["created_at"]).replace("Z", "+00:00")
+        ).timestamp()
+        + int(str(ObjectMap(Config["AccountReview"])["DeadlineSeconds"])),
     }
     Evidence = SelectReview(RepoName, EventData, Settings)
     if Evidence is None:
