@@ -20,4 +20,5 @@ These probes used the production GitHub client and artifact parser without mocke
 Black, explicit Ruff, steering and strict Mypy passed for the two changed Python sources.
 
 The operating record also corrects the advisory cached-image blocker: hosted digest reuse already passed its third live trial.
-Deployment of this gate repair and clean native approval remain separate acceptance requirements.
+Clean native approval is recorded in the [deployment receipt](CloudflareLiveDeployment.json), following an ordinary CI aggregate rerun.
+Deployment of this permanent gate repair remains a separate acceptance requirement.

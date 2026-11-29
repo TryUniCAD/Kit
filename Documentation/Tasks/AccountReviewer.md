@@ -183,7 +183,10 @@ Corrected permissions, protected environment secret storage, and a temporary rea
 That token was revoked after verification.
 At the owner's explicit request, initial seeding uses the existing local account session.
 Local and CI refreshes can conflict; reseed CI if either copy can no longer refresh.
-The [live deployment evidence](../Changes/Review/CloudflareLiveDeployment.md) records two completed hosted finding reviews, native inline publication, reactions and credential persistence.
+The [live deployment evidence](../Changes/Review/CloudflareLiveDeployment.md) records three completed hosted finding reviews and a clean native approval.
+It also records native inline publication, reactions and credential persistence.
 The public runtime image permits anonymous immutable downloads and contains no execution-time account or app credentials.
-Clean approval and non-approving reassessment remain separate acceptance requirements until their actual receipts are recorded.
+The clean fixture received an actual native approval with complete coverage and no findings.
+A same-head draft reassessment dismissed that approval and published a neutral review.
+Deployment and native queue acceptance of the superseded aggregate repair remain separate requirements.
 Project synchronization is pending because this session's token lacks project scopes.

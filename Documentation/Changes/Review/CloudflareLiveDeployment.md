@@ -49,8 +49,18 @@ The complete workflow was recorded after 197 seconds.
 The [machine-readable receipt](CloudflareLiveDeployment.json) binds deployment, requests, revisions and outcomes.
 The first trials exercised the trusted image-build fallback while package visibility was private.
 Cached-image use is verified by the third trial.
-Clean native approval and subsequent non-approving reassessment remain separate live acceptance requirements.
+A [clean trial](https://github.com/TryUniCAD/Kit/actions/runs/46258676465) submitted an actual native `APPROVED` review on fixture head `be50a9f8c90c19ee52e45604c417bfae8b4b46d9`.
+Its [mention](https://github.com/TryUniCAD/Kit/pull/401#issuecomment-7255310187) produced complete coverage, no findings and a score of 4/5.
+The native approval arrived after 160 seconds.
+A trusted rerun completed the older cancelled aggregate on that unchanged head before this trial.
+This rerun exercised the clean approval path without bypassing checks; it does not deploy the permanent aggregate repair.
+The [draft reassessment](https://github.com/TryUniCAD/Kit/actions/runs/46259049427) reviewed the same fixture head after its draft transition.
+The bot dismissed its previous native approval and submitted a neutral review because drafts cannot qualify for approval.
+It published after 153 seconds with complete coverage, no findings and a score of 4/5.
+The completion reaction and all four workflow jobs passed; the workflow completed after 189 seconds.
+The disposable fixture was then closed without merging; its branch and evidence remain available.
 The first complete 4/5 clean assessment exposed an older cancelled CI aggregate that still blocked approval after its replacement passed.
 The [superseded aggregate repair](SupersededCiReceipt.md) fixes that secondary gate; it remains a separate deployment requirement until accepted.
-The three successful finding reviews do not establish those remaining outcomes or complete the parent reviewer scope.
+These live trials verify finding publication, clean approval and approval withdrawal.
+They do not deploy the aggregate repair, complete the parent reviewer scope or establish queue acceptance.
 Native project synchronization remains pending because project access is unavailable.
