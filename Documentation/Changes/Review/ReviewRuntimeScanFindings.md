@@ -32,6 +32,9 @@ It needs a Docker daemon.
 - The container smoke needs Docker, which the authoring sandbox lacks, so it runs in merge-queue audit runs on the PR head.
   The first audit on `7cf7f88` caught a root-owned `/review` tmpfs, now fixed with an explicit `mode=1777` (see [tmpfs mount mode](../../Gotchas/Review/TmpfsMountMode.md)).
   The PR records the audit result for the current head.
+- [Audit run 46205055765](https://github.com/TryUniCAD/Kit/actions/runs/46205055765) on `89657f8` collected `tests/Policy/Review/ContainerTests.py::CheckContainer` through the standard planner, and the test passed in Linux shard 6 in 23 seconds.
+  The same run passed Bandit, Trivy and `Analyze javascript-typescript`.
+  Its other failures are `main`'s aggregation-fixture and Python CodeQL findings, which PR #412 repairs.
 
 A hosted review on the rebuilt image still has to run after merge to confirm account execution end to end.
 
