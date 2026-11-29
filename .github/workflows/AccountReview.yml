@@ -201,7 +201,7 @@ jobs:
 
   react:
     name: Complete review outcome
-    needs: [admit, review]
+    needs: [admit, acknowledge, review]
     if: always() && ((needs.review.outputs.selected == 'true' && needs.review.outputs.run != 'false') || needs.admit.outputs.mention == 'true')
     environment: AccountReview
     runs-on: ubuntu-24.04

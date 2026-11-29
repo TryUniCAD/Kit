@@ -13,6 +13,7 @@ def CheckQueueFlow() -> None:
     assert "CODEX_AUTH_JSON" not in str(JobMaps["acknowledge"])
     assert "secrets." not in str(JobMaps["admit"])
     assert JobMaps["review"]["needs"] == "admit"
+    assert set(JobMaps["react"]["needs"]) == {"admit", "acknowledge", "review"}
     assert JobMaps["review"]["environment"] == "AccountReview"
     assert JobMaps["review"]["concurrency"]["group"] == "account-review-auth"
     Commands = [Stage.get("run", "") for Stage in JobMaps["review"]["steps"]]

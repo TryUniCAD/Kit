@@ -33,4 +33,5 @@ Admission no longer publishes a request artifact, so its retention cannot expire
 A separate protected acknowledgement job runs after credential-free admission and outside the account concurrency lock.
 It revalidates the comment before obtaining the reaction token and never reads account authentication.
 The completion reaction can recover the admitted comment identity from the immutable workflow event when no input snapshot exists.
+Completion waits for acknowledgement and review, so a delayed acknowledgement cannot overwrite the final reaction.
 A workflow policy check verifies these graph and transport boundaries through the existing test suite.
