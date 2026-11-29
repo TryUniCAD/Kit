@@ -1403,6 +1403,10 @@
     "AffectedDelivery": "https://github.com/TryUniCAD/Kit/pull/409",
     "AffectedHead": "6d0b5ef0eaf6b7d86711422e63f6946a27efa4ac",
     "AffectedChecks": "69 passed with no pending or failed checks; bot review commented 3 of 5 incomplete for three omitted generated views",
-    "HistoricalInventory": "Existing rows retain their original observation; this bounded selection does not refresh their evidence"
+    "HistoricalInventory": "Existing rows retain their original observation; this bounded selection does not refresh their evidence",
+    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/414",
+    "DeliveryHead": "076a2120b11967bd4a78fdc79a5b0fed1cad1d3c",
+    "DeliveryAuthor": "jdharcourt",
+    "DeliveryBase": "main"
   }
 }

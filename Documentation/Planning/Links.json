@@ -300,7 +300,8 @@
         "Revision": "c0d50ee691b72b30775e4a55680f13cebb3b9650",
         "Process": "10 passed in 88.26 seconds with Python 3.14.7; baseline two output eligibility fails the new pressure scenario in 15.01 seconds; regular output tampering and symlink refusal included",
         "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md"
-      }
+      },
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/414"
     },
     {
       "Id": "ReviewerCloudflare",
