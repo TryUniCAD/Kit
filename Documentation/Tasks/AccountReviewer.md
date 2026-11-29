@@ -80,6 +80,7 @@ The runner writes rotated credentials back after the model process exits.
 Environment secrets load when their job starts, so serialized account jobs receive the latest token bundle.
 The account job queues up to 100 requests and never intentionally cancels an active credential refresh.
 It retains the lock through native publication and rechecks existing reports after acquisition.
+Queued reloads preserve [handled receipt reuse](../Changes/Review/QueuedReceiptReuse.md) while rechecking live comment authorization; initial admission still refuses handled requests.
 Admission, source collection and progress reactions can run while another account job is active.
 
 ## Activate and verify

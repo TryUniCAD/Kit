@@ -7,13 +7,15 @@ from pathlib import Path
 import pytest as Pytest
 
 from tests.Policy.QueuedMention.CreateRoutes import CreateRoutes
+from tests.Policy.QueuedMention.CheckReused import CheckReused
 
 
 # each case executes the real protected polling cli after the simulated account queue wait
 @Pytest.mark.parametrize(
     "CaseName", ("valid", "edited", "deleted", "handled", "unauthorized")
 )
-def CheckQueued(TmpPath: Path, CaseName: str) -> None:
+@Pytest.mark.parametrize("QueueMode", (False, True))
+def CheckQueued(TmpPath: Path, CaseName: str, QueueMode: bool) -> None:
     RootPath = Path(__file__).resolve().parents[3]
     Config = JsonTools.loads(
         (RootPath / ".agents/skills/standard-pr-practice/ReviewBot.json").read_text()
@@ -36,7 +38,11 @@ def CheckQueued(TmpPath: Path, CaseName: str) -> None:
     )
     CommandPath.chmod(0o700)
     Result = ProcessTools.run(
-        [SysTools.executable, str(RootPath / ".github/scripts/Review/PollMentions.py")],
+        [
+            SysTools.executable,
+            str(RootPath / ".github/scripts/Review/PollMentions.py"),
+            *(["--queued"] if QueueMode else []),
+        ],
         cwd=TmpPath,
         env={
             **OsTools.environ,
@@ -52,9 +58,10 @@ def CheckQueued(TmpPath: Path, CaseName: str) -> None:
         text=True,
         timeout=20,
     )
-    assert (Result.returncode == 0) == (CaseName == "valid"), Result.stderr
-    assert (TmpPath / "ReviewRequest/Event.json").exists() == (CaseName == "valid")
-    if CaseName == "valid":
+    Accepted = CaseName == "valid" or (QueueMode and CaseName == "handled")
+    assert (Result.returncode == 0) == Accepted, Result.stderr
+    assert (TmpPath / "ReviewRequest/Event.json").exists() == Accepted
+    if Accepted:
         assert (TmpPath / "Output.txt").read_text() == "mention=true\n"
         assert (
             JsonTools.loads((TmpPath / "ReviewRequest/Event.json").read_text())[
@@ -65,3 +72,5 @@ def CheckQueued(TmpPath: Path, CaseName: str) -> None:
     else:
         assert not (TmpPath / "Output.txt").exists()
     assert not (TmpPath / "ReviewInput").exists()
+    if QueueMode and CaseName == "handled":
+        CheckReused(TmpPath, RootPath)

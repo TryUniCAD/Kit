@@ -122,7 +122,7 @@ jobs:
       - name: Reload and reauthorize the live mention after queue waiting
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python .github/scripts/Review/PollMentions.py
+        run: python .github/scripts/Review/PollMentions.py --queued
       - name: Prepare revision bound review input
         id: input
         env:

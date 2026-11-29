@@ -19,8 +19,11 @@ def CreateRoutes(CaseName: str, Settings: dict[str, object]) -> dict[str, object
             "permission": "read" if CaseName == "unauthorized" else "write"
         },
         "repos/TryUniCAD/Kit/pulls/415": {
-            "head": {"sha": "a" * 40, "repo": {"full_name": "TryUniCAD/Kit"}}
+            "state": "open",
+            "head": {"sha": "a" * 40, "repo": {"full_name": "TryUniCAD/Kit"}},
+            "base": {"ref": "main", "repo": {"full_name": "TryUniCAD/Kit", "id": 1}},
         },
+        "repos/TryUniCAD/Kit/git/ref/heads/main": {"object": {"sha": "b" * 40}},
         "repos/TryUniCAD/Kit/commits/"
         + "a" * 40
         + "/check-runs": {
