@@ -10,7 +10,7 @@ The bounded repair adds those three explicit paths to the existing exact reconst
 It still requires a current trusted base, unchanged generator and dependencies, fully supplied changed inputs, regular Git files, and actual byte equality before and after.
 Increasing source limits or attaching hashes alone cannot establish coverage.
 
-See [behavior and verification](../../Changes/Review/GeneratedViewCoverage.md) and the [native review](https://github.com/TryUniCAD/Kit/pull/409#pullrequestreview-6103121445).
+See [behavior and verification](../../../Changes/Review/GeneratedViewCoverage.md) and the [native review](https://github.com/TryUniCAD/Kit/pull/409#pullrequestreview-6103121445).
 
 The first PR #414 review also omitted `Tasks.md` while the extension itself awaited deployment.
 A small observation added to the shared PR inventory required three complete 50 KB inventory snapshots.
