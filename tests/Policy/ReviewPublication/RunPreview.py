@@ -26,7 +26,7 @@ def RunPreview(
         InputPaths.append(str(FilePath))
     Result = ProcessTools.run(
         [SysTools.executable, "-m", "Publication.BuildReview", *InputPaths],
-        cwd=RootPath,
+        cwd=TempPath,
         env={
             "PYTHONPATH": str(RootPath / ".github/scripts/Review"),
             "PATH": OsTools.environ.get("PATH", OsTools.defpath),

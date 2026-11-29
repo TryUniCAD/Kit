@@ -1,9 +1,12 @@
 import subprocess as ProcessTools
 from tempfile import TemporaryFile
 
+from Runtime.ModelArguments import ModelArguments
+
 
 # hosted failures need actionable categories without exposing account credentials or untrusted model output
-def RunProcess(Arguments: list[str], Prompt: str, Timeout: float) -> None:
+def RunProcess(Runtime: dict[str, object], Prompt: str, Timeout: float) -> None:
+    Arguments = ModelArguments(Runtime)
     with TemporaryFile() as ErrorFile:
         try:
             Result = ProcessTools.run(

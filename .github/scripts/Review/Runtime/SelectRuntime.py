@@ -6,6 +6,7 @@ from CheckPull import CheckPull
 from HasMention import HasMention
 from ObjectMap import ObjectMap
 from Runtime.ReadDeadline import ReadDeadline
+from Security.ResolveChannel import ResolveChannel
 
 
 # queued duplicate mention requests must not rotate account credentials after their native receipt exists
@@ -26,7 +27,7 @@ def SelectRuntime() -> None:
     ShouldRun = not HasMention(RepoName, str(Evidence["head_sha"]), CommentId, Settings)
     if ShouldRun:
         ReadDeadline(Context, 40)
-    with Path(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
+    with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write(f"run={'true' if ShouldRun else 'false'}\n")
 
 

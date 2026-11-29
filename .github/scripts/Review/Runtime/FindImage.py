@@ -1,13 +1,13 @@
 import json as JsonTools
 import os as OsTools
 import re as RegexTools
-from pathlib import Path
 from time import time
 from urllib.parse import quote
 
 from ObjectMap import ObjectMap
 from Runtime.ReadImageApi import ReadImageApi
 from Runtime.ReadRunImage import ReadRunImage
+from Security.ResolveChannel import ResolveChannel
 
 
 # default branch build receipts permit automatic immutable reuse without trusting mutable registry tags
@@ -18,7 +18,9 @@ def FindImage(Context: dict[str, object]) -> str | None:
     }
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     EventData = ObjectMap(
-        JsonTools.loads(Path(OsTools.environ["GITHUB_EVENT_PATH"]).read_text())
+        JsonTools.loads(
+            ResolveChannel(OsTools.environ["GITHUB_EVENT_PATH"]).read_text()
+        )
     )
     DefaultName = str(ObjectMap(EventData["repository"])["default_branch"])
     if OsTools.environ["GITHUB_REF"] != "refs/heads/" + DefaultName:

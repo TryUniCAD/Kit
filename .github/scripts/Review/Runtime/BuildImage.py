@@ -5,11 +5,14 @@ import subprocess as ProcessTools
 from pathlib import Path
 
 from Runtime.WriteManifest import WriteManifest
+from Security.ResolveChannel import ResolveChannel
 
 
 # maintainers need an immutable runtime digest built solely from the protected default branch
 def BuildImage() -> None:
-    EventData = JsonTools.loads(Path(OsTools.environ["GITHUB_EVENT_PATH"]).read_text())
+    EventData = JsonTools.loads(
+        ResolveChannel(OsTools.environ["GITHUB_EVENT_PATH"]).read_text()
+    )
     DefaultRef = "refs/heads/" + EventData["repository"]["default_branch"]
     if OsTools.environ["GITHUB_REF"] != DefaultRef:
         raise ValueError("Runtime images may only be published from the default branch")
@@ -32,7 +35,7 @@ def BuildImage() -> None:
         check=True,
         timeout=30,
     )
-    MetaPath = Path(OsTools.environ["RUNNER_TEMP"]) / "ReviewImage.json"
+    MetaPath = Path("ReviewImage.json")
     try:
         ProcessTools.run(
             ["docker", "buildx", "create", "--name", "review-image", "--use"],
@@ -66,7 +69,9 @@ def BuildImage() -> None:
     if not RegexTools.fullmatch(r"sha256:[0-9a-f]{64}", ImageDigest):
         raise ValueError("Image publication did not return an immutable digest")
     WriteManifest(PackageName + "@" + ImageDigest, CommitSha)
-    with Path(OsTools.environ["GITHUB_STEP_SUMMARY"]).open("a") as SummaryFile:
+    with ResolveChannel(OsTools.environ["GITHUB_STEP_SUMMARY"]).open(
+        "a"
+    ) as SummaryFile:
         SummaryFile.write(
             "Runtime image built from `"
             + CommitSha

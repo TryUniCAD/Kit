@@ -1,11 +1,11 @@
 import json as JsonTools
 import os as OsTools
-from pathlib import Path
 
 from ApiCall import ApiCall
 from IsCommand import IsCommand
 from ObjectMap import ObjectMap
 from ReadMention import ReadMention
+from Security.ResolveChannel import ResolveChannel
 
 
 # only an explicitly named collaborator command may enter the protected account runtime
@@ -15,7 +15,9 @@ def SelectMention(
     EventName = OsTools.environ["GITHUB_EVENT_NAME"]
     Inputs = ObjectMap(
         ObjectMap(
-            JsonTools.loads(Path(OsTools.environ["GITHUB_EVENT_PATH"]).read_text())
+            JsonTools.loads(
+                ResolveChannel(OsTools.environ["GITHUB_EVENT_PATH"]).read_text()
+            )
         ).get("inputs", {})
     )
     CommentId = Inputs.get("comment") if EventName == "workflow_dispatch" else None
@@ -35,6 +37,4 @@ def SelectMention(
         Request = ReadMention(RepoName, Comment, Settings)
         if Request is not None:
             return Request
-    if CommentId:
-        raise ValueError("Requested comment is unauthorized invalid or already handled")
-    return None
+    raise ValueError("Requested comment is unauthorized invalid or already handled")

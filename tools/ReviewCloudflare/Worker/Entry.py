@@ -19,7 +19,7 @@ class Default(WorkerEntrypoint):
 
     # rejected public traffic must not consume unbounded upstream credentials or requests
     async def Fetch(self, Request: IncomingRequest) -> Response:
-        Settings = cast("ReviewSettings", self.env)
+        Settings: ReviewSettings = cast("ReviewSettings", self.env)
         SourceKey = sha256(
             (Request.headers.get("cf-connecting-ip") or "local").encode()
         ).hexdigest()
