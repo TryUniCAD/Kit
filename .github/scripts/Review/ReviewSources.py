@@ -1,17 +1,13 @@
-from Budget.AddSourceMut import AddSourceMut
 from Input.ReadSource import ReadSource
 from Input.ReadTarget import ReadTarget
 from Input.SourcePriority import SourcePriority
 
 
 # complete changed sources and their previous versions expose more than truncated patch snippets
-def ReadSourcesMut(
-    Files: list[dict[str, object]],
-    Evidence: dict[str, object],
-    Context: dict[str, object],
+def ReviewSources(
+    Files: list[dict[str, object]], Evidence: dict[str, object]
 ) -> list[dict[str, object]]:
     Sources: list[dict[str, object]] = []
-    Context["files"] = Sources
     for Entry in sorted(Files, key=SourcePriority)[:40]:
         FileName = str(Entry["filename"])
         try:
@@ -55,7 +51,7 @@ def ReadSourcesMut(
                 ),
                 "omitted": str(ErrorInfo),
             }
-        AddSourceMut(Context, Source, Sources)
+        Sources.append(Source)
     return Sources
 
 

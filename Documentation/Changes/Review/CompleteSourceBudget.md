@@ -1,6 +1,6 @@
 # Complete source snapshots within the review budget
 
-The bounded follow-up [defers source omission until generated reconstruction](DeferredSourceOmission.md).
+The bounded follow-up below defers source omission until generated reconstruction.
 jdharcourt owns this review repair in T3 Codex session `d4a0abca-0c36-4016-86a6-6e5046edcfe1`, using gpt-6.1-sol high through OpenAI.
 The original owner and historical evidence below remain retained.
 The branch remains `codex/review-complete-source-budget`, delivered through PR #409.
@@ -23,3 +23,31 @@ The review at `1e96211635d28ad1ce82ddd97c7021b93eccaa7a` found that final covera
 Two real Git process regressions reproduce the old final-guard failure with 900,010 unrecovered bytes. The repair retains complete snapshots in 899,428 bytes when patches suffice; the source-only overflow returns 603,081 bytes with one explicit omission and `input_complete=false`. Both preserve every available before/head/target byte against Git. All fifteen context-budget and generated-reconstruction scenarios passed in 120.88 seconds. The identical frozen PR #225 replay still retains all 120 snapshots in 789,581 bytes and keeps its two count-limit omissions. The receipt preserves the initial seven Windows reconstruction failures separately: SQLite sorting needed writable temporary paths in the sanitized child environment. The proof now uses its own isolated directory for `TEMP` and `TMP`, with explicit UTF-8; no generator, source limit or trust rule changes.
 
 [Final coverage metadata](../../Gotchas/Review/FinalCoverageBudget.md) and [isolated proof temporary files](../../Gotchas/Review/IsolatedProofTemporaryFiles.md) record both observed boundaries.
+
+## Deferred source omission
+
+PR #409 previously discarded snapshots while collecting files.
+That happened before verified generated outputs were replaced with compact reconstruction receipts.
+An omitted generated file could retain a 40,000-character patch and displace a later complete snapshot.
+Reclaiming the generated patch afterward could not restore the discarded snapshot.
+
+Collection now retains the bounded set of source snapshots.
+Final fitting applies trusted generated reconstruction first, then removes redundant patches, then explicitly omits complete sources if needed.
+Related caller context uses the remaining encoded space after each fitting pass.
+The unchanged limits remain forty changed paths, 160,000 bytes per snapshot and 900,000 encoded context bytes.
+Unsupported or incomplete reconstruction still blocks approval.
+
+The new shared-suite process case uses actual Git objects and the maintained context CLI.
+It supplies retained patches, performs both reconstruction passes and adds metadata pressure near the final limit.
+It requires complete snapshots, two verified generated receipts and bounded output.
+All seventeen context and reconstruction process scenarios passed locally on Python 3.14.7 in 65.05 seconds.
+The new regression failed against the earlier collector with incomplete coverage, then passed with the repair.
+The first integrated run exposed eight fixture containment failures; the fixture now obeys the unchanged input validator.
+Black, Ruff, scoped steering, Mypy and planning freshness passed.
+Local Pyright bootstrap failed before analysis because nodeenv selected a prerelease Node version.
+Remote Pyright, all current-head CI, configured approval and merge-group acceptance remain separate gates.
+No model approval or merge-group acceptance is claimed.
+
+Task: `ReviewerPatchBudget`. Delivery: PR #409.
+The original owner remains recorded. jdharcourt owns this bounded review repair through the current T3 Codex session.
+Native project synchronization is pending because the available credential lacks project scopes.

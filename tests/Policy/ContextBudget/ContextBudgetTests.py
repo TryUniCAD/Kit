@@ -34,7 +34,7 @@ def CheckBudget(CaseName: str) -> None:
         RepoPath = WorkPath / "Repository"
         BeforeSha, HeadValue, TargetSha, FileNames = MakeBudgetRepo(RepoPath, CaseName)
         InputData = MakeInput(RepoPath, BeforeSha, HeadValue, TargetSha, FileNames)
-        InputPath = WorkPath / "Input.json"
+        InputPath = RepoPath / "Input.json"
         WriteCount = InputPath.write_text(JsonTools.dumps(InputData), encoding="utf-8")
         assert WriteCount > 0
         Result = RunCollector(RootPath, RepoPath, InputPath)

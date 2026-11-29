@@ -9,12 +9,19 @@ from tests.Policy.GeneratedCoverage.RunPlanContext import RunPlanContext
 
 # generated reconstruction must reclaim patch space before any complete snapshot is irreversibly discarded
 def CheckPlanBudget(TmpPath: Path) -> None:
-    BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, "valid")
+    BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, "budget")
     Request = MakePlanRequest(TmpPath, BeforeSha, HeadValue, EnvState)
     Baseline = RunPlanContext(TmpPath, Request, EnvState)
-    assert JsonTools.loads(Baseline)["input_complete"] is True
+    Initial = JsonTools.loads(Baseline)
+    assert Initial["input_complete"] is True
+    Initial["related_context"]["sources"] = []
+    for Source in Initial["files"]:
+        if isinstance(Source.get("before"), str) and isinstance(
+            Source.get("after"), str
+        ):
+            Source["patch"] = None
     PullData = CastValue(dict[str, object], Request["PullData"])
-    Padding = 870000 - len(Baseline.encode())
+    Padding = 870000 - len(JsonTools.dumps(Initial).encode())
     assert Padding > 0
     PullData["body"] = "b" * Padding
     Content = RunPlanContext(TmpPath, Request, EnvState)

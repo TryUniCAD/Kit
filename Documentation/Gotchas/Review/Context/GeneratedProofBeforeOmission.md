@@ -9,4 +9,4 @@ Perform irreversible omission only after final metadata and redundant patches ar
 Recompute related-source allowance from an empty related-context envelope on every fitting pass.
 Keep unsupported reconstruction partial and preserve the encoded limit.
 
-The [repair entry](../../../Changes/Review/DeferredSourceOmission.md) records the real-process scenario and verification limits.
+The [repair entry](../../../Changes/Review/CompleteSourceBudget.md#deferred-source-omission) records the real-process scenario and verification limits.

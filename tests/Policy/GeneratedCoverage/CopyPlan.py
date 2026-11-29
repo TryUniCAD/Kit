@@ -28,6 +28,8 @@ def CopyPlan(
     LinkPath = TempPath / "Documentation/Planning/Links.json"
     LinkData = JsonTools.loads(LinkPath.read_text())
     LinkData["ExtraTasks"][0]["Blocker"] += " Coverage process boundary verification"
+    if CaseName == "budget":
+        LinkData["ExtraTasks"][0]["Exit"] += " Coverage process budget boundary"
     WriteCount = LinkPath.write_text(JsonTools.dumps(LinkData, indent=2) + "\n")
     assert WriteCount > 0
     ProcessInfo = ProcessTools.run(

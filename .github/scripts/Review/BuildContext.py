@@ -1,7 +1,7 @@
 import json as JsonTools
 import sys as SysTools
 
-from ReadSourcesMut import ReadSourcesMut
+from ReviewSources import ReviewSources
 from Budget.FitContextMut import FitContextMut
 from Input.MakeContext import MakeContext
 from Input.ReadSource import ReadSource
@@ -30,7 +30,7 @@ def BuildContext(
             "Documentation/Reference/Operations/CadSuccessCriteria.md",
         )
     }
-    Sources = ReadSourcesMut(FileList, Evidence, Context)
+    Sources = ReviewSources(FileList, Evidence)
     return FitContextMut(Context, Evidence, Settings, Sources)
 
 
