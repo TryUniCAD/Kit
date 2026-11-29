@@ -133,14 +133,15 @@ Optional polish and unrelated unfinished parent work do not block a sound bounde
 Incomplete coverage or a score below four leaves a neutral review without approval; actual P1 or P2 defects request changes.
 Findings on valid diff lines appear as [native code conversations](../Changes/Review/InlineReviewFindings.md), with GitHub code context and conversation resolution.
 Other findings remain in the summary with source links.
-It also requires a non-draft mergeable PR, completed successful CI, and an immutable trusted CI receipt matching the current head and live target.
+It also requires a non-draft mergeable PR and matching current head and live target revisions.
+CI is independent of code approval; completed successful CI and native queue acceptance remain required for merge.
 The score alone never authorizes approval.
 Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.md) with priority-grouped findings and collapsible verification details; presentation never changes the approval decision.
 Malformed output, fork PRs, changed revisions, and unauthorized requests stop publication.
 CI failure permits code approval; drafts and conflicts permit review publication but forbid approval.
-CI evidence must match the live target branch ref, and GitHub must report the PR as mergeable.
-After the current aggregate and its immutable evidence are verified, superseded older aggregate attempts cannot override that receipt.
-A newer aggregate invalidates the selection; all other native Actions checks must still finish successfully or be skipped.
+GitHub must report the PR as mergeable.
+The approval publisher no longer selects or verifies CI aggregate receipts.
+The merge workflow still requires every applicable CI check and native queue acceptance.
 An old `base.sha` in PR metadata does not establish the current target branch revision.
 Model input is bounded to forty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
 Code is prioritized before generated views. Binary, oversized, and omitted sources are explicitly identified as unavailable.

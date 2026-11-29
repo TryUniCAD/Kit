@@ -15,3 +15,17 @@ A fully assessed change without actionable findings normally scores five; adviso
 The prompt takes effect only after merge to the protected default branch.
 Formatting and remote CI verify repository integration; live model calibration remains a separate post-merge observation.
 This change does not repair source-budget omissions addressed in separate PRs.
+
+## Authorization and process acceptance
+
+Repository-policy administrator jdharcourt explicitly requested code approval before CI completes in this task.
+The request was: “it should approve if sound even if ci is not finished”.
+The same request retains CI enforcement before merge.
+This is an explicit change to the former CI approval prerequisite, rather than an inferred exception.
+
+Eight recorded-transport integration cases execute the production Publish.py process and its gh subprocess boundary.
+Pending and failed CI permit eligible approval and a successful native review check.
+Drafts, conflicts, unknown mergeability, expiry and incomplete coverage publish neutral reviews.
+A stale head rejects publication without creating a review.
+All eight cases passed locally; remote suite execution remains required through the existing queue planner and shards.
+These fixtures do not call live GitHub or execute a model.
