@@ -22,8 +22,13 @@ def VerifySnapshots(
             ("after", HeadValue),
             ("target", TargetSha),
         ):
+            SourcePath = (
+                str(Source.get("previous_path", FileName))
+                if FieldKey in ("before", "target")
+                else FileName
+            )
             assert Source[FieldKey] == GitCommand(
-                RootPath, "show", Revision + ":" + FileName
+                RootPath, "show", Revision + ":" + SourcePath
             )
 
 
@@ -32,7 +37,7 @@ def VerifyBudget(CaseName: str, Context: dict[str, object], ContentSize: int) ->
     Sources = CastValue(list[dict[str, object]], Context["files"])
     assert ContentSize <= 900000
     assert Context["input_complete"] is (
-        CaseName in ("small", "redundant", "footerpatch")
+        CaseName in ("small", "redundant", "footerpatch", "renamepatch")
     )
     if CaseName in ("redundant", "footerpatch"):
         assert len(Sources) == (30 if CaseName == "redundant" else 3) and any(
@@ -45,3 +50,11 @@ def VerifyBudget(CaseName: str, Context: dict[str, object], ContentSize: int) ->
         assert any("omitted" in Source for Source in Sources)
     if CaseName == "count":
         assert len(Sources) == 40 and Context["omitted_file_count"] == 1
+    if CaseName.startswith("rename"):
+        Renamed = next(Source for Source in Sources if Source["status"] == "renamed")
+        assert Renamed["path"] == "ZRenamed02.txt"
+        assert Renamed["previous_path"] == "Source02.txt"
+        if CaseName == "renamepatch":
+            assert Renamed["patch"] is None and "omitted" not in Renamed
+        else:
+            assert "omitted" in Renamed

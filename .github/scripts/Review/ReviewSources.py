@@ -51,6 +51,8 @@ def ReviewSources(
                 ),
                 "omitted": str(ErrorInfo),
             }
+        if "previous_filename" in Entry:
+            Source["previous_path"] = str(Entry["previous_filename"])
         Sources.append(Source)
     return Sources
 

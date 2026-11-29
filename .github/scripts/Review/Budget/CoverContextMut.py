@@ -16,11 +16,15 @@ def CoverContextMut(
         for Source in Sources:
             FileName = str(Source["path"])
             if FileName in Receipts:
+                Identity: dict[str, object] = {
+                    FieldKey: Source[FieldKey]
+                    for FieldKey in ("path", "status", "previous_path")
+                    if FieldKey in Source
+                }
                 Source.clear()
                 Source.update(
                     {
-                        "path": FileName,
-                        "status": "modified",
+                        **Identity,
                         "verified_generated": Receipts[FileName],
                     }
                 )

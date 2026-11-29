@@ -21,6 +21,10 @@ def MakeBudgetRepo(
     BeforeSha = CommitSources(RootPath)
     ChangedNames = WriteSources(RootPath, FileCount, "B", CaseName)
     assert ChangedNames == FileNames
+    if CaseName.startswith("rename"):
+        RenamedPath = RootPath / "ZRenamed02.txt"
+        _ = (RootPath / "Source02.txt").rename(RenamedPath)
+        ChangedNames = (*FileNames[:-1], RenamedPath.name)
     HeadValue = CommitSources(RootPath)
     BranchData = GitCommand(RootPath, "checkout", "-b", "target", BeforeSha)
     assert not BranchData
@@ -28,7 +32,7 @@ def MakeBudgetRepo(
     assert TargetNames == FileNames
     TargetSha = CommitSources(RootPath)
     assert GitCommand(RootPath, "merge-base", HeadValue, TargetSha).strip() == BeforeSha
-    return BeforeSha, HeadValue, TargetSha, FileNames
+    return BeforeSha, HeadValue, TargetSha, ChangedNames
 
 
 # fixture commits use only their private repository and never publish or execute a hook

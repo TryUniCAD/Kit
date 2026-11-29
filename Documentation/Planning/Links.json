@@ -989,7 +989,7 @@
       "Owner": "Codex swarm root 01a22333-c91a-7753-a913-6ea8091aebc5 retained; jdharcourt owns bounded omission repair",
       "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
       "Runner": "OpenAI",
-      "Blocker": "Integrated main638f5dad and rebuilt generated conflicts; 17 process checks passed in91.06 seconds on staged source tree89b93d5e70fcff34e5a45fc28db1b8f839291892; current-head CI native approval queue acceptance pending; omitted view coverage still requires PR414 deployment; native project sync unavailable",
+      "Blocker": "A historical review also reports rename identity lost after patch trimming; root is adding real rename pressure/refusal regression coverage before clearing that verdict. Current main integrated; native project sync unavailable.",
       "FollowupEvidence": "Generated patch pressure reproduces incomplete coverage in the earlier collector; repaired collector and all seventeen context and reconstruction scenarios pass in 65.05 seconds on Python 3.14.7; scoped Mypy Black Ruff and steering pass; local Pyright bootstrap unavailable",
       "Dependencies": ["ReviewerHosted"],
       "Source": "Documentation/Changes/Review/CompleteSourceBudget.md",
@@ -997,7 +997,7 @@
       "Area": "Infrastructure",
       "Branch": "codex/review-complete-source-budget",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/409",
-      "IntegrationBase": "638f5dadba5fcb9d540c06f1917916e84db5adb5"
+      "IntegrationBase": "c6c52dc0c36b6a3a3b6c95691131605c31bc19d8"
     }
   ],
   "Dependencies": {

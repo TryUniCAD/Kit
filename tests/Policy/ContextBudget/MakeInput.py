@@ -13,12 +13,28 @@ def MakeInput(
 ) -> dict[str, object]:
     FileList: list[dict[str, object]] = []
     for FileName in FileNames:
+        BeforeName = "Source02.txt" if FileName == "ZRenamed02.txt" else FileName
         PatchText = GitCommand(
-            RootPath, "diff", "--no-ext-diff", BeforeSha, HeadValue, "--", FileName
+            RootPath,
+            "diff",
+            "--no-ext-diff",
+            "--find-renames",
+            BeforeSha,
+            HeadValue,
+            "--",
+            BeforeName,
+            FileName,
         )
-        FileList.append(
-            {"filename": FileName, "status": "modified", "patch": PatchText}
-        )
+        SourceData: dict[str, object] = {
+            "filename": FileName,
+            "status": "modified",
+            "patch": PatchText,
+        }
+        if BeforeName != FileName:
+            assert "rename from Source02.txt" in PatchText
+            assert "rename to ZRenamed02.txt" in PatchText
+            SourceData.update({"status": "renamed", "previous_filename": BeforeName})
+        FileList.append(SourceData)
     return {
         "Evidence": {
             "merge_base_sha": BeforeSha,

@@ -25,6 +25,9 @@ from tests.Policy.ContextBudget.VerifyBudget import VerifyBudget, VerifySnapshot
         "policy",
         "footerpatch",
         "footeromit",
+        "renamepatch",
+        "renameomit",
+        "renamebig",
     ),
 )
 def CheckBudget(CaseName: str) -> None:
@@ -38,9 +41,12 @@ def CheckBudget(CaseName: str) -> None:
         WriteCount = InputPath.write_text(JsonTools.dumps(InputData), encoding="utf-8")
         assert WriteCount > 0
         Result = RunCollector(RootPath, RepoPath, InputPath)
-        if CaseName.startswith("footer"):
+        if CaseName.startswith("footer") or CaseName in ("renamepatch", "renameomit"):
             assert Result.returncode == 0, Result.stderr
             PadFooterInput(InputData, Result.stdout)
+            if CaseName == "renameomit":
+                PullData = CastValue(dict[str, object], InputData["PullData"])
+                PullData["body"] = str(PullData["body"]) + "p" * 4096
             WriteCount = InputPath.write_text(
                 JsonTools.dumps(InputData), encoding="utf-8"
             )

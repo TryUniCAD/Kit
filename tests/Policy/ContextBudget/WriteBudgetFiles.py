@@ -30,11 +30,17 @@ def WriteSources(
     for Index in range(FileCount):
         FileName = f"Source{Index:02d}.txt"
         RowCount = (
-            2 if CaseName == "count" else 9000 if CaseName == "footeromit" else 700
+            2
+            if CaseName == "count"
+            else 9000 if CaseName in ("footeromit", "renameomit") else 700
         )
         Payload = (f"{Marker}{Index:03d}abcde\n" * RowCount).encode()
-        if CaseName == "footerpatch":
+        if CaseName in ("footerpatch", "renamepatch") or (
+            CaseName.startswith("rename") and Index == FileCount - 1
+        ):
             Payload = ("staticrow\n" * 9000 + f"{Marker}{Index:03d}\n").encode()
+        if CaseName == "renamebig" and Index == FileCount - 1:
+            Payload = ("staticrow\n" * 16000 + f"{Marker}{Index:03d}\n").encode()
         if Index == 0 and CaseName == "oversized":
             Payload = Marker.encode() * 160001
         if Index == 0 and CaseName == "binary":
