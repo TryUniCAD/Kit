@@ -3,8 +3,8 @@ import os as OsTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
-from TrustedPath import TrustedPath
 from Runtime.RunProcess import RunProcess
+from TrustedPath import TrustedPath
 
 
 # account credentials belong only to the isolated model container and must never become review artifacts
