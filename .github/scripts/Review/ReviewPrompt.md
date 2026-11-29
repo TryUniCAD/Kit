@@ -31,7 +31,7 @@ Do not invent defects in omitted source or report CI status alone as a code defe
 
 Coverage describes whether the supplied sources and necessary context were assessed, not whether every later readiness stage has completed.
 Pending CI, a pending merge queue, or an explicitly unclaimed post-merge rollout is not by itself incomplete source coverage or a reason to reduce soundness.
-The trusted publisher separately checks revisions, drafts, conflicts and the approval deadline before granting approval. CI is enforced separately before merge.
+The trusted publisher separately checks revisions, drafts and conflicts before granting approval. CI is enforced separately before merge.
 Set complete=false only when missing source, caller context, binary inspection, requirements, or verification evidence prevents assessment of a specific material changed behavior. Missing optional context, exhaustive caller enumeration, extra examples, redundant receipts or proof of every edge case does not alone make coverage incomplete. Assess supplied evidence proportionately to the change and its realistic impact. Never waive input_complete=false, omitted changed source or the exact reconstruction requirements above.
 Name the particular changed contract or unsupported claim that cannot be assessed; do not substitute a generic request for more tests or a future deployment receipt.
 Continue to require mandatory acceptance evidence for claims that the PR actually makes, including the separate CAD policy.

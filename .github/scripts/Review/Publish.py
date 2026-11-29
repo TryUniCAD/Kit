@@ -8,7 +8,6 @@ from ObjectMap import ObjectMap
 from CheckPull import CheckPull
 from Publication.WriteReview import WriteReview
 from Validate import ValidateReport
-from Publication.HasBudgetMut import HasBudgetMut
 
 
 # publishing must recheck live scope and identity outside the model runtime
@@ -39,8 +38,7 @@ def PublishRun() -> None:
         )
     Reviewer = Matches[0]
     Settings = ObjectMap(Config["AccountReview"])
-    if HasBudgetMut(Context):
-        Context["approval_gate"] = ReadGate(PullData)
+    Context["approval_gate"] = ReadGate(PullData)
     Context["settings"] = Settings
     Context["repository_name"] = RepoName
     WriteReview(RepoName, Context, Report, Reviewer)

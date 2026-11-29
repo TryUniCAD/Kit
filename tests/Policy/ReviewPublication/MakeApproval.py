@@ -18,7 +18,7 @@ def MakeApproval(
         {
             "title": "Recorded delivery",
             "body": "Recorded scope",
-            "review_deadline": time() + 300,
+            "review_target": time() + 300,
         }
     )
     cast(dict[str, object], Context["evidence"]).update(
@@ -29,8 +29,8 @@ def MakeApproval(
             "authorized_request": True,
         }
     )
-    if CaseName == "expired":
-        Context["review_deadline"] = 0
+    if CaseName == "late":
+        Context["review_target"] = 0
     if CaseName == "partial":
         Context["input_complete"] = False
         Report["complete"] = False

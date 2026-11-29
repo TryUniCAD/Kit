@@ -996,7 +996,13 @@
       "Exit": "Proportionate findings and scope, clean reviews normally score five, code approval independent of CI; all CI and native queue gates retained before merge; current-head review and verification",
       "Blocker": "Native project synchronization unavailable: credential lacks read:project scope",
       "Coordination": "PR409 and PR414 own source-budget and generated-source coverage repairs; this change only adjusts the review prompt rubric",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/415"
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/415",
+      "TimingChange": {
+        "Source": "Documentation/Changes/Review/LatencyTarget.md",
+        "Authorization": "Owner explicitly requests no timeout at five minutes; optimize speed",
+        "Behavior": "Five minute target only; preparation and review share a runner; model twenty minute execution safety limit; CI and queue gates unchanged",
+        "Verification": "Local publisher process acceptance and policy checks; current-head CI and live deployment pending"
+      }
     }
   ],
   "Dependencies": {

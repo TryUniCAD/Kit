@@ -21,7 +21,7 @@ from tests.Policy.ReviewPublication.MakeApproval import MakeApproval
         "conflict",
         "unknown",
         "stale",
-        "expired",
+        "late",
         "partial",
     ),
 )
@@ -84,7 +84,7 @@ def CheckApproval(CaseName: str) -> None:
     assert Result.returncode == 0, Result.stderr
     assert len(Reviews) == 1
     assert Reviews[0]["event"] == (
-        "APPROVE" if CaseName in ("pending", "failed") else "COMMENT"
+        "APPROVE" if CaseName in ("pending", "failed", "late") else "COMMENT"
     )
     Checks = [
         Entry["payload"]
@@ -93,5 +93,5 @@ def CheckApproval(CaseName: str) -> None:
     ]
     assert len(Checks) == 1
     assert Checks[0]["conclusion"] == (
-        "success" if CaseName in ("pending", "failed") else "neutral"
+        "success" if CaseName in ("pending", "failed", "late") else "neutral"
     )
