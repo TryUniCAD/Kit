@@ -133,6 +133,8 @@ Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.
 Malformed output, fork PRs, changed revisions, and unauthorized requests stop publication.
 CI failure, drafts, or conflicts permit review publication but forbid approval.
 CI evidence must match the live target branch ref, and GitHub must report the PR as mergeable.
+After the current aggregate and its immutable evidence are verified, superseded older aggregate attempts cannot override that receipt.
+A newer aggregate invalidates the selection; all other native Actions checks must still finish successfully or be skipped.
 An old `base.sha` in PR metadata does not establish the current target branch revision.
 Model input is bounded to forty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
 Code is prioritized before generated views. Binary, oversized, and omitted sources are explicitly identified as unavailable.

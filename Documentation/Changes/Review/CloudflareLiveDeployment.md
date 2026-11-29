@@ -50,5 +50,7 @@ The [machine-readable receipt](CloudflareLiveDeployment.json) binds deployment, 
 The first trials exercised the trusted image-build fallback while package visibility was private.
 Cached-image use is verified by the third trial.
 Clean native approval and subsequent non-approving reassessment remain separate live acceptance requirements.
+The first complete 4/5 clean assessment exposed an older cancelled CI aggregate that still blocked approval after its replacement passed.
+The [superseded aggregate repair](SupersededCiReceipt.md) fixes that secondary gate; it remains a separate deployment requirement until accepted.
 The three successful finding reviews do not establish those remaining outcomes or complete the parent reviewer scope.
 Native project synchronization remains pending because project access is unavailable.

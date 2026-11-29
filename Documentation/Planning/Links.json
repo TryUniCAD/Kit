@@ -295,7 +295,7 @@
       "Branch": "feat/reviewer-live-deployment-20261129",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/413",
       "Exit": "Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee",
-      "Blocker": "Deployment is live; three hosted finding reviews and public digest reuse passed. Clean approval and subsequent nonapproving reassessment wait on the repaired never merge fixture current CI; project sync unavailable",
+      "Blocker": "Deployment and three finding trials are verified; clean approval exposed a superseded aggregate gate defect repaired in PR413 but not yet deployed; clean approval and withdrawal acceptance remain pending; project sync unavailable",
       "RequestedRuntime": {
         "ModelSource": "AccountReview in canonical reviewer registry",
         "ServiceTier": "priority",
@@ -339,7 +339,16 @@
         "Branch": "feat/reviewer-inline-findings-20261128",
         "Boundary": "Implementation merged; actual clean approval and reassessment acceptance remain open"
       },
-      "LiveEvidenceSource": "Documentation/Changes/Review/CloudflareLiveDeployment.md"
+      "LiveEvidenceSource": "Documentation/Changes/Review/CloudflareLiveDeployment.md",
+      "ApprovalGateRepair": {
+        "Source": "Documentation/Changes/Review/SupersededCiReceipt.md",
+        "Evidence": "Documentation/Changes/Review/SupersededCiReceiptEvidence.json",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/413",
+        "Cause": "Latest-per-suite check inventory retained an older cancelled aggregate after a verified successful replacement",
+        "Repair": "Pass selected aggregate identity; ignore only older aggregates, reject a newer selection, keep all other native CI requirements",
+        "LiveReadOnlyProbe": "Original gate false; repaired gate true with exact trusted CI evidence; negative head and older selection remain blocked",
+        "Deployment": "pending accepted repair merge"
+      }
     },
     {
       "Id": "ReviewerLatency",
@@ -354,7 +363,7 @@
       "Branch": "feat/reviewer-inline-findings-20261128",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
       "Exit": "Measured webhook acknowledgement and bounded model runtime with expiry preventing late approval; GitHub queue delay remains an explicit limitation; visible failure and credential persistence verified",
-      "Blocker": "Observed finding trials meet the requested review budget; clean approval and cached image path still need live acceptance; free runner scheduling remains variable",
+      "Blocker": "Three hosted finding trials and cached public image reuse passed; clean approval and subsequent nonapproving reassessment remain under live acceptance; free runner scheduling remains variable",
       "Evidence": "Actual signed Cloudflare trials acknowledged mentions in three and four seconds and published native reviews in 159 and 164 seconds; completed workflows took 200 and 196 seconds; no reserved runners or guaranteed latency"
     },
     {
