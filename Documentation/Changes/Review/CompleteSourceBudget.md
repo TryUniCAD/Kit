@@ -1,5 +1,13 @@
 # Complete source snapshots within the review budget
 
+The bounded follow-up [defers source omission until generated reconstruction](DeferredSourceOmission.md).
+jdharcourt owns this review repair in T3 Codex session `d4a0abca-0c36-4016-86a6-6e5046edcfe1`, using gpt-6.1-sol high through OpenAI.
+The original owner and historical evidence below remain retained.
+The branch remains `codex/review-complete-source-budget`, delivered through PR #409.
+Dependencies are trusted generated coverage and the existing review context process suite.
+Status: active. Exit: the generated-patch regression, current-head CI and configured approval.
+The new process evidence, native project status and assignment synchronization remain pending.
+
 Task ReviewerPatchBudget is owned by the Codex swarm root in chat 01a22333-c91a-7753-a913-6ea8091aebc5, on branch `codex/review-complete-source-budget`. Its scope is complete source retention within the fixed context budget, including final coverage metadata. The separate generated-planning coverage delivery in PR #408 retains its own ownership and evidence.
 
 Ordinary source coverage retains all before, proposed-head and live-target snapshots. The collector now reclaims only redundant patches when necessary. Patches remain available when the context already fits. The 900,000-byte total, forty-file limit, 160,000-byte per-source limit, binary refusals, trust boundary and actual approval requirements remain fixed. Unverified missing or oversized source is unfinished review and blocks approval. The exact trusted generated-source proof delivered in PR #408 remains intact.

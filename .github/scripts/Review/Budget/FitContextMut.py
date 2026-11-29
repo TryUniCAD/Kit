@@ -2,6 +2,7 @@ import json as JsonTools
 
 from Budget.CoverContextMut import CoverContextMut
 from Budget.TrimPatches import TrimPatches
+from Input.ReadRelations import ReadRelations
 
 
 # final metadata and generated receipts share the same bounded context as immutable source snapshots
@@ -12,8 +13,13 @@ def FitContextMut(
     Sources: list[dict[str, object]],
 ) -> str:
     while True:
-        CoverContextMut(
-            Context, Evidence, Settings, [dict(Source) for Source in Sources]
+        Covered = [dict(Source) for Source in Sources]
+        CoverContextMut(Context, Evidence, Settings, Covered)
+        Context["related_context"] = ReadRelations([], Evidence, 0)
+        Context["related_context"] = ReadRelations(
+            Covered,
+            Evidence,
+            min(80000, max(0, 900000 - len(JsonTools.dumps(Context).encode()))),
         )
         Content = JsonTools.dumps(Context)
         if len(Content.encode()) <= 900000:

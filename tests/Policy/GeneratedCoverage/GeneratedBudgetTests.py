@@ -1,0 +1,28 @@
+import json as JsonTools
+from pathlib import Path
+from typing import cast as CastValue
+
+from tests.Policy.GeneratedCoverage.CreatePlan import CreatePlan
+from tests.Policy.GeneratedCoverage.MakePlanRequest import MakePlanRequest
+from tests.Policy.GeneratedCoverage.RunPlanContext import RunPlanContext
+
+
+# generated reconstruction must reclaim patch space before any complete snapshot is irreversibly discarded
+def CheckPlanBudget(TmpPath: Path) -> None:
+    BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, "valid")
+    Request = MakePlanRequest(TmpPath, BeforeSha, HeadValue, EnvState)
+    Baseline = RunPlanContext(TmpPath, Request, EnvState)
+    assert JsonTools.loads(Baseline)["input_complete"] is True
+    PullData = CastValue(dict[str, object], Request["PullData"])
+    Padding = 870000 - len(Baseline.encode())
+    assert Padding > 0
+    PullData["body"] = "b" * Padding
+    Content = RunPlanContext(TmpPath, Request, EnvState)
+    Context = JsonTools.loads(Content)
+    assert len(Content.encode()) <= 900000
+    assert Context["input_complete"] is True
+    assert not any("omitted" in Source for Source in Context["files"])
+    assert (
+        len([Source for Source in Context["files"] if "verified_generated" in Source])
+        == 2
+    )
