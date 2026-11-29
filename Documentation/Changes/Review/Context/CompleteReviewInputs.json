@@ -103,5 +103,13 @@
         "Documentation/Planning/Generated/Scopes.jsonl"
       ]
     }
-  ]
+  ],
+  "ProcessVerification": {
+    "Revision": "8e74f337804d0ec091611395cf56415b83d5306f",
+    "Result": "Full process and production-container transport and isolation integration passed in 31.91 seconds",
+    "RuntimeImage": "sha256:87034c978d1f6dea170b53295356dcc167b5a2ae8a8a59afbffc969d81a6d774",
+    "ModelAuthentication": "Intentionally invalid credential; no authenticated model execution",
+    "OtherChecks": "20 existing reviewer workflow and security checks passed; scoped Ruff Black Pyright and Python steering passed; planning freshness passed",
+    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/416"
+  }
 }
