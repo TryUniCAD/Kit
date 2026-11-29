@@ -21,7 +21,7 @@ uses native `no:assignee status:Todo` filtering.
 See [the final receipt](../../Planning/FinalReceipt.json),
 [the native audit](../../Planning/ProjectSnapshot.json),
 [assignment audit](../../Planning/AssignmentAudit.json) and
-[forecast removals](../../Planning/ForecastRemoval.json).
+[forecast removal history](../../Planning/ForecastRemovalHistory.json).
 These are dated external-state observations, not CAD acceptance, universal vendor
 coverage or proof that every task is finished. Refresh live records before claiming.
 Import completion is separate from PR review and merge-group acceptance.
@@ -38,10 +38,10 @@ readback verifies 123 mappings, with no blocked mappings and 48 explicit unknown
 
 ## Preserved cleanup history
 
-[The earlier receipt](../../Planning/ForecastRemovalEarlier.json) is retained byte
+[The earlier receipt](../../Planning/ForecastRemoval.json) is retained byte
 for byte from the original base, including its 115 removals, prior 502 and timeout.
-[The later receipt](../../Planning/ForecastRemoval.json) independently records 473
+[The later receipt](../../Planning/ForecastRemovalLater.json) independently records 473
 additional removals. Its zero prior count describes that isolated run. The two
 item sets do not overlap: [the history manifest](../../Planning/ForecastRemovalHistory.json)
-records all 588 unique removals and hashes both receipts. The final summary now
+records the 588 unique removal count and hashes both complete receipts. The final summary now
 reports this cumulative total without replacing either run or its failure evidence.
