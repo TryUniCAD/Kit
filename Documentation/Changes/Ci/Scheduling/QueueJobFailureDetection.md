@@ -10,9 +10,9 @@ Observed on PR #305's candidate ([run 45902259589](https://github.com/TryUniCAD/
 
 ## Behavior
 
-Each queue poll now also reads the jobs of every unfinished registered workflow run (`GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs?filter=latest`, all pages). A completed job with a conclusion other than `success` or `skipped` triggers the full check read straight away. The full read applies the existing failure rules, so a failed registered job fails `CI Agg`. GitHub removes the entry as soon as a required check fails. On 26 November, PR #288's candidates were rebuilt seven seconds after its `CI Agg` failed while its `Merge queue acceptance` was still pending.
+Each queue poll now also reads the jobs of every unfinished registered workflow run (`GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs?filter=latest`, all pages). A completed job with a conclusion other than `success`, or an unallowed skip, triggers the full check read straight away. The full read applies the existing failure rules, so a failed registered job fails `CI Agg`. GitHub removes the entry as soon as a required check fails. On 26 November, PR #288's candidates were rebuilt seven seconds after its `CI Agg` failed while its `Merge queue acceptance` was still pending.
 
-Each job failure triggers at most one full read. Job reads send the previous `ETag`, so an unchanged page costs nothing. The first read of each job page primes its cache and, like the startup workflow listing, is not counted in fair-share pacing. Later changed pages count as charged requests. The workflow-runs poll reuses the startup listing's `ETag`. The failure rules, the registered checks, `Merge queue acceptance`, and pull-request aggregation are unchanged.
+An observed job failure triggers full reads on subsequent polls until the check result is visible, including after rate limits. Job reads send the previous `ETag`, so an unchanged page costs nothing. The first read of each job page primes its cache and, like the startup workflow listing, is not counted in fair-share pacing. Later changed pages count as charged requests. The workflow-runs poll reuses the startup listing's `ETag`. The failure rules, the registered checks, `Merge queue acceptance`, and pull-request aggregation are unchanged.
 
 ## Limits
 
