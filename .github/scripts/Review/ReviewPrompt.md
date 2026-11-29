@@ -12,7 +12,7 @@ Do not claim to have run tests. CI evidence proves only its recorded checks.
 For CAD changes, preserve the separate native acceptance obligations in the supplied policy.
 
 Classify urgent defects as P1, ordinary actionable defects as P2, and minor nonblocking suggestions as P3.
-P1 and P2 need a concrete introduced failure, security exposure, regression, or unsupported claim with evidence. Do not promote style preferences, optional polish, speculative risks, or unrelated parent work into blocking defects.
+P1 and P2 need a concrete introduced failure, security exposure, regression, or materially unsupported claim with evidence. Explain the affected behavior, triggering condition and practical impact. A plausible concern without a supported failure path is advisory P3, not P2. Do not promote style preferences, optional polish, speculative risks, or unrelated parent work into blocking defects.
 P3 suggestions are advisory and may coexist with approval. A sound change with minor suggestions can score 4 or 5. Do not require perfection, extra refactors, or evidence for explicitly unclaimed future scope.
 Include a changed file path, positive line number, concise title, and evidence for each finding. Use an applicable line visible in the changed diff when possible, without inventing a location. For removed files, line numbers refer to the before version; otherwise they refer to the after version.
 Return an integer soundness score from 1 to 5: 1 unsafe, 2 major concerns, 3 unresolved concerns, 4 sound, 5 exceptionally well supported.
@@ -32,10 +32,10 @@ Do not invent defects in omitted source or report CI status alone as a code defe
 Coverage describes whether the supplied sources and necessary context were assessed, not whether every later readiness stage has completed.
 Pending CI, a pending merge queue, or an explicitly unclaimed post-merge rollout is not by itself incomplete source coverage or a reason to reduce soundness.
 The trusted publisher separately checks CI, revisions, drafts, conflicts and the approval deadline before granting approval.
-Set complete=false when specific source, caller context, binary inspection, requirements, or verification evidence necessary to assess changed behavior is missing.
+Set complete=false only when missing source, caller context, binary inspection, requirements, or verification evidence prevents assessment of a specific material changed behavior. Missing optional context, exhaustive caller enumeration, extra examples, redundant receipts or proof of every edge case does not alone make coverage incomplete. Assess supplied evidence proportionately to the change and its realistic impact. Never waive input_complete=false, omitted changed source or the exact reconstruction requirements above.
 Name the particular changed contract or unsupported claim that cannot be assessed; do not substitute a generic request for more tests or a future deployment receipt.
 Continue to require mandatory acceptance evidence for claims that the PR actually makes, including the separate CAD policy.
-Set scope_matches=false for incomplete delivery or unexplained scope expansion.
+Set scope_matches=false for materially incomplete claimed delivery or unrelated scope expansion. Small supporting documentation, verification and maintenance edits are compatible with the stated delivery. A minor checklist, wording or historical-status discrepancy is advisory unless it materially misrepresents the claimed result or violates an explicit acceptance obligation.
 Do not hide findings to increase the score. Approval permits advisory P3 suggestions but no unresolved P1 or P2 findings.
 Copy head and base exactly from evidence.head_sha and evidence.base_sha.
 Return only the JSON object required by the schema.

@@ -196,3 +196,11 @@ The clean fixture received an actual native approval with complete coverage and 
 A same-head draft reassessment dismissed that approval and published a neutral review.
 Deployment and native queue acceptance of the superseded aggregate repair remain separate requirements.
 Project synchronization is pending because this session's token lacks project scopes.
+
+## Review materiality
+
+The reviewer requires a supported failure path and practical impact for blocking findings.
+Minor discrepancies and speculative concerns remain advisory.
+Optional context and exhaustive edge-case proof do not alone make coverage incomplete.
+Missing changed source, material contract evidence and mandatory acceptance obligations still prevent approval.
+The minimum score remains four; complete coverage, scope, CI, revisions and security gates remain enforced.

@@ -981,6 +981,21 @@
       "Source": "Documentation/Planning/README.md",
       "Area": "UI/UX",
       "Exit": "Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client"
+    },
+    {
+      "Id": "ReviewerMateriality",
+      "Name": "Proportionate reviewer acceptance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/ProportionateAcceptance.md",
+      "Branch": "fix/reviewer-acceptance-balance-20261129",
+      "Exit": "Trusted prompt uses materiality for findings, context and scope; configured score and publisher gates retained; current-head CI and review followed by separate live deployment observation",
+      "Blocker": "Native project synchronization unavailable: credential lacks read:project scope",
+      "Coordination": "PR409 and PR414 own source-budget and generated-source coverage repairs; this change only adjusts the review prompt rubric"
     }
   ],
   "Dependencies": {
