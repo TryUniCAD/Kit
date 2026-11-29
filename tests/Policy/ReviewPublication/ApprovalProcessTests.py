@@ -4,12 +4,11 @@ import subprocess as ProcessTools
 import sys as SysTools
 import tempfile as TempTools
 from pathlib import Path
-from time import time
 from typing import cast
 
 import pytest as Pytest
 
-from tests.Policy.ReviewPublication.CreateInput import CreateInput
+from tests.Policy.ReviewPublication.MakeApproval import MakeApproval
 
 
 # the real publisher must separate ci from code approval while retaining every live approval boundary
@@ -28,47 +27,7 @@ from tests.Policy.ReviewPublication.CreateInput import CreateInput
 )
 def CheckApproval(CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
-    Context, Report = CreateInput(RootPath, "clean")
-    Config = JsonTools.loads(
-        (RootPath / ".agents/skills/standard-pr-practice/ReviewBot.json").read_text()
-    )
-    Context.update(
-        {
-            "title": "Recorded delivery",
-            "body": "Recorded scope",
-            "review_deadline": time() + 300,
-        }
-    )
-    cast(dict[str, object], Context["evidence"]).update(
-        {
-            "pull_number": 123,
-            "repository_id": 123,
-            "base_ref": "main",
-            "authorized_request": True,
-        }
-    )
-    if CaseName == "expired":
-        Context["review_deadline"] = 0
-    if CaseName == "partial":
-        Context["input_complete"] = False
-        Report["complete"] = False
-    RepoData = {"full_name": "example/repository", "id": 123}
-    Fixture = {
-        "ci": "failed" if CaseName == "failed" else "pending",
-        "reviewer": Config["Reviewers"][0],
-        "pull": {
-            "state": "open",
-            "head": {
-                "sha": "c" * 40 if CaseName == "stale" else "a" * 40,
-                "repo": RepoData,
-            },
-            "base": {"ref": "main", "repo": RepoData},
-            "title": Context["title"],
-            "body": Context["body"],
-            "draft": CaseName == "draft",
-            "mergeable": None if CaseName == "unknown" else CaseName != "conflict",
-        },
-    }
+    Config, Context, Report, Fixture = MakeApproval(RootPath, CaseName)
     with TempTools.TemporaryDirectory() as TempName:
         TempPath = Path(TempName)
         for FileName, Value in (
@@ -100,7 +59,9 @@ def CheckApproval(CaseName: str) -> None:
                 + OsTools.environ.get("PATH", ""),
                 "PYTHONPATH": str(RootPath / ".github/scripts/Review"),
                 "GITHUB_REPOSITORY": "example/repository",
-                "REVIEW_APP_ID": str(Config["Reviewers"][0]["AppId"]),
+                "REVIEW_APP_ID": str(
+                    cast(dict[str, object], Fixture["reviewer"])["AppId"]
+                ),
             },
             capture_output=True,
             text=True,
@@ -108,8 +69,8 @@ def CheckApproval(CaseName: str) -> None:
             check=False,
         )
         Requests = [
-            JsonTools.loads(Line)
-            for Line in (TempPath / "Requests.jsonl").read_text().splitlines()
+            JsonTools.loads(JsonLine)
+            for JsonLine in (TempPath / "Requests.jsonl").read_text().splitlines()
         ]
     Reviews = [
         Entry["payload"]

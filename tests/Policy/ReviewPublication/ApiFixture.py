@@ -9,7 +9,9 @@ def ServeRecorded() -> None:
     Route = SysTools.argv[2]
     Payload = JsonTools.load(SysTools.stdin) if "--input" in SysTools.argv else None
     with Path("Requests.jsonl").open("a") as OutputFile:
-        OutputFile.write(JsonTools.dumps({"route": Route, "payload": Payload}) + "\n")
+        _ = OutputFile.write(
+            JsonTools.dumps({"route": Route, "payload": Payload}) + "\n"
+        )
     if Route.endswith("/pulls/123"):
         print(JsonTools.dumps(Fixture["pull"]))
         return
