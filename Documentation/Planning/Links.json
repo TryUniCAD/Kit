@@ -780,7 +780,7 @@
     {
       "Id": "PlanningViews",
       "Name": "Repository planning register and dependency Gantt",
-      "Status": "checking",
+      "Status": "active",
       "Owner": "Codex planning agent",
       "Dependencies": [],
       "Source": "Documentation/Planning/README.md",
