@@ -59,7 +59,11 @@ def BuildLayout(TempPath: Path) -> tuple[Path, Path, dict[str, str]]:
             {
                 "evidence": {"head_sha": "a" * 40, "base_sha": "b" * 40},
                 "files": [{"path": "Source.py"}],
-                "review_runtime": {"model": "layout", "reasoning_effort": "low"},
+                "review_runtime": {
+                    "model": "layout",
+                    "reasoning_effort": "low",
+                    "service_tier": "priority",
+                },
             }
         )
     )
@@ -74,6 +78,8 @@ def BuildLayout(TempPath: Path) -> tuple[Path, Path, dict[str, str]]:
             "GITHUB_EVENT_PATH": str(RunnerPath / "_github_workflow/event.json"),
             "GITHUB_OUTPUT": str(RunnerPath / "_runner_file_commands/set_output_1"),
             "GITHUB_REPOSITORY": "TryUniCAD/Kit",
+            "GITHUB_RUN_ID": "123",
+            "GITHUB_RUN_ATTEMPT": "1",
             "CODEX_AUTH_JSON": KAuthText,
             "RECORD_LOG": str(TempPath / "Calls.jsonl"),
             "RECORD_REPORT": JsonTools.dumps(KReport),
@@ -104,6 +110,14 @@ def RunStep(
 def CheckLayout() -> None:
     with TempTools.TemporaryDirectory() as TempName:
         CheckoutPath, RunnerPath, Environment = BuildLayout(Path(TempName))
+        Refused = RunStep(CheckoutPath, Environment, ["Admit.py"])
+        assert Refused.returncode != 0
+        assert "escapes its fixed workspace roots" in Refused.stderr
+        assert not Path(Environment["GITHUB_OUTPUT"]).exists()
+        LocalEvent = CheckoutPath / "FixtureEvent.json"
+        _ = LocalEvent.write_text("{}")
+        Environment["GITHUB_EVENT_PATH"] = str(LocalEvent)
+        Environment["GITHUB_OUTPUT"] = str(CheckoutPath / "FixtureOutput.txt")
         for StepArgs in (
             ["Admit.py"],
             ["RunModel.py"],
@@ -111,24 +125,28 @@ def CheckLayout() -> None:
         ):
             Result = RunStep(CheckoutPath, Environment, StepArgs)
             assert Result.returncode == 0, (StepArgs, Result.stderr)
-        AuthFile = RunnerPath / "ReviewAuth/auth.json"
+        AuthFile = CheckoutPath / "ReviewAuth/auth.json"
         assert AuthFile.read_text() == KAuthText
         assert AuthFile.stat().st_mode & 0o777 == 0o600
         Result = RunStep(CheckoutPath, Environment, ["SaveAuth.py"])
         assert Result.returncode == 0, Result.stderr
         assert not AuthFile.exists()
         OutputText = Path(Environment["GITHUB_OUTPUT"]).read_text()
-        assert OutputText == "allowed=true\n"
+        assert OutputText == "allowed=false\n"
         Records = [
             JsonTools.loads(LogLine)
             for LogLine in Path(Environment["RECORD_LOG"]).read_text().splitlines()
         ]
         assert [Record["tool"] for Record in Records] == ["docker", "gh"]
-        AuthMount = f"type=bind,src={RunnerPath / 'ReviewAuth'},dst=/auth"
+        AuthMount = f"type=bind,src={CheckoutPath / 'ReviewAuth'},dst=/auth"
         assert AuthMount in Records[0]["args"]
         assert Records[1]["args"][:3] == ["secret", "set", "CODEX_AUTH_JSON"]
         assert Records[1]["input"] == KAuthText
-        Environment["RUNNER_TEMP"] = str(Path(TempName) / "elsewhere")
+        AuthFile.parent.rmdir()
+        OutsidePath = Path(TempName) / "elsewhere"
+        OutsidePath.mkdir()
+        AuthFile.parent.symlink_to(OutsidePath, target_is_directory=True)
         Result = RunStep(CheckoutPath, Environment, ["RunModel.py"])
         assert Result.returncode != 0
-        assert "disagrees with the checkout layout" in Result.stderr, Result.stderr
+        assert not list(OutsidePath.iterdir())
+        assert "FileExistsError" in Result.stderr, Result.stderr

@@ -68,7 +68,7 @@ def CheckPaths(CaseName: str) -> None:
         return
     assert Result.returncode != 0
     assert (
-        "escapes the permitted job directories" in Result.stderr
+        "escapes its fixed workspace roots" in Result.stderr
         or "disagrees with the checkout layout" in Result.stderr
     ), Result.stderr
     assert not Written
@@ -133,4 +133,8 @@ def CheckRoutes(RepoName: str) -> None:
         assert "Requested comment is unauthorized" in Result.stderr, Result.stderr
         return
     assert not Calls
-    assert "Unexpected API route" in Result.stderr, Result.stderr
+    assert (
+        "Unexpected API traversal" in Result.stderr
+        if RepoName in ("TryUniCAD/../Kit", "TryUniCAD/%2e%2e", "TryUniCAD%2fKit/x")
+        else "Unexpected API route" in Result.stderr
+    ), Result.stderr

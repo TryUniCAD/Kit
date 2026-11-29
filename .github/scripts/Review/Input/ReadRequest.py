@@ -1,5 +1,6 @@
 import json as JsonTools
 import os as OsTools
+from datetime import datetime
 from pathlib import Path
 from typing import cast
 
@@ -7,21 +8,14 @@ from CheckPull import CheckPull
 from Input.MakeContext import MakeContext
 from Input.SelectReview import SelectReview
 from ObjectMap import ObjectMap
-from TrustedPath import TrustedPath
 
 
 # request parsing must bind trusted policy and live scope before input preparation or account execution
 def ReadRequest(RepoName: str) -> tuple[dict[str, object], dict[str, object]] | None:
     RequestPath = Path("ReviewRequest/Event.json")
-    EventData = ObjectMap(
-        JsonTools.loads(
-            (
-                RequestPath
-                if RequestPath.exists()
-                else TrustedPath(OsTools.environ["GITHUB_EVENT_PATH"])
-            ).read_text()
-        )
-    )
+    if not RequestPath.exists():
+        return None
+    EventData = ObjectMap(JsonTools.loads(RequestPath.read_text()))
     RequestId = (
         int(str(ObjectMap(EventData["comment"])["id"]))
         if "comment" in EventData
@@ -37,8 +31,11 @@ def ReadRequest(RepoName: str) -> tuple[dict[str, object], dict[str, object]] | 
         **ObjectMap(Config["AccountReview"]),
         "UserId": Reviewer["UserId"],
         "PolicyRevision": OsTools.environ["GITHUB_SHA"],
-        "TrustedRequest": OsTools.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
-        or "comment" in EventData,
+        "TrustedRequest": "comment" in EventData,
+        "ReviewTarget": datetime.fromisoformat(
+            str(ObjectMap(EventData["comment"])["created_at"]).replace("Z", "+00:00")
+        ).timestamp()
+        + int(str(ObjectMap(Config["AccountReview"])["TargetSeconds"])),
     }
     Evidence = SelectReview(RepoName, EventData, Settings)
     if Evidence is None:

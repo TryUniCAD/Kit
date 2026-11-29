@@ -19,6 +19,7 @@ KSamples = (
     ("Sha", "a" * 40),
     ("GITHUB_REPOSITORY", "TryUniCAD/Kit"),
     ("RepoName", "TryUniCAD/Kit"),
+    ("PullRoute", "repos/TryUniCAD/Kit/pulls/42"),
     ("quote(", "feature/review-fix"),
     ("QueryText", "app_id=1&check_name=Account+review+result&filter=all"),
     ("AppSlug", "unifiedcad"),
@@ -111,6 +112,10 @@ def CollectRoutes() -> list[str]:
 # every route the hosted reviewer builds must reach gh unchanged through the production caller while hostile routes never do
 def CheckRoutes() -> None:
     Routes = CollectRoutes()
+    Routes += [
+        "repos/TryUniCAD/Kit/branches/feature%23review",
+        "repos/TryUniCAD/Kit/branches/feature%25review",
+    ]
     assert len(Routes) >= 30, Routes
     Hostile = ["repos/TryUniCAD/Kit --method=DELETE", "repos/TryUniCAD/%2e%2e"]
     with TempTools.TemporaryDirectory() as TempName:

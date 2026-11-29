@@ -3,7 +3,7 @@ import os as OsTools
 import subprocess as ProcessTools
 from typing import cast
 
-from ApiRoute import ApiRoute
+from Security.CheckRoute import CheckRoute
 
 
 # callers need bounded authenticated requests without placing tokens in command arguments
@@ -12,11 +12,19 @@ def ApiCall(
     Payload: dict[str, object] | None = None,
     MethodName: str | None = None,
 ) -> object:
-    Arguments = ["gh", "api", ApiRoute(Route), "--hostname", "github.com"]
+    Arguments = ["gh", "api", CheckRoute(Route), "--hostname", "github.com"]
     if MethodName is not None:
-        if MethodName not in ("GET", "POST", "DELETE"):
+        CheckedMethod = next(
+            (
+                Value
+                for Value in ("GET", "POST", "PUT", "DELETE")
+                if Value == MethodName
+            ),
+            None,
+        )
+        if CheckedMethod is None:
             raise ValueError("Unexpected API method")
-        Arguments.extend(["--method", MethodName])
+        Arguments.extend(["--method", CheckedMethod])
     if Payload is not None:
         if MethodName is None:
             Arguments.extend(["--method", "POST"])
