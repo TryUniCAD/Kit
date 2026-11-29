@@ -37,5 +37,39 @@
     }
   ],
   "SharedWorkflow": ".github/workflows/MergeQueue.yml",
-  "Limits": "Actual local full collection and production shared planner execution; no complete suite execution or native merge-group acceptance is claimed"
+  "Limits": "Actual local full collection and production shared planner execution; no complete suite execution or native merge-group acceptance is claimed",
+  "ContextReplay": {
+    "Method": "Separate production trusted-default BuildContext CLI using immutable Git sources and Git-derived patches with the supplied complete proof-helper description",
+    "Comparisons": [
+      {
+        "CollectorRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+        "Head": "1f57a328cdeb0c14790c9b1207df82cc741c4538",
+        "Exit": 0,
+        "Error": "",
+        "ChangedFiles": 22,
+        "EncodedBytes": 887097,
+        "Complete": false,
+        "Omitted": ["Documentation/Planning/Generated/Tasks.md"],
+        "Verified": [
+          "Documentation/Planning/Generated/BoardData.js",
+          "Documentation/Planning/Generated/BoardData.json"
+        ]
+      },
+      {
+        "CollectorRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+        "Head": "95fd2773d4e1110d0d52f99271744fee9376179c",
+        "Exit": 0,
+        "Error": "",
+        "ChangedFiles": 23,
+        "EncodedBytes": 885924,
+        "Complete": true,
+        "Omitted": [],
+        "Verified": [
+          "Documentation/Planning/Generated/BoardData.js",
+          "Documentation/Planning/Generated/BoardData.json"
+        ]
+      }
+    ],
+    "Limits": "Not byte-identical to the hosted request; no native approval or deployed eligibility extension claimed"
+  }
 }

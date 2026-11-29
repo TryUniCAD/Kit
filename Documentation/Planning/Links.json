@@ -294,7 +294,7 @@
       "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md",
       "Branch": "t3/unified-cad-pr-review",
       "Exit": "Real context CLI verifies exact before and after bytes for DependencyTiers.svg Gantt.svg and Tasks.md with unchanged trusted generator and fully supplied changed inputs; negative tampering and dependency controls refuse coverage; current revision CI and configured approval",
-      "Blocker": "All 69 PR checks passed on 1f57a328; native review3/5 incomplete because Tasks.md omitted and unchanged proof source and suite collection evidence absent; focused forge observation and caller context repair in progress; current-head CI approval queue acceptance and protected deployment pending; native project scopes unavailable; PR413 independently owns shared queue baseline repairs",
+      "Blocker": "Candidate95fd2773 trusted-default context process returns complete coverage with zero omissions in 885924 bytes; complete shared collection8224 cases and seven-shard planner include all three new cases once; current-head remote CI native approval queue acceptance and deployment pending; native project scopes unavailable; PR413 separately owns shared queue repairs",
       "Boundary": "Extends deterministic view eligibility only; does not ship PR409 source budget changes or change source limits score requirements trust checks or queue gates",
       "Verification": {
         "Revision": "c0d50ee691b72b30775e4a55680f13cebb3b9650",

@@ -45,3 +45,7 @@ Each of the three new view scenarios appears exactly once in that actual plan.
 The [collection and allocation receipt](GeneratedViewCollection.json) records commands, counts, scenario assignments and limits.
 The workflow's existing complete-suite collection and planner commands remain unchanged.
 This verifies scheduling through the shared planner, not complete-suite execution or native merge-group acceptance.
+
+A separate production CLI replay at candidate `95fd2773d4e1110d0d52f99271744fee9376179c` used the unchanged default-branch reviewer at `8e6feaca7855b83d9b916168739249e0e69d2ff4`.
+It returned complete coverage with zero omissions in 885,924 encoded bytes; the earlier `1f57a328` input retained the `Tasks.md` omission under the same description.
+The collection receipt retains both context results and their limits; this local Git-derived request is not a byte-identical hosted request or native approval.
