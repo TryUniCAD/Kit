@@ -257,7 +257,10 @@ class Session:
             if self.spec["kind"] in ("capture.catalogue.solidworks", "capture.catalogue.solidworks.batch"):
                 if status == RPC_LOST:
                     reason = "SOLIDWORKS COM/RPC session lost; retry in a fresh owned process"
-                    if self.claim["attempt"] >= 2:
+                    counter = getattr(self.supervisor.adapter, "CountRpcLoss", None)
+                    if not callable(counter):
+                        outcome, reason = "rejected", "SOLIDWORKS RPC recovery requires controller attempt history"
+                    elif counter(self.claim) > 0:
                         outcome, reason = "rejected", "SOLIDWORKS COM/RPC session lost; recovery attempt exhausted"
                 elif status == SHUTDOWN_TIMEOUT:
                     reason = "SOLIDWORKS native deadline expired; retry after owned process cleanup"

@@ -46,6 +46,9 @@ def RunRecovery(RootPath: FilePath) -> None:
         for ModeName, KindName in (
             ("rpc", KCapture),
             ("always-rpc", KBatch),
+            ("runner-rpc", KCapture),
+            ("shutdown-rpc", KBatch),
+            ("shutdown-always-rpc", KBatch),
             ("shutdown", KBatch),
             ("hung", KBatch),
             ("ok", KBatch),
@@ -54,11 +57,12 @@ def RunRecovery(RootPath: FilePath) -> None:
     Harness.SubmitJobs(JobList)
     Events = Harness.RunIdle(IdleSeconds=4)
     Summary = JsonCodec.loads(JsonCodec.dumps(Events[-1]))["summary"]
-    assert Summary["finished"] == {"completed": 4, "rejected": 1, "retry": 4}, Events
-    for JobName in ("rpc", "shutdown", "hung", "ok"):
+    assert Summary["finished"] == {"completed": 6, "rejected": 2, "retry": 10}, Events
+    for JobName in ("rpc", "shutdown", "hung", "ok", "runner-rpc", "shutdown-rpc"):
         JobRow = Harness.ReadJob(JobName)
         assert JobRow["state"] == "completed", JobRow
-        assert JobRow["attempts"] == (1 if JobName == "ok" else 2), JobRow
+        Expected = 3 if JobName in ("runner-rpc", "shutdown-rpc") else 2
+        assert JobRow["attempts"] == (1 if JobName == "ok" else Expected), JobRow
         Result = JsonCodec.loads(JsonCodec.dumps(Harness.ReadResult(JobName)))
         assert Result["result"]["records"]["inputs"] == [
             Hashing.sha256(b"capture inputs").hexdigest()
@@ -67,3 +71,6 @@ def RunRecovery(RootPath: FilePath) -> None:
     assert Failed["state"] == "rejected" and Failed["attempts"] == 2, Failed
     assert "recovery attempt exhausted" in str(Failed["reason"])
     assert "exit 71" in str(Harness.ReadResult("always-rpc")["stderr_tail"])
+    Repeated = Harness.ReadJob("shutdown-always-rpc")
+    assert Repeated["state"] == "rejected" and Repeated["attempts"] == 3, Repeated
+    assert "recovery attempt exhausted" in str(Repeated["reason"])

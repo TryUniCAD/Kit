@@ -74,7 +74,16 @@ def RunCapture() -> int:
     assert Input == b"capture inputs"
     JobInfo = Packet["job"]
     ModeName = JobInfo["options"]["mode"]
-    if Packet["attempt"] > 1 and ModeName != "always-rpc":
+    if ModeName in ("runner-rpc", "shutdown-rpc", "shutdown-always-rpc"):
+        if Packet["attempt"] == 1:
+            if ModeName == "runner-rpc":
+                return 42
+            ModeName = "shutdown"
+        elif Packet["attempt"] == 2 or ModeName == "shutdown-always-rpc":
+            ModeName = "rpc"
+        else:
+            ModeName = "ok"
+    elif Packet["attempt"] > 1 and ModeName != "always-rpc":
         ModeName = "ok"
     elif ModeName == "always-rpc":
         ModeName = "rpc"

@@ -1,10 +1,11 @@
 # SOLIDWORKS capture recovery
 
 Fresh-process catalogue captures log a lost COM/RPC session separately from
-other launcher errors. The supervisor retries the first attempt in a new
-owned process, subject to the job's existing attempt budget. If the next
-attempt loses the session again, the supervisor rejects the job instead of
-launching a third attempt for that error.
+other launcher errors. The supervisor retries the first RPC failure in a new
+owned process, subject to the job's existing attempt budget. If a later
+attempt loses the session again, the supervisor rejects the job.
+Unrelated failures do not consume the RPC recovery allowance.
+The [historical accounting repair](SolidWorksRpcAttemptHistory.md) records the controller contract.
 
 If the launcher reaches its shutdown deadline, it terminates only the owned
 application. If a COM call hangs and prevents launcher cleanup, the worker
