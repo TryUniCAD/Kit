@@ -30,7 +30,7 @@ Import completion is separate from PR review and merge-group acceptance.
 
 Fresh main added four campaign claims beyond the original receipt. The follow-up
 imported all four and mapped the two active claims to their verified delivery author.
-The 2026-11-27T23:58:09Z native audit contains all 4,926 current scopes with no
+The 2026-11-27T23:58:09Z native audit contains all 4,926 scopes in that audited inventory with no
 missing records, duplicates, incomplete metadata, status mismatches or assigned Todo
 items. It records 142 In Progress, 4,754 Todo and 30 Done. PR #392 is now recorded
 as a merged delivery; broader feature qualification remains unchanged. Assignment
@@ -40,6 +40,8 @@ readback verifies 123 mappings, with no blocked mappings and 48 explicit unknown
 
 [The earlier receipt](../../Planning/ForecastRemoval.json) is retained byte
 for byte from the original base, including its 115 removals, prior 502 and timeout.
+[A byte-identical review copy](../../Planning/ForecastRemovalEarlier.json) supplies
+that unchanged evidence within the delivery diff.
 [The later receipt](../../Planning/ForecastRemovalLater.json) independently records 473
 additional removals. Its zero prior count describes that isolated run. The two
 item sets do not overlap: [the history manifest](../../Planning/ForecastRemovalHistory.json)

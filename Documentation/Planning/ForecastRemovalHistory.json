@@ -3,7 +3,8 @@
     {
       "Path": "ForecastRemoval.json",
       "Sha256": "d838ff8bff5fd4ebe05eb462da4f263bd9c4f0aad95ce760859334925820fad8",
-      "ClearedCount": 115
+      "ClearedCount": 115,
+      "ReviewCopy": "ForecastRemovalEarlier.json"
     },
     {
       "Path": "ForecastRemovalLater.json",
