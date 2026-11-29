@@ -113,7 +113,7 @@
 <rect x="1100.0" y="1133" width="62.0" height="22" rx="2" fill="#8b554e"><title>A16: Each scoped feature/version/route has independent native acceptance; FreeCAD and CATIA use the same contract</title></rect>
 <text x="16" y="1180">ReviewerViewCoverage · Exact reconstruction for omitted generated planning …</text>
 <text x="16" y="1194" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="1169" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerViewCoverage: Real context CLI verifies exact before and after bytes for DependencyTiers.svg Gantt.svg and Tasks.md with unchanged trusted generator and fully supplied changed inputs; negative tampering and dependency controls refuse coverage; current revision CI and configured approval</title></rect>
+<rect x="680.0" y="1169" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerViewCoverage: Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval</title></rect>
 <text x="16" y="1216">ReviewerCloudflare · Free webhook acknowledgement and fast hosted account r…</text>
 <text x="16" y="1230" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="680.0" y="1205" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerCloudflare: Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee</title></rect>

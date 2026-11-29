@@ -293,9 +293,9 @@
       "Dependencies": ["ReviewerCoverage"],
       "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md",
       "Branch": "t3/unified-cad-pr-review",
-      "Exit": "Real context CLI verifies exact before and after bytes for DependencyTiers.svg Gantt.svg and Tasks.md with unchanged trusted generator and fully supplied changed inputs; negative tampering and dependency controls refuse coverage; current revision CI and configured approval",
-      "Blocker": "PR413 merged as638f5dad; integrating its verified security and approval changes with this bounded view eligibility extension; regenerate all views and verify process cases; current-head CI native approval queue acceptance and deployment remain pending; native project scopes unavailable",
-      "Boundary": "Extends deterministic view eligibility only; does not ship PR409 source budget changes or change source limits score requirements trust checks or queue gates",
+      "Exit": "Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval",
+      "Blocker": "Native review398 omitsManifest and409 additionallyomitsGanttHtml; extend bounded eligibility and real process controls; current-head CI native approval queue acceptance deployment and native project synchronization remain pending",
+      "Boundary": "Explicit exact reconstruction eligibility for DependencyTiers.svg Gantt.svg Gantt.html Tasks.md and Manifest.json in addition to the existing two BoardData outputs; unchanged trusted generator complete inputs regular files and byte equality; no limits score gate or queue relaxation",
       "Verification": {
         "Revision": "c0d50ee691b72b30775e4a55680f13cebb3b9650",
         "Process": "10 passed in 88.26 seconds with Python 3.14.7; baseline two output eligibility fails the new pressure scenario in 15.01 seconds; regular output tampering and symlink refusal included",

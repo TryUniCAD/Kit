@@ -1,6 +1,6 @@
 # Exact reconstruction for generated planning views
 
-Task `ReviewerViewCoverage` extends the existing trusted reconstruction path to `DependencyTiers.svg`, `Gantt.svg` and `Tasks.md`.
+Task `ReviewerViewCoverage` extends the existing trusted reconstruction path to `DependencyTiers.svg`, `Gantt.svg`, `Gantt.html`, `Tasks.md` and `Manifest.json`.
 The two existing BoardData outputs retain their current behavior.
 These views can otherwise be omitted when complete source collection reaches the encoded context limit.
 
@@ -54,3 +54,5 @@ PR #413 merged as `638f5dadba5fcb9d540c06f1917916e84db5adb5`.
 This delivery integrates that base while retaining its canonical path validation, review gates and deployed-runtime records.
 Generated conflicts are rebuilt from the merged source inputs with the unchanged generator.
 Earlier process and context receipts remain bound to their recorded revisions; the integrated head requires fresh checks and native review.
+
+The integrated reviews identified two additional omissions: PR #398 review6103646880 omits Manifest.json, and PR #409 review6103650922 also omits Gantt.html. Both outputs now use the same unchanged exact reconstruction proof. New real process refusal cases alter each output after generation. The existing revision-bound receipts retain their earlier scope; expanded pressure and refusal verification remains pending.

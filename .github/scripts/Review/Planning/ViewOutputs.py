@@ -4,5 +4,7 @@ KViewOutputs = (
     "Documentation/Planning/Generated/BoardData.js",
     "Documentation/Planning/Generated/DependencyTiers.svg",
     "Documentation/Planning/Generated/Gantt.svg",
+    "Documentation/Planning/Generated/Gantt.html",
+    "Documentation/Planning/Generated/Manifest.json",
     "Documentation/Planning/Generated/Tasks.md",
 )
