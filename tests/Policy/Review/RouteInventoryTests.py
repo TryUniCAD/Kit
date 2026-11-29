@@ -1,7 +1,9 @@
 import ast as AstTools
 import json as JsonTools
+import os as OsTools
 import subprocess as ProcessTools
 import sys as SysTools
+import tempfile as TempTools
 from pathlib import Path
 
 # the inventory reads the production review scripts and workflow from this checkout
@@ -22,16 +24,23 @@ KSamples = (
     ("AppSlug", "unifiedcad"),
 )
 
-# the real validator runs in a separate interpreter exactly as review scripts import it
+# the production api caller runs each route in a separate interpreter and reports any route it refuses
 KCheckText = """import json, sys
-from ApiRoute import ApiRoute
+from ApiCall import ApiCall
 Rejected = []
 for Route in json.load(sys.stdin):
     try:
-        ApiRoute(Route)
+        ApiCall(Route)
     except ValueError:
         Rejected.append(Route)
 print(json.dumps(Rejected))
+"""
+
+# a recording gh program captures the exact process arguments the production caller sends
+KRecorderText = """import json, os, sys
+with open(os.environ["GH_RECORD_LOG"], "a") as LogFile:
+    LogFile.write(json.dumps(sys.argv[1:]) + "\\n")
+print("{}")
 """
 
 
@@ -99,20 +108,35 @@ def CollectRoutes() -> list[str]:
     return Routes
 
 
-# the stricter route grammar must accept every route the hosted reviewer actually builds
+# every route the hosted reviewer builds must reach gh unchanged through the production caller while hostile routes never do
 def CheckRoutes() -> None:
     Routes = CollectRoutes()
     assert len(Routes) >= 30, Routes
-    Result = ProcessTools.run(
-        [SysTools.executable, "-c", KCheckText],
-        cwd=KRootPath / ".github/scripts/Review",
-        input=JsonTools.dumps(Routes),
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=20,
-    )
-    assert JsonTools.loads(Result.stdout) == [], Result.stdout
+    Hostile = ["repos/TryUniCAD/Kit --method=DELETE", "repos/TryUniCAD/%2e%2e"]
+    with TempTools.TemporaryDirectory() as TempName:
+        RecorderPath = Path(TempName) / "gh"
+        _ = RecorderPath.write_text(f"#!{SysTools.executable}\n{KRecorderText}")
+        RecorderPath.chmod(0o755)
+        LogPath = Path(TempName) / "Calls.jsonl"
+        Result = ProcessTools.run(
+            [SysTools.executable, "-c", KCheckText],
+            cwd=KRootPath / ".github/scripts/Review",
+            env={
+                **OsTools.environ,
+                "PATH": f"{TempName}{OsTools.pathsep}{OsTools.environ['PATH']}",
+                "GH_RECORD_LOG": str(LogPath),
+            },
+            input=JsonTools.dumps(Routes + Hostile),
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=60,
+        )
+        Records = [JsonTools.loads(Entry) for Entry in LogPath.read_text().splitlines()]
+    assert JsonTools.loads(Result.stdout) == Hostile, Result.stdout
+    assert Records == [
+        ["api", Route, "--hostname", "github.com"] for Route in Routes
+    ], Records
 
 
 # trusted path roots assume the default checkout location and repository root working directory in every review job
