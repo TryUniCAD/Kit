@@ -39,3 +39,5 @@ with matching required semantics remain necessary for native qualification.
 The shared integration cases cover exact candidate reproduction, SDK and CLI
 refusal, destination preservation, absent or invalid material measurements,
 wrong driving edits, reused process identity, and occupied streams.
+
+The [solid observation repair](FusionSolidReceipt.md) additionally requires literal boolean solid flags at every candidate and control state. The older retained receipts omit them and remain ineligible.

@@ -96,7 +96,7 @@ def TestCliRound(TmpPath: FilePath) -> None:
         "--json",
     )
     assert Second.returncode == 1
-    assert "independent control material" in Second.stderr
+    assert "explicitly solid body" in Second.stderr
     assert not Restored.exists()
     assert Source.read_bytes() == Original
 

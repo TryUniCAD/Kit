@@ -3,12 +3,17 @@
 ## Purpose
 
 Run automated reviews on GitHub-hosted runners without an always-on server.
+The [free Cloudflare webhook](../Changes/Review/CloudflareAccountReviewer.md) acknowledges signed authorized mentions and dispatches the same protected runtime.
+GitHub Container Registry can store the public digest-pinned runtime image; standard GitHub runners execute it.
+No free reserved runner capacity or fixed startup latency is available.
 The GitHub App posts findings, a five-point soundness score, a native check, and a revision-bound review.
 The workflow never merges a PR or enrolls it in the merge queue.
-A metadata-only dispatcher requests review when a PR opens, changes, or receives an authorized mention.
-The owner approved only its two line-scoped Zizmor trigger exceptions; it never checks out PR code or reads private credentials.
+A metadata-only dispatcher requests review only after an authorized mention on an open PR.
+Opening, pushing, editing, ready-for-review events, and scheduled scans do not start model review.
+The legacy Actions dispatcher retains its owner-approved comment-trigger exception and never checks out PR code or reads private credentials.
+The Cloudflare dispatcher uses encrypted app credentials after signature validation and never receives account authentication.
 Review runs even when CI fails, the PR is a draft, or its branches conflict.
-A five-minute scheduled scan provides recovery and backlog discovery; GitHub can delay schedules.
+Agents post the configured mention when work is nearly ready, needs approval, or is being prepared for merge.
 Approval remains a separate, stricter decision.
 
 ## Before you start
@@ -27,18 +32,18 @@ Do not place account credentials in chat, source control, artifacts, or logs.
 
 1. Open [TryUniCAD app registration](https://github.com/organizations/TryUniCAD/settings/apps/new).
 2. Choose a unique app name and use the Kit repository URL as its homepage.
-3. Disable webhooks and user authorization during installation.
+3. Keep user authorization disabled; configure signed webhooks when deploying the free acknowledgement Worker.
 4. Limit app installation to the owning organization.
 5. Set these repository permissions.
 
-| Permission    | Access | Purpose                                                 |
-| ------------- | ------ | ------------------------------------------------------- |
-| Pull requests | Write  | Publish approving or change-requesting reviews          |
-| Checks        | Write  | Publish the app's own review report                     |
-| Actions       | Read   | Verify successful aggregate CI evidence                 |
-| Contents      | Read   | Read repository identity and metadata                   |
-| Environments  | Write  | Persist the refreshed CI login as an environment secret |
-| Issues        | Write  | React to an admitted PR comment as the installed app    |
+| Permission    | Access | Purpose                                                  |
+| ------------- | ------ | -------------------------------------------------------- |
+| Pull requests | Write  | Publish approving or change-requesting reviews           |
+| Checks        | Write  | Publish the app's own review report                      |
+| Actions       | Write  | Dispatch the protected reviewer and verify CI evidence   |
+| Contents      | Write  | Make app approvals eligible for required-review counting |
+| Environments  | Write  | Persist the refreshed CI login as an environment secret  |
+| Issues        | Write  | React to an admitted PR comment as the installed app     |
 
 6. Register the app and install it on Kit only.
 7. Generate a private key and store it outside repository checkouts.
@@ -48,6 +53,12 @@ Do not place account credentials in chat, source control, artifacts, or logs.
 The Actions approval checkbox controls `GITHUB_TOKEN` and is not required for this app.
 The app tokens are restricted separately for credential persistence and review publication.
 The model container receives neither token nor the app private key.
+The app installation needs contents-write access for required-review eligibility.
+The publisher token retains contents-read access; GitHub evaluates the installed app permission for approval counting.
+Contents-write access permits code pushes, although the reviewer performs no code push.
+Accept the installation permission update after saving app permissions.
+Verify native approval and GitHub eligibility separately.
+See [the observed approval permission behavior](../Gotchas/Review/Runtime/ReadOnlyAppApproval.md).
 
 ## Seed account authentication
 
@@ -55,6 +66,7 @@ The model container receives neither token nor the app private key.
 2. Sign in with file-backed credential storage.
 
 ```sh
+mkdir -m 700 /private/tmp/KitReviewLogin
 CODEX_HOME=/private/tmp/KitReviewLogin codex -c 'cli_auth_credentials_store="file"' login
 ```
 
@@ -68,66 +80,73 @@ The runner writes rotated credentials back after the model process exits.
 Environment secrets load when their job starts, so serialized account jobs receive the latest token bundle.
 The account job queues up to 100 requests and never intentionally cancels an active credential refresh.
 It retains the lock through native publication and rechecks existing reports after acquisition.
+Queued reloads preserve [handled receipt reuse](../Changes/Review/QueuedReceiptReuse.md) while rechecking live comment authorization; initial admission still refuses handled requests.
 Admission, source collection and progress reactions can run while another account job is active.
 
 ## Activate and verify
 
 1. Resolve the app's actual app ID, bot account ID, and login from GitHub.
 2. Replace the previous reviewer in `ReviewBot.json` with those verified identities and the app's native check name.
-3. Update the skill's trigger instructions to review each proposed head independently of CI.
+3. Configure mention-only review and agent requests near readiness, approval, or merge.
 4. Set repository variable `ACCOUNT_REVIEW_ENABLED` to `true` only after the configuration is accepted.
-5. Open a same-repository PR or submit an authorized mention.
-6. Verify dispatch starts without waiting for CI; successful current CI is required only for approval.
+5. Post a configured authorized mention on an open same-repository PR.
+6. Verify dispatch starts without waiting for CI; CI is enforced independently before merge.
 7. Verify the app's review identity, reviewed head and base, findings, score, and native report.
 
-Manual reruns use input `pull` with a PR number and optional `force=true`.
-Input `comment` processes a specific authorized conversation comment through the same admission boundary.
-The legacy `id` input still selects the PR from a successful CI receipt but is not required for review.
-For a mention request, post one complete command from `AccountReview.MentionCommands` in the reviewer registry as a new PR comment.
-The commenter must have current write, maintain, or admin permission on the repository.
-Mention requests inspect the commented PR and allow an explicit reassessment of its current head.
-They snapshot the live proposed head and target branch directly.
-Failing or missing CI and merge conflicts do not prevent model review.
-Mentions inside quotes, longer comments, edited comments, bot comments, and ordinary issue comments are ignored.
-Public comment admission runs without app or account credentials.
-The app adds an eyes reaction after authorization and before source collection begins.
-When publication finishes, eyes is replaced with thumbs up for verified approval, thumbs down for requested changes, or hooray for a completed comment-only review awaiting approval conditions.
-Runtime or publication failure receives a confused reaction instead.
-Each transition removes the bot's older lifecycle reactions, so a retry does not retain an obsolete failure or approval indicator.
-Failure also publishes a failed native report with its workflow log link, so automatic reviews without a mention remain observable.
-Reactions describe request progress; only the native report and review establish the result.
-If GitHub cancels the entire workflow or the completion job fails, the progress reaction can remain until a successful retry.
-The starting and completion reaction steps use separate app tokens that never enter the model container.
-Both tokens need Issues write and Pull requests write for this repository's PR conversation reactions.
-Polling inspects the latest 100 repository comments and rotates through at most ten matching commands per invocation.
-The workflow run number advances the start position so completed requests do not permanently block older requests in that window.
-The app's native report marks a handled mention for the inspected head, preventing repeated requests from one unchanged comment.
-A completed code review can have a neutral report and native comment while approval conditions remain unmet.
-That comment and its score do not substitute for approval.
-Receipt discovery includes all retained matching app checks with pagination.
-Scheduled recovery rotates through twenty open PRs per invocation and selects one unreported snapshot.
-A snapshot binds the current head, live target, title, description, trusted policy revision, and runtime.
-A new commit changes that identity and requires a new review.
-Closed, forked, obsolete, and previously reported snapshots are skipped.
-Background discovery requires a trusted author; an authorized collaborator request can admit any same-repository PR.
-A neutral clean review is reconsidered when approval conditions become ready.
-Runtime failures are recorded and need a new request or revision before retry.
-The trusted workflow and scripts must exist on the default branch before automatic execution.
-Registration, installation, configuration, and activation are separate from implementation publication.
+Post one complete `AccountReview.MentionCommands` entry from the registry as a new PR comment.
+The commenter must have current write, maintain, or admin permission.
+Agents request review when bounded work is nearly ready, needs approval, or is being prepared for merge.
+Opening, pushing, editing, reopening, and ready-for-review transitions alone do not request it.
+No scheduled scans or unsolicited PR discovery run.
+After material repairs are ready, post a new mention to review the current head.
+Code approval does not wait for CI. A pending or failed CI result still prevents merge readiness.
+A retry through workflow dispatch requires input `comment` naming an authorized unhandled comment.
+Bare PR numbers, `force`, and legacy CI run IDs no longer authorize execution.
+
+Mentions inspect the live proposed head and target branch, including failed CI, drafts, and merge conflicts.
+Quotes, longer comments, edited comments, bot comments, and ordinary issue comments are ignored.
+The legacy Actions admission step runs without app or account credentials.
+Cloudflare verifies the signature before minting a repository-scoped app token for live permission checks.
+The app adds eyes after authorization and before source collection.
+With the Cloudflare dispatcher enabled, acknowledgement precedes hosted-runner admission.
+The legacy Actions fallback can delay acknowledgement until its runner starts.
+A completed approval receives thumbs up, requested changes thumbs down, and a neutral review hooray.
+Runtime or publication failure receives confused instead.
+Each transition removes the app's previous lifecycle reactions.
+Failure also publishes a failed native report with its workflow log link when a snapshot was selected.
+If the whole workflow is cancelled or its completion job fails, the progress reaction can remain.
+The model receives neither reaction token nor account publication credentials.
+Both reaction tokens need Issues write and Pull requests write in this repository.
+
+App-attributed, revision-bound receipts prevent duplicate execution for the same handled comment and head.
+A new commit invalidates stale approval but does not request another model review.
+Post a fresh mention when that revision is ready.
+Reactions and review comments are not substitutes for actual approval.
+The workflow and scripts must be deployed on the protected default branch before mention-only behavior is live.
+Registration, installation, configuration, activation, and implementation publication remain separate facts.
 
 ## Approval policy
 
-Approval requires complete source coverage, a complete scope-matching review, a score of at least four, and zero unresolved findings at every priority.
-It also requires a non-draft mergeable PR, completed successful CI, and an immutable trusted CI receipt matching the current head and live target.
+Approval requires complete source coverage, a complete scope-matching review, a score of at least four, and no unresolved P1 or P2 findings.
+P3 suggestions remain advisory and can accompany approval.
+Blocking findings need concrete evidence of a defect, regression, security exposure, or unsupported claim.
+Optional polish and unrelated unfinished parent work do not block a sound bounded delivery.
+Incomplete coverage or a score below four leaves a neutral review without approval; actual P1 or P2 defects request changes.
+Findings on valid diff lines appear as [native code conversations](../Changes/Review/InlineReviewFindings.md), with GitHub code context and conversation resolution.
+Other findings remain in the summary with source links.
+It also requires a non-draft mergeable PR and matching current head and live target revisions.
+CI is independent of code approval; completed successful CI and native queue acceptance remain required for merge.
 The score alone never authorizes approval.
 Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.md) with priority-grouped findings and collapsible verification details; presentation never changes the approval decision.
 Malformed output, fork PRs, changed revisions, and unauthorized requests stop publication.
-CI failure, drafts, or conflicts permit review publication but forbid approval.
-CI evidence must match the live target branch ref, and GitHub must report the PR as mergeable.
+CI failure permits code approval; drafts and conflicts permit review publication but forbid approval.
+GitHub must report the PR as mergeable.
+The approval publisher no longer selects or verifies CI aggregate receipts.
+The merge workflow still requires every applicable CI check and native queue acceptance.
 An old `base.sha` in PR metadata does not establish the current target branch revision.
-Model input is bounded to forty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
+Model input is bounded to eighty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
 Code is prioritized before generated views. Binary, oversized, and omitted sources are explicitly identified as unavailable.
-The two generated planning BoardData outputs can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md).
+The two generated planning BoardData outputs and the explicitly supported `DependencyTiers.svg`, `Gantt.svg`, `Gantt.html`, `Tasks.md` and `Manifest.json` views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md) and [view extension](../Changes/Review/GeneratedViewCoverage.md).
 This requires an unchanged trusted generator, unchanged other dependencies, fully supplied supported input changes, matching before and after bytes, and a current trusted base.
 Failed or unsupported reconstruction retains partial coverage and never authorizes approval.
 The available source can still receive a partial review, but the trusted publisher refuses approval whenever source coverage is incomplete.
@@ -142,9 +161,13 @@ No model score guarantees that a change cannot introduce a defect.
 
 ## Review runtime
 
-`AccountReview.Model` and `AccountReview.ReasoningEffort` in the reviewer registry define the default runtime for every review trigger.
-The runner passes both values explicitly to Codex instead of using the CLI default.
-The requested default is `gpt-6.1-terra` with `medium` reasoning.
+`AccountReview.Model`, `AccountReview.ReasoningEffort`, and `AccountReview.ServiceTier` in the reviewer registry define the runtime for every review trigger.
+The runner passes all three values explicitly to Codex instead of using CLI defaults.
+The requested default is `gpt-6.1-terra` with `medium` reasoning and `priority` fast service.
+The registry's 300-second target starts at the live mention timestamp and measures desired response time; exceeding it does not block execution or approval.
+Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
+Preparation and model execution share one protected runner job to avoid an additional runner allocation.
+The model retains a twenty-minute execution safety limit, independent of queue time, and the combined job retains its fifty-minute platform limit.
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.
@@ -155,7 +178,7 @@ This restores native-client TLS trust without disabling certificate verification
 If token refresh fails, reseed the environment secret using a new dedicated login.
 If persistence fails, stop subsequent runs and reseed before retrying.
 If the PR changed, request review for the new snapshot.
-If CI evidence expired or is stale, refresh CI before approval; review can still run.
+Refresh expired or stale CI evidence before merge; code review and approval can still run.
 If the app identity is absent from the registry, complete verified configuration before activation.
 Do not restore the previous reviewer as an automatic fallback.
 
@@ -170,5 +193,26 @@ Corrected permissions, protected environment secret storage, and a temporary rea
 That token was revoked after verification.
 At the owner's explicit request, initial seeding uses the existing local account session.
 Local and CI refreshes can conflict; reseed CI if either copy can no longer refresh.
-Hosted execution, live credential rotation, and review acceptance remain pending.
+The [live deployment evidence](../Changes/Review/CloudflareLiveDeployment.md) records three completed hosted finding reviews and a clean native approval.
+It also records native inline publication, reactions and credential persistence.
+The public runtime image permits anonymous immutable downloads and contains no execution-time account or app credentials.
+The clean fixture received an actual native approval with complete coverage and no findings.
+A same-head draft reassessment dismissed that approval and published a neutral review.
+Deployment and native queue acceptance of the superseded aggregate repair remain separate requirements.
 Project synchronization is pending because this session's token lacks project scopes.
+
+## Review materiality
+
+The reviewer requires a supported failure path and practical impact for blocking findings.
+Minor discrepancies and speculative concerns remain advisory.
+Optional context and exhaustive edge-case proof do not alone make coverage incomplete.
+Missing changed source, material contract evidence and mandatory acceptance obligations still prevent approval.
+The minimum score remains four; complete coverage, scope, revisions and security gates remain enforced. CI remains an independent merge gate.
+
+## Recover redundant patch capacity
+
+The source collector keeps patches when the context fits. Before rejecting source snapshots for the 900,000-byte encoded budget, it removes duplicate patches for entries whose complete before and after text is retained. Proposed and live-target source text is unchanged. Partial or unavailable source keeps its omission status, and a context that still cannot fit remains incomplete or fails the final byte guard.
+
+The inventory limit is now eighty files; the 160,000-byte per-source limit remains enforced. It does not qualify binary input, change generated-source verification or replace an actual approving review. [Change and verification](../Changes/Review/CompleteSourceBudget.md) · [Duplicate patch gotcha](../Gotchas/Review/RedundantPatchCapacity.md)
+
+Final coverage metadata and generated receipts count toward the same encoded budget. The collector retries patch removal and explicit source omission after finalization, recomputing generated proof from remaining sources. On Windows, isolated proof processes provide their own writable temporary directory for SQLite. See [final coverage limits](../Gotchas/Review/FinalCoverageBudget.md) and [proof temporary files](../Gotchas/Review/IsolatedProofTemporaryFiles.md).

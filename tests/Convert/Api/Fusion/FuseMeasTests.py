@@ -8,6 +8,7 @@ from pytest import raises as Raises
 from convert import open_document as OpenDocument
 from convert import write_document as WriteDocument
 from convert.adapters.base.UsabilityError import UsabilityError
+from tests.Convert.Api.Fusion.SetProbeSolids import SetProbeSolids
 
 # these generated archives and receipts are retained from the controlled vendor runs
 KMeasureRoot = FilePath(__file__).resolve().parents[4] / "re/Fusion/WriterMeasurement"
@@ -25,7 +26,7 @@ def TestFuseMatPair(RoleText: str, TmpPath: FilePath) -> None:
     assert Result.dropped == frozenset()
     assert Target.read_bytes() == Source.read_bytes()
     for PathValue in (Target, TmpPath / "missing" / "New.f3d"):
-        with Raises(ValueError, match="independent control material"):
+        with Raises(ValueError, match="explicitly solid body"):
             _ = WriteDocument(
                 Document,
                 PathValue,
@@ -54,6 +55,7 @@ def TestFuseMatPair(RoleText: str, TmpPath: FilePath) -> None:
 def TestFuseRefuse(CaseText: str, Message: str) -> None:
     Source = KMeasureRoot / "edited.f3d"
     Receipt = LoadJson((KMeasureRoot / "edited-receipt.json").read_bytes())
+    SetProbeSolids(Receipt)
     Edits = Receipt["candidate"]["edits"]
     if CaseText == "digest":
         Receipt["candidate_sha256"] = "0" * 64

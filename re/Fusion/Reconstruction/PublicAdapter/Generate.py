@@ -23,7 +23,7 @@ for kind in ('parameter', 'circle', 'rectangle', 'extrusion', 'cuboid', 'frustum
                         ConstrainRectangle=kind in ('rectangle','cuboid'))
     document = MakeFusionDoc(spec)
     source = out / (kind + '.f3d')
-    result = write_document(document, source, destination_format='f3d', overwrite=True)
+    write_document(document, source, destination_format='f3d', overwrite=True)
     (out / (kind + '.authoring.json')).write_text(document.to_json())
     projected = open_document(source, source_format='f3d')
     (out / (kind + '.native.json')).write_text(projected.to_json())

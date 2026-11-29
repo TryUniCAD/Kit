@@ -20,6 +20,8 @@ def ReadFuseState(Value: object) -> dict[str, object]:
             raise ValueError("Fusion measurement includes an unhealthy feature")
     for ItemValue in ReadMeasList(State.get("bodies")):
         BodyValue = ReadMeasMap(ItemValue)
+        if BodyValue.get("solid") is not True:
+            raise ValueError("Fusion measurement requires an explicitly solid body")
         Center = ReadMeasList(BodyValue.get("center_mm"))
         if ReadMeasNum(BodyValue.get("volume_mm3")) <= 0 or len(Center) != 3:
             raise ValueError("Fusion measurement has invalid solid geometry")

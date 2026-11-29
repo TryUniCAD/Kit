@@ -24,3 +24,7 @@ independent material comparison. This batch retains measured geometry and
 edit evidence. Native qualification still needs fresh material-matched
 controls and complete measured acceptance. Fusion-saved auxiliary-bearing
 variants need separate reader and writer qualification.
+
+## Current receipt limitation
+
+The historical normalized receipts omit raw solid-body observations and cannot satisfy the strengthened publication gate. The edited ControlBefore retained bytes also do not reproduce the normalized receipt's recorded stage digest; do not rewrite that pin or infer a valid regenerated receipt. Both normalized and raw records remain unchanged for investigation. Fresh correctly bound measurements and material-matched controls remain required.
