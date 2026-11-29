@@ -984,7 +984,7 @@
     },
     {
       "Id": "ReviewerPatchBudget",
-      "Name": "Complete source snapshots within the unchanged review budget",
+      "Name": "Complete source snapshots within the encoded review budget",
       "Status": "active",
       "Owner": "Codex swarm root 01a22333-c91a-7753-a913-6ea8091aebc5 retained; jdharcourt owns bounded omission repair",
       "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
@@ -1002,6 +1002,14 @@
         "Revision": "58b6577111ab7b436608a26da1e6cca0c86287d3",
         "Process": "20 passed72.39s Python3.14.7;3newrenamecases fail oldcollector and pass repairedcollector",
         "Source": "Documentation/Changes/Review/RetainedRenamePaths.md"
+      },
+      "InventoryExpansion": {
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
+        "Scope": "Eighty changed candidates with unchanged 900000-byte context and 160000-byte snapshot limits",
+        "Source": "Documentation/Changes/Review/ExpandedSourceInventory.md",
+        "Verification": "Real Git/collector cases for 48 complete files and 81-file count boundary passed locally; all snapshots compared to three immutable Git revisions",
+        "Status": "current-head remote CI and approval pending"
       }
     }
   ],

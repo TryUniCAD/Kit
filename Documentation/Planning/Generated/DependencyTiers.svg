@@ -180,7 +180,7 @@
 <text x="16" y="1972">AgentDispatch · Direct local and Hoplite agent dispatch</text>
 <text x="16" y="1986" fill="#66615b" font-size="10">proposed · Unassigned</text>
 <rect x="750.0" y="1961" width="62.0" height="22" rx="2" fill="#77716a"><title>AgentDispatch: Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client</title></rect>
-<text x="16" y="2008">ReviewerPatchBudget · Complete source snapshots within the unchanged review…</text>
+<text x="16" y="2008">ReviewerPatchBudget · Complete source snapshots within the encoded review b…</text>
 <text x="16" y="2022" fill="#66615b" font-size="10">active · Codex swarm root 01a22333-c91a-7753-a913-6ea8091aebc5 retained; jdharcourt owns bounded omissio</text>
 <rect x="680.0" y="1997" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerPatchBudget: Fifteen real Git/context and generated reconstruction scenarios passed in 120.88 seconds; both final-metadata regressions reproduce the old failure and now publish bounded honest coverage. The frozen PR225 input retains 120 snapshots in 789581 bytes and its two count-limit omissions. Current-head CI, configured approval and remote project synchronization remain pending; no source limit or trust gate changes</title></rect>
 </g></svg>

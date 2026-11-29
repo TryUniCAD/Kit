@@ -31,7 +31,7 @@ def WriteSources(
         FileName = f"Source{Index:02d}.txt"
         RowCount = (
             2
-            if CaseName == "count"
+            if CaseName in ("count", "many")
             else 9000 if CaseName in ("footeromit", "renameomit") else 700
         )
         Payload = (f"{Marker}{Index:03d}abcde\n" * RowCount).encode()

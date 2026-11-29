@@ -16,7 +16,7 @@ def MakeBudgetRepo(
     ConfigData = GitCommand(RootPath, "config", "user.email", "context@example.invalid")
     assert not ConfigData
     WritePolicies(RootPath, CaseName)
-    FileCount = {"redundant": 30, "count": 41, "policy": 1}.get(CaseName, 3)
+    FileCount = {"redundant": 30, "count": 81, "many": 48, "policy": 1}.get(CaseName, 3)
     FileNames = WriteSources(RootPath, FileCount, "A", CaseName)
     BeforeSha = CommitSources(RootPath)
     ChangedNames = WriteSources(RootPath, FileCount, "B", CaseName)

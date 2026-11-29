@@ -58,3 +58,6 @@ Seventeen Git/context process scenarios passed in 91.06 seconds on staged source
 The integrated head still needs current CI and native approval; omitted view coverage depends on the separately owned PR #414 deployment.
 
 The historical rename-path finding is addressed by [retained rename identity](RetainedRenamePaths.md). Three real-Git pressure/refusal controls fail with the old collector because it omits `previous_path`. The follow-up integrates accepted main `c6c52dc0c36b6a3a3b6c95691131605c31bc19d8`; all limits and explicit partial-coverage refusals remain unchanged. Current repair verification and native gates remain separate pending stages.
+
+The later [inventory expansion](ExpandedSourceInventory.md) raises the candidate count to eighty while retaining the encoded context and snapshot byte limits.
+Earlier forty-file measurements above remain historical evidence for their recorded revisions.
