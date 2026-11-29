@@ -21,5 +21,15 @@
     "MergedDelivery": "https://github.com/TryUniCAD/Kit/pull/398",
     "ReviewFailure": "Mention7258753806 workflow46283067853 stopped in CheckPull because live base changed after selection; no model review was published",
     "Remaining": "Fresh current-head CI and configured review, native queue acceptance and deployment; native project sync unavailable"
+  },
+  "AcceptedQueueIntegration": {
+    "DefaultBranchRevision": "5a566e4e066d7cf606f6e8568b2515acc91f2ea2",
+    "MergedPRs": [
+      364,
+      382,
+      366
+    ],
+    "PreviousDeliveryHead": "8432215b48678be67c251cbd3ea4e8c1b5c6c433",
+    "Boundary": "Keep trusted review base and merge base aligned after accepted queue deliveries; source/test changes from those deliveries retain their own authorship and evidence"
   }
 }
