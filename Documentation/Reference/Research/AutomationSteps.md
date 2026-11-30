@@ -454,6 +454,8 @@ for PR #299 and stack members #303, #307, #313, #318, #326, #327, #331, #333, #3
 The existing research owner and native-resource claims remain in place; this follow-up uses no CAD host.
 The merge exit requires each delivery to be verified merged into main after its applicable gates pass.
 Main `7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61` is integrated through regenerated planning outputs.
+The subsequent `54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e` main update includes the merged complete-source reviewer repair from PR #416.
+Its two generated planning conflicts were reconstructed with the unchanged trusted generator.
 The capture preparation repair preserves requested decimal text rather than first rounding to a float.
 Live organization-project synchronization is pending because the available token lacks project scope.
 The saved-graph writer and independent native acceptance remain open.
