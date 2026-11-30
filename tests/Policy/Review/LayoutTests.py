@@ -168,24 +168,29 @@ def CheckLayout() -> None:
         assert not AuthFile.exists()
         OutputText = Path(Environment["GITHUB_OUTPUT"]).read_text()
         assert OutputText == "allowed=false\n"
-        Records = [
-            JsonTools.loads(LogLine)
-            for LogLine in Path(Environment["RECORD_LOG"]).read_text().splitlines()
-        ]
-        assert [Record["tool"] for Record in Records] == ["docker", "gh"]
-        AuthMount = f"type=bind,src={CheckoutPath / 'ReviewAuth'},dst=/auth"
-        assert AuthMount in Records[0]["args"]
-        assert (
-            f"type=bind,src={CheckoutPath / 'ReviewInput/Bundle'},dst=/sources,readonly"
-            in Records[0]["args"]
-        )
-        assert (
-            f"type=bind,src={CheckoutPath / 'ReviewCoverage'},dst=/coverage"
-            in Records[0]["args"]
-        )
-        assert Records[1]["args"][:3] == ["secret", "set", "CODEX_AUTH_JSON"]
-        assert Records[1]["input"] == KAuthText
+        AssertCalls(CheckoutPath, Environment)
         AssertSymlink(CheckoutPath, Environment, AuthFile, Path(TempName))
+
+
+# the recorded process calls must retain isolated mounts and persist only the synthetic account
+def AssertCalls(CheckoutPath: Path, Environment: dict[str, str]) -> None:
+    Records = [
+        JsonTools.loads(LogLine)
+        for LogLine in Path(Environment["RECORD_LOG"]).read_text().splitlines()
+    ]
+    assert [Record["tool"] for Record in Records] == ["docker", "gh"]
+    AuthMount = f"type=bind,src={CheckoutPath / 'ReviewAuth'},dst=/auth"
+    assert AuthMount in Records[0]["args"]
+    assert (
+        f"type=bind,src={CheckoutPath / 'ReviewInput/Bundle'},dst=/sources,readonly"
+        in Records[0]["args"]
+    )
+    assert (
+        f"type=bind,src={CheckoutPath / 'ReviewCoverage'},dst=/coverage"
+        in Records[0]["args"]
+    )
+    assert Records[1]["args"][:3] == ["secret", "set", "CODEX_AUTH_JSON"]
+    assert Records[1]["input"] == KAuthText
 
 
 # authentication storage must not follow a symlink outside the checkout
