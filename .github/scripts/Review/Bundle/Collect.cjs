@@ -4,6 +4,7 @@ const crypto = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 const { StoreBlob } = require("./StoreBlob.cjs");
 const { BundlePath, ReadFile } = require("./BundlePath.cjs");
+const { ScopeDiff } = require("./Scoped/ScopeDiff.cjs");
 
 const hash = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 const [input, destination] = process.argv.slice(2);
@@ -188,6 +189,8 @@ for (const entry of manifest.entries) {
 const unavailable = manifest.entries.filter(
   (entry) => required.has(entry.id) && entry.unavailable,
 );
+if (request.Settings.ReviewMode === "adaptive-diff")
+  manifest.review_scope = ScopeDiff(request);
 const content = JSON.stringify(manifest);
 fs.writeFileSync(path.join(root, "Manifest.json"), content, {
   flag: "wx",
@@ -205,6 +208,7 @@ process.stdout.write(
       .size,
     generated_unverified: manifest.generated_unverified,
     policy,
+    ...(manifest.review_scope ? { review_scope: manifest.review_scope } : {}),
     files,
   }),
 );

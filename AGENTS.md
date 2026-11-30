@@ -246,6 +246,15 @@ otherwise block a fully green, conflict-free PR. It never authorizes bypassing
 pending or failed queue acceptance, changing protection settings, or bypassing
 enforced tool approvals. Follow the skill's administrator-requested merge rules.
 
+The owner authorized budget-sized, diff-focused automated reviews on 2026-11-30.
+When trusted `ReviewBot.json` selects `ReviewMode: adaptive-diff`, a completed
+assessment of its declared immutable excerpts is eligible for approval without
+exhaustive whole-file coverage. Publish its scope and limitations explicitly.
+Never represent excluded source as reviewed or claim approval proves bug-free
+code. Preserve actual findings, minimum score, reviewer identity, exact revisions,
+CI, native acceptance and merge-queue gates. Full-source review mode retains its
+existing coverage requirements. The run cap is $1.20; the shared daily cap is $40.
+
 ## Deterministic decoding through the CLI
 
 Install this CLI checkout with `uv tool install --python 3.14 .`.

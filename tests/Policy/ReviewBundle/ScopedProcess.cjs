@@ -1,0 +1,182 @@
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "KitScopedReview-"));
+const scripts = path.resolve(process.argv[2]);
+const run = (args) =>
+  execFileSync("node", [path.join(scripts, ...args)], {
+    cwd: root,
+    encoding: "utf8",
+    stdio: "pipe",
+  });
+const git = (args) =>
+  execFileSync("git", args, {
+    cwd: root,
+    encoding: "utf8",
+    stdio: "pipe",
+  }).trim();
+const write = (name, value) => {
+  fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
+  fs.writeFileSync(path.join(root, name), value);
+};
+try {
+  git(["init", "-q"]);
+  git(["config", "user.name", "Scoped fixture"]);
+  git(["config", "user.email", "scope@example.invalid"]);
+  for (const name of [
+    "AGENTS.md",
+    "Roadmap.md",
+    ".agents/skills/standard-pr-practice/SKILL.md",
+    "Documentation/Planning/Generated/Tasks.md",
+    "Documentation/Planning/Generated/Deliveries.md",
+    "Documentation/Reference/Operations/CadSuccessCriteria.md",
+  ])
+    write(name, "trusted policy fixture\n");
+  write("Source.py", "before\n");
+  git(["add", "."]);
+  git(["commit", "-qm", "before"]);
+  const before = git(["rev-parse", "HEAD"]);
+  write("Source.py", "after\n".repeat(20000));
+  write("Security.py", "permission = restricted\n");
+  git(["add", "."]);
+  git(["commit", "-qm", "after"]);
+  const head = git(["rev-parse", "HEAD"]);
+  const evidence = { head_sha: head, base_sha: before, merge_base_sha: before };
+  write(
+    "Request.json",
+    JSON.stringify({
+      Evidence: evidence,
+      Settings: {
+        PolicyRevision: before,
+        ReviewMode: "adaptive-diff",
+        ReviewBudgetCents: 120,
+      },
+      FileList: [
+        { filename: "Source.py", status: "modified" },
+        { filename: "Security.py", status: "added" },
+      ],
+    }),
+  );
+  const summary = JSON.parse(
+    run(["Collect.cjs", "Request.json", "ReviewInput/Bundle"]),
+  );
+  const scope = summary.review_scope;
+  assert.equal(scope.mode, "adaptive-diff");
+  assert.equal(scope.files[0].path, "Security.py");
+  assert.ok(scope.selected_bytes <= 36000);
+  assert.ok(scope.files.some((entry) => entry.truncated));
+  const context = {
+    evidence,
+    title: "bounded change",
+    body: "fixture",
+    review_scope: scope,
+    review_runtime: { budget_cents: 120, target_cents: 20 },
+    bundle: summary,
+    input_complete: true,
+    files: summary.files,
+  };
+  write("ReviewInput/Context.json", JSON.stringify(context));
+  run(["BuildPrompt.cjs", summary.sha256]);
+  const prompt = fs.readFileSync(
+    path.join(root, "ReviewInput/Prompt.txt"),
+    "utf8",
+  );
+  assert.ok(Buffer.byteLength(prompt) <= 80000);
+  assert.ok(prompt.includes("permission = restricted"));
+  assert.match(prompt, /not exhaustive|exhaustive repository coverage/);
+  assert.equal(
+    JSON.parse(run(["Scoped/CheckScope.cjs", summary.sha256])).complete,
+    true,
+  );
+  write("ReviewInput/Prompt.txt", prompt + "tampered");
+  assert.throws(() => run(["Scoped/CheckScope.cjs", summary.sha256]));
+  write("ReviewInput/Prompt.txt", prompt);
+  context.review_scope = { ...scope, selected_files: 0 };
+  write("ReviewInput/Context.json", JSON.stringify(context));
+  assert.throws(() => run(["Scoped/CheckScope.cjs", summary.sha256]));
+  context.review_scope = scope;
+  context.review_runtime = {
+    ...context.review_runtime,
+    model: "gpt-6.1-terra",
+    reasoning_effort: "medium",
+    service_tier: "default",
+  };
+  write("ReviewInput/Context.json", JSON.stringify(context));
+  if (process.platform !== "win32") {
+    const python = process.env.KIT_BUNDLE_PYTHON || "python3";
+    write(
+      "docker",
+      "#!" +
+        python +
+        "\n" +
+        fs.readFileSync(
+          path.resolve(__dirname, "../ReviewRuntime/ScopedTransport.py"),
+          "utf8",
+        ),
+    );
+    fs.chmodSync(path.join(root, "docker"), 0o700);
+    fs.mkdirSync(path.join(root, "ReviewOutput"));
+    const initialUsage = fs.readFileSync(
+      path.join(root, "ReviewUsage/Usage.json"),
+    );
+    for (const scenario of ["success", "budget", "blocking"]) {
+      fs.rmSync(path.join(root, "ReviewOutput/Report.json"), { force: true });
+      fs.writeFileSync(path.join(root, "ReviewUsage/Usage.json"), initialUsage);
+      const runtime = {
+        ...context.review_runtime,
+        review_mode: "adaptive-diff",
+        bundle_sha256: summary.sha256,
+      };
+      execFileSync(
+        python,
+        [
+          "-c",
+          "import json,sys;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),sys.argv[2],30)",
+          JSON.stringify(runtime),
+          prompt,
+        ],
+        {
+          cwd: root,
+          stdio: "pipe",
+          timeout: 60000,
+          env: {
+            ...process.env,
+            PATH: root + path.delimiter + process.env.PATH,
+            PYTHONPATH: path.dirname(scripts),
+            GITHUB_RUN_ID: "1",
+            GITHUB_RUN_ATTEMPT: "1",
+            REVIEW_BUDGET_CENTS: "120",
+            KIT_SCOPED_CASE: scenario,
+          },
+        },
+      );
+      execFileSync(
+        python,
+        [
+          path.join(scripts, "../Validate.py"),
+          "ReviewOutput/Report.json",
+          "ReviewInput/Context.json",
+        ],
+        { cwd: root, stdio: "pipe" },
+      );
+      const report = JSON.parse(
+        fs.readFileSync(path.join(root, "ReviewOutput/Report.json")),
+      );
+      assert.equal(report.complete, true);
+      if (scenario === "success") assert.equal(report.score, 5);
+      if (scenario === "budget") {
+        assert.equal(report.score, 3);
+        assert.equal(report.scope_matches, false);
+      }
+      if (scenario === "blocking")
+        assert.equal(report.findings[0].priority, "P2");
+    }
+  }
+  process.stdout.write(
+    "scoped collector prompt delivery and tamper process checks passed\n",
+  );
+} finally {
+  fs.rmSync(root, { recursive: true, force: true });
+}

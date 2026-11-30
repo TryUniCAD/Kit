@@ -243,3 +243,9 @@ It does not explain every model or service stopping decision.
 Source-delivery counts remain separate from model assessment and the independent complete-coverage validator.
 See [behavior and verification limits](../Changes/Review/Runtime/ExecutionDiagnostics.md) and [the successful-exit gotcha](../Gotchas/Review/Runtime/SuccessfulExitLosesDiagnostics.md).
 Unfinished source assessment resumes in the exact session using [trusted unread ranges](../Changes/Review/Runtime/SourceAssessmentContinuation.md), with one shared runtime deadline and unchanged coverage and approval gates.
+
+## Adaptive diff review
+
+The trusted registry selects `ReviewMode: adaptive-diff` with a $1.20 per-run allowance and a $40 shared daily pool. Reviews vary depth within a risk-prioritized, budget-sized immutable diff packet. They can approve a sound completed scoped assessment without reading every whole file. Published coverage states selected-file counts and excerpt limitations; it does not certify excluded code or replace CI and native acceptance.
+
+The scoped path uses one model assessment with source exploration disabled. Budget interruptions preserve a valid report and blocking findings. If no reliable semantic verdict exists, a completed nonapproving outcome is published instead of inventing approval. Authentication, provider, timeout and integrity errors remain explicit. [Behavior and verification](../Changes/Review/Runtime/BudgetSizedReview.md).

@@ -1,0 +1,29 @@
+# Budget sized review completion
+
+## Behavior and configuration
+
+The owner authorized an explicitly scoped, diff-focused review on 2026-11-30. Trusted `ReviewBot.json` now selects `ReviewMode: adaptive-diff`, a 120-cent per-run allowance and the existing 4000-cent shared daily allowance. The 20-cent target, parallel account execution and serialized live reservations remain in place.
+
+The host selects immutable diff excerpts using path-based risk and a byte allowance derived from the configured budget. Authentication, token, permission, security, workflow and migration paths receive priority. At 120 cents the selected diff packet is at most 36000 encoded bytes; the complete model prompt is bounded at 80000 bytes. Excerpts can end before a full file or hunk, and some files can be outside scope. The immutable manifest records the exact selected excerpts and file counts. The prompt uses a compact trusted review rubric instead of repeatedly carrying the entire repository policy corpus.
+
+The scoped runtime makes one assessment pass with source-exploration tools disabled. It does not repeat a large session to chase whole-file receipts. Immutable manifest, scope and actual prompt hashes bind delivery; mismatched or altered scope and prompt evidence is rejected before publication. The full-source path and its gap-free receipt validator remain available when the trusted registry does not select adaptive mode.
+
+A completed scoped model assessment can approve when the score, findings, revision, identity, mergeability and other approval gates qualify. The published review explicitly states its selected-file count and partial excerpt limitations. It does not claim exhaustive whole-file coverage or absence of bugs. CI, security scans, native CAD acceptance and merge-group acceptance remain independent gates.
+
+If the hard spending guard interrupts the scoped process after a valid report is available, that report and its blocking findings are retained. If no reliable report exists, the host emits a completed nonapproving outcome with score 3 and an explicit unavailable semantic verdict. It does not fabricate an approval. Provider, authentication, malformed-output, timeout and integrity failures remain real errors. A budget-sized assessment can finish and approve; no fixed budget or implementation can guarantee every PR is correct or every external provider request succeeds.
+
+The limit is an API-equivalent accounting estimate, not a guarantee about external billing. Live observations can arrive after a provider request has consumed tokens. The shared ledger conservatively retains reservations when usage is incomplete. The change becomes effective only after trusted deployment.
+
+## Public product research
+
+[Greptile review tiers](https://www.greptile.com/docs/code-review/review-tiers) vary depth and credits with size, risk and complexity. Its documented tiers cost one, three or ten credits; the page does not disclose its internal token allocation or promise exhaustive fixed-cost coverage.
+
+[Devin Review](https://docs.devin.ai/work-with-devin/devin-review) documents adjustable effort, incremental follow-up and automatic-review spending limits. A reached limit pauses future automatic reviews; manual review remains available. It distinguishes diff-only analysis from a completed security review. These are precedents for adjustable depth and explicit limits, not guarantees of exhaustive assessment within one allowance.
+
+## Verification and limits
+
+The prior source-page repair reduced round trips but did not eliminate stops. PR 405 run `46505710972` recorded 25 on-demand reads totaling 646700 bytes and 15154688 cached input tokens, stopping during its second attempt. This repair removes that iterative source-reading path for scoped reviews. Hosted cost and semantic-quality measurements are pending; no measured new cost reduction is claimed yet.
+
+The new process fixture uses a real temporary Git repository and the production collector, prompt builder, immutable delivery validator, runtime and report validator. It covers risk priority, bounded partial excerpts, prompt and scope tampering, completed scoped output, forced spending interruption without approval, and retention of an existing blocking finding. The transport fixture does not use a live model account. Existing reservation process cases now exercise the final 120-cent daily slot and idempotent settlement. These cases run through the existing complete native queue suite; execution results remain pending.
+
+Task `ReviewerBudgetCompletion` is assigned to jdharcourt on `fix/review-budget-completion-20261130`. Native project synchronization remains unavailable without `read:project`. [Budget interruption gotcha](../../../Gotchas/Review/Runtime/BudgetStopIsNotVerdict.md).

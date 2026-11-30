@@ -1,0 +1,18 @@
+const fs = require("node:fs");
+const crypto = require("node:crypto");
+const hash = (value) => crypto.createHash("sha256").update(value).digest("hex");
+const manifestBytes = fs.readFileSync("ReviewInput/Bundle/Manifest.json");
+const manifest = JSON.parse(manifestBytes);
+const context = JSON.parse(fs.readFileSync("ReviewInput/Context.json"));
+const proof = JSON.parse(fs.readFileSync("ReviewInput/ScopeProof.json"));
+if (
+  hash(manifestBytes) !== process.argv[2] ||
+  proof.manifest !== process.argv[2] ||
+  manifest.review_scope?.mode !== "adaptive-diff" ||
+  JSON.stringify(context.review_scope) !==
+    JSON.stringify(manifest.review_scope) ||
+  proof.scope_sha256 !== hash(JSON.stringify(manifest.review_scope)) ||
+  proof.prompt_sha256 !== hash(fs.readFileSync("ReviewInput/Prompt.txt"))
+)
+  throw Error("Scoped review delivery evidence mismatch");
+process.stdout.write(JSON.stringify({ complete: true, mode: "adaptive-diff" }));

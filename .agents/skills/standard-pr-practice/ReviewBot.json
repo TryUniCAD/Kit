@@ -26,7 +26,8 @@
     "ReasoningEffort": "medium",
     "ServiceTier": "default",
     "TargetSeconds": 300,
-    "ReviewBudgetCents": 100,
+    "ReviewBudgetCents": 120,
+    "ReviewMode": "adaptive-diff",
     "ReviewTargetCents": 20,
     "DailyBudgetCents": 4000,
     "RequestProtocol": 3
