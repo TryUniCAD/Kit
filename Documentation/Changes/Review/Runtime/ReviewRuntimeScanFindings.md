@@ -4,17 +4,17 @@ PRs #399 to #408 added the account review runtime without a merge-group run.
 Their findings stayed on `main`, so every later merge-queue candidate failed Bandit, Trivy and CodeQL JavaScript analysis.
 This change repairs each finding in the runtime itself; no scanner, rule, ignore file or suppression changes.
 
-| Scanner | Finding on `main`                                                     | Repair                                                                                                                                                        |
-| ------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scanner | Finding on `main`                                                     | Repair                                                                                                                                                                |
+| ------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bandit  | `B108` hardcoded temporary directory at `RunModel.py` lines 40 and 53 | The read-only model container now gets a private `noexec` tmpfs at `/run/kit-review`, used for `HOME`, `TMPDIR` and the working directory, instead of a shared `/tmp` |
-| Trivy   | `DS-0002` (HIGH) no non-root `USER` in the review `Dockerfile`        | The image ends with `USER node`; the workflow still overrides it with the runner's own UID and GID                                                            |
-| Trivy   | `DS-0026` (LOW) no `HEALTHCHECK`                                      | The image declares a `codex --version` health check, which proves the pinned client still starts                                                              |
-| CodeQL  | Two `js/path-injection` results in `WriteTrust.cjs` lines 7 and 8     | The integrated exporter writes only `ca-certificates.crt` in the fixed build working directory and rejects any output argument, so no path comes from `argv`            |
+| Trivy   | `DS-0002` (HIGH) no non-root `USER` in the review `Dockerfile`        | The image ends with `USER node`; the workflow still overrides it with the runner's own UID and GID                                                                    |
+| Trivy   | `DS-0026` (LOW) no `HEALTHCHECK`                                      | The image declares a `codex --version` health check, which proves the pinned client still starts                                                                      |
+| CodeQL  | Two `js/path-injection` results in `WriteTrust.cjs` lines 7 and 8     | The integrated exporter writes only `ca-certificates.crt` in the fixed build working directory and rejects any output argument, so no path comes from `argv`          |
 
 The certificate bundle, its environment variables, the model pin, the container isolation flags and every CI gate are unchanged.
 The integrated runtime TLS smoke verifies the fixed exporter output and rejects an arbitrary output argument before writing a file.
 
-The production docker flags now live in `Runtime/DockerFlags.py`, shared by the current `ModelArguments` runner and a new container smoke, `tests/Policy/Review/ContainerTests.py`.
+The production docker flags now live in `Runtime/DockerFlags.py`, shared by the current `ModelArguments` runner and a new container smoke, `tests/Policy/Review/RuntimeSmokeTests.py`.
 The smoke runs in the complete suite on the Linux shards.
 It builds the real image and checks that it declares `USER node` and the health check.
 It then runs the image with the exact production flags under the runner's UID.
@@ -51,3 +51,5 @@ Task `ReviewRuntimeScannerIntegration`, owner jdharcourt through this Codex sess
 Merged accepted main `54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e` into the original PR #411 history. The conflict resolution keeps the shared isolation builder and retains the complete-source runtime model and bundle-hash validation, pinned direct MCP catalog, read-only `/sources` and writable `/coverage` mounts. Both existing container smoke suites remain in the complete merge-queue suite.
 
 At code revision `9a12a61abcd43844fdba92f48ae044bb7d589c9c`, the real shared-flag container smoke and trust-export process checks passed (3 cases, 1.15 seconds), and the immutable bundle and real Codex direct MCP container regression passed (23.92 seconds). Scoped Black, Python steering and Pyright passed. Colima was restarted; its shared checkout was used for temporary bind mounts because macOS private temporary storage is outside that VM share. Current-head remote CI, configured review and native merge-queue acceptance remain pending. These process probes do not claim authenticated model execution or native CAD acceptance. Native project synchronization remains unavailable because the token lacks `read:project`.
+
+The complete-suite reviewer found that the original smoke basename collided with `tests/Policy/ReviewSecurity/ContainerTests.py` under default pytest import mode. The current smoke is `RuntimeSmokeTests.py`; its production Docker assertions are unchanged. Full remote collection and native queue acceptance remain required.
