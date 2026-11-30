@@ -1114,7 +1114,7 @@
       "Area": "Infrastructure",
       "Exit": "Bounded allowlisted event and ledger metadata retained on success and failure with process integration evidence; model settings and approval gates unchanged",
       "Blocker": "Native project synchronization pending unavailable project access; real model execution requires protected CI runtime; first queue candidate3452adfc failed five CodeQL fixture findings; fixed destinations and accurate synthetic marker now pass process checks, fresh CodeQL and queue acceptance pending; shared native-container authentication probe now uses controlled HTTP401; temporarily dequeued to avoid the known public transport failure, fresh CI review and container acceptance pending",
-      "Verification": "16 combined process integration checks and pinned Codex 0.171.0 real client fake service continuation fixture passed locally; steering27files Black Prettier planningcheck passed; native Docker unavailable; current head CI and configured review pending",
+      "Verification": "16 combined process integration checks and pinned Codex 0.171.0 real client fake service continuation fixture passed locally; steering27files Black Prettier planningcheck passed; native Docker unavailable; current head CI and configured review pending; follow-up shared fixture repair removes environment-selected container execution and validates the manifest header separately; actual Reader startup, wrong-digest and source-read rejection process checks passed locally; fresh container and CodeQL candidate acceptance remain pending",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/421",
       "EvidenceRevision": "da02b44293b9e9ee3b20e998a7fe5945034ae5f4"
     },
