@@ -4,15 +4,41 @@ const path = require("node:path");
 function BundlePath(value, roots, existing) {
   if (typeof value !== "string" || !value.length || value.includes("\0"))
     throw Error("Invalid bundle path");
-  const requested = path.resolve(
+  const supplied = path.resolve(
     process.platform === "darwin" && value.startsWith("/var/")
       ? `/private${value}`
       : process.platform === "darwin" && value.startsWith("/tmp/")
         ? `/private${value}`
         : value,
   );
-  const allowed = path.resolve(roots[0]);
-  if (requested !== allowed && !requested.startsWith(allowed + path.sep))
+  const allowed = fs.realpathSync(roots[0]);
+  const relative = path.relative(allowed, supplied);
+  const alphabet =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._- ".split(
+      "",
+    );
+  const components = [];
+  if (relative) {
+    for (const component of relative.split(path.sep)) {
+      if (
+        !component.length ||
+        component.length > 255 ||
+        component === "." ||
+        component === ".."
+      )
+        throw Error("Invalid bundle path component");
+      let name = "";
+      for (const character of component) {
+        const accepted = alphabet.find((letter) => letter === character);
+        if (accepted === undefined)
+          throw Error("Unsupported bundle path component");
+        name += accepted;
+      }
+      components.push(name);
+    }
+  }
+  const requested = path.join(allowed, ...components);
+  if (path.isAbsolute(relative) || requested !== supplied)
     throw Error("Bundle path leaves the allowed root");
   if (existing && fs.lstatSync(requested).isSymbolicLink())
     throw Error("Bundle paths cannot be symlinks");

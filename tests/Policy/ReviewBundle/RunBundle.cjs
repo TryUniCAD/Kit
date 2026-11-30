@@ -78,6 +78,7 @@ async function RunBundle() {
       write(name, `${name}\n`);
     write("Old.py", "shared line\n".repeat(30) + "before rename\n");
     write("Deleted.py", "deleted source\n");
+    write("Unicode-µ.md", "unicode path fixture\n");
     write("UnrelatedLarge.bin", "");
     fs.truncateSync(path.join(root, "UnrelatedLarge.bin"), 134217729);
     git(["add", "."]);
@@ -181,6 +182,20 @@ async function RunBundle() {
         );
       });
     assert.ok((await call("initialize", {})).result.capabilities.tools);
+    const unicodePath = manifest.entries.find(
+      (entry) => entry.path === "Unicode-µ.md",
+    );
+    assert.ok(unicodePath);
+    const unicodeRead = JSON.parse(
+      (
+        await call("tools/call", {
+          name: "read",
+          arguments: { id: unicodePath.id, start: 0, length: 4096 },
+        })
+      ).result.content[0].text,
+    );
+    assert.equal(unicodeRead.text, "unicode path fixture\n");
+
     assert.ok(
       (
         await call("tools/call", {
