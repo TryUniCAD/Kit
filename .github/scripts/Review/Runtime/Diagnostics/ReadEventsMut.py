@@ -1,10 +1,11 @@
 from typing import BinaryIO
 
-from Runtime.CountEventMut import CountEventMut
+from Runtime.Diagnostics.CountEventMut import CountEventMut
+from Runtime.Diagnostics.KeepSessionMut import KeepSessionMut
 
 
 # event payloads may contain credentials so only fixed counters may survive the process boundary
-def ReadEventsMut(Stream: BinaryIO, Counts: dict[str, int]) -> None:
+def ReadEventsMut(Stream: BinaryIO, Counts: dict[str, int], Sessions: BinaryIO) -> None:
     Pending = b""
     IsDiscarding = False
     while Chunk := Stream.read(65536):
@@ -12,13 +13,16 @@ def ReadEventsMut(Stream: BinaryIO, Counts: dict[str, int]) -> None:
             if Index:
                 if not IsDiscarding:
                     CountEventMut(Pending, Counts)
+                    KeepSessionMut(Pending, Sessions)
                 Pending = b""
                 IsDiscarding = False
             if len(Pending) + len(Piece) > 1048576:
                 Pending = b""
                 IsDiscarding = True
                 Counts["oversized_lines"] += 1
+                KeepSessionMut(b"invalid", Sessions)
             elif not IsDiscarding:
                 Pending += Piece
     if Pending and not IsDiscarding:
         Counts["truncated_lines"] += 1
+        KeepSessionMut(b"invalid", Sessions)

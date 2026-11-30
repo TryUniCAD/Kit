@@ -1,7 +1,7 @@
 import json as JsonTools
 from pathlib import Path
 
-from Runtime.ReadCoverage import ReadCoverage
+from Runtime.Diagnostics.ReadCoverage import ReadCoverage
 
 
 # diagnostics explain execution boundaries without retaining model content or changing approval evidence

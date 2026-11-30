@@ -13,7 +13,10 @@ from tests.Policy.ReviewRuntime.MakeDiagnostic import MakeDiagnostic
 @Pytest.mark.skipif(
     OsTools.name == "nt", reason="docker transport fixture uses a posix executable"
 )
-@Pytest.mark.parametrize("CaseName", ("success", "failure", "timeout"))
+@Pytest.mark.parametrize(
+    "CaseName",
+    ("success", "progress", "failure", "timeout", "malformed", "oversized", "mismatch"),
+)
 def CheckDiagnostic(TmpPath: Path, CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
     Digest = MakeDiagnostic(TmpPath)
@@ -38,29 +41,65 @@ def CheckDiagnostic(TmpPath: Path, CaseName: str) -> None:
         check=False,
         timeout=40,
     )
-    assert (Result.returncode == 0) == (CaseName == "success"), Result.stderr
+    assert (Result.returncode == 0) == (
+        CaseName in ("success", "progress")
+    ), Result.stderr
     RawData = (TmpPath / "ReviewOutput/Diagnostics.json").read_text()
     assert "fixture credential" not in RawData + Result.stdout + Result.stderr
     assert "private prompt" not in RawData
     Diagnostic = JsonTools.loads(RawData)
     assert (
         Diagnostic["process"]
-        == {"success": "success", "failure": "nonzero_exit", "timeout": "timeout"}[
-            CaseName
-        ]
+        == {
+            "success": "success",
+            "progress": "success",
+            "failure": "failure",
+            "timeout": "timeout",
+            "malformed": "failure",
+            "oversized": "failure",
+            "mismatch": "failure",
+        }[CaseName]
     )
-    assert Diagnostic["events"]["tool_calls"] == 1
-    assert Diagnostic["events"]["unknown_events"] == 1
-    assert Diagnostic["events"]["oversized_lines"] == 1
-    assert Diagnostic["events"]["invalid_lines"] == 1
+    assert Diagnostic["events"]["tool_calls"] == (
+        3 if CaseName == "progress" else 2 if CaseName in ("success", "mismatch") else 1
+    )
+    assert Diagnostic["events"]["unknown_events"] == (
+        3 if CaseName == "progress" else 2 if CaseName in ("success", "mismatch") else 1
+    )
+    assert Diagnostic["events"]["oversized_lines"] == (CaseName == "oversized")
+    assert Diagnostic["events"]["invalid_lines"] == (CaseName == "malformed")
     assert len(RawData) < 2048
-    assert Diagnostic["events"]["turn.completed"] == (CaseName == "success")
+    assert Diagnostic["events"]["turn.completed"] == (
+        0
+        if CaseName in ("failure", "timeout")
+        else (
+            3
+            if CaseName == "progress"
+            else 2 if CaseName in ("success", "mismatch") else 1
+        )
+    )
     assert Diagnostic["events"]["turn.failed"] == (CaseName == "failure")
-    assert Diagnostic["report_available"] == (CaseName == "success")
-    assert Diagnostic["events"]["input_tokens"] == (17 if CaseName == "success" else 0)
+    assert Diagnostic["report_available"] == (CaseName in ("success", "progress"))
+    assert Diagnostic["events"]["input_tokens"] == (
+        0
+        if CaseName in ("failure", "timeout")
+        else (
+            51
+            if CaseName == "progress"
+            else 34 if CaseName in ("success", "mismatch") else 17
+        )
+    )
     assert Diagnostic["source_delivery"] == {
         "status": "recorded",
         "required_sources": 2,
-        "fully_read_sources": 1,
-        "read_calls": 2,
+        "fully_read_sources": 2 if CaseName == "progress" else 1,
+        "read_calls": 4 if CaseName == "progress" else 2,
     }
+
+    if CaseName in ("success", "progress"):
+        assert (
+            JsonTools.loads((TmpPath / "ReviewOutput/Report.json").read_text())[
+                "complete"
+            ]
+            is False
+        )

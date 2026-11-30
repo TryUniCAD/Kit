@@ -17,7 +17,13 @@ def MakeDiagnostic(TmpPath: Path) -> str:
     (TmpPath / "ReviewOutput").mkdir()
     (TmpPath / "ReviewInput/Bundle").mkdir(parents=True)
     (TmpPath / "ReviewCoverage").mkdir()
+    (TmpPath / ".github/scripts/Review").mkdir(parents=True)
+    (TmpPath / ".github/scripts/Review/Bundle").symlink_to(
+        Path(__file__).resolve().parents[3] / ".github/scripts/Review/Bundle",
+        target_is_directory=True,
+    )
     Manifest = {
+        "generated_unverified": [],
         "entries": [
             {"id": "first", "oid": "one", "type": "blob"},
             {"id": "second", "oid": "two", "type": "blob"},

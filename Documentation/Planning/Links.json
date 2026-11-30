@@ -1114,9 +1114,26 @@
       "Area": "Infrastructure",
       "Exit": "Bounded allowlisted event and ledger metadata retained on success and failure with process integration evidence; model settings and approval gates unchanged",
       "Blocker": "Native project synchronization pending unavailable project access; real model execution requires protected CI runtime",
-      "Verification": "12 process integration checks passed locally including bounded malicious output filtering and unchanged bundle and report validation; configured review and remote CI pending",
+      "Verification": "Continuation integration preserves exact sessions shared deadline no progress termination and incomplete verdicts; combined process checks and pinned real client fixture recorded in PR421; current head review and CI pending",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/421",
       "EvidenceRevision": "05fdc8355525120bbd2de02da4360a527443a932"
+    },
+    {
+      "Id": "ReviewerExecutionResume",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/422",
+      "Verification": "Pinned Codex 0.171.0 fake-service same-session continuation and real collector reader validator process passed locally; runtime Mypy Pyright Black and steering passed; implementation revision b0150297e05682d6ac00979ee280787d550dc062; native Linux container execution remote CI configured review and live rollout remain pending",
+      "Name": "Resume unfinished source assessment in the exact model session",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root fix/review-execution-20261130-3",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/SourceAssessmentContinuation.md",
+      "Branch": "fix/review-execution-20261130-3",
+      "Exit": "Exact pinned client resumes prior source assessment and completes required reads; no progress retains incomplete coverage; all current-head review and CI gates remain enforced",
+      "Blocker": "Native project sync unavailable because credential lacks read:project; original early stopping cause remains unproven; no existing PR repairs claimed",
+      "Area": "Infrastructure"
     }
   ],
   "Dependencies": {

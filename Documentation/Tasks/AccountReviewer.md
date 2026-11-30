@@ -223,9 +223,10 @@ Final coverage metadata and generated receipts count toward the same encoded bud
 ## Execution diagnostics
 
 Download `Diagnostics.json` from the one-day `ReviewCoverage` artifact for model runs, including failed executions.
-Inspect fixed event counters, usage, completed tool calls, process outcome, final-report availability and recorded source-delivery counts.
+Inspect aggregate event counters across resumed attempts, usage, completed tool calls, process outcome, final-report availability and recorded source-delivery counts.
 Unknown events and all payload text are excluded. No account credentials or raw execution streams are published.
 A completed turn with a successful process distinguishes a normal final response from an observable turn failure or timeout.
 It does not explain every model or service stopping decision.
 Source-delivery counts remain separate from model assessment and the independent complete-coverage validator.
 See [behavior and verification limits](../Changes/Review/Runtime/ExecutionDiagnostics.md) and [the successful-exit gotcha](../Gotchas/Review/Runtime/SuccessfulExitLosesDiagnostics.md).
+Unfinished source assessment resumes in the exact session using [trusted unread ranges](../Changes/Review/Runtime/SourceAssessmentContinuation.md), with one shared runtime deadline and unchanged coverage and approval gates.

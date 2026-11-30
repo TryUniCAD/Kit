@@ -2,7 +2,7 @@ import hashlib as HashTools
 import json as JsonTools
 from pathlib import Path
 
-from Runtime.ReadRanges import ReadRanges
+from Runtime.Diagnostics.ReadRanges import ReadRanges
 
 
 # ledger counts describe recorded delivery only and never substitute for the independent approval validator

@@ -12,7 +12,10 @@ Unknown event names, source contents, messages, arguments, tool results, identif
 Event lines above one MiB are discarded. The reader retains only a bounded line buffer and fixed aggregate counters.
 Raw stdout is drained through a pipe and never written to an artifact.
 The configured model, reasoning, service tier, execution limit, report validation and approval gates remain unchanged.
-There is no continuation or retry behavior.
+The continuation loop from main remains intact: exact-session resume, one shared deadline, at most 64 attempts and no-progress termination.
+Counters aggregate across attempts and the diagnostic artifact is finalized once on success or failure.
+Only bounded canonical session metadata reaches the existing identity validator; raw stdout is never retained.
+Malformed or oversized event streams fail session validation.
 
 The contract follows the [official CLI 0.171.0 event definitions](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/exec/src/exec_events.rs).
 Process integration uses an executable transport fixture with success, failure and timeout streams, including credential-bearing payloads.
@@ -20,3 +23,10 @@ This verifies host capture and filtering, not a live model execution. The local 
 Local verification: 12 process integration cases passed, including the existing immutable bundle and report validation processes.
 The diagnostic cases also exercise oversized and invalid credential-bearing lines.
 Remote current-head CI, configured review and native queue acceptance remain pending.
+
+## Continuation integration verification
+
+Combined host-process coverage includes resumed progress, no progress, mismatched session rejection, failure, timeout and malicious payload filtering.
+The pinned Codex 0.171.0 fake-service fixture verifies real client continuation with the immutable collector, reader and coverage validator.
+The shared Linux container fixture also asserts diagnostic aggregation; local native Docker execution remains unavailable.
+Local checks and exact tested revision are recorded in the delivery PR. No live account execution is claimed.
