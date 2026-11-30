@@ -138,6 +138,7 @@ flowchart LR
   ReviewerAuthorizedLimits["ReviewerAuthorizedLimits: Authorize one-dollar reviews and forty-dollar daily pool"]
   Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
   ReviewerSourcePages["ReviewerSourcePages: Reduce review round trips with larger bounded source pages"]
+  Pr403QueueSecurity["Pr403QueueSecurity: Repair PR 403 inherited queue security and process fixtures"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
