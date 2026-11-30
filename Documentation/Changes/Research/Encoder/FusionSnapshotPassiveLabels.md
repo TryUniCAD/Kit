@@ -9,6 +9,9 @@ The shared archive integration suite now consistently renames all three consumer
 It requires unchanged typed snapshots, unchanged projected geometry and parameters, and complete typed state after durable JSON readback.
 Existing uncoordinated root-label and swapped-order cases retain their strict refusal requirements.
 No production validation is relaxed and no new native writer admission is enabled.
+The repaired parent ancestry moves geometry validation into `ReadPrismGeom` and adds a separate face-style path.
+Conflict resolution keeps the ordered prism-root validation with the unstyled saved-prism branch and preserves the parent's journal-based styled validation.
+The regular body and region checks run once in that geometry boundary.
 
 Verification: all 14 focused real-archive ownership cases passed on Python 3.14.6.
 The complete saved-cuboid integration folder then passed all 54 cases in 20.83 seconds.
