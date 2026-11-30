@@ -31,8 +31,12 @@ records, and byte-identical `Previews/big.png` (1024 × 1024) and
 `Previews/small.png` (256 × 256). Both independent controls and earlier
 edited exports differ from their restored source in the raw typed graphics,
 material, and preview values. Raw equality against such exports would confound
-save history and authored semantics. The exact unchanged replays above have
-no fresh native measurements. The new JSON height candidate, matching-style
+save history and authored semantics. The exact baseline unchanged replay has
+fresh-process geometry, history, edit, restore, save and reopen measurements in
+[the same-source replay record](NativeSameSourceReplay.md) and
+[its sanitized receipt](NativeReplayReceipt.json).
+The historical holdout replay remains without fresh native measurements.
+The new JSON height candidate, matching-style
 reference archives, appearance and camera records, renders, and held-out
 qualification slots are pending.
 
@@ -70,7 +74,7 @@ generated identifier. Compare its resolved properties and the type and role
 of each corresponding assignment. Keep the existing independent geometric
 controls for harness health. Use
 the [material observation precedent](../LocalOracle/AcceptChangedMaterials.py)
-and the [documented appearance lookup workaround](../../../Documentation/Gotchas/Conversion/Fusion/Api/AppearanceLookupThrows.md).
+and the [documented appearance lookup workaround](../../../Documentation/Gotchas/Conversion/Fusion/Api/Materials/AppearanceLookupThrows.md).
 
 Prepare separate one-factor controls with a camera change, a body visibility
 change and a distinct face appearance. Choose colors or transparency with a
@@ -203,8 +207,10 @@ healthy controls, both fresh open and rebuild comparisons, the native
 height-edit and restore checks, and offline archive comparisons. Report a
 candidate failure separately from an invalid control bracket or an
 unavailable measurement. The current artifacts establish offline typed
-custody for two exact replay digests. No new native acceptance is recorded
-for the replay or edit role.
+custody for two exact replay digests and the separately recorded baseline geometry
+and history lifecycle. The historical holdout, JSON edit and full presentation
+acceptance remain open. The baseline's different-material geometry control
+does not establish matching-style presentation acceptance.
 
 The Windows [launch readiness record](../LocalOracle/SavedCuboidRoundTrip/Readiness.md)
 records unrelated Fusion processes and an unmet idle guard. Wait for an

@@ -1,4 +1,5 @@
 import argparse
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import json
 from math import isfinite
@@ -8,14 +9,14 @@ from pathlib import Path
 def holdout_case(raw):
     try:
         name, width, depth, height, edit = raw.split(",")
-        dims = [float(item) for item in (width, depth, height, edit)]
-        if not name.isascii() or not name.isalnum() or any(not isfinite(item) or item <= 0 for item in dims):
+        dims = [Decimal(item) for item in (width, depth, height, edit)]
+        if not name.isascii() or not name.isalnum() or any(not item.is_finite() or not isfinite(float(item)) or float(item) <= 0 for item in dims):
             raise ValueError
         if dims[2] == dims[3]:
             raise ValueError
-    except ValueError:
+    except (ValueError, InvalidOperation, OverflowError):
         raise argparse.ArgumentTypeError("holdout requires an alphanumeric name and four positive mm values: name,width,depth,height,edited height") from None
-    return {"name": name, "dimensions_mm": dims[:3], "edited_height_mm": dims[3]}
+    return {"name": name, "dimensions_mm": [str(item) for item in dims[:3]], "edited_height_mm": str(dims[3])}
 
 
 def main():
