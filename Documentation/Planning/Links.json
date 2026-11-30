@@ -1146,6 +1146,8 @@
     },
     {
       "Id": "ReviewerExecutionResume",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/422",
+      "Verification": "Pinned Codex 0.171.0 fake-service same-session continuation and real collector reader validator process passed locally; runtime Mypy Pyright Black and steering passed; implementation revision b0150297e05682d6ac00979ee280787d550dc062; native Linux container execution remote CI configured review and live rollout remain pending",
       "Name": "Resume unfinished source assessment in the exact model session",
       "Status": "active",
       "Owner": "jdharcourt",
