@@ -1,0 +1,9 @@
+# Larger bounded review source pages
+
+The review of PR 403 at `b97007d571a271147405fb310d9ed66175a7b573` reached the new spending guard before approval. [Run 46488308632](https://github.com/TryUniCAD/Kit/actions/runs/46488308632) recorded 15,441,664 cached input tokens, 207,254 uncached input tokens and 5,634 output tokens. Its 45 on-demand read receipts included twelve pages for each complete automation register snapshot and five for each planning Links snapshot. Cached input counts include previous conversation context repeated across model calls; they are not distinct source bytes.
+
+The restricted reader now accepts up to 65,536 source bytes per read instead of 16,384, with a 98,304-byte encoded response ceiling. The runtime output allowance increases to 131,072 tokens so even the conservative one-token-per-response-byte bound fits without silently truncating a recorded page. The review prompt requests the larger pages. UTF-8 boundaries, binary encoding, integrity checks, range limits and independent coverage receipts remain enforced.
+
+This reduces the number of model round trips needed to assess the same complete source. It does not omit source, reuse a verdict, relax approval, change pricing or increase either spending cap. The $1 per-review and shared $40 daily guards remain in place. Hosted cost and completed-approval measurements remain pending; no under-budget result is claimed yet.
+
+The existing real MCP process regression now exercises a 65,536-byte Unicode page, rejects 65,537-byte requests, retains split-character checks, verifies encoded-response bounds, and still requires exact complete coverage. The pinned real-client fixture requests the larger pages through the same reader. These execute through the complete merge-group suite; remote results are pending.

@@ -190,7 +190,7 @@ module.exports = async function (
             arguments: JSON.stringify({
               id: required[index],
               start: offset,
-              length: 16384,
+              length: 65536,
             }),
             status: "completed",
           };
