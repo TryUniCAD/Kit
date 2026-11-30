@@ -41,3 +41,12 @@ no real credential is used. Raw-marker filtering assertions remain intact.
 Eight diagnostic and immutable-bundle process cases passed in 11.36 seconds.
 Three invalid report destinations were refused without output files.
 Fresh CodeQL and complete queue acceptance remain required.
+
+## Deterministic container authentication
+
+The diagnostics candidate also uses the controlled local HTTP 401 probe
+from the [authentication fixture repair](../../Ci/Testing/ReviewerAuthFixture.md).
+It preserves production TLS and read-only mount checks while removing the
+public API dependency from the invalid-key assertion. Actual HTTP rejection,
+reader initialization, no source reads and no review output remain required.
+Native container execution remains a queue gate.
