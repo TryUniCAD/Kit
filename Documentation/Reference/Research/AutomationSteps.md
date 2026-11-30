@@ -1151,7 +1151,7 @@ The [source-bound receipt](../../../re/Fusion/DecodedPromotion20261127/DualAdmis
 The completed [pinned CLI replay](../../../re/DecodedReadWrite20261127/README.md#independent-draft-reader-replay) at `2d40034ae` records 56 strict reads and twelve refusals, exit `3`, with all 114 artifacts retained.
 Accepted receipts keep their native acceptance finding and unqualified status; no conversion acceptance is inferred.
 
-The [change entry](../../Changes/Research/Encoder/DecodedFeatureWriterPromotion.md) links both complete family inventories and revision-bound prototype evidence.
+The [change entry](../../Changes/Research/Encoder/Promotion/DecodedFeatureWriterPromotion.md) links both complete family inventories and revision-bound prototype evidence.
 `A11-DualDraftFrame20261127` is a decided active offline child, owned by Codex root with the existing two workers.
 It investigates the twelve stored XZ circular draft sources, deriving frame rules from `frame` and reserving `holdout_a` for verification.
 Dependencies are the completed bounded XY reader, source API transforms and complete live/snapshot correspondence.
