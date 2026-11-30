@@ -4,6 +4,15 @@ from pathlib import Path
 
 # corrupted real artifacts and generator changes must stay unapproved without executing proposed code
 def AlterPlanMut(TempPath: Path, CaseName: str, CodeNames: list[str]) -> None:
+    if CaseName in ("viewmanifest", "viewhtml"):
+        FileName = "Manifest.json" if CaseName == "viewmanifest" else "Gantt.html"
+        TargetPath = TempPath / "Documentation/Planning/Generated" / FileName
+        WriteCount = TargetPath.write_bytes(TargetPath.read_bytes() + b"Unverified\n")
+        assert WriteCount > 0
+    if CaseName == "viewtamper":
+        TargetPath = TempPath / "Documentation/Planning/Generated/Tasks.md"
+        WriteCount = TargetPath.write_bytes(TargetPath.read_bytes() + b"Unverified\n")
+        assert WriteCount > 0
     if CaseName == "tampered":
         TargetPath = TempPath / "Documentation/Planning/Generated/BoardData.js"
         WriteCount = TargetPath.write_bytes(
@@ -23,10 +32,11 @@ def AlterPlanMut(TempPath: Path, CaseName: str, CodeNames: list[str]) -> None:
         InputData["CoverageProcess"] = True
         WriteCount = TargetPath.write_text(JsonTools.dumps(InputData))
         assert WriteCount > 0
+    if CaseName == "removedinput":
+        (TempPath / "Documentation/Planning/SdkScopes.json").unlink()
     if CaseName == "added":
         TargetPath = TempPath / "re/automation/Planning/hashlib.py"
-        WriteCount = TargetPath.write_text(
-            'raise SystemExit("proposed module executed")\n'
+        assert (
+            TargetPath.write_text('raise SystemExit("proposed module executed")\n') > 0
         )
-        assert WriteCount > 0
         CodeNames.append(str(TargetPath.relative_to(TempPath)))
