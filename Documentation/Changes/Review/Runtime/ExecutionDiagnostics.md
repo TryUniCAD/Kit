@@ -1,0 +1,52 @@
+# Sanitized review execution diagnostics
+
+The review runtime now requests the pinned Codex CLI JSON event stream.
+It writes `ReviewOutput/Diagnostics.json` and uploads that file with the existing one-day coverage artifact, including failed executions.
+
+The artifact contains fixed event counters, turn usage, completed MCP call counts, process outcome, report-file availability and recorded source-delivery counts.
+The source summary checks the immutable manifest digest and ledger ranges. It does not establish semantic review or approval.
+A successful process with a completed turn and an incomplete report can now be distinguished from an emitted failed turn or process timeout.
+The event contract does not expose every service termination reason. These counters cannot prove why the model stopped.
+
+Unknown event names, source contents, messages, arguments, tool results, identifiers, credentials and stderr are excluded.
+Event lines above one MiB are discarded. The reader retains only a bounded line buffer and fixed aggregate counters.
+Raw stdout is drained through a pipe and never written to an artifact.
+The configured model, reasoning, service tier, execution limit, report validation and approval gates remain unchanged.
+The continuation loop from main remains intact: exact-session resume, one shared deadline, at most 64 attempts and no-progress termination.
+Counters aggregate across attempts and the diagnostic artifact is finalized once on success or failure.
+Only bounded canonical session metadata reaches the existing identity validator; raw stdout is never retained.
+Malformed or oversized event streams fail session validation.
+
+The contract follows the [official CLI 0.171.0 event definitions](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/exec/src/exec_events.rs).
+Process integration uses an executable transport fixture with success, failure and timeout streams, including credential-bearing payloads.
+This verifies host capture and filtering, not a live model execution. The local Docker daemon is unavailable.
+Local verification after continuation integration: 16 process integration cases passed, including the existing immutable bundle and report validation processes.
+The diagnostic cases also exercise oversized and invalid credential-bearing lines.
+Remote current-head CI, configured review and native queue acceptance remain pending.
+
+## Continuation integration verification
+
+Combined host-process coverage includes resumed progress, no progress, mismatched session rejection, failure, timeout and malicious payload filtering.
+The pinned Codex 0.171.0 fake-service fixture verifies real client continuation with the immutable collector, reader and coverage validator.
+The shared Linux container fixture also asserts diagnostic aggregation; local native Docker execution remains unavailable.
+Local checks and exact tested revision are recorded in the delivery PR. No live account execution is claimed.
+
+## Queue security findings
+
+Queue candidate `3452adfc22e85eb67ca679d5fc19fcb412e3b748` reported
+five Python CodeQL findings in the synthetic transport fixture. The fixture
+now selects only the 64 fixed report destinations instead of constructing
+a path from CLI text. Its non-sensitive event marker is named explicitly;
+no real credential is used. Raw-marker filtering assertions remain intact.
+Eight diagnostic and immutable-bundle process cases passed in 11.36 seconds.
+Three invalid report destinations were refused without output files.
+Fresh CodeQL and complete queue acceptance remain required.
+
+## Deterministic container authentication
+
+The diagnostics candidate also uses the controlled local HTTP 401 probe
+from the [authentication fixture repair](../../Ci/Testing/ReviewerAuthFixture.md).
+It preserves production TLS and read-only mount checks while removing the
+public API dependency from the invalid-key assertion. Actual HTTP rejection,
+reader initialization, no source reads and no review output remain required.
+Native container execution remains a queue gate.

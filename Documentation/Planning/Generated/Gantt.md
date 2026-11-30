@@ -127,6 +127,7 @@ flowchart LR
   ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
   ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
   ReviewerHosted --> ReviewerPatchBudget
+  ReviewerDiagnostics["ReviewerDiagnostics: Sanitized model execution diagnostics"]
   ReviewerExecutionResume["ReviewerExecutionResume: Resume unfinished source assessment in the exact model session"]
   ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
 ```
