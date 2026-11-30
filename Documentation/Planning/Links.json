@@ -1306,7 +1306,8 @@
       "Source": "Documentation/Changes/Review/Runtime/ReviewBudgetBootstrap.md",
       "Branch": "fix/review-budget-bootstrap-20261130",
       "Exit": "120-cent run reservations retain the 4000-cent shared daily cap; exact-head configured approval and native queue acceptance pass",
-      "Blocker": "Configured review and native queue evidence pending; native project sync unavailable without read:project"
+      "Blocker": "Configured review and native queue evidence pending; native project sync unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/433"
     }
   ],
   "Dependencies": {
