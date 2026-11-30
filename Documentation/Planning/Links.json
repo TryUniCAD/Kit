@@ -1164,9 +1164,7 @@
       "Agent": "T3 Code Codex session 7c7c9f21-c0a8-4401-9e6b-f585d2f09669",
       "Runner": "OpenAI",
       "Parent": "A11b",
-      "Dependencies": [
-        "A05"
-      ],
+      "Dependencies": ["A05"],
       "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
       "Branch": "codex/fusion-generated-snapshot",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/318",
@@ -1183,9 +1181,7 @@
       "Agent": "T3 Code Codex session t3-200d02f6-b33e332937145a5b; bounded PR 344 integration repair",
       "Runner": "OpenAI",
       "Parent": "A05",
-      "Dependencies": [
-        "A05"
-      ],
+      "Dependencies": ["A05"],
       "Source": "re/Fusion/LegacyBodyAppearance/Task.md",
       "Area": "Fusion",
       "Branch": "codex/fusion-legacy-appearance-descriptor",
@@ -1236,6 +1232,21 @@
       "Exit": "Complete source is preserved, shared policy context is cacheable, live guards enforce the requested $0.20/$0.25 per-review and shared $8 daily estimates, safe usage survives failures, and unchanged approval gates pass process-boundary validation",
       "Blocker": "User requested a review pause: both review workflows are disabled and admission is false; live model calls and bot approval are intentionally unavailable; native project synchronization lacks read:project",
       "Evidence": "Documentation/Changes/Review/Runtime/ReviewContextAudit.json"
+    },
+    {
+      "Id": "Pr403QueueSecurity",
+      "Name": "Repair PR 403 inherited queue security and process fixtures",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
+      "Branch": "codex/provisional-inference-survivor",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/403",
+      "Exit": "Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required",
+      "Blocker": "Current-head remote CI and configured review pending; reviewer spending limit unchanged; native project sync unavailable"
     }
   ],
   "Dependencies": {
