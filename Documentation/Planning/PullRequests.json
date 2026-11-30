@@ -4,6 +4,18 @@
   "Purpose": "Fresh native open PR inventory and refreshed state of previously open deliveries; retained closed history preserves scope links; approvals and acceptance require fresh revision-bound evidence",
   "PullRequests": [
     {
+      "number": 417,
+      "title": "fix(review): resume incomplete source reviews",
+      "url": "https://github.com/TryUniCAD/Kit/pull/417",
+      "author": "jdharcourt",
+      "headBranch": "fix/reviewer-continuation-20261130-2",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": null,
+      "checksState": "pending"
+    },
+    {
       "number": 409,
       "title": "fix(review): retain complete sources before redundant patches",
       "url": "https://github.com/TryUniCAD/Kit/pull/409",

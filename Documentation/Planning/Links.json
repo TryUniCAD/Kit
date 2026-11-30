@@ -296,8 +296,9 @@
       "Source": "Documentation/Changes/Review/ReviewerContinuation.md",
       "Branch": "fix/reviewer-continuation-20261130-2",
       "Exit": "Exact manifest-bound missing ranges and same-session context verified by real-client and disposable-container processes; current-head CI and configured approval",
-      "Blocker": "Native project sync requires read:project; hosted review, CI and queue acceptance remain pending",
-      "DeliveryPR": ""
+      "Blocker": "Native project sync requires read:project; current-head CI, configured review and queue acceptance remain pending",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/417",
+      "VerificationRevision": "9b45d5de3b797176c025c9dfab43a9dbde66bd96"
     },
     {
       "Id": "ReviewerCompleteInputs20261129",
