@@ -5,6 +5,7 @@ from pathlib import Path
 
 from ObjectMap import ObjectMap
 from Runtime.RunProcess import RunProcess
+from Runtime.StopAllowance import StopAllowance
 
 
 # account credentials belong only to the isolated model container and must never become review artifacts
@@ -34,7 +35,8 @@ def RunModel() -> None:
         raise ValueError("CI needs a dedicated managed ChatGPT login")
     OutputPath = Path("ReviewOutput").resolve()
     OutputPath.mkdir()
-    Runtime["budget_cents"] = int(OsTools.environ.get("REVIEW_BUDGET_CENTS", "25"))
+    Runtime["budget_cents"] = StopAllowance()
+    OsTools.environ["REVIEW_STOP_CENTS"] = str(Runtime["budget_cents"])
     Prompt = Path("ReviewInput/Prompt.txt").read_text()
     RunProcess(Runtime, Prompt, 300)
 

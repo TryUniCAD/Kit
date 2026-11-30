@@ -13,7 +13,8 @@ from tests.Policy.ReviewPublication.UsageFixture import UsageFixture
 
 # real child process failures must retain safe usage without counting cached or reasoning tokens twice
 @Pytest.mark.parametrize(
-    "CaseName", ("success", "failed", "truncated", "invalid", "livebudget")
+    "CaseName",
+    ("success", "failed", "truncated", "invalid", "livebudget", "liveheadroom"),
 )
 def CheckUsageFlow(CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
@@ -48,9 +49,13 @@ def CheckUsageFlow(CaseName: str) -> None:
     assert Report["reported_input_tokens"] == (
         0
         if CaseName in ("truncated", "invalid")
-        else 300000 if CaseName == "livebudget" else 100
+        else (
+            300000
+            if CaseName == "livebudget"
+            else 215000 if CaseName == "liveheadroom" else 100
+        )
     )
-    if CaseName == "livebudget":
+    if CaseName in ("livebudget", "liveheadroom"):
         assert Report["status"] == "budget_exhausted"
         assert Report["usage_source"] == "session_token_count"
     assert Report["reported_output_tokens"] == (

@@ -19,7 +19,7 @@ def ReserveBudget() -> None:
     )
     RunCents = int(str(Config["ReviewBudgetCents"]))
     DailyCents = int(str(Config["DailyBudgetCents"]))
-    if not 1 <= RunCents <= DailyCents <= 10000:
+    if not 1 <= RunCents <= min(30, DailyCents) or not DailyCents <= 10000:
         raise ValueError("Invalid review spending limits")
     State = ReadLedger()
     DayText = str(State["day_utc"])

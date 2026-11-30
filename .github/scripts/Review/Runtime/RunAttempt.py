@@ -14,7 +14,7 @@ from Runtime.RecordUsage import RecordUsage
 def RunAttempt(
     Current: list[str], Prompt: str, Timeout: float, Session: str | None
 ) -> str:
-    BudgetNano = int(OsTools.environ.get("REVIEW_BUDGET_CENTS", "25")) * 10000000
+    BudgetNano = int(OsTools.environ.get("REVIEW_STOP_CENTS", "20")) * 10000000
     if not 10000000 <= BudgetNano <= 100000000000:
         raise ValueError("Invalid live spending budget")
     with (

@@ -27,7 +27,7 @@ def FailReview() -> None:
         f"[Workflow log](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     )
     if IsBudget:
-        Summary = f"Review paused at its ${int(str(Settings['ReviewBudgetCents'])) / 100:.2f} API-equivalent spending limit. Source data has not been omitted; no code approval has been issued. A larger explicitly authorized budget is required to continue.\n\n[Usage report](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
+        Summary = f"Review paused at its ${int(str(Settings['ReviewTargetCents'])) / 100:.2f} API-equivalent stopping threshold with a ${int(str(Settings['ReviewBudgetCents'])) / 100:.2f} reservation. Source data has not been omitted; no code approval has been issued. A larger explicitly authorized budget is required to continue.\n\n[Usage report](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     if Context.get("mention_comment") is not None:
         Summary += f"\n\nMention comment: {Context['mention_comment']}"
     Summary += f"\n\nReview snapshot: {Evidence['review_id']}"

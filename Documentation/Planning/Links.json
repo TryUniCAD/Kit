@@ -1234,7 +1234,7 @@
       "Source": "Documentation/Changes/Review/Runtime/BoundedReviewContext.md",
       "Branch": "fix/review-budget-verification-20261130",
       "Exit": "Complete source is preserved, shared policy context is cacheable, live guards enforce the requested $0.20/$0.25 per-review and shared $8 daily estimates, safe usage survives failures, and unchanged approval gates pass process-boundary validation",
-      "Blocker": "Owner authorized controlled restart and budget testing; 11 process cases pass against merged runtime; live canary settlement pending; automatic dispatcher remains disabled and capacity is one; native project synchronization lacks read:project",
+      "Blocker": "Owner accepted measured $0.255783600 stop then requested maximum $0.30; early $0.20 stop repair pending with live restart blocked; admission workflows and webhook routing disabled; native project synchronization lacks read:project",
       "Evidence": "Documentation/Changes/Review/Runtime/ReviewContextAudit.json"
     }
   ],

@@ -1,8 +1,8 @@
 # Cache complete review context and enforce a shared budget
 
 PR #428 merged as `ccd3e28ac6c300805a2da2f723d6cc6207d5de19`. The owner authorized a
-controlled restart and budget verification. Restart capacity remains one and automatic
-review dispatch remains disabled while the first live review is checked.
+controlled restart and budget verification. The owner accepted the measured $0.255783600 response-boundary stop, then requested
+a maximum of $0.30. Reviews remain disabled pending the earlier stopping threshold.
 
 ## Measured cause
 
@@ -82,5 +82,27 @@ process run passed all 11 cases in 2.85 seconds on 2026-11-30 using Python 3.14.
 pytest 9.1.1. The tested runtime and fixture bytes exactly match the merged revision.
 The command was `uv run --locked --no-sync python -m pytest tests/Policy/ReviewPublication/BudgetProcessTests.py tests/Policy/ReviewPublication/UsageProcessTests.py -q`.
 These process cases use simulated clients and do not spend account model allowance.
-Live budget settlement and hosted cache savings remain unverified until the controlled
-canary finishes. Native project synchronization lacks project scopes.
+Live budget stopping, cached-token counters, credential persistence and shared ledger
+settlement were subsequently verified in the controlled run below. Native project
+synchronization lacks project scopes.
+
+## Live response boundary evidence
+
+[Run 46471581361](https://github.com/TryUniCAD/Kit/actions/runs/46471581361) used
+GPT-6.1 Terra medium Standard on an existing authorized request for PR #405. The host
+guard stopped after 98.499 seconds with 2,516,871 input tokens, 2,392,192 cached input
+tokens and 2,299 output tokens. The retained base estimate was $0.255783600, exceeding
+the $0.25 reservation by $0.005783600. Credentials persisted successfully and the
+shared ledger settled the full observed amount. All review runs are stopped.
+
+The owner accepted the $0.005783600 response-boundary overshoot. The existing $0.25
+guard remains unchanged. Native and host guards prevented further work and no
+approval was issued for that interrupted review. The ledger then held $0.755783600
+spent and no outstanding reservations, including $0.50 conservatively retained for
+canceled requests with incomplete usage. This is estimated accounting, not an API bill.
+
+The revised native and host guards stop at the $0.20 target, while admission still
+reserves $0.25 from the shared $8 ledger. This leaves ten cents below the requested
+$0.30 maximum. The account CLI cannot guarantee an exact monetary ceiling because
+provider usage arrives at response boundaries. No broader restart is claimed until
+the revised guard has passed a controlled hosted test.

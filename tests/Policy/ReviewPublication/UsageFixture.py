@@ -17,10 +17,13 @@ def UsageFixture(WorkPath: Path, CaseName: str) -> Path:
         {"type": "item.completed", "item": {"text": "private account sentinel"}},
         {"type": "turn.completed", "usage": UsageData},
     ]
-    if CaseName == "livebudget":
+    if CaseName in ("livebudget", "liveheadroom"):
         TracePath = WorkPath / "ReviewAuth/sessions"
         TracePath.mkdir(parents=True)
-        TraceData = {**UsageData, "input_tokens": 300000}
+        TraceData = {
+            **UsageData,
+            "input_tokens": 300000 if CaseName == "livebudget" else 215000,
+        }
         _ = (TracePath / "Trace.jsonl").write_text(
             JsonTools.dumps(
                 {
@@ -47,6 +50,6 @@ def UsageFixture(WorkPath: Path, CaseName: str) -> Path:
         + ("1" if CaseName == "failed" else "0")
         + ")\n"
     )
-    if CaseName == "livebudget":
+    if CaseName in ("livebudget", "liveheadroom"):
         _ = Producer.write_text("import time\ntime.sleep(30)\n")
     return Producer
