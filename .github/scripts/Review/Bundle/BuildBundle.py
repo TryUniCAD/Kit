@@ -57,7 +57,13 @@ def BuildBundle(
     Context["omitted_file_count"] = BundleData["required_unavailable_count"]
     Context["input_complete"] = BundleData["required_unavailable_count"] == 0
     if "review_scope" in Context:
-        Context["input_complete"] = True
+        Context["input_complete"] = (
+            bool(Context["input_complete"])
+            and not BundleData["generated_unverified"]
+            and bool(ObjectMap(Context["review_scope"])["selected_files"])
+            and bool(ObjectMap(Context["review_scope"])["generated_inputs_complete"])
+            and len(str(Context.get("body", "")).encode()) <= 20000
+        )
     Context["policy"] = (
         "Read the required policy identities through the restricted source reader before reviewing"
     )

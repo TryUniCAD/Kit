@@ -3,6 +3,7 @@ const os = require("node:os");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
+const { CheckEvidence } = require("./ScopedEvidence.cjs");
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "KitScopedReview-"));
 const scripts = path.resolve(process.argv[2]);
 const run = (args) =>
@@ -40,7 +41,20 @@ try {
   const before = git(["rev-parse", "HEAD"]);
   write("Source.py", "after\n".repeat(20000));
   write("Security.py", "permission = restricted\n");
+  write("LongLine.py", "x".repeat(100000) + "\n");
+  write(
+    "Documentation/Planning/Generated/Unsupported.md",
+    "unverified\n".repeat(20000),
+  );
   git(["add", "."]);
+  git([
+    "update-index",
+    "--add",
+    "--cacheinfo",
+    "160000",
+    "1".repeat(40),
+    "MissingModule",
+  ]);
   git(["commit", "-qm", "after"]);
   const head = git(["rev-parse", "HEAD"]);
   const evidence = { head_sha: head, base_sha: before, merge_base_sha: before };
@@ -59,6 +73,11 @@ try {
       ],
     }),
   );
+  CheckEvidence(
+    root,
+    scripts,
+    JSON.parse(fs.readFileSync(path.join(root, "Request.json"))),
+  );
   const summary = JSON.parse(
     run(["Collect.cjs", "Request.json", "ReviewInput/Bundle"]),
   );
@@ -70,7 +89,7 @@ try {
   const context = {
     evidence,
     title: "bounded change",
-    body: "fixture",
+    body: "fixture\n".repeat(400) + "required acceptance at the end",
     review_scope: scope,
     review_runtime: { budget_cents: 120, target_cents: 20 },
     bundle: summary,
@@ -85,6 +104,8 @@ try {
   );
   assert.ok(Buffer.byteLength(prompt) <= 80000);
   assert.ok(prompt.includes("permission = restricted"));
+  assert.ok(prompt.includes("required acceptance at the end"));
+  assert.ok(prompt.includes('"description_complete":true'));
   assert.match(prompt, /not exhaustive|exhaustive repository coverage/);
   assert.equal(
     JSON.parse(run(["Scoped/CheckScope.cjs", summary.sha256])).complete,

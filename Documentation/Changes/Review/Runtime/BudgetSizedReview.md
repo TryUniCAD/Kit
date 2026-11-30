@@ -29,3 +29,11 @@ The new process fixture uses a real temporary Git repository and the production 
 Task `ReviewerBudgetCompletion` is assigned to jdharcourt on `fix/review-budget-completion-20261130`. Native project synchronization remains unavailable without `read:project`. [Budget interruption gotcha](../../../Gotchas/Review/Runtime/BudgetStopIsNotVerdict.md).
 
 Static verification at implementation revision `1b1841cf7167a5fbaa537a1cd8c97d52f23a6095`: Black and Prettier passed, scoped Pyright reported zero diagnostics, Python steering passed all eleven changed Python files, Node syntax checks passed, and planning reconstruction freshness passed. Process fixtures remain pending remote execution. Delivery: [PR 432](https://github.com/TryUniCAD/Kit/pull/432).
+
+## Approval evidence boundaries
+
+A completed scoped assessment does not override unavailable required-source or generated-output evidence. Unverified large generated planning views block approval. Reconstructed views also require their changed inputs to fit as full before-and-after snapshots in the delivered packet; truncated or unselected inputs block approval. The host checks these conditions independently of the model verdict.
+
+Header-only diff prefixes are excluded from selected-file counts. A packet with no changed content remains nonapproving. The full PR description is supplied when its UTF-8 representation fits 20,000 bytes, including requirements beyond the former 2,000-character excerpt. Larger descriptions are explicitly marked incomplete and block approval while the scoped assessment still completes.
+
+Regression process cases exercise the real Git collector, Python bundle builder, prompt builder and evidence validator for a long changed line, unavailable submodule source, unverified generated output, late description requirements and an oversized description. These additions are assigned to the existing complete merge-queue suite; they have not been executed locally.

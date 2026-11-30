@@ -6,6 +6,14 @@ const manifest = JSON.parse(manifestBytes);
 const context = JSON.parse(fs.readFileSync("ReviewInput/Context.json"));
 const proof = JSON.parse(fs.readFileSync("ReviewInput/ScopeProof.json"));
 if (
+  (context.input_complete &&
+    (manifest.generated_unverified.length ||
+      manifest.required.some((id) =>
+        manifest.entries.some((entry) => entry.id === id && entry.unavailable),
+      ) ||
+      !manifest.review_scope?.selected_files ||
+      !manifest.review_scope?.generated_inputs_complete ||
+      Buffer.byteLength(context.body || "") > 20000)) ||
   hash(manifestBytes) !== process.argv[2] ||
   proof.manifest !== process.argv[2] ||
   manifest.review_scope?.mode !== "adaptive-diff" ||

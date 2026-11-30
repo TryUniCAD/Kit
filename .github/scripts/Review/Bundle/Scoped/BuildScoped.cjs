@@ -16,8 +16,15 @@ function BuildScoped(context, manifest, digest) {
   );
   const input = {
     evidence: context.evidence,
-    title: context.title.slice(0, 500),
-    description_excerpt: (context.body || "").slice(0, 2000),
+    title: context.title,
+    description:
+      Buffer.byteLength(context.body || "") <= 20000
+        ? context.body || ""
+        : (context.body || "").slice(0, 2000),
+    description_complete: Buffer.byteLength(context.body || "") <= 20000,
+    approval_evidence_complete: context.input_complete,
+    generated_unverified: manifest.generated_unverified,
+    required_unavailable: context.bundle.required_unavailable,
     review_scope: scope,
   };
   const prompt =

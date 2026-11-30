@@ -1,4 +1,5 @@
 const { execFileSync } = require("node:child_process");
+const { ScopeEntry } = require("./ScopeEntry.cjs");
 
 function ScopeDiff(request) {
   if (
@@ -13,13 +14,17 @@ function ScopeDiff(request) {
   );
   const ranked = request.FileList.map((file) => ({
     ...file,
-    risk: /auth|secret|token|security|permission|migration|workflow/i.test(
+    risk: (request.GeneratedProof?.reviewed_inputs || []).includes(
       file.filename,
     )
-      ? 3
-      : /\.(py|js|cjs|ts|tsx|yml|yaml)$/.test(file.filename)
-        ? 2
-        : 1,
+      ? 4
+      : /auth|secret|token|security|permission|migration|workflow/i.test(
+            file.filename,
+          )
+        ? 3
+        : /\.(py|js|cjs|ts|tsx|yml|yaml)$/.test(file.filename)
+          ? 2
+          : 1,
   })).sort(
     (left, right) =>
       right.risk - left.risk || left.filename.localeCompare(right.filename),
@@ -51,38 +56,19 @@ function ScopeDiff(request) {
       ],
       { maxBuffer: 134217728, timeout: 30000 },
     );
-    const allowance = Math.min(
-      limit - used,
-      Math.max(2000, Math.floor((limit - used) / remaining)),
-    );
-    let end = Math.min(patch.length, allowance);
-    while (end && end < patch.length && (patch[end] & 0xc0) === 0x80) end--;
-    if (end < patch.length)
-      end = Math.max(0, patch.lastIndexOf(10, end - 1) + 1);
-    const entry = {
-      path: file.filename,
-      status: file.status,
-      risk: file.risk,
-      patch: new TextDecoder("utf-8", { fatal: true }).decode(
-        patch.subarray(0, end),
+    const entry = ScopeEntry(
+      file,
+      patch,
+      Math.min(
+        limit - used,
+        Math.max(2000, Math.floor((limit - used) / remaining)),
       ),
-      patch_bytes: patch.length,
-      assessed_bytes: end,
-      truncated: end < patch.length,
-    };
-    let size = Buffer.byteLength(JSON.stringify(entry));
-    while (end && size > limit - used) {
-      end = Math.max(0, patch.lastIndexOf(10, Math.floor(end * 0.75) - 1) + 1);
-      entry.patch = new TextDecoder("utf-8", { fatal: true }).decode(
-        patch.subarray(0, end),
-      );
-      entry.assessed_bytes = end;
-      entry.truncated = end < patch.length;
-      size = Buffer.byteLength(JSON.stringify(entry));
-    }
-    if (size <= limit - used && end) {
+      limit - used,
+      request,
+    );
+    if (entry) {
       selected.push(entry);
-      used += size;
+      used += Buffer.byteLength(JSON.stringify(entry));
     }
     remaining--;
   }
@@ -93,6 +79,11 @@ function ScopeDiff(request) {
     changed_files: request.FileList.length,
     selected_files: selected.length,
     outside_scope_files: request.FileList.length - selected.length,
+    generated_inputs_complete: (
+      request.GeneratedProof?.reviewed_inputs || []
+    ).every((name) =>
+      selected.some((entry) => entry.path === name && entry.full_input),
+    ),
     files: selected,
   };
 }
