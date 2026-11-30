@@ -128,6 +128,8 @@ flowchart LR
   ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
   ReviewerHosted --> ReviewerPatchBudget
   ReviewerExecutionResume["ReviewerExecutionResume: Resume unfinished source assessment in the exact model session"]
+  A11b-GeneratedSnapshot20261126["A11b-GeneratedSnapshot20261126: Independent fixed-corner Fusion snapshot research"]
+  A05 --> A11b-GeneratedSnapshot20261126
   ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
 ```
 

@@ -1070,3 +1070,22 @@ No shared decoder, worker or production support boundary changes.
 Exit requires sealed native hashes, independent edit/restore/rebuild/save/reopen measurements with healthy controls, deterministic committed-file comparisons and current-head CI and review.
 Full support-provider semantics, general reconstruction, independently edited axis/profile drivers and editable cross-format acceptance remain unfinished.
 This child does not close B02–B05 or infer unsupported grammar from absent public projection.
+
+## A11b-GeneratedSnapshot20261126: independent snapshot research
+
+Task `A11b-GeneratedSnapshot20261126` retains Stephen316 as original delivery owner.
+The bounded merge and evidence repair is owned by jdharcourt, T3 Code Codex
+session `7c7c9f21-c0a8-4401-9e6b-f585d2f09669`, runner OpenAI.
+Delivery is [PR #318](https://github.com/TryUniCAD/Kit/pull/318), branch
+`codex/fusion-generated-snapshot`, dependent on #313 and A05c under A11b.
+Status is blocked: native receipts and their storage location remain unrecovered.
+The generated request/snapshot and strict JSON process evidence remains bounded
+to producer `382af3ea57c5fdbe74b8271c9cb6711aa96ec18a`; the historical
+native summary is unverified and does not close qualification.
+The exit requires current-head CI and configured approval for the bounded
+research delivery, and separately audited raw controls, native measurements,
+independent edits and save/reopen evidence for native qualification.
+Full graphics, previews, face selection and public publication remain open.
+No CAD resource is reserved. Native project status, runtime and assignee sync
+remain pending because the authenticated token lacks read:project.
+The explicit planning claim is retained in Links.json.

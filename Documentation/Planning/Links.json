@@ -278,6 +278,23 @@
           "Revision": ""
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.BRepBody",
+      "TaskId": "A11b-GeneratedSnapshot20261126",
+      "Boundary": "One independently generated fixed-corner cuboid snapshot and reciprocal owners only; no complete BRepBody, saved-source writing or native acceptance claim",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+          "Revision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -1116,6 +1133,25 @@
       "Exit": "Exact pinned client resumes prior source assessment and completes required reads; no progress retains incomplete coverage; all current-head review and CI gates remain enforced",
       "Blocker": "Native project sync unavailable because credential lacks read:project; original early stopping cause remains unproven; no existing PR repairs claimed",
       "Area": "Infrastructure"
+    },
+    {
+      "Id": "A11b-GeneratedSnapshot20261126",
+      "Name": "Independent fixed-corner Fusion snapshot research",
+      "Status": "blocked",
+      "Owner": "Stephen316 original delivery; jdharcourt bounded merge and evidence repair",
+      "Agent": "T3 Code Codex session 7c7c9f21-c0a8-4401-9e6b-f585d2f09669",
+      "Runner": "OpenAI",
+      "Parent": "A11b",
+      "Dependencies": [
+        "A05"
+      ],
+      "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+      "Branch": "codex/fusion-generated-snapshot",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/318",
+      "Exit": "Independently generated snapshot preserves the bounded requested geometry, owner graph and JSON state; current-head CI and configured approval. Native qualification separately requires auditable raw controls, measurements, edits and save/reopen evidence. Full graphics, previews, face selection and public publication remain open.",
+      "Blocker": "Original twelve stage receipts and bound artifacts not recovered; historical native claims unverified_missing_originals. Native project status, Agent/Runner and assignee synchronization pending because authenticated token lacks read:project. No native host reserved or capture performed.",
+      "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+      "VerificationRevision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
     },
     {
       "Id": "ReviewerConcurrency",
