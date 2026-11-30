@@ -121,7 +121,7 @@ try {
     const initialUsage = fs.readFileSync(
       path.join(root, "ReviewUsage/Usage.json"),
     );
-    for (const scenario of ["success", "budget", "blocking"]) {
+    for (const scenario of ["success", "budget", "token", "blocking"]) {
       fs.rmSync(path.join(root, "ReviewOutput/Report.json"), { force: true });
       fs.writeFileSync(path.join(root, "ReviewUsage/Usage.json"), initialUsage);
       const runtime = {
@@ -166,7 +166,7 @@ try {
       );
       assert.equal(report.complete, true);
       if (scenario === "success") assert.equal(report.score, 5);
-      if (scenario === "budget") {
+      if (scenario === "budget" || scenario === "token") {
         assert.equal(report.score, 3);
         assert.equal(report.scope_matches, false);
       }

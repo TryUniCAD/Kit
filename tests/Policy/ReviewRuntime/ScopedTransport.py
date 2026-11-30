@@ -32,7 +32,7 @@ def ScopedReplay() -> None:
                 "body": "Blocking fixture finding survives a spending interruption",
             }
         ]
-    if CaseName != "budget":
+    if CaseName not in ("budget", "token"):
         _ = Path("ReviewOutput/Report.json").write_text(JsonTools.dumps(Report))
     print(
         JsonTools.dumps(
@@ -44,7 +44,15 @@ def ScopedReplay() -> None:
         flush=True,
     )
     if CaseName != "success":
-        print("session budget exceeded", file=SysTools.stderr, flush=True)
+        print(
+            (
+                "token budget exhausted"
+                if CaseName == "token"
+                else "session budget exceeded"
+            ),
+            file=SysTools.stderr,
+            flush=True,
+        )
         raise SystemExit(1)
     print(
         JsonTools.dumps(
