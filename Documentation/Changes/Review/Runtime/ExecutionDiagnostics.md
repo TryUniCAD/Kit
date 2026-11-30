@@ -50,3 +50,7 @@ It preserves production TLS and read-only mount checks while removing the
 public API dependency from the invalid-key assertion. Actual HTTP rejection,
 reader initialization, no source reads and no review output remain required.
 Native container execution remains a queue gate.
+
+## Fifteen-slot workflow integration
+
+Tested revision `8992f2299e8f1da4f32057f8f9df7fc0d27e3932` integrates main `05de907b907b010d8bbb88667004f344f4b644cd`, including the fifteen independent account slots from PR #423. Slot selection and secret persistence remain unchanged from main; diagnostics add only their existing coverage artifact. Generated planning conflicts were rebuilt from both merged source claims with the unchanged trusted generator. Sixteen diagnostics, real admission-process slot, workflow-policy and immutable-bundle cases passed in 25.86 seconds. Full-tree path policy passed for 19,634 paths and planning freshness passed. Native container execution, current-head review and merge-group acceptance remain required.
