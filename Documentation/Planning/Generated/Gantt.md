@@ -129,6 +129,9 @@ flowchart LR
   ReviewerHosted --> ReviewerPatchBudget
   ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
   ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
+  ReviewSecurityIntegration["ReviewSecurityIntegration: Integrate review route, layout and aggregation process coverage"]
+  ReviewerCompleteInputs20261129 --> ReviewSecurityIntegration
+  ReviewRuntimeScannerIntegration --> ReviewSecurityIntegration
 ```
 
 Source gates and detailed child prerequisites remain binding.

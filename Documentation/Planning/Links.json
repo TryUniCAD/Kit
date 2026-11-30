@@ -1163,6 +1163,26 @@
       "VerificationRevision": "9a12a61abcd43844fdba92f48ae044bb7d589c9c",
       "Verification": "Shared-flag container smoke plus trust-export processes: 3 passed in 1.15s; immutable bundle and real Codex direct MCP container regression: 1 passed in 23.92s; scoped Black, steering and Pyright passed",
       "Blocker": "Current-head remote CI, configured review and native queue acceptance pending; native project sync lacks read:project"
+    },
+    {
+      "Id": "ReviewSecurityIntegration",
+      "Name": "Integrate review route, layout and aggregation process coverage",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e; Terra high priority worker integration",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [
+        "ReviewerCompleteInputs20261129",
+        "ReviewRuntimeScannerIntegration"
+      ],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewScriptCodeqlAggregation.md",
+      "Branch": "fix/review-latent-codeql-aggregate",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/412",
+      "Exit": "Real runner-layout and route process fixtures preserve immutable source validation and path barriers; aggregation excludes configured reviewer jobs; current-head CI and configured approval and native queue acceptance pass",
+      "VerificationRevision": "6b7030d2af4ef41de20263deeebd146b899cdb2c",
+      "Verification": "54 process cases passed in 35.88s on the combined integration before assertion extraction; extracted runner layout passed 1.03s; scoped Black, steering and Pyright passed",
+      "Blocker": "Merge #411 first; current-head remote CI, configured review and native queue acceptance pending; native project synchronization lacks read:project"
     }
   ],
   "Dependencies": {
