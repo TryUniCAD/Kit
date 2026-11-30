@@ -1259,7 +1259,7 @@
       "Source": "Documentation/Changes/Review/Runtime/LargerSourcePages.md",
       "Branch": "fix/review-source-pages-20261130",
       "Exit": "Exact full-source MCP coverage and transport bounds pass; hosted review completes under the unchanged one-dollar cap; current-head approval and native queue acceptance pass",
-      "Blocker": "Remote process and cost measurements pending; native project synchronization unavailable"
+      "Blocker": "Candidate 78c5fb3f8 failed client fixture transport and supervisor session startup; transport arguments repaired, supervisor cause unresolved; fresh CI and approval plus cost measurements pending; native project synchronization unavailable"
     }
   ],
   "Dependencies": {

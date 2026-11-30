@@ -295,6 +295,8 @@ module.exports = async function (
       "-c",
       'web_search="disabled"',
       "-c",
+      "tool_output_token_limit=131072",
+      "-c",
       `model_catalog_json=${JSON.stringify(catalog)}`,
       "-c",
       'model_provider="fixture"',
