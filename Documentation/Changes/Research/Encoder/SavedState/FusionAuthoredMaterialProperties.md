@@ -42,3 +42,5 @@ The procedure does not qualify whole saved-source admission, populated configura
 ## Directional equality repair
 
 At tested revision `a20c408051b576598688ae7eeaeefa375605cbe4`, a single X override equal to the base was reproduced as a generator rejection before the repair. The unchanged CLI process case passes after request canonicalization. All seven material process cases passed in 40.19 seconds, including single, mixed and all-five-direction equality, existing Basic and Metal generation, strict readback and saved-source refusals. Python steering and Mypy passed for the three changed test sources. Native Fusion acceptance remains unmeasured.
+
+The follow-up fixture revision `ae1d8af2b27e3505cbc824b7aab29d5ec071c7b6` declares the returned dictionary value type and explicitly discards that return value in the existing mapping caller. Pyright passed for the complete material-test directory with zero errors or warnings; Mypy passed all eleven source files. The affected mapping CLI process case passed in 9.60 seconds. Black and Python steering passed for both changed files. The material generator behavior is unchanged from the directional equality repair.
