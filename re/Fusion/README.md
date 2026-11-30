@@ -23,7 +23,7 @@ require further coverage.
 
 ## Design texture placement
 
-The [Design texture placement procedure](../../Documentation/Changes/Research/Encoder/FusionDesignTexturePlacement.md)
+The [Design texture placement procedure](../../Documentation/Changes/Research/Encoder/SavedState/FusionDesignTexturePlacement.md)
 generates a fixed cuboid with two modern finishes and an explicit wood origin.
 It covers the Design mapping with empty texture bounds. Historical bounds and the graphics scene remain outside this research scope.
 

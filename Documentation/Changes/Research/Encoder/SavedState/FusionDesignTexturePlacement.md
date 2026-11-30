@@ -32,4 +32,4 @@ The edit and refusal cases passed in the first 115.77-second compatibility run. 
 
 ## Limits
 
-The commands do not generate or qualify historical texture bounds, an OGS graphics scene, arbitrary transform values, legacy compatibility appearances or whole saved-source admission. See the [saved texture bounds gotcha](../../../Gotchas/Conversion/Fusion/Materials/FusionPriorTextureBounds.md). This research result has no licensed Fusion open, edit, rebuild or reopen measurements. The production SDK boundary remains read-only for this profile.
+The commands do not generate or qualify historical texture bounds, an OGS graphics scene, arbitrary transform values, legacy compatibility appearances or whole saved-source admission. See the [saved texture bounds gotcha](../../../../Gotchas/Conversion/Fusion/Materials/FusionPriorTextureBounds.md). This research result has no licensed Fusion open, edit, rebuild or reopen measurements. The production SDK boundary remains read-only for this profile.
