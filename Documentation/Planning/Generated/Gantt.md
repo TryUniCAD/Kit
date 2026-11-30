@@ -138,6 +138,7 @@ flowchart LR
   ReviewerContextBudget["ReviewerContextBudget: Bound review context and retain safe usage counters"]
   ReviewerAuthorizedLimits["ReviewerAuthorizedLimits: Authorize one-dollar reviews and forty-dollar daily pool"]
   ReviewerSourcePages["ReviewerSourcePages: Reduce review round trips with larger bounded source pages"]
+  ReviewerDiagnostics["ReviewerDiagnostics: Sanitized model execution diagnostics"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

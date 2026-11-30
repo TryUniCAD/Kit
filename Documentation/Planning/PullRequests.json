@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-11-30",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Complete live open PR inventory; recently changed historical deliveries refreshed, older retained history carries its original ObservedOn; checks and reviews are observations, not acceptance evidence",
+  "Purpose": "Preserved merged forge observation history; overlapping delivery states refreshed from native PR records on 2026-11-30; unavailable review decisions remain null and require exact-head verification before merging",
   "PullRequests": [
     {
       "number": 409,
@@ -272,9 +272,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:18:52Z"
+      "updatedAt": "2026-11-30T02:06:29Z"
     },
     {
       "number": 398,
@@ -324,22 +324,22 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:23:17Z"
+      "updatedAt": "2026-11-30T02:03:59Z"
     },
     {
       "number": 299,
       "title": "feat(fusion): read saved fixed-corner cuboids",
-      "url": "https://github.com/TryUniCAD/Kit/pull/299",
+      "url": "https://github.com/tryunicad/kit/pull/299",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-roundtrip",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "pending",
-      "updatedAt": "2026-11-30T01:30:06Z"
+      "reviewDecision": null,
+      "checksState": "passing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 121,
@@ -443,8 +443,7 @@
       "isDraft": false,
       "reviewDecision": "changes-requested",
       "checksState": "passing",
-      "updatedAt": "2026-11-28T21:48:38Z",
-      "Observation": "Only PR318 refreshed during merge follow-up: accepted head 66af55daa8314e255a8e022aa5c06e24f550ae20; all64 checks passed, no current-head approval; other entries retain their original observations"
+      "updatedAt": "2026-11-30T10:33:16Z"
     },
     {
       "number": 261,
@@ -787,15 +786,15 @@
     {
       "number": 303,
       "title": "feat(research): record Fusion saved-cuboid writer evidence",
-      "url": "https://github.com/TryUniCAD/Kit/pull/303",
+      "url": "https://github.com/tryunicad/kit/pull/303",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-writer",
       "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "pending",
-      "updatedAt": "2026-11-30T01:33:17Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 262,
@@ -839,67 +838,67 @@
     {
       "number": 307,
       "title": "feat(research): generate source-free Fusion cuboid candidates",
-      "url": "https://github.com/TryUniCAD/Kit/pull/307",
+      "url": "https://github.com/tryunicad/kit/pull/307",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-generation",
-      "baseBranch": "codex/fusion-saved-cuboid-writer",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "pending",
-      "updatedAt": "2026-11-30T01:34:05Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 313,
       "title": "fix(fusion): validate saved cuboid snapshot ownership",
-      "url": "https://github.com/TryUniCAD/Kit/pull/313",
+      "url": "https://github.com/tryunicad/kit/pull/313",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-cuboid-snapshot-ownership",
-      "baseBranch": "codex/fusion-saved-cuboid-generation",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
+      "reviewDecision": null,
       "checksState": "failing",
-      "updatedAt": "2026-11-30T01:33:10Z"
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 326,
       "title": "feat(research): preserve saved Fusion cuboid parameter bindings",
-      "url": "https://github.com/TryUniCAD/Kit/pull/326",
+      "url": "https://github.com/tryunicad/kit/pull/326",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-parameter-bindings",
-      "baseBranch": "codex/fusion-generated-snapshot",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T01:20:07Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 327,
       "title": "feat(research): preserve saved Fusion named cameras",
-      "url": "https://github.com/TryUniCAD/Kit/pull/327",
+      "url": "https://github.com/tryunicad/kit/pull/327",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-named-cameras",
-      "baseBranch": "codex/fusion-saved-parameter-bindings",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T01:21:34Z"
+      "reviewDecision": null,
+      "checksState": "failing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 331,
       "title": "feat(research): regenerate empty Fusion configuration envelope",
-      "url": "https://github.com/TryUniCAD/Kit/pull/331",
+      "url": "https://github.com/tryunicad/kit/pull/331",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-config-envelope",
-      "baseBranch": "codex/fusion-saved-named-cameras",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
+      "reviewDecision": null,
       "checksState": "failing",
-      "updatedAt": "2026-11-30T01:24:27Z"
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 337,
@@ -930,28 +929,28 @@
     {
       "number": 333,
       "title": "feat(research): generate authored Fusion material properties",
-      "url": "https://github.com/TryUniCAD/Kit/pull/333",
+      "url": "https://github.com/tryunicad/kit/pull/333",
       "author": "Stephen316",
       "headBranch": "codex/fusion-saved-material-properties",
-      "baseBranch": "codex/fusion-saved-config-envelope",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": null,
       "checksState": "passing",
-      "updatedAt": "2026-11-30T01:27:24Z"
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 344,
       "title": "feat(research): author Fusion legacy property streams",
-      "url": "https://github.com/TryUniCAD/Kit/pull/344",
+      "url": "https://github.com/tryunicad/kit/pull/344",
       "author": "Stephen316",
       "headBranch": "codex/fusion-legacy-appearance-descriptor",
-      "baseBranch": "codex/fusion-design-texture-placement",
-      "state": "open",
+      "baseBranch": "codex/fusion-saved-cuboid-roundtrip",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-30T01:30:22Z"
+      "reviewDecision": null,
+      "checksState": "passing",
+      "ObservedOn": "2026-11-30"
     },
     {
       "number": 341,
@@ -1456,6 +1455,58 @@
       "reviewDecision": "approved",
       "checksState": "passing",
       "updatedAt": "2026-11-30T01:27:42Z"
+    },
+    {
+      "number": 420,
+      "title": "chore(deps-dev): bump types-pywin32 from 312.0.0.20261104 to 312.0.0.20261122",
+      "url": "https://github.com/TryUniCAD/Kit/pull/420",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/types-pywin32-312.0.0.20261122",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T08:36:24Z"
+    },
+    {
+      "number": 419,
+      "title": "chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1",
+      "url": "https://github.com/TryUniCAD/Kit/pull/419",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/zizmor-1.33.1",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T08:36:18Z"
+    },
+    {
+      "number": 418,
+      "title": "chore(deps): bump actions/create-github-app-token from 2.2.2 to 3.4.0",
+      "url": "https://github.com/TryUniCAD/Kit/pull/418",
+      "author": "dependabot",
+      "headBranch": "dependabot/github_actions/actions/create-github-app-token-3.4.0",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T08:35:47Z"
+    },
+    {
+      "number": 417,
+      "title": "fix(review): resume incomplete source reviews",
+      "url": "https://github.com/TryUniCAD/Kit/pull/417",
+      "author": "jdharcourt",
+      "headBranch": "fix/reviewer-continuation-20261130-2",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T02:27:02Z"
     }
   ]
 }
