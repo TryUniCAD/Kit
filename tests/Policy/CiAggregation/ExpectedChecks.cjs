@@ -1,8 +1,20 @@
 const Fs = require("node:fs");
 const Path = require("node:path");
 const { ExpandGroups } = require("./ExpandGroups.cjs");
+const { ReadReviewers } = require("../../../.github/scripts/ReviewConfig.cjs");
 
 const WorkflowDir = Path.resolve(__dirname, "../../../.github/workflows");
+// Automated review stays outside CI aggregation, including its request dispatcher.
+const ReviewConfig = ReadReviewers();
+const ReviewWorkflows = new Set(
+  [
+    ...ReviewConfig.Reviewers.map((Reviewer) => Reviewer.Workflow),
+    ReviewConfig.AccountReview.Workflow,
+    ReviewConfig.AccountReview.RequestWorkflow,
+  ]
+    .filter(Boolean)
+    .map((WorkflowPath) => Path.basename(WorkflowPath)),
+);
 
 function ReadWorkflows(IsQueue, NativeCount) {
   const Workflows = [];
@@ -48,6 +60,7 @@ function ReadWorkflows(IsQueue, NativeCount) {
       name: Header.match(/^name: (.+)$/m)?.[1] ?? File,
       jobs: Names,
       deferred: Deferred,
+      review: ReviewWorkflows.has(File),
     });
   }
   return Workflows;
@@ -56,6 +69,7 @@ function ReadWorkflows(IsQueue, NativeCount) {
 function BuildExpected(IsQueue, HeadSha, NativeCount = 4) {
   const Runs = [];
   const Checks = [];
+  const ReviewUrls = new Set();
   for (const Workflow of ReadWorkflows(IsQueue, NativeCount)) {
     const Suite = Runs.length + 10;
     Runs.push({
@@ -66,7 +80,7 @@ function BuildExpected(IsQueue, HeadSha, NativeCount = 4) {
       path: Workflow.path,
       name: Workflow.name,
       status: "completed",
-      conclusion: "success",
+      conclusion: Workflow.review ? "failure" : "success",
     });
     for (const Name of Workflow.jobs) {
       const Skipped =
@@ -81,12 +95,17 @@ function BuildExpected(IsQueue, HeadSha, NativeCount = 4) {
         app: { id: 15368, slug: "github-actions" },
         check_suite: { id: Suite },
         status: "completed",
-        conclusion: Skipped ? "skipped" : "success",
+        conclusion: Workflow.review
+          ? "failure"
+          : Skipped
+            ? "skipped"
+            : "success",
         html_url: `https://github.example/jobs/${Checks.length + 1}`,
       });
+      if (Workflow.review) ReviewUrls.add(Checks.at(-1).html_url);
     }
   }
-  return { Runs, Checks };
+  return { Runs, Checks, ReviewUrls };
 }
 
 module.exports = { BuildExpected };

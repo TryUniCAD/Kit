@@ -1,6 +1,7 @@
 import json as JsonTools
 import subprocess as ProcessTools
 import sys as SysTools
+import tempfile as TempTools
 from pathlib import Path
 
 import pytest as Pytest
@@ -27,42 +28,43 @@ def CheckPlanReview(TmpPath: Path, CaseName: str) -> None:
         (RootPath / ".agents/skills/standard-pr-practice/ReviewBot.json").read_text()
     )["AccountReview"]
     Settings["PolicyRevision"] = Revision
-    RequestPath = TmpPath / "Request.json"
-    WriteCount = RequestPath.write_text(
-        JsonTools.dumps(
-            {
-                "Evidence": {
-                    "head_sha": HeadSha,
-                    "base_sha": HeadSha if CaseName == "stale" else Revision,
-                    "merge_base_sha": Revision,
-                },
-                "PullData": {
-                    "title": "Planning coverage process",
-                    "body": "Real source reconstruction verification",
-                    "changed_files": len(FileNames),
-                },
-                "FileList": [
-                    {"filename": FileName, "status": "modified"}
-                    for FileName in FileNames
-                ],
-                "Settings": Settings,
-            }
+    with TempTools.TemporaryDirectory(dir=RootPath) as RequestName:
+        RequestPath = Path(RequestName) / "Request.json"
+        WriteCount = RequestPath.write_text(
+            JsonTools.dumps(
+                {
+                    "Evidence": {
+                        "head_sha": HeadSha,
+                        "base_sha": HeadSha if CaseName == "stale" else Revision,
+                        "merge_base_sha": Revision,
+                    },
+                    "PullData": {
+                        "title": "Planning coverage process",
+                        "body": "Real source reconstruction verification",
+                        "changed_files": len(FileNames),
+                    },
+                    "FileList": [
+                        {"filename": FileName, "status": "modified"}
+                        for FileName in FileNames
+                    ],
+                    "Settings": Settings,
+                }
+            )
         )
-    )
-    assert WriteCount > 0
-    Result = ProcessTools.run(
-        [
-            SysTools.executable,
-            str(RootPath / ".github/scripts/Review/BuildContext.py"),
-            str(RequestPath),
-        ],
-        cwd=TmpPath,
-        env=EnvState,
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=180,
-    )
+        assert WriteCount > 0
+        Result = ProcessTools.run(
+            [
+                SysTools.executable,
+                str(RootPath / ".github/scripts/Review/BuildContext.py"),
+                str(RequestPath),
+            ],
+            cwd=RootPath,
+            env=EnvState,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=180,
+        )
     assert Result.returncode == 0, Result.stderr
     Context = JsonTools.loads(Result.stdout)
     assert Context["input_complete"] == (CaseName in ("valid", "input"))

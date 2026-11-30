@@ -7,7 +7,9 @@ function BuildReports(CaseMode, Verdict, CheckName, NativeCount = 4) {
   const Built = BuildExpected(IsQueue, HeadSha, NativeCount);
   const Runs = Built.Runs;
   const Checks = Built.Checks;
-  const Expected = Checks.map(({ name, html_url }) => ({ name, html_url }));
+  const Expected = Checks.filter(
+    (Check) => !Built.ReviewUrls.has(Check.html_url),
+  ).map(({ name, html_url }) => ({ name, html_url }));
   const Files =
     CaseMode === "quality-docs"
       ? [{ filename: "Documentation/Index.md", status: "modified" }]
@@ -84,6 +86,7 @@ function BuildReports(CaseMode, Verdict, CheckName, NativeCount = 4) {
     Statuses,
     Runs,
     Expected,
+    ReviewUrls: [...Built.ReviewUrls],
     Files,
     Forked: CaseMode === "quality-fork",
   };
