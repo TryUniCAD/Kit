@@ -60,4 +60,4 @@ Older native-state records that omit the newly added `DocumentModel.Meshes` fiel
 
 The 18 new remote integration cases cover both source archives, complete typed-model equality, public neutral serialization and preserved identities. The cases also cover graph/history corruption, transactional write rejection, and legacy empty-mesh defaults. Black, Ruff, mypy, strict Pyright, and repository steering checks passed. No local tests were run. Remote CI results remain separate evidence.
 
-See the [earlier public adapter](FusionPublicAdapter.md), [native semantic-contract limits](../../../Gotchas/Conversion/Fusion/Api/FusionSemanticContracts.md), and [stored material-label gotcha](../../../Gotchas/Conversion/Fusion/Api/FusionStoredMaterialLabels.md).
+See the [earlier public adapter](FusionPublicAdapter.md), [native semantic-contract limits](../../../Gotchas/Conversion/Fusion/Api/FusionSemanticContracts.md), and [stored material-label gotcha](../../../Gotchas/Conversion/Fusion/Api/Materials/FusionStoredMaterialLabels.md).

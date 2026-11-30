@@ -70,7 +70,7 @@ generated identifier. Compare its resolved properties and the type and role
 of each corresponding assignment. Keep the existing independent geometric
 controls for harness health. Use
 the [material observation precedent](../LocalOracle/AcceptChangedMaterials.py)
-and the [documented appearance lookup workaround](../../../Documentation/Gotchas/Conversion/Fusion/Api/AppearanceLookupThrows.md).
+and the [documented appearance lookup workaround](../../../Documentation/Gotchas/Conversion/Fusion/Api/Materials/AppearanceLookupThrows.md).
 
 Prepare separate one-factor controls with a camera change, a body visibility
 change and a distinct face appearance. Choose colors or transparency with a
