@@ -88,14 +88,18 @@ def mechanic_spec(row, metal):
     require(behavior == "Isotropic", "Only isotropic Metal mechanics are supported")
     overrides = row["directional_expansion_per_k"]
     require(type(overrides) is dict and overrides.keys() <= set(DIRECTIONS), "Unknown expansion direction")
+    mechanics = numbers(row, mapping)
+    directional = []
+    for direction in DIRECTIONS:
+        if direction not in overrides:
+            continue
+        value = number(overrides[direction], f"expansion {direction}")
+        if value != mechanics["Expansion"]:
+            directional.append(DirectionValue("Expansion", direction, value))
     return MechanicSpec(
-        **numbers(row, mapping),
+        **mechanics,
         Behavior=behavior,
-        Directional=tuple(
-            DirectionValue("Expansion", direction, number(overrides[direction], f"expansion {direction}"))
-            for direction in DIRECTIONS
-            if direction in overrides
-        ),
+        Directional=tuple(directional),
     )
 
 
