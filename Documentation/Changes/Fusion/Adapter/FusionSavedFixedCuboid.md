@@ -29,3 +29,12 @@ See the [source observations, exact sample hashes and audit procedure](../../../
 A separate [physical history order contrast](../../Research/Encoder/FusionSavedCuboidDisplayOrder.md)
 prepares exact native presentation probes from persisted saved-state JSON.
 The offline comparison does not enable public writing.
+
+## Datum research compatibility
+
+Queue candidate `22123829bf5ae2413478de4f73728fcf93c0fdb5` exposed stale
+imports in the existing datum-prism research verifier after the rectangle
+guards moved. The verifier now imports each guard from its source module
+and explicitly uses ordinary caption validation. Its sealed datum-state
+process passed with the unchanged output digest in 9.99 seconds. See the
+[guard import gotcha](../../../Gotchas/Conversion/Fusion/Geometry/Rectangle/ResearchGuardImportPaths.md).
