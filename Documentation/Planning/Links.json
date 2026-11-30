@@ -1245,7 +1245,7 @@
       "Source": "Documentation/Changes/Review/Runtime/AuthorizedReviewLimits.md",
       "Branch": "fix/reviewer-budget-limits-20261130",
       "Exit": "Registry permits 100 cents per review and 4000 cents shared daily while retaining complete approval and acceptance gates; trusted deployment and resumed current-head reviews verified",
-      "Blocker": "Current-head CI, configured approval and trusted deployment pending; native project synchronization unavailable"
+      "Blocker": "Current-head CI and native queue acceptance pending; old trusted 25-cent cap prevents configured approval, with administrator bootstrap authorization retained; native project synchronization unavailable"
     }
   ],
   "Dependencies": {

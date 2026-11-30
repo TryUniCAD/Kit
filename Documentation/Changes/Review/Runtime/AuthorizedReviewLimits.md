@@ -7,3 +7,5 @@ The existing serialized reservation and settlement ledger still counts shared sp
 The limits become effective only when this registry revision is deployed on trusted main. Stopped reviews need a fresh authorized mention after deployment. Existing review and daily spending records remain intact.
 
 Verification: both values satisfy the existing reservation boundary `1 <= review <= daily <= 10000`. Current-head PR CI and configured approval remain pending. The previous current-head approvals stopped at the old spending limit; a stopped or neutral review remains unapproved.
+
+The bootstrap also carries the shared inherited security and integration repairs required for a native queue candidate: stdin/fixed paths for the legacy subprocess, exact public slot-name validation, the configured service-tier fixture, empty rejected-authentication output handling, and freshly generated planning outputs. These are the same bounded repairs carried by PRs 403, 404 and 405; no native CAD implementation is imported. [Repair evidence](../../Ci/NativeDispatchQueueSecurity.md).
