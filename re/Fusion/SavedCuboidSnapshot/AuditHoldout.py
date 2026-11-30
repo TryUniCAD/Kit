@@ -63,7 +63,7 @@ def audit(folder, index_digest, request_digest, candidate_digest, producer_diges
         ended = datetime.fromisoformat(raw["ended_utc"])
         require(ended >= started and (previous_end is None or started > previous_end), "Stage timing overlaps")
         previous_end = ended
-        stages[role] = stage
+        stages[role] = raw
     require(len({stage["pid"] for stage in stages.values()}) == len(stage_roles), "Fresh process identity repeated")
     require(len({stage["fusion_version"] for stage in stages.values()}) == 1, "Fusion version changed")
     before, after = stages["ControlBefore"], stages["ControlAfter"]
@@ -71,12 +71,14 @@ def audit(folder, index_digest, request_digest, candidate_digest, producer_diges
     require(after["archives"]["VendorControl.f3d"] == control_digest, "Controls use different exact bytes")
     read_bound(folder / "VendorControl.f3d", control_digest)
     for stage in (before, stages["Candidate"], after):
-        state = stage["states"]["rebuilt"]
+        measurement = stage["measurements"]["rebuilt"]
+        require(len(measurement["bodies"]) == 1, "Baseline or control body count differs")
+        state = measurement["bodies"][0]
         density = request["material"]["density_kg_m3"] / 1e6
         require(isclose(state["volume_cm3"], original_volume, abs_tol=1e-8), "Baseline or control volume differs")
         require(state["material"] == request["material"]["label"] and isclose(state["density_kg_per_cm3"], density, abs_tol=1e-12)
                 and isclose(state["mass_kg"], original_volume * density, abs_tol=1e-12), "Material or mass differs")
-        require(state["material_bindings"]["rgba8"] == [round(channel * 255) for channel in request["material"]["rgba"]], "Effective RGBA differs")
+        require(measurement["material_bindings"]["rgba8"] == [round(channel * 255) for channel in request["material"]["rgba"]], "Effective RGBA differs")
 
     require(stages["Candidate"]["archives"]["Candidate.f3d"] == candidate_digest, "Loaded candidate differs")
     for name in ("VendorEdited.f3d", "VendorRestored.f3d"):
@@ -94,8 +96,8 @@ def audit(folder, index_digest, request_digest, candidate_digest, producer_diges
             "control_sha256": control_digest, "index_sha256": index_digest,
             "fusion_version": before["fusion_version"], "distinct_processes": len(stages),
             "stage_seconds": {role: stage["elapsed_ns"] / 1e9 for role, stage in stages.items()},
-            "control_appearance_source": before["states"]["rebuilt"]["material_bindings"]["source_type"],
-            "candidate_appearance_source": stages["Candidate"]["states"]["rebuilt"]["material_bindings"]["source_type"],
+            "control_appearance_source": before["measurements"]["rebuilt"]["material_bindings"]["source_type"],
+            "candidate_appearance_source": stages["Candidate"]["measurements"]["rebuilt"]["material_bindings"]["source_type"],
             "presentation_qualified": False}
 
 
