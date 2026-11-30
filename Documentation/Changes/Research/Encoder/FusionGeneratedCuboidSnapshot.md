@@ -37,29 +37,35 @@ The title repair follows the [asset-title rule](../../../Gotchas/Conversion/Fusi
 
 ## Native snapshot lifecycle
 
-The first Windows application-control attempt stopped during initialization.
-A later run on Fusion `2706.1.17` opened the three exact generated archives
-listed above. Each baseline, JSON height edit and independent holdout had
-its own stock control before, candidate open and rebuild, saved copy reopen,
-and stock control after. All 12 stages used distinct processes and began
-and ended with zero open documents.
+The historical record at `e5386f7ad018c361312b2107f088af199e1195f5`
+reports a later Fusion `2706.1.17` run after an initialization failure.
+It summarizes twelve stages across the baseline, JSON height edit and
+independent holdout, plus nine saved-file readbacks. These are historical
+reports, not currently verified native acceptance.
 
-In each candidate the three driving dimensions were edited and restored
-independently. The native result preserved its material label, density,
-mass and effective color alongside the measured geometry. The three
-original, edited and restored saves for each candidate passed strict
-SDK readback, complete typed state comparison and neutral JSON equality.
+The [lifecycle index](../../../../re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json)
+retains the reported hashes, process IDs, statuses and volumes. It contains
+no original receipt paths or retrieval URLs. The twelve original stage
+receipts and the local evidence index identified by its hash were not
+recovered from Git history or the searched local evidence and session
+locations. The linked remote environment was unreachable during recovery.
+Their original storage location remains unknown. The index now explicitly
+marks the historical records `unverified_missing_originals`.
 
-The producer was `382af3ea57c5fdbe74b8271c9cb6711aa96ec18a`. The strict
-readbacks used `9566030dad95fc7c30a377c0a0f5ee18428f95d9`, whose production
-source tree is byte-identical to that producer. The
-[native lifecycle receipt index](../../../../re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json)
-records the archive, manifest and stage digests and the saved-volume
-measurements.
+The reported producer was `382af3ea57c5fdbe74b8271c9cb6711aa96ec18a`;
+the reported strict readback checkout was
+`9566030dad95fc7c30a377c0a0f5ee18428f95d9`. These identities and the
+recorded hashes do not establish that the claimed raw measurements passed.
+In particular, effective color, independent edits, control health and
+save/reopen outcomes cannot be audited from summary fields alone.
 
-These observations cover the generated snapshot cohort without separately
-regenerated graphics. Native graphics regeneration, viewport and archived
-previews, face selection, and public native publication remain open.
+Native qualification remains blocked until all original receipts and
+bound manifests, requests and saved artifacts are recovered and audited,
+or a new controlled campaign records complete raw evidence with new
+identities. No native application was run for this evidence correction.
+The offline checks above retain their separate scope. Graphics, viewport,
+archived previews, face selection and public native publication remain open.
+See the [receipt retention gotcha](../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/NativeReceiptHashesNeedOriginals.md).
 
 ## Limits
 

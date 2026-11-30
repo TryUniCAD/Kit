@@ -203,5 +203,14 @@
     "public native publication gate remains closed"
   ],
   "fusion_build": "2706.1.17",
-  "local_evidence_index_sha256": "985faf595d38eebca0790ebd2d6a6beea9ad882fa4ded0ae7e84b032772dc219"
+  "local_evidence_index_sha256": "985faf595d38eebca0790ebd2d6a6beea9ad882fa4ded0ae7e84b032772dc219",
+  "verification": {
+    "status": "unverified_missing_originals",
+    "raw_stage_receipts_available": false,
+    "original_storage_location": null,
+    "historical_summary_commit": "e5386f7ad018c361312b2107f088af199e1195f5",
+    "stage_count": 12,
+    "interpretation": "The cases retain historical reported values, not independently verified native acceptance. No original receipt path or retrieval URL is recorded. Hashes alone cannot recover or validate the measurements.",
+    "recovery_requirement": "Recover all original stage receipts and their bound batch manifests, requests and saved artifacts; verify exact hashes, source revisions and raw measurements. Otherwise run a new controlled native lifecycle campaign and retain complete raw evidence under new identities."
+  }
 }
