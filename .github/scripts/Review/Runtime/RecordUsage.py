@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import BinaryIO, cast
 
 from ObjectMap import ObjectMap
-from Runtime.ReadUsage import ReadUsage
+from Runtime.ReadUsageMut import ReadUsageMut
 from Runtime.PriceUsage import PriceUsage
 
 
@@ -21,7 +21,7 @@ def RecordUsage(
     )
     Attempts = cast(list[object], Summary.get("attempts", []))
     try:
-        UsageRows = ReadUsage(EventsFile)
+        UsageRows = ReadUsageMut(EventsFile)
     except (ValueError, KeyError):
         UsageRows = []
     Attempts.append(

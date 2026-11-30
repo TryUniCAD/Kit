@@ -4,11 +4,10 @@ import time as TimeTools
 from tempfile import TemporaryFile
 
 from Runtime.CheckFailureMut import CheckFailureMut
-from Runtime.PriceUsage import PriceUsage
+from Runtime.MonitorChildMut import MonitorChildMut
 from Runtime.ReadSessionMut import ReadSessionMut
 from Runtime.ReadTrace import ReadTrace
 from Runtime.RecordUsage import RecordUsage
-from Runtime.StopModel import StopModel
 
 
 # live provider counters must stop expensive work while preserving safe usage and the exact review session
@@ -35,39 +34,10 @@ def RunAttempt(
                 stderr=ErrorFile,
                 text=True,
             ) as ChildProcess:
-                try:
-                    while ChildProcess.poll() is None:
-                        Usage = ReadTrace()
-                        if (
-                            Usage is not None
-                            and PriceUsage(
-                                Usage["input_tokens"],
-                                Usage["cached_input_tokens"],
-                                Usage["output_tokens"],
-                            )
-                            >= BudgetNano
-                        ):
-                            Outcome = "budget_exhausted"
-                            StopModel(Current, ChildProcess)
-                            raise RuntimeError(
-                                "Review paused at its API-equivalent spending limit"
-                            )
-                        if TimeTools.monotonic() - Started >= Timeout:
-                            Outcome = "timeout"
-                            StopModel(Current, ChildProcess)
-                            raise TimeoutError(
-                                "Model exceeded its execution safety limit"
-                            )
-                        try:
-                            ChildProcess.wait(timeout=0.1)
-                        except ProcessTools.TimeoutExpired:
-                            continue
-                except BaseException:
-                    if ChildProcess.poll() is None:
-                        StopModel(Current, ChildProcess)
-                    raise
+                Outcome = MonitorChildMut(
+                    Current, ChildProcess, Started, Timeout, BudgetNano
+                )
                 ReturnCode = ChildProcess.returncode
-            Outcome = "success" if ReturnCode == 0 else "failed"
             if ReturnCode:
                 ErrorFile.seek(0)
                 ErrorText = ErrorFile.read().lower()
@@ -77,6 +47,10 @@ def RunAttempt(
             RecordUsage(
                 EventsFile, TimeTools.monotonic() - Started, Outcome, ReadTrace()
             )
+        if Outcome == "budget_exhausted":
+            raise RuntimeError("Review paused at its API-equivalent spending limit")
+        if Outcome == "timeout":
+            raise TimeoutError("Model exceeded its execution safety limit")
         if ReturnCode:
             CheckFailureMut(ErrorFile, ReturnCode)
         return ReadSessionMut(EventsFile, Session)

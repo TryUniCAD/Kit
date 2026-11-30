@@ -23,9 +23,9 @@ def BudgetFixture(WorkPath: Path, CaseName: str) -> None:
         ),
         "reservations": Reservations,
     }
-    (WorkPath / "State.json").write_text(JsonTools.dumps(State))
+    _ = (WorkPath / "State.json").write_text(JsonTools.dumps(State))
     GhPath = WorkPath / "gh"
-    GhPath.write_text(
+    _ = GhPath.write_text(
         "#!/usr/bin/env python3\nimport json,pathlib,sys\nroot=pathlib.Path(__file__).parent\nif '--method' in sys.argv:\n payload=json.load(sys.stdin)\n (root/'State.json').write_text(payload['value'])\nelse:\n print(json.dumps({'value':(root/'State.json').read_text()}))\n"
     )
     GhPath.chmod(0o700)

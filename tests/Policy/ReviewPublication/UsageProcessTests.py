@@ -8,6 +8,8 @@ from typing import cast
 
 import pytest as Pytest
 
+from tests.Policy.ReviewPublication.UsageFixture import UsageFixture
+
 
 # real child process failures must retain safe usage without counting cached or reasoning tokens twice
 @Pytest.mark.parametrize(
@@ -15,53 +17,9 @@ import pytest as Pytest
 )
 def CheckUsageFlow(CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
-    UsageData = {
-        "input_tokens": 100,
-        "cached_input_tokens": 80,
-        "output_tokens": 12,
-        "reasoning_output_tokens": 4,
-    }
-    if CaseName == "invalid":
-        UsageData["input_tokens"] = -1
-    Events: list[dict[str, object]] = [
-        {"type": "thread.started", "thread_id": "12345678-1234-1234-1234-123456789abc"},
-        {"type": "item.completed", "item": {"text": "private account sentinel"}},
-        {"type": "turn.completed", "usage": UsageData},
-    ]
     with TempTools.TemporaryDirectory() as TempName:
         WorkPath = Path(TempName)
-        if CaseName == "livebudget":
-            TracePath = WorkPath / "ReviewAuth/sessions"
-            TracePath.mkdir(parents=True)
-            TraceData = {**UsageData, "input_tokens": 300000}
-            (TracePath / "Trace.jsonl").write_text(
-                JsonTools.dumps(
-                    {
-                        "type": "event_msg",
-                        "payload": {
-                            "type": "token_count",
-                            "info": {"total_token_usage": TraceData},
-                        },
-                    }
-                )
-                + "\n"
-            )
-            DockerPath = WorkPath / "docker"
-            DockerPath.write_text("#!/bin/sh\nexit 0\n")
-            DockerPath.chmod(0o700)
-        Producer = WorkPath / "Client.py"
-        Producer.write_text(
-            "import sys\nsys.stdout.write("
-            + repr(
-                "\n".join(JsonTools.dumps(Event) for Event in Events)
-                + ("" if CaseName == "truncated" else "\n")
-            )
-            + ")\nsys.exit("
-            + ("1" if CaseName == "failed" else "0")
-            + ")\n"
-        )
-        if CaseName == "livebudget":
-            Producer.write_text("import time\ntime.sleep(30)\n")
+        Producer = UsageFixture(WorkPath, CaseName)
         Result = ProcessTools.run(
             [
                 SysTools.executable,

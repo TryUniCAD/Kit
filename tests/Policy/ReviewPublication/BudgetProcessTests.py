@@ -22,7 +22,7 @@ def CheckBudgetFlow(CaseName: str) -> None:
         BudgetFixture(WorkPath, CaseName)
         ConfigPath = WorkPath / ".agents/skills/standard-pr-practice"
         ConfigPath.mkdir(parents=True)
-        (ConfigPath / "ReviewBot.json").write_text(
+        _ = (ConfigPath / "ReviewBot.json").write_text(
             (
                 RootPath / ".agents/skills/standard-pr-practice/ReviewBot.json"
             ).read_text()
@@ -74,14 +74,14 @@ def CheckBudgetFlow(CaseName: str) -> None:
 
 
 # independent worker processes must share admission and settle a reservation only once
-def CheckSharedSettlement() -> None:
+def CheckSettlement() -> None:
     RootPath = Path(__file__).resolve().parents[3]
     with TempTools.TemporaryDirectory() as TempName:
         WorkPath = Path(TempName)
         BudgetFixture(WorkPath, "lastslot")
         ConfigPath = WorkPath / ".agents/skills/standard-pr-practice"
         ConfigPath.mkdir(parents=True)
-        (ConfigPath / "ReviewBot.json").write_text(
+        _ = (ConfigPath / "ReviewBot.json").write_text(
             (
                 RootPath / ".agents/skills/standard-pr-practice/ReviewBot.json"
             ).read_text()
@@ -116,7 +116,7 @@ def CheckSharedSettlement() -> None:
             (WorkPath / "ReviewBudget/Budget.json").unlink()
             (WorkPath / "ReviewBudget").rmdir()
         (WorkPath / "ReviewUsage").mkdir()
-        (WorkPath / "ReviewUsage/Usage.json").write_text(
+        _ = (WorkPath / "ReviewUsage/Usage.json").write_text(
             JsonTools.dumps(
                 {
                     "run_id": "9999",
