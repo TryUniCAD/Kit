@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest as Pytest
 
-from tests.Policy.ReviewPublication.BudgetNoticeFixture import BudgetNoticeFixture
+from tests.Policy.ReviewPublication.NoticeFixture import NoticeFixture
 
 
 # requested budget stops must publish one verified bot comment and no code approval across process retries
@@ -38,7 +38,7 @@ def CheckBudgetNote(TmpPath: Path, CaseName: str) -> None:
     (TmpPath / "ReviewUsage/Usage.json").write_text(
         JsonTools.dumps({"status": "budget_exhausted"})
     )
-    BudgetNoticeFixture(TmpPath)
+    NoticeFixture(TmpPath)
     for _ in range(2):
         Result = ProcessTools.run(
             [

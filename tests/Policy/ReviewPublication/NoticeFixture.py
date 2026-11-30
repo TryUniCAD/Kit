@@ -2,7 +2,7 @@ from pathlib import Path
 
 
 # a separate forge shaped process records real notification routes and persistent retry state
-def BudgetNoticeFixture(WorkPath: Path) -> None:
+def NoticeFixture(WorkPath: Path) -> None:
     Client = WorkPath / "gh"
     Client.write_text(
         "#!/usr/bin/env python3\n"
