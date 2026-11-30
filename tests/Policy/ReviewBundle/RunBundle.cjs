@@ -474,6 +474,33 @@ async function RunBundle() {
           summary.sha256,
         ),
       );
+      const manifestFile = path.join(root, "ReviewInput/Bundle/Manifest.json");
+      fs.renameSync(manifestFile, manifestFile + ".saved");
+      fs.symlinkSync("Manifest.json.saved", manifestFile);
+      try {
+        assert.throws(() =>
+          execFileSync(
+            prefix[0],
+            [
+              ...prefix.slice(1),
+              "node",
+              "/opt/kit-review/Reader.cjs",
+              "/sources",
+              "/coverage/SymlinkReads.jsonl",
+              summary.sha256,
+            ],
+            {
+              input: request,
+              encoding: "utf8",
+              timeout: 60000,
+              stdio: ["pipe", "pipe", "pipe"],
+            },
+          ),
+        );
+      } finally {
+        fs.unlinkSync(manifestFile);
+        fs.renameSync(manifestFile + ".saved", manifestFile);
+      }
       const configuration = [];
       for (let index = 0; index < args.length - 1; index++)
         if (args[index] === "-c" && args[index + 1].startsWith("mcp_servers."))

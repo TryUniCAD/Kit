@@ -4,4 +4,4 @@ The bundle collector, reader and coverage validator constrain command-line paths
 
 The existing command-line arguments and coverage requirements are unchanged. The reader relies on its read-only source mount and the collector's private bundle directory to protect parent directories from concurrent replacement. The descriptor check does not make writable parent directories safe against a concurrent attacker.
 
-The host process integration regression passed with 87 changed files, traversal, tampering, missing coverage, oversized content and corrupt-cache recovery. The pinned queue CodeQL scan and container integration must run on the final combined revision.
+The host process integration regression passed with 87 changed files, traversal, tampering, missing coverage, oversized content and corrupt-cache recovery. The combined host process regression passed in 7.40 seconds. The rebuilt container and real-client delivery regression passed in 35.21 seconds, including rejection of a final-component source-manifest symlink. The pinned queue CodeQL scan remains required and has not been verified locally.
