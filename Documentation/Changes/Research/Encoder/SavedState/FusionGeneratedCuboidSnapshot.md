@@ -70,3 +70,19 @@ See the [receipt retention gotcha](../../../../Gotchas/Conversion/Fusion/Geometr
 ## Limits
 
 The authored request has one supported cuboid and one generic physical material. The generator does not ingest a vendor-saved design. Full preservation of a saved source's graphics, previews, visibility, configuration, face selection and procedural material state remains open. Version-2 readback retains `fusion.read_only`.
+
+## Planning and merge follow-up
+
+Task `A11b-GeneratedSnapshot20261126` records this bounded delivery under A11b,
+with A05 and the saved snapshot ownership work as prerequisites. Links.json
+links the existing Fusion BRepBody catalogue scope and explicitly retains
+unverified native qualification. Stephen316 retains original delivery ownership;
+jdharcourt owns the bounded merge and evidence repair. Native project
+synchronization is pending because the token lacks read:project.
+The current #313 parent was integrated without conflicts. Planning views are
+rebuilt with the unchanged trusted generator; freshness is checked separately.
+
+The integrated parent and snapshot code passed all 65 saved-cuboid process
+integration cases in 53.14 seconds. The full tracked-tree path policy passed
+for 19,762 paths, and planning generation and --check passed. These checks
+do not establish native Fusion acceptance; no native application was invoked.
