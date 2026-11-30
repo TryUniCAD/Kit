@@ -7,15 +7,22 @@ const { execFileSync, spawn, spawnSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 
 async function RunBundle() {
-  const scripts = path.resolve(__dirname, "../../../.github/scripts/Review/Bundle");
+  const scripts = path.resolve(
+    __dirname,
+    "../../../.github/scripts/Review/Bundle",
+  );
   assert.equal(path.resolve(process.argv[2]), scripts);
   const checkoutPython = path.resolve(
     __dirname,
-    process.platform === "win32" ? "../../../.venv/Scripts/python.exe" : "../../../.venv/bin/python",
+    process.platform === "win32"
+      ? "../../../.venv/Scripts/python.exe"
+      : "../../../.venv/bin/python",
   );
   const python = fs.existsSync(checkoutPython)
     ? checkoutPython
-    : process.platform === "win32" ? "python" : "python3";
+    : process.platform === "win32"
+      ? "python"
+      : "python3";
   const root = fs.mkdtempSync(
     path.join(
       process.env.KIT_BUNDLE_TEMP_ROOT || os.tmpdir(),
@@ -160,7 +167,8 @@ async function RunBundle() {
       if (typeof result.id !== "number" || !Number.isSafeInteger(result.id))
         throw new Error("invalid reader response id");
       const done = pending.get(result.id);
-      if (typeof done !== "function") throw new Error("unexpected reader response id");
+      if (typeof done !== "function")
+        throw new Error("unexpected reader response id");
       pending.delete(result.id);
       done(result);
     });
@@ -277,16 +285,12 @@ async function RunBundle() {
       "../../../../.agents/skills/standard-pr-practice/ReviewBot.json",
     );
     const prepared = JSON.parse(
-      execFileSync(
-        python,
-        ["-c", preparation, registry],
-        {
-          cwd: root,
-          encoding: "utf8",
-          env: { ...process.env, PYTHONPATH: path.dirname(scripts) },
-          timeout: 120000,
-        },
-      ),
+      execFileSync(python, ["-c", preparation, registry], {
+        cwd: root,
+        encoding: "utf8",
+        env: { ...process.env, PYTHONPATH: path.dirname(scripts) },
+        timeout: 120000,
+      }),
     );
     assert.equal(prepared.changed_file_count, 87);
     assert.equal(prepared.forge_changed_file_count, 999);
@@ -352,8 +356,11 @@ async function RunBundle() {
     fs.rmSync(path.join(root, "ReviewInput"), { recursive: true, force: true });
 
     fs.writeFileSync(path.join(root, "Request.json"), originalRequest);
-    if (process.env.KIT_DIRECT_CODEX && process.env.KIT_DIRECT_CODEX !== "codex" &&
-        process.env.KIT_DIRECT_CODEX !== "/Users/jdharc/.local/bin/codex")
+    if (
+      process.env.KIT_DIRECT_CODEX &&
+      process.env.KIT_DIRECT_CODEX !== "codex" &&
+      process.env.KIT_DIRECT_CODEX !== "/Users/jdharc/.local/bin/codex"
+    )
       throw new Error("unsupported codex executable");
     if (process.env.KIT_DIRECT_CODEX && process.env.KIT_DIRECT_CATALOG) {
       const request = JSON.parse(
@@ -424,20 +431,16 @@ async function RunBundle() {
       const code =
         "import json,sys;from Runtime.ModelArguments import ModelArguments;print(json.dumps(ModelArguments(json.loads(sys.argv[1]))))";
       const args = JSON.parse(
-        execFileSync(
-          python,
-          ["-c", code, JSON.stringify(runtime)],
-          {
-            cwd: root,
-            encoding: "utf8",
-            env: {
-              ...process.env,
-              PYTHONPATH: path.dirname(scripts),
-              GITHUB_RUN_ID: String(Date.now()),
-              GITHUB_RUN_ATTEMPT: "1",
-            },
+        execFileSync(python, ["-c", code, JSON.stringify(runtime)], {
+          cwd: root,
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            PYTHONPATH: path.dirname(scripts),
+            GITHUB_RUN_ID: String(Date.now()),
+            GITHUB_RUN_ATTEMPT: "1",
           },
-        ),
+        }),
       );
       const prefix = args.slice(0, args.indexOf("kit-review-runtime") + 1);
       const request =
@@ -555,8 +558,11 @@ async function RunBundle() {
         scripts,
         direct,
         path.join(root, "Models.json"),
-        process.env.KIT_DIRECT_CODEX === "codex" ? "installed" :
-          process.env.KIT_DIRECT_CODEX ? "local" : "copied",
+        process.env.KIT_DIRECT_CODEX === "codex"
+          ? "installed"
+          : process.env.KIT_DIRECT_CODEX
+            ? "local"
+            : "copied",
       );
       assert.equal(
         JSON.parse(validate("DirectBundle", directReceipt, direct.sha256))
