@@ -2,6 +2,9 @@ from convert.adapters.Fusion.Native.DatumPrism.ReadDatumBody import ReadDatumBod
 from convert.adapters.Fusion.Native.FixedPrism.CheckStyledOwner import CheckStyleOwner
 from convert.adapters.Fusion.Native.FixedPrism.CheckStyledPrism import CheckStylePrism
 from convert.adapters.Fusion.Native.DraftedRectangle.ProjectDraft import ProjectDraft
+from convert.adapters.Fusion.Native.FixedPrism.CheckFixedSnap import (
+    CheckFixedSnap,
+)
 from convert.adapters.Fusion.Native.DatumPrism.ReadDatumFrame import (
     KYzMatrix,
     ReadDatumFrame,
@@ -139,6 +142,8 @@ def ReadPrismGeom(
     CheckRegion(Graph, Context, Shape.LineNodes, Model.Asset.AssetId)
     if Styled is None:
         CheckPrismBody(Graph, Context, Model, Shape, FrameValue, Reverse, YzDatum)
+        if Rectangle is not None and Rectangle.Anchor.Fields["isFixed"] is True:
+            CheckFixedSnap(Graph, Context, Model)
     else:
         CheckStylePrism(Graph, Context, Model, Shape, *Styled)
     return Shape, Rectangle, FrameValue
