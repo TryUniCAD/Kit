@@ -13,8 +13,17 @@ from tests.Convert.Api.Fusion.SavedMaterials.WriteRichReq import WriteRichReq
 
 
 # persisted authored material changes must regenerate without access to the staged original path
-@MarkTests.parametrize("IsMetal", (False, True))
-def TestRichMat(TmpPath: FilePath, IsMetal: bool) -> None:
+@MarkTests.parametrize(
+    ("IsMetal", "Directions"),
+    (
+        (False, ()),
+        (True, ()),
+        (True, ("X",)),
+        (True, ("1", "2", "X", "Y", "Z")),
+        (True, ("X", "Z")),
+    ),
+)
+def TestRichMat(TmpPath: FilePath, IsMetal: bool, Directions: tuple[str, ...]) -> None:
     Source = TmpPath / "Original.f3d"
     _ = Source.write_bytes(SavedSource(KSavedCases[0 if IsMetal else 1]).read_bytes())
     BasePath = TmpPath / "Config.json"
@@ -25,7 +34,7 @@ def TestRichMat(TmpPath: FilePath, IsMetal: bool) -> None:
     Replay = TmpPath / "Replay"
     Replay.mkdir()
     Request = Replay / "Request.json"
-    WriteRichReq(BasePath, Request, IsMetal)
+    Expected = WriteRichReq(BasePath, Request, IsMetal, Directions)
     _ = Source.replace(TmpPath / "Retained.f3d")
     assert not Source.exists() and tuple(Replay.iterdir()) == (Request,)
     Candidate = Replay / "Candidate.f3d"
@@ -38,7 +47,7 @@ def TestRichMat(TmpPath: FilePath, IsMetal: bool) -> None:
     assert Generate.returncode == 0, Generate.stderr
     Payload = Candidate.read_bytes()
     Material, HasDefault = ReadBodyMatSpec(Payload)
-    CheckRichTrial(Material, IsMetal)
+    CheckRichTrial(Material, IsMetal, 5 - len(Directions))
     assert HasDefault is IsMetal
     assert (
         OpenDocument(Payload, source_format="f3d").metadata["fusion.read_only"] is True
@@ -51,6 +60,4 @@ def TestRichMat(TmpPath: FilePath, IsMetal: bool) -> None:
         ResearchFolder="SavedMaterialProperties",
     )
     assert Project.returncode == 0, Project.stderr
-    assert LoadJson(Readback.read_text(encoding="utf-8")) == LoadJson(
-        Request.read_text(encoding="utf-8")
-    )
+    assert LoadJson(Readback.read_text(encoding="utf-8")) == Expected
