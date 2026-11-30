@@ -28,7 +28,7 @@ def WriteRichReq(
         Mechanics["directional_expansion_per_k"][Direction] = Mechanics[
             "expansion_per_k"
         ]
-    Wrapper = {
+    Wrapper: dict[str, object] = {
         "schema": 1,
         "scope": "fixed_cuboid_authored_material_properties",
         "configuration_request": Config,
