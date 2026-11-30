@@ -7,7 +7,15 @@ const { execFileSync, spawn, spawnSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 
 async function RunBundle() {
-  const scripts = path.resolve(process.argv[2]);
+  const scripts = path.resolve(__dirname, "../../../.github/scripts/Review/Bundle");
+  assert.equal(path.resolve(process.argv[2]), scripts);
+  const checkoutPython = path.resolve(
+    __dirname,
+    process.platform === "win32" ? "../../../.venv/Scripts/python.exe" : "../../../.venv/bin/python",
+  );
+  const python = fs.existsSync(checkoutPython)
+    ? checkoutPython
+    : process.platform === "win32" ? "python" : "python3";
   const root = fs.mkdtempSync(
     path.join(
       process.env.KIT_BUNDLE_TEMP_ROOT || os.tmpdir(),
@@ -149,7 +157,10 @@ async function RunBundle() {
     const pending = new Map();
     readline.createInterface({ input: child.stdout }).on("line", (line) => {
       const result = JSON.parse(line);
+      if (typeof result.id !== "number" || !Number.isSafeInteger(result.id))
+        throw new Error("invalid reader response id");
       const done = pending.get(result.id);
+      if (typeof done !== "function") throw new Error("unexpected reader response id");
       pending.delete(result.id);
       done(result);
     });
@@ -267,7 +278,7 @@ async function RunBundle() {
     );
     const prepared = JSON.parse(
       execFileSync(
-        process.env.KIT_BUNDLE_PYTHON,
+        python,
         ["-c", preparation, registry],
         {
           cwd: root,
@@ -319,7 +330,7 @@ async function RunBundle() {
     fs.mkdirSync(path.join(root, "ReviewInput"));
     const unavailableContext = JSON.parse(
       execFileSync(
-        process.env.KIT_BUNDLE_PYTHON,
+        python,
         [
           "-c",
           preparation.replace(
@@ -341,6 +352,9 @@ async function RunBundle() {
     fs.rmSync(path.join(root, "ReviewInput"), { recursive: true, force: true });
 
     fs.writeFileSync(path.join(root, "Request.json"), originalRequest);
+    if (process.env.KIT_DIRECT_CODEX && process.env.KIT_DIRECT_CODEX !== "codex" &&
+        process.env.KIT_DIRECT_CODEX !== "/Users/jdharc/.local/bin/codex")
+      throw new Error("unsupported codex executable");
     if (process.env.KIT_DIRECT_CODEX && process.env.KIT_DIRECT_CATALOG) {
       const request = JSON.parse(
         fs.readFileSync(path.join(root, "Request.json")),
@@ -356,7 +370,7 @@ async function RunBundle() {
         scripts,
         direct,
         process.env.KIT_DIRECT_CATALOG,
-        process.env.KIT_DIRECT_CODEX,
+        process.env.KIT_DIRECT_CODEX === "codex" ? "installed" : "local",
       );
       assert.equal(
         JSON.parse(validate("DirectBundle", directReceipt, direct.sha256))
@@ -411,7 +425,7 @@ async function RunBundle() {
         "import json,sys;from Runtime.ModelArguments import ModelArguments;print(json.dumps(ModelArguments(json.loads(sys.argv[1]))))";
       const args = JSON.parse(
         execFileSync(
-          process.env.KIT_BUNDLE_PYTHON,
+          python,
           ["-c", code, JSON.stringify(runtime)],
           {
             cwd: root,
@@ -541,7 +555,8 @@ async function RunBundle() {
         scripts,
         direct,
         path.join(root, "Models.json"),
-        process.env.KIT_DIRECT_CODEX || path.join(root, "Codex/bin/codex.js"),
+        process.env.KIT_DIRECT_CODEX === "codex" ? "installed" :
+          process.env.KIT_DIRECT_CODEX ? "local" : "copied",
       );
       assert.equal(
         JSON.parse(validate("DirectBundle", directReceipt, direct.sha256))

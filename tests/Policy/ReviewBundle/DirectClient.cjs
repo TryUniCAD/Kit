@@ -5,7 +5,7 @@ const path = require("node:path");
 const zlib = require("node:zlib");
 const { execFileSync, spawn } = require("node:child_process");
 
-module.exports = async function (root, scripts, summary, catalog, codex) {
+module.exports = async function (root, scripts, summary, catalog, codexMode) {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(root, "DirectBundle/Manifest.json")),
   );
@@ -219,7 +219,14 @@ module.exports = async function (root, scripts, summary, catalog, codex) {
       'mcp_servers.review_source.enabled_tools=["inventory","read","search","references"]',
       "Read every source",
     ];
-    const child = spawn(codex, args, {
+    let command;
+    if (codexMode === "copied") {
+      command = process.execPath;
+      args.unshift(path.join(root, "Codex/bin/codex.js"));
+    } else if (codexMode === "installed") command = "codex";
+    else if (codexMode === "local") command = "/Users/jdharc/.local/bin/codex";
+    else throw new Error("unsupported codex mode");
+    const child = spawn(command, args, {
       cwd: root,
       env: { ...process.env, CODEX_HOME: path.join(root, "DirectAuth") },
     });
