@@ -1,6 +1,6 @@
 from pathlib import Path as FilePath
 
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedCuboid.SavedCases import KSavedCases
 from tests.Convert.Api.Fusion.SavedCuboid.SavedSource import SavedSource
 

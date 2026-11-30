@@ -1,7 +1,7 @@
 from pathlib import Path as FilePath
 
 from tests.Convert.Api.Fusion.DistinctFinishes.WriteDistinct import WriteDistinct
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedCuboid.SavedCases import KSavedCases
 from tests.Convert.Api.Fusion.SavedCuboid.SavedSource import SavedSource
 from tests.Convert.Api.Fusion.SavedMaterials.WriteRichReq import WriteRichReq
