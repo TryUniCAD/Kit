@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-11-30",
-  "MainRevision": "7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61",
+  "MainRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -282,6 +282,23 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "ReviewerContinuation20261130",
+      "Name": "Bounded same-session reviewer continuation",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e implementation",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [
+        "ReviewerCompleteInputs20261129"
+      ],
+      "Source": "Documentation/Changes/Review/ReviewerContinuation.md",
+      "Branch": "fix/reviewer-continuation-20261130-2",
+      "Exit": "Exact manifest-bound missing ranges and same-session context verified by real-client and disposable-container processes; current-head CI and configured approval",
+      "Blocker": "Native project sync requires read:project; hosted review, CI and queue acceptance remain pending",
+      "DeliveryPR": ""
+    },
     {
       "Id": "ReviewerCompleteInputs20261129",
       "Name": "Complete immutable source access and verified input caching",

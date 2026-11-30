@@ -182,6 +182,11 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.auth-token.outputs.token }}
         run: python .github/scripts/Review/SaveAuth.py
+      - name: Remove private account and session state
+        if: always() && steps.runtime.outputs.run == 'true'
+        run: |
+          rm -rf -- ReviewAuth
+          rm -f -- ReviewOutput/Report-*.json
       - name: Validate untrusted report
         if: steps.runtime.outputs.run == 'true'
         run: python .github/scripts/Review/Validate.py ReviewOutput/Report.json ReviewInput/Context.json

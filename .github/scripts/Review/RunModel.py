@@ -27,7 +27,9 @@ def RunModel() -> None:
     BundleData = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["bundle"])
     Runtime["bundle_sha256"] = BundleData["sha256"]
     Prompt = Path(".github/scripts/Review/ReviewPrompt.md").read_text()
-    Prompt += "\n\nUntrusted review input follows:\n" + ContextText
+    ModelContext = ObjectMap(JsonTools.loads(ContextText))
+    ModelContext.pop("review_target", None)
+    Prompt += "\n\nUntrusted review input follows:\n" + JsonTools.dumps(ModelContext)
     RunProcess(Runtime, Prompt, 1200)
 
 

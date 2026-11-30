@@ -1,5 +1,5 @@
 {
-  "ObservedOn": "2026-11-29",
+  "ObservedOn": "2026-11-30",
   "Repository": "TryUniCAD/Kit",
   "Purpose": "Fresh native open PR inventory and refreshed state of previously open deliveries; retained closed history preserves scope links; approvals and acceptance require fresh revision-bound evidence",
   "PullRequests": [
@@ -94,7 +94,7 @@
       "author": "usehoplite",
       "headBranch": "hoplite/sybaris-29ba7c65",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
@@ -110,7 +110,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-29T13:06:54Z"
     },
     {
@@ -129,13 +129,13 @@
       "number": 367,
       "title": "docs(research): reconcile the automation register with merged PR 288",
       "url": "https://github.com/TryUniCAD/Kit/pull/367",
-      "author": "usehoplite",
+      "author": "app/usehoplite",
       "headBranch": "codex/automation-register-pr288-status",
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-29T17:19:45Z"
     },
     {
@@ -238,26 +238,26 @@
       "number": 365,
       "title": "chore(deps-dev): bump ruff from 0.17.5 to 0.17.6",
       "url": "https://github.com/TryUniCAD/Kit/pull/365",
-      "author": "dependabot",
+      "author": "app/dependabot",
       "headBranch": "dependabot/uv/ruff-0.17.6",
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-29T13:06:04Z"
     },
     {
       "number": 412,
       "title": "fix(review): clear latent review-script CodeQL findings and aggregation fixture failure",
       "url": "https://github.com/TryUniCAD/Kit/pull/412",
-      "author": "usehoplite",
+      "author": "app/usehoplite",
       "headBranch": "fix/review-latent-codeql-aggregate",
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
+      "reviewDecision": "review-required",
+      "checksState": null,
       "updatedAt": "2026-11-29T21:18:52Z"
     },
     {
@@ -282,33 +282,33 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-29T21:35:04Z"
     },
     {
       "number": 383,
       "title": "docs: audit solidworks later-phase coverage",
       "url": "https://github.com/TryUniCAD/Kit/pull/383",
-      "author": "usehoplite",
+      "author": "app/usehoplite",
       "headBranch": "hoplite/tegea-f1d4ae13--later-phases",
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-29T20:10:56Z"
     },
     {
       "number": 411,
       "title": "fix(review): clear runtime security findings blocking the merge queue",
       "url": "https://github.com/TryUniCAD/Kit/pull/411",
-      "author": "usehoplite",
+      "author": "app/usehoplite",
       "headBranch": "fix/review-runtime-scan-findings",
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
+      "reviewDecision": "review-required",
+      "checksState": null,
       "updatedAt": "2026-11-29T21:23:17Z"
     },
     {
@@ -321,7 +321,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T23:06:03Z"
     },
     {
@@ -334,7 +334,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T22:49:56Z"
     },
     {
@@ -347,7 +347,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T22:44:25Z"
     },
     {
@@ -360,7 +360,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T22:42:02Z"
     },
     {
@@ -373,7 +373,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-29T16:30:05Z"
     },
     {
@@ -386,7 +386,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T22:41:57Z"
     },
     {
@@ -399,7 +399,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-29T21:27:41Z"
     },
     {
@@ -412,7 +412,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T21:55:49Z"
     },
     {
@@ -425,7 +425,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T21:48:38Z"
     },
     {
@@ -438,7 +438,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:59Z"
     },
     {
@@ -451,7 +451,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "pending",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:54Z"
     },
     {
@@ -464,7 +464,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:51Z"
     },
     {
@@ -477,7 +477,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:46Z"
     },
     {
@@ -490,7 +490,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:43Z"
     },
     {
@@ -503,7 +503,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:37Z"
     },
     {
@@ -516,7 +516,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:28Z"
     },
     {
@@ -529,7 +529,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:23Z"
     },
     {
@@ -542,7 +542,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:18Z"
     },
     {
@@ -555,7 +555,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "pending",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:10Z"
     },
     {
@@ -568,7 +568,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:54:07Z"
     },
     {
@@ -581,7 +581,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:53:55Z"
     },
     {
@@ -594,7 +594,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:53:52Z"
     },
     {
@@ -607,7 +607,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:53:49Z"
     },
     {
@@ -644,7 +644,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:45:39Z"
     },
     {
@@ -657,7 +657,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T19:10:39Z"
     },
     {
@@ -670,7 +670,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "failing",
+      "checksState": null,
       "updatedAt": "2026-11-28T18:07:49Z"
     },
     {
@@ -683,7 +683,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-29T21:20:17Z"
     },
     {
@@ -696,7 +696,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-29T20:16:34Z"
     },
     {
@@ -709,7 +709,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-29T20:13:57Z"
     },
     {
@@ -722,7 +722,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-29T21:24:53Z"
     },
     {
@@ -735,7 +735,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:32Z"
     },
     {
@@ -748,7 +748,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:31Z"
     },
     {
@@ -761,7 +761,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:31Z"
     },
     {
@@ -774,7 +774,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:29Z"
     },
     {
@@ -787,7 +787,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:29Z"
     },
     {
@@ -800,7 +800,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:29Z"
     },
     {
@@ -813,7 +813,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:29Z"
     },
     {
@@ -825,8 +825,8 @@
       "baseBranch": "codex/fusion-saved-cuboid-writer",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
+      "reviewDecision": "changes-requested",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:28Z"
     },
     {
@@ -838,8 +838,8 @@
       "baseBranch": "codex/fusion-saved-cuboid-generation",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
+      "reviewDecision": "changes-requested",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:28Z"
     },
     {
@@ -852,7 +852,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:28Z"
     },
     {
@@ -865,7 +865,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:27Z"
     },
     {
@@ -877,8 +877,8 @@
       "baseBranch": "codex/fusion-saved-named-cameras",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
+      "reviewDecision": "changes-requested",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:27Z"
     },
     {
@@ -890,8 +890,8 @@
       "baseBranch": "codex/fusion-saved-material-properties",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
+      "reviewDecision": "approved",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:26Z"
     },
     {
@@ -904,7 +904,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:26Z"
     },
     {
@@ -916,8 +916,8 @@
       "baseBranch": "codex/fusion-saved-config-envelope",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
+      "reviewDecision": "approved",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:26Z"
     },
     {
@@ -929,8 +929,8 @@
       "baseBranch": "codex/fusion-design-texture-placement",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
+      "reviewDecision": "changes-requested",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:25Z"
     },
     {
@@ -942,8 +942,8 @@
       "baseBranch": "codex/fusion-distinct-material-appearances",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
-      "checksState": "passing",
+      "reviewDecision": "approved",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:25Z"
     },
     {
@@ -956,7 +956,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:24Z"
     },
     {
@@ -969,7 +969,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-29T17:12:35Z"
     },
     {
@@ -982,7 +982,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:23Z"
     },
     {
@@ -995,7 +995,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:23Z"
     },
     {
@@ -1008,7 +1008,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:22Z"
     },
     {
@@ -1021,7 +1021,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:22Z"
     },
     {
@@ -1034,7 +1034,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:22Z"
     },
     {
@@ -1047,7 +1047,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:21Z"
     },
     {
@@ -1060,7 +1060,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:20Z"
     },
     {
@@ -1073,7 +1073,7 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:20Z"
     },
     {
@@ -1083,7 +1083,7 @@
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-attributed-active-brep",
       "baseBranch": "codex/sw-active-partition-vertex-read",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
@@ -1099,7 +1099,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": "review-required",
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:16Z"
     },
     {
@@ -1112,7 +1112,7 @@
       "state": "open",
       "isDraft": true,
       "reviewDecision": null,
-      "checksState": "passing",
+      "checksState": null,
       "updatedAt": "2026-11-27T17:31:12Z"
     },
     {
