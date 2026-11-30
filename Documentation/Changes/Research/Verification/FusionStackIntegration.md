@@ -25,6 +25,10 @@ and legacy head `1946f0cf21fc9e4192775d4118f1047d1b8ad5db` passed three legacy p
 this evidence entry. Planning reconstruction and freshness passed. These
 runs exercise existing public reader and research command boundaries.
 
+## Material canonicalization propagation
+
+The follow-up carries PR #333 revision `f530a3f723dc92c13765b97ba8ed5ad371905434` through the dependent research deliveries. PR #337 integration `63ea23d4616ac7c1570dcf1e9a92567ae9c49754` passed four distinct-finish process cases in 24.23 seconds. PR #341 integration `f5b9f04e2e6b3753ddade84f740174ab799c2158` passed four texture process cases in 42.20 seconds. PR #344 integration `c3e00c563cc00ed65142098cdba3a7c4949f6253` passed three legacy process cases in 6.48 seconds and the inherited distinct-finish mapping case in 9.07 seconds. Planning reconstruction and freshness passed; the texture integration passed full-tree path policy for 19,867 paths. These are offline integration measurements only.
+
 ## Remaining gates
 
 Current-head remote CI, configured native approval and native merge-queue
