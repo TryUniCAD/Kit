@@ -8,10 +8,11 @@ from Runtime.ReadUsageMut import ReadUsageMut
 # spending receipts retain only validated provider counters while raw event payloads are discarded
 def KeepUsageMut(Payload: bytes, Usage: BinaryIO) -> None:
     try:
-        Rows = ReadUsageMut(BytesIO(Payload + b"\n"))
+        UsageRows = ReadUsageMut(BytesIO(Payload + b"\n"))
     except (ValueError, KeyError, TypeError, RecursionError):
         return
-    for Row in Rows:
+    for UsageRow in UsageRows:
         _ = Usage.write(
-            JsonTools.dumps({"type": "turn.completed", "usage": Row}).encode() + b"\n"
+            JsonTools.dumps({"type": "turn.completed", "usage": UsageRow}).encode()
+            + b"\n"
         )

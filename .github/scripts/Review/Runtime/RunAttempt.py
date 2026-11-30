@@ -1,4 +1,3 @@
-import os as OsTools
 import subprocess as ProcessTools
 import time as TimeTools
 from tempfile import TemporaryFile
@@ -11,6 +10,7 @@ from Runtime.CheckFailureMut import CheckFailureMut
 from Runtime.MonitorChildMut import MonitorChildMut
 from Runtime.ReadSessionMut import ReadSessionMut
 from Runtime.ReadTrace import ReadTrace
+from Runtime.ReadBudget import ReadBudget
 from Runtime.RecordUsage import RecordUsage
 
 
@@ -22,9 +22,7 @@ def RunAttempt(
     Session: str | None,
     Counts: dict[str, int],
 ) -> str:
-    BudgetNano = int(OsTools.environ.get("REVIEW_BUDGET_CENTS", "25")) * 10000000
-    if not 10000000 <= BudgetNano <= 100000000000:
-        raise ValueError("Invalid live spending budget")
+    BudgetNano = ReadBudget()
     ReadHandle, WriteHandle = OpenPipe()
     with (
         TemporaryFile() as ErrorFile,
