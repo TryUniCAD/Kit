@@ -18,7 +18,7 @@ def TestMatMapping(TmpPath: FilePath) -> None:
     )
     assert Prepare.returncode == 0, Prepare.stderr
     Request = TmpPath / "Material.json"
-    WriteRichReq(Config, Request, True)
+    _ = WriteRichReq(Config, Request, True)
     Candidate = TmpPath / "Candidate.f3d"
     Generate = RunParamStage(
         "GenerateSavedCuboid.py",
