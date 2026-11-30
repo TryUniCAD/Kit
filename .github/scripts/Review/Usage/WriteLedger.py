@@ -7,7 +7,7 @@ from ObjectMap import ObjectMap
 from Security.CheckRoute import CheckRoute
 
 
-# the common reservation lock cannot release until GitHub reads back the exact committed allowance
+# the common reservation lock cannot release until github reads back the exact committed allowance
 def WriteLedger(State: dict[str, object]) -> None:
     StateText = JsonTools.dumps(State, separators=(",", ":"))
     if len(StateText.encode()) > 48000:

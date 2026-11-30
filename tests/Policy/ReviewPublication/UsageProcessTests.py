@@ -9,7 +9,7 @@ from typing import cast
 import pytest as Pytest
 
 
-# real child-process failures must retain safe usage without counting cached or reasoning tokens twice
+# real child process failures must retain safe usage without counting cached or reasoning tokens twice
 @Pytest.mark.parametrize(
     "CaseName", ("success", "failed", "truncated", "invalid", "livebudget")
 )

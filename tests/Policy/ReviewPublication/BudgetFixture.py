@@ -3,7 +3,7 @@ import json as JsonTools
 from pathlib import Path
 
 
-# real reservation processes share one server-shaped ledger regardless of which worker starts them
+# real reservation processes share one server shaped ledger regardless of which worker starts them
 def BudgetFixture(WorkPath: Path, CaseName: str) -> None:
     Reservations: dict[str, int] = (
         {f"{100 + Index}:1": 250000000 for Index in range(32)}

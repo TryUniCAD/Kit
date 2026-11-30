@@ -6,7 +6,7 @@ from ApiCall import ApiCall
 from ObjectMap import ObjectMap
 
 
-# spending exhaustion is a visible paused review rather than an omitted-source verdict or approval
+# spending exhaustion is a visible paused review rather than an omitted source verdict or approval
 def ReportBudget() -> None:
     Event = ObjectMap(JsonTools.loads(Path("ReviewRequest/Event.json").read_text()))
     PullNumber = int(str(ObjectMap(Event["issue"])["number"]))

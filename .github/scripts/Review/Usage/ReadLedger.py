@@ -7,7 +7,7 @@ from ApiCall import ApiCall
 from ObjectMap import ObjectMap
 
 
-# one protected server-side ledger must remain authoritative across every runner and UTC rollover
+# one protected server side ledger must remain authoritative across every runner and utc rollover
 def ReadLedger() -> dict[str, object]:
     Variable = ObjectMap(
         ApiCall(

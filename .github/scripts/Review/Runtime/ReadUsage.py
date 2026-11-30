@@ -4,7 +4,7 @@ from typing import BinaryIO
 from ObjectMap import ObjectMap
 
 
-# only provider-reported numeric counters may leave the private event stream
+# only provider reported numeric counters may leave the private event stream
 def ReadUsage(EventsFile: BinaryIO) -> list[dict[str, int]]:
     EventsFile.seek(0)
     UsageRows: list[dict[str, int]] = []
