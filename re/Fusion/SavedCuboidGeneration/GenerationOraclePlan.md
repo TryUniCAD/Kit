@@ -194,7 +194,7 @@ unit-converter token. The control reported zero documents on entry and exit.
 The failed receipt SHA-256 is `45cfc4755c9f5a2ccc04a13ca0ab2c53a3c7044bb2c4fb744e50b4a30cd5a359`.
 Recognizing `KilogramPerCubicMeter` as kg/m³ corrected the scale and the
 independent control read back both density properties at 1,175 kg/m³.
-[Material density units](../../../Documentation/Gotchas/Conversion/Fusion/Api/MaterialDensityUnitTokens.md)
+[Material density units](../../../Documentation/Gotchas/Conversion/Fusion/Api/Materials/MaterialDensityUnitTokens.md)
 
 The baseline then passed its four distinct Fusion 2706.1.17 process stages.
 Each stage entered and exited with zero documents. The durations were
