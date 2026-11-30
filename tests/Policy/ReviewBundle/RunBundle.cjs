@@ -356,6 +356,13 @@ async function RunBundle() {
     fs.rmSync(path.join(root, "ReviewInput"), { recursive: true, force: true });
 
     fs.writeFileSync(path.join(root, "Request.json"), originalRequest);
+    await require("./SubmoduleCase.cjs")(
+      root,
+      scripts,
+      python,
+      registry,
+      preparation,
+    );
     if (
       process.env.KIT_DIRECT_CODEX &&
       process.env.KIT_DIRECT_CODEX !== "codex" &&

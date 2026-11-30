@@ -179,6 +179,9 @@ for (const [oid, metadata] of Object.entries(manifest.blobs).sort(
   total += metadata.bytes;
 }
 for (const entry of manifest.entries) {
+  if (entry.type !== "blob")
+    entry.unavailable =
+      "Git submodule source is outside the selected repository snapshots";
   if (manifest.blobs[entry.oid]?.unavailable)
     entry.unavailable = manifest.blobs[entry.oid].unavailable;
 }

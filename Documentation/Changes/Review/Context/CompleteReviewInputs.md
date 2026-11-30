@@ -33,3 +33,7 @@ Removed or unavailable changed planning inputs cannot participate in exact recon
 ## Optional artifact capacity
 
 An unrelated 134,217,729-byte tracked artifact no longer aborts collection. Git sizes are inspected in a batch, required sources are stored first, and unavailable optional context retains its identity, byte size and reason. Inventory and reference results expose that limitation. Required unavailable context marks the input incomplete and cannot pass the independent validator, including with a fabricated oversized read receipt. The full process regression passed locally in 7.56 seconds; the revised container and actual direct-client delivery regression passed in 35.20 seconds.
+
+## Submodule source availability
+
+Git submodule entries retain their external commit identities but are explicitly unavailable as source content. Added, removed or updated required gitlinks therefore mark the prepared input incomplete before model execution. Preparation still returns the remaining reviewable sources, and the independent validator continues to reject complete coverage. A real-process regression covers all three change types without requiring external commits in the local object store.
