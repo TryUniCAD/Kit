@@ -4,4 +4,4 @@ The saved metal controls and saved basic-material edits give the body a legacy a
 
 The metal controls additionally point their component default to the body's physical asset. The basic-material edit and restore leave that default unassigned while the body retains its explicit physical material. The visible color and density alone do not describe either arrangement.
 
-The [authored material research procedure](../../../../Changes/Research/Encoder/FusionAuthoredMaterialProperties.md) uses the existing generated material families. It refuses saved appearance aliases, procedural texture mappings and resources that this scope cannot reproduce.
+The [authored material research procedure](../../../../Changes/Research/Encoder/SavedState/FusionAuthoredMaterialProperties.md) uses the existing generated material families. It refuses saved appearance aliases, procedural texture mappings and resources that this scope cannot reproduce.

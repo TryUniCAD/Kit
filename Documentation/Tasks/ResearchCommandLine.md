@@ -120,7 +120,7 @@ The [named-camera procedure](../Changes/Research/Encoder/SavedState/FusionSavedN
 
 The [configuration procedure](../Changes/Research/Encoder/SavedState/FusionSavedConfigEnvelope.md) preserves the optional empty configuration pair and its member order.
 
-The [authored material procedure](../Changes/Research/Encoder/FusionAuthoredMaterialProperties.md) adds mechanical, thermal and finish data to the typed cuboid request.
+The [authored material procedure](../Changes/Research/Encoder/SavedState/FusionAuthoredMaterialProperties.md) adds mechanical, thermal and finish data to the typed cuboid request.
 
 The [blind-boss audit](../Changes/Research/Solidworks/BlindBossDecodeAudit.md) records an executed offline scope and its limits.
 Offline readers decode existing native files without launching CAD applications.
