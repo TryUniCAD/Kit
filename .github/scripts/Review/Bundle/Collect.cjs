@@ -3,12 +3,12 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { execFileSync } = require("node:child_process");
 const { StoreBlob } = require("./StoreBlob.cjs");
-const { BundlePath } = require("./BundlePath.cjs");
+const { BundlePath, ReadFile } = require("./BundlePath.cjs");
 
 const hash = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 const [input, destination] = process.argv.slice(2);
 const request = JSON.parse(
-  fs.readFileSync(BundlePath(input, [process.cwd()], true), "utf8"),
+  ReadFile(BundlePath(input, [process.cwd()], true)).toString("utf8"),
 );
 const root = BundlePath(destination, [process.cwd()], false);
 const cache = path.resolve("ReviewBlobCache");

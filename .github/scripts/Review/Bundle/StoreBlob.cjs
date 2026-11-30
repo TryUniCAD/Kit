@@ -3,19 +3,14 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const zlib = require("node:zlib");
 const { execFileSync } = require("node:child_process");
+const { ReadFile } = require("./BundlePath.cjs");
 
 function StoreBlob(oid, root, cache) {
   if (!/^[a-f0-9]{40}$/.test(oid)) throw Error("Invalid Git blob identity");
   const cached = path.join(cache, oid);
   let bytes;
   try {
-    if (
-      !fs.lstatSync(cached).isFile() ||
-      fs.lstatSync(cached).size > 135266304 ||
-      fs.realpathSync(cached) !== cached
-    )
-      throw Error("Unsafe cache entry");
-    bytes = zlib.gunzipSync(fs.readFileSync(cached), {
+    bytes = zlib.gunzipSync(ReadFile(cached, 135266304), {
       maxOutputLength: 134217728,
     });
     if (
@@ -49,11 +44,10 @@ function StoreBlob(oid, root, cache) {
     });
     fs.renameSync(temporary, cached);
   }
-  fs.copyFileSync(
-    cached,
-    path.join(root, "blobs", oid),
-    fs.constants.COPYFILE_EXCL,
-  );
+  fs.writeFileSync(path.join(root, "blobs", oid), zlib.gzipSync(bytes), {
+    flag: "wx",
+    mode: 0o400,
+  });
   let text = !bytes.includes(0);
   try {
     new TextDecoder("utf-8", { fatal: true }).decode(bytes);

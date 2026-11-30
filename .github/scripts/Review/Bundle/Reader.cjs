@@ -4,7 +4,7 @@ const crypto = require("node:crypto");
 const readline = require("node:readline");
 const zlib = require("node:zlib");
 const { FindReferences } = require("./References.cjs");
-const { BundlePath } = require("./BundlePath.cjs");
+const { BundlePath, ReadFile } = require("./BundlePath.cjs");
 const root = BundlePath(
   process.argv[2],
   process.argv[2] === "/sources" ? ["/sources"] : [process.cwd()],
@@ -20,13 +20,9 @@ const digest = (bytes) =>
   crypto.createHash("sha256").update(bytes).digest("hex");
 function safeRead(name) {
   const target = path.join(root, name);
-  if (
-    fs.realpathSync(target) !== target ||
-    !fs.lstatSync(target).isFile() ||
-    fs.lstatSync(target).size > 135266304
-  )
-    throw Error("Bundle symlink or invalid file");
-  return fs.readFileSync(target);
+  if (fs.realpathSync(path.dirname(target)) !== path.dirname(target))
+    throw Error("Bundle directory cannot be a symlink");
+  return ReadFile(target, 135266304);
 }
 const raw = safeRead("Manifest.json");
 if (!/^[a-f0-9]{64}$/.test(expected) || digest(raw) !== expected)

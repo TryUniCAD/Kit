@@ -1,8 +1,7 @@
-const fs = require("node:fs");
 const crypto = require("node:crypto");
-const { BundlePath } = require("./BundlePath.cjs");
+const { BundlePath, ReadFile } = require("./BundlePath.cjs");
 const [manifestPath, receiptPath, expectedDigest] = process.argv.slice(2);
-const raw = fs.readFileSync(BundlePath(manifestPath, [process.cwd()], true));
+const raw = ReadFile(BundlePath(manifestPath, [process.cwd()], true));
 if (
   !/^[a-f0-9]{64}$/.test(expectedDigest) ||
   crypto.createHash("sha256").update(raw).digest("hex") !== expectedDigest
@@ -20,8 +19,8 @@ if (!Array.isArray(required) || new Set(required).size !== required.length)
 const entries = new Map(manifest.entries.map((entry) => [entry.id, entry]));
 if (entries.size !== manifest.entries.length)
   throw Error("Duplicate source identity");
-const lines = fs
-  .readFileSync(BundlePath(receiptPath, [process.cwd()], true), "utf8")
+const lines = ReadFile(BundlePath(receiptPath, [process.cwd()], true))
+  .toString("utf8")
   .split("\n");
 if (lines.pop() !== "") throw Error("Incomplete coverage receipt");
 const header = JSON.parse(lines.shift());
