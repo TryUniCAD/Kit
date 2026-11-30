@@ -1308,6 +1308,21 @@
       "Exit": "Adaptive immutable diff scope completes in one pass with explicit coverage; reliable scoped verdicts can approve with existing quality identity revision and CI gates; budget interruption publishes a completed honest outcome and retains blocking findings; parallel 120-cent reservations share a 4000-cent daily cap; hosted and native acceptance verified",
       "Blocker": "PR 432 current-head CI and configured review pending; process and hosted cost and semantic quality evidence remain pending native queue; native project synchronization unavailable without read:project",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/432"
+    },
+    {
+      "Id": "ReviewerBudgetBootstrap",
+      "Name": "Bootstrap the authorized 120 cent review allowance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-budget-bootstrap-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewBudgetBootstrap.md",
+      "Branch": "fix/review-budget-bootstrap-20261130",
+      "Exit": "120-cent run reservations retain the 4000-cent shared daily cap; exact-head configured approval and native queue acceptance pass",
+      "Blocker": "Configured review and native queue evidence pending; native project sync unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/433"
     }
   ],
   "Dependencies": {
