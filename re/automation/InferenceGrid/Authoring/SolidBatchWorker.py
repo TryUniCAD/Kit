@@ -10,11 +10,13 @@ from argparse import ArgumentParser
 from hashlib import sha256
 from json import dumps
 from pathlib import Path
-from sys import path
+from sys import path, stderr
 
 path[:0] = [str(Path(__file__).resolve().parents[2])]
 
 from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
+from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery
 from InferenceGrid.Authoring.PackNative import PackNative
 from InferenceGrid.Authoring.NativeAttempt import MakeNativePath
 from InferenceGrid.Authoring.SolidSources import ReadSolidPins
@@ -41,7 +43,7 @@ def RunBatchJob(SessionPath, HostPath):
         or type(CaseRecord["schema_version"]) is not int
         or CaseRecord["schema_version"] != 1
         or not isinstance(CaseRecord["samples"], list)
-        or not 1 <= len(CaseRecord["samples"]) <= 3
+        or not 1 <= len(CaseRecord["samples"]) <= KSolidBatchCases
         or digest(CaseRecord) != JobValue["options"]["cases_sha256"]
     ):
         raise ValueError("native batch differs from its scheduled input")
@@ -62,13 +64,21 @@ def RunBatchJob(SessionPath, HostPath):
         [Sample["case"] for Sample in Samples],
         MakeNativePath(SessionPath, HostPath),
         read_record(HostPath),
+        Revision=JobValue["tool_version"],
     )
     if not isinstance(Reports, list) or len(Reports) != len(Samples):
-        raise ValueError("native batch lacks a verified report for every case")
+        raise ValueError("native batch lacks a result for every case")
     Bundles, Cases, Artifacts = {}, {}, {}
     for IndexValue, (Sample, Report) in enumerate(zip(Samples, Reports, strict=True)):
         if Report["case"] != Sample["case"]:
             raise ValueError("native batch report belongs to another case")
+        if "native_rejection" in Report:
+            Cases[Sample["sample"]] = {
+                "case": Sample["case"],
+                "native_verified": False,
+                "native_rejection": Report["native_rejection"],
+            }
+            continue
         BundlePath, Manifest = PackNative(WorkPath, Report, f"Samples{IndexValue}.zip")
         RoleValue = f"bundle.{IndexValue}"
         Bundles[RoleValue] = Manifest
@@ -76,7 +86,8 @@ def RunBatchJob(SessionPath, HostPath):
             "case": Sample["case"],
             "bundle_artifact": RoleValue,
             "archives": Manifest,
-            "native_verified": True,
+            "native_verified": Report.get("verification_mode") != "document_reopen",
+            "verification_mode": Report.get("verification_mode", "fresh_process"),
         }
         Content = BundlePath.read_bytes()
         Artifacts[RoleValue] = {
@@ -96,7 +107,11 @@ def RunBatchJob(SessionPath, HostPath):
         SessionPath / "result.json",
         {
             "outcome": "completed",
-            "reason": "verified every native case in two independently owned processes",
+            "reason": (
+                "captured and measured every native case using the recorded verification mode"
+                if len(Bundles) == len(Samples)
+                else "recorded native acceptance and rejection by case using the recorded verification mode"
+            ),
             "records": {
                 "application": "solidworks",
                 "bundles": Bundles,
@@ -115,7 +130,11 @@ def MainBatchJob():
     Parser.add_argument("--host", required=True, type=Path)
     Parser.add_argument("session", type=Path)
     Args = Parser.parse_args()
-    RunBatchJob(Args.session.resolve(), Args.host.resolve())
+    try:
+        RunBatchJob(Args.session.resolve(), Args.host.resolve())
+    except SolidRecovery as Fault:
+        print(Fault, file=stderr)
+        raise SystemExit(Fault.status) from None
 
 
 if __name__ == "__main__":
