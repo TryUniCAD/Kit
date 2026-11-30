@@ -1,10 +1,13 @@
 import json as JsonTools
 import os as OsTools
 import subprocess as ProcessTools
+import sys as SysTools
 from collections.abc import Callable
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from typing import cast
+
+import pytest as Pytest
 
 # the smoke must exercise the production review image directory rather than a test copy
 KReviewPath = Path(__file__).resolve().parents[3] / ".github/scripts/Review"
@@ -43,6 +46,10 @@ def LoadArguments() -> tuple[Callable[[Path, Path, Path, str], list[str]], str]:
 
 
 # scanner repairs must keep the built image usable under the exact readonly unprivileged runner flags
+@Pytest.mark.skipif(
+    SysTools.platform != "linux",
+    reason="the production account container requires native linux docker",
+)
 def CheckContainer(TmpPath: Path) -> None:
     DockerFlags, ImageName = LoadArguments()
     _ = ProcessTools.run(
