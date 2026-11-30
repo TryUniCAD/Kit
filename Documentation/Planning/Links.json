@@ -1234,6 +1234,20 @@
       "Evidence": "Documentation/Changes/Review/Runtime/ReviewContextAudit.json"
     },
     {
+      "Id": "ReviewerAuthorizedLimits",
+      "Name": "Authorize one-dollar reviews and forty-dollar daily pool",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/AuthorizedReviewLimits.md",
+      "Branch": "fix/reviewer-budget-limits-20261130",
+      "Exit": "Parallel reviewers retain hard 100-cent run reservations and a shared 4000-cent daily pool; reached caps publish deduplicated bot comments without approval; trusted deployment and resumed current-head reviews verified",
+      "Blocker": "Current-head CI and native queue acceptance pending; old trusted 25-cent cap prevents configured approval, with administrator bootstrap authorization retained; native project synchronization unavailable"
+    },
+    {
       "Id": "Pr404QueueSecurity",
       "Name": "Repair PR 404 inherited queue security and process fixtures",
       "Status": "active",
