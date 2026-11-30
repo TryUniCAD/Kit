@@ -58,7 +58,7 @@ def author(document, dims_mm, anchor_mode, offset_mm=(0.0, 0.0)):
     for name, value in zip(("kitWidth", "kitDepth", "kitHeight"), dims_mm, strict=True):
         require(design.userParameters.add(name, adsk.core.ValueInput.createByString(millimeter_expression(value)), "mm", "") is not None, f"Could not add {name}")
     x, y = (value / 10.0 for value in offset_mm)
-    width, depth, _ = (value / 10.0 for value in dims_mm)
+    width, depth, _ = (float(value) / 10.0 for value in dims_mm)
     sketch = root.sketches.add(root.xYConstructionPlane)
     sketch.name = "Encoder Rectangle"
     lines = sketch.sketchCurves.sketchLines
@@ -170,7 +170,7 @@ def observe(app, design):
 
 
 def check(state, dims_mm, mode, offset_mm=(0.0, 0.0)):
-    width, depth, height = (value / 10.0 for value in dims_mm)
+    width, depth, height = (float(value) / 10.0 for value in dims_mm)
     left, low = (value / 10.0 for value in offset_mm)
     sketch, body = state["sketch"], state["body"]
     require(not state["configured_design"], "Expected the local unconfigured design")

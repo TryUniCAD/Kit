@@ -41,10 +41,13 @@ execute through the complete suite.
 
 Load every entry in `Reviewers` from
 [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json).
-Submit each `Comment` verbatim once per head unless that reviewer already has a
-request or review for that revision. Every configured reviewer must pass its
+Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge,
+post one complete `AccountReview.MentionCommands` entry as a new PR comment.
+Opening or updating the PR does not request review; never invoke removed reviewer slash commands.
+Every configured reviewer must pass its
 native reports and submit an actual `APPROVED` review on the current head.
-Address every finding from its verified account or app. Missing, pending,
+Fix or answer blocking P1 and P2 findings with evidence; P3 suggestions remain advisory.
+Missing, pending,
 failed, stale, or dismissed evidence blocks readiness. Independently enforced
 GitHub requirements remain separate from the agent workflow.
 
@@ -110,6 +113,9 @@ That job remains required by aggregation and runs in parallel after the same com
 See [parallel queue gates](Documentation/Changes/Ci/Scheduling/ParallelQueueGates.md).
 Both contexts remain required by the
 live ruleset. The aggregate's 80-minute wait remains within its 90-minute limit.
+Between full reads, the queue aggregate also polls job results. A failed job fails
+`CI Agg` within one poll, even while other jobs in its workflow are still queued, so
+GitHub removes the failing entry. See [queue job failure detection](Documentation/Changes/Ci/Scheduling/QueueJobFailureDetection.md).
 
 [MergeQueue.yml](.github/workflows/MergeQueue.yml) reports the required
 `Merge queue acceptance` context on PRs with an explicit deferral summary.
