@@ -1114,9 +1114,9 @@
       "Area": "Infrastructure",
       "Exit": "Bounded allowlisted event and ledger metadata retained on success and failure with process integration evidence; model settings and approval gates unchanged",
       "Blocker": "Native project synchronization pending unavailable project access; real model execution requires protected CI runtime",
-      "Verification": "Continuation integration preserves exact sessions shared deadline no progress termination and incomplete verdicts; combined process checks and pinned real client fixture recorded in PR421; current head review and CI pending",
+      "Verification": "16 combined process integration checks and pinned Codex 0.171.0 real client fake service continuation fixture passed locally; steering27files Black Prettier planningcheck passed; native Docker unavailable; current head CI and configured review pending",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/421",
-      "EvidenceRevision": "05fdc8355525120bbd2de02da4360a527443a932"
+      "EvidenceRevision": "da02b44293b9e9ee3b20e998a7fe5945034ae5f4"
     },
     {
       "Id": "ReviewerExecutionResume",

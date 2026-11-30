@@ -20,7 +20,7 @@ Malformed or oversized event streams fail session validation.
 The contract follows the [official CLI 0.171.0 event definitions](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/exec/src/exec_events.rs).
 Process integration uses an executable transport fixture with success, failure and timeout streams, including credential-bearing payloads.
 This verifies host capture and filtering, not a live model execution. The local Docker daemon is unavailable.
-Local verification: 12 process integration cases passed, including the existing immutable bundle and report validation processes.
+Local verification after continuation integration: 16 process integration cases passed, including the existing immutable bundle and report validation processes.
 The diagnostic cases also exercise oversized and invalid credential-bearing lines.
 Remote current-head CI, configured review and native queue acceptance remain pending.
 
