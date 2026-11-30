@@ -180,6 +180,14 @@ criteria for unavailable observations.
 
 ## Current status
 
+The stack 350 merge follow-up is owned by jdharcourt through Codex session
+`t3-10ae21c3-ad5226f86b82651c`; the delivery remains PR #307 on
+`codex/fusion-saved-cuboid-generation`, dependent on PR #303.
+The bounded repair requires effective RGBA readback outside optional presentation handling.
+Its exit is current-head configured approval, PR CI and native queue acceptance before merge into main.
+No new native measurements were made for this repair; prior stage statuses alone cannot prove a color value was read.
+The existing research ownership and outstanding native acceptance requirements below remain in place.
+
 The first baseline attempt stopped during independent control setup. The
 new control had no candidate open when Fusion rejected the schema unit as a
 unit-converter token. The control reported zero documents on entry and exit.

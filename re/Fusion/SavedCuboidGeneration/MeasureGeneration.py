@@ -224,15 +224,14 @@ def measure(batch_path, expected_batch_sha, stage):
         state["material_bindings"] = {"physical_id": material.id, "effective_appearance_id": appearance.id,
                                       "associated_appearance_id": material.appearance.id,
                                       "source_type": int(native_body.appearanceSourceType)}
+        color = appearance.color
+        rgba = [color.red, color.green, color.blue, color.opacity]
+        state["material_bindings"]["rgba8"] = rgba
+        require(rgba == [round(value * 255) for value in target["rgba"]], "Requested effective RGBA differs")
         try:
-            color = appearance.color
-            state["material_bindings"]["rgba8"] = [color.red, color.green, color.blue, color.opacity]
             state["presentation"] = presentation["observe_loaded_presentation"](app.activeViewport, design)
         except (AttributeError, RuntimeError) as error:
             report["presentation_errors"][label] = str(error)
-        rgba = state["material_bindings"].get("rgba8")
-        if rgba is not None:
-            require(rgba == [round(value * 255) for value in target["rgba"]], "Requested effective RGBA differs")
         checkpoint()
 
     size = request["dimensions_mm"]
