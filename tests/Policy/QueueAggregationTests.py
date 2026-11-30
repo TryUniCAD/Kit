@@ -32,7 +32,6 @@ import pytest as Pytest
         "Pyright",
         "Mypy",
         "Python steering",
-        "Research CLI compatibility",
         "Research CLI Windows compatibility",
         "Research CLI Windows compatibility / shard-1",
         "Research CLI Windows compatibility / shard-2",
@@ -81,3 +80,54 @@ def TestQueueGate(CheckName: str, Verdict: str, CaseMode: str) -> None:
     assert ("CI passed" in ResultInfo.stdout) == Passed
     if not Passed:
         assert "CI failed" in ResultInfo.stderr
+
+
+# queue aggregation polling must pace itself within the shared token budget and treat rate limits as waits
+@Pytest.mark.parametrize(
+    "CaseName, Passed, Expected",
+    (
+        (
+            "plain",
+            True,
+            ("poll 30 s", "poll 60 s", "poll 90 s", "gates 3; charged 1; reads 2"),
+        ),
+        ("ratelimit", True, ("GitHub API rate limit reached; retrying in 601 s",)),
+        ("secondary", True, ("GitHub API rate limit reached; retrying in 60 s",)),
+        ("forbidden", False, ("Resource not accessible by integration",)),
+        ("pacing", True, ("600/1000 remaining; next poll in 3570 s",)),
+        ("exhausted", True, ("450/1000 remaining; next poll in 3601 s",)),
+        (
+            "failure",
+            False,
+            ("CI failed: Merge queue acceptance", "poll 30 s", "detected 60 s"),
+        ),
+        ("allowed-skip", True, ("gates 3; charged 1; reads 2",)),
+        *[
+            (CaseItem, False, ("CI failed: Test suite / Shard (2)",))
+            for CaseItem in ("page-limit", "read-limit", "lag", "bad-skip")
+        ],
+        (
+            "job-failure",
+            False,
+            ("CI failed: Test suite / Shard (2)\n", "detected 60 s"),
+        ),
+    ),
+)
+def CheckPolling(CaseName: str, Passed: bool, Expected: tuple[str, ...]) -> None:
+    ScriptPath = (
+        FilePath(__file__).resolve().parents[2]
+        / "tests/Policy/CiAggregation/RunPolling.cjs"
+    )
+    ResultInfo = Subprocess.run(
+        ["node", str(ScriptPath), CaseName],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=20,
+    )
+    Output = ResultInfo.stdout + ResultInfo.stderr
+    assert ResultInfo.returncode == (0 if Passed else 1), Output
+    assert ("CI passed" in ResultInfo.stdout) == Passed
+    assert "No candidate workflow has finished since the last read" in Output
+    for Snippet in Expected:
+        assert Snippet in Output, Output

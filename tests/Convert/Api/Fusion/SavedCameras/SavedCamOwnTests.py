@@ -5,7 +5,7 @@ from convert.adapters.Fusion.Native.Graph.BuildGraph import BuildGraph
 from convert.Formats.Fusion.DocumentCodec.EmitParsed import EmitParsed
 from convert.Formats.Fusion.DocumentCodec.ReadDocument import ReadDocument
 from tests.Convert.Api.Fusion.Native.ChangeNative import ChangeField
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedCuboid.SavedCases import KSavedCases
 from tests.Convert.Api.Fusion.SavedCuboid.SavedSource import SavedSource
 

@@ -25,3 +25,16 @@ The [public boundary evidence](../../../../re/Fusion/SavedCuboidRoundTrip/Public
 The [saved-cuboid writer experiments](../../Research/Encoder/FusionSavedCuboidWriterEvidence.md) measure the height dependencies and prepare separate native presentation contrasts.
 
 See the [source observations, exact sample hashes and audit procedure](../../../../re/Fusion/SavedCuboidRoundTrip/Findings.md). The [dimension edit and reopen receipt](../../../../re/Fusion/LocalOracle/DimensionAuthoring/NativeAcceptance.json) independently verifies the edited 19 × 29 × 37 mm solid and its 20.387 cm³ volume. See the [extension anchor gotcha](../../../Gotchas/Conversion/Fusion/Api/FusionStaleDimExtension.md). The saved 23 mm extension anchor survives JSON while the measured depth remains 29 mm. Product conversion acceptance and the broader Fusion reader and writer remain open.
+
+A separate [physical history order contrast](../../Research/Encoder/FusionSavedCuboidDisplayOrder.md)
+prepares exact native presentation probes from persisted saved-state JSON.
+The offline comparison does not enable public writing.
+
+## Datum research compatibility
+
+Queue candidate `22123829bf5ae2413478de4f73728fcf93c0fdb5` exposed stale
+imports in the existing datum-prism research verifier after the rectangle
+guards moved. The verifier now imports each guard from its source module
+and explicitly uses ordinary caption validation. Its sealed datum-state
+process passed with the unchanged output digest in 9.99 seconds. See the
+[guard import gotcha](../../../Gotchas/Conversion/Fusion/Geometry/Rectangle/ResearchGuardImportPaths.md).

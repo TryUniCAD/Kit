@@ -10,6 +10,15 @@ The two source-free graphs both passed the existing constructor summary comparis
 
 ## Saved ownership verification
 
+The stack 350 merge follow-up is owned by jdharcourt through Codex session
+`t3-10ae21c3-ad5226f86b82651c`, targeting PR #313 on
+`codex/fusion-saved-cuboid-snapshot-ownership` with PR #307 as its dependency.
+The bounded review response distinguishes Design passive labels from snapshot record addresses.
+Four real saved archives retain identical typed snapshots and public projected semantics after coordinated Design relabeling and durable JSON readback.
+The existing uncoordinated-label and swapped-order mutations still refuse.
+This is reader evidence only; no relabeled archive received native application acceptance.
+Exit requires current-head configured approval, PR CI and native queue acceptance before merge into main.
+
 Two distinct serializer collections own the history and the snapshot. The selected history serializer must bind back to the component's ordinary `Bodies` collection. The cache serializer must bind to the separate cache collection and name the exact snapshot archive member. The snapshot's solid and profile roots use caches scoped to the current asset and component, and the sketch root uses the selected sketch's `bodyId`.
 
 All four saved-cuboid fixtures and the existing dimension-edited fixture have these ownership joins. Their tool, region and sketch passive IDs vary from `10,9,8` to `19,18,17`; their saved address values also vary. The reader checks the actual roles and count instead of inferring them from those examples.
