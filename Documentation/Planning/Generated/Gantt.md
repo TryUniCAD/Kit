@@ -127,6 +127,8 @@ flowchart LR
   ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
   ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
   ReviewerHosted --> ReviewerPatchBudget
+  ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
+  ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
 ```
 
 Source gates and detailed child prerequisites remain binding.
