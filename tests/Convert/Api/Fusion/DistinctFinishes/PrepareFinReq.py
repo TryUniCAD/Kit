@@ -17,7 +17,7 @@ def PrepareFinReq(Folder: FilePath, Roughness: float) -> FilePath:
     )
     assert Result.returncode == 0, Result.stderr
     Material = Folder / "Material.json"
-    WriteRichReq(Config, Material, True)
+    _ = WriteRichReq(Config, Material, True)
     Replay = Folder / "Replay"
     Replay.mkdir()
     Request = Replay / "Request.json"
