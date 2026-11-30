@@ -236,9 +236,15 @@ The operator fenced the next stage when the system drive ran out of storage.
 The control's bridge timed out and the task-owned Fusion process exited.
 The exact held-out candidate has offline evidence and has yet to open in Fusion.
 
-In both completed brackets, the independent control and candidate agreed on
-label, density, physical mass and selected effective RGBA. The control obtained its color through a body
-override. The candidate inherited a material-linked appearance. The broader
+The historical reports describe agreement on label, density and physical mass
+in both completed brackets. Their passing stage statuses do not establish that
+effective RGBA was read, because the historical harness could skip that comparison.
+Receipt-bound raw color observations for both the candidate and its controls
+are not published here. Effective native color agreement therefore remains
+unqualified until those observations are audited or the repaired harness is run.
+The control used a body appearance override, while the candidate inherited a
+material-linked appearance. The broader
 property probe reported `Ns::Types::IsUnitValueValid(unit)`, and viewport,
 dialog, selection and archived preview comparisons remain open. The measured
-geometry and material comparisons do not extend to those behaviors.
+geometry and physical-material comparisons do not establish effective color
+agreement or extend to those behaviors.
