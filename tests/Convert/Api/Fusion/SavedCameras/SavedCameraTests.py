@@ -5,8 +5,8 @@ from pytest import mark as MarkTests
 
 from convert import open_document as OpenDocument
 from tests.Convert.Api.Fusion.SavedCameras.ReadCamViews import ReadCamViews
-from tests.Convert.Api.Fusion.SavedCuboid.ReadParamSem import ReadParamSem
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.ReadParamSem import ReadParamSem
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedCuboid.SavedCase import SavedCase
 from tests.Convert.Api.Fusion.SavedCuboid.SavedCases import KSavedCases
 from tests.Convert.Api.Fusion.SavedCuboid.SavedSource import SavedSource

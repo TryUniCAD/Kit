@@ -3,7 +3,7 @@ from pathlib import Path as FilePath
 from typing import cast as CastValue
 
 from tests.Convert.Api.Fusion.SavedConfig.ReadConfigRoles import ReadConfigRoles
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedCuboid.RunSnapBuild import RunSnapBuild
 
 
