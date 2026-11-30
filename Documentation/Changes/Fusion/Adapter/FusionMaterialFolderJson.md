@@ -21,3 +21,5 @@ The strict SDK previously refused the retained resource-bearing archive with `Un
 An independent typed-state case verified empty resource content and all 256 byte values. Six unchanged refusal checks covered unknown classes, missing fields, malformed base64, unsafe folder names, resource count mismatch and mixed child/resource folders.
 
 All six affected SDK and package compatibility cases passed in 8.54 seconds. They also verified that writer refusal preserves an existing destination when the descriptive read-only flag is present or removed from the JSON.
+
+Main integration at `6d03df7061` preserves the accepted stack from main `e256f46be0` and reapplies only this eight-file delivery. Both resource integration cases passed in 3.53 seconds, including typed JSON equality, ordered binary resources, refusal without destination mutation, unsafe names and depth limits. Planning freshness and whitespace checks passed. Current-head review, remote CI and merge-group acceptance remain pending.
