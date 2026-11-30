@@ -17,7 +17,7 @@ def CheckSlotFlow(Capacity: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
     with TempTools.TemporaryDirectory() as TempName:
         WorkPath = Path(TempName)
-        Outputs = []
+        Outputs: list[str] = []
         for RunNumber in range(1, 31):
             OutputPath = WorkPath / f"Output{RunNumber}"
             Result = ProcessTools.run(
