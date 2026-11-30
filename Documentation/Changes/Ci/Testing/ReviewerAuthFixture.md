@@ -34,3 +34,10 @@ from the local process result. The failed job retained no SARIF artifact,
 and its analysis was not available from the code-scanning API.
 
 [CodeQL failure](https://github.com/TryUniCAD/Kit/actions/runs/46431374379/job/141892894366)
+
+The startup ledger check validates its mandatory manifest header separately
+from event records. It requires initialize and tool discovery, admits only
+those two event shapes, and rejects source-read records. The shared check
+is exercised against the actual Reader subprocess before and after a source
+read, with a separate wrong-manifest rejection. This corrects the header
+being mapped to an undefined event in the container fixture.

@@ -159,15 +159,9 @@ require("./RunBundle.cjs")
         bootstrap.stdout + bootstrap.stderr,
         /401|invalid.*key|authentication/i,
       );
-      const events = fs
-        .readFileSync(path.join(root, "ReviewCoverage/Reads.jsonl"), "utf8")
-        .trim()
-        .split("\n")
-        .map((line) => JSON.parse(line).event);
-      assert.ok(events.includes("initialize"));
-      assert.ok(events.includes("tools/list"));
-      assert.ok(
-        events.every((event) => ["initialize", "tools/list"].includes(event)),
+      require("./CheckStartup.cjs").CheckStartup(
+        fs.readFileSync(path.join(root, "ReviewCoverage/Reads.jsonl"), "utf8"),
+        summary.sha256,
       );
       assert.ok(!fs.existsSync(path.join(root, "ReviewOutput/Report.json")));
       assert.doesNotMatch(bootstrap.stderr, /Code Mode is unavailable/);

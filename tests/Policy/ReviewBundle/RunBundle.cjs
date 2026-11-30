@@ -182,6 +182,17 @@ async function RunBundle(ContainerCheck = async () => {}) {
         );
       });
     assert.ok((await call("initialize", {})).result.capabilities.tools);
+    assert.ok((await call("tools/list", {})).result.tools.length > 0);
+    require("./CheckStartup.cjs").CheckStartup(
+      fs.readFileSync(receipt, "utf8"),
+      summary.sha256,
+    );
+    assert.throws(() =>
+      require("./CheckStartup.cjs").CheckStartup(
+        fs.readFileSync(receipt, "utf8"),
+        "0".repeat(64),
+      ),
+    );
     const unicodePath = manifest.entries.find(
       (entry) => entry.path === "Unicode-µ.md",
     );
@@ -195,6 +206,12 @@ async function RunBundle(ContainerCheck = async () => {}) {
       ).result.content[0].text,
     );
     assert.equal(unicodeRead.text, "unicode path fixture\n");
+    assert.throws(() =>
+      require("./CheckStartup.cjs").CheckStartup(
+        fs.readFileSync(receipt, "utf8"),
+        summary.sha256,
+      ),
+    );
 
     assert.ok(
       (
