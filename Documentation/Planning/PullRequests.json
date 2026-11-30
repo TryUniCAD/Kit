@@ -1,7 +1,7 @@
 {
-  "ObservedOn": "2026-11-29",
+  "ObservedOn": "2026-11-30",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Fresh native open PR inventory and refreshed state of previously open deliveries; retained closed history preserves scope links; approvals and acceptance require fresh revision-bound evidence",
+  "Purpose": "Complete live open PR inventory; recently changed historical deliveries refreshed, older retained history carries its original ObservedOn; checks and reviews are observations, not acceptance evidence",
   "PullRequests": [
     {
       "number": 409,
@@ -12,8 +12,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T19:23:18Z"
     },
     {
       "number": 413,
@@ -24,8 +25,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T15:50:20Z"
     },
     {
       "number": 381,
@@ -36,8 +38,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T20:40:17Z"
     },
     {
       "number": 366,
@@ -49,7 +52,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T16:45:17Z"
     },
     {
       "number": 374,
@@ -61,7 +65,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:35Z"
     },
     {
       "number": 379,
@@ -73,7 +78,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 382,
@@ -85,7 +91,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T16:45:17Z"
     },
     {
       "number": 385,
@@ -94,11 +101,11 @@
       "author": "usehoplite",
       "headBranch": "hoplite/sybaris-29ba7c65",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:22:09Z"
+      "updatedAt": "2026-11-29T23:33:36Z"
     },
     {
       "number": 200,
@@ -123,7 +130,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:36Z"
     },
     {
       "number": 367,
@@ -148,7 +156,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:25:09Z"
     },
     {
       "number": 369,
@@ -160,7 +169,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:07:52Z"
     },
     {
       "number": 370,
@@ -172,7 +182,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:10:31Z"
     },
     {
       "number": 371,
@@ -184,7 +195,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:10:31Z"
     },
     {
       "number": 372,
@@ -196,7 +208,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 373,
@@ -208,7 +221,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 378,
@@ -220,7 +234,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 380,
@@ -232,7 +247,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "failing"
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T17:12:34Z"
     },
     {
       "number": 365,
@@ -269,8 +285,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing"
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T16:17:39Z"
     },
     {
       "number": 397,
@@ -321,8 +338,8 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T23:06:03Z"
+      "checksState": "pending",
+      "updatedAt": "2026-11-30T01:30:06Z"
     },
     {
       "number": 121,
@@ -620,8 +637,9 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "passing"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T21:39:02Z"
     },
     {
       "number": 364,
@@ -633,7 +651,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing"
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T16:44:39Z"
     },
     {
       "number": 240,
@@ -775,8 +794,8 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:29Z"
+      "checksState": "pending",
+      "updatedAt": "2026-11-30T01:33:17Z"
     },
     {
       "number": 262,
@@ -826,9 +845,9 @@
       "baseBranch": "codex/fusion-saved-cuboid-writer",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:28Z"
+      "reviewDecision": "changes-requested",
+      "checksState": "pending",
+      "updatedAt": "2026-11-30T01:34:05Z"
     },
     {
       "number": 313,
@@ -839,9 +858,9 @@
       "baseBranch": "codex/fusion-saved-cuboid-generation",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:28Z"
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-30T01:33:10Z"
     },
     {
       "number": 326,
@@ -854,7 +873,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:28Z"
+      "updatedAt": "2026-11-30T01:20:07Z"
     },
     {
       "number": 327,
@@ -867,7 +886,7 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:27Z"
+      "updatedAt": "2026-11-30T01:21:34Z"
     },
     {
       "number": 331,
@@ -878,9 +897,9 @@
       "baseBranch": "codex/fusion-saved-named-cameras",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:27Z"
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-30T01:24:27Z"
     },
     {
       "number": 337,
@@ -891,9 +910,9 @@
       "baseBranch": "codex/fusion-saved-material-properties",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:26Z"
+      "updatedAt": "2026-11-30T01:25:57Z"
     },
     {
       "number": 336,
@@ -917,9 +936,9 @@
       "baseBranch": "codex/fusion-saved-config-envelope",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:26Z"
+      "updatedAt": "2026-11-30T01:27:24Z"
     },
     {
       "number": 344,
@@ -932,8 +951,7 @@
       "isDraft": false,
       "reviewDecision": "changes-requested",
       "checksState": "failing",
-      "updatedAt": "2026-11-27T17:31:25Z",
-      "Observation": "PR344 alone refreshed during its planning-link repair; other entries retain their recorded snapshot observations"
+      "updatedAt": "2026-11-30T01:30:22Z"
     },
     {
       "number": 341,
@@ -944,9 +962,9 @@
       "baseBranch": "codex/fusion-distinct-material-appearances",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:25Z"
+      "updatedAt": "2026-11-30T01:28:39Z"
     },
     {
       "number": 329,
@@ -1050,7 +1068,7 @@
       "isDraft": false,
       "reviewDecision": null,
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:21Z"
+      "updatedAt": "2026-11-29T23:19:18Z"
     },
     {
       "number": 345,
@@ -1085,11 +1103,11 @@
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-attributed-active-brep",
       "baseBranch": "codex/sw-active-partition-vertex-read",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:20Z"
+      "updatedAt": "2026-11-29T23:19:05Z"
     },
     {
       "number": 244,
@@ -1119,16 +1137,16 @@
     },
     {
       "number": 410,
-      "title": "feat(review): add native inline findings and advisory approvals",
+      "title": "feat(review): add free webhook dispatch and fast mention-only reviews",
       "url": "https://github.com/TryUniCAD/Kit/pull/410",
       "author": "jdharcourt",
       "headBranch": "feat/reviewer-inline-findings-20261128",
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "pending",
-      "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702"
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-29T11:02:45Z"
     },
     {
       "number": 401,
@@ -1138,10 +1156,10 @@
       "headBranch": "feat/reviewer-live-smoke-20261128",
       "baseBranch": "main",
       "state": "closed",
-      "isDraft": false,
-      "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T22:14:38Z"
+      "isDraft": true,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-11-29T11:51:46Z"
     },
     {
       "number": 408,
@@ -1154,7 +1172,7 @@
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "failing",
-      "VerificationRevision": "f23994a8f3e47fed26970fe7ebff5298d3ab2f4f"
+      "updatedAt": "2026-11-28T19:59:05Z"
     },
     {
       "number": 407,
@@ -1166,8 +1184,8 @@
       "state": "merged",
       "isDraft": false,
       "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-28T18:02:03Z"
+      "checksState": "failing",
+      "updatedAt": "2026-11-28T18:47:22Z"
     },
     {
       "number": 402,
@@ -1297,7 +1315,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:12Z"
+      "updatedAt": "2026-11-27T17:31:12Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 394,
@@ -1310,7 +1329,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:12Z"
+      "updatedAt": "2026-11-27T17:31:12Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 158,
@@ -1323,7 +1343,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "failing",
-      "updatedAt": "2026-11-27T17:29:27Z"
+      "updatedAt": "2026-11-27T17:29:27Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 391,
@@ -1336,7 +1357,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T16:43:56Z"
+      "updatedAt": "2026-11-27T16:43:56Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 387,
@@ -1349,7 +1371,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:40:07Z"
+      "updatedAt": "2026-11-27T15:40:07Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 390,
@@ -1362,7 +1385,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:37:49Z"
+      "updatedAt": "2026-11-27T15:37:49Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 386,
@@ -1375,7 +1399,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:26:41Z"
+      "updatedAt": "2026-11-27T15:26:41Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 388,
@@ -1388,7 +1413,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:24:13Z"
+      "updatedAt": "2026-11-27T15:24:13Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 389,
@@ -1401,7 +1427,8 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T15:22:45Z"
+      "updatedAt": "2026-11-27T15:22:45Z",
+      "ObservedOn": "2026-11-29"
     },
     {
       "number": 375,
@@ -1414,7 +1441,21 @@
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T13:32:04Z"
+      "updatedAt": "2026-11-27T13:32:04Z",
+      "ObservedOn": "2026-11-29"
+    },
+    {
+      "number": 416,
+      "title": "fix: give reviewers complete immutable source access and verified caching",
+      "url": "https://github.com/TryUniCAD/Kit/pull/416",
+      "author": "jdharcourt",
+      "headBranch": "fix/reviewer-complete-context-root-20261129",
+      "baseBranch": "main",
+      "state": "merged",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-11-30T01:27:42Z"
     }
   ]
 }
