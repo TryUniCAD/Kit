@@ -132,6 +132,7 @@ flowchart LR
   A05 --> A11b-GeneratedSnapshot20261126
   A05c-FusionLegacyAppearanceDescriptor20261126["A05c-FusionLegacyAppearanceDescriptor20261126: Fusion legacy appearance declaration and logical property streams"]
   A05 --> A05c-FusionLegacyAppearanceDescriptor20261126
+  ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
