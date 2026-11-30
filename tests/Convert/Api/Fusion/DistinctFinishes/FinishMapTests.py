@@ -1,7 +1,7 @@
 from pathlib import Path as FilePath
 
 from tests.Convert.Api.Fusion.DistinctFinishes.PrepareFinReq import PrepareFinReq
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedMaterials.CheckMapIntake import CheckMapIntake
 
 

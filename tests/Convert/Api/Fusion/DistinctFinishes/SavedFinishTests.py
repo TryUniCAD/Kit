@@ -7,7 +7,7 @@ from convert import open_document as OpenDocument
 from convert.Formats.Fusion.MaterialCodec.Models.ColorValue import ColorValue
 from tests.Convert.Api.Fusion.DistinctFinishes.PrepareFinReq import PrepareFinReq
 from tests.Convert.Api.Fusion.DistinctFinishes.ReadFinishPair import ReadFinishPair
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 
 
 # a fresh process must regenerate both independent finishes from the single persisted request
