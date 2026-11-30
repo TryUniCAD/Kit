@@ -15,15 +15,15 @@ def CheckBudgetNote(TmpPath: Path, CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
     ConfigPath = TmpPath / ".agents/skills/standard-pr-practice"
     ConfigPath.mkdir(parents=True)
-    (ConfigPath / "ReviewBot.json").write_bytes(
+    _ = (ConfigPath / "ReviewBot.json").write_bytes(
         (RootPath / ".agents/skills/standard-pr-practice/ReviewBot.json").read_bytes()
     )
     for Folder in ("ReviewRequest", "ReviewInput", "ReviewUsage"):
         (TmpPath / Folder).mkdir()
-    (TmpPath / "ReviewRequest/Event.json").write_text(
+    _ = (TmpPath / "ReviewRequest/Event.json").write_text(
         JsonTools.dumps({"issue": {"number": 7}})
     )
-    (TmpPath / "ReviewInput/Context.json").write_text(
+    _ = (TmpPath / "ReviewInput/Context.json").write_text(
         JsonTools.dumps(
             {
                 "evidence": {
@@ -35,7 +35,7 @@ def CheckBudgetNote(TmpPath: Path, CaseName: str) -> None:
             }
         )
     )
-    (TmpPath / "ReviewUsage/Usage.json").write_text(
+    _ = (TmpPath / "ReviewUsage/Usage.json").write_text(
         JsonTools.dumps({"status": "budget_exhausted"})
     )
     NoticeFixture(TmpPath)
