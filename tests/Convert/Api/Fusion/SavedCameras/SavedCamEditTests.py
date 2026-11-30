@@ -3,7 +3,7 @@ from typing import cast as CastValue
 
 from tests.Convert.Api.Fusion.SavedCameras.EditCamRequest import EditCamRequest
 from tests.Convert.Api.Fusion.SavedCameras.ReadCamViews import ReadCamViews
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedCuboid.SavedCases import KSavedCases
 from tests.Convert.Api.Fusion.SavedCuboid.SavedSource import SavedSource
 
