@@ -4,10 +4,10 @@ from pathlib import Path as FilePath
 from pytest import approx as NearValue, mark as MarkTests
 
 from convert import open_document as OpenDocument
-from tests.Convert.Api.Fusion.SavedCuboid.LabelSavedParam import LabelSavedParam
-from tests.Convert.Api.Fusion.SavedCuboid.ReadParamRoles import ReadParamRoles
-from tests.Convert.Api.Fusion.SavedCuboid.ReadParamSem import ReadParamSem
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.LabelSavedParam import LabelSavedParam
+from tests.Convert.Api.Fusion.SavedParameters.ReadParamRoles import ReadParamRoles
+from tests.Convert.Api.Fusion.SavedParameters.ReadParamSem import ReadParamSem
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedCuboid.SavedCase import SavedCase
 from tests.Convert.Api.Fusion.SavedCuboid.SavedCases import KSavedCases
 from tests.Convert.Api.Fusion.SavedCuboid.SavedSource import SavedSource
