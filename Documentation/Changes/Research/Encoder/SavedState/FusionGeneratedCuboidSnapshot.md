@@ -4,18 +4,18 @@ The research generator creates a new fixed-corner cuboid and its three-root snap
 
 ## Use
 
-Use the [source-free cuboid request schema](FusionSourceFreeCuboid.md#usage). Run the generator with Python 3.14 and the checkout SDK available from `src`. Choose a new `.f3d` output path.
+Use the [source-free cuboid request schema](../FusionSourceFreeCuboid.md#usage). Run the generator with Python 3.14 and the checkout SDK available from `src`. Choose a new `.f3d` output path.
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path src).Path
 python -B re/Fusion/GeneratedSnapshot/GenerateSnapshot.py Request.json Candidate.f3d --written-at 1795564800
 ```
 
-The receipt identifies the exact request, archive and snapshot member. It records the tool solid, profile region and sketch sheet IDs. Three zero address entries are emitted within this generator's experimental scope. The previous [saved archive measurements](../../../../re/Fusion/SavedCuboidSnapshot/SnapshotAddressContrast.md) observed native regeneration from zero values on two existing owner graphs.
+The receipt identifies the exact request, archive and snapshot member. It records the tool solid, profile region and sketch sheet IDs. Three zero address entries are emitted within this generator's experimental scope. The previous [saved archive measurements](../../../../../re/Fusion/SavedCuboidSnapshot/SnapshotAddressContrast.md) observed native regeneration from zero values on two existing owner graphs.
 
 ## Verification
 
-The new path uses the existing strict version-2 reader and its [snapshot ownership rules](FusionCuboidSnapshotOwnership.md). It writes the requested asset title to `documentName` and requires the strict neutral configuration title to match before publication.
+The new path uses the existing strict version-2 reader and its [snapshot ownership rules](../FusionCuboidSnapshotOwnership.md). It writes the requested asset title to `documentName` and requires the strict neutral configuration title to match before publication.
 
 Separate generated archives for the 15.9 mm baseline and 24.7 mm height edit passed strict SDK readback and persisted JSON equality. The public configuration retained the requested title. The sketch and extrusion names and complete feature timeline survived JSON reload. Both snapshot payloads were byte-identical to their pre-repair versions, and the earlier archive digests were verified separately.
 
@@ -33,7 +33,7 @@ A separate check ran three fresh CLI processes in 27.134 seconds. Each process s
 
 The full saved-cuboid compatibility roster passed all 52 cases in 72.34 seconds on the frozen code revision `382af3ea57c5fdbe74b8271c9cb6711aa96ec18a`. This included the passive root order check and both new snapshot generation integration cases.
 
-The title repair follows the [asset-title rule](../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionSnapshotAssetTitle.md). The [member path](../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionSnapshotMemberPrefix.md) and [parameter observer order](../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionSnapshotParameterObservers.md) describe two further boundaries exercised by this generator.
+The title repair follows the [asset-title rule](../../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionSnapshotAssetTitle.md). The [member path](../../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionSnapshotMemberPrefix.md) and [parameter observer order](../../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionSnapshotParameterObservers.md) describe two further boundaries exercised by this generator.
 
 ## Limits
 

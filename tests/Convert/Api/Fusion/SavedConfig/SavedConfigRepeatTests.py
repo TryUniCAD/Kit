@@ -4,7 +4,7 @@ from pathlib import Path as FilePath
 from convert import open_document as OpenDocument
 from interchange import CadDocument
 from tests.Convert.Api.Fusion.SavedConfig.ReadConfigRoles import ReadConfigRoles
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedCuboid.SavedCases import KSavedCases
 from tests.Convert.Api.Fusion.SavedCuboid.SavedSource import SavedSource
 
