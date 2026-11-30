@@ -1530,7 +1530,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.AutoConstrainResultTypes | AutoConstrainResultTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.AutoLookAtSketchSettings | AutoLookAtSketchSettings | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBodies | BRepBodies | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBody | BRepBody | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBody | BRepBody | A11b-GeneratedSnapshot20261126 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepBodyDefinition | BRepBodyDefinition | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepCell | BRepCell | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.BRepCells | BRepCells | Unmapped — check current claims |

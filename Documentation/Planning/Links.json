@@ -280,6 +280,23 @@
       }
     },
     {
+      "ScopeId": "fusion:api:adsk.fusion.BRepBody",
+      "TaskId": "A11b-GeneratedSnapshot20261126",
+      "Boundary": "One independently generated fixed-corner cuboid snapshot and reciprocal owners only; no complete BRepBody, saved-source writing or native acceptance claim",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+          "Revision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "fusion:api:adsk.core.Appearance",
       "TaskId": "A05c-FusionLegacyAppearanceDescriptor20261126",
       "Boundary": "Untextured GenericSchema legacy definition and instance logical streams only; full schema/package generation, resource and alias semantics, native and held-out acceptance remain open",
@@ -1167,11 +1184,30 @@
       }
     },
     {
+      "Id": "A11b-GeneratedSnapshot20261126",
+      "Name": "Independent fixed-corner Fusion snapshot research",
+      "Status": "blocked",
+      "Owner": "Stephen316 original delivery; jdharcourt bounded merge and evidence repair",
+      "Agent": "T3 Code Codex session 7c7c9f21-c0a8-4401-9e6b-f585d2f09669",
+      "Runner": "OpenAI",
+      "Parent": "A11b",
+      "Dependencies": [
+        "A05"
+      ],
+      "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+      "Branch": "codex/fusion-generated-snapshot",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/318",
+      "Exit": "Independently generated snapshot preserves the bounded requested geometry, owner graph and JSON state; current-head CI and configured approval. Native qualification separately requires auditable raw controls, measurements, edits and save/reopen evidence. Full graphics, previews, face selection and public publication remain open.",
+      "Blocker": "Original twelve stage receipts and bound artifacts not recovered; historical native claims unverified_missing_originals. Native project status, Agent/Runner and assignee synchronization pending because authenticated token lacks read:project. No native host reserved or capture performed.",
+      "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+      "VerificationRevision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+    },
+    {
       "Id": "A05c-FusionLegacyAppearanceDescriptor20261126",
       "Name": "Fusion legacy appearance declaration and logical property streams",
       "Status": "blocked",
       "Owner": "Fusion encoder swarm worker 3; verified delivery author Stephen316",
-      "Agent": "Historical Fusion encoder swarm worker 3; bounded merge follow-up Codex session t3-10ae21c3-ad5226f86b82651c",
+      "Agent": "T3 Code Codex session t3-200d02f6-b33e332937145a5b; bounded PR 344 integration repair",
       "Runner": "OpenAI",
       "Parent": "A05",
       "Dependencies": [

@@ -12,13 +12,13 @@ python -B re/Fusion/SavedParameterBindings/PrepareRequest.py Original.f3d Reques
 python -B re/Fusion/SavedParameterBindings/GenerateSavedCuboid.py Request.json Candidate.f3d
 ```
 
-The request carries the three user drivers and four model parameters in saved table order. It retains each parameter's name, expression, unit, value and identified owner role. The generator creates its own object identities and reconnects the named parameters to the correct sketch or extrusion. See [why names alone cannot determine roles](../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionModelParameterRoles.md).
+The request carries the three user drivers and four model parameters in saved table order. It retains each parameter's name, expression, unit, value and identified owner role. The generator creates its own object identities and reconnects the named parameters to the correct sketch or extrusion. See [why names alone cannot determine roles](../../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionModelParameterRoles.md).
 
 Both commands refuse an occupied destination and print JSON receipts. The first receipt records the source and request hashes. The generator reports the request, candidate and generated snapshot hashes, analytical volume and strict SDK checks.
 
 ## Verification
 
-Fresh CLI processes prepared and regenerated all four [saved cuboid controls](../../../../re/Fusion/SavedCuboidRoundTrip/Corpus) after the staged source files were removed. The generated candidates passed strict version-2 readback, public JSON round-trip and exact lower typed re-emission. The two measured parameter families kept their seven ordered rows, dimensions, extrusion and taper references, with a matching analytic cuboid and generated snapshot. The edited control produced byte-identical output in a second fresh process using a different destination name.
+Fresh CLI processes prepared and regenerated all four [saved cuboid controls](../../../../../re/Fusion/SavedCuboidRoundTrip/Corpus) after the staged source files were removed. The generated candidates passed strict version-2 readback, public JSON round-trip and exact lower typed re-emission. The two measured parameter families kept their seven ordered rows, dimensions, extrusion and taper references, with a matching analytic cuboid and generated snapshot. The edited control produced byte-identical output in a second fresh process using a different destination name.
 
 | Saved case | Generated archive SHA-256 |
 | --- | --- |

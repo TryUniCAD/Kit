@@ -447,7 +447,36 @@ The [change entry](../../Changes/Research/Readers/Fusion/FusionDecodeEfficiency.
 
 The Codex Fusion encoder worker owns this active task on `codex/fusion-saved-cuboid-roundtrip`.
 [PR #299](https://github.com/TryUniCAD/Kit/pull/299) delivers the read-only reader and is checking.
+Merge follow-up for native stack 350 is owned by jdharcourt through Codex session
+`t3-10ae21c3-ad5226f86b82651c` on `fix/merge-stack-350-20261129`.
+Its bounded scope is conflict, CI and configured-review repair followed by authorized native queue acceptance
+for PR #299 and stack members #303, #307, #313, #318, #326, #327, #331, #333, #337, #341 and #344.
+The existing research owner and native-resource claims remain in place; this follow-up uses no CAD host.
+The merge exit requires each delivery to be verified merged into main after its applicable gates pass.
+Main `7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61` is integrated through regenerated planning outputs.
+The subsequent `54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e` main update includes the merged complete-source reviewer repair from PR #416.
+Its two generated planning conflicts were reconstructed with the unchanged trusted generator.
+The capture preparation repair preserves requested decimal text rather than first rounding to a float.
+Live organization-project synchronization is pending because the available token lacks project scope.
 The saved-graph writer and independent native acceptance remain open.
+The [saved cuboid display-order contrast](../../Changes/Research/Encoder/FusionSavedCuboidDisplayOrder.md)
+regenerates the history association from persisted typed JSON for two measured source states.
+The [height-edit leaf bounds probe](../../Changes/Research/Encoder/FusionSavedCuboidHeightLeafBounds.md)
+matched 18 role-bound display leaves across three saved height changes.
+The [generated body graphics contrast](../../Changes/Research/Encoder/FusionGeneratedCuboidBodyScene.md)
+combines source-free authored parts with an owner-bound scene on three requests.
+The [strict JSON height-edit probe](../../Changes/Research/Encoder/FusionStrictSavedCuboidHeightEdit.md)
+reproduces the frozen edited bytes after complete original-state verification.
+The [face material journal codec](../../Changes/Research/Encoder/FusionFaceMaterialJournalAttribute.md)
+retains measured owner and tag links without enabling public face-style admission.
+The [fixed corner line normal repair](../../Changes/Fusion/Adapter/FusionFixedCuboidPlaneSense.md)
+admits five additional exact native archives through strict readback.
+The [typed face appearance owner](../../Changes/Research/Encoder/FusionFaceAppearanceOwner.md) preserves exact reference records in three styled saves.
+The same-source scene omission reopened with matching camera, face appearance and pixels. The generated graphics candidate stalled during native import.
+The [fixed cuboid face appearance reader](../../Changes/Fusion/Adapter/FusionSavedCuboidFaceAppearance.md) verifies strict SDK and CLI preservation of the measured styled cases.
+The [resaved parameter observer rule](../../Changes/Fusion/Adapter/FusionFixedCuboidResavedObservers.md) verifies all six native edited and restored archives through strict SDK and CLI JSON. The shared integration suite covers the exact native fixture, five malformed observer contrasts and the ordinary authoring process.
+Three exact independently generated scene-free cuboids passed the native geometry lifecycle. Viewport picking, extended presentation, previews and styled candidate acceptance remain open.
+This is partial writer evidence. Saved-scene generation, material and preview preservation, and the held-out writer exit remain open.
 Dependencies are A05c, A11c, and the [research round-trip command in PR #297](https://github.com/TryUniCAD/Kit/pull/297).
 The scope is the supported vendor-resaved constrained cuboid family.
 The exit requires exact saved-state reading and deterministic native generation from JSON alone.
@@ -559,6 +588,8 @@ A06b/A07 proof, complete donor-free generation and licensed load, independent ed
 | -------- | ----------------------------------------------------------------------------- | ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A11a     | Explicit directly owned dimensions in the scoped positive-XY Boss constructor | jdharcourt | checking | The [real-stage authoring composition](../../Changes/Fusion/Authoring/FusionDirectDimensionAuthoring.md) replaces temporary profile changes and shared-function replacement; hosted Boss and historical Origin process execution remains required |
 | A11b     | Native writing from qualified portable graphs                                 | jdharcourt | blocked  | A06b/A09 evidence, complete required-semantic admission and licensed target acceptance remain required; the public writer guard remains enforced                                                                                                  |
+
+The [#318 generated snapshot lifecycle](../../Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md) is owned by Stephen316 and depends on the saved snapshot ownership work in [#313](https://github.com/TryUniCAD/Kit/pull/313). The historical index reports twelve native stages and nine strict saved-file readbacks, but the original receipts and their storage location have not been recovered. Native geometry, driving-edit and material qualification is blocked pending recovery and audit or a new measured campaign. Graphics, preview, face selection and public publication remain A11b exit requirements. The index retains reported identities and summaries only; its status is unverified_missing_originals.
 
 The [source-derived Boss probe](../../Changes/Research/Readers/Comparison/FusionSourceBossProbe.md) retains four measured discovery controls and the exact parameter, geometry, material and archive checks.
 The reported separate 37 × 21 × 11 mm feasibility case supports the composition change, not native application acceptance of this revision.
@@ -1047,3 +1078,22 @@ No shared decoder, worker or production support boundary changes.
 Exit requires sealed native hashes, independent edit/restore/rebuild/save/reopen measurements with healthy controls, deterministic committed-file comparisons and current-head CI and review.
 Full support-provider semantics, general reconstruction, independently edited axis/profile drivers and editable cross-format acceptance remain unfinished.
 This child does not close B02–B05 or infer unsupported grammar from absent public projection.
+
+## A11b-GeneratedSnapshot20261126: independent snapshot research
+
+Task `A11b-GeneratedSnapshot20261126` retains Stephen316 as original delivery owner.
+The bounded merge and evidence repair is owned by jdharcourt, T3 Code Codex
+session `7c7c9f21-c0a8-4401-9e6b-f585d2f09669`, runner OpenAI.
+Delivery is [PR #318](https://github.com/TryUniCAD/Kit/pull/318), branch
+`codex/fusion-generated-snapshot`, dependent on #313 and A05c under A11b.
+Status is blocked: native receipts and their storage location remain unrecovered.
+The generated request/snapshot and strict JSON process evidence remains bounded
+to producer `382af3ea57c5fdbe74b8271c9cb6711aa96ec18a`; the historical
+native summary is unverified and does not close qualification.
+The exit requires current-head CI and configured approval for the bounded
+research delivery, and separately audited raw controls, native measurements,
+independent edits and save/reopen evidence for native qualification.
+Full graphics, previews, face selection and public publication remain open.
+No CAD resource is reserved. Native project status, runtime and assignee sync
+remain pending because the authenticated token lacks read:project.
+The explicit planning claim is retained in Links.json.

@@ -7,7 +7,7 @@ from convert.adapters.Fusion.Native.Graph.GraphChecks import ResolveField
 from convert.adapters.Fusion.Native.Graph.SelectExtrusion import SelectExtrusion
 from convert.Formats.Fusion.DocumentCodec.ReadDocument import ReadDocument
 from interchange import CadDocument
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedMaterials.GenMappedBody import GenMappedBody
 
 

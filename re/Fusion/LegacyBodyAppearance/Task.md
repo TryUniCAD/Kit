@@ -9,7 +9,7 @@
 | Merge follow-up | jdharcourt through Codex session `t3-10ae21c3-ad5226f86b82651c`; planning and authorized queue/merge repairs only, with no native CAD resource claim. |
 | Project synchronization | Pending: the available credential lacks `read:project`, so native Status, Agent, Runner and project assignees could not be read or updated. The repository task remains blocked for its complete scope. |
 | Status | Property-stream process verification passed. Complete descriptor and package emission remain blocked. |
-| Delivery | [PR #344](https://github.com/TryUniCAD/Kit/pull/344), `codex/fusion-legacy-appearance-descriptor`, based on [PR #341](https://github.com/TryUniCAD/Kit/pull/341) at `679e0d61d507365c77a11950a67da38b840ca550`. |
+| Delivery | [PR #344](https://github.com/TryUniCAD/Kit/pull/344), `codex/fusion-legacy-appearance-descriptor`, based on [PR #341](https://github.com/TryUniCAD/Kit/pull/341) at `d526bdaefe01a0b1955057e9986b83ad7150d1fb`. |
 | Dependencies | A05c source qualification, strict `FusionReader` and `FusionCensus`, the established material value codec, and the distinct-owner model from [PR #337](https://github.com/TryUniCAD/Kit/pull/337). |
 | Owned paths | `re/Fusion/LegacyBodyAppearance/`, dedicated `tests/Convert/Api/Fusion/LegacyAppearance/` cases and the dedicated research change and gotcha pages. |
 | Property-stream exit | Drive the two actual SDK logical streams from independently authored, named typed values in fresh processes. Verify all 48 ordered values and the exact binary64 and absence representations. Compare independently to real decoded native field vectors, exercise malformed requests and the connected control, and retain all source admission guards. |
@@ -28,3 +28,5 @@
 The strict five-file discovery run produced a census with zero partial or failed results. Its SHA-256 is `494297a808ecf160108264b514c6ab6f2cbbc3ad1db4732755f7ba75882d1925`. The property task cannot promote resource paths, sampled defaults or descriptor XML into a writer. Native application acceptance and historical texture or graphics generation stay outside this increment.
 
 Local compatibility evidence covers three real process cases in 20.57 seconds. The native field vectors came from the actual Protein record chains and agree with the strict persisted JSON on five discovery archives. The independently authored request reproduced both logical streams byte for byte. A change to glossiness affected only its decoded value. These measurements leave the complete descriptor and native exits open.
+
+PR 344 integration follow-up: T3 Code Codex session `t3-200d02f6-b33e332937145a5b` preserves the legacy claim and integrates the current PR 341 dependency. Native project synchronization remains pending for missing `read:project`; no native acceptance is claimed.

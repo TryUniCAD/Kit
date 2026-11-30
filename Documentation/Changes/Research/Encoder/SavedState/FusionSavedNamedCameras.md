@@ -30,6 +30,6 @@ The source projection rejected shared cameras and populated active viewport stat
 
 ## Limits
 
-The measured camera profile uses projection `1`, automatic focus and an unmodifiable named view. Depth of field and mirroring are disabled. The request keeps the stored camera values without normalizing vectors or interpreting their units. Active viewport, default home, scene orientation and renderer settings remain separate. Read the [named view and viewport gotcha](../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionNamedViewDefaults.md) for the distinction.
+The measured camera profile uses projection `1`, automatic focus and an unmodifiable named view. Depth of field and mirroring are disabled. The request keeps the stored camera values without normalizing vectors or interpreting their units. Active viewport, default home, scene orientation and renderer settings remain separate. Read the [named view and viewport gotcha](../../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionNamedViewDefaults.md) for the distinction.
 
 The previous cuboid parameter restrictions still apply. The experiment leaves whole saved-source admission, full appearance and material state, visibility, selection, configured designs and direct Fusion verification open. The strict version-2 read-only contract remains in effect.

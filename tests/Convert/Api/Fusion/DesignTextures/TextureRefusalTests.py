@@ -6,7 +6,7 @@ from convert.adapters.Fusion.Bridge.CheckContract import CheckContract
 from convert.Formats.Fusion.DocumentCodec.ReadDocument import ReadDocument
 from tests.Convert.Api.Fusion.DesignTextures.RunTexture import RunTexture
 from tests.Convert.Api.Fusion.DesignTextures.TextureCase import TextureCase
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 from tests.Convert.Api.Fusion.SavedMaterials.GenMappedBody import GenMappedBody
 
 
