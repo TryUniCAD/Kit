@@ -1249,7 +1249,7 @@
     },
     {
       "Id": "Pr404QueueSecurity",
-      "Name": "Repair PR 404 inherited queue security and process fixtures",
+      "Name": "Repair PR 404 queue gates and embedded assembly mesh filtering",
       "Status": "active",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
@@ -1260,7 +1260,7 @@
       "Branch": "codex/solidworks-assembly-tessellation",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/404",
       "Exit": "Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required",
-      "Blocker": "Current-head remote CI and configured review pending; reviewer spending limit unchanged; native project sync unavailable"
+      "Blocker": "Embedded and linked archive SDK cases passed locally; current-head CI and configured review pending; native project sync unavailable"
     }
   ],
   "Dependencies": {

@@ -55,6 +55,14 @@ def FilterDocument(
     if AssemblyValue is not None:
         AssemblyValue = ReplaceValue(
             AssemblyValue,
+            definitions=(
+                AssemblyValue.definitions
+                if IncludeMesh
+                else tuple(
+                    ReplaceValue(Definition, mesh_ids=())
+                    for Definition in AssemblyValue.definitions
+                )
+            ),
             documents=tuple(
                 ReplaceValue(
                     ComponentValue,

@@ -17,3 +17,7 @@ third case verifies mesh omission in a linked assembly with its own cache.
 
 See the [SDK options](../../../../Reference/Overview/ApiReference.md) and the
 [cache evidence gotcha](../../../../Gotchas/Conversion/Solidworks/Readers/AssemblyTessellationOptOut.md).
+
+The embedded `Kit/Interchange` reader path now clears component-definition mesh references through the shared recursive document filter. This covers linked embedded assemblies as well as the native assembly path. New SDK/archive integration cases embed existing source documents without donor templates and require default strict reads, mesh omission, unchanged component instances and valid references throughout linked assemblies. They do not establish native CAD conversion acceptance. Current-head remote results remain pending.
+
+The two new embedded/archive SDK cases passed in 23.94 seconds with the task checkout explicitly selected on `PYTHONPATH`. The same cases first reproduced the original missing-mesh validation failures through an unchanged filter in a different editable checkout. Scoped Pyright passed. [Editable checkout gotcha](../../../../Gotchas/Development/Worktrees/SharedUvEditablePath.md). Fresh remote CI and configured approval remain required.

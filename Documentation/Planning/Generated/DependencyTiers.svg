@@ -213,7 +213,7 @@
 <text x="16" y="2368">ReviewerAuthorizedLimits · Authorize one-dollar reviews and forty-dollar da…</text>
 <text x="16" y="2382" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="610.0" y="2357" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerAuthorizedLimits: Parallel reviewers retain hard 100-cent run reservations and a shared 4000-cent daily pool; reached caps publish deduplicated bot comments without approval; trusted deployment and resumed current-head reviews verified</title></rect>
-<text x="16" y="2404">Pr404QueueSecurity · Repair PR 404 inherited queue security and process fix…</text>
+<text x="16" y="2404">Pr404QueueSecurity · Repair PR 404 queue gates and embedded assembly mesh f…</text>
 <text x="16" y="2418" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="610.0" y="2393" width="62.0" height="22" rx="2" fill="#9b773f"><title>Pr404QueueSecurity: Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required</title></rect>
 </g></svg>
