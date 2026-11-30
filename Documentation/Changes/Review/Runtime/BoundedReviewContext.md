@@ -1,8 +1,8 @@
 # Cache complete review context and enforce a shared budget
 
-Reviews remain paused at the owner's request. Both review workflows are disabled,
-`ACCOUNT_REVIEW_ENABLED` is false, and restart capacity is one. This repair does not
-start a live model or re-enable reviews.
+PR #428 merged as `ccd3e28ac6c300805a2da2f723d6cc6207d5de19`. The owner authorized a
+controlled restart and budget verification. Restart capacity remains one and automatic
+review dispatch remains disabled while the first live review is checked.
 
 ## Measured cause
 
@@ -77,7 +77,10 @@ Existing candidate process coverage is extended for UTF-8 and binary fidelity, s
 full policy prefixes, complete source availability, live container stopping, safe usage
 retention, a shared multi-worker ledger and rejection of invalid shared state.
 Pinned-client compatibility uses a local simulated provider, not the account service.
-Remote exact-revision checks and process execution remain pending. No live model was
-started for this repair. Bot approval remains deliberately unavailable during the pause;
-no review mention will be posted. Actual hosted cache savings require an explicitly
-authorized bounded restart. Native project synchronization lacks project scopes.
+All 68 PR checks passed on `c582aea9ac9e1e96a7cc9e3d7195aaa756173bcf`. The owner-authorized
+process run passed all 11 cases in 2.85 seconds on 2026-11-30 using Python 3.14.6 and
+pytest 9.1.1. The tested runtime and fixture bytes exactly match the merged revision.
+The command was `uv run --locked --no-sync python -m pytest tests/Policy/ReviewPublication/BudgetProcessTests.py tests/Policy/ReviewPublication/UsageProcessTests.py -q`.
+These process cases use simulated clients and do not spend account model allowance.
+Live budget settlement and hosted cache savings remain unverified until the controlled
+canary finishes. Native project synchronization lacks project scopes.
