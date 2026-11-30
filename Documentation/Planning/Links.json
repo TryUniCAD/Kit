@@ -1114,7 +1114,9 @@
       "Area": "Infrastructure",
       "Exit": "Bounded allowlisted event and ledger metadata retained on success and failure with process integration evidence; model settings and approval gates unchanged",
       "Blocker": "Native project synchronization pending unavailable project access; real model execution requires protected CI runtime",
-      "Verification": "12 process integration checks passed locally including bounded malicious output filtering and unchanged bundle and report validation; configured review and remote CI pending"
+      "Verification": "12 process integration checks passed locally including bounded malicious output filtering and unchanged bundle and report validation; configured review and remote CI pending",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/421",
+      "EvidenceRevision": "05fdc8355525120bbd2de02da4360a527443a932"
     }
   ],
   "Dependencies": {
