@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from decimal import Decimal
 from hashlib import sha256
 import json
 from math import isclose, prod
@@ -30,6 +31,10 @@ def near(actual, expected):
     return isclose(actual, expected, rel_tol=1e-8, abs_tol=1e-8)
 
 
+def millimeter_expression(value):
+    return f"{Decimal(str(value)):f} mm"
+
+
 def point(x, y, z=0.0):
     return adsk.core.Point3D.create(x, y, z)
 
@@ -51,9 +56,9 @@ def author(document, dims_mm, anchor_mode, offset_mm=(0.0, 0.0)):
     design.designType = adsk.fusion.DesignTypes.ParametricDesignType
     root = design.rootComponent
     for name, value in zip(("kitWidth", "kitDepth", "kitHeight"), dims_mm, strict=True):
-        require(design.userParameters.add(name, adsk.core.ValueInput.createByString(f"{value:g} mm"), "mm", "") is not None, f"Could not add {name}")
+        require(design.userParameters.add(name, adsk.core.ValueInput.createByString(millimeter_expression(value)), "mm", "") is not None, f"Could not add {name}")
     x, y = (value / 10.0 for value in offset_mm)
-    width, depth, _ = (value / 10.0 for value in dims_mm)
+    width, depth, _ = (float(value) / 10.0 for value in dims_mm)
     sketch = root.sketches.add(root.xYConstructionPlane)
     sketch.name = "Encoder Rectangle"
     lines = sketch.sketchCurves.sketchLines
@@ -165,7 +170,7 @@ def observe(app, design):
 
 
 def check(state, dims_mm, mode, offset_mm=(0.0, 0.0)):
-    width, depth, height = (value / 10.0 for value in dims_mm)
+    width, depth, height = (float(value) / 10.0 for value in dims_mm)
     left, low = (value / 10.0 for value in offset_mm)
     sketch, body = state["sketch"], state["body"]
     require(not state["configured_design"], "Expected the local unconfigured design")
@@ -261,7 +266,7 @@ def capture(config_path):
         checkpoint()
 
     def change_height(design, height):
-        design.userParameters.itemByName("kitHeight").expression = f"{height:g} mm"
+        design.userParameters.itemByName("kitHeight").expression = millimeter_expression(height)
         require(design.computeAll(), "Height edit did not rebuild")
 
     control_dims = (37.0, 16.0, 8.0)
