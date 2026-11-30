@@ -29,4 +29,4 @@ The historical measurements confirm one body on each source, 8,000 mm³ volume a
 
 This is an offline admission evidence result. Full typed body linkage, independent source inventory, default candidate B-rep, native edit and save/reopen, held-out generalization and public conversion qualification remain open. No vendor application, model calls or production code changes occurred during this investigation.
 
-[Independent generated SOLIDWORKS readback](../../Encoder/ConstrainedBossSdkReadback.md) · [A13 ownership register](../../../../Reference/Research/AutomationSteps.md)
+[Independent generated SOLIDWORKS readback](../../Encoder/ConstrainedBoss/ConstrainedBossSdkReadback.md) · [A13 ownership register](../../../../Reference/Research/AutomationSteps.md)
