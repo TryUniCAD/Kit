@@ -90,7 +90,11 @@ assembly controls. It omits returned meshes when the caller disables tessellatio
 and preserves the cached evidence required for source resolution.
 The exit requires valid public SDK results for path, isolated bytes, and linked
 assemblies, plus current revision CI and configured review. Three focused SDK
-integration cases passed on Python 3.14.6. Merge-group acceptance remains separate.
+integration cases passed on Python 3.14.6. The bounded reviewer repair is owned by
+jdharcourt under `Pr404QueueSecurity`: the shared recursive filter also clears mesh
+references from embedded and linked embedded assembly definitions. Two additional
+SDK/archive integration cases passed against the repaired checkout. Fresh revision
+CI and configured review remain pending; merge-group acceptance remains separate.
 [Change entry](../Changes/Solidworks/Inspection/Assemblies/SolidworksAssemblyTessellation.md)
 
 ### B10-RunDefaults
