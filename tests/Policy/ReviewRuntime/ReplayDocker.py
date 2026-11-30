@@ -5,6 +5,20 @@ import time as TimeTools
 from pathlib import Path
 
 
+# fixture report writes require exact supported destinations without command line path construction
+def WriteReport() -> None:
+    for Attempt in range(64):
+        if (
+            SysTools.argv[SysTools.argv.index("--output-last-message") + 1]
+            == f"/output/Report-{Attempt}.json"
+        ):
+            _ = Path(f"ReviewOutput/Report-{Attempt}.json").write_text(
+                '{"complete":false}'
+            )
+            return
+    raise ValueError("Unexpected fixture report destination")
+
+
 # a process transport fixture exercises production capture without a model account or docker daemon
 def ReplayDocker() -> None:
     if SysTools.argv[1] == "stop":
@@ -69,17 +83,7 @@ def ReplayDocker() -> None:
                 },
             }
         ]
-        for Attempt in range(64):
-            if (
-                SysTools.argv[SysTools.argv.index("--output-last-message") + 1]
-                == f"/output/Report-{Attempt}.json"
-            ):
-                _ = Path(f"ReviewOutput/Report-{Attempt}.json").write_text(
-                    '{"complete":false}'
-                )
-                break
-        else:
-            raise ValueError("Unexpected fixture report destination")
+        WriteReport()
     for Event in Events:
         print(JsonTools.dumps(Event), flush=True)
     if CaseName == "oversized":
