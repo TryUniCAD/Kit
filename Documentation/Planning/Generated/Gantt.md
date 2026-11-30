@@ -139,6 +139,7 @@ flowchart LR
   Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
   ReviewerSourcePages["ReviewerSourcePages: Reduce review round trips with larger bounded source pages"]
   Pr403QueueSecurity["Pr403QueueSecurity: Repair PR 403 inherited queue security and process fixtures"]
+  ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
