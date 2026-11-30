@@ -1,0 +1,292 @@
+name: Account review
+
+on:
+  workflow_dispatch:
+    inputs:
+      comment:
+        description: Authorized PR conversation comment to process
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: account-review-request-comment-${{ inputs.comment || github.run_id }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  admit:
+    name: Authorize review request
+    if: vars.ACCOUNT_REVIEW_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # Reads public comment commands and verifies commenter permissions without app credentials.
+      checks: read # Reads the app's native request receipts without granting publication access.
+    outputs:
+      allowed: ${{ steps.admission.outputs.allowed }}
+      mention: ${{ steps.poll.outputs.mention }}
+      secret: ${{ steps.slot.outputs.secret }}
+      group: ${{ steps.slot.outputs.group }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Read the requested authorized mention
+        id: poll
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/Review/PollMentions.py
+      - name: Verify comment command and live collaborator permission
+        id: admission
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEW_EVENT_NAME: ${{ steps.poll.outputs.mention == 'true' && 'issue_comment' || github.event_name }}
+          REVIEW_EVENT_PATH: ${{ steps.poll.outputs.mention == 'true' && format('{0}/ReviewRequest/Event.json', github.workspace) || github.event_path }}
+        run: python .github/scripts/Review/Admit.py
+      - name: Assign an independent account slot
+        id: slot
+        if: steps.admission.outputs.allowed == 'true'
+        env:
+          REVIEW_CAPACITY: ${{ vars.ACCOUNT_REVIEW_CAPACITY }}
+        run: python .github/scripts/Review/SelectSlot.py
+
+  acknowledge:
+    name: Acknowledge authorized review before the account queue
+    needs: admit
+    if: needs.admit.outputs.allowed == 'true'
+    environment: AccountReview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # Revalidates the live comment and collaborator permission before acknowledgement.
+      checks: read # Avoids acknowledging an already handled request.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Recheck the live authorized mention
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/Review/PollMentions.py
+      - name: Obtain mention reaction token
+        id: reaction-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.REVIEW_APP_ID }}
+          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-issues: write
+          permission-pull-requests: write
+      - name: Acknowledge review in progress
+        env:
+          GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
+        run: python .github/scripts/Review/ReactMention.py started
+
+  review:
+    name: Prepare and review with isolated account runtime
+    needs: admit
+    if: needs.admit.outputs.allowed == 'true'
+    environment: AccountReview
+    concurrency:
+      group: ${{ needs.admit.outputs.group }}
+      cancel-in-progress: false
+      queue: max
+    outputs:
+      run: ${{ steps.runtime.outputs.run }}
+      reused: ${{ steps.runtime.outcome == 'success' && steps.runtime.outputs.run == 'false' }}
+      published: ${{ steps.publish.outcome == 'success' }}
+      ready: ${{ steps.input.outputs.ready }}
+      selected: ${{ steps.input.outputs.selected }}
+      mention: ${{ needs.admit.outputs.mention }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: read
+      actions: read # Reads protected runtime image build receipts for immutable image reuse.
+      checks: read # Reads native app receipts before restoring account credentials.
+      pull-requests: read # Revalidates live PR revisions and actual app approvals.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Obtain bounded input report token
+        id: input-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.REVIEW_APP_ID }}
+          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-pull-requests: read
+          permission-checks: write
+          permission-actions: read
+          permission-contents: read
+      - name: Reload and reauthorize the live mention after queue waiting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/Review/PollMentions.py --queued
+      - name: Restore immutable source cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ReviewBlobCache
+          key: review-source-v1-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            review-source-v1-${{ github.sha }}-
+            review-source-v1-
+      - name: Prepare revision bound review input
+        id: input
+        env:
+          GH_TOKEN: ${{ steps.input-token.outputs.token }}
+        run: python .github/scripts/Review/Prepare.py
+      - name: Save verified immutable source cache
+        if: steps.input.outputs.ready == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ReviewBlobCache
+          key: review-source-v1-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.input.outputs.selected == 'true'
+        with:
+          name: ReviewInput
+          path: ReviewInput/Context.json
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Recheck the queued snapshot and native receipts
+        id: runtime
+        if: steps.input.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: .github/scripts/Review
+        run: python -m Runtime.SelectRuntime
+      - name: Restore pinned isolated runtime or build the initial image
+        if: steps.runtime.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: .github/scripts/Review
+        run: python -m Runtime.SelectImage
+      - name: Review data without executing PR code
+        if: steps.runtime.outputs.run == 'true'
+        env:
+          CODEX_AUTH_JSON: >-
+            ${{ (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_01' && secrets.CODEX_AUTH_JSON_01) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_02' && secrets.CODEX_AUTH_JSON_02) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_03' && secrets.CODEX_AUTH_JSON_03) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_04' && secrets.CODEX_AUTH_JSON_04) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_05' && secrets.CODEX_AUTH_JSON_05) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_06' && secrets.CODEX_AUTH_JSON_06) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_07' && secrets.CODEX_AUTH_JSON_07) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_08' && secrets.CODEX_AUTH_JSON_08) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_09' && secrets.CODEX_AUTH_JSON_09) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_10' && secrets.CODEX_AUTH_JSON_10) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_11' && secrets.CODEX_AUTH_JSON_11) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_12' && secrets.CODEX_AUTH_JSON_12) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_13' && secrets.CODEX_AUTH_JSON_13) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_14' && secrets.CODEX_AUTH_JSON_14) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_15' && secrets.CODEX_AUTH_JSON_15) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON' && secrets.CODEX_AUTH_JSON) ||
+              '' }}
+        run: python .github/scripts/Review/RunModel.py
+      - name: Obtain credential persistence token
+        if: always() && steps.runtime.outputs.run == 'true'
+        id: auth-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.REVIEW_APP_ID }}
+          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-environments: write
+      - name: Persist refreshed login and remove local credentials
+        if: always() && steps.runtime.outputs.run == 'true' && steps.auth-token.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.auth-token.outputs.token }}
+          REVIEW_AUTH_SECRET: ${{ needs.admit.outputs.secret }}
+        run: python .github/scripts/Review/SaveAuth.py
+      - name: Validate untrusted report
+        if: steps.runtime.outputs.run == 'true'
+        run: python .github/scripts/Review/Validate.py ReviewOutput/Report.json ReviewInput/Context.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.runtime.outputs.run == 'true'
+        with:
+          name: ReviewOutput
+          path: ReviewOutput/Report.json
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Retain immutable coverage evidence
+        if: always() && steps.runtime.outputs.run == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ReviewCoverage
+          path: |
+            ReviewCoverage/Reads.jsonl
+            ReviewInput/Bundle/Manifest.json
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Obtain review publisher token
+        if: steps.runtime.outputs.run == 'true'
+        id: review-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.REVIEW_APP_ID }}
+          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-pull-requests: write
+          permission-checks: write
+          permission-actions: read
+          permission-contents: read
+      - name: Publish current head review and native report
+        id: publish
+        if: steps.runtime.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ steps.review-token.outputs.token }}
+          REVIEW_APP_ID: ${{ vars.REVIEW_APP_ID }}
+        run: python .github/scripts/Review/Publish.py
+
+  react:
+    name: Complete review outcome
+    needs: [admit, acknowledge, review]
+    if: always() && ((needs.review.outputs.selected == 'true' && needs.review.outputs.run != 'false') || needs.admit.outputs.mention == 'true')
+    environment: AccountReview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.review.outputs.selected == 'true'
+        with:
+          name: ReviewInput
+          path: ReviewInput
+      - name: Obtain completion report and reaction token
+        id: reaction-token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.REVIEW_APP_ID }}
+          private-key: ${{ secrets.REVIEW_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-issues: write
+          permission-pull-requests: write
+          permission-checks: write
+      - name: Publish failed native report when the workflow did not complete
+        if: needs.review.outputs.selected == 'true' && (needs.review.result != 'success' || (needs.review.outputs.ready == 'true' && needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true'))
+        env:
+          GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
+        run: python .github/scripts/Review/FailReview.py
+      - name: Replace progress reaction with verified outcome
+        if: always() && steps.reaction-token.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
+          REVIEW_SUCCEEDED: ${{ needs.review.outputs.published == 'true' || needs.review.outputs.reused == 'true' }}
+        run: python .github/scripts/Review/ReactMention.py complete

@@ -458,11 +458,60 @@ The [change entry](../../Changes/Research/Readers/Fusion/FusionDecodeEfficiency.
 
 The Codex Fusion encoder worker owns this active task on `codex/fusion-saved-cuboid-roundtrip`.
 [PR #299](https://github.com/TryUniCAD/Kit/pull/299) delivers the read-only reader and is checking.
+Merge follow-up for native stack 350 is owned by jdharcourt through Codex session
+`t3-10ae21c3-ad5226f86b82651c` on `fix/merge-stack-350-20261129`.
+Its bounded scope is conflict, CI and configured-review repair followed by authorized native queue acceptance
+for PR #299 and stack members #303, #307, #313, #318, #326, #327, #331, #333, #337, #341 and #344.
+The existing research owner and native-resource claims remain in place; this follow-up uses no CAD host.
+The merge exit requires each delivery to be verified merged into main after its applicable gates pass.
+Bounded queue repair `A05c-SavedCuboidCollection20261130` is in progress under jdharcourt through Codex in the ordered-approval session on `fix/pr299-test-collection-20261130`, delivered through PR #299. It depends on head `404e4a9e99610f8e7f1ae216e24894c7a038c1d6` and addresses only the duplicate test-module basename that rejected queue candidate `f7d9d0d59189f1e805847abbdccdec23f14c2729`. Exit requires complete-suite collection and acceptance on the repaired candidate. The existing merge-follow-up and research owners remain responsible for their broader scopes; no native resource is used. Project synchronization remains pending because the token lacks project scope.
+
+Main `7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61` is integrated through regenerated planning outputs.
+The subsequent `54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e` main update includes the merged complete-source reviewer repair from PR #416.
+Its two generated planning conflicts were reconstructed with the unchanged trusted generator.
+The capture preparation repair preserves requested decimal text rather than first rounding to a float.
+Queue candidate `22123829bf5ae2413478de4f73728fcf93c0fdb5` reached execution and exposed stale datum-verifier guard imports plus a reviewer container authentication probe that measured a public WebSocket connection failure instead of rejection. The verifier now uses current source imports and ordinary-caption mode; its sealed output digest is unchanged. The probe uses a controlled HTTP 401 with the pinned real client and retains all isolation, startup and rejection assertions. Fresh head review and full native queue acceptance remain required.
+Queue candidate `a564970cee8684f3d4a8e81c406fa482aa33ca10` failed CodeQL at the environment-selected container test branch and an unused import. The delegated Codex repair on `fix/pr299-codeql-auth-fixture` separates the explicit container entry point and retains authentication, TLS and isolation assertions. The ordinary bundle process passed locally; Docker and CodeQL acceptance remain pending on a fresh candidate. This bounded repair uses no CAD resource and remains in progress under the existing merge-follow-up owner.
+Ordered propagation now uses `fix/stack350-propagation-20261130` in the existing registered repair checkout under the same jdharcourt merge-follow-up claim. PR #303 integrates root `ce2a5873ab09687a21eb06831914e91eba583df9`; tested code `4efd9f600d456187deebf9da910e623423f231d5` preserves the recorded Design report digest and passes eight reader/CLI process cases. Downstream propagation, current-head reviews and native queue acceptance remain open. No CAD resource is claimed.
+Ordered upper-stack integration uses `fix/fusion-chain-integration-20261130` in the existing exclusive checkout under the same jdharcourt Codex session `t3-10ae21c3-ad5226f86b82651c`. PRs #313 through #344 retain their individual bounded scopes. The [integration evidence](../../Changes/Research/Verification/FusionStackIntegration.md) records the exact offline tested revisions; current-head CI, configured approval and native queue acceptance remain pending. No native resource is claimed.
+PR #333 review repair retains the existing bounded material scope under this merge-follow-up owner. Tested code `a20c408051b576598688ae7eeaeefa375605cbe4` canonicalizes redundant directional expansion and passes seven material CLI/readback cases in 40.19 seconds, after reproducing the original rejection. [Finding and limitations](../../Changes/Research/Encoder/SavedState/FusionAuthoredMaterialProperties.md) retain native acceptance as unmeasured; configured re-review, upper dependency propagation and queue acceptance remain open. Fixture follow-up `ae1d8af2b27e3505cbc824b7aab29d5ec071c7b6` passes full material-directory Pyright, Mypy on eleven files, and the mapping CLI case in 9.60 seconds; it preserves the same material behavior.
+Live organization-project synchronization is pending because the available token lacks project scope.
 The saved-graph writer and independent native acceptance remain open.
+The [saved cuboid display-order contrast](../../Changes/Research/Encoder/FusionSavedCuboidDisplayOrder.md)
+regenerates the history association from persisted typed JSON for two measured source states.
+The [height-edit leaf bounds probe](../../Changes/Research/Encoder/FusionSavedCuboidHeightLeafBounds.md)
+matched 18 role-bound display leaves across three saved height changes.
+The [generated body graphics contrast](../../Changes/Research/Encoder/FusionGeneratedCuboidBodyScene.md)
+combines source-free authored parts with an owner-bound scene on three requests.
+The [strict JSON height-edit probe](../../Changes/Research/Encoder/FusionStrictSavedCuboidHeightEdit.md)
+reproduces the frozen edited bytes after complete original-state verification.
+The [face material journal codec](../../Changes/Research/Encoder/FusionFaceMaterialJournalAttribute.md)
+retains measured owner and tag links without enabling public face-style admission.
+The [fixed corner line normal repair](../../Changes/Fusion/Adapter/FusionFixedCuboidPlaneSense.md)
+admits five additional exact native archives through strict readback.
+The [typed face appearance owner](../../Changes/Research/Encoder/FusionFaceAppearanceOwner.md) preserves exact reference records in three styled saves.
+The same-source scene omission reopened with matching camera, face appearance and pixels. The generated graphics candidate stalled during native import.
+The [fixed cuboid face appearance reader](../../Changes/Fusion/Adapter/FusionSavedCuboidFaceAppearance.md) verifies strict SDK and CLI preservation of the measured styled cases.
+The [resaved parameter observer rule](../../Changes/Fusion/Adapter/FusionFixedCuboidResavedObservers.md) verifies all six native edited and restored archives through strict SDK and CLI JSON. The shared integration suite covers the exact native fixture, five malformed observer contrasts and the ordinary authoring process.
+Three exact independently generated scene-free cuboids passed the native geometry lifecycle. Viewport picking, extended presentation, previews and styled candidate acceptance remain open.
+This is partial writer evidence. Saved-scene generation, material and preview preservation, and the held-out writer exit remain open.
 Dependencies are A05c, A11c, and the [research round-trip command in PR #297](https://github.com/TryUniCAD/Kit/pull/297).
 The scope is the supported vendor-resaved constrained cuboid family.
 The exit requires exact saved-state reading and deterministic native generation from JSON alone.
 Independent source controls and held-out native open, edit, rebuild, save, and reopen evidence remain required.
+
+### A05c-FusionLegacyAppearanceDescriptor20261126: legacy appearance property streams
+
+Status is blocked for the complete legacy appearance declaration and package scope.
+The existing Fusion encoder swarm worker 3 claim is retained, with verified delivery author Stephen316.
+Delivery is [PR #344](https://github.com/TryUniCAD/Kit/pull/344) on `codex/fusion-legacy-appearance-descriptor`, dependent on the scoped distinct-owner and texture work in PRs #337 and #341.
+The [owning research record](../../../re/Fusion/LegacyBodyAppearance/Task.md) separates the measured logical streams from the unfinished descriptor and package exit.
+The property-stream evidence at `b83d253b1876d027655e79384058ebd5b9a0dda5` covers three fresh-process cases, all 48 named values, exact binary64 and absent-link encodings, a glossiness contrast and eight malformed-input refusals.
+Complete declarations, resource and catalog semantics, alias and physical bindings, independent native acceptance and a qualified held-out positive remain open.
+The explicit planning task and appearance-scope link retain those boundaries; no whole appearance-family acceptance is claimed.
+Codex session `t3-200d02f6-b33e332937145a5b` owns only the bounded planning and authorized merge follow-up for jdharcourt.
+That follow-up uses no native CAD resource and exits after current-head CI, configured approval, native queue acceptance and verified merge.
+Native organization-project synchronization remains pending because the available credential lacks project scope.
 
 ## A06 comparison implementation and qualification
 
@@ -559,6 +608,8 @@ A06b/A07 proof, complete donor-free generation and licensed load, independent ed
 | A11a     | Explicit directly owned dimensions in the scoped positive-XY Boss constructor | jdharcourt | checking | The [real-stage authoring composition](../../Changes/Fusion/Authoring/FusionDirectDimensionAuthoring.md) replaces temporary profile changes and shared-function replacement; hosted Boss and historical Origin process execution remains required |
 | A11b     | Native writing from qualified portable graphs                                 | jdharcourt | blocked  | A06b/A09 evidence, complete required-semantic admission and licensed target acceptance remain required; the public writer guard remains enforced                                                                                                  |
 
+The [#318 generated snapshot lifecycle](../../Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md) is owned by Stephen316 and depends on the saved snapshot ownership work in [#313](https://github.com/TryUniCAD/Kit/pull/313). The historical index reports twelve native stages and nine strict saved-file readbacks, but the original receipts and their storage location have not been recovered. Native geometry, driving-edit and material qualification is blocked pending recovery and audit or a new measured campaign. Graphics, preview, face selection and public publication remain A11b exit requirements. The index retains reported identities and summaries only; its status is unverified_missing_originals.
+
 The [source-derived Boss probe](../../Changes/Research/Readers/Comparison/FusionSourceBossProbe.md) retains four measured discovery controls and the exact parameter, geometry, material and archive checks.
 The reported separate 37 × 21 × 11 mm feasibility case supports the composition change, not native application acceptance of this revision.
 The owned licensed witness still needs driving edits, restoration, rebuild, save and fresh-process reopen with healthy controls.
@@ -585,7 +636,7 @@ The [native P03 SOLIDWORKS witness](https://github.com/TryUniCAD/Kit/pull/338) a
 | --- | --- | --- | --- |
 | A12b-P03ConstraintIntent | Shared encoder worker. Project one source-bound positive XY P03 SOLIDWORKS rectangle and first blind Boss into the existing research logical constructor input. | A04c saved relations, A06d source-bound owner evidence, the catalogue logical Boss input on main and existing generative archive work. Coordinate with PR #121 and A12b exact SI, plane and depth owners. | [PR #314](https://github.com/TryUniCAD/Kit/pull/314) from `codex/p03-constrained-boss-intent`. Require deterministic source JSON replay, ordered native operands, distinct Origin, loop point aliases and owner/span checks. Reject changed evidence without publishing output. Native generation, editable measurement and public writer admission stay open. |
 | A12b-P03ConstrainedCandidate | Shared encoder worker. Bind proved implicit body ownership and source relation evidence to a source-free constructor request for the one positive P03 baseline. | PR #314 source proof and the authored logical Boss constructor on main. The SOLIDWORKS owner retains public writer and licensed measurements. | [PR #325](https://github.com/TryUniCAD/Kit/pull/325) from `codex/p03-constrained-boss-candidate`. Require atomic request custody, exact fresh-process generation from that request and explicit target settings, and strict target graph and body readback. Record source Join separately from target first-body Create. Native merge/edit behavior, held-out generalization and public publication remain open. |
-| A12b-P03SdkReadback | Shared encoder worker. Compare the exact generated P03 native archive with its pinned saved source at the independent public SDK reader boundary. | [PR #325](https://github.com/TryUniCAD/Kit/pull/325) generated bytes and [PR #121](https://github.com/TryUniCAD/Kit/pull/121) reader at `c0a401a607`. The SOLIDWORKS owner retains native measurement and derived-state code. | [PR #328](https://github.com/TryUniCAD/Kit/pull/328) from `codex/p03-independent-sdk-readback`. Require fresh default strict reads and separate supported option results, exact input hashes, ordered sketch operands and Origin references, driving dimension owners, full unresolved remainder and the first actual semantic mismatch or refusal. The [pinned readback](../../Changes/Research/Encoder/ConstrainedBossSdkReadback.md) recorded default strict refusal, design-only graph differences, keyword order and the full unresolved inventory. Licensed qualification and public writer admission remain open. |
+| A12b-P03SdkReadback | Shared encoder worker. Compare the exact generated P03 native archive with its pinned saved source at the independent public SDK reader boundary. | [PR #325](https://github.com/TryUniCAD/Kit/pull/325) generated bytes and [PR #121](https://github.com/TryUniCAD/Kit/pull/121) reader at `c0a401a607`. The SOLIDWORKS owner retains native measurement and derived-state code. | [PR #328](https://github.com/TryUniCAD/Kit/pull/328) from `codex/p03-independent-sdk-readback`. Require fresh default strict reads and separate supported option results, exact input hashes, ordered sketch operands and Origin references, driving dimension owners, full unresolved remainder and the first actual semantic mismatch or refusal. The [pinned readback](../../Changes/Research/Encoder/ConstrainedBoss/ConstrainedBossSdkReadback.md) recorded default strict refusal, design-only graph differences, keyword order and the full unresolved inventory. Licensed qualification and public writer admission remain open. |
 
 Related deliveries preserve narrower boundaries. The [absolute depth units fix](https://github.com/TryUniCAD/Kit/pull/306) applies millimetre edits to already qualified authored requests. The [document plane visibility research](https://github.com/TryUniCAD/Kit/pull/308), [exact depth intent](https://github.com/TryUniCAD/Kit/pull/309) and [native plane witness](https://github.com/TryUniCAD/Kit/pull/310) remain separate. The plane witness measured the generated pair and On-state edit/save/reopen on the exact build in seven normal lifetimes, in 87.994 seconds. PR #310 has passing current-head CI and configured review on `95e76f0a4b`. Held-out plane coverage, visibility overrides, complete vendor-source state, public admission and merge-queue acceptance stay open. The [native exact-depth witness](https://github.com/TryUniCAD/Kit/pull/311) preserved the original D1 bits through an unchanged save and reopen in a nine-lifetime qualified batch. The [exact SI sketch intent research](https://github.com/TryUniCAD/Kit/pull/312) replays exact coordinates from prepared JSON. It still needs independent held-out and native acceptance. The [Fusion source-free cuboid candidate research](https://github.com/TryUniCAD/Kit/pull/307) remains a separate A11 delivery. Its bounded held-out candidate completed four guarded native stages. The [saved snapshot ownership fix](https://github.com/TryUniCAD/Kit/pull/313) refuses nine corruptions and preserves the existing constructor route. Two saved zero-address contrasts each passed seven native stages. Independently generated snapshots, complete vendor-source state and native qualification of that writer remain open. The [native exact-coordinate witness](https://github.com/TryUniCAD/Kit/pull/315) measures the generated SI sketch. The [combined authored intent research](https://github.com/TryUniCAD/Kit/pull/316) composes exact SI geometry and depth, Top annotation, construction planes and the supported Default configuration. Full vendor-source state and licensed combined acceptance remain separate. The [document precision research](https://github.com/TryUniCAD/Kit/pull/317) generates two and four decimal places across 16 MMGS rows with exact offline geometry preservation. Native acceptance of the new precision, other formatting and density or analysis defaults remain open.
 
@@ -933,6 +984,56 @@ The existing partial-only P04 run must preserve its recipe selection and incompl
 Both installed CLI cases passed on Windows at `d3b2cb982c` in 84.79 seconds. Hosted verification and review remain pending.
 See the [change entry](../../Changes/Research/Encoder/FileScopeAttribution.md) for the range and qualification limits.
 
+## A08h-FusionOffsetStart20261127
+
+Codex owns this checking campaign on `feat/fusion-offset-start-20261127`, based on freshly fetched main `91a73de348894a5791a51b977cd6fe0fe677a617`.
+Dependencies are A03, A05a, A08h, the existing catalogue and native workers, and the exclusive serialized Fusion API resource.
+Claims are recorded on PRs #94 and #158; delivery is [PR #395](https://github.com/TryUniCAD/Kit/pull/395).
+The [package](../../../re/Fusion/OffsetStart20261127/README.md) measures unequal untapered circular two-sided NewBody extrusions with positive, negative and zero OffsetStart values.
+Both distances and the signed start offset have independent edit/restore/rebuild/save/reopen observations; radius, placement and frame are authoring contrasts.
+Swapped sides and two sealed parameter holdouts distinguish distance roles from offset translation.
+
+Source `1647204042fca11349eb62a4e495387204648c8b` retains 57 native files and 79 API observations on Fusion `2706.1.17`.
+The frozen reader checkout at the base above matches all 1,140 native comparisons and parses 114 BRep initial tables.
+Strict decoding rejects all 57 explicit OffsetStart states; partial replay retains 57 documents and receipts with no reader errors.
+The first two offline attempts failed a manifest-prefix check; corrected jobs retain the same source bytes and preserve the failures.
+All 27 fresh processes passed 405 lifecycle, process and control comparisons under the single native controller resource. The oracle was released idle without a recovery marker. Current-head CI and configured review remain required.
+No shared decoder, catalogue-builder or worker source changes are included. Models are off.
+
+Exit requires complete revision-bound lifecycle and control evidence, sealed files/documents/receipts, retained refusals and counterexamples, current-head CI and configured review.
+Complete portable source admission, ASM4 source-to-BODY identity, independently driven sketch edits, other operations and editable target conversion remain unfinished.
+The [change entry](../../Changes/Research/Campaigns/FusionSignedOffsetStartContrasts.md) records scope and replay.
+The Planning register remains separately owned and unmerged on PR #392; retain this child for later stable linking and view regeneration.
+
+The user explicitly expanded this campaign to 27 modelling cases and 139 native saves.
+The expansion source `c3a229ecfb1195447b9a532cc66dc975f77418b6` adds 82 archives and 114 API observations, including fractional/extreme distances, large signed offsets, a sign-crossing edit, a YZ frame and four more sealed holdouts.
+All 2,780 native comparisons and 278 production BRep initial tables pass across both groups.
+Strict reading rejects all 139 at the existing offset-start guard; partial replay preserves 139 documents and receipts with zero reader errors.
+The initial eleven fresh processes passed 165 lifecycle/control/process comparisons; the sixteen expanded processes passed another 240. All source/control hashes and independent edit, restore, rebuild, save and reopen observations agree.
+The initial and expanded source commits and reader checkout remain independently pinned; models remain disabled.
+
+## A08h-FusionTwoSidedDraft20261127
+
+Codex owns this bounded campaign on `feat/fusion-two-sided-draft-20261127`, based on fresh main `18b41b98c96fd123a11d1ae0d1cda29b9d9746ed`.
+It depends on A03, A05a, A08h, the existing catalogue and native script workers, and the licensed THY-PC Fusion resource.
+The child claim and progress are recorded on PR #94. Delivery: [PR #394](https://github.com/TryUniCAD/Kit/pull/394).
+The [package](../../../re/Fusion/TwoSidedDraft20261127/README.md) retains unequal two-side circular extrusions with independent signed draft angles.
+Discovery varies each distance and draft, radius, placement and frame, with swapped-side counterexamples and two parameter holdouts.
+
+Source commit `c2f00415b3f48dea33b349dcc43048509db3568d` contains 68 native archives and 101 matching API observations on Fusion `2706.1.17`.
+The existing native helper matches all 1,224 side-distance, taper-role, operation, profile and ownership comparisons.
+Strict reads accept two untapered controls and reject 66 drafted states; explicit partial replay preserves all 68 outcomes and receipts.
+The research helper's ASM4 body-identity reconstruction limit remains separate from known width-aware production parsing.
+The original script-size refusals remain retained. Revised template generations use one intact known control measured before and after each fresh process.
+
+Eleven distinct fresh processes passed all 198 lifecycle, process and control comparisons.
+The oracle was released idle with no recovery marker.
+Status is checking on PR #394 after integration with main `cdee122fd647511c635758ea14fe9c9bbc964796`; current-head CI and configured review remain required.
+Exit requires sealed committed inputs, complete source/lifecycle observations, retained strict refusals and counterexamples, current-head CI and configured review.
+No model, shared decoder, catalogue-builder or worker change is claimed. B02–B05 and editable target conversion remain unfinished.
+The [change entry](../../Changes/Research/Campaigns/FusionIndependentTwoSidedDrafts.md) records the evidence boundary.
+Planning remains unmerged on PR #392; retain this established child claim for stable scope linkage after that integration.
+
 ## A08h-Placement20261123: decimal native reader evidence
 
 Codex owns this evidence publication on `feat/native-placement-decoding-20261123`, from main `f643a3dd01555bc18cc49aa973cf3f7d3ff21ad2`. Delivery PR is [#274](https://github.com/TryUniCAD/Kit/pull/274).
@@ -974,3 +1075,48 @@ The [pack](../../../re/Fusion/RimFilletPack/README.md) retains 48 passing native
 All strict neutral and public conversion refusals remain explicit.
 The exit requires revision-bound native evidence, shared-suite regressions, current-head CI/review and retained failures.
 The bounded width repair now has 22 passing complete-model/native comparisons, six measured depth edits and four post-freeze cases in the [qualification pack](../../../re/Fusion/RimFilletPack/Qualification/Audit.json). Original failures remain retained. Current-head CI/review remains the delivery gate; B02–B05 and complete neutral conversion remain unfinished.
+
+## A08h-FusionUnequalAxis20261127
+
+Codex owns this bounded research campaign on `feat/fusion-unequal-revolve-20261127`, based on fresh main `331ef8ce95f7e46814c5086110be9a23478ca8a8`.
+The [package](../../../re/Fusion/UnequalAxis20261127/README.md) retains unequal two-sided solid NewBody revolutions about explicit TwoPoints construction axes.
+Dependencies are A03, A05a, A08h, the existing catalogue and native API workers, and the licensed private Fusion oracle.
+The child claim and progress are recorded on PR #94.
+Delivery is [PR #393](https://github.com/TryUniCAD/Kit/pull/393), a separate scoped PR as explicitly requested.
+Planning is absent from this task's fetched main; retain this child for later linking to its stable register.
+
+The source checkpoint `233985bac73d454f6df22e44dd3cad06bb92f7da` contains 46 native archives and 57 matching API observations.
+Independent angle, axis-origin, axis-direction, radial-offset and axial-offset contrasts include reversal, swapped angles and two combined holdouts.
+The [change entry](../../Changes/Research/Campaigns/FusionUnequalConstructionAxisRevolutions.md) records the evidence boundary.
+Eleven fresh native processes passed 132 lifecycle comparisons, including the two holdouts, with healthy controls.
+The oracle was released idle with no recovery marker.
+Status is checking for publication; pinned reader outcomes and failed attempts are retained in the package.
+Independent numerical and provenance audits found no actionable findings in the published evidence.
+Configured approval remains unavailable: the native review service reports an expired trial and no remaining credits.
+Its green skipped-review status does not supply approval. Current-head PR CI and merge-group acceptance remain separate.
+The initial path-policy failure was repaired by placing the new transport gotcha in the existing runtime topic folder.
+Strict refusals, partial receipts, eight point-provider prefix refusals and the separate research helper's ASM4 limitation remain explicit.
+No shared decoder, worker or production support boundary changes.
+
+Exit requires sealed native hashes, independent edit/restore/rebuild/save/reopen measurements with healthy controls, deterministic committed-file comparisons and current-head CI and review.
+Full support-provider semantics, general reconstruction, independently edited axis/profile drivers and editable cross-format acceptance remain unfinished.
+This child does not close B02–B05 or infer unsupported grammar from absent public projection.
+
+## A11b-GeneratedSnapshot20261126: independent snapshot research
+
+Task `A11b-GeneratedSnapshot20261126` retains Stephen316 as original delivery owner.
+The bounded merge and evidence repair is owned by jdharcourt, T3 Code Codex
+session `7c7c9f21-c0a8-4401-9e6b-f585d2f09669`, runner OpenAI.
+Delivery is [PR #318](https://github.com/TryUniCAD/Kit/pull/318), branch
+`codex/fusion-generated-snapshot`, dependent on #313 and A05c under A11b.
+Status is blocked: native receipts and their storage location remain unrecovered.
+The generated request/snapshot and strict JSON process evidence remains bounded
+to producer `382af3ea57c5fdbe74b8271c9cb6711aa96ec18a`; the historical
+native summary is unverified and does not close qualification.
+The exit requires current-head CI and configured approval for the bounded
+research delivery, and separately audited raw controls, native measurements,
+independent edits and save/reopen evidence for native qualification.
+Full graphics, previews, face selection and public publication remain open.
+No CAD resource is reserved. Native project status, runtime and assignee sync
+remain pending because the authenticated token lacks read:project.
+The explicit planning claim is retained in Links.json.

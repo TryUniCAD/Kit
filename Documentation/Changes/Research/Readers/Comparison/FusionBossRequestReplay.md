@@ -16,7 +16,7 @@ Replay reads the prepared request and source witness. It checks an independently
 
 ## Run the research replay
 
-Use Python 3.14 and the checkout's pinned SDK. Prepare in a trusted checkout that contains the exact P03 capture objects. The command accepts unused output directories outside the checkout. Use the existing [constraint intent procedure](../../Encoder/ConstrainedBossIntent.md) to create the full source and logical JSON. Prepare the separate request and witness from those two files.
+Use Python 3.14 and the checkout's pinned SDK. Prepare in a trusted checkout that contains the exact P03 capture objects. The command accepts unused output directories outside the checkout. Use the existing [constraint intent procedure](../../Encoder/ConstrainedBoss/ConstrainedBossIntent.md) to create the full source and logical JSON. Prepare the separate request and witness from those two files.
 
 ```sh
 export PYTHONPATH=src:re/automation:re/solidworks/WriterResearch
@@ -53,7 +53,7 @@ The sketch line normals use the generated positive XY frame. The two Browser set
 
 The snapshot follows the generated solid, tagged profile and sketch geometry. The part has separate reciprocal tool, region and sketch owners. The snapshot uses the existing eight-byte wire. Its cache addresses use an experimental zero reset. Fusion application verification of that reset remains open.
 
-The unchanged public strict reader returns the generated part with native state version 2 and the `fusion.read_only` marker. Its seven relations, body and owners match the lower prism projection. Full source, material, licensed Fusion usability, edit/save/reopen and held-out acceptance remain open. [Public reader dispatch](../../../../Gotchas/Conversion/Fusion/Api/FusionDirectBossParameterInventory.md)
+The unchanged public strict reader returns the generated part with native state version 2 and the `fusion.read_only` marker. Its seven relations, body and owners match the lower prism projection. Full source, material, licensed Fusion usability, edit/save/reopen and held-out acceptance remain open. [Public reader dispatch](../../../../Gotchas/Conversion/Fusion/Api/Boss/FusionDirectBossParameterInventory.md)
 
 ## Verification
 
