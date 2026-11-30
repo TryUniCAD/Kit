@@ -78,7 +78,17 @@ CODEX_HOME=/private/tmp/KitReviewLogin codex -c 'cli_auth_credentials_store="fil
 Use a private secret channel or GitHub's secret interface for credential transfer.
 The runner writes rotated credentials back after the model process exits.
 Environment secrets load when their job starts, so serialized account jobs receive the latest token bundle.
-The account job queues up to 100 requests and never intentionally cancels an active credential refresh.
+The account job queues up to 100 requests per slot and never intentionally cancels an active credential refresh.
+`ACCOUNT_REVIEW_CAPACITY` defaults to one and accepts values from one through fifteen.
+The admission job distributes workflow run numbers round robin across that many independent streams.
+Each stream queues separately; this is bounded distribution, not a work-stealing scheduler.
+Single-worker mode retains `CODEX_AUTH_JSON`; pooled mode uses `CODEX_AUTH_JSON_01` through `CODEX_AUTH_JSON_15`.
+Slot one retains the original lock for rollout compatibility; the other slots have separate locks.
+Create each credential through a separate login; copying one login into several slots is unsafe.
+Persist each refreshed login only to its selected environment secret.
+Raise capacity only after every enabled slot has its own validated login.
+All sessions still share the account usage limits.
+See [independent slot verification](../Changes/Review/Runtime/IndependentAccountSlots.md).
 It retains the lock through native publication and rechecks existing reports after acquisition.
 Queued reloads preserve [handled receipt reuse](../Changes/Review/QueuedReceiptReuse.md) while rechecking live comment authorization; initial admission still refuses handled requests.
 Admission, source collection and progress reactions can run while another account job is active.
@@ -144,9 +154,10 @@ GitHub must report the PR as mergeable.
 The approval publisher no longer selects or verifies CI aggregate receipts.
 The merge workflow still requires every applicable CI check and native queue acceptance.
 An old `base.sha` in PR metadata does not establish the current target branch revision.
-Model input is bounded to eighty files and 900,000 encoded bytes; individual sources are bounded to 160,000 bytes.
-Code is prioritized before generated views. Binary, oversized, and omitted sources are explicitly identified as unavailable.
-The two generated planning BoardData outputs and the explicitly supported `DependencyTiers.svg`, `Gantt.svg`, `Gantt.html`, `Tasks.md` and `Manifest.json` views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md) and [view extension](../Changes/Review/GeneratedViewCoverage.md).
+Production input uses a [complete immutable source bundle](../Changes/Review/Context/CompleteReviewInputs.md), with every changed path and complete before, after and target identities.
+The restricted source reader provides full paged text/binary reads, literal searches and dependency discovery without shell, network or arbitrary host-file access. The pinned client discovers and calls these tools directly; code mode is disabled.
+The host verifies required read coverage before accepting a complete verdict. Verified immutable blob caches avoid repeated collection; they never reuse approvals or model conclusions.
+Generated planning views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md). All nineteen explicit generator outputs are eligible when the unchanged trusted generator reproduces both revisions from fully supplied changed inputs; a generated filename or cached hash alone never establishes coverage.
 This requires an unchanged trusted generator, unchanged other dependencies, fully supplied supported input changes, matching before and after bytes, and a current trusted base.
 Failed or unsupported reconstruction retains partial coverage and never authorizes approval.
 The available source can still receive a partial review, but the trusted publisher refuses approval whenever source coverage is incomplete.
@@ -209,10 +220,14 @@ Optional context and exhaustive edge-case proof do not alone make coverage incom
 Missing changed source, material contract evidence and mandatory acceptance obligations still prevent approval.
 The minimum score remains four; complete coverage, scope, revisions and security gates remain enforced. CI remains an independent merge gate.
 
-## Recover redundant patch capacity
+## Legacy bounded context CLI
+
+The following limits apply to the retained offline compatibility collector, not production bundle preparation.
 
 The source collector keeps patches when the context fits. Before rejecting source snapshots for the 900,000-byte encoded budget, it removes duplicate patches for entries whose complete before and after text is retained. Proposed and live-target source text is unchanged. Partial or unavailable source keeps its omission status, and a context that still cannot fit remains incomplete or fails the final byte guard.
 
 The inventory limit is now eighty files; the 160,000-byte per-source limit remains enforced. It does not qualify binary input, change generated-source verification or replace an actual approving review. [Change and verification](../Changes/Review/CompleteSourceBudget.md) · [Duplicate patch gotcha](../Gotchas/Review/RedundantPatchCapacity.md)
 
 Final coverage metadata and generated receipts count toward the same encoded budget. The collector retries patch removal and explicit source omission after finalization, recomputing generated proof from remaining sources. On Windows, isolated proof processes provide their own writable temporary directory for SQLite. See [final coverage limits](../Gotchas/Review/FinalCoverageBudget.md) and [proof temporary files](../Gotchas/Review/IsolatedProofTemporaryFiles.md).
+
+Unfinished source assessment resumes in the exact session using [trusted unread ranges](../Changes/Review/Runtime/SourceAssessmentContinuation.md), with one shared runtime deadline and unchanged coverage and approval gates.

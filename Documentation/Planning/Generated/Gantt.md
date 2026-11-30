@@ -83,6 +83,8 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
+  ReviewerCoverage --> ReviewerCompleteInputs20261129
   CaptureRpcRecovery["CaptureRpcRecovery: Count SOLIDWORKS RPC recovery independently of unrelated retries"]
   A03 --> CaptureRpcRecovery
   A08 --> CaptureRpcRecovery
@@ -125,6 +127,12 @@ flowchart LR
   ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
   ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
   ReviewerHosted --> ReviewerPatchBudget
+  ReviewerExecutionResume["ReviewerExecutionResume: Resume unfinished source assessment in the exact model session"]
+  A11b-GeneratedSnapshot20261126["A11b-GeneratedSnapshot20261126: Independent fixed-corner Fusion snapshot research"]
+  A05 --> A11b-GeneratedSnapshot20261126
+  A05c-FusionLegacyAppearanceDescriptor20261126["A05c-FusionLegacyAppearanceDescriptor20261126: Fusion legacy appearance declaration and logical property streams"]
+  A05 --> A05c-FusionLegacyAppearanceDescriptor20261126
+  ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
