@@ -1242,7 +1242,7 @@
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
       "Dependencies": [],
-      "Source": "Documentation/Changes/Ci/Pr405QueueSecurity.md",
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
       "Branch": "codex/solidworks-native-com-accessors",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/405",
       "Exit": "Current-head PR checks and configured approval pass; inherited five CodeQL findings repaired; fresh candidate acceptance remains required after requeue",
