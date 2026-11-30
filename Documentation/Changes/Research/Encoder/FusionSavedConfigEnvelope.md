@@ -1,6 +1,6 @@
 # Saved Fusion cuboid configuration records
 
-The saved-configuration research commands preserve the empty table and rule attached to a strict fixed-corner cuboid. They extend the [named-camera request](FusionSavedNamedCameras.md) with an ordered list of configuration roles. Each candidate gets fresh derived member names and matching serializer roots.
+The saved-configuration research commands preserve the empty table and rule attached to a strict fixed-corner cuboid. They extend the [named-camera request](FusionSavedNamedCameras.md) with an ordered list of configuration roles. Configuration member identities derive deterministically from the generated asset identity and each table or rule role, with matching serializer roots.
 
 ## Use
 
@@ -16,7 +16,7 @@ The request carries the complete typed `camera_request` and `configuration_parts
 
 ## Verification
 
-All five configuration compatibility cases passed in 66.69 seconds. Fresh process replay preserved each requested role and its member order with the original archive absent. The checks read the actual ZIP members and verify the exact `{}` payloads, corresponding Design roots, and identities distinct from the original pair. Camera and parameter fields retained their earlier strict readback. The source projection refused a populated object and a pair using the same identity for both roles.
+All five configuration compatibility cases passed in 66.69 seconds. Fresh process replay preserved each requested role and its member order with the original archive absent. The checks read the actual ZIP members and verify the exact `{}` payloads, corresponding Design roots, and identities distinct from the original pair on those tracked vendor-saved controls. Camera and parameter fields retained their earlier strict readback. The source projection refused a populated object and a pair using the same identity for both roles.
 
 | Request from the tracked cases | Archive SHA-256 |
 | --- | --- |
@@ -25,7 +25,13 @@ All five configuration compatibility cases passed in 66.69 seconds. Fresh proces
 | Saved edit requesting absence | `226b110a35e03f23611dc9cdf877e14ed45ce43ea6c8a7f2d14791eab9817156` |
 
 The absent result matches the preceding camera-only producer byte for byte. An accepted empty input with JSON whitespace emits the canonical two bytes `{}`. Formatting of the member JSON does not carry configuration semantics. Nine additional fresh replays passed in 116.546 seconds. Fourteen invalid requests returned their expected errors without publishing a candidate.
+The generated-source replay regression and all six existing configuration cases passed together in 23.76 seconds on Python 3.14.6. Complete tracked-tree path policy and changed-source formatting passed.
 
 ## Limits
+
+Preparation retains semantic roles and discards source identities. It does not guarantee generated identities are disjoint from every source.
+Preparing an already generated candidate and regenerating the same semantic request at the same timestamp repeats the asset and configuration member identities and archive bytes.
+The shared suite exercises this sequence through both preparation and generation processes, checks actual archive members and serializer roots, and persists the strict read-only document through JSON.
+See the [deterministic identity gotcha](../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/GeneratedConfigIdentityReuse.md).
 
 The experiment covers an absent pair or two present empty objects. Configured designs with variants or populated table and rule payloads remain unsupported. Named cameras and parameters retain their existing research scope. Graphics, selection, visibility, active viewport, appearance and procedural material state remain open. The strict version-2 read-only contract remains in effect. Native Fusion verification is pending.
