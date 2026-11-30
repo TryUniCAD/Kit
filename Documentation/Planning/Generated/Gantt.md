@@ -129,6 +129,12 @@ flowchart LR
   ReviewerHosted --> ReviewerPatchBudget
   ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
   ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
+  ReviewerExecutionResume["ReviewerExecutionResume: Resume unfinished source assessment in the exact model session"]
+  A11b-GeneratedSnapshot20261126["A11b-GeneratedSnapshot20261126: Independent fixed-corner Fusion snapshot research"]
+  A05 --> A11b-GeneratedSnapshot20261126
+  A05c-FusionLegacyAppearanceDescriptor20261126["A05c-FusionLegacyAppearanceDescriptor20261126: Fusion legacy appearance declaration and logical property streams"]
+  A05 --> A05c-FusionLegacyAppearanceDescriptor20261126
+  ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
