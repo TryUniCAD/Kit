@@ -15,8 +15,8 @@ def WatchLogFiles(Running: Subprocess.Popen[str], SessionPath: FilePath) -> None
             (SessionPath / "logs-ready").exists()
             and not (SessionPath / "logs-observed").exists()
             and all(
-                (SessionPath / Name).stat().st_size == 8192
-                for Name in ("stdout.log", "stderr.log")
+                (SessionPath / LogName).stat().st_size == 8192
+                for LogName in ("stdout.log", "stderr.log")
             )
         ):
             (SessionPath / "logs-observed").touch()
