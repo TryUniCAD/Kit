@@ -930,9 +930,10 @@
       "baseBranch": "codex/fusion-design-texture-placement",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:25Z"
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "updatedAt": "2026-11-27T17:31:25Z",
+      "Observation": "PR344 alone refreshed during its planning-link repair; other entries retain their recorded snapshot observations"
     },
     {
       "number": 341,
