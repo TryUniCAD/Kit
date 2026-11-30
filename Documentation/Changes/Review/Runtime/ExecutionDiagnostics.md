@@ -30,3 +30,14 @@ Combined host-process coverage includes resumed progress, no progress, mismatche
 The pinned Codex 0.171.0 fake-service fixture verifies real client continuation with the immutable collector, reader and coverage validator.
 The shared Linux container fixture also asserts diagnostic aggregation; local native Docker execution remains unavailable.
 Local checks and exact tested revision are recorded in the delivery PR. No live account execution is claimed.
+
+## Queue security findings
+
+Queue candidate `3452adfc22e85eb67ca679d5fc19fcb412e3b748` reported
+five Python CodeQL findings in the synthetic transport fixture. The fixture
+now selects only the 64 fixed report destinations instead of constructing
+a path from CLI text. Its non-sensitive event marker is named explicitly;
+no real credential is used. Raw-marker filtering assertions remain intact.
+Eight diagnostic and immutable-bundle process cases passed in 11.36 seconds.
+Three invalid report destinations were refused without output files.
+Fresh CodeQL and complete queue acceptance remain required.

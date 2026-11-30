@@ -26,7 +26,7 @@ def ReplayDocker() -> None:
                 )
                 + "\n"
             )
-    Secret = "fixture credential must never survive"
+    PayloadMarker = "fixture credential must never survive"
     Events = [
         {
             "type": "thread.started",
@@ -36,23 +36,26 @@ def ReplayDocker() -> None:
                 else "11111111-1111-1111-1111-111111111111"
             ),
         },
-        {"type": "turn.started", "token": Secret},
+        {"type": "turn.started", "token": PayloadMarker},
         {
             "type": "item.completed",
             "item": {
                 "type": "mcp_tool_call",
-                "server": Secret,
-                "tool": Secret,
-                "arguments": {"authorization": Secret},
-                "result": Secret,
+                "server": PayloadMarker,
+                "tool": PayloadMarker,
+                "arguments": {"authorization": PayloadMarker},
+                "result": PayloadMarker,
                 "status": "completed",
             },
         },
-        {"type": Secret, "message": Secret},
-        {"type": "item.completed", "item": {"type": "agent_message", "text": Secret}},
+        {"type": PayloadMarker, "message": PayloadMarker},
+        {
+            "type": "item.completed",
+            "item": {"type": "agent_message", "text": PayloadMarker},
+        },
     ]
     if CaseName == "failure":
-        Events += [{"type": "turn.failed", "error": {"message": Secret}}]
+        Events += [{"type": "turn.failed", "error": {"message": PayloadMarker}}]
     elif CaseName != "timeout":
         Events += [
             {
@@ -62,21 +65,28 @@ def ReplayDocker() -> None:
                     "cached_input_tokens": 3,
                     "output_tokens": 9,
                     "reasoning_output_tokens": 4,
-                    "token": Secret,
+                    "token": PayloadMarker,
                 },
             }
         ]
-        _ = (
-            Path("ReviewOutput")
-            / Path(SysTools.argv[SysTools.argv.index("--output-last-message") + 1]).name
-        ).write_text('{"complete":false}')
+        for Attempt in range(64):
+            if (
+                SysTools.argv[SysTools.argv.index("--output-last-message") + 1]
+                == f"/output/Report-{Attempt}.json"
+            ):
+                _ = Path(f"ReviewOutput/Report-{Attempt}.json").write_text(
+                    '{"complete":false}'
+                )
+                break
+        else:
+            raise ValueError("Unexpected fixture report destination")
     for Event in Events:
         print(JsonTools.dumps(Event), flush=True)
     if CaseName == "oversized":
-        print(Secret + "x" * 1048576, flush=True)
+        print(PayloadMarker + "x" * 1048576, flush=True)
     if CaseName == "malformed":
-        print("invalid json " + Secret, flush=True)
-    print(Secret, file=SysTools.stderr, flush=True)
+        print("invalid json " + PayloadMarker, flush=True)
+    print(PayloadMarker, file=SysTools.stderr, flush=True)
     if CaseName == "timeout":
         TimeTools.sleep(30)
     if CaseName == "failure":
