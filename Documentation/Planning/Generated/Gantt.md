@@ -129,6 +129,7 @@ flowchart LR
   ReviewerHosted --> ReviewerPatchBudget
   ReviewerExecutionResume["ReviewerExecutionResume: Resume unfinished source assessment in the exact model session"]
   ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
+  ReviewerContextBudget["ReviewerContextBudget: Bound review context and retain safe usage counters"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
