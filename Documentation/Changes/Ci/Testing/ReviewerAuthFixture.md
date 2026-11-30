@@ -17,3 +17,20 @@ public WebSocket connection errors did not establish authentication rejection.
 The pinned CLI 0.171.0 fixture and existing bundle process passed locally.
 Native Linux Docker acceptance remains pending because local Docker is
 unavailable; a new candidate must pass the unchanged container gate.
+
+The follow-up queue candidate `a564970cee8684f3d4a8e81c406fa482aa33ca10`
+reported `js/user-controlled-bypass` at the environment-controlled container
+suite branch and an unused `spawnSync` import in `RunBundle.cjs`.
+The container suite now has the explicit `RunContainer.cjs` entry point;
+`ContainerTests.py` invokes it unconditionally. The shared bundle exercise
+always invokes its supplied container check. Environment input no longer
+decides whether that entry point runs authentication or isolation checks.
+The unused import is removed. Authentication assertions, TLS checks and
+read-only mount coverage are retained.
+
+The ordinary bundle process passed locally after extraction. Native Docker
+and candidate CodeQL acceptance remain remote gates; neither is claimed
+from the local process result. The failed job retained no SARIF artifact,
+and its analysis was not available from the code-scanning API.
+
+[CodeQL failure](https://github.com/TryUniCAD/Kit/actions/runs/46431374379/job/141892894366)

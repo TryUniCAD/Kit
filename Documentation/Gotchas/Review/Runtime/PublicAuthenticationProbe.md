@@ -12,3 +12,10 @@ TLS and mount checks. Do not accept a connection error as authentication
 coverage or use real account credentials in the fixture.
 
 [Failed queue shard](https://github.com/TryUniCAD/Kit/actions/runs/46423733706/job/141866009256)
+
+The environment-selected container branch also triggered CodeQL's
+`js/user-controlled-bypass` query on queue candidate
+`a564970cee8684f3d4a8e81c406fa482aa33ca10`. Select the container suite through
+its dedicated `RunContainer.cjs` entry point rather than an environment
+condition around authentication checks. Keep the real client rejection and
+independent TLS and mount assertions in that entry point.
