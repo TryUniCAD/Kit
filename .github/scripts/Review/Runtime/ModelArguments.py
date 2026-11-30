@@ -70,6 +70,7 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         "kit-review-runtime",
         "codex",
         "exec",
+        "--json",
         "--model",
         CheckModel(str(Runtime["model"])),
         "-c",

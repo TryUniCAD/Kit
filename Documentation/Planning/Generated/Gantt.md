@@ -127,6 +127,7 @@ flowchart LR
   ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
   ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
   ReviewerHosted --> ReviewerPatchBudget
+  ReviewerDiagnostics["ReviewerDiagnostics: Sanitized model execution diagnostics"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

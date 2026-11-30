@@ -1,5 +1,11 @@
 import subprocess as ProcessTools
 from tempfile import TemporaryFile
+from os import fdopen as OpenDescriptor, pipe as OpenPipe
+from threading import Thread
+
+from Runtime.EventCounts import EventCounts
+from Runtime.ReadEventsMut import ReadEventsMut
+from Runtime.WriteDiagnostic import WriteDiagnostic
 
 from Runtime.ModelArguments import ModelArguments
 
@@ -7,7 +13,16 @@ from Runtime.ModelArguments import ModelArguments
 # hosted failures need actionable categories without exposing account credentials or untrusted model output
 def RunProcess(Runtime: dict[str, object], Prompt: str, Timeout: float) -> None:
     Arguments = ModelArguments(Runtime)
-    with TemporaryFile() as ErrorFile:
+    Counts = EventCounts()
+    Outcome = "launch_failed"
+    ReadHandle, WriteHandle = OpenPipe()
+    with (
+        OpenDescriptor(ReadHandle, "rb") as EventFile,
+        OpenDescriptor(WriteHandle, "wb") as OutputFile,
+        TemporaryFile() as ErrorFile,
+    ):
+        Reader = Thread(target=ReadEventsMut, args=(EventFile, Counts), daemon=True)
+        Reader.start()
         try:
             Result = ProcessTools.run(
                 Arguments,
@@ -15,10 +30,12 @@ def RunProcess(Runtime: dict[str, object], Prompt: str, Timeout: float) -> None:
                 text=True,
                 check=False,
                 timeout=Timeout,
-                stdout=ProcessTools.DEVNULL,
+                stdout=OutputFile,
                 stderr=ErrorFile,
             )
+            Outcome = "success" if Result.returncode == 0 else "nonzero_exit"
         except ProcessTools.TimeoutExpired:
+            Outcome = "timeout"
             ProcessTools.run(
                 [
                     "docker",
@@ -34,6 +51,10 @@ def RunProcess(Runtime: dict[str, object], Prompt: str, Timeout: float) -> None:
             raise TimeoutError(
                 "Model exceeded its twenty minute execution safety limit"
             ) from None
+        finally:
+            OutputFile.close()
+            Reader.join()
+            WriteDiagnostic(Counts, Outcome, str(Runtime["bundle_sha256"]))
         if Result.returncode == 0:
             return
         ErrorFile.seek(max(0, ErrorFile.tell() - 65536))
