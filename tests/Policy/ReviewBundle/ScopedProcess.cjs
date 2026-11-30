@@ -102,8 +102,10 @@ try {
     path.join(root, "ReviewInput/Prompt.txt"),
     "utf8",
   );
-  assert.ok(Buffer.byteLength(prompt) <= 80000);
+  assert.ok(Buffer.byteLength(prompt) <= 320000);
   assert.ok(prompt.includes("permission = restricted"));
+  assert.ok(prompt.includes("Policy: AGENTS.md\ntrusted policy fixture"));
+  assert.ok(prompt.includes('"policy_complete":true'));
   assert.ok(prompt.includes("required acceptance at the end"));
   assert.ok(prompt.includes('"description_complete":true'));
   assert.match(prompt, /not exhaustive|exhaustive repository coverage/);

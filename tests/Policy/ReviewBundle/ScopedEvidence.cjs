@@ -10,6 +10,7 @@ function CheckEvidence(root, scripts, request) {
     ["Security.py", "scope".repeat(5000), false],
     ["LongLine.py", "long changed line", false],
     ["MissingModule", "unavailable required source", false],
+    ["Security.py", "advanced target", false],
     [
       "Documentation/Planning/Generated/Unsupported.md",
       "unverified generated source",
@@ -17,14 +18,18 @@ function CheckEvidence(root, scripts, request) {
     ],
   ]) {
     fs.mkdirSync(path.join(root, "ReviewInput"));
-    const context = JSON.parse(
+    const result = JSON.parse(
       execFileSync(
         python,
         [
           "-c",
-          "import json,sys;from Bundle.BuildBundle import BuildBundle;r=json.loads(sys.argv[1]);print(BuildBundle(r['Evidence'],json.loads(sys.argv[2]),r['FileList'],r['Settings'],None))",
+          "import json,sys;from Bundle.BuildBundle import BuildBundle;from Approval.ReadDecision import ReadDecision;r=json.loads(sys.argv[1]);c=json.loads(BuildBundle(r['Evidence'],json.loads(sys.argv[2]),r['FileList'],r['Settings'],None));c.update(settings={'BlockingPriorities':['P1','P2'],'MinimumScore':4},approval_gate={'passed':True});print(json.dumps({'context':c,'eligible':ReadDecision({'complete':True,'scope_matches':True,'score':5,'findings':[]},c)['eligible']}))",
           JSON.stringify({
             ...request,
+            Evidence:
+              body === "advanced target"
+                ? { ...request.Evidence, base_sha: request.Evidence.head_sha }
+                : request.Evidence,
             Settings: {
               ...request.Settings,
               Model: "fixture",
@@ -47,6 +52,8 @@ function CheckEvidence(root, scripts, request) {
         },
       ),
     );
+    const context = result.context;
+    assert.equal(result.eligible, complete);
     assert.equal(context.input_complete, complete);
     if (filename === "LongLine.py") {
       assert.equal(context.review_scope.selected_files, 0);
@@ -67,24 +74,6 @@ function CheckEvidence(root, scripts, request) {
       "node",
       [path.join(scripts, "Scoped/CheckScope.cjs"), context.bundle.sha256],
       { cwd: root, stdio: "pipe" },
-    );
-    assert.equal(
-      JSON.parse(
-        execFileSync(
-          python,
-          [
-            "-c",
-            "import json;from Approval.ReadDecision import ReadDecision;c=json.load(open('ReviewInput/Context.json'));c.update(settings={'BlockingPriorities':['P1','P2'],'MinimumScore':4},approval_gate={'passed':True});print(json.dumps(ReadDecision({'complete':True,'scope_matches':True,'score':5,'findings':[]},c)['eligible']))",
-          ],
-          {
-            cwd: root,
-            encoding: "utf8",
-            stdio: "pipe",
-            env: { ...process.env, PYTHONPATH: path.dirname(scripts) },
-          },
-        ),
-      ),
-      complete,
     );
     if (!complete) {
       context.input_complete = true;

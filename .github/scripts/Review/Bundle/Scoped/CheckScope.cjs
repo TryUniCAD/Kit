@@ -7,7 +7,9 @@ const context = JSON.parse(fs.readFileSync("ReviewInput/Context.json"));
 const proof = JSON.parse(fs.readFileSync("ReviewInput/ScopeProof.json"));
 if (
   (context.input_complete &&
-    (manifest.generated_unverified.length ||
+    (!manifest.scoped_policy.complete ||
+      context.evidence.base_sha !== context.evidence.merge_base_sha ||
+      manifest.generated_unverified.length ||
       manifest.required.some((id) =>
         manifest.entries.some((entry) => entry.id === id && entry.unavailable),
       ) ||

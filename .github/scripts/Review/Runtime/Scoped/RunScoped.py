@@ -11,7 +11,7 @@ from Validate import ValidateReport
 def RunScoped(
     Runtime: dict[str, object], Prompt: str, Timeout: float, Counts: dict[str, int]
 ) -> None:
-    if len(Prompt.encode()) > 80000:
+    if len(Prompt.encode()) > 320000:
         raise ValueError("Scoped prompt exceeds its declared byte allowance")
     Current = ModelArguments(Runtime)
     Current[-1:-1] = [
