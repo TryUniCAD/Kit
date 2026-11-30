@@ -4,6 +4,10 @@
 | --- | --- |
 | Task | `A05c-FusionLegacyAppearanceDescriptor20261126` |
 | Owner | Fusion encoder swarm worker 3 |
+| Verified delivery author | Stephen316; the existing research ownership is retained. |
+| Planning | [Explicit task and appearance scope link](../../../Documentation/Planning/Links.json), [owning automation register](../../../Documentation/Reference/Research/AutomationSteps.md#a05c-fusionlegacyappearancedescriptor20261126-legacy-appearance-property-streams), and regenerated task, feature and delivery views. |
+| Merge follow-up | jdharcourt through Codex session `t3-10ae21c3-ad5226f86b82651c`; planning and authorized queue/merge repairs only, with no native CAD resource claim. |
+| Project synchronization | Pending: the available credential lacks `read:project`, so native Status, Agent, Runner and project assignees could not be read or updated. The repository task remains blocked for its complete scope. |
 | Status | Property-stream process verification passed. Complete descriptor and package emission remain blocked. |
 | Delivery | [PR #344](https://github.com/TryUniCAD/Kit/pull/344), `codex/fusion-legacy-appearance-descriptor`, based on [PR #341](https://github.com/TryUniCAD/Kit/pull/341) at `679e0d61d507365c77a11950a67da38b840ca550`. |
 | Dependencies | A05c source qualification, strict `FusionReader` and `FusionCensus`, the established material value codec, and the distinct-owner model from [PR #337](https://github.com/TryUniCAD/Kit/pull/337). |

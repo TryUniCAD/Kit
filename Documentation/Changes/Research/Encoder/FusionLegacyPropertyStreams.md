@@ -24,4 +24,9 @@ Three integration cases passed in 20.57 seconds. Fresh processes consumed only t
 
 ## Limits
 
+The existing `A05c-FusionLegacyAppearanceDescriptor20261126` claim is linked into `Documentation/Planning/Links.json`, the owning automation register and generated task/feature/delivery views.
+Its complete descriptor scope stays blocked; the bounded property-stream evidence remains separate from native and held-out acceptance.
+Organization-project synchronization remains pending because the available credential lacks project scope.
+Planning views are reconstructed with the unchanged trusted generator and checked with `Build.py --check`.
+
 The scope covers logical property streams. The two missing legacy schema declarations still require evidence for UI and renderer implementations, resources and catalog identity. A native legacy body has its own separate stored appearance and a modern compatibility partner. The physical aspect uses a third appearance instance. Those bindings, complete package generation and licensed Fusion acceptance remain open. See [legacy appearance resource connections](../../../Gotchas/Conversion/Fusion/Materials/FusionLegacyExternalResources.md).
