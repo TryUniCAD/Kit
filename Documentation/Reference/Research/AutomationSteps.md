@@ -219,13 +219,13 @@ decoder qualification remains incomplete. The focused process checks passed 103 
 See [reusable recipe builders](../../Changes/Research/Supervisor/Catalogue/ReusableRecipeBuilders.md)
 for the nine bindings, parameter grid, retained attempts, and execution limits.
 
-Task `A08h-PairedBatch`, owned by Codex on `codex/solidworks-capture-batching`, is complete.
+Task `A08h-PairedBatch`, owned by Codex on `codex/solidworks-capture-batching`, is checking.
 It extends the existing three-case native batches to P01–P05, preserving independent reopen verification and per-case decoder artifacts.
 Dependencies are A08h/A08i, owned native lifetimes, and controller artifact admission.
 Native verification passed on source `231ffae38c7a9ca83705c6705e7d382d05c1e208`. Delivery is [PR #288](https://github.com/TryUniCAD/Kit/pull/288), merged as `ba0c2ef00e59043f91a51171409c0e91ecf2f8cf` on 2026-11-26.
 The measured P01/P03/P04 batch reused two application processes for 25 saved files and automatically completed three overlapping decoder jobs.
 Both native processes exited normally. Decoder semantic findings remain explicit.
-The merged delivery head passed current-revision CI (maintainer approval by jdharcourt; configured bot approval absent).
+The merged delivery head passed current-revision CI with maintainer approval by jdharcourt. Configured bot review is absent, so the exit below remains open.
 Exit requires measured native batching, automatic decoder receipts, and current-revision CI and configured review.
 Saved plans retain their original submissions. Full decoding and conversion qualification remain separate requirements.
 See [paired-case batching](../../Changes/Research/Supervisor/Catalogue/PairedCaseBatching.md).
