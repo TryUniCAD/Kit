@@ -1235,7 +1235,7 @@
     },
     {
       "Id": "Pr405QueueSecurity",
-      "Name": "Repair PR 405 inherited queue security findings",
+      "Name": "Repair native dispatch queue security and integration findings",
       "Status": "active",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
@@ -1245,8 +1245,8 @@
       "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
       "Branch": "codex/solidworks-native-com-accessors",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/405",
-      "Exit": "Current-head PR checks and configured approval pass; inherited five CodeQL findings repaired; fresh candidate acceptance remains required after requeue",
-      "Blocker": "Remote verification pending; configured review admission is false; native project synchronization unavailable"
+      "Exit": "Current-head PR checks and configured approval pass; inherited CodeQL, stale planning, authentication-output and service-tier fixture failures repaired; fresh candidate acceptance remains required after requeue",
+      "Blocker": "Remote verification pending; configured review stopped at its unchanged 25-cent spending limit; native project synchronization unavailable"
     }
   ],
   "Dependencies": {

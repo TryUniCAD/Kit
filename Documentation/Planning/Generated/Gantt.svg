@@ -130,6 +130,6 @@
 <text x="610" y="2178" fill="#615c54">active · no date asserted</text>
 <text x="16" y="2212">ReviewerContextBudget · Bound review context and retain safe usage counters</text>
 <text x="610" y="2212" fill="#615c54">active · no date asserted</text>
-<text x="16" y="2246">Pr405QueueSecurity · Repair PR 405 inherited queue security findings</text>
+<text x="16" y="2246">Pr405QueueSecurity · Repair native dispatch queue security and integration find</text>
 <text x="610" y="2246" fill="#615c54">active · no date asserted</text>
 </g></svg>

@@ -134,7 +134,7 @@ flowchart LR
   A05 --> A05c-FusionLegacyAppearanceDescriptor20261126
   ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
   ReviewerContextBudget["ReviewerContextBudget: Bound review context and retain safe usage counters"]
-  Pr405QueueSecurity["Pr405QueueSecurity: Repair PR 405 inherited queue security findings"]
+  Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
