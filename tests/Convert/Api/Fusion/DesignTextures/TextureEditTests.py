@@ -9,7 +9,7 @@ from tests.Convert.Api.Fusion.DesignTextures.GenTexture import GenTexture
 from tests.Convert.Api.Fusion.DesignTextures.ReadTexture import ReadTexture
 from tests.Convert.Api.Fusion.DesignTextures.RunTexture import RunTexture
 from tests.Convert.Api.Fusion.DesignTextures.TextureCase import TextureCase
-from tests.Convert.Api.Fusion.SavedCuboid.ReadParamRoles import ReadParamRoles
+from tests.Convert.Api.Fusion.SavedParameters.ReadParamRoles import ReadParamRoles
 
 
 # explicit origin edits and independent height edits have different dependencies

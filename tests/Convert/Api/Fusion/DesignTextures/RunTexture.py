@@ -1,7 +1,7 @@
 from pathlib import Path as FilePath
 from subprocess import CompletedProcess as ProcessResult
 
-from tests.Convert.Api.Fusion.SavedCuboid.RunParamStage import RunParamStage
+from tests.Convert.Api.Fusion.SavedParameters.RunParamStage import RunParamStage
 
 
 # exercise the normal texture placement command in a fresh process
