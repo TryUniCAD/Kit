@@ -1143,6 +1143,21 @@
         "Status": "current-head remote CI and approval pending",
         "Sharing": "When still over budget after patch removal, identical target and before text share the before bytes via an explicit host-verified reference; different targets remain full snapshots"
       }
+    },
+    {
+      "Id": "ReviewerExecutionResume",
+      "Name": "Resume unfinished source assessment in the exact model session",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root fix/review-execution-20261130-3",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/SourceAssessmentContinuation.md",
+      "Branch": "fix/review-execution-20261130-3",
+      "Exit": "Exact pinned client resumes prior source assessment and completes required reads; no progress retains incomplete coverage; all current-head review and CI gates remain enforced",
+      "Blocker": "Native project sync unavailable because credential lacks read:project; original early stopping cause remains unproven; no existing PR repairs claimed",
+      "Area": "Infrastructure"
     }
   ],
   "Dependencies": {
