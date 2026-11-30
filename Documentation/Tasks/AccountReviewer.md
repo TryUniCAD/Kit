@@ -222,4 +222,4 @@ Final coverage metadata and generated receipts count toward the same encoded bud
 
 ## Incomplete source continuation
 
-The runtime may resume the same private session up to three times with trusted receipt-derived missing source ranges. The entire execution shares the twenty-minute limit. Missing caller context can still leave the review incomplete after every required source is read. The workflow persists rotated credentials before removing the session home. See [reviewer continuation](../Changes/Review/ReviewerContinuation.md).
+The runtime may resume the same private session up to three times with trusted receipt-derived missing source ranges. The entire execution shares the twenty-minute limit. Missing caller context can still leave the review incomplete after every required source is read. The workflow persists rotated credentials before removing the session home. See [reviewer continuation](../Changes/Review/Runtime/ReviewerContinuation.md).

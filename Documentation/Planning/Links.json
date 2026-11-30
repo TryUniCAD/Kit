@@ -293,7 +293,7 @@
       "Dependencies": [
         "ReviewerCompleteInputs20261129"
       ],
-      "Source": "Documentation/Changes/Review/ReviewerContinuation.md",
+      "Source": "Documentation/Changes/Review/Runtime/ReviewerContinuation.md",
       "Branch": "fix/reviewer-continuation-20261130-2",
       "Exit": "Exact manifest-bound missing ranges and same-session context verified by real-client and disposable-container processes; current-head CI and configured approval",
       "Blocker": "Native project sync requires read:project; current-head CI, configured review and queue acceptance remain pending",
