@@ -25,3 +25,7 @@ The [public boundary evidence](../../../../re/Fusion/SavedCuboidRoundTrip/Public
 The [saved-cuboid writer experiments](../../Research/Encoder/FusionSavedCuboidWriterEvidence.md) measure the height dependencies and prepare separate native presentation contrasts.
 
 See the [source observations, exact sample hashes and audit procedure](../../../../re/Fusion/SavedCuboidRoundTrip/Findings.md). The [dimension edit and reopen receipt](../../../../re/Fusion/LocalOracle/DimensionAuthoring/NativeAcceptance.json) independently verifies the edited 19 × 29 × 37 mm solid and its 20.387 cm³ volume. See the [extension anchor gotcha](../../../Gotchas/Conversion/Fusion/Api/FusionStaleDimExtension.md). The saved 23 mm extension anchor survives JSON while the measured depth remains 29 mm. Product conversion acceptance and the broader Fusion reader and writer remain open.
+
+A separate [physical history order contrast](../../Research/Encoder/FusionSavedCuboidDisplayOrder.md)
+prepares exact native presentation probes from persisted saved-state JSON.
+The offline comparison does not enable public writing.
