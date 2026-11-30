@@ -582,19 +582,16 @@ async function RunBundle() {
         path.join(root, "ReviewAuth/auth.json"),
         JSON.stringify({ OPENAI_API_KEY: "reviewer-process-test-not-real" }),
       );
-      const bootstrap = spawnSync(args[0], args.slice(1), {
-        input:
-          "Do not execute tools or produce a review; this unauthenticated transport probe must fail authentication.\n",
-        encoding: "utf8",
-        timeout: 45000,
-        maxBuffer: 131072,
-      });
+      const bootstrap = await require("./AuthFailure.cjs").AuthFailure(args);
       assert.notEqual(bootstrap.status, 0);
       assert.ok(
         fs.existsSync(path.join(root, "ReviewCoverage/Reads.jsonl")),
         "actual codex startup did not launch the required source reader",
       );
-      assert.match(bootstrap.stderr, /401|invalid.*key|authentication/i);
+      assert.match(
+        bootstrap.stdout + bootstrap.stderr,
+        /401|invalid.*key|authentication/i,
+      );
       const events = fs
         .readFileSync(path.join(root, "ReviewCoverage/Reads.jsonl"), "utf8")
         .trim()
@@ -602,6 +599,10 @@ async function RunBundle() {
         .map((line) => JSON.parse(line).event);
       assert.ok(events.includes("initialize"));
       assert.ok(events.includes("tools/list"));
+      assert.ok(
+        events.every((event) => ["initialize", "tools/list"].includes(event)),
+      );
+      assert.ok(!fs.existsSync(path.join(root, "ReviewOutput/Report.json")));
       assert.doesNotMatch(bootstrap.stderr, /Code Mode is unavailable/);
       const container = execFileSync(
         "docker",
