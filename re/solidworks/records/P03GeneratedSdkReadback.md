@@ -41,4 +41,4 @@ Both archives' typed resolved reports retained `unsupported SOLIDWORKS body clas
 
 ## Qualification
 
-The observed keyword-to-rule relationship is pinned to these exact read and record results. Broader projection and analytic reconstruction remain unqualified. The generation and SDK comparison used no vendor application and made no model calls. The default strict refusal, unresolved history, native rebuild and save/reopen, independent held-out evidence and public conversion qualification remain open. [Reproduction procedure](../../../Documentation/Changes/Research/Encoder/ConstrainedBossSdkReadback.md)
+The observed keyword-to-rule relationship is pinned to these exact read and record results. Broader projection and analytic reconstruction remain unqualified. The generation and SDK comparison used no vendor application and made no model calls. The default strict refusal, unresolved history, native rebuild and save/reopen, independent held-out evidence and public conversion qualification remain open. [Reproduction procedure](../../../Documentation/Changes/Research/Encoder/ConstrainedBoss/ConstrainedBossSdkReadback.md)

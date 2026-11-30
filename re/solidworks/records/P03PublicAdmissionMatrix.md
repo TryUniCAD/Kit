@@ -69,7 +69,7 @@ Every positive range is inside `Contents/Config-0-ResolvedFeatures`. A missing r
 
 Default adds B-rep and retained payload domains. Both graphs have 57 nodes. Design-only tracks 1,044 fields and default tracks 1,046. The full inventory SHA-256 is `adb1704f8eec3bf1183848e1b83a68a02b1e8ee3625951ae32098ad75c06ada2`. These counts identify reader evidence rather than missing-feature counts. No record or diagnostic was removed.
 
-The source sketch and owner share the exact 5,578 + 6,437-byte span. Owner 26 selects Front 2 and Boss 34 selects the same authored owner. Origin 5 is a separate linked native point. The immediate condition for any future portable reference representation is a reversible, source-bound owner and support mapping that keeps the original native custody. [Source-bound constraint preparation](../../../Documentation/Changes/Research/Encoder/ConstrainedBossIntent.md) · [Direction-owner observation](../../../Documentation/Changes/Research/Readers/Comparison/ConstrainedBossDirectionOwner.md)
+The source sketch and owner share the exact 5,578 + 6,437-byte span. Owner 26 selects Front 2 and Boss 34 selects the same authored owner. Origin 5 is a separate linked native point. The immediate condition for any future portable reference representation is a reversible, source-bound owner and support mapping that keeps the original native custody. [Source-bound constraint preparation](../../../Documentation/Changes/Research/Encoder/ConstrainedBoss/ConstrainedBossIntent.md) · [Direction-owner observation](../../../Documentation/Changes/Research/Readers/Comparison/ConstrainedBossDirectionOwner.md)
 
 ## Measured source roles and limits
 

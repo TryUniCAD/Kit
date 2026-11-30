@@ -15,7 +15,7 @@ python -I -B re/automation/P03CandidateRequest.py \
 
 Keep the reported request SHA-256 separately. The one published request file contains the exact target document and its digest, the source and logical JSON digests, the ordered saved operands and record spans, and the body label evidence. Changing the file requires a new qualified preparation and independently retained digest.
 
-Call `P03CandidateRequest.generate_request` from the research Python environment with the request bytes, the retained digest, and the existing explicit [`PortableBossContext`](../../../../re/solidworks/WriterResearch/VerifyFreshBoss.py). The context supplies caller-authored output identity, clocks, density, and presentation, as in the [bounded native constructor](../Writers/SolidWorks/Metadata/SolidWorksPortableBossCandidate.md). Omit `candidate` to run the existing in-memory generation and readback. Supply an unused `.SLDPRT` path to retain the research candidate. The original native archive and both original JSON files are unnecessary at generation time.
+Call `P03CandidateRequest.generate_request` from the research Python environment with the request bytes, the retained digest, and the existing explicit [`PortableBossContext`](../../../../../re/solidworks/WriterResearch/VerifyFreshBoss.py). The context supplies caller-authored output identity, clocks, density, and presentation, as in the [bounded native constructor](../../Writers/SolidWorks/Metadata/SolidWorksPortableBossCandidate.md). Omit `candidate` to run the existing in-memory generation and readback. Supply an unused `.SLDPRT` path to retain the research candidate. The original native archive and both original JSON files are unnecessary at generation time.
 
 ## Boundaries
 
@@ -25,7 +25,7 @@ The constructor's shared point slots represent the four inferred corner joins. T
 
 The source-bound writer input does not establish whole-source preservation, native edit and save/reopen, a public conversion route, or independent held-out generalization. `vendor_loadable` and `application_usable` remain false until independently measured.
 
-See [unbound body display label](../../../Gotchas/Research/Readers/ConstrainedBoss/UnboundBodyDisplayLabel.md).
+See [unbound body display label](../../../../Gotchas/Research/Readers/ConstrainedBoss/UnboundBodyDisplayLabel.md).
 
 ## Verification
 

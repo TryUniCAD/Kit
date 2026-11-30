@@ -4,7 +4,7 @@ The deterministic semantic comparison report can record a source-bound direction
 
 ## Use the observation
 
-Run the existing [semantic graph comparison](../../../../Reference/Research/SemanticComparison.md) with two sealed typed documents. Use the same SDK model revision that emitted the documents. The [independent P03 readback](../../Encoder/ConstrainedBossSdkReadback.md) describes the two separately retained document inputs.
+Run the existing [semantic graph comparison](../../../../Reference/Research/SemanticComparison.md) with two sealed typed documents. Use the same SDK model revision that emitted the documents. The [independent P03 readback](../../Encoder/ConstrainedBoss/ConstrainedBossSdkReadback.md) describes the two separately retained document inputs.
 
 Inspect `sources.left.observations` and `sources.right.observations` for `reader_reported_native_direction_owner`. Each observation identifies the source digest, selection, operation, sketch owner, sketch and support plane. Its native span refers to the direction record's owning feature. The IDs are local to the read document. Compare each side by semantic role.
 
