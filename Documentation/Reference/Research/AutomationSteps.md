@@ -491,7 +491,7 @@ The [owning research record](../../../re/Fusion/LegacyBodyAppearance/Task.md) se
 The property-stream evidence at `b83d253b1876d027655e79384058ebd5b9a0dda5` covers three fresh-process cases, all 48 named values, exact binary64 and absent-link encodings, a glossiness contrast and eight malformed-input refusals.
 Complete declarations, resource and catalog semantics, alias and physical bindings, independent native acceptance and a qualified held-out positive remain open.
 The explicit planning task and appearance-scope link retain those boundaries; no whole appearance-family acceptance is claimed.
-Codex session `t3-10ae21c3-ad5226f86b82651c` owns only the bounded planning and authorized merge follow-up for jdharcourt.
+Codex session `t3-200d02f6-b33e332937145a5b` owns only the bounded planning and authorized merge follow-up for jdharcourt.
 That follow-up uses no native CAD resource and exits after current-head CI, configured approval, native queue acceptance and verified merge.
 Native organization-project synchronization remains pending because the available credential lacks project scope.
 

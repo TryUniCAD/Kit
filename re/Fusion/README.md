@@ -29,7 +29,7 @@ It covers the Design mapping with empty texture bounds. Historical bounds and th
 
 ## Legacy appearance property streams
 
-The [legacy appearance property streams procedure](../../Documentation/Changes/Research/Encoder/FusionLegacyPropertyStreams.md)
+The [legacy appearance property streams procedure](../../Documentation/Changes/Research/Encoder/SavedState/FusionLegacyPropertyStreams.md)
 describes authoring the two logical property groups of an untextured `GenericSchema` appearance.
 The scope covers the binary value groups. Schema resource resolution and native package generation are still open.
 

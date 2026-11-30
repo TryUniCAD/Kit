@@ -1222,7 +1222,7 @@
       "Evidence": [
         {
           "Revision": "b83d253b1876d027655e79384058ebd5b9a0dda5",
-          "Source": "Documentation/Changes/Research/Encoder/FusionLegacyPropertyStreams.md",
+          "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionLegacyPropertyStreams.md",
           "Stage": "offline logical property-stream process verification; no native acceptance"
         }
       ],
