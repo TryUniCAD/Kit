@@ -228,4 +228,4 @@ Unknown events and all payload text are excluded. No account credentials or raw 
 A completed turn with a successful process distinguishes a normal final response from an observable turn failure or timeout.
 It does not explain every model or service stopping decision.
 Source-delivery counts remain separate from model assessment and the independent complete-coverage validator.
-See [behavior and verification limits](../Changes/Review/ExecutionDiagnostics.md) and [the successful-exit gotcha](../Gotchas/Review/Runtime/SuccessfulExitLosesDiagnostics.md).
+See [behavior and verification limits](../Changes/Review/Runtime/ExecutionDiagnostics.md) and [the successful-exit gotcha](../Gotchas/Review/Runtime/SuccessfulExitLosesDiagnostics.md).

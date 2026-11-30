@@ -10,4 +10,4 @@ Inspect `Diagnostics.json` in the coverage artifact for new runs.
 Compare turn events, process outcome, report availability and recorded delivery counts with the independently validated review report.
 The metadata contains no raw event text. It distinguishes observable execution boundaries without asserting an unrecorded service failure.
 A zero exit, completed turn or delivery count never substitutes for complete review or current-head approval.
-See [the diagnostic change](../../../Changes/Review/ExecutionDiagnostics.md).
+See [the diagnostic change](../../../Changes/Review/Runtime/ExecutionDiagnostics.md).
