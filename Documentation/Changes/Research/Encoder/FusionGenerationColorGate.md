@@ -10,3 +10,4 @@ It pins the changed runner digest; previously prepared stage scripts must be pre
 
 Verification: the edited runner parses successfully, and the actual preparation process emits digest-pinned scripts from a valid staged input.
 No Fusion process was run for this repair. Earlier receipts are historical evidence and do not qualify the changed harness or establish an unread color value.
+The historical generation plan and constructor entry explicitly leave effective native RGBA agreement unqualified until raw candidate/control color observations are audited or the repaired harness produces new measurements.
