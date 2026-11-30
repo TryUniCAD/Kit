@@ -33,9 +33,23 @@ No replacement percentage is claimed without a complete acceptance matrix.
 | AutoCAD                 | No standalone production adapter on this main revision. Fusion drawing codecs are a separate bounded path.                                | Format/version contract, neutral drawing model and qualified standalone routes.                     |
 | Kit JSON and shared SDK | Neutral model, serialization, discovery, conversion API, CLI and packaging exist.                                                         | Complete route evidence, operational hardening, user evaluation and release qualification.          |
 
+The bounded [Fusion offset-start reader](Documentation/Changes/Fusion/Readers/FusionOffsetStartReader.md) extends strict SDK and CLI inspection to untapered XY circular two-sided NewBody extrusions with signed start placement.
+Its five owned parameter roles and saved solid must agree with the existing native identity and geometry proofs.
+The document remains read-only; native writing and editable target acceptance retain their existing gates.
+
 Registration, same-format reconstruction and retained native bytes do not establish cross-format editability.
 See [format selection](Documentation/Tasks/SelectFormat.md) and the [Fusion public contract](Documentation/Changes/Fusion/Adapter/FusionPublicAdapter.md).
 The [measured SOLIDWORKS part requirements](Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md) define the writer's supported geometry and measurement gate.
+
+[PR #397](https://github.com/TryUniCAD/Kit/pull/397) adds bounded reversed cold-part reading and generative candidate preparation.
+Its exact native publication gate remains enforced; new reversed native acceptance is unavailable while the CAD API is down.
+The subsequent measured cold-part CLI parity fix reaches the already-qualified SDK route for exact regenerated source/output pairs; it adds no new native qualification.
+Fusion independent-side geometry comparisons remain separate from complete strict projection and writer acceptance.
+The subsequent independent draft reader adds bounded strict SDK/CLI inspection after full live/snapshot and parameter validation.
+Its source-qualified principal XZ extension preserves measured world placement and the separate local sketch sheet.
+Its read-only output remains outside native writer and cross-format acceptance.
+The circular top-rim fillet extension adds strict SDK/CLI source inspection, explicit radius/weight/edge bindings and exact analytic geometry; native fillet output and target acceptance remain unqualified.
+These pending changes do not close M2 or establish full decoded-feature conversion support.
 
 ## Destination
 
