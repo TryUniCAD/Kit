@@ -1126,11 +1126,12 @@
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
       "Dependencies": [],
-      "Source": "Documentation/Changes/Review/IndependentAccountSlots.md",
+      "Source": "Documentation/Changes/Review/Runtime/IndependentAccountSlots.md",
       "Branch": "fix/review-concurrency-pool-20261130",
       "Exit": "Fifteen independent account sessions execute concurrent reviews and persist their own rotated credentials under separate locks; current-head CI and configured review pass",
-      "Blocker": "Two new independent sessions passed concurrent execution and refresh recovery and are stored as slots 02 and 03; remaining independent login authorizations, hosted fifteen-way acceptance and default-branch deployment are pending; project token lacks read:project",
-      "Evidence": "Documentation/Changes/Review/IndependentAccountSlots.md"
+      "Blocker": "All fifteen independent sessions passed concurrent configured-model calls and independent refresh recovery; current-head CI/review, deployment and hosted fifteen-way review acceptance remain pending; native project synchronization lacks read:project",
+      "Evidence": "Documentation/Changes/Review/Runtime/IndependentAccountSlotsEvidence.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/423"
     }
   ],
   "Dependencies": {

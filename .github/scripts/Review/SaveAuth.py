@@ -17,7 +17,7 @@ def SaveAuth() -> None:
     try:
         SecretName = OsTools.environ.get("REVIEW_AUTH_SECRET", "CODEX_AUTH_JSON")
         if SecretName not in ["CODEX_AUTH_JSON"] + [
-            f"CODEX_AUTH_JSON_{Index:02d}" for Index in range(2, 16)
+            f"CODEX_AUTH_JSON_{Index:02d}" for Index in range(1, 16)
         ]:
             raise ValueError("Invalid account slot secret")
         AuthText = AuthPath.read_text()

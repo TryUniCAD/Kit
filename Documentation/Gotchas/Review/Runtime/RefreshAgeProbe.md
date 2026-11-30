@@ -11,5 +11,5 @@ replaced access tokens, rotated their own refresh tokens, advanced timestamps an
 Do not modify a live CI credential to perform this probe or call the refresh endpoint directly.
 Use dedicated independent sessions and retain only non-secret success receipts.
 
-See [verification evidence](../../Changes/Review/IndependentAccountSlots.md) and the
+See [verification evidence](../../../Changes/Review/Runtime/IndependentAccountSlots.md) and the
 [official account automation guide](https://learn.chatgpt.com/docs/auth/ci-cd-auth).

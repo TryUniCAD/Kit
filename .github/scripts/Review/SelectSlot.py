@@ -1,7 +1,5 @@
-# admission assigns only public slot metadata before any account secret is loaded
 import os as OsTools
 
-# output paths retain the same trusted channel checks as review admission
 from Security.ResolveChannel import ResolveChannel
 
 
@@ -16,8 +14,9 @@ def SelectSlot() -> None:
     SlotIndex = (RunNumber - 1) % Capacity + 1
     SecretName = "CODEX_AUTH_JSON"
     GroupName = "account-review-auth"
-    if SlotIndex > 1:
+    if Capacity > 1:
         SecretName += f"_{SlotIndex:02d}"
+    if SlotIndex > 1:
         GroupName += f"-{SlotIndex:02d}"
     with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write(f"secret={SecretName}\ngroup={GroupName}\n")

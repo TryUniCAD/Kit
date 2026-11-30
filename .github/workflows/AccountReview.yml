@@ -174,7 +174,24 @@ jobs:
       - name: Review data without executing PR code
         if: steps.runtime.outputs.run == 'true'
         env:
-          CODEX_AUTH_JSON: ${{ secrets[needs.admit.outputs.secret] }}
+          CODEX_AUTH_JSON: >-
+            ${{ (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_01' && secrets.CODEX_AUTH_JSON_01) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_02' && secrets.CODEX_AUTH_JSON_02) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_03' && secrets.CODEX_AUTH_JSON_03) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_04' && secrets.CODEX_AUTH_JSON_04) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_05' && secrets.CODEX_AUTH_JSON_05) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_06' && secrets.CODEX_AUTH_JSON_06) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_07' && secrets.CODEX_AUTH_JSON_07) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_08' && secrets.CODEX_AUTH_JSON_08) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_09' && secrets.CODEX_AUTH_JSON_09) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_10' && secrets.CODEX_AUTH_JSON_10) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_11' && secrets.CODEX_AUTH_JSON_11) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_12' && secrets.CODEX_AUTH_JSON_12) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_13' && secrets.CODEX_AUTH_JSON_13) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_14' && secrets.CODEX_AUTH_JSON_14) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON_15' && secrets.CODEX_AUTH_JSON_15) ||
+              (needs.admit.outputs.secret == 'CODEX_AUTH_JSON' && secrets.CODEX_AUTH_JSON) ||
+              '' }}
         run: python .github/scripts/Review/RunModel.py
       - name: Obtain credential persistence token
         if: always() && steps.runtime.outputs.run == 'true'

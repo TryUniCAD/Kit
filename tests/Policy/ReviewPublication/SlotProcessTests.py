@@ -1,19 +1,13 @@
-# isolated process environments must carry only the selected public slot metadata
 import os as OsTools
 
-# the production admission executable owns slot validation rather than an in-process substitute
 import subprocess as ProcessTools
 
-# regression calls must use the same interpreter as the complete suite
 import sys as SysTools
 
-# runner output channels must remain inside each isolated fixture workspace
 import tempfile as TempTools
 
-# production script identities are resolved independently of the fixture working directory
 from pathlib import Path
 
-# all capacity boundaries execute through the existing candidate suite
 import pytest as Pytest
 
 
@@ -51,7 +45,11 @@ def CheckSlotFlow(Capacity: str) -> None:
             Outputs.append(OutputPath.read_text())
         if Outputs:
             assert len(set(Outputs)) == int(Capacity or "1")
-            assert Outputs[0] == "secret=CODEX_AUTH_JSON\ngroup=account-review-auth\n"
+            assert Outputs[0] == (
+                "secret=CODEX_AUTH_JSON"
+                + ("_01" if Capacity in ("2", "15") else "")
+                + "\ngroup=account-review-auth\n"
+            )
             if Capacity == "15":
                 assert (
                     Outputs[14]

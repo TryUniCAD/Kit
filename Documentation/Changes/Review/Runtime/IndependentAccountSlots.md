@@ -7,9 +7,11 @@ Invalid capacities fail admission before account credentials are loaded.
 Run numbers distribute requests round robin; busy slots queue independently.
 This does not guarantee fifteen available hosted runners or increase account usage limits.
 
-Slot one keeps environment secret `CODEX_AUTH_JSON` and concurrency group `account-review-auth`.
-Slots 02 through 15 use distinct environment secrets `CODEX_AUTH_JSON_02` through
-`CODEX_AUTH_JSON_15` and corresponding suffixed concurrency groups.
+Single-worker mode retains environment secret `CODEX_AUTH_JSON`.
+Pooled mode uses distinct environment secrets `CODEX_AUTH_JSON_01` through `CODEX_AUTH_JSON_15`.
+Slot one keeps concurrency group `account-review-auth`; the other slots have suffixed groups.
+The pooled login for slot one is independent of the legacy session, so provisioning
+does not replace credentials that an active legacy review might still persist.
 Each selected protected job loads its secret after acquiring its own lock and retains
 that lock through credential persistence and publication.
 Admission does not read account secrets. Persistence rejects secret names outside this pool.
@@ -35,6 +37,12 @@ The refreshed sessions were stored privately as protected environment secrets 02
 An older-cache timestamp alone did not trigger refresh in this client.
 These local calls verify session isolation and CLI recovery, not the hosted review runtime.
 
-The remaining independent logins, current-head CI and configured review, deployed
-workflow, hosted persistence, and fifteen-way hosted acceptance remain pending.
+All fifteen independent sessions subsequently passed concurrent tool-free calls using
+`gpt-6.1-terra`, medium reasoning and priority service with CLI 0.171.0. Every
+session recovered from its own invalid access-token probe, rotated its refresh token
+and returned `OK` with exit zero. All fifteen process intervals overlapped.
+[Non-secret process receipts](IndependentAccountSlotsEvidence.json) retain exact timings.
+The fifteen refreshed logins are provisioned as independent protected environment secrets.
+Current-head CI and configured review, deployed workflow, hosted persistence, and
+fifteen-way hosted review acceptance remain pending.
 The current GitHub credential lacks `read:project`; native planning synchronization is pending.
