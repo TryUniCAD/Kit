@@ -32,6 +32,8 @@ Sixteen invalid requests and four captured legacy-alias sources refused publicat
 
 All five tracked compatibility cases passed in 91.98 seconds after the mapping guard. A [Design texture mapping without graphics](../../../../Gotchas/Conversion/Fusion/Materials/FusionDesignTextureWithoutOgs.md) survived strict read-only JSON. The preparation command refused both linked and unlinked mappings without writing an output. Independent checks verified that an existing destination retained its bytes and an unmapped source prepared to byte-identical JSON.
 
+Fixture typing repair `8909df7ab927637a80586ed4774276d970603c28` explicitly discards the material request return in finish preparation. All three callers were checked; the others consume or explicitly discard the result. Five finish process cases passed in 38.49 seconds. Pyright passed both material and finish directories with zero errors or warnings; Mypy passed all eighteen files. Scoped Black and Python steering passed. CAD behavior and native acceptance claims are unchanged.
+
 ## Limits
 
 Both appearances use supported modern material schemas. Historical legacy compatibility aliases, packages with additional resources or assets, and procedural texture mappings require further rules. See the [appearance role gotcha](../../../../Gotchas/Conversion/Fusion/Materials/FusionPhysicalAndBodyFinish.md). The strict version-2 read-only contract continues to apply. Whole saved-source and native Fusion acceptance remain open.
