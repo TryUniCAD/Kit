@@ -843,7 +843,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.ActiveSelectionEventArgs | ActiveSelectionEventArgs | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.ActiveSelectionEventHandler | ActiveSelectionEventHandler | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AngleValueCommandInput | AngleValueCommandInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.core.Appearance | Appearance | PR337 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.core.Appearance | Appearance | PR337, A05c-FusionLegacyAppearanceDescriptor20261126 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AppearanceSourceTypes | AppearanceSourceTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AppearanceSurfaceTypes | AppearanceSurfaceTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.core.AppearanceTexture | AppearanceTexture | Unmapped — check current claims |
