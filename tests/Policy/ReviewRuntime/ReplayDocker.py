@@ -7,7 +7,7 @@ from pathlib import Path
 
 # fixture report writes require exact supported destinations without command line path construction
 def WriteReport() -> None:
-    for Attempt in range(64):
+    for Attempt in range(2):
         if (
             SysTools.argv[SysTools.argv.index("--output-last-message") + 1]
             == f"/output/Report-{Attempt}.json"

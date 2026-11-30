@@ -61,10 +61,10 @@ def CheckDiagnostic(TmpPath: Path, CaseName: str) -> None:
         }[CaseName]
     )
     assert Diagnostic["events"]["tool_calls"] == (
-        3 if CaseName == "progress" else 2 if CaseName in ("success", "mismatch") else 1
+        2 if CaseName in ("progress", "success", "mismatch") else 1
     )
     assert Diagnostic["events"]["unknown_events"] == (
-        3 if CaseName == "progress" else 2 if CaseName in ("success", "mismatch") else 1
+        2 if CaseName in ("progress", "success", "mismatch") else 1
     )
     assert Diagnostic["events"]["oversized_lines"] == (CaseName == "oversized")
     assert Diagnostic["events"]["invalid_lines"] == (CaseName == "malformed")
@@ -72,28 +72,20 @@ def CheckDiagnostic(TmpPath: Path, CaseName: str) -> None:
     assert Diagnostic["events"]["turn.completed"] == (
         0
         if CaseName in ("failure", "timeout")
-        else (
-            3
-            if CaseName == "progress"
-            else 2 if CaseName in ("success", "mismatch") else 1
-        )
+        else (2 if CaseName in ("progress", "success", "mismatch") else 1)
     )
     assert Diagnostic["events"]["turn.failed"] == (CaseName == "failure")
     assert Diagnostic["report_available"] == (CaseName in ("success", "progress"))
     assert Diagnostic["events"]["input_tokens"] == (
         0
         if CaseName in ("failure", "timeout")
-        else (
-            51
-            if CaseName == "progress"
-            else 34 if CaseName in ("success", "mismatch") else 17
-        )
+        else (34 if CaseName in ("progress", "success", "mismatch") else 17)
     )
     assert Diagnostic["source_delivery"] == {
         "status": "recorded",
         "required_sources": 2,
         "fully_read_sources": 2 if CaseName == "progress" else 1,
-        "read_calls": 4 if CaseName == "progress" else 2,
+        "read_calls": 3 if CaseName == "progress" else 2,
     }
 
     if CaseName in ("success", "progress"):

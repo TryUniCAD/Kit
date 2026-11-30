@@ -12,7 +12,7 @@ Unknown event names, source contents, messages, arguments, tool results, identif
 Event lines above one MiB are discarded. The reader retains only a bounded line buffer and fixed aggregate counters.
 Raw stdout is drained through a pipe and never written to an artifact.
 The configured model, reasoning, service tier, execution limit, report validation and approval gates remain unchanged.
-The continuation loop from main remains intact: exact-session resume, one shared deadline, at most 64 attempts and no-progress termination.
+The continuation loop from main remains intact: exact-session resume, one shared deadline, at most two attempts and no-progress termination.
 Counters aggregate across attempts and the diagnostic artifact is finalized once on success or failure.
 Only bounded canonical session metadata reaches the existing identity validator; raw stdout is never retained.
 Malformed or oversized event streams fail session validation.
@@ -35,7 +35,7 @@ Local checks and exact tested revision are recorded in the delivery PR. No live 
 
 Queue candidate `3452adfc22e85eb67ca679d5fc19fcb412e3b748` reported
 five Python CodeQL findings in the synthetic transport fixture. The fixture
-now selects only the 64 fixed report destinations instead of constructing
+now selects only the two fixed report destinations instead of constructing
 a path from CLI text. Its non-sensitive event marker is named explicitly;
 no real credential is used. Raw-marker filtering assertions remain intact.
 Eight diagnostic and immutable-bundle process cases passed in 11.36 seconds.
@@ -54,3 +54,7 @@ Native container execution remains a queue gate.
 ## Fifteen-slot workflow integration
 
 Tested revision `8992f2299e8f1da4f32057f8f9df7fc0d27e3932` integrates main `05de907b907b010d8bbb88667004f344f4b644cd`, including the fifteen independent account slots from PR #423. Slot selection and secret persistence remain unchanged from main; diagnostics add only their existing coverage artifact. Generated planning conflicts were rebuilt from both merged source claims with the unchanged trusted generator. Sixteen diagnostics, real admission-process slot, workflow-policy and immutable-bundle cases passed in 25.86 seconds. Full-tree path policy passed for 19,634 paths and planning freshness passed. Native container execution, current-head review and merge-group acceptance remain required.
+
+## Spending-limit integration
+
+The main integration retains its live spending monitor, verified remaining allowance and two-attempt cap. Diagnostics continue to drain raw stdout through the bounded pipe parser. A separate private stream retains only validated numeric provider usage for spending receipts; canonical session metadata remains separate. The process fixture now expects two attempts even when source delivery progresses, matching main’s fixed limit. Native container acceptance, current-head review and queue acceptance remain required.

@@ -1,11 +1,18 @@
 from typing import BinaryIO
 
+from Runtime.Diagnostics.KeepUsageMut import KeepUsageMut
+
 from Runtime.Diagnostics.CountEventMut import CountEventMut
 from Runtime.Diagnostics.KeepSessionMut import KeepSessionMut
 
 
 # event payloads may contain credentials so only fixed counters may survive the process boundary
-def ReadEventsMut(Stream: BinaryIO, Counts: dict[str, int], Sessions: BinaryIO) -> None:
+def ReadEventsMut(
+    Stream: BinaryIO,
+    Counts: dict[str, int],
+    Sessions: BinaryIO,
+    Usage: BinaryIO | None = None,
+) -> None:
     Pending = b""
     IsDiscarding = False
     while Chunk := Stream.read(65536):
@@ -14,6 +21,8 @@ def ReadEventsMut(Stream: BinaryIO, Counts: dict[str, int], Sessions: BinaryIO) 
                 if not IsDiscarding:
                     CountEventMut(Pending, Counts)
                     KeepSessionMut(Pending, Sessions)
+                    if Usage is not None:
+                        KeepUsageMut(Pending, Usage)
                 Pending = b""
                 IsDiscarding = False
             if len(Pending) + len(Piece) > 1048576:
