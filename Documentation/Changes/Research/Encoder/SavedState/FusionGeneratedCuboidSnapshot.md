@@ -35,6 +35,54 @@ The full saved-cuboid compatibility roster passed all 52 cases in 72.34 seconds 
 
 The title repair follows the [asset-title rule](../../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionSnapshotAssetTitle.md). The [member path](../../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionSnapshotMemberPrefix.md) and [parameter observer order](../../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/FusionSnapshotParameterObservers.md) describe two further boundaries exercised by this generator.
 
+## Native snapshot lifecycle
+
+The historical record at `e5386f7ad018c361312b2107f088af199e1195f5`
+reports a later Fusion `2706.1.17` run after an initialization failure.
+It summarizes twelve stages across the baseline, JSON height edit and
+independent holdout, plus nine saved-file readbacks. These are historical
+reports, not currently verified native acceptance.
+
+The [lifecycle index](../../../../../re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json)
+retains the reported hashes, process IDs, statuses and volumes. It contains
+no original receipt paths or retrieval URLs. The twelve original stage
+receipts and the local evidence index identified by its hash were not
+recovered from Git history or the searched local evidence and session
+locations. The linked remote environment was unreachable during recovery.
+Their original storage location remains unknown. The index now explicitly
+marks the historical records `unverified_missing_originals`.
+
+The reported producer was `382af3ea57c5fdbe74b8271c9cb6711aa96ec18a`;
+the reported strict readback checkout was
+`9566030dad95fc7c30a377c0a0f5ee18428f95d9`. These identities and the
+recorded hashes do not establish that the claimed raw measurements passed.
+In particular, effective color, independent edits, control health and
+save/reopen outcomes cannot be audited from summary fields alone.
+
+Native qualification remains blocked until all original receipts and
+bound manifests, requests and saved artifacts are recovered and audited,
+or a new controlled campaign records complete raw evidence with new
+identities. No native application was run for this evidence correction.
+The offline checks above retain their separate scope. Graphics, viewport,
+archived previews, face selection and public native publication remain open.
+See the [receipt retention gotcha](../../../../Gotchas/Conversion/Fusion/Geometry/Snapshots/NativeReceiptHashesNeedOriginals.md).
+
 ## Limits
 
-The authored request has one supported cuboid and one generic physical material. The generator does not ingest a vendor-saved design. The three candidate files were prepared for direct native measurements. The Windows application control tool failed to initialize before Fusion opened, so no native stages ran. Full preservation of a saved source's graphics, previews, visibility, configuration, face selection and procedural material state remains open. Version-2 readback retains `fusion.read_only`.
+The authored request has one supported cuboid and one generic physical material. The generator does not ingest a vendor-saved design. Full preservation of a saved source's graphics, previews, visibility, configuration, face selection and procedural material state remains open. Version-2 readback retains `fusion.read_only`.
+
+## Planning and merge follow-up
+
+Task `A11b-GeneratedSnapshot20261126` records this bounded delivery under A11b,
+with A05 and the saved snapshot ownership work as prerequisites. Links.json
+links the existing Fusion BRepBody catalogue scope and explicitly retains
+unverified native qualification. Stephen316 retains original delivery ownership;
+jdharcourt owns the bounded merge and evidence repair. Native project
+synchronization is pending because the token lacks read:project.
+The current #313 parent was integrated without conflicts. Planning views are
+rebuilt with the unchanged trusted generator; freshness is checked separately.
+
+The integrated parent and snapshot code passed all 65 saved-cuboid process
+integration cases in 53.14 seconds. The full tracked-tree path policy passed
+for 19,762 paths, and planning generation and --check passed. These checks
+do not establish native Fusion acceptance; no native application was invoked.
