@@ -16,6 +16,8 @@ The wrapper keeps the preceding `configuration_request`. Its nested cuboid estab
 
 Use the `Basic` structural class with `Generic` type, an opaque finish and `thermal: null`. Use `Metal` with `Metal` type, a metallic finish, isotropic mechanics and explicit thermal properties. Moduli and strengths use pascals. Conductivity uses watts per metre-kelvin, heat capacity uses joules per kilogram-kelvin, and expansion uses inverse kelvins. Structural and thermal density, conductivity and heat capacity are independently stored. See the [complete explicit material cases](../../../../../tests/Convert/Api/Fusion/SavedMaterials/RichMatInputs.py).
 
+Directional expansion values equal to `expansion_per_k` are accepted and canonicalized as inherited base values. Fresh preparation omits those redundant entries; directional values that differ from the base remain explicit. The submitted request file and its receipt digest remain unchanged. See [the projection gotcha](../../../../Gotchas/Conversion/Fusion/Materials/RedundantDirectionalExpansion.md).
+
 ## Verification
 
 All four tracked compatibility cases passed in 58.24 seconds. The two positive cases generated from persisted JSON with the original archive absent. Independent SDK readback checked the linked material and optional component default. A fresh preparation reproduced the request including its camera and configuration data. The two known saved appearance families refused preparation with the explicit alias diagnostic.
@@ -36,3 +38,7 @@ All five tracked compatibility cases passed in 80.65 seconds after the mapping g
 The scope covers independently authored material semantics. The saved source controls carry a legacy appearance alias and a separate modern physical appearance aspect. They also retain texture-mapping layers. Those dependencies require explicit modeling before saved source preparation can admit them. A controlled typed change to legacy glossiness did not affect the modern finish or public material, confirming that the legacy values require their own representation. See the [saved material ownership gotcha](../../../../Gotchas/Conversion/Fusion/Materials/FusionSavedMaterialOwners.md).
 
 The procedure does not qualify whole saved-source admission, populated configurations, native Fusion acceptance, previews, graphics, visibility or selection. The strict version-2 read-only contract continues to apply.
+
+## Directional equality repair
+
+At tested revision `a20c408051b576598688ae7eeaeefa375605cbe4`, a single X override equal to the base was reproduced as a generator rejection before the repair. The unchanged CLI process case passes after request canonicalization. All seven material process cases passed in 40.19 seconds, including single, mixed and all-five-direction equality, existing Basic and Metal generation, strict readback and saved-source refusals. Python steering and Mypy passed for the three changed test sources. Native Fusion acceptance remains unmeasured.
