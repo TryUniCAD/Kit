@@ -1,0 +1,66 @@
+from dataclasses import replace as ReplaceValue
+
+from convert.Formats.Fusion.BrepCodec.Journal.EmitJournal import EmitJournal
+from convert.Formats.Fusion.BrepCodec.Journal.ReadJournal import ReadJournal
+from convert.Formats.Fusion.DocumentCodec.Auxiliary.Snapshots.EmitSnapPart import (
+    EmitSnapPart,
+)
+from convert.Formats.Fusion.DocumentCodec.BuildBodyPart import BuildBodyPart
+from convert.Formats.Fusion.DocumentCodec.Materials.BuildMatPart import BuildMatPart
+from convert.Formats.Fusion.DocumentCodec.Model.DocumentSnap import DocumentSnap
+from convert.Formats.Fusion.DocumentCodec.PackDocument import PackDocument
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Graph.BindSpanSnap import (
+    BindSpanSnap,
+)
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Graph.DraftSpan import (
+    DraftSpan,
+)
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Graph.SetSpanMass import (
+    SetSpanMass,
+)
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.PlanSpan import (
+    PlanSpan,
+)
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Snap.BuildSpanTopo import (
+    BuildSpanTopo,
+)
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Snap.StageSpanSnap import (
+    StageSpanSnap,
+)
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Solid.ReadSpanTags import (
+    ReadSpanTags,
+)
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Solid.StageSpanHist import (
+    StageSpanHist,
+)
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.SpanRequest import (
+    SpanRequest,
+)
+from convert.Formats.Fusion.DocumentCodec.Records.EmitDesign import EmitDesign
+
+
+# a single candidate preparation keeps exact emitted bytes available for later measurement
+def PrepareSpan(Request: SpanRequest) -> bytes:
+    PlanValue = PlanSpan(Request)
+    SpecValue = PlanValue.SpecValue
+    Author = DraftSpan(PlanValue, Request)
+    SetSpanMass(Author, PlanValue)
+    Initial = EmitDesign(Author)
+    (BodyValue,) = BuildBodyPart(SpecValue, Initial)
+    Journal = ReadJournal(BodyValue.Payload)
+    TagsValue = ReadSpanTags(Initial, Journal)
+    Topology = BuildSpanTopo(PlanValue.Cylinder, Journal.Stamp, Journal.Header.IntWidth)
+    Snapshot = StageSpanSnap(Topology, PlanValue, TagsValue)
+    History = StageSpanHist(Journal, PlanValue, TagsValue)
+    PartValue = DocumentSnap(BindSpanSnap(Author, Snapshot), Snapshot)
+    Design = EmitDesign(Author)
+    return PackDocument(
+        Design,
+        SpecValue.Title,
+        (
+            ReplaceValue(BodyValue, Payload=EmitJournal(History)),
+            *BuildMatPart(Design),
+            EmitSnapPart(PartValue),
+        ),
+        AssetProperties=(("documentName", SpecValue.Title),),
+    )

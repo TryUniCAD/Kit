@@ -50,6 +50,13 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
     )
     _ = Decode.add_argument("Source", type=FilePath, metavar="SOURCE")
     AddDecodeMut(Decode)
+    Candidate = Commands.add_parser(
+        "prepare-fusion",
+        help="Prepare an unqualified Fusion circular span candidate for measurement",
+        allow_abbrev=False,
+    )
+    _ = Candidate.add_argument("Source", type=FilePath, metavar="SOURCE.json")
+    _ = Candidate.add_argument("Destination", type=FilePath, metavar="DESTINATION.f3d")
     Research = Commands.add_parser(
         "research",
         help="Run PR94 deterministic research tools from a trusted checkout",

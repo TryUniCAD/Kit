@@ -129,6 +129,18 @@ kit convert model.f3d model.json --overwrite
 Use `--configuration NAME` to select a named configuration.
 Run `kit convert --help` for the complete option list.
 
+## Prepare a Fusion circular span candidate
+
+Use a model-authored Kit interchange JSON document containing one identity-XY circular sketch and a two-sided, untapered solid extrusion. Supply explicit owned distance and taper parameters and the body's material and appearance through the neutral model.
+
+```sh
+kit prepare-fusion model.json measurements/candidate.f3d
+```
+
+Create the destination directory first. The command claims a new destination and prints the candidate's SHA-256 digest and byte count as JSON. It reports `status: "prepared"`, `vendor_loadable: false`, and `application_usable: false` because Fusion acceptance still requires separate measurement. Retain the exact archive for those measurements. Running preparation again can generate a different archive.
+
+The SDK entry point is `convert.adapters.Fusion.PrepareNeutral(document)`. See [Fusion circular span preparation](../Changes/Fusion/Adapter/FusionNeutralSpanPreparation.md) for the input restrictions. `kit convert` continues to use its existing writer policy.
+
 ## Decode a file for development
 
 Supply a real source named `part.SLDPRT` before these examples.

@@ -7,15 +7,31 @@ from convert.LazyExport import LoadExportMut
 if TYPE_CHECKING:
     from convert.adapters.Fusion.Adapter import FusionReader
     from convert.adapters.Fusion.Authoring.MakeFusionDoc import MakeFusionDoc
+    from convert.adapters.Fusion.Authoring.PrepareNeutral import PrepareNeutral
+    from convert.adapters.Fusion.Authoring.SpanCandidate import SpanCandidate
     from convert.adapters.Fusion.Writer import FusionWriter
 
 # the supported export surface must stay explicit so native adapter translation does not expose incidental implementation imports
-__all__ = ("FusionReader", "FusionWriter", "MakeFusionDoc")
+__all__ = (
+    "FusionReader",
+    "FusionWriter",
+    "MakeFusionDoc",
+    "PrepareNeutral",
+    "SpanCandidate",
+)
 
 # deferred exports keep archive readers from loading the authoring and writer stacks on import
 KPublicExports: KExportTable = {
     "FusionReader": ("convert.adapters.Fusion.Adapter", "FusionReader"),
     "FusionWriter": ("convert.adapters.Fusion.Writer", "FusionWriter"),
+    "PrepareNeutral": (
+        "convert.adapters.Fusion.Authoring.PrepareNeutral",
+        "PrepareNeutral",
+    ),
+    "SpanCandidate": (
+        "convert.adapters.Fusion.Authoring.SpanCandidate",
+        "SpanCandidate",
+    ),
     "MakeFusionDoc": (
         "convert.adapters.Fusion.Authoring.MakeFusionDoc",
         "MakeFusionDoc",
