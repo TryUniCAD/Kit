@@ -1,5 +1,8 @@
 from dataclasses import replace as ReplaceValue
 
+from convert.adapters.solidworks.Archive.Properties.ReadPropManager import (
+    EmptyPropOwner,
+)
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Properties.ApplyPartText import ApplyPartText
 from convert.adapters.solidworks.Core.Properties.ReadPartText import ReadPartText
@@ -22,11 +25,14 @@ def WithPartProps(Document: CadDocument, Archive: SldprtArchive) -> CadDocument:
         return Document if PropsValue is None else ApplyPartText(Document, PropsValue)
     except (TypeError, ValueError, KeyError, SyntaxError) as ErrorInfo:
         Metadata = dict(Document.metadata)
-        Metadata["solidworks.part_text_properties"] = {
+        PropertyState = {
             "status": "unsupported",
             "diagnostic": str(ErrorInfo),
             "profile": "compatible_literal_text",
         }
+        if isinstance(ErrorInfo, EmptyPropOwner):
+            PropertyState["native_manager"] = "empty_key_zero_file_and_cut_list"
+        Metadata["solidworks.part_text_properties"] = PropertyState
         DiagnosticValue = Diagnostic(
             code="solidworks.part_text_properties_unavailable",
             message=str(ErrorInfo),

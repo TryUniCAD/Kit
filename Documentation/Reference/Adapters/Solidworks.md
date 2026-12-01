@@ -109,6 +109,10 @@ concrete virtual targets. The sketch map backlink retains the newly
 allocated manager's identity.
 [Configuration field action scope](../../Changes/Solidworks/Archive/SolidworksConfigFieldActions.md)
 
+The complete ordinary configuration reader also retains typed populated inline
+ghost rows. Full populated configuration writing has separate admission.
+[Populated ghost configuration reads](../../Changes/Solidworks/Archive/Configuration/SolidworksPopulatedGhostRead.md)
+
 The bounded configuration member reader also handles the ordinary view
 record with compact transforms and empty presentation lists. Context
 changes govern both optional list windows in the same archive.
@@ -231,6 +235,14 @@ The verified normal-axis selection points to the sketch that owns the profile.
 For the same profile family, the system Origin timeline record keeps its saved
 principal datum dependency independently of the authored sketch support.
 [Origin datum dependency](../../Changes/Solidworks/Inspection/Parts/SolidworksOriginSupportOwner.md)
+The SDK also records the saved unsigned Origin profile state and its stream
+span in source provenance.
+[Origin profile state provenance](../../Changes/Solidworks/Inspection/Parts/SolidworksOriginProfileState.md)
+
+When a complete typed property manager contains a key-zero file owner and an
+empty cut-list owner, inspection records that proof in the property status.
+The literal property export guard still applies until the full owner chain qualifies.
+[Empty property owner inspection](../../Changes/Solidworks/Inspection/Properties/SolidworksEmptyPropertyInspection.md)
 
 The shared body reader uses the stored comparison field and archive
 conditions for ordinary branches. A fixed repeat uses its field

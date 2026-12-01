@@ -156,10 +156,40 @@ def TestRightSketch() -> None:
     assert Origin.input_feature_ids == ("sldprt:feature:2",)
     assert Sketch.support_plane_id == "sldprt:plane:4"
     assert Origin.provenance is not None
-    SpanItem = Origin.provenance.spans[-1]
+    SpanItem = Origin.provenance.spans[-2]
     assert (
         SpanItem.stream,
         SpanItem.record_kind,
         SpanItem.offset,
         SpanItem.length,
     ) == ("Contents/Config-0-ResolvedFeatures", "origin-support-reference", 5476, 4)
+
+
+# two independently saved identical designs retain their different native state words
+def TestOriginState() -> None:
+    for Label, State, FileDigest in (
+        ("a", 102, "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"),
+        ("b", 103, "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5"),
+    ):
+        StockPart = KRightSketch.with_name(f"P03-solidworks-baseline-{Label}.SLDPRT")
+        for IncludeBrep in (True, False):
+            Document = OpenDocument(StockPart, strict=True, include_brep=IncludeBrep)
+            assert Document.source.sha256 == FileDigest
+            (Origin,) = (
+                StepItem
+                for StepItem in Document.feature_timeline
+                if StepItem.name == "Origin"
+            )
+            assert Origin.provenance is not None
+            assert Origin.provenance.attributes["native_profile_state"] == State
+            assert (
+                Origin.provenance.attributes["native_profile_state_meaning"]
+                == "unclassified"
+            )
+            SpanItem = Origin.provenance.spans[-1]
+            assert (
+                SpanItem.stream,
+                SpanItem.record_kind,
+                SpanItem.offset,
+                SpanItem.length,
+            ) == ("Contents/Config-0-ResolvedFeatures", "origin-profile-state", 5538, 4)

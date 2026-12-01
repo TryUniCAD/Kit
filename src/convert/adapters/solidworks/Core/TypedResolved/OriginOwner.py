@@ -3,10 +3,11 @@ from dataclasses import replace as Replace
 from typing import TypeAlias
 
 from convert.adapters.solidworks.Core.Native import NativeFeature, NativeModel
+from interchange.Core.Common import FreezeMapping
 from interchange.Records.RecordProvenance import Provenance, ProvenanceSpan
 
 # the native origin row and its datum must travel with the exact reference span
-KOriginLink: TypeAlias = tuple[NativeFeature, int, ProvenanceSpan]
+KOriginLink: TypeAlias = tuple[NativeFeature, int, tuple[ProvenanceSpan, ...], int]
 
 
 # the system origin has its own saved datum reference even when the authored sketch uses another
@@ -31,8 +32,9 @@ def OriginOwner(Model: NativeModel) -> KOriginLink | None:
         or Owner.native_stream != SketchValue.native_stream
         or Owner.native_offset is None
         or Owner.native_end is None
-        or not Owner.native_offset <= Offset <= Owner.native_end - 4
-        or not Origin.Offset <= Offset <= Origin.EndOffset - 4
+        or not max(Owner.native_offset, Origin.Offset) <= Offset
+        or Offset + 4 > Origin.StateOffset
+        or Origin.StateOffset + 4 > min(Owner.native_end, Origin.EndOffset)
         or sum(
             Plane.principal and Plane.object_id == Support.FeatureId
             for Plane in Model.planes
@@ -43,7 +45,13 @@ def OriginOwner(Model: NativeModel) -> KOriginLink | None:
     return (
         Owner,
         Support.FeatureId,
-        ProvenanceSpan(Owner.native_stream, Offset, 4, "origin-support-reference"),
+        (
+            ProvenanceSpan(Owner.native_stream, Offset, 4, "origin-support-reference"),
+            ProvenanceSpan(
+                Owner.native_stream, Origin.StateOffset, 4, "origin-profile-state"
+            ),
+        ),
+        Origin.StateValue,
     )
 
 
@@ -56,8 +64,18 @@ def BindOrigin(
     Proof: Provenance,
 ) -> tuple[list[int], Provenance]:
     if OriginLink is not None and Feature is OriginLink[0]:
-        _, DatumId, SpanValue = OriginLink
+        _, DatumId, Spans, StateValue = OriginLink
         Order = OrderById[Feature.object_id]
         if OrderById.get(DatumId, Order) < Order:
-            return [DatumId], Replace(Proof, spans=Proof.spans + (SpanValue,))
+            return [DatumId], Replace(
+                Proof,
+                spans=Proof.spans + Spans,
+                attributes=FreezeMapping(
+                    {
+                        **Proof.attributes,
+                        "native_profile_state": StateValue,
+                        "native_profile_state_meaning": "unclassified",
+                    }
+                ),
+            )
     return Inputs, Proof
