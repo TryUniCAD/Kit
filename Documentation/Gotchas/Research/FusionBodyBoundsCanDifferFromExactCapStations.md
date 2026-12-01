@@ -13,3 +13,10 @@ open and rebuilt states. Retain the saved archive checks independently
 of these live observations.
 
 [Held-out native and saved observations](../../Changes/Fusion/Adapter/FusionLiteralDistanceNativeLifecycle.md)
+
+Two separately authored Target Blue controls also reported the
+same maximum Z one ULP below the exact cap on both the ordinary
+and precise bounding-box APIs. All explicit carriers agreed with
+the driver. Preserve both bounds channels, alongside the exact
+carriers and the resulting control refusal.
+[Target Blue bounds observations](../../Changes/Fusion/Adapter/NativeEvidence/FusionDirectModernTargetBlueControlBoundsRefusal.md)
