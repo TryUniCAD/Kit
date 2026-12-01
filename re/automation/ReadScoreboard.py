@@ -21,6 +21,7 @@ sys.path[:0] = [
 ]
 
 from Corpus import git
+from FusionReader import ReadRefusal, read_document, read_with_fallback
 from ReaderEvidence import reader_evidence
 
 # the scoreboard covers every pinned native format that the public reader opens
@@ -61,16 +62,13 @@ def FusionClassNames():
 # a strict read is attempted first and the partial read only records what strict refused
 def ReadDocument(Raw, SourceFormat):
     if SourceFormat == "fusion.f3z":
-        from FusionReader import read_document
-
         return read_document(Raw, allow_partial=True)
     from convert import open_document
 
-    try:
-        return open_document(Raw, source_format=SourceFormat, strict=True, **ReadOptions), "strict", None
-    except ValueError as Error:
-        Reason = str(Error)[:1024]
-    return open_document(Raw, source_format=SourceFormat, strict=False, **ReadOptions), "partial", Reason
+    return read_with_fallback(
+        lambda Strict: open_document(Raw, source_format=SourceFormat, strict=Strict, **ReadOptions),
+        allow_partial=True,
+    )
 
 
 # each feature step is named by its typed definition, native type or native class
@@ -117,6 +115,14 @@ def ScoreAsset(Root, Asset, ClassNames):
     Started = time.perf_counter()
     try:
         Document, Mode, Reason = ReadDocument(Raw, SourceFormat)
+    except ReadRefusal as Error:
+        Row.update(
+            outcome="rejected",
+            reason=str(Error)[:1024],
+            strict_rejection=Error.strict_reason,
+            partial_rejection=Error.partial_reason[:1024],
+        )
+        return Row
     except ValueError as Error:
         Row.update(outcome="rejected", reason=str(Error)[:1024])
         return Row
@@ -174,8 +180,10 @@ def Summarise(Rows):
                 Features[Label] += 1
             for Code in Row["diagnostics"]:
                 Diagnostics[Code] += 1
-            if Row["strict_rejection"]:
-                Refusals[Row["strict_rejection"].split(":")[0][:160]] += 1
+        for Row in Group:
+            StrictReason = Row.get("strict_rejection")
+            if StrictReason is not None:
+                Refusals[StrictReason.split(":")[0][:160]] += 1
         Summary[Application] = {
             "files": len(Group),
             "strict": sum(Row.get("reader_mode") == "strict" for Row in Decoded),

@@ -23,6 +23,9 @@ KPartialFusion = "re/Fusion/Study/edgemodes-52695761f185/chamfer_multiple.f3d"
 # the census package exercises the research reader rather than the public registry
 KFusionPackage = "re/Fusion/examples/.f3z/example1.f3z"
 
+# the pinned public-reader input exercises a separate strict and partial refusal
+KRejectedFusion = "re/Fusion/Study/asbuiltjoints-790406c4498b/revolute.f3d"
+
 # a pinned solidworks part with an accented name exercises path normalisation
 KSolidWorksPart = (
     "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
@@ -86,16 +89,25 @@ def CheckMixedSet(TmpPath: Path) -> None:
     assert "## solidworks: areas blocking a full read" in Markdown
 
 
-# the package contributes its native archive refusal to the census verdict
+# both reader routes retain each refusal and count the rejected file in the summary
 def CheckPackage(TmpPath: Path) -> None:
     Output = TmpPath / "Package"
-    _ = RunScoreboard(Output, KFusionPackage)
+    _ = RunScoreboard(Output, KFusionPackage, KRejectedFusion)
     Report = json.loads((Output / "Scoreboard.json").read_bytes())
-    (Record,) = Report["files"]
-    assert Record["path"] == KFusionPackage and Record["outcome"] == "rejected"
-    assert "Missing active Fusion design BulkStream.dat" in Record["reason"]
+    Records = {Record["path"]: Record for Record in Report["files"]}
+    assert set(Records) == {KFusionPackage, KRejectedFusion}
+    Package = Records[KFusionPackage]
+    Public = Records[KRejectedFusion]
+    assert Package["outcome"] == Public["outcome"] == "rejected"
+    assert Package["strict_rejection"]
+    assert "Missing active Fusion design BulkStream.dat" in Package["partial_rejection"]
+    assert "Missing active Fusion design BulkStream.dat" in Package["reason"]
+    assert Public["strict_rejection"]
+    assert "unresolved joint or grounding records" in Public["partial_rejection"]
+    assert Public["strict_rejection"] != Public["partial_rejection"]
     Fusion = Report["summary"]["fusion"]
-    assert (Fusion["files"], Fusion["rejected"], Fusion["reader_error"]) == (1, 1, 0)
+    assert (Fusion["files"], Fusion["rejected"], Fusion["reader_error"]) == (2, 2, 0)
+    assert sum(Item["files"] for Item in Fusion["strict_refusals"]) == 2
 
 
 # reused output directories and unpinned paths are refused before any decoding
