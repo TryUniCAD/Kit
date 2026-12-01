@@ -76,6 +76,9 @@ Task `A16-ReaderWriterSwarm` is active under the
 [automation register](../Reference/Research/AutomationSteps.md#a16-readerwriterswarm-reader-and-writer-implementation).
 Codex session `01a2312a-51f2-7e61-8a76-99cd097a511f` coordinates three implementation workers.
 The SOLIDWORKS, Fusion and shared-conversion packages retain separate ownership.
+Delivery is consolidated into [PR #437](https://github.com/TryUniCAD/Kit/pull/437),
+[PR #440](https://github.com/TryUniCAD/Kit/pull/440) and [PR #441](https://github.com/TryUniCAD/Kit/pull/441).
+Superseded PRs #438 and #439 are closed after verified content preservation.
 Their dependencies and observable exits remain in that register.
 
 Existing PRs retain their scoped implementations.

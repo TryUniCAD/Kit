@@ -47,3 +47,19 @@ Prettier 3.10.1 accepted all seven edited source files, and the whitespace check
 PR CI, configured review and merge-group acceptance remain separate pending gates.
 Rendered and narrow-viewport documentation review remain unverified.
 No new CAD application acceptance is claimed.
+
+## Consolidated delivery and compatibility
+
+The active packages are [shared PR #437](https://github.com/TryUniCAD/Kit/pull/437), [SOLIDWORKS PR #440](https://github.com/TryUniCAD/Kit/pull/440) and [Fusion PR #441](https://github.com/TryUniCAD/Kit/pull/441).
+Superseded PRs #438 and #439 are closed after exact Git-blob preservation checks.
+The user authorized pushes and requested larger coherent commits.
+No merge, queue enrollment or auto-merge is authorized.
+
+The [compatibility record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json) pins three implementation heads, the composed source tree and report hash.
+All 137 selected real SDK, CLI, registry and comparison integration checks passed in 263.29 seconds on native Windows.
+No source conflict occurred, and the composed tree stayed unchanged through verification.
+This result does not establish a merged revision, general native writing or cross-format acceptance.
+
+The coordinator independently matched the four raw Fusion cuboid stage hashes and normalized receipt against the committed run record.
+That result covers one exact same-format candidate and its independently driven height edit.
+Broader native probes, source-free construction, complete source preservation, held-outs and configured approval remain unfinished.

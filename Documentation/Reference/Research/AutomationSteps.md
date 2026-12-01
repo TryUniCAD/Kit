@@ -50,6 +50,53 @@ No supported production boundary changes through this claim.
 Each implementation records its delivery PR and exact verification revision when available.
 The [delivery record](../../Changes/Planning/ReaderWriterSwarmDelivery.md) retains the run and review limits.
 
+### Consolidated implementation checkpoint
+
+The user requested larger coherent commits and fewer PRs.
+The active deliveries are [shared PR #437](https://github.com/TryUniCAD/Kit/pull/437),
+[SOLIDWORKS PR #440](https://github.com/TryUniCAD/Kit/pull/440) and
+[Fusion PR #441](https://github.com/TryUniCAD/Kit/pull/441).
+Pushes are authorized.
+Queue enrollment, auto-merge and merges are not authorized.
+
+PRs #438 and #439 are closed as superseded.
+The coordinator compared every affected Git blob before closure.
+All 22 register files and five bundle files were identical in shared revision
+`0db73db48d731b26942a97ce2b1beb3c84841e8a`.
+Their original branches remain available.
+
+The [independent compatibility record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json)
+binds the exact three source revisions and composed tree.
+All 137 selected SDK, CLI, registry and comparison checks passed on native Windows.
+This local composition is not a merged production revision or native conversion acceptance.
+
+The SOLIDWORKS increments are `A04-P03BaseBossBodyCreation` and `A12b-SwDesignOnlyColdReadback`.
+They preserve first-body intent and permit exact measured design-only readback.
+Complete constrained-source references, B-rep recovery, endpoint semantics and native width/height evidence remain unfinished.
+
+The Fusion reader adds the measured principal XZ and YZ offset sources.
+The [pinned replay](../../../re/Fusion/OffsetFrames20261201/README.md) records 139 strict reads and 2,780 comparisons.
+All 109 XY neutral hashes remain unchanged.
+The 20 sealed non-XY held-out saves share the source campaign's generator lineage.
+The distance-edit prototype retains unchanged typed state from its own source.
+That prototype is not a source-free constructor.
+Model-only construction, native qualification and public native writing remain separate work.
+
+Shared children `A06-ProfileMemberOwnership20261201` and `A13-BundleOverwrite`
+close proved comparison and publication defects.
+The [native run record](../../../re/Fusion/LocalOracle/EncoderRoundTrip/MaterialMatchedBaseline/RunRecord.json)
+covers one exact edited cuboid on Fusion `2706.1.17`.
+The coordinator verified all four raw-stage hashes and the normalized receipt hash.
+The measured candidate passed an independent height edit, restoration and fresh reopen between healthy controls.
+Strict CLI publication used revision `3c56f031986e5189fb43570f0ec8026f7e492974`.
+This same-format result does not qualify held-out models or a cross-format route.
+
+The next native intake contains 11 candidates and 17 independent driver probes.
+Its manifest SHA-256 is `7216c827fa4450ff10b5f266c4304bfb95709e414bd82d08f8f9ec6bd098d243`.
+It records expectations only.
+Native observations, exact SDK graph agreement and held-out qualification retain separate outcomes.
+Original numeric differences and failed or incomplete runs must remain visible.
+
 ## Deterministic encoder work
 
 The user assigned the first two-format encoder milestone to Codex on 2026-11-25.

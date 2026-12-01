@@ -4,6 +4,11 @@ Observed 2026-12-01; contacts are PR authors, not inferred owners. Refresh live 
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
+| [#441](https://github.com/TryUniCAD/Kit/pull/441) | feat(fusion): read principal offset spans and generate distance edit candidates | Stephen316 | codex/fusion-closure-20261201 → feat/decoded-cad-read-write-20261127 (stack parent #397) |
+| [#440](https://github.com/TryUniCAD/Kit/pull/440) | feat(solidworks): preserve boss ownership and measured readback | Stephen316 | codex/swarm-sw-semantic-closure → main |
+| [#439](https://github.com/TryUniCAD/Kit/pull/439) | fix: preserve directory conflicts during bundle overwrite | Stephen316 | codex/swarm-shared-sdk-cli-20261201 → main |
+| [#438](https://github.com/TryUniCAD/Kit/pull/438) | docs: record reader writer swarm delivery | Stephen316 | codex/swarm-reader-writer-registers → main |
+| [#437](https://github.com/TryUniCAD/Kit/pull/437) | feat(research): consolidate reader and writer verification | Stephen316 | codex/swarm-shared-semantic-20261201 → main |
 | [#435](https://github.com/TryUniCAD/Kit/pull/435) | chore(deps-dev): bump cyclonedx-bom from 4.6.1 to 9.0.0 | dependabot[bot] | dependabot/uv/cyclonedx-bom-9.0.0 → main |
 | [#434](https://github.com/TryUniCAD/Kit/pull/434) | chore(deps-dev): bump checkov from 3.4.6 to 3.4.8 | dependabot[bot] | dependabot/uv/checkov-3.4.8 → main |
 | [#432](https://github.com/TryUniCAD/Kit/pull/432) | fix(review): complete budget-sized diff assessments with scoped approval | jdharcourt | fix/review-budget-completion-20261130 → main |
