@@ -26,7 +26,7 @@ Length values in the neutral graph are millimetres, and angles are radians. Mate
 ## Two explicit contracts
 
 These examples prepare native candidates. For strict publication and true
-application acceptance flags, supply an [exact offline measurement](FusionMeasuredPublication.md).
+application acceptance flags, supply an [exact offline measurement](NativeEvidence/FusionMeasuredPublication.md).
 
 A constructor-produced document carries `fusion.authoring`, version 1, containing only its semantic specification. Before emission the writer rebuilds the complete neutral graph from that specification and compares every document field. Changed parameters, geometry, constraints, bodies, material values, source fields, capabilities, extra metadata, assemblies, or other unaccounted collections are rejected before output. Rebuild through `MakeFusionDoc` with a changed specification to author a different document. This is a qualified constructor contract, not general recognition of arbitrary `CadDocument` graphs.
 

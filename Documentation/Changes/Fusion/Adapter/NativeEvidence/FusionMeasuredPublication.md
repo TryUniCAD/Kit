@@ -6,7 +6,7 @@ write or a CLI conversion to F3D requires that receipt. A default SDK write can
 still prepare a native candidate. Its result reports both acceptance flags as false.
 
 1. Write a candidate with the default SDK policy.
-2. Measure it in Fusion with the [cuboid oracle](../../../../re/Fusion/LocalOracle/EncoderRoundTrip/README.md).
+2. Measure it in Fusion with the [cuboid oracle](../../../../../re/Fusion/LocalOracle/EncoderRoundTrip/README.md).
 3. Open the original candidate with strict `open_document`. Supply the parsed
    receipt in `values={"fusion_native_measurement": Receipt}` to
    `write_document(..., allow_carrier=False)`. For the CLI, pass
@@ -34,7 +34,7 @@ output. Missing or mismatched evidence refuses strict publication before
 the destination changes. Independent authoring can generate new data on each
 invocation. Measure the saved candidate and re-emit its strict readback.
 
-The [retained measurements](../../../../re/Fusion/WriterMeasurement/README.md)
+The [retained measurements](../../../../../re/Fusion/WriterMeasurement/README.md)
 document two candidates measured in Fusion 2706.1.17. Both have matching
 geometry and a different physical material from their controls. Both receipts
 are ineligible for strict publication. Fresh independent controls and candidates
