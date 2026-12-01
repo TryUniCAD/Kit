@@ -132,7 +132,7 @@ Run `kit convert --help` for the complete option list.
 
 ## Prepare a Fusion circular span candidate
 
-Use a model-authored Kit interchange JSON document containing one identity-XY circular sketch and a two-sided, untapered solid extrusion. Supply explicit owned distance and taper parameters and the body's material and appearance through the neutral model.
+Use a model-authored Kit interchange JSON document containing one identity-XY circular sketch and an untapered solid extrusion. The supported extents are unequal two-sided distances, symmetric total length, and symmetric per-side distance. Supply explicit owned distance and taper parameters and the body's material and appearance through the neutral model. Symmetric extents use one distance and one shared zero taper. [Symmetric span preparation](../Changes/Fusion/Adapter/Preparation/FusionSymmetricSpanPreparation.md)
 
 ```sh
 kit prepare-fusion model.json measurements/candidate.f3d

@@ -18,6 +18,9 @@ from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Materials.S
 from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.SpanPlan import (
     SpanPlan,
 )
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.SymSpanRequest import (
+    SymSpanRequest,
+)
 from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.SpanRequest import (
     SpanRequest,
 )
@@ -25,7 +28,9 @@ from convert.Formats.Fusion.MaterialCodec.Models.ColorValue import ColorValue
 
 
 # authored spans have no intrinsic color so the target opaque schema supplies the default
-def DraftDirectSpan(PlanValue: SpanPlan, Request: SpanRequest) -> AuthorState:
+def DraftDirectSpan(
+    PlanValue: SpanPlan, Request: SpanRequest | SymSpanRequest
+) -> AuthorState:
     Effective = Request.Material
     if Effective.Finish != FinishSpec():
         raise ValueError("Direct modern span requires the default opaque finish")

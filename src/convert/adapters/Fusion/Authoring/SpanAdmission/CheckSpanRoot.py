@@ -14,7 +14,7 @@ from interchange.Records.RecordSource import CadSource
 
 
 # model admission cannot silently discard native custody or unqualified metadata
-def CheckSpanRoot(Document: CadDocument, Native: bool) -> None:
+def CheckSpanRoot(Document: CadDocument, Native: bool, *, DriverCount: int = 4) -> None:
     if type(Document) is not CadDocument:
         raise ValueError("Fusion span requires a typed neutral document")
     Digest = Document.source.sha256
@@ -62,7 +62,7 @@ def CheckSpanRoot(Document: CadDocument, Native: bool) -> None:
         or len(Document.feature_timeline) != 2
         or len(Document.bodies) != 1
         or len(Document.materials) != 1
-        or len(Document.parameters) != 4
+        or len(Document.parameters) != DriverCount
     ):
         raise ValueError("Fusion span requires one complete circular extrusion graph")
     CheckSpanIds(Document)
