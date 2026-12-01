@@ -40,7 +40,11 @@ All nine subagents use `gpt-6.2-sol` with medium reasoning.
 
 The workers retain the original host and working root.
 Each repository-changing agent uses its own isolated worktree.
-The shared worker's native owner alone controls the swarm's vendor resources.
+The shared worker's native owner alone controls the swarm's CAD application measurements.
+On 2026-12-01, that owner confirmed no REA/Hopper sessions or leases and released only the binary-analysis resource.
+Original SOLIDWORKS reader agent `01a23134-a141-7d00-973c-1d0a0494edf5` owns that targeted loader investigation.
+All application oracles remain with the original native owner.
+Fusion binary analysis remains prohibited.
 Actual controller leases remain mandatory.
 
 Existing PRs retain their delivery boundaries and evidence.
@@ -119,6 +123,9 @@ The original 137-case and 152-case records remain unchanged.
 The [intake verification record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json) records 192 initial passes and 13 successful retries after a persistent sparse-fixture correction.
 All 205 selected cases were verified across those attempts on unchanged tree `499195b6cf7e64c0aa196eab1b91ded000cdf150`.
 This was not one green full run and does not qualify later publication or parser changes.
+The [publication admission checkpoint](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json) records 36 initial passes and two successful receipt-fixture retries.
+All 38 selected cases were verified across those attempts on unchanged tree `fe29c7fe9b4bd92eaa2c5829d51a2fd67efc83c9`.
+The native qualification set remained empty; these checks establish refusal behavior, not usable publication.
 These checks cover their exact source trees; later changes require applicable fresh checks.
 
 SOLIDWORKS PR #440 now includes raw origin-state inspection, populated configuration ghost inspection, empty keyed property-manager inspection and separately identified save provenance.

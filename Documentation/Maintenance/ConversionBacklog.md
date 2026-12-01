@@ -92,6 +92,9 @@ The [expanded verification checkpoint](../Changes/Planning/ReaderWriterVerificat
 Public candidate preparation remains separate from qualified native publication; exact material ownership, general color behavior and broader source semantics remain active work.
 The [intake verification checkpoint](../Changes/Planning/ReaderWriterIntakeVerification.md) records 205 selected cases verified across the initial run and a fixture-complete retry.
 It preserves both original reports and does not qualify later source revisions or native publication.
+The [publication admission checkpoint](../Changes/Planning/ReaderWriterPublicationVerification.md) records 38 selected SDK/CLI cases across retained attempts.
+The checked route still has no qualified native receipt.
+The SOLIDWORKS reader owns binary analysis separately from the shared native application's sole owner.
 See the [delivery record](../Changes/Planning/ReaderWriterSwarmDelivery.md).
 
 ## B14-RecordDecodeCache: JSON reconstruction performance
