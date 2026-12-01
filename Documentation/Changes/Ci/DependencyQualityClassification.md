@@ -50,3 +50,8 @@ collector process and exposed joined command arguments. The fixture now resolves
 only the script path and passes each remaining argument separately. Existing
 collector, prompt and tamper assertions remain unchanged. Fresh queue acceptance
 is pending.
+
+The runtime gotchas exceeded the 32-file directory limit at e14c03b951.
+Fixture-specific notes now live under
+[Runtime/Fixtures](../../Gotchas/Review/Runtime/Fixtures/FixtureCommandArguments.md),
+leaving the path policy unchanged. No execution behavior changed in this move.
