@@ -173,6 +173,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.ReadLocal
 from convert.adapters.solidworks.Core.Records.XmlFeature import XmlFeature
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
+    ColdRectangle,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineSketch import LineSketch
 from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
     TypedProvenance,
@@ -380,7 +383,9 @@ def ReadNativePart(
     )
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
-    Payloads, PayloadDiags, ColdBrep = PartBrepData(Archive, Model, Settings)
+    Payloads, PayloadDiags, ColdBrep = PartBrepData(
+        Archive, Model, Settings, SketchValues
+    )
     Candidate = (
         FindLocalOwner(Model)
         if Settings.include_brep
@@ -394,7 +399,7 @@ def ReadNativePart(
         ReadActivePart(
             Payloads,
             Model.active_configuration_id,
-            TypedBodyId(Model),
+            TypedBodyId(Model) if ColdBrep is None else None,
             (Record.name for Record in Archive.records),
         )
         if Candidate is None
@@ -539,13 +544,16 @@ def ReadNativePart(
 
 # cached payloads keep priority over geometry derived from a qualified cold archive
 def PartBrepData(
-    Archive: SldprtArchive, Model: NativeModel, Settings: ReadOptions
+    Archive: SldprtArchive,
+    Model: NativeModel,
+    Settings: ReadOptions,
+    SketchValues: tuple[SketchData, ...],
 ) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None]:
-    ColdBrep = (
-        ColdPrism(Model, KPartBodyId)
-        if Settings.include_brep and not Settings.extract_raw_brep
-        else None
-    )
+    ColdBrep = None
+    if Settings.include_brep and not Settings.extract_raw_brep:
+        ColdBrep = ColdPrism(Model, KPartBodyId)
+        if ColdBrep is None:
+            ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
     Payloads, Diagnostics = BrepPayloads(
         Archive, Settings, AllowAbsent=ColdBrep is not None
     )

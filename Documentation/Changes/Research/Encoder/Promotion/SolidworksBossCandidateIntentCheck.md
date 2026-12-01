@@ -32,3 +32,8 @@ The checker refused a wrong request digest and substituted source archive.
 The existing source-order candidate has native depth-edit and fresh-reopen
 evidence. Width and height edits, restoration, held-out conversion and complete
 public SDK admission remain open.
+
+The subsequent [constrained geometry reader](../../../Solidworks/Inspection/Parts/SolidworksConstrainedBossGeometry.md)
+decodes the candidate's full neutral solid. Two fresh intent checks on that
+reader reported the same design graph differences and retained exit `2`.
+The new B-rep leaves the remaining source and target graph differences open.

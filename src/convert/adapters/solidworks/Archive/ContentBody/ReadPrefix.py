@@ -14,7 +14,7 @@ def CheckContentKey(Cursor: ArchiveCursor, NameValue: str) -> None:
 
 # preceding fields must establish the ordinary content owner before the body folders
 def ReadPrefix(Cursor: ArchiveCursor, NameValue: str) -> None:
-    Cursor.TakePointer(("moBCModeInfo_c",), KDefinitionKind, CompactOnly=True)
+    _ = Cursor.TakePointer(("moBCModeInfo_c",), KDefinitionKind, CompactOnly=True)
     RequireArch(Cursor.ReadText(), "", "empty leading body content label")
     (Created,) = Cursor.ReadInts("<I")
     RequireArch(Cursor.ReadText(), "", "empty compatibility content label")
@@ -28,7 +28,7 @@ def ReadPrefix(Cursor: ArchiveCursor, NameValue: str) -> None:
     CheckContentKey(Cursor, NameValue)
     RequireArch(Cursor.ReadInts("<i"), (0,), "ordinary configuration index")
     RequireArch(Cursor.ReadText(), NameValue, "most recent saved configuration")
-    Cursor.TakePointer(
+    _ = Cursor.TakePointer(
         ("su_CStringArray",), KDefinitionKind, SchemaValue=0, CompactOnly=True
     )
     RequireArch(Cursor.ReadInts("<H"), (0,), "empty saved external references")
