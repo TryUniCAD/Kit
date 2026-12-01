@@ -25,6 +25,31 @@ PR #158 is based on main `5299eb2ffa5c287c93008bd221df6af2c2f9eb5b`. Its follow-
 
 This register belongs to the [neutral-first plan](AutomationPlan.md).
 
+## A16-ReaderWriterSwarm: reader and writer implementation
+
+Task `A16-ReaderWriterSwarm` is active from 2026-12-01.
+The owner is Codex session `01a2312a-51f2-7e61-8a76-99cd097a511f`, with OpenAI as runner.
+The user authorized implementation with three worker chats and three subagents per worker.
+All nine subagents use `gpt-6.2-sol` with medium reasoning.
+
+| Child                  | Scope                                                                                                               | Owner session                          | Dependencies                                          | Exit condition                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SwarmSolidworksClosure | Complete the selected saved-part semantic and generative-writer increments without duplicating existing deliveries. | `01a23132-f692-7e31-8f06-65199d49523b` | A04c, A12, current SOLIDWORKS evidence and scoped PRs | Complete source-owner rules, public SDK integration, held-out rule checks and independently measured editable output for each claimed increment.     |
+| SwarmFusionClosure     | Complete the selected Fusion semantic-reader and source-free writer increments.                                     | `01a23133-1074-7432-8cfd-fad42ae14a55` | A05c, A11, PRs #396, #397 and #406                    | Complete portable feature definitions, coherent generated state, SDK/CLI compatibility and independently measured output for each claimed increment. |
+| SwarmSharedClosure     | Repair shared graph correspondence, SDK/CLI publication and native verification boundaries.                         | `01a23133-3809-7da0-97f0-943cd6292b52` | A03, A06, A08, A13 and both vendor increments         | Real public-process verification, preserved destinations on refusal and exact candidate/control lifecycle evidence.                                  |
+
+The workers retain the original host and working root.
+Each repository-changing agent uses its own isolated worktree.
+The shared worker's native owner alone controls the swarm's vendor resources.
+Actual controller leases remain mandatory.
+
+Existing PRs retain their delivery boundaries and evidence.
+This claim does not transfer their ownership or qualify an entire feature family.
+The parent B02–B07 requirements remain unfinished.
+No supported production boundary changes through this claim.
+Each implementation records its delivery PR and exact verification revision when available.
+The [delivery record](../../Changes/Planning/ReaderWriterSwarmDelivery.md) retains the run and review limits.
+
 ## Deterministic encoder work
 
 The user assigned the first two-format encoder milestone to Codex on 2026-11-25.

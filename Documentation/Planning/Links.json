@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-11-30",
-  "MainRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+  "ObservedOn": "2026-12-01",
+  "MainRevision": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -314,6 +314,30 @@
         "native": {
           "Status": "unverified",
           "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "SwarmSolidworksClosure",
+      "Boundary": "Selected saved-part semantic and generative increments; existing PR ownership and full family qualification remain separate",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "SwarmFusionClosure",
+      "Boundary": "Selected decoded-family reader and source-free writer increments; no blanket extrusion or native qualification claim",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
           "Revision": ""
         }
       }
@@ -1323,6 +1347,61 @@
       "Exit": "120-cent run reservations retain the 4000-cent shared daily cap; exact-head configured approval and native queue acceptance pass",
       "Blocker": "Configured review and native queue evidence pending; native project sync unavailable without read:project",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/433"
+    },
+    {
+      "Id": "ReaderWriterSwarmDelivery",
+      "Name": "Coordinate complete reader and writer implementation",
+      "Status": "active",
+      "Owner": "Codex original session",
+      "Agent": "Codex session 01a2312a-51f2-7e61-8a76-99cd097a511f",
+      "Runner": "OpenAI",
+      "Parent": "B08",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/swarm-reader-writer-registers",
+      "Exit": "Every assigned increment has source-owner and generative implementation, revision-bound process and native acceptance, current PR approval and applicable CI; full parent CAD requirements remain explicit",
+      "Blocker": "Implementation and evidence are in progress; native project synchronization is unavailable through current tools"
+    },
+    {
+      "Id": "SwarmSolidworksClosure",
+      "Name": "Implement SOLIDWORKS reader and writer semantic closure",
+      "Status": "active",
+      "Owner": "Codex SOLIDWORKS worker",
+      "Agent": "Codex session 01a23132-f692-7e31-8f06-65199d49523b gpt-6.2-sol medium",
+      "Runner": "OpenAI",
+      "Parent": "ReaderWriterSwarmDelivery",
+      "Dependencies": ["A04", "A12"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/swarm-sw-semantic-closure",
+      "Exit": "Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance",
+      "Blocker": "Current implementation, exact native evidence, PR review and CI pending"
+    },
+    {
+      "Id": "SwarmFusionClosure",
+      "Name": "Implement Fusion reader and writer semantic closure",
+      "Status": "active",
+      "Owner": "Codex Fusion worker",
+      "Agent": "Codex session 01a23133-1074-7432-8cfd-fad42ae14a55 gpt-6.2-sol medium",
+      "Runner": "OpenAI",
+      "Parent": "ReaderWriterSwarmDelivery",
+      "Dependencies": ["A05", "A11"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Exit": "Selected portable-reader and source-free writer increments pass complete semantic preservation, SDK/CLI compatibility and measured editable-native acceptance",
+      "Blocker": "Current implementation, exact fresh native receipts, PR review and CI pending"
+    },
+    {
+      "Id": "SwarmSharedClosure",
+      "Name": "Implement shared conversion and independent native verification",
+      "Status": "active",
+      "Owner": "Codex shared worker",
+      "Agent": "Codex session 01a23133-3809-7da0-97f0-943cd6292b52 gpt-6.2-sol medium",
+      "Runner": "OpenAI",
+      "Parent": "ReaderWriterSwarmDelivery",
+      "Dependencies": ["A03", "A06", "A08", "A13"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/swarm-shared-conversion-20261201",
+      "Exit": "Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence",
+      "Blocker": "Current implementation, fresh native measurements, PR review and CI pending"
     }
   ],
   "Dependencies": {
