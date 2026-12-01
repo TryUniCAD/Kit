@@ -75,3 +75,5 @@ record](RadialValues.md#remaining-owner-measurements) keeps the required
 position-only edit and reversed-order evaluation separate. Remaining
 trim and region ownership, feature selection, configuration and body
 streams and loaded edit/save/reopen acceptance stay open.
+The separately verified [profile contour chains](ContourChains.md) now
+cover the subsequent `d5c0` collection.

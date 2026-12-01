@@ -75,7 +75,7 @@ def TestBadClock() -> None:
 
 
 # both read modes and public json preserve the actual empty configuration owner
-def TestConfiguredOwner() -> None:
+def TestConfigOwner() -> None:
     Candidate, _ = SourceFixture()
     Cases = (
         *(
@@ -104,8 +104,8 @@ def TestConfiguredOwner() -> None:
             )
 
 
-# missing, nonempty, malformed and differently scoped sidecars cannot prove an empty configuration owner
-def TestConfiguredContrasts() -> None:
+# missing invalid or misdirected sidecars cannot prove an empty configuration owner
+def TestConfigProof() -> None:
     Candidate, _ = SourceFixture()
     Archive = SldprtArchive.from_bytes(Candidate)
     Members = dict(Archive.streams)

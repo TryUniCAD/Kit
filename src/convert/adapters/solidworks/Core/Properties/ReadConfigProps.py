@@ -42,8 +42,8 @@ def ReadConfigProps(
     return ResultValue
 
 
-# a present qualified empty sidecar has an owner even when the file-wide write scope refuses
-def ReadEmptyPropOwner(
+# a present qualified empty sidecar has an owner even when the overall write scope refuses
+def ReadConfigEmpty(
     Document: CadDocument, Archive: SldprtArchive
 ) -> dict[str, int | str] | None:
     try:

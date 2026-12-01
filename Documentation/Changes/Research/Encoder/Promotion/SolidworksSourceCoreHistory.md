@@ -22,5 +22,7 @@ and the retained creation time. Older target time, incorrect source digest and
 reuse of an output path were refused. The commands cover one XML member in
 research. Coordinated ModelHeader and configuration updates and public writer
 admission remain required for a source-preserving native save.
+The typed reader also accepts the observed two-user native save profile.
+[Saved revision actor evidence](SolidworksSavedRevisionActors.md)
 
 [Research command](../../../../../re/solidworks/WriterResearch/P03CandidateIntent/WriteSourceCoreHistory.py) · [Process verifier](../../../../../re/solidworks/WriterResearch/P03CandidateIntent/VerifySourceCoreHistory.py) · [Verification receipt](../../../../../re/solidworks/WriterResearch/P03CandidateIntent/SourceCoreHistoryVerification.json) · [Save ordering](../../../../Gotchas/Conversion/Solidworks/Archive/Properties/SourceCreationNeedsSaveOrder.md)

@@ -5,7 +5,7 @@ from convert.adapters.solidworks.Archive.Properties.ReadPropManager import (
 )
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Properties.ApplyPartText import ApplyPartText
-from convert.adapters.solidworks.Core.Properties.ReadConfigProps import ReadEmptyPropOwner
+from convert.adapters.solidworks.Core.Properties.ReadConfigProps import ReadConfigEmpty
 from convert.adapters.solidworks.Core.Properties.ReadPartText import ReadPartText
 from convert.adapters.solidworks.Core.Properties.ReadSummarySave import ReadSummarySave
 from interchange.Core.Common import FreezeMapping
@@ -40,7 +40,7 @@ def WithPartProps(Document: CadDocument, Archive: SldprtArchive) -> CadDocument:
                 and (SavedValue := ReadSummarySave(Summary)) is not None
             ):
                 Metadata["solidworks.summary_save_provenance"] = SavedValue
-            if (OwnerValue := ReadEmptyPropOwner(Document, Archive)) is not None:
+            if (OwnerValue := ReadConfigEmpty(Document, Archive)) is not None:
                 Metadata["solidworks.empty_configuration_property_owner"] = OwnerValue
         Metadata["solidworks.part_text_properties"] = PropertyState
         DiagnosticValue = Diagnostic(

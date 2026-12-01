@@ -7,13 +7,11 @@ import json
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(ROOT / "src"), str(Path(__file__).resolve().parent.parent)]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+sys.path[:0] = [str(ROOT / "src"), str(HERE.parent), str(HERE)]
 
 from CmgrIndex import KConfigurationIndex, ReadCmgrIndex
-from HeaderLogs import ReadHeaderLogs
-from HeaderSelf import ReadHeaderSelf
-from HeaderTail import ReadHeaderTail
 from PartDocProperties import (
     CoreProperties,
     CustomSummary,
@@ -23,6 +21,7 @@ from PartDocProperties import (
     SummaryTime,
 )
 from PartOpc import CORE_PROPERTIES
+from ReadSavedRevisionActors import ReadModelSaveHistory
 from convert.adapters.solidworks.Container.Archive import ContainerMo
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Properties.ReadSummarySave import ReadSummarySave
@@ -71,19 +70,19 @@ def project(data):
     values = ReadSummarySave(core)
     if values is None:
         raise ValueError("source core properties contain an unqualified field")
-    cursor, logs = ReadHeaderLogs(header, generation)
-    external = ReadHeaderSelf(cursor, generation)
-    tail = ReadHeaderTail(cursor, generation)
+    history = ReadModelSaveHistory(header, generation)
     observed = ReadCoreProperties(generation, core)
+    history.ModifierSlot(values["last_modified_by"])
     if observed != CoreProperties(
-        logs.UserName, tail.CreationTime, external.ModifiedTime
+        values["last_modified_by"], history.Creation, history.Modified
     ):
         raise ValueError("source core provenance disagrees with the typed ModelHeader")
     index = ReadCmgrIndex(configuration, generation)
-    if index.LastSavedTime != observed.ModifiedTime or index.SessionStamp != logs.UpdateStamp:
+    if (
+        index.LastSavedTime != observed.ModifiedTime
+        or index.SessionStamp != history.SessionStamp
+    ):
         raise ValueError("configuration index and ModelHeader save state disagree")
-    if external.File.SavedTime != observed.CreatedTime:
-        raise ValueError("ModelHeader self-reference and core creation time disagree")
     if (utc_seconds(values["created_utc"]), utc_seconds(values["modified_utc"])) != (
         observed.CreatedTime,
         observed.ModifiedTime,
