@@ -111,6 +111,41 @@ It records expectations only.
 Native observations, exact SDK graph agreement and held-out qualification retain separate outcomes.
 Original numeric differences and failed or incomplete runs must remain visible.
 
+### Source preservation and native qualification checkpoint
+
+The [expanded verification record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json) retains all 188 selected cases and both sparse-checkout failures before the final isolated case passed.
+It also records the independently found signed-zero preparation defect and the later 17-case SDK/CLI repair verification.
+The original 137-case and 152-case records remain unchanged.
+These checks cover their exact source trees; later changes require applicable fresh checks.
+
+SOLIDWORKS PR #440 now includes raw origin-state inspection, populated configuration ghost inspection, empty keyed property-manager inspection and separately identified save provenance.
+The origin word's runtime meaning remains unclassified.
+Populated configuration and property writing remain guarded.
+Three independently authored collector lanes cover held-out annular inputs, history/visibility variants and origin-state contrasts on the measured build.
+Compiling or replaying a collector offline does not qualify its pending native observations.
+The prior width/height result remains bound to its exact archive and saved-state SDK revision.
+
+Fusion PR #441 exposes [model-derived span preparation](https://github.com/TryUniCAD/Kit/blob/5db8d7467b364aaefccfe3a3049aa07449b8f978/Documentation/Changes/Fusion/Adapter/FusionNeutralSpanPreparation.md) through the SDK and `kit prepare-fusion`.
+It generates one immutable candidate and digest, checks the complete supported input graph, refuses retained unsupported data and preserves occupied destinations.
+Preparation explicitly leaves both native acceptance flags false.
+The existing ordinary writer guard remains in place.
+
+The [source-free native lifecycle](https://github.com/TryUniCAD/Kit/blob/41a1285f65a99394e9c773ab386df12a39c53954/re/Fusion/LocalOracle/CircularSpanLifecycle/DirectOwnedNativeContrastLifecycle.json) records eight distinct native processes and four strict saved-state reads for one exact generated candidate.
+The coordinator independently matched its committed and raw evidence hashes.
+Both restored graphs retained changed local material identities and body references.
+The [explicit material proof](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/FusionMaterialBijection.json) retains those raw differences and rejects contradictory source fields or references.
+That scoped proof does not qualify arbitrary identity remapping or public native publication.
+
+The newer public cyan/red inputs use exact endpoint colors and separately frozen model/control requests.
+Their driver, cap and ownership observations remain separate from unproved intrinsic material/appearance equivalence.
+Earlier fractional-color and byte/float32 experiments remain visible and unqualified.
+The existing cuboid single-edit receipt cannot qualify a two-sided span with two independently driven distances.
+
+Shared JSON-intake and Fusion source-extension audits found real discard/refusal defects.
+Their repairs retain complete input records at conversion admission, preserve lightweight inspection behavior and use independent SDK/CLI regressions.
+A green selected test run does not close an independently found source-preservation defect.
+No B02–B07 requirement, production format boundary or full reader/writer milestone closes through this checkpoint.
+
 ## Deterministic encoder work
 
 The user assigned the first two-format encoder milestone to Codex on 2026-11-25.

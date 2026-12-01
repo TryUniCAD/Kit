@@ -72,4 +72,8 @@ The coordinator inspected the [committed lifecycle report](https://github.com/Tr
 Fusion PR #441 at `5cde3c1df2a4cb9ec84dd1699aa7adc31a389c06` records a [direct-owned circular constructor](https://github.com/TryUniCAD/Kit/blob/5cde3c1df2a4cb9ec84dd1699aa7adc31a389c06/re/Fusion/SourceFreeSpanEdit/DirectOwned.md).
 Six offline candidates and three independently frozen requests exercise model-only generation, strict SDK/CLI inspection, exact parameter ownership and refused public export.
 Native lifecycle and material measurements for those bytes remain pending.
-Broader native probes, complete source preservation, additional held-outs and configured approval remain unfinished.
+The [expanded verification entry](ReaderWriterVerificationExpansion.md) retains the 188-case run, both missing-dependency failures and the successful isolated retry without relabeling them as one green run.
+It also pins the later 17-case preparation repair after the coordinator reproduced a signed-zero source-value change.
+The [owning task records](../../Planning/Links.json) now distinguish implemented preparation and measured subsets from pending material, configuration, source-extension and full writer qualification.
+Only the three active package PR rows were refreshed at this checkpoint; other PR observations retain their earlier recorded revisions.
+Broader native probes, complete source preservation, additional held-outs and required approval remain unfinished.

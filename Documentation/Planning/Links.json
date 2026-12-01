@@ -1360,14 +1360,17 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-shared-semantic-20261201",
       "Exit": "Every assigned increment has source-owner and generative implementation, revision-bound process and native acceptance, current PR approval and applicable CI; full parent CAD requirements remain explicit",
-      "Blocker": "Implementation and evidence are in progress; native project synchronization is unavailable through current tools",
+      "Blocker": "Full source semantics, broader generative writing, intrinsic material binding and native/public cross-format qualification remain unfinished; native project synchronization is unavailable through current tools",
       "CoordinationBranch": "codex/swarm-reader-writer-registers",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/437",
-      "PublicationPolicy": "Three consolidated package PRs; larger coherent follow-up commits; push authorized, no merge, queue enrollment or auto-merge authorization",
+      "PublicationPolicy": "Three consolidated package PRs; larger coherent follow-up commits; push authorized; no merge/queue/auto-merge authorization; further automated review requests only when necessary under the user's later instruction",
       "Verification": {
-        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
-        "Result": "137 real SDK/CLI/registry/comparison integrations passed on the exact composed tree",
-        "SourceTree": "6b2fcaf62eaffae45e8301c06d2f46066a7744ea"
+        "Initial": "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
+        "Refresh": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
+        "Expansion": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
+        "Result": "137 and 152 selected checks passed on their pinned compositions; expanded188-case run passed187 initially and the missing-dependency case passed after two retained sparse-checkout retries; later17 preparation SDK/CLI checks passed on the repaired tree",
+        "LatestPreparationTree": "170a541e759996bd69422cdbf1ee167f9435431c",
+        "Qualification": "Selected process evidence only; no full-source, public native publication or merged revision acceptance"
       },
       "SupersededDeliveries": [
         {
@@ -1394,11 +1397,11 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-sw-semantic-closure",
       "Exit": "Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance",
-      "Blocker": "Independent width/height lifecycle, complete constrained-source reference/B-rep recovery, full source preservation and broader generative writing remain unfinished; configured review hit its hard limit before a verdict on 2bec502439",
+      "Blocker": "Origin state runtime meaning, populated configuration/property writing, new history/visibility archive receipts and held-out annular qualification remain unfinished; frozen collectors await sole-native-owner execution",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/440",
-      "ObservedHead": "f81b45c2c2f68d7e0236a27a6d228c5135886bed",
-      "Verification": "Selected initial implementation passed 17 real integration checks at 9360998ff27cdadbea5d7e7acbc0fb8edcea7217; root composed137-case verification includes 2bec5024398af58ba0b5b5b82c7fbec4a7daee6c",
-      "CompatibilityLimit": "The 137-case composed verification pins 2bec5024398af58ba0b5b5b82c7fbec4a7daee6c; later endpoint and witness-plan changes require applicable fresh checks"
+      "ObservedHead": "81669d72aaf919e3950f9ab47a0a5bda9162117f",
+      "Verification": "Owner reports 43 SDK/CLI integration cases and CI Agg at 81669d72aaf919e3950f9ab47a0a5bda9162117f; direct pinned P03 source/candidate graphs match 57 nodes with 0 reference differences, while raw native fields remain unresolved. Exact 29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a passed width/height native edits and fresh reopens in 10 processes with saved-state SDK c0a401a607759fb0c2589647c2a22af65ebb7ce1",
+      "CompatibilityLimit": "Expanded root record pins f5b5bc1656df639d9d4f6fd1553f0aa50c73a287; later summary-provenance and collector changes require applicable fresh checks; no native receipt transfers to a changed archive"
     },
     {
       "Id": "SwarmFusionClosure",
@@ -1411,13 +1414,13 @@
       "Dependencies": ["A05", "A11"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Exit": "Selected portable-reader and source-free writer increments pass complete semantic preservation, SDK/CLI compatibility and measured editable-native acceptance",
-      "Blocker": "Source-bound11-candidate native packet remains in progress; source-free constructor, independent authored holdouts, native public writing and cross-format qualification remain unfinished",
+      "Blocker": "Model-only preparation exists, but whole intrinsic material/appearance equivalence, the two-driver publication contract, general color precision, remaining portable feature semantics and cross-format qualification remain unfinished; ordinary publication stays gated",
       "Branch": "codex/fusion-closure-20261201",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/441",
-      "ObservedHead": "5a2ac07c5001a19acae6d1a450c89321f349bc3a",
+      "ObservedHead": "2423c715605a4d47c3c5ca6cc2ac99d8b03bc427",
       "StackBase": "https://github.com/TryUniCAD/Kit/pull/397",
       "SourceDependencies": "PR397 depends on396; exact native receipt work406 remains separate",
-      "Verification": "139 strict source reads and 2780 comparisons at de19c73060bed5461883ad5f9efbdec9c32a5ed9;109 prior XY documents unchanged;20 sealed non-XY held-out saves share campaign generator lineage; root composed137-case verification includes 5a2ac07c5001a19acae6d1a450c89321f349bc3a"
+      "Verification": "139 strict source reads and 2780 comparisons retained with 109 prior XY documents unchanged and 20 non-XY held-outs sharing campaign lineage. Public PrepareNeutral/prepare-fusion source at 5db8d7467b364aaefccfe3a3049aa07449b8f978 independently passed 17 SDK/CLI integration checks at tree 170a541e759996bd69422cdbf1ee167f9435431c. Separate native source-free and public endpoint-color runs retain exact geometry/driver results, raw identity/reference differences and material limits; they do not establish whole-archive publication"
     },
     {
       "Id": "SwarmSharedClosure",
@@ -1431,15 +1434,21 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-shared-semantic-20261201",
       "Exit": "Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence",
-      "Blocker": "Broader native input packet, production standalone-profile preservation guard, paired source qualification, current-head CI and configured approval remain unfinished",
+      "Blocker": "Lossless JSON intake and source-extension refusal repairs, source qualification and exact native material ownership remain active; current-revision CI and necessary configured review remain separate readiness requirements",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/437",
-      "ObservedHead": "6ab95e4eff6a2baa8e619a2819c86039dc6d8afd",
+      "ObservedHead": "2bd0f8fc9e0aa6eb39b1284cc4c8fd3671c5317b",
       "Verification": {
-        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
-        "NativeSource": "re/Fusion/LocalOracle/EncoderRoundTrip/MaterialMatchedBaseline/RunRecord.json",
-        "NativeEvidenceRevision": "0db73db48d731b26942a97ce2b1beb3c84841e8a",
-        "NativeCandidateSha256": "8865a3153326e52034c9110ccfe5c14ec857d2bde524a723c8144bd8907abc8a",
-        "NativeScope": "One independently measured same-format cuboid; fresh raw-stage and normalized receipt hashes verified by root; strict CLI source 3c56f031986e5189fb43570f0ec8026f7e492974"
+        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
+        "EarlierSources": [
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json"
+        ],
+        "MaterialProof": "re/automation/Acceptance/ReaderWriterSwarm20261201/FusionMaterialBijection.json",
+        "SourceFreeNative": "re/Fusion/LocalOracle/CircularSpanLifecycle/DirectOwnedNativeContrastLifecycle.json",
+        "SourceFreeEvidenceRevision": "41a1285f65a99394e9c773ab386df12a39c53954",
+        "SourceFreeCandidateSha256": "bb8d0da3371d877c3e44ec241a0e7038fffeaf23b3bcd6f80956ad76f7b5e732",
+        "NativeScope": "One source-free candidate completed 8 distinct native processes and 4 strict saved reads; exact restored graph equality remains false, with explicit scoped material correspondence and whole publication qualification false",
+        "PriorCuboid": "re/Fusion/LocalOracle/EncoderRoundTrip/MaterialMatchedBaseline/RunRecord.json"
       }
     }
   ],
