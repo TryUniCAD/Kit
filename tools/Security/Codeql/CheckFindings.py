@@ -1,5 +1,4 @@
 import json as JsonTools
-import os as OsTools
 from pathlib import Path
 
 from tools.Security.Codeql.Classify import Classify
@@ -40,13 +39,11 @@ def MainRun() -> int:
         for FileName in ("blocking", "advisory")
     }
     print(JsonTools.dumps(Counts))
-    if OsTools.environ.get("GITHUB_STEP_SUMMARY"):
-        with Path(OsTools.environ["GITHUB_STEP_SUMMARY"]).open("a") as Stream:
-            _ = Stream.write(
-                "CodeQL classification: "
-                + JsonTools.dumps(Counts)
-                + ". Full locations, messages and dependency identities are retained in CodeqlClassification.json and original SARIF artifacts.\n"
-            )
+    _ = (RootPath / "CodeqlSummary.md").write_text(
+        "CodeQL classification: "
+        + JsonTools.dumps(Counts)
+        + ". Full findings and locked dependency identities are retained in CodeqlClassification.json and original SARIF artifacts.\n"
+    )
     return 1 if Counts["blocking"] else 0
 
 

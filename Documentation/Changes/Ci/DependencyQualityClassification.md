@@ -21,3 +21,7 @@ Candidate 45fd4d52cdbf9626d2602bb8f8e82ba33d58ecd8 retained all findings as
 blocking because CodeQL stores query metadata in SARIF tool extensions. Exact
 component-aware rule resolution now handles that format; unresolved or duplicate
 metadata still cannot qualify. Extension-format process coverage is included.
+
+The classifier writes its summary to fixed CodeqlSummary.md. The workflow appends
+that file to the native summary channel while preserving the classifier exit
+status. No environment-selected path reaches a Python write operation.

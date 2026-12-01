@@ -893,7 +893,13 @@ jobs:
           git diff --exit-code -- Documentation/Planning/Generated/Board.js Documentation/Planning/Generated/Board.css Documentation/Planning/Generated/BoardSourceMap.json Documentation/Planning/BundleManifest.json
 
       - name: Block reported findings
-        run: python3 -m tools.Security.Codeql.CheckFindings
+        run: |
+          Status=0
+          python3 -m tools.Security.Codeql.CheckFindings || Status=$?
+          if [ -f CodeqlSummary.md ]; then
+            cat CodeqlSummary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$Status"
 
       - name: Retain all findings and dependency classifications
         if: always()
@@ -903,6 +909,7 @@ jobs:
           path: |
             CodeqlResults
             CodeqlClassification.json
+            CodeqlSummary.md
           if-no-files-found: warn
           retention-days: 14
 
