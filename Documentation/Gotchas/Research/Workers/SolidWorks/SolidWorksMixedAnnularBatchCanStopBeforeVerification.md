@@ -13,3 +13,12 @@ and run a separately sealed single-case intake. Its eventual
 results apply to that case.
 
 [Measured native refusal and baseline archive hashes](../../../../Changes/Research/Workers/SolidWorks/Verification/SolidWorksAnnularCatalogueAuthoringRefusal.md)
+
+A separate observation-only run found the missing inner baseline corner:
+the rectangle returned both inner points at world X = 0 before explicit
+constraints. The expected inner coordinate was 1.75 mm. The outer radius
+and height still matched. The mechanism behind the substitution remains
+unproven. A separate disposable authoring experiment can measure whether
+[ISketchManager.AddToDB](https://help.solidworks.com/2024/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.isketchmanager~addtodb.html)
+preserves the intended corners. Record the initial setting and restore it
+after the creation call. [Exact diagnostic](../../../../Changes/Research/Workers/SolidWorks/Verification/SolidWorksAnnularInnerCornerDiagnostic.md)

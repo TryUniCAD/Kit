@@ -1398,11 +1398,13 @@
         "Initial": "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
         "Refresh": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
         "Expansion": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
-        "Result": "137 and 152 selected checks passed on their pinned compositions; expanded188-case run passed187 initially and the missing-dependency case passed after two retained sparse-checkout retries; later17 preparation SDK/CLI checks passed on the repaired tree; later205-case intake composition passed192 initially and all13 fixture-dependent cases after persistent sparse selection restoration",
+        "Result": "137 and 152 selected checks passed on their pinned compositions; expanded188-case run passed187 initially and the missing-dependency case passed after two retained sparse-checkout retries; later17 preparation SDK/CLI checks passed on the repaired tree; later205-case intake composition passed192 initially and all13 fixture-dependent cases after persistent sparse selection restoration; publication admission composition verified38 selected cases across36 initial passes and two receipt-fixture retries, with qualification set still empty",
         "LatestPreparationTree": "170a541e759996bd69422cdbf1ee167f9435431c",
         "Qualification": "Selected process evidence only; no full-source, public native publication or merged revision acceptance",
         "Intake": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
-        "LatestIntakeTree": "499195b6cf7e64c0aa196eab1b91ded000cdf150"
+        "LatestIntakeTree": "499195b6cf7e64c0aa196eab1b91ded000cdf150",
+        "PublicationAdmission": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json",
+        "PublicationAdmissionTree": "fe29c7fe9b4bd92eaa2c5829d51a2fd67efc83c9"
       },
       "SupersededDeliveries": [
         {
@@ -1415,7 +1417,13 @@
           "FilesRetained": 5,
           "PreservedIn": "0db73db48d731b26942a97ce2b1beb3c84841e8a"
         }
-      ]
+      ],
+      "ResourceOwners": {
+        "CadApplications": "01a23134-cf29-7a63-bfee-a7a928a39683",
+        "SolidworksReaHopper": "01a23134-a141-7d00-973c-1d0a0494edf5",
+        "ReaHopperRelease": "Confirmed no prior sessions, documents or leases on2026-12-01",
+        "FusionBinaryAnalysis": "prohibited"
+      }
     },
     {
       "Id": "SwarmSolidworksClosure",
@@ -1470,11 +1478,12 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/437",
       "ObservedHead": "2bd0f8fc9e0aa6eb39b1284cc4c8fd3671c5317b",
       "Verification": {
-        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
+        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json",
         "EarlierSources": [
           "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
           "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
-          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json"
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json"
         ],
         "MaterialProof": "re/automation/Acceptance/ReaderWriterSwarm20261201/FusionMaterialBijection.json",
         "SourceFreeNative": "re/Fusion/LocalOracle/CircularSpanLifecycle/DirectOwnedNativeContrastLifecycle.json",
