@@ -33,6 +33,7 @@ def CheckDirectSave(
     SavedSha: str,
     *,
     EditedColor: ColorValue | None = None,
+    StableDriver: bool = False,
 ) -> frozenset[str]:
     CandidateDoc = ReadSpanProof(Candidate, CandidateSha)
     Initial = ReadDirectRoles(CandidateDoc)
@@ -44,10 +45,23 @@ def CheckDirectSave(
         raise ValueError("Fusion direct finish save cannot reuse the prepared archive")
     SavedDoc = ReadSpanProof(Saved, SavedSha)
     Actual = ReadDirectRoles(SavedDoc)
+    if (
+        StableDriver
+        and Actual.VisualFields["assetReference"]
+        != Initial.VisualFields["assetReference"]
+    ):
+        raise ValueError("Fusion direct driver save changes the selected visual root")
     CheckDirectPkg(Actual, Initial)
     Pending = set(CheckRoles(Actual, Initial, EditedColor))
     if HasCacheChange(Actual, Initial):
         Pending.add("inactive_body_color_cache")
+    if StableDriver and (
+        EditedColor is not None
+        or Pending & {"active_version_guid", "inactive_body_color_cache"}
+    ):
+        raise ValueError(
+            "Fusion direct driver save changes active version or disabled cache"
+        )
     if Actual.Legacy is not None:
         CheckAliasTone(Actual)
         Pending.add("legacy_appearance")

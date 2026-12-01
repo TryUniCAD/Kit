@@ -14,6 +14,7 @@ from convert.adapters.Fusion.Authoring.SpanAdmission.ReadSpanSpec import ReadSpa
 from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.Observation.DirectModern.CheckDirBox import CheckDirBox
 from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.Observation.DirectModern.CheckLiveMat import CheckLiveMat
 from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.DirectModern.ReadCtrlLabel import ReadCtrlLabel
+from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.DirectModern.CheckPriorBox import CheckPriorBox
 from interchange import CadDocument
 import convert
 
@@ -95,7 +96,9 @@ def replay(intake, native):
             digest = raw["archives"][filename]
             saved = pinned(folder / filename, digest)
             CheckSpanSave(expected, saved, digest)
-            found = CheckDirectSave(candidate.Payload, candidate.Digest, saved, digest)
+            found = CheckDirectSave(candidate.Payload, candidate.Digest, saved, digest, StableDriver=True)
+            preceding = source if filename == "Edited.f3d" else model
+            CheckPriorBox(saved, digest, ReadSpanSpec(preceding))
             if found != PENDING:
                 raise ValueError(f"{name}/{filename}: unexpected saved mapping result {found!r}")
             reopen_name = name.removesuffix("Candidate") + "Reopen" + Path(filename).stem
