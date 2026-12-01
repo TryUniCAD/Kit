@@ -1351,7 +1351,8 @@
       "Source": "Documentation/Changes/Review/Runtime/ReviewDailyBudget100.md",
       "Branch": "fix/review-daily-budget-100-20261201",
       "Exit": "Trusted daily capacity is 10000 cents with existing usage and parallel reservations retained; run cap remains 120 cents; current-head review, CI and queue acceptance verified",
-      "Blocker": "Publication, configured approval and native queue acceptance pending; native project synchronization unavailable without read:project"
+      "Blocker": "PR 443 published; current-head CI and configured approval plus native queue acceptance pending; trusted main still enforces the old daily cap; native project synchronization unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/443"
     }
   ],
   "Dependencies": {
