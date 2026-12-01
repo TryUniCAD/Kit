@@ -42,8 +42,10 @@ source material metadata eligible for model-only span preparation.
 [native-state writer](../../../../../src/convert/adapters/Fusion/Bridge/EncodeDocument.py)
 
 The [six pinned archive observations](Evidence.json) include independently
-authored stock inheritance and a cyan body override. Both controls have physical
-label `Independent intrinsic cyan` and 1600 kg/m³ density. The override's strict
+authored stock inheritance and a cyan body override. Both controls have
+1600 kg/m³ density and use the same physical asset definition. Their strict physical names are `Independent intrinsic cyan` for
+the inherited stock archive and `Endpoint cyan feasibility` for the
+body-override archive. The override's strict
 material color is exactly cyan, sourced from the active asset with roughness 0.2
 and surface color-space choice 0. Its intrinsic asset is off-white
 `[0.963976232744, 0.963976232744, 0.954687171886, 1]` with roughness

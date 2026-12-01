@@ -1,3 +1,6 @@
+from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.Observation.CheckMeasures import (
+    CheckMeasures,
+)
 from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.ProofValues import (
     ProofFloat,
     ProofInt,
@@ -91,5 +94,8 @@ def CheckBody(
     )
     RequireProof(
         all(ItemValue > 0.0 for ItemValue in Metrics), "positive native body metrics"
+    )
+    CheckMeasures(
+        Metrics, Center, (CenterX, CenterY), Stations, Radius, Request.Material.Density
     )
     return BodyValue, tuple(ItemValue.hex() for ItemValue in Metrics + Center)
