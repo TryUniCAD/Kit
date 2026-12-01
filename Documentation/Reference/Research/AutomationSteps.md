@@ -156,6 +156,33 @@ Their repairs retain complete input records at conversion admission, preserve li
 A green selected test run does not close an independently found source-preservation defect.
 No B02–B07 requirement, production format boundary or full reader/writer milestone closes through this checkpoint.
 
+### Independent measured progress checkpoint
+
+The [measured record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json) binds a newer 27-case SDK/CLI result and independent native-evidence checks.
+All selected cases passed on unchanged tree `d095937b294738be2b803d6cd978e68c5e621753`.
+The coordinator reproduced the 44-observation metric report byte for byte.
+Six API bounding-box differences remain retained.
+The six-lifetime material diagnostic proves the tested active/intrinsic relationship, not a full publication bracket.
+The annular control witnesses retain nine receipt/six archive pairs per discovery and held-out case, plus six receipts and two annotation archives.
+No Kit-generated annular writer was evaluated.
+
+Two concrete source-preservation findings remain active.
+Distinct file handles bypassed the first SDK alias guard.
+Annular source reads marked native circles as construction and omitted their profile/radial references.
+The exact revisions, report digests and narrower coordinator checks remain in the measured record.
+
+The clean authored neutral material contract contains physical name, SI density and effective body RGBA.
+Native intrinsic defaults and asset identities remain separately checked target-construction state.
+Native-source material data outside that neutral contract remains guarded.
+The blue/green model-generated candidates require fresh matching controls and the complete two-driver lifecycle.
+Earlier failed control attempts and inherited-mode experiments remain preserved.
+No B02–B07 requirement closes.
+
+The task now has independent D: Git object and linked-worktree metadata storage.
+The original repository and worktrees remain preserved.
+Static loader analysis remains with the original SOLIDWORKS reader.
+All CAD application and runtime-debugger actions remain with the designated native owner.
+
 ## Deterministic encoder work
 
 The user assigned the first two-format encoder milestone to Codex on 2026-11-25.

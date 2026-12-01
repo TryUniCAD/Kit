@@ -1319,6 +1319,21 @@
       "Blocker": "Candidate 78c5fb3f8 failed client transport and transient supervisor observation; fixture output arguments and bounded log observer handshake repaired; real supervisor integration and delayed observation passed locally; fresh CI and approval plus native queue acceptance and cost measurements pending; native project synchronization unavailable"
     },
     {
+      "Id": "ReviewerBudgetCompletion",
+      "Name": "Budget sized review completion and one dollar twenty allowance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-budget-completion-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/BudgetSizedReview.md",
+      "Branch": "fix/review-budget-completion-20261130",
+      "Exit": "Budget-sized diff assessment delivers trusted policy, complete reconstructed planning inputs and material referenced evidence within declared bounds; qualifying scoped verdicts may approve; missing evidence and unavailable verdicts complete without fabricated approval; 120-cent run and 4000-cent daily reservation caps remain; current-head review, hosted measurements and native queue acceptance verified",
+      "Blocker": "Old-runtime run 46639152730 hit its allowance after all 59 required sources were read; PR 432 now fits scope before spending, reserves final output, uses low effort and the default tier, and finalizes scoped outcomes; formatting, typing, steering and syntax passed; current-head CI and native process acceptance pending; hosted cost and semantic quality unmeasured until trusted deployment; native project synchronization unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/432"
+    },
+    {
       "Id": "ReviewerExecutionDeadline",
       "Name": "Bound review execution and publish failures",
       "Status": "active",
@@ -1331,7 +1346,7 @@
       "Branch": "fix/review-execution-deadline-20261201",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/436",
       "Exit": "Trusted execution deadline and explicit failure publication pass exact-head approval and native queue process coverage under unchanged 120-cent run and 4000-cent daily caps",
-      "Blocker": "Configured review and native queue acceptance pending; native project synchronization unavailable without read:project"
+      "Blocker": "User merged PR 436 as 304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887; current-head configured review and native queue acceptance were not verified before that merge; hosted execution under the new deadline pending; native project synchronization unavailable without read:project"
     },
     {
       "Id": "ReviewerBudgetBootstrap",
@@ -1349,6 +1364,36 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/433"
     },
     {
+      "Id": "ReviewerDailyBudget100",
+      "Name": "Raise the shared daily review allowance to one hundred dollars",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-daily-budget-100-20261201",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewDailyBudgetHundred.md",
+      "Branch": "fix/review-daily-budget-100-20261201",
+      "Exit": "Trusted daily capacity is 10000 cents with existing usage and parallel reservations retained; run cap remains 120 cents; current-head review, CI and queue acceptance verified",
+      "Blocker": "PR 443 published; current-head CI and configured approval plus native queue acceptance pending; trusted main still enforces the old daily cap; native project synchronization unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/443"
+    },
+    {
+      "Id": "ScopedChangedCodeApproval",
+      "Name": "Approve completed five point scoped changed code reviews",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/scoped-five-star-approval-20261201",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ChangedCodeApproval.md",
+      "Branch": "fix/scoped-five-star-approval-20261201",
+      "Exit": "Completed 5/5 adaptive changed-code assessments approve despite declared coverage gaps; real blockers, unfinished execution, integrity, exact revision and queue gates remain enforced; current-head configured review and native process acceptance verified",
+      "Blocker": "PR 444 published; static formatting, typing, steering, syntax and planning freshness pass; current-head configured approval, CI and native publisher/process acceptance pending; native project synchronization unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/444"
+    },
+    {
       "Id": "ReaderWriterSwarmDelivery",
       "Name": "Coordinate complete reader and writer implementation",
       "Status": "active",
@@ -1360,7 +1405,7 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-shared-semantic-20261201",
       "Exit": "Every assigned increment has source-owner and generative implementation, revision-bound process and native acceptance, current PR approval and applicable CI; full parent CAD requirements remain explicit",
-      "Blocker": "Full source semantics, broader generative writing, intrinsic material binding and native/public cross-format qualification remain unfinished; native project synchronization is unavailable through current tools",
+      "Blocker": "Full source semantics, broader generative writing, material-role and complete two-driver native/public cross-format qualification remain unfinished; known handle-alias and annular projection defects are active",
       "CoordinationBranch": "codex/swarm-reader-writer-registers",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/437",
       "PublicationPolicy": "Three consolidated package PRs; larger coherent follow-up commits; push authorized; no merge/queue/auto-merge authorization; further automated review requests only when necessary under the user's later instruction",
@@ -1368,13 +1413,15 @@
         "Initial": "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
         "Refresh": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
         "Expansion": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
-        "Result": "137 and 152 selected checks passed on their pinned compositions; expanded188-case run passed187 initially and the missing-dependency case passed after two retained sparse-checkout retries; later17 preparation SDK/CLI checks passed on the repaired tree; later205-case intake composition passed192 initially and all13 fixture-dependent cases after persistent sparse selection restoration; publication admission composition verified38 selected cases across36 initial passes and two receipt-fixture retries, with qualification set still empty",
+        "Result": "137 and 152 selected checks passed on their pinned compositions; expanded188-case run passed187 initially and the missing-dependency case passed after two retained sparse-checkout retries; later17 preparation SDK/CLI checks passed on the repaired tree; later205-case intake composition passed192 initially and all13 fixture-dependent cases after persistent sparse selection restoration; publication admission composition verified38 selected cases across36 initial passes and two receipt-fixture retries, with qualification set still empty; later27 SDK/CLI cases passed on the exact measured composition and independent audits retained native discrepancies and unfinished source defects",
         "LatestPreparationTree": "170a541e759996bd69422cdbf1ee167f9435431c",
         "Qualification": "Selected process evidence only; no full-source, public native publication or merged revision acceptance",
         "Intake": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
         "LatestIntakeTree": "499195b6cf7e64c0aa196eab1b91ded000cdf150",
         "PublicationAdmission": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json",
-        "PublicationAdmissionTree": "fe29c7fe9b4bd92eaa2c5829d51a2fd67efc83c9"
+        "PublicationAdmissionTree": "fe29c7fe9b4bd92eaa2c5829d51a2fd67efc83c9",
+        "Measured": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json",
+        "MeasuredTree": "d095937b294738be2b803d6cd978e68c5e621753"
       },
       "SupersededDeliveries": [
         {
@@ -1390,9 +1437,15 @@
       ],
       "ResourceOwners": {
         "CadApplications": "01a23134-cf29-7a63-bfee-a7a928a39683",
-        "SolidworksReaHopper": "01a23134-a141-7d00-973c-1d0a0494edf5",
+        "SolidworksReaHopper": "01a23134-a141-7d00-973c-1d0a0494edf5 (static analysis only)",
         "ReaHopperRelease": "Confirmed no prior sessions, documents or leases on2026-12-01",
-        "FusionBinaryAnalysis": "prohibited"
+        "FusionBinaryAnalysis": "prohibited",
+        "DynamicDebuggerAndCad": "01a23134-cf29-7a63-bfee-a7a928a39683"
+      },
+      "StorageRecovery": {
+        "Repository": "independent D: Git object and linked-worktree metadata storage",
+        "OriginalRepositoryAndWorktrees": "preserved",
+        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json"
       }
     },
     {
@@ -1407,10 +1460,10 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-sw-semantic-closure",
       "Exit": "Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance",
-      "Blocker": "Origin state runtime meaning, populated configuration/property writing, new history/visibility archive receipts and held-out annular qualification remain unfinished; frozen collectors await sole-native-owner execution",
+      "Blocker": "Saved-body producer/partition ownership, circle construction/profile/radial projection, populated configuration/property writing and generated-annular-part native qualification remain unfinished; native control discovery, held-out and annotation witnesses are available",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/440",
-      "ObservedHead": "81669d72aaf919e3950f9ab47a0a5bda9162117f",
-      "Verification": "Owner reports 43 SDK/CLI integration cases and CI Agg at 81669d72aaf919e3950f9ab47a0a5bda9162117f; direct pinned P03 source/candidate graphs match 57 nodes with 0 reference differences, while raw native fields remain unresolved. Exact 29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a passed width/height native edits and fresh reopens in 10 processes with saved-state SDK c0a401a607759fb0c2589647c2a22af65ebb7ce1",
+      "ObservedHead": "999695c0fddf30a231f8f33f28d331792eba25d1",
+      "Verification": "Owner reports 43 SDK/CLI integration cases and CI Agg at 81669d72aaf919e3950f9ab47a0a5bda9162117f; direct pinned P03 source/candidate graphs match 57 nodes with 0 reference differences, while raw native fields remain unresolved. Exact 29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a passed width/height native edits and fresh reopens in 10 processes with saved-state SDK c0a401a607759fb0c2589647c2a22af65ebb7ce1. Coordinator matched24 native receipt and14 archive digests across independent annular controls; no Kit writer evaluated. Newer header/annular/loader changes retain their own required verification",
       "CompatibilityLimit": "Expanded root record pins f5b5bc1656df639d9d4f6fd1553f0aa50c73a287; later summary-provenance and collector changes require applicable fresh checks; no native receipt transfers to a changed archive. Later intake verification pins 81669d72aaf919e3950f9ab47a0a5bda9162117f on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 with all205 selected cases verified across attempts; later changes remain unverified by this record"
     },
     {
@@ -1424,13 +1477,13 @@
       "Dependencies": ["A05", "A11"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Exit": "Selected portable-reader and source-free writer increments pass complete semantic preservation, SDK/CLI compatibility and measured editable-native acceptance",
-      "Blocker": "Model-only preparation exists, but whole intrinsic material/appearance equivalence, the two-driver publication contract, general color precision, remaining portable feature semantics and cross-format qualification remain unfinished; ordinary publication stays gated",
+      "Blocker": "Fresh matched-control two-driver publication qualification, general color precision, remaining portable feature semantics and cross-format acceptance remain unfinished; the clean authored material contract is physical name/density plus effective body RGBA, with native-source extras still guarded",
       "Branch": "codex/fusion-closure-20261201",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/441",
-      "ObservedHead": "2423c715605a4d47c3c5ca6cc2ac99d8b03bc427",
+      "ObservedHead": "8a8da4efc05830a54ff2adfb8a709693c5995f27",
       "StackBase": "https://github.com/TryUniCAD/Kit/pull/397",
       "SourceDependencies": "PR397 depends on396; exact native receipt work406 remains separate",
-      "Verification": "139 strict source reads and 2780 comparisons retained with 109 prior XY documents unchanged and 20 non-XY held-outs sharing campaign lineage. Public PrepareNeutral/prepare-fusion source at 5db8d7467b364aaefccfe3a3049aa07449b8f978 independently passed 17 SDK/CLI integration checks at tree 170a541e759996bd69422cdbf1ee167f9435431c. Separate native source-free and public endpoint-color runs retain exact geometry/driver results, raw identity/reference differences and material limits; they do not establish whole-archive publication. Intake verification pins 2423c715605a4d47c3c5ca6cc2ac99d8b03bc427 on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 across205 selected cases; later measured-publication changes are outside that result"
+      "Verification": "139 strict source reads and 2780 comparisons retained with 109 prior XY documents unchanged and 20 non-XY held-outs sharing campaign lineage. Public PrepareNeutral/prepare-fusion source at 5db8d7467b364aaefccfe3a3049aa07449b8f978 independently passed 17 SDK/CLI integration checks at tree 170a541e759996bd69422cdbf1ee167f9435431c. Separate native source-free and public endpoint-color runs retain exact geometry/driver results, raw identity/reference differences and material limits; they do not establish whole-archive publication. Intake verification pins 2423c715605a4d47c3c5ca6cc2ac99d8b03bc427 on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 across205 selected cases; later measured-publication changes are outside that result. Coordinator independently passed27 preparation/publication SDK/CLI cases at73478d8 on treed095937b294738be2b803d6cd978e68c5e621753 and reproduced the44-observation metric report byte-for-byte; modern material diagnostic6lifetimes remains separate from production qualification"
     },
     {
       "Id": "SwarmSharedClosure",
@@ -1444,16 +1497,17 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-shared-semantic-20261201",
       "Exit": "Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence",
-      "Blocker": "Lossless JSON intake and source-extension refusal repairs, source qualification and exact native material ownership remain active; current-revision CI and necessary configured review remain separate readiness requirements",
+      "Blocker": "Input-handle aliases bypass the first path/stream identity guard; complete shared/source qualification, current-revision CI and necessary configured review remain unfinished. JSON custody and source-extension refusal repairs have pinned selected-case evidence",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/437",
-      "ObservedHead": "2bd0f8fc9e0aa6eb39b1284cc4c8fd3671c5317b",
+      "ObservedHead": "a72b664c4468100fb1b8839939080a2f64ea2289",
       "Verification": {
-        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json",
+        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json",
         "EarlierSources": [
           "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
           "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
           "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
-          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json"
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json"
         ],
         "MaterialProof": "re/automation/Acceptance/ReaderWriterSwarm20261201/FusionMaterialBijection.json",
         "SourceFreeNative": "re/Fusion/LocalOracle/CircularSpanLifecycle/DirectOwnedNativeContrastLifecycle.json",
