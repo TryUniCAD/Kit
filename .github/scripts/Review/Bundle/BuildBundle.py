@@ -33,6 +33,7 @@ def BuildBundle(
                 "Settings": Settings,
                 "FileList": FileList,
                 "GeneratedProof": ProofData,
+                "Description": Context["body"],
             }
         )
     )
@@ -60,11 +61,15 @@ def BuildBundle(
         Context["input_complete"] = (
             bool(Context["input_complete"])
             and bool(BundleData["scope_policy_complete"])
+            and bool(BundleData["scope_references_complete"])
             and not ObjectMap(Context["review_scope"])["material_excluded"]
             and not ObjectMap(Context["review_scope"])["unavailable_diffs"]
             and Evidence["base_sha"] == Evidence["merge_base_sha"]
             and not BundleData["generated_unverified"]
-            and bool(ObjectMap(Context["review_scope"])["selected_files"])
+            and (
+                bool(ObjectMap(Context["review_scope"])["selected_files"])
+                or bool(ObjectMap(Context["review_scope"])["planning_input_files"])
+            )
             and bool(ObjectMap(Context["review_scope"])["generated_inputs_complete"])
             and len(
                 JsonTools.dumps(Context.get("body") or "", ensure_ascii=False).encode()

@@ -2,7 +2,7 @@
   "MainRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
   "ObservedOn": "2026-11-30",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "b3d5855df021044b1800bb3c2d4eac5a8ebfa7f94adc807ee314aacc61643333",
+    "Documentation/Planning/Links.json": "b22b9096eeb53de871f06a39a7bde29fd5c519bee78a58b2a47b57e2ae56e79c",
     "Documentation/Planning/PullRequests.json": "39474cbf3e05709c181f7e70f2fdf609da9750acca0448a003e24c7c4abadb56",
     "Documentation/Planning/SdkScopes.json": "f4b9157b835e504d914d71160ee65e19305e69409261226e1179905df12027b5",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",

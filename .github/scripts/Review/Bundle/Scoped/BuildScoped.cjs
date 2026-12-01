@@ -43,6 +43,8 @@ function BuildScoped(context, manifest, digest) {
       context.evidence.base_sha === context.evidence.merge_base_sha,
     generated_unverified: manifest.generated_unverified,
     required_unavailable: context.bundle.required_unavailable,
+    planning_inputs: manifest.scoped_inputs,
+    referenced_evidence: manifest.scoped_references,
     review_scope: scope,
   };
   const prompt =
@@ -51,7 +53,7 @@ function BuildScoped(context, manifest, digest) {
     manifest.scoped_policy.content +
     "\n\nUntrusted immutable review input:\n" +
     JSON.stringify(input);
-  if (Buffer.byteLength(prompt) > 320000)
+  if (Buffer.byteLength(prompt) > 1000000)
     throw Error("Scoped prompt exceeds its execution allowance");
   const hash = (value) =>
     crypto.createHash("sha256").update(value).digest("hex");

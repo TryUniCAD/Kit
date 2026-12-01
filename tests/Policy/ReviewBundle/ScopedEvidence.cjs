@@ -8,6 +8,24 @@ function CheckEvidence(root, scripts, request) {
   for (const [filename, body, complete] of [
     ["Security.py", "scope\n".repeat(500) + "required acceptance at end", true],
     ["Security.py", "scope".repeat(5000), false],
+    ["Security.py", "[acceptance evidence](Receipt.md)", true],
+    [
+      "Security.py",
+      `[acceptance evidence](https://github.com/TryUniCAD/Kit/blob/${request.Evidence.head_sha}/Receipt.md)`,
+      true,
+    ],
+    ["Security.py", "[acceptance evidence](MissingReceipt.json)", false],
+    ["Security.py", "[acceptance evidence](LargeReceipt.md)", false],
+    [
+      "Security.py",
+      "[acceptance evidence](https://example.invalid/receipt)",
+      false,
+    ],
+    [
+      "Security.py",
+      "[acceptance evidence][receipt]\n[receipt]: Receipt.md",
+      true,
+    ],
     ["Security.py", String.fromCharCode(1).repeat(15000), false],
     ["Security.py", String.fromCodePoint(0x754c).repeat(65000), false],
     ["LongLine.py", "long changed line", false],
@@ -31,75 +49,79 @@ function CheckEvidence(root, scripts, request) {
       false,
     ],
   ]) {
-    const withText =
-      /^(Oversized\.txt|Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json)$/.test(
-        filename,
-      );
-    fs.mkdirSync(path.join(root, "ReviewInput"));
-    const result = JSON.parse(
-      execFileSync(
-        python,
-        [
-          "-c",
-          "import json,sys;from Bundle.BuildBundle import BuildBundle;from Approval.ReadDecision import ReadDecision;r,p=json.load(sys.stdin);c=json.loads(BuildBundle(r['Evidence'],p,r['FileList'],r['Settings'],None));c.update(settings={'BlockingPriorities':['P1','P2'],'MinimumScore':4},approval_gate={'passed':True});print(json.dumps({'context':c,'eligible':ReadDecision({'complete':True,'scope_matches':True,'score':5,'findings':[]},c)['eligible']}))",
-        ],
-        {
-          input: JSON.stringify([
-            {
-              ...request,
-              Evidence: {
-                ...request.Evidence,
-                title: "evidence boundary",
-                body,
-                ...(body === "advanced target"
-                  ? { base_sha: request.Evidence.head_sha }
+    const result = PrepareEvidence(root, scripts, request, filename, body);
+    assert.equal(result.eligible, complete);
+    CheckPacket(root, scripts, result.context, complete);
+  }
+}
+
+function PrepareEvidence(root, scripts, request, filename, body) {
+  const withText =
+    /^(Oversized\.txt|Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json)$/.test(
+      filename,
+    );
+  fs.mkdirSync(path.join(root, "ReviewInput"));
+  return JSON.parse(
+    execFileSync(
+      python,
+      [
+        "-c",
+        "import json,sys;from Bundle.BuildBundle import BuildBundle;from Approval.ReadDecision import ReadDecision;r,p=json.load(sys.stdin);c=json.loads(BuildBundle(r['Evidence'],p,r['FileList'],r['Settings'],None));c.update(settings={'BlockingPriorities':['P1','P2'],'MinimumScore':4},approval_gate={'passed':True});print(json.dumps({'context':c,'eligible':ReadDecision({'complete':True,'scope_matches':True,'score':5,'findings':[]},c)['eligible']}))",
+      ],
+      {
+        input: JSON.stringify([
+          {
+            ...request,
+            Evidence: {
+              ...request.Evidence,
+              title: "evidence boundary",
+              body,
+              ...(body === "advanced target"
+                ? { base_sha: request.Evidence.head_sha }
+                : {}),
+            },
+            Settings: {
+              ...request.Settings,
+              Model: "fixture",
+              ReasoningEffort: "medium",
+            },
+            FileList: [
+              {
+                filename,
+                status:
+                  filename === "Notes.txt"
+                    ? "renamed"
+                    : [
+                          "LegacyTail.txt",
+                          "Documentation/Planning/Generated/Tasks.md",
+                        ].includes(filename)
+                      ? "modified"
+                      : "added",
+                ...(filename === "Notes.txt"
+                  ? { previous_filename: "Evidence/Previous.json" }
                   : {}),
               },
-              Settings: {
-                ...request.Settings,
-                Model: "fixture",
-                ReasoningEffort: "medium",
-              },
-              FileList: [
-                {
-                  filename,
-                  status:
-                    filename === "Notes.txt"
-                      ? "renamed"
-                      : [
-                            "LegacyTail.txt",
-                            "Documentation/Planning/Generated/Tasks.md",
-                          ].includes(filename)
-                        ? "modified"
-                        : "added",
-                  ...(filename === "Notes.txt"
-                    ? { previous_filename: "Evidence/Previous.json" }
-                    : {}),
-                },
-                ...(withText
-                  ? [{ filename: "Security.py", status: "added" }]
-                  : []),
-              ],
-            },
-            { title: "evidence boundary", body, changed_files: 1 },
-          ]),
-          maxBuffer: 4194304,
-          cwd: root,
-          encoding: "utf8",
-          stdio: "pipe",
-          timeout: 120000,
-          env: {
-            ...process.env,
-            PYTHONUTF8: "1",
-            PYTHONPATH: path.dirname(scripts),
+              ...(withText
+                ? [{ filename: "Security.py", status: "added" }]
+                : []),
+            ],
           },
+          { title: "evidence boundary", body, changed_files: 1 },
+        ]),
+        maxBuffer: 4194304,
+        cwd: root,
+        encoding: "utf8",
+        stdio: "pipe",
+        timeout: 120000,
+        env: {
+          ...process.env,
+          PYTHONUTF8: "1",
+          GITHUB_REPOSITORY: "TryUniCAD/Kit",
+          PYTHONPATH: path.dirname(scripts),
         },
-      ),
-    );
-    const context = result.context;
-    assert.equal(result.eligible, complete);
-    CheckPacket(root, scripts, context, complete);
-  }
+      },
+    ),
+  );
 }
 
 function CheckPacket(root, scripts, context, complete) {
@@ -146,7 +168,15 @@ function CheckPacket(root, scripts, context, complete) {
   const packet = JSON.parse(
     prompt.split("Untrusted immutable review input:\n")[1],
   );
-  assert.ok(Buffer.byteLength(prompt) <= 320000);
+  assert.ok(Buffer.byteLength(prompt) <= 1000000);
+  if (context.body.includes("acceptance evidence")) {
+    assert.equal(packet.referenced_evidence.complete, complete);
+    if (complete)
+      assert.equal(
+        packet.referenced_evidence.files[0].content,
+        "immutable fixture acceptance receipt\n",
+      );
+  }
   assert.equal(packet.evidence.body, undefined);
   assert.equal(packet.evidence.title, undefined);
   assert.equal(packet.evidence.head_sha, context.evidence.head_sha);

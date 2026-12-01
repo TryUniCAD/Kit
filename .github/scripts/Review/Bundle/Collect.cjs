@@ -5,6 +5,8 @@ const { execFileSync } = require("node:child_process");
 const { StoreBlob } = require("./StoreBlob.cjs");
 const { BundlePath, ReadFile } = require("./BundlePath.cjs");
 const { ScopeDiff } = require("./Scoped/ScopeDiff.cjs");
+const { ScopeReferences } = require("./Scoped/ScopeReferences.cjs");
+const { ScopeInputs } = require("./Scoped/ScopeInputs.cjs");
 const { ScopePolicy } = require("./Scoped/ScopePolicy.cjs");
 
 const hash = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
@@ -193,6 +195,12 @@ const unavailable = manifest.entries.filter(
 );
 if (request.Settings.ReviewMode === "adaptive-diff") {
   manifest.review_scope = ScopeDiff(request);
+  manifest.scoped_inputs = ScopeInputs(manifest, request, root);
+  manifest.scoped_references = ScopeReferences(manifest, request, root);
+  manifest.review_scope.generated_inputs_complete =
+    manifest.scoped_inputs.complete;
+  manifest.review_scope.planning_input_files =
+    manifest.scoped_inputs.files.length;
   manifest.review_scope.material_excluded = files
     .filter(
       (file) =>
@@ -244,6 +252,7 @@ process.stdout.write(
       ? {
           review_scope: manifest.review_scope,
           scope_policy_complete: manifest.scoped_policy.complete,
+          scope_references_complete: manifest.scoped_references.complete,
         }
       : {}),
     files,

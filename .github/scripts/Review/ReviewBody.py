@@ -26,6 +26,7 @@ def ReviewBody(
             [
                 "This is a budget-sized diff review, not exhaustive whole-file or repository verification. "
                 + f"Selected files: {ObjectMap(Context['review_scope'])['selected_files']} of {ObjectMap(Context['review_scope'])['changed_files']}. "
+                + f"Complete planning inputs: {ObjectMap(Context['review_scope'])['planning_input_files']}. "
                 + "Excerpts may be partial; unselected source is outside this review."
             ]
             if "review_scope" in Context

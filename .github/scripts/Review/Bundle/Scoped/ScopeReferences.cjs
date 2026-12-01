@@ -1,0 +1,91 @@
+const { ReadSource } = require("./ReadSource.cjs");
+
+function ScopeReferences(manifest, request, root) {
+  const body = request.Description || request.Evidence.body || "";
+  const matches = [
+    ...body.matchAll(
+      /\[[^\]\n]*\]\(([^)\n]+)\)|^\[[^\]\n]+\]:\s*(\S+)|https:\/\/[^\s<>)]+/gm,
+    ),
+  ];
+  const files = [];
+  let used = 0;
+  let missing = Math.max(0, matches.length - 64);
+  for (const match of matches.slice(0, 64)) {
+    const href = (match[1] || match[2] || match[0])
+      .trim()
+      .replace(/^<|>$/g, "");
+    const start = body.lastIndexOf("\n", match.index) + 1;
+    const finish = body.indexOf("\n", match.index + match[0].length);
+    const line = body.slice(start, finish < 0 ? body.length : finish);
+    const required =
+      /acceptance|attest|oracle|evidence|receipt|qualif|native|verif|measur|\btested\b|\bpassed\b|\bvalidated\b/i.test(
+        line,
+      );
+    const source = ReferencePath(href, request.Evidence);
+    const content = href.startsWith("#")
+      ? ""
+      : source &&
+        ReadSource(manifest, root, source.revision, source.path, 64000 - used);
+    const entry = {
+      href,
+      required,
+      revision: source?.revision || null,
+      path: source?.path || null,
+      available: typeof content === "string",
+      content: content ?? null,
+    };
+    const size = Buffer.byteLength(JSON.stringify(entry));
+    if (size > 64000 - used) {
+      missing++;
+      continue;
+    }
+    files.push(entry);
+    used += size;
+  }
+  return {
+    complete:
+      !missing && files.every((file) => !file.required || file.available),
+    limit_bytes: 64000,
+    selected_bytes: used,
+    missing,
+    files,
+  };
+}
+
+function ReferencePath(href, evidence) {
+  if (href.startsWith("#")) return null;
+  let revision = evidence.head_sha;
+  let name = href.split("#")[0];
+  try {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href)) {
+      const url = new URL(href);
+      const parts = url.pathname.split("/").filter(Boolean);
+      if (
+        url.protocol !== "https:" ||
+        url.hostname !== "github.com" ||
+        parts.slice(0, 2).join("/").toLowerCase() !==
+          (process.env.GITHUB_REPOSITORY || "").toLowerCase() ||
+        parts[2] !== "blob"
+      )
+        return null;
+      revision = parts[3] === evidence.base_ref ? evidence.base_sha : parts[3];
+      if (
+        !/^[a-f0-9]{40}$/.test(revision) ||
+        ![
+          evidence.head_sha,
+          evidence.base_sha,
+          evidence.merge_base_sha,
+          evidence.policy_sha,
+        ].includes(revision)
+      )
+        return null;
+      name = parts.slice(4).join("/");
+    }
+    name = decodeURIComponent(name).replace(/^\.\//, "");
+  } catch {
+    return null;
+  }
+  return { revision, path: name };
+}
+
+module.exports = { ScopeReferences };

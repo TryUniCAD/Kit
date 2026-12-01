@@ -23,7 +23,7 @@ const write = (name, value) => {
   fs.writeFileSync(path.join(root, name), value);
 };
 try {
-  git(["init", "-q"]);
+  git(["init", "-q", "--initial-branch=fix/scoped-review-fixture"]);
   git(["config", "user.name", "Scoped fixture"]);
   git(["config", "user.email", "scope@example.invalid"]);
   for (const name of [
@@ -36,6 +36,8 @@ try {
   ])
     write(name, "trusted policy fixture\n");
   write("AGENTS.md", "trusted policy fixture\n".repeat(7000));
+  write("Receipt.md", "immutable fixture acceptance receipt\n");
+  write("LargeReceipt.md", "receipt content\n".repeat(8000));
   write("Source.py", "before\n");
   write(
     "Documentation/Planning/Generated/Manifest.json",
@@ -136,7 +138,7 @@ try {
     path.join(root, "ReviewInput/Prompt.txt"),
     "utf8",
   );
-  assert.ok(Buffer.byteLength(prompt) <= 320000);
+  assert.ok(Buffer.byteLength(prompt) <= 1000000);
   assert.ok(prompt.includes("permission = restricted"));
   assert.ok(prompt.includes("Policy: AGENTS.md\ntrusted policy fixture"));
   assert.ok(prompt.includes('"policy_complete":true'));
@@ -231,6 +233,7 @@ try {
         assert.equal(report.findings[0].priority, "P2");
     }
   }
+  require("./PlanningInputProcess.cjs").CheckPlanning(scripts);
   process.stdout.write(
     "scoped collector prompt delivery and tamper process checks passed\n",
   );

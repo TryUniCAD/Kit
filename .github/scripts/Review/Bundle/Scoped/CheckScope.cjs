@@ -8,6 +8,8 @@ const proof = JSON.parse(fs.readFileSync("ReviewInput/ScopeProof.json"));
 if (
   (context.input_complete &&
     (!manifest.scoped_policy.complete ||
+      !manifest.scoped_inputs.complete ||
+      !manifest.scoped_references.complete ||
       manifest.review_scope.material_excluded.length ||
       manifest.review_scope.unavailable_diffs.length ||
       context.evidence.base_sha !== context.evidence.merge_base_sha ||
@@ -15,7 +17,8 @@ if (
       manifest.required.some((id) =>
         manifest.entries.some((entry) => entry.id === id && entry.unavailable),
       ) ||
-      !manifest.review_scope?.selected_files ||
+      (!manifest.review_scope?.selected_files &&
+        !manifest.scoped_inputs.files.length) ||
       !manifest.review_scope?.generated_inputs_complete ||
       Buffer.byteLength(JSON.stringify(context.body || "")) > 20000)) ||
   hash(manifestBytes) !== process.argv[2] ||

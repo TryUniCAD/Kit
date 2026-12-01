@@ -1305,8 +1305,8 @@
       "Dependencies": [],
       "Source": "Documentation/Changes/Review/Runtime/BudgetSizedReview.md",
       "Branch": "fix/review-budget-completion-20261130",
-      "Exit": "Adaptive immutable diff scope completes in one pass with explicit coverage; reliable scoped verdicts can approve with existing quality identity revision and CI gates; budget interruption publishes a completed honest outcome and retains blocking findings; parallel 120-cent reservations share a 4000-cent daily cap; hosted and native acceptance verified",
-      "Blocker": "PR 432 current-head CI and configured review pending; process and hosted cost and semantic quality evidence remain pending native queue; native project synchronization unavailable without read:project",
+      "Exit": "Budget-sized diff assessment delivers trusted policy, complete reconstructed planning inputs and material referenced evidence within declared bounds; qualifying scoped verdicts may approve; missing evidence and unavailable verdicts complete without fabricated approval; 120-cent run and 4000-cent daily reservation caps remain; current-head review, hosted measurements and native queue acceptance verified",
+      "Blocker": "PR 432 full planning-input and referenced-evidence repairs pending configured current-head review and native process acceptance; hosted cost and semantic quality evidence pending; native project synchronization unavailable without read:project",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/432"
     },
     {

@@ -53,7 +53,6 @@ function ScopeDiff(request) {
         Math.max(2000, Math.floor((limit - used) / remaining)),
       ),
       limit - used,
-      request,
     );
     if (entry) {
       selected.push(entry);
@@ -68,11 +67,6 @@ function ScopeDiff(request) {
     changed_files: request.FileList.length,
     selected_files: selected.length,
     outside_scope_files: request.FileList.length - selected.length,
-    generated_inputs_complete: (
-      request.GeneratedProof?.reviewed_inputs || []
-    ).every((name) =>
-      selected.some((entry) => entry.path === name && entry.full_input),
-    ),
     unavailable_diffs: unavailable,
     files: selected,
   };
