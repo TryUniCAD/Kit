@@ -7,9 +7,9 @@ const { execFileSync } = require("node:child_process");
 
 function CheckPlanning(scripts) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "KitPlanningPacket-"));
-  const python = process.env.KIT_BUNDLE_PYTHON || "python3";
+  const python = process.platform === "win32" ? "python.exe" : "python3";
   try {
-    const revision = SeedPlanning(root, python);
+    const revision = SeedPlanning(root);
     const inputPath = "Documentation/Planning/Links.json";
     const after = JSON.stringify({ rows: "x".repeat(81000), value: 2 });
     const before = execFileSync("git", ["show", `${revision}:${inputPath}`], {
@@ -105,7 +105,7 @@ function CheckPlanPacket(root, scripts, context, before, after) {
   );
   execFileSync(
     "node",
-    [path.join(scripts, "BuildPrompt.cjs"), context.bundle.sha256],
+    [path.join(scripts, "Scoped/BuildScoped.cjs"), context.bundle.sha256],
     { cwd: root, stdio: "pipe" },
   );
   const prompt = fs.readFileSync(
@@ -125,7 +125,8 @@ function CheckPlanPacket(root, scripts, context, before, after) {
   );
 }
 
-function SeedPlanning(root, python) {
+function SeedPlanning(root) {
+  const python = process.platform === "win32" ? "python.exe" : "python3";
   for (const args of [
     ["init", "-q", "--initial-branch=fix/planning-input-fixture"],
     ["config", "user.name", "Planning fixture"],

@@ -135,7 +135,8 @@ try {
     files: summary.files,
   };
   write("ReviewInput/Context.json", JSON.stringify(context));
-  run(["BuildPrompt.cjs", summary.sha256]);
+  assert.throws(() => run(["Scoped/BuildScoped.cjs", "0".repeat(64)]));
+  run(["Scoped/BuildScoped.cjs", summary.sha256]);
   const prompt = fs.readFileSync(
     path.join(root, "ReviewInput/Prompt.txt"),
     "utf8",
@@ -170,12 +171,10 @@ try {
   };
   write("ReviewInput/Context.json", JSON.stringify(context));
   if (process.platform !== "win32") {
-    const python = process.env.KIT_BUNDLE_PYTHON || "python3";
+    const python = process.platform === "win32" ? "python.exe" : "python3";
     write(
       "docker",
-      "#!" +
-        python +
-        "\n" +
+      "#!/usr/bin/env python3\n" +
         fs.readFileSync(
           path.resolve(__dirname, "../ReviewRuntime/ScopedTransport.py"),
           "utf8",

@@ -98,7 +98,7 @@ function CheckEvidence(root, scripts, request) {
 }
 
 function PrepareEvidence(root, scripts, request, filename, body) {
-  const python = process.env.KIT_BUNDLE_PYTHON || "python3";
+  const python = process.platform === "win32" ? "python.exe" : "python3";
   const withText =
     /^(Oversized\.txt|Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json|Measurements\.json|Results\.json)$/.test(
       filename,
@@ -204,7 +204,7 @@ function CheckPacket(root, scripts, context, complete) {
   );
   execFileSync(
     "node",
-    [path.join(scripts, "BuildPrompt.cjs"), context.bundle.sha256],
+    [path.join(scripts, "Scoped/BuildScoped.cjs"), context.bundle.sha256],
     { cwd: root, stdio: "pipe" },
   );
   const prompt = fs.readFileSync(
