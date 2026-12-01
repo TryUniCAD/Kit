@@ -30,3 +30,10 @@ The three local reports from Python 3.14.6 have these SHA-256 values.
 | Valid reidentified Boss | `9e323ea6523d016887a7765b844ab0418d347cbdad8cb3cb2c500d2b94146808` |
 
 The [closed-profile ownership gotcha](../../../../Gotchas/Research/Comparison/ClosedProfileMemberOwnership.md) records the source diagnosis procedure.
+
+Integration with accepted main `25270455c` preserves both profile-member
+ownership and the Boss direction-owner observation. The conflict resolution
+retains both sets of imports and documentation. All 14 real semantic session
+process cases passed in 6.20 seconds on the merged working tree; planning
+generation and freshness passed. Current-head CI and queue acceptance remain
+pending. This evidence establishes neither native acceptance nor qualification.
