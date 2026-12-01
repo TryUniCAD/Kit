@@ -1,6 +1,9 @@
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanBody import CheckSpanBody
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanEdge import CheckSpanEdge
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanRoot import CheckSpanRoot
+from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanShape import (
+    CheckSpanShape,
+)
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanSteps import (
     CheckSpanSteps,
 )
@@ -63,8 +66,7 @@ def ReadSpanSpec(Document: CadDocument) -> SpanRequest:
 def CheckSpanRead(
     Request: SpanRequest, Model: CadDocument, Projection: CadDocument
 ) -> None:
-    if ReadSpanModel(Projection, Native=True) != Request:
-        raise ValueError(
-            "Strict Fusion span projection differs from the admitted model"
-        )
+    CheckSpanShape(
+        ReadSpanModel(Projection, Native=True), Request, "prepared circular span"
+    )
     CheckSpanEdge(Model, Projection)

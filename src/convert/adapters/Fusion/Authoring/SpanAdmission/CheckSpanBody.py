@@ -68,8 +68,10 @@ def CheckSpanBody(
     )
     SpecValue = MaterialSpec(
         NameValue=Material.name,
-        Density=Material.Density,
-        Color=ColorValue(*Material.ColorValue),
+        Density=float(Material.Density),
+        Color=ColorValue(
+            float(RedValue), float(GreenValue), float(BlueValue), float(AlphaValue)
+        ),
     )
     CheckMaterial(SpecValue)
     return SpecValue

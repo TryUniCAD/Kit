@@ -1,8 +1,10 @@
+from math import copysign as CopySign
+
 from interchange.serialization.EncodeData import ToData
 from interchange.serialization.WireData import KWireData
 
 
-# neutral structural comparisons must distinguish flags from numeric values
+# neutral structural comparisons must distinguish flags and signed floating point values
 def IsExactSpanData(Actual: KWireData, Expected: KWireData) -> bool:
     if isinstance(Actual, dict) and isinstance(Expected, dict):
         return Actual.keys() == Expected.keys() and all(
@@ -17,6 +19,8 @@ def IsExactSpanData(Actual: KWireData, Expected: KWireData) -> bool:
         return Actual is Expected
     if isinstance(Expected, int):
         return isinstance(Actual, int) and Actual == Expected
+    if isinstance(Expected, float) and isinstance(Actual, (int, float)):
+        return Actual == Expected and CopySign(1.0, Actual) == CopySign(1.0, Expected)
     return Actual == Expected
 
 
