@@ -36,10 +36,25 @@ try {
   ])
     write(name, "trusted policy fixture\n");
   write("Source.py", "before\n");
+  write(".gitattributes", "LegacyTail.txt diff\n");
+  write(
+    "LegacyTail.txt",
+    Buffer.concat([
+      Buffer.from("before\n" + "same\n".repeat(100)),
+      Buffer.from([0xe9, 0x0a]),
+    ]),
+  );
   git(["add", "."]);
   git(["commit", "-qm", "before"]);
   const before = git(["rev-parse", "HEAD"]);
   write("Source.py", "after\n".repeat(20000));
+  write(
+    "LegacyTail.txt",
+    Buffer.concat([
+      Buffer.from("after\n" + "same\n".repeat(100)),
+      Buffer.from([0xe9, 0x0a]),
+    ]),
+  );
   write("Security.py", "permission = restricted\n");
   write("Legacy.txt", Buffer.from([0x63, 0x61, 0x66, 0xe9, 0x0a]));
   write("Unicode.txt", "caf\u00e9\n".repeat(500));

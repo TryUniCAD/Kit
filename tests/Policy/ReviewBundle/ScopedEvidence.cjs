@@ -12,6 +12,7 @@ function CheckEvidence(root, scripts, request) {
     ["MissingModule", "unavailable required source", false],
     ["Legacy.txt", "legacy encoded source plus text", false],
     ["Unicode.txt", "valid utf8 source", true],
+    ["LegacyTail.txt", "nonutf8 outside selected hunk", false],
     ["Native.SLDPRT", "native artifact and text", false],
     ["Evidence/Acceptance.json", "excluded acceptance evidence", false],
     ["Security.py", "advanced target", false],
@@ -44,7 +45,10 @@ function CheckEvidence(root, scripts, request) {
               ReasoningEffort: "medium",
             },
             FileList: [
-              { filename, status: "added" },
+              {
+                filename,
+                status: filename === "LegacyTail.txt" ? "modified" : "added",
+              },
               ...(withText
                 ? [{ filename: "Security.py", status: "added" }]
                 : []),
@@ -68,6 +72,14 @@ function CheckEvidence(root, scripts, request) {
     const context = result.context;
     assert.equal(result.eligible, complete);
     assert.equal(context.input_complete, complete);
+    if (filename === "LegacyTail.txt") {
+      assert.deepEqual(context.review_scope.material_excluded, [filename]);
+      assert.ok(
+        context.review_scope.files.some(
+          (entry) => entry.path === filename && !entry.truncated,
+        ),
+      );
+    }
     if (withText) {
       assert.deepEqual(context.review_scope.material_excluded, [filename]);
       assert.ok(context.review_scope.selected_files > 0);
@@ -78,37 +90,41 @@ function CheckEvidence(root, scripts, request) {
     }
     if (filename.includes("Unsupported"))
       assert.deepEqual(context.bundle.generated_unverified, [filename]);
+    CheckPacket(root, scripts, context, complete);
+  }
+}
+
+function CheckPacket(root, scripts, context, complete) {
+  fs.writeFileSync(
+    path.join(root, "ReviewInput/Context.json"),
+    JSON.stringify(context),
+  );
+  execFileSync(
+    "node",
+    [path.join(scripts, "BuildPrompt.cjs"), context.bundle.sha256],
+    { cwd: root, stdio: "pipe" },
+  );
+  execFileSync(
+    "node",
+    [path.join(scripts, "Scoped/CheckScope.cjs"), context.bundle.sha256],
+    { cwd: root, stdio: "pipe" },
+  );
+  if (!complete) {
+    context.input_complete = true;
     fs.writeFileSync(
       path.join(root, "ReviewInput/Context.json"),
       JSON.stringify(context),
     );
-    execFileSync(
-      "node",
-      [path.join(scripts, "BuildPrompt.cjs"), context.bundle.sha256],
-      { cwd: root, stdio: "pipe" },
+    assert.throws(() =>
+      execFileSync(
+        "node",
+        [path.join(scripts, "Scoped/CheckScope.cjs"), context.bundle.sha256],
+        { cwd: root, stdio: "pipe" },
+      ),
     );
-    execFileSync(
-      "node",
-      [path.join(scripts, "Scoped/CheckScope.cjs"), context.bundle.sha256],
-      { cwd: root, stdio: "pipe" },
-    );
-    if (!complete) {
-      context.input_complete = true;
-      fs.writeFileSync(
-        path.join(root, "ReviewInput/Context.json"),
-        JSON.stringify(context),
-      );
-      assert.throws(() =>
-        execFileSync(
-          "node",
-          [path.join(scripts, "Scoped/CheckScope.cjs"), context.bundle.sha256],
-          { cwd: root, stdio: "pipe" },
-        ),
-      );
-    }
-    for (const name of ["ReviewInput", "ReviewCoverage", "ReviewUsage"])
-      fs.rmSync(path.join(root, name), { recursive: true, force: true });
   }
+  for (const name of ["ReviewInput", "ReviewCoverage", "ReviewUsage"])
+    fs.rmSync(path.join(root, name), { recursive: true, force: true });
 }
 
 module.exports = { CheckEvidence };

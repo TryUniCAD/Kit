@@ -196,23 +196,23 @@ if (request.Settings.ReviewMode === "adaptive-diff") {
     .filter(
       (file) =>
         !file.verified_generated &&
-        !manifest.review_scope.files.some(
-          (entry) => entry.path === file.path && !entry.truncated,
-        ) &&
-        (/\.(sldprt|sldasm|slddrw|f3d|f3z|step|stp|iges|igs|x_t|x_b|sat|sab|dwg|dxf|3dm|catpart|catproduct|prt|asm|ipt|iam)$/i.test(
-          file.path,
+        (Object.values(file.sources).some(
+          (id) =>
+            id &&
+            manifest.entries.some(
+              (entry) =>
+                entry.id === id && manifest.blobs[entry.oid]?.text === false,
+            ),
         ) ||
-          /acceptance|attestation|oracle|evidence|receipt|verification/i.test(
-            file.path,
-          ) ||
-          Object.values(file.sources).some(
-            (id) =>
-              id &&
-              manifest.entries.some(
-                (entry) =>
-                  entry.id === id && manifest.blobs[entry.oid]?.text === false,
-              ),
-          )),
+          (!manifest.review_scope.files.some(
+            (entry) => entry.path === file.path && !entry.truncated,
+          ) &&
+            (/\.(sldprt|sldasm|slddrw|f3d|f3z|step|stp|iges|igs|x_t|x_b|sat|sab|dwg|dxf|3dm|catpart|catproduct|prt|asm|ipt|iam)$/i.test(
+              file.path,
+            ) ||
+              /acceptance|attestation|oracle|evidence|receipt|verification/i.test(
+                file.path,
+              )))),
     )
     .map((file) => file.path);
   manifest.scoped_policy = ScopePolicy(manifest, policy, root);
