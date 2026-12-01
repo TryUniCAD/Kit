@@ -4,7 +4,6 @@ const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 
 function CheckEvidence(root, scripts, request) {
-  const python = process.env.KIT_BUNDLE_PYTHON || "python3";
   for (const [filename, body, complete] of [
     ["Security.py", "scope\n".repeat(500) + "required acceptance at end", true],
     ["Security.py", "scope".repeat(5000), false],
@@ -56,6 +55,7 @@ function CheckEvidence(root, scripts, request) {
 }
 
 function PrepareEvidence(root, scripts, request, filename, body) {
+  const python = process.env.KIT_BUNDLE_PYTHON || "python3";
   const withText =
     /^(Oversized\.txt|Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json)$/.test(
       filename,
