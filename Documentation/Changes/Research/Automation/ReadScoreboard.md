@@ -18,7 +18,8 @@ Each file row records:
 An area is the feature, sketch or document collection at an item's path. SOLIDWORKS feature steps use their stored native type. Fusion native steps use the class name from `re/Fusion/Study/fusion-class-catalog.json`, or a class GUID prefix when the catalogue has no name.
 
 The summary for each application gives the totals, the areas that block the most files, unresolved reasons, strict refusals, diagnostics and the features seen.
-The strict refusal totals include files that partial reading also refuses. See [both read modes can refuse a file](../../../Gotchas/Research/Offline/ScoreboardDualReadRefusals.md).
+The strict refusal totals include files that partial reading also refuses.
+See the [dual refusal change](ReadScoreboardDualRefusals.md) and [reporting gotcha](../../../Gotchas/Research/Offline/ScoreboardDualReadRefusals.md).
 For Fusion, the summary also compares read modes with `re/automation/FusionOutcomes.json`.
 
 `ReaderEvidence.reader_evidence` accepts an optional keyword `limit` between 1 and 20,000,000 entries. The default is still 200,000, so the existing callers are unchanged. The scoreboard passes 10,000,000, because the pinned SOLIDWORKS assemblies need between 0.9 and 5.8 million entries.
