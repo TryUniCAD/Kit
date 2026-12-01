@@ -29,9 +29,10 @@ The saved UTF-8 report had SHA-256
 `e2b570c33acdc5559172b66e675fbc7e26638a920ebc98b6037465edffff5f09`.
 The checker refused a wrong request digest and substituted source archive.
 
-The existing source-order candidate has native depth-edit and fresh-reopen
-evidence. Width and height edits, restoration, held-out conversion and complete
-public SDK admission remain open.
+The exact source-order candidate has separate native depth-edit evidence and
+[independent width and height lifecycle evidence](https://github.com/TryUniCAD/Kit/blob/0be0305a60a69158c356b9ba5718206172cfec7d/Documentation/Changes/Research/Workers/SolidWorks/Verification/SolidWorksConstrainedBossWidthHeightLifecycle.md).
+The latter includes edited and restored saves, fresh reopens, and two healthy
+controls. Held-out conversion and complete public writer admission remain open.
 
 The subsequent [constrained geometry reader](../../../Solidworks/Inspection/Parts/SolidworksConstrainedBossGeometry.md)
 decodes the candidate's full neutral solid. Two fresh intent checks on that

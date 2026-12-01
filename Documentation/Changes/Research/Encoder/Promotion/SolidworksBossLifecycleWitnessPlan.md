@@ -37,7 +37,10 @@ feature and driver owners, and these one-factor expectations.
 The [paired stock capture](../../../../../re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json)
 provides independent edit and restoration observations. The [earlier exact-candidate run](https://github.com/TryUniCAD/Kit/pull/338)
 measured the candidate's open, rebuild, depth edit, save and fresh reopen.
-Candidate width and height edits and restored-save observations remain pending.
+The [separate width and height lifecycle run](https://github.com/TryUniCAD/Kit/blob/0be0305a60a69158c356b9ba5718206172cfec7d/Documentation/Changes/Research/Workers/SolidWorks/Verification/SolidWorksConstrainedBossWidthHeightLifecycle.md)
+subsequently measured both edits and their restorations on those exact bytes.
+The four changed and restored saves reopened in fresh native processes. The
+separate run does not qualify the held-out plans below.
 
 The forward holdout starts at 43.25 × 17.75 × 9.5 mm. The reverse holdout starts
 at 27.75 × 24.25 × 11.5 mm and extrudes in negative Z. Each case has a separate

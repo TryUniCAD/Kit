@@ -226,6 +226,8 @@ Kit reports the saved body name and visibility in both read modes.
 When that rectangular profile has saved constraints and no partition members,
 the full reader derives its solid from the profile, support and blind depth.
 [Constrained boss geometry](../../Changes/Solidworks/Inspection/Parts/SolidworksConstrainedBossGeometry.md)
+The verified normal-axis selection points to the sketch that owns the profile.
+[Boss direction owner](../../Changes/Solidworks/Inspection/Parts/SolidworksBossDirectionOwner.md)
 
 The shared body reader uses the stored comparison field and archive
 conditions for ordinary branches. A fixed repeat uses its field

@@ -3436,13 +3436,21 @@ def DirectionAxis(Model: NativeModel) -> tuple[Selection, ...]:
         SubElem = OperationAxisSubElem(Operation, Sketch)
         if Sketch is None or SubElem is None:
             continue
+        HasOwnedAxis = (
+            Operation.creates_base_body
+            and Operation.profile_id == AxisId
+            and Operation.axis_source_id is None
+            and Operation.axis_source_kind is None
+        )
         Result.append(
             Selection(
                 id=f"sldprt:selection:{Operation.object_id}:axis:{Sketch.object_id}:{SubElem}",
                 name=f"{Operation.name} direction {SubElem}",
                 path=(
                     SelectionPathElem(
-                        entity_kind="native", entity_id=Sketch.name, subelement=SubElem
+                        entity_kind="sketch" if HasOwnedAxis else "native",
+                        entity_id=SketchId(AxisId) if HasOwnedAxis else Sketch.name,
+                        subelement=SubElem,
                     ),
                 ),
                 query=FrozenMapping(
@@ -3455,6 +3463,9 @@ def DirectionAxis(Model: NativeModel) -> tuple[Selection, ...]:
                 provenance=Provenance(
                     adapter=KFormatId,
                     native_id=f"{Operation.object_id}:axis:{SubElem}",
+                    attributes=FrozenMapping(
+                        {"native_target_name": Sketch.name} if HasOwnedAxis else {}
+                    ),
                     spans=(
                         ProvenanceSpan(
                             Operation.native_stream,

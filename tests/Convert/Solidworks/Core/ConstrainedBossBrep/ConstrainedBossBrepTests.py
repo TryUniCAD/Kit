@@ -77,6 +77,8 @@ def AssertOwners(FullRead: CadDocument, Design: CadDocument) -> None:
         Sketch.id,
     )
     assert (BodyItem.name, BodyItem.final_feature_id) == (BossStep.name, BossStep.id)
+    AssertNormal(FullRead)
+    AssertNormal(Design)
     assert len(Sketch.closed_profile_entity_ids[0]) == 4
     SavedRelations = tuple(
         Relation
@@ -104,6 +106,22 @@ def AssertOwners(FullRead: CadDocument, Design: CadDocument) -> None:
         "height_mm": 20.0,
         "depth_mm": 10.0,
     }
+
+
+# the native direction reference must resolve to the owned sketch in each read mode
+def AssertNormal(Document: CadDocument) -> None:
+    (Sketch,) = Document.sketches
+    (Direction,) = (
+        SelectionItem
+        for SelectionItem in Document.selections
+        if SelectionItem.path[0].subelement == "N_Axis"
+    )
+    (AxisPath,) = Direction.path
+    assert (AxisPath.entity_kind, AxisPath.entity_id) == ("sketch", Sketch.id)
+    assert Direction.query["native_target_id"] == Sketch.attributes["native_object_id"]
+    assert Direction.provenance is not None
+    assert Direction.provenance.attributes["native_target_name"] == Sketch.name
+    assert Direction.provenance.spans[0].record_kind == "direction-axis"
 
 
 # the exact source order archive needs full derived geometry and a separate design only path
