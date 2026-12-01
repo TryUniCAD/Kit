@@ -1,6 +1,6 @@
 # SOLIDWORKS owner lifecycle capture requests
 
-These frozen research requests cover two source ownership questions in [PR #440](https://github.com/TryUniCAD/Kit/pull/440) at [1d2064e2f86c](https://github.com/TryUniCAD/Kit/commit/1d2064e2f86c4467c6452b008db24101ed118bf3). The native owner can use the existing SOLIDWORKS process, stock control and save/reopen infrastructure. The packet format describes the requested observations. It has no direct launcher. The Origin visibility and save-only controls and the property restoration sequence require collector hooks before dispatch. No additional application processes or capture outputs are recorded here.
+These frozen research requests cover two source ownership questions in [PR #440](https://github.com/TryUniCAD/Kit/pull/440) at [1d2064e2f86c](https://github.com/TryUniCAD/Kit/commit/1d2064e2f86c4467c6452b008db24101ed118bf3). The native owner can use the existing SOLIDWORKS process, stock control and save/reopen infrastructure. The packet format describes the requested observations. It has no direct launcher. The [Origin collector](OriginCollector.md) provides the save-only, rebuild and visibility hooks. The property restoration sequence requires its separate collector hook. No additional application processes or capture outputs are recorded here.
 
 ## Origin ProfileState
 

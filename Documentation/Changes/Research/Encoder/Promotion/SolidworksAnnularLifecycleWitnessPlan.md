@@ -46,3 +46,6 @@ requested cases. The discovery-mode attempt refused both holdout requests
 before it published a plan. The preparer checkout excluded the historical
 P05 captures. An independent numerical check matched both baseline and all
 eight edit expectations. These checks launched no CAD process.
+
+The [annular continuation](SolidworksAnnularLifecycleCollector.md) implements
+the final restored save and separate fresh-process reopen.

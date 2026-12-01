@@ -243,6 +243,9 @@ When a complete typed property manager contains a key-zero file owner and an
 empty cut-list owner, inspection records that proof in the property status.
 The literal property export guard still applies until the full owner chain qualifies.
 [Empty property owner inspection](../../Changes/Solidworks/Inspection/Properties/SolidworksEmptyPropertyInspection.md)
+The same bounded inspection can retain the saved modifier and whole-second UTC
+clocks independently of authored summary fields.
+[Summary save provenance](../../Changes/Solidworks/Inspection/Properties/SolidworksSummarySaveProvenance.md)
 
 The shared body reader uses the stored comparison field and archive
 conditions for ordinary branches. A fixed repeat uses its field
