@@ -2,6 +2,14 @@
 
 ## Behavior and configuration
 
+Credential token acquisition and persistence have separate two-minute step limits.
+An admitted review that fails or is cancelled recovers its input independently of
+the failed job's outputs and publishes a visible failure comment and native check.
+If the input artifact is unavailable, the completion job reauthorizes the original
+mention and posts a failure comment without claiming a reviewed revision.
+The existing notification process fixture also covers runtime failure and retry
+deduplication; its execution remains pending native queue acceptance.
+
 The owner authorized an explicitly scoped, diff-focused review on 2026-11-30. Trusted `ReviewBot.json` now selects `ReviewMode: adaptive-diff`, a 120-cent per-run allowance and the existing 4000-cent shared daily allowance. The 20-cent target, parallel account execution and serialized live reservations remain in place.
 
 The host selects immutable diff excerpts using path-based risk and a byte allowance derived from the configured budget. Authentication, token, permission, security, workflow and migration paths receive priority. At 120 cents the selected diff packet is at most 36000 encoded bytes; the complete model prompt is bounded at 1000000 bytes. Excerpts can end before a full file or hunk, and some files can be outside scope. The immutable manifest records the exact selected excerpts and file counts. The prompt carries the trusted policy snapshots once alongside a compact review rubric.
