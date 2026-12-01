@@ -1434,6 +1434,21 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/444"
     },
     {
+      "Id": "Pr405QueueSecurity",
+      "Name": "Repair native dispatch queue security and integration findings",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
+      "Branch": "codex/solidworks-native-com-accessors",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/405",
+      "Exit": "Current-head PR checks and configured approval pass; inherited CodeQL, stale planning, authentication-output and service-tier fixture failures repaired; fresh candidate acceptance remains required after requeue",
+      "Blocker": "Remote verification pending; configured review stopped at its unchanged 25-cent spending limit; native project synchronization unavailable"
+    },
+    {
       "Id": "ReviewRuntimeScannerIntegration",
       "Name": "Integrate shared runtime isolation flags with complete source delivery",
       "Status": "active",
