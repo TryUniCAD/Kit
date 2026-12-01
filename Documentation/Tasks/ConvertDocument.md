@@ -72,6 +72,11 @@ Reopen the original source with those geometry filters enabled before writing to
 CAUTION: `overwrite=True` permits replacement of existing output files.
 Preserve any required copy before you enable this option.
 
+Use different input and output files for a conversion.
+The SDK and CLI refuse paths that identify the same file, including hard links and symbolic links.
+When using SDK streams, pass separate input and output objects.
+[Conversion source and destination aliases](../Changes/Commands/Publication/ConversionInputAliases.md)
+
 Use a new destination path when replacement is unnecessary.
 The registry stages path output before it checks the write result.
 Companion files can also form part of an output bundle.

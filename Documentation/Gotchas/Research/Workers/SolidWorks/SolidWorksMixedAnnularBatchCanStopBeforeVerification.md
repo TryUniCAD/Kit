@@ -22,3 +22,9 @@ unproven. A separate disposable authoring experiment can measure whether
 [ISketchManager.AddToDB](https://help.solidworks.com/2024/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.isketchmanager~addtodb.html)
 preserves the intended corners. Record the initial setting and restore it
 after the creation call. [Exact diagnostic](../../../../Changes/Research/Workers/SolidWorks/Verification/SolidWorksAnnularInnerCornerDiagnostic.md)
+
+The later AddToDB probe restored the expected 1.75 mm inner edge
+before explicit constraints and restored the previous setting.
+The native process separately failed during COM cleanup. The probe
+did not produce a dimensioned or saved 135° case.
+[Measured setting and process receipts](../../../../Changes/Research/Workers/SolidWorks/Verification/SolidWorksAnnularAddToDbNativeObservation.md)
