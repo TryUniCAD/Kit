@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-01",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Three active swarm package PRs refreshed at 2026-12-01 15:06:07 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence",
+  "Purpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence",
   "PullRequests": [
     {
       "number": 441,
@@ -9,7 +9,7 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/441",
       "author": "Stephen316",
       "headBranch": "codex/fusion-closure-20261201",
-      "headSha": "8a8da4efc05830a54ff2adfb8a709693c5995f27",
+      "headSha": "13a25915cddb72b117ae37354bd86ccfea9deebf",
       "baseBranch": "feat/decoded-cad-read-write-20261127",
       "baseSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
       "state": "open",
@@ -22,7 +22,7 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/440",
       "author": "Stephen316",
       "headBranch": "codex/swarm-sw-semantic-closure",
-      "headSha": "999695c0fddf30a231f8f33f28d331792eba25d1",
+      "headSha": "0e40fbef3e1e845f5fcda95065ddb6821c453699",
       "baseBranch": "main",
       "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
       "state": "open",
@@ -61,7 +61,7 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/437",
       "author": "Stephen316",
       "headBranch": "codex/swarm-shared-semantic-20261201",
-      "headSha": "a72b664c4468100fb1b8839939080a2f64ea2289",
+      "headSha": "bbf6043131aaa77f277cee9dca6e30906ca06e10",
       "baseBranch": "main",
       "baseSha": "1fd8c71979baabf6034a6e9de88362d468b73a15",
       "state": "open",

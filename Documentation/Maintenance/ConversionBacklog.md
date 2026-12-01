@@ -98,6 +98,9 @@ The SOLIDWORKS reader owns binary analysis separately from the shared native app
 The [measured progress checkpoint](../Changes/Planning/ReaderWriterMeasuredProgress.md) adds a passing 27-case SDK/CLI composition and independently checked native reports.
 It retains the unfinished input-handle alias repair, annular circle/profile/radial projection and saved-body ownership.
 Separate material-role diagnostics do not qualify the new blue/green production candidates.
+The [linked-reader checkpoint](../Changes/Planning/ReaderWriterLinkedReaderVerification.md) records the verified handle-alias repair, sixteen annular reads and the twelve-case targeted follow-up after two retained first-body assertion failures.
+Blue now has an eight-lifetime two-driver native bracket with independent root replay; legacy appearance, texture mapping and two linked material identity differences still block publication.
+Independent green native and mapping-rule held-out evidence, selected annular regions and saved-body partition ownership remain open.
 See the [delivery record](../Changes/Planning/ReaderWriterSwarmDelivery.md).
 
 ## B14-RecordDecodeCache: JSON reconstruction performance
