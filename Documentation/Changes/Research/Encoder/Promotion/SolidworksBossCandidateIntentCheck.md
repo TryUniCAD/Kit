@@ -66,4 +66,13 @@ its exact digest. Missing pins, wrong pins and a substituted archive refused.
 The [Origin datum reader](../../../Solidworks/Inspection/Parts/SolidworksOriginSupportOwner.md)
 adds one saved dependency to both native reads. Their direct references still
 agree, and the reduced intent leaves that new edge unrepresented. The frozen
-65-difference report remains available for comparison.
+65-difference report remains available for comparison. The
+[row-level reference audit](SolidworksBossReferenceAudit.md) lists the pinned
+reference multiplicities across both revisions.
+
+The [independent B-rep check](SolidworksBossSourceGeometryCheck.md) compares the
+saved partition and derived solid on the full projections. It retains the
+separate source and candidate native payload observations.
+
+The [retained record probes](SolidworksBossRecordOwnership.md) classify
+observed bytes by their typed owner without changing the graph report.
