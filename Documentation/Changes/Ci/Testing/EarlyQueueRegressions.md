@@ -51,3 +51,12 @@ Native queue acceptance remains deferred without explicit merge authorization.
 The requested `ci-speedup` full-history audit timed out during collection after 900 seconds.
 No findings report was produced; its failed run proves no additional optimization or measured savings.
 See [the installed tool limitation](../../../Gotchas/Ci/Testing/CiSpeedupHistoryTimeout.md).
+
+## Candidate phase-contract repair
+
+[Candidate 56ce3a94216b415bf406fc1c4b1bfd80082bd827](https://github.com/TryUniCAD/Kit/actions/runs/46766154125) failed two inline-phase workflow scenarios.
+The new preflight jobs omitted the trusted phase selector required before setup.
+Both jobs now invoke the existing selector and gate their later steps on PR or legacy admission.
+The reviewer preflight also executes `tests/Policy/InlinePhaseTests.py` before queue enrollment.
+Every existing assertion, scanner rule and candidate check remains enabled.
+See [the phase-contract gotcha](../../../Gotchas/Ci/Scheduling/InlinePreflightPhaseGate.md).
