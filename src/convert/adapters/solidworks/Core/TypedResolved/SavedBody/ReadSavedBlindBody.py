@@ -123,7 +123,7 @@ def ReadSavedBody(
         )
     Nodes = ReadActiveNodes(Payloads[0].data)
     CheckXmtGraph(Nodes)
-    ReadHistMarks(Payloads[1].data, Nodes)
+    _ = ReadHistMarks(Payloads[1].data, Nodes)
     BodyValue = ReadWorldBody(Nodes)
     CheckXmtAttrs(Nodes, BodyValue)
     CheckBodyTags(AtomValue, FeatureId, Nodes, ReadBodyAttrs(Nodes, BodyValue))

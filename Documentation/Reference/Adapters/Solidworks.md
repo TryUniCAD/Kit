@@ -44,6 +44,34 @@ additional ownership and target-writer coverage.
 [Measured writer procedure](../../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md)
 [Measured example inputs](../../../tests/Convert/Solidworks/PlainWriting/MeasurePlainDoc.py)
 
+## Rewrite an unchanged vendor-saved line boss
+
+Use the native source codec when the input is an ordinary saved `.SLDPRT`
+with a single Front-plane straight-line loop and one driving blind Boss in
+one configuration. The source must have its physically owned solid and use
+the supported ordinary presentation and property metadata. The target must
+be a new `.SLDPRT` path in an existing directory.
+
+```python
+from pathlib import Path
+
+from convert import open_document
+from convert.adapters.solidworks import ReencodeSavedPart
+
+source = Path("VendorPart.SLDPRT")
+target = Path("Reencoded.SLDPRT")
+source_model = open_document(source, strict=True)
+digest = ReencodeSavedPart(source, target)
+target_model = open_document(target, strict=True)
+```
+
+This SDK call returns the output SHA-256. It preserves the authored model
+and rejects unsupported input without creating the target. Native lifecycle
+verification covers an independent discovery and held-out input in
+SOLIDWORKS 34.4.1.1011.
+
+[Supported saved-source profile and verification](../../Changes/Solidworks/Construction/SolidworksSavedLineBossReencode.md)
+
 ## Container and records
 
 The container layer handles physical streams and compression.

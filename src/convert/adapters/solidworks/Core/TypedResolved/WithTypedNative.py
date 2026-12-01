@@ -120,7 +120,7 @@ def BindSavedPrism(
     HasActive: bool,
 ) -> NativeModel:
     if not HasActive:
-        ReadSavedAtom(LinkValue, Owner.NodeValue)
+        _ = ReadSavedAtom(LinkValue, Owner.NodeValue)
         return Typed
     LineLoop = Typed.sketches[0].TypedLines
     if LineLoop is None:
