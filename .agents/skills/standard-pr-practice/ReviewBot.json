@@ -23,7 +23,7 @@
     "BlockingPriorities": ["P1", "P2"],
     "Workflow": ".github/workflows/AccountReview.yml",
     "Model": "gpt-6.1-terra",
-    "ReasoningEffort": "medium",
+    "ReasoningEffort": "low",
     "ServiceTier": "default",
     "TargetSeconds": 300,
     "ExecutionSeconds": 600,

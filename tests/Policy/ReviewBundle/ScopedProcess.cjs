@@ -141,6 +141,10 @@ try {
     "utf8",
   );
   assert.ok(Buffer.byteLength(prompt) <= 1000000);
+  assert.ok(scope.budget.can_run);
+  assert.ok(Buffer.byteLength(prompt) <= scope.budget.prompt_limit_bytes);
+  assert.equal(scope.budget.reserved_output_units, 300000);
+  assert.ok(scope.budget.run_units < 1200000);
   assert.ok(prompt.includes("permission = restricted"));
   assert.ok(prompt.includes("Policy: AGENTS.md\ntrusted policy fixture"));
   assert.ok(prompt.includes('"policy_complete":true'));
@@ -182,7 +186,16 @@ try {
     const initialUsage = fs.readFileSync(
       path.join(root, "ReviewUsage/Usage.json"),
     );
-    for (const scenario of ["success", "budget", "token", "blocking"]) {
+    for (const scenario of [
+      "success",
+      "budget",
+      "token",
+      "blocking",
+      "approved",
+      "partial",
+      "provider",
+      "timeout",
+    ]) {
       fs.rmSync(path.join(root, "ReviewOutput/Report.json"), { force: true });
       fs.writeFileSync(path.join(root, "ReviewUsage/Usage.json"), initialUsage);
       const runtime = {
@@ -194,7 +207,7 @@ try {
         python,
         [
           "-c",
-          "import json,sys;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),sys.argv[2],30)",
+          "import json,os,sys;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),sys.argv[2],0.1 if os.environ['KIT_SCOPED_CASE']=='timeout' else 30)",
           JSON.stringify(runtime),
           prompt,
         ],
@@ -226,8 +239,18 @@ try {
         fs.readFileSync(path.join(root, "ReviewOutput/Report.json")),
       );
       assert.equal(report.complete, true);
-      if (scenario === "success") assert.equal(report.score, 5);
-      if (scenario === "budget" || scenario === "token") {
+      const usage = JSON.parse(
+        fs.readFileSync(path.join(root, "ReviewUsage/Usage.json")),
+      );
+      assert.equal(usage.status, "completed");
+      assert.equal(usage.attempts.length, 1);
+      if (scenario === "success" || scenario === "approved") {
+        assert.equal(report.score, 5);
+        assert.equal(report.scope_matches, true);
+      }
+      if (
+        ["budget", "token", "partial", "provider", "timeout"].includes(scenario)
+      ) {
         assert.equal(report.score, 3);
         assert.equal(report.scope_matches, false);
       }

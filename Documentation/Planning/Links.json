@@ -1306,7 +1306,7 @@
       "Source": "Documentation/Changes/Review/Runtime/BudgetSizedReview.md",
       "Branch": "fix/review-budget-completion-20261130",
       "Exit": "Budget-sized diff assessment delivers trusted policy, complete reconstructed planning inputs and material referenced evidence within declared bounds; qualifying scoped verdicts may approve; missing evidence and unavailable verdicts complete without fabricated approval; 120-cent run and 4000-cent daily reservation caps remain; current-head review, hosted measurements and native queue acceptance verified",
-      "Blocker": "Merged runtime repair 304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887 integrated; PR 432 current-head review under the trusted 600-second deadline and native process acceptance pending; hosted adaptive cost and semantic quality evidence pending; native project synchronization unavailable without read:project",
+      "Blocker": "Old-runtime run 46639152730 hit its allowance after all 59 required sources were read; PR 432 now fits scope before spending, reserves final output, uses low effort and the default tier, and finalizes scoped outcomes; formatting, typing, steering and syntax passed; current-head CI and native process acceptance pending; hosted cost and semantic quality unmeasured until trusted deployment; native project synchronization unavailable without read:project",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/432"
     },
     {

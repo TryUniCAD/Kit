@@ -2,11 +2,13 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
+const { CheckBudget } = require("./BudgetProcess.cjs");
 
 function CheckEvidence(root, scripts, request) {
   for (const [filename, body, complete] of [
     ["Security.py", "scope\n".repeat(500) + "required acceptance at end", true],
     ["Security.py", "scope".repeat(5000), false],
+    ["Security.py", "minimum allowance preflight", false],
     ["Security.py", "[acceptance evidence](Receipt.md)", true],
     [
       "Security.py",
@@ -125,6 +127,9 @@ function PrepareEvidence(root, scripts, request, filename, body) {
               ...request.Settings,
               Model: "fixture",
               ReasoningEffort: "medium",
+              ...(body === "minimum allowance preflight"
+                ? { ReviewBudgetCents: 1 }
+                : {}),
             },
             FileList: [
               {
@@ -223,13 +228,15 @@ function CheckPacket(root, scripts, context, complete) {
   assert.equal(packet.evidence.head_sha, context.evidence.head_sha);
   assert.equal(
     packet.description_complete,
-    Buffer.byteLength(JSON.stringify(context.body)) <= 20000,
+    context.review_scope.budget.can_run &&
+      Buffer.byteLength(JSON.stringify(context.body)) <= 20000,
   );
   execFileSync(
     "node",
     [path.join(scripts, "Scoped/CheckScope.cjs"), context.bundle.sha256],
     { cwd: root, stdio: "pipe" },
   );
+  if (!context.review_scope.budget.can_run) CheckBudget(root, scripts);
   if (!complete) {
     context.input_complete = true;
     fs.writeFileSync(
@@ -244,7 +251,12 @@ function CheckPacket(root, scripts, context, complete) {
       ),
     );
   }
-  for (const name of ["ReviewInput", "ReviewCoverage", "ReviewUsage"])
+  for (const name of [
+    "ReviewInput",
+    "ReviewCoverage",
+    "ReviewUsage",
+    "ReviewOutput",
+  ])
     fs.rmSync(path.join(root, name), { recursive: true, force: true });
 }
 

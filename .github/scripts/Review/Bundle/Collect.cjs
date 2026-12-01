@@ -8,6 +8,8 @@ const { ScopeDiff } = require("./Scoped/ScopeDiff.cjs");
 const { ScopeReferences } = require("./Scoped/ScopeReferences.cjs");
 const { ScopeInputs } = require("./Scoped/ScopeInputs.cjs");
 const { ScopePolicy } = require("./Scoped/ScopePolicy.cjs");
+const { ScopeBudget } = require("./Scoped/ScopeBudget.cjs");
+const { ScopeMaterial } = require("./Scoped/ScopeMaterial.cjs");
 
 const hash = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 const [input, destination] = process.argv.slice(2);
@@ -201,38 +203,18 @@ if (request.Settings.ReviewMode === "adaptive-diff") {
     manifest.scoped_inputs.complete;
   manifest.review_scope.planning_input_files =
     manifest.scoped_inputs.files.length;
-  manifest.review_scope.material_excluded = files
-    .filter(
-      (file) =>
-        !file.verified_generated &&
-        (manifest.review_scope.unavailable_diffs.includes(file.path) ||
-          Object.values(file.sources).some(
-            (id) =>
-              id &&
-              manifest.entries.some(
-                (entry) =>
-                  entry.id === id && manifest.blobs[entry.oid]?.text === false,
-              ),
-          ) ||
-          (!manifest.review_scope.files.some(
-            (entry) => entry.path === file.path && !entry.truncated,
-          ) &&
-            !manifest.scoped_inputs.files.some(
-              (entry) => entry.path === file.path,
-            ) &&
-            [file.path, file.previous_path].some(
-              (name) =>
-                name &&
-                (!/\.(py|js|cjs|mjs|jsx|ts|tsx|c|cc|cpp|cxx|h|hpp|hxx|cs|java|kt|kts|rs|go|rb|php|swift|sh|bash|ps1)$/i.test(
-                  name,
-                ) ||
-                  /acceptance|attestation|oracle|evidence|receipt|verification|measur/i.test(
-                    name,
-                  )),
-            ))),
-    )
-    .map((file) => file.path);
   manifest.scoped_policy = ScopePolicy(manifest, policy, root);
+  const material = ScopeMaterial(manifest, files);
+  ScopeBudget(manifest, request, unavailable, material.required);
+  const selected = new Set(
+    manifest.review_scope.files
+      .filter((entry) => !entry.truncated)
+      .map((entry) => entry.path),
+  );
+  const unconditional = new Set(material.unconditional);
+  manifest.review_scope.material_excluded = material.required.filter(
+    (name) => unconditional.has(name) || !selected.has(name),
+  );
 }
 const content = JSON.stringify(manifest);
 fs.writeFileSync(path.join(root, "Manifest.json"), content, {

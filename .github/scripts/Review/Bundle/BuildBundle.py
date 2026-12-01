@@ -55,6 +55,8 @@ def BuildBundle(
     if "review_scope" in BundleData:
         Context["review_scope"] = BundleData.pop("review_scope")
         ObjectMap(Context["review_runtime"])["review_mode"] = "adaptive-diff"
+        ObjectMap(Context["review_runtime"])["reasoning_effort"] = "low"
+        ObjectMap(Context["review_runtime"])["service_tier"] = "default"
     Context["omitted_file_count"] = BundleData["required_unavailable_count"]
     Context["input_complete"] = BundleData["required_unavailable_count"] == 0
     if "review_scope" in Context:
@@ -62,6 +64,7 @@ def BuildBundle(
             bool(Context["input_complete"])
             and bool(BundleData["scope_policy_complete"])
             and bool(BundleData["scope_references_complete"])
+            and bool(ObjectMap(ObjectMap(Context["review_scope"])["budget"])["can_run"])
             and not ObjectMap(Context["review_scope"])["material_excluded"]
             and not ObjectMap(Context["review_scope"])["unavailable_diffs"]
             and Evidence["base_sha"] == Evidence["merge_base_sha"]

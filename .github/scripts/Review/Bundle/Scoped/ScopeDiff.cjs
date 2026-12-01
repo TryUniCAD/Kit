@@ -1,5 +1,6 @@
 const { execFileSync } = require("node:child_process");
 const { ScopeEntry } = require("./ScopeEntry.cjs");
+const { MaterialPath } = require("./ScopeMaterial.cjs");
 
 function ScopeDiff(request) {
   if (
@@ -18,13 +19,15 @@ function ScopeDiff(request) {
       file.filename,
     )
       ? 4
-      : /auth|secret|token|security|permission|migration|workflow/i.test(
-            file.filename,
-          )
-        ? 3
-        : /\.(py|js|cjs|ts|tsx|yml|yaml)$/.test(file.filename)
-          ? 2
-          : 1,
+      : [file.filename, file.previous_filename].some(MaterialPath)
+        ? 5
+        : /auth|secret|token|security|permission|migration|workflow/i.test(
+              file.filename,
+            )
+          ? 3
+          : /\.(py|js|cjs|ts|tsx|yml|yaml)$/.test(file.filename)
+            ? 2
+            : 1,
   })).sort(
     (left, right) =>
       right.risk - left.risk || left.filename.localeCompare(right.filename),
