@@ -11,10 +11,10 @@ merged as `ba0c2ef00e59043f91a51171409c0e91ecf2f8cf` on 2026-11-26 from head
 The merge followed a green CI aggregate and maintainer approval by jdharcourt; configured bot approval absent.
 
 The [research automation register](../../../Reference/Research/AutomationSteps.md)
-now marks `A08c-ContinuousSolidWorks` complete with that merge, and marks
-`A08c-SolidWorksOpenRetry` complete for startup recovery; forced part-open failure not induced (open).
-`A08h-PairedBatch` stays checking: its exit requires configured review, and the
-configured bot approval is absent.
+records the delivered `A08c-ContinuousSolidWorks` capture results and the
+measured `A08c-SolidWorksOpenRetry` startup recovery. The forced part-open
+failure remains open. Both tasks and `A08h-PairedBatch` stay checking because
+their exits require configured review and the approval is absent.
 Their own change entries retain the measured evidence, and their remaining
 limits stay explicit: broader feature qualification, full decoding and
 conversion qualification, and the uninduced forced part-open failure.
