@@ -1,4 +1,4 @@
-from typing import Any
+from typing import cast
 
 # signed base64 deltas reconstruct the original sources assigned by the pinned bundler
 KAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
@@ -24,10 +24,10 @@ def DecodeValues(TextValue: str) -> list[int]:
 
 
 # mixed and unmapped generated lines cannot establish exclusive dependency ownership
-def ReadOwners(MapData: dict[str, Any]) -> dict[int, set[str]]:
+def ReadOwners(MapData: dict[str, object]) -> dict[int, set[str]]:
     Owners: dict[int, set[str]] = {}
     Source = 0
-    for LineValue, TextValue in enumerate(MapData["mappings"].split(";"), 1):
+    for LineValue, TextValue in enumerate(cast(str, MapData["mappings"]).split(";"), 1):
         Names: set[str] = set()
         for Segment in TextValue.split(","):
             if not Segment:
@@ -39,8 +39,8 @@ def ReadOwners(MapData: dict[str, Any]) -> dict[int, set[str]]:
                 Names.add("")
                 continue
             Source += Values[1]
-            if not 0 <= Source < len(MapData["sources"]):
+            if not 0 <= Source < len(cast(list[str], MapData["sources"])):
                 raise ValueError("Source mapping index outside inventory")
-            Names.add(MapData["sources"][Source])
+            Names.add(cast(list[str], MapData["sources"])[Source])
         Owners[LineValue] = Names
     return Owners

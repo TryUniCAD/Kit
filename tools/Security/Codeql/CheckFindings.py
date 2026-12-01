@@ -1,5 +1,3 @@
-from typing import Any
-
 import json as JsonTools
 import os as OsTools
 from pathlib import Path
@@ -15,7 +13,7 @@ def MainRun() -> int:
     Paths = sorted((RootPath / "CodeqlResults").rglob("*.sarif"))
     if not Paths:
         raise ValueError("CodeQL produced no SARIF output")
-    Records: list[dict[str, Any]] = []
+    Records: list[dict[str, object]] = []
     for FilePath in Paths:
         for RunInfo in JsonTools.loads(FilePath.read_text()).get("runs", []):
             Rules = {

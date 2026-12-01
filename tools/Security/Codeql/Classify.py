@@ -1,4 +1,4 @@
-from typing import Any
+from typing import cast
 
 # this explicit quality only list never includes security queries
 KQualityRules = frozenset(
@@ -18,29 +18,32 @@ KQualityRules = frozenset(
 
 # every primary location must map exclusively to the same locked dependency on every affected line
 def Classify(
-    Result: dict[str, Any], RuleInfo: dict[str, Any], Owners: dict[int, set[str]]
+    Result: dict[str, object], RuleInfo: dict[str, object], Owners: dict[int, set[str]]
 ) -> str | None:
     if RuleInfo.get("id") != Result.get("ruleId"):
         return None
-    Properties = RuleInfo.get("properties", {})
+    Properties = cast(dict[str, object], RuleInfo.get("properties", {}))
     if Result.get("ruleId") not in KQualityRules or Result.get(
         "level", "warning"
     ) not in ("warning", "note"):
         return None
-    if "security" in Properties.get("tags", []) or "security-severity" in Properties:
+    if (
+        "security" in cast(list[object], Properties.get("tags", []))
+        or "security-severity" in Properties
+    ):
         return None
     Packages: set[str] = set()
-    Locations = Result.get("locations", [])
+    Locations = cast(list[dict[str, object]], Result.get("locations", []))
     if not Locations:
         return None
     for Location in Locations:
-        Physical = Location.get("physicalLocation", {})
+        Physical = cast(dict[str, object], Location.get("physicalLocation", {}))
         if (
-            Physical.get("artifactLocation", {}).get("uri")
+            cast(dict[str, object], Physical.get("artifactLocation", {})).get("uri")
             != "Documentation/Planning/Generated/Board.js"
         ):
             return None
-        Region = Physical.get("region", {})
+        Region = cast(dict[str, object], Physical.get("region", {}))
         First = Region.get("startLine", 0)
         LastLine = Region.get("endLine", First)
         if (

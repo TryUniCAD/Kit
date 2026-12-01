@@ -1,4 +1,4 @@
-from typing import Any
+from typing import cast
 
 import json as JsonTools
 import os as OsTools
@@ -55,7 +55,7 @@ def CheckClassifier(TmpPath: Path, CaseName: str) -> None:
             else "js/redundant-operation"
         )
     )
-    Sarif: dict[str, Any] = {
+    Sarif: dict[str, object] = {
         "runs": [
             {
                 "tool": {
@@ -125,7 +125,12 @@ def CheckClassifier(TmpPath: Path, CaseName: str) -> None:
     assert Records[0]["classification"] == (
         "advisory" if CaseName == "dependency" else "blocking"
     )
-    assert Records[0]["result"] == Sarif["runs"][0]["results"][0]
+    assert (
+        Records[0]["result"]
+        == cast(
+            list[object], cast(list[dict[str, object]], Sarif["runs"])[0]["results"]
+        )[0]
+    )
     assert (
         JsonTools.loads((TmpPath / "CodeqlResults/Result.sarif").read_text()) == Sarif
     )
