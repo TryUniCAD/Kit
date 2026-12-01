@@ -30,6 +30,7 @@ function ScopeDiff(request) {
       right.risk - left.risk || left.filename.localeCompare(right.filename),
   );
   const selected = [];
+  const unavailable = [];
   let used = 0;
   let remaining = request.FileList.length;
   for (const file of ranked) {
@@ -38,24 +39,12 @@ function ScopeDiff(request) {
       remaining--;
       continue;
     }
-    const patch = execFileSync(
-      "git",
-      [
-        "--literal-pathspecs",
-        "--no-pager",
-        "diff",
-        "--no-ext-diff",
-        "--no-textconv",
-        "--no-color",
-        "--unified=5",
-        request.Evidence.merge_base_sha,
-        request.Evidence.head_sha,
-        "--",
-        file.filename,
-        ...(file.previous_filename ? [file.previous_filename] : []),
-      ],
-      { maxBuffer: 134217728, timeout: 30000 },
-    );
+    const patch = ReadPatch(request, file);
+    if (patch === null) {
+      unavailable.push(file.filename);
+      remaining--;
+      continue;
+    }
     const entry = ScopeEntry(
       file,
       patch,
@@ -84,8 +73,35 @@ function ScopeDiff(request) {
     ).every((name) =>
       selected.some((entry) => entry.path === name && entry.full_input),
     ),
+    unavailable_diffs: unavailable,
     files: selected,
   };
+}
+
+function ReadPatch(request, file) {
+  try {
+    return execFileSync(
+      "git",
+      [
+        "--literal-pathspecs",
+        "--no-pager",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--no-color",
+        "--unified=5",
+        request.Evidence.merge_base_sha,
+        request.Evidence.head_sha,
+        "--",
+        file.filename,
+        ...(file.previous_filename ? [file.previous_filename] : []),
+      ],
+      { maxBuffer: 134217728, timeout: 30000 },
+    );
+  } catch (error) {
+    if (error.code === "ENOBUFS") return null;
+    throw error;
+  }
 }
 
 module.exports = { ScopeDiff };

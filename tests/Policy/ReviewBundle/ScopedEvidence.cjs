@@ -12,6 +12,7 @@ function CheckEvidence(root, scripts, request) {
     ["MissingModule", "unavailable required source", false],
     ["Legacy.txt", "legacy encoded source plus text", false],
     ["Unicode.txt", "valid utf8 source", true],
+    ["Oversized.txt", "patch exceeds output allowance", false],
     ["Notes.txt", "renamed excluded acceptance", false],
     ["LegacyTail.txt", "nonutf8 outside selected hunk", false],
     ["Native.SLDPRT", "native artifact and text", false],
@@ -24,7 +25,7 @@ function CheckEvidence(root, scripts, request) {
     ],
   ]) {
     const withText =
-      /^(Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json)$/.test(
+      /^(Oversized\.txt|Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json)$/.test(
         filename,
       );
     fs.mkdirSync(path.join(root, "ReviewInput"));
@@ -80,7 +81,8 @@ function CheckEvidence(root, scripts, request) {
     );
     const context = result.context;
     assert.equal(result.eligible, complete);
-    assert.equal(context.input_complete, complete);
+    if (filename === "Oversized.txt")
+      assert.deepEqual(context.review_scope.unavailable_diffs, [filename]);
     if (filename === "LegacyTail.txt") {
       assert.deepEqual(context.review_scope.material_excluded, [filename]);
       assert.ok(

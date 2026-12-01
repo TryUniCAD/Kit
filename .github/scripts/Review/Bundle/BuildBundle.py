@@ -61,6 +61,7 @@ def BuildBundle(
             bool(Context["input_complete"])
             and bool(BundleData["scope_policy_complete"])
             and not ObjectMap(Context["review_scope"])["material_excluded"]
+            and not ObjectMap(Context["review_scope"])["unavailable_diffs"]
             and Evidence["base_sha"] == Evidence["merge_base_sha"]
             and not BundleData["generated_unverified"]
             and bool(ObjectMap(Context["review_scope"])["selected_files"])

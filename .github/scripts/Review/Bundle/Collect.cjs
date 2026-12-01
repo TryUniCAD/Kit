@@ -196,14 +196,15 @@ if (request.Settings.ReviewMode === "adaptive-diff") {
     .filter(
       (file) =>
         !file.verified_generated &&
-        (Object.values(file.sources).some(
-          (id) =>
-            id &&
-            manifest.entries.some(
-              (entry) =>
-                entry.id === id && manifest.blobs[entry.oid]?.text === false,
-            ),
-        ) ||
+        (manifest.review_scope.unavailable_diffs.includes(file.path) ||
+          Object.values(file.sources).some(
+            (id) =>
+              id &&
+              manifest.entries.some(
+                (entry) =>
+                  entry.id === id && manifest.blobs[entry.oid]?.text === false,
+              ),
+          ) ||
           (!manifest.review_scope.files.some(
             (entry) => entry.path === file.path && !entry.truncated,
           ) &&
