@@ -40,6 +40,15 @@ for discovery and
 `cad41ea30ed2247196271779e9b73b88dcddb357a0c039be6a617d28a8bab87d`
 for the held-out input.
 
+The shared test suite exercises the same public write path in a fresh process
+using a disclosed fixture with synthetic author and local-path metadata. Its
+authored geometry and active partition are preserved. The suite checks the
+source digest, regenerated member roster, strict readback and target refusal.
+It verifies the output's returned digest against its actual bytes, since
+compressed bytes can differ between compatible runtime builds. Native
+lifecycle evidence remains bound to the two original outputs above.
+
+[Shared test suite case](../../../../tests/Convert/Solidworks/SavedPartMvp/SavedPartMvpTests.py)
 [Disclosed public SDK process check](../../../../tests/Convert/Solidworks/SavedPartMvp/CheckSavedPartMvp.py)
 [Disclosed and reserved replay custody](../../../../re/solidworks/EncoderBoundary/SavedBasicBossAcceptance.md)
 [Adapter usage](../../../Reference/Adapters/Solidworks.md)
