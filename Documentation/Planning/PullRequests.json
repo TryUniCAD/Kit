@@ -1,7 +1,7 @@
 {
-  "ObservedOn": "2026-11-30",
+  "ObservedOn": "2026-12-01",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Preserved merged forge observation history; overlapping delivery states refreshed from native PR records on 2026-11-30; unavailable review decisions remain null and require exact-head verification before merging",
+  "Purpose": "Live open delivery inventory refreshed from GitHub on 2026-12-01; historical closed deliveries preserved; readiness requires exact-head verification",
   "PullRequests": [
     {
       "number": 409,
@@ -143,8 +143,8 @@
       "state": "open",
       "isDraft": false,
       "reviewDecision": "changes-requested",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T17:19:45Z"
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T18:41:18Z"
     },
     {
       "number": 368,
@@ -259,9 +259,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T13:06:04Z"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:48:14Z"
     },
     {
       "number": 412,
@@ -298,9 +298,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:35:04Z"
+      "updatedAt": "2026-12-01T21:33:35Z"
     },
     {
       "number": 383,
@@ -350,9 +350,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T22:49:56Z"
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:37:11Z"
     },
     {
       "number": 225,
@@ -415,9 +415,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "changes-requested",
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:27:41Z"
+      "updatedAt": "2026-12-01T21:34:18Z"
     },
     {
       "number": 232,
@@ -687,10 +687,10 @@
       "headBranch": "codex/read-scoreboard",
       "baseBranch": "main",
       "state": "open",
-      "isDraft": true,
-      "reviewDecision": "review-required",
-      "checksState": "failing",
-      "updatedAt": "2026-11-28T18:07:49Z"
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T19:03:06Z"
     },
     {
       "number": 405,
@@ -740,9 +740,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T21:24:53Z"
+      "updatedAt": "2026-12-01T21:32:19Z"
     },
     {
       "number": 120,
@@ -831,9 +831,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
+      "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:29Z"
+      "updatedAt": "2026-11-30T16:27:44Z"
     },
     {
       "number": 307,
@@ -1065,9 +1065,9 @@
       "baseBranch": "codex/solidworks-2026-native",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
+      "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-29T23:19:18Z"
+      "updatedAt": "2026-12-01T21:31:30Z"
     },
     {
       "number": 345,
@@ -1078,9 +1078,9 @@
       "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:20Z"
+      "updatedAt": "2026-12-01T18:52:47Z"
     },
     {
       "number": 343,
@@ -1091,9 +1091,9 @@
       "baseBranch": "codex/sw-active-partition-vertex-read",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": null,
+      "reviewDecision": "review-required",
       "checksState": "passing",
-      "updatedAt": "2026-11-27T17:31:20Z"
+      "updatedAt": "2026-12-01T21:30:46Z"
     },
     {
       "number": 348,
@@ -1465,9 +1465,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T08:36:24Z"
+      "reviewDecision": "approved",
+      "checksState": "failing",
+      "updatedAt": "2026-11-30T19:57:55Z"
     },
     {
       "number": 419,
@@ -1478,9 +1478,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-11-30T08:36:18Z"
+      "reviewDecision": "approved",
+      "checksState": "failing",
+      "updatedAt": "2026-11-30T19:57:51Z"
     },
     {
       "number": 418,
@@ -1491,9 +1491,9 @@
       "baseBranch": "main",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "review-required",
+      "reviewDecision": "approved",
       "checksState": "passing",
-      "updatedAt": "2026-11-30T08:35:47Z"
+      "updatedAt": "2026-11-30T20:10:04Z"
     },
     {
       "number": 417,
@@ -1507,6 +1507,71 @@
       "reviewDecision": "review-required",
       "checksState": "passing",
       "updatedAt": "2026-11-30T02:27:02Z"
+    },
+    {
+      "number": 437,
+      "title": "feat(research): consolidate reader and writer verification",
+      "url": "https://github.com/TryUniCAD/Kit/pull/437",
+      "author": "Stephen316",
+      "headBranch": "codex/swarm-shared-semantic-20261201",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "pending",
+      "updatedAt": "2026-12-01T21:58:02Z"
+    },
+    {
+      "number": 440,
+      "title": "feat(solidworks): preserve boss ownership and measured readback",
+      "url": "https://github.com/TryUniCAD/Kit/pull/440",
+      "author": "Stephen316",
+      "headBranch": "codex/swarm-sw-semantic-closure",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:47:38Z"
+    },
+    {
+      "number": 441,
+      "title": "feat(fusion): extend strict reads and publish qualified separate-finish spans",
+      "url": "https://github.com/TryUniCAD/Kit/pull/441",
+      "author": "Stephen316",
+      "headBranch": "codex/fusion-closure-20261201",
+      "baseBranch": "feat/decoded-cad-read-write-20261127",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T21:43:42Z"
+    },
+    {
+      "number": 434,
+      "title": "chore(deps-dev): bump checkov from 3.4.6 to 3.4.8",
+      "url": "https://github.com/TryUniCAD/Kit/pull/434",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/checkov-3.4.8",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T09:25:46Z"
+    },
+    {
+      "number": 435,
+      "title": "chore(deps-dev): bump cyclonedx-bom from 4.6.1 to 9.0.0",
+      "url": "https://github.com/TryUniCAD/Kit/pull/435",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/cyclonedx-bom-9.0.0",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-01T09:25:32Z"
     }
   ]
 }

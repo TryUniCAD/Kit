@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2026-11-30; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2026-12-01; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -119,3 +119,8 @@ Observed 2026-11-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#419](https://github.com/TryUniCAD/Kit/pull/419) | chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1 | dependabot | dependabot/uv/zizmor-1.33.1 → main |
 | [#418](https://github.com/TryUniCAD/Kit/pull/418) | chore(deps): bump actions/create-github-app-token from 2.2.2 to 3.4.0 | dependabot | dependabot/github_actions/actions/create-github-app-token-3.4.0 → main |
 | [#417](https://github.com/TryUniCAD/Kit/pull/417) | fix(review): resume incomplete source reviews | jdharcourt | fix/reviewer-continuation-20261130-2 → main |
+| [#437](https://github.com/TryUniCAD/Kit/pull/437) | feat(research): consolidate reader and writer verification | Stephen316 | codex/swarm-shared-semantic-20261201 → main |
+| [#440](https://github.com/TryUniCAD/Kit/pull/440) | feat(solidworks): preserve boss ownership and measured readback | Stephen316 | codex/swarm-sw-semantic-closure → main |
+| [#441](https://github.com/TryUniCAD/Kit/pull/441) | feat(fusion): extend strict reads and publish qualified separate-finish spans | Stephen316 | codex/fusion-closure-20261201 → feat/decoded-cad-read-write-20261127 (stack parent #397) |
+| [#434](https://github.com/TryUniCAD/Kit/pull/434) | chore(deps-dev): bump checkov from 3.4.6 to 3.4.8 | dependabot | dependabot/uv/checkov-3.4.8 → main |
+| [#435](https://github.com/TryUniCAD/Kit/pull/435) | chore(deps-dev): bump cyclonedx-bom from 4.6.1 to 9.0.0 | dependabot | dependabot/uv/cyclonedx-bom-9.0.0 → main |

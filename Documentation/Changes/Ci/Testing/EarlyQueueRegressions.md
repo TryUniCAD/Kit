@@ -1,0 +1,45 @@
+# Early queue regression checks
+
+## Behavior
+
+PRs now run reviewer bundle, budget publication and scheduler process checks before queue enrollment.
+A separate PR job runs the same Bandit command as candidate acceptance.
+Both jobs are registered in the phase manifest and become required by the trusted aggregate after landing.
+The existing aggregate continues to require its former jobs during this rollout.
+
+Candidate acceptance retains the complete suite and security scans.
+These PR checks move failure discovery earlier; they do not reuse PR outcomes as candidate acceptance.
+No test, assertion, scanner rule or protected check is removed.
+
+Runtime-enabled Linux planning now targets 600 test-seconds and at most 500 cases per shard.
+The former values were 1,200 test-seconds and 1,000 cases.
+The existing 256-shard ceiling, dependency-qualified result reuse and completeness report remain unchanged.
+Legacy resource configurations retain their former limits.
+More shards increase runner setup cost and can increase scheduling contention.
+
+## Investigation
+
+The scope is `QueueEarlyRegression20261201` on branch `fix/queue-failures-20261201`, owned by `jdharcourt`.
+Native project synchronization is pending because the available credential lacks `read:project`.
+
+[Candidate 46715001759](https://github.com/TryUniCAD/Kit/actions/runs/46715001759) failed reviewer bundle and budget publication processes.
+The budget fixture expected $40 while the generated notice used $100.
+[Candidate 46724771172](https://github.com/TryUniCAD/Kit/actions/runs/46724771172) failed the same bundle process with a Linux argument-size error.
+Current main transports the large fixture request through stdin and uses the updated budget expectation.
+These failures were deterministic fixture regressions, not evidence that the queue randomly loses tests.
+
+[Candidate 46753799410](https://github.com/TryUniCAD/Kit/actions/runs/46753799410) failed Bandit on two XML SAX imports in an incoming SOLIDWORKS writer.
+That file is absent from this task's main baseline; its delivery owner must repair the finding.
+The PR preflight detects that class of finding before enrollment without suppressing it.
+Cancelled sibling workflows are not counted as independent test failures.
+
+[Passing candidate 46746190453](https://github.com/TryUniCAD/Kit/actions/runs/46746190453) took 11 minutes 37 seconds from creation through acceptance.
+Planning took 98 seconds. The longest Linux shard took 8 minutes 57 seconds.
+The smaller planning limits address this measured critical path; no live speed improvement is claimed before candidate execution.
+
+## Verification
+
+Baseline: `25270455c025d33a67997d7430fe0be7394c8684`.
+The scheduler process regression checks assert the reduced limits and unchanged legacy behavior.
+PR checks and configured review must pass on the published head.
+Native queue acceptance remains deferred without explicit merge authorization.
