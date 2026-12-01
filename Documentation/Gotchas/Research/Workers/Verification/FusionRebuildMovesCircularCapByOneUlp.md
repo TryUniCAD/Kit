@@ -15,3 +15,5 @@ Record the raw driver value and cap coordinate before and after rebuild.
 A passing geometry tolerance leaves the exact graph result unchanged.
 
 [Native values and exact SDK differences](../../../../../re/Fusion/LocalOracle/CircularSpanLifecycle/RoundedAgainstDistance.json)
+
+The recovered held-out two-sided case reproduced the same six one-ULP differences in three native saves. [Held-out recovery and measured results](../../../../Changes/Fusion/Adapter/FusionHeldOutAgainstRecovery.md)

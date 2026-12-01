@@ -82,6 +82,11 @@ Every report retains `semantic_qualification: unverified` and `native_acceptance
 Reader agreement cannot prove that both readers preserved every required source relationship.
 The report does not authorize a writer to remove retained source evidence.
 
+For the P03 SOLIDWORKS Boss, compare the saved source and candidate separately from the requested neutral intent.
+The saved archive pair matched 57 nodes with zero reference differences and retained unresolved native observations.
+The source-to-intent and intent-to-candidate comparisons each retained 65 reference differences.
+See the [sealed P03 replay roster](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/SolidworksP03GraphComparison.json) for the input hashes and residual groups.
+
 ## Limits and failures
 
 Each document is limited to 32 MiB and the tolerance file to 64 KiB.
