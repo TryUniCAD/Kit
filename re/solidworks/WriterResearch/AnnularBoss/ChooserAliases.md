@@ -82,16 +82,11 @@ the same JSON record and LF with SHA-256
 
 ## Remaining chooser fields
 
-D19 surface 227 at `[11197,11385)` creates its historical feature
-reference and saved file. Generating that file, primary face/list
-composition, the repeated chooser presence predicate and all body
-centre records remain outside this emitter. The saved bounding
-centre is close to the analytic bounding-box midpoint and diagonal,
-but the midpoint's least significant bits depend on the actual
-kernel bounds. No captured centre or fitted rounding rule is emitted.
-The branch beginning with `f4b8` remains distinct from the face
-aliases. The depth display and configuration/body semantics stay
-guarded.
+The [primary and companion chooser proof](PrimaryChooser.md) covers
+the historical file allocation, primary roster, explicitly selected
+`f4b8` companion branch and bounding records from exact enclosure
+extrema. The general companion presence predicate, depth display and
+configuration/body semantics stay guarded.
 
 Retain the independently authorized whole-sketch versus explicitly
 selected shaded-region capture. Collect the original and repeated

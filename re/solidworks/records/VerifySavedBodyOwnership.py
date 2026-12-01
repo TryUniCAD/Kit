@@ -157,7 +157,7 @@ def unsafe_config_contrast(cases, expected_native):
     return result
 
 
-def package_cases(cohort, fixture_root, typed):
+def package_cases(cohort, fixture_root, typed, *, warm_check=None):
     from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
     from convert.adapters.solidworks.Container.Archive import ArchiveError
     from convert.adapters.solidworks.Container.Container import BuildSldprt, SldprtArchive
@@ -166,6 +166,7 @@ def package_cases(cohort, fixture_root, typed):
     from convert.adapters.solidworks.Core.Partition.PartTopology import LinearPartBox
 
     saved = {}
+    warm = {}
     for label, (data, observed, reopen_sha) in cohort.items():
         archive = SldprtArchive.from_bytes(data)
         document = sdk(data)
@@ -183,6 +184,10 @@ def package_cases(cohort, fixture_root, typed):
                                       "kind": operation.kind},
                         "configuration_refusal": boundary, "public": outcome,
                         "geometry_observation": native_measure(document, observed)}
+        if warm_check is not None:
+            result = warm_check(archive.require(PARTITION), document, typed[label], typed[label], observed)
+            check(result["geometry_and_owner_match"], f"{label}: warm comparison failed: {result}")
+            warm[label] = result
     p04 = fixture_root / P04
     receipt = json.loads(pinned(p04 / "receipt.json", P04_RECEIPT_HASH))
     measurements = json.loads(pinned(p04 / receipt["measurements"], receipt["measurement_receipt_sha256"]))
@@ -208,8 +213,11 @@ def package_cases(cohort, fixture_root, typed):
     check(typed["Probe1Edited"]["active_partition"]["marks"] == typed["Probe2Edited"]["active_partition"]["marks"]
           and typed["Probe1Edited"]["configuration_atom"] == typed["Probe2Edited"]["configuration_atom"],
           "the same-mark control no longer preserves candidate owner words")
-    for label, replacement in (("foreign_cut_partition", foreign), ("stale_same_atom_partition", stale),
-                               ("different_edit_same_marks_partition", same_mark)):
+    for label, replacement, physical in (
+        ("foreign_cut_partition", foreign, None),
+        ("stale_same_atom_partition", stale, typed["Probe1Restored"]),
+        ("different_edit_same_marks_partition", same_mark, typed["Probe2Edited"]),
+    ):
         streams = SldprtArchive.from_bytes(host).streams
         streams[PARTITION] = SldprtArchive.from_bytes(replacement).require(PARTITION)
         variant = BuildSldprt(streams, Template=host)
@@ -228,10 +236,17 @@ def package_cases(cohort, fixture_root, typed):
         variants[label] = {"replaced_stream": PARTITION, "experimental_archive_sha256": digest(variant),
                            "public": result, "unowned_partition_volume_mm3": mass.Volume,
                            "source_geometry_comparison": correspondence}
+        if warm_check is not None:
+            guarded = warm_check(streams[PARTITION], adversarial, typed["Probe1Edited"], physical)
+            check(not guarded["geometry_and_owner_match"], f"{label}: warm comparison accepted an incompatible cache")
+            warm[label] = guarded
     shifted = unsafe_config_contrast(experiment_cases, {label: observed["volume_mm3"]
                                                        for label, (_, observed, _) in cohort.items()})
-    return {"saved_reads": saved, "p04_linked_controls": cut_reports, "substitution_negatives": variants,
-            "configuration_only_unsafe_contrast": shifted}
+    report = {"saved_reads": saved, "p04_linked_controls": cut_reports, "substitution_negatives": variants,
+              "configuration_only_unsafe_contrast": shifted}
+    if warm_check is not None:
+        report["analytic_warm_comparison"] = warm
+    return report
 
 
 def stopped_resolved_trace(error):
@@ -352,7 +367,7 @@ def compact_contour_probe(archive, stopped, snapshot, expected_atom, cfg):
     return observed
 
 
-def typed_cases(cohort):
+def typed_cases(cohort, *, with_ordinals=False):
     from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
     from convert.adapters.solidworks.Archive.Cmgr.ReadCmgrMut import ReadCmgrMut
     from convert.adapters.solidworks.Archive.Config.MakeLinkContext import MakeLinkContext
@@ -425,6 +440,22 @@ def typed_cases(cohort):
             "compact_contour_probe": compact,
             "source_geometry_comparison": matching,
         }
+        if with_ordinals:
+            packet = results[label]["active_partition"]
+            packet["stream_sha256"] = digest(archive.require(PARTITION))
+            (payload,) = (value for value in document.brep_payloads
+                          if value.source_stream == PARTITION and value.kind == "partition")
+            packet["payload_sha256"] = payload.sha256
+            packet["owned_timestamp"] = ReadBodyScalar(nodes, attrs, "ENT_TIME_STAMP_2001", 1)
+            (solid,) = (node for node in nodes.values() if node.KindValue == 19 and node.String("type") == "S")
+            packet["solid_region"] = solid.IndexValue
+            packet["solid_shell"] = solid.Integer("shell")
+            packet["owned_ordinals"] = {
+                name: sorted(node.IndexValue for node in nodes.values() if node.KindValue == kind)
+                for name, kind in (("body", 12), ("shell", 13), ("face", 14), ("loop", 15),
+                                   ("edge", 16), ("coedge", 17), ("vertex", 18), ("region", 19),
+                                   ("curve", 30), ("surface", 50))
+            }
     return results
 
 
@@ -434,6 +465,7 @@ def main():
     parser.add_argument("--reader", type=Path, required=True)
     parser.add_argument("--fixtures", type=Path, default=ROOT)
     parser.add_argument("--typed-only", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--with-ordinals", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     cohort = inputs(args.audit)
     if args.typed_only:
@@ -445,7 +477,7 @@ def main():
         check(not subprocess.check_output([*git, "ls-files", "--others", "--exclude-standard", "--", "src"], timeout=15),
               "trusted typed reader checkout has untracked source")
         sys.path.insert(0, str(reader / "src"))
-        result = typed_cases(cohort)
+        result = typed_cases(cohort, with_ordinals=args.with_ordinals)
     else:
         typed = subprocess.check_output(
             [sys.executable, "-B", str(Path(__file__).resolve()), "--typed-only",

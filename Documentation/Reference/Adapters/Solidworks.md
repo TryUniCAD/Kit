@@ -239,6 +239,12 @@ The SDK also records the saved unsigned Origin profile state and its stream
 span in source provenance.
 [Origin profile state provenance](../../Changes/Solidworks/Inspection/Parts/SolidworksOriginProfileState.md)
 
+For the measured saved concentric blind Boss profile, the full and design-only
+readers keep both closed circle loops and link each driving radius to its saved
+arc. The sketch loops preserve contour order. Selected region and terminal
+body ownership remain separate evidence requirements.
+[Annular sketch ownership](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularSketchOwnership.md)
+
 When a complete typed property manager contains a key-zero file owner and an
 empty cut-list owner, inspection records that proof in the property status.
 The literal property export guard still applies until the full owner chain qualifies.

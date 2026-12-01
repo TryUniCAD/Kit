@@ -28,6 +28,11 @@ def faces(body):
     return [row["o"] for row in body.FieldsValue["f08"]["items"]]
 
 
+def centre(body):
+    (row,) = body.FieldsValue["f48"]["items"]
+    return row["o"]
+
+
 def selections(face):
     fields = face.FieldsValue
     rows = fields["f10"]
@@ -67,9 +72,10 @@ def inspect(path):
                     raise ValueError("repeated face does not alias the actual ordered primary identities")
     selected = []
     for body, rows in zip(originals, original_faces, strict=True):
-        item = {"span": [body.StartOffset, body.EndOffset], "faces": []}
-        (center,) = body.FieldsValue["f48"]["items"]
-        item["box"] = center["o"].FieldsValue
+        item = {"span": [body.StartOffset, body.EndOffset], "object": body.IndexValue, "faces": [],
+                "face_spans": [[face.StartOffset, face.EndOffset] for face in rows]}
+        item["box"] = centre(body).FieldsValue
+        item["box_object"] = centre(body).IndexValue
         for face in rows:
             parts = [selection(node) for node in selections(face)]
             actual = [node for node in parts if node is not None]
@@ -77,15 +83,30 @@ def inspect(path):
                 raise ValueError("primary surface selector belongs to a different producer")
             item["faces"].append(parts)
         selected.append(item)
+    first = next(node for node in selections(original_faces[0][0]) if node is not None)
+    historical = first.FieldsValue["f10"]["f10"].FieldsValue["f08"]
+    document = historical.FieldsValue
+    shared = document["shared"]
+    if (shared["h18"].FieldsValue["f08"] or any(shared[field] for field in ("f08", "f38", "f40", "f50", "f35"))
+            or any(value for name, value in document.items() if name not in ("shared", "refcfg"))
+            or document["refcfg"]["f10"] != 0):
+        raise ValueError("unsupported standalone historical document state")
     return {
         "sha256": sha256(data).hexdigest(),
         "boss": {"id": fields["f08"], "object": boss.IndexValue},
         "output_count": fields["f528"]["n"],
+        "chooser_flags": [fields[key] for key in ("f4a0", "f4b8", "has_f4c0", "has_f4c8")],
+        "output_objects": [row["o"].IndexValue for row in fields["f528"]["items"]],
+        "historical": {"title": shared["h10"].FieldsValue["f08"], "saved_time": shared["f28"],
+                       "configuration": document["refcfg"]["f08"], "object": historical.IndexValue,
+                       "span": [historical.StartOffset, historical.EndOffset]},
         "secondary_items": secondary["f48"]["n"],
         "originals": selected,
         "repeated": [
             {"row_start": first.StartOffset, "row_end": last.EndOffset,
-             "object": item.IndexValue, "face_objects": [first.IndexValue, last.IndexValue]}
+             "object": item.IndexValue, "face_objects": [first.IndexValue, last.IndexValue],
+             "body_span": [item.StartOffset, item.EndOffset], "box": centre(item).FieldsValue,
+             "box_object": centre(item).IndexValue}
             for item in copies for first, last in [faces(item)]
         ],
     }
