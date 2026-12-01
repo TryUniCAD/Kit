@@ -40,7 +40,9 @@ def MakeApproval(
         ] = "adaptive-diff"
         Context["input_complete"] = False
         Report.update(
-            score=5, scope_matches=False, complete=CaseName != "scoped-incomplete"
+            score=4 if CaseName == "scoped-four" else 5,
+            scope_matches=False,
+            complete=CaseName != "scoped-incomplete",
         )
         if CaseName == "scoped-blocking":
             Report["findings"] = [

@@ -24,6 +24,7 @@ from tests.Policy.ReviewPublication.MakeApproval import MakeApproval
         "late",
         "partial",
         "scoped-five",
+        "scoped-four",
         "scoped-blocking",
         "scoped-incomplete",
     ),

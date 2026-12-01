@@ -1366,7 +1366,8 @@
       "Source": "Documentation/Changes/Review/Runtime/ChangedCodeApproval.md",
       "Branch": "fix/scoped-five-star-approval-20261201",
       "Exit": "Completed 5/5 adaptive changed-code assessments approve despite declared coverage gaps; real blockers, unfinished execution, integrity, exact revision and queue gates remain enforced; current-head configured review and native process acceptance verified",
-      "Blocker": "Implementation complete; static verification, current-head CI and configured approval plus native process acceptance pending; native project synchronization unavailable without read:project"
+      "Blocker": "PR 444 published; static formatting, typing, steering, syntax and planning freshness pass; current-head configured approval, CI and native publisher/process acceptance pending; native project synchronization unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/444"
     }
   ],
   "Dependencies": {
