@@ -58,6 +58,8 @@ The active deliveries are [shared PR #437](https://github.com/TryUniCAD/Kit/pull
 [Fusion PR #441](https://github.com/TryUniCAD/Kit/pull/441).
 Pushes are authorized.
 Queue enrollment, auto-merge and merges are not authorized.
+The user's later instruction limits further automated review requests to necessary use.
+No reviewer configuration or repository protection changes are authorized by that instruction.
 
 PRs #438 and #439 are closed as superseded.
 The coordinator compared every affected Git blob before closure.
@@ -68,11 +70,18 @@ Their original branches remain available.
 The [independent compatibility record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json)
 binds the exact three source revisions and composed tree.
 All 137 selected SDK, CLI, registry and comparison checks passed on native Windows.
-This local composition is not a merged production revision or native conversion acceptance.
+The [compatibility refresh](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json) records 152 passing checks on the newer exact composition, including the constrained-solid and profile-publication cases.
+The original 137-check record remains unchanged.
+Neither local composition is a merged production revision or native conversion acceptance.
 
 The SOLIDWORKS increments are `A04-P03BaseBossBodyCreation` and `A12b-SwDesignOnlyColdReadback`.
 They preserve first-body intent and permit exact measured design-only readback.
-Complete constrained-source references, B-rep recovery, endpoint semantics and native width/height evidence remain unfinished.
+PR #440 at `71b8b9dbdd30dac893cb2414bff924c3d874e58c` also resolves constrained sketch direction ownership and derives the constrained rectangular solid only when no partition is present.
+Present caches remain authoritative.
+The [native width and height report](https://github.com/TryUniCAD/Kit/blob/0be0305a60a69158c356b9ba5718206172cfec7d/re/solidworks/measurements/2026/P03WidthHeightLifecycle.json) covers exact candidate SHA-256 `29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a`.
+Ten normally exited process stages verified independent width and height edits, restoration, save and fresh reopen between healthy controls.
+Saved-state SDK verification used pinned revision `c0a401a607759fb0c2589647c2a22af65ebb7ce1`, not current main.
+The history-owner archive, complete source semantics and held-out/public writer qualification remain unfinished.
 
 The Fusion reader adds the measured principal XZ and YZ offset sources.
 The [pinned replay](../../../re/Fusion/OffsetFrames20261201/README.md) records 139 strict reads and 2,780 comparisons.
@@ -80,7 +89,12 @@ All 109 XY neutral hashes remain unchanged.
 The 20 sealed non-XY held-out saves share the source campaign's generator lineage.
 The distance-edit prototype retains unchanged typed state from its own source.
 That prototype is not a source-free constructor.
-Model-only construction, native qualification and public native writing remain separate work.
+The [direct-owned model-only constructor](https://github.com/TryUniCAD/Kit/blob/5cde3c1df2a4cb9ec84dd1699aa7adc31a389c06/re/Fusion/SourceFreeSpanEdit/DirectOwned.md) generates the circular feature and its three saved topology roles from explicit model inputs.
+Its six offline cases retain exactly four reciprocal feature-owned literals and no user parameters.
+A separate verifier froze three requests before execution and compared actual SDK and CLI JSON without native input opens.
+The [symmetric and reverse follow-up](https://github.com/TryUniCAD/Kit/blob/5b42648dc28afb2a869ad81b8cb33e1af22c3525/Documentation/Changes/Research/Encoder/Promotion/FusionSourceFreeSpanModes.md) records nine independently frozen offline cases, including six held-outs.
+The evidence retains its exact numerical differences and unmeasured material/appearance contracts.
+These are research-only results; native lifecycle/material qualification and public native writing remain unfinished.
 
 Shared children `A06-ProfileMemberOwnership20261201` and `A13-BundleOverwrite`
 close proved comparison and publication defects.
