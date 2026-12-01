@@ -88,6 +88,8 @@ Each new delivery retains missing source semantics, native evidence and held-out
 B02–B07 remain unfinished until their own acceptance conditions pass.
 The [compatibility refresh](../Changes/Planning/ReaderWriterCompatibilityRefresh.md) records 152 passing checks on exact newer source revisions and preserves the earlier 137-check record.
 Selected native edit evidence and research constructors retain their own narrower qualification limits.
+The [expanded verification checkpoint](../Changes/Planning/ReaderWriterVerificationExpansion.md) retains the original checkout failures, independent source-value defect and repaired preparation checks.
+Public candidate preparation remains separate from qualified native publication; exact material ownership, general color behavior and broader source semantics remain active work.
 See the [delivery record](../Changes/Planning/ReaderWriterSwarmDelivery.md).
 
 ## B14-RecordDecodeCache: JSON reconstruction performance
