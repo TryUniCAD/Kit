@@ -10,4 +10,4 @@ The pre-fix preparation accepted that model and emitted a positive zero taper. A
 
 ## Workaround
 
-Compare signed floating-point values in both model admission and strict preparation readback. The supported literal `0.0 deg` requires a positive zero value. Reject a negative zero paired with that literal before candidate generation or destination staging. [SDK and CLI regression](../../../../tests/Convert/Integration/Fusion/SpanAuthoring/PrepFailTests.py)
+Compare signed floating-point values in both model admission and strict preparation readback. The supported literal `0.0 deg` requires a positive zero value. Reject a negative zero paired with that literal before candidate generation or destination staging. [SDK and CLI regression](../../../../../tests/Convert/Integration/Fusion/SpanAuthoring/PrepFailTests.py)

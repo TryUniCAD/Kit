@@ -139,7 +139,7 @@ kit prepare-fusion model.json measurements/candidate.f3d
 
 Create the destination directory first. The command claims a new destination and prints the candidate's SHA-256 digest and byte count as JSON. It reports `status: "prepared"`, `vendor_loadable: false`, and `application_usable: false` because Fusion acceptance still requires separate measurement. Retain the exact archive for those measurements. Running preparation again can generate a different archive.
 
-For native material comparisons, see [Fusion color control precision](../Gotchas/Conversion/Fusion/FusionByteColorControlPrecision.md).
+For native material comparisons, see [Fusion color control precision](../Gotchas/Conversion/Fusion/Materials/FusionByteColorControlPrecision.md).
 
 The SDK entry point is `convert.adapters.Fusion.PrepareNeutral(document)`. See [Fusion circular span preparation](../Changes/Fusion/Adapter/FusionNeutralSpanPreparation.md) for the input restrictions. `kit convert` continues to use its existing writer policy.
 
