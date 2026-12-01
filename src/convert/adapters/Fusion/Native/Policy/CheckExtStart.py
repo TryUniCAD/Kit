@@ -16,7 +16,7 @@ def CheckExtStart(
         return
     RequireFields(Feature, {"profileLocaltionType": 1, "booleanOperation": 4})
     if ReadExtentMode(Feature) != "two_sided" or len(Graph.ByClass("CircArc3D")) != 1:
-        raise ValueError("Native offset start requires a two sided circular create")
+        RequireFields(Feature, {"profileLocaltionType": 0, "profileOffset": None})
     RequireFields(Context.Taper, {"value": 0.0})
     SecondTaper = ResolveField(Graph, Feature, "side2TaperAngle", "DcDoubleParameter")
     RequireFields(SecondTaper, {"value": 0.0})

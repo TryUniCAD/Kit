@@ -31,3 +31,7 @@ All 19 generated planning views match their source registers.
 All ten selected span plan, receipt refusal, and cuboid re-encoding integration cases passed in 70.19 seconds on CPython 3.14.6.
 The 34 local links in the seven moved entries resolve to tracked repository paths.
 This conflict repair makes no new native CAD acceptance claim.
+
+The final integration also includes parent `7e9f65352f8ecba35de2b57fcee29c19bedd4329` and retains both offset-reader documentation updates.
+Its eleven selected integration cases passed in 101.60 seconds on CPython 3.14.6.
+These cases include the real reader-process regression for the unchanged unsupported-offset diagnostic and qualification fields.
