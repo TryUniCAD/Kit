@@ -8,6 +8,7 @@ const proof = JSON.parse(fs.readFileSync("ReviewInput/ScopeProof.json"));
 if (
   (context.input_complete &&
     (!manifest.scoped_policy.complete ||
+      manifest.review_scope.material_excluded.length ||
       context.evidence.base_sha !== context.evidence.merge_base_sha ||
       manifest.generated_unverified.length ||
       manifest.required.some((id) =>

@@ -41,6 +41,8 @@ try {
   const before = git(["rev-parse", "HEAD"]);
   write("Source.py", "after\n".repeat(20000));
   write("Security.py", "permission = restricted\n");
+  write("Native.SLDPRT", Buffer.from([0, 1, 2, 3]));
+  write("Evidence/Acceptance.json", "x".repeat(100000) + "\n");
   write("LongLine.py", "x".repeat(100000) + "\n");
   write(
     "Documentation/Planning/Generated/Unsupported.md",

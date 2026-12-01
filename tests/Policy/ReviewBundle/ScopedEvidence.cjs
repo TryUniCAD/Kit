@@ -10,6 +10,8 @@ function CheckEvidence(root, scripts, request) {
     ["Security.py", "scope".repeat(5000), false],
     ["LongLine.py", "long changed line", false],
     ["MissingModule", "unavailable required source", false],
+    ["Native.SLDPRT", "native artifact and text", false],
+    ["Evidence/Acceptance.json", "excluded acceptance evidence", false],
     ["Security.py", "advanced target", false],
     [
       "Documentation/Planning/Generated/Unsupported.md",
@@ -35,7 +37,14 @@ function CheckEvidence(root, scripts, request) {
               Model: "fixture",
               ReasoningEffort: "medium",
             },
-            FileList: [{ filename, status: "added" }],
+            FileList: [
+              { filename, status: "added" },
+              ...(["Native.SLDPRT", "Evidence/Acceptance.json"].includes(
+                filename,
+              )
+                ? [{ filename: "Security.py", status: "added" }]
+                : []),
+            ],
           }),
           JSON.stringify({
             title: "evidence boundary",
@@ -55,6 +64,10 @@ function CheckEvidence(root, scripts, request) {
     const context = result.context;
     assert.equal(result.eligible, complete);
     assert.equal(context.input_complete, complete);
+    if (["Native.SLDPRT", "Evidence/Acceptance.json"].includes(filename)) {
+      assert.deepEqual(context.review_scope.material_excluded, [filename]);
+      assert.ok(context.review_scope.selected_files > 0);
+    }
     if (filename === "LongLine.py") {
       assert.equal(context.review_scope.selected_files, 0);
       assert.equal(context.review_scope.outside_scope_files, 1);
