@@ -16,3 +16,8 @@ verifying the exact build. Existing process coverage checks dependency advisory,
 first-party/security blocking and missing/stale-map rejection. Static checks and
 locked asset generation pass locally; hosted classification and native queue
 acceptance remain pending. No local process cases have run.
+
+Candidate 45fd4d52cdbf9626d2602bb8f8e82ba33d58ecd8 retained all findings as
+blocking because CodeQL stores query metadata in SARIF tool extensions. Exact
+component-aware rule resolution now handles that format; unresolved or duplicate
+metadata still cannot qualify. Extension-format process coverage is included.

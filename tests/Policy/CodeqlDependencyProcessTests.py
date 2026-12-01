@@ -15,6 +15,7 @@ import pytest as Pytest
     "CaseName",
     (
         "dependency",
+        "extension",
         "first-party",
         "security",
         "security-tag",
@@ -90,6 +91,8 @@ def CheckClassifier(TmpPath: Path, CaseName: str) -> None:
             }
         ]
     }
+    if CaseName == "extension":
+        AddExtension(Sarif)
     (TmpPath / "CodeqlResults").mkdir()
     _ = (TmpPath / "CodeqlResults/Result.sarif").write_text(JsonTools.dumps(Sarif))
     if CaseName == "stale-lock":
@@ -108,25 +111,13 @@ def CheckClassifier(TmpPath: Path, CaseName: str) -> None:
         timeout=30,
         check=False,
     )
-    assert (Result.returncode == 0) is (CaseName == "dependency"), (
+    assert (Result.returncode == 0) is (CaseName in ("dependency", "extension")), (
         Result.stdout + Result.stderr
     )
     if CaseName in ("stale", "missing-map", "stale-lock"):
         assert not (TmpPath / "CodeqlClassification.json").exists()
         return
-    Records = JsonTools.loads((TmpPath / "CodeqlClassification.json").read_text())
-    assert Records[0]["classification"] == (
-        "advisory" if CaseName == "dependency" else "blocking"
-    )
-    assert (
-        Records[0]["result"]
-        == cast(
-            list[object], cast(list[dict[str, object]], Sarif["runs"])[0]["results"]
-        )[0]
-    )
-    assert (
-        JsonTools.loads((TmpPath / "CodeqlResults/Result.sarif").read_text()) == Sarif
-    )
+    CheckRecords(TmpPath, CaseName, Sarif)
 
 
 # fixture copies bind the classifier subprocess to the exact committed bundle inputs
@@ -140,3 +131,31 @@ def PrepareRoot(TmpPath: Path) -> Path:
         Target.parent.mkdir(parents=True, exist_ok=True)
         _ = FileTools.copyfile(RootPath / FileName, Target)
     return RootPath
+
+
+# real codeql stores its rule metadata in extension components rather than the primary driver
+def AddExtension(Sarif: dict[str, object]) -> None:
+    RunInfo = cast(list[dict[str, object]], Sarif["runs"])[0]
+    ToolInfo = cast(dict[str, object], RunInfo["tool"])
+    Driver = cast(dict[str, object], ToolInfo["driver"])
+    ToolInfo["extensions"] = [{"name": "fixture queries", "rules": Driver["rules"]}]
+    Driver["rules"] = []
+    Result = cast(list[dict[str, object]], RunInfo["results"])[0]
+    Result["rule"] = {"id": Result["ruleId"], "toolComponent": {"index": 0}}
+
+
+# receipts must preserve the complete original finding while separating the native gate result
+def CheckRecords(TmpPath: Path, CaseName: str, Sarif: dict[str, object]) -> None:
+    Records = JsonTools.loads((TmpPath / "CodeqlClassification.json").read_text())
+    assert Records[0]["classification"] == (
+        "advisory" if CaseName in ("dependency", "extension") else "blocking"
+    )
+    assert (
+        Records[0]["result"]
+        == cast(
+            list[object], cast(list[dict[str, object]], Sarif["runs"])[0]["results"]
+        )[0]
+    )
+    assert (
+        JsonTools.loads((TmpPath / "CodeqlResults/Result.sarif").read_text()) == Sarif
+    )
