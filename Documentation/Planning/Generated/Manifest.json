@@ -1,13 +1,13 @@
 {
-  "MainRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
-  "ObservedOn": "2026-11-30",
+  "MainRevision": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+  "ObservedOn": "2026-12-01",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "0bc3f52dd943de7008696a285abf1537a7a280ff41122961e6c20115330a7c67",
-    "Documentation/Planning/PullRequests.json": "13ad713c90515dd89a58fa54d04013b15b75b1553f585015a33fadb4692226d8",
+    "Documentation/Planning/Links.json": "cc77184bf922605b14ea2014004cb3222e028e647211017697d8d88a2567269e",
+    "Documentation/Planning/PullRequests.json": "9002717c0920c4ee9a3c75b1574a654fdd8ce4c9c60dbec3c331fc1327363295",
     "Documentation/Planning/SdkScopes.json": "f4b9157b835e504d914d71160ee65e19305e69409261226e1179905df12027b5",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "fad66d1b1420965ae210bec0088b6f6bc494b72077d2535992c40da183f3e276",
-    "Documentation/Reference/Research/AutomationSteps.md": "7109c6db0ada253c2565590e9adb4608f90322b620fa0358f0ff25238715a2f3",
+    "Documentation/Maintenance/ConversionBacklog.md": "c00302a0c5ebe06b883cf74a58504e32d1fcf49ea7c0d2646e0573d84ead61eb",
+    "Documentation/Reference/Research/AutomationSteps.md": "111d2970d10cd4a7b7e148e83573f224099a336fb44d1d6c0ed7ff4010be1efa",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
     "re/automation/Planning/Board/Board.jsx": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e",
@@ -20,10 +20,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 85,
+  "ParentTasks": 89,
   "RegisterRows": 84,
   "Scopes": 4580,
-  "OpenPullRequests": 61,
-  "DeliveryRecords": 115,
-  "ProseClaims": 87
+  "OpenPullRequests": 56,
+  "DeliveryRecords": 123,
+  "ProseClaims": 89
 }

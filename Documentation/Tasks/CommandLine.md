@@ -115,13 +115,15 @@ Meshes are refused because their model has no typed ownership link to a generato
 Use `kit decode` or the pinned research readers to inspect those unsupported semantics.
 It does not expose an option to bypass the output policy.
 An unsuccessful policy check preserves an existing destination through the SDK staging boundary.
-Fusion encoding refuses unsupported source attributes and source version extensions. [Fusion source extension guard](../Changes/Fusion/Adapter/FusionSourceExtensionGuard.md)
+Fusion encoding refuses unsupported source attributes and source version extensions. [Fusion source extension guard](../Changes/Fusion/Adapter/Preparation/FusionSourceExtensionGuard.md)
 
 A successful command reports writer evidence.
 It does not independently verify target-application opening, editing, or rebuilding.
 Use [result evaluation](InspectResult.md) for acceptance requirements.
 
 CAUTION: `--overwrite` permits replacement of existing output files, including companion files managed by an adapter.
+A bundle write refuses when an output file conflicts with a directory or an output directory conflicts with a file.
+Choose a destination in a different directory to avoid a companion name conflict.
 
 ```sh
 kit convert model.f3d model.json --overwrite
@@ -185,7 +187,7 @@ Create the destination directory first. The command claims a new destination and
 
 For native material comparisons, see [Fusion color control precision](../Gotchas/Conversion/Fusion/Materials/FusionByteColorControlPrecision.md).
 
-Add `--finish-mode direct-modern-v1` to prepare a separate document-owned body finish. The default uses a shared intrinsic appearance. The SDK entry point is `convert.adapters.Fusion.PrepareNeutral(document)`. [Separate Fusion body appearance](../Changes/Fusion/Adapter/FusionDirectModernSpanPreparation.md) See [Fusion circular span preparation](../Changes/Fusion/Adapter/FusionNeutralSpanPreparation.md) for the input restrictions. `kit convert` continues to use its existing writer policy.
+Add `--finish-mode direct-modern-v1` to prepare a separate document-owned body finish. The default uses a shared intrinsic appearance. The SDK entry point is `convert.adapters.Fusion.PrepareNeutral(document)`. [Separate Fusion body appearance](../Changes/Fusion/Adapter/Preparation/FusionDirectModernSpanPreparation.md) See [Fusion circular span preparation](../Changes/Fusion/Adapter/Preparation/FusionNeutralSpanPreparation.md) for the input restrictions. `kit convert` continues to use its existing writer policy.
 
 ## Publish an exactly measured Fusion circular span
 
@@ -193,7 +195,7 @@ Add `--finish-mode direct-modern-v1` to prepare a separate document-owned body f
 kit publish-fusion model.json candidate.f3d receipt.json measured.f3d --evidence native-evidence
 ```
 
-Pass the original model and the exact archive retained from `prepare-fusion`. Use a new destination in an existing directory. The command verifies the two independent native edit and restore cycles, both controls, and the original archive digest. The separate-finish v2 contract admits the exact Blue discovery and Green holdout receipts. Each additional archive requires an independently qualified receipt. [Fusion measured span publication](../Changes/Fusion/Adapter/FusionSpanMeasuredPublication.md) [Separate-finish receipt requirements](../Changes/Fusion/Adapter/NativeEvidence/FusionDirectMeasuredPublication.md)
+Pass the original model and the exact archive retained from `prepare-fusion`. Use a new destination in an existing directory. The command verifies the two independent native edit and restore cycles, both controls, and the original archive digest. The separate-finish v2 contract admits the exact Blue discovery and Green holdout receipts. Each additional archive requires an independently qualified receipt. [Fusion measured span publication](../Changes/Fusion/Adapter/Publication/FusionSpanMeasuredPublication.md) [Separate-finish receipt requirements](../Changes/Fusion/Adapter/NativeEvidence/FusionDirectMeasuredPublication.md)
 
 ## Decode a file for development
 

@@ -18,3 +18,16 @@ All ten selected span plan, receipt refusal, and cuboid re-encoding integration 
 Black 26.10.1 passed on all four affected Python files.
 The full-tree path policy passed on 21,325 paths.
 Hosted checks on the repair revision remain pending.
+
+## Parent conflict repair
+
+The subsequent conflict repair integrates parent `154f334d362c7d391c340b29b32a64b5591b6bd8` while retaining both published histories.
+It regenerates the planning manifest from the reconciled source registers.
+The combined adapter change directory contained 39 direct files, above the 32-file limit.
+Seven delivery-owned entries now use focused `Preparation` and `Publication` folders, with their maintained links updated.
+
+The full-tree path policy passed on 21,586 paths.
+All 19 generated planning views match their source registers.
+All ten selected span plan, receipt refusal, and cuboid re-encoding integration cases passed in 70.19 seconds on CPython 3.14.6.
+The 34 local links in the seven moved entries resolve to tracked repository paths.
+This conflict repair makes no new native CAD acceptance claim.
