@@ -26,14 +26,7 @@ import pytest as Pytest
     ),
 )
 def CheckClassifier(TmpPath: Path, CaseName: str) -> None:
-    RootPath = Path(__file__).resolve().parents[2]
-    Manifest = JsonTools.loads(
-        (RootPath / "Documentation/Planning/BundleManifest.json").read_text()
-    )
-    for FileName in ["Documentation/Planning/BundleManifest.json", *Manifest]:
-        Target = TmpPath / str(FileName)
-        Target.parent.mkdir(parents=True, exist_ok=True)
-        _ = FileTools.copyfile(RootPath / FileName, Target)
+    RootPath = PrepareRoot(TmpPath)
     Bundle = TmpPath / "Documentation/Planning/Generated/Board.js"
     Lines = Bundle.read_text().splitlines()
     Needle = (
@@ -134,3 +127,16 @@ def CheckClassifier(TmpPath: Path, CaseName: str) -> None:
     assert (
         JsonTools.loads((TmpPath / "CodeqlResults/Result.sarif").read_text()) == Sarif
     )
+
+
+# fixture copies bind the classifier subprocess to the exact committed bundle inputs
+def PrepareRoot(TmpPath: Path) -> Path:
+    RootPath = Path(__file__).resolve().parents[2]
+    Manifest = JsonTools.loads(
+        (RootPath / "Documentation/Planning/BundleManifest.json").read_text()
+    )
+    for FileName in ["Documentation/Planning/BundleManifest.json", *Manifest]:
+        Target = TmpPath / str(FileName)
+        Target.parent.mkdir(parents=True, exist_ok=True)
+        _ = FileTools.copyfile(RootPath / FileName, Target)
+    return RootPath
