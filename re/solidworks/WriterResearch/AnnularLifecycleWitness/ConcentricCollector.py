@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
-BASE = "96d72a1a7369ed1b98b1226490d236cb15ae6c04"
+BASE = "81669d72aaf919e3950f9ab47a0a5bda9162117f"
 CATALOGUE = Path("re/automation/CaptureTools/Catalogue/SolidWorks")
 CAPTURE = Path("re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs")
 STOCK = Path("re/solidworks/examples/.SLDPRT/example.SLDPRT")

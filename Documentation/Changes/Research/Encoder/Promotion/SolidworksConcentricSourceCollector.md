@@ -31,7 +31,8 @@ and native process creation and exit evidence.
 
 Use a clean checkout containing the collector and choose two unused,
 short private directories outside it. Each prepared packet records the
-exact repository revision, normalized intent, SOLIDWORKS build
+exact repository revision, normalized intent, and a published launcher
+revision available to fresh clones. It records SOLIDWORKS build
 `34.4.1.1011`, image pin, and all rendered source hashes. The overlay
 reuses the existing catalogue launcher, native-owner mutex, Windows job,
 and receipt fields. The generic catalogue has no two-circle recipe,
@@ -58,6 +59,8 @@ retains its capture files. Prepare a new directory for the next attempt.
 The offline verification renders both exact cases and parses the
 generated PowerShell launcher and the changed C# source. It exercises
 the existing Python launch command with an intercepted process boundary.
-Native interop compilation and actual native captures remain pending.
+The 17 collector sources also compiled against the installed 34.4.1.1011
+managed reference assembly. The SOLIDWORKS process list stayed unchanged.
+The exact native lifecycle measurements remain pending.
 The packet produces independently authored research sources. It grants
 no acceptance to the Kit reader or writer.
