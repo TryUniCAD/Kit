@@ -131,9 +131,10 @@ const files = request.FileList.map((file) => {
   if (
     file.filename.startsWith("Documentation/Planning/Generated/") &&
     !Object.hasOwn(request.GeneratedProof?.files || {}, file.filename) &&
-    Object.values(sources).some(
-      (id) => id && manifest.blobs[objects.get(id)]?.bytes > 160000,
-    )
+    (request.Settings.ReviewMode === "adaptive-diff" ||
+      Object.values(sources).some(
+        (id) => id && manifest.blobs[objects.get(id)]?.bytes > 160000,
+      ))
   )
     manifest.generated_unverified.push(file.filename);
   return {

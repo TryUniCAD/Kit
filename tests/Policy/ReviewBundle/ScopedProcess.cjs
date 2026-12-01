@@ -36,6 +36,11 @@ try {
   ])
     write(name, "trusted policy fixture\n");
   write("Source.py", "before\n");
+  write(
+    "Documentation/Planning/Generated/Manifest.json",
+    '{"SourceHashes":{}}',
+  );
+  write("re/automation/Planning/Build.py", "print('trusted fixture')\n");
   write("Evidence/Previous.json", "acceptance row\n".repeat(20000));
   write(".gitattributes", "LegacyTail.txt diff\n");
   write(
@@ -49,6 +54,11 @@ try {
   git(["commit", "-qm", "before"]);
   const before = git(["rev-parse", "HEAD"]);
   write("Source.py", "after\n".repeat(20000));
+  write(
+    "Documentation/Planning/Generated/Tasks.md",
+    "view row\n".repeat(12000),
+  );
+  write("re/automation/Planning/Build.py", "print('changed fixture')\n");
   git(["mv", "Evidence/Previous.json", "Notes.txt"]);
   write(
     "LegacyTail.txt",
@@ -100,6 +110,7 @@ try {
     scripts,
     JSON.parse(fs.readFileSync(path.join(root, "Request.json"))),
   );
+  fs.mkdirSync(path.join(root, "ReviewInput"));
   const summary = JSON.parse(
     run(["Collect.cjs", "Request.json", "ReviewInput/Bundle"]),
   );

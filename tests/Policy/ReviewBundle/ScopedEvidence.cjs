@@ -19,6 +19,11 @@ function CheckEvidence(root, scripts, request) {
     ["Evidence/Acceptance.json", "excluded acceptance evidence", false],
     ["Security.py", "advanced target", false],
     [
+      "Documentation/Planning/Generated/Tasks.md",
+      "small unverified view",
+      false,
+    ],
+    [
       "Documentation/Planning/Generated/Unsupported.md",
       "unverified generated source",
       false,
@@ -52,7 +57,10 @@ function CheckEvidence(root, scripts, request) {
                 status:
                   filename === "Notes.txt"
                     ? "renamed"
-                    : filename === "LegacyTail.txt"
+                    : [
+                          "LegacyTail.txt",
+                          "Documentation/Planning/Generated/Tasks.md",
+                        ].includes(filename)
                       ? "modified"
                       : "added",
                 ...(filename === "Notes.txt"
@@ -81,31 +89,38 @@ function CheckEvidence(root, scripts, request) {
     );
     const context = result.context;
     assert.equal(result.eligible, complete);
-    if (filename === "Oversized.txt")
-      assert.deepEqual(context.review_scope.unavailable_diffs, [filename]);
-    if (filename === "LegacyTail.txt") {
-      assert.deepEqual(context.review_scope.material_excluded, [filename]);
-      assert.ok(
-        context.review_scope.files.some(
-          (entry) => entry.path === filename && !entry.truncated,
-        ),
-      );
-    }
-    if (withText) {
-      assert.deepEqual(context.review_scope.material_excluded, [filename]);
-      assert.ok(context.review_scope.selected_files > 0);
-    }
-    if (filename === "LongLine.py") {
-      assert.equal(context.review_scope.selected_files, 0);
-      assert.equal(context.review_scope.outside_scope_files, 1);
-    }
-    if (filename.includes("Unsupported"))
-      assert.deepEqual(context.bundle.generated_unverified, [filename]);
     CheckPacket(root, scripts, context, complete);
   }
 }
 
 function CheckPacket(root, scripts, context, complete) {
+  const filename = context.files[0].path;
+  if (filename === "Oversized.txt")
+    assert.deepEqual(context.review_scope.unavailable_diffs, [filename]);
+  if (filename === "LegacyTail.txt") {
+    assert.deepEqual(context.review_scope.material_excluded, [filename]);
+    assert.ok(
+      context.review_scope.files.some(
+        (entry) => entry.path === filename && !entry.truncated,
+      ),
+    );
+  }
+  if (context.files.length > 1) {
+    assert.deepEqual(context.review_scope.material_excluded, [filename]);
+    assert.ok(context.review_scope.selected_files > 0);
+  }
+  if (filename === "LongLine.py") {
+    assert.equal(context.review_scope.selected_files, 0);
+    assert.equal(context.review_scope.outside_scope_files, 1);
+  }
+  if (filename.startsWith("Documentation/Planning/Generated/"))
+    assert.deepEqual(context.bundle.generated_unverified, [filename]);
+  if (filename === "Documentation/Planning/Generated/Tasks.md")
+    assert.ok(
+      context.review_scope.files.some(
+        (entry) => entry.path === filename && entry.truncated,
+      ),
+    );
   fs.writeFileSync(
     path.join(root, "ReviewInput/Context.json"),
     JSON.stringify(context),
