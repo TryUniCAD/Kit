@@ -41,6 +41,8 @@ try {
   const before = git(["rev-parse", "HEAD"]);
   write("Source.py", "after\n".repeat(20000));
   write("Security.py", "permission = restricted\n");
+  write("Legacy.txt", Buffer.from([0x63, 0x61, 0x66, 0xe9, 0x0a]));
+  write("Unicode.txt", "caf\u00e9\n".repeat(500));
   write("Native.SLDPRT", Buffer.from([0, 1, 2, 3]));
   write("Evidence/Acceptance.json", "x".repeat(100000) + "\n");
   write("LongLine.py", "x".repeat(100000) + "\n");

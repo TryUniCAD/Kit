@@ -10,6 +10,8 @@ function CheckEvidence(root, scripts, request) {
     ["Security.py", "scope".repeat(5000), false],
     ["LongLine.py", "long changed line", false],
     ["MissingModule", "unavailable required source", false],
+    ["Legacy.txt", "legacy encoded source plus text", false],
+    ["Unicode.txt", "valid utf8 source", true],
     ["Native.SLDPRT", "native artifact and text", false],
     ["Evidence/Acceptance.json", "excluded acceptance evidence", false],
     ["Security.py", "advanced target", false],
@@ -19,6 +21,10 @@ function CheckEvidence(root, scripts, request) {
       false,
     ],
   ]) {
+    const withText =
+      /^(Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json)$/.test(
+        filename,
+      );
     fs.mkdirSync(path.join(root, "ReviewInput"));
     const result = JSON.parse(
       execFileSync(
@@ -39,9 +45,7 @@ function CheckEvidence(root, scripts, request) {
             },
             FileList: [
               { filename, status: "added" },
-              ...(["Native.SLDPRT", "Evidence/Acceptance.json"].includes(
-                filename,
-              )
+              ...(withText
                 ? [{ filename: "Security.py", status: "added" }]
                 : []),
             ],
@@ -64,7 +68,7 @@ function CheckEvidence(root, scripts, request) {
     const context = result.context;
     assert.equal(result.eligible, complete);
     assert.equal(context.input_complete, complete);
-    if (["Native.SLDPRT", "Evidence/Acceptance.json"].includes(filename)) {
+    if (withText) {
       assert.deepEqual(context.review_scope.material_excluded, [filename]);
       assert.ok(context.review_scope.selected_files > 0);
     }

@@ -1,6 +1,8 @@
 const { execFileSync } = require("node:child_process");
+const { isUtf8 } = require("node:buffer");
 
 function ScopeEntry(file, patch, allowance, remaining, request) {
+  if (!isUtf8(patch)) return null;
   let end = Math.min(patch.length, allowance);
   while (end && end < patch.length && (patch[end] & 0xc0) === 0x80) end--;
   if (end < patch.length) end = Math.max(0, patch.lastIndexOf(10, end - 1) + 1);
@@ -32,14 +34,19 @@ function ScopeEntry(file, patch, allowance, remaining, request) {
         phase,
         absent
           ? null
-          : new TextDecoder("utf-8", { fatal: true }).decode(
-              execFileSync("git", ["show", `${revision}:${name}`], {
-                maxBuffer: 134217728,
-                timeout: 30000,
-              }),
-            ),
+          : execFileSync("git", ["show", `${revision}:${name}`], {
+              maxBuffer: 134217728,
+              timeout: 30000,
+            }),
       ]),
     );
+    if (Object.values(fullInput).some((bytes) => bytes && !isUtf8(bytes)))
+      return null;
+    for (const phase of Object.keys(fullInput))
+      if (fullInput[phase])
+        fullInput[phase] = new TextDecoder("utf-8", { fatal: true }).decode(
+          fullInput[phase],
+        );
     if (Buffer.byteLength(JSON.stringify(fullInput)) + 1000 < allowance)
       entry.full_input = fullInput;
   }
