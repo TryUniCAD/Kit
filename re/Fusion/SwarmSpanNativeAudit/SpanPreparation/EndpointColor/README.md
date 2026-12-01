@@ -25,3 +25,11 @@ material link, all owned expression text, both raw driver values, and the same
 cap positions in live history and the saved solid. Native checks still require
 independent controls with the complete matching finish and all normal load,
 edit, restore, rebuild, and fresh-reopen stages.
+
+The separate [exact SDK save audit](BoundSdkSaveAudit.json) binds all eight
+native saves and their fresh reopen records to the original candidate and the
+two-driver plan. The strict graphs match their independent edit or restore
+expectations. Both copies of all four literal values and every selected live
+and snapshot cap carrier match exactly. Every saved projection has a changed
+local material identity. Full material and appearance equivalence remains
+open, as recorded by the independent native scope reports.
