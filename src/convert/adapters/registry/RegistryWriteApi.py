@@ -10,6 +10,7 @@ from convert.adapters.base.AdapterProtocols import CadWriterAdapter
 from convert.adapters.base.Materials.CheckMatWrites import CheckMatWrites
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.Staging.PathStaging import WritePathStaged
+from convert.adapters.registry.CheckProfLinks import CheckProfLinks
 from convert.adapters.registry.EquationWrite import CheckEquations
 from convert.adapters.registry.InchWrite import CheckInchWrite
 from convert.adapters.registry.ResearchWrite import CheckResearch
@@ -140,6 +141,7 @@ class WriteApi(WriteLookup):
                 f"{AdapterData.info.FormatId} does not support the destination"
             )
         CheckReadOnly(DocumentData)
+        CheckProfLinks(DocumentData, AdapterData.info.FormatId)
         if SelectedOpts.Validate:
             DocumentData.AssertValid()
         UnsupportedCaps = GetDocumentCaps(DocumentData) - AdapterData.info.Capabilities
