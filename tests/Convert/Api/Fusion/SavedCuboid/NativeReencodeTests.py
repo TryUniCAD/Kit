@@ -13,27 +13,34 @@ from tests.Convert.Integration.Fusion.RunFusionCli import RunFusionCli
 
 # exact measured outputs must be reproduced through the public sdk in a fresh process
 @MarkTests.parametrize(
-    ("Label", "Height", "Digest"),
+    ("SourcePath", "Driver", "Height", "Digest"),
     (
         (
-            "Edited",
+            "re/Fusion/SwarmSpanNativeAudit/SpanPreparation/Publication/NativeCuboidRoundtrip/Edited.f3d",
+            "height",
             25.0,
             "1c464127944d06370c3cdf7cf29d87549351b4ac72bd5a83b154963f5d7e4b6e",
         ),
         (
-            "Restored",
+            "re/Fusion/SwarmSpanNativeAudit/SpanPreparation/Publication/NativeCuboidRoundtrip/Restored.f3d",
+            "height",
             20.0,
             "65b6a038466c188c772475270c7aa51057545eb31c194251aa11ad59e2d1dff2",
         ),
+        (
+            "re/Fusion/SavedCuboidRoundTrip/Corpus/HoldoutControl.f3d",
+            "kitHeight",
+            31.400000000000002,
+            "49c9cb0fd3457330120b3114c414ebf2e50cbb3ae88a94e975a5052ef744bb87",
+        ),
     ),
+    ids=("kit-edited", "kit-restored", "fusion-authored-holdout"),
 )
-def TestCuboidWire(TmpPath: FilePath, Label: str, Height: float, Digest: str) -> None:
+def TestCuboidWire(
+    TmpPath: FilePath, SourcePath: str, Driver: str, Height: float, Digest: str
+) -> None:
     Checkout = FilePath(__file__).resolve().parents[5]
-    Source = (
-        Checkout
-        / "re/Fusion/SwarmSpanNativeAudit/SpanPreparation/Publication/NativeCuboidRoundtrip"
-        / (Label + ".f3d")
-    )
+    Source = Checkout / SourcePath
     Destination = TmpPath / "Reencoded.f3d"
     Program = (
         "from pathlib import Path; from sys import argv; "
@@ -58,7 +65,7 @@ def TestCuboidWire(TmpPath: FilePath, Label: str, Height: float, Digest: str) ->
     assert len(Model.sketches) == 1 and len(Model.bodies) == 1
     assert len(Model.feature_timeline) == 2 and len(Model.parameters) == 7
     assert any(
-        Value.name == "height" and Value.value.value == Height
+        Value.name == Driver and Value.value.value == Height
         for Value in Model.parameters
     )
     Refused = RunProcess(
