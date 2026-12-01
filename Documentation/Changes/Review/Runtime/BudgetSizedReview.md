@@ -2,6 +2,11 @@
 
 ## Behavior and configuration
 
+Reference-style evidence links retain the acceptance classification of their
+usage lines, including collapsed and shortcut forms and normalized labels.
+Missing required targets block scoped approval independently of a clean model
+verdict. The new process cases await native queue execution.
+
 Credential token acquisition and persistence have separate two-minute step limits.
 An admitted review that fails or is cancelled recovers its input independently of
 the failed job's outputs and publishes a visible failure comment and native check.

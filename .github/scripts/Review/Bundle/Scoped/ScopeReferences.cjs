@@ -2,25 +2,28 @@ const { ReadSource } = require("./ReadSource.cjs");
 
 function ScopeReferences(manifest, request, root) {
   const body = request.Description || request.Evidence.body || "";
+  const requiredLabels = new Set();
+  for (const use of body.matchAll(
+    /\[([^\]\n]+)\](?:\[([^\]\n]*)\])?(?![:(])/g,
+  )) {
+    if (RequiredReference(body, use))
+      requiredLabels.add(ReferenceLabel(use[2] || use[1]));
+  }
   const matches = [
     ...body.matchAll(
-      /\[[^\]\n]*\]\(([^)\n]+)\)|^\[[^\]\n]+\]:\s*(\S+)|https:\/\/[^\s<>)]+/gm,
+      /\[[^\]\n]*\]\(([^)\n]+)\)|^ {0,3}\[([^\]\n]+)\]:\s*(\S+)|https:\/\/[^\s<>)]+/gm,
     ),
   ];
   const files = [];
   let used = 0;
   let missing = Math.max(0, matches.length - 64);
   for (const match of matches.slice(0, 64)) {
-    const href = (match[1] || match[2] || match[0])
+    const href = (match[1] || match[3] || match[0])
       .trim()
       .replace(/^<|>$/g, "");
-    const start = body.lastIndexOf("\n", match.index) + 1;
-    const finish = body.indexOf("\n", match.index + match[0].length);
-    const line = body.slice(start, finish < 0 ? body.length : finish);
     const required =
-      /acceptance|attest|oracle|evidence|receipt|qualif|native|verif|measur|\btested\b|\bpassed\b|\bvalidated\b/i.test(
-        line,
-      );
+      RequiredReference(body, match) ||
+      (Boolean(match[2]) && requiredLabels.has(ReferenceLabel(match[2])));
     const source = ReferencePath(href, request.Evidence);
     const content = href.startsWith("#")
       ? ""
@@ -50,6 +53,18 @@ function ScopeReferences(manifest, request, root) {
     missing,
     files,
   };
+}
+
+function ReferenceLabel(label) {
+  return label.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+function RequiredReference(body, match) {
+  const start = body.lastIndexOf("\n", match.index) + 1;
+  const finish = body.indexOf("\n", match.index + match[0].length);
+  return /acceptance|attest|oracle|evidence|receipt|qualif|native|verif|measur|\btested\b|\bpassed\b|\bvalidated\b/i.test(
+    body.slice(start, finish < 0 ? body.length : finish),
+  );
 }
 
 function ReferencePath(href, evidence) {

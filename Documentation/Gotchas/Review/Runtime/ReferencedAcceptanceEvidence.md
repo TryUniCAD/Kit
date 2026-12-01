@@ -3,3 +3,10 @@
 A changed-file packet does not automatically include a tracked receipt linked from the PR description. A statement that evidence exists does not establish that it was assessed. [Review evidence](https://github.com/TryUniCAD/Kit/pull/432#discussion_r4747983902).
 
 Resolve supported tracked references to immutable bundle objects and deliver their verified text within a separate bound. Inventory unavailable references and prevent approval when mandatory acceptance depends on evidence that was not supplied. Never execute referenced code or infer acceptance from an external URL. The process cases cover unchanged, missing, oversized, external and reference-style evidence links; native execution remains pending.
+
+Reference-style definitions can use neutral labels and filenames. Carry the
+acceptance classification from every usage line to its definition, including
+full, collapsed and shortcut references; normalize label case and whitespace.
+Checking only the definition line can wrongly treat missing acceptance evidence
+as optional. The process cases include neutral labels pointing to a missing
+file and a supplied immutable receipt.
