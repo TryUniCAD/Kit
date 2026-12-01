@@ -91,7 +91,7 @@ def FilterDocument(
             KeepPayloads=KeepPayloads,
         ),
         assembly=AssemblyValue,
-        metadata=FilterMetadata(DocumentValue, IncludeBrep),
+        metadata=FilterMetadata(DocumentValue, IncludeBrep, IncludeMesh),
         brep=DocumentValue.brep if IncludeBrep else None,
     )
     return ReplaceValue(

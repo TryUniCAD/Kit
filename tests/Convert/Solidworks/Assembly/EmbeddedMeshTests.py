@@ -39,6 +39,8 @@ def TestEmbedMesh(UseLinked: bool) -> None:
     while Pending:
         Before, After = Pending.pop()
         assert After.meshes == ()
+        assert Before.metadata["assembly_mesh_count"] == len(Before.meshes)
+        assert After.metadata["assembly_mesh_count"] == 0
         assert Before.assembly is not None and After.assembly is not None
         assert After.assembly.definitions == tuple(
             ReplaceData(Definition, mesh_ids=())
