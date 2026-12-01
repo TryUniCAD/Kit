@@ -213,10 +213,15 @@ function CheckPacket(root, scripts, context, complete) {
     "utf8",
   );
   const packet = JSON.parse(
-    prompt.split("Untrusted immutable review input:\n")[1],
+    context.review_scope.budget.can_run
+      ? prompt.split("Untrusted immutable review input:\n")[1]
+      : prompt,
   );
   assert.ok(Buffer.byteLength(prompt) <= 1000000);
-  if (context.body.includes("acceptance evidence")) {
+  if (
+    context.review_scope.budget.can_run &&
+    context.body.includes("acceptance evidence")
+  ) {
     assert.equal(packet.referenced_evidence.complete, complete);
     if (complete)
       assert.equal(

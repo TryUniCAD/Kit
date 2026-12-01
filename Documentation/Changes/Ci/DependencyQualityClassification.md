@@ -25,3 +25,10 @@ metadata still cannot qualify. Extension-format process coverage is included.
 The classifier writes its summary to fixed CodeqlSummary.md. The workflow appends
 that file to the native summary channel while preserving the classifier exit
 status. No environment-selected path reaches a Python write operation.
+
+Candidate 5f404aa896ffcbc74eb74faf4dc59b4aad946c0d passed the security gates
+and exposed process-fixture mismatches. Shared-ledger cases now exercise the
+$100 boundary, last $1.20 reservation and idempotent settlement. The publisher
+fixture supplies actual changed-line context for blocking findings. Scoped
+packet coverage distinguishes compact no-model packets from full prompts.
+Static checks pass; fresh full-suite acceptance remains pending.
