@@ -11,12 +11,19 @@ from Runtime.RunProcess import RunProcess
 def RunModel() -> None:
     ContextText = Path("ReviewInput/Context.json").read_text()
     Runtime = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["review_runtime"])
+    Timeout = Runtime.get("execution_seconds", 300)
+    if type(Timeout) is not int or not 1 <= Timeout <= 1800:
+        raise ValueError("Invalid review execution deadline")
     BundleData = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["bundle"])
     Runtime["bundle_sha256"] = BundleData["sha256"]
     ProcessTools.run(
         [
             "node",
-            ".github/scripts/Review/Bundle/BuildPrompt.cjs",
+            (
+                ".github/scripts/Review/Bundle/Scoped/BuildScoped.cjs"
+                if Runtime.get("review_mode") == "adaptive-diff"
+                else ".github/scripts/Review/Bundle/BuildPrompt.cjs"
+            ),
             str(BundleData["sha256"]),
         ],
         check=True,
@@ -36,7 +43,7 @@ def RunModel() -> None:
     OutputPath.mkdir()
     Runtime["budget_cents"] = int(OsTools.environ.get("REVIEW_BUDGET_CENTS", "25"))
     Prompt = Path("ReviewInput/Prompt.txt").read_text()
-    RunProcess(Runtime, Prompt, 300)
+    RunProcess(Runtime, Prompt, Timeout)
 
 
 if __name__ == "__main__":
