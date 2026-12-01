@@ -7,7 +7,7 @@ from tests.Convert.Commands.CliProcess import CliProcess
 
 
 # persisted inspection graphs must remain readable but cannot replace an existing native destination
-def CheckFrameExport(Document: CadDocument, TmpPath: FilePath) -> None:
+def CheckExport(Document: CadDocument, TmpPath: FilePath) -> None:
     Persisted = TmpPath / "Interchange.json"
     JsonBytes = Document.to_json().encode()
     _ = Persisted.write_bytes(JsonBytes)

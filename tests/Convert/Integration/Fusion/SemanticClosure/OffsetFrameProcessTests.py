@@ -8,7 +8,7 @@ from convert import open_document as OpenDocument
 from interchange.document.Models.DocumentModel import CadDocument
 from tests.Convert.Commands.CliProcess import CliProcess
 from tests.Convert.Integration.Fusion.SemanticClosure.CheckFrameExport import (
-    CheckFrameExport,
+    CheckExport,
 )
 from tests.Convert.Integration.Fusion.SemanticClosure.CheckFrameGraph import (
     CheckFrameGraph,
@@ -26,7 +26,7 @@ from tests.Convert.Integration.Fusion.SemanticClosure.ReadFrameSample import (
         (True, "holdout_c", "restored", "YZ"),
     ),
 )
-def TestOffsetFrameProcess(
+def TestFrameCli(
     TmpPath: FilePath, Expanded: bool, CaseName: str, SavedState: str, PlaneName: str
 ) -> None:
     Sample = ReadFrameSample(Expanded, CaseName, SavedState)
@@ -40,5 +40,5 @@ def TestOffsetFrameProcess(
     CliDocument = CadDocument.from_json(DumpJson(Report["document"]))
     assert CliDocument == SdkDocument
     CheckFrameGraph(CliDocument, Sample, PlaneName)
-    CheckFrameExport(CliDocument, TmpPath)
+    CheckExport(CliDocument, TmpPath)
     assert HashBytes(Sample.Source.read_bytes()).hexdigest() == Sample.Digest

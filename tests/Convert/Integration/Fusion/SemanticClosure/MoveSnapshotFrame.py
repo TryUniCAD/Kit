@@ -11,7 +11,7 @@ from convert.Formats.Fusion.DocumentCodec.ReadDocument import ReadDocument
 
 
 # a translated transform must survive full archive serialization without changing the saved solid or driver graph
-def MoveSnapshotFrame(Payload: bytes) -> bytes:
+def MoveSavedFrame(Payload: bytes) -> bytes:
     Model = ReadDocument(Payload)
     (Snapshot,) = Model.Snapshots
     State = Snapshot.Snapshot

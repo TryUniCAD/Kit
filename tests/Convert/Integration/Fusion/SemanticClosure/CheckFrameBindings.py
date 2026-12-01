@@ -7,7 +7,7 @@ from tests.Convert.Integration.Fusion.Offsets.OffsetCase import OffsetCase
 
 
 # five native driver roles must remain independently bound to their measured values after json reload
-def CheckFrameBindings(Document: CadDocument, Sample: OffsetCase) -> None:
+def CheckDrivers(Document: CadDocument, Sample: OffsetCase) -> None:
     Feature = Document.feature_timeline[-1]
     Definition = Feature.definition
     assert isinstance(Definition, DistanceExtrude)

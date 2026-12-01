@@ -8,13 +8,13 @@ from interchange.geometry.Models.VectorSpace import SpaceVector
 
 
 # checking the observed world center distinguishes a correct sketch transform from a plausible rotated solid
-def CheckFrameProfile(Document: CadDocument, Profile: dict[str, object]) -> None:
-    Grid = CastValue(list[float], Profile["transform"])
+def CheckProfile(Document: CadDocument, Profile: dict[str, object]) -> None:
+    Matrix = CastValue(list[float], Profile["transform"])
     FrameValue = Transform(
-        origin=SpaceVector(Grid[3] * 10, Grid[7] * 10, Grid[11] * 10),
-        x_axis=SpaceVector(Grid[0], Grid[4], Grid[8]),
-        y_axis=SpaceVector(Grid[1], Grid[5], Grid[9]),
-        z_axis=SpaceVector(Grid[2], Grid[6], Grid[10]),
+        origin=SpaceVector(Matrix[3] * 10, Matrix[7] * 10, Matrix[11] * 10),
+        x_axis=SpaceVector(Matrix[0], Matrix[4], Matrix[8]),
+        y_axis=SpaceVector(Matrix[1], Matrix[5], Matrix[9]),
+        z_axis=SpaceVector(Matrix[2], Matrix[6], Matrix[10]),
     )
     assert Document.support_planes[0].transform == FrameValue
     (Circle,) = (
@@ -23,10 +23,10 @@ def CheckFrameProfile(Document: CadDocument, Profile: dict[str, object]) -> None
         if isinstance(Entity.geometry, CircleGeometry)
     )
     Center = CastValue(list[float], Profile["center_world_cm"])
-    for Axis, Expected in zip(("x", "y", "z"), Center, strict=True):
+    for AxisName, Expected in zip(("x", "y", "z"), Center, strict=True):
         Actual = (
-            getattr(FrameValue.origin, Axis)
-            + getattr(FrameValue.x_axis, Axis) * Circle.center.x
-            + getattr(FrameValue.y_axis, Axis) * Circle.center.y
+            getattr(FrameValue.origin, AxisName)
+            + getattr(FrameValue.x_axis, AxisName) * Circle.center.x
+            + getattr(FrameValue.y_axis, AxisName) * Circle.center.y
         )
         assert IsClose(Actual, Expected * 10, abs_tol=1e-8)
