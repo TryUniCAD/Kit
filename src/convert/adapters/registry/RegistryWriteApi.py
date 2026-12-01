@@ -9,6 +9,7 @@ from interchange import CadDocument
 from convert.adapters.base.AdapterProtocols import CadWriterAdapter
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.Staging.PathStaging import WritePathStaged
+from convert.adapters.registry.CheckCustody import CheckCustody
 from convert.adapters.registry.CheckProfLinks import CheckProfLinks
 from convert.adapters.registry.CheckWriteInput import CheckWriteInput
 from convert.adapters.registry.NativeReadOnly import CheckReadOnly
@@ -94,7 +95,11 @@ class WriteSelectApi(WriteCatalog):
         DocumentData: CadDocument,
         TargetData: KTargetType,
     ) -> CadWriterAdapter:
-        return SelectWriter(self.GetWriters(), DocumentData, TargetData)
+        try:
+            return SelectWriter(self.GetWriters(), DocumentData, TargetData)
+        except NotFoundError:
+            CheckCustody(DocumentData)
+            raise
 
 
 # write orchestration owns validation policy before transactional output staging
@@ -105,8 +110,6 @@ class WriteApi(WriteLookup):
         self,
         DocumentData: CadDocument,
         TargetData: KTargetType,
-        *,
-        ExcludedJsonRoles: frozenset[str] | None = None,
         **NamedValues: object,
     ) -> WriteResult:
         FormatId, OptionsData = GetWriteArgs(NamedValues)
@@ -115,7 +118,7 @@ class WriteApi(WriteLookup):
             if FormatId
             else self.PickWriter(DocumentData, TargetData)
         )
-        CheckWriteInput(DocumentData, AdapterData, ExcludedJsonRoles)
+        CheckWriteInput(DocumentData, AdapterData)
         SelectedOpts = OptionsData or WriteOptions()
         if FormatId is not None:
             SelectedOpts = ReplaceValue(SelectedOpts, destination_format=FormatId)

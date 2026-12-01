@@ -61,7 +61,11 @@ Do not claim preservation of information that you excluded during reading.
 For Kit JSON input, a conversion filter can omit projected geometry.
 If the filter excludes a retained B-rep or tessellation record, conversion to another format fails before publication.
 Use `open_document` for a filtered inspection view, or select Kit JSON as the destination for a filtered export.
-[Retained records in filtered conversion](../Changes/Commands/Publication/JsonConversionPayloadIntake.md)
+A filtered view records the omitted payload roles in `kit.filtered_payload_roles`.
+Kit JSON preserves that marker when you write and reopen the view.
+Reopen the original source with those geometry filters enabled before writing to another format.
+[Retained records in filtered conversion](../Changes/Commands/Publication/JsonConversionPayloadIntake.md) ·
+[Filtered read custody](../Changes/Commands/Publication/JsonFilteredReadCustody.md)
 
 ## Replace an existing destination
 

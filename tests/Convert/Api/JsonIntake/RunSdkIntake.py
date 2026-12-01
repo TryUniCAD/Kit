@@ -8,6 +8,12 @@ from convert import open_document as OpenDocument
 from interchange.Payloads.PayloadRoles import PayloadRole
 from tests.Convert.Api.JsonIntake.BuildIntake import BuildIntake
 from tests.Convert.Api.JsonIntake.CheckSdkFilter import CheckCustom, CheckSdkFilter
+from tests.Convert.Api.JsonIntake.CustodyCases import (
+    CheckBadMarker,
+    CheckCombined,
+    CheckCustody,
+    CheckEmbedded,
+)
 
 
 # a fresh process checks positive publication and unsupported records through the installed sdk
@@ -42,8 +48,12 @@ def RunSdkIntake(Directory: FilePath) -> None:
     assert Target.read_bytes() == Occupied
     for RoleValue in (PayloadRole.KBrep, PayloadRole.KTessellation):
         CheckSdkFilter(Directory, RoleValue)
+        CheckCustody(Directory, RoleValue)
     CheckCustom(Directory)
     CheckJsonGeom(Directory)
+    CheckEmbedded(Directory)
+    CheckCombined(Directory)
+    CheckBadMarker(Directory)
 
 
 # filtering real projected brep remains available through the selected neutral writer
@@ -61,6 +71,7 @@ def CheckJsonGeom(Directory: FilePath) -> None:
         include_brep=False,
     )
     assert Result.document.brep is None and Result.document.bodies == Solid.bodies
+    assert Result.document.metadata == Solid.metadata
     assert OpenDocument(Target, source_format="interchange.json").brep is None
 
 

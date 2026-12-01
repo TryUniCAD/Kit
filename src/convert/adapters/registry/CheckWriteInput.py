@@ -2,6 +2,7 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 from convert.adapters.base.AdapterProtocols import CadWriterAdapter
 from convert.adapters.base.Materials.CheckMatWrites import CheckMatWrites
+from convert.adapters.registry.CheckCustody import CheckCustody
 from convert.adapters.registry.EquationWrite import CheckEquations
 from convert.adapters.registry.InchWrite import CheckInchWrite
 from convert.adapters.registry.NativeHistory import CheckHistory
@@ -14,22 +15,13 @@ from convert.Formats.CheckSourceText import CheckSourceText
 def CheckWriteInput(
     DocumentData: CadDocument,
     AdapterData: CadWriterAdapter,
-    ExcludedJsonRoles: frozenset[str] | None,
 ) -> None:
     from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import (
         IsColdRead,
     )
     from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 
-    if ExcludedJsonRoles:
-        from convert.adapters.json.Adapter import JsonAdapter
-
-        if type(AdapterData) is not JsonAdapter:
-            RolesText = ", ".join(sorted(ExcludedJsonRoles))
-            raise ValueError(
-                f"RetainedPayload records excluded by conversion filters ({RolesText}). "
-                + "Use open_document for inspection"
-            )
+    CheckCustody(DocumentData, AdapterData)
     CheckMatWrites(DocumentData, AdapterData)
     CheckResearch(DocumentData)
     CheckInchWrite(DocumentData)
