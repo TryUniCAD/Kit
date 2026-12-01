@@ -117,7 +117,7 @@ def CheckClassifier(TmpPath: Path, CaseName: str) -> None:
     if CaseName in ("stale", "missing-map", "stale-lock"):
         assert not (TmpPath / "CodeqlClassification.json").exists()
         return
-    CheckRecords(TmpPath, CaseName, Sarif)
+    VerifyRecords(TmpPath, CaseName, Sarif)
 
 
 # fixture copies bind the classifier subprocess to the exact committed bundle inputs
@@ -145,7 +145,7 @@ def AddExtension(Sarif: dict[str, object]) -> None:
 
 
 # receipts must preserve the complete original finding while separating the native gate result
-def CheckRecords(TmpPath: Path, CaseName: str, Sarif: dict[str, object]) -> None:
+def VerifyRecords(TmpPath: Path, CaseName: str, Sarif: dict[str, object]) -> None:
     Records = JsonTools.loads((TmpPath / "CodeqlClassification.json").read_text())
     assert Records[0]["classification"] == (
         "advisory" if CaseName in ("dependency", "extension") else "blocking"

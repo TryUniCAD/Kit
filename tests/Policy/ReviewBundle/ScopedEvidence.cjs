@@ -109,6 +109,7 @@ function PrepareEvidence(root, scripts, request, filename, body) {
     execFileSync(
       python,
       [
+        "-P",
         "-c",
         "import json,sys;from Bundle.BuildBundle import BuildBundle;from Approval.ReadDecision import ReadDecision;r,p=json.load(sys.stdin);c=json.loads(BuildBundle(r['Evidence'],p,r['FileList'],r['Settings'],None));c.update(settings={'BlockingPriorities':['P1','P2'],'MinimumScore':4},approval_gate={'passed':True});print(json.dumps({'context':c,'eligible':ReadDecision({'complete':True,'scope_matches':True,'score':5,'findings':[]},c)['eligible']}))",
       ],

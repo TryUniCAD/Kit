@@ -31,7 +31,7 @@ def ServeRecorded() -> None:
             )
         )
         return
-    if "/reviews?" in Route:
+    if "/reviews?" in Route or "/comments?" in Route:
         print("[]")
         return
     if Route.endswith("/reviews") and Payload is not None:

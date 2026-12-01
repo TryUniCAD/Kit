@@ -8,6 +8,7 @@ function CheckBudget(root, scripts) {
   execFileSync(
     process.platform === "win32" ? "python.exe" : "python3",
     [
+      "-P",
       "-c",
       "import json;from pathlib import Path;from Runtime.RunProcess import RunProcess;from Validate import ValidateReport;c=json.loads(Path('ReviewInput/Context.json').read_text());r={**c['review_runtime'],'bundle_sha256':c['bundle']['sha256']};RunProcess(r,Path('ReviewInput/Prompt.txt').read_text(),1);ValidateReport(json.loads(Path('ReviewOutput/Report.json').read_text()),c)",
     ],

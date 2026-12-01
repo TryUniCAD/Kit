@@ -151,7 +151,7 @@ try {
   assert.ok(prompt.includes('"policy_complete":true'));
   assert.ok(prompt.includes("required acceptance at the end"));
   assert.ok(prompt.includes('"description_complete":true'));
-  assert.match(prompt, /not exhaustive|exhaustive repository coverage/);
+  assert.match(prompt, /never claim excluded material was reviewed/);
   assert.equal(
     JSON.parse(run(["Scoped/CheckScope.cjs", summary.sha256])).complete,
     true,
@@ -205,6 +205,7 @@ try {
       execFileSync(
         python,
         [
+          "-P",
           "-c",
           "import json,os,sys;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),sys.argv[2],0.1 if os.environ['KIT_SCOPED_CASE']=='timeout' else 30)",
           JSON.stringify(runtime),

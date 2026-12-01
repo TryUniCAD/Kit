@@ -32,3 +32,9 @@ $100 boundary, last $1.20 reservation and idempotent settlement. The publisher
 fixture supplies actual changed-line context for blocking findings. Scoped
 packet coverage distinguishes compact no-model packets from full prompts.
 Static checks pass; fresh full-suite acceptance remains pending.
+
+Candidate 71368acf2620c881a4930e9d195a4bfe88184e3d exposed accidental pytest
+helper collection and remaining review-process fixture gaps. Helpers no longer
+use the collected Check prefix, comments pagination has a recorded response, and
+Python subprocesses use safe-path mode to avoid importing sample source files.
+Current-head native process acceptance remains pending.
