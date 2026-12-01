@@ -191,7 +191,7 @@ def CheckShapeDiff(TmpPath: FilePath) -> None:
 
 # equal global links cannot prove that a boss profile member belongs to its sketch
 @MarkValue.parametrize("TargetKind", ("parameter", "foreign_entity"))
-def CheckProfileOwnership(TmpPath: FilePath, TargetKind: str) -> None:
+def CheckProfOwner(TmpPath: FilePath, TargetKind: str) -> None:
     Document = MakeDocument()
     Profile = Document.sketches[0]
     Sketches: tuple[Sketch, ...] = ()

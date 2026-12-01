@@ -65,7 +65,7 @@ def CheckBundleDir(TmpPath: FilePath) -> None:
             KPythonPath,
             "-c",
             "from tests.Convert.Registry.RegistryRaceTests import RunBundleCli; "
-            "raise SystemExit(RunBundleCli())",
+            + "raise SystemExit(RunBundleCli())",
             "convert",
             str(Source),
             str(Target),

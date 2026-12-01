@@ -10,4 +10,4 @@ publication rejects file-to-directory and directory-to-file conflicts before
 backing up existing outputs. Rollback restores a conflicting entry that
 appeared during backup.
 
-[Bundle overwrite behavior and evidence](../../Changes/Commands/BundleOverwriteTypeGuard.md)
+[Bundle overwrite behavior and evidence](../../../Changes/Commands/Publication/BundleOverwriteTypeGuard.md)

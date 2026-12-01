@@ -22,5 +22,5 @@ restores the directory and prior primary output. On Windows with CPython
 3.14.6, all 18 selected registry and CLI integration cases passed, including
 existing no-overwrite, partial backup, and destination symlink cases.
 
-[Command-line guide](../../Tasks/CommandLine.md) ·
-[Bundle integration checks](../../../tests/Convert/Registry/RegistryRaceTests.py)
+[Command-line guide](../../../Tasks/CommandLine.md) ·
+[Bundle integration checks](../../../../tests/Convert/Registry/RegistryRaceTests.py)
