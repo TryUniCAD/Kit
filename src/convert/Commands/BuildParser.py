@@ -24,7 +24,16 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
     )
     Commands = Parser.add_subparsers(dest="Command", required=True)
     Formats = Commands.add_parser(
-        "formats", help="List registered readers and writers", allow_abbrev=False
+        "formats",
+        help="List registered readers and writers",
+        description="List registry metadata, not qualified feature or conversion support.",
+        allow_abbrev=False,
+    )
+    _ = Formats.add_argument(
+        "FormatName",
+        nargs="?",
+        metavar="FORMAT",
+        help="Select a registered format identifier or alias",
     )
     _ = Formats.add_argument(
         "--json",
@@ -47,4 +56,10 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
         allow_abbrev=False,
     )
     AddResearchMut(Research)
+    RunParser = Commands.add_parser(
+        "run",
+        help="Run CAD file or catalogue research from a trusted checkout",
+        allow_abbrev=False,
+    )
+    AddResearchMut(RunParser, ("fusion", "solidworks", "auto"))
     return Parser

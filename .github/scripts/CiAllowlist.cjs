@@ -1,3 +1,4 @@
+const Phases = require("../CiPhases.json");
 const WorkflowRoot = ".github/workflows/";
 const WorkflowPath = WorkflowRoot + "PullRequest.yml";
 const QueuePath = WorkflowRoot + "MergeQueue.yml";
@@ -6,8 +7,21 @@ const QueueJobs = [
   "Run the complete test suite",
   "Test suite / Plan",
   "Test suite / Report",
+  "Test suite / Platform (windows-2025)",
+  "Test suite / Platform (windows-2025) / shard-1",
+  "Test suite / Platform (windows-2025) / shard-2",
+  "Test suite / Platform (windows-2025) / shard-3",
+  "Test suite / Platform (windows-2025) / shard-4",
+  "Test suite / Platform (macos-26)",
+  "Test suite / Platform (macos-26) / shard-1",
+  "Test suite / Platform (macos-26) / shard-2",
+  "Test suite / Platform (macos-26) / shard-3",
+  "Test suite / Platform (macos-26) / shard-4",
+  "Linux kernel OOM witness",
   "Analyze actions",
   "Analyze python",
+  "Analyze javascript-typescript",
+  "Analyze java-kotlin",
   "Bandit",
   "Semgrep",
   "pip-audit",
@@ -25,54 +39,15 @@ const QueueJobs = [
   "TruffleHog",
 ];
 const ShardJobs = /^Test suite \/ Shard \(\d+\)$/;
-const KQualityPath = "dynamic/github-code-quality/codeql";
-const KQualityRun = "Code Quality";
-const KQualityJobs = /^Analyze \(.+\)$/;
-const KQualitySources =
-  /\.(?:cjs|cs|cts|go|java|js|jsx|kt|kts|mjs|mts|py|pyi|rb|ts|tsx)$/i;
-const StaticChecks = {
-  "FusionCompatibility.yml": {
-    required: [
-      "Fusion archive compatibility",
-      "CLI conversion and inspection compatibility",
-      "CLI process compatibility (Core)",
-      "CLI process compatibility (Qualification)",
-    ],
-  },
-  "PythonQuality.yml": {
-    required: ["Ruff", "Black", "Pyright", "Mypy"],
-    preflight: "PR CI reuse (Python quality gate)",
-  },
-  "PythonSteering.yml": {
-    required: ["Python steering"],
-    preflight: "PR CI reuse (Python steering)",
-  },
-  "ExplicitImports.yml": {
-    required: ["Reject Python wildcard imports"],
-    preflight: "PR CI reuse (Explicit imports)",
-  },
-  "PathPolicies.yml": { required: ["Verify path policies"] },
-  "SteeringSync.yml": {
-    required: ["Verify repository skill"],
-    preflight: "PR CI reuse (Steering synchronization)",
-  },
-  "WorkflowPins.yml": {
-    required: ["Verify immutable workflow dependencies"],
-    preflight: "PR CI reuse (Workflow pins)",
-  },
-  "RationaleComments.yml": {
-    required: ["Verify rationale comments on changed sources"],
-  },
-  "WorkflowQuality.yml": {
-    required: [
-      "Zizmor",
-      "actionlint",
-      "Verify CI policy and pytest compatibility",
-      "Research CLI compatibility",
-      "Research CLI Windows compatibility",
-    ],
-    preflight: "PR CI reuse (Workflow quality)",
-  },
+const PreflightNames = {
+  "PythonQuality.yml": "PR CI reuse (Python quality gate)",
+  "PythonSteering.yml": "PR CI reuse (Python steering)",
+  "ExplicitImports.yml": "PR CI reuse (Explicit imports)",
+  "PathPolicies.yml": "Validation phase (PathPolicies)",
+  "SteeringSync.yml": "PR CI reuse (Steering synchronization)",
+  "WorkflowPins.yml": "PR CI reuse (Workflow pins)",
+  "RationaleComments.yml": "Validation phase (RationaleComments)",
+  "WorkflowQuality.yml": "PR CI reuse (Workflow quality)",
 };
 const TargetChecks = {
   "PullRequestCI.yml": "Label CI changes",
@@ -85,56 +60,70 @@ const TargetChecks = {
   "PullRequestDiffBreakdown.yml": "Publish diff breakdown",
 };
 
-function HasQualityCode(Files) {
-  return Files.some((File) =>
-    [File.filename, File.previous_filename].some(
-      (Name) => typeof Name === "string" && KQualitySources.test(Name),
-    ),
-  );
-}
-
-function CiWorkflows(
-  IsPull,
-  IncludeAgg = false,
-  Opened = false,
-  Analyzed = false,
-) {
+function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
   const Event = IsPull ? "pull_request" : "merge_group";
+  const Required = IsPull ? Phases.PullRequest : Phases.MergeQueue;
+  const Deferred = IsPull ? Phases.MergeQueue : Phases.PullRequest;
   const Workflows = new Map(
-    Object.entries(StaticChecks).map(([File, Spec]) => [
-      WorkflowRoot + File,
-      { ...Spec, event: Event },
-    ]),
+    Object.entries(PreflightNames).map(([File, Name]) => {
+      const OtherPhaseOnly = Deferred[File].filter(
+        (Job) => !Required[File].includes(Job),
+      );
+      if (IsPull && File === "WorkflowQuality.yml")
+        OtherPhaseOnly.push(
+          "Research CLI Windows compatibility / ${{ matrix.group }}",
+          "Native file compatibility / ${{ matrix.group }}",
+        );
+      return [
+        WorkflowRoot + File,
+        {
+          event: Event,
+          required: Required[File],
+          optional: OtherPhaseOnly,
+          skip: OtherPhaseOnly,
+          preflight: Name,
+        },
+      ];
+    }),
   );
   if (!IsPull) {
     Workflows.set(QueuePath, {
       event: Event,
       required: [QueueGate, ...QueueJobs],
       matching: [ShardJobs],
+      optional: [
+        "CAD feature decoding session",
+        "Test suite / Platform (windows-2025) / shard-5",
+        "Test suite / Platform (macos-26) / shard-5",
+      ],
+      skip: [
+        "CAD feature decoding session",
+        "Test suite / Platform (windows-2025) / shard-5",
+        "Test suite / Platform (macos-26) / shard-5",
+      ],
     });
     return Workflows;
   }
 
-  const Deferred = [
+  const QueueDeferred = [
     ...QueueJobs,
+    "Test suite / Platform (windows-2025) / shard-5",
+    "Test suite / Platform (macos-26) / shard-5",
+    "CAD feature decoding session",
     "Analyze ${{ matrix.language }}",
     "Test suite / Shard (${{ matrix.shard }})",
+    "Test suite / Platform (windows-2025) / ${{ matrix.group }}",
+    "Test suite / Platform (macos-26) / ${{ matrix.group }}",
   ];
   Workflows.set(QueuePath, {
     event: Event,
     required: [QueueGate],
-    optional: Deferred,
-    skip: Deferred,
+    optional: QueueDeferred,
+    skip: QueueDeferred,
   });
   Workflows.set(WorkflowRoot + "ReleaseBuild.yml", {
     event: Event,
     required: ["Build and verify release artifacts"],
-  });
-  Workflows.set(KQualityPath, {
-    event: "dynamic",
-    required: [],
-    matching: [KQualityJobs],
-    expected: Analyzed ? KQualityRun : null,
   });
   for (const [File, Name] of Object.entries(TargetChecks))
     Workflows.set(WorkflowRoot + File, {
@@ -156,4 +145,4 @@ function CiWorkflows(
   return Workflows;
 }
 
-module.exports = { CiWorkflows, HasQualityCode, WorkflowPath };
+module.exports = { CiWorkflows, WorkflowPath };

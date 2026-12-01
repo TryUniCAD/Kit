@@ -5,13 +5,16 @@ from convert.adapters.Fusion.Native.Graph.GraphChecks import SameNumbers
 from convert.adapters.Fusion.Native.Graph.GraphValues import NumberValue, TextValue
 from convert.adapters.Fusion.Native.Graph.NativeNode import NativeNode
 from interchange.Records.RecordParameter import Expression
+from convert.adapters.Fusion.Native.Parameters.ReverseLiteral import ReverseLiteral
 
 
 # parameter expression needs an explicit validity boundary so public document claims remain grounded in native records
 def ParamExpression(
-    NodeValue: NativeNode, Catalog: dict[str, NativeNode]
+    NodeValue: NativeNode, Catalog: dict[str, NativeNode], Reverse: bool = False
 ) -> Expression:
     Source = TextValue(NodeValue.Fields["expression"])
+    if Reverse:
+        return ReverseLiteral(NodeValue, Source)
     Target = Catalog.get(Source)
     if Target is not None:
         if (

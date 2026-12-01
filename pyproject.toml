@@ -70,9 +70,10 @@ collect_imported_tests = false
 [tool.black]
 line-length = 88
 target-version = ["py311"]
-force-exclude = "(examples|modules|re)/"
+force-exclude = "(^|/)(examples|modules|re)/"
 
 [dependency-groups]
+codec-promotion = ["numpy<2.5"]
 dev = [
     "bandit>=1.9.4",
     "black==26.10.1",
@@ -126,7 +127,7 @@ enable_error_code = [
 explicit_package_bases = true
 files = ["src", "Cli", "tests", "tools"]
 exclude = '^(\.venv|examples|modules|re)/'
-mypy_path = ["src", "Cli", "typings", ".", "re/tooling/ghidra/Generation"]
+mypy_path = ["src", "Cli", "typings", ".", "re/tooling/ghidra/Generation", "tools/ReviewCloudflare/Worker"]
 warn_unused_configs = true
 show_error_codes = true
 pretty = true
@@ -182,4 +183,5 @@ override-dependencies = [
     "nltk @ git+https://github.com/nltk/nltk.git@ba6b259aa94a85168c031ad60e4072538c30b513",
     "protobuf>=5.29.6,<6",
     "soupsieve>=4.0.0",
+    "wcmatch>=11.2,<12",
 ]

@@ -35,6 +35,9 @@ audit and the current boundary.
 
 ## Read in this order
 
+Use the [shared decoder graph guide](../../Documentation/Reference/Research/DecoderGraph.md)
+to trace SOLIDWORKS and Fusion source relationships with Graphify.
+
 1. **`CorpusCoverage.md`** — the current boundary, the removed writer's last recursive FCStd audit,
    and the unsupported feature-family counts.
 2. **`container/`** — how a file is framed, and the 1000-entry `file_id` -> signature-triplet table.
@@ -53,6 +56,9 @@ audit and the current boundary.
 6. **`corpus/`** — the three corpora and what each proves.
 7. **`measurements/`** — every volume measurement, with its controls. This is the evidence layer for
    every claim above that says "measured".
+
+The [rectangle field synthesis experiment](authoring/RectangleFields.md) records the first generation-19000 sketch-member fields reproduced from the pinned independent P01 measurements.
+The [part container bookkeeping experiment](authoring/PartBookkeeping.md) builds a metadata-only archive and verifies the configuration-to-resolved dispatch fields.
 
 `GroundTruth.md` (real-world 63-file corpus baseline; the document that proved Kit's feature-flag
 constants missed ~99% of real features) and `ReportResolved.md` (the reader-module fixes that came

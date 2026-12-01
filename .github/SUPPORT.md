@@ -1,5 +1,10 @@
 # Support
 
+Kit is an open-source CAD interchange SDK distributed under the [MIT License](../LICENSE).
+
 Report bugs through [GitHub issues](https://github.com/TryUniCAD/Kit/issues).
-See [contribution guidance](CONTRIBUTING.md) before submitting a pull request.
-Use the [security policy](../SECURITY.md) for private vulnerability reports.
+Use the [documentation index](../Documentation/Index.md) for installation, usage, and format limits.
+Report suspected vulnerabilities through the [security policy](SECURITY.md).
+
+Contributions are welcome through focused pull requests.
+See [contribution guidance](CONTRIBUTING.md).

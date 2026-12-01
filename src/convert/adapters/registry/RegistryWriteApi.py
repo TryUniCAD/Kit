@@ -7,9 +7,12 @@ from typing import Protocol
 from interchange import CadDocument
 
 from convert.adapters.base.AdapterProtocols import CadWriterAdapter
-from convert.adapters.base.Materials.CheckMatWrites import CheckMatWrites
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.Staging.PathStaging import WritePathStaged
+from convert.adapters.registry.CheckCustody import CheckCustody
+from convert.adapters.registry.CheckProfLinks import CheckProfLinks
+from convert.adapters.registry.CheckWriteInput import CheckWriteInput
+from convert.adapters.registry.NativeReadOnly import CheckReadOnly
 from convert.adapters.registry.RegistryErrors import CapLossError
 from convert.adapters.registry.RegistryErrors import NotFoundError
 from convert.adapters.registry.RegistrySelect import SelectWriter
@@ -92,7 +95,11 @@ class WriteSelectApi(WriteCatalog):
         DocumentData: CadDocument,
         TargetData: KTargetType,
     ) -> CadWriterAdapter:
-        return SelectWriter(self.GetWriters(), DocumentData, TargetData)
+        try:
+            return SelectWriter(self.GetWriters(), DocumentData, TargetData)
+        except NotFoundError:
+            CheckCustody(DocumentData)
+            raise
 
 
 # write orchestration owns validation policy before transactional output staging
@@ -111,7 +118,7 @@ class WriteApi(WriteLookup):
             if FormatId
             else self.PickWriter(DocumentData, TargetData)
         )
-        CheckMatWrites(DocumentData, AdapterData)
+        CheckWriteInput(DocumentData, AdapterData)
         SelectedOpts = OptionsData or WriteOptions()
         if FormatId is not None:
             SelectedOpts = ReplaceValue(SelectedOpts, destination_format=FormatId)
@@ -120,6 +127,8 @@ class WriteApi(WriteLookup):
             raise NotFoundError(
                 f"{AdapterData.info.FormatId} does not support the destination"
             )
+        CheckReadOnly(DocumentData)
+        CheckProfLinks(DocumentData, AdapterData.info.FormatId)
         if SelectedOpts.Validate:
             DocumentData.AssertValid()
         UnsupportedCaps = GetDocumentCaps(DocumentData) - AdapterData.info.Capabilities

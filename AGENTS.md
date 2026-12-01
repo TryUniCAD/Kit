@@ -19,6 +19,47 @@ key boundaries with the REA MCP server or the `npx rea-agents` CLI, generating a
 of extreme models through the vendor API, correlating that corpus to locate every field, and only
 then building the writer. Put both documents in every sub-agent brief for CAD work.
 
+For decoding challenges, agents MUST use the research automation pipeline for supported capture, deterministic comparison, inference and evidence tracking. Investigate unresolved findings and implement decoder rules from the recorded evidence. Validate changes through deterministic checks; a detected pattern alone is not a proven rule. Report missing automation capabilities explicitly
+
+## Planning and scope claims
+
+Agents MUST follow the [agent planning workflow](Documentation/Planning/AgentWorkflow.md)
+at task start, at every planning state change and before handoff.
+Set the project's native Status to In Progress before work starts and to Done only
+after the claimed exit has revision-bound evidence. Keep blocked work explicit.
+Completed bounded children do not complete their parent feature or version matrix.
+Review each PR against its claimed bounded delivery. An unfinished parent scope or
+an explicitly unclaimed acceptance stage is not alone a defect in that delivery.
+Retain all applicable evidence requirements and never infer broader acceptance.
+Update native GitHub Assignees to the verified accounts responsible for claimed
+scopes and delivery PRs. Retain assignees on Done items for ownership history and
+update them explicitly at handoff. Keep the exact runtime/session in Agent and the
+provider in Runner. A related PR author does not own an entire feature family.
+
+Before selecting, claiming, dispatching or handing off work, read
+[the planning procedure](Documentation/Planning/README.md), its generated task,
+feature and delivery indexes, the owning register and the live organization project
+recorded in `Documentation/Planning/Project.json` when available.
+Check current ownership, prerequisites, scheduled window, delivery PR and exclusive
+native resource. An unverified or unmapped catalogue scope is not automatically free.
+Do not duplicate an existing owner or infer readiness from a scheduled forecast.
+
+Keep the owning register and project scope synchronized in the same task whenever
+scope, owner, branch, blocker, schedule, dependency, PR or acceptance evidence changes.
+Use stable scope/task IDs and record exact tested revisions and evidence separately
+for capture, decode, semantic qualification, writing and native acceptance.
+Preserve unfinished requirements, cancelled work and superseded delivery history.
+Update explicit catalogue/task links and engineering windows in
+`Documentation/Planning/Links.json`, refresh the forge snapshot when selecting work,
+and regenerate the views with `uv run --locked python re/automation/Planning/Build.py`.
+Verify freshness with the same command plus `--check`; never edit generated views.
+Every new feature or decoding scope must be represented in the owning register or
+catalogue and linked into planning before implementation. Include product, CLI,
+UI/UX, documentation, infrastructure and release work; label proposals explicitly.
+Project assignment records ownership; it does not launch an agent. Dispatch only
+through a configured supported runtime after live claim and dependency checks.
+If project access is unavailable, update the repo records and report the pending sync.
+
 ## Documentation and gotchas
 
 Read the [completion roadmap](Roadmap.md) and [conversion backlog](Documentation/Maintenance/ConversionBacklog.md)
@@ -76,23 +117,47 @@ read its complete standards index and every applicable rule before coding.
 
 - Use an isolated worktree and a separate normal PR for each task. Preserve
   user-owned changes and never write directly to `main`.
-- Push with `--no-verify`. Never run tests locally, including collection,
-  reproductions, hooks, or build commands that execute tests.
+- Push with `--no-verify`. Follow the skill's local execution rules. Large PRs
+  have standing authorization for relevant local tests permitted by repository policy.
+- For [large PRs](.agents/skills/standard-pr-practice/SKILL.md#large-pull-requests),
+  use parallel agents for independent work, with one owner per shared vendor
+  oracle. Retain needed evidence and close completed task-owned Hopper sessions.
+  Begin configured review once the requested work and its pre-review verification
+  are complete.
 - Unit tests are prohibited, including policy, security, and tooling unit
   tests. Validate through integration, end-to-end, smoke, compatibility, and
   repository policy checks at real component or process boundaries.
 - Run heavy acceptance and security checks on the merge-group candidate through
   [the native merge queue](MergeQueue.md). Keep every applicable CI gate enabled.
   Distinguish green PR checks from successful queue acceptance.
+- Add specialised end-to-end and compatibility tests to the complete test suite.
+  Run them through the existing merge-queue planner, shards, and report.
+  Share its runners and workflow, including Fusion and CLI compatibility coverage.
+  New specialised tests must use this same execution path.
 - Use `Pull Request / CI Agg` for overall CI health. Register every applicable
   PR and merge-queue CI job in the [CI allowlist](.github/scripts/CiAllowlist.cjs).
-  Keep automated review out of the allowlist and its workflows. Reuse healthy
-  PR reports in the queue only with verified identical inputs. Change-range verification, security scans, and test planning always execute on the candidate. A test module reuses a passing result only from an accepted ancestor candidate when every file and folder that it recorded is unchanged. Every other test executes on the candidate.
+  Keep automated review out of the allowlist and its workflows. Run Pyright,
+  Mypy and Python steering in both phases. Assign other validations to one phase using its complete observed job duration. Jobs below
+  45 seconds, including light change-range checks, run on PRs. Jobs at or above
+  45 seconds run on merge-group candidates. Security scans and test planning
+  run on the candidate. Preserve the former job set during trusted-base rollout
+  until the phase-version marker reaches the base revision. A test module reuses
+  a passing result only from an accepted ancestor candidate when every file and
+  folder that it recorded is unchanged. Every other test executes on the candidate.
 - Read every entry in `Reviewers` from
   [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json), the sole
-  source of reviewer identities, report names, and exact request comments.
-  Submit each entry's `Comment` verbatim once per accepted head unless that
-  reviewer already has a request or review for that head. Verify every responding
+  source of reviewer identities, report names, and trigger configuration.
+  Review is mention only. Opening reopening pushing editing or marking a PR
+  ready does not itself start a model review. When the bounded work is nearly
+  ready needs approval or is being prepared for merge post one whole configured
+  `AccountReview.MentionCommands` entry as a new PR comment. Inspect an existing
+  current head request before posting to avoid duplicates. After repairs request
+  review again when the revision is ready. Code approval does not wait for CI;
+  all CI gates remain required before queue enrollment or merge.
+  A workflow dispatch retry must name an authorized unhandled comment with input
+  `comment`; bare PR numbers or legacy CI run inputs do not authorize review.
+  Never invoke removed reviewers or their slash commands.
+  Verify every responding
   account/app and reviewed SHA, and address all findings. Every configured
   reviewer must pass all its native reports and submit an actual `APPROVED`
   review on the current head before the PR is ready. Missing, pending, failed,
@@ -100,9 +165,31 @@ read its complete standards index and every applicable rule before coding.
   not substitute for approval. Keep reviewer names and identifiers only in that
   JSON. No human or code-owner approval is required by this workflow. Report
   unavailable review evidence and independently enforced requirements separately.
+  Large generated planning outputs count as covered only after exact reconstruction
+  with the unchanged trusted default-branch generator and fully reviewed changed
+  inputs. Require matching before and after bytes, a current trusted merge base,
+  and unchanged remaining generator dependencies. A filename, hash alone, omitted
+  source, failed rebuild, stale base or changed generator never establishes coverage.
+  Keep such reviews partial and block approval when these requirements are unmet.
+  Present published reviews with a clear native verdict, a score out of five,
+  explicit coverage, findings grouped by P1/P2/P3 and collapsible verification
+  details. Preserve the canonical receipt markers used for request deduplication.
+  Attach applicable findings to native diff conversations with code context and
+  resolution controls. P1 and P2 findings block approval; P3 suggestions remain
+  advisory and may accompany approval. Require evidence for blocking defects,
+  not optional polish or speculative concerns. Coverage, scope, minimum score,
+  revision checks still qualify approval. CI is an independent merge gate and does not block code approval. Partial coverage or a
+  low score alone produces a neutral review without approval. Separately enforced
+  conversation-resolution requirements remain applicable.
+- `jdharcourt` and `odinglynn` are repository-policy administrators with merge
+  privileges. Either may explicitly authorize agent queue enrollment, auto-merge,
+  or merging under the existing readiness gates. Verify the requester’s GitHub
+  identity. This designation does not grant GitHub platform permissions or bypass
+  enforced protections. Other administrators require verified current GitHub
+  `admin` permission.
 - Only an explicit merge request from a verified repository administrator
   authorizes an agent to enroll a PR in the queue, enable auto-merge, or merge.
-  Verify the requester's identity and current repository `admin` permission.
+  Verify the requester's identity and authority under the administrator rule above.
   Implementation requests and PR creation alone do not authorize merging.
 - Use Python for backend work, React for frontend work, and `uv` for Python
   dependencies outside `modules/`.
@@ -150,8 +237,10 @@ before writer work.
 
 A typed field program is donor data when its values or offsets come from a vendor
 save. Zero opaque bytes proves that each byte has a typed owner. It does not prove
-that Kit generated the value. Kit's SOLIDWORKS writer was built from recorded
-programs of this kind, so it was removed and SOLIDWORKS is a read-only format. CI runs
+that Kit generated the value. Kit removed the SOLIDWORKS writer that used recorded
+programs. The current [bounded part writer](Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md)
+generates a part from the supported model and requires exact offline measurement evidence.
+SOLIDWORKS assembly support is read-only. CI runs
 `tools/Donors/CheckReplays.py` on `src` and fails on any recorded field operation or
 recorded payload re-emission call. Do not restore the removed programs or add a
 SOLIDWORKS writer family as a recorded program. Build the generative serializer
@@ -164,6 +253,28 @@ authorizes a supported admin override when independently enforced protections
 otherwise block a fully green, conflict-free PR. It never authorizes bypassing
 pending or failed queue acceptance, changing protection settings, or bypassing
 enforced tool approvals. Follow the skill's administrator-requested merge rules.
+
+The owner authorized budget-sized, diff-focused automated reviews on 2026-11-30.
+When trusted `ReviewBot.json` selects `ReviewMode: adaptive-diff`, a completed
+assessment of its declared immutable excerpts is eligible for approval without
+exhaustive whole-file coverage. Publish its scope and limitations explicitly.
+Never represent excluded source as reviewed or claim approval proves bug-free
+code. Preserve actual findings, minimum score, reviewer identity, exact revisions,
+CI, native acceptance and merge-queue gates. Full-source review mode retains its
+existing coverage requirements. The run cap is $1.20; the shared daily cap is $100.
+Fit the scope before execution and reserve final-answer capacity. Adaptive runs
+use low reasoning effort, the default service tier and one pass without source
+browsing or transport retries. Finalize scoped runs with a completed outcome;
+retain valid verdicts and findings and never fabricate approval after an error.
+The daily pool may still refuse admission. On 2026-12-01 the owner further
+specified that a completed 5/5 scoped assessment must approve when it has no
+blocking findings. Review new and changed code; missing or truncated context,
+planning input, references and acceptance evidence remain disclosed limitations
+and do not alone block that scoped code approval. This explicitly supersedes
+complete-source and material-evidence prerequisites for 5/5 adaptive approval
+only. Never certify excluded source, generated reconstruction or native CAD
+acceptance from that approval. Integrity, exact identity and revision validation,
+blocking findings, CI, native acceptance and merge-queue gates remain required.
 
 ## Deterministic decoding through the CLI
 
@@ -198,8 +309,19 @@ kit research --root /path/to/KitPr94 supervisor --config /path/to/Supervisor.jso
 Configure actual trusted worker programs before using the supervisor; the CLI does not supply a production decode runner or model provider.
 Controller leases, retries, pool controls, and worker dispatch remain owned by PR #94's tools.
 Models remain disabled by default. Model execution retains the plan's explicit authorization requirements.
-The supervisor requires Linux or macOS; Fusion research requires Python 3.14.
+The supervisor supports Linux, macOS, and compatible Windows checkouts.
+Windows supervision requires Windows 10 or later, Python 3.14 or later, the locked `pywin32` development extra, and Windows shutdown protocol 1.
+Fusion research requires Python 3.14.
 Use `kit research --root /path/to/KitPr94 TOOL --help` for tool-specific commands.
 Use `kit decode SOURCE` for working-file inspection and `kit convert SOURCE DESTINATION` for supported conversion.
 Read [the deterministic CLI procedure](Documentation/Tasks/ResearchCommandLine.md) before changing these workflows.
-All execution for verification remains in remote CI under the repository's local-test prohibition.
+Follow the skill's local execution rules for developer verification. Verify
+applicable PR and queue checks on their respective remote revisions.
+
+The repository administrator explicitly authorized dependency-only CodeQL quality
+classification on 2026-12-01. The nine quality rules recorded in
+`tools/Security/Codeql/Classify.py` may be advisory only for exclusively mapped
+locked dependency spans in the exactly rebuilt planning bundle. Retain all
+security findings and first-party findings as blocking, keep unknown or stale
+provenance blocking, and retain original SARIF plus classification receipts.
+This exception does not authorize query exclusions or suppressed native alerts.

@@ -12,7 +12,7 @@ This correction does not relicense third-party material or restore retired per-f
 ## Verification
 
 Source inspection compared the corrected statements with the repository license and existing attribution records.
-A case-insensitive search of tracked text found no remaining references to the obsolete restriction.
+The Fusion attribution record preserves historical license labels and attribution.
 The separate third-party codec license reference remains unchanged.
 Prettier 3.6.2 accepted all changed maintained Markdown files.
 `git diff --check` passed.

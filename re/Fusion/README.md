@@ -14,6 +14,18 @@ See the [reader guide](Notes/SdkReader.md) for history selection, assembly acces
 and Zstandard support. Strict translation and complete native Fusion output
 require further coverage.
 
+## Design texture placement
+
+The [Design texture placement procedure](../../Documentation/Changes/Research/Encoder/SavedState/FusionDesignTexturePlacement.md)
+generates a fixed cuboid with two modern finishes and an explicit wood origin.
+It covers the Design mapping with empty texture bounds. Historical bounds and the graphics scene remain outside this research scope.
+
+## Legacy appearance property streams
+
+The [legacy appearance property streams procedure](../../Documentation/Changes/Research/Encoder/SavedState/FusionLegacyPropertyStreams.md)
+describes authoring the two logical property groups of an untextured `GenericSchema` appearance.
+The scope covers the binary value groups. Schema resource resolution and native package generation are still open.
+
 ## Feature index
 
 | Feature                                                                    | Verified scope and open work                                                                                                   | Decoder                                                                                                         | Focused check                                                                       |
@@ -31,3 +43,6 @@ require further coverage.
 
 The [study index](Study/README.md) links saved findings and evidence by topic.
 The [corpus notes](Notes/Corpus.md) record import provenance and historical audits.
+The [rectangle refusal investigation](Notes/RectangleRefusals.md) partitions the
+72 remaining ladder refusals at PR #265's inspected revision and traces their
+datum-frame and signed-volume boundaries.

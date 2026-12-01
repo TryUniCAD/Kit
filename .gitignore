@@ -2,6 +2,7 @@
 .hoplite/**
 !.hoplite/
 .env.local
+/ReviewAuth/
 .vercel/
 .metadata
 bin/
@@ -334,6 +335,8 @@ bower_components
 .bower-registry
 .bower-tmp
 *.js
+!Documentation/Planning/Generated/Board.js
+!Documentation/Planning/Generated/BoardData.js
 composer.phar
 /vendor/
 *.ap_
@@ -1043,6 +1046,7 @@ sdist/
 .installed.cfg
 *.egg
 *.manifest
+!re/automation/CaptureTools/Runner/KitCaptureRunner/KitCaptureRunner.manifest
 *.spec
 pip-log.txt
 pip-delete-this-directory.txt
@@ -1146,3 +1150,8 @@ hs_err_pid*
 /re/Fusion/External/cadmpeg/
 *.[dD][lL][lL]
 *.[dD][mM][gG]
+/ReviewAuth/
+/ReviewInput/
+/ReviewOutput/
+/ReviewCoverage/
+/ReviewBlobCache/

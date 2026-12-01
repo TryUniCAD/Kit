@@ -36,6 +36,7 @@ def FilterDocument(
     **LegacyValues: bool,
 ) -> CadDocument:
     from interchange.document.Models.DocumentCaps import GetRetainedCaps
+    from interchange.document.Models.FilterMetadata import FilterMetadata
     from interchange.document.Validation.DocumentBoundary import GetDocument
 
     RemainingValues = dict(LegacyValues)
@@ -54,6 +55,14 @@ def FilterDocument(
     if AssemblyValue is not None:
         AssemblyValue = ReplaceValue(
             AssemblyValue,
+            definitions=(
+                AssemblyValue.definitions
+                if IncludeMesh
+                else tuple(
+                    ReplaceValue(Definition, mesh_ids=())
+                    for Definition in AssemblyValue.definitions
+                )
+            ),
             documents=tuple(
                 ReplaceValue(
                     ComponentValue,
@@ -82,6 +91,7 @@ def FilterDocument(
             KeepPayloads=KeepPayloads,
         ),
         assembly=AssemblyValue,
+        metadata=FilterMetadata(DocumentValue, IncludeBrep, IncludeMesh),
         brep=DocumentValue.brep if IncludeBrep else None,
     )
     return ReplaceValue(

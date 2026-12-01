@@ -19,8 +19,9 @@ representing this project.
 
 ## Enforcement
 
-Instances of unacceptable behavior may be reported through
-[GitHub reporting](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
-Repository maintainers review reports received through GitHub and protect reporter confidentiality.
+Report unacceptable behavior to the Kit repository maintainers.
+For public repository incidents, include a link to the relevant issue or pull request.
+Do not publish private information in a report.
+Maintainers must keep private reports confidential and respond appropriately.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
+See [contribution guidance](CONTRIBUTING.md) for repository participation.

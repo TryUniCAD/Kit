@@ -11,17 +11,17 @@ The separator between the brand name and the page name in a browser page title M
 Correct:
 
 ```
-Kit :: Download
-Kit :: Privacy Policy
-Not Found :: Kit
+UniCAD :: Download
+UniCAD :: Privacy Policy
+Not Found :: UniCAD
 ```
 
 Forbidden:
 
 ```
-Kit | Download
-Kit - Download
-Kit – Download
+UniCAD | Download
+UniCAD - Download
+UniCAD – Download
 ```
 
 ## Where This Applies
