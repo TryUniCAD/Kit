@@ -2,7 +2,7 @@ import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-await build({ entryPoints: ['Board.jsx'], bundle: true, minify: true,
+await build({ entryPoints: ['Board.jsx'], bundle: true, minify: false,
   legalComments: 'eof', outfile: '../../../../Documentation/Planning/Generated/Board.js',
   define: { 'process.env.NODE_ENV': '"production"' } });
 const paths = ['re/automation/Planning/Board/Board.jsx', 're/automation/Planning/Board/Board.css',

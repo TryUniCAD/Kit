@@ -1278,7 +1278,7 @@
       "Branch": "codex/solidworks-assembly-tessellation",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/404",
       "Exit": "Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required",
-      "Blocker": "Candidate 9c795715d388f227bb155478982f8d4f9e9dced2 passed JavaScript analysis; Python CodeQL rejected implicit configuration literal concatenation. Explicit concatenation preserves argument bytes; current-head configured review and native security/process acceptance pending. PR 411 waits for this repair before integration and serial reenrollment; native project synchronization unavailable"
+      "Blocker": "Candidate bc32a05b33b74004651b2104b993580f9994c944 rejected 71 warnings in inherited minified Board.js; pinned build now emits readable production assets without scanner changes. Locked build passes; exact-head review, fresh CodeQL and queue acceptance pending; native project synchronization unavailable"
     },
     {
       "Id": "ReviewerSourcePages",
