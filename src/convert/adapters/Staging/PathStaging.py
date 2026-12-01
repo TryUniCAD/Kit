@@ -4,6 +4,7 @@ from dataclasses import replace as ReplaceValue
 from functools import partial as PartialFunc
 import os as OsSystem
 from pathlib import Path as FilePath
+from stat import S_ISDIR as IsDirMode
 from tempfile import TemporaryDirectory as TempDirectory
 
 from interchange import CadDocument
@@ -82,6 +83,22 @@ def GetOutputKey(FileValue: FilePath, TargetPath: FilePath) -> tuple[bool, str, 
     )
 
 
+# bundle overwrite must preserve directories and files that conflict with an output of another type
+def CheckOutputKind(
+    SourcePath: FilePath, FoundPath: FilePath, TargetPath: FilePath
+) -> None:
+    SourceIsDir = IsDirMode(SourcePath.lstat().st_mode)
+    FoundIsDir = IsDirMode(FoundPath.lstat().st_mode)
+    if FoundIsDir and not SourceIsDir:
+        raise IsADirectoryError(
+            f"Bundle output file conflicts with an existing directory: {TargetPath}"
+        )
+    if SourceIsDir and not FoundIsDir:
+        raise NotADirectoryError(
+            f"Bundle output directory conflicts with an existing file: {TargetPath}"
+        )
+
+
 # record each successful backup as it moves so a later failure retains the earlier restoration paths
 def BackupPathsMut(
     TargetValues: tuple[tuple[FilePath, FilePath], ...],
@@ -90,14 +107,17 @@ def BackupPathsMut(
 ) -> None:
     if not any(HasPath(TargetPair[1]) for TargetPair in TargetValues):
         return
+    for SourcePath, TargetPath in TargetValues:
+        if HasPath(TargetPath):
+            CheckOutputKind(SourcePath, TargetPath, TargetPath)
     BackupPath.mkdir()
-    for TargetPair in TargetValues:
-        TargetPath = TargetPair[1]
+    for SourcePath, TargetPath in TargetValues:
         if not HasPath(TargetPath):
             continue
         SavedPath = BackupPath / TargetPath.name
         OsSystem.replace(TargetPath, SavedPath)
         ReplacedValues.append((SavedPath, TargetPath))
+        CheckOutputKind(SourcePath, SavedPath, TargetPath)
 
 
 # nonoverwriting file publication claims the destination in the publishing operation
