@@ -33,7 +33,14 @@ def ReadNativeLink(
         or Archive.format_version != 4
         or KitResolvedStream in Archive.streams
         or (
-            (SavedSweep or ColdSweep or ReadFillets or ReadChamfers or ReadEllipses or ReadShells)
+            (
+                SavedSweep
+                or ColdSweep
+                or ReadFillets
+                or ReadChamfers
+                or ReadEllipses
+                or ReadShells
+            )
             and RelationConfig is not None
         )
     ):

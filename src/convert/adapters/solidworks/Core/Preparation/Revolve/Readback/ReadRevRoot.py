@@ -11,7 +11,9 @@ def ReadRevRoot(DocumentValue: CadDocument) -> FeatureStep:
         DocumentValue.bodies[0],
     )
     Matches = tuple(
-        StepValue for StepValue in DocumentValue.feature_timeline if isinstance(StepValue.definition, AngularRevolve)
+        StepValue
+        for StepValue in DocumentValue.feature_timeline
+        if isinstance(StepValue.definition, AngularRevolve)
     )
     if (
         len(Matches) != 1
@@ -20,7 +22,8 @@ def ReadRevRoot(DocumentValue: CadDocument) -> FeatureStep:
         or Matches[0].sketch_id != SketchValue.id
         or len(Matches[0].input_feature_ids) != 1
         or not any(
-            StepValue.id == Matches[0].input_feature_ids[0] and StepValue.sketch_id == SketchValue.id
+            StepValue.id == Matches[0].input_feature_ids[0]
+            and StepValue.sketch_id == SketchValue.id
             for StepValue in DocumentValue.feature_timeline
         )
     ):

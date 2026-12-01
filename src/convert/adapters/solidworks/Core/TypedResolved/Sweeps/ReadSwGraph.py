@@ -42,7 +42,9 @@ def ReadSwConfig(LinkValue: NativeLink) -> ArchiveNode:
 def ReadSwGraph(Archive: SldprtArchive, *, ColdSweep: bool = False) -> SwReadGraph:
     if ColdSweep and KPartitionStream in Archive.streams:
         raise ValueError("cold SOLIDWORKS sweep cannot own a stored result")
-    LinkValue = ReadNativeLink(Archive, 0, SavedSweep=not ColdSweep, ColdSweep=ColdSweep)
+    LinkValue = ReadNativeLink(
+        Archive, 0, SavedSweep=not ColdSweep, ColdSweep=ColdSweep
+    )
     RootsValue = tuple(
         RequireNative(Value) for Value in LinkValue.ResolvedValue.RootsValue
     )

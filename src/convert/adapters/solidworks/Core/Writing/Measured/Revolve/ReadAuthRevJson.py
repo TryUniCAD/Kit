@@ -13,6 +13,9 @@ def ReadAuthRevJson(TextValue: object, Digest: str, Schema: str) -> dict[str, ob
     if CalcSha(Payload).hexdigest() != Digest:
         raise ValueError("measured revolve requires authenticated offline evidence")
     Result = ReadMeasMap(LoadJson(Payload))
-    if Result.get("schema") != Schema or Result.get("oracle_sha256") != KOraclePart["sha256"]:
+    if (
+        Result.get("schema") != Schema
+        or Result.get("oracle_sha256") != KOraclePart["sha256"]
+    ):
         raise ValueError("measured revolve evidence has the wrong schema or oracle")
     return Result

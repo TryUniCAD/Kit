@@ -13,9 +13,13 @@ from convert.adapters.solidworks.Core.Writing.PartWriteInfo import KPartWriteInf
 from interchange.Enums.EnumDocument import Capability
 
 # the canonical catalog accounts for the selected stock pick and the other independently dispatched part profiles
-KNativeWriteCaps = KPartWriteInfo.capabilities | KAsmWriteCaps | {
-    Capability.KExpressions,
-}
+KNativeWriteCaps = (
+    KPartWriteInfo.capabilities
+    | KAsmWriteCaps
+    | {
+        Capability.KExpressions,
+    }
+)
 
 # the canonical format dispatches admitted part assembly and blank drawing destinations through one native writer
 KSldWriteInfo = ReplaceValue(

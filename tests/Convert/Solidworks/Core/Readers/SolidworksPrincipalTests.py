@@ -7,7 +7,8 @@ from interchange import Vector3 as SpaceVector
 
 # committed vendor sources expose nonidentity supports independently of the research writer
 KDisclosedParts = (
-    FilePath(__file__).resolve().parents[5] / "re/solidworks/v2026/corpus/curves-discovery"
+    FilePath(__file__).resolve().parents[5]
+    / "re/solidworks/v2026/corpus/curves-discovery"
 )
 
 
@@ -31,6 +32,10 @@ def TestPlaneOwners(CaseName: str, PlaneId: int, Normal: SpaceVector) -> None:
     assert Sketch.id == "sldprt:sketch:26"
     assert Sketch.support_plane_id == f"sldprt:plane:{PlaneId}"
     assert Sketch.attributes["support_plane_source"] == "plane-reference"
-    Plane = next(Plane for Plane in Document.support_planes if Plane.id == Sketch.support_plane_id)
+    Plane = next(
+        Plane
+        for Plane in Document.support_planes
+        if Plane.id == Sketch.support_plane_id
+    )
     assert Plane.attributes["principal"] is True
     assert Plane.transform.z_axis == Normal

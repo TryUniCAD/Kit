@@ -29,7 +29,8 @@ def MapStockBrep(
     if (
         NodeCounts[13] != 4
         or NodeCounts[19] != 4
-        or set(Carriers) != {
+        or set(Carriers)
+        != {
             NativeId("face", NodeValue.IndexValue + 1)
             for NodeValue in NodesValue.values()
             if NodeValue.KindValue == 14
@@ -41,9 +42,12 @@ def MapStockBrep(
         Faces = ReadCacheFaces(NodesValue, BodyValue.KernelValue)
         Region = Groups.pop(frozenset(Faces), None)
         if Region is None or any(
-            Carriers.pop(FaceId, None) != SurfaceId for FaceId, SurfaceId in Faces.items()
+            Carriers.pop(FaceId, None) != SurfaceId
+            for FaceId, SurfaceId in Faces.items()
         ):
-            raise ValueError("saved stock body does not match its decoded faces and carriers")
+            raise ValueError(
+                "saved stock body does not match its decoded faces and carriers"
+            )
         Bodies.append(
             BrepBody(
                 f"sldprt:brep:body:atom:{BodyValue.AtomId}",
@@ -55,5 +59,7 @@ def MapStockBrep(
         raise ValueError("saved stock body projection leaves unowned decoded geometry")
     Result = ReplaceValue(ModelValue, bodies=tuple(Bodies))
     if Result.validate(frozenset(BodyValue.DesignId for BodyValue in BodyValues)):
-        raise ValueError("saved stock body projection violates actual topology ownership")
+        raise ValueError(
+            "saved stock body projection violates actual topology ownership"
+        )
     return Result

@@ -39,7 +39,10 @@ def BindBodyName(Document: CadDocument, GraphValue: BodyNameGraph) -> CadDocumen
         {**Document.metadata, "solidworks.native_body_names": ProofValue}
     )
     NamedBody = ReplaceValue(
-        DesignBody, name=GraphValue.NameValue, provenance=Provenance, attributes=BodyAttrs
+        DesignBody,
+        name=GraphValue.NameValue,
+        provenance=Provenance,
+        attributes=BodyAttrs,
     )
     if ModelValue is None:
         return ReplaceValue(Document, bodies=(NamedBody,), metadata=MetadataValue)

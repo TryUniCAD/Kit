@@ -27,5 +27,5 @@ For linked resolved streams, preserve the configuration seed and its distinct so
 Treat absent, discarded or semantically unclassified data as open work rather than inventing a value.
 
 See the [inventory change and remote process contract](../../../../../Changes/Solidworks/Model/SolidworksCurveFieldInventory.md),
-[wire-value distinction](../../ArchiveWireValues.md),
+[wire-value distinction](ArchiveWireValues.md),
 and [CAD success criteria](../../../../../Reference/Operations/CadSuccessCriteria.md).

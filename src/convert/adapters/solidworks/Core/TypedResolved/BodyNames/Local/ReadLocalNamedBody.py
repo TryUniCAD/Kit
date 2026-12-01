@@ -107,7 +107,9 @@ def ReadLocalName(
                 ModelValue, Document.bodies[0].id, Document.bodies[0].topology
             )
         if ModelValue != Document.brep:
-            raise ValueError("public geometry differs from the selected native local body")
+            raise ValueError(
+                "public geometry differs from the selected native local body"
+            )
     Attributes = ReadBodyAttrs(NodesValue, NodesValue[TreeValue.BodyIndex])
     LabelValue, OwnerValue = ReadLocalLabel(
         NodesValue, Attributes, AtomValue, FeatureId, GroupKey

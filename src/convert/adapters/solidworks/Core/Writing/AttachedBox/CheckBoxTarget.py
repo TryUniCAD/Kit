@@ -2,7 +2,9 @@ from pathlib import Path as FilePath
 
 from convert.adapters.base.ContractTypes import IsBinaryTarget, KTargetType
 from convert.adapters.solidworks.Core.Writing.AttachedBox.BoxMeasure import BoxMeasure
-from convert.adapters.solidworks.Core.Writing.Measured.MatchMeasPath import MatchMeasPath
+from convert.adapters.solidworks.Core.Writing.Measured.MatchMeasPath import (
+    MatchMeasPath,
+)
 
 
 # only a real final native path or an explicitly named standalone binary stream can be measured

@@ -1,7 +1,7 @@
 # SOLIDWORKS assembly record primitives
 
 The research
-[`Assembly.py`](../../../re/tooling/sw2026/builders/Assembly.py) module constructs
+[`Assembly.py`](../../../../../re/tooling/sw2026/builders/Assembly.py) module constructs
 initial records and one configuration graph from semantic inputs:
 
 - `bounding_box(*, minimum, maximum)` computes the center, high corner, low
@@ -31,39 +31,39 @@ target saved-format version. It models the initial profile only, before
 component insertion, configuration cloning or mate solving; callers must not
 present it as those later graphs.
 
-The [construction finding](../../../re/solidworks/records/AssemblyConstruction2026.md)
+The [construction finding](../../../../../re/solidworks/records/AssemblyConstruction2026.md)
 records module hashes, native constructors, dataflow, runtime class descriptors,
 field classification and unresolved ownership rules. The
-[bounds gotcha](../../Gotchas/Conversion/Solidworks/Archive/BoundingBoxSphereState.md)
-and [file-name gotcha](../../Gotchas/Conversion/Solidworks/Archive/FileDefinitionNamesExcludeExtensions.md)
+[bounds gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/BoundingBoxSphereState.md)
+and [file-name gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/FileDefinitionNamesExcludeExtensions.md)
 explain the wire layouts that differ from a generic AABB or path string.
-The [initial-state gotcha](../../Gotchas/Conversion/Solidworks/Archive/InitialAssemblyConfigurationsContainDefaultState.md)
+The [initial-state gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/InitialAssemblyConfigurationsContainDefaultState.md)
 explains why an assembly with no inserted components still owns one configuration
 state and three separate options allocations.
 
-The [header activity-count finding](../../../re/solidworks/records/AssemblyConstruction2026.md#header-component-activity-count)
+The [header activity-count finding](../../../../../re/solidworks/records/AssemblyConstruction2026.md#header-component-activity-count)
 traces the configuration walk, document-context bridge and header store. The
-[activity-count gotcha](../../Gotchas/Conversion/Solidworks/Archive/Headers/HeaderCountsFollowConfigurationActivity.md)
+[activity-count gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/Headers/HeaderCountsFollowConfigurationActivity.md)
 explains why neither a feature-count formula nor the initial configuration seed
 defines a completed header count. Full neutral-model traversal constraints remain
 unresolved; this finding does not expand the metadata constructor's supported
 component scope.
 
-The [reference-update finding](../../../re/solidworks/records/AssemblyConstruction2026.md#reference-update-state-after-insertion)
+The [reference-update finding](../../../../../re/solidworks/records/AssemblyConstruction2026.md#reference-update-state-after-insertion)
 closes the ordinary insertion call to the target model's update getters.
-Its [reference-stamp gotcha](../../Gotchas/Conversion/Solidworks/Archive/ReferenceStampsCopyTargetState.md)
+Its [reference-stamp gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/ReferenceStampsCopyTargetState.md)
 distinguishes constructor seeds, copied target state and placement stamps.
 Part-target rules are explicit. Nested assembly aggregation and complete fresh
 reference construction remain outside the implemented primitives.
 
-The [chain-context finding](../../../re/solidworks/records/AssemblyConstruction2026.md#reference-chain-persistence-and-saved-context)
+The [chain-context finding](../../../../../re/solidworks/records/AssemblyConstruction2026.md#reference-chain-persistence-and-saved-context)
 distinguishes persistent manager membership, runtime-owner clearing, serialized
 acquisition counts and external-feature owner identity.
-The [chain-context gotcha](../../Gotchas/Conversion/Solidworks/Archive/ResolvedChainsDependOnStoreContext.md)
+The [chain-context gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/ResolvedChainsDependOnStoreContext.md)
 records why a decompiler alias or standalone-store rejection does not justify
 forcing every chain into an unresolved mode.
 
-The [insertion-counter gotcha](../../Gotchas/Conversion/Solidworks/Archive/BrowserInsertionAdvancesReferenceCounterTwice.md)
+The [insertion-counter gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/BrowserInsertionAdvancesReferenceCounterTwice.md)
 records two native increments on one successful browser-node insertion path.
 This keeps model `f1560` separate from visible component and header activity
 counts. Its complete lifetime rule remains unfinished.
@@ -83,7 +83,7 @@ denials also fail the process.
 The first process revision failed in its reporting assertion because the
 standalone configuration grammar does not serialize the constructor's runtime
 owner field. The repaired check verifies the actual unit-component owner wire
-edge. The [owner-context gotcha](../../Gotchas/Conversion/Solidworks/Archive/ConfigurationOwnersNeedModelContext.md)
+edge. The [owner-context gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/ConfigurationOwnersNeedModelContext.md)
 records that failure and the correction; no extra archive field was added.
 
 [Remote native job 132799461617](https://github.com/TryUniCAD/Kit/actions/runs/43710059720/job/132799461617)

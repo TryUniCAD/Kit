@@ -12,7 +12,9 @@ from convert.adapters.solidworks.Core.AssemblyWriting.Measured.ReadHeldPerp impo
     KHeldPerpSchema,
     ReadHeldPerp,
 )
-from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import ReadMeasInput
+from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import (
+    ReadMeasInput,
+)
 from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasMap import ReadMeasMap
 from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasSha import ReadMeasSha
 from convert.adapters.solidworks.Core.Writing.Measured.MeasOracle import KOraclePart

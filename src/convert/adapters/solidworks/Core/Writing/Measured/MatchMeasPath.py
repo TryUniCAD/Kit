@@ -11,7 +11,11 @@ def MeasDiskPath(Locator: str, FailureText: str, AllowMacHome: bool) -> FilePath
     if OsName == "nt":
         return FilePath(Locator)
     NativePath = PureWindowsPath(Locator)
-    if AllowMacHome and PlatformName == "darwin" and NativePath.drive.casefold() == r"\\mac\home":
+    if (
+        AllowMacHome
+        and PlatformName == "darwin"
+        and NativePath.drive.casefold() == r"\\mac\home"
+    ):
         return FilePath.home().joinpath(*NativePath.parts[1:])
     raise ValueError(FailureText)
 
@@ -30,7 +34,9 @@ def MatchMeasPath(
     if AllowMacHome and type(FinalValue) is str and FinalValue == Locator:
         FinalValue = None
     try:
-        StagePath = ResolveWithin(FilePath(TargetValue).expanduser().absolute(), NativePath.parent)
+        StagePath = ResolveWithin(
+            FilePath(TargetValue).expanduser().absolute(), NativePath.parent
+        )
         Physical = GetStagedFinal(StagePath)
         if (
             str(Physical) != Expected
@@ -39,7 +45,10 @@ def MatchMeasPath(
                 FinalValue is not None
                 and (
                     not isinstance(FinalValue, (str, FilePath))
-                    or ResolveWithin(FilePath(FinalValue).expanduser().absolute(), NativePath.parent) != Physical
+                    or ResolveWithin(
+                        FilePath(FinalValue).expanduser().absolute(), NativePath.parent
+                    )
+                    != Physical
                 )
             )
         ):

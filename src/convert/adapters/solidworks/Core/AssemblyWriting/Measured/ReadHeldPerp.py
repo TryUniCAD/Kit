@@ -22,7 +22,9 @@ def ReadHeldPerp(ReceiptValue: dict[str, object]) -> dict[str, object]:
         ensure_ascii=False,
     ).encode("utf-8")
     if CalcSha(Encoded).hexdigest() != KHeldPerpSha:
-        raise ValueError("perpendicular publication requires authenticated held-out evidence")
+        raise ValueError(
+            "perpendicular publication requires authenticated held-out evidence"
+        )
     Receipt = ReadMeasMap(LoadJson(Encoded))
     Slots = ReadMeasRows(Receipt.get("slots"), 2)
     if (
@@ -38,5 +40,7 @@ def ReadHeldPerp(ReceiptValue: dict[str, object]) -> dict[str, object]:
         or Receipt.get("strict_source_and_saved_readbacks_passed") != 6
         or len(Slots) != 2
     ):
-        raise ValueError("perpendicular evidence requires both held-out native lifecycles")
+        raise ValueError(
+            "perpendicular evidence requires both held-out native lifecycles"
+        )
     return Receipt

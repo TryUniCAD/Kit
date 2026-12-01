@@ -98,9 +98,7 @@ def ReadWarmBody(
     EdgeValue: ChmfEdgeRead,
     KeysValue: tuple[KChmfRoleKey, ...],
 ) -> WarmChmfBody:
-    Payloads = DecodePartData(
-        Archive.require(KPartitionStream), KPartitionStream
-    )
+    Payloads = DecodePartData(Archive.require(KPartitionStream), KPartitionStream)
     if tuple(Payload.kind for Payload in Payloads) != ("partition", "deltas"):
         raise ValueError(
             "saved chamfer lacks the local partition and its delta companion"

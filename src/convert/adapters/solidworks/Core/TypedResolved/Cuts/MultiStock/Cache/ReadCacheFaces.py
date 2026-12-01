@@ -33,7 +33,5 @@ def ReadCacheFaces(
             or Surface.KindValue not in (50, 51)
         ):
             raise ValueError("saved stock face has alternate ownership or carrier")
-        Result[NativeId("face", FaceIndex + 1)] = NativeId(
-            "surface", SurfaceIndex + 1
-        )
+        Result[NativeId("face", FaceIndex + 1)] = NativeId("surface", SurfaceIndex + 1)
     return Result

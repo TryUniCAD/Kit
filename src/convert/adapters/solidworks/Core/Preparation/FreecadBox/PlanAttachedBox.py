@@ -48,7 +48,9 @@ def CheckAttachDoc(Document: CadDocument) -> None:
         DecodeNativeDoc,
     )
     if ArchiveDoc.to_json(indent=None) != Document.to_json(indent=None):
-        raise ValueError("FreeCAD attached box neutral owners disagree with its archive")
+        raise ValueError(
+            "FreeCAD attached box neutral owners disagree with its archive"
+        )
 
 
 # this intact source path is bounded to the measured legacy attachment inventory

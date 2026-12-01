@@ -105,7 +105,11 @@ def FinishMatRead(
         },
     )
     Result = ReplaceValue(
-        Document, source=Source, sketches=(SketchValue,), bodies=(BodyValue,), brep=BrepValue
+        Document,
+        source=Source,
+        sketches=(SketchValue,),
+        bodies=(BodyValue,),
+        brep=BrepValue,
     )
     Result.assert_valid()
     return ReplaceValue(Result, capabilities=InferCaps(Result))

@@ -38,7 +38,9 @@ def MatchPartMeas(Receipt: dict[str, object], Payload: bytes) -> TypeMap[str, ob
     Reports = MeasPhaseMap(Proof)
     Edited, Reopen = CheckMeasSlot(Reports, Label)
     if ProofSha not in KPartReportShas:
-        raise ValueError("native measurement requires authenticated standalone part evidence")
+        raise ValueError(
+            "native measurement requires authenticated standalone part evidence"
+        )
     return FreezeMapping(
         {
             KPartMeasureOpt: FreezeMapping(

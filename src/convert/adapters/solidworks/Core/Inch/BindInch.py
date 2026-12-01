@@ -1,5 +1,7 @@
 from __future__ import annotations as Annotations
-from convert.adapters.base.NativeEvidence import KUnresolvedInchDimension as KUnresolvedInchDimension
+from convert.adapters.base.NativeEvidence import (
+    KUnresolvedInchDimension as KUnresolvedInchDimension,
+)
 
 from dataclasses import replace as Replace
 from typing import Mapping
@@ -13,7 +15,6 @@ from convert.adapters.solidworks.Core.NativeScalar import NativeScalar
 
 # preserve the existing inch diagnostic import alongside its binding function
 __all__ = ("BindInch", "KUnresolvedInchDimension")
-
 
 
 # binary scalars preserve authored lengths when the display number is rounded
