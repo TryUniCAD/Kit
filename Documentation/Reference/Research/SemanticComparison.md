@@ -107,6 +107,10 @@ The [sketch-reference rule](../../Changes/Research/Readers/Comparison/SemanticSk
 Full B-rep, meshes, payloads and assembly graphs require separate comparison.
 Different inline and linked definitions remain different until their driving relationships have independent equivalence evidence.
 Constraint operands and closed-profile sequence are preserved.
+A closed-profile member identity must resolve to a typed entity in its own sketch.
+Inspect `profile_member_outside_sketch` for the member path and a digest of its declared target.
+Use the input hash and member path to find that operand in the original document.
+See the [profile ownership change](../../Changes/Research/Readers/Comparison/SemanticProfileMemberOwnership.md).
 
 For a changed pin, restore the intended immutable input or seal a new comparison request.
 For ambiguity, obtain distinguishing ownership or relationship evidence.
