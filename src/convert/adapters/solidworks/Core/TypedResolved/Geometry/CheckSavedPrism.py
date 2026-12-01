@@ -8,11 +8,17 @@ from interchange.geometry.Models.VectorSpace import SpaceVector
 
 
 # the typed source and the selected partition must agree on each directed face ring
-def SameRing(First: tuple[SpaceVector, ...], Second: tuple[SpaceVector, ...]) -> bool:
+def IsSameRing(First: tuple[SpaceVector, ...], Second: tuple[SpaceVector, ...]) -> bool:
     return len(First) == len(Second) and any(
         all(
-            Distance((Left.x, Left.y, Left.z), (Right.x, Right.y, Right.z)) <= 1e-7
-            for Left, Right in zip(First, Second[Index:] + Second[:Index], strict=True)
+            Distance(
+                (LeftPoint.x, LeftPoint.y, LeftPoint.z),
+                (RightPoint.x, RightPoint.y, RightPoint.z),
+            )
+            <= 1e-7
+            for LeftPoint, RightPoint in zip(
+                First, Second[Index:] + Second[:Index], strict=True
+            )
         )
         for Index in range(len(Second))
     )
@@ -30,7 +36,7 @@ def CheckSavedPrism(Actual: BrepModel, Expected: BrepModel) -> None:
         or Actual.bodies[0].region_ids != (Actual.regions[0].id,)
         or len(Actual.edges) != len(Expected.edges)
         or len(Actual.vertices) != len(Expected.vertices)
-        or any(len(Face.loop_ids) != 1 for Face in Actual.faces)
+        or any(len(FaceValue.loop_ids) != 1 for FaceValue in Actual.faces)
         or LinearPartBox(Actual) is None
         or Actual.validate(frozenset())
     ):
@@ -38,8 +44,10 @@ def CheckSavedPrism(Actual: BrepModel, Expected: BrepModel) -> None:
     Rings = ReadMassRings(Expected)
     ActualRings = ReadMassRings(Actual)
     Matches = tuple(
-        tuple(Index for Index, Other in enumerate(Rings) if SameRing(Ring, Other))
-        for Ring in ActualRings
+        tuple(
+            Index for Index, Other in enumerate(Rings) if IsSameRing(RingValue, Other)
+        )
+        for RingValue in ActualRings
     )
     if (
         len(Matches) != len(Rings)

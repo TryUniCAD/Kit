@@ -50,47 +50,71 @@ def ReadWorldBody(Nodes: Mapping[int, XmtNode]) -> XmtNode:
         Nodes, World.Integer("body"), 12, OwnerField="owner", OwnerValue=1
     )
     if len(BodyIds) != 1 or set(BodyIds) != {
-        Node.IndexValue for Node in Nodes.values() if Node.KindValue == 12
+        NodeValue.IndexValue
+        for NodeValue in Nodes.values()
+        if NodeValue.KindValue == 12
     }:
         raise ValueError("the active native world has no unique owned body")
-    Body = Nodes[BodyIds[0]]
-    if Body.Integer("body_type") != 1 or any(
-        Body.Integer(Name)
-        for Name in ("child", "ref_instance", "lattice", "mesh", "polyline")
+    BodyValue = Nodes[BodyIds[0]]
+    if BodyValue.Integer("body_type") != 1 or any(
+        BodyValue.Integer(FieldName)
+        for FieldName in ("child", "ref_instance", "lattice", "mesh", "polyline")
     ):
         raise ValueError("the active body has an unsupported representation")
-    return Body
+    return BodyValue
 
 
-# exact kernel face identities join the complete body to the selected neutral cache
-def ReadSavedBlindBody(
-    Archive: SldprtArchive,
-    Link: NativeLink,
-    Boss: ArchiveNode,
-    Sides: int,
-) -> tuple[SavedBlindBody, BrepModel]:
+# both cached and analytical reads require the unique configured atom and actual boss output
+def ReadSavedAtom(LinkValue: NativeLink, BossValue: ArchiveNode) -> ArchiveNode:
     if any(
         not Report.get("completed")
         or Report.get("missing_schemas")
         or Report.get("provisional_schemas")
-        for Report in (Link.ConfigValue.ReportValue, Link.ResolvedValue.ReportValue)
+        for Report in (
+            LinkValue.ConfigValue.ReportValue,
+            LinkValue.ResolvedValue.ReportValue,
+        )
     ):
         raise ValueError("saved blind body requires complete typed source grammar")
     Owners = tuple(
-        Root
-        for Root in Link.ResolvedValue.RootsValue
-        if Root is not None and Root.ClassValue.NameValue == "moExtrusion_c"
+        RootValue
+        for RootValue in LinkValue.ResolvedValue.RootsValue
+        if RootValue is not None and RootValue.ClassValue.NameValue == "moExtrusion_c"
     )
-    if len(Owners) != 1 or Owners[0] is not Boss:
+    if len(Owners) != 1 or Owners[0] is not BossValue:
         raise ValueError("saved blind body has no unique extrusion root")
-    Atom = ReadMgrAtom(Link)
-    if ReadOutputAtom(Boss) is not Atom:
+    AtomValue = ReadMgrAtom(LinkValue)
+    if ReadOutputAtom(BossValue) is not AtomValue:
         raise ValueError(
             "the selected extrusion output is a different configured body atom"
         )
-    FeatureId = NativeNodeId(Boss)
-    Start, End = Atom.StartOffset, Atom.EndOffset
-    Stream = Link.ConfigName + "-Partition"
+    FeatureId = NativeNodeId(BossValue)
+    AtomId = AtomValue.FieldsValue.get("f140")
+    Producer = AtomValue.FieldsValue.get("f12c")
+    Modifier = AtomValue.FieldsValue.get("f130")
+    if (
+        type(AtomId) is not int
+        or AtomId <= 0
+        or type(Producer) is not int
+        or type(Modifier) is not int
+        or Producer != FeatureId
+        or Modifier != FeatureId
+    ):
+        raise ValueError("the configured body atom does not identify its actual boss")
+    return AtomValue
+
+
+# exact kernel face identities join the complete body to the selected neutral cache
+def ReadSavedBody(
+    Archive: SldprtArchive,
+    LinkValue: NativeLink,
+    BossValue: ArchiveNode,
+    Sides: int,
+) -> tuple[SavedBlindBody, BrepModel]:
+    AtomValue = ReadSavedAtom(LinkValue, BossValue)
+    FeatureId = NativeNodeId(BossValue)
+    Start, EndOffset = AtomValue.StartOffset, AtomValue.EndOffset
+    Stream = LinkValue.ConfigName + "-Partition"
     Source = Archive.require(Stream)
     Payloads = DecodePartData(Source, Stream)
     if tuple(Value.kind for Value in Payloads) != ("partition", "deltas"):
@@ -100,37 +124,42 @@ def ReadSavedBlindBody(
     Nodes = ReadActiveNodes(Payloads[0].data)
     CheckXmtGraph(Nodes)
     ReadHistMarks(Payloads[1].data, Nodes)
-    Body = ReadWorldBody(Nodes)
-    CheckXmtAttrs(Nodes, Body)
-    CheckBodyTags(Atom, FeatureId, Nodes, ReadBodyAttrs(Nodes, Body))
-    Faces = ReadBodyFaces(Nodes, Body, Sides + 2)
+    BodyValue = ReadWorldBody(Nodes)
+    CheckXmtAttrs(Nodes, BodyValue)
+    CheckBodyTags(AtomValue, FeatureId, Nodes, ReadBodyAttrs(Nodes, BodyValue))
+    Faces = ReadBodyFaces(Nodes, BodyValue, Sides + 2)
     if set(Faces) != {
-        Node.IndexValue for Node in Nodes.values() if Node.KindValue == 14
+        NodeValue.IndexValue
+        for NodeValue in Nodes.values()
+        if NodeValue.KindValue == 14
     }:
         raise ValueError("saved blind body does not own every active face")
     Geometry = DecodeBrepModel(Payloads[0].data)
     if (
         Start is None
-        or End is None
-        or not 0 <= Start < End <= len(Archive.require(Link.ConfigName))
+        or EndOffset is None
+        or not 0 <= Start < EndOffset <= len(Archive.require(LinkValue.ConfigName))
         or Geometry is None
-        or {Face.id for Face in Geometry.faces}
+        or {FaceValue.id for FaceValue in Geometry.faces}
         != {NativeId("face", Index + 1) for Index in Faces}
     ):
         raise ValueError(
             "saved blind body has no exact archive span or decoded face roster"
         )
-    AtomId = Atom.FieldsValue["f140"]
+    AtomId = AtomValue.FieldsValue["f140"]
     if type(AtomId) is not int:
         raise ValueError("saved blind body has no typed atom scalar")
     return (
         SavedBlindBody(
             FeatureId,
             AtomId,
-            Body.IndexValue,
+            BodyValue.IndexValue,
             (
                 ProvenanceSpan(
-                    Link.ConfigName, Start, End - Start, "typed-native-body-atom"
+                    LinkValue.ConfigName,
+                    Start,
+                    EndOffset - Start,
+                    "typed-native-body-atom",
                 ),
                 ProvenanceSpan(Stream, 0, len(Source), "native-body-partition"),
             ),

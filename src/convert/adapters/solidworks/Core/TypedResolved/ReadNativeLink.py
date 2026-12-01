@@ -12,7 +12,7 @@ from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
 
 # public semantic reads must enter through the same proven configuration and resolved alias chain
 def ReadNativeLink(
-    Archive: SldprtArchive, ConfigId: int | None, *, ReadSource: bool = False
+    Archive: SldprtArchive, ConfigId: int | None, *, ReadSource: bool | None = False
 ) -> NativeLink:
     VersionValue = ContainerMo(Archive.streams)
     if (
@@ -31,11 +31,13 @@ def ReadNativeLink(
     )
     ConfigValue = ReadConfigMut(Archive.require(ConfigName), VersionValue, HeaderValue)
     ManagerValue = ReadCmgrMut(Archive.require("Contents/CMgr"), VersionValue)
+    ContextValue = MakeLinkContext(ConfigValue, ManagerValue)
+    SourceValue = ContextValue["cmgr_f658"] == 1 if ReadSource is None else ReadSource
     ResolvedValue = ReadResolvedMut(
         Archive.require(StreamName),
         VersionValue,
         ConfigValue.MapValue,
-        MakeLinkContext(ConfigValue, ManagerValue),
-        ReadSource=ReadSource,
+        ContextValue,
+        ReadSource=SourceValue,
     )
-    return NativeLink(ConfigValue, ResolvedValue, ConfigName, StreamName)
+    return NativeLink(ConfigValue, ResolvedValue, ConfigName, StreamName, SourceValue)

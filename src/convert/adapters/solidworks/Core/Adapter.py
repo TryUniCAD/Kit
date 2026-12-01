@@ -176,6 +176,7 @@ from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
     ColdRectangle,
+    KCacheStation,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineSketch import LineSketch
 from convert.adapters.solidworks.Core.TypedResolved.OriginOwner import (
@@ -203,7 +204,10 @@ from convert.adapters.solidworks.Core.Native import (
 )
 from convert.adapters.solidworks.Core.Cut.CutDocument import ProjectCutDoc
 from convert.adapters.solidworks.Core.Cut.CutEqProjection import ReadCutArchive
-from convert.adapters.solidworks.Core.Partition.ActivePartition import ReadActivePart
+from convert.adapters.solidworks.Core.Partition.ActivePartition import (
+    ActivePartition,
+    ReadActivePart,
+)
 from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyFolder
 from convert.adapters.solidworks.Core.Partition.PartTopology import (
     ActivePartMass,
@@ -391,38 +395,14 @@ def ReadNativePart(
     Payloads, PayloadDiags, ColdBrep = PartBrepData(
         Archive, Model, Settings, SketchValues
     )
-    Candidate = (
-        FindLocalOwner(Model)
-        if Settings.include_brep
-        and not Settings.extract_raw_brep
-        and Model.active_configuration_id == 0
-        and len(ConfigValues) == 1
-        and not PayloadDiags
-        else None
+    BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
+        Archive,
+        Model,
+        Settings,
+        Payloads,
+        ColdBrep,
+        AllowLocal=len(ConfigValues) == 1 and not PayloadDiags,
     )
-    ActivePart = (
-        ReadActivePart(
-            Payloads,
-            Model.active_configuration_id,
-            TypedBodyId(Model) if ColdBrep is None else None,
-            (Record.name for Record in Archive.records),
-        )
-        if Candidate is None
-        else None
-    )
-    if ActivePart is not None or ColdBrep is not None:
-        BrepValue, LocalOwner, LocalDiag = (
-            ActivePart.ModelValue if ActivePart is not None else ColdBrep,
-            None,
-            None,
-        )
-    else:
-        BrepValue, LocalOwner, LocalDiag = TypedBrep(
-            Payloads,
-            LocalOwner=Candidate,
-            GroupData=Archive.get(KLocalBodyStream) if Candidate is not None else None,
-            Strict=Settings.strict,
-        )
     SolidOpIds = frozenset(
         (
             FeatureId(Operation.object_id)
@@ -572,6 +552,52 @@ def ReadNativePart(
     return RetainSource(WithPartProps(DocValue, Archive), DataValue)
 
 
+# physical and derived solids share one selection before the part body receives provenance
+def SelectPartBrep(
+    Archive: SldprtArchive,
+    Model: NativeModel,
+    Settings: ReadOptions,
+    Payloads: tuple[BrepPayload, ...],
+    ColdBrep: BrepModel | None,
+    *,
+    AllowLocal: bool,
+) -> tuple[
+    BrepModel | None, NativeFeature | None, DiagValue | None, ActivePartition | None
+]:
+    Candidate = (
+        FindLocalOwner(Model)
+        if Settings.include_brep
+        and not Settings.extract_raw_brep
+        and Model.active_configuration_id == 0
+        and AllowLocal
+        else None
+    )
+    ActivePart = (
+        ReadActivePart(
+            Payloads,
+            Model.active_configuration_id,
+            TypedBodyId(Model) if ColdBrep is None else None,
+            (Record.name for Record in Archive.records),
+        )
+        if Candidate is None
+        else None
+    )
+    if ActivePart is not None or ColdBrep is not None:
+        BrepValue, LocalOwner, LocalDiag = (
+            ActivePart.ModelValue if ActivePart is not None else ColdBrep,
+            None,
+            None,
+        )
+    else:
+        BrepValue, LocalOwner, LocalDiag = TypedBrep(
+            Payloads,
+            LocalOwner=Candidate,
+            GroupData=Archive.get(KLocalBodyStream) if Candidate is not None else None,
+            Strict=Settings.strict,
+        )
+    return BrepValue, LocalOwner, LocalDiag, ActivePart
+
+
 # cached payloads keep priority over geometry derived from a qualified cold archive
 def PartBrepData(
     Archive: SldprtArchive,
@@ -580,7 +606,11 @@ def PartBrepData(
     SketchValues: tuple[SketchData, ...],
 ) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None]:
     ColdBrep = None
-    if Settings.include_brep and not Settings.extract_raw_brep:
+    if (
+        Settings.include_brep
+        and not Settings.extract_raw_brep
+        and not any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
+    ):
         ColdBrep = ColdPrism(Model, KPartBodyId)
         if ColdBrep is None:
             ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)

@@ -28,9 +28,9 @@ writing to separate qualification.
 
 Run [the strict SDK discovery verifier](VerifySavedFrontBlindBody.py) with
 `--sdk`, `--discovery` pointing to the disclosed Author directory,
-`--p04` pointing to the locked baseline A and `--output` to an unused
+`--p04` pointing to the locked baseline A, `--cacheless` and `--cold` pointing to the pinned reader controls, and `--output` to an unused
 path. Two fresh SDK processes returned identical JSON, SHA-256
-`ec3ddfb6da88a24b906149731874b3b6d8614ceddff85e08d171f2c86f4e8fb7`.
+`69348442c3ad9a43d11b0bc50bbb5b481725a26f6c0fda42ae84a5443a4b30fb`.
 Both no-op captures, the depth and profile contrasts, and the custom-text
 control returned the five-line closed contour and an attached 7-face,
 15-edge, 10-vertex body. The baseline exposes driving D1 13.371 mm and
@@ -44,3 +44,22 @@ linkage. The SDK's design-only read independently retains the typed
 profile while excluding B-rep and its ownership annotation. The sealed
 acceptance fixture remained unopened during development. These are
 offline source read and refusal results.
+
+## Cacheless saved-source read
+
+The 31-stream generated research witness has SHA-256
+`995888f08384f1afa9b525daea4fe4aeb465abf513b0f0229de51cda71474186`.
+Its typed manager has the saved suffix `f658=1` even though both
+physical geometry stations are absent. The manager suffix selects the
+grammar. A unique configured atom, the exact boss output object, its
+producer and modifier fields, and the typed Front line loop and blind
+depth identify the analytical prism. The reader reports that geometry
+without a partition payload or partition provenance.
+
+The witness returns the same contour, depth and 7/15/10 topology as
+the disclosed original, with volume 9673.9185 mm³. Its existing
+optional property diagnostic is retained. The existing constrained
+cold control retains 6/12/8. Adding a zero-length, opaque, or truncated
+active station or a case-variant active or ghost station never reaches
+the analytical fallback. Native omission, full-source preservation,
+and generated writer acceptance remain separate checks.

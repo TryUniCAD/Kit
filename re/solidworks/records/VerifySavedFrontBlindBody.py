@@ -17,6 +17,8 @@ SOURCES = {
 }
 P04 = "c1986308375aaf68ebac6f8de61e70a47b9b33535c94271bab2e4bd00504c59d"
 PARTITION = "Contents/Config-0-Partition"
+CACHELESS = "995888f08384f1afa9b525daea4fe4aeb465abf513b0f0229de51cda71474186"
+COLD = "29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a"
 
 
 def sha(value):
@@ -68,6 +70,8 @@ def main():
     parser.add_argument("--sdk", type=Path, required=True)
     parser.add_argument("--discovery", type=Path, required=True)
     parser.add_argument("--p04", type=Path, required=True)
+    parser.add_argument("--cacheless", type=Path, required=True)
+    parser.add_argument("--cold", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     sys.path.insert(0, str(args.sdk.resolve() / "src"))
@@ -119,6 +123,43 @@ def main():
     if summary["linked"] or summary["atom"] is not None or summary["closed"] != discovery["closed"]:
         raise ValueError("design-only strict SDK read changed contour or attached excluded B-rep")
     rows["DesignOnly"] = summary
+
+    cacheless = read(args.cacheless, CACHELESS)
+    archive = SldprtArchive.from_bytes(cacheless)
+    if len(archive.streams) != 31:
+        raise ValueError("the cacheless witness has the wrong stream count")
+    row = inspect(cacheless)
+    if (
+        row["atom"] is not None or not row["linked"]
+        or row["active_partition_shas"] or row["spans"]
+        or row["shell_faces_edges_vertices"] != discovery["shell_faces_edges_vertices"]
+        or row["closed"] != discovery["closed"]
+        or row["parameters_mm"] != discovery["parameters_mm"]
+        or row["volume_mm3"] != discovery["volume_mm3"]
+    ):
+        raise ValueError("cacheless typed source failed derived readback")
+    rows["CachelessSavedSource"] = row
+    cold = inspect(read(args.cold, COLD))
+    if not cold["linked"] or cold["shell_faces_edges_vertices"] != [1, 6, 12, 8]:
+        raise ValueError("established cold reconstruction changed")
+    rows["EstablishedColdSource"] = cold
+    broken_stations = (
+        (PARTITION, b""),
+        (PARTITION, b"opaque partition"),
+        (PARTITION, original_streams[PARTITION][:-50]),
+        ("Contents/config-0-GHOSTPARTITION", b"opaque ghost partition"),
+        ("Contents/cOnfig-0-partition", b"opaque alternate active partition"),
+    )
+    for ordinal, (station, data) in enumerate(broken_stations):
+        malformed = BuildSldprt({**archive.streams, station: data}, Template=cacheless)
+        try:
+            broken = inspect(malformed)
+        except ValueError as exc:
+            broken = {"refusal": str(exc)}
+        else:
+            if broken["linked"] or broken["atom"] is not None:
+                raise ValueError(f"present cache station was bypassed: {station}")
+        rows[f"PresentStation{ordinal}"] = broken
     with args.output.open("x", encoding="utf-8", newline="\n") as output:
         json.dump(rows, output, indent=2, sort_keys=True)
         output.write("\n")
