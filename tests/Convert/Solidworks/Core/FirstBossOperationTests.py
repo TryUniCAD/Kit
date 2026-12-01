@@ -36,8 +36,14 @@ def AssertBaseBoss(Document: CadDocument) -> None:
     assert Boss.attributes["family_code"] == 320
     assert Boss.attributes["schema_code"] == 192
     assert isinstance(Boss.definition, ExtrudeFeature)
-    (Depth,) = (Value for Value in Document.parameters if Value.id in Boss.parameter_ids)
-    assert (Depth.value.value, Depth.value.unit, Depth.owner_id) == (12.0, "mm", Boss.id)
+    (Depth,) = (
+        Value for Value in Document.parameters if Value.id in Boss.parameter_ids
+    )
+    assert (Depth.value.value, Depth.value.unit, Depth.owner_id) == (
+        12.0,
+        "mm",
+        Boss.id,
+    )
     (Body,) = Document.bodies
     assert Body.final_feature_id == Boss.id
     assert Boss.provenance is not None and Boss.provenance.native_id == "34"
@@ -72,9 +78,14 @@ def TestScopedCut() -> None:
         Document.source.sha256
         == "c1986308375aaf68ebac6f8de61e70a47b9b33535c94271bab2e4bd00504c59d"
     )
-    Boss, Cut = (Step for Step in Document.feature_timeline if Step.operation is not None)
+    Boss, Cut = (
+        Step for Step in Document.feature_timeline if Step.operation is not None
+    )
     assert (Boss.operation, Cut.operation) == (BooleanOp.KJoin, BooleanOp.KCutOperation)
-    assert (Boss.attributes["operation_code"], Cut.attributes["operation_code"]) == (0, 2)
+    assert (Boss.attributes["operation_code"], Cut.attributes["operation_code"]) == (
+        0,
+        2,
+    )
     assert Cut.input_feature_ids == (Boss.id, "sldprt:feature:35")
     assert Cut.attributes["native_selection_references"] == ((34, 101),)
     (Body,) = Document.bodies
