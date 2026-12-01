@@ -38,3 +38,9 @@ helper collection and remaining review-process fixture gaps. Helpers no longer
 use the collected Check prefix, comments pagination has a recorded response, and
 Python subprocesses use safe-path mode to avoid importing sample source files.
 Current-head native process acceptance remains pending.
+
+Candidate 76e1f07e4b3caa0e868efa64bc4c190260b35c90 exposed two remaining
+fixture mismatches. Budget publication now checks the active $100 daily notice.
+Scoped packet cases compare reference completeness for descriptions containing
+links; missing source coverage remains checked separately through input_complete
+and its tamper rejection. Current candidate acceptance remains pending.

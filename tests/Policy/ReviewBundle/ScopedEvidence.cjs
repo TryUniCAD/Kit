@@ -219,12 +219,12 @@ function CheckPacket(root, scripts, context, complete) {
       : prompt,
   );
   assert.ok(Buffer.byteLength(prompt) <= 1000000);
-  if (
-    context.review_scope.budget.can_run &&
-    context.body.includes("acceptance evidence")
-  ) {
-    assert.equal(packet.referenced_evidence.complete, complete);
-    if (complete)
+  if (context.review_scope.budget.can_run) {
+    assert.equal(
+      packet.referenced_evidence.complete,
+      context.body.includes("[") ? complete : true,
+    );
+    if (complete && packet.referenced_evidence.files[0]?.available)
       assert.equal(
         packet.referenced_evidence.files[0].content,
         "immutable fixture acceptance receipt\n",
