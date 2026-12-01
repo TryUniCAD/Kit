@@ -94,7 +94,8 @@ Keep incomplete output as diagnostic evidence and continue the implementation wo
 
 For a filesystem error, check destination permissions, free space, and existing companion paths.
 For unsupported source content, preserve the source and report its format and feature family.
-For unqualified sketch supports, retain the native reference evidence before implementing a supported mapping.
+For a typed SOLIDWORKS rectangle support, keep the retained source bytes with the document.
+The SDK verifies the saved reference and principal datum frame before checking later writer requirements.
 Neither `allow_carrier=True` nor disabled model validation qualifies an unresolved source association.
 Stop before distributing an output that has no required acceptance evidence.
 
