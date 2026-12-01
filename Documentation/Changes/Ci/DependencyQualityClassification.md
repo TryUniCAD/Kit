@@ -1,0 +1,18 @@
+# Dependency quality classifications
+
+The owner authorized nine dependency-only CodeQL quality rules as advisory on
+1 December 2026. All security, first-party and unclassified findings still block.
+The query suites and original SARIF remain unchanged.
+
+The queue rebuilds pinned board assets and checks exact committed bytes. The
+bundle manifest binds the build source, package lock, assets and source map.
+Only lines exclusively mapped to one locked dependency qualify. Mixed, unmapped,
+unknown, stale or missing provenance fails closed. Findings with security tags
+or severity metadata never qualify. CodeqlEvidence artifacts retain original
+SARIF and CodeqlClassification.json with rule, location, message and dependency.
+
+Run `python3 -m tools.Security.Codeql.CheckFindings` against CodeqlResults after
+verifying the exact build. Existing process coverage checks dependency advisory,
+first-party/security blocking and missing/stale-map rejection. Static checks and
+locked asset generation pass locally; hosted classification and native queue
+acceptance remain pending. No local process cases have run.

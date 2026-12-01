@@ -1,0 +1,131 @@
+from typing import Any
+
+import json as JsonTools
+import os as OsTools
+import shutil as FileTools
+import subprocess as ProcessTools
+import sys as SysTools
+from pathlib import Path
+
+import pytest as Pytest
+
+
+# real classifier execution must retain security and first party gates despite an allowed dependency diagnostic
+@Pytest.mark.parametrize(
+    "CaseName",
+    (
+        "dependency",
+        "first-party",
+        "security",
+        "security-tag",
+        "stale",
+        "missing-map",
+        "unknown-rule",
+        "unmapped",
+        "stale-lock",
+    ),
+)
+def CheckClassifier(TmpPath: Path, CaseName: str) -> None:
+    RootPath = Path(__file__).resolve().parents[2]
+    Manifest = JsonTools.loads(
+        (RootPath / "Documentation/Planning/BundleManifest.json").read_text()
+    )
+    for FileName in ["Documentation/Planning/BundleManifest.json", *Manifest]:
+        Target = TmpPath / str(FileName)
+        Target.parent.mkdir(parents=True, exist_ok=True)
+        _ = FileTools.copyfile(RootPath / FileName, Target)
+    Bundle = TmpPath / "Documentation/Planning/Generated/Board.js"
+    Lines = Bundle.read_text().splitlines()
+    Needle = (
+        "var data = window.KitPlanning"
+        if CaseName == "first-party"
+        else "null !== pingedLanes"
+    )
+    LineValue = next(
+        Index for Index, TextValue in enumerate(Lines, 1) if Needle in TextValue
+    )
+    if CaseName == "unmapped":
+        LineValue = 1
+    RuleInfo = (
+        "js/code-injection"
+        if CaseName == "security"
+        else (
+            "js/unknown-quality"
+            if CaseName == "unknown-rule"
+            else "js/redundant-operation"
+        )
+    )
+    Sarif: dict[str, Any] = {
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "rules": [
+                            {
+                                "id": RuleInfo,
+                                "properties": {
+                                    "tags": (
+                                        ["security"]
+                                        if CaseName == "security-tag"
+                                        else []
+                                    )
+                                },
+                            }
+                        ]
+                    }
+                },
+                "results": [
+                    {
+                        "ruleId": RuleInfo,
+                        "level": "warning",
+                        "message": {"text": "Retained process fixture"},
+                        "locations": [
+                            {
+                                "physicalLocation": {
+                                    "artifactLocation": {
+                                        "uri": "Documentation/Planning/Generated/Board.js"
+                                    },
+                                    "region": {
+                                        "startLine": LineValue,
+                                        "endLine": LineValue,
+                                    },
+                                }
+                            }
+                        ],
+                    }
+                ],
+            }
+        ]
+    }
+    (TmpPath / "CodeqlResults").mkdir()
+    _ = (TmpPath / "CodeqlResults/Result.sarif").write_text(JsonTools.dumps(Sarif))
+    if CaseName == "stale-lock":
+        LockPath = TmpPath / "re/automation/Planning/Board/package-lock.json"
+        _ = LockPath.write_text(LockPath.read_text() + "\n")
+    if CaseName == "stale":
+        _ = Bundle.write_text(Bundle.read_text() + "\n")
+    if CaseName == "missing-map":
+        (TmpPath / "Documentation/Planning/Generated/BoardSourceMap.json").unlink()
+    Result = ProcessTools.run(
+        [SysTools.executable, "-m", "tools.Security.Codeql.CheckFindings"],
+        cwd=TmpPath,
+        env={**OsTools.environ, "PYTHONPATH": str(RootPath)},
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert (Result.returncode == 0) is (CaseName == "dependency"), (
+        Result.stdout + Result.stderr
+    )
+    if CaseName in ("stale", "missing-map", "stale-lock"):
+        assert not (TmpPath / "CodeqlClassification.json").exists()
+        return
+    Records = JsonTools.loads((TmpPath / "CodeqlClassification.json").read_text())
+    assert Records[0]["classification"] == (
+        "advisory" if CaseName == "dependency" else "blocking"
+    )
+    assert Records[0]["result"] == Sarif["runs"][0]["results"][0]
+    assert (
+        JsonTools.loads((TmpPath / "CodeqlResults/Result.sarif").read_text()) == Sarif
+    )
