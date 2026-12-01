@@ -142,6 +142,7 @@ flowchart LR
   ReviewerExecutionDeadline["ReviewerExecutionDeadline: Bound review execution and publish failures"]
   ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
   ReviewerDailyBudget100["ReviewerDailyBudget100: Raise the shared daily review allowance to one hundred dollars"]
+  ScopedChangedCodeApproval["ScopedChangedCodeApproval: Approve completed five point scoped changed code reviews"]
   ReaderWriterSwarmDelivery["ReaderWriterSwarmDelivery: Coordinate complete reader and writer implementation"]
   SwarmSolidworksClosure["SwarmSolidworksClosure: Implement SOLIDWORKS reader and writer semantic closure"]
   A04 --> SwarmSolidworksClosure
