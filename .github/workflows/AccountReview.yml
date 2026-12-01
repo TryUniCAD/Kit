@@ -415,7 +415,7 @@ jobs:
           permission-pull-requests: write
           permission-checks: write
       - name: Publish failed native report when the workflow did not complete
-        if: (needs.admit.outputs.allowed == 'true' && needs.budget.outputs.allowed == 'true' && contains(fromJSON('["failure", "cancelled"]'), needs.review.result)) || (needs.review.outputs.selected == 'true' && needs.review.outputs.ready == 'true' && needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true')
+        if: (needs.admit.outputs.allowed == 'true' && needs.budget.outputs.allowed == 'true' && contains(fromJSON('["failure", "cancelled"]'), needs.review.result)) || (needs.review.outputs.selected == 'true' && (needs.review.outputs.ready != 'true' || (needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true')))
         env:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
         run: python .github/scripts/Review/FailReview.py

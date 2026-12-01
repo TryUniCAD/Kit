@@ -12,6 +12,9 @@ limit. Failed or cancelled admitted reviews recover their input artifact even
 when job outputs are lost. Failures publish a native check and a deduplicated
 comment; unavailable input produces a comment after reauthorizing the original
 mention, without claiming a reviewed revision or issuing approval.
+Input preparation that selects a request but rejects its bundle also invokes
+failure publication, even when the preparation job returns successfully. Its
+original failed input check remains available with the rejection reason.
 
 The 120-cent per-review hard limit and 4000-cent daily limit remain independent.
 Longer execution does not authorize additional spending, omitted source coverage,
