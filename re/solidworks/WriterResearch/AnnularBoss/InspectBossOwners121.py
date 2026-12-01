@@ -89,7 +89,11 @@ def inspect_partition(archive, link, boss):
     mark = boss.FieldsValue["f3d0"]
     configuration_mark = link.ConfigValue.RootValue.FieldsValue["fe38"]
     source = archive.require(KPartitionStream)
-    active, delta = DecodePartData(source, KPartitionStream)
+    sections = DecodePartData(source, KPartitionStream)
+    if len(sections) != 2:
+        raise ValueError("the saved partition must contain one active and one rollback payload")
+    active = sections[0]
+    delta = sections[1]
     if (active.kind, delta.kind) != ("partition", "deltas"):
         raise ValueError("unexpected physical partition sections")
     selected, activation = ReadHistMarks(delta.data, ReadActiveNodes(active.data))
