@@ -15,6 +15,13 @@ KDepthEdit = (
     / "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-edit-depth_mm-12.SLDPRT"
 )
 
+# the independently authored right plane sketch separates the two saved datum owners
+KRightSketch = (
+    KRootPath
+    / "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-plane-yz.SLDPRT"
+)
+
+
 # the scoped cut keeps its own target and exercises the nonterminal example
 KScopedCut = (
     KRootPath
@@ -132,3 +139,27 @@ def TestScopedCut() -> None:
     (BodyItem,) = Document.bodies
     assert BodyItem.final_feature_id == CutStep.id
     assert BodyItem.name == "Body 1" and BodyItem.provenance is None
+
+
+# the system origin and the authored sketch use independent saved datum references
+def TestRightSketch() -> None:
+    FullRead = OpenDocument(KRightSketch, strict=True)
+    Design = OpenDocument(KRightSketch, strict=True, include_brep=False)
+    assert Design.source.sha256 == (
+        "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5"
+    )
+    assert FullRead.feature_timeline == Design.feature_timeline
+    (Origin,) = (
+        StepItem for StepItem in Design.feature_timeline if StepItem.name == "Origin"
+    )
+    (Sketch,) = Design.sketches
+    assert Origin.input_feature_ids == ("sldprt:feature:2",)
+    assert Sketch.support_plane_id == "sldprt:plane:4"
+    assert Origin.provenance is not None
+    SpanItem = Origin.provenance.spans[-1]
+    assert (
+        SpanItem.stream,
+        SpanItem.record_kind,
+        SpanItem.offset,
+        SpanItem.length,
+    ) == ("Contents/Config-0-ResolvedFeatures", "origin-support-reference", 5476, 4)

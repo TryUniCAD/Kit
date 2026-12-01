@@ -77,6 +77,13 @@ def AssertOwners(FullRead: CadDocument, Design: CadDocument) -> None:
         Sketch.id,
     )
     assert (BodyItem.name, BodyItem.final_feature_id) == (BossStep.name, BossStep.id)
+    (Origin,) = (
+        StepItem for StepItem in Design.feature_timeline if StepItem.name == "Origin"
+    )
+    assert Origin.id == "sldprt:feature:5"
+    assert Origin.input_feature_ids == ("sldprt:feature:2",)
+    assert Origin.provenance is not None
+    assert Origin.provenance.spans[-1].record_kind == "origin-support-reference"
     AssertNormal(FullRead)
     AssertNormal(Design)
     assert len(Sketch.closed_profile_entity_ids[0]) == 4

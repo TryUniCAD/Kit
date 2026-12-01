@@ -177,6 +177,10 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     ColdRectangle,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineSketch import LineSketch
+from convert.adapters.solidworks.Core.TypedResolved.OriginOwner import (
+    BindOrigin,
+    OriginOwner,
+)
 from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
     TypedProvenance,
 )
@@ -3591,6 +3595,7 @@ def Timeline(
     }
     SelectionIds = {Selection.id for Selection in Selections}
     PrincipalPlaneIds = {Plane.object_id for Plane in Model.planes if Plane.principal}
+    OriginLink = OriginOwner(Model)
     PreviousOperation: int | None = None
     Result: list[FeatureStep] = []
     for Order, Feature in enumerate(Model.features):
@@ -3598,6 +3603,9 @@ def Timeline(
         Sketch = SketchById.get(Feature.object_id)
         Inputs = TimelineInputs(
             Feature, Operation, Sketch, PlaneById, PrincipalPlaneIds, PreviousOperation
+        )
+        Inputs, Proof = BindOrigin(
+            OriginLink, Feature, OrderById, Inputs, OpProvenance(Feature, Operation)
         )
         Dependencies = tuple(
             (
@@ -3652,7 +3660,7 @@ def Timeline(
                 operation=OperationValue,
                 definition=BuildFeature(Feature, Operation, SketchById, PlaneById),
                 selection_ids=Selected,
-                provenance=OpProvenance(Feature, Operation),
+                provenance=Proof,
                 attributes=FrozenMapping(Attributes),
             )
         )

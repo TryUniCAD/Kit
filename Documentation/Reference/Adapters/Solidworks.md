@@ -228,6 +228,9 @@ the full reader derives its solid from the profile, support and blind depth.
 [Constrained boss geometry](../../Changes/Solidworks/Inspection/Parts/SolidworksConstrainedBossGeometry.md)
 The verified normal-axis selection points to the sketch that owns the profile.
 [Boss direction owner](../../Changes/Solidworks/Inspection/Parts/SolidworksBossDirectionOwner.md)
+For the same profile family, the system Origin timeline record keeps its saved
+principal datum dependency independently of the authored sketch support.
+[Origin datum dependency](../../Changes/Solidworks/Inspection/Parts/SolidworksOriginSupportOwner.md)
 
 The shared body reader uses the stored comparison field and archive
 conditions for ordinary branches. A fixed repeat uses its field

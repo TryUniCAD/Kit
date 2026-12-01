@@ -34,6 +34,53 @@ def target_document(request_bytes):
     return CadDocument.from_json(target), digest
 
 
+def graph_comparison(first, second):
+    if first.units != "mm" or second.units != "mm":
+        raise ValueError("P03 intent comparison requires millimetre documents")
+    return compare_documents(
+        first, second, dict.fromkeys(QUANTITIES, 0), "mm", "mm", 100000
+    )
+
+
+def source_comparisons(arguments, request, target, design, full, options):
+    if arguments.source is None and arguments.source_sha256 is None:
+        return None
+    if arguments.source is None or arguments.source_sha256 is None:
+        raise ValueError(
+            "P03 source and independently recorded source SHA-256 are both required"
+        )
+    evidence = bounded_json(request).get("source_evidence")
+    if (
+        not isinstance(evidence, dict)
+        or evidence.get("source_sha256") != arguments.source_sha256
+    ):
+        raise ValueError("P03 source SHA-256 differs from the request's bound source")
+    source = pinned_bytes(arguments.source, arguments.source_sha256, DOCUMENT_BYTES)
+    source_design = open_document(
+        source, include_brep=False, include_tessellation=False, **options
+    )
+    source_full = open_document(source, **options)
+    return {
+        "source_sha256": arguments.source_sha256,
+        "source_design_json_sha256": sha256(
+            source_design.to_json().encode("utf-8")
+        ).hexdigest(),
+        "source_full_json_sha256": sha256(
+            source_full.to_json().encode("utf-8")
+        ).hexdigest(),
+        "candidate_full_json_sha256": (
+            sha256(full.to_json().encode("utf-8")).hexdigest()
+            if full is not None
+            else None
+        ),
+        "source_to_target_intent": graph_comparison(source_design, target),
+        "source_to_candidate_design": graph_comparison(source_design, design),
+        "source_to_candidate_full": (
+            graph_comparison(source_full, full) if full is not None else None
+        ),
+    }
+
+
 def check_candidate(arguments):
     request = pinned_bytes(arguments.request, arguments.request_sha256, DOCUMENT_BYTES)
     candidate = pinned_bytes(
@@ -44,6 +91,7 @@ def check_candidate(arguments):
     try:
         full = open_document(candidate, **read_options)
     except ValueError as error:
+        full = None
         full_read = {"status": "refused", "reason": str(error)}
     else:
         full_read = {
@@ -55,10 +103,9 @@ def check_candidate(arguments):
     design = open_document(
         candidate, include_brep=False, include_tessellation=False, **read_options
     )
-    if target.units != "mm" or design.units != "mm":
-        raise ValueError("P03 intent comparison requires millimetre documents")
-    comparison = compare_documents(
-        target, design, dict.fromkeys(QUANTITIES, 0), "mm", "mm", 100000
+    comparison = graph_comparison(target, design)
+    source_report = source_comparisons(
+        arguments, request, target, design, full, read_options
     )
     return {
         "schema": "kit.research.solidworks.p03-candidate-intent.v1",
@@ -70,6 +117,7 @@ def check_candidate(arguments):
         ).hexdigest(),
         "candidate_full_read": full_read,
         "intent_comparison": comparison,
+        **({"source_comparisons": source_report} if source_report is not None else {}),
         "native_acceptance": "not_established",
     }
 
@@ -80,6 +128,8 @@ def main():
     parser.add_argument("--request-sha256", required=True)
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--candidate-sha256", required=True)
+    parser.add_argument("--source", type=Path)
+    parser.add_argument("--source-sha256")
     arguments = parser.parse_args()
     try:
         report = check_candidate(arguments)
@@ -89,6 +139,12 @@ def main():
     comparison = report["intent_comparison"]
     full_read = report["candidate_full_read"]
     equivalent = comparison["status"] == "equal_observed_graph"
+    if source_report := report.get("source_comparisons"):
+        equivalent = equivalent and all(
+            source_report[key] is not None
+            and source_report[key]["status"] == "equal_observed_graph"
+            for key in ("source_to_candidate_design", "source_to_candidate_full")
+        )
     return 0 if equivalent and full_read.get("brep_present") else 2
 
 

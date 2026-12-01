@@ -56,6 +56,16 @@ In the Windows Python 3.14.6 replay at native receipt construction revision `666
 
 Two separately authored history names, `Initial design name` and `Saved concept`, retained the same independent target title. In all three extended candidates only the two clear ModelHeader copies changed. The evidence manifest SHA-256 is `fceb4bc8abd4dbe4de6c5cc68c7af3b975429ba1d344dc0b4ef97b8dbe3a588d`. Wrong request digest, a changed source, a contradictory existing history name and an empty authored value refused before candidate publication. The existing SOLIDWORKS 2026 SP04.1 build `34.4.1.1011` depth-edit receipt applies to the original archive. The changed archives require independent native measurements. [Source-order native lifecycle](https://github.com/TryUniCAD/Kit/blob/653e7e38e1a105aeb067cd62a7e73c6c5bf9c9c2/Documentation/Changes/Research/Encoder/ConstrainedBoss/SolidworksConstrainedBossNativeLifecycle.md)
 
+## Source document sketch visibility
+
+The same P03 baseline stores `0` for the visible-sketch word, while the original source-order candidate stores `1`. The loader evidence below identifies the document-level state and distinguishes it from drawing or per-sketch display properties. The frozen strict public projections do not expose this header word.
+
+Call [`bind_source_sketch_visibility`](P03CandidateIntent/PartHistoryName.py) with the pinned request, digest and source bytes. It stores the typed source Boolean as `solidworks.model_header_visible_sketches`. The composer emits this state through the existing ModelHeader field owner. The history name and sketch visibility bind independently and in either order. The unextended request and the history-only request retain their existing candidate hashes.
+
+The offline source-order replay on Windows Python 3.14.6 changed only the signed four-byte word starting 16 bytes from the end of each clear ModelHeader copy. The visibility-only candidate is `7616a0a7298ff1dfaece5713c3a8268055c92efa47c2dfe34ac7e02c5b23c6b8` from request `cd52c23acad913f25a127242f061244b8e5efd26ce43b83d443a48c00cf6bd50`. The combined history and visibility candidate is `1671444ceb5828ca80d1d7d7676ed004b88f5e02fb8c741b0a0fb4154c56749f` from request `f394a6d40d3482c68cd9c9b774cc319f8337768f7f7b1a230626ad8b4c7f9140`. Independent authored Boolean controls reproduced each visibility word. The six successful process replays and their typed readback values are bound by manifest SHA-256 `de1b4ac15aac449039470ffb31e409db54832066ce6bad223ce38a065c137152`.
+
+A contradictory Boolean, a null or numeric value, a changed source and a wrong request digest failed validation. The new archive hashes require their own native open, edit and reopen measurements. The original source-order archive retains the existing receipt.
+
 ## Continuation and spatial frame
 
 Let **C** be the byte immediately after the self record's counted configuration-name string. The stream has 234 bytes from **C** in all 25 controls. The snapshot decodes the first 16 as the self-reference's configuration ID and three additional 32-bit fields, with little-endian layout `<iiIi`. All four are zero in the controls. The following offsets are relative to **C**.

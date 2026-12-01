@@ -38,3 +38,32 @@ The subsequent [constrained geometry reader](../../../Solidworks/Inspection/Part
 decodes the candidate's full neutral solid. Two fresh intent checks on that
 reader reported the same design graph differences and retained exit `2`.
 The new B-rep leaves the remaining source and target graph differences open.
+
+Supply `--source Source.SLDPRT --source-sha256 SOURCE_SHA256` to compare the
+original source with both candidate read modes and with the frozen intent.
+The source digest must match the request's original archive digest. The checker
+retains all comparison results. It requires both direct source comparisons to
+agree before it can return `0` in this mode.
+
+The [pinned graph observations](../../../../../re/solidworks/WriterResearch/P03CandidateIntent/P03GraphObservations.json)
+record the inputs, comparison code and reports from SDK revision `71b8b9dbdd`.
+Both direct reads match 57 nodes with zero unmatched nodes and zero reference
+differences. The same 65 reference differences appear when the original source
+is compared with the reduced intent. The intent omits default timeline rows,
+four saved corner points, two datum planes and the native direction selection.
+It also uses a linked extent where the strict native reads use an inline value.
+
+The direct comparison records four source-bound native ID changes and 19
+unresolved physical record differences. Full reads also differ in retained
+native payload capability because the candidate omits its saved partition.
+Unclassified native fields, retained bytes and physical record differences
+remain evidence gaps. The report does not qualify whole-source conversion.
+
+Two fresh runs produced identical expanded reports. The separate comparison
+CLI returned the same three graphs. The original intent-only report retained
+its exact digest. Missing pins, wrong pins and a substituted archive refused.
+
+The [Origin datum reader](../../../Solidworks/Inspection/Parts/SolidworksOriginSupportOwner.md)
+adds one saved dependency to both native reads. Their direct references still
+agree, and the reduced intent leaves that new edge unrepresented. The frozen
+65-difference report remains available for comparison.
