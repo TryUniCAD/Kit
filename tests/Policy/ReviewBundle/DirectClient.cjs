@@ -24,6 +24,7 @@ module.exports = async function (
   ];
   if (codexMode === "container")
     fs.mkdirSync(path.join(root, "ReviewCoverage"));
+  if (codexMode === "container") fs.mkdirSync(path.join(root, "ReviewAuth"));
   const receipt = path.join(
     root,
     codexMode === "container"
@@ -59,14 +60,16 @@ module.exports = async function (
           assert.equal(page.id, required[index]);
           assert.equal(page.start, offset);
           assert.deepEqual(
-            Buffer.from(page.content, "base64"),
+            page.encoding === "utf8"
+              ? Buffer.from(page.text, "utf8")
+              : Buffer.from(page.content, "base64"),
             source.subarray(page.start, page.end),
           );
           assert.equal(
             page.text,
             manifest.blobs[entry.oid].text
               ? source.subarray(page.start, page.end).toString("utf8")
-              : null,
+              : undefined,
           );
           if (page.next === null) {
             index++;
@@ -187,7 +190,7 @@ module.exports = async function (
             arguments: JSON.stringify({
               id: required[index],
               start: offset,
-              length: 4096,
+              length: 65536,
             }),
             status: "completed",
           };
@@ -292,6 +295,8 @@ module.exports = async function (
       "-c",
       'web_search="disabled"',
       "-c",
+      "tool_output_token_limit=131072",
+      "-c",
       `model_catalog_json=${JSON.stringify(catalog)}`,
       "-c",
       'model_provider="fixture"',
@@ -371,7 +376,7 @@ module.exports = async function (
         "--mount",
         `type=bind,src=${path.join(root, "ReviewCoverage")},dst=/coverage`,
         "--mount",
-        `type=bind,src=${path.join(root, "DirectAuth")},dst=/auth`,
+        `type=bind,src=${path.join(root, "ReviewAuth")},dst=/auth`,
         "--mount",
         `type=bind,src=${path.join(root, "ReviewOutput")},dst=/output`,
         "--env",
@@ -418,7 +423,7 @@ module.exports = async function (
         ? path.join(root, ".venv/bin/python")
         : "python3";
       const code =
-        "import json,os;import Runtime.RunProcess as r;r.ModelArguments=lambda _:json.loads(os.environ['FIXTURE_ARGS']);r.RunProcess({'bundle_sha256':os.environ['FIXTURE_DIGEST']},'Read every source',120)";
+        "import json,os;import Runtime.RunTurns as r;from Runtime.RunProcess import RunProcess;r.ModelArguments=lambda _:json.loads(os.environ['FIXTURE_ARGS']);RunProcess({'bundle_sha256':os.environ['FIXTURE_DIGEST']},'Read every source',120)";
       await new Promise((resolve, reject) => {
         const child = spawn(python, ["-c", code], {
           cwd: root,
@@ -455,6 +460,27 @@ module.exports = async function (
         scenario === "complete",
       );
       assert.ok(resumed);
+      const diagnosticText = fs.readFileSync(
+        path.join(root, "ReviewOutput/Diagnostics.json"),
+        "utf8",
+      );
+      const diagnostic = JSON.parse(diagnosticText);
+      assert.equal(diagnostic.process, "success");
+      assert.equal(diagnostic.report_available, true);
+      assert.ok(diagnostic.events["thread.started"] >= 2);
+      assert.ok(diagnostic.events.tool_calls > 0);
+      assert.ok(!diagnosticText.includes("fixture-first-incomplete"));
+      assert.ok(!diagnosticText.includes("thread_id"));
+      const usage = JSON.parse(
+        fs.readFileSync(path.join(root, "ReviewUsage/Usage.json")),
+      );
+      assert.ok(usage.attempts.length <= 2);
+      assert.ok(usage.reported_input_tokens > 0);
+      assert.ok(usage.reported_output_tokens > 0);
+      assert.equal(usage.usage_source, "session_token_count");
+      assert.ok(usage.attempts.every((attempt) => attempt.usage_complete));
+      assert.ok(!JSON.stringify(usage).includes("fixture-first-incomplete"));
+      assert.ok(!JSON.stringify(usage).includes("private account sentinel"));
       return receipt;
     }
     const events = await run(args);

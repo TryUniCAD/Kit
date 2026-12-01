@@ -1,41 +1,82 @@
 import subprocess as ProcessTools
+import time as TimeTools
 from tempfile import TemporaryFile
+from os import fdopen as OpenDescriptor, pipe as OpenPipe
+from threading import Thread
+
+from Runtime.Diagnostics.ReadEventsMut import ReadEventsMut
 
 from Runtime.CheckFailureMut import CheckFailureMut
+from Runtime.MonitorChildMut import MonitorChildMut
 from Runtime.ReadSessionMut import ReadSessionMut
+from Runtime.ReadTrace import ReadTrace
+from Runtime.ReadBudget import ReadBudget
+from Runtime.RecordUsage import RecordUsage
 
 
-# one client invocation must preserve its exact session identity and isolate diagnostic streams
+# live provider counters must stop expensive work while preserving safe usage and the exact review session
 def RunAttempt(
-    Current: list[str], Prompt: str, Timeout: float, Session: str | None
+    Current: list[str],
+    Prompt: str,
+    Timeout: float,
+    Session: str | None,
+    Counts: dict[str, int],
 ) -> str:
-    with TemporaryFile() as ErrorFile, TemporaryFile() as EventsFile:
+    BudgetNano = ReadBudget()
+    ReadHandle, WriteHandle = OpenPipe()
+    with (
+        TemporaryFile() as ErrorFile,
+        TemporaryFile() as EventsFile,
+        TemporaryFile() as UsageFile,
+        OpenDescriptor(ReadHandle, "rb") as EventFile,
+        OpenDescriptor(WriteHandle, "wb") as OutputFile,
+        TemporaryFile(mode="w+t") as PromptFile,
+    ):
+        PromptFile.write(Prompt)
+        PromptFile.seek(0)
+        Started = TimeTools.monotonic()
+        Outcome = "failed"
+        Reader = Thread(
+            target=ReadEventsMut,
+            args=(EventFile, Counts, EventsFile, UsageFile),
+            daemon=True,
+        )
+        Reader.start()
         try:
-            Result = ProcessTools.run(
+            with ProcessTools.Popen(
                 Current,
-                input=Prompt,
-                text=True,
-                check=False,
-                timeout=Timeout,
-                stdout=EventsFile,
+                stdin=PromptFile,
+                stdout=OutputFile,
                 stderr=ErrorFile,
+                text=True,
+            ) as ChildProcess:
+                Outcome = MonitorChildMut(
+                    Current, ChildProcess, Started, Timeout, BudgetNano
+                )
+                ReturnCode = ChildProcess.returncode
+            if ReturnCode:
+                ErrorFile.seek(0)
+                ErrorText = ErrorFile.read().lower()
+                if any(
+                    Marker in ErrorText
+                    for Marker in (
+                        b"session budget",
+                        b"budget exceeded",
+                        b"token budget exhausted",
+                        b"rollout budget exhausted",
+                    )
+                ):
+                    Outcome = "budget_exhausted"
+        finally:
+            OutputFile.close()
+            Reader.join()
+            RecordUsage(
+                UsageFile, TimeTools.monotonic() - Started, Outcome, ReadTrace()
             )
-        except ProcessTools.TimeoutExpired:
-            ProcessTools.run(
-                [
-                    "docker",
-                    "stop",
-                    "--time=10",
-                    Current[Current.index("--name") + 1],
-                ],
-                timeout=20,
-                check=False,
-                stdout=ProcessTools.DEVNULL,
-                stderr=ProcessTools.DEVNULL,
-            )
-            raise TimeoutError(
-                "Model exceeded its twenty minute execution safety limit"
-            ) from None
-        if Result.returncode:
-            CheckFailureMut(ErrorFile, Result.returncode)
+        if Outcome == "budget_exhausted":
+            raise RuntimeError("Review paused at its API-equivalent spending limit")
+        if Outcome == "timeout":
+            raise TimeoutError("Model exceeded its execution safety limit")
+        if ReturnCode:
+            CheckFailureMut(ErrorFile, ReturnCode)
         return ReadSessionMut(EventsFile, Session)

@@ -7,6 +7,12 @@ from Security.CheckModel import CheckModel
 
 # account execution permits only fixed isolation flags and constrained model configuration
 def ModelArguments(Runtime: dict[str, object]) -> list[str]:
+    BudgetCents = int(str(Runtime.get("budget_cents", 25)))
+    if not 1 <= BudgetCents <= 10000:
+        raise ValueError("Invalid review budget")
+    BudgetUnits = int(str(Runtime.get("budget_units", BudgetCents * 10000)))
+    if not 1 <= BudgetUnits <= BudgetCents * 10000:
+        raise ValueError("Invalid remaining review budget")
     EffortName = next(
         (
             Value
@@ -77,6 +83,12 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         "-c",
         f'service_tier="{ServiceName}"',
         "-c",
+        "features.rollout_budget={enabled=true,enforce_limit=true,limit_tokens="
+        + str(BudgetUnits)
+        + ",sampling_token_weight=5.0,prefill_token_weight=1.0,reminder_at_context_start=true,reminder_at_remaining_tokens=["
+        + (str(BudgetUnits // 5) if BudgetUnits > 5 else "")
+        + "]}",
+        "-c",
         'mcp_servers.review_source.command="node"',
         "-c",
         'mcp_servers.review_source.args=["/opt/kit-review/Reader.cjs","/sources","/coverage/Reads.jsonl","'
@@ -87,7 +99,7 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         "-c",
         'mcp_servers.review_source.enabled_tools=["inventory","read","search","references"]',
         "-c",
-        "tool_output_token_limit=32768",
+        "tool_output_token_limit=131072",
         "--ignore-user-config",
         "--ignore-rules",
         "--json",
