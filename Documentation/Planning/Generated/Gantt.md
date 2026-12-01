@@ -136,13 +136,29 @@ flowchart LR
   ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
   ReviewerContextBudget["ReviewerContextBudget: Bound review context and retain safe usage counters"]
   ReviewerAuthorizedLimits["ReviewerAuthorizedLimits: Authorize one-dollar reviews and forty-dollar daily pool"]
-  Pr403QueueSecurity["Pr403QueueSecurity: Repair PR 403 inherited queue security and process fixtures"]
+  Pr404QueueSecurity["Pr404QueueSecurity: Repair PR 404 queue gates and embedded assembly mesh filtering"]
   ReviewerSourcePages["ReviewerSourcePages: Reduce review round trips with larger bounded source pages"]
+  Pr403QueueSecurity["Pr403QueueSecurity: Repair PR 403 inherited queue security and process fixtures"]
   ReviewerBudgetCompletion["ReviewerBudgetCompletion: Budget sized review completion and one dollar twenty allowance"]
   ReviewerExecutionDeadline["ReviewerExecutionDeadline: Bound review execution and publish failures"]
   ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
   ReviewerDailyBudget100["ReviewerDailyBudget100: Raise the shared daily review allowance to one hundred dollars"]
   ScopedChangedCodeApproval["ScopedChangedCodeApproval: Approve completed five point scoped changed code reviews"]
+  Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
+  ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
+  ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
+  ReaderWriterSwarmDelivery["ReaderWriterSwarmDelivery: Coordinate complete reader and writer implementation"]
+  SwarmSolidworksClosure["SwarmSolidworksClosure: Implement SOLIDWORKS reader and writer semantic closure"]
+  A04 --> SwarmSolidworksClosure
+  A12 --> SwarmSolidworksClosure
+  SwarmFusionClosure["SwarmFusionClosure: Implement Fusion reader and writer semantic closure"]
+  A05 --> SwarmFusionClosure
+  A11 --> SwarmFusionClosure
+  SwarmSharedClosure["SwarmSharedClosure: Implement shared conversion and independent native verification"]
+  A03 --> SwarmSharedClosure
+  A06 --> SwarmSharedClosure
+  A08 --> SwarmSharedClosure
+  A13 --> SwarmSharedClosure
   A16-DecodedReadWrite20261127["A16-DecodedReadWrite20261127: Decoded SOLIDWORKS and Fusion SDK/CLI read write programme"]
   A04 --> A16-DecodedReadWrite20261127
   A05 --> A16-DecodedReadWrite20261127
@@ -161,10 +177,6 @@ flowchart LR
   A12-ColdCliParity20261127["A12-ColdCliParity20261127: Exact measured SOLIDWORKS cold read SDK/CLI parity"]
   A11-RimFilletRead20261127["A11-RimFilletRead20261127: Bounded constant top circular rim fillet reading"]
   A05c-FusionOffsetReader20261127["A05c-FusionOffsetReader20261127: Bounded signed offset circular SDK and CLI reader"]
-  Pr404QueueSecurity["Pr404QueueSecurity: Repair PR 404 queue gates and embedded assembly mesh filtering"]
-  Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
-  ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
-  ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
 ```
 
 Source gates and detailed child prerequisites remain binding.
