@@ -8,8 +8,8 @@ from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.ProofValues i
 KMetricRelative = 1e-8
 
 
-# the established absolute length allowance applies only to native centroid measurements
-KCentroidCm = 1e-8
+# the native length floor is used only for derived spatial measurements
+KLengthFloorCm = 1e-8
 
 
 # independently predict native physical properties from the evaluated cylinder and authored density
@@ -51,7 +51,7 @@ def CheckMeasures(
                 Expected,
                 rel_tol=0.0,
                 abs_tol=max(
-                    KCentroidCm,
+                    KLengthFloorCm,
                     Scale * KMetricRelative,
                     8 * UnitInLast(Expected),
                 ),
