@@ -66,3 +66,14 @@ The 2026-11-28 repair moves the existing reader entries in the backlog and autom
 The zero-offset refusal described by PR #395 applies to its frozen reader `91a73de348894a5791a51b977cd6fe0fe677a617`; this bounded SDK reader admits those qualified XY source semantics. Configured approval, fresh PR CI and merge-group acceptance remain separate requirements. Planning links and generated views are refreshed; remote project synchronization remains pending because project read access is unavailable.
 
 The repaired tree combines cleanly with that exact candidate, which subsequently became main as `2df599a77d33a9c994855766f4471d88539bf394`. The branch integrates it only after its verified merge. The complete predecessor campaign sections survive unchanged; SDK/CLI source, conversion integration cases and the sealed reader evidence remain byte-identical to reader head `27cf985620fe79b3d1b6642e77029935b57ce1b6`.
+
+Queue candidate `5d13419f2a4cc394ef91118010f543382a32f53e` retained the
+partial outcome for the legacy negative-offset control but changed its exact
+strict-refusal diagnostic. The unsupported-family branch now reuses the
+existing profileLocaltionType field refusal. The admitted family, malformed
+input guards and pinned corpus baseline are unchanged. A real reader-process
+case binds the exact rejection and partial/unverified receipt. All 53 selected
+reader-process, public SDK, CLI and malformed-archive integration cases passed
+in 100.48 seconds. Black, steering, Pyright and Mypy pass. The full 714-asset
+census and native queue acceptance remain pending on the fresh candidate.
+See the [corpus diagnostic gotcha](../../../Gotchas/Conversion/Fusion/Corpus/OffsetRefusalDiagnostics.md).
