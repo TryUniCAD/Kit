@@ -4,7 +4,7 @@ Observed 2026-12-01; contacts are PR authors, not inferred owners. Refresh live 
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
-| [#441](https://github.com/TryUniCAD/Kit/pull/441) | feat(fusion): extend strict reads and prepare model-only circular spans | Stephen316 | codex/fusion-closure-20261201 → feat/decoded-cad-read-write-20261127 (stack parent #397) |
+| [#441](https://github.com/TryUniCAD/Kit/pull/441) | feat(fusion): extend strict reads and verify measured circular spans | Stephen316 | codex/fusion-closure-20261201 → feat/decoded-cad-read-write-20261127 (stack parent #397) |
 | [#440](https://github.com/TryUniCAD/Kit/pull/440) | feat(solidworks): preserve boss ownership and measured readback | Stephen316 | codex/swarm-sw-semantic-closure → main |
 | [#439](https://github.com/TryUniCAD/Kit/pull/439) | fix: preserve directory conflicts during bundle overwrite | Stephen316 | codex/swarm-shared-sdk-cli-20261201 → main |
 | [#438](https://github.com/TryUniCAD/Kit/pull/438) | docs: record reader writer swarm delivery | Stephen316 | codex/swarm-reader-writer-registers → main |

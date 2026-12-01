@@ -95,6 +95,9 @@ It preserves both original reports and does not qualify later source revisions o
 The [publication admission checkpoint](../Changes/Planning/ReaderWriterPublicationVerification.md) records 38 selected SDK/CLI cases across retained attempts.
 The checked route still has no qualified native receipt.
 The SOLIDWORKS reader owns binary analysis separately from the shared native application's sole owner.
+The [measured progress checkpoint](../Changes/Planning/ReaderWriterMeasuredProgress.md) adds a passing 27-case SDK/CLI composition and independently checked native reports.
+It retains the unfinished input-handle alias repair, annular circle/profile/radial projection and saved-body ownership.
+Separate material-role diagnostics do not qualify the new blue/green production candidates.
 See the [delivery record](../Changes/Planning/ReaderWriterSwarmDelivery.md).
 
 ## B14-RecordDecodeCache: JSON reconstruction performance
