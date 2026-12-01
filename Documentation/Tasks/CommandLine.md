@@ -115,6 +115,7 @@ Meshes are refused because their model has no typed ownership link to a generato
 Use `kit decode` or the pinned research readers to inspect those unsupported semantics.
 It does not expose an option to bypass the output policy.
 An unsuccessful policy check preserves an existing destination through the SDK staging boundary.
+Fusion encoding refuses unsupported source attributes and source version extensions. [Fusion source extension guard](../Changes/Fusion/Adapter/FusionSourceExtensionGuard.md)
 
 A successful command reports writer evidence.
 It does not independently verify target-application opening, editing, or rebuilding.
