@@ -1137,6 +1137,7 @@ class NativeOperation(NativeOpFrame):
     instance_count: int | None = None
     spacing_mm: float | None = None
     archive_spans: tuple[tuple[int, int, str], ...] = ()
+    creates_base_body: bool = False
 
 
 # this definition exists because focused behavior needs one stable owner

@@ -3605,7 +3605,9 @@ def Timeline(
                 Operation.kind == "join"
                 and PreviousOperation is None
                 and ProfileValue is not None
-                and ProfileValue.TypedLines is not None
+                and (
+                    Operation.creates_base_body or ProfileValue.TypedLines is not None
+                )
                 and Operation.dependencies == (ProfileValue.object_id,)
             ):
                 OperationValue = BoolOperation.CREATE
