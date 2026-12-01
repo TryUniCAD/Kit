@@ -14,9 +14,16 @@ function ScopeReferences(manifest, request, root) {
       /\[[^\]\n]*\]\(([^)\n]+)\)|^ {0,3}\[([^\]\n]+)\]:\s*(\S+)|https:\/\/[^\s<>)]+/gm,
     ),
   ];
+  const definitions = new Set(
+    matches
+      .filter((match) => match[2])
+      .map((match) => ReferenceLabel(match[2])),
+  );
   const files = [];
   let used = 0;
-  let missing = Math.max(0, matches.length - 64);
+  let missing =
+    Math.max(0, matches.length - 64) +
+    [...requiredLabels].filter((label) => !definitions.has(label)).length;
   for (const match of matches.slice(0, 64)) {
     const href = (match[1] || match[3] || match[0])
       .trim()

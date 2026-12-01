@@ -16,3 +16,8 @@ colon-ended section label. Acceptance context can precede a link on another
 line or across a blank line. Carry that context through reference definitions
 even when the definitions appear in a later section. A subsequent neutral
 heading resets the section context.
+
+A required reference usage without a definition is missing evidence, even when
+the link inventory has no resolved destination. Count unmatched required labels
+independently of the destination inventory so a clean model verdict cannot
+qualify that packet for approval.

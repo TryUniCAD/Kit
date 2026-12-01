@@ -8,6 +8,8 @@ Classification also retains the surrounding paragraph and preceding section
 heading or colon-ended label, including across blank lines.
 Missing required targets block scoped approval independently of a clean model
 verdict. The new process cases await native queue execution.
+Required reference-style usages without definitions also count as missing
+evidence, even when no destination appears in the link inventory.
 
 Credential token acquisition and persistence have separate two-minute step limits.
 An admitted review that fails or is cancelled recovers its input independently of

@@ -26,6 +26,9 @@ function CheckEvidence(root, scripts, request) {
       true,
     ],
     ["Security.py", "[acceptance evidence][r]\n[r]: Missing.json", false],
+    ["Security.py", "[acceptance evidence][r]", false],
+    ["Security.py", "acceptance evidence [r]", false],
+    ["Security.py", "[acceptance evidence][]", false],
     ["Security.py", "acceptance evidence [r]\n[r]: Missing.json", false],
     [
       "Security.py",
