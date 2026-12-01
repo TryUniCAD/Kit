@@ -183,6 +183,35 @@ The original repository and worktrees remain preserved.
 Static loader analysis remains with the original SOLIDWORKS reader.
 All CAD application and runtime-debugger actions remain with the designated native owner.
 
+### Linked-reader and alias-repair verification
+
+The [linked-reader checkpoint](../../Changes/Planning/ReaderWriterLinkedReaderVerification.md)
+and [exact evidence record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityLinkedReaders.json)
+retain the newer compositions and original failures.
+The regular-file alias repair passed 38 selected process cases and refused four
+independent path/stream/handle/hard-link aliases before input reads or writes.
+
+A later 140-case selection passed 138 cases and retained two outdated P03 Join
+assertions. A newer targeted composition passed all 12 annular, centre, P03/P04
+and saved-material SDK/CLI checks. The whole 140-case selection was not rerun
+on that later tree. Four pinned annular archives passed 16 full/design/JSON/CLI
+reads, retaining circle chains, centre constraints, radius owners and separate
+saved Merge intent. Selected feature regions and saved-body partition ownership
+remain active work.
+
+The coordinator verified eight blue native receipt sets, six archives and eight
+ordered native lifetimes. Offline replay passed 22 geometry observations, 16
+candidate-material observations and four saved-material comparisons. The two
+remaining saved groups are legacy appearance and body texture mapping. Restored
+graphs retain two linked material identity differences. No publication receipt
+was issued. Independent green and new mapping-rule held-out evidence remains
+separate and pending in this checkpoint.
+
+The first subprocess failures selected an older editable checkout after a
+directory change. The new [CLI source-identity gotcha](../../Gotchas/Ci/Testing/CliSubprocessCanSelectAnotherCheckout.md)
+records the measured cause and absolute-path correction. Those failures remain
+retained and do not establish an intended-source regression.
+
 ## Deterministic encoder work
 
 The user assigned the first two-format encoder milestone to Codex on 2026-11-25.
