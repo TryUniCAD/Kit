@@ -69,17 +69,16 @@ The preceding empty-contour/cache proof reproduced its previous digest.
 
 ## Remaining owner measurements
 
-The source has populated `f4a8/f4b0/f4c0` body chooser branches in
-the space between the roster and end. D20 omits the third branch.
-The [bounded chooser records](ChooserAliases.md) verify the already
-allocated surface references, empty secondary and repeated face lists.
-Historical file creation, complete chooser and configuration links stay
-open. The independent distance display, the rest of the start/end
-objects, the authored base feature state, and volatile `f150/f154`
-end fields remain outside the emitter. The raw values of those
-two words differ among D19, ControlCircle and D20 at the same end
-shape. They supply no default or depth rule. The public writer still
-requires complete admitted semantics and revision-bound measurements.
+The [primary and companion chooser](PrimaryChooser.md) verifies the
+explicit D19 `f4a8/f4b0/f4c0` branch. D20 omits the third chooser.
+The [distance display](DistanceDisplay.md) covers the active driver,
+the following sketch-plane start and the outer extrusion return. The
+[terminal sequence](TerminalSequence.md) joins them with the roster,
+chooser and partition bridge on one archive map.
+Configuration links, authored base feature state, and the five end
+properties remain outside the composed emitter. The public writer
+still requires complete admitted semantics and revision-bound
+measurements.
 
 Use the already requested whole-sketch vs shaded annulus selection
 contrast to capture the reached chooser routes and same-file references

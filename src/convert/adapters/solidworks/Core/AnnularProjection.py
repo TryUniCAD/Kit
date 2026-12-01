@@ -12,6 +12,9 @@ from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Native import NativeModel
+from convert.adapters.solidworks.Core.TypedResolved.BindAnnBoss import BindAnnBoss
+from convert.adapters.solidworks.Core.TypedResolved.BindAnnCentre import BindAnnCentre
+from convert.adapters.solidworks.Core.TypedResolved.ExtrudeOwner import ExtrudeOwner
 from convert.adapters.solidworks.Core.TypedResolved.IndexFeatures import IndexFeatures
 from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
 from convert.adapters.solidworks.Core.TypedResolved.NativeNodeSpan import NativeNodeSpan
@@ -78,6 +81,8 @@ def ReadAnnOwners(
     Model: NativeModel, Archive: SldprtArchive, SketchValue: Sketch
 ) -> tuple[
     NativeLink,
+    ExtrudeOwner,
+    ArchiveNode,
     tuple[SketchEntity, ...],
     dict[str, tuple[ArchiveNode, ArchiveNode, SketchEntity]],
 ]:
@@ -90,7 +95,11 @@ def ReadAnnOwners(
     ):
         raise ValueError("sketch and extrusion do not own an ordinary annular profile")
     Owner = ReadExtrude(LinkValue, Features[Model.operations[0].object_id], Features)
-    if Owner.ProfileValue is not Profile or Owner.ParentsValue != (Profile,):
+    if (
+        Owner.IsReversed
+        or Owner.ProfileValue is not Profile
+        or Owner.ParentsValue != (Profile,)
+    ):
         raise ValueError("sketch and extrusion do not own an ordinary annular profile")
     NativeSketch = RequireNative(Profile.FieldsValue.get("pd_f80"), "sgSketch")
     Circles = ReadAnnChains(Profile, NativeSketch, SketchValue)
@@ -102,7 +111,7 @@ def ReadAnnOwners(
     ):
         raise ValueError("sketch and extrusion do not own an ordinary annular profile")
     Targets = ReadAnnTargets(NativeSketch, Circles)
-    return LinkValue, Circles, Targets
+    return LinkValue, Owner, NativeSketch, Circles, Targets
 
 
 # public sketch ids stay stable when the two resolved circle owners are attached
@@ -186,7 +195,9 @@ def ProjectAnnular(
     ):
         return Document
     try:
-        LinkValue, Circles, Targets = ReadAnnOwners(Model, Archive, SketchValue)
+        LinkValue, Owner, NativeSketch, Circles, Targets = ReadAnnOwners(
+            Model, Archive, SketchValue
+        )
         Parameters = {
             Parameter.id: Targets[Parameter.name]
             for Parameter in Document.parameters
@@ -209,7 +220,7 @@ def ProjectAnnular(
             return Document
     except (KeyError, TypeError, ValueError):
         return Document
-    return BindAnnSketch(
+    Projected = BindAnnSketch(
         Document,
         SketchValue,
         LinkValue,
@@ -219,3 +230,8 @@ def ProjectAnnular(
         BoundParameters,
         Rules,
     )
+    Projected = BindAnnCentre(Projected, LinkValue, NativeSketch)
+    try:
+        return BindAnnBoss(Projected, Owner, LinkValue)
+    except (ValueError, KeyError, TypeError):
+        return Projected

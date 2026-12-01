@@ -2,6 +2,7 @@ from hashlib import sha256 as HashBytes
 from json import dumps as DumpJson, loads as LoadJson
 from math import isclose as IsClose
 from pathlib import Path as FilePath
+from pytest import MonkeyPatch as PatchScope
 
 from convert import open_document as OpenDocument
 from interchange.document.Models.DocumentModel import CadDocument
@@ -17,6 +18,15 @@ KAnnularSource = (
 
 # neutral chains and edit references must address the same members
 def AssertAnnular(Document: CadDocument) -> None:
+    (BossStep,) = (
+        StepValue
+        for StepValue in Document.feature_timeline
+        if StepValue.kind == "extrusion"
+    )
+    assert BossStep.operation == "create"
+    assert BossStep.attributes["operation_code"] == 0
+    assert BossStep.attributes["solidworks.native_merge_request"] is True
+    assert BossStep.attributes["solidworks.configured_output_atom_id"] == 101
     (SketchValue,) = Document.sketches
     Circles = {
         Entity.attributes["object_index"]: Entity
@@ -53,7 +63,7 @@ def AssertAnnular(Document: CadDocument) -> None:
 
 
 # both public read modes must expose the same circle owners as the command line process
-def TestAnnularRead(TmpPath: FilePath) -> None:
+def TestAnnularRead(TmpPath: FilePath, MonkeyPatch: PatchScope) -> None:
     ArchiveData = KAnnularSource.read_bytes()
     assert HashBytes(ArchiveData).hexdigest() == (
         "2a9846fa9ddc882ef3b848dfc311a7859d102ab9fa7687769cdba88a7b510439"
@@ -67,10 +77,17 @@ def TestAnnularRead(TmpPath: FilePath) -> None:
                 include_brep=IncludeBrep,
             )
         )
-    CliResult = CliProcess(
-        TmpPath, "decode", str(KAnnularSource), "--from", "solidworks.sldprt"
-    )
+    AssertAnnular(ReadAnnularCli(TmpPath, MonkeyPatch))
+
+
+# the fresh cli must import the same checkout as the sdk assertions
+def ReadAnnularCli(TmpPath: FilePath, PatchValue: PatchScope) -> CadDocument:
+    with PatchValue.context() as Scope:
+        Scope.setenv("PYTHONPATH", str(FilePath(__file__).resolve().parents[4] / "src"))
+        CliResult = CliProcess(
+            TmpPath, "decode", str(KAnnularSource), "--from", "solidworks.sldprt"
+        )
     assert CliResult.returncode == 0, CliResult.stderr
     Report = LoadJson(CliResult.stdout)
     assert Report["partial"] is False
-    AssertAnnular(CadDocument.from_json(DumpJson(Report["document"])))
+    return CadDocument.from_json(DumpJson(Report["document"]))

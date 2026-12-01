@@ -8,7 +8,7 @@ import sys
 
 from convert import open_document
 from interchange.document.Models.DocumentModel import CadDocument
-from interchange.geometry.Models.GeometryCurves import CircleGeometry
+from interchange.geometry.Models.GeometryCurves import CircleGeometry, PointGeometry
 
 CASES = {
     "Discovery": {
@@ -69,7 +69,7 @@ def native_targets(case_root, case):
     require("ConcentricProfile" in reopened["boss_parents"], "native Boss lost its profile parent")
 
 
-def projection(document, case, expected):
+def projection(document, case, expected, expect_boss=False):
     (sketch,) = document.sketches
     circles = {entity.attributes["object_index"]: entity for entity in sketch.entities
                if isinstance(entity.geometry, CircleGeometry)}
@@ -91,6 +91,18 @@ def projection(document, case, expected):
                 f"public {role} radius binding differs")
         roles[role] = {"member": case[role], "references": len(refs)}
     require(match(params["depth_mm"].value.value, 16.5), "public blind depth differs")
+    if expected and expect_boss:
+        (boss,) = (step for step in document.feature_timeline if step.kind == "extrusion")
+        require(boss.operation == "create" and boss.attributes["operation_code"] == 0,
+                "the lone saved operation must create the first body")
+        require(boss.attributes["solidworks.native_merge_request"] is False
+                and boss.attributes["solidworks.configured_output_atom_id"] == 101,
+                "the saved boss merge request or configured output atom differs")
+        owner = boss.attributes["solidworks.native_merge_request_owner"]
+        require(owner["class"] == "moEndSpec_c" and owner["field"] == "f128"
+                and owner["end"] > owner["offset"],
+                "the raw request is missing its typed declaration")
+
     loops = [tuple(item) for item in sketch.closed_profile_entity_ids]
     required = [(circles[case["inner"]].id,), (circles[case["outer"]].id,)] if expected else []
     require(loops == required, "public ordered nested chains differ")
@@ -107,10 +119,40 @@ def cli_decode(source):
     return CadDocument.from_json(json.dumps(wire["document"]))
 
 
+def centre_projection(document, case, label):
+    (sketch,) = document.sketches
+    entities = {item.id: item for item in sketch.entities}
+    fixed = label == "Holdout"
+    (relation,) = (item for item in sketch.constraints if item.kind != "radius")
+    require(relation.kind == ("fixed" if fixed else "coincident"), "centre relation kind differs")
+    require(relation.parameter_id is None and not relation.suppressed, "centre relation is not live logical intent")
+    operands = [entities[reference.entity_id] for reference in relation.references]
+    require(len(operands) == (1 if fixed else 2), "centre relation operand count differs")
+    centre = operands[-1]
+    for point in operands:
+        require(isinstance(point.geometry, PointGeometry), "centre relation lost its actual point")
+        require((point.geometry.point.x, point.geometry.point.y) == case["centre"], "centre point coordinates differ")
+        require(point.construction, "centre helper was promoted to profile geometry")
+    require(centre.attributes["native_point_id"] == (0, 2) and centre.fixed is fixed, "shared centre identity differs")
+    require(len(relation.provenance.spans) == len(operands), "centre relation lacks complete typed operand provenance")
+    require(all(item.attributes["solidworks.center_sketch_entity_id"] == centre.id
+                for item in sketch.entities if isinstance(item.geometry, CircleGeometry)),
+            "both actual rings must name the same centre")
+    if not fixed:
+        peer = operands[0]
+        require(peer.id != centre.id and peer.fixed and peer.attributes["native_point_id"] == (3, 4)
+                and peer.attributes["native_origin_feature_id"] == 5
+                and peer.attributes["native_origin_point_slot"] == 0
+                and peer.attributes["native_origin_ghost_id"] == 10001, "coincidence lost its actual Origin owner")
+    return {"relation": relation.kind, "operands": [list(point.attributes["native_point_id"]) for point in operands]}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--native-root", type=Path, required=True)
     parser.add_argument("--expect", choices=("scope-missing", "profile-and-radial"), required=True)
+    parser.add_argument("--expect-centre", action="store_true")
+    parser.add_argument("--expect-boss", action="store_true")
     args = parser.parse_args()
     expected = args.expect == "profile-and-radial"
     result = {}
@@ -126,7 +168,11 @@ def main():
                 "sdk_design": open_document(data, source_format="solidworks.sldprt", strict=True, include_brep=False),
                 "cli": cli_decode(archive),
             }
-            phases[name] = {method: projection(value, case, expected) for method, value in reads.items()}
+            phases[name] = {method: projection(value, case, expected, args.expect_boss) for method, value in reads.items()}
+            if args.expect_centre:
+                reads["sdk_json"] = CadDocument.from_json(reads["sdk_design"].to_json())
+                for method, value in reads.items():
+                    phases[name].setdefault(method, {})["centre"] = centre_projection(value, case, label)
         result[label] = phases
     print(json.dumps({"expect": args.expect, "cases": result}, sort_keys=True))
 

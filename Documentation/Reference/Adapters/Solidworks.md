@@ -245,6 +245,13 @@ arc. The sketch loops preserve contour order. Selected region and terminal
 body ownership remain separate evidence requirements.
 [Annular sketch ownership](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularSketchOwnership.md)
 
+The reader also preserves the measured shared centre relation and its
+native point identity. A lone annular Boss with a proven configured solid
+output projects as creation, and its original Merge request stays attached
+to the source feature.
+[Centre relation](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularCentreRelations.md)
+[Annular first-body operation](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularBossOperation.md)
+
 When a complete typed property manager contains a key-zero file owner and an
 empty cut-list owner, inspection records that proof in the property status.
 The literal property export guard still applies until the full owner chain qualifies.
