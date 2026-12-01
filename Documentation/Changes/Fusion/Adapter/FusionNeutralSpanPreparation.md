@@ -11,3 +11,5 @@ The strict circular-span projection currently exposes the result through the bod
 Preparation runs without Fusion and reports vendor loadability and application usability as unverified. SDK writing and `kit convert` continue to enforce their current native writer policy.
 
 The 17 focused SDK and CLI integration cases passed on Python 3.14.6. They check exact candidate digest and native cap fields, strict readback of custom material and all four owners, and destination safety for unsupported data, malformed ownership, a signed-zero taper contradiction, and attempts to use the ordinary writer. The [native control plan](../../../../re/Fusion/SwarmSpanNativeAudit/SpanPreparation/Plan.json) freezes separate discovery and holdout inputs for future application measurements. Separate candidates and controls are required when the [Fusion color API uses lower precision than the input](../../../Gotchas/Conversion/Fusion/Materials/FusionByteColorControlPrecision.md).
+
+See [body material correspondence](FusionSpanMaterialCorrespondence.md) for the exact neutral-to-native mapping and the difference between material record identity and inherited appearance.

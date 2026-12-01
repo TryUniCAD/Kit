@@ -24,3 +24,5 @@ Use receipt schema `fusion-span-native-proof-v1` with `model_sha256`, `candidate
 | `ControlAfter` | `ControlAfter.f3d` |
 
 Probe 1 edits `d1` and probe 2 edits `d3`. Preserve the exact compact neutral JSON hash, all native lifetimes, both independently created controls, and the original generated archive across the full sequence. [Receipt qualification gotcha](../../../Gotchas/Conversion/Fusion/State/FusionReceiptDigestsNeedQualification.md)
+
+See [body material correspondence](FusionSpanMaterialCorrespondence.md) for the admitted material fields and separate native inheritance evidence.

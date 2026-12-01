@@ -1,5 +1,6 @@
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanBody import CheckSpanBody
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanEdge import CheckSpanEdge
+from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanMat import CheckSpanMat
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanRoot import CheckSpanRoot
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanShape import (
     CheckSpanShape,
@@ -70,3 +71,4 @@ def CheckSpanRead(
         ReadSpanModel(Projection, Native=True), Request, "prepared circular span"
     )
     CheckSpanEdge(Model, Projection)
+    CheckSpanMat(Model, Projection)
