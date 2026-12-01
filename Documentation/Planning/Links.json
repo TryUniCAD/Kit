@@ -490,10 +490,11 @@
       "Source": "Documentation/Changes/Review/Context/CompleteReviewInputs.md",
       "Branch": "fix/reviewer-complete-context-root-20261129",
       "Exit": "All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately",
-      "Blocker": "Four-PR merge cycle: #385 merged; #416 candidate cfd57b54e0108a0dca1bcb7005cd0ffef70354df reported seven remaining path findings; explicit storage-capability construction now passes host/container/real-client regression (35.37s), refreshed CI/review and native scan acceptance pending; #411/#412 await integration; native project sync lacks read:project",
+      "Blocker": "Four-PR merge cycle: #385 merged at 7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61; #416 merged at 54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e after native queue acceptance; #411 and #412 integration, current-head CI/review and queue acceptance pending; authenticated deployment and native project sync remain unverified (token lacks read:project)",
       "Evidence": "Documentation/Changes/Review/Context/CompleteReviewInputs.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/416",
-      "VerificationRevision": "6f4ce46781a55b6de825d9486928b84994bc7531"
+      "VerificationRevision": "6f4ce46781a55b6de825d9486928b84994bc7531",
+      "MergeRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e"
     },
     {
       "Id": "CaptureRpcRecovery",
@@ -1381,7 +1382,9 @@
       "Agent": "T3 Code Codex session 7c7c9f21-c0a8-4401-9e6b-f585d2f09669",
       "Runner": "OpenAI",
       "Parent": "A11b",
-      "Dependencies": ["A05"],
+      "Dependencies": [
+        "A05"
+      ],
       "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
       "Branch": "codex/fusion-generated-snapshot",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/318",
@@ -1398,7 +1401,9 @@
       "Agent": "T3 Code Codex session t3-200d02f6-b33e332937145a5b; bounded PR 344 integration repair",
       "Runner": "OpenAI",
       "Parent": "A05",
-      "Dependencies": ["A05"],
+      "Dependencies": [
+        "A05"
+      ],
       "Source": "re/Fusion/LegacyBodyAppearance/Task.md",
       "Area": "Fusion",
       "Branch": "codex/fusion-legacy-appearance-descriptor",
@@ -1781,6 +1786,55 @@
       "Evidence": "re/Fusion/OffsetAdmission20261127/README.md",
       "ParentTask": "A05",
       "ProjectSync": "Pending project read access; existing remote claims unchanged; delivery PR assignee jdharcourt verified"
+    },
+    {
+      "Id": "Pr404QueueSecurity",
+      "Name": "Repair PR 404 queue gates and embedded assembly mesh filtering",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
+      "Branch": "codex/solidworks-assembly-tessellation",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/404",
+      "Exit": "Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required",
+      "Blocker": "Owner authorized dependency-only quality classification on 2026-12-01 after candidate 8e350914e2d05555fd1fd2138dedc0d949eaa1aa reported 57 dependency findings. Exact rebuilt source-map ownership, security/first-party fail-closed classifier and original SARIF receipts implemented; process coverage added; static verification and hosted queue acceptance pending; native project synchronization unavailable"
+    },
+    {
+      "Id": "Pr405QueueSecurity",
+      "Name": "Repair native dispatch queue security and integration findings",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
+      "Branch": "codex/solidworks-native-com-accessors",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/405",
+      "Exit": "Current-head PR checks and configured approval pass; inherited CodeQL, stale planning, authentication-output and service-tier fixture failures repaired; fresh candidate acceptance remains required after requeue",
+      "Blocker": "Remote verification pending; configured review stopped at its unchanged 25-cent spending limit; native project synchronization unavailable"
+    },
+    {
+      "Id": "ReviewRuntimeScannerIntegration",
+      "Name": "Integrate shared runtime isolation flags with complete source delivery",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [
+        "ReviewerCompleteInputs20261129"
+      ],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewRuntimeScanFindings.md",
+      "Branch": "fix/review-runtime-scan-findings",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/411",
+      "Exit": "Production isolation flags preserve direct MCP source/coverage mounts and model validation; real container and source delivery process checks pass; current-head configured approval, all PR CI and native queue acceptance pass",
+      "VerificationRevision": "9a12a61abcd43844fdba92f48ae044bb7d589c9c",
+      "Verification": "Shared-flag container smoke plus trust-export processes: 3 passed in 1.15s; immutable bundle and real Codex direct MCP container regression: 1 passed in 23.92s; scoped Black, steering and Pyright passed",
+      "Blocker": "Current-head remote CI, configured review and native queue acceptance pending; native project sync lacks read:project"
     }
   ],
   "Dependencies": {
