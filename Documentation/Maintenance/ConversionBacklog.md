@@ -86,6 +86,8 @@ The collision snapshot records refreshed forge states and exact head/base revisi
 A branch implementation is distinct from integrated production support.
 Each new delivery retains missing source semantics, native evidence and held-out requirements explicitly.
 B02–B07 remain unfinished until their own acceptance conditions pass.
+The [compatibility refresh](../Changes/Planning/ReaderWriterCompatibilityRefresh.md) records 152 passing checks on exact newer source revisions and preserves the earlier 137-check record.
+Selected native edit evidence and research constructors retain their own narrower qualification limits.
 See the [delivery record](../Changes/Planning/ReaderWriterSwarmDelivery.md).
 
 ## B14-RecordDecodeCache: JSON reconstruction performance

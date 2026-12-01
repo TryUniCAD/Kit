@@ -54,12 +54,22 @@ The active packages are [shared PR #437](https://github.com/TryUniCAD/Kit/pull/4
 Superseded PRs #438 and #439 are closed after exact Git-blob preservation checks.
 The user authorized pushes and requested larger coherent commits.
 No merge, queue enrollment or auto-merge is authorized.
+The user's later instruction limits further automated review requests to necessary use; reviewer configuration and repository protections remain unchanged.
 
 The [compatibility record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json) pins three implementation heads, the composed source tree and report hash.
 All 137 selected real SDK, CLI, registry and comparison integration checks passed in 263.29 seconds on native Windows.
 No source conflict occurred, and the composed tree stayed unchanged through verification.
-This result does not establish a merged revision, general native writing or cross-format acceptance.
+The [compatibility refresh](ReaderWriterCompatibilityRefresh.md) adds constrained-solid and profile-publication coverage on the newer three-way composition.
+All 152 selected checks passed, and the original 137-check evidence remains unchanged.
+Neither result establishes a merged revision, general native writing or cross-format acceptance.
 
 The coordinator independently matched the four raw Fusion cuboid stage hashes and normalized receipt against the committed run record.
 That result covers one exact same-format candidate and its independently driven height edit.
-Broader native probes, source-free construction, complete source preservation, held-outs and configured approval remain unfinished.
+The exact SOLIDWORKS candidate `29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a` passed width and height edits, restoration and fresh reopens in ten normally exited stages.
+Its four saved states were checked with pinned SDK `c0a401a607759fb0c2589647c2a22af65ebb7ce1`.
+The coordinator inspected the [committed lifecycle report](https://github.com/TryUniCAD/Kit/blob/0be0305a60a69158c356b9ba5718206172cfec7d/re/solidworks/measurements/2026/P03WidthHeightLifecycle.json); this does not transfer acceptance to the newer history-owner archive or current production SDK.
+
+Fusion PR #441 at `5cde3c1df2a4cb9ec84dd1699aa7adc31a389c06` records a [direct-owned circular constructor](https://github.com/TryUniCAD/Kit/blob/5cde3c1df2a4cb9ec84dd1699aa7adc31a389c06/re/Fusion/SourceFreeSpanEdit/DirectOwned.md).
+Six offline candidates and three independently frozen requests exercise model-only generation, strict SDK/CLI inspection, exact parameter ownership and refused public export.
+Native lifecycle and material measurements for those bytes remain pending.
+Broader native probes, complete source preservation, additional held-outs and configured approval remain unfinished.
