@@ -218,6 +218,10 @@ The reader combines available feature, geometry, and assembly information.
 Source metadata and diagnostics qualify the decoded result.
 The cached body geometry and feature history provide different evidence.
 
+For the proved terminal rectangular boss profile, the neutral extrusion uses
+`Create` when the saved feature produces the first body. Kit retains the stored
+operation code in the native feature attributes.
+
 The shared body reader uses the stored comparison field and archive
 conditions for ordinary branches. A fixed repeat uses its field
 declaration for the row count. Signed normalization retains the
@@ -334,9 +338,11 @@ reproduce the measured encoded locator.
 [SP04.1 qualification](../../Changes/Solidworks/Construction/SolidworksEncoderOracleBuild.md)
 
 A strict cold readback of a measured ordinary part can use the same SDK writer
-with its matching final locator and receipt. Kit verifies the regenerated
-model and complete output digest before exposing bytes. Native saves with
-extra state remain outside this path.
+with its matching final locator and receipt. The writer accepts the full readback
+and the design-only readback obtained with `include_brep=False`. Kit compares
+the supplied document with the corresponding regenerated readback and verifies
+the complete output digest before exposing bytes. Native saves with extra
+state remain outside this path.
 
 The combined SDK adapter listing describes the reader for shared formats.
 Use `AdapterRegistry.writers()` after discovery for writer metadata.
