@@ -25,7 +25,7 @@ from convert.Formats.Fusion.DocumentCodec.Model.DocumentModel import DocumentMod
 from convert.Formats.Fusion.MaterialCodec.Models.ColorValue import ColorValue
 
 
-# cold comparison exposes remaining native compatibility differences without qualifying publication
+# cold comparison reports typed compatibility state separately from the active finish
 def CheckDirectSave(
     Candidate: bytes,
     CandidateSha: str,
@@ -55,13 +55,8 @@ def CheckDirectSave(
     Pending = set(CheckRoles(Actual, Initial, EditedColor))
     if HasCacheChange(Actual, Initial):
         Pending.add("inactive_body_color_cache")
-    if StableDriver and (
-        EditedColor is not None
-        or Pending & {"active_version_guid", "inactive_body_color_cache"}
-    ):
-        raise ValueError(
-            "Fusion direct driver save changes active version or disabled cache"
-        )
+    if StableDriver and (EditedColor is not None or "active_version_guid" in Pending):
+        raise ValueError("Fusion direct driver save changes active appearance version")
     if Actual.Legacy is not None:
         CheckAliasTone(Actual)
         Pending.add("legacy_appearance")

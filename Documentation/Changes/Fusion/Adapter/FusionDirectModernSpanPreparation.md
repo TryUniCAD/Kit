@@ -14,7 +14,7 @@ Prepare only to a new destination. The staged result is unqualified. A separate 
 
 The independent readback binds the six process lifetimes, archive saves, compatibility alias and selected appearance roles. [Typed native diagnostic audit](../../../../re/Fusion/SwarmSpanNativeAudit/SpanPreparation/DistinctModernAppearance/NativeSemantics/README.md) The new discovery and holdout use separate endpoint colors, geometry and material densities. [Frozen target requests](../../../../re/Fusion/SwarmSpanNativeAudit/SpanPreparation/DistinctTargetModels/README.md)
 
-The SDK and both CLI entry points passed process coverage for the separate appearance strategy. The two exact model-only generated candidates passed strict source, driver, color and stored cap rechecks and are waiting for native measurement. [Sealed native candidate pins](../../../../re/Fusion/SwarmSpanNativeAudit/SpanPreparation/DistinctTargetModels/NativeCandidatePins.json)
+The SDK and both CLI entry points passed process coverage for the separate appearance strategy. The two exact model-only generated candidates passed strict source, driver, color and stored cap rechecks and completed their independent native brackets. [Measured separate-finish publication](NativeEvidence/FusionDirectMeasuredPublication.md) [Sealed native candidate pins](../../../../re/Fusion/SwarmSpanNativeAudit/SpanPreparation/DistinctTargetModels/NativeCandidatePins.json)
 
 The first blue native reference attempts stopped at stock-library selection before a candidate open. [Stock intrinsic default observation](../../../Gotchas/Conversion/Fusion/Materials/FusionStockMaterialsMayLackIntrinsicDefault.md)
 

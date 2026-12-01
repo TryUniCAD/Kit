@@ -13,13 +13,23 @@ from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.ProofValues i
 
 # immutable caller evidence must contain exactly the separately approved artifact identities
 def BindProof(
-    Receipt: object, Evidence: Mapping[str, bytes], ModelSha: str, CandidateSha: str
+    Receipt: object,
+    Evidence: Mapping[str, bytes],
+    ModelSha: str,
+    CandidateSha: str,
+    DirectMode: bool,
 ) -> dict[str, bytes]:
     ReceiptData = ProofMap(
         Receipt, {"schema", "model_sha256", "candidate_sha256", "artifacts"}, "receipt"
     )
     RequireProof(
-        ReceiptData["schema"] == "fusion-span-native-proof-v1", "receipt schema"
+        ReceiptData["schema"]
+        == (
+            "fusion-span-native-proof-v2"
+            if DirectMode
+            else "fusion-span-native-proof-v1"
+        ),
+        "receipt schema",
     )
     RequireProof(ReceiptData["model_sha256"] == ModelSha, "receipt model digest")
     RequireProof(

@@ -150,7 +150,7 @@ Add `--finish-mode direct-modern-v1` to prepare a separate document-owned body f
 kit publish-fusion model.json candidate.f3d receipt.json measured.f3d --evidence native-evidence
 ```
 
-Pass the original model and the exact archive retained from `prepare-fusion`. Use a new destination in an existing directory. The command verifies the two independent native edit and restore cycles, both controls, and the original archive digest. At present, publication refuses every receipt while independently qualified inherited-material controls are pending. [Fusion measured span publication](../Changes/Fusion/Adapter/FusionSpanMeasuredPublication.md)
+Pass the original model and the exact archive retained from `prepare-fusion`. Use a new destination in an existing directory. The command verifies the two independent native edit and restore cycles, both controls, and the original archive digest. The separate-finish v2 contract admits the exact Blue discovery and Green holdout receipts. Each additional archive requires an independently qualified receipt. [Fusion measured span publication](../Changes/Fusion/Adapter/FusionSpanMeasuredPublication.md) [Separate-finish receipt requirements](../Changes/Fusion/Adapter/NativeEvidence/FusionDirectMeasuredPublication.md)
 
 ## Decode a file for development
 

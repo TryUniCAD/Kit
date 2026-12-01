@@ -9,6 +9,8 @@ from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.ProofJson imp
 from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.ProofValues import (
     ProofInt,
     ProofMap,
+    ProofObject,
+    ProofText,
     RequireProof,
 )
 from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.StageData import (
@@ -25,7 +27,9 @@ def ReadStage(
     JobId: str,
     SubmittedNs: int,
     ObservationNames: set[str],
+    DirectMode: bool,
 ) -> StageData:
+    Control = DirectMode and Scope["input_sha256"] is None
     Native = ProofMap(
         ReadProofJson(Payload),
         set(Scope)
@@ -36,12 +40,22 @@ def ReadStage(
             "archives",
             "status",
             "documents_after",
-        },
+        }
+        | (
+            {
+                "control_source_not_from_archive",
+                "independent_stock_and_intrinsic_binding",
+            }
+            if Control
+            else set()
+        ),
         "native stage",
     )
     for NameValue, Expected in Scope.items():
         RequireProof(Native[NameValue] == Expected, NameValue)
     RequireProof(Native["status"] == "passed", "native stage terminal status")
+    if Control:
+        CheckAuthored(Native)
     for Phase in ("documents_before", "documents_after"):
         RequireProof(ProofInt(Native[Phase], Phase) == 0, Phase)
     Transfer = ProofMap(
@@ -79,4 +93,41 @@ def ReadStage(
         SubmittedNs,
         Completed,
         ProofMap(Native["observations"], ObservationNames, "observation inventory"),
+    )
+
+
+# the independent control must originate in the native program with a separate stock witness
+def CheckAuthored(Native: dict[str, object]) -> None:
+    RequireProof(
+        Native["control_source_not_from_archive"] is True,
+        "native control authored independently",
+    )
+    Binding = ProofMap(
+        Native["independent_stock_and_intrinsic_binding"],
+        {
+            "library",
+            "stock_name",
+            "stock_id",
+            "intrinsic_before_active_attach",
+            "intrinsic_after_active_attach",
+        },
+        "independent control stock binding",
+    )
+    for NameValue in ("library", "stock_name", "stock_id"):
+        _ = ProofText(Binding[NameValue], NameValue)
+    Before = dict(
+        ProofObject(
+            Binding["intrinsic_before_active_attach"], "control initial intrinsic"
+        )
+    )
+    After = dict(
+        ProofObject(
+            Binding["intrinsic_after_active_attach"], "control retained intrinsic"
+        )
+    )
+    RequireProof(
+        Before.pop("isUsed", None) is True
+        and After.pop("isUsed", None) is False
+        and Before == After,
+        "control intrinsic survives separate finish assignment",
     )

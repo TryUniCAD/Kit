@@ -36,6 +36,7 @@ def ReadLifetimes(
     Intake: Mapping[str, object],
     CandidateSha: str,
     Requests: tuple[SpanRequest, SpanRequest, SpanRequest],
+    DirectMode: bool,
 ) -> dict[str, StageData]:
     DispatchPins = ProofMap(Intake["dispatch"], set(KSpanStages), "dispatch pins")
     Result: dict[str, StageData] = {}
@@ -51,14 +52,19 @@ def ReadLifetimes(
             Source,
             Intake["executable_sha256"],
         )
+        NativeName = (
+            NameValue.replace("Probe1", "ProbeD1").replace("Probe2", "ProbeD3")
+            if DirectMode
+            else NameValue
+        )
         Scope = {
-            "stage": NameValue,
+            "stage": NativeName,
             "case": Intake["case"],
             "input_sha256": Source,
             "application_build": Intake["application_build"],
         }
         State, Edited = StageRequests(NameValue, Requests)
-        CheckTask(TaskBytes, Scope, Requests[0], State, Edited)
+        CheckTask(TaskBytes, Scope, Requests[0], State, Edited, DirectMode)
         Stage = ReadStage(
             Evidence[f"{NameValue}-NativeStage.json"],
             Evidence[f"{NameValue}-Transport.json"],
@@ -67,6 +73,7 @@ def ReadLifetimes(
             ProcessJob,
             Submitted,
             Observations,
+            DirectMode,
         )
         RequireProof(
             ProcessJob not in JobIds and Submitted > PreviousCompletion,
