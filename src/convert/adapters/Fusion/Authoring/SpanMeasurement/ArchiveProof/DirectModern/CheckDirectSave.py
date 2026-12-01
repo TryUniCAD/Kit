@@ -13,6 +13,9 @@ from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.DirectModern
 from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.DirectModern.ReadDirectRoles import (
     ReadDirectRoles,
 )
+from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.DirectModern.HasTextureState import (
+    HasTextureState,
+)
 from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.ReadSpanProof import (
     ReadSpanProof,
 )
@@ -57,7 +60,4 @@ def CheckDirectSave(
 def HasBodyMapping(Native: DocumentModel) -> bool:
     Graph = BuildGraph(Native)
     Context = SelectExtrusion(Graph)
-    return Context.BodyNode.Fields["textureMapping"] is not None or any(
-        NodeValue.ClassName.endswith("TextureMapping")
-        for NodeValue in Graph.Nodes.values()
-    )
+    return HasTextureState(Graph, Context.BodyNode)

@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.DirectModern.CheckAliasPair import CheckAliasPair
 from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.DirectModern.CheckDirectSave import CheckDirectSave
 from convert.adapters.Fusion.Authoring.SpanAdmission.ReadSpanSpec import ReadSpanSpec
 from convert.adapters.Fusion.Authoring.SpanMeasurement.NativeProof.Observation.DirectModern.CheckLiveMat import CheckLiveMat
@@ -87,6 +88,12 @@ def replay_archives(directory, initial):
         if pending != PENDING:
             raise ValueError(f"{filename}: unexpected evidence gaps {pending!r}")
         results[filename] = {"sha256": digest, "pending": sorted(pending)}
+    edited_sha = SAVES["Edited.f3d"]
+    restored_sha = SAVES["Restored.f3d"]
+    CheckAliasPair(
+        check(saved_root / "Edited.f3d", edited_sha), edited_sha,
+        check(saved_root / "Restored.f3d", restored_sha), restored_sha,
+    )
     return results
 
 
@@ -98,4 +105,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = replay(args.native_report, args.cyan_source)
     result["selected_native_save_roles"] = replay_archives(args.native_report, args.split_candidate)
+    result["paired_alias_schema_and_value_check"] = "passed"
     print(json.dumps(result, sort_keys=True, indent=2))

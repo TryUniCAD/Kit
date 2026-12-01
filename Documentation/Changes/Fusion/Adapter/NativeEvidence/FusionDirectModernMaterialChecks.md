@@ -9,3 +9,5 @@ The cold archive comparison resolves physical, structural, intrinsic and active 
 The [native replay](../../../../../re/Fusion/SwarmSpanNativeAudit/SpanPreparation/DistinctModernAppearance/NativeSemantics/ReplayLiveRoles.py) verified eight live split-role observations and two exact native saves. It also refused the shared-appearance baseline, the unmatched stock control, and treating the diagnostic magenta intrinsic state as the new production white default. The independently frozen blue and green production candidates still require a matching native bracket and remain unqualified. [Control protocol](../../../../../re/Fusion/SwarmSpanNativeAudit/SpanPreparation/DistinctTargetModels/IndependentControlContract.md)
 
 The [direct geometry observation checks](FusionDirectBoundsMeasurements.md) keep API box measurements separate from exact cap and driver records.
+
+The [saved appearance mapping replay](FusionDirectSavedAppearanceMappings.md) also checks the narrowly observed version, alias, color cache, and inactive texture records.

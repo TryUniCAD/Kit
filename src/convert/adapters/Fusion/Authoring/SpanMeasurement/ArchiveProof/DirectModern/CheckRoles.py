@@ -5,6 +5,9 @@ from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanShape import (
 from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.CheckMatValues import (
     ExactAsset,
 )
+from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.DirectModern.CheckActiveGuid import (
+    CheckActiveGuid,
+)
 from convert.adapters.Fusion.Authoring.SpanMeasurement.ArchiveProof.ReadSpanAsset import (
     AssetFields,
 )
@@ -95,14 +98,7 @@ def HasVersionShift(
     CandidateDefs = AssetFields(Candidate.Definitions)
     ActualGuid = ActualDefs.pop("VersionGUID", None)
     CandidateGuid = CandidateDefs.pop("VersionGUID", None)
-    for Version in (ActualGuid, CandidateGuid):
-        if (
-            Version is None
-            or not isinstance(Version.Value, str)
-            or not Version.Value
-            or Version.Connections is not None
-        ):
-            raise ValueError("Fusion direct finish has invalid active version metadata")
+    CheckActiveGuid(CandidateGuid, ActualGuid, Candidate.DefinitionId)
     ExpectedProps = AssetFields(Candidate.Properties)
     if "opaque_albedo" not in ExpectedProps:
         raise ValueError("Fusion direct finish requires an opaque active color")
