@@ -437,6 +437,18 @@ def ReadNativePart(
     )
     BodyFeature = LocalOwner or SolidBody(Model.features)
     MassBody = ActivePart.ModelValue if ActivePart is not None else ColdBrep
+    SavedBody = Model.saved_blind_body
+    SavedProof = (
+        SavedBody
+        if SavedBody is not None
+        and MassBody is not None
+        and len(MassBody.bodies) == 1
+        and MassBody.bodies[0].design_body_id == KPartBodyId
+        and FinalFeature == FeatureId(SavedBody.FeatureId)
+        and ActivePart is not None
+        and ActivePart.PayloadId is not None
+        else None
+    )
     Fallback = TopologySummary(
         solid_count=1 if SolidOpIds else 0, bounding_box=BoundingBoxA(Model)
     )
@@ -451,11 +463,24 @@ def ReadNativePart(
             name=BodyFeature.name if BodyFeature is not None else "Body 1",
             final_feature_id=FinalFeature,
             topology=Summary,
-            provenance=FeatureA(BodyFeature) if BodyFeature is not None else None,
+            provenance=(
+                Provenance(
+                    KFormatId,
+                    f"partition:body:{SavedProof.KernelId}",
+                    spans=SavedProof.Spans,
+                )
+                if SavedProof is not None
+                else FeatureA(BodyFeature) if BodyFeature is not None else None
+            ),
             attributes=FrozenMapping(
                 {
                     "native_object_id": (
                         BodyFeature.object_id if BodyFeature is not None else None
+                    ),
+                    **(
+                        {"native_body_atom_id": SavedProof.AtomId}
+                        if SavedProof is not None
+                        else {}
                     ),
                     "parasolid_payload_ids": tuple(
                         (Payload.id for Payload in Payloads)
@@ -574,7 +599,7 @@ def PartSketchData(
 
 # an active partition receives the body identity only when native records prove solid ownership
 def TypedBodyId(Model: NativeModel) -> str | None:
-    if Model.cut_source is not None:
+    if Model.saved_blind_body is not None or Model.cut_source is not None:
         return KPartBodyId
     if len(Model.operations) == 1:
         Operation = Model.operations[0]

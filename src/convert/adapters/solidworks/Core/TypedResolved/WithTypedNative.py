@@ -8,6 +8,10 @@ from convert.adapters.solidworks.Core.TypedResolved.BindExtrude import (
     BindDepth,
     BindExtrude,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckSavedPrism import (
+    CheckSavedPrism,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ReadPrismFrame import (
     ReadPrismFrame,
 )
@@ -19,21 +23,32 @@ from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRe
 from convert.adapters.solidworks.Core.TypedResolved.ReadExtrude import ReadExtrude
 from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNativeLink
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
+from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody import (
+    ReadSavedBlindBody,
+)
 
 
 # unsupported typed modes must stay explicit while established public readers retain their prior behavior
 def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     if (
         ContainerMo(Archive.streams) != 19000
-        or KPartitionStream in Archive.streams
         or len(Model.sketches) != 1
         or len(Model.operations) != 1
     ):
         return Model
     SketchValue = Model.sketches[0]
     Operation = Model.operations[0]
+    Saved = KPartitionStream in Archive.streams
+    if Saved and (
+        Operation.kind != "join"
+        or len(Model.configurations) != 1
+        or Operation.profile_id != SketchValue.object_id
+    ):
+        return Model
     try:
-        LinkValue = ReadNativeLink(Archive, Model.active_configuration_id)
+        LinkValue = ReadNativeLink(
+            Archive, Model.active_configuration_id, ReadSource=Saved
+        )
         NodesValue = IndexFeatures(LinkValue)
         Profile = RequireNative(NodesValue[SketchValue.object_id], "moProfileFeature_c")
         Owner = ReadExtrude(LinkValue, NodesValue[Operation.object_id], NodesValue)
@@ -55,7 +70,7 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
             return Model
     except (KeyError, TypeError, ValueError):
         return Model
-    return ReplaceValue(
+    Typed = ReplaceValue(
         Model,
         sketches=(ReplaceValue(Bound, TypedFrame=FrameValue),),
         features=tuple(
@@ -68,3 +83,20 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         ),
         operations=(BindExtrude(Operation, Owner),),
     )
+    if not Saved:
+        return Typed
+    try:
+        if Bound.TypedLines is None:
+            return Model
+        Record, Geometry = ReadSavedBlindBody(
+            Archive, LinkValue, Owner.NodeValue, len(Bound.TypedLines.OrderValue)
+        )
+        if not Geometry.bodies:
+            return Model
+        Expected = ColdPrism(Typed, Geometry.bodies[0].id)
+        if Expected is None:
+            return Model
+        CheckSavedPrism(Geometry, Expected)
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return Model
+    return ReplaceValue(Typed, saved_blind_body=Record)
