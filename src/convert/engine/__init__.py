@@ -12,6 +12,7 @@ from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WriteResult import WriteResult
 from convert.adapters.registry import AdapterRegistry
 from convert.engine.EngineResult import ConversionResult
+from convert.engine.ReadConvert import ReadConvert
 from convert.Formats.SourceFormat import ResolveFormat
 
 
@@ -89,16 +90,16 @@ class ConversionEngine(PairProtocol):
         read_options: ReadOptions | None = None,
         write_options: WriteOptions | None = None,
     ) -> ConversionResult:
-        document, reader = self.registry.ReadAdapter(
-            source,
-            FormatId=source_format,
-            ReadOpts=read_options,
+        document, reader, ExcludedRoles = ReadConvert(
+            self.registry, source, source_format, read_options
         )
+        IntakeFlags = {"ExcludedJsonRoles": ExcludedRoles} if ExcludedRoles else {}
         output = self.registry.WriteDocument(
             document,
             destination,
             FormatId=destination_format,
             WriteOpts=write_options,
+            **IntakeFlags,
         )
         return ConversionResult(
             document,

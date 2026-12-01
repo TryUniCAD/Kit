@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace as ReplaceValue
 from typing import Protocol
 
 from interchange import CadDocument
@@ -105,6 +106,7 @@ class ReadApi(ReadLookup):
         SourceData: KSourceType,
         **NamedValues: object,
     ) -> tuple[CadDocument, CadReaderAdapter]:
+        FullJson = NamedValues.pop("FullJson", False)
         FormatId, OptionsData = GetReadArgs(NamedValues)
         ReplaySource = GetReplayMut(SourceData)
         StreamPos = 0
@@ -115,6 +117,15 @@ class ReadApi(ReadLookup):
         )
         if isinstance(ReplaySource, SeekableSource):
             _ = ReplaySource.seek(StreamPos)
+        if FullJson is True:
+            from convert.adapters.json.Adapter import JsonAdapter
+
+            if type(AdapterData) is JsonAdapter:
+                OptionsData = ReplaceValue(
+                    OptionsData or ReadOptions(),
+                    include_brep=True,
+                    include_tessellation=True,
+                )
         DocumentData = AdapterData.read(ReplaySource, OptionsData)
         DocumentData.AssertValid()
         return DocumentData, AdapterData

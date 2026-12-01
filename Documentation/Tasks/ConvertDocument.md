@@ -58,6 +58,11 @@ Keep `include_brep=True` and `include_tessellation=True` for lossless conversion
 Read filters can change the information available to the writer.
 Do not claim preservation of information that you excluded during reading.
 
+For Kit JSON input, a conversion filter can omit projected geometry.
+If the filter excludes a retained B-rep or tessellation record, conversion to another format fails before publication.
+Use `open_document` for a filtered inspection view, or select Kit JSON as the destination for a filtered export.
+[Retained records in filtered conversion](../Changes/Commands/Publication/JsonConversionPayloadIntake.md)
+
 ## Replace an existing destination
 
 CAUTION: `overwrite=True` permits replacement of existing output files.
