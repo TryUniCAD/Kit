@@ -6,4 +6,4 @@ the constructor creates the atomic hard link for `Candidate.SLDPRT`.
 
 Use a private destination and a Windows execution context that permits the
 constructor's existing hard-link publication. Check the final candidate
-digest after publication. [Offline witness preparation](../../../../Changes/Research/Encoder/Promotion/SolidworksP03LifecycleWitnessPlan.md)
+digest after publication. [Offline witness preparation](../../../../Changes/Research/Encoder/Promotion/SolidworksBossLifecycleWitnessPlan.md)
