@@ -9,6 +9,7 @@ from convert import convert as ConvertFile
 from convert import open_document as OpenDocument
 from convert import write_document as WriteDocument
 from tests.Convert.Api.InputAlias.AliasTargets import AliasTargets
+from tests.Convert.Api.InputAlias.FileHandleCases import CheckHandles
 
 # the stored editable history reencodes to different bytes even when its strict model remains equal
 KNativeControl = (
@@ -87,6 +88,7 @@ def RunPathSdk(Directory: FilePath) -> None:
     CheckPathAlias(Directory, Original)
     CheckDistinct(Directory, Original)
     CheckStreams(Original)
+    CheckHandles(Directory, Original)
 
 
 if __name__ == "__main__":

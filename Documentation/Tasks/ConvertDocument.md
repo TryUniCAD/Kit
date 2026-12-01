@@ -75,7 +75,9 @@ Preserve any required copy before you enable this option.
 Use different input and output files for a conversion.
 The SDK and CLI refuse paths that identify the same file, including hard links and symbolic links.
 When using SDK streams, pass separate input and output objects.
-[Conversion source and destination aliases](../Changes/Commands/Publication/ConversionInputAliases.md)
+If the objects use files, choose different backing files.
+[Conversion source and destination aliases](../Changes/Commands/Publication/ConversionInputAliases.md) ·
+[Regular file handle aliases](../Changes/Commands/Publication/RegularFileHandleAliases.md)
 
 Use a new destination path when replacement is unnecessary.
 The registry stages path output before it checks the write result.
