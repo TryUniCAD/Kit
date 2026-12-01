@@ -1817,7 +1817,7 @@
       ],
       "IntegrationEvidence": "Documentation/Changes/Fusion/Readers/FusionReaderCompatibility.md",
       "HistoricalAuditRepair": "Historical Windows audit selection repaired after review of 8931f6853d76a618e1e7f90f057e1f34db72f587; twelve actual selector process cases passed. Documentation/Changes/Ci/Testing/HistoricalCadSuiteSelection.md. Current-head CI and complete review pending; native acceptance unclaimed. Codex root T3 session 35f4eae9-0c26-4494-81bc-446f70f8226e. Native project sync blocked by read:project access.",
-      "ConflictRepair": "T3 Code Codex /root fix/pr397-conflicts-20261130 integrates main e256f46be00f033df297b769d39ad7309c00d5d7; retains style owner plus frame and offset validation; planning regenerated; native project synchronization remains unavailable because credential lacks read:project"
+      "ConflictRepair": "T3 Code Codex /root fix/pr397-conflicts-20261130 integrates main 674af69c779e92bd936d917728331047c3ae20f9 after PR396 acceptance; retains dual draft and frame admission, canonical offset refusal diagnostics and planning sources; 139 real SDK, CLI and reader-process cases passed in 35.10 seconds; Black and generated planning freshness pass; current-head remote CI and review pending; native project synchronization remains unavailable because credential lacks read:project"
     },
     {
       "Id": "A11-GeneratedOffsetSpan20261127",
