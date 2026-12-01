@@ -115,6 +115,8 @@ It does not independently verify target-application opening, editing, or rebuild
 Use [result evaluation](InspectResult.md) for acceptance requirements.
 
 CAUTION: `--overwrite` permits replacement of existing output files, including companion files managed by an adapter.
+A bundle write refuses when an output file conflicts with a directory or an output directory conflicts with a file.
+Choose a destination in a different directory to avoid a companion name conflict.
 
 ```sh
 kit convert model.f3d model.json --overwrite
@@ -134,6 +136,11 @@ It is not an interchange document accepted by `kit convert`.
 ```sh
 kit decode part.SLDPRT -o decoded.json
 ```
+
+For qualified XY circular NewBody extrusions, the strict reader also accepts untapered two-sided distance extents with signed offset starts.
+The report preserves first/second distance, start-offset and taper parameter roles and measured solid geometry.
+These documents remain inspection-only; `partial: false` does not authorize native writing or conversion.
+See the [offset-start reader scope](../Changes/Fusion/Readers/FusionOffsetStartReader.md) for admission limits and evidence.
 
 Without `-o`, the command prints JSON to standard output.
 A saved decode file is written atomically and protected from replacement by default.

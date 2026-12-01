@@ -76,6 +76,39 @@ The [P03 constraint intent scope](../Reference/Research/AutomationSteps.md#a12-s
 
 `A13-P03FusionNativePlan` adds a sealed preparation path for the exact [generated Fusion Boss](https://github.com/TryUniCAD/Kit/pull/339). The shared owner verifies the request, archive, report, helper code and healthy control for the existing two-phase witness. Preparation produces a plan for later native execution. Non-macOS preparation remains offline only. [PR #342](https://github.com/TryUniCAD/Kit/pull/342) · [Verified offline plan](../Changes/Research/Readers/Comparison/FusionBossNativePlan.md) · [Owning register](../Reference/Research/AutomationSteps.md#step-register)
 
+## B08-ReaderWriterSwarm
+
+Task `A16-ReaderWriterSwarm` is active under the
+[automation register](../Reference/Research/AutomationSteps.md#a16-readerwriterswarm-reader-and-writer-implementation).
+Codex session `01a2312a-51f2-7e61-8a76-99cd097a511f` coordinates three implementation workers.
+The SOLIDWORKS, Fusion and shared-conversion packages retain separate ownership.
+Delivery is consolidated into [PR #437](https://github.com/TryUniCAD/Kit/pull/437),
+[PR #440](https://github.com/TryUniCAD/Kit/pull/440) and [PR #441](https://github.com/TryUniCAD/Kit/pull/441).
+Superseded PRs #438 and #439 are closed after verified content preservation.
+Their dependencies and observable exits remain in that register.
+
+Existing PRs retain their scoped implementations.
+The collision snapshot records refreshed forge states and exact head/base revisions.
+A branch implementation is distinct from integrated production support.
+Each new delivery retains missing source semantics, native evidence and held-out requirements explicitly.
+B02–B07 remain unfinished until their own acceptance conditions pass.
+The [compatibility refresh](../Changes/Planning/ReaderWriterCompatibilityRefresh.md) records 152 passing checks on exact newer source revisions and preserves the earlier 137-check record.
+Selected native edit evidence and research constructors retain their own narrower qualification limits.
+The [expanded verification checkpoint](../Changes/Planning/ReaderWriterVerificationExpansion.md) retains the original checkout failures, independent source-value defect and repaired preparation checks.
+Public candidate preparation remains separate from qualified native publication; exact material ownership, general color behavior and broader source semantics remain active work.
+The [intake verification checkpoint](../Changes/Planning/ReaderWriterIntakeVerification.md) records 205 selected cases verified across the initial run and a fixture-complete retry.
+It preserves both original reports and does not qualify later source revisions or native publication.
+The [publication admission checkpoint](../Changes/Planning/ReaderWriterPublicationVerification.md) records 38 selected SDK/CLI cases across retained attempts.
+The checked route still has no qualified native receipt.
+The SOLIDWORKS reader owns binary analysis separately from the shared native application's sole owner.
+The [measured progress checkpoint](../Changes/Planning/ReaderWriterMeasuredProgress.md) adds a passing 27-case SDK/CLI composition and independently checked native reports.
+It retains the unfinished input-handle alias repair, annular circle/profile/radial projection and saved-body ownership.
+Separate material-role diagnostics do not qualify the new blue/green production candidates.
+The [linked-reader checkpoint](../Changes/Planning/ReaderWriterLinkedReaderVerification.md) records the verified handle-alias repair, sixteen annular reads and the twelve-case targeted follow-up after two retained first-body assertion failures.
+Blue now has an eight-lifetime two-driver native bracket with independent root replay; legacy appearance, texture mapping and two linked material identity differences still block publication.
+Independent green native and mapping-rule held-out evidence, selected annular regions and saved-body partition ownership remain open.
+See the [delivery record](../Changes/Planning/ReaderWriterSwarmDelivery.md).
+
 ## B14-RecordDecodeCache: JSON reconstruction performance
 
 Codex owns the scoped type-information cache on `codex/cache-record-types`, based on main `625bdbf9efa35d0fdc4939c59f68561aa927db4b`.
@@ -691,6 +724,16 @@ Codex owns the bounded unconstrained reverse-XY and positive-YZ reader work on `
 Delivery PR is [#265](https://github.com/TryUniCAD/Kit/pull/265); current-head CI and configured review are pending. Queue candidate `06b002441448d2e961629215cdc09768ea8b1530` passed the original Windows fixture path but was rejected after the combined policy/native job exhausted its ten-minute deadline. The [scheduling repair](../Changes/Ci/NativeCompatibilityScheduling.md) preserves all paths and adds the user-authorized twelve-minute shard buffer; fresh queue acceptance remains required. Dependencies are merged PR #263, the strict reader, and independent licensed controls.
 The exit requires numerical source comparison, public SDK and CLI replay, retained refusal coverage, shared-suite integration, and current-head CI and review.
 Native writing and full conversion acceptance remain open. SOLIDWORKS host recovery is separate.
+
+## A05c-FusionOffsetReader20261127 source-reader promotion
+
+Codex owns the bounded signed-offset circular reader extension on `feat/fusion-offset-sdk-reader-20261127`.
+The [owning child](../Reference/Research/AutomationSteps.md#a05c-fusionoffsetreader20261127) records scope, dependencies, evidence and exit conditions.
+It promotes qualified XY source inspection through the existing SDK and CLI, with five distinct owned parameters and the existing full native body proofs.
+Read-only publication and conversion guards remain enforced; B02–B05 target acceptance and broader frame/feature support remain unfinished.
+Delivery is [PR #396](https://github.com/TryUniCAD/Kit/pull/396); the [change entry](../Changes/Fusion/Readers/FusionOffsetStartReader.md) supplies usage and limitations.
+
+The queue repair preserves PR #395 as a separate source-evidence delivery and relocates this reader entry without changing its stable anchor or read-only acceptance boundary.
 
 ## Recovered SOLIDWORKS native ladder evidence
 

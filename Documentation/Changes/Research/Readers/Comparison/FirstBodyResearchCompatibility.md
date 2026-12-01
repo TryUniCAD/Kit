@@ -1,0 +1,11 @@
+# First-body research compatibility
+
+The SOLIDWORKS reader retains the saved Boss operation code while projecting a first-body operation as `create`. Research verifiers now distinguish that public projection from native `join` evidence. A create projection requires the independently parsed terminal base Boss and sole-operation ownership. The original source-Join and target-Create assertions remain in place.
+
+Direction-owner observations accept an owned sketch-ID path only for the create projection with the exact native target name. Legacy native-name paths remain supported. Native IDs, profile dependencies, source hashes, normals, spans and confidence checks remain required. Wrong native operation codes, sketch IDs and target names withhold the observation alongside the existing owner, target, normal and provenance controls.
+
+The P03 request compares the SDK body name, visibility and atom identity against both content-manager evidence and a complete body-folder parse, including exact provenance spans. The report calls this the SDK body label rather than an unbound fallback label. Source custody, independent generation and changed-request refusals remain required.
+
+A document compared with itself no longer has a false unresolved sketch-path mismatch. It remains `unresolved`, with no structural or reference differences and all 189 unresolved records, including 25 native-only records. This does not establish semantic or native CAD qualification.
+
+All 38 selected SDK, CLI, saved-part, source-custody, semantic-session, native-direction, archived Boss projection and request-replay process cases passed in 50.09 seconds on Python 3.14.6. Black, steering, Pyright, Mypy and planning freshness pass. The [verification receipt](FirstBodyResearchCompatibility.json) binds the tested source files and composition. The initial local run passed 26 process cases; eight cases required sparse-checkout fixtures or the checkout CLI import path. All eight passed after restoring those inputs. The compatibility repair additionally exercises the actual archived source, independent constructor, request replay and tampered direction evidence. Fresh hosted checks, review and native merge-group acceptance remain required.
