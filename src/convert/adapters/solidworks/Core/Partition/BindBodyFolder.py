@@ -34,13 +34,22 @@ def BaseBodyAtom(Model: NativeModel) -> int | None:
 def BindBodyFolder(
     BodyValue: DesignBody, Model: NativeModel, Archive: SldprtArchive
 ) -> DesignBody:
+    AtomId = BaseBodyAtom(Model)
+    if AtomId is None:
+        return BodyValue
+    return BindBodyAtom(BodyValue, Model, Archive, AtomId)
+
+
+# separately proven body atoms share the same strict name and visibility folder parser
+def BindBodyAtom(
+    BodyValue: DesignBody, Model: NativeModel, Archive: SldprtArchive, AtomId: int
+) -> DesignBody:
     if BodyValue.provenance is not None or len(Model.configurations) != 1:
         return BodyValue
     (Config,) = Model.configurations
     if Config.configuration_id != Model.active_configuration_id:
         return BodyValue
-    AtomId = BaseBodyAtom(Model)
-    if AtomId is None or (BlobValue := Archive.get(KBodyFolderStream)) is None:
+    if (BlobValue := Archive.get(KBodyFolderStream)) is None:
         return BodyValue
     State = ReadBody(BlobValue, Config.name, AtomId)
     if State is None:

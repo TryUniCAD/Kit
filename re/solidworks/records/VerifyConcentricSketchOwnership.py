@@ -106,7 +106,12 @@ def projection(document, case, expected, expect_boss=False):
     loops = [tuple(item) for item in sketch.closed_profile_entity_ids]
     required = [(circles[case["inner"]].id,), (circles[case["outer"]].id,)] if expected else []
     require(loops == required, "public ordered nested chains differ")
-    return {"radial_bindings": roles, "closed_profiles": len(loops)}
+    result = {"radial_bindings": roles, "closed_profiles": len(loops)}
+    if expected and expect_boss:
+        result["boss"] = {"operation": boss.operation.value, "raw_operation_code": boss.attributes["operation_code"],
+                          "merge_requested": boss.attributes["solidworks.native_merge_request"],
+                          "atom": boss.attributes["solidworks.configured_output_atom_id"]}
+    return result
 
 
 def cli_decode(source):
@@ -152,6 +157,7 @@ def main():
     parser.add_argument("--native-root", type=Path, required=True)
     parser.add_argument("--expect", choices=("scope-missing", "profile-and-radial"), required=True)
     parser.add_argument("--expect-centre", action="store_true")
+    parser.add_argument("--expect-body", action="store_true")
     parser.add_argument("--expect-boss", action="store_true")
     args = parser.parse_args()
     expected = args.expect == "profile-and-radial"
@@ -168,13 +174,34 @@ def main():
                 "sdk_design": open_document(data, source_format="solidworks.sldprt", strict=True, include_brep=False),
                 "cli": cli_decode(archive),
             }
-            phases[name] = {method: projection(value, case, expected, args.expect_boss) for method, value in reads.items()}
             if args.expect_centre:
                 reads["sdk_json"] = CadDocument.from_json(reads["sdk_design"].to_json())
+            phases[name] = {method: projection(value, case, expected, args.expect_boss) for method, value in reads.items()}
+            if args.expect_centre:
                 for method, value in reads.items():
-                    phases[name].setdefault(method, {})["centre"] = centre_projection(value, case, label)
+                    phases[name][method]["centre"] = centre_projection(value, case, label)
+            if args.expect_body:
+                for method, value in reads.items():
+                    phases[name].setdefault(method, {})["body"] = body_projection(value)
         result[label] = phases
     print(json.dumps({"expect": args.expect, "cases": result}, sort_keys=True))
+
+
+def body_projection(document):
+    (config,) = document.configurations
+    (body,) = document.bodies
+    require(config.name == "Default" and config.active, "configuration differs")
+    require(body.name == "ConcentricBoss" and body.final_feature_id == "sldprt:feature:34",
+            "body folder lost the proven solid name or feature")
+    require(body.attributes["native_body_atom_id"] == 101
+            and body.attributes["solidworks.body_visible"] is True, "body folder ownership differs")
+    require(body.provenance.native_id == "101", "body provenance does not identify its atom")
+    spans = [(span.stream, span.record_kind, span.offset, span.length) for span in body.provenance.spans]
+    require(spans == [
+        ("SwDocContentMgr/SwDocContentMgrInfo", "body-folder-name", 287, 36),
+        ("SwDocContentMgr/SwDocContentMgrInfo", "body-folder-visibility", 353, 8),
+    ], "body folder spans differ")
+    return {"atom": 101, "name": body.name, "visible": True}
 
 
 if __name__ == "__main__":

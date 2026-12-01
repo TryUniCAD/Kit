@@ -232,6 +232,6 @@ def ProjectAnnular(
     )
     Projected = BindAnnCentre(Projected, LinkValue, NativeSketch)
     try:
-        return BindAnnBoss(Projected, Owner, LinkValue)
+        return BindAnnBoss(Projected, Owner, LinkValue, Model, Archive)
     except (ValueError, KeyError, TypeError):
         return Projected

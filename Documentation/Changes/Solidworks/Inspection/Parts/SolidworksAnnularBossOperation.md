@@ -24,4 +24,4 @@ All sixteen full SDK, design SDK, JSON round-trip and fresh CLI results
 on the four native-authored discovery and held-out archives preserved the
 disabled request and the Create effect. Canonical verification JSON plus
 LF has SHA-256
-`c3655a6960306248a62621269f0c9e57a65fb5e8ae7ea36c488f41346f84db88`.
+`8dc3e4577641fae776fd26026a64c0adbc9df29364059aaacd460a31e47cf2dd`.

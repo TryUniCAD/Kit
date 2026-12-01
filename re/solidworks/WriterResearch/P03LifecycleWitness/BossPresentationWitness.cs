@@ -42,7 +42,9 @@ public sealed partial class P04Readback
                 "sketch_feature_visible_code", PresentationValue(() => profile.Visible))));
         var launch = WitnessObject(Json.DeserializeObject(File.ReadAllText(launchPath)));
         var raw = WitnessObject(Json.DeserializeObject(File.ReadAllText(rawPath)));
-        PublishTicket(Path.Combine(Path.GetDirectoryName(rawPath), "Presentation.json"),
+        string rawDirectory = Path.GetDirectoryName(Path.GetFullPath(rawPath));
+        string presentationPath = Path.GetFullPath(rawDirectory + Path.DirectorySeparatorChar + "Presentation.json");
+        PublishTicket(presentationPath,
             Row("schema", 1, "phase", launch["phase"], "plan_sha256", launch["plan_sha256"],
                 "launch_sha256", raw["launch_sha256"], "raw_sha256", WitnessDigest(rawPath),
                 "input_sha256", raw["input_sha256"], "output_sha256", raw["output_sha256"],

@@ -1,11 +1,13 @@
 """Compose the proved ordinary terminal annular Boss spans on one archive map."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from struct import pack
 
 from BlindBossRecords import (
-    ATOM_CLASS, KBossClass, require_alias, require_intent, write_blind_end_prefix, write_output_roster,
+    ATOM_CLASS, KBossClass, require_alias, require_intent, write_blind_end_prefix, write_boss_profile_prefix,
+    write_output_roster,
 )
+from BossBase import write_boss_base
 from BossEndOpen import KMarkClass
 from Display.EndOwner import EncodeBossReturn, EndProps, KBlindEndClass
 from DistanceDisplay import write_circular_depth_display, write_circular_end_start
@@ -67,6 +69,28 @@ class TerminalSequence:
         return EndProps._fields
 
 
+def unresolved_end_properties(values):
+    """Identify the original signed property fields that a zero constructor cannot preserve."""
+    if type(values) is not EndProps or any(type(value) is not int or not -(1 << 31) <= value < (1 << 31)
+                                           for value in values):
+        raise ValueError("original end properties require the five exact signed source fields")
+    return tuple(name for name, value in zip(EndProps._fields, values, strict=True) if value != 0)
+
+
+def require_original_end_properties(values):
+    unresolved = unresolved_end_properties(values)
+    if unresolved:
+        raise ValueError(f"original end properties cannot be generated: {', '.join(unresolved)}")
+
+
+def fork_archive(writer):
+    result = PartArchiveWriter()
+    result.SetNextIndex(writer.next_index)
+    result.classes.update(writer.classes)
+    result.objects.update(writer.objects)
+    return result
+
+
 def compose_terminal_sequence(writer, generation, intent, boss_object, atom_object, history, document, historical,
                               selections, enclosure, companion, presentation, draft, *, merge_requested, entry_count):
     """Generate bounded file fragments, preserving the unresolved five-word seam."""
@@ -75,10 +99,7 @@ def compose_terminal_sequence(writer, generation, intent, boss_object, atom_obje
     require_alias(writer, boss_object, KBossClass)
     require_alias(writer, atom_object, ATOM_CLASS)
     after = EncodeBossReturn(Generation=generation) + EncodeResolvedEnd(Generation=generation, EntryCount=entry_count)
-    working = PartArchiveWriter()
-    working.SetNextIndex(writer.next_index)
-    working.classes.update(writer.classes)
-    working.objects.update(writer.objects)
+    working = fork_archive(writer)
     atom = intent.output_atom
     write_output_roster(working, generation, intent, atom, atom_object)
     write_primary_and_companion(working, generation, intent, boss_object, atom, atom_object, document, historical,
@@ -88,3 +109,16 @@ def compose_terminal_sequence(writer, generation, intent, boss_object, atom_obje
     start = write_circular_end_start(working, generation, intent, intent.profile, end, merge_requested=merge_requested)
     return TerminalSequence(working.build(), after, working.next_index, tuple(working.classes.items()),
                             tuple(working.objects.items()), mark, end, display, start)
+
+
+def compose_boss_feature(writer, generation, intent, profile_object, atom_object, base, history, document, historical,
+                         selections, enclosure, companion, presentation, draft, *, merge_requested, entry_count):
+    """Start at the Boss definition and stop at the separately reported end-property seam."""
+    working = fork_archive(writer)
+    write_boss_profile_prefix(working, generation, intent, intent.profile, profile_object)
+    boss_object = working.next_index - 2
+    write_boss_base(working, generation, intent, boss_object, profile_object, base)
+    tail = compose_terminal_sequence(working, generation, intent, boss_object, atom_object, history, document,
+                                     historical, selections, enclosure, companion, presentation, draft,
+                                     merge_requested=merge_requested, entry_count=entry_count)
+    return replace(tail, before_end_properties=working.build() + tail.before_end_properties)

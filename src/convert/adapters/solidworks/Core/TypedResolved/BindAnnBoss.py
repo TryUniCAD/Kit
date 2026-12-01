@@ -1,5 +1,8 @@
 from dataclasses import replace as ReplaceValue
 
+from convert.adapters.solidworks.Container.Container import SldprtArchive
+from convert.adapters.solidworks.Core.Native import NativeModel
+from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyAtom
 from convert.adapters.solidworks.Core.TypedResolved.ExtrudeOwner import ExtrudeOwner
 from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
 from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNodeId
@@ -50,7 +53,11 @@ def ReadAnnOutput(OwnerValue: ExtrudeOwner, LinkValue: NativeLink) -> int:
 
 # root and dependency identity restrict operation projection to the witnessed first solid feature
 def BindAnnBoss(
-    Document: CadDocument, OwnerValue: ExtrudeOwner, LinkValue: NativeLink
+    Document: CadDocument,
+    OwnerValue: ExtrudeOwner,
+    LinkValue: NativeLink,
+    Model: NativeModel,
+    Archive: SldprtArchive,
 ) -> CadDocument:
     BossId = f"sldprt:feature:{NativeNodeId(OwnerValue.NodeValue)}"
     ProfileId = f"sldprt:feature:{NativeNodeId(OwnerValue.ProfileValue)}"
@@ -85,9 +92,33 @@ def BindAnnBoss(
         ),
     )
     return ReplaceValue(
-        Document,
+        BindAnnBody(Document, Model, Archive, BossId, AtomId),
         feature_timeline=tuple(
             Updated if StepValue is Feature else StepValue
             for StepValue in Document.feature_timeline
         ),
     )
+
+
+# the body folder may refine the sole active design body of its proven producer
+def BindAnnBody(
+    Document: CadDocument,
+    Model: NativeModel,
+    Archive: SldprtArchive,
+    BossId: str,
+    AtomId: int,
+) -> CadDocument:
+    if len(Document.bodies) != 1 or len(Document.configurations) != 1:
+        return Document
+    (BodyValue,) = Document.bodies
+    (ConfigValue,) = Document.configurations
+    if (
+        BodyValue.final_feature_id != BossId
+        or BodyValue.topology.solid_count != 1
+        or not ConfigValue.active
+        or ConfigValue.attributes.get("native_configuration_id")
+        != Model.active_configuration_id
+    ):
+        return Document
+    BoundBody = BindBodyAtom(BodyValue, Model, Archive, AtomId)
+    return ReplaceValue(Document, bodies=(BoundBody,))

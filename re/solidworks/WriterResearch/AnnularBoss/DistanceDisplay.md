@@ -63,8 +63,8 @@ Two fresh runs produced identical JSON plus LF with SHA-256
 
 The annular composer still lacks a complete resolved preamble, default
 entities, profile/frame envelope and complete `U1` radial presentation
-between the bounded sketch, constraint and region records. It lacks
-continuous terminal Boss base/atom state before the output roster.
+between the bounded sketch, constraint and region records. The
+[inherited Boss base](BossBase.md) covers the state before the roster.
 The [terminal sequence](TerminalSequence.md) closes the partition
 bridge `[11921,12001)` and joins the proved later fields in one
 allocator. The 20-byte typed end-property record `[13964,13984)` still

@@ -195,7 +195,7 @@ public sealed partial class SolidWorksCapture
             try {
                 MarkStage("edit_generation");
                 Rebuild(doc);
-                row["unchanged_saved"] = Save(doc,Path.Combine(output,"unchanged-rebuilt.SLDPRT"),true);
+                row["unchanged_saved"] = Save(doc,CaseChild(output,"unchanged-rebuilt.SLDPRT"),true);
                 var inputs = MapValue(request["inputs"]);
                 var targets = MapValue(request["edits"]);
                 var edits = new List<Dictionary<string,object>>();
@@ -204,7 +204,7 @@ public sealed partial class SolidWorksCapture
                     string name = "edit-" + driver + ".SLDPRT";
                     int editStatus = EditConcentric(doc,driver,mm);
                     var changed = MeasureConcentric(doc,"changed "+driver);
-                    var save = Save(doc,Path.Combine(output,name),true);
+                    var save = Save(doc,CaseChild(output,name),true);
                     int restoreStatus = EditConcentric(doc,driver,NumberValue(inputs,driver));
                     edits.Add(Row("parameter",driver,"value_mm",mm,"edit_status",editStatus,
                         "restore_status",restoreStatus,"edited",changed,"saved",save,
@@ -212,7 +212,7 @@ public sealed partial class SolidWorksCapture
                 }
                 row["edits"] = edits;
                 row["final_restored"] = MeasureConcentric(doc,"after final restoration");
-                row["final_saved"] = Save(doc,Path.Combine(output,"final-restored.SLDPRT"),true);
+                row["final_saved"] = Save(doc,CaseChild(output,"final-restored.SLDPRT"),true);
             } finally { Close(doc); }
             Check(Hash(baseline)==baselinePin,"Concentric edit changed the author archive");
             foreach (var edit in Array(row["edits"]).Select(MapValue))
@@ -223,7 +223,7 @@ public sealed partial class SolidWorksCapture
         }
 
         MarkStage("saved_file_verification");
-        string editPath = Path.Combine(output,"concentric-edit.json");
+        string editPath = CaseChild(output,"concentric-edit.json");
         var prior = ConcentricPrior(editPath,row);
         Check(Convert.ToInt32(author["pid"]) != Convert.ToInt32(prior["pid"])
             && TextValue(prior,"author_sha256") == Hash(authorPath),"Concentric lifecycle has inconsistent earlier custody");
@@ -245,7 +245,7 @@ public sealed partial class SolidWorksCapture
     {
         string name = TextValue(save,"file");
         Check(Path.GetFileName(name)==name,"Concentric save has a nonlocal name");
-        string path = Path.Combine(output,name);
+        string path = CaseChild(output,name);
         Check(Hash(path)==TextValue(save,"sha256"),"Concentric save changed after close");
         return path;
     }
@@ -278,7 +278,7 @@ public sealed partial class SolidWorksCapture
             run.ConcentricPhase(request,phase,row);
             Check(Hash(config)==pin && app.GetDocumentCount()==0,"Concentric phase changed request or retained a document");
             run.MarkStage("receipt_publication");
-            using (var stream = new FileStream(Path.Combine(output,phase+".json"),FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+            using (var stream = new FileStream(CaseChild(output,phase+".json"),FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                 byte[] bytes = Utf8.GetBytes(Json.Serialize(row)+"\n");
                 stream.Write(bytes,0,bytes.Length);
                 stream.Flush(true);

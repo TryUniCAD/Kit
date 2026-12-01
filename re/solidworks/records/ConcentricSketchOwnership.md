@@ -92,3 +92,19 @@ The source-pinned companion check exercises full SDK, design-only SDK
 and fresh-process CLI. It does not interpret display text, write a
 SOLIDWORKS part, exercise native edits on a Kit output or establish
 complete reader acceptance.
+
+The follow-up loaded both sketch and body ownership checks through all
+four public paths on each of the same four archived saves.
+
+```powershell
+python -B re/solidworks/records/VerifyConcentricSketchOwnership.py --native-root $NativeEvidenceRoot --expect profile-and-radial --expect-centre --expect-boss --expect-body
+```
+
+The canonical follow-up report includes the separately asserted raw
+Merge request, creation effect, and body name and visibility in each
+of the sixteen records. SHA-256 with LF is
+`8dc3e4577641fae776fd26026a64c0adbc9df29364059aaacd460a31e47cf2dd`.
+The preceding `0e40fbef` report pinned the centre check in the JSON
+path and the full sketch and Boss assertions in the other three paths.
+Its digest `c3655a6960306248a62621269f0c9e57a65fb5e8ae7ea36c488f41346f84db88`
+remains valid for that earlier verifier revision.

@@ -74,9 +74,10 @@ explicit D19 `f4a8/f4b0/f4c0` branch. D20 omits the third chooser.
 The [distance display](DistanceDisplay.md) covers the active driver,
 the following sketch-plane start and the outer extrusion return. The
 [terminal sequence](TerminalSequence.md) joins them with the roster,
-chooser and partition bridge on one archive map.
-Configuration links, authored base feature state, and the five end
-properties remain outside the composed emitter. The public writer
+chooser and partition bridge on one archive map. The [inherited Boss
+base](BossBase.md) extends that composition to the actual Boss
+definition. Configuration links and the five end properties remain
+outside the composed emitter. The public writer
 still requires complete admitted semantics and revision-bound
 measurements.
 

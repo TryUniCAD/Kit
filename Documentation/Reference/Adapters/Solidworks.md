@@ -252,6 +252,9 @@ to the source feature.
 [Centre relation](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularCentreRelations.md)
 [Annular first-body operation](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularBossOperation.md)
 
+When its active configuration and both saved body folders agree on that atom, the SDK also retains the original body name and visibility.
+[Annular body folder](../../Changes/Solidworks/Inspection/Parts/SolidworksAnnularBodyFolder.md)
+
 When a complete typed property manager contains a key-zero file owner and an
 empty cut-list owner, inspection records that proof in the property status.
 The literal property export guard still applies until the full owner chain qualifies.

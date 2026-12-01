@@ -208,16 +208,15 @@ public sealed partial class SolidWorksCapture
                     }
                 }
             } finally { Close(doc); }
-            foreach (string key in new[]{"whole_save","selected_save","depth_save"})
-                if (row.ContainsKey(key)) CheckRegionSave(key,MapValue(row[key]));
+            foreach (string key in new[]{"whole_save","selected_save","depth_save"}.Where(row.ContainsKey))
+                CheckRegionSave(key,MapValue(row[key]));
         } else {
             MarkStage("saved_file_verification");
             string previous = CaseChild(output,"concentric-region-edit.json");
             var edit = ConcentricPrior(previous,row);
             row["edit_sha256"] = Hash(previous);
             var reopens = new Dictionary<string,object>();
-            foreach (string key in new[]{"whole_save","selected_save","depth_save"}) {
-                if (!edit.ContainsKey(key)) continue;
+            foreach (string key in new[]{"whole_save","selected_save","depth_save"}.Where(edit.ContainsKey)) {
                 var saved = MapValue(edit[key]);
                 var archive = CheckRegionSave(key,saved);
                 reopens.Add(key,ReopenRegion(archive,TextValue(saved,"sha256")));

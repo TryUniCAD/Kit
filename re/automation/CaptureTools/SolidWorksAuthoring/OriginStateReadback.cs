@@ -139,7 +139,9 @@ public sealed partial class P04Readback
     {
         Require(relativeName == "Observed/P03.SLDPRT" || relativeName == "Restored/P03.SLDPRT",
             "Origin observation file is outside the frozen output roster.");
-        return Path.GetFullPath(Path.Combine(directory, relativeName.Replace('/', Path.DirectorySeparatorChar)));
+        string captureRoot = Path.GetFullPath(directory);
+        return Path.GetFullPath(captureRoot + Path.DirectorySeparatorChar
+            + relativeName.Replace('/', Path.DirectorySeparatorChar));
     }
 
     static Dictionary<string, object> SaveOriginCopy(IModelDoc2 model, string path)

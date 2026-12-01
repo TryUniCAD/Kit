@@ -82,9 +82,10 @@ and measured forward/reverse operations. Two fresh reports produce
 JSON plus LF SHA-256 `6f58cd674325f6881658e631b1cd87dc2e1da36ce3ad234d3181986afc19a425`.
 The five-source distance verifier retains its previous digest.
 
-The next unresolved resolved spans are the part/default and sketch
-U1 envelopes, the 121-byte Boss base interval `[10953,11074)`, and
-the five signed end fields. Probe the end fields with an unchanged
+The [inherited Boss base](BossBase.md) closes `[10953,11074)` and
+extends the terminal sequence from the actual Boss definition.
+The part/default and sketch U1 envelopes and the five signed end
+fields remain open. Probe the end fields with an unchanged
 rebuilt baseline and fresh saved reopen, a depth-only change, and a
 separate reverse or non-cap setting change under the existing capture
 protocol. Log the typed end values and native topology/feature state

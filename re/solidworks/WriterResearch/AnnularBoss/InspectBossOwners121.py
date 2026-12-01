@@ -59,6 +59,8 @@ def inspect(path, partition=False):
         "profile": {**record(profile), "id": NativeNodeId(profile)},
         "chains": [record(node) for node in chain_nodes],
         "boss": {**record(boss), "id": NativeNodeId(boss), "name": fields["f18"].FieldsValue["f08"]},
+        "boss_base": {key: fields[key] for key in ("f29c", "f2b8", "f2bc", "f2b0", "f1e0", "f2b4",
+                                                    "f300", "f301", "hidden", "f2a4", "f2a0", "f2ac")},
         "outputs": outputs,
         "has_body_chooser": [fields[key] for key in ("has_f4a8", "has_f4b0", "has_f4c0")],
         "save_subtypes": [fields["f540"], fields["f544"]],
