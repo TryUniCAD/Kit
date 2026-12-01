@@ -1,4 +1,5 @@
 from collections.abc import Mapping
+from hashlib import sha256 as HashBytes
 from json import loads as LoadJson
 from pathlib import Path as FilePath
 from typing import cast as CastValue
@@ -11,41 +12,42 @@ from tests.Convert.Integration.Fusion.SpanMeasurement.CheckUntouched import (
     CheckUntouched,
     ReadTreeBytes,
 )
-from tests.Convert.Integration.Fusion.SpanMeasurement.ReadBlueProof import (
-    KBlueCandidate,
-    KBlueReceipt,
-    ReadBlueProof,
+from tests.Convert.Integration.Fusion.SpanMeasurement.ReadDirectSeal import (
+    ReadDirectSeal,
     RehashBlueBox,
 )
 from tests.Convert.Integration.Fusion.SpanMeasurement.RunSpanCli import RunSpanCli
 
 
 # the two actual public entry points must publish only measured bytes and refuse a coherent false observation
+@MarkTests.parametrize("CaseName", ("Blue", "Green"))
 @MarkTests.parametrize("Boundary", ("sdk", "cli"))
-def TestBluePublish(TmpPath: FilePath, Boundary: str) -> None:
-    Source, Payload, Receipt, Evidence = ReadBlueProof()
+def TestDirPublish(TmpPath: FilePath, Boundary: str, CaseName: str) -> None:
+    Source, Payload, Receipt, Evidence = ReadDirectSeal(CaseName)
     Candidate = SpanCandidate(Payload)
     Document = CadDocument.from_json(Source.decode())
     Target = TmpPath / "Published.f3d"
+    CheckRefusals = CaseName == "Blue"
     if Boundary == "sdk":
-        AssertBlueSdk(Document, Candidate, Receipt, Evidence, Target)
+        AssertDirSdk(Document, Candidate, Receipt, Evidence, Target, CheckRefusals)
     else:
-        AssertBlueCli(TmpPath, Target, Source, Payload, Receipt, Evidence)
-    assert Target.read_bytes() == Payload and Candidate.Digest == KBlueCandidate
+        AssertDirCli(TmpPath, Target, Source, Payload, Receipt, Evidence, CheckRefusals)
+    assert Target.read_bytes() == Payload
 
 
 # the successful sdk result identifies the measured producer and keeps its output immutable
-def AssertBlueSdk(
+def AssertDirSdk(
     Document: CadDocument,
     Candidate: SpanCandidate,
     Receipt: bytes,
     Evidence: dict[str, bytes],
     Target: FilePath,
+    CheckRefusals: bool,
 ) -> None:
     Result = PublishSpan(Document, Candidate, Receipt, Evidence, Target)
     assert Result.IsVendorLoadable and Result.IsAppUsable
     assert Result.ByteCount == len(Candidate.Payload) and Result.OutputPath == Target
-    assert Result.metadata["receipt_sha256"] == KBlueReceipt
+    assert Result.metadata["receipt_sha256"] == HashBytes(Receipt).hexdigest()
     Intake = LoadJson(Evidence["Intake.json"])
     Identities = CastValue(
         Mapping[str, object], Result.metadata["fusion.span_measurement"]
@@ -64,6 +66,8 @@ def AssertBlueSdk(
     assert Identities["finish_mode"] == "direct-modern-v1"
     JobsValue = CastValue(tuple[str, ...], Identities["native_jobs"])
     assert len(JobsValue) == len(set(JobsValue)) == 8
+    if not CheckRefusals:
+        return
     Snapshot = ReadTreeBytes(Target.parent)
     with RaisesError(FileExistsError):
         _ = PublishSpan(Document, Candidate, Receipt, Evidence, Target)
@@ -88,16 +92,17 @@ def AssertBlueSdk(
 
 
 # real cli publication reports acceptance and can neither overwrite nor publish rebound bad evidence
-def AssertBlueCli(
+def AssertDirCli(
     Directory: FilePath,
     Target: FilePath,
     Source: bytes,
     Payload: bytes,
     Receipt: bytes,
     Evidence: dict[str, bytes],
+    CheckRefusals: bool,
 ) -> None:
     OriginalPacket = Directory / "Good"
-    ArgsValue = StageBlueArgs(OriginalPacket, Source, Payload, Receipt, Evidence)
+    ArgsValue = StageDirArgs(OriginalPacket, Source, Payload, Receipt, Evidence)
     Result = RunSpanCli(
         Directory,
         "KitCli",
@@ -111,19 +116,21 @@ def AssertBlueCli(
     Report = LoadJson(Result.stdout)
     assert Report["vendor_loadable"] is True and Report["application_usable"] is True
     assert (
-        Report["candidate_sha256"] == KBlueCandidate
-        and Report["receipt_sha256"] == KBlueReceipt
+        Report["candidate_sha256"] == HashBytes(Payload).hexdigest()
+        and Report["receipt_sha256"] == HashBytes(Receipt).hexdigest()
     )
     assert Report["bytes_written"] == len(Payload) and Report["dropped"] == []
     assert (
         Report["acceptance"]
         == "Exact output matches a qualified offline Fusion measurement"
     )
+    if not CheckRefusals:
+        return
     ChangedPacket = Directory / "Bad"
     BadReceipt, BadEvidence = RehashBlueBox(Receipt, Evidence)
-    BadArgs = StageBlueArgs(ChangedPacket, Source, Payload, BadReceipt, BadEvidence)
+    BadArgs = StageDirArgs(ChangedPacket, Source, Payload, BadReceipt, BadEvidence)
     UnsealedPacket = Directory / "Unsealed"
-    UnsealedArgs = StageBlueArgs(
+    UnsealedArgs = StageDirArgs(
         UnsealedPacket, Source, Payload, Receipt + b"\n", Evidence
     )
     Snapshot = ReadTreeBytes(Directory)
@@ -160,7 +167,7 @@ def AssertBlueCli(
 
 
 # the two separate inputs preserve the original receipt and the coherently modified copy
-def StageBlueArgs(
+def StageDirArgs(
     Directory: FilePath,
     Source: bytes,
     Candidate: bytes,

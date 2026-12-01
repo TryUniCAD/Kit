@@ -12,28 +12,35 @@ from tests.Convert.Integration.Fusion.SpanMeasurement.ReadMetricSeal import (
     RedEvidencePath,
 )
 
-# the frozen native measurement binds the exact initial blue candidate
-KBlueCandidate = "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106"
-
-# the original receipt is the authorization subject for both publication entry points
-KBlueReceipt = "a50193e54e29e9f73b6f78738495b34ab6573afaa9a298b128d34ef6a064819c"
-
-# the persisted neutral source is independently identified alongside its native file
-KBlueSource = "2b985771eeed0ed209ad2ff423dbe59170e82c7db50442a6cd927d6c3bea9336"
+# the independent discovery and holdout each require their own original neutral candidate and receipt hashes
+KDirectPins = {
+    "Blue": (
+        "2b985771eeed0ed209ad2ff423dbe59170e82c7db50442a6cd927d6c3bea9336",
+        "0454ebb1429c50a67c9ce67390a832e141025ecc6b97aa8b9588c74d3fae5106",
+        "a50193e54e29e9f73b6f78738495b34ab6573afaa9a298b128d34ef6a064819c",
+    ),
+    "Green": (
+        "b459547cffd0f22a977bd857cb2e5c104f3fce41da654f63133dd254c4a8ae8e",
+        "23f2faa5f5d4516f79101df9c45c6d0978d05f08d99d76f30a992c9a4200daba",
+        "5360a602c4ab213de75b401acf28881512d1814a08a07ed5664721bd43f92b8b",
+    ),
+}
 
 
 # the research fixture retains each measured artifact under its original digest
-def ReadBlueProof() -> tuple[bytes, bytes, bytes, dict[str, bytes]]:
+def ReadDirectSeal(CaseName: str) -> tuple[bytes, bytes, bytes, dict[str, bytes]]:
     Directory = (
         FilePath(__file__).resolve().parents[5]
-        / "re/Fusion/SwarmSpanNativeAudit/SpanPreparation/Publication/BlueDirectEvidence"
+        / "re/Fusion/SwarmSpanNativeAudit/SpanPreparation/Publication"
+        / f"{CaseName}DirectEvidence"
     )
-    Source = ReadSealedFile(Directory / "Source.json", KBlueSource)
-    Candidate = ReadSealedFile(Directory / "Candidate.f3d", KBlueCandidate)
-    Receipt = ReadSealedFile(Directory / "Receipt.json", KBlueReceipt)
+    SourceHash, CandidateHash, ReceiptHash = KDirectPins[CaseName]
+    Source = ReadSealedFile(Directory / "Source.json", SourceHash)
+    Candidate = ReadSealedFile(Directory / "Candidate.f3d", CandidateHash)
+    Receipt = ReadSealedFile(Directory / "Receipt.json", ReceiptHash)
     Manifest: dict[str, object] = LoadJson(Receipt)
     ArtifactPins = CastValue(dict[str, str], Manifest["artifacts"])
-    assert len(ArtifactPins) == 39 and Manifest["candidate_sha256"] == KBlueCandidate
+    assert len(ArtifactPins) == 39 and Manifest["candidate_sha256"] == CandidateHash
     Evidence = {
         NameValue: ReadSealedFile(RedEvidencePath(Directory, NameValue), Digest)
         for NameValue, Digest in ArtifactPins.items()
