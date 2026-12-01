@@ -45,3 +45,9 @@ At `170b32b19e8aa753cb95f4d541cf41b5ebb89108`, 500 reviewer, publication, schedu
 Planning freshness, scoped Black and Prettier checks, and `git diff --check` passed.
 [PR 448](https://github.com/TryUniCAD/Kit/pull/448) still requires current-head CI and configured review.
 Native queue acceptance remains deferred without explicit merge authorization.
+
+## External timing audit limit
+
+The requested `ci-speedup` full-history audit timed out during collection after 900 seconds.
+No findings report was produced; its failed run proves no additional optimization or measured savings.
+See [the installed tool limitation](../../../Gotchas/Ci/Testing/CiSpeedupHistoryTimeout.md).
