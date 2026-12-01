@@ -201,11 +201,13 @@ async function RunBundle(ContainerCheck = async () => {}) {
       (
         await call("tools/call", {
           name: "read",
-          arguments: { id: unicodePath.id, start: 0, length: 4096 },
+          arguments: { id: unicodePath.id, start: 0, length: 65536 },
         })
       ).result.content[0].text,
     );
     assert.equal(unicodeRead.text, "unicode path fixture\n");
+    assert.equal(unicodeRead.encoding, "utf8");
+    assert.equal(Object.hasOwn(unicodeRead, "content"), false);
     assert.throws(() =>
       require("./CheckStartup.cjs").CheckStartup(
         fs.readFileSync(receipt, "utf8"),
@@ -217,7 +219,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       (
         await call("tools/call", {
           name: "read",
-          arguments: { id: unavailable.id, start: 0, length: 4096 },
+          arguments: { id: unavailable.id, start: 0, length: 65536 },
         })
       ).error,
     );
@@ -259,7 +261,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       (
         await call("tools/call", {
           name: "read",
-          arguments: { id: large.id, start: 0, length: 20000 },
+          arguments: { id: large.id, start: 0, length: 65537 },
         })
       ).error,
     );
@@ -271,6 +273,16 @@ async function RunBundle(ContainerCheck = async () => {}) {
         })
       ).result.content[0].text,
     );
+    const largePage = JSON.parse(
+      (
+        await call("tools/call", {
+          name: "read",
+          arguments: { id: large.id, start: 0, length: 65536 },
+        })
+      ).result.content[0].text,
+    );
+    assert.equal(largePage.end, 65536);
+    assert.equal(Buffer.byteLength(largePage.text), 65536);
     assert.equal(first.end, 4094);
     assert.equal(first.text, "µ".repeat(2047));
     assert.throws(() => validate("Bundle", receipt, summary.sha256));
@@ -282,13 +294,16 @@ async function RunBundle(ContainerCheck = async () => {}) {
       do {
         const response = await call("tools/call", {
           name: "read",
-          arguments: { id, start: offset, length: 4096 },
+          arguments: { id, start: offset, length: 65536 },
         });
         assert.equal(response.error, undefined);
-        assert.ok(Buffer.byteLength(response.result.content[0].text) <= 14000);
+        assert.ok(Buffer.byteLength(response.result.content[0].text) <= 98304);
         const content = JSON.parse(response.result.content[0].text);
         assert.equal(
-          Buffer.from(content.content, "base64").length,
+          (content.encoding === "utf8"
+            ? Buffer.from(content.text, "utf8")
+            : Buffer.from(content.content, "base64")
+          ).length,
           content.end - content.start,
         );
         offset = content.next;
@@ -309,6 +324,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       "request=json.load(open('Request.json'))",
       "settings=json.load(open(sys.argv[1]))['AccountReview']",
       "settings['PolicyRevision']=request['Settings']['PolicyRevision']",
+      "settings['ReviewMode']='full-source'",
       "files=ReadChanges(request['Evidence'])",
       "print(BuildBundle(request['Evidence'],{'title':'Complete source process','body':'Process boundary fixture','changed_files':999},files,settings,None))",
     ].join("\n");
@@ -334,6 +350,7 @@ async function RunBundle(ContainerCheck = async () => {}) {
       ),
     );
     assert.ok(prepared.bundle.required > 80);
+    require("./PromptProcess.cjs")(root, scripts, prepared);
     fs.rmSync(path.join(root, "ReviewInput"), { recursive: true, force: true });
     const originalRequest = fs.readFileSync(
       path.join(root, "Request.json"),
