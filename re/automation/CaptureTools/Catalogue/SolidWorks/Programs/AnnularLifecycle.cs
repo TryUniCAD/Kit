@@ -91,9 +91,9 @@ public sealed partial class SolidWorksCapture
             row["open_status"] = status;
             Rebuild(doc);
             row["baseline"] = AnnularMeasure(doc, "annular restoration baseline");
-            var spec = ConfiguredRecipe(AnnularRecipe);
+            var recipeSpec = ConfiguredRecipe(AnnularRecipe);
             MarkStage("edit_generation");
-            foreach (var edit in Array(spec["independent_edits"]).Select(MapValue)) {
+            foreach (var edit in Array(recipeSpec["independent_edits"]).Select(MapValue)) {
                 string parameter = TextValue(edit, "parameter");
                 double changed = NumberValue(edit, "value");
                 string fullName = SetAnnularDriver(doc, parameter, changed);

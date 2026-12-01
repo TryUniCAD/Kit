@@ -52,6 +52,12 @@ def write_boss_base(writer, generation, intent, boss_object, profile_object, sta
         raise ValueError("saved base state must belong to the actual Boss and profile")
     if state.visible is not True:
         raise ValueError("only the independently observed visible Boss base can be filed")
+    write_inherited_feature(writer, generation, state)
+    writer.raw(pack("<i3H", 0, 0, 0, 0))
+
+
+def write_inherited_feature(writer, generation, state):
+    """Write the ordinary inherited fields shared by the circular profile and Boss."""
     release = state.creation_release
     if (type(release) is not FeatureRelease or type(state.last_update_version) is not tuple
             or len(state.last_update_version) != 2 or type(state.feature_time) is not FeatureInstant):
@@ -69,5 +75,5 @@ def write_boss_base(writer, generation, intent, boss_object, profile_object, sta
                     release.file_version, state.regeneration_seconds, release.date_code, 0))
     writer.raw(EncodeString(""))
     writer.raw(pack("<BHHBIHhf", *KFeatureDisplay))
-    writer.raw(pack("<2iHIBBiiiIIHiii3H", 0, 0, 0, 0, release.service_pack, release.subservice_pack,
-                    0, int(not state.visible), -1, high, low, 2, release.parasolid_version, 1, 0, 0, 0, 0))
+    writer.raw(pack("<2iHIBBiiiIIHii", 0, 0, 0, 0, release.service_pack, release.subservice_pack,
+                    0, int(not state.visible), -1, high, low, 2, release.parasolid_version, 1))

@@ -82,7 +82,7 @@ Two fresh processes generated identical JSON plus LF with SHA-256
 Without `--base`, the preceding terminal mode retains SHA-256
 `6f58cd674325f6881658e631b1cd87dc2e1da36ce3ad234d3181986afc19a425`.
 The full resolved envelope, default/profile origin and support
-relationships, U1 radial presentation, source feature/history joins,
+relationships, exact saved [U1 arithmetic](RadialPresentation.md), source feature/history joins,
 and [archive members](DistanceDisplay.md#full-archive-delivery-boundary)
 remain distinct deliverables. No native CAD, REA or held-out files
 were used in this step.

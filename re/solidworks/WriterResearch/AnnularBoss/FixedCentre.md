@@ -65,15 +65,11 @@ The previous geometry and radius reports are byte-identical. At SDK
 fields, 64 unresolved items and neutral SHA-256
 `6b0adee661a63072185f6e6fd6e1edfe496dd52ded205447ebea2cc098c1e9e6`.
 
-The U1 children alone establish no full display generation. The parent
-`moDisplayRadialDim_c` presentation and engine state, including the
-annotation coordinate, selected leader, style and initial versus refreshed
-cache state, must use independently authored presentation controls and the
-existing constructor rules. The two D19 spans establish neither a default
-style nor a default annotation location. The [capture request in the radius
-record](RadialValues.md#remaining-owner-measurements) keeps the required
-position-only edit and reversed-order evaluation separate. Remaining
-trim and region ownership, feature selection, configuration and body
-streams and loaded edit/save/reopen acceptance stay open.
+The [radial parent proof](RadialPresentation.md) now constructs both
+enclosing records with explicit annotation inputs. It records the
+remaining binary64 placement differences across three sources and
+the required independent native moves. Trim and region ownership,
+feature selection, configuration, body streams and loaded
+edit/save/reopen acceptance stay open.
 The separately verified [profile contour chains](ContourChains.md) now
 cover the subsequent `d5c0` collection.

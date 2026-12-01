@@ -21,6 +21,29 @@ See [format selection](../../Tasks/SelectFormat.md) for a discovery example.
 Registration is not evidence of complete feature-family support.
 Inspect the exact source, target, and capability results for each conversion.
 
+## Try the measured part writer
+
+Use `kit decode Part.SLDPRT -o Part.json` to inspect the neutral design.
+The measured writer accepts one unconstrained, closed loop of 3 to 64
+straight segments with one driving blind Boss depth. An exact native
+measurement is required for the saved result, including its creation time
+and encoded Windows locator. The `Skew` and `Step` test cases provide two
+already measured examples.
+
+```powershell
+kit convert Neutral.json 'C:\KitSdkCandidates\sdk factory skew.SLDPRT' --native-measurement Measurement.json
+kit decode 'C:\KitSdkCandidates\sdk factory skew.SLDPRT' -o Readback.json
+```
+
+This command uses the `Skew` neutral request and its measurement envelope
+from the same compression runtime. The preparation command and receipt
+format also support qualifying a new part through a separate native
+measurement. Cross-format conversion of arbitrary source files requires
+additional ownership and target-writer coverage.
+
+[Measured writer procedure](../../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md)
+[Measured example inputs](../../../tests/Convert/Solidworks/PlainWriting/MeasurePlainDoc.py)
+
 ## Container and records
 
 The container layer handles physical streams and compression.
