@@ -1,9 +1,9 @@
 from json import dumps as DumpJson
 from pathlib import Path as FilePath
-from tempfile import TemporaryDirectory as TempDirectory
 
 from convert.adapters.Fusion import PrepareNeutral
-from convert.adapters.Staging.PathStaging import HasPath, PublishOutput
+from convert.adapters.Fusion.Authoring.StageSpanBytes import StageSpanBytes
+from convert.adapters.Staging.PathStaging import HasPath
 from interchange import CadDocument
 
 
@@ -19,11 +19,7 @@ def PrepareFusion(Source: FilePath, Target: FilePath | None) -> None:
         raise FileExistsError(Target)
     Document = CadDocument.read_json(Source)
     Candidate = PrepareNeutral(Document)
-    with TempDirectory(dir=Target.parent, prefix=".kit-") as Directory:
-        StagedFile = FilePath(Directory) / "Candidate.f3d"
-        if StagedFile.write_bytes(Candidate.Payload) != len(Candidate.Payload):
-            raise OSError("incomplete Fusion candidate write")
-        PublishOutput(StagedFile, Target, False)
+    StageSpanBytes(Candidate.Payload, Target)
     print(
         DumpJson(
             {

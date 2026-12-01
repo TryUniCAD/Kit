@@ -18,6 +18,9 @@ class CliOptions(Namespace):
         self.JsonOutput = False
         self.Overwrite = False
         self.NativeMeasurePath: FilePath | None = None
+        self.CandidatePath: FilePath | None = None
+        self.ReceiptPath: FilePath | None = None
+        self.EvidencePath: FilePath | None = None
         self.Partial = False
         self.Offline = False
         self.Layer = "neutral"

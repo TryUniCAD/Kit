@@ -25,6 +25,11 @@ def RunCommand(Options: CliOptions) -> None:
 
         PrepareFusion(Options.Source, Options.Destination)
         return
+    if Options.Command == "publish-fusion":
+        from convert.Commands.Fusion.PublishFusion import PublishFusion
+
+        PublishFusion(Options)
+        return
     if Options.Command == "decode":
         Decoded = DecodeFile(Options)
         Content = (

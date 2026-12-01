@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     from convert.adapters.Fusion.Adapter import FusionReader
     from convert.adapters.Fusion.Authoring.MakeFusionDoc import MakeFusionDoc
     from convert.adapters.Fusion.Authoring.PrepareNeutral import PrepareNeutral
+    from convert.adapters.Fusion.Authoring.PublishSpan import PublishSpan
     from convert.adapters.Fusion.Authoring.SpanCandidate import SpanCandidate
     from convert.adapters.Fusion.Writer import FusionWriter
 
@@ -17,6 +18,7 @@ __all__ = (
     "FusionWriter",
     "MakeFusionDoc",
     "PrepareNeutral",
+    "PublishSpan",
     "SpanCandidate",
 )
 
@@ -27,6 +29,10 @@ KPublicExports: KExportTable = {
     "PrepareNeutral": (
         "convert.adapters.Fusion.Authoring.PrepareNeutral",
         "PrepareNeutral",
+    ),
+    "PublishSpan": (
+        "convert.adapters.Fusion.Authoring.PublishSpan",
+        "PublishSpan",
     ),
     "SpanCandidate": (
         "convert.adapters.Fusion.Authoring.SpanCandidate",

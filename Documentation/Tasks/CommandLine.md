@@ -144,6 +144,14 @@ For native material comparisons, see [Fusion color control precision](../Gotchas
 
 The SDK entry point is `convert.adapters.Fusion.PrepareNeutral(document)`. See [Fusion circular span preparation](../Changes/Fusion/Adapter/FusionNeutralSpanPreparation.md) for the input restrictions. `kit convert` continues to use its existing writer policy.
 
+## Publish an exactly measured Fusion circular span
+
+```sh
+kit publish-fusion model.json candidate.f3d receipt.json measured.f3d --evidence native-evidence
+```
+
+Pass the original model and the exact archive retained from `prepare-fusion`. Use a new destination in an existing directory. The command verifies the two independent native edit and restore cycles, both controls, and the original archive digest. At present, publication refuses every receipt while independently qualified inherited-material controls are pending. [Fusion measured span publication](../Changes/Fusion/Adapter/FusionSpanMeasuredPublication.md)
+
 ## Decode a file for development
 
 Supply a real source named `part.SLDPRT` before these examples.
