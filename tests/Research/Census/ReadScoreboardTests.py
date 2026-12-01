@@ -23,7 +23,7 @@ KPartialFusion = "re/Fusion/Study/edgemodes-52695761f185/chamfer_multiple.f3d"
 # the census package exercises the research reader rather than the public registry
 KFusionPackage = "re/Fusion/examples/.f3z/example1.f3z"
 
-# the pinned public-reader input exercises a separate strict and partial refusal
+# the pinned public reader input exercises a separate strict and partial refusal
 KRejectedFusion = "re/Fusion/Study/asbuiltjoints-790406c4498b/revolute.f3d"
 
 # a pinned solidworks part with an accented name exercises path normalisation
@@ -107,7 +107,7 @@ def CheckPackage(TmpPath: Path) -> None:
     assert Public["strict_rejection"] != Public["partial_rejection"]
     Fusion = Report["summary"]["fusion"]
     assert (Fusion["files"], Fusion["rejected"], Fusion["reader_error"]) == (2, 2, 0)
-    assert sum(Item["files"] for Item in Fusion["strict_refusals"]) == 2
+    assert sum(Refusal["files"] for Refusal in Fusion["strict_refusals"]) == 2
 
 
 # reused output directories and unpinned paths are refused before any decoding
