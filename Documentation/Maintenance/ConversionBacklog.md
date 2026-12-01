@@ -90,6 +90,8 @@ The [compatibility refresh](../Changes/Planning/ReaderWriterCompatibilityRefresh
 Selected native edit evidence and research constructors retain their own narrower qualification limits.
 The [expanded verification checkpoint](../Changes/Planning/ReaderWriterVerificationExpansion.md) retains the original checkout failures, independent source-value defect and repaired preparation checks.
 Public candidate preparation remains separate from qualified native publication; exact material ownership, general color behavior and broader source semantics remain active work.
+The [intake verification checkpoint](../Changes/Planning/ReaderWriterIntakeVerification.md) records 205 selected cases verified across the initial run and a fixture-complete retry.
+It preserves both original reports and does not qualify later source revisions or native publication.
 See the [delivery record](../Changes/Planning/ReaderWriterSwarmDelivery.md).
 
 ## B14-RecordDecodeCache: JSON reconstruction performance
