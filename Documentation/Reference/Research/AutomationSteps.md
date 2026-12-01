@@ -116,6 +116,9 @@ Original numeric differences and failed or incomplete runs must remain visible.
 The [expanded verification record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json) retains all 188 selected cases and both sparse-checkout failures before the final isolated case passed.
 It also records the independently found signed-zero preparation defect and the later 17-case SDK/CLI repair verification.
 The original 137-case and 152-case records remain unchanged.
+The [intake verification record](../../../re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json) records 192 initial passes and 13 successful retries after a persistent sparse-fixture correction.
+All 205 selected cases were verified across those attempts on unchanged tree `499195b6cf7e64c0aa196eab1b91ded000cdf150`.
+This was not one green full run and does not qualify later publication or parser changes.
 These checks cover their exact source trees; later changes require applicable fresh checks.
 
 SOLIDWORKS PR #440 now includes raw origin-state inspection, populated configuration ghost inspection, empty keyed property-manager inspection and separately identified save provenance.

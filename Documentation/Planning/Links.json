@@ -1398,9 +1398,11 @@
         "Initial": "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
         "Refresh": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
         "Expansion": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
-        "Result": "137 and 152 selected checks passed on their pinned compositions; expanded188-case run passed187 initially and the missing-dependency case passed after two retained sparse-checkout retries; later17 preparation SDK/CLI checks passed on the repaired tree",
+        "Result": "137 and 152 selected checks passed on their pinned compositions; expanded188-case run passed187 initially and the missing-dependency case passed after two retained sparse-checkout retries; later17 preparation SDK/CLI checks passed on the repaired tree; later205-case intake composition passed192 initially and all13 fixture-dependent cases after persistent sparse selection restoration",
         "LatestPreparationTree": "170a541e759996bd69422cdbf1ee167f9435431c",
-        "Qualification": "Selected process evidence only; no full-source, public native publication or merged revision acceptance"
+        "Qualification": "Selected process evidence only; no full-source, public native publication or merged revision acceptance",
+        "Intake": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
+        "LatestIntakeTree": "499195b6cf7e64c0aa196eab1b91ded000cdf150"
       },
       "SupersededDeliveries": [
         {
@@ -1431,7 +1433,7 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/440",
       "ObservedHead": "81669d72aaf919e3950f9ab47a0a5bda9162117f",
       "Verification": "Owner reports 43 SDK/CLI integration cases and CI Agg at 81669d72aaf919e3950f9ab47a0a5bda9162117f; direct pinned P03 source/candidate graphs match 57 nodes with 0 reference differences, while raw native fields remain unresolved. Exact 29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a passed width/height native edits and fresh reopens in 10 processes with saved-state SDK c0a401a607759fb0c2589647c2a22af65ebb7ce1",
-      "CompatibilityLimit": "Expanded root record pins f5b5bc1656df639d9d4f6fd1553f0aa50c73a287; later summary-provenance and collector changes require applicable fresh checks; no native receipt transfers to a changed archive"
+      "CompatibilityLimit": "Expanded root record pins f5b5bc1656df639d9d4f6fd1553f0aa50c73a287; later summary-provenance and collector changes require applicable fresh checks; no native receipt transfers to a changed archive. Later intake verification pins 81669d72aaf919e3950f9ab47a0a5bda9162117f on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 with all205 selected cases verified across attempts; later changes remain unverified by this record"
     },
     {
       "Id": "SwarmFusionClosure",
@@ -1450,7 +1452,7 @@
       "ObservedHead": "2423c715605a4d47c3c5ca6cc2ac99d8b03bc427",
       "StackBase": "https://github.com/TryUniCAD/Kit/pull/397",
       "SourceDependencies": "PR397 depends on396; exact native receipt work406 remains separate",
-      "Verification": "139 strict source reads and 2780 comparisons retained with 109 prior XY documents unchanged and 20 non-XY held-outs sharing campaign lineage. Public PrepareNeutral/prepare-fusion source at 5db8d7467b364aaefccfe3a3049aa07449b8f978 independently passed 17 SDK/CLI integration checks at tree 170a541e759996bd69422cdbf1ee167f9435431c. Separate native source-free and public endpoint-color runs retain exact geometry/driver results, raw identity/reference differences and material limits; they do not establish whole-archive publication"
+      "Verification": "139 strict source reads and 2780 comparisons retained with 109 prior XY documents unchanged and 20 non-XY held-outs sharing campaign lineage. Public PrepareNeutral/prepare-fusion source at 5db8d7467b364aaefccfe3a3049aa07449b8f978 independently passed 17 SDK/CLI integration checks at tree 170a541e759996bd69422cdbf1ee167f9435431c. Separate native source-free and public endpoint-color runs retain exact geometry/driver results, raw identity/reference differences and material limits; they do not establish whole-archive publication. Intake verification pins 2423c715605a4d47c3c5ca6cc2ac99d8b03bc427 on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 across205 selected cases; later measured-publication changes are outside that result"
     },
     {
       "Id": "SwarmSharedClosure",
@@ -1468,10 +1470,11 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/437",
       "ObservedHead": "2bd0f8fc9e0aa6eb39b1284cc4c8fd3671c5317b",
       "Verification": {
-        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
+        "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
         "EarlierSources": [
           "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
-          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json"
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
+          "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json"
         ],
         "MaterialProof": "re/automation/Acceptance/ReaderWriterSwarm20261201/FusionMaterialBijection.json",
         "SourceFreeNative": "re/Fusion/LocalOracle/CircularSpanLifecycle/DirectOwnedNativeContrastLifecycle.json",
