@@ -1305,6 +1305,7 @@
       "Dependencies": [],
       "Source": "Documentation/Changes/Review/Runtime/ReviewExecutionDeadline.md",
       "Branch": "fix/review-execution-deadline-20261201",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/436",
       "Exit": "Trusted execution deadline and explicit failure publication pass exact-head approval and native queue process coverage under unchanged 120-cent run and 4000-cent daily caps",
       "Blocker": "Configured review and native queue acceptance pending; native project synchronization unavailable without read:project"
     },
