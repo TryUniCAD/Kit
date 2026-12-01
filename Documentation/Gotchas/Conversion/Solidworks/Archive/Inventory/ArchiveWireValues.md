@@ -17,4 +17,4 @@ The byte-identity instrument must expose those differences.
 Preserve the wire scalar separately from its normalized state.
 For synthesis, compute each field from its classified model role.
 A preserved wire value is not a proven constant or a builder default.
-See the [2026 schema guide](../../../../re/tooling/sw2026/serial/README.md).
+See the [2026 schema guide](../../../../../../re/tooling/sw2026/serial/README.md).

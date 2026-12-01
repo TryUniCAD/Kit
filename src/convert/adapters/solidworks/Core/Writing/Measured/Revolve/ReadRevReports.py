@@ -12,19 +12,26 @@ def ReadRevReports(
     Envelope: dict[str, object],
 ) -> tuple[dict[str, object], dict[str, object], dict[str, object]]:
     if set(Envelope) != KRevReports.keys():
-        raise ValueError("measured revolve requires the summary, native result and inspection job")
+        raise ValueError(
+            "measured revolve requires the summary, native result and inspection job"
+        )
     Summary, Report, JobValue = (
-        ReadAuthRevJson(Envelope[ReportKey], Digest, Schema) for ReportKey, (Digest, Schema) in KRevReports.items()
+        ReadAuthRevJson(Envelope[ReportKey], Digest, Schema)
+        for ReportKey, (Digest, Schema) in KRevReports.items()
     )
     if (
         Summary.get("native_report_sha256") != KRevReports["native_result"][0]
         or Summary.get("job_sha256") != KRevReports["inspection_job"][0]
         or Report.get("job_sha256") != KRevReports["inspection_job"][0]
-        or any(RowValue.get("source_revision") != JobValue.get("source_revision") for RowValue in (Summary, Report))
+        or any(
+            RowValue.get("source_revision") != JobValue.get("source_revision")
+            for RowValue in (Summary, Report)
+        )
         or Summary.get("oracle_version") != KOraclePart["build"]
         or Summary.get("paired_mass_metrics") != 36
         or any(
-            RowValue.get("distinct_processes") != 6 or RowValue.get("controls_healthy") is not True
+            RowValue.get("distinct_processes") != 6
+            or RowValue.get("controls_healthy") is not True
             for RowValue in (Summary, Report)
         )
         or Report.get("passed") is not True

@@ -13,14 +13,18 @@ from convert.adapters.solidworks.Core.Writing.Sweeps.MatchSweepCase import (
     MatchSweepCase,
 )
 from convert.adapters.solidworks.Core.Writing.Sweeps.ReadSwHashes import ReadSwHashes
-from convert.adapters.solidworks.Core.Writing.Sweeps.VerifyHeldSweep import VerifyHeldSweep
+from convert.adapters.solidworks.Core.Writing.Sweeps.VerifyHeldSweep import (
+    VerifyHeldSweep,
+)
 from convert.adapters.solidworks.Core.Writing.Measured.SnapshotReport import (
     SnapshotReport,
 )
 from interchange.Core.Common import FreezeMapping
 
 # the disclosed controller measured the two exact native sweep archives
-KSwDisclosedReportSha = "fc098693d77e0e41e5652eed80fe705b528db9cb9f6ac527fb379784087d83d0"
+KSwDisclosedReportSha = (
+    "fc098693d77e0e41e5652eed80fe705b528db9cb9f6ac527fb379784087d83d0"
+)
 
 
 # only the exact regenerated sweep and its controlled native history qualify public output

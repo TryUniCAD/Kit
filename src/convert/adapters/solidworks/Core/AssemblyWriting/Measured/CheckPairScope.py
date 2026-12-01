@@ -8,7 +8,9 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 
 # determine the measured mate scope while retaining existing unqualified shape diagnostics
-def CheckPairScope(Document: CadDocument) -> Literal["perpendicular", "coincident-distance"]:
+def CheckPairScope(
+    Document: CadDocument,
+) -> Literal["perpendicular", "coincident-distance"]:
     Graph = Document.assembly
     if Graph is None:
         raise ValueError("measured planar publication requires an assembly")

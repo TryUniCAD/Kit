@@ -16,15 +16,24 @@ def ReadRevSketch(SketchValue: Sketch) -> Sketch:
         SketchValue.attributes.get("typed_revolve_profile") is not True
         or len(RowsValue) != 6
         or len(SketchValue.entities) != 5
-        or any(RowValue.get("array_index") != IndexValue for IndexValue, RowValue in enumerate(RowsValue))
+        or any(
+            RowValue.get("array_index") != IndexValue
+            for IndexValue, RowValue in enumerate(RowsValue)
+        )
     ):
         raise ValueError("SOLIDWORKS revolve readback lacks its typed profile points")
-    PointsValue = tuple(NativeRecord(NativeRecord(RowValue.get("native_fields")).get("pos")) for RowValue in RowsValue)
+    PointsValue = tuple(
+        NativeRecord(NativeRecord(RowValue.get("native_fields")).get("pos"))
+        for RowValue in RowsValue
+    )
     return ReplaceValue(
         SketchValue,
-        entities=tuple(ReadColdEdge(Entity, PointsValue) for Entity in SketchValue.entities),
+        entities=tuple(
+            ReadColdEdge(Entity, PointsValue) for Entity in SketchValue.entities
+        ),
         constraints=tuple(
-            ReplaceValue(Relation, provenance=None, attributes=FreezeMapping()) for Relation in SketchValue.constraints
+            ReplaceValue(Relation, provenance=None, attributes=FreezeMapping())
+            for Relation in SketchValue.constraints
         ),
         provenance=None,
         attributes=FreezeMapping(),

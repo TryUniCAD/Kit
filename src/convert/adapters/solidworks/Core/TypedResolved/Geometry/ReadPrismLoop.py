@@ -63,7 +63,9 @@ def ReadPrismLoop(
         or LoopValue.RetiredPointRows
         or LoopValue.RegionValues
     ):
-        raise ValueError("cache free prism requires one fresh contour with matching points and lines")
+        raise ValueError(
+            "cache free prism requires one fresh contour with matching points and lines"
+        )
     if DimsValue is not None:
         CheckDimGraph(LoopValue, DimsValue)
     if IsSaved:

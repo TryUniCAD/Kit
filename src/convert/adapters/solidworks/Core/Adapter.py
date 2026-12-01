@@ -72,7 +72,6 @@ from convert.adapters.solidworks.Core.Reading.ReadAdapter import (
 )
 from interchange import CadDocument as CadDoc
 
-
 # the compatibility facade retains its established imports when the reader moves
 __all__ = (
     "annotations",

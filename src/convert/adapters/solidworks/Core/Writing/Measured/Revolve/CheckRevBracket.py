@@ -21,8 +21,14 @@ def CheckRevBracket(Evidence: RevEvidence) -> None:
             RowValue.get("kind") != RoleName
             or RowValue.get("path") != Evidence.Job.get("control")
             or RowValue.get("sha256") != SourceSha
-            or any(RowValue.get(Field) is not True for Field in ("healthy", "opened", "rebuilt"))
-            or any(RowValue.get(Field) != 0 for Field in ("open_errors", "open_warnings", "whats_wrong"))
+            or any(
+                RowValue.get(Field) is not True
+                for Field in ("healthy", "opened", "rebuilt")
+            )
+            or any(
+                RowValue.get(Field) != 0
+                for Field in ("open_errors", "open_warnings", "whats_wrong")
+            )
             or ReadMeasNum(RowValue.get("bodies")) != 1
         ):
             raise ValueError("measured revolve lacks a healthy native bracket control")
@@ -36,5 +42,7 @@ def CheckRevBracket(Evidence: RevEvidence) -> None:
             After,
         )
     )
-    if len(set(Births)) != 6 or any(not Births[0][1] < Birth[1] < Births[-1][1] for Birth in Births[1:-1]):
+    if len(set(Births)) != 6 or any(
+        not Births[0][1] < Birth[1] < Births[-1][1] for Birth in Births[1:-1]
+    ):
         raise ValueError("measured revolve requires distinct bracketed native launches")

@@ -7,11 +7,19 @@ def CheckRevPhase(Phase: dict[str, object], Rebuilds: int) -> None:
     Before = ReadMeasMap(Phase.get("before_explicit_rebuild"))
     Calls = ReadMeasRows(Phase.get("api_calls"), 512)
     Checks = ReadMeasRows(Phase.get("checks"), 32)
-    Builds = tuple(RowValue.get("result") for RowValue in Calls if RowValue.get("method") == "ForceRebuild3")
+    Builds = tuple(
+        RowValue.get("result")
+        for RowValue in Calls
+        if RowValue.get("method") == "ForceRebuild3"
+    )
     if (
-        any(Phase.get(Field) is not True for Field in ("passed", "inspection_completed", "source_immutable"))
+        any(
+            Phase.get(Field) is not True
+            for Field in ("passed", "inspection_completed", "source_immutable")
+        )
         or Phase.get("first_failure") is not None
-        or ReadMeasMap(Phase.get("open_status")) != {"opened": True, "errors": 0, "warnings": 0}
+        or ReadMeasMap(Phase.get("open_status"))
+        != {"opened": True, "errors": 0, "warnings": 0}
         or Before.get("whats_wrong") != 0
         or len(Builds) != Rebuilds
         or any(Value is not True for Value in Builds)

@@ -24,9 +24,9 @@ def ReadStockAtoms(
     StocksValue = (ReadStockAtom(FirstStock, False), ReadStockAtom(SecondStock, False))
     ResultAtom = ReadStockAtom(CutValue, True)
     Outputs = (*StocksValue, ResultAtom)
-    if len({AtomValue.FieldsValue["f140"] for AtomValue in Outputs}) != 3 or ReadCutAtoms(
-        LinkValue
-    ) != set(Outputs):
+    if len(
+        {AtomValue.FieldsValue["f140"] for AtomValue in Outputs}
+    ) != 3 or ReadCutAtoms(LinkValue) != set(Outputs):
         raise ValueError("two stock output atoms do not exhaust the actual manager")
     Consumed = ReadSingleNode(CutValue.FieldsValue.get("f530"), "moAtom_c")
     if Consumed is not StocksValue[0] and Consumed is not StocksValue[1]:

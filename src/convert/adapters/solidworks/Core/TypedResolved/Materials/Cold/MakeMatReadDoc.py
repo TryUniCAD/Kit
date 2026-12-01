@@ -156,19 +156,22 @@ def MakeMatReadDoc(
         material_id=MaterialValue.id,
     )
     Config = Configuration("sldprt:configuration:0", ReadNativeName(ConfigValue), True)
-    return CadDocument(
-        CadSource("kit-neutral", "", ""),
-        (Config,),
-        (*Drivers, Depth),
-        (PlaneValue,),
-        (SketchValue,),
-        (),
-        (FeatureValue,),
-        (BodyValue,),
-        materials=(MaterialValue,),
-        metadata={
-            "name": NameValue,
-            KMatAnchor: KindValue,
-            KMatCatalog: IntentValue.CatalogValue,
-        },
-    ), FileValue
+    return (
+        CadDocument(
+            CadSource("kit-neutral", "", ""),
+            (Config,),
+            (*Drivers, Depth),
+            (PlaneValue,),
+            (SketchValue,),
+            (),
+            (FeatureValue,),
+            (BodyValue,),
+            materials=(MaterialValue,),
+            metadata={
+                "name": NameValue,
+                KMatAnchor: KindValue,
+                KMatCatalog: IntentValue.CatalogValue,
+            },
+        ),
+        FileValue,
+    )

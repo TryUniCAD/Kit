@@ -77,7 +77,9 @@ def ReadStoredBox(
         NodesValue, OffsetsValue, AllowPocket=False, AllowStoredAttrs=True
     )
     if not HasBoxCorners(BrepValue):
-        raise ValueError("saved local tolerance layout does not own a rectangular solid")
+        raise ValueError(
+            "saved local tolerance layout does not own a rectangular solid"
+        )
     CheckBoxPlanes(BrepValue)
     Attributes = ReadBodyAttrs(NodesValue, NodesValue[1])
     if not Attributes:

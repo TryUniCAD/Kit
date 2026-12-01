@@ -152,8 +152,5 @@ def CheckChmfLegs(EdgeValue: ChmfEdgePlan, Setback: float, OtherSetback: float) 
     )
     AFloor, ACeil = EdgeValue.BoundsValue[First]
     BFloor, BCeil = EdgeValue.BoundsValue[Other]
-    if (
-        not 0.0 < Setback < ACeil - AFloor
-        or not 0.0 < OtherSetback < BCeil - BFloor
-    ):
+    if not 0.0 < Setback < ACeil - AFloor or not 0.0 < OtherSetback < BCeil - BFloor:
         raise ValueError("chamfer setback would leave its actual incident stock faces")

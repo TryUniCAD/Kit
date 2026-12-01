@@ -2,7 +2,9 @@ from pathlib import Path as FilePath
 
 from convert.adapters.base.ContractTypes import IsBinaryTarget, KTargetType
 from convert.adapters.base.WriteOptions import WriteOptions
-from convert.adapters.solidworks.Core.Writing.Measured.MatchMeasPath import MatchMeasPath
+from convert.adapters.solidworks.Core.Writing.Measured.MatchMeasPath import (
+    MatchMeasPath,
+)
 
 
 # a named standalone stream must retain the exact locator already measured by the native observer

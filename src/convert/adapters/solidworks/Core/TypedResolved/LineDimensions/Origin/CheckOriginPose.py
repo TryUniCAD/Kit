@@ -27,4 +27,6 @@ def CheckOriginPose(
         or Component.FieldsValue.get("owner") is not ModelValue
         or Component.FieldsValue.get("has_ext") != 0
     ):
-        raise ValueError("typed origin relation requires its canonical Front or Top support")
+        raise ValueError(
+            "typed origin relation requires its canonical Front or Top support"
+        )
