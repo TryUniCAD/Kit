@@ -124,6 +124,8 @@ flowchart LR
   AgentDispatch["AgentDispatch: Direct local and Hoplite agent dispatch"]
   A03 --> AgentDispatch
   UiPlanning --> AgentDispatch
+  PrReaderWriterReadiness["PrReaderWriterReadiness: SOLIDWORKS PR121 current-main readiness repair"]
+  AccountReviewer --> PrReaderWriterReadiness
   ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
   ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
   ReviewerHosted --> ReviewerPatchBudget
