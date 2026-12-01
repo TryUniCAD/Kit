@@ -28,8 +28,10 @@ def slot(node):
 def source_owners(source):
     from convert.adapters.solidworks.Container.Container import SldprtArchive
     from convert.adapters.solidworks.Core.TypedResolved.CirclePointIndex import FindCirclePoint
+    from convert.adapters.solidworks.Core.TypedResolved.Geometry.ReadPrismFrame import ReadPrismFrame
     from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNodeId
     from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
+    from convert.adapters.solidworks.Core.TypedResolved.NativeNodeSpan import NativeNodeSpan
     from convert.adapters.solidworks.Core.TypedResolved.ReadExtrude import ReadExtrude
     from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNativeLink
     from convert.adapters.solidworks.Core.TypedResolved.ReadNativeName import ReadNativeName
@@ -48,8 +50,12 @@ def source_owners(source):
     history, = (node for node in roots if node.ClassValue.NameValue == "moHistoryFolder_c")
     history_rows = NativeRows(history.FieldsValue["f3c8"]["items"])
     extrude = ReadExtrude(link, boss, by_id)
-    check(extrude.ProfileValue is profile and str(extrude.ModeValue) == "blind" and not extrude.IsReversed,
+    check(extrude.ProfileValue is profile and extrude.ParentsValue == (profile,)
+          and str(extrude.ModeValue) == "blind" and not extrude.IsReversed,
           "typed terminal Boss does not own the linked blind profile")
+    frame = ReadPrismFrame(profile, link.ConfigValue.RootValue, by_id)
+    support = RequireNative(profile.FieldsValue["pd_f78"], "moCompRefPlane_c")
+    frame_fields = ("origin", "x_axis", "y_axis", "z_axis")
     sketch = RequireNative(profile.FieldsValue["pd_f80"], "sgSketch")
     fields = sketch.FieldsValue
     points = [tuple(row["point"]["pos"][key] for key in ("x", "y"))
@@ -100,12 +106,19 @@ def source_owners(source):
               "chain does not select its own circular member")
         chains.append({**slot(chain), "member": member[0], "arc_slot": local[0]})
     check({row["arc_slot"] for row in chains} == {0, 1} and len(chains) == 2, "profile does not own both chains")
-    return {"reader_revision": REVISION, "source_sha256": FIXTURE_HASH,
+    return {"reader_revision": REVISION, "source_sha256": FIXTURE_HASH, "stream": link.StreamName,
             "history_items": [slot(RequireNative(row["o"], "moHistoryFeatItemData_c")) for row in history_rows],
-            "profile": {"id": NativeNodeId(profile), "sketch": slot(sketch), "circles": arcs,
+            "profile": {"id": NativeNodeId(profile), "feature": slot(profile), "sketch": slot(sketch), "circles": arcs,
+                        "native_point_ids": [row["point"]["f08"] for row in NativeRows(fields["points"])],
+                        "support": {"native_id": support.FieldsValue["ff0"]["f00"], "reference": slot(support),
+                                    "frame": {key: tuple(getattr(getattr(frame, key), axis) for axis in "xyz")
+                                              for key in frame_fields}},
                         "radius_drivers": drivers, "fixed_center_slot": fixed_slot, "chains": chains},
             "extrusion": {"id": NativeNodeId(boss), "profile_id": NativeNodeId(extrude.ProfileValue),
-                          "mode": str(extrude.ModeValue), "depth_mm": extrude.RequireDepth().DepthValue.value_mm}}
+                          "mode": str(extrude.ModeValue), "feature": slot(boss),
+                          "depth_name": extrude.RequireDepth().DepthValue.name,
+                          "depth_owner": dict(NativeNodeSpan(link, extrude.RequireDepth().Parameter)),
+                          "depth_mm": extrude.RequireDepth().DepthValue.value_mm}}
 
 
 def compare_observations(git, source):
@@ -131,7 +144,11 @@ def compare_observations(git, source):
                   == [f"curve-{handle['target_index']}"],
                   f"{name}: radial parameter does not match the observed arc owner")
         witness[name] = {"prepared_sha256": row["evidence"]["file_sha256"], "circles": count[0],
-                         "unique_center_slots": count[1], "phases": sorted(row["observations"])}
+                         "unique_center_slots": count[1],
+                         "center_slots": [segment["point_indices"]["center"] for segment in row["segments"]],
+                         "radius_values_m": [item["parameter_value_m"] / (2 if item["dimension"]["fields"]["f80"] == 15 else 1)
+                                             for item in row["radial_dimensions"]],
+                         "phases": sorted(row["observations"])}
     d19 = cases["D19Annulus"]
     check(d19["evidence"]["file_sha256"] == FIXTURE_HASH, "D19 native proof selects different prepared bytes")
     for actual, measured in zip(source["profile"]["radius_drivers"], d19["radial_dimensions"], strict=True):

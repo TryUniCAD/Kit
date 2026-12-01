@@ -17,6 +17,8 @@ RADIAL_CLASS = "sgCircleDim"
 LENGTH_CLASS = "moLengthParameter_c"
 INACTIVE_CLASS = "sgEntHandle"
 RADIUS_KIND = 3
+VALUE_CLASSES = frozenset((ARC_HANDLE, RADIAL_CLASS, LENGTH_CLASS, "moNodeName_c", INACTIVE_CLASS))
+VALUE_OBJECTS = 2 * 6
 
 
 @dataclass(frozen=True)
@@ -62,6 +64,15 @@ def write_radius(writer, arc_slot, persistent_id, parameter):
     writer.raw(pack("<2i3d", 0, 0, 1.0, 0.0, 0.0))
 
 
+def require_compact_capacity(writer, classes, new_objects):
+    existing = [value for name, value in writer.classes.items() if name in classes]
+    new_classes = len(classes) - len(existing)
+    if (not 1 <= writer.next_index <= KBigObjectTag - new_objects - new_classes
+            or len(set(existing)) != len(existing)
+            or any(not 1 <= value < writer.next_index for value in existing)):
+        raise ValueError("the annular value group requires a valid compact archive allocation")
+
+
 def write_annular_sketch_values(writer, generation, geometry, drivers, allocator):
     """Write geometry followed by its G1 values in the same archive namespace."""
     if generation != KConfigGen or type(geometry) is not AnnularGeometry:
@@ -74,14 +85,7 @@ def write_annular_sketch_values(writer, generation, geometry, drivers, allocator
         raise ValueError("the radial parameters require distinct local names")
     if type(allocator) is not PersistentIds:
         raise TypeError("radial dimension objects require the enclosing persistent allocator")
-    classes = {ARC_HANDLE, RADIAL_CLASS, LENGTH_CLASS, "moNodeName_c", INACTIVE_CLASS}
-    existing = [value for name, value in writer.classes.items() if name in classes]
-    new_objects = len(drivers) * 6
-    new_classes = len(classes) - len(existing)
-    if (not 1 <= writer.next_index <= KBigObjectTag - new_objects - new_classes
-            or len(set(existing)) != len(existing)
-            or any(not 1 <= value < writer.next_index for value in existing)):
-        raise ValueError("the annular value group requires a valid compact archive allocation")
+    require_compact_capacity(writer, VALUE_CLASSES, VALUE_OBJECTS)
     next_id = allocator.NextValue + 1
     while next_id in allocator.ReservedSet:
         next_id += 1

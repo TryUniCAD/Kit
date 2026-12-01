@@ -81,7 +81,9 @@ for the separate SDK process.
 The G1 span ends at 7129. The fixed-centre logical row is separate. Its G1
 type 17 has its own `sgPointHandle` to centre slot 0. The ordered
 `moDisplayRadialDim_c` children at `[7206,10319)` own the U1 registration,
-text position, leader selection and style state. D19 shows the two displays
+text position, leader selection and style state. The [fixed-centre writer
+and U1 handle writer](FixedCentre.md) now verify their respective records
+within this range. D19 shows the two displays
 but does not by itself distinguish all their constructor and after-edit
 values. The radial text/leader path and its `ff80` selected leader,
 `f6a0.f38` text point, and U1 value registration remain separate evidence.

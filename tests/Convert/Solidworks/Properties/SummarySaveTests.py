@@ -2,11 +2,13 @@ from re import sub as ReplaceText
 from xml.etree.ElementTree import fromstring as ParseXml
 
 from convert.adapters.solidworks.Container.Container import BuildSldprt, SldprtArchive
+from interchange.document.Models.DocumentModel import CadDocument
 from tests.Convert.Api.ApiTestPaths import KRootPath
 from tests.Convert.Solidworks.Core.ConstrainedBossBrep.SourceOrderFixture import (
     ReadBossPart,
     SourceFixture,
 )
+from tests.Convert.Solidworks.Properties.RunPartText import KPartCorpus
 
 # the vendor save and generated source order part have independent save clocks
 KVendorPart = (
@@ -19,6 +21,12 @@ KSummaryMember = "docProps/core.xml"
 
 # the bounded unsupported property path exposes only qualified save provenance
 KSummaryProof = "solidworks.summary_save_provenance"
+
+# the active native configuration owns the physically present empty property bag
+KConfigMember = "docProps/Config-0-Properties.xml"
+
+# empty configured scope is independently retained while broad text admission stays guarded
+KConfigProof = "solidworks.empty_configuration_property_owner"
 
 
 # both sdk modes preserve the independently parsed source clocks and save identity
@@ -64,3 +72,62 @@ def TestBadClock() -> None:
     assert KSummaryProof not in Document.metadata
     assert Document.brep == Reference.brep and Document.bodies == Reference.bodies
     assert Document.diagnostics == Reference.diagnostics
+
+
+# both read modes and public json preserve the actual empty configuration owner
+def TestConfiguredOwner() -> None:
+    Candidate, _ = SourceFixture()
+    Cases = (
+        *(
+            PathValue.read_bytes()
+            for PathValue in sorted(KVendorPart.parent.glob("*.SLDPRT"))
+        ),
+        Candidate,
+    )
+    assert len(Cases) == 9
+    for FileData in Cases:
+        for IncludeBrep in (True, False):
+            Document = ReadBossPart(FileData, IncludeBrep=IncludeBrep)
+            (ConfigValue,) = Document.configurations
+            Expected = {
+                "configuration_id": ConfigValue.id,
+                "native_configuration_id": 0,
+                "name": ConfigValue.name,
+            }
+            assert Document.metadata[KConfigProof] == Expected
+            RoundTrip = CadDocument.from_json(Document.to_json())
+            assert RoundTrip.metadata[KConfigProof] == Expected
+            assert "custom_properties" not in ConfigValue.attributes
+            assert any(
+                Value.code == "solidworks.part_text_properties_unavailable"
+                for Value in Document.diagnostics
+            )
+
+
+# missing, nonempty, malformed and differently scoped sidecars cannot prove an empty configuration owner
+def TestConfiguredContrasts() -> None:
+    Candidate, _ = SourceFixture()
+    Archive = SldprtArchive.from_bytes(Candidate)
+    Members = dict(Archive.streams)
+    Sidecar = Members.pop(KConfigMember)
+    LiteralPart = SldprtArchive.from_bytes(
+        (KPartCorpus / "part-properties/CircularProperties.SLDPRT").read_bytes()
+    )
+    NamedSidecar = LiteralPart.require(KConfigMember)
+    assert NamedSidecar != Sidecar
+    Reference = ReadBossPart(Candidate)
+    for PropertyMembers in (
+        {},
+        {"docProps/Config-1-Properties.xml": Sidecar},
+        {KConfigMember: b"<broken>"},
+        {KConfigMember: NamedSidecar},
+    ):
+        Changed = BuildSldprt(
+            {**Members, **PropertyMembers},
+            FileId=Archive.file_id,
+            FormatVersion=Archive.format_version,
+        )
+        Document = ReadBossPart(Changed)
+        assert KConfigProof not in Document.metadata
+        assert Document.diagnostics == Reference.diagnostics
+        assert Document.brep == Reference.brep and Document.bodies == Reference.bodies

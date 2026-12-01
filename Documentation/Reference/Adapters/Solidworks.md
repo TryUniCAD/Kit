@@ -247,6 +247,11 @@ The same bounded inspection can retain the saved modifier and whole-second UTC
 clocks independently of authored summary fields.
 [Summary save provenance](../../Changes/Solidworks/Inspection/Properties/SolidworksSummarySaveProvenance.md)
 
+For that keyed property profile, inspection separately retains a present empty
+configuration property owner when the sidecar, saved directory, active
+configuration and typed ModelHeader agree.
+[Empty configuration property owner](../../Changes/Solidworks/Inspection/Properties/SolidworksEmptyConfigurationPropertyOwner.md)
+
 The shared body reader uses the stored comparison field and archive
 conditions for ordinary branches. A fixed repeat uses its field
 declaration for the row count. Signed normalization retains the

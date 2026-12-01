@@ -15,13 +15,18 @@ ARC_HANDLE = "sgArcHandle"
 
 
 @dataclass(frozen=True, eq=False)
+class AnnularPoint:
+    position_m: tuple[float, float]
+
+
+@dataclass(frozen=True, eq=False)
 class AnnularArc:
-    center_m: tuple[float, float]
-    seam_m: tuple[float, float]
+    center: AnnularPoint
+    seam: AnnularPoint
 
     @property
     def radius_m(self):
-        return dist(self.center_m, self.seam_m)
+        return dist(self.center.position_m, self.seam.position_m)
 
 
 @dataclass(frozen=True)
@@ -29,6 +34,7 @@ class AnnularGeometry:
     center_m: tuple[float, float]
     outer_radius_m: float
     inner_radius_m: float
+    points: tuple[AnnularPoint, AnnularPoint, AnnularPoint] = field(init=False, repr=False, compare=False)
     arcs: tuple[AnnularArc, AnnularArc] = field(init=False, repr=False, compare=False)
 
     def __post_init__(self):
@@ -43,10 +49,11 @@ class AnnularGeometry:
         outer_x, inner_x = center_x + self.outer_radius_m, center_x + self.inner_radius_m
         if not isfinite(outer_x) or not center_x < inner_x < outer_x:
             raise ValueError("ordinary +X seam points cannot distinguish these radii")
-        object.__setattr__(self, "arcs", (
-            AnnularArc(self.center_m, (outer_x, center_y)),
-            AnnularArc(self.center_m, (inner_x, center_y)),
-        ))
+        center = AnnularPoint(self.center_m)
+        outer = AnnularPoint((outer_x, center_y))
+        inner = AnnularPoint((inner_x, center_y))
+        object.__setattr__(self, "points", (center, outer, inner))
+        object.__setattr__(self, "arcs", (AnnularArc(center, outer), AnnularArc(center, inner)))
 
 
 def write_point(writer, position, creation_id, roles, center_roles, arc_slot):
@@ -82,13 +89,14 @@ def write_annular_geometry(writer, generation, geometry):
     ):
         raise ValueError("annular arc handles require a valid compact archive allocation")
 
-    arc_slots = ((1, 1, 0), (2, 2, 0))
+    point_slots = {point: slot for slot, point in enumerate(geometry.points)}
+    arc_slots = tuple((point_slots[arc.seam], point_slots[arc.seam], point_slots[arc.center]) for arc in geometry.arcs)
     permanence_order = tuple(slot for arc in arc_slots for slot in arc)
     creation_ids = {slot: index for index, slot in enumerate(dict.fromkeys(permanence_order), 1)}
     roles = Counter(permanence_order)
     centers = Counter(center for _, _, center in arc_slots)
     marker_owner = {start: index for index, (start, _, _) in enumerate(arc_slots)}
-    points = (geometry.center_m, *(arc.seam_m for arc in geometry.arcs))
+    points = tuple(point.position_m for point in geometry.points)
 
     writer.i32(len(points))
     for slot, position in enumerate(points):
