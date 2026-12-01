@@ -26,7 +26,11 @@ def CheckPlanShape(Document: CadDocument, LowMm: str, HighMm: str) -> None:
         Upper,
     )
     assert (Counts.solid_count, Counts.shell_count) == (1, 1)
-    assert (len(Geometry.faces), len(Geometry.edges), len(Geometry.vertices)) == (3, 2, 2)
+    assert (len(Geometry.faces), len(Geometry.edges), len(Geometry.vertices)) == (
+        3,
+        2,
+        2,
+    )
     assert sorted(Vertex.point.z for Vertex in Geometry.vertices) == [Bottom, Upper]
     assert IsClose(Counts.volume, KCirclePi * Radius * Radius * Height, rel_tol=1e-14)
     assert IsClose(

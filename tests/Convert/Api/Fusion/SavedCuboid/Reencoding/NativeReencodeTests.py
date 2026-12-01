@@ -39,7 +39,7 @@ from tests.Convert.Integration.Fusion.RunFusionCli import RunFusionCli
 def TestCuboidWire(
     TmpPath: FilePath, SourcePath: str, Driver: str, Height: float, Digest: str
 ) -> None:
-    Checkout = FilePath(__file__).resolve().parents[5]
+    Checkout = FilePath(__file__).resolve().parents[6]
     Source = Checkout / SourcePath
     Destination = TmpPath / "Reencoded.f3d"
     Program = (

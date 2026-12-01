@@ -4,12 +4,13 @@ from hashlib import sha256 as HashBytes
 from pytest import raises as RaisesError
 
 from convert.adapters.Fusion import PrepareNeutral
-from convert.adapters.Fusion.Authoring.SpanMeasurement.BuildSpanPlan import BuildSpanPlan
+from convert.adapters.Fusion.Authoring.SpanMeasurement.BuildSpanPlan import (
+    BuildSpanPlan,
+)
 from interchange.document.Models.DocumentModel import CadDocument
 from tests.Convert.Integration.Fusion.SpanAuthoring.CheckPlanShape import CheckPlanShape
 from tests.Convert.Integration.Fusion.SpanAuthoring.CheckSpanCaps import CheckSpanCaps
 from tests.Convert.Integration.Fusion.SpanAuthoring.MakeSpanModel import MakeSpanModel
-
 
 # frozen probe spellings preserve trailing zeros and distinguish projected binary distances
 KAlongProbe = "18.91900 mm"
@@ -31,7 +32,9 @@ def TestSpanPlan() -> None:
     CheckPlanShape(PlanValue.Baseline, "-0x1.034cccccccccdp+5", "0x1.c3ef9db22d0e6p+3")
     assert (PlanValue.Along.Role, PlanValue.Against.Role) == ("d1", "d3")
     AlongEdit = PlanValue.Along.Expected
-    AssertPlanEdit(PlanValue.Baseline, AlongEdit, 0, KAlongProbe, "0x1.e4538ef34d6a2p+0")
+    AssertPlanEdit(
+        PlanValue.Baseline, AlongEdit, 0, KAlongProbe, "0x1.e4538ef34d6a2p+0"
+    )
     CheckPlanShape(AlongEdit, "-0x1.034cccccccccdp+5", "0x1.2eb4395810625p+4")
     AgainstEdit = PlanValue.Against.Expected
     AssertPlanEdit(
@@ -59,9 +62,15 @@ def AssertPlanEdit(
     assert Expected.bodies == (
         ReplaceModel(Baseline.bodies[0], topology=Expected.bodies[0].topology),
     )
-    assert ReplaceModel(
-        Expected, parameters=Baseline.parameters, bodies=Baseline.bodies, brep=Baseline.brep
-    ) == Baseline
+    assert (
+        ReplaceModel(
+            Expected,
+            parameters=Baseline.parameters,
+            bodies=Baseline.bodies,
+            brep=Baseline.brep,
+        )
+        == Baseline
+    )
 
 
 # a valid candidate prepared from another model must fail even when its byte digest is valid

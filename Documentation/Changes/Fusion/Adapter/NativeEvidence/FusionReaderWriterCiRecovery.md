@@ -1,0 +1,20 @@
+# Restore pull request CI for the Fusion reader writer delivery
+
+The parent integration at `44f63dbc8be393b85e7a9b23b31ff944d2660823` restored ordinary checks for [PR #441](https://github.com/TryUniCAD/Kit/pull/441).
+The parent and the previous head remain in the branch history.
+See the [missing checks gotcha](../../../../Gotchas/Ci/Scheduling/UnstackedPullRequestChecks.md) for the observed scheduling failure.
+
+The restored checks exposed four failures in the integration test sources.
+
+- [Mypy](https://github.com/TryUniCAD/Kit/actions/runs/46747541604/job/143001359021) and [Pyright](https://github.com/TryUniCAD/Kit/actions/runs/46747541604/job/143001359054) needed a string set annotation for the metric receipt fixture.
+- [Black](https://github.com/TryUniCAD/Kit/actions/runs/46747541604/job/143001358517) required formatting in the span plan tests.
+- [Path policy](https://github.com/TryUniCAD/Kit/actions/runs/46747540967/job/143001355500) required moving the cuboid re-encoding tests under the focused `Reencoding` folder.
+
+The repair preserves the expected values, fixture custody checks, and existing assertions.
+The same test suite discovers the moved process cases.
+Native CAD acceptance remains separate from these checks.
+
+All ten selected span plan, receipt refusal, and cuboid re-encoding integration cases passed in 100.03 seconds with CPython 3.14.6.
+Black 26.10.1 passed on all four affected Python files.
+The full-tree path policy passed on 21,325 paths.
+Hosted checks on the repair revision remain pending.

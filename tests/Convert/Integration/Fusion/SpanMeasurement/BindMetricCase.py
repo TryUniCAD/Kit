@@ -19,7 +19,7 @@ def BindMetricCase(
         and (Contrast == "MassCohort" or NameValue == "ControlBefore-NativeStage.json")
     )
     assert len(StageNames) == (8 if Contrast == "MassCohort" else 1)
-    Changed = set()
+    Changed: set[str] = set()
     for StageName in StageNames:
         TransportName = StageName.replace("-NativeStage.json", "-Transport.json")
         Native: dict[str, object] = LoadJson(Evidence[StageName])
