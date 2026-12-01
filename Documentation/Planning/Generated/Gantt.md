@@ -136,7 +136,7 @@ flowchart LR
   ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
   ReviewerContextBudget["ReviewerContextBudget: Bound review context and retain safe usage counters"]
   ReviewerAuthorizedLimits["ReviewerAuthorizedLimits: Authorize one-dollar reviews and forty-dollar daily pool"]
-  Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
+  Pr404QueueSecurity["Pr404QueueSecurity: Repair PR 404 queue gates and embedded assembly mesh filtering"]
   ReviewerSourcePages["ReviewerSourcePages: Reduce review round trips with larger bounded source pages"]
   Pr403QueueSecurity["Pr403QueueSecurity: Repair PR 403 inherited queue security and process fixtures"]
   ReviewerBudgetCompletion["ReviewerBudgetCompletion: Budget sized review completion and one dollar twenty allowance"]
@@ -144,6 +144,7 @@ flowchart LR
   ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
   ReviewerDailyBudget100["ReviewerDailyBudget100: Raise the shared daily review allowance to one hundred dollars"]
   ScopedChangedCodeApproval["ScopedChangedCodeApproval: Approve completed five point scoped changed code reviews"]
+  Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
