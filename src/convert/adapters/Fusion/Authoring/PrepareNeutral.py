@@ -20,5 +20,5 @@ def PrepareNeutral(Document: CadDocument) -> SpanCandidate:
     Decoded = ReadStrict(Candidate.Payload, ReadOptions())
     if Decoded.source.sha256 != Candidate.Digest:
         raise ValueError("Fusion span readback did not bind the exact candidate")
-    CheckSpanRead(Request, Decoded)
+    CheckSpanRead(Request, Document, Decoded)
     return Candidate

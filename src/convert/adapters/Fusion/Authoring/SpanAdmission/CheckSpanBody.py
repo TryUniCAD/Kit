@@ -59,7 +59,8 @@ def CheckSpanBody(
     )
     if Native or Document.brep is not None:
         CheckSpanShape(Document.brep, Geometry, "analytic B-rep")
-    Channels = tuple(Material.ColorValue)
+    RedValue, GreenValue, BlueValue, AlphaValue = Material.ColorValue
+    Channels = (RedValue, GreenValue, BlueValue, AlphaValue)
     CheckSpanShape(
         Material,
         MaterialRecord(Material.id, Material.name, Material.Density, Channels),

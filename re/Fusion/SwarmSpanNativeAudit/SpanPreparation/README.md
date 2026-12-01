@@ -19,3 +19,13 @@ material and appearance. Then measure exact candidate and controls,
 exercise each distance separately, restore the original expression,
 save and reopen in fresh processes. No native measurements are claimed
 by the prospective plan.
+
+The initial [candidate receipt](PublicCandidateReceipt.json) records the exact
+SDK bytes and producer revision. Both strict offline reads matched the body
+material and the raw cap locations in live history and the saved solid. Native
+lifecycle measurements are pending. The portable quarter-channel colors in this
+intake cannot be represented exactly by the byte-based
+[Autodesk Color.setColor API](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/core_Color_setColor.htm).
+Compare native saved appearance properties separately from that API projection.
+Retain the original bytes and report any color discrepancy with both
+representations.

@@ -1,4 +1,5 @@
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanBody import CheckSpanBody
+from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanEdge import CheckSpanEdge
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanRoot import CheckSpanRoot
 from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanSteps import (
     CheckSpanSteps,
@@ -59,8 +60,11 @@ def ReadSpanSpec(Document: CadDocument) -> SpanRequest:
 
 
 # strict rereading must reproduce the request modulo fresh native identities
-def CheckSpanRead(Request: SpanRequest, Document: CadDocument) -> None:
-    if ReadSpanModel(Document, Native=True) != Request:
+def CheckSpanRead(
+    Request: SpanRequest, Model: CadDocument, Projection: CadDocument
+) -> None:
+    if ReadSpanModel(Projection, Native=True) != Request:
         raise ValueError(
             "Strict Fusion span projection differs from the admitted model"
         )
+    CheckSpanEdge(Model, Projection)

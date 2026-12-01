@@ -5,6 +5,7 @@ from convert.adapters.Fusion.Authoring.SpanAdmission.CheckSpanShape import (
     CheckSpanShape,
 )
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Enums.EnumDocument import Capability
 from interchange.Enums.EnumUnits import UnitSystem
 from interchange.geometry.Models.SupportPlane import SupportPlane
 from interchange.geometry.Models.Transform import KTransformIdentity
@@ -41,7 +42,17 @@ def CheckSpanRoot(Document: CadDocument, Native: bool) -> None:
             Document.capabilities,
             Document.assembly,
         ),
-        (Metadata, UnitSystem.KMillimeter, "1.0", (), (), (), (), frozenset(), None),
+        (
+            Metadata,
+            UnitSystem.KMillimeter,
+            "1.0",
+            (),
+            (),
+            (),
+            (),
+            frozenset[Capability](),
+            None,
+        ),
         "document metadata, units, schema or extra data",
     )
     if (
@@ -69,17 +80,16 @@ def CheckSpanRoot(Document: CadDocument, Native: bool) -> None:
 
 # distinct record identifiers let fresh native identities preserve every relationship
 def CheckSpanIds(Document: CadDocument) -> None:
-    Records = (
-        *Document.configurations,
-        *Document.support_planes,
-        *Document.sketches,
-        *Document.sketches[0].entities,
-        *Document.parameters,
-        *Document.feature_timeline,
-        *Document.bodies,
-        *Document.materials,
+    IdValues = (
+        *(Record.id for Record in Document.configurations),
+        *(Record.id for Record in Document.support_planes),
+        *(Record.id for Record in Document.sketches),
+        *(Record.id for Record in Document.sketches[0].entities),
+        *(Record.id for Record in Document.parameters),
+        *(Record.id for Record in Document.feature_timeline),
+        *(Record.id for Record in Document.bodies),
+        *(Record.id for Record in Document.materials),
     )
-    IdValues = tuple(Record.id for Record in Records)
     if any(
         not isinstance(CastValue(object, Identity), str) or not Identity.strip()
         for Identity in IdValues

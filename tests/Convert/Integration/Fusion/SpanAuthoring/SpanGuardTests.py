@@ -10,11 +10,19 @@ from tests.Convert.Integration.Fusion.SpanAuthoring.MakeSpanModel import MakeSpa
 
 # complete neutral validation must reject fields outside the independently supported request
 @MarkTests.parametrize(
-    "CaseName", ("metadata", "material", "owner", "expression", "numeric")
+    ("CaseName", "Message"),
+    (
+        ("metadata", "document metadata, units, schema or extra data"),
+        ("material", "requires one complete circular extrusion graph"),
+        ("owner", "unlinked or unowned extrusion parameter"),
+        ("expression", "positive plain-mm decimal literal"),
+        ("numeric", "does not preserve the supplied owned d1 driver"),
+        ("result", "does not preserve the supplied ordered feature history"),
+    ),
 )
-def TestSpanGuard(CaseName: str) -> None:
+def TestSpanGuard(CaseName: str, Message: str) -> None:
     Changed = ChangeSpanModel(MakeSpanModel(), CaseName)
-    with RaisesError(ValueError):
+    with RaisesError(ValueError, match=Message):
         _ = PrepareNeutral(Changed)
 
 
@@ -26,6 +34,12 @@ def ChangeSpanModel(Document: CadDocument, CaseName: str) -> CadDocument:
         (Solid,) = Document.bodies
         return ReplaceData(
             Document, materials=(), bodies=(ReplaceData(Solid, material_id=None),)
+        )
+    if CaseName == "result":
+        SketchStep, Extrusion = Document.feature_timeline
+        return ReplaceData(
+            Document,
+            feature_timeline=(SketchStep, ReplaceData(Extrusion, OutputBodyIds=())),
         )
     Driver = Document.parameters[0]
     if CaseName == "owner":

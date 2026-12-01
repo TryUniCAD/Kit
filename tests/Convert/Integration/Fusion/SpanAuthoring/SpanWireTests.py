@@ -15,6 +15,8 @@ from tests.Convert.Integration.Fusion.SpanAuthoring.MakeSpanModel import MakeSpa
     (
         ("owner", "parameter owner is inconsistent"),
         ("reciprocal", "binding is not reciprocal"),
+        ("result", "requires one extrusion body"),
+        ("body_owner", "circular span body ownership disagrees"),
     ),
 )
 def TestSpanWire(TmpPath: FilePath, CaseName: str, Message: str) -> None:
