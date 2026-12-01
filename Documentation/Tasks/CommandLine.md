@@ -157,9 +157,11 @@ kit convert DrivenBox.f3d Readback.json --json
 kit convert Readback.json RoundTrip.f3d --json
 ```
 
-The native decode exposes typed records. The neutral inspection exposes the sketch, two history steps, one body and seven parameters. Use the `kit convert` JSON output as the writer input because it carries the SDK regeneration contract. The 40 × 30 × 20 mm example round-tripped byte-for-byte in fresh CLI processes. CLI write success supplies writer evidence. Native open, edit, rebuild, save and fresh reopen are separate checks on the exact output archive.
+The native decode exposes typed records. The neutral inspection exposes the sketch, two history steps, one body and seven parameters. Both `kit decode` outputs are inspection reports. Pass the JSON produced by `kit convert` to the writer because it carries the SDK regeneration contract. The 40 × 30 × 20 mm example round-tripped byte-for-byte in fresh CLI processes. CLI write success supplies writer evidence. Native open, edit, rebuild, save and fresh reopen are separate checks on the exact output archive.
 
-For a native check, open the exact output in Fusion, change the named `height` parameter from 20 to 25 mm, and rebuild. The healthy body should remain a rectangular solid and grow from 24 to 30 cm³. Save as a new document and check the dimension and body after a fresh reopen. A vendor save may introduce records outside the admitted writer profile. In that case use `kit decode` for inspection and retain the original input. Arbitrary vendor saves, assemblies, drawings and cross-format conversion are outside this basic workflow. [Constrained sketch and cuboid format](../Changes/Fusion/FusionConstrainedRectangles.md)
+The exact 40 × 30 × 20 mm output with SHA-256 `847fd597982cd101a617cd512168d00c4357acc6d6a12d36a4bc5cc8baf8140d` also passed a controlled Fusion 2706.1.17 smoke test. Fusion opened and rebuilt the part, changed `height` from 20 to 25 mm, and rebuilt the solid from 24 to 30 cm³. Fresh reopens verified the edited and restored saves in separate processes, and independent controls passed before and after. The native summary SHA-256 is `9507be60ff6b72534c1ce62304a0a0a31820215446584a88405eda739656a2f9`.
+
+Kit strictly reads both Fusion-resaved models at the expected heights. Ordinary `kit convert` refuses both saved variants with `UnqualifiedGeometry`. Use `kit decode` to inspect those saves and retain the original inputs. Arbitrary vendor saves, assemblies, drawings and cross-format conversion are outside this basic workflow. [Constrained sketch and cuboid format](../Changes/Fusion/FusionConstrainedRectangles.md)
 
 ## Prepare a Fusion circular span candidate
 
