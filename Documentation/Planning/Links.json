@@ -1478,6 +1478,9 @@
       "Dependencies": [],
       "Source": "Documentation/Changes/Ci/Testing/EarlyQueueRegressions.md",
       "Branch": "fix/queue-failures-20261201",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/448",
+      "VerificationRevision": "170b32b19e8aa753cb95f4d541cf41b5ebb89108",
+      "Verification": "500 reviewer, publication, scheduler and CI aggregation process checks passed locally in 98.41 seconds; planning freshness, scoped formatting and diff checks passed; remote CI and configured review pending",
       "Exit": "Reviewer regression processes and Bandit execute on PRs; smaller runtime-planned queue shards preserve complete candidate coverage; current-head PR checks and configured approval pass",
       "Blocker": "Native project sync unavailable: token lacks read:project; queue acceptance remains deferred without merge authorization"
     }

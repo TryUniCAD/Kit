@@ -41,5 +41,7 @@ The smaller planning limits address this measured critical path; no live speed i
 
 Baseline: `25270455c025d33a67997d7430fe0be7394c8684`.
 The scheduler process regression checks assert the reduced limits and unchanged legacy behavior.
-PR checks and configured review must pass on the published head.
+At `170b32b19e8aa753cb95f4d541cf41b5ebb89108`, 500 reviewer, publication, scheduler and aggregation process checks passed locally in 98.41 seconds.
+Planning freshness, scoped Black and Prettier checks, and `git diff --check` passed.
+[PR 448](https://github.com/TryUniCAD/Kit/pull/448) still requires current-head CI and configured review.
 Native queue acceptance remains deferred without explicit merge authorization.
