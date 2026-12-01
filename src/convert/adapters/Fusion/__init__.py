@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from convert.adapters.Fusion.Authoring.PrepareNeutral import PrepareNeutral
     from convert.adapters.Fusion.Authoring.PublishSpan import PublishSpan
     from convert.adapters.Fusion.Authoring.SpanCandidate import SpanCandidate
+    from convert.adapters.Fusion.Bridge.ReencodeCuboid import ReencodeCuboid
     from convert.adapters.Fusion.Writer import FusionWriter
 
 # the supported export surface must stay explicit so native adapter translation does not expose incidental implementation imports
@@ -19,6 +20,7 @@ __all__ = (
     "MakeFusionDoc",
     "PrepareNeutral",
     "PublishSpan",
+    "ReencodeCuboid",
     "SpanCandidate",
 )
 
@@ -29,6 +31,10 @@ KPublicExports: KExportTable = {
     "PrepareNeutral": (
         "convert.adapters.Fusion.Authoring.PrepareNeutral",
         "PrepareNeutral",
+    ),
+    "ReencodeCuboid": (
+        "convert.adapters.Fusion.Bridge.ReencodeCuboid",
+        "ReencodeCuboid",
     ),
     "PublishSpan": (
         "convert.adapters.Fusion.Authoring.PublishSpan",

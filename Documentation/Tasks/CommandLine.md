@@ -163,6 +163,16 @@ The exact 40 × 30 × 20 mm output with SHA-256 `847fd597982cd101a617cd512168d00
 
 Kit strictly reads both Fusion-resaved models at the expected heights. Ordinary `kit convert` refuses both saved variants with `UnqualifiedGeometry`. Use `kit decode` to inspect those saves and retain the original inputs. Arbitrary vendor saves, assemblies, drawings and cross-format conversion are outside this basic workflow. [Constrained sketch and cuboid format](../Changes/Fusion/FusionConstrainedRectangles.md)
 
+### Re-encode an unchanged fixed-rectangle Fusion save
+
+For the admitted fixed XY cuboid, the SDK can rebuild the `.f3d` from its source-native records. Inspect first with `kit decode Edited.f3d --layer native -o NativeRecords.json`, then use the installed Python SDK:
+
+```sh
+python -c "from pathlib import Path; from convert.adapters.Fusion import ReencodeCuboid; print(ReencodeCuboid(Path('Edited.f3d'), Path('Reencoded.f3d')))"
+```
+
+Use a new `.f3d` destination. The input is the original saved archive. The SDK keeps the native model unchanged and checks its complete typed readback before publication. Change dimensions in Fusion if needed. The SDK does not accept edited native records or edited model JSON in this route. [Supported source profile and exact native verification](../Changes/Fusion/Adapter/NativeEvidence/FusionSavedCuboidReencoding.md)
+
 ## Prepare a Fusion circular span candidate
 
 Use a model-authored Kit interchange JSON document containing one identity-XY circular sketch and an untapered solid extrusion. The supported extents are unequal two-sided distances, symmetric total length, and symmetric per-side distance. Supply explicit owned distance and taper parameters and the body's material and appearance through the neutral model. Symmetric extents use one distance and one shared zero taper. [Symmetric span preparation](../Changes/Fusion/Adapter/Preparation/FusionSymmetricSpanPreparation.md)
