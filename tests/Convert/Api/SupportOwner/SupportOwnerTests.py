@@ -11,13 +11,12 @@ from tests.Convert.Api.SupportOwner.SupportFixture import (
 
 
 # a subprocess exercises public convert and write independently of internal qualification helpers
-def CheckOwner(TmpPath: FilePath) -> None:
+def CheckOwner() -> None:
     Result = RunProcess(
         (
             KPythonPath,
             "-m",
             "tests.Convert.Api.SupportOwner.RunSupportSdk",
-            str(TmpPath),
         ),
         cwd=FilePath(__file__).resolve().parents[4],
         check=False,

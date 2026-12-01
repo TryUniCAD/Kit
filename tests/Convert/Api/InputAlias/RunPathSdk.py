@@ -1,7 +1,7 @@
 from dataclasses import replace as ReplaceValue
 from io import BytesIO
 from pathlib import Path as FilePath
-from sys import argv as ArgValues
+from tempfile import TemporaryDirectory as TempDirectory
 
 from pytest import raises as RaisesError
 
@@ -92,4 +92,5 @@ def RunPathSdk(Directory: FilePath) -> None:
 
 
 if __name__ == "__main__":
-    RunPathSdk(FilePath(ArgValues[1]))
+    with TempDirectory(prefix="KitInputAlias-") as WorkPath:
+        RunPathSdk(FilePath(WorkPath))

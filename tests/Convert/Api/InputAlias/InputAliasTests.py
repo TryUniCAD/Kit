@@ -10,9 +10,9 @@ from tests.Convert.Commands.CliProcess import CliProcess
 
 
 # installed sdk conversion must protect input files and buffers across both real output routes
-def CheckSdkAlias(TmpPath: FilePath) -> None:
+def CheckSdkAlias() -> None:
     Result = RunProcess(
-        (KPythonPath, "-m", "tests.Convert.Api.InputAlias.RunPathSdk", str(TmpPath)),
+        (KPythonPath, "-m", "tests.Convert.Api.InputAlias.RunPathSdk"),
         cwd=FilePath(__file__).resolve().parents[4],
         check=False,
         capture_output=True,

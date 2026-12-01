@@ -1,5 +1,5 @@
 from pathlib import Path as FilePath
-from sys import argv as ArgValues
+from tempfile import TemporaryDirectory as TempDirectory
 
 from pytest import raises as RaisesError
 
@@ -59,4 +59,5 @@ def CheckSdkSupport(Directory: FilePath) -> None:
 
 
 if __name__ == "__main__":
-    CheckSdkSupport(FilePath(ArgValues[1]))
+    with TempDirectory(prefix="KitSupportOwner-") as WorkPath:
+        CheckSdkSupport(FilePath(WorkPath))

@@ -11,9 +11,9 @@ from tests.Convert.Commands.CliProcess import CliProcess
 
 
 # filtered conversion must reach the same sdk admission boundary from a fresh python process
-def CheckSdkIntake(TmpPath: FilePath) -> None:
+def CheckSdkIntake() -> None:
     Result = RunProcess(
-        (KPythonPath, "-m", "tests.Convert.Api.JsonIntake.RunSdkIntake", str(TmpPath)),
+        (KPythonPath, "-m", "tests.Convert.Api.JsonIntake.RunSdkIntake"),
         cwd=FilePath(__file__).resolve().parents[4],
         check=False,
         capture_output=True,
