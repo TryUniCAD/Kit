@@ -70,6 +70,21 @@ B03's parent is not complete merely because its deterministic scheduler has proc
 B04's parent is not complete merely because controlled constructor probes exist.
 The [P03 constraint intent scope](../Reference/Research/AutomationSteps.md#a12-solidworks-writer-research) covers source-bound logical input for one constrained rectangle in [PR #314](https://github.com/TryUniCAD/Kit/pull/314). The [Fusion cuboid generator](https://github.com/TryUniCAD/Kit/pull/307) and [native SOLIDWORKS plane witness](https://github.com/TryUniCAD/Kit/pull/310) cover separate bounded research milestones. Full source and public writer qualification remain open.
 
+## B08-ReaderWriterSwarm
+
+Task `A16-ReaderWriterSwarm` is active under the
+[automation register](../Reference/Research/AutomationSteps.md#a16-readerwriterswarm-reader-and-writer-implementation).
+Codex session `01a2312a-51f2-7e61-8a76-99cd097a511f` coordinates three implementation workers.
+The SOLIDWORKS, Fusion and shared-conversion packages retain separate ownership.
+Their dependencies and observable exits remain in that register.
+
+Existing PRs retain their scoped implementations.
+The collision snapshot records refreshed forge states and exact head/base revisions.
+A branch implementation is distinct from integrated production support.
+Each new delivery retains missing source semantics, native evidence and held-out requirements explicitly.
+B02–B07 remain unfinished until their own acceptance conditions pass.
+See the [delivery record](../Changes/Planning/ReaderWriterSwarmDelivery.md).
+
 ## B14-RecordDecodeCache: JSON reconstruction performance
 
 Codex owns the scoped type-information cache on `codex/cache-record-types`, based on main `625bdbf9efa35d0fdc4939c59f68561aa927db4b`.
