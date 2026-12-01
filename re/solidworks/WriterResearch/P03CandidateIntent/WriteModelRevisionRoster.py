@@ -158,7 +158,7 @@ def write_revision(writer, feature, slots):
     writer.raw(EncodeString(feature.name))
 
 
-def build_revision_prefix(roster):
+def open_revision_prefix(roster):
     slots = check_roster(roster)
     writer = ArchiveWriter()
     writer.SetNextIndex(1)
@@ -179,7 +179,11 @@ def build_revision_prefix(roster):
     writer.u32(roster.next_tree_id)
     writer.raw(EncodeNull())
     writer.u32(roster.session_stamp)
-    return writer.build()
+    return writer
+
+
+def build_revision_prefix(roster):
+    return open_revision_prefix(roster).build()
 
 
 if __name__ == "__main__":

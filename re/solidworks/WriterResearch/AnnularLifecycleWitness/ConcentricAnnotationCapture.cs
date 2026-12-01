@@ -94,7 +94,7 @@ public sealed partial class SolidWorksCapture
 
     void AnnotationPhase(string phase, Dictionary<string,object> request, Dictionary<string,object> row)
     {
-        string source = Path.Combine(output,"discovery-source.SLDPRT");
+        string source = CaseChild(output,"discovery-source.SLDPRT");
         string sourcePin = TextValue(request,"source_sha256");
         Check(Hash(source)==sourcePin,"Discovery source hash differs");
         row["source_sha256"] = sourcePin;
@@ -113,19 +113,19 @@ public sealed partial class SolidWorksCapture
                 row["moved"] = AnnotationReading(doc,null,true);
                 Rebuild(doc);
                 row["moved_geometry"] = MeasureConcentric(doc,"annotation moved");
-                row["moved_saved"] = Save(doc,Path.Combine(output,AnnotationMoved),true);
+                row["moved_saved"] = Save(doc,CaseChild(output,AnnotationMoved),true);
                 var original = Array(MapValue(row["before"])["text_sketch_mm"])
                     .Select(v=>Convert.ToDouble(v)*.001).ToArray();
                 row["restored"] = AnnotationReading(doc,original,false);
                 Rebuild(doc);
                 row["restored_geometry"] = MeasureConcentric(doc,"annotation restored");
-                row["restored_saved"] = Save(doc,Path.Combine(output,AnnotationRestored),true);
+                row["restored_saved"] = Save(doc,CaseChild(output,AnnotationRestored),true);
             } finally { Close(doc); }
             CheckConcentricSave(MapValue(row["moved_saved"]));
             CheckConcentricSave(MapValue(row["restored_saved"]));
         } else {
             MarkStage("saved_file_verification");
-            string previous = Path.Combine(output,"concentric-annotation-edit.json");
+            string previous = CaseChild(output,"concentric-annotation-edit.json");
             var prior = ConcentricPrior(previous,row);
             row["edit_sha256"] = Hash(previous);
             foreach(string role in new[]{"moved","restored"}) {
@@ -156,7 +156,7 @@ public sealed partial class SolidWorksCapture
             run.AnnotationPhase(phase,request,row);
             Check(Hash(config)==pin && app.GetDocumentCount()==0,"Annotation probe changed inputs or retained a document");
             run.MarkStage("receipt_publication");
-            using(var stream=new FileStream(Path.Combine(output,phase+".json"),FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+            using(var stream=new FileStream(CaseChild(output,phase+".json"),FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                 byte[] bytes=Utf8.GetBytes(Json.Serialize(row)+"\n");
                 stream.Write(bytes,0,bytes.Length);
                 stream.Flush(true);

@@ -73,7 +73,7 @@ public sealed partial class P04Readback
             new[] { width, 0.020, 0.0 }, new[] { 0.0, 0.020, 0.0 }
         });
         var measured = MeasureWitness(model, "observed", new[] { "RectangleSketch", "BlindBoss" },
-            new[] { "width_mm", "height_mm", "depth_mm" }, shape);
+            new[] { "width_mm", "height_mm", "depth_mm" }, shape, null);
         measured.Remove("rebuilt");
         Require((string)detail["configuration"] == "Default"
             && Math.Abs(widthDriver.SystemValue - width) <= 1e-10
@@ -133,6 +133,13 @@ public sealed partial class P04Readback
             && baseline["origin_toggle"] is bool)
             Require(Equals(current["origin_toggle"], baseline["origin_toggle"]),
                 "The non-target Origin display preference changed.");
+    }
+
+    static string OriginOutputPath(string directory, string relativeName)
+    {
+        Require(relativeName == "Observed/P03.SLDPRT" || relativeName == "Restored/P03.SLDPRT",
+            "Origin observation file is outside the frozen output roster.");
+        return Path.GetFullPath(Path.Combine(directory, relativeName.Replace('/', Path.DirectorySeparatorChar)));
     }
 
     static Dictionary<string, object> SaveOriginCopy(IModelDoc2 model, string path)
@@ -204,7 +211,7 @@ public sealed partial class P04Readback
                 var changed = OriginObserve(model, phase == "sketchwidth" ? 0.041 : 0.040);
                 CheckOriginVisibilityExclusivity(baseline, changed, phase);
                 observations.Add(Row("stage", "observed", "state", changed));
-                output.Add(SaveOriginCopy(model, Path.Combine(directory, "Observed", "P03.SLDPRT")));
+                output.Add(SaveOriginCopy(model, OriginOutputPath(directory, "Observed/P03.SLDPRT")));
                 Require(String.Equals(model.GetPathName(), path, StringComparison.OrdinalIgnoreCase),
                     "SaveAs copy changed the active input document.");
                 if (phase == "originvisibility" || phase == "sketchvisibility" || phase == "sketchwidth")
@@ -215,7 +222,7 @@ public sealed partial class P04Readback
                     var restored = OriginObserve(model, 0.040);
                     CheckOriginVisibilityExclusivity(baseline, restored, phase);
                     observations.Add(Row("stage", "restored", "state", restored));
-                    output.Add(SaveOriginCopy(model, Path.Combine(directory, "Restored", "P03.SLDPRT")));
+                    output.Add(SaveOriginCopy(model, OriginOutputPath(directory, "Restored/P03.SLDPRT")));
                     Require(String.Equals(model.GetPathName(), path, StringComparison.OrdinalIgnoreCase),
                         "SaveAs copy changed the active input document.");
                 }
@@ -224,7 +231,7 @@ public sealed partial class P04Readback
         finally { CloseWitness(model, cleanReadOnly, path); }
         Require(WitnessDigest(path) == expectedInput, "The private native input changed.");
         foreach (var save in output)
-            save.Add("sha256", WitnessDigest(Path.Combine(directory, (string)save["file"])));
+            save.Add("sha256", WitnessDigest(OriginOutputPath(directory, (string)save["file"])));
         return Row("phase", phase, "open", opened, "read_only", readOnly, "rebuilds", rebuilds,
             "actions", actions, "observations", observations, "outputs", output, "output_sha256", WitnessDigest(path));
     }

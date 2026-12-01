@@ -65,8 +65,8 @@ def inspect(path):
     }
 
 
-def main():
-    reader = Path(sys.argv[1]).resolve(strict=True)
+def pinned_reader(path):
+    reader = Path(path).resolve(strict=True)
     metadata = reader / ".git"
     if metadata.is_file():
         prefix, source = metadata.read_text(encoding="utf-8").strip().split(": ", 1)
@@ -79,6 +79,11 @@ def main():
     if head != REVISION:
         raise ValueError("pinned typed reader checkout differs from #121")
     sys.path.insert(0, str(reader / "src"))
+    return head
+
+
+def main():
+    head = pinned_reader(sys.argv[1])
     print(json.dumps({"revision": head, "cases": [inspect(Path(path)) for path in sys.argv[2:]]},
                      sort_keys=True, allow_nan=False, separators=(",", ":")))
 

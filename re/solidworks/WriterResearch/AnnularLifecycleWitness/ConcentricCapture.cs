@@ -169,7 +169,7 @@ public sealed partial class SolidWorksCapture
 
     void ConcentricPhase(Dictionary<string,object> request, string phase, Dictionary<string,object> row)
     {
-        string baseline = Path.Combine(output,"baseline.SLDPRT");
+        string baseline = CaseChild(output,"baseline.SLDPRT");
         if (phase == "concentric-author") {
             MarkStage("healthy_control_before");
             row["healthy_control_before"] = Control("concentric before");
@@ -183,7 +183,7 @@ public sealed partial class SolidWorksCapture
             return;
         }
 
-        string authorPath = Path.Combine(output,"concentric-author.json");
+        string authorPath = CaseChild(output,"concentric-author.json");
         var author = ConcentricPrior(authorPath,row);
         string baselinePin = TextValue(MapValue(author["saved"]),"sha256");
         row["author_sha256"] = Hash(authorPath);

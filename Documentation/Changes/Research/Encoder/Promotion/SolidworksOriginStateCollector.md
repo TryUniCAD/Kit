@@ -18,6 +18,6 @@ Caller save-only means no explicit rebuild API call was issued in that phase.
 The offline check decoded Origin state `102` at `[5538,5542)`, recovered the
 separate authored sketch profile and read its exact 40 mm width. Sending a
 separate launcher through the usual application owner flow preserves source
-and live-process custody. The new native outcomes remain pending.
+and live-process custody. All five collector sources compile against the pinned managed references without starting SOLIDWORKS. The new native outcomes remain pending.
 
 [Collector instructions and pins](../../../../../re/solidworks/WriterResearch/OwnerLifecycleRequests/OriginCollector.md)

@@ -95,3 +95,5 @@ owner appears, keep its fields unresolved and avoid transferring the
 rectangular `ReadTrimSurface` layout. The sealed reversed-order control
 remains reserved. None of these offline comparisons establishes native
 acceptance of generated output.
+The [bounded terminal Boss records](BlindBossRecords.md) continue into
+the following extrusion's actual profile, output, end and depth owners.
