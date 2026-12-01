@@ -44,3 +44,9 @@ fixture mismatches. Budget publication now checks the active $100 daily notice.
 Scoped packet cases compare reference completeness for descriptions containing
 links; missing source coverage remains checked separately through input_complete
 and its tamper rejection. Current candidate acceptance remains pending.
+
+Candidate cb8d988d61aa6125f0d7c937afe256e31f4324e7 reached the scoped
+collector process and exposed joined command arguments. The fixture now resolves
+only the script path and passes each remaining argument separately. Existing
+collector, prompt and tamper assertions remain unchanged. Fresh queue acceptance
+is pending.

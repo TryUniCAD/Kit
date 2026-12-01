@@ -7,7 +7,7 @@ const { CheckEvidence } = require("./ScopedEvidence.cjs");
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "KitScopedReview-"));
 const scripts = path.resolve(process.argv[2]);
 const run = (args) =>
-  execFileSync("node", [path.join(scripts, ...args)], {
+  execFileSync("node", [path.join(scripts, args[0]), ...args.slice(1)], {
     cwd: root,
     encoding: "utf8",
     stdio: "pipe",
