@@ -2,6 +2,19 @@
 
 ## Status and ownership
 
+Task `A08c-SolidWorksVerifyDispatch` is active and owned by the reader
+verification swarm on `codex/solidworks-native-com-accessors`.
+Delivery is [PR #405](https://github.com/TryUniCAD/Kit/pull/405).
+It depends on the pinned P03 control, SOLIDWORKS 2026, and the native reader
+verifier. The scope is late-bound member access, native sketch transforms, and
+part selection and save argument marshaling.
+Exit requires healthy bracketing controls, a measured candidate and saved edit
+readbacks, and current-revision CI and configured review. At `f932864cbd`, both
+controls, the P03 12 mm candidate, and three independent edit and reopen
+measurements passed. Decoder comparisons still reported 52 semantic gaps.
+The [change entry](../../Changes/Research/Workers/SolidWorks/Verification/SolidWorksVerificationDispatch.md)
+retains the acceptance boundary. B02 and editable conversion stay open.
+
 Task `A08c-SolidWorksOpenRetry` is active, owned by Codex on `codex/solidworks-open-retry`.
 Scope: three bounded startup and part-open attempts, retained failure evidence and separate native stage measurements.
 It depends on continuous capture in [PR #288](https://github.com/TryUniCAD/Kit/pull/288).
@@ -334,6 +347,27 @@ A07's [deterministic inference and queue implementation](../../Changes/Research/
 passed [hosted process verification](https://github.com/TryUniCAD/Kit/actions/runs/43763760551/job/132964230460)
 on saved discovery archives at `ebe6130c`. Qualified A06 paired evidence
 remains required for full acceptance.
+
+### A07-ProvisionalHoldoutSelection
+
+Codex owns provisional selection in [PR #403](https://github.com/TryUniCAD/Kit/pull/403)
+on `codex/provisional-inference-survivor`. This child is checking. It depends on
+the A03 inference session contract and the existing A07 field search and
+codec admission gates. When holdout observations refute every rival, the
+assessment reports the sole surviving frozen candidate without changing
+its ambiguity status for codec admission. See the
+[change entry](../../Changes/Research/Controller/ProvisionalHoldoutSelection.md).
+
+The delivery exit requires the collected worker-process regression to select
+either candidate at its expected offset and preserve the tie, discovery digest,
+candidate identities, counterexamples, and codec admission behavior. PR CI Agg
+passed on [`85097f2f`](https://github.com/TryUniCAD/Kit/commit/85097f2f5c71846d5a4fe80d71503361b1317180)
+in [job 141062835617](https://github.com/TryUniCAD/Kit/actions/runs/46172181160/job/141062835617).
+The PR tracks current-head CI and configured review. The worker-process
+regression awaits merge-group execution. The selected rule still requires
+replay on independent evidence for qualification because the first holdout
+was used to choose it. Full A07 acceptance still requires qualified A06 paired
+evidence.
 
 ## A02 implementation and remaining evidence
 

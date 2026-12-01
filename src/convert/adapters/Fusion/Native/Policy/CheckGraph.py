@@ -52,6 +52,7 @@ def CheckGraph(
     YzDatum: bool = False,
     StyleOwner: NativeNode | None = None,
     FrameValue: Transform | None = None,
+    *,
     AllowOffset: bool = False,
 ) -> None:
     Additional = ("VMBrepRef", "ASMRecipe") if StyleOwner is not None else ()

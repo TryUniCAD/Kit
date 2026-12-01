@@ -1,27 +1,29 @@
 {
-  "MainRevision": "7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61",
+  "MainRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
   "ObservedOn": "2026-11-30",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "68f2da6750b6973a17a4144db68c241ec7e70f6b70b62f7e238de644a166770c",
-    "Documentation/Planning/PullRequests.json": "81bfabd786c470de1bfe21107412c9797a189030a442eef5792cf1782446aaaf",
+    "Documentation/Planning/Links.json": "0bc3f52dd943de7008696a285abf1537a7a280ff41122961e6c20115330a7c67",
+    "Documentation/Planning/PullRequests.json": "13ad713c90515dd89a58fa54d04013b15b75b1553f585015a33fadb4692226d8",
     "Documentation/Planning/SdkScopes.json": "f4b9157b835e504d914d71160ee65e19305e69409261226e1179905df12027b5",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "32f8c053044f73cd36005881edc4867584b0405b087a9c2bb0f6f26591ed2496",
-    "Documentation/Reference/Research/AutomationSteps.md": "49a915e8106543263209cd4968c8b93b24d5d569023fd5f053957b0e0e14dba0",
+    "Documentation/Maintenance/ConversionBacklog.md": "c6430c9710732fda4dbe6a83365da7170eafd4eab20db60bc5e2c1a158147046",
+    "Documentation/Reference/Research/AutomationSteps.md": "650403c47310f7a78e3b6cf7b520b32c7679de0e9244e130913dc379fa2e828c",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
     "re/automation/Planning/Board/Board.jsx": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e",
     "re/automation/Planning/Board/Board.css": "e131a719522da71d588b5a8750bffed948264e81d6b6b2cb8f727d775a8e2e76",
-    "Documentation/Planning/BundleManifest.json": "821dbeccf972521576d2aace952389396c06cd2c7ebcadf705545318cda26ff7",
+    "Documentation/Planning/BundleManifest.json": "af01cae7864f1f296b7dd65342b2bedf1c6aa6e8b19a00e0f186d1231fffaa45",
+    "re/automation/Planning/Board/Build.mjs": "e26fa856454e5233c4ea09839a34e76423face26cc057d3950af08e3a43b1a0e",
     "re/automation/Planning/Board/package.json": "2092945748c03a30a1e0b2d82a3846a04a5090c83dacff8897d2499e9d9b4cb7",
     "re/automation/Planning/Board/package-lock.json": "0bcdaebbd8c59f432c8d35c05f5aeeb1d4a866a48844ed0e824252bb26bb8e0a",
-    "Documentation/Planning/Generated/Board.js": "415a3e54efd1b737c0884c31d1f9c30ecd66b0878b95d9eee1b8f61089f3797b",
-    "Documentation/Planning/Generated/Board.css": "53461e6dd36d9ca1d06a9ae0f3c6af2538e8146cd88bf01f5cbc184664b59dd9"
+    "Documentation/Planning/Generated/Board.js": "0f63470e4c1645a6c3bff9333383078ddb7103e45e0a889fb34d6e23ac1f600f",
+    "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
+    "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 72,
+  "ParentTasks": 85,
   "RegisterRows": 80,
   "Scopes": 4580,
-  "OpenPullRequests": 68,
-  "DeliveryRecords": 110,
-  "ProseClaims": 84
+  "OpenPullRequests": 61,
+  "DeliveryRecords": 115,
+  "ProseClaims": 86
 }

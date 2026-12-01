@@ -127,12 +127,22 @@ flowchart LR
   ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
   ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
   ReviewerHosted --> ReviewerPatchBudget
+  ReviewerDiagnostics["ReviewerDiagnostics: Sanitized model execution diagnostics"]
   ReviewerExecutionResume["ReviewerExecutionResume: Resume unfinished source assessment in the exact model session"]
   A11b-GeneratedSnapshot20261126["A11b-GeneratedSnapshot20261126: Independent fixed-corner Fusion snapshot research"]
   A05 --> A11b-GeneratedSnapshot20261126
   A05c-FusionLegacyAppearanceDescriptor20261126["A05c-FusionLegacyAppearanceDescriptor20261126: Fusion legacy appearance declaration and logical property streams"]
   A05 --> A05c-FusionLegacyAppearanceDescriptor20261126
   ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
+  ReviewerContextBudget["ReviewerContextBudget: Bound review context and retain safe usage counters"]
+  ReviewerAuthorizedLimits["ReviewerAuthorizedLimits: Authorize one-dollar reviews and forty-dollar daily pool"]
+  Pr403QueueSecurity["Pr403QueueSecurity: Repair PR 403 inherited queue security and process fixtures"]
+  ReviewerSourcePages["ReviewerSourcePages: Reduce review round trips with larger bounded source pages"]
+  ReviewerBudgetCompletion["ReviewerBudgetCompletion: Budget sized review completion and one dollar twenty allowance"]
+  ReviewerExecutionDeadline["ReviewerExecutionDeadline: Bound review execution and publish failures"]
+  ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
+  ReviewerDailyBudget100["ReviewerDailyBudget100: Raise the shared daily review allowance to one hundred dollars"]
+  ScopedChangedCodeApproval["ScopedChangedCodeApproval: Approve completed five point scoped changed code reviews"]
   A16-DecodedReadWrite20261127["A16-DecodedReadWrite20261127: Decoded SOLIDWORKS and Fusion SDK/CLI read write programme"]
   A04 --> A16-DecodedReadWrite20261127
   A05 --> A16-DecodedReadWrite20261127
@@ -151,6 +161,10 @@ flowchart LR
   A12-ColdCliParity20261127["A12-ColdCliParity20261127: Exact measured SOLIDWORKS cold read SDK/CLI parity"]
   A11-RimFilletRead20261127["A11-RimFilletRead20261127: Bounded constant top circular rim fillet reading"]
   A05c-FusionOffsetReader20261127["A05c-FusionOffsetReader20261127: Bounded signed offset circular SDK and CLI reader"]
+  Pr404QueueSecurity["Pr404QueueSecurity: Repair PR 404 queue gates and embedded assembly mesh filtering"]
+  Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
+  ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
+  ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
 ```
 
 Source gates and detailed child prerequisites remain binding.
