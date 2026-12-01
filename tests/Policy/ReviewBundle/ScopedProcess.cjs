@@ -76,6 +76,8 @@ try {
   write("Oversized.txt", Buffer.alloc(134217729, 0x78));
   write("Native.SLDPRT", Buffer.from([0, 1, 2, 3]));
   write("Evidence/Acceptance.json", "x".repeat(100000) + "\n");
+  write("Measurements.json", JSON.stringify({ rows: "x".repeat(100000) }));
+  write("Results.json", JSON.stringify({ rows: "x".repeat(100000) }));
   write("LongLine.py", "x".repeat(100000) + "\n");
   write(
     "Documentation/Planning/Generated/Unsupported.md",

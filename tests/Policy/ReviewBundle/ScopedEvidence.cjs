@@ -75,6 +75,8 @@ function CheckEvidence(root, scripts, request) {
     ["LegacyTail.txt", "nonutf8 outside selected hunk", false],
     ["Native.SLDPRT", "native artifact and text", false],
     ["Evidence/Acceptance.json", "excluded acceptance evidence", false],
+    ["Measurements.json", "measured acceptance results", false],
+    ["Results.json", "native acceptance results", false],
     ["Security.py", "advanced target", false],
     [
       "Documentation/Planning/Generated/Tasks.md",
@@ -96,7 +98,7 @@ function CheckEvidence(root, scripts, request) {
 function PrepareEvidence(root, scripts, request, filename, body) {
   const python = process.env.KIT_BUNDLE_PYTHON || "python3";
   const withText =
-    /^(Oversized\.txt|Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json)$/.test(
+    /^(Oversized\.txt|Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json|Measurements\.json|Results\.json)$/.test(
       filename,
     );
   fs.mkdirSync(path.join(root, "ReviewInput"));

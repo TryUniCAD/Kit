@@ -10,6 +10,10 @@ Missing required targets block scoped approval independently of a clean model
 verdict. The new process cases await native queue execution.
 Required reference-style usages without definitions also count as missing
 evidence, even when no destination appears in the link inventory.
+Omitted or truncated data, configuration and documentation changes block
+approval regardless of filename keywords. Exact trusted generated views and
+complete supplied planning inputs remain covered by their separate proofs;
+ordinary source-code excerpts can still have an explicitly declared scope.
 
 Credential token acquisition and persistence have separate two-minute step limits.
 An admitted review that fails or is cancelled recovers its input independently of
