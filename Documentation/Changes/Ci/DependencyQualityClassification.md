@@ -55,3 +55,9 @@ The runtime gotchas exceeded the 32-file directory limit at e14c03b951.
 Fixture-specific notes now live under
 [Runtime/Fixtures](../../Gotchas/Review/Runtime/Fixtures/FixtureCommandArguments.md),
 leaving the path policy unchanged. No execution behavior changed in this move.
+
+Candidate fa663c9e444d3d164a764a85bf9507295329f5d9 exposed the Linux
+single-argument limit in runtime process coverage. The complete fixture prompt
+now travels through stdin; no excerpts, scenarios or assertions were removed.
+See [prompt argument limits](../../Gotchas/Review/Runtime/Fixtures/PromptArgumentLimit.md).
+Current-head native queue acceptance remains pending.

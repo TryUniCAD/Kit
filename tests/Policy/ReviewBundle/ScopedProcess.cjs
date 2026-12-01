@@ -207,14 +207,14 @@ try {
         [
           "-P",
           "-c",
-          "import json,os,sys;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),sys.argv[2],0.1 if os.environ['KIT_SCOPED_CASE']=='timeout' else 30)",
+          "import json,os,sys;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),sys.stdin.read(),0.1 if os.environ['KIT_SCOPED_CASE']=='timeout' else 30)",
           JSON.stringify(runtime),
-          prompt,
         ],
         {
           cwd: root,
           stdio: "pipe",
           timeout: 60000,
+          input: prompt,
           env: {
             ...process.env,
             PATH: root + path.delimiter + process.env.PATH,
