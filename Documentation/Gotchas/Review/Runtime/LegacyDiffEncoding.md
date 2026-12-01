@@ -7,3 +7,5 @@ Check patch and full-input byte encodings before decoding. Exclude undecodable s
 The byte check uses the pinned runtime’s [UTF-8 validator](https://nodejs.org/download/release/v22.18.0/docs/api/buffer.html#bufferisutf8input).
 
 A complete UTF-8 patch can also omit unchanged legacy bytes outside its context. Source blob classification must therefore be checked independently of whether that patch was selected in full. The forced-text legacy-tail process case exercises this path without replacing source bytes or trusting the model verdict.
+
+Renames also preserve evidence obligations: inspect both original and destination paths when classifying excluded material. A neutral destination name is not evidence that the original acceptance record became ordinary documentation. The renamed-record Git process fixture covers this boundary.

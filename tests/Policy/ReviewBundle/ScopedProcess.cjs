@@ -36,6 +36,7 @@ try {
   ])
     write(name, "trusted policy fixture\n");
   write("Source.py", "before\n");
+  write("Evidence/Previous.json", "acceptance row\n".repeat(20000));
   write(".gitattributes", "LegacyTail.txt diff\n");
   write(
     "LegacyTail.txt",
@@ -48,6 +49,7 @@ try {
   git(["commit", "-qm", "before"]);
   const before = git(["rev-parse", "HEAD"]);
   write("Source.py", "after\n".repeat(20000));
+  git(["mv", "Evidence/Previous.json", "Notes.txt"]);
   write(
     "LegacyTail.txt",
     Buffer.concat([

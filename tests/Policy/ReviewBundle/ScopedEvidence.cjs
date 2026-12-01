@@ -12,6 +12,7 @@ function CheckEvidence(root, scripts, request) {
     ["MissingModule", "unavailable required source", false],
     ["Legacy.txt", "legacy encoded source plus text", false],
     ["Unicode.txt", "valid utf8 source", true],
+    ["Notes.txt", "renamed excluded acceptance", false],
     ["LegacyTail.txt", "nonutf8 outside selected hunk", false],
     ["Native.SLDPRT", "native artifact and text", false],
     ["Evidence/Acceptance.json", "excluded acceptance evidence", false],
@@ -23,7 +24,7 @@ function CheckEvidence(root, scripts, request) {
     ],
   ]) {
     const withText =
-      /^(Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json)$/.test(
+      /^(Notes\.txt|Legacy\.txt|Native\.SLDPRT|Evidence\/Acceptance\.json)$/.test(
         filename,
       );
     fs.mkdirSync(path.join(root, "ReviewInput"));
@@ -47,7 +48,15 @@ function CheckEvidence(root, scripts, request) {
             FileList: [
               {
                 filename,
-                status: filename === "LegacyTail.txt" ? "modified" : "added",
+                status:
+                  filename === "Notes.txt"
+                    ? "renamed"
+                    : filename === "LegacyTail.txt"
+                      ? "modified"
+                      : "added",
+                ...(filename === "Notes.txt"
+                  ? { previous_filename: "Evidence/Previous.json" }
+                  : {}),
               },
               ...(withText
                 ? [{ filename: "Security.py", status: "added" }]

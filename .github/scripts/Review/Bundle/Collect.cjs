@@ -207,12 +207,16 @@ if (request.Settings.ReviewMode === "adaptive-diff") {
           (!manifest.review_scope.files.some(
             (entry) => entry.path === file.path && !entry.truncated,
           ) &&
-            (/\.(sldprt|sldasm|slddrw|f3d|f3z|step|stp|iges|igs|x_t|x_b|sat|sab|dwg|dxf|3dm|catpart|catproduct|prt|asm|ipt|iam)$/i.test(
-              file.path,
-            ) ||
-              /acceptance|attestation|oracle|evidence|receipt|verification/i.test(
-                file.path,
-              )))),
+            [file.path, file.previous_path].some(
+              (name) =>
+                name &&
+                (/\.(sldprt|sldasm|slddrw|f3d|f3z|step|stp|iges|igs|x_t|x_b|sat|sab|dwg|dxf|3dm|catpart|catproduct|prt|asm|ipt|iam)$/i.test(
+                  name,
+                ) ||
+                  /acceptance|attestation|oracle|evidence|receipt|verification/i.test(
+                    name,
+                  )),
+            ))),
     )
     .map((file) => file.path);
   manifest.scoped_policy = ScopePolicy(manifest, policy, root);
