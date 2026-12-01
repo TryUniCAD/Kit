@@ -130,6 +130,37 @@ kit convert model.f3d model.json --overwrite
 Use `--configuration NAME` to select a named configuration.
 Run `kit convert --help` for the complete option list.
 
+## Decode and round-trip a basic Fusion cuboid
+
+The basic part workflow covers the authored axis-aligned XY cuboid with one fully constrained rectangular sketch and one untapered solid extrusion. Its three driving dimensions are width, depth and height. Start with a native `.f3d` admitted by the same strict authoring contract, or author the neutral Kit JSON using the SDK.
+
+```python
+from pathlib import Path
+
+from convert.adapters.Fusion import MakeFusionDoc
+from convert.Formats.Fusion.DocumentCodec.Model.DocumentSpec import DocumentSpec
+
+model = MakeFusionDoc(DocumentSpec(
+    "MVP driven box", "height", 20.0,
+    ProfileKind="cuboid", WidthMm=40.0, DepthMm=30.0,
+    ConstrainRectangle=True, SketchName="Box profile",
+    ExtrusionName="Box extrusion", BodyName="MVP box",
+))
+Path("Model.json").write_text(model.to_json(), encoding="utf-8")
+```
+
+```sh
+kit convert Model.json DrivenBox.f3d --json
+kit decode DrivenBox.f3d --layer native -o NativeRecords.json
+kit decode DrivenBox.f3d -o Inspection.json
+kit convert DrivenBox.f3d Readback.json --json
+kit convert Readback.json RoundTrip.f3d --json
+```
+
+The native decode exposes typed records. The neutral inspection exposes the sketch, two history steps, one body and seven parameters. Use the `kit convert` JSON output as the writer input because it carries the SDK regeneration contract. The 40 × 30 × 20 mm example round-tripped byte-for-byte in fresh CLI processes. CLI write success supplies writer evidence. Native open, edit, rebuild, save and fresh reopen are separate checks on the exact output archive.
+
+For a native check, open the exact output in Fusion, change the named `height` parameter from 20 to 25 mm, and rebuild. The healthy body should remain a rectangular solid and grow from 24 to 30 cm³. Save as a new document and check the dimension and body after a fresh reopen. A vendor save may introduce records outside the admitted writer profile. In that case use `kit decode` for inspection and retain the original input. Arbitrary vendor saves, assemblies, drawings and cross-format conversion are outside this basic workflow. [Constrained sketch and cuboid format](../Changes/Fusion/FusionConstrainedRectangles.md)
+
 ## Prepare a Fusion circular span candidate
 
 Use a model-authored Kit interchange JSON document containing one identity-XY circular sketch and an untapered solid extrusion. The supported extents are unequal two-sided distances, symmetric total length, and symmetric per-side distance. Supply explicit owned distance and taper parameters and the body's material and appearance through the neutral model. Symmetric extents use one distance and one shared zero taper. [Symmetric span preparation](../Changes/Fusion/Adapter/Preparation/FusionSymmetricSpanPreparation.md)
