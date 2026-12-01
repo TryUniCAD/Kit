@@ -28,6 +28,9 @@ from convert.adapters.solidworks.Container.Container import (
     build_sldprt as BuildSldprt,
 )
 from convert.adapters.solidworks.Core.Display import neutral_meshes as NeutralMeshes
+from convert.adapters.solidworks.Core.Writing.SavedPart.ReencodeSavedPart import (
+    ReencodeSavedPart as ReencodeSavedPart,
+)
 from convert.adapters.solidworks.Core.Records.NativeClass import (
     NativeClass as NativeClass,
 )
