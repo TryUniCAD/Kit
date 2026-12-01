@@ -66,3 +66,5 @@ The 2026-11-28 repair moves the existing reader entries in the backlog and autom
 The zero-offset refusal described by PR #395 applies to its frozen reader `91a73de348894a5791a51b977cd6fe0fe677a617`; this bounded SDK reader admits those qualified XY source semantics. Configured approval, fresh PR CI and merge-group acceptance remain separate requirements. Planning links and generated views are refreshed; remote project synchronization remains pending because project read access is unavailable.
 
 The repaired tree combines cleanly with that exact candidate, which subsequently became main as `2df599a77d33a9c994855766f4471d88539bf394`. The branch integrates it only after its verified merge. The complete predecessor campaign sections survive unchanged; SDK/CLI source, conversion integration cases and the sealed reader evidence remain byte-identical to reader head `27cf985620fe79b3d1b6642e77029935b57ce1b6`.
+
+The [principal-frame extension](FusionPrincipalOffsetReader.md) records the separately qualified XZ and YZ source slice and its unchanged inspection-only boundary.
