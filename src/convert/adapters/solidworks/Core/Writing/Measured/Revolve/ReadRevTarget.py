@@ -25,7 +25,9 @@ def ReadRevTarget(
     else:
         OutputPath = None
         if type(Requested) is not str or Requested != Locator:
-            raise ValueError("measured revolve stream requires its exact inspected self locator")
+            raise ValueError(
+                "measured revolve stream requires its exact inspected self locator"
+            )
     return OutputPath, ReplaceValue(
         Settings,
         values=FreezeMapping(dict(Settings.values) | {"final_destination": Locator}),

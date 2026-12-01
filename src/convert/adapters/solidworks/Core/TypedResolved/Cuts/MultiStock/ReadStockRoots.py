@@ -22,13 +22,21 @@ def ReadStockRoots(LinkValue: NativeLink) -> dict[int, ArchiveNode]:
     ):
         raise ValueError("two stock lineage requires complete linked archive grammar")
     Features = IndexFeatures(LinkValue)
-    ClassOrder = tuple(NodeValue.ClassValue.NameValue for NodeValue in Features.values())
+    ClassOrder = tuple(
+        NodeValue.ClassValue.NameValue for NodeValue in Features.values()
+    )
     SystemCounts = dict.fromkeys(KSystemFolders | KSystemExtras, 1)
     SystemCounts["moRefPlane_c"] = 3
     ExpectedOrder = (
-        "moProfileFeature_c", "moExtrusion_c", "moProfileFeature_c",
-        "moICE_c", "moProfileFeature_c", "moICE_c",
+        "moProfileFeature_c",
+        "moExtrusion_c",
+        "moProfileFeature_c",
+        "moICE_c",
+        "moProfileFeature_c",
+        "moICE_c",
     )
     if Counter(ClassOrder[:-6]) != SystemCounts or ClassOrder[-6:] != ExpectedOrder:
-        raise ValueError("two stock lineage requires its independent ordered feature roots")
+        raise ValueError(
+            "two stock lineage requires its independent ordered feature roots"
+        )
     return Features

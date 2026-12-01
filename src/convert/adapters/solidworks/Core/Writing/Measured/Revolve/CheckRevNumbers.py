@@ -6,7 +6,9 @@ from convert.adapters.solidworks.Core.Writing.Measured.Revolve.ReadRevMass impor
 
 
 # the pinned native phases retain a solid and match the original mass observations to six figures
-def CheckRevNumbers(Phases: dict[str, object], Opened: object, Edited: object, Reopened: object) -> None:
+def CheckRevNumbers(
+    Phases: dict[str, object], Opened: object, Edited: object, Reopened: object
+) -> None:
     for RoleName, RawValue in (
         ("open", Opened),
         ("edited", Edited),
@@ -18,7 +20,8 @@ def CheckRevNumbers(Phases: dict[str, object], Opened: object, Edited: object, R
         if (
             Actual.get("bodies") != 1
             or Expected.get("body_count") != 1
-            or len(ReadMeasRows(Actual.get("features"), 32)) != Expected.get("feature_rows")
+            or len(ReadMeasRows(Actual.get("features"), 32))
+            != Expected.get("feature_rows")
             or Actual.get("angle_radians") != Expected.get("angle_radians")
             or Actual.get("reverse") is not Expected.get("reverse")
             or Quantities != ReadRevMass(Expected.get("mass"))
@@ -34,4 +37,6 @@ def CheckRevNumbers(Phases: dict[str, object], Opened: object, Edited: object, R
                 )
             )
         ):
-            raise ValueError("measured revolve does not match the locked native observations")
+            raise ValueError(
+                "measured revolve does not match the locked native observations"
+            )

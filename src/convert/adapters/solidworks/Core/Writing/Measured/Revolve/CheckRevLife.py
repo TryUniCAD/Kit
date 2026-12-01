@@ -42,13 +42,21 @@ def CheckRevLife(Evidence: RevEvidence, Digest: str) -> tuple[str, str]:
         or Driver.get("passed") is not True
         or Driver.get("setter_status") != 0
         or not str(Driver.get("name")).startswith("D1@")
-        or Driver.get("before_radians") != ReadMeasMap(Phases.get("open")).get("angle_radians")
-        or Driver.get("after_radians") != ReadMeasMap(Phases.get("edited")).get("angle_radians")
+        or Driver.get("before_radians")
+        != ReadMeasMap(Phases.get("open")).get("angle_radians")
+        or Driver.get("after_radians")
+        != ReadMeasMap(Phases.get("edited")).get("angle_radians")
         or Driver.get("before_radians") == Driver.get("after_radians")
         or Saved.get("save_status") != [True, 0, 0]
         or Saved.get("sha256") != DerivativeSha
         or Reloaded.get("matches_edited_tree") is not True
     ):
-        raise ValueError("measured revolve lacks its clean D1 edit, save and fresh reopen")
-    CheckRevNumbers(Phases, Edited.get("reopened"), Edited.get("edited"), Reloaded.get("reopened"))
-    return ReadMeasSha(Edited.get("phase_sha256")), ReadMeasSha(Reloaded.get("phase_sha256"))
+        raise ValueError(
+            "measured revolve lacks its clean D1 edit, save and fresh reopen"
+        )
+    CheckRevNumbers(
+        Phases, Edited.get("reopened"), Edited.get("edited"), Reloaded.get("reopened")
+    )
+    return ReadMeasSha(Edited.get("phase_sha256")), ReadMeasSha(
+        Reloaded.get("phase_sha256")
+    )

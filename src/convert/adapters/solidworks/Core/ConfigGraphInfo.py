@@ -7,7 +7,12 @@ from convert.adapters.solidworks.Archive.Config.DescribeConfig import DescribeCo
 from convert.adapters.solidworks.Archive.Config.ReadConfigInfo import ReadConfigInfo
 from convert.adapters.solidworks.Container.Archive import ContainerMo
 from convert.adapters.solidworks.Container.Container import SldprtArchive
-from interchange import CadDocument, Diagnostic, Severity, frozen_mapping as FrozenMapping
+from interchange import (
+    CadDocument,
+    Diagnostic,
+    Severity,
+    frozen_mapping as FrozenMapping,
+)
 
 
 # the normal sdk must disclose its exact configuration grammar boundary without replacing legacy semantics
@@ -18,16 +23,29 @@ def WithConfigInfo(
     VersionValue = ContainerMo(Archive.streams)
     BufferValue = Archive.get("Contents/Config-0")
     HeaderBuffer = Archive.get("Contents/Config-0-ModelHeader")
-    ManagerInfo = CastValue(Mapping[str, object], Metadata.get("solidworks.typed_configuration_manager", {}))
+    ManagerInfo = CastValue(
+        Mapping[str, object], Metadata.get("solidworks.typed_configuration_manager", {})
+    )
     if GraphValue is not None:
         InfoValue = DescribeConfig(GraphValue, ManagerInfo)
     elif BufferValue is None or HeaderBuffer is None:
-        InfoValue = {"status": "missing", "archive_version": VersionValue, "full_linked_graph": False}
+        InfoValue = {
+            "status": "missing",
+            "archive_version": VersionValue,
+            "full_linked_graph": False,
+        }
     else:
         InfoValue = ReadConfigInfo(BufferValue, HeaderBuffer, VersionValue, ManagerInfo)
     Metadata["solidworks.typed_configuration_graph"] = InfoValue
     Diagnostics = Document.diagnostics
     if InfoValue["status"] == "unsupported":
-        Diagnostics += (Diagnostic(code="solidworks.typed_configuration_graph_unavailable",
-                                   message=str(InfoValue["diagnostic"]), severity=Severity.INFO),)
-    return ReplaceValue(Document, metadata=FrozenMapping(Metadata), diagnostics=Diagnostics)
+        Diagnostics += (
+            Diagnostic(
+                code="solidworks.typed_configuration_graph_unavailable",
+                message=str(InfoValue["diagnostic"]),
+                severity=Severity.INFO,
+            ),
+        )
+    return ReplaceValue(
+        Document, metadata=FrozenMapping(Metadata), diagnostics=Diagnostics
+    )

@@ -15,9 +15,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Presentation.ReadChildren im
 
 
 # anonymous end tags qualify as scaffold only through the actual reciprocal note pair
-def HasBoundNotes(
-    LinkValue: NativeLink, NotesValue: tuple[NativeFeature, ...]
-) -> bool:
+def HasBoundNotes(LinkValue: NativeLink, NotesValue: tuple[NativeFeature, ...]) -> bool:
     if len(NotesValue) != 2 or any(
         ItemValue.xml_tag != "Feature"
         or ItemValue.native_stream != KResolvedFeaturesStream

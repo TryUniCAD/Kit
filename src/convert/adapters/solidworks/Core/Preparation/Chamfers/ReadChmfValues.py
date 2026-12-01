@@ -27,9 +27,7 @@ def CheckChmfDriver(
 
 
 # both mode groups require the same active feature and physical stock owner
-def CheckChmfStep(
-    StepValue: FeatureStep, PriorValue: FeatureStep
-) -> ChamferFeature:
+def CheckChmfStep(StepValue: FeatureStep, PriorValue: FeatureStep) -> ChamferFeature:
     Definition = StepValue.definition
     if (
         type(Definition) is not ChamferFeature
@@ -51,7 +49,11 @@ def CheckChmfStep(
 def ReadAngleValues(
     StepValue: FeatureStep, Definition: ChamferFeature, Params: tuple[Parameter, ...]
 ) -> tuple[float, float]:
-    if len(Params) != 2 or Definition.second_distance is not None or Definition.angle is None:
+    if (
+        len(Params) != 2
+        or Definition.second_distance is not None
+        or Definition.angle is None
+    ):
         raise ValueError("angle-distance chamfer needs a length and an angle")
     Distance, Angle = Params
     CheckChmfDriver(Distance, StepValue.id, "D1", ValueKind.KLength)
@@ -85,16 +87,28 @@ def ReadPairValues(
         or len(Params) != (1 if EqualValue else 2)
         or (Definition.second_distance is None) != EqualValue
     ):
-        raise ValueError("chamfer distance mode requires its exact independent driver count")
-    Wanted = (Definition.distance,) if EqualValue else (Definition.distance, Definition.second_distance)
+        raise ValueError(
+            "chamfer distance mode requires its exact independent driver count"
+        )
+    Wanted = (
+        (Definition.distance,)
+        if EqualValue
+        else (Definition.distance, Definition.second_distance)
+    )
     Values: list[float] = []
-    for Param, WantedValue, NameValue in zip(Params, Wanted, ("D1",) if EqualValue else ("D1", "D3"), strict=True):
+    for Param, WantedValue, NameValue in zip(
+        Params, Wanted, ("D1",) if EqualValue else ("D1", "D3"), strict=True
+    ):
         CheckChmfDriver(Param, StepValue.id, NameValue, ValueKind.KLength)
         if Param.value != WantedValue or Param.value.unit != "mm":
-            raise ValueError("chamfer distance driver must retain its modeled millimetres")
+            raise ValueError(
+                "chamfer distance driver must retain its modeled millimetres"
+            )
         Values.append(RequireScalar(Param.value.value) / 1000.0)
     if min(Values) < 1e-14 or (not EqualValue and Values[0] == Values[1]):
-        raise ValueError("distance chamfer needs positive setbacks and distinct independent values")
+        raise ValueError(
+            "distance chamfer needs positive setbacks and distinct independent values"
+        )
     return Values[0], None if EqualValue else Values[1]
 
 
@@ -113,4 +127,6 @@ def ReadChmfValues(
     if AllowDistancePair and Definition.mode in ("equal_distance", "two_distances"):
         Setback, OtherSetback = ReadPairValues(StepValue, Definition, Params)
         return NameValue, Setback, None, OtherSetback
-    raise ValueError("only one active angle-distance chamfer on the preceding boss is supported")
+    raise ValueError(
+        "only one active angle-distance chamfer on the preceding boss is supported"
+    )

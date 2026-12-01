@@ -40,9 +40,13 @@ def ReadHeldSweep(Receipt: Mapping[str, object]) -> dict[str, object]:
         or Report.get("blocked_writer_reads") != 0
         or Report.get("distinct_processes") != 2 * len(KSwMeasPhases) + 2
         or set(Controls) != {"before", "after"}
-        or any(ReadMeasMap(Value).get("passed") is not True for Value in Controls.values())
+        or any(
+            ReadMeasMap(Value).get("passed") is not True for Value in Controls.values()
+        )
     ):
-        raise ValueError("held-out sweep measurement lacks a passing controlled lifecycle")
+        raise ValueError(
+            "held-out sweep measurement lacks a passing controlled lifecycle"
+        )
     return Report
 
 
@@ -56,7 +60,10 @@ def MatchHeldSweep(Report: dict[str, object], Digest: str) -> dict[str, object]:
     if len(Matches) != 1:
         raise ValueError("regenerated sweep has no exact held-out native measurement")
     (CaseValue,) = Matches
-    if CaseValue.get("passed") is not True or CaseValue.get("paired_numeric_checks") != 84:
+    if (
+        CaseValue.get("passed") is not True
+        or CaseValue.get("paired_numeric_checks") != 84
+    ):
         raise ValueError("held-out sweep measurement lacks its independent comparisons")
     return CaseValue
 
@@ -76,12 +83,16 @@ def VerifyHeldSweep(
             KPartMeasureOpt: FreezeMapping(
                 {
                     "generated_sha256": Digest,
-                    "native_result_sha256": ReadMeasSha(Report.get("native_result_sha256")),
+                    "native_result_sha256": ReadMeasSha(
+                        Report.get("native_result_sha256")
+                    ),
                     "oracle_build": KOraclePart["build"],
                     "phase_record_sha256": tuple(
                         ReadMeasSha(Value.get("receipt_sha256")) for Value in Phases
                     ),
-                    "independent_source_sha256": ReadSwHashes(CaseValue.get("source_sha256")),
+                    "independent_source_sha256": ReadSwHashes(
+                        CaseValue.get("source_sha256")
+                    ),
                     "authority_sha256": KHeldSweepSha,
                 }
             )

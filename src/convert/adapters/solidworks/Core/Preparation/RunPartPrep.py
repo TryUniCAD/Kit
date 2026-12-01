@@ -42,7 +42,5 @@ def RunPartPrep(
     )
     InputValue = BindPartIntent(DocumentValue, PlanValue, RecipeValue, OutputValue)
     if TopCorner:
-        return BuildOriginBox(
-            DocumentValue, PlanValue, InputValue, TopAttached=True
-        )
+        return BuildOriginBox(DocumentValue, PlanValue, InputValue, TopAttached=True)
     return MakeBlindPartFromPlan(DocumentValue, InputValue, PlanValue)

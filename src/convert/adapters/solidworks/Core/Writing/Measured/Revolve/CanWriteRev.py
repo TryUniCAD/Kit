@@ -13,7 +13,11 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 # readback preflight binds the selected datum and driver before the registry stages output
 def CanWriteRev(DocumentValue: CadDocument, TargetValue: KTargetType) -> bool:
-    PathValue = FilePath(TargetValue) if isinstance(TargetValue, (str, FilePath)) else None
-    NameValue = PathValue.stem if PathValue is not None else DocumentValue.sketches[0].name
+    PathValue = (
+        FilePath(TargetValue) if isinstance(TargetValue, (str, FilePath)) else None
+    )
+    NameValue = (
+        PathValue.stem if PathValue is not None else DocumentValue.sketches[0].name
+    )
     PlanValue = PlanRevolve(ReadRevInput(DocumentValue, NameValue))
     return PlanValue is not None and IsPartTarget(PlanValue.NameValue, TargetValue)

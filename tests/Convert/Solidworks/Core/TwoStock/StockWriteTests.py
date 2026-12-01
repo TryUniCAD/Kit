@@ -32,6 +32,10 @@ def TestStockWrite(RequestRole: str) -> None:
         assert ReportValue["no_staging_remains"] is True
     else:
         assert ReportValue["qualified_routes"] == 0
-        assert ReportValue["prepared_routes"] == ReportValue["missing_receipt_refusals"] == 4
+        assert (
+            ReportValue["prepared_routes"]
+            == ReportValue["missing_receipt_refusals"]
+            == 4
+        )
         RequiredCaps = CastValue(list[str], ReportValue["intended_capabilities"])
         assert len(RequiredCaps) == 7 and "selections" in RequiredCaps

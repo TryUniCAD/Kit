@@ -30,7 +30,9 @@ def ReadFilletPick(
         return PickValue
     PickId = StepValue.id + ":edge"
     if any(Value.id == PickId for Value in Document.selections):
-        raise ValueError("physical fillet edge identity collides with a public selection")
+        raise ValueError(
+            "physical fillet edge identity collides with a public selection"
+        )
     return Selection(
         PickId,
         StockValue.name + " edge",

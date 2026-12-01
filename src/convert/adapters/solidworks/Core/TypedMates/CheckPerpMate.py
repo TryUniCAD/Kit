@@ -16,7 +16,11 @@ from convert.adapters.solidworks.Core.TypedMates.CheckPerpDatum import CheckPerp
 
 # perpendicular admission retains its actual repeated child owners and independently orthogonal selected plane normals
 def CheckPerpMate(
-    PlanValue: PlanarMate, NodeValue: ArchiveNode, Context: PlanarContext, *, ColdValue: bool = False
+    PlanValue: PlanarMate,
+    NodeValue: ArchiveNode,
+    Context: PlanarContext,
+    *,
+    ColdValue: bool = False,
 ) -> None:
     if PlanValue.KindValue != "perpendicular":
         return

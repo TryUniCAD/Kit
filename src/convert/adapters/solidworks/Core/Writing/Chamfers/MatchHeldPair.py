@@ -26,7 +26,9 @@ def MatchHeldPair(
         SlotValue for SlotValue in Slots if SlotValue.get("candidate_sha256") == Digest
     )
     if len(Matches) != 1:
-        raise ValueError("distance chamfer has no unique exact held-out native measurement")
+        raise ValueError(
+            "distance chamfer has no unique exact held-out native measurement"
+        )
     Phases = ReadMeasRows(Matches[0].get("phases"), 2)
     return FreezeMapping(
         {
@@ -34,7 +36,9 @@ def MatchHeldPair(
                 {
                     "generated_sha256": Digest,
                     "generation_sha256": ReadMeasSha(Proof.get("generation_sha256")),
-                    "native_result_sha256": ReadMeasSha(Proof.get("private_result_sha256")),
+                    "native_result_sha256": ReadMeasSha(
+                        Proof.get("private_result_sha256")
+                    ),
                     "oracle_build": KOraclePart["build"],
                     "authority_sha256": KHeldPairReportSha,
                     "phase_record_sha256": tuple(

@@ -20,7 +20,9 @@ from convert.adapters.solidworks.Core.Preparation.Revolve.Readback.IsRevRead imp
 from convert.adapters.solidworks.Core.Writing.Measured.PublishMeasMut import (
     PublishMeasMut,
 )
-from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import ReadMeasInput
+from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import (
+    ReadMeasInput,
+)
 from convert.adapters.solidworks.Core.Writing.Measured.Revolve.MatchRevMeas import (
     MatchRevMeas,
 )
@@ -44,21 +46,36 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 # the physical destination and native receipt qualify only an exact regenerated principal revolve
 def EmitPrincMut(
-    DocumentValue: CadDocument, TargetValue: KTargetType, OptionsValue: WriteOptions | None
+    DocumentValue: CadDocument,
+    TargetValue: KTargetType,
+    OptionsValue: WriteOptions | None,
 ) -> WriteResult:
     WrittenAt, Receipt, Settings = ReadMeasInput(CheckPartOpts(OptionsValue))
     EvidenceValue = RevEvidence(WrittenAt, *ReadRevReports(Receipt))
     IsReadback = IsRevRead(DocumentValue)
-    InputValue = RevWriteInput(DocumentValue, TargetValue, Settings) if IsReadback else DocumentValue
+    InputValue = (
+        RevWriteInput(DocumentValue, TargetValue, Settings)
+        if IsReadback
+        else DocumentValue
+    )
     CheckPlainScope(InputValue)
     PlanValue = PlanRevolve(InputValue)
     if PlanValue is None:
         raise ValueError("measured revolve requires exactly one ordinary feature")
     Locator, Digest = RevCaseFor(EvidenceValue, PlanValue.NameValue)
     OutputPath, Settings = ReadRevTarget(TargetValue, Settings, Locator)
-    Payload = PrepareRevolve(InputValue, OutputPath or TargetValue, EvidenceValue.WrittenAt, Settings).BytesValue
+    Payload = PrepareRevolve(
+        InputValue, OutputPath or TargetValue, EvidenceValue.WrittenAt, Settings
+    ).BytesValue
     Measurement = MatchRevMeas(EvidenceValue, Payload, Digest)
     if IsReadback:
-        CheckColdRead(DocumentValue, Payload, IncludeBrep=DocumentValue.brep is not None)
-    Transfers = tuple(CapTransfer(Value, TransferMode.KNative) for Value in sorted(GetDocumentCaps(DocumentValue)))
-    return PublishMeasMut(TargetValue, OutputPath, Settings, Payload, Measurement, Transfers)
+        CheckColdRead(
+            DocumentValue, Payload, IncludeBrep=DocumentValue.brep is not None
+        )
+    Transfers = tuple(
+        CapTransfer(Value, TransferMode.KNative)
+        for Value in sorted(GetDocumentCaps(DocumentValue))
+    )
+    return PublishMeasMut(
+        TargetValue, OutputPath, Settings, Payload, Measurement, Transfers
+    )

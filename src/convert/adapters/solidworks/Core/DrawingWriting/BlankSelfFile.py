@@ -9,7 +9,9 @@ from convert.adapters.solidworks.Core.Preparation.SelectPartSelf import KNeutral
 
 
 # a standalone blank drawing needs a native locator when the host has no windows drive mapping
-def BlankSelfFile(TargetValue: FilePath, FinalValue: object, WrittenAt: int) -> SelfFileInput:
+def BlankSelfFile(
+    TargetValue: FilePath, FinalValue: object, WrittenAt: int
+) -> SelfFileInput:
     Destination = TargetValue if FinalValue is None else FinalValue
     if not isinstance(Destination, (str, FilePath)):
         raise TypeError("final drawing destination requires a filesystem path")
@@ -25,7 +27,9 @@ def BlankSelfFile(TargetValue: FilePath, FinalValue: object, WrittenAt: int) -> 
         or any(
             IsDeviceName(PartValue)
             or PartValue.endswith((".", " "))
-            or any(ord(Character) < 32 or Character in '<>:"|?*' for Character in PartValue)
+            or any(
+                ord(Character) < 32 or Character in '<>:"|?*' for Character in PartValue
+            )
             for PartValue in NativePath.parts[1:]
         )
     ):

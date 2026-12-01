@@ -1,5 +1,7 @@
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
-from convert.adapters.solidworks.Core.TypedResolved.Ends.ReadEndMode import IsEndListEmpty
+from convert.adapters.solidworks.Core.TypedResolved.Ends.ReadEndMode import (
+    IsEndListEmpty,
+)
 from convert.adapters.solidworks.Core.TypedResolved.ExtrudeOwner import ExtrudeOwner
 from convert.adapters.solidworks.Core.TypedResolved.Lines.IsLineState import IsLineState
 from interchange.Features.FeatureExtrude import ExtrudeEnd
@@ -28,7 +30,8 @@ def CheckStockMode(
     if (
         OwnerValue.ParentsValue != (ProfileValue,)
         or OwnerValue.ProfileValue is not ProfileValue
-        or OwnerValue.ModeValue != (ExtrudeEnd.KThroughAll if IsCut else ExtrudeEnd.KBlind)
+        or OwnerValue.ModeValue
+        != (ExtrudeEnd.KThroughAll if IsCut else ExtrudeEnd.KBlind)
         or OwnerValue.IsReversed != IsCut
         or OwnerValue.SecondModeValue is not None
         or Fields.get("f810") != SolidMode
@@ -43,9 +46,7 @@ def CheckStockMode(
             EndFields.get(NameValue) is not None
             for NameValue in ("f20", "fc8", "fd0", "f138", "f90")
         )
-        or not all(
-            IsEndListEmpty(EndFields, NameValue) for NameValue in ("f28", "f48")
-        )
+        or not all(IsEndListEmpty(EndFields, NameValue) for NameValue in ("f28", "f48"))
     ):
         raise ValueError("two stock lineage has an alternate profile or extrusion mode")
     if not IsCut and (Fields.get("f544") != 0 or Fields.get("has_f548") != 0):

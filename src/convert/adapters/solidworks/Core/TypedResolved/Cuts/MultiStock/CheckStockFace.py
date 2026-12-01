@@ -16,13 +16,25 @@ def CheckStockFace(WrapperValue: ArchiveNode, StockValue: ArchiveNode) -> None:
     Component = RequireNative(Fields.get("f58"), "moUnitComponent_c")
     WrapperRef = ReadStockRef(RequireNative(Fields.get("ff0")), StockValue, 3)
     Chooser = NativeRecord(StockValue.FieldsValue.get("f4a8"))
-    if Component.FieldsValue.get("has_ext") != 0 or Chooser.get("f68") is not StockValue:
-        raise ValueError("two stock face carrier has alternate component or chooser ownership")
+    if (
+        Component.FieldsValue.get("has_ext") != 0
+        or Chooser.get("f68") is not StockValue
+    ):
+        raise ValueError(
+            "two stock face carrier has alternate component or chooser ownership"
+        )
     Choice = ReadSingleNode(Chooser.get("f48"), "moPerBodyChooserData_c")
     Faces = NativeRecord(Choice.FieldsValue.get("f08"))
     RowsValue = NativeRows(Faces.get("items"))
-    if Faces.get("n") != 2 or len(RowsValue) != 2 or any(
-        ReadStockRef(RequireNative(RowValue.get("o")), StockValue, 4) is not WrapperRef
-        for RowValue in RowsValue
+    if (
+        Faces.get("n") != 2
+        or len(RowsValue) != 2
+        or any(
+            ReadStockRef(RequireNative(RowValue.get("o")), StockValue, 4)
+            is not WrapperRef
+            for RowValue in RowsValue
+        )
     ):
-        raise ValueError("two stock face carrier is detached from the actual producer chooser")
+        raise ValueError(
+            "two stock face carrier is detached from the actual producer chooser"
+        )

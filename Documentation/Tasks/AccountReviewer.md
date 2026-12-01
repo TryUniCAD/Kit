@@ -203,7 +203,7 @@ It reports DNS and TLS reachability and the HTTP status from a credential-free H
 A response such as `401` or `405` still establishes HTTP reachability for this request.
 The job does not use the protected environment or run account review.
 It does not exercise the Rust Codex client, authenticate an account, run a model, or establish review approval.
-See the [reviewer connectivity change entry](../Changes/Review/ReviewerConnectivityProbe.md).
+See the [reviewer connectivity change entry](../Changes/Review/Runtime/ReviewerConnectivityProbe.md).
 
 ## If the task fails
 

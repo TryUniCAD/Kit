@@ -34,5 +34,5 @@ Do not promote preserved bytes, recorded field values or tentative declarations 
 
 The [change entry](../../../../Changes/Solidworks/Model/SolidworksArchiveSchemaUsage.md) describes the report contract and verification limits.
 See the [schema guide](../../../../../re/tooling/sw2026/serial/README.md),
-[wire-value gotcha](../ArchiveWireValues.md)
+[wire-value gotcha](Inventory/ArchiveWireValues.md)
 and [CAD success criteria](../../../../Reference/Operations/CadSuccessCriteria.md).

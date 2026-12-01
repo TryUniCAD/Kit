@@ -12,7 +12,10 @@ def ReadRevMass(Value: object) -> tuple[float, float, float, float, float, float
     if type(Centre) is not list:
         raise ValueError("measured revolve requires a finite centre of mass")
     Coordinates = CastValue(list[int | float], Centre)
-    if len(Coordinates) != 3 or any(type(Number) not in (int, float) or not IsFinite(Number) for Number in Coordinates):
+    if len(Coordinates) != 3 or any(
+        type(Number) not in (int, float) or not IsFinite(Number)
+        for Number in Coordinates
+    ):
         raise ValueError("measured revolve requires a finite centre of mass")
     return (
         ReadMeasNum(RowValue.get("mass")),

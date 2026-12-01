@@ -1208,8 +1208,7 @@ def AsmDoc(
         SelectValues,
         TimeValues,
     ) = AsmPartFields(Archive, Settings)
-    CachedMeshes, MeshIds = AsmMeshes(Native)
-    Meshes = CachedMeshes if Settings.include_tessellation else ()
+    Meshes, MeshIds = AsmMeshResult(Native, Settings)
     Index = ComponentFile(Label, Settings)
     ResolveComponents = Settings.values.get("resolve_components", True) is not False
     Documents, DocIds, ResolvedPaths, DocDiagnostics = AsmDocuments(
@@ -1221,7 +1220,7 @@ def AsmDoc(
         DocIds,
         ResolvedPaths,
         LinkedDocuments,
-        MeshIds if Settings.include_tessellation else {},
+        MeshIds,
         Label,
         ResolveComponents=ResolveComponents,
     )
@@ -1673,6 +1672,14 @@ def AsmMeshes(Native: NativeAssembly) -> tuple[tuple[MeshValue, ...], dict[int, 
         )
         MeshIds[DefinitionId] = MeshId
     return (tuple(Result), MeshIds)
+
+
+# archive decoding keeps cache evidence while the public result honors tessellation options
+def AsmMeshResult(
+    Native: NativeAssembly, Settings: ReadOptions
+) -> tuple[tuple[MeshValue, ...], dict[int, str]]:
+    Meshes, MeshIds = AsmMeshes(Native)
+    return (Meshes, MeshIds) if Settings.include_tessellation else ((), {})
 
 
 # portable definitions need the owned part identity even when the index mirrors the assembly name
