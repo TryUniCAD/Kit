@@ -139,11 +139,16 @@ read its complete standards index and every applicable rule before coding.
 - Read every entry in `Reviewers` from
   [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json), the sole
   source of reviewer identities, report names, and trigger configuration.
-  For `Trigger: schedule`, follow automatic review on each proposed head regardless of CI failures or merge conflicts.
-  Use the configured workflow dispatch with PR input `pull` and optional `force` for manual retries.
-  Use configured `AccountReview.MentionCommands` for explicit reassessment on its current proposed head independently of CI status.
-  Never invoke removed reviewers.
-  For a comment-triggered entry, submit its exact `Comment` once per accepted head.
+  Review is mention only. Opening reopening pushing editing or marking a PR
+  ready does not itself start a model review. When the bounded work is nearly
+  ready needs approval or is being prepared for merge post one whole configured
+  `AccountReview.MentionCommands` entry as a new PR comment. Inspect an existing
+  current head request before posting to avoid duplicates. After repairs request
+  review again when the revision is ready. Code approval does not wait for CI;
+  all CI gates remain required before queue enrollment or merge.
+  A workflow dispatch retry must name an authorized unhandled comment with input
+  `comment`; bare PR numbers or legacy CI run inputs do not authorize review.
+  Never invoke removed reviewers or their slash commands.
   Verify every responding
   account/app and reviewed SHA, and address all findings. Every configured
   reviewer must pass all its native reports and submit an actual `APPROVED`
@@ -161,6 +166,13 @@ read its complete standards index and every applicable rule before coding.
   Present published reviews with a clear native verdict, a score out of five,
   explicit coverage, findings grouped by P1/P2/P3 and collapsible verification
   details. Preserve the canonical receipt markers used for request deduplication.
+  Attach applicable findings to native diff conversations with code context and
+  resolution controls. P1 and P2 findings block approval; P3 suggestions remain
+  advisory and may accompany approval. Require evidence for blocking defects,
+  not optional polish or speculative concerns. Coverage, scope, minimum score,
+  revision checks still qualify approval. CI is an independent merge gate and does not block code approval. Partial coverage or a
+  low score alone produces a neutral review without approval. Separately enforced
+  conversation-resolution requirements remain applicable.
 - `jdharcourt` and `odinglynn` are repository-policy administrators with merge
   privileges. Either may explicitly authorize agent queue enrollment, auto-merge,
   or merging under the existing readiness gates. Verify the requester’s GitHub
@@ -236,6 +248,28 @@ otherwise block a fully green, conflict-free PR. It never authorizes bypassing
 pending or failed queue acceptance, changing protection settings, or bypassing
 enforced tool approvals. Follow the skill's administrator-requested merge rules.
 
+The owner authorized budget-sized, diff-focused automated reviews on 2026-11-30.
+When trusted `ReviewBot.json` selects `ReviewMode: adaptive-diff`, a completed
+assessment of its declared immutable excerpts is eligible for approval without
+exhaustive whole-file coverage. Publish its scope and limitations explicitly.
+Never represent excluded source as reviewed or claim approval proves bug-free
+code. Preserve actual findings, minimum score, reviewer identity, exact revisions,
+CI, native acceptance and merge-queue gates. Full-source review mode retains its
+existing coverage requirements. The run cap is $1.20; the shared daily cap is $100.
+Fit the scope before execution and reserve final-answer capacity. Adaptive runs
+use low reasoning effort, the default service tier and one pass without source
+browsing or transport retries. Finalize scoped runs with a completed outcome;
+retain valid verdicts and findings and never fabricate approval after an error.
+The daily pool may still refuse admission. On 2026-12-01 the owner further
+specified that a completed 5/5 scoped assessment must approve when it has no
+blocking findings. Review new and changed code; missing or truncated context,
+planning input, references and acceptance evidence remain disclosed limitations
+and do not alone block that scoped code approval. This explicitly supersedes
+complete-source and material-evidence prerequisites for 5/5 adaptive approval
+only. Never certify excluded source, generated reconstruction or native CAD
+acceptance from that approval. Integrity, exact identity and revision validation,
+blocking findings, CI, native acceptance and merge-queue gates remain required.
+
 ## Deterministic decoding through the CLI
 
 Install this CLI checkout with `uv tool install --python 3.14 .`.
@@ -277,3 +311,11 @@ Use `kit decode SOURCE` for working-file inspection and `kit convert SOURCE DEST
 Read [the deterministic CLI procedure](Documentation/Tasks/ResearchCommandLine.md) before changing these workflows.
 Follow the skill's local execution rules for developer verification. Verify
 applicable PR and queue checks on their respective remote revisions.
+
+The repository administrator explicitly authorized dependency-only CodeQL quality
+classification on 2026-12-01. The nine quality rules recorded in
+`tools/Security/Codeql/Classify.py` may be advisory only for exclusively mapped
+locked dependency spans in the exactly rebuilt planning bundle. Retain all
+security findings and first-party findings as blocking, keep unknown or stale
+provenance blocking, and retain original SARIF plus classification receipts.
+This exception does not authorize query exclusions or suppressed native alerts.

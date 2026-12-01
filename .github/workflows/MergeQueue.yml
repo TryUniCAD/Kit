@@ -906,52 +906,32 @@ jobs:
           upload: never
           upload-database: false
 
+      - name: Verify exact dependency ownership build
+        run: |
+          npm ci --ignore-scripts --prefix re/automation/Planning/Board
+          npm run build --prefix re/automation/Planning/Board
+          git diff --exit-code -- Documentation/Planning/Generated/Board.js Documentation/Planning/Generated/Board.css Documentation/Planning/Generated/BoardSourceMap.json Documentation/Planning/BundleManifest.json
+
       - name: Block reported findings
         run: |
-          mapfile -d '' SarifFiles < <(
-            find CodeqlResults -type f -name '*.sarif' -print0
-          )
-          if [ "${#SarifFiles[@]}" -eq 0 ]; then
-            echo "::error::CodeQL produced no SARIF output"
-            exit 1
+          Status=0
+          python3 -m tools.Security.Codeql.CheckFindings || Status=$?
+          if [ -f CodeqlSummary.md ]; then
+            cat CodeqlSummary.md >> "$GITHUB_STEP_SUMMARY"
           fi
-          FindingCount="$(
-            jq -s '[
-              .[].runs[]?.results[]?
-              | select(any(.suppressions[]?; .kind == "inSource") | not)
-            ] | length' "${SarifFiles[@]}"
-          )"
-          if [ "$FindingCount" -ne 0 ]; then
-            jq -rs '
-              .[]
-              | .runs[]?
-              | .results[]?
-              | select(any(.suppressions[]?; .kind == "inSource") | not)
-              | {
-                  Rule: (.ruleId // "unknown-rule"),
-                  Level: (.level // "warning"),
-                  Message: (
-                    (.message.text // .message.markdown // "No message")
-                    | gsub("[\\r\\n]+"; " ")
-                  ),
-                  Uri: (
-                    .locations[0].physicalLocation.artifactLocation.uri
-                    // "unknown-location"
-                  ),
-                  Line: (
-                    .locations[0].physicalLocation.region.startLine // 0
-                  ),
-                  Column: (
-                    .locations[0].physicalLocation.region.startColumn // 0
-                  )
-                }
-              | "\(.Uri):\(.Line):\(.Column): "
-                + "[\(.Level)] \(.Rule): \(.Message)"
-            ' "${SarifFiles[@]}"
-            echo "::error::CodeQL reported $FindingCount blocking findings"
-            exit 1
-          fi
-          echo "CodeQL reported no findings"
+          exit "$Status"
+
+      - name: Retain all findings and dependency classifications
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CodeqlEvidence-${{ matrix.language }}
+          path: |
+            CodeqlResults
+            CodeqlClassification.json
+            CodeqlSummary.md
+          if-no-files-found: warn
+          retention-days: 14
 
   bandit:
     needs: test-plan
@@ -1311,6 +1291,47 @@ jobs:
             "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
           ); then
             echo "::error::The checksum classification accepted an unknown value"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+
+      - name: Verify historical webhook checksum classification stays narrow
+        env:
+          HarnessSha: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          FixturePath=$(mktemp -d "${RUNNER_TEMP}/GitleaksWebhook.XXXXXX")
+          ConfigPath=$(mktemp "${RUNNER_TEMP}/GitleaksPolicy.XXXXXX")
+          ScannerPath="${RUNNER_TEMP}/gitleaks"
+          git show "${HarnessSha}:.github/config/Gitleaks.toml" > "${ConfigPath}"
+          git fetch --no-tags --no-write-fetch-head origin 5414982f2d7171f7cecfd9d5c716376dfd7c8a55
+          Checksum=$(git show '5414982f2d7171f7cecfd9d5c716376dfd7c8a55:tools/ReviewCloudflare/Worker/ReadToken.py' | sha256sum | cut -d ' ' -f 1)
+          test "${Checksum}" = '422e7e9751d2a0fb500d692f42ecb07698209e0e25acea9f84432285648b031d'
+          mkdir -p "${FixturePath}/Documentation/Changes/Review"
+          EvidencePath="${FixturePath}/Documentation/Changes/Review/CloudflareWebhookEvidence.json"
+          printf '{"ReadToken.py":"%s"}\n' "${Checksum}" > "${EvidencePath}"
+          (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          )
+          cp "${EvidencePath}" "${FixturePath}/Other.json"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The webhook checksum classification accepted another file"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+          rm -- "${FixturePath}/Other.json"
+          printf '{"ReadToken.py":"%s"}\n' "0${Checksum:1}" > "${EvidencePath}"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The webhook checksum classification accepted an unknown value"
             exit 1
           else
             test "$?" -eq 23

@@ -68,6 +68,7 @@ M6 requires all promised routes, not merely the first narrow release subset.
 B14 can qualify earlier subsets while B06–B09 continue.
 B03's parent is not complete merely because its deterministic scheduler has process evidence.
 B04's parent is not complete merely because controlled constructor probes exist.
+The [P03 constraint intent scope](../Reference/Research/AutomationSteps.md#a12-solidworks-writer-research) covers source-bound logical input for one constrained rectangle in [PR #314](https://github.com/TryUniCAD/Kit/pull/314). The [Fusion cuboid generator](https://github.com/TryUniCAD/Kit/pull/307) and [native SOLIDWORKS plane witness](https://github.com/TryUniCAD/Kit/pull/310) cover separate bounded research milestones. Full source and public writer qualification remain open.
 
 ### B04-SW2026: SOLIDWORKS 2026 native reading and writing
 
@@ -393,6 +394,7 @@ Its publisher requires complete source coverage, so this parent cannot receive a
 Complete review support or prior delivery integration is required without reducing coverage or hiding files.
 The [credential-free hosted probe](../Changes/Review/ReviewerConnectivityProbe.md) passed on `b940314f169c7e97f42c0723033dbd2ea6fea269`, with both hosts reaching HTTP 405. Main `141f396f183220e691194907cdcacb7ba56d9ce6` subsequently added the native runtime certificate store and preserved serialized account execution. This readiness branch retains that repair and its independent diagnostic group. The [current-head review attempt](https://github.com/TryUniCAD/Kit/actions/runs/46178469407) failed before model execution because its changed-file inventory was incomplete. That admission failure and the separate 40-source coverage limit remain unresolved; neither the probe nor the inherited TLS repair establishes authenticated review success.
 The [later configured-review run](https://github.com/TryUniCAD/Kit/actions/runs/46181267654) failed with `account refresh failed` after source collection. The user cannot access the protected review environment. An authorized environment owner must restore the dedicated managed login before configured review can succeed; no credential reuse, substitute approval or bypass is authorized. This access blocker is separate from the incomplete source inventory and source-coverage cap.
+The next repair integrates main `68e5e658743023b0884c277b9cc1c7080a8c3782`. It retains the current trusted review workflow, regenerates planning outputs from both parents, and carries the accepted assembly tessellation opt-out into the split reader. Five focused public assembly process tests passed against the isolated integration. Current-head CI and configured review remain outstanding.
 Merge-group acceptance remains deferred. Broader B08 and CAD qualification remain unfinished.
 The [merge record](../Changes/Ci/Testing/SolidworksReadinessFixtureMerge.md) records verification and limitations.
 Native project synchronization is pending because this session has no project mutation connection.
@@ -424,6 +426,22 @@ The [change entry](../Changes/Research/Readers/Performance/RecordLayoutCache.md)
 This task does not change the supported format boundary or close B14 release qualification.
 
 ## Important gap boundaries
+
+### B08-SW-ASSEMBLY-TESSELLATION
+
+The reader verification swarm owns the SOLIDWORKS assembly inspection repair
+on `codex/solidworks-assembly-tessellation`, delivered in [PR #404](https://github.com/TryUniCAD/Kit/pull/404).
+The repair depends on the existing strict component resolution path and tracked
+assembly controls. It omits returned meshes when the caller disables tessellation
+and preserves the cached evidence required for source resolution.
+The exit requires valid public SDK results for path, isolated bytes, and linked
+assemblies, plus current revision CI and configured review. Three focused SDK
+integration cases passed on Python 3.14.6. The bounded reviewer repair is owned by
+jdharcourt under `Pr404QueueSecurity`: the shared recursive filter also clears mesh
+references from embedded and linked embedded assembly definitions. Two additional
+SDK/archive integration cases passed against the repaired checkout. Fresh revision
+CI and configured review remain pending; merge-group acceptance remains separate.
+[Change entry](../Changes/Solidworks/Inspection/Assemblies/SolidworksAssemblyTessellation.md)
 
 ### B10-RunDefaults
 

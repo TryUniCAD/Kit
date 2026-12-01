@@ -1,8 +1,9 @@
 import json as JsonTools
 import os as OsTools
-import re as RegexTools
 import subprocess as ProcessTools
 from typing import cast
+
+from Security.CheckRoute import CheckRoute
 
 
 # callers need bounded authenticated requests without placing tokens in command arguments
@@ -11,19 +12,19 @@ def ApiCall(
     Payload: dict[str, object] | None = None,
     MethodName: str | None = None,
 ) -> object:
-    CheckedRoute = RegexTools.sub(
-        r"/compare/[0-9a-f]{40}\.\.\.[0-9a-f]{40}(?=\?|$)", "/compare/revisions", Route
-    )
-    if (
-        not Route.startswith(("repos/", "orgs/", "apps/", "users/"))
-        or ".." in CheckedRoute
-    ):
-        raise ValueError("Unexpected API route")
-    Arguments = ["gh", "api", Route, "--hostname", "github.com"]
+    Arguments = ["gh", "api", CheckRoute(Route), "--hostname", "github.com"]
     if MethodName is not None:
-        if MethodName not in ("GET", "POST", "DELETE"):
+        CheckedMethod = next(
+            (
+                Value
+                for Value in ("GET", "POST", "PUT", "DELETE")
+                if Value == MethodName
+            ),
+            None,
+        )
+        if CheckedMethod is None:
             raise ValueError("Unexpected API method")
-        Arguments.extend(["--method", MethodName])
+        Arguments.extend(["--method", CheckedMethod])
     if Payload is not None:
         if MethodName is None:
             Arguments.extend(["--method", "POST"])

@@ -2,6 +2,10 @@ from collections.abc import Mapping
 from typing import cast as CastValue
 
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
+from convert.adapters.solidworks.Archive.Bodies.Fields.CacheCountField import (
+    KCacheCountKind,
+    KCacheSlotsMax,
+)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 from convert.adapters.solidworks.Archive.Bodies.ReadBodyRows import ReadBodyRows
 from convert.adapters.solidworks.Archive.Bodies.WriteFrame import WriteFrame
@@ -16,12 +20,12 @@ def WriteBoundsMut(FrameValue: WriteFrame, RuleValue: NativeField) -> None:
         raise BodyUnsupported(
             "populated SOLIDWORKS part bounds cache requires typed owners"
         )
-    if len(SlotsValue) > 2:
+    if len(SlotsValue) > KCacheSlotsMax:
         raise BodyUnsupported(
             "native part bounds cache count is outside zero through two"
         )
     OutputValue = FrameValue.WriterValue.OutputValue
-    OutputValue.extend(EncodeScalar(len(SlotsValue), "i32"))
+    OutputValue.extend(EncodeScalar(len(SlotsValue), KCacheCountKind))
     for SlotValue in SlotsValue:
         if not isinstance(SlotValue, Mapping):
             raise BodyUnsupported(

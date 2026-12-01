@@ -83,6 +83,18 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
+  ReviewerCoverage --> ReviewerCompleteInputs20261129
+  CaptureRpcRecovery["CaptureRpcRecovery: Count SOLIDWORKS RPC recovery independently of unrelated retries"]
+  A03 --> CaptureRpcRecovery
+  A08 --> CaptureRpcRecovery
+  ReviewerViewCoverage["ReviewerViewCoverage: Exact reconstruction for omitted generated planning views"]
+  ReviewerCoverage --> ReviewerViewCoverage
+  ReviewerCloudflare["ReviewerCloudflare: Free webhook acknowledgement and fast hosted account review"]
+  ReviewerInline --> ReviewerCloudflare
+  ReviewerLatency["ReviewerLatency: Immediate mention response and bounded review runtime"]
+  ReviewerInline --> ReviewerLatency
+  ReviewerInline["ReviewerInline: Native inline findings and mention driven advisory approval"]
   ReviewerPresentation["ReviewerPresentation: Readable native review verdicts findings and verification"]
   ReviewerCoverage["ReviewerCoverage: Verified generated planning coverage for account reviews"]
   ReviewerHosted["ReviewerHosted: Hosted reviewer runtime and message lifecycle acceptance"]
@@ -114,6 +126,29 @@ flowchart LR
   UiPlanning --> AgentDispatch
   PrReaderWriterReadiness["PrReaderWriterReadiness: SOLIDWORKS PR121 current-main readiness repair"]
   AccountReviewer --> PrReaderWriterReadiness
+  ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
+  ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
+  ReviewerHosted --> ReviewerPatchBudget
+  ReviewerDiagnostics["ReviewerDiagnostics: Sanitized model execution diagnostics"]
+  ReviewerExecutionResume["ReviewerExecutionResume: Resume unfinished source assessment in the exact model session"]
+  A11b-GeneratedSnapshot20261126["A11b-GeneratedSnapshot20261126: Independent fixed-corner Fusion snapshot research"]
+  A05 --> A11b-GeneratedSnapshot20261126
+  A05c-FusionLegacyAppearanceDescriptor20261126["A05c-FusionLegacyAppearanceDescriptor20261126: Fusion legacy appearance declaration and logical property streams"]
+  A05 --> A05c-FusionLegacyAppearanceDescriptor20261126
+  ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
+  ReviewerContextBudget["ReviewerContextBudget: Bound review context and retain safe usage counters"]
+  ReviewerAuthorizedLimits["ReviewerAuthorizedLimits: Authorize one-dollar reviews and forty-dollar daily pool"]
+  Pr404QueueSecurity["Pr404QueueSecurity: Repair PR 404 queue gates and embedded assembly mesh filtering"]
+  ReviewerSourcePages["ReviewerSourcePages: Reduce review round trips with larger bounded source pages"]
+  Pr403QueueSecurity["Pr403QueueSecurity: Repair PR 403 inherited queue security and process fixtures"]
+  ReviewerBudgetCompletion["ReviewerBudgetCompletion: Budget sized review completion and one dollar twenty allowance"]
+  ReviewerExecutionDeadline["ReviewerExecutionDeadline: Bound review execution and publish failures"]
+  ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
+  ReviewerDailyBudget100["ReviewerDailyBudget100: Raise the shared daily review allowance to one hundred dollars"]
+  ScopedChangedCodeApproval["ScopedChangedCodeApproval: Approve completed five point scoped changed code reviews"]
+  Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
+  ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
+  ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
 ```
 
 Source gates and detailed child prerequisites remain binding.

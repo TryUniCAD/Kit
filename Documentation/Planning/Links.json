@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-11-28",
-  "MainRevision": "141f396f183220e691194907cdcacb7ba56d9ce6",
+  "ObservedOn": "2026-11-30",
+  "MainRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -278,10 +278,330 @@
           "Revision": ""
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.BRepBody",
+      "TaskId": "A11b-GeneratedSnapshot20261126",
+      "Boundary": "One independently generated fixed-corner cuboid snapshot and reciprocal owners only; no complete BRepBody, saved-source writing or native acceptance claim",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+          "Revision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.core.Appearance",
+      "TaskId": "A05c-FusionLegacyAppearanceDescriptor20261126",
+      "Boundary": "Untextured GenericSchema legacy definition and instance logical streams only; full schema/package generation, resource and alias semantics, native and held-out acceptance remain open",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": "b83d253b1876d027655e79384058ebd5b9a0dda5"
+        },
+        "write": {
+          "Status": "blocked",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "ReviewerCompleteInputs20261129",
+      "Name": "Complete immutable source access and verified input caching",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [
+        "ReviewerCoverage"
+      ],
+      "Source": "Documentation/Changes/Review/Context/CompleteReviewInputs.md",
+      "Branch": "fix/reviewer-complete-context-root-20261129",
+      "Exit": "All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately",
+      "Blocker": "Four-PR merge cycle: #385 merged at 7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61; #416 merged at 54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e after native queue acceptance; #411 and #412 integration, current-head CI/review and queue acceptance pending; authenticated deployment and native project sync remain unverified (token lacks read:project)",
+      "Evidence": "Documentation/Changes/Review/Context/CompleteReviewInputs.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/416",
+      "VerificationRevision": "6f4ce46781a55b6de825d9486928b84994bc7531",
+      "MergeRevision": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e"
+    },
+    {
+      "Id": "CaptureRpcRecovery",
+      "Name": "Count SOLIDWORKS RPC recovery independently of unrelated retries",
+      "Status": "active",
+      "Owner": "jdharcourt bounded repair; original PR author usehoplite retained",
+      "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Dependencies": [
+        "A03",
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/SolidWorksRpcAttemptHistory.md",
+      "Branch": "codex/capture-resilience",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/381",
+      "Exit": "Real controller and supervisor process scenarios cover unrelated failure before first RPC loss and rejection after repeated RPC loss; current head CI and configured approval; native capture acceptance remains open",
+      "Blocker": "Integrated accepted main 78a22a3df6eafb54b6b2eba36e462bbec9e8f27c with RPC-specific accounting preserved; recovery controller process passed 27.86s on Python3.14.7 and planning freshness passed. Fresh remote CI, review disposition and native merge-queue acceptance remain pending; native Windows COM/CAD qualification remains unclaimed.",
+      "Verification": "Actual controller and supervisor process scenario passed on Python 3.14.7 in 23.37 seconds at code revision 6ace52426b895d550f4a10813e359e8734ddabfa; all nonreview PR checks passed on that head; native CAD acceptance and queue execution remain unclaimed",
+      "ForgeObservation": "Documentation/Planning/CaptureRepairObservation.json"
+    },
+    {
+      "Id": "ReviewerViewCoverage",
+      "Name": "Exact reconstruction for omitted generated planning views",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
+      "Runner": "OpenAI",
+      "Parent": "ReviewerCoverage",
+      "Dependencies": [
+        "ReviewerCoverage"
+      ],
+      "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md",
+      "Branch": "t3/unified-cad-pr-review",
+      "Exit": "Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval",
+      "Blocker": "Current-base process verification, current-head remote CI/native approval and project synchronization remain pending",
+      "Boundary": "Explicit exact reconstruction eligibility for DependencyTiers.svg Gantt.svg Gantt.html Tasks.md and Manifest.json in addition to the existing two BoardData outputs; unchanged trusted generator complete inputs regular files and byte equality; no limits score gate or queue relaxation",
+      "Verification": {
+        "Revision": "c0d50ee691b72b30775e4a55680f13cebb3b9650",
+        "Process": "10 passed in 88.26 seconds with Python 3.14.7; baseline two output eligibility fails the new pressure scenario in 15.01 seconds; regular output tampering and symlink refusal included",
+        "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md"
+      },
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/414",
+      "ForgeObservation": "Documentation/Planning/ViewReviewObservation.json",
+      "IntegrationBase": "da6ff081ae54bd782ab47ff19588c6e883993b0c",
+      "AcceptedBaseVerification": {
+        "Revision": "74794a17db99d7aec59eec015baaeb7430601615",
+        "Process": "All twelve real reconstruction and refusal cases passed163.31s on Python3.14.7; locked generation/freshness passed",
+        "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md"
+      },
+      "PreviousAgent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
+      "Followup": "User explicitly assigned this session to complete #409/#414/#415 readiness; #409 rename repair remains with the active owner; this session owns #414 current-base/generated-view alignment and review"
+    },
+    {
+      "Id": "ReviewerCloudflare",
+      "Name": "Free webhook acknowledgement and fast hosted account review",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session feat/reviewer-live-deployment-20261129",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [
+        "ReviewerInline"
+      ],
+      "Source": "Documentation/Changes/Review/CloudflareAccountReviewer.md",
+      "Branch": "feat/reviewer-live-deployment-20261129",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/413",
+      "Exit": "Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee",
+      "Blocker": "Live runtime and counted app approval verified; native queue candidate failed Python CodeQL, TLS exporter process acceptance and historical Gitleaks fixture setup; repairs in PR413 await exact-head remote CI, review and native queue acceptance; native project sync unavailable",
+      "RequestedRuntime": {
+        "ModelSource": "AccountReview in canonical reviewer registry",
+        "ServiceTier": "priority",
+        "Reasoning": "medium retained",
+        "DeadlineSeconds": 300,
+        "ScopeReview": "Trace provided caller context and bounded project requirements without inventing broader acceptance or speculative defects"
+      },
+      "Hosting": "Cloudflare Workers Free webhook and standard public repository GitHub hosted runners; GHCR only stores public digest pinned runtime images; no paid containers or reserved runners",
+      "Verification": "Observed app acknowledgement in three and four seconds; native finding reviews in 159 and 164 seconds; isolated model and credential persistence passed; public image manifest and trusted source hashes verified without account credentials",
+      "DeployedEvidence": "Documentation/Changes/Review/CloudflareWebhookEvidence.json",
+      "CredentialAuthorization": "Owner explicitly authorized the existing app private signing key as a Cloudflare secret on 2026-11-29; Codex account auth remains GitHub only",
+      "CiRepair": {
+        "SourceRevision": "5414982f2d7171f7cecfd9d5c716376dfd7c8a55",
+        "BlackJob": "https://github.com/TryUniCAD/Kit/actions/runs/46205166598/job/141166062426",
+        "ZizmorJob": "https://github.com/TryUniCAD/Kit/actions/runs/46205166559/job/141166062827",
+        "Repair": "Document package write access and format 31 formerly excluded files; all 31 before and after syntax trees identical; unchanged steering migration baseline retained",
+        "LocalValidation": "Full Black check leaves 6246 files unchanged; pedantic Zizmor has no findings; formatted paths pass steering with existing baseline",
+        "Remaining": "Current repaired head remote CI and model review; default branch rollout and actual comment acceptance remain pending"
+      },
+      "SecurityAuditRepair": {
+        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46205230781",
+        "SourceRevision": "5414982f2d7171f7cecfd9d5c716376dfd7c8a55",
+        "Repair": "Contained file channels and command values; seven day dependency cooldown and mature SDK; nonroot image and health check; public checksum classification with real detector controls",
+        "Status": "Local process and static checks pass; current revision full security audit and native publisher API acceptance remain pending",
+        "Evidence": "Documentation/Changes/Review/SecurityAuditRepair.md"
+      },
+      "LiveDeployment": {
+        "Source": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+        "WorkerVersion": "83279916-a626-4319-8b71-8cad447fe286",
+        "DispatchEnabled": true,
+        "Receipt": "Documentation/Changes/Review/CloudflareLiveDeployment.json",
+        "EvidenceBranch": "feat/reviewer-live-deployment-20261129",
+        "PublicImageVerified": true,
+        "CompletedFindingTrials": [
+          46255782018,
+          46255982588,
+          46256777293
+        ],
+        "CleanApproval": {
+          "Run": 46258676465,
+          "Head": "be50a9f8c90c19ee52e45604c417bfae8b4b46d9",
+          "ReviewNode": "PRR_kwDOTqO1f88AAAABa8A8-Q",
+          "NativeState": "APPROVED",
+          "Score": 4,
+          "Coverage": "complete",
+          "Seconds": 160,
+          "CiRun": 46256399557,
+          "CiAttempt": 2
+        },
+        "HostedCachedImageReuseVerified": true,
+        "DraftReassessment": {
+          "Run": 46259049427,
+          "Head": "be50a9f8c90c19ee52e45604c417bfae8b4b46d9",
+          "ReviewNode": "PRR_kwDOTqO1f88AAAABa8B2hQ",
+          "NativeState": "COMMENTED",
+          "PriorApprovalNativeState": "DISMISSED",
+          "Seconds": 153,
+          "Fixture": "Closed without merge after trial"
+        }
+      },
+      "ImplementationDelivery": {
+        "PullRequest": "https://github.com/TryUniCAD/Kit/pull/410",
+        "SourceRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+        "Branch": "feat/reviewer-inline-findings-20261128",
+        "Boundary": "Implementation merged; finding publication, clean approval and same-head draft approval withdrawal verified; aggregate repair deployment and native queue acceptance remain open"
+      },
+      "LiveEvidenceSource": "Documentation/Changes/Review/CloudflareLiveDeployment.md",
+      "ApprovalGateRepair": {
+        "Source": "Documentation/Changes/Review/SupersededCiReceipt.md",
+        "Evidence": "Documentation/Changes/Review/SupersededCiReceiptEvidence.json",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/413",
+        "Cause": "Latest-per-suite check inventory retained an older cancelled aggregate after a verified successful replacement",
+        "Repair": "Pass selected aggregate identity; ignore only older aggregates, reject a newer selection, keep all other native CI requirements",
+        "LiveReadOnlyProbe": "Original gate false; repaired gate true with exact trusted CI evidence; negative head and older selection remain blocked",
+        "Deployment": "pending accepted repair merge"
+      },
+      "QueueRepair": {
+        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46264727335",
+        "Candidate": "36b8c9039701137a1d631acd80fd7b56053ebcac",
+        "SourceBase": "b6f30b6fc762d73730af1ea14b28de94a09d419d",
+        "Source": "Documentation/Changes/Review/QueueAcceptanceRepair.md",
+        "Failures": [
+          "Python CodeQL 24 findings",
+          "RuntimeTrustTests obsolete exporter output argument",
+          "Gitleaks historical commit not fetched after squash"
+        ],
+        "Repair": "Explicit immutable history fetch with unchanged detector controls; fixed certificate filename; complete realpath and permitted-root boundary before safe return; corrected module member models and literal API method allowlist",
+        "Ownership": "This session owns necessary PR413 repairs; overlap with PR411 and PR412 recorded on shared PR without changing their branches",
+        "LocalVerification": "35 process and repository policy checks passed; three symlink-parent regressions fail with old guard and pass with original-path canonical resolution; explicit history-fetch detector controls pass; strict typing and steering pass",
+        "Remaining": "Current-head remote audit, bot approval and native merge-queue acceptance",
+        "ReviewRepair": {
+          "PriorRevision": "67865bcacbf548d75560447f8e132325dcb46a18",
+          "Finding": "Lexical helper was incorrectly modeled as a complete path barrier",
+          "Repair": "Remove lexical helper/model; canonical ResolveSafe checks roots before returning; only fully validated outputs end taint tracking",
+          "Verification": "35 real process/policy checks pass; removing canonical containment in an isolated source copy breaks all five escaping-path controls while two valid cases pass; final remote CodeQL and acceptance pending"
+        },
+        "ContainerAcceptance": {
+          "Module": "tests/Policy/ReviewSecurity/ContainerTests.py",
+          "Boundary": "Real image build and production ModelArguments isolation; writable private mounts, readonly system path, pinned client startup and verified account-service TLS without account credentials",
+          "Execution": "Existing native queue planner and Linux shard suite; no separate workflow or runner pool",
+          "Status": "Remote execution pending"
+        },
+        "EarlierReviewRepairs": [
+          {
+            "PriorRevision": "632b835bc9ff5a65ce22e51032e27a38205a8dc5",
+            "Finding": "Normalized parent traversal before symlink resolution could select a different file",
+            "Repair": "Use normalized form only for containment and preserve original path for filesystem resolution; derive aliases solely from permitted roots",
+            "Verification": "Three real process controls reproduced the prior defect and pass after repair; prior remote CodeQL and Gitleaks passed, final audit pending"
+          }
+        ]
+      },
+      "CountedApproval": {
+        "ReviewNode": "PRR_kwDOTqO1f88AAAABa8IZaw",
+        "Head": "b6f30b6fc762d73730af1ea14b28de94a09d419d",
+        "AppInstallationContents": "write",
+        "PublisherTokenContents": "read",
+        "AuthorCanPushToRepository": true,
+        "ReviewDecision": "APPROVED",
+        "QueueEntryObserved": true
+      },
+      "ReviewCalibration": {
+        "Source": "Documentation/Changes/Review/PragmaticReview.md",
+        "Request": "Practical review without being overly permissive",
+        "Behavior": "No concrete blocking defects and complete necessary source context normally scores four; specific defects or material unanswered behavior justify lower confidence; pending CI or unclaimed rollout alone does not reduce source coverage",
+        "RetainedGates": "P1 and P2 block; P3 advisory; score minimum four, complete coverage, current CI, revisions, scope, draft, conflict and deadline remain enforced",
+        "Deployment": "Updated trusted prompt requires merge to default branch before use"
+      }
+    },
+    {
+      "Id": "ReviewerLatency",
+      "Name": "Immediate mention response and bounded review runtime",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [
+        "ReviewerInline"
+      ],
+      "Source": "Documentation/Changes/Review/MentionOnlyReview.md",
+      "Branch": "feat/reviewer-inline-findings-20261128",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
+      "Exit": "Measured webhook acknowledgement and bounded model runtime with expiry preventing late approval; GitHub queue delay remains an explicit limitation; visible failure and credential persistence verified",
+      "Blocker": "Live acknowledgement, finding publication, cached image reuse, clean approval and draft reassessment are verified; free runner scheduling remains variable and native project sync remains pending",
+      "Evidence": "Five live reviews published in 153 to 164 seconds; initial mentions acknowledged in three or four seconds; clean approval and verified same-head approval dismissal passed; no reserved runner or latency guarantee"
+    },
+    {
+      "Id": "ReviewerInline",
+      "Name": "Native inline findings and mention driven advisory approval",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/InlineReviewFindings.md",
+      "Exit": "Native inline findings and P3 advisory approval validated through actual publisher process; review starts only from authorized mentions; agents request near readiness approval or merge; current head CI and configured review pass; deployed acceptance remains separate",
+      "Branch": "feat/reviewer-inline-findings-20261128",
+      "Blocker": "Native project update unavailable; current delivery CI and model review pending; old deployed triggers remain active until this PR merges; then legacy unstarted requests require bounded migration cleanup without interrupting active credential rotation",
+      "Evidence": "Production publication preview and static checks recorded; real PR409 acknowledgement observed after 86 seconds; new mention only admission and publication scenarios await final remote audit",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
+      "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702",
+      "TriggerPolicy": "User explicitly replaced automatic PR lifecycle and scheduled reviews with mention only; opening pushing editing or ready transitions alone must not start model execution; agents post a configured command when nearly ready seeking approval or preparing merge",
+      "AdditionalSource": "Documentation/Changes/Review/MentionOnlyReview.md",
+      "ReviewFindings": {
+        "ReviewedHead": "8227d854ac68f322723046f96bcb221734f1cab7",
+        "ReviewNode": "PRR_kwDOTqO1f88AAAABa55p0g",
+        "ActualStateVerification": "Now require the returned native review state to match its requested event before reporting success",
+        "ProcessAcceptance": "Audit 46200887416 reached collection and failed on a PublicationTests module basename collision; renamed the new suite ReviewPublicationTests and retained both suites; full current revision audit still required",
+        "PublisherApiAcceptance": "The fourteen passing scenarios exercise BuildReview CLI only; WriteReview and WriteCheck real GitHub publication acceptance is unverified and remains open",
+        "DuplicateCompletion": "689bd574 review identified false failure after handled receipt; explicit reused output now prevents new failure reporting and restores reaction from native review; expiry applies only to new model execution; live duplicate acceptance pending rollout",
+        "ReassessmentApproval": "5414982 review found neutral reassessment could retain approval; neutral publisher now dismisses only its own approvals and verifies identity commit and DISMISSED state; if dismissal is unverifiable a native change request withdraws the earlier approval; actual API acceptance remains pending",
+        "ExpiredPreparation": "5414982 review found expiry before selection could suppress native failure report; persist verified context and selected output before enforcing preparation budget",
+        "LateFindings": "Expired approval gate retains completed findings; both new expired COMMENT and blocking REQUEST_CHANGES payload process cases pass locally"
+      },
+      "AuditRepair": {
+        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46200887416",
+        "SourceRevision": "8227d854ac68f322723046f96bcb221734f1cab7",
+        "FailedJob": 141152612784,
+        "Step": "Collect the complete test suite",
+        "Cause": "New publication test basename collided with existing research publication suite under pytest import mode",
+        "Repair": "Distinct ReviewPublicationTests basename with all fourteen process cases retained",
+        "EvidenceStatus": "All fourteen publication scenarios and complete shared suite report passed on repaired revision; overall audit failed two container scratch path Bandit findings now repaired; new Cloudflare and deadline changes require current revision audit",
+        "RepairedRevision": "689bd574eef0bf4a770b30a8d41110b2ebea684a",
+        "RepairedAudit": "https://github.com/TryUniCAD/Kit/actions/runs/46202395085"
+      },
+      "ProcessEvidence": "Documentation/Changes/Review/InlineReviewEvidence.json",
+      "ContextCompatibility": {
+        "FailedAudit": "https://github.com/TryUniCAD/Kit/actions/runs/46205230781",
+        "Cause": "Seven offline generated coverage process fixtures had no admitted request deadline",
+        "Repair": "Preserve supplied execution metadata without inventing missing deadline or service tier; authenticated runtime still requires both",
+        "LocalEvidence": "All seven real Git reconstruction process cases pass; sixteen publication payload CLI cases and ten admission cases pass; actual GitHub publisher process acceptance remains pending"
+      }
+    },
     {
       "Id": "ReviewerPresentation",
       "Name": "Readable native review verdicts findings and verification",
@@ -416,17 +736,59 @@
       },
       "QueueRecovery": {
         "cancelled_unstarted_obsolete_runs": [
-          46177357162, 46176540985, 46176257774, 46176229256, 46176052748,
-          46175967452, 46175866883, 46175661252, 46175618779, 46175384057,
+          46177357162,
+          46176540985,
+          46176257774,
+          46176229256,
+          46176052748,
+          46175967452,
+          46175866883,
+          46175661252,
+          46175618779,
+          46175384057,
           46173702647
         ],
-        "skipped_runs": [46175271964],
+        "skipped_runs": [
+          46175271964
+        ],
         "obsolete_revision": "68cec987d0b720762ae95f2f92799eb113d23b44",
         "fixed_revision": "141f396f183220e691194907cdcacb7ba56d9ce6",
         "active_account_run_cancelled": false,
         "recovery": "Rediscover current open PRs using fixed workflow after the hosted fixture succeeds"
       },
-      "FixtureDisposition": "Temporary PR 401 must never merge; preserve findings and later approval evidence then close it"
+      "FixtureDisposition": "Temporary PR 401 must never merge; preserve findings and later approval evidence then close it",
+      "AccountRecovery": {
+        "FailedRun": "https://github.com/TryUniCAD/Kit/actions/runs/46181042194",
+        "Failure": "account refresh failed",
+        "ExistingLocalLoginAlsoFailed": true,
+        "NewDedicatedLoginValidated": true,
+        "SameAccountVerifiedPrivately": true,
+        "SecretUpdatedAt": "2026-11-28T19:46:18Z",
+        "CredentialsDisplayed": false,
+        "OriginalAccountFileModified": false,
+        "AdmissionRestored": true,
+        "HostedTrial": "https://github.com/TryUniCAD/Kit/actions/runs/46183035457",
+        "HostedResult": "Model execution credential persistence and native publication passed; native review correctly withheld approval because generated sources remain omitted in the deployed version",
+        "QueueRecovery": {
+          "reason": "Confirmed account refresh failure; new admission temporarily disabled for safe recovery",
+          "cancelled_requests_without_active_account_job": [
+            46182044945,
+            46181993657
+          ],
+          "active_account_jobs_preserved": [],
+          "other_runs_skipped": [],
+          "active_account_refresh_cancelled": false
+        },
+        "WorkflowStatus": "queued",
+        "WorkflowConclusion": null,
+        "HostedHead": "fa405f5b0710d5cc971985901232519a9acaba63",
+        "HostedDeploymentRevision": "141f396f183220e691194907cdcacb7ba56d9ce6",
+        "NativeReviewNodeId": "PRR_kwDOTqO1f88AAAABa5QMew",
+        "NativeReviewAt": "2026-11-28T19:51:51Z",
+        "CiEvidenceRun": 46179099098,
+        "RecordSource": "b8ccef9e3fb1aff90a174307c3831f5537d6ef3b",
+        "RecordBoundary": "Historical credential recovery snapshot retained; it does not establish current head approval or Cloudflare acceptance"
+      }
     },
     {
       "Id": "ReviewerContinuous",
@@ -617,7 +979,7 @@
       "Source": "Documentation/Tasks/AccountReviewer.md",
       "Exit": "Revision bound end to end review posts priority findings and a five point score and approves only complete clean current head reviews after verified PR CI",
       "Branch": "feat/codex-reviewer-20261128-setup",
-      "Blocker": "App identity, permissions, protected environment secrets and installation token access are verified; PR399 CI, initial workflow deployment, hosted credential rotation and current head approval remain pending; native project sync requires unavailable project token scopes",
+      "Blocker": "App approval now satisfies GitHub after installation contents-write update; native queue failed Python CodeQL, TLS process check and Gitleaks fixture setup; PR413 repairs await exact-head remote verification, review and queue acceptance; native project sync unavailable",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/399",
       "VerificationRevision": "115109aa9a6b19d0592567dd8096c1b578e583cf",
       "SteeringRepair": {
@@ -638,8 +1000,9 @@
       "Deployment": {
         "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/399",
         "AcceptedRevision": "5d9c6a5f5a41e03d07368a5ef11f90b60caff4c2",
-        "State": "Initial workflow merged; activation paused for explicit runtime and reaction follow-up; hosted account execution remains unverified"
-      }
+        "State": "Initial delivery and follow-ups through PR410 merged; active Cloudflare dispatch and GitHub hosted account execution verified at 8e6feaca7855b83d9b916168739249e0e69d2ff4"
+      },
+      "LiveEvidence": "Documentation/Changes/Review/CloudflareLiveDeployment.json"
     },
     {
       "Id": "PlanningViews",
@@ -651,7 +1014,9 @@
       "Exit": "Deterministic views cover registers and catalogues; maintenance instructions and process verification accompany the scoped delivery PR",
       "Branch": "feat/project-todo-review-20261127",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/392",
-      "Blocker": "Bulk project writes repeatedly return HTTP502, connection timeouts and malformed responses across GraphQL and REST. Readback and durable identities retained; missing records and forecast cleanup remain unfinished. Configured reviewer skips actual review because its trial expired and credits are unavailable."
+      "Blocker": "Native import and reconciliation passed for the 4,926-scope inventory audited at 2026-11-27T23:58:09Z; subsequent main additions have not been audited by this receipt. Receipt publication PR398 merged as e6c899a0821977f34f7168ac04a731eee63a6144; original code delivery PR392 is merged. No broader inventory acceptance is inferred.",
+      "ReceiptPR": "https://github.com/TryUniCAD/Kit/pull/398",
+      "ReceiptBranch": "feat/planning-import-receipts-20261128"
     },
     {
       "Id": "FusionRevolveContrast",
@@ -669,7 +1034,9 @@
       "Name": "Local decoded-document and evidence inspector",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["B01"],
+      "Dependencies": [
+        "B01"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -679,7 +1046,10 @@
       "Name": "Conversion setup and route eligibility interface",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["B01", "B12"],
+      "Dependencies": [
+        "B01",
+        "B12"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -689,7 +1059,9 @@
       "Name": "Preservation differences and refusal explanation interface",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["B12"],
+      "Dependencies": [
+        "B12"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -699,7 +1071,9 @@
       "Name": "Research queue and blocked-work interface",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["A03"],
+      "Dependencies": [
+        "A03"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -709,7 +1083,9 @@
       "Name": "Keyboard navigation and accessible status reporting",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["UiInspector"],
+      "Dependencies": [
+        "UiInspector"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -719,7 +1095,9 @@
       "Name": "CLI workflow and recovery improvements",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["B10"],
+      "Dependencies": [
+        "B10"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -741,7 +1119,10 @@
       "Name": "Direct local and Hoplite agent dispatch",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": ["A03", "UiPlanning"],
+      "Dependencies": [
+        "A03",
+        "UiPlanning"
+      ],
       "Source": "Documentation/Planning/README.md",
       "Area": "UI/UX",
       "Exit": "Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client"
@@ -757,40 +1138,448 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/121",
       "Branch": "codex/solidworks-2026-native",
       "Exit": "No conflicts, preserved fixture modes, passing affected process regressions and current-head CI plus configured approval; broader CAD qualification and merge-group acceptance remain separate",
-      "Blocker": "Trusted full-review coverage and the authenticated runtime failure remain unresolved; credential-free hosted Node reachability passed at b940314f169c7e97f42c0723033dbd2ea6fea269; project sync pending"
+      "Blocker": "Main integration repaired locally with five passing public assembly process tests; current-head hosted CI and configured review are still required; project sync pending"
+    },
+    {
+      "Id": "ReviewerMateriality",
+      "Name": "Proportionate reviewer acceptance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/ProportionateAcceptance.md",
+      "Branch": "fix/reviewer-acceptance-balance-20261129",
+      "Exit": "Proportionate findings and scope, clean reviews normally score five, code approval independent of CI; all CI and native queue gates retained before merge; current-head review and verification",
+      "Blocker": "Native project synchronization unavailable: credential lacks read:project scope",
+      "Coordination": "PR409 and PR414 own source-budget and generated-source coverage repairs; this change only adjusts the review prompt rubric",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/415",
+      "TimingChange": {
+        "Source": "Documentation/Changes/Review/LatencyTarget.md",
+        "Authorization": "Owner explicitly requests no timeout at five minutes; optimize speed",
+        "Behavior": "Five minute target only; preparation and review share a runner; model twenty minute execution safety limit; CI and queue gates unchanged",
+        "Verification": "Local publisher process acceptance and policy checks; current-head CI and live deployment pending",
+        "QueueRepair": "Reload and reauthorize live comment after account queue; no request artifact dependency; separate protected acknowledgement outside account lock; completion can recover immutable workflow comment identity",
+        "QueueVerification": "25 publisher process and workflow policy checks passed locally; pedantic Zizmor passed; current-head remote CI and model review pending"
+      }
+    },
+    {
+      "Id": "ReviewerPatchBudget",
+      "Name": "Complete source snapshots within the encoded review budget",
+      "Status": "active",
+      "Owner": "Codex swarm root 01a22333-c91a-7753-a913-6ea8091aebc5 retained; jdharcourt owns bounded omission repair",
+      "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Blocker": "Rename identity is now retained through trimming, generated receipts and explicit omissions; all20realcontext cases passed72.39s at58b6577111ab7b436608a26da1e6cca0c86287d3. Current-head remote CI, legacy review disposition, native queue acceptance and native project synchronization remain pending.",
+      "FollowupEvidence": "Generated patch pressure reproduces incomplete coverage in the earlier collector; repaired collector and all seventeen context and reconstruction scenarios pass in 65.05 seconds on Python 3.14.7; scoped Mypy Black Ruff and steering pass; local Pyright bootstrap unavailable",
+      "Dependencies": [
+        "ReviewerHosted"
+      ],
+      "Source": "Documentation/Changes/Review/CompleteSourceBudget.md",
+      "Exit": "Fifteen real Git/context and generated reconstruction scenarios passed in 120.88 seconds; both final-metadata regressions reproduce the old failure and now publish bounded honest coverage. The frozen PR225 input retains 120 snapshots in 789581 bytes and its two count-limit omissions. Current-head CI, configured approval and remote project synchronization remain pending; no source limit or trust gate changes",
+      "Area": "Infrastructure",
+      "Branch": "codex/review-complete-source-budget",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/409",
+      "IntegrationBase": "da6ff081ae54bd782ab47ff19588c6e883993b0c",
+      "RenameVerification": {
+        "Revision": "58b6577111ab7b436608a26da1e6cca0c86287d3",
+        "Process": "20 passed72.39s Python3.14.7;3newrenamecases fail oldcollector and pass repairedcollector",
+        "Source": "Documentation/Changes/Review/RetainedRenamePaths.md"
+      },
+      "InventoryExpansion": {
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
+        "Scope": "Eighty changed candidates with unchanged 900000-byte context and 160000-byte snapshot limits",
+        "Source": "Documentation/Changes/Review/ExpandedSourceInventory.md",
+        "Verification": "All thirteen real Git/collector process scenarios passed locally in 43.84s, including all snapshots for 45 same-base paths, 48 complete paths and the 81-file inventory refusal",
+        "Status": "current-head remote CI and approval pending",
+        "Sharing": "When still over budget after patch removal, identical target and before text share the before bytes via an explicit host-verified reference; different targets remain full snapshots"
+      }
+    },
+    {
+      "Id": "ReviewerDiagnostics",
+      "Name": "Sanitized model execution diagnostics",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root t3-10ae21c3-ad5226f86b82651c, integration fix/pr421-main423-integration-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ExecutionDiagnostics.md",
+      "Branch": "fix/review-coverage-continuation-20261130",
+      "Area": "Infrastructure",
+      "Exit": "Bounded allowlisted event and ledger metadata retained on success and failure with process integration evidence; model settings and approval gates unchanged",
+      "Blocker": "Native project synchronization pending unavailable project access; real model execution requires protected CI runtime; first queue candidate3452adfc failed five CodeQL fixture findings; fixed destinations and accurate synthetic marker now pass process checks, fresh CodeQL and queue acceptance pending; shared native-container authentication probe now uses controlled HTTP401; temporarily dequeued to avoid the known public transport failure, fresh CI review and container acceptance pending",
+      "Verification": "16 combined process integration checks and pinned Codex 0.171.0 real client fake service continuation fixture passed locally; steering27files Black Prettier planningcheck passed; native Docker unavailable; current head CI and configured review pending; follow-up shared fixture repair removes environment-selected container execution and validates the manifest header separately; actual Reader startup, wrong-digest and source-read rejection process checks passed locally; fresh container and CodeQL candidate acceptance remain pending; integration8992f2299e8f1da4f32057f8f9df7fc0d27e3932 preserves merged PR423 fifteen-slot selection and persistence; all16 diagnostics/slot/workflow/bundle checks passed25.86s, path19634 and planning freshness passed",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/421",
+      "EvidenceRevision": "8992f2299e8f1da4f32057f8f9df7fc0d27e3932"
+    },
+    {
+      "Id": "ReviewerExecutionResume",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/422",
+      "Verification": "Pinned Codex 0.171.0 fake-service same-session continuation and real collector reader validator process passed locally; runtime Mypy Pyright Black and steering passed; implementation revision b0150297e05682d6ac00979ee280787d550dc062; native Linux container execution remote CI configured review and live rollout remain pending",
+      "Name": "Resume unfinished source assessment in the exact model session",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root fix/review-execution-20261130-3",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/SourceAssessmentContinuation.md",
+      "Branch": "fix/review-execution-20261130-3",
+      "Exit": "Exact pinned client resumes prior source assessment and completes required reads; no progress retains incomplete coverage; all current-head review and CI gates remain enforced",
+      "Blocker": "Native project sync unavailable because credential lacks read:project; original early stopping cause remains unproven; no existing PR repairs claimed",
+      "Area": "Infrastructure"
+    },
+    {
+      "Id": "A11b-GeneratedSnapshot20261126",
+      "Name": "Independent fixed-corner Fusion snapshot research",
+      "Status": "blocked",
+      "Owner": "Stephen316 original delivery; jdharcourt bounded merge and evidence repair",
+      "Agent": "T3 Code Codex session 7c7c9f21-c0a8-4401-9e6b-f585d2f09669",
+      "Runner": "OpenAI",
+      "Parent": "A11b",
+      "Dependencies": [
+        "A05"
+      ],
+      "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+      "Branch": "codex/fusion-generated-snapshot",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/318",
+      "Exit": "Independently generated snapshot preserves the bounded requested geometry, owner graph and JSON state; current-head CI and configured approval. Native qualification separately requires auditable raw controls, measurements, edits and save/reopen evidence. Full graphics, previews, face selection and public publication remain open.",
+      "Blocker": "Original twelve stage receipts and bound artifacts not recovered; historical native claims unverified_missing_originals. Native project status, Agent/Runner and assignee synchronization pending because authenticated token lacks read:project. No native host reserved or capture performed.",
+      "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+      "VerificationRevision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+    },
+    {
+      "Id": "A05c-FusionLegacyAppearanceDescriptor20261126",
+      "Name": "Fusion legacy appearance declaration and logical property streams",
+      "Status": "blocked",
+      "Owner": "Fusion encoder swarm worker 3; verified delivery author Stephen316",
+      "Agent": "T3 Code Codex session t3-200d02f6-b33e332937145a5b; bounded PR 344 integration repair",
+      "Runner": "OpenAI",
+      "Parent": "A05",
+      "Dependencies": [
+        "A05"
+      ],
+      "Source": "re/Fusion/LegacyBodyAppearance/Task.md",
+      "Area": "Fusion",
+      "Branch": "codex/fusion-legacy-appearance-descriptor",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/344",
+      "Exit": "Bounded property streams: 48 named values, exact binary64 and absent links, real process replay and malformed input refusal; full descriptor/package exit separately requires schema resource identity alias semantics and independent native and held-out acceptance",
+      "Blocker": "Complete descriptor declarations, resource and catalog resolution, alias/physical bindings and independent native and held-out acceptance remain open. Native project synchronization unavailable: credential lacks read:project scope.",
+      "Evidence": [
+        {
+          "Revision": "b83d253b1876d027655e79384058ebd5b9a0dda5",
+          "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionLegacyPropertyStreams.md",
+          "Stage": "offline logical property-stream process verification; no native acceptance"
+        }
+      ],
+      "PrerequisiteDeliveries": [
+        "https://github.com/TryUniCAD/Kit/pull/337",
+        "https://github.com/TryUniCAD/Kit/pull/341"
+      ],
+      "Resource": "No native CAD resource claimed by the planning/merge follow-up"
+    },
+    {
+      "Id": "ReviewerConcurrency",
+      "Name": "Fifteen independently authenticated review slots",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex review concurrency session fix/review-concurrency-pool-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/IndependentAccountSlots.md",
+      "Branch": "fix/review-concurrency-pool-20261130",
+      "Exit": "Fifteen independent account sessions execute concurrent reviews and persist their own rotated credentials under separate locks; current-head CI and configured review pass",
+      "Blocker": "All fifteen independent sessions passed concurrent configured-model calls and independent refresh recovery; current-head CI/review, deployment and hosted fifteen-way review acceptance remain pending; native project synchronization lacks read:project",
+      "Evidence": "Documentation/Changes/Review/Runtime/IndependentAccountSlotsEvidence.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/423"
+    },
+    {
+      "Id": "ReviewerContextBudget",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/428",
+      "Name": "Bound review context and retain safe usage counters",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-context-budget-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/BoundedReviewContext.md",
+      "Branch": "fix/review-context-budget-20261130",
+      "Exit": "Complete source is preserved, shared policy context is cacheable, live guards enforce the requested $0.20/$0.25 per-review and shared $8 daily estimates, safe usage survives failures, and unchanged approval gates pass process-boundary validation",
+      "Blocker": "User requested a review pause: both review workflows are disabled and admission is false; live model calls and bot approval are intentionally unavailable; native project synchronization lacks read:project",
+      "Evidence": "Documentation/Changes/Review/Runtime/ReviewContextAudit.json"
+    },
+    {
+      "Id": "ReviewerAuthorizedLimits",
+      "Name": "Authorize one-dollar reviews and forty-dollar daily pool",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/AuthorizedReviewLimits.md",
+      "Branch": "fix/reviewer-budget-limits-20261130",
+      "Exit": "Parallel reviewers retain hard 100-cent run reservations and a shared 4000-cent daily pool; reached caps publish deduplicated bot comments without approval; trusted deployment and resumed current-head reviews verified",
+      "Blocker": "Current-head CI and native queue acceptance pending; old trusted 25-cent cap prevents configured approval, with administrator bootstrap authorization retained; native project synchronization unavailable"
+    },
+    {
+      "Id": "Pr404QueueSecurity",
+      "Name": "Repair PR 404 queue gates and embedded assembly mesh filtering",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
+      "Branch": "codex/solidworks-assembly-tessellation",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/404",
+      "Exit": "Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required",
+      "Blocker": "Owner authorized dependency-only quality classification on 2026-12-01 after candidate 8e350914e2d05555fd1fd2138dedc0d949eaa1aa reported 57 dependency findings. Exact rebuilt source-map ownership, security/first-party fail-closed classifier and original SARIF receipts implemented; process coverage added; static verification and hosted queue acceptance pending; native project synchronization unavailable"
+    },
+    {
+      "Id": "ReviewerSourcePages",
+      "Name": "Reduce review round trips with larger bounded source pages",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/LargerSourcePages.md",
+      "Branch": "fix/review-source-pages-20261130",
+      "Exit": "Exact full-source MCP coverage and transport bounds pass; hosted review completes under the unchanged one-dollar cap; current-head approval and native queue acceptance pass",
+      "Blocker": "Candidate 78c5fb3f8 failed client transport and transient supervisor observation; fixture output arguments and bounded log observer handshake repaired; real supervisor integration and delayed observation passed locally; fresh CI and approval plus native queue acceptance and cost measurements pending; native project synchronization unavailable"
+    },
+    {
+      "Id": "Pr403QueueSecurity",
+      "Name": "Repair PR 403 inherited queue security and process fixtures",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
+      "Branch": "codex/provisional-inference-survivor",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/403",
+      "Exit": "Inherited CodeQL and process-fixture failures repaired; exact planning output regenerated; current-head PR CI and configured approval pass before reenrolment; fresh candidate acceptance remains required",
+      "Blocker": "Current-head remote CI and configured review pending; reviewer spending limit unchanged; native project sync unavailable"
+    },
+    {
+      "Id": "ReviewerBudgetCompletion",
+      "Name": "Budget sized review completion and one dollar twenty allowance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-budget-completion-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/BudgetSizedReview.md",
+      "Branch": "fix/review-budget-completion-20261130",
+      "Exit": "Budget-sized diff assessment delivers trusted policy, complete reconstructed planning inputs and material referenced evidence within declared bounds; qualifying scoped verdicts may approve; missing evidence and unavailable verdicts complete without fabricated approval; 120-cent run and 4000-cent daily reservation caps remain; current-head review, hosted measurements and native queue acceptance verified",
+      "Blocker": "Old-runtime run 46639152730 hit its allowance after all 59 required sources were read; PR 432 now fits scope before spending, reserves final output, uses low effort and the default tier, and finalizes scoped outcomes; formatting, typing, steering and syntax passed; current-head CI and native process acceptance pending; hosted cost and semantic quality unmeasured until trusted deployment; native project synchronization unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/432"
+    },
+    {
+      "Id": "ReviewerExecutionDeadline",
+      "Name": "Bound review execution and publish failures",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-execution-deadline-20261201",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewExecutionDeadline.md",
+      "Branch": "fix/review-execution-deadline-20261201",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/436",
+      "Exit": "Trusted execution deadline and explicit failure publication pass exact-head approval and native queue process coverage under unchanged 120-cent run and 4000-cent daily caps",
+      "Blocker": "User merged PR 436 as 304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887; current-head configured review and native queue acceptance were not verified before that merge; hosted execution under the new deadline pending; native project synchronization unavailable without read:project"
+    },
+    {
+      "Id": "ReviewerBudgetBootstrap",
+      "Name": "Bootstrap the authorized 120 cent review allowance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-budget-bootstrap-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewBudgetBootstrap.md",
+      "Branch": "fix/review-budget-bootstrap-20261130",
+      "Exit": "120-cent run reservations retain the 4000-cent shared daily cap; exact-head configured approval and native queue acceptance pass",
+      "Blocker": "Configured review and native queue evidence pending; native project sync unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/433"
+    },
+    {
+      "Id": "ReviewerDailyBudget100",
+      "Name": "Raise the shared daily review allowance to one hundred dollars",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/review-daily-budget-100-20261201",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewDailyBudgetHundred.md",
+      "Branch": "fix/review-daily-budget-100-20261201",
+      "Exit": "Trusted daily capacity is 10000 cents with existing usage and parallel reservations retained; run cap remains 120 cents; current-head review, CI and queue acceptance verified",
+      "Blocker": "PR 443 published; current-head CI and configured approval plus native queue acceptance pending; trusted main still enforces the old daily cap; native project synchronization unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/443"
+    },
+    {
+      "Id": "ScopedChangedCodeApproval",
+      "Name": "Approve completed five point scoped changed code reviews",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/scoped-five-star-approval-20261201",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/ChangedCodeApproval.md",
+      "Branch": "fix/scoped-five-star-approval-20261201",
+      "Exit": "Completed 5/5 adaptive changed-code assessments approve despite declared coverage gaps; real blockers, unfinished execution, integrity, exact revision and queue gates remain enforced; current-head configured review and native process acceptance verified",
+      "Blocker": "PR 444 published; static formatting, typing, steering, syntax and planning freshness pass; current-head configured approval, CI and native publisher/process acceptance pending; native project synchronization unavailable without read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/444"
+    },
+    {
+      "Id": "Pr405QueueSecurity",
+      "Name": "Repair native dispatch queue security and integration findings",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session fix/merge-queue-monitor-20261130",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/NativeDispatchQueueSecurity.md",
+      "Branch": "codex/solidworks-native-com-accessors",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/405",
+      "Exit": "Current-head PR checks and configured approval pass; inherited CodeQL, stale planning, authentication-output and service-tier fixture failures repaired; fresh candidate acceptance remains required after requeue",
+      "Blocker": "Remote verification pending; configured review stopped at its unchanged 25-cent spending limit; native project synchronization unavailable"
+    },
+    {
+      "Id": "ReviewRuntimeScannerIntegration",
+      "Name": "Integrate shared runtime isolation flags with complete source delivery",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [
+        "ReviewerCompleteInputs20261129"
+      ],
+      "Source": "Documentation/Changes/Review/Runtime/ReviewRuntimeScanFindings.md",
+      "Branch": "fix/review-runtime-scan-findings",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/411",
+      "Exit": "Production isolation flags preserve direct MCP source/coverage mounts and model validation; real container and source delivery process checks pass; current-head configured approval, all PR CI and native queue acceptance pass",
+      "VerificationRevision": "9a12a61abcd43844fdba92f48ae044bb7d589c9c",
+      "Verification": "Shared-flag container smoke plus trust-export processes: 3 passed in 1.15s; immutable bundle and real Codex direct MCP container regression: 1 passed in 23.92s; scoped Black, steering and Pyright passed",
+      "Blocker": "Current-head remote CI, configured review and native queue acceptance pending; native project sync lacks read:project"
     }
   ],
   "Dependencies": {
     "B01": [],
     "B02": [],
-    "B03": ["B02"],
-    "B04": ["B03"],
-    "B05": ["B02", "B03", "B04"],
-    "B06": ["B05"],
-    "B07": ["B06"],
+    "B03": [
+      "B02"
+    ],
+    "B04": [
+      "B03"
+    ],
+    "B05": [
+      "B02",
+      "B03",
+      "B04"
+    ],
+    "B06": [
+      "B05"
+    ],
+    "B07": [
+      "B06"
+    ],
     "B08": [],
-    "B09": ["B01", "B05"],
+    "B09": [
+      "B01",
+      "B05"
+    ],
     "B10": [],
     "B11": [],
-    "B12": ["B01"],
-    "B13": ["A07", "A08", "A14"],
-    "B14": ["B10", "B11", "B12"],
+    "B12": [
+      "B01"
+    ],
+    "B13": [
+      "A07",
+      "A08",
+      "A14"
+    ],
+    "B14": [
+      "B10",
+      "B11",
+      "B12"
+    ],
     "A01": [],
-    "A02": ["A01"],
-    "A03": ["A01"],
-    "A04": ["A01"],
-    "A05": ["A01"],
-    "A06": ["A04", "A05"],
-    "A07": ["A03", "A06"],
+    "A02": [
+      "A01"
+    ],
+    "A03": [
+      "A01"
+    ],
+    "A04": [
+      "A01"
+    ],
+    "A05": [
+      "A01"
+    ],
+    "A06": [
+      "A04",
+      "A05"
+    ],
+    "A07": [
+      "A03",
+      "A06"
+    ],
     "A08": [],
-    "A09": ["A07"],
-    "A10": ["A07", "A08", "A09"],
-    "A11": ["A01", "A06", "A09"],
-    "A12": ["A01", "A06", "A09"],
-    "A13": ["A04", "A05", "A08", "A11", "A12"],
-    "A14": ["A03"],
-    "A15": ["A07", "A08", "A14"],
-    "A16": ["A13", "A15"]
+    "A09": [
+      "A07"
+    ],
+    "A10": [
+      "A07",
+      "A08",
+      "A09"
+    ],
+    "A11": [
+      "A01",
+      "A06",
+      "A09"
+    ],
+    "A12": [
+      "A01",
+      "A06",
+      "A09"
+    ],
+    "A13": [
+      "A04",
+      "A05",
+      "A08",
+      "A11",
+      "A12"
+    ],
+    "A14": [
+      "A03"
+    ],
+    "A15": [
+      "A07",
+      "A08",
+      "A14"
+    ],
+    "A16": [
+      "A13",
+      "A15"
+    ]
   },
   "DependencyPolicy": "These are parent-level prerequisite edges only; all detailed source dependency cells and external/native gates remain binding. A missing graph edge never makes a task runnable. B12 and B14 may qualify narrow subsets before all routes are complete.",
   "SchedulePolicy": {
