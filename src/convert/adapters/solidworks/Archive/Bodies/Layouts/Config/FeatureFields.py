@@ -4,6 +4,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Caches.MassCacheF
     KMassCacheFields,
 )
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
+from convert.adapters.solidworks.Archive.Config.Master.MasterFieldRules import (
+    KMasterFields,
+)
 
 # current native field order supplies both directions without saved document values
 KFeatureFields = MappingProxyType(
@@ -28,18 +31,7 @@ KFeatureFields = MappingProxyType(
             NativeField("Scalar", "f35c", "i32"),
         ),
         "moMassPropCache_c.Serialize": KMassCacheFields,
-        "moSheetMetalMaster_c": (
-            NativeField("Base", "moFeature_c"),
-            NativeField("Length", "n370", "i32", CountValue="f358"),
-            NativeField(
-                "Branch",
-                "n370",
-                BodyValue=(
-                    NativeField("Fail", "nonempty sheet metal master body list"),
-                ),
-                ModeValue="NotEquals",
-            ),
-        ),
+        "moSheetMetalMaster_c": KMasterFields,
         "moNodeList_c.Serialize": (
             NativeField("Embed", "list", "rf.suObList"),
             NativeField("Scalar", "tail", "i32"),
