@@ -13,7 +13,7 @@ sys.path[:0] = [str(HERE), str(ROOT / "re/automation"), str(HERE.parent), str(RO
 
 from PrepareSourceOrderWitness import (
     CAPTURE, CONTROL, MEASUREMENTS, REPLAY_REVISION, check_stock_measurements,
-    digest, publish_json, publish_plan, require,
+    publish_json, publish_plan, require,
 )
 
 import VerifySolidWorksBossWitness as verifier

@@ -26,6 +26,8 @@ The existing single-user ModelHeader writer profile remains narrow.
 General actor and company history construction, portable feature identity
 through open/save, and ownership of the saved body partition still
 require separate proof. These checks cover source observation and core
-XML generation in research.
+XML generation in research. A separate bounded constructor emits the
+revision prefix from an explicit authored history request.
+[Modeled revision roster](SolidworksModeledRevisionRoster.md)
 
 [Typed read](../../../../../re/solidworks/WriterResearch/P03CandidateIntent/ReadSavedRevisionActors.py) · [Verification](../../../../../re/solidworks/WriterResearch/P03CandidateIntent/VerifySavedRevisionActors.py) · [Compact receipt](../../../../../re/solidworks/WriterResearch/P03CandidateIntent/SavedRevisionActorsVerification.json) · [Roster gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/Properties/RevisionUsersCanAccumulate.md)

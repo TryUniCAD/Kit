@@ -76,9 +76,9 @@ public sealed partial class SolidWorksCapture
         string baselineName = Filename(AnnularRecipe, "baseline-a");
         var baselineSave = Array(source["saves"]).Select(MapValue)
             .Single(save => TextValue(save, "file") == baselineName);
-        string baselinePath = Path.Combine(directory, baselineName);
+        string baselinePath = CaseChild(directory, baselineName);
         string baselinePin = TextValue(baselineSave, "sha256");
-        string restoredPath = Path.Combine(directory, AnnularRestored);
+        string restoredPath = CaseChild(directory, AnnularRestored);
         Check(Hash(baselinePath) == baselinePin, "Annular catalogue baseline changed");
         row["catalogue_baseline_sha256"] = baselinePin;
         MarkStage("healthy_control_before");
@@ -115,8 +115,8 @@ public sealed partial class SolidWorksCapture
 
     void RecordAnnularReopen(string directory, string configPin, string sourcePin, Dictionary<string,object> row)
     {
-        string restoredPath = Path.Combine(directory, AnnularRestored);
-        string restorationPath = Path.Combine(directory, "annular-restore.json");
+        string restoredPath = CaseChild(directory, AnnularRestored);
+        string restorationPath = CaseChild(directory, "annular-restore.json");
         string restorationPin = Hash(restorationPath);
         var restoration = Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(restorationPath));
         var saved = MapValue(restoration["saved"]);
@@ -156,10 +156,10 @@ public sealed partial class SolidWorksCapture
         run.configuredParams = MapValue(config["parameters"]);
         run.configuredOptions = MapValue(config["options"]);
         string configPin = Hash(configPath);
-        string directory = Path.Combine(output, AnnularRecipe);
-        string measurements = Path.Combine(directory, "measurements.json");
+        string directory = CaseChild(output, AnnularRecipe);
+        string measurements = CaseChild(directory, "measurements.json");
         string sourcePin = Hash(measurements);
-        string receiptPath = Path.Combine(directory, "receipt.json");
+        string receiptPath = CaseChild(directory, "receipt.json");
         string receiptPin = Hash(receiptPath);
         var source = Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(measurements));
         var receipt = Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(receiptPath));
@@ -170,7 +170,7 @@ public sealed partial class SolidWorksCapture
             && app.GetProcessID() != Convert.ToInt32(source["reopen_process_id"]),
             "The annular continuation requires the verified catalogue phases");
 
-        string destination = Path.Combine(directory, phase + ".json");
+        string destination = CaseChild(directory, phase + ".json");
         bool preference = app.GetUserPreferenceToggle(10), complete = false;
         app.SetUserPreferenceToggle(10, false);
         try {

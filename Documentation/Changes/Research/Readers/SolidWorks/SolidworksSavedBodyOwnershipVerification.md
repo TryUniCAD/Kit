@@ -9,5 +9,7 @@ attribute.
 The six saved parts match their licensed reopen geometry and all eleven P04
 controls retain their measured linked bodies. A foreign Cut partition and a
 stale restore with the same atom and last-modifier IDs remain unlinked.
+The configuration-only research contrast incorrectly links all three partition
+substitutions, including another edit with the same mark and atom IDs.
 The tool leaves the production attachment rule in effect.
 [Evidence and offline reproduction](../../../../../re/solidworks/records/SavedBodyOwnershipEvidence.md)

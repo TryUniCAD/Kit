@@ -8,6 +8,7 @@ from math import dist, isclose
 from pathlib import Path
 import subprocess
 import sys
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -132,6 +133,30 @@ def source_matches_partition(source, document):
     return {"vertices_match": vertices_match, "edges_match": edges_match}
 
 
+def unsafe_config_contrast(cases, expected_native):
+    from convert.adapters.solidworks.Config.Scene import ReadSketchBlock
+
+    def read_alternate_scene(cursor, read_pointer, *, Scoped=False):
+        ReadSketchBlock(cursor, read_pointer, Scoped=True)
+
+    result = {}
+    with patch("convert.adapters.solidworks.Config.Presentation.ReadSketchBlock", read_alternate_scene):
+        for label, data in cases.items():
+            observed = topology(sdk(data))
+            check(observed["kernel_design_body_id"] == observed["body"]
+                  and observed["design_topology"] == observed["kernel_topology"],
+                  "configuration-only contrast did not exercise the existing automatic attachment")
+            if label in expected_native:
+                check(isclose(observed["design_volume_mm3"], expected_native[label], rel_tol=0, abs_tol=1e-8),
+                      "configuration-only contrast unexpectedly differs from genuine source")
+            else:
+                check(not isclose(observed["design_volume_mm3"], expected_native["Probe1Edited"],
+                                  rel_tol=0, abs_tol=1e-8),
+                      "configuration-only contrast did not reveal the wrong-cache attachment")
+            result[label] = observed
+    return result
+
+
 def package_cases(cohort, fixture_root, typed):
     from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
     from convert.adapters.solidworks.Container.Archive import ArchiveError
@@ -178,10 +203,17 @@ def package_cases(cohort, fixture_root, typed):
     host = cohort["Probe1Edited"][0]
     stale = cohort["Probe1Restored"][0]
     variants = {}
-    for label, replacement in (("foreign_cut_partition", foreign), ("stale_same_atom_partition", stale)):
+    experiment_cases = {label: item[0] for label, item in cohort.items()}
+    same_mark = cohort["Probe2Edited"][0]
+    check(typed["Probe1Edited"]["active_partition"]["marks"] == typed["Probe2Edited"]["active_partition"]["marks"]
+          and typed["Probe1Edited"]["configuration_atom"] == typed["Probe2Edited"]["configuration_atom"],
+          "the same-mark control no longer preserves candidate owner words")
+    for label, replacement in (("foreign_cut_partition", foreign), ("stale_same_atom_partition", stale),
+                               ("different_edit_same_marks_partition", same_mark)):
         streams = SldprtArchive.from_bytes(host).streams
         streams[PARTITION] = SldprtArchive.from_bytes(replacement).require(PARTITION)
         variant = BuildSldprt(streams, Template=host)
+        experiment_cases[label] = variant
         check(SldprtArchive.from_bytes(variant).streams == streams, "negative changed another container member")
         adversarial = sdk(variant)
         result = topology(adversarial)
@@ -196,7 +228,10 @@ def package_cases(cohort, fixture_root, typed):
         variants[label] = {"replaced_stream": PARTITION, "experimental_archive_sha256": digest(variant),
                            "public": result, "unowned_partition_volume_mm3": mass.Volume,
                            "source_geometry_comparison": correspondence}
-    return {"saved_reads": saved, "p04_linked_controls": cut_reports, "substitution_negatives": variants}
+    shifted = unsafe_config_contrast(experiment_cases, {label: observed["volume_mm3"]
+                                                       for label, (_, observed, _) in cohort.items()})
+    return {"saved_reads": saved, "p04_linked_controls": cut_reports, "substitution_negatives": variants,
+            "configuration_only_unsafe_contrast": shifted}
 
 
 def stopped_resolved_trace(error):
@@ -306,6 +341,7 @@ def compact_contour_probe(archive, stopped, snapshot, expected_atom, cfg):
         check(head["transfer_object"] == expected_atom.IndexValue, "terminal transfer atom differs")
         observed["terminal_transfer"] = {"configuration_atom": head["transfer_object"],
                                          "native_atom": expected_atom.FieldsValue["f140"]}
+        observed["feature_mark"] = {"object": head["partition_object"], "native_id": head["partition_state"]}
         closed = ReadBossClose(cursor)
         check(cursor.ReadInts("<i") == (0,) and cursor.Offset == len(blob), "compact list return changed")
         observed["terminal_close"] = {"stream_end": cursor.Offset,
@@ -370,10 +406,14 @@ def typed_cases(cohort):
         compact = compact_contour_probe(archive, stopped, snapshot, atom, cfg)
         check("typed_profile_geometry" in compact and "terminal_close" in compact,
               f"the compact continuation failed: {compact}")
+        model_mark = RequireNative(cfg.RootValue.FieldsValue.get("fe38"), "moPMarkRecord_c").FieldsValue["f18"]
+        check(marks == (compact["feature_mark"]["native_id"], model_mark),
+              "saved feature and activation marks differ from the physical kernel marks")
         matching = source_matches_partition(compact, document)
         check(all(matching.values()), "typed profile and saved active partition disagree")
         results[label] = {
             "configuration_map": cfg.MapValue.CounterValue,
+            "configuration_mark": model_mark,
             "configuration_atom": {"object": atom.IndexValue, "span": [atom.StartOffset, atom.EndOffset],
                                    "atom_id": atom_id, "producer_id_fields": modifier,
                                    "match_words": [atom.FieldsValue["f180"], atom.FieldsValue["f1b0"]]},

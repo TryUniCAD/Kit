@@ -29,7 +29,10 @@ Use the published concentric discovery packet from revision
 passed. Retain the original receipt files and source archive. Give the
 annotation collector the exact original packet SHA-256. Use unused private
 paths outside the checkout. The collector renders a private extension of the
-published catalogue owner and leaves the original packet intact.
+published catalogue owner and leaves the original packet intact. The verifier
+reconstructs that prior overlay using the exact published concentric capture
+source from Git. New annotation runs pin their current collector sources
+independently.
 [Original discovery collector](SolidworksConcentricSourceCollector.md)
 
 ```powershell

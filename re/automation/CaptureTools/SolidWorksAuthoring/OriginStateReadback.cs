@@ -129,12 +129,10 @@ public sealed partial class P04Readback
         if (phase != "sketchvisibility")
             Require(Equals(current["sketch_visibility"], baseline["sketch_visibility"]),
                 "The non-target sketch visibility changed.");
-        if (phase != "originvisibility")
-        {
-            if (current["origin_toggle"] is bool && baseline["origin_toggle"] is bool)
-                Require(Equals(current["origin_toggle"], baseline["origin_toggle"]),
-                    "The non-target Origin display preference changed.");
-        }
+        if (phase != "originvisibility" && current["origin_toggle"] is bool
+            && baseline["origin_toggle"] is bool)
+            Require(Equals(current["origin_toggle"], baseline["origin_toggle"]),
+                "The non-target Origin display preference changed.");
     }
 
     static Dictionary<string, object> SaveOriginCopy(IModelDoc2 model, string path)

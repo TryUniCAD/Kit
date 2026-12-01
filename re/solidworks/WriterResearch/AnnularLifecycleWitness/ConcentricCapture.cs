@@ -25,8 +25,10 @@ public sealed partial class SolidWorksCapture
             && 0 < NumberValue(edits, ConcentricDrivers[0]) && NumberValue(edits, ConcentricDrivers[0]) < outer
             && inner < NumberValue(edits, ConcentricDrivers[1]) && NumberValue(edits, ConcentricDrivers[2]) > 0,
             "Concentric case or its edits has invalid dimensions");
+        // Frozen finite request values define case identity before any native measurement.
         foreach (string driver in ConcentricDrivers)
-            Check(NumberValue(input, driver) != NumberValue(edits, driver), "Concentric edit changes no value");
+            Check(NumberValue(input, driver).CompareTo(NumberValue(edits, driver)) != 0,
+                "Concentric edit changes no value");
         Check(new[]{"outer-first", "inner-first"}.Contains(TextValue(request,"insertion_order")),
             "Concentric case lacks an explicit circle insertion order");
     }
@@ -34,7 +36,10 @@ public sealed partial class SolidWorksCapture
     IModelDoc2 BuildConcentric(Dictionary<string,object> request, Dictionary<string,object> trace)
     {
         var input = MapValue(request["inputs"]);
-        var center = Array(input["center_xy_mm"]).Select(v => Convert.ToDouble(v) * .001).ToArray();
+        var centerMm = Array(input["center_xy_mm"]).Select(value => Convert.ToDouble(value)).ToArray();
+        // Only the exact authored origin uses the native Origin relation.
+        bool atOrigin = centerMm.All(value => value.CompareTo(0.0) == 0);
+        var center = Scale(centerMm, .001);
         var doc = (IModelDoc2)app.INewDocument2(template, 0, 0, 0);
         Check(doc != null, "Create concentric native part");
         try {
@@ -58,7 +63,7 @@ public sealed partial class SolidWorksCapture
             var first = ((ISketchArc)arcs[order[0]]).IGetCenterPoint2();
             var second = ((ISketchArc)arcs[order[1]]).IGetCenterPoint2();
             doc.ClearSelection2(true);
-            if (center[0] == 0 && center[1] == 0) {
+            if (atOrigin) {
                 Origin(doc);
                 Select(first, true);
                 doc.SketchAddConstraints("sgCOINCIDENT");

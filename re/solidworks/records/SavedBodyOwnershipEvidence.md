@@ -68,6 +68,13 @@ match words alone cannot establish their absent kernel counterpart. The
 exact #121 named-body path requires that kernel counterpart alongside the
 resolved output atom and physical topology.
 
+The [loader-backed partition mark layout](https://github.com/TryUniCAD/Kit/blob/9e622542ab662366a47eb45f7b4761c2e5682694/re/solidworks/records/OrdinaryPartPartitionLoad2026.md#kernel-marks-are-not-persistent-node-ids)
+identifies the feature mark and configuration activation records. The
+saved Boss mark is 8 on all edited saves and 10 on all restored saves.
+The Config-0 activation mark is 2. All six agree with the actual rollback
+kernel mark pairs (8, 2) or (10, 2). The values identify marks within each
+saved model's own partition.
+
 Each persisted active partition agrees with the typed profile extrusion on
 all eight vertex positions and twelve unordered edge endpoint pairs. Its
 computed volume and centroid also agree with the independently retained
@@ -78,13 +85,27 @@ licensed fresh reopens. Edited dimensions are 41 mm width, 23 mm height, and
 
 The verifier reads all eleven P04 captures through the public SDK. They
 retain their original linked terminal Cut and measured body volume. It
-then makes two in-memory research variants by replacing only the selected
+then makes three in-memory research variants by replacing only the selected
 partition stream in the exact saved 41 mm host. A foreign P04 Cut partition
 and a stale 40 mm restored sibling both remain readable as raw geometry.
 Both disagree with the typed host profile on the vertex and edge sets.
 Neither receives a public design-body attachment. The stale sibling
 preserves the host's numeric atom and last-modifier IDs while reporting
-8000 mm³ against the original host's 8200 mm³.
+8000 mm³ against the original host's 8200 mm³. A different edited sibling
+has the same Boss and activation marks, atom/last-feature IDs and archive
+match words as the host but volume 9200 mm³. Its transferred partition
+also fails both typed shape comparisons and stays unlinked.
+
+The verifier then temporarily routes only its nine experiment inputs
+through the existing alternate sketch-block grammar in the same SDK
+process. That configuration-only change returns the correct geometry
+summaries on all six original saves. It also wrongly links the foreign
+Cut as the host's Boss with eleven faces and 7680 mm³, the stale sibling
+with six faces and 8000 mm³, and the same-mark edited sibling with six
+faces and 9200 mm³. All three differ from the typed host geometry.
+These are counterexamples to admitting
+the configuration state by itself. The process restores the original
+reader at the end of the experiment.
 
 The existing production guard remains in effect. Any warm-body rule needs
 the terminal feature's physical atom link and a validated active shell,

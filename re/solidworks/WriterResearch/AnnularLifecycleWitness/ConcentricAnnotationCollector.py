@@ -5,7 +5,6 @@ from hashlib import file_digest
 from pathlib import Path
 from runpy import run_path
 from subprocess import check_output
-import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -29,8 +28,8 @@ def published():
     origin = HERE / "ConcentricCollector.py"
     context = {"__file__": str(origin), "__name__": "published_concentric_collector"}
     exec(compile(read_blob(origin.name), str(origin), "exec"), context)
-    for name in ("ConcentricCapture.cs", "ConcentricCases.json",
-                 "AcceptanceObligations.json", "GeometryControlObligations.json"):
+    for name in ("ConcentricCases.json", "AcceptanceObligations.json",
+                 "GeometryControlObligations.json"):
         context["require"](context["normalized"](read_blob(name))
                            == context["normalized"]((HERE / name).read_bytes()),
                            f"published concentric dependency differs: {name}")
@@ -42,6 +41,13 @@ require, read = BASELINE["require"], BASELINE["read"]
 encode, digest = BASELINE["encode"], BASELINE["digest"]
 replace = BASELINE["replace"]
 CATALOGUE = BASELINE["CATALOGUE"]
+
+
+def prior_overlay():
+    content = BASELINE["overlay"]()
+    member = (CATALOGUE / "Programs/ConcentricCapture.cs").as_posix()
+    content[member] = BASELINE["normalized"](read_blob("ConcentricCapture.cs")).encode()
+    return content
 
 
 def overlay():
@@ -84,7 +90,7 @@ def prior_packet(path, pin):
             and manifest["application"] == BASELINE["stock_request"]()["application"]
             and manifest["case_sha256"] == digest(encode(row))
             and (path / "ConfiguredCase.json").read_bytes() == encode(row)
-            and manifest["overlay_sha256"] == manifest_files(BASELINE["overlay"]()),
+            and manifest["overlay_sha256"] == manifest_files(prior_overlay()),
             "annotation input is not the published discovery packet and collector")
     folder = path / "Overlay"
     mounted = {file.relative_to(folder).as_posix(): digest(file.read_bytes())
@@ -101,7 +107,7 @@ def prior_packet(path, pin):
 
 
 def assert_source(revision):
-    for name in ("ConcentricAnnotationCapture.cs", "ConcentricAnnotationCollector.py"):
+    for name in ("ConcentricAnnotationCapture.cs", "ConcentricAnnotationCollector.py", "ConcentricCapture.cs"):
         current = HERE / name
         relative = current.relative_to(ROOT).as_posix()
         require(BASELINE["normalized"](git("cat-file", "blob", f"{revision}:{relative}"))

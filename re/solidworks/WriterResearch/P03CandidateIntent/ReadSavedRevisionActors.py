@@ -34,6 +34,8 @@ class ModelSaveHistory:
     Creation: int
     Modified: int
     SessionStamp: int
+    NextTreeId: int
+    RevisionEnd: int
 
     def ModifierSlot(self, name):
         RequireArch(name in self.Users, True, "core modifier has a saved user owner")
@@ -106,7 +108,11 @@ def ReadModelSaveHistory(header, generation):
         True,
         "history tree IDs and root clock",
     )
-    self_ref = read_owner(fields, "f38", "moExtObject_c", 1).FieldsValue
+    owner = read_owner(fields, "f38", "moExtObject_c", 1)
+    RequireArch(
+        owner.StartOffset is not None, True, "ModelHeader self-reference boundary"
+    )
+    self_ref = owner.FieldsValue
     created = fields["f70"]
     modified = self_ref["f60"]
     RequireArch(
@@ -114,5 +120,12 @@ def ReadModelSaveHistory(header, generation):
     )
     RequireArch(created <= modified, True, "ModelHeader save chronology")
     return ModelSaveHistory(
-        users, companies, revisions, created, modified, fields["f40"]
+        users,
+        companies,
+        revisions,
+        created,
+        modified,
+        fields["f40"],
+        fields["f08"],
+        owner.StartOffset,
     )

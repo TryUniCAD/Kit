@@ -69,7 +69,9 @@ decoded all three native inputs and retained 64, 61 and 66 unresolved
 items for D19, ControlCircle and D20 respectively.
 
 The contour collection ends before the profile's following `ca30` body
-state. The sketch region and profile trim loops, chooser uses, full display
+state. The [empty caches proof](EmptyContourCaches.md) covers the exact
+surrounding D19 branch. Populated sketch region and profile trim loops,
+chooser uses, full display
 parent, configuration transfer, body streams, and native lifecycle remain
 separate work. Capture the next released two-circle controls with ordered
 profile members, independent local arc IDs, shared centre identity and
