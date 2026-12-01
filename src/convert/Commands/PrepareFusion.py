@@ -4,11 +4,16 @@ from pathlib import Path as FilePath
 from convert.adapters.Fusion import PrepareNeutral
 from convert.adapters.Fusion.Authoring.StageSpanBytes import StageSpanBytes
 from convert.adapters.Staging.PathStaging import HasPath
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.SpanFinishMode import (
+    KSpanFinishMode,
+)
 from interchange import CadDocument
 
 
 # candidate output stays outside conversion routing and publishes only validated bytes
-def PrepareFusion(Source: FilePath, Target: FilePath | None) -> None:
+def PrepareFusion(
+    Source: FilePath, Target: FilePath | None, FinishMode: KSpanFinishMode = "shared"
+) -> None:
     if (
         Source.suffix.casefold() != ".json"
         or Target is None
@@ -18,7 +23,7 @@ def PrepareFusion(Source: FilePath, Target: FilePath | None) -> None:
     if HasPath(Target):
         raise FileExistsError(Target)
     Document = CadDocument.read_json(Source)
-    Candidate = PrepareNeutral(Document)
+    Candidate = PrepareNeutral(Document, FinishMode=FinishMode)
     StageSpanBytes(Candidate.Payload, Target)
     print(
         DumpJson(

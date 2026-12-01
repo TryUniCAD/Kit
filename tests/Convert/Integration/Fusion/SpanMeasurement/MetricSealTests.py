@@ -40,11 +40,11 @@ def TestMetricSeal(TmpPath: FilePath, Contrast: str, Diagnostic: str) -> None:
     EvidenceDir.mkdir()
     for NameValue, RawBytes in Evidence.items():
         _ = (EvidenceDir / NameValue).write_bytes(RawBytes)
-    CheckMetricCli(TmpPath, Diagnostic)
+    AssertMetricCli(TmpPath, Diagnostic)
 
 
 # process refusal must retain all proof inputs and preserve both destination states
-def CheckMetricCli(Directory: FilePath, Diagnostic: str) -> None:
+def AssertMetricCli(Directory: FilePath, Diagnostic: str) -> None:
     Snapshot = ReadTreeBytes(Directory)
     for Filename in ("Absent.f3d", "Occupied.f3d"):
         Failure = RunSpanCli(

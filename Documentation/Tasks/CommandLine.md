@@ -142,7 +142,7 @@ Create the destination directory first. The command claims a new destination and
 
 For native material comparisons, see [Fusion color control precision](../Gotchas/Conversion/Fusion/Materials/FusionByteColorControlPrecision.md).
 
-The SDK entry point is `convert.adapters.Fusion.PrepareNeutral(document)`. See [Fusion circular span preparation](../Changes/Fusion/Adapter/FusionNeutralSpanPreparation.md) for the input restrictions. `kit convert` continues to use its existing writer policy.
+Add `--finish-mode direct-modern-v1` to prepare a separate document-owned body finish. The default uses a shared intrinsic appearance. The SDK entry point is `convert.adapters.Fusion.PrepareNeutral(document)`. [Separate Fusion body appearance](../Changes/Fusion/Adapter/FusionDirectModernSpanPreparation.md) See [Fusion circular span preparation](../Changes/Fusion/Adapter/FusionNeutralSpanPreparation.md) for the input restrictions. `kit convert` continues to use its existing writer policy.
 
 ## Publish an exactly measured Fusion circular span
 

@@ -18,6 +18,9 @@ from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Graph.Draft
 from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Graph.SetSpanMass import (
     SetSpanMass,
 )
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Materials.DraftDirectSpan import (
+    DraftDirectSpan,
+)
 from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.PlanSpan import (
     PlanSpan,
 )
@@ -33,6 +36,9 @@ from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Solid.ReadS
 from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.Solid.StageSpanHist import (
     StageSpanHist,
 )
+from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.SpanFinishMode import (
+    KSpanFinishMode,
+)
 from convert.Formats.Fusion.DocumentCodec.PartFeatures.SpanAuthoring.SpanRequest import (
     SpanRequest,
 )
@@ -40,10 +46,15 @@ from convert.Formats.Fusion.DocumentCodec.Records.EmitDesign import EmitDesign
 
 
 # a single candidate preparation keeps exact emitted bytes available for later measurement
-def PrepareSpan(Request: SpanRequest) -> bytes:
+def PrepareSpan(
+    Request: SpanRequest, *, FinishMode: KSpanFinishMode = "shared"
+) -> bytes:
+    if FinishMode not in ("shared", "direct-modern-v1"):
+        raise ValueError("Unsupported Fusion span finish mode")
     PlanValue = PlanSpan(Request)
     SpecValue = PlanValue.SpecValue
-    Author = DraftSpan(PlanValue, Request)
+    Draft = DraftSpan if FinishMode == "shared" else DraftDirectSpan
+    Author = Draft(PlanValue, Request)
     SetSpanMass(Author, PlanValue)
     Initial = EmitDesign(Author)
     (BodyValue,) = BuildBodyPart(SpecValue, Initial)

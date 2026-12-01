@@ -57,6 +57,13 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
     )
     _ = Candidate.add_argument("Source", type=FilePath, metavar="SOURCE.json")
     _ = Candidate.add_argument("Destination", type=FilePath, metavar="DESTINATION.f3d")
+    _ = Candidate.add_argument(
+        "--finish-mode",
+        dest="FinishMode",
+        choices=("shared", "direct-modern-v1"),
+        default="shared",
+        help="Select the generated Fusion appearance relationship",
+    )
     Published = Commands.add_parser(
         "publish-fusion",
         help="Publish an exact qualified Fusion circular span candidate",
