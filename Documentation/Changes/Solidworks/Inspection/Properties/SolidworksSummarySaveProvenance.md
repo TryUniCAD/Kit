@@ -20,3 +20,4 @@ ModelHeader and reproduced the complete ordinary XML in eight native controls. T
 `76446501f05f8a0087064f6023170f518ca07dc7e795443c03da32427b03fb7f`.
 
 [SDK integration](../../../../../tests/Convert/Solidworks/Properties/SummarySaveTests.py) · [Typed generator evidence](../../../../../re/solidworks/WriterResearch/VerifyPartSidecars.py)
+[Source creation history research](../../../Research/Encoder/Promotion/SolidworksSourceCoreHistory.md)
