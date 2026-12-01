@@ -60,10 +60,14 @@ function ReferenceLabel(label) {
 }
 
 function RequiredReference(body, match) {
-  const start = body.lastIndexOf("\n", match.index) + 1;
-  const finish = body.indexOf("\n", match.index + match[0].length);
+  const before = body.slice(0, match.index);
+  const section = [
+    ...before.matchAll(
+      /^ {0,3}(?:#{1,6}[ \t]+[^\n]+|[^\n]+:[ \t]*|[^\n]+\r?\n {0,3}(?:={3,}|-{3,})[ \t]*)$/gm,
+    ),
+  ].at(-1)?.[0];
   return /acceptance|attest|oracle|evidence|receipt|qualif|native|verif|measur|\btested\b|\bpassed\b|\bvalidated\b/i.test(
-    body.slice(start, finish < 0 ? body.length : finish),
+    `${section || ""}\n${before.split(/\r?\n[ \t]*\r?\n/).at(-1)}${body.slice(match.index).split(/\r?\n[ \t]*\r?\n/)[0]}`,
   );
 }
 

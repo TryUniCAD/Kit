@@ -4,6 +4,8 @@
 
 Reference-style evidence links retain the acceptance classification of their
 usage lines, including collapsed and shortcut forms and normalized labels.
+Classification also retains the surrounding paragraph and preceding section
+heading or colon-ended label, including across blank lines.
 Missing required targets block scoped approval independently of a clean model
 verdict. The new process cases await native queue execution.
 

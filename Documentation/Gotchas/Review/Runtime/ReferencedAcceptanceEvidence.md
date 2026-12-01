@@ -10,3 +10,9 @@ full, collapsed and shortcut references; normalize label case and whitespace.
 Checking only the definition line can wrongly treat missing acceptance evidence
 as optional. The process cases include neutral labels pointing to a missing
 file and a supplied immutable receipt.
+
+Classify references using their paragraph and nearest preceding heading or
+colon-ended section label. Acceptance context can precede a link on another
+line or across a blank line. Carry that context through reference definitions
+even when the definitions appear in a later section. A subsequent neutral
+heading resets the section context.
