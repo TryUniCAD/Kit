@@ -1208,7 +1208,7 @@ def AsmDoc(
         SelectValues,
         TimeValues,
     ) = AsmPartFields(Archive, Settings)
-    Meshes, MeshIds = AsmMeshResult(Native, Settings)
+    Meshes, MeshIds = AsmMeshes(Native)
     Index = ComponentFile(Label, Settings)
     ResolveComponents = Settings.values.get("resolve_components", True) is not False
     Documents, DocIds, ResolvedPaths, DocDiagnostics = AsmDocuments(
@@ -1220,7 +1220,7 @@ def AsmDoc(
         DocIds,
         ResolvedPaths,
         LinkedDocuments,
-        MeshIds,
+        MeshIds if Settings.include_tessellation else {},
         Label,
         ResolveComponents=ResolveComponents,
     )
@@ -1385,7 +1385,7 @@ def AsmDoc(
         selections=SelectValues,
         feature_timeline=TimeValues,
         bodies=(),
-        meshes=Meshes,
+        meshes=Meshes if Settings.include_tessellation else (),
         brep_payloads=(*BrepValues, *MatePayloads, *CompanionPayloads),
         diagnostics=Diagnostics,
         capabilities=(
@@ -1415,7 +1415,9 @@ def AsmDoc(
                     else {}
                 ),
                 "assembly_flattened_mate_count": len(FlatMateValues),
-                "assembly_mesh_count": len(Meshes),
+                "assembly_mesh_count": (
+                    len(Meshes) if Settings.include_tessellation else 0
+                ),
             }
         ),
         units=UnitSystem.MILLIMETER,
@@ -1672,14 +1674,6 @@ def AsmMeshes(Native: NativeAssembly) -> tuple[tuple[MeshValue, ...], dict[int, 
         )
         MeshIds[DefinitionId] = MeshId
     return (tuple(Result), MeshIds)
-
-
-# archive decoding keeps cache evidence while the public result honors tessellation options
-def AsmMeshResult(
-    Native: NativeAssembly, Settings: ReadOptions
-) -> tuple[tuple[MeshValue, ...], dict[int, str]]:
-    Meshes, MeshIds = AsmMeshes(Native)
-    return (Meshes, MeshIds) if Settings.include_tessellation else ((), {})
 
 
 # portable definitions need the owned part identity even when the index mirrors the assembly name
