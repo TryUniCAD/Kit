@@ -37,3 +37,13 @@ retains both sets of imports and documentation. All 14 real semantic session
 process cases passed in 6.20 seconds on the merged working tree; planning
 generation and freshness passed. Current-head CI and queue acceptance remain
 pending. This evidence establishes neither native acceptance nor qualification.
+
+Queue candidate `20ed18f441982793161b99fabdb946cd46824b74` exposed two
+stale support-refusal assertions after principal-plane proof was integrated.
+The compatibility cases now expect unavailable part text at public entry points
+and retained native-only history at direct entry points for the two original
+archive controls. Other controls retain their exact support refusal. Every
+no-output, stream and destination-preservation assertion remains intact.
+All 12 native-file refusal integration cases passed in 8.21 seconds; steering
+and Black pass. See the [refusal-order gotcha](../../../../Gotchas/Conversion/Solidworks/Fixtures/SupportRefusalOrder.md).
+Fresh CI and queue acceptance remain pending.
