@@ -1,5 +1,5 @@
 from dataclasses import replace as ReplaceValue
-from hashlib import sha256 as Sha256
+from hashlib import sha256 as HashBytes
 from struct import pack as PackBytes, unpack_from as ReadInt
 from typing import Iterator
 
@@ -15,17 +15,19 @@ from interchange.document.Models.DocumentModel import CadDocument
 def UnknownArchive(Original: bytes, Document: CadDocument) -> bytes:
     (SketchValue,) = Document.sketches
     assert SketchValue.provenance is not None
-    (Span,) = tuple(
+    (SpanValue,) = tuple(
         Value
         for Value in SketchValue.provenance.spans
         if Value.record_kind == "sketch-support-reference"
     )
     Archive = SldprtArchive.from_bytes(Original)
     Streams = Archive.streams
-    Source = Streams[Span.stream]
-    assert Span.length == 4 and ReadInt("<i", Source, Span.offset) == (2,)
-    Streams[Span.stream] = (
-        Source[: Span.offset] + PackBytes("<i", 2147483647) + Source[Span.offset + 4 :]
+    Source = Streams[SpanValue.stream]
+    assert SpanValue.length == 4 and ReadInt("<i", Source, SpanValue.offset) == (2,)
+    Streams[SpanValue.stream] = (
+        Source[: SpanValue.offset]
+        + PackBytes("<i", 2147483647)
+        + Source[SpanValue.offset + 4 :]
     )
     return BuildSldprt(
         Streams,
@@ -63,13 +65,13 @@ def ForgedSketches(Document: CadDocument, Original: bytes) -> Iterator[CadDocume
     yield ReplaceValue(
         Document,
         metadata={
-            Key: Value
-            for Key, Value in Document.metadata.items()
-            if Key != "solidworks_source_bytes"
+            FieldName: Value
+            for FieldName, Value in Document.metadata.items()
+            if FieldName != "solidworks_source_bytes"
         },
     )
     BadBytes = UnknownArchive(Original, Document)
-    BadSha = Sha256(BadBytes).hexdigest()
+    BadSha = HashBytes(BadBytes).hexdigest()
     yield ReplaceValue(
         Document,
         source=ReplaceValue(Document.source, sha256=BadSha),

@@ -2,7 +2,7 @@ from interchange.document.Models.DocumentModel import CadDocument
 from interchange.document.Models.DocumentWalk import WalkDocuments
 from interchange.geometry.Models.Sketch import Sketch
 
-from convert.adapters.registry.ArchivePlaneProof import ArchivePlaneProof
+from convert.adapters.registry.ArchivePlaneProof import ProveSupports
 
 
 # sketch custody metadata can survive source format relabeling and embedded document walks
@@ -39,7 +39,7 @@ def MissingSupports(Document: CadDocument) -> tuple[str, ...]:
         if Value.attributes.get("support_plane_source") == KArchiveSupport
         and Value.attributes.get("unframed_support_plane_native_id") is None
     )
-    Proven = ArchivePlaneProof(Document, Candidates) if Candidates else frozenset[str]()
+    Proven = ProveSupports(Document, Candidates) if Candidates else frozenset[str]()
     return tuple(
         f"{Document.source.path}: {Value.id}"
         for Value in NeedsProof

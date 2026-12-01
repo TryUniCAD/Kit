@@ -1,4 +1,4 @@
-from hashlib import sha256 as Sha256
+from hashlib import sha256 as HashBytes
 from pathlib import Path as FilePath
 
 # the regression binds a tracked ordinary front plane sketch archive to exact bytes
@@ -20,7 +20,7 @@ KPreviousCompanion = b"occupied companion"
 
 # each public process uses the same inputs and checks the same publication boundary
 def PrepareTarget(Directory: FilePath) -> tuple[FilePath, FilePath]:
-    assert Sha256(KSource.read_bytes()).hexdigest() == KSourceSha
+    assert HashBytes(KSource.read_bytes()).hexdigest() == KSourceSha
     Target = Directory / "occupied.f3d"
     Companion = Directory / "occupied.resources"
     _ = Target.write_bytes(KPreviousOutput)

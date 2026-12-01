@@ -2,11 +2,11 @@ from interchange.document.Models.DocumentModel import CadDocument
 from interchange.geometry.Models.Sketch import Sketch
 from interchange.geometry.Models.SupportPlane import SupportPlane
 
-from convert.adapters.registry.ReadArchiveSupport import ReadArchiveSupport
+from convert.adapters.registry.ReadArchiveSupport import ReadSupport
 
 
 # compare the full referenced frame and require one principal datum at each boundary
-def MatchesPlane(
+def IsPlaneMatch(
     Document: CadDocument, Value: Sketch, Fresh: tuple[SupportPlane, ...]
 ) -> bool:
     Actual = tuple(
@@ -24,7 +24,7 @@ def MatchesPlane(
 
 
 # reparse the selected archive once and admit only proven rectangle support identities
-def ArchivePlaneProof(
+def ProveSupports(
     Document: CadDocument, Candidates: tuple[Sketch, ...]
 ) -> frozenset[str]:
     from convert.adapters.solidworks.Core.Adapter import (
@@ -35,7 +35,7 @@ def ArchivePlaneProof(
     )
     from convert.adapters.solidworks.Core.OrdinaryRead import KArchiveSupport
 
-    Model = ReadArchiveSupport(Document)
+    Model = ReadSupport(Document)
     if Model is None:
         return frozenset()
     Fresh = Planes(Model, {Value.id for Value in Document.parameters})
@@ -48,13 +48,16 @@ def ArchivePlaneProof(
         and Native.unframed_support_plane_id is None
         and Native.support_plane is not None
         and Native.support_plane.plane_object_id == Native.support_plane_id
-        and sum(Item.object_id == Native.object_id for Item in Model.sketches) == 1
+        and sum(
+            SketchValue.object_id == Native.object_id for SketchValue in Model.sketches
+        )
+        == 1
         and Value.id == SketchId(Native.object_id)
-        and sum(Item.id == Value.id for Item in Document.sketches) == 1
+        and sum(SketchValue.id == Value.id for SketchValue in Document.sketches) == 1
         and Value.name == Native.name
         and Value.provenance == FeatureSpan(Native)
         and Value.attributes.get("native_object_id") == Native.object_id
         and Value.attributes.get("support_plane_native_id") == Native.support_plane_id
         and Value.support_plane_id == PlaneId(Native.support_plane_id)
-        and MatchesPlane(Document, Value, Fresh)
+        and IsPlaneMatch(Document, Value, Fresh)
     )
