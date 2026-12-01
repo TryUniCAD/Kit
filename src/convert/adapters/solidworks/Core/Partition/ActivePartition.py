@@ -2,7 +2,9 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass as Dataclass, replace as Replace
 from re import compile as CompileRegex
 
-from convert.adapters.solidworks.Core.Partition.Current.ReadActiveModel import ReadActiveModel
+from convert.adapters.solidworks.Core.Partition.Current.ReadActiveModel import (
+    ReadActiveModel,
+)
 from convert.Geometry.Parasolid import KBlankDeltaBody, KBlankPartBody, ParaHeaderData
 from convert.Geometry.ReadParaSection import ReadEmptyFrame
 from interchange.brep.Topology.BrepModel import BrepModel
