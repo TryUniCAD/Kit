@@ -221,6 +221,8 @@ The cached body geometry and feature history provide different evidence.
 For the proved terminal rectangular boss profile, the neutral extrusion uses
 `Create` when the saved feature produces the first body. Kit retains the stored
 operation code in the native feature attributes.
+When the saved body folder matches the typed boss atom and active configuration,
+Kit reports the saved body name and visibility in both read modes.
 
 The shared body reader uses the stored comparison field and archive
 conditions for ordinary branches. A fixed repeat uses its field

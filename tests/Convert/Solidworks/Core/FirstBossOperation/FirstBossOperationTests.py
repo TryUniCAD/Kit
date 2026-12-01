@@ -22,6 +22,24 @@ KScopedCut = (
 )
 
 
+# saved body folder evidence must identify the same body in every public projection
+def AssertBodyInfo(Document: CadDocument) -> None:
+    (BodyItem,) = Document.bodies
+    assert BodyItem.name == "BlindBoss"
+    assert BodyItem.attributes["native_body_atom_id"] == 101
+    assert BodyItem.attributes["solidworks.body_visible"] is True
+    Source = BodyItem.provenance
+    assert Source is not None and Source.native_id == "101"
+    assert Source.adapter == "solidworks.sldprt"
+    assert tuple(
+        (SpanItem.stream, SpanItem.record_kind, SpanItem.offset, SpanItem.length)
+        for SpanItem in Source.spans
+    ) == (
+        ("SwDocContentMgr/SwDocContentMgrInfo", "body-folder-name", 287, 26),
+        ("SwDocContentMgr/SwDocContentMgrInfo", "body-folder-visibility", 343, 8),
+    )
+
+
 # the neutral base operation must describe the body creator while preserving its raw representation
 def AssertBaseBoss(Document: CadDocument) -> None:
     assert (
@@ -75,11 +93,15 @@ def TestDepthEdit(TmpPath: FilePath) -> None:
     assert FullRead.brep is not None and Design.brep is None
     AssertBaseBoss(FullRead)
     AssertBaseBoss(Design)
+    AssertBodyInfo(FullRead)
+    AssertBodyInfo(Design)
     Result = CliProcess(TmpPath, "decode", str(KDepthEdit.resolve()))
     assert Result.returncode == 0 and not Result.stderr, Result.stderr
     Payload = CastValue(dict[str, object], LoadJson(Result.stdout))
     assert Payload["kind"] == "kit.decode" and Payload["partial"] is False
-    AssertBaseBoss(CadDocument.from_json(DumpJson(Payload["document"])))
+    CliDoc = CadDocument.from_json(DumpJson(Payload["document"]))
+    AssertBaseBoss(CliDoc)
+    AssertBodyInfo(CliDoc)
 
 
 # a boss that is followed by a scoped cut must retain the existing selection path and operations
@@ -109,3 +131,4 @@ def TestScopedCut() -> None:
     assert CutStep.attributes["native_selection_references"] == ((34, 101),)
     (BodyItem,) = Document.bodies
     assert BodyItem.final_feature_id == CutStep.id
+    assert BodyItem.name == "Body 1" and BodyItem.provenance is None

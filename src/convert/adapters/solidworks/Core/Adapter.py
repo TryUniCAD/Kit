@@ -196,6 +196,7 @@ from convert.adapters.solidworks.Core.Native import (
 from convert.adapters.solidworks.Core.Cut.CutDocument import ProjectCutDoc
 from convert.adapters.solidworks.Core.Cut.CutEqProjection import ReadCutArchive
 from convert.adapters.solidworks.Core.Partition.ActivePartition import ReadActivePart
+from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyFolder
 from convert.adapters.solidworks.Core.Partition.PartTopology import (
     ActivePartMass,
     PartTopology,
@@ -493,7 +494,11 @@ def ReadNativePart(
         sketches=SketchValues,
         selections=SelectValues,
         feature_timeline=TimeValues,
-        bodies=() if IsEmptyPart(Archive, Model) else Bodies,
+        bodies=(
+            ()
+            if IsEmptyPart(Archive, Model)
+            else (BindBodyFolder(Bodies[0], Model, Archive),)
+        ),
         brep=BrepValue,
         brep_payloads=Payloads,
         diagnostics=Diagnostics,
