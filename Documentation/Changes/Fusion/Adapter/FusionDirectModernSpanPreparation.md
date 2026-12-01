@@ -17,3 +17,5 @@ The independent readback binds the six process lifetimes, archive saves, compati
 The SDK and both CLI entry points passed process coverage for the separate appearance strategy. The two exact model-only generated candidates passed strict source, driver, color and stored cap rechecks and are waiting for native measurement. [Sealed native candidate pins](../../../../re/Fusion/SwarmSpanNativeAudit/SpanPreparation/DistinctTargetModels/NativeCandidatePins.json)
 
 The first blue native reference attempts stopped at stock-library selection before a candidate open. [Stock intrinsic default observation](../../../Gotchas/Conversion/Fusion/Materials/FusionStockMaterialsMayLackIntrinsicDefault.md)
+
+The [offline material role checks](NativeEvidence/FusionDirectModernMaterialChecks.md) record the supported live and saved evidence separately.

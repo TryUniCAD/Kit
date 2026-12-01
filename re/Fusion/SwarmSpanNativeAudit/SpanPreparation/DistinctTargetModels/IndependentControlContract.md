@@ -1,6 +1,6 @@
 # Independent controls for the direct modern candidate
 
-The blue discovery's two independently authored reference attempts stopped before export. They searched Fusion's material libraries for an exact match to the candidate's generated white intrinsic appearance. Neither attempt found a match. The variant did not open the blue candidate or the green holdout.
+The blue discovery's two independently authored reference attempts stopped before export. The stock-library filter required white in both intrinsic color readings, a structural density property, and exact values for 22 finish properties. No entry passed that combined filter. Neither attempt reached stock copying, density authoring, active finish authoring, or native measurements. The result does not isolate a failing predicate. The variant did not open the blue candidate or the green holdout.
 
 | Retained input or result | SHA-256 |
 | --- | --- |
@@ -20,3 +20,5 @@ A separate control attempt can verify the following relationships.
 - Record ordinary and precise bounds separately from exact planar origins, rim centers and seam positions. Compare native body metrics with independent model-derived expectations. Independently edit and restore `d1` and `d3`, bind all four saves to their fresh reopens, and verify independent before/after controls and unique process lifetimes.
 
 The original failed attempt stays sealed. A revised control would have new task, dispatch, stage and transport hashes. Publication requires complete discovery and held-out brackets, exact candidate identity and a qualified receipt.
+
+Prior endpoint controls preserve feature, sketch and body names in strict SDK reads but export an empty configuration title. The complete candidate source comparison refuses those archives before comparing the material label. Retain the independent control raw title and its saved graph in the next bracket. Any comparison of independent control document identity needs explicit evidence, while the candidate and its saved derivatives must preserve their authored title.
