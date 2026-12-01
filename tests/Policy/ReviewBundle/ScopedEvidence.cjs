@@ -8,6 +8,8 @@ function CheckEvidence(root, scripts, request) {
   for (const [filename, body, complete] of [
     ["Security.py", "scope\n".repeat(500) + "required acceptance at end", true],
     ["Security.py", "scope".repeat(5000), false],
+    ["Security.py", String.fromCharCode(1).repeat(15000), false],
+    ["Security.py", String.fromCodePoint(0x754c).repeat(65000), false],
     ["LongLine.py", "long changed line", false],
     ["MissingModule", "unavailable required source", false],
     ["Legacy.txt", "legacy encoded source plus text", false],
@@ -39,51 +41,58 @@ function CheckEvidence(root, scripts, request) {
         python,
         [
           "-c",
-          "import json,sys;from Bundle.BuildBundle import BuildBundle;from Approval.ReadDecision import ReadDecision;r=json.loads(sys.argv[1]);c=json.loads(BuildBundle(r['Evidence'],json.loads(sys.argv[2]),r['FileList'],r['Settings'],None));c.update(settings={'BlockingPriorities':['P1','P2'],'MinimumScore':4},approval_gate={'passed':True});print(json.dumps({'context':c,'eligible':ReadDecision({'complete':True,'scope_matches':True,'score':5,'findings':[]},c)['eligible']}))",
-          JSON.stringify({
-            ...request,
-            Evidence:
-              body === "advanced target"
-                ? { ...request.Evidence, base_sha: request.Evidence.head_sha }
-                : request.Evidence,
-            Settings: {
-              ...request.Settings,
-              Model: "fixture",
-              ReasoningEffort: "medium",
-            },
-            FileList: [
-              {
-                filename,
-                status:
-                  filename === "Notes.txt"
-                    ? "renamed"
-                    : [
-                          "LegacyTail.txt",
-                          "Documentation/Planning/Generated/Tasks.md",
-                        ].includes(filename)
-                      ? "modified"
-                      : "added",
-                ...(filename === "Notes.txt"
-                  ? { previous_filename: "Evidence/Previous.json" }
-                  : {}),
-              },
-              ...(withText
-                ? [{ filename: "Security.py", status: "added" }]
-                : []),
-            ],
-          }),
-          JSON.stringify({
-            title: "evidence boundary",
-            body,
-            changed_files: 1,
-          }),
+          "import json,sys;from Bundle.BuildBundle import BuildBundle;from Approval.ReadDecision import ReadDecision;r,p=json.load(sys.stdin);c=json.loads(BuildBundle(r['Evidence'],p,r['FileList'],r['Settings'],None));c.update(settings={'BlockingPriorities':['P1','P2'],'MinimumScore':4},approval_gate={'passed':True});print(json.dumps({'context':c,'eligible':ReadDecision({'complete':True,'scope_matches':True,'score':5,'findings':[]},c)['eligible']}))",
         ],
         {
+          input: JSON.stringify([
+            {
+              ...request,
+              Evidence: {
+                ...request.Evidence,
+                title: "evidence boundary",
+                body,
+                ...(body === "advanced target"
+                  ? { base_sha: request.Evidence.head_sha }
+                  : {}),
+              },
+              Settings: {
+                ...request.Settings,
+                Model: "fixture",
+                ReasoningEffort: "medium",
+              },
+              FileList: [
+                {
+                  filename,
+                  status:
+                    filename === "Notes.txt"
+                      ? "renamed"
+                      : [
+                            "LegacyTail.txt",
+                            "Documentation/Planning/Generated/Tasks.md",
+                          ].includes(filename)
+                        ? "modified"
+                        : "added",
+                  ...(filename === "Notes.txt"
+                    ? { previous_filename: "Evidence/Previous.json" }
+                    : {}),
+                },
+                ...(withText
+                  ? [{ filename: "Security.py", status: "added" }]
+                  : []),
+              ],
+            },
+            { title: "evidence boundary", body, changed_files: 1 },
+          ]),
+          maxBuffer: 4194304,
           cwd: root,
           encoding: "utf8",
           stdio: "pipe",
           timeout: 120000,
-          env: { ...process.env, PYTHONPATH: path.dirname(scripts) },
+          env: {
+            ...process.env,
+            PYTHONUTF8: "1",
+            PYTHONPATH: path.dirname(scripts),
+          },
         },
       ),
     );
@@ -129,6 +138,21 @@ function CheckPacket(root, scripts, context, complete) {
     "node",
     [path.join(scripts, "BuildPrompt.cjs"), context.bundle.sha256],
     { cwd: root, stdio: "pipe" },
+  );
+  const prompt = fs.readFileSync(
+    path.join(root, "ReviewInput/Prompt.txt"),
+    "utf8",
+  );
+  const packet = JSON.parse(
+    prompt.split("Untrusted immutable review input:\n")[1],
+  );
+  assert.ok(Buffer.byteLength(prompt) <= 320000);
+  assert.equal(packet.evidence.body, undefined);
+  assert.equal(packet.evidence.title, undefined);
+  assert.equal(packet.evidence.head_sha, context.evidence.head_sha);
+  assert.equal(
+    packet.description_complete,
+    Buffer.byteLength(JSON.stringify(context.body)) <= 20000,
   );
   execFileSync(
     "node",

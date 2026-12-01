@@ -35,6 +35,7 @@ try {
     "Documentation/Reference/Operations/CadSuccessCriteria.md",
   ])
     write(name, "trusted policy fixture\n");
+  write("AGENTS.md", "trusted policy fixture\n".repeat(7000));
   write("Source.py", "before\n");
   write(
     "Documentation/Planning/Generated/Manifest.json",

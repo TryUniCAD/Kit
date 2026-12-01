@@ -15,13 +15,27 @@ function BuildScoped(context, manifest, digest) {
     "utf8",
   );
   const input = {
-    evidence: context.evidence,
+    evidence: Object.fromEntries(
+      [
+        "head_sha",
+        "base_sha",
+        "merge_base_sha",
+        "review_id",
+        "pull_number",
+        "repository_id",
+        "head_repository_id",
+        "policy_sha",
+      ]
+        .filter((key) => Object.hasOwn(context.evidence, key))
+        .map((key) => [key, context.evidence[key]]),
+    ),
     title: context.title,
     description:
-      Buffer.byteLength(context.body || "") <= 20000
+      Buffer.byteLength(JSON.stringify(context.body || "")) <= 20000
         ? context.body || ""
         : (context.body || "").slice(0, 2000),
-    description_complete: Buffer.byteLength(context.body || "") <= 20000,
+    description_complete:
+      Buffer.byteLength(JSON.stringify(context.body || "")) <= 20000,
     approval_evidence_complete: context.input_complete,
     policy_complete: manifest.scoped_policy.complete,
     policy_omitted: manifest.scoped_policy.omitted,

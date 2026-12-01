@@ -66,7 +66,10 @@ def BuildBundle(
             and not BundleData["generated_unverified"]
             and bool(ObjectMap(Context["review_scope"])["selected_files"])
             and bool(ObjectMap(Context["review_scope"])["generated_inputs_complete"])
-            and len(str(Context.get("body", "")).encode()) <= 20000
+            and len(
+                JsonTools.dumps(Context.get("body") or "", ensure_ascii=False).encode()
+            )
+            <= 20000
         )
     Context["policy"] = (
         "Read the required policy identities through the restricted source reader before reviewing"

@@ -17,7 +17,7 @@ if (
       ) ||
       !manifest.review_scope?.selected_files ||
       !manifest.review_scope?.generated_inputs_complete ||
-      Buffer.byteLength(context.body || "") > 20000)) ||
+      Buffer.byteLength(JSON.stringify(context.body || "")) > 20000)) ||
   hash(manifestBytes) !== process.argv[2] ||
   proof.manifest !== process.argv[2] ||
   manifest.review_scope?.mode !== "adaptive-diff" ||
