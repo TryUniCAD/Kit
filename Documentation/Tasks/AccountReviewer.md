@@ -2,6 +2,10 @@
 
 ## Purpose
 
+`AccountReview.ExecutionSeconds` sets the model execution deadline separately
+from the reporting target and spending caps. See
+[review execution deadline](../Changes/Review/Runtime/ReviewExecutionDeadline.md).
+
 Run automated reviews on GitHub-hosted runners without an always-on server.
 The [free Cloudflare webhook](../Changes/Review/CloudflareAccountReviewer.md) acknowledges signed authorized mentions and dispatches the same protected runtime.
 GitHub Container Registry can store the public digest-pinned runtime image; standard GitHub runners execute it.
