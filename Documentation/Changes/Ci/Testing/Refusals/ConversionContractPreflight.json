@@ -52,5 +52,17 @@
     ],
     "LocalProvisionAndRunSeconds": 25.284
   },
-  "Boundary": "Exact complete preflight case set passed locally with installed CLI and matching source/research revision; hosted setup duration not measured; no production serializer or native acceptance gate changed; fresh current-head CI review and native merge-group acceptance required"
+  "Boundary": "Exact complete preflight case set passed locally with installed CLI and matching source/research revision; hosted setup duration not measured; no production serializer or native acceptance gate changed; fresh current-head CI review and native merge-group acceptance required",
+  "HostedVerification": {
+    "Revision": "afab2650a069be42c90fe5611f21219a1412008f",
+    "Job": "https://github.com/TryUniCAD/Kit/actions/runs/46890553837/job/143493167043",
+    "Conclusion": "success",
+    "StartedAt": "2026-12-02T13:21:14Z",
+    "CompletedAt": "2026-12-02T13:22:15Z",
+    "TotalJobSeconds": 61,
+    "PytestSeconds": 18.77,
+    "Passed": 72,
+    "Failed": 0,
+    "Skipped": 0
+  }
 }
