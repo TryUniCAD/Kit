@@ -6,6 +6,7 @@ from pathlib import Path as FilePath
 from convert import open_document as OpenDocument
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumValues import ParameterRole
+from tests.Convert.Solidworks.SavedPartMvp.BoundSavedPath import BoundSavedPath
 
 # the disclosed independent native source remains in the pinned a12b replay
 KSourceSha = "c979ed48249f02a254578bc31ab04365fca5bc61264325af7673406f0b12f246"
@@ -124,8 +125,11 @@ def MainEntry() -> None:
     _ = Parser.add_argument("--target", type=FilePath, required=True)
     _ = Parser.add_argument("--unsupported-part", type=FilePath, default=KUnsupported)
     ArgsValue = Parser.parse_args()
-    CheckSavedPart(ArgsValue.source, ArgsValue.target)
-    CheckRefusals(ArgsValue.source, ArgsValue.target, ArgsValue.unsupported_part)
+    Source = BoundSavedPath(ArgsValue.source)
+    Target = BoundSavedPath(ArgsValue.target, Output=True)
+    Unsupported = BoundSavedPath(ArgsValue.unsupported_part)
+    CheckSavedPart(Source, Target)
+    CheckRefusals(Source, Target, Unsupported)
     print(KOutputSha)
 
 

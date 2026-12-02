@@ -86,7 +86,7 @@ KPrismEvidence = "re/automation/FusionConstrainedPrismEvidence.py"
         Pytest.param(
             "re/automation/RectanglePairEvidence.py",
             (),
-            "a25437ee822fdb4571fa784a85698b8edb92c1a3ee10371ba7bd53ae6dd48af0",
+            "0a84c3d10e83feed192c0d69f7f69477c5fa0843836376c142a72bd274fc646e",
             id="paired-p01-p03-public-history",
         ),
         Pytest.param(

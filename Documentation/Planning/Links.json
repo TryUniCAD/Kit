@@ -1606,6 +1606,14 @@
           "Evidence": "Documentation/Changes/Ci/Testing/CodecRuntimeDependencies.md",
           "Verification": "Bare pinned image reproduces missing defusedxml; frozen hash-verified runtime image passes complete real Docker reader and writer promotion: baseline 0/2 and candidate 2/2 each, refuted evidence refused and both exported regressions pass",
           "Boundary": "Existing network-disabled nonroot read-only sandbox and native acceptance gates unchanged; fresh hosted CI review and native merge-group acceptance required; native project synchronization unavailable"
+        },
+        "CandidateCompatibilityRepair": {
+          "Candidate": "683897d6c23ddede7cd0c18571d29a561c768332",
+          "InputHead": "d3fd1086f5c26d358117526dd5401bf4fb6c70fa",
+          "Status": "in progress",
+          "Evidence": "Documentation/Changes/Ci/Testing/SavedPartCandidateCompatibility.md",
+          "Scope": "Exact runtime dependency isolation and deferred saved-writer facade; first-body research witnesses and report receipt; actual degree-sign classification; saved-part driver path boundaries and nonstub exception marker",
+          "Blocker": "Combined committed-source integration verification and current-head hosted checks review and native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
         }
       }
     },

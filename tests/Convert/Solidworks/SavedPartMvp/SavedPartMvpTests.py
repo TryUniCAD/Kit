@@ -5,6 +5,7 @@ from subprocess import run as RunProcess
 from sys import argv as ProcessArgs, executable as PythonExec
 
 from pytest import raises as Raises
+from tests.Convert.Solidworks.SavedPartMvp.BoundSavedPath import BoundSavedPath
 
 # both the queue and child must resolve fixtures in the exact checked out repository
 KRepoRoot = FilePath(__file__).resolve().parents[4]
@@ -49,6 +50,8 @@ def ProbeSdk(Source: FilePath, Target: FilePath) -> None:
         KUnsupportedSha,
     )
 
+    Source = BoundSavedPath(Source)
+    Target = BoundSavedPath(Target, Output=True)
     SourceData = Source.read_bytes()
     assert CalcSha(SourceData).hexdigest() == KSourceDigest
     Digest = ReencodeSavedPart(Source, Target)
