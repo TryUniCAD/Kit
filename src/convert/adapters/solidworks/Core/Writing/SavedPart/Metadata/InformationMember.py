@@ -1,4 +1,6 @@
-from xml.etree.ElementTree import Element, SubElement, tostring as DumpXml
+from xml.etree.ElementTree import Element, SubElement
+
+from defusedxml.ElementTree import tostring as DumpXml
 
 from convert.adapters.solidworks.Archive.Construction.Metadata.Properties.PropertyNames import (
     KUserPropertyFormat,

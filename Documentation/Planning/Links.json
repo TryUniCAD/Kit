@@ -1584,6 +1584,13 @@
           "Cases": 8,
           "Seconds": 52.84,
           "Boundary": "trusted reconstruction and budget-pressure process checks only; hosted CI review and native queue acceptance remain pending"
+        },
+        "XmlSafetyRepair": {
+          "Candidate": "c35ebf0ff8729b39bed01f18e94d5dea46b4c10b",
+          "Status": "in progress",
+          "Evidence": "Documentation/Changes/Solidworks/Construction/Metadata/SavedPartXmlSafety.md",
+          "Boundary": "Hardened saved-index XML and declared runtime dependency with byte-identical output; fresh hosted CI review and native queue acceptance remain required",
+          "Verification": "All 22 public SDK process cases pass in 11.98 seconds; exact 21513 byte output and all31 members match baseline; clean wheel with SDK plus defusedxml reproduces digest and full/design readback; full production dlint and targeted static checks pass"
         }
       }
     },
