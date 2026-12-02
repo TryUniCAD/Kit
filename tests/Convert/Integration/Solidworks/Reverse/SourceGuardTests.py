@@ -9,7 +9,7 @@ from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNativeLink
 
 
-# the bounded cold reader must retain the separate genuine source grammar refusal
+# saved source manager context must remain outside the bounded cold reader grammar
 @TestMark.parametrize(
     "CaseName",
     (
@@ -34,5 +34,11 @@ def CheckSourceGap(CaseName: str) -> None:
     DataValue = Source.read_bytes()
     assert HashBytes(DataValue).hexdigest() == Member["sha256"]
     Archive = SldprtArchive.from_bytes(DataValue, Source.name)
-    with RaisesError(BodyUnsupported, match="moGhostBodyObject_c.FUN_4bf05390"):
+    SourceStreams = Archive.streams
+    with RaisesError(
+        BodyUnsupported,
+        match="^ordinary resolved graph has an unsupported manager suffix$",
+    ):
         _ = ReadNativeLink(Archive, 0)
+    assert Archive.streams == SourceStreams
+    assert Source.read_bytes() == DataValue
