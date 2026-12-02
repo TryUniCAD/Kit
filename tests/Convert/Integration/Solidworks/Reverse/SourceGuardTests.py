@@ -34,7 +34,7 @@ def CheckSourceGap(CaseName: str) -> None:
     DataValue = Source.read_bytes()
     assert HashBytes(DataValue).hexdigest() == Member["sha256"]
     Archive = SldprtArchive.from_bytes(DataValue, Source.name)
-    SourceStreams = Archive.streams
+    SourceStreams = Archive.streams.copy()
     with RaisesError(
         BodyUnsupported,
         match="^ordinary resolved graph has an unsupported manager suffix$",

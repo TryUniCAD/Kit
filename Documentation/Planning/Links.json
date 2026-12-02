@@ -1875,6 +1875,16 @@
             "B04-SW2026-P03-ACTIVE-OWNER-BOUNDARY"
           ],
           "Ownership": "Existing reader owners retained; no scope claimed or replaced"
+        },
+        "CandidateRefusalRepair": {
+          "Candidate": "cd76f8ac01e3bd1a6ad8a8e435cc34cc7cda27d4",
+          "AcceptedBase": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
+          "RunWorktreeBase": "9503532814f2dc94cb653197d26a9be4acf905bd",
+          "Evidence": "Documentation/Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md",
+          "Receipt": "Documentation/Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.json",
+          "Verification": "39 focused process cases:16 real revision-bound research CLI refusal/header/reconstruction cases pass15.26s;23 reverse SDK/CLI cases pass8.81s; exact errors and input/output preservation retained; no production changes",
+          "Status": "in progress",
+          "Blocker": "Fresh current-head CI and configured review plus Windows/Linux candidate execution and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
         }
       }
     },
