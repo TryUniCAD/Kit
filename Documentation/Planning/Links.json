@@ -1578,7 +1578,13 @@
         "CiBase": "c76180535669afa6000769245aff6b9001e8be2f",
         "FusionReceiptBase": "6c93bbe4a344302e6ced99d5e89137f6ac09572d",
         "VerifiedHeadBeforeIntegration": "82ee618bcdb32e9843ea184cd902a5e91e1e21dd",
-        "FusionReceiptVerification": "54 selected SDK CLI saved-part source-custody receipt-refusal and archive reconstruction/direction process cases passed across attempts on the 82ee618bcdb32e9843ea184cd902a5e91e1e21dd and 6c93bbe4a344302e6ced99d5e89137f6ac09572d composition; initial sparse-checkout imports restored from the index; all nine retained compatibility source digests unchanged"
+        "FusionReceiptVerification": "54 selected SDK CLI saved-part source-custody receipt-refusal and archive reconstruction/direction process cases passed across attempts on the 82ee618bcdb32e9843ea184cd902a5e91e1e21dd and 6c93bbe4a344302e6ced99d5e89137f6ac09572d composition; initial sparse-checkout imports restored from the index; all nine retained compatibility source digests unchanged",
+        "FusionReceiptPlanningVerification": {
+          "Revision": "9a257a3ab3363d9cdb3223ff34257c865732e4ac",
+          "Cases": 8,
+          "Seconds": 52.84,
+          "Boundary": "trusted reconstruction and budget-pressure process checks only; hosted CI review and native queue acceptance remain pending"
+        }
       }
     },
     {
