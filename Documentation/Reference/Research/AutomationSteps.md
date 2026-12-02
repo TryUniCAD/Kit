@@ -874,6 +874,8 @@ required to advance this child.
 Current-head hosted CI, configured review and authorized queue acceptance remain open.
 Other profiles, auxiliary-bearing vendor saves, qualified cross-format routes and wider A11 generation remain open.
 
+T3 Code Codex `/root` repairs the queue fixture on `fix/pr406-conflicts-20261130` after candidate `adba5f99998b0d500bf5a8ab2abd4328629adf7c` correctly refused unmeasured strict publication in JSON test setup. The [pinned inspection fixture](../../Changes/Fusion/Adapter/NativeEvidence/DirectJsonNativeFixture.md) preserves strict refusal and complete JSON readback. All 14 selected SDK cases passed in 11.56 seconds; native measurement qualification and current-head queue acceptance remain pending. Native project synchronization is unavailable.
+
 T3 Code Codex `/root` integrates accepted reader PR #396 at main `674af69c779e92bd936d917728331047c3ae20f9` on `fix/pr406-conflicts-20261130`. The later register-only integration preserves accepted PR #367 at `daa55e83a15e08c33b0ba95c8ac3f4632ae6fb2c`; product sources and acceptance assertions are unchanged from green head `d91517d603137f92211a28b00799629121c628a9`. Planning views are regenerated from both source histories and pass freshness checks. The receipt safeguard is unchanged; native acceptance remains blocked as recorded above. Fresh current-head checks, review and queue acceptance are pending. Native project synchronization remains unavailable because the credential lacks `read:project`.
 
 ## A12 SOLIDWORKS writer research
