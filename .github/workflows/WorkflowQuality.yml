@@ -61,6 +61,7 @@ jobs:
           uv run --no-sync --python 3.14 pytest
           tests/Policy/ReviewBundle/BundleTests.py
           tests/Policy/ReviewPublication/BudgetNoticeTests.py
+          tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py
           tests/Policy/Scheduling/SchedulerFlowTests.py
           tests/Policy/InlinePhaseTests.py
 

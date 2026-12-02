@@ -60,3 +60,17 @@ Both jobs now invoke the existing selector and gate their later steps on PR or l
 The reviewer preflight also executes `tests/Policy/InlinePhaseTests.py` before queue enrollment.
 Every existing assertion, scanner rule and candidate check remains enabled.
 See [the phase-contract gotcha](../../../Gotchas/Ci/Scheduling/InlinePreflightPhaseGate.md).
+
+## Generated budget fixture repair
+
+[Candidate a13ba8d53b4918ad61c7514aa295f1e3cc072cf5](https://github.com/TryUniCAD/Kit/actions/runs/46775925697) failed a pressure-fixture setup assertion.
+Current planning inputs exceeded its padding basis before the existing identical-target sharing representation was accounted for.
+The fixture now accounts for lossless sharing before calculating padding, matching the established context-budget fixtures.
+The 900,000-byte cap, complete input, no omission and two verified receipt assertions remain fixed.
+Additional assertions require the exact padded body and actual target sharing in the production result.
+PR CI now runs the generated-budget process case before queue enrollment.
+See [the pressure-fixture gotcha](../../../Gotchas/Ci/Testing/GeneratedBudgetSharedTargets.md).
+
+The repaired case passed locally in 23.56 seconds.
+All 28 generated-coverage and context-budget process scenarios then passed in 272.68 seconds.
+Current-head remote CI, configured approval and native queue acceptance remain pending.

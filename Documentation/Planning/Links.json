@@ -1724,6 +1724,15 @@
           "Cause": "merge_conflict after PR 367 updated generated planning views on main",
           "RepairBase": "daa55e83a15e08c33b0ba95c8ac3f4632ae6fb2c",
           "Acceptance": "repaired-head CI, approval and queue acceptance pending"
+        },
+        {
+          "Revision": "a13ba8d53b4918ad61c7514aa295f1e3cc072cf5",
+          "HeadRevision": "eecdc0cec53f759ad0c6e6cf64853037f473d3d4",
+          "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46775925697",
+          "Status": "failed",
+          "Cause": "GeneratedBudgetTests fixture calculated negative padding before accounting for existing lossless target sharing",
+          "Repair": "Account for identical target snapshots in pressure calculation; preserve byte cap and all coverage assertions; run case on PRs",
+          "Acceptance": "repaired-head CI, approval and queue acceptance pending"
         }
       ]
     }
