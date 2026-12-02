@@ -1608,7 +1608,7 @@
         "Branch": "fix/pr440-queue-20261201",
         "InputHead": "e5b4490c607e68e3687e7fc55f4e8d538bd9f370",
         "AcceptedBase": "674af69c779e92bd936d917728331047c3ae20f9",
-        "Evidence": "Documentation/Changes/Research/Readers/Comparison/FirstBodyResearchCompatibility.md",
+        "Evidence": "Documentation/Changes/Research/Readers/Comparison/Ownership/FirstBodyResearchCompatibility.md",
         "Status": "in progress",
         "Blocker": "Fresh current-head CI and review and native merge-group acceptance; native project synchronization unavailable; existing native qualification limits remain unchanged",
         "Verification": "38 real SDK CLI source-custody saved-part and archive comparison/construction process cases passed in 50.09 seconds; static checks and planning freshness pass; source digests retained in FirstBodyResearchCompatibility.json",

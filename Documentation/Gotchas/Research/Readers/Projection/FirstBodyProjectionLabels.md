@@ -4,4 +4,4 @@ A historical verifier can assume that a native Boss with operation code zero alw
 
 Do not change the production projection back to satisfy a historical verifier. Validate the saved operation code separately from the public effect, require terminal-base and sole-operation evidence, and compare the bound body against the complete archive member. Preserve source hashes, owner IDs, provenance and all negative cases. A now-resolved sketch reference can remove a false comparison difference while native-only evidence still requires an unresolved result.
 
-The [compatibility change](../../../Changes/Research/Readers/Comparison/FirstBodyResearchCompatibility.md) records the affected process boundaries and verification limits.
+The [compatibility change](../../../../Changes/Research/Readers/Comparison/Ownership/FirstBodyResearchCompatibility.md) records the affected process boundaries and verification limits.

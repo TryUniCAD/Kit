@@ -18,7 +18,7 @@ python -B re/solidworks/WriterResearch/P03LifecycleWitness/PrepareSourceOrderWit
 ```
 
 The constructor publishes through an atomic hard link on the output volume.
-[Windows sandbox publication gotcha](../../../../Gotchas/Research/Workers/SolidWorks/WindowsBossWitnessHardLink.md)
+[Windows sandbox publication gotcha](../../../../Gotchas/Research/Workers/SolidWorks/Verification/WindowsBossWitnessHardLink.md)
 
 For `SourceOrder`, preparation checks request SHA-256
 `d460d8352b7e34526a5e95d451d5671454d8b30d8ef96e5adf90111d67812a49`
