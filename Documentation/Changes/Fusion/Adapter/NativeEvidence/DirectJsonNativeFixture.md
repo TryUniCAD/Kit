@@ -9,3 +9,5 @@ No production writer, measurement requirement, receipt or native acceptance rule
 All 14 selected real SDK integration cases passed in 11.56 seconds. They include both direct JSON cases and the existing material, mass, driver, control identity, receipt and stream refusal controls. Current-head remote checks, approval and native merge-group acceptance remain required.
 
 See the [strict fixture setup gotcha](../../../../Gotchas/Conversion/Fusion/Fixtures/StrictWriterFixtureSetup.md).
+
+The later integration of accepted CI rollout PR #448 at `c76180535669afa6000769245aff6b9001e8be2f` preserves its workflow, scheduling and regression gates. Only generated planning outputs needed conflict resolution. The fixture and production source remain unchanged from `b91733832204cf988a8857de14a415117bd3c368`. Fresh hosted checks, review and native queue acceptance remain required.
