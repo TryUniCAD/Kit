@@ -23,7 +23,6 @@ def ExtractWheel(WheelPath: FilePath, InstallRoot: FilePath) -> None:
             UvPath,
             "pip",
             "install",
-            "--offline",
             "--no-progress",
             "--python",
             PythonExe,
