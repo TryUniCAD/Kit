@@ -1624,6 +1624,14 @@
           "Evidence": "Documentation/Changes/Packaging/WheelColdCacheVerification.md",
           "Verification": "Both actual wheel/deferred-import process cases pass with CI-pinned uv0.12.5 and Python3.14.6 in12.73 seconds; wheel case deliberately starts installation with an empty cache; runtime network and external hook blocks retained; both changed Python files pass Black steering Mypy and Pyright",
           "Blocker": "Fresh current-head hosted checks review and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
+        },
+        "OwnershipComparisonRepair": {
+          "Candidate": "2a560a9707523e55abda413e56c1f53bf6e3f762",
+          "Revision": "c09d5351d12099ff61a0081769a678a48f2e8664",
+          "Status": "in progress",
+          "Evidence": "Documentation/Changes/Research/Readers/Comparison/Ownership/NativeSketchComparisonExpectations.md",
+          "Verification": "46 ownership semantic comparison and direction process cases pass in16.14 seconds; exact191 issue paths and25 native-only records per source retained; comparator and decoder unchanged; Black steering Mypy and Pyright pass",
+          "Blocker": "Fresh current-head hosted checks review and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
         }
       }
     },
