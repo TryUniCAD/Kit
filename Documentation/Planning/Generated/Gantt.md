@@ -124,6 +124,8 @@ flowchart LR
   AgentDispatch["AgentDispatch: Direct local and Hoplite agent dispatch"]
   A03 --> AgentDispatch
   UiPlanning --> AgentDispatch
+  AutomationRegisterFreshness["AutomationRegisterFreshness: Regenerate planning views after the PR288 register correction"]
+  PlanningViews --> AutomationRegisterFreshness
   ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
   ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
   ReviewerHosted --> ReviewerPatchBudget
@@ -177,6 +179,7 @@ flowchart LR
   A12-ColdCliParity20261127["A12-ColdCliParity20261127: Exact measured SOLIDWORKS cold read SDK/CLI parity"]
   A11-RimFilletRead20261127["A11-RimFilletRead20261127: Bounded constant top circular rim fillet reading"]
   A05c-FusionOffsetReader20261127["A05c-FusionOffsetReader20261127: Bounded signed offset circular SDK and CLI reader"]
+  QueueEarlyRegression20261201["QueueEarlyRegression20261201: Catch recurring queue regressions on PRs and shorten Linux shard workloads"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
