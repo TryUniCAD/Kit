@@ -180,6 +180,7 @@ flowchart LR
   A11-RimFilletRead20261127["A11-RimFilletRead20261127: Bounded constant top circular rim fillet reading"]
   A05c-FusionOffsetReader20261127["A05c-FusionOffsetReader20261127: Bounded signed offset circular SDK and CLI reader"]
   QueueEarlyRegression20261201["QueueEarlyRegression20261201: Catch recurring queue regressions on PRs and shorten Linux shard workloads"]
+  A16-ConversionContracts20261202["A16-ConversionContracts20261202: Run serialization and conversion compatibility before queue enrollment"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

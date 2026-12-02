@@ -2117,6 +2117,24 @@
           "Acceptance": "repaired-head CI, approval and queue acceptance pending"
         }
       ]
+    },
+    {
+      "Id": "A16-ConversionContracts20261202",
+      "Name": "Run serialization and conversion compatibility before queue enrollment",
+      "Status": "active",
+      "Owner": "Codex root",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "ParentTask": "A16-DecodedReadWrite20261127",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-conversioncontracts20261202",
+      "Branch": "feat/decoded-cad-read-write-20261127",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
+      "Exit": "Repair exact registry contracts and require the complete selected serialization SDK JSON and CLI refusal modules in PR CI while preserving complete native queue acceptance",
+      "Blocker": "Implementation verification and current-head CI/review pending; native project synchronization unavailable; native CAD acceptance unchanged",
+      "Evidence": "Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md",
+      "Authorization": "Explicit user request on2026-12-02 permits permanent targeted PR test coverage including any necessary exception to the45-second phase allocation threshold"
     }
   ],
   "Dependencies": {
