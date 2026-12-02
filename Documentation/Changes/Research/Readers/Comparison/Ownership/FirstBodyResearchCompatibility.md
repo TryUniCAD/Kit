@@ -14,3 +14,5 @@ The later register-only integration of merged PR #367 at `daa55e83a15e08c33b0ba9
 
 The path-policy job on `7bc4ddcb41de2b76c9d2560eba288de8fb00c3f4` found three documentation folders with 33 direct tracked files. The compatibility entry and receipt now share an ownership subfolder. Projection and Windows verification gotchas use focused subfolders. Inbound links and planning references follow those moves. Product sources, process assertions and the retained source digests are unchanged.
 The unchanged full-tree path policy passes for all 20,702 tracked paths. Planning freshness and maintained-link checks pass on the repair.
+
+The accepted CI rollout from PR #448 at `c76180535669afa6000769245aff6b9001e8be2f` is integrated with all of its gates unchanged. Planning views are rebuilt from both source histories. The tested source digests remain unchanged; fresh hosted checks, review and native queue acceptance apply to this composition.
