@@ -1613,7 +1613,9 @@
           "Status": "in progress",
           "Evidence": "Documentation/Changes/Ci/Testing/SavedPartCandidateCompatibility.md",
           "Scope": "Exact runtime dependency isolation and deferred saved-writer facade; first-body research witnesses and report receipt; actual degree-sign classification; saved-part driver path boundaries and nonstub exception marker",
-          "Blocker": "Combined committed-source integration verification and current-head hosted checks review and native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
+          "Blocker": "Fresh current-head hosted checks including first-party CodeQL review and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged",
+          "Verification": "180 unique SDK runtime CLI research and archive cases verified across exact-source runs; 35 SDK/runtime plus2 unchanged CLI cases pass at16cdba64d; complete boss replay passes44.92 seconds; broader139 archive passes and four initial failures resolved through retained sparse-control restoration and exact additive report proof; four report cases pass at680be67200a8541cc7731639f49d2da1c2c73ced in7.68 seconds",
+          "Receipt": "Documentation/Changes/Ci/Testing/SavedPartCandidateCompatibility.json"
         }
       }
     },
