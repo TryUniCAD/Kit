@@ -1,0 +1,11 @@
+# Fusion research generation remains unqualified
+
+Merge candidate `67a5e68ac579dfeaf32eb4d5fea557e439b2516f` failed calibration and CLI compatibility before their assertions because fixture generation requested strict Fusion publication without an exact native measurement receipt. The publication safeguard correctly refused those writes.
+
+Research encoder preparation and deterministic child emission now use the public SDK's explicit unqualified generation mode. They retain semantic admission, source binding, complete graph preservation, constructor-state comparison and deterministic replay. A result with dropped content, carrier capabilities or either native acceptance flag is rejected. Candidate archives and manifests remain awaiting native measurements; no receipt or production publication rule changes.
+
+Fresh calibration, CLI and standalone authoring fixtures use the same unqualified mode and assert false application usability and vendor loadability with no dropped content or carrier capabilities. SDK alias and JSON intake cases retain strict refusal and occupied-destination preservation, followed by real unqualified serialization and readback. Ordinary CLI conversion remains strict and verifies refusal for unmeasured input. Existing alias, payload-custody, geometry-filter, measurement and no-op checks remain.
+
+Real descriptors must satisfy the existing whole-archive stream contract. Alias process coverage now checks occupied-stream refusal before successful conversion and direct SDK writing through separate empty binary descriptors. See the [descriptor gotcha](../../../../Gotchas/Conversion/Fusion/Fixtures/OccupiedNativeDescriptor.md) and [fixture setup guidance](../../../../Gotchas/Conversion/Fusion/Fixtures/StrictWriterFixtureSetup.md).
+
+Local verification so far: all 15 calibration process cases passed within the 117.70-second combined run; all 20 selected SDK and CLI alias, intake, fresh authoring, direct JSON and existing exact-measurement refusal cases passed in 24.75 seconds. The revision-bound encoder/replay process run remains pending. Hosted current-head checks, review and native merge-group acceptance remain required. These checks do not establish native CAD acceptance.
