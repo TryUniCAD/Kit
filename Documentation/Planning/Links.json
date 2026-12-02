@@ -1616,6 +1616,14 @@
           "Blocker": "Fresh current-head hosted checks including first-party CodeQL review and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged",
           "Verification": "180 unique SDK runtime CLI research and archive cases verified across exact-source runs; 35 SDK/runtime plus2 unchanged CLI cases pass at16cdba64d; complete boss replay passes44.92 seconds; broader139 archive passes and four initial failures resolved through retained sparse-control restoration and exact additive report proof; four report cases pass at680be67200a8541cc7731639f49d2da1c2c73ced in7.68 seconds",
           "Receipt": "Documentation/Changes/Ci/Testing/SavedPartCandidateCompatibility.json"
+        },
+        "ColdCacheWheelRepair": {
+          "Candidate": "bb11c59e9bf5a699e61f0477bf284a33f6c9cbaf",
+          "Revision": "cb5f4493201fd294f620c077e6753b9fc24dc1dc",
+          "Status": "in progress",
+          "Evidence": "Documentation/Changes/Packaging/WheelColdCacheVerification.md",
+          "Verification": "Both actual wheel/deferred-import process cases pass with CI-pinned uv0.12.5 and Python3.14.6 in12.73 seconds; wheel case deliberately starts installation with an empty cache; runtime network and external hook blocks retained; both changed Python files pass Black steering Mypy and Pyright",
+          "Blocker": "Fresh current-head hosted checks review and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
         }
       }
     },
