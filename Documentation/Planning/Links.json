@@ -2132,9 +2132,11 @@
       "Branch": "feat/decoded-cad-read-write-20261127",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/397",
       "Exit": "Repair exact registry contracts and require the complete selected serialization SDK JSON and CLI refusal modules in PR CI while preserving complete native queue acceptance",
-      "Blocker": "Implementation verification and current-head CI/review pending; native project synchronization unavailable; native CAD acceptance unchanged",
+      "Blocker": "Fresh current-head CI and configured review plus complete native merge-group acceptance; hosted job duration not yet measured; native project synchronization unavailable; native CAD acceptance unchanged",
       "Evidence": "Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md",
-      "Authorization": "Explicit user request on2026-12-02 permits permanent targeted PR test coverage including any necessary exception to the45-second phase allocation threshold"
+      "Authorization": "Explicit user request on2026-12-02 permits permanent targeted PR test coverage including any necessary exception to the45-second phase allocation threshold",
+      "Verification": "Exact complete five-module PR preflight72 cases pass with no skips in10.95 pytest seconds atc2f35b869d5d1d1fbc7244a94b3aeedfdc580105; matching CLI/research Git roots and installed kit;73 phase/aggregation processes pass4.55s; strict registry keys and full candidate gates retained",
+      "Receipt": "Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.json"
     }
   ],
   "Dependencies": {
