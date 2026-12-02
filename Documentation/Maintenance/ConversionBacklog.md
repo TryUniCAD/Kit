@@ -844,7 +844,7 @@ Planning-register linkage follows stable availability of that separate work.
 
 Codex owns the user-requested full decoded SOLIDWORKS/Fusion SDK and CLI read/write implementation on `feat/decoded-cad-read-write-20261127`.
 Delivery is [PR #397](https://github.com/TryUniCAD/Kit/pull/397). The [owning register](../Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127) records eight decided active child scopes, dependencies and explicit exit conditions.
-The [change entry](../Changes/Research/Encoder/Promotion/DecodedFeatureWriterPromotion.md) links the per-family inventories, new generative prototypes, retained refusals and remaining acceptance gaps.
+The [change entry](../Changes/Research/Encoder/Promotion/Decoded/DecodedFeatureWriterPromotion.md) links the per-family inventories, new generative prototypes, retained refusals and remaining acceptance gaps.
 Existing separate PR ownership is preserved; this work does not establish broad native writer or conversion acceptance.
 Native verification is waiting for the tailnet CAD API, which timed out before any job dispatch.
 Offline production work adds reversed cold-part SDK/CLI reading and generative candidate preparation with the exact native publication gate retained.
