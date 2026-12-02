@@ -1591,6 +1591,13 @@
           "Evidence": "Documentation/Changes/Solidworks/Construction/Metadata/SavedPartXmlSafety.md",
           "Boundary": "Hardened saved-index XML and declared runtime dependency with byte-identical output; fresh hosted CI review and native queue acceptance remain required",
           "Verification": "All 22 public SDK process cases pass in 11.98 seconds; exact 21513 byte output and all31 members match baseline; clean wheel with SDK plus defusedxml reproduces digest and full/design readback; full production dlint and targeted static checks pass"
+        },
+        "ReleaseSmokeRepair": {
+          "Revision": "fc3d893d72d6d191904653b151a6bbfa54af5d69",
+          "Status": "in progress",
+          "Evidence": "Documentation/Changes/Packaging/ReleaseWheelDependencies.md",
+          "Verification": "Complete release script passes with uv 0.12.5 and CPython 3.11.15; source archives verified; wheel and sdist version 0.1.0.695; clean environment installs SDK and declared defusedxml; dependency consistency and public entry-point import pass",
+          "Boundary": "Repair the release smoke no-deps assumption; current-head hosted CI review and native merge-group acceptance remain required; no new native CAD acceptance"
         }
       }
     },
