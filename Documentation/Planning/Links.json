@@ -1598,6 +1598,14 @@
           "Evidence": "Documentation/Changes/Packaging/ReleaseWheelDependencies.md",
           "Verification": "Complete release script passes with uv 0.12.5 and CPython 3.11.15; source archives verified; wheel and sdist version 0.1.0.695; clean environment installs SDK and declared defusedxml; dependency consistency and public entry-point import pass",
           "Boundary": "Repair the release smoke no-deps assumption; current-head hosted CI review and native merge-group acceptance remain required; no new native CAD acceptance"
+        },
+        "CodecRuntimeRepair": {
+          "Candidate": "dff6a898484f7f8a51fa40d8f1959a1351c81d1d",
+          "Revision": "88c0953ecbf49f1bc8c10ab0021c7aac652f8032",
+          "Status": "in progress",
+          "Evidence": "Documentation/Changes/Ci/Testing/CodecRuntimeDependencies.md",
+          "Verification": "Bare pinned image reproduces missing defusedxml; frozen hash-verified runtime image passes complete real Docker reader and writer promotion: baseline 0/2 and candidate 2/2 each, refuted evidence refused and both exported regressions pass",
+          "Boundary": "Existing network-disabled nonroot read-only sandbox and native acceptance gates unchanged; fresh hosted CI review and native merge-group acceptance required; native project synchronization unavailable"
         }
       }
     },

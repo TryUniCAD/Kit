@@ -520,6 +520,8 @@ See [native verification queue repairs](../Changes/Research/Automation/NativeVer
 
 Supply a reviewed format rule, a completed scope and at least two tracked files with independently measured semantic values. Pin the checkout to the request's full Git revision. Use a trusted local Docker image with Python 3.14 and any dependencies the selected adapter requires. Pass its immutable image ID (from `docker image inspect --format '{{.Id}}' IMAGE`).
 
+The hosted promotion gate [builds its image with frozen, hash-verified SDK runtime requirements](../Changes/Ci/Testing/CodecRuntimeDependencies.md) before qualification. Dependencies installed on the host are unavailable inside a bare image. Probes retain network isolation and separate read-only candidate and reference sources.
+
 ```sh
 kit run --root . fusion --catalogue Catalog.sqlite --directory Run \
   --codec-request request.json --codec-image "$IMAGE_ID" --codec-output reader.patch
