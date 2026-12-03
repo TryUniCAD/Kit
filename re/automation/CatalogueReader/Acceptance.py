@@ -1,0 +1,71 @@
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("launcher", type=Path)
+    args = parser.parse_args()
+    root = args.root.resolve()
+    directory = args.directory.resolve()
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    catalogue = json.loads((root / "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json").read_bytes())
+    for family in catalogue["families"]:
+        family["subfeatures"] = [feature for feature in family["subfeatures"] if feature["id"] == "family:extrude:boss-base-extrude"]
+    selected = directory / "Catalogue.json"
+    selected.write_text(json.dumps(catalogue), encoding="utf-8")
+    run = directory / "Run"
+    result = subprocess.run(
+        [str(args.launcher), "run", "--root", str(root), "solidworks", "--catalogue", str(selected), "--directory", str(run), "--max-seconds", "120", "--workers", "2", "--reserved-memory-mib", "0"],
+        cwd=directory, capture_output=True, text=True, timeout=600, check=False,
+        env={**os.environ, "KIT_NATIVE_API_DIRECTORY": str(directory / "NativeApi")},
+    )
+    (directory / "Stdout.log").write_text(result.stdout, encoding="utf-8")
+    (directory / "Stderr.log").write_text(result.stderr, encoding="utf-8")
+    if result.returncode not in (0, 2):
+        raise ValueError(f"catalogue command failed: {result.returncode}: {result.stderr[-8192:]} {result.stdout[-2048:]}")
+    report = json.loads((run / "CatalogueResult.json").read_bytes())
+    if report["supervisor_failures"] or report["scopes"]["p03-blind-boss.solidworks"]["status"] != "completed":
+        raise ValueError("real catalogue controller did not finish its P03 jobs")
+    reader = json.loads((run / "SolidworksReaderSession.json").read_bytes())
+    if reader["reader_initializations"] != 1 or reader["returncode"] != 0 or reader["failures"]:
+        raise ValueError("catalogue did not retain and close one healthy SDK reader")
+    sys.path[:0] = [str(root / "re/automation"), str(root / "src")]
+    from Ledger import Ledger
+    from convert import open_document
+
+    completed = []
+    with Ledger(run / "Store") as state:
+        for row in state.db.execute("SELECT definition,snapshot,result,state FROM jobs ORDER BY id"):
+            definition = json.loads(row["definition"])
+            if definition["kind"] != "inference.rescan":
+                continue
+            if row["state"] != "completed":
+                raise ValueError("rescan did not settle through its ordinary controller receipt")
+            records = json.loads(state.objects.path(row["result"]).read_bytes())["result"]["records"]
+            identity = records["reader_session"]
+            if identity["pid"] != reader["pid"] or identity["reader_initializations"] != 1:
+                raise ValueError("catalogue workers used different SDK readers")
+            source = json.loads(row["snapshot"])["inputs"]["source"]["sha256"]
+            content = state.objects.path(source).read_bytes()
+            document = open_document(content, source_format="solidworks.sldprt", strict=True, include_brep=False, include_tessellation=False)
+            expected = hashlib.sha256(document.to_json(indent=None).encode("utf-8")).hexdigest()
+            if records["neutral_sha256"] != expected:
+                raise ValueError("resident controller output differs from the independent ordinary SDK read")
+            completed.append({"source_sha256": source, "neutral_sha256": expected, "reader": identity})
+    if len(completed) < 2 or reader["requests"] != len(completed):
+        raise ValueError("catalogue evidence does not establish reuse across distinct jobs")
+    output = {"reader": reader, "rescan_jobs": completed, "native_verification": {name: value["status"] for name, value in report.get("native_verification", {}).items()}, "exit_code": result.returncode}
+    (directory / "Acceptance.json").write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"pid": reader["pid"], "reader_initializations": 1, "requests": reader["requests"], "completed": len(completed), "returncode": reader["returncode"]}))
+
+
+if __name__ == "__main__":
+    main()

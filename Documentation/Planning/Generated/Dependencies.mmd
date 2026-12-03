@@ -184,3 +184,9 @@ flowchart LR
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
   SolidWorksNativeSemanticRepair["SolidWorksNativeSemanticRepair: Repair native feature and sketch semantic verification"]
   A14 --> SolidWorksNativeSemanticRepair
+  SolidWorksResidentReader["SolidWorksResidentReader: Keep one reader process for the complete decode session"]
+  A14 --> SolidWorksResidentReader
+  SolidWorksCatalogueResident["SolidWorksCatalogueResident: Share the resident reader across automatic SOLIDWORKS catalogue workers"]
+  A14 --> SolidWorksCatalogueResident
+  SolidWorksResidentReader --> SolidWorksCatalogueResident
+  SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident

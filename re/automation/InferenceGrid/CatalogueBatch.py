@@ -30,6 +30,7 @@ from Pilot.PilotFiles import WriteRecord
 from Records import bounded, read_record
 from Sessions import write_private
 from Supervisor import read_config
+from CatalogueReader.Service import CatalogueReader
 
 # the shared supervisor and ledger can admit at most this many workers
 KMaxBatchWorkers = 64
@@ -347,13 +348,13 @@ def RunSupervisor(
     try:
         LogPath = Directory / f"{Stage}Supervisor.log"
         with LogPath.open("ab" if Resume else "xb") as Log:
-            with ObserveCatalogue(Directory, LogPath, Log.tell()):
+            with ObserveCatalogue(Directory, LogPath, Log.tell()), CatalogueReader(Directory, SourceRoot, Config) as Reader:
                 Command = [
                     sys.executable,
                     "-B",
                     str(SourceRoot / "re/automation/Supervisor.py"),
                     "--config",
-                    str(Config),
+                    str(Reader.config),
                     "run",
                     "--idle-seconds",
                     "8",

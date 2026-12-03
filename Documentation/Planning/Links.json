@@ -2359,6 +2359,42 @@
       "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/459",
       "Verification": "Code revision 7032f9d7d5766b4a5d86235fcab8a06cd585e325 passed 3 native cases, all 5 edit/save/fresh-reopen cycles and healthy controls with zero semantic gaps; 56 distinct process regressions passed after fixture repairs; evidence in re/solidworks/measurements/2026/AutomationSemantics/Acceptance703"
+    },
+    {
+      "Id": "SolidWorksResidentReader",
+      "Name": "Keep one reader process for the complete decode session",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A14"],
+      "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksResidentReader.md",
+      "Branch": "codex/solidworks-resident-reader",
+      "Exit": "Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates",
+      "Blocker": "Implementation verification and hosted PR gates pending; native project connector unavailable",
+      "ExternalResource": "No native oracle required",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/461",
+      "Verification": "18 distinct resident and existing compatibility CLI/process cases passed across retained runs; isolated no-API retry preserves legacy assertions; one owned interpreter across8+2 original cases with identical document hashes and one initialization; process and lifetime evidence in re/automation/Acceptance/ResidentReader20261203; final client reentry/shutdown and hosted current-head gates pending"
+    },
+    {
+      "Id": "SolidWorksCatalogueResident",
+      "Name": "Share the resident reader across automatic SOLIDWORKS catalogue workers",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A14",
+        "SolidWorksResidentReader",
+        "SolidWorksNativeSemanticRepair"
+      ],
+      "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md",
+      "Branch": "codex/solidworks-catalogue-resident",
+      "Exit": "Installed kit run solidworks shares one owned SDK reader across controller rescan and authoring decode jobs, preserves receipt and output parity, closes on pause or exit, and records current combined process and live native workflow outcomes with honest coverage limits",
+      "Blocker": "Depends on PR461; combined CLI process and licensed native verification pending; current-head CI and configured review pending",
+      "ExternalResource": "Task owner alone uses the existing exclusive SOLIDWORKS oracle ownership protocol"
     }
   ],
   "Dependencies": {
