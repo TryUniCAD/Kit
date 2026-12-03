@@ -4,6 +4,9 @@ from convert.adapters.solidworks.Container.Archive import ContainerMo
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Container.Format import KPartitionStream
 from convert.adapters.solidworks.Core.Native import NativeModel
+from convert.adapters.solidworks.Core.TypedResolved.BindEmptyMaster import (
+    BindEmptyMaster,
+)
 from convert.adapters.solidworks.Core.TypedResolved.BindExtrude import (
     BindDepth,
     BindExtrude,
@@ -134,4 +137,8 @@ def BindSavedPrism(
     if Expected is None:
         raise ValueError("the typed profile cannot reconstruct its expected prism")
     CheckSavedPrism(Geometry, Expected)
-    return ReplaceValue(Typed, saved_blind_body=Record)
+    return ReplaceValue(
+        Typed,
+        features=BindEmptyMaster(Typed.features, LinkValue),
+        saved_blind_body=Record,
+    )
