@@ -2342,6 +2342,23 @@
       "Exit": "Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured",
       "Blocker": "Current-head CI, configured review and hosted cost verification pending; native project access lacks read:project",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/455"
+    },
+    {
+      "Id": "SolidWorksNativeSemanticRepair",
+      "Name": "Repair native feature and sketch semantic verification",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A14"],
+      "Source": "Documentation/Changes/Research/Automation/SolidWorksSemanticProjection.md",
+      "Branch": "codex/solidworks-native-semantics",
+      "Exit": "Recorded P03 and generated polygon candidates pass fresh controlled native semantic verification and process regressions retain negative coverage",
+      "Blocker": "Conflict repair against main c1dc7a0f593939302bd40912c0a3aedcaec06d4e regenerates the combined planning sources; fresh hosted CI and configured current-head review pending; merge-group acceptance deferred because requester Stephen316 has verified write permission and repository policy requires an administrator merge request; native project connector unavailable",
+      "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/459",
+      "Verification": "Code revision 7032f9d7d5766b4a5d86235fcab8a06cd585e325 passed 3 native cases, all 5 edit/save/fresh-reopen cycles and healthy controls with zero semantic gaps; 56 distinct process regressions passed after fixture repairs; evidence in re/solidworks/measurements/2026/AutomationSemantics/Acceptance703"
     }
   ],
   "Dependencies": {

@@ -8,7 +8,7 @@ def SavedBodyRules(
     return (
         NativeField(
             "Branch",
-            "cmgr_f658",
+            "resolved_saved_layout",
             BodyValue=SavedFields,
             OtherValue=ColdFields,
             ModeValue="Context",
