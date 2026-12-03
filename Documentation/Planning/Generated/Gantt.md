@@ -193,6 +193,8 @@ flowchart LR
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
   SolidWorksNativeSemanticRepair["SolidWorksNativeSemanticRepair: Repair native feature and sketch semantic verification"]
   A14 --> SolidWorksNativeSemanticRepair
+  SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
+  A14 --> SavedEditReaderRepair
 ```
 
 Source gates and detailed child prerequisites remain binding.

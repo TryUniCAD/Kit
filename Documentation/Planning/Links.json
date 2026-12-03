@@ -2359,6 +2359,22 @@
       "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/459",
       "Verification": "Code revision 7032f9d7d5766b4a5d86235fcab8a06cd585e325 passed 3 native cases, all 5 edit/save/fresh-reopen cycles and healthy controls with zero semantic gaps; 56 distinct process regressions passed after fixture repairs; evidence in re/solidworks/measurements/2026/AutomationSemantics/Acceptance703"
+    },
+    {
+      "Id": "SavedEditReaderRepair",
+      "Name": "Repair native saved blind prism reader",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A14"],
+      "Source": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md",
+      "Branch": "codex/solidworks-saved-edit-fix-20261203",
+      "Exit": "All 20 formerly failing native saves retain exact typed dimensions sketch semantics and body geometry through independent saved edit reopen measurements while stale partitions remain unbound",
+      "Blocker": "Fresh licensed replay and current revision publication gates running",
+      "DeliveryPR": "pending scoped repair delivery",
+      "Verification": "80 original campaign comparisons pass and 20 substituted partitions remain unbound at production source 986fd63; native verification in progress"
     }
   ],
   "Dependencies": {
