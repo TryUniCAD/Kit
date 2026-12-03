@@ -27,3 +27,8 @@ GitHub rejected queue enrollment because that review was stale after the merge b
 Current main `1265e8fe8dabdbb3f765c23c8aab69f2afd92aab` is integrated, preserving its semgrep update and the SBOM repair.
 Fresh integrated-head CI and approval remain required before actual enrollment.
 See the [merge-base approval gotcha](../../../Gotchas/Ci/Scheduling/ReviewApprovalMergeBase.md).
+
+PR #453 subsequently moved independent queue scans behind shared workload admission and added PR policy validation.
+That main integration retains both PR policy validation and SBOM CLI compatibility, both task claims and regenerated planning views.
+The two SBOM consumers keep their shared script and inherit the independent admission dependency.
+Fresh integrated-head checks, approval and complete queue acceptance remain pending.

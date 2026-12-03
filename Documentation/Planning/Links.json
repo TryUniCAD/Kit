@@ -2174,6 +2174,24 @@
       "IntegrationBase": "075bb51f35f79de903add5ec72c8bb2eedb809a0"
     },
     {
+      "Id": "QueueScannerConcurrency20261203",
+      "Name": "Start independent queue security scans alongside test planning",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/Scheduling/ConcurrentQueueScans.md",
+      "Branch": "fix/ci-speed-20261203",
+      "Exit": "Current-head PR CI and configured approval; candidate acceptance measured separately",
+      "Blocker": "Native project sync unavailable: credential lacks read:project; remote validation pending",
+      "ExternalResource": "No vendor oracle; independent of PR435 scanner compatibility repair",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/453",
+      "VerificationRevision": "d37e5dd89",
+      "Verification": "Planning generation and freshness, scoped formatting and diff checks pass; remote process checks and configured approval pending"
+    },
+    {
       "Id": "SbomCliQueue20261203",
       "Name": "Repair locked CycloneDX command compatibility before queue enrollment",
       "Status": "active",
@@ -2197,6 +2215,12 @@
         "PreviousHead": "06ecf9a47d561b2f7796a796445cda041309728b",
         "IntegratedMain": "1265e8fe8dabdbb3f765c23c8aab69f2afd92aab",
         "Reason": "GitHub rejected queue enrollment because the configured bot review was stale after a merge-base change despite matching the PR head",
+        "Remaining": "Fresh integrated-head CI and approval; complete queue acceptance remains required"
+      },
+      "QueueConcurrencyIntegration": {
+        "PreviousHead": "858235fb78c2e103fe6e81bbe3708f767b76cae9",
+        "IntegratedMain": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
+        "Reason": "PR453 added independent queue admission and PR policy validation; preserve both new PR gates and both planning claims",
         "Remaining": "Fresh integrated-head CI and approval; complete queue acceptance remains required"
       }
     }
