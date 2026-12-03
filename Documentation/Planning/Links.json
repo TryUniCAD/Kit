@@ -2373,7 +2373,7 @@
       "Branch": "codex/solidworks-saved-edit-fix-20261203",
       "Exit": "All 20 formerly failing native saves retain exact typed dimensions sketch semantics and body geometry through independent saved edit reopen measurements while stale partitions remain unbound",
       "Blocker": "Fresh licensed replay and current revision publication gates running",
-      "DeliveryPR": "pending scoped repair delivery",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/464",
       "Verification": "80 original campaign comparisons pass and 20 substituted partitions remain unbound at production source 986fd63; native verification in progress"
     }
   ],
