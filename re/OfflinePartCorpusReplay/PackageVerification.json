@@ -1,13 +1,14 @@
 {
   "status": "package_integrity_passed",
-  "verification_tool_sha256": "2fb6e92e98f80bf23e544ca024696d5ff327e3cc05bc23464b692adb4d729145",
+  "verification_tool_sha256": "5cd1f9fbee2b347ea69fe5dabd9ad20818525ca21d06e08c91537d29617172e9",
   "python": "3.14.6 (main, Jul 23 2026, 14:51:00) [Clang 22.1.3 ]",
   "members": 166,
   "documents": 79,
   "receipts": 79,
+  "sources": 79,
   "partial_fallback": 0,
   "archive_sha256": "59d098a53369aca507667ce7c8581a997b1fd93f26a156eb2483c2b9dc5b885e",
-  "seconds": 5.182541667018086,
+  "seconds": 4.875881582964212,
   "native_acceptance": "not established",
   "portable_complete": false
 }

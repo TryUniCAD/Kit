@@ -23,12 +23,14 @@ if not archive.stat().st_size == index['size_bytes']:
     raise ValueError('Package integrity check failed at verification step 20')
 if not hashlib.sha256(archive.read_bytes()).hexdigest() == index['sha256']:
     raise ValueError('Package integrity check failed at verification step 21')
-assets = {entry['path']: entry for fmt in ('solidworks', 'fusion') for entry in selection[fmt]}
-if not len(assets) == 79:
+selected = [entry for fmt in ('solidworks', 'fusion') for entry in selection[fmt]]
+assets = {entry['path']: entry for entry in selected}
+if not len(assets) == len(selected) == 79:
     raise ValueError('Package integrity check failed at verification step 23')
 seen = set()
 documents = {}
 receipts = {}
+sources = set()
 with zstd.open(archive, 'rb') as compressed, tarfile.open(fileobj=compressed, mode='r|') as reader:
     for member in reader:
         if not (member.isfile() and member.name in expected and (member.name not in seen)):
@@ -57,6 +59,9 @@ with zstd.open(archive, 'rb') as compressed, tarfile.open(fileobj=compressed, mo
                 raise ValueError('Package integrity check failed at verification step 44')
             if not value['source'] == assets[value['source']['path']]:
                 raise ValueError('Package integrity check failed at verification step 45')
+            if value['source']['path'] in sources:
+                raise ValueError('Duplicate selected source in package receipts')
+            sources.add(value['source']['path'])
             if not value['sdk_revision'] == selection['sdk_revision']:
                 raise ValueError('Package integrity check failed at verification step 46')
             if not value['corpus_revision'] == selection['corpus_revision']:
@@ -73,4 +78,6 @@ if not len(documents) == len(receipts) == 79:
     raise ValueError('Package integrity check failed at verification step 53')
 if not documents == receipts:
     raise ValueError('Package integrity check failed at verification step 54')
-print(json.dumps({'status': 'package_integrity_passed', 'verification_tool_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'python': sys.version, 'members': len(seen), 'documents': len(documents), 'receipts': len(receipts), 'partial_fallback': 0, 'archive_sha256': index['sha256'], 'seconds': time.perf_counter() - started, 'native_acceptance': 'not established', 'portable_complete': False}, indent=2))
+if not sources == set(assets):
+    raise ValueError('Package receipts do not cover every selected source')
+print(json.dumps({'status': 'package_integrity_passed', 'verification_tool_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'python': sys.version, 'members': len(seen), 'documents': len(documents), 'receipts': len(receipts), 'sources': len(sources), 'partial_fallback': 0, 'archive_sha256': index['sha256'], 'seconds': time.perf_counter() - started, 'native_acceptance': 'not established', 'portable_complete': False}, indent=2))

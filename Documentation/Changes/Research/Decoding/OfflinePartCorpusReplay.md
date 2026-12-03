@@ -98,3 +98,12 @@ The [planning input limit](../../../Gotchas/Research/Planning/PlanningReviewInpu
 No review limit, CI assertion or acceptance gate changed.
 
 The replay and gap inventory bind the original SDK baseline. PR #459 later merged at `3148537f5ee87f0a9e867386b6090f41a911e7a9`; its changed adapters were not rerun by this campaign.
+
+## Exact source coverage repair
+
+The package verifier now rejects duplicate selection entries and repeated receipt source paths.
+It requires the receipt source set to equal the selected source set.
+The original archive passes with 79 unique sources; its bytes are unchanged.
+[Process evidence](../../../../re/OfflinePartCorpusReplay/SourceCoverageChecks.json) records a consistently rehashed package containing 79 named copies of one valid pair passing the previous verifier and failing the repair in normal and optimized Python.
+Duplicate selection entries also fail in both modes.
+The [source coverage gotcha](../../../Gotchas/Research/Readers/Qualification/PackageCountsDoNotProveSourceCoverage.md) records why document counts and member hashes alone are insufficient.

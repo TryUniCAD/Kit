@@ -55,6 +55,9 @@ python3.14 re/OfflinePartCorpusReplay/Verify.py
 [Refusal checks](PackageRefusals.json) rejected a deliberately wrong archive digest in normal and optimized Python processes.
 
 The verifier checks compressed and member hashes, member types and sizes, all receipt fingerprints, source identities, strict options and retained research markers.
+It rejects duplicate selection entries and repeated receipt source paths, then requires exact coverage of all 79 selected sources.
+[SourceCoverageChecks.json](SourceCoverageChecks.json) records the original archive passing and a consistently rehashed duplicate-source package passing the previous verifier but failing the repaired verifier in normal and optimized Python.
+Duplicate selection entries are also refused in both modes.
 It does not replace the independently recorded typed reconstruction or native acceptance.
 
 ## Ten-file timing baseline

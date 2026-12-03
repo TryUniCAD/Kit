@@ -14,12 +14,13 @@
       "Source": "Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md",
       "Branch": "feat/cad-decoding-campaign-20261203",
       "Exit": "79 strict outcomes and bound receipts; published data; current-head CI and approval",
-      "Blocker": "CI/review pending; full semantics and native qualification open",
+      "Blocker": "Source-coverage review repair verified locally; current-head CI and configured approval pending; full semantics and native qualification open",
       "Evidence": "re/OfflinePartCorpusReplay/Result.json",
       "VerificationRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "Boundary": "Offline replay and gap inventory; no format rule or support claim",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460",
-      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOQUMY"
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOQUMY",
+      "ReviewRepairEvidence": "re/OfflinePartCorpusReplay/SourceCoverageChecks.json"
     },
     {
       "Id": "OfflinePartReplayDecode",
