@@ -21,3 +21,9 @@ Automatic approval review rejected the local policy-test invocation as prohibite
 Current-head hosted checks, review and native queue acceptance remain pending.
 The owning planning record is `SbomCliQueue20261203` in `Documentation/Planning/Links.json`.
 Native project synchronization is pending because the available credential lacks project access.
+
+The initial repair head `06ecf9a47d561b2f7796a796445cda041309728b` passed all 73 visible PR checks and received configured approval.
+GitHub rejected queue enrollment because that review was stale after the merge base changed.
+Current main `1265e8fe8dabdbb3f765c23c8aab69f2afd92aab` is integrated, preserving its semgrep update and the SBOM repair.
+Fresh integrated-head CI and approval remain required before actual enrollment.
+See the [merge-base approval gotcha](../../../Gotchas/Ci/Scheduling/ReviewApprovalMergeBase.md).

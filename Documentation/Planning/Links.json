@@ -2192,7 +2192,13 @@
       "Failure": "CycloneDX SBOM and Grype reject removed --outfile argument before scanning",
       "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/47071975064/job/144134096451",
       "Verification": "Pinned uv 0.12.5 and Python 3.11.15 installed cyclonedx-bom 9.0.0 from the frozen lock; shared production script generated schema-validated CycloneDX 1.6 JSON with the locked runtime component in 3.46 seconds",
-      "LocalPolicyChecks": "Not run: automatic approval review rejected the local policy-test invocation as prohibited unit tests; existing remote CI remains enabled"
+      "LocalPolicyChecks": "Not run: automatic approval review rejected the local policy-test invocation as prohibited unit tests; existing remote CI remains enabled",
+      "ApprovalRefresh": {
+        "PreviousHead": "06ecf9a47d561b2f7796a796445cda041309728b",
+        "IntegratedMain": "1265e8fe8dabdbb3f765c23c8aab69f2afd92aab",
+        "Reason": "GitHub rejected queue enrollment because the configured bot review was stale after a merge-base change despite matching the PR head",
+        "Remaining": "Fresh integrated-head CI and approval; complete queue acceptance remains required"
+      }
     }
   ],
   "Dependencies": {
