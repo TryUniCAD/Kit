@@ -16,8 +16,9 @@ from pytest import mark as TestMark
 
 
 # separate native worker processes must recover saved results and refuse abandoned partial work
-@TestMark.parametrize("IsInterrupted", (False, True))
-def CheckRecovery(TmpPath: FilePath, IsInterrupted: bool) -> None:
+@TestMark.parametrize("FirstMode", ("record", "interrupt", "unstate"))
+@TestMark.parametrize("RequestKind", ("same", "output", "revision", "application"))
+def CheckRecovery(TmpPath: FilePath, FirstMode: str, RequestKind: str) -> None:
     RootPath = FilePath(__file__).resolve().parents[3]
     ScriptPath = FilePath(__file__).with_name("RecoveryEntry.py")
     Environment = {**KEnvironment, "HOME": str(TmpPath), "USERPROFILE": str(TmpPath)}
@@ -26,7 +27,7 @@ def CheckRecovery(TmpPath: FilePath, IsInterrupted: bool) -> None:
             KPythonPath,
             str(ScriptPath),
             str(RootPath),
-            "interrupt" if IsInterrupted else "record",
+            FirstMode,
         ),
         env=Environment,
         capture_output=True,
@@ -34,20 +35,23 @@ def CheckRecovery(TmpPath: FilePath, IsInterrupted: bool) -> None:
         timeout=30,
         check=False,
     )
-    assert First.returncode == (7 if IsInterrupted else 0), First.stderr
+    assert First.returncode == (0 if FirstMode == "record" else 7), First.stderr
     Second = RunProcess(
-        (KPythonPath, str(ScriptPath), str(RootPath), "retry"),
+        (KPythonPath, str(ScriptPath), str(RootPath), "retry", RequestKind),
         env=Environment,
         capture_output=True,
         text=True,
         timeout=30,
         check=False,
     )
-    assert Second.returncode == (1 if IsInterrupted else 0), Second.stderr
-    if IsInterrupted:
+    IsBlocked = FirstMode != "record" and RequestKind != "application"
+    assert Second.returncode == (1 if IsBlocked else 0), Second.stderr
+    if IsBlocked:
         assert "owner recovery" in Second.stderr
     else:
-        assert LoadJson(Second.stdout)["recorded"] is True
-        assert (
-            LoadJson(First.stdout)["directory"] == LoadJson(Second.stdout)["directory"]
-        )
+        assert LoadJson(Second.stdout)["recorded"] is (RequestKind == "same")
+        if FirstMode == "record":
+            assert (
+                LoadJson(First.stdout)["directory"]
+                == LoadJson(Second.stdout)["directory"]
+            ) is (RequestKind == "same")

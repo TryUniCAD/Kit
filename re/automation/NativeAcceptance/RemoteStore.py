@@ -14,6 +14,7 @@ import os
 import re
 
 from NativeAcceptance.Records import FileHash, LockEndpoint, ReadJson, WriteJson
+from NativeAcceptance.RemoteRecovery import CheckRecovery
 
 
 # durable request identities and exclusive host locks preserve the original decoder recovery discipline
@@ -54,6 +55,7 @@ def StoredRun(request):
                     )
             recorded = True
         else:
+            CheckRecovery(root, request["application"])
             WriteJson(
                 directory / "Request.json",
                 {

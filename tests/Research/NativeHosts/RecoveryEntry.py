@@ -19,7 +19,17 @@ def RunRecovery() -> None:
     KImportPaths.insert(0, str(RootPath / "re/automation"))
     Store = RunScript(str(RootPath / "re/automation/NativeAcceptance/RemoteStore.py"))
     Request = {"run_id": "a" * 64, "revision": "b" * 40, "application": "solidworks"}
+    if len(KArguments) > 3:
+        if KArguments[3] == "output":
+            Request["run_id"] = "c" * 64
+        elif KArguments[3] == "revision":
+            Request["revision"] = "d" * 40
+        elif KArguments[3] == "application":
+            Request["application"] = "fusion"
     with Store["StoredRun"](Request) as (Directory, IsRecorded):
+        if KArguments[2] == "unstate":
+            (Directory / "State.json").unlink()
+            ExitProcess(7)
         if KArguments[2] == "interrupt":
             ExitProcess(7)
         if not IsRecorded:
