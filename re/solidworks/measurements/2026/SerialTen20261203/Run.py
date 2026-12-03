@@ -11,7 +11,7 @@ sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 're/automation'), str(ROOT / 're')
 
 SOURCE = 're/solidworks/measurements/2026/AutomationSemantics/Acceptance703/Writer/reconstruction.SLDPRT'
 DEPTHS = (2.37, 3.83, 5.29, 7.61, 11.47, 13.93, 17.89, 23.41, 31.67, 43.19)
-OUTPUT = ROOT / '.rescratch/SerialTen'
+OUTPUT = ROOT / '.rescratch/SerialTenRetry01'
 
 
 def write(path, value):
@@ -81,6 +81,7 @@ def main():
     from convert import open_document
     from EncoderRoundTrip.Pipeline import run_round_trip
     from EncoderRoundTrip.Receipts import attach_receipt
+    from EncoderRoundTrip.Solidworks import reconstruct
     from NativeAcceptance.VerifyBatch import VerifyBatch
     from SolidworksReadClient import SolidworksReadClient
 
@@ -95,6 +96,7 @@ def main():
         'kind': 'native', 'format': 'sldprt', 'prefix_hex': raw[:16].hex(),
         'producer': 'kit', 'capture_authorship': 'kit_generated', 'split': 'discovery'}]})
     document = open_document(raw, source_format='solidworks.sldprt', strict=True)
+    document = reconstruct(document, str(OUTPUT / 'SourceShape.SLDPRT'))
     sketch, = document.sketches
     by_id = {entity.id: entity for entity in sketch.entities}
     loop, = sketch.closed_profile_entity_ids
