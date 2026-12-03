@@ -1,5 +1,6 @@
 from dataclasses import replace as Replace
 from math import dist as Distance
+from math import ulp as FloatUlp
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Core.Native import NativeDimension
@@ -62,7 +63,10 @@ def CheckDistParam(
         "typed scalar owns the existing public dimension",
     )
     RequireArch(
-        Dimension.value_mm, RowValue["metres"] * 1000, "canonical millimetre value"
+        abs(Dimension.value_mm - RowValue["metres"] * 1000)
+        <= max(FloatUlp(Dimension.value_mm), FloatUlp(RowValue["metres"] * 1000)),
+        True,
+        "canonical millimetre value within one floating conversion step",
     )
 
 

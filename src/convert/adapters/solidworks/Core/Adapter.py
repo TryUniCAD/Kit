@@ -2348,7 +2348,13 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
 
     Model = WithTypedNative(Model, Archive)
     Generation = ContainerMo(Archive.streams)
-    Ordinary = ReadRectSupport(Model, ConfigData, Resolved, Generation)
+    Ordinary = ReadRectSupport(
+        Model,
+        ConfigData,
+        Resolved,
+        Generation,
+        Archive.get(ConfigStream + "-ModelHeader"),
+    )
     Decoded = ReadCutArchive(
         Ordinary, ConfigData, Resolved, Generation, ConfigStream, SelectedStream
     )

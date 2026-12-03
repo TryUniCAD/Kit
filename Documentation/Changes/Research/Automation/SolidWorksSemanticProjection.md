@@ -18,13 +18,21 @@ A missing sketch or support retains a diagnostic.
 The ordinary writer already defines this implicit direction in its supported neutral input contract.
 
 Use the existing research reader commands and `api compare solidworks` command.
-No production writer, file grammar, CLI option, numerical tolerance or acceptance flag changes.
+No production writer, CLI option or acceptance flag changes.
 Offline comparison never establishes live native acceptance.
+
+Native-saved rectangle readback now seeds the existing profile reader from a complete typed configuration graph.
+This handles saved scene variants without relaxing the configuration grammar or alias counter checks.
+Unsupported or incomplete graphs retain the existing fallback.
+Recovered typed profiles restore origin references, distance operands, base-boss intent and active body association together.
+Exact scalar ownership remains required.
+Millimetre scalar corroboration permits one floating conversion step between the same metre value and its public decimal projection.
 
 ## Verification
 
 The original campaign measured P03 and two seven-line polygon candidates on SOLIDWORKS executable build `34.4.1.1011`.
 All three recorded rebuilt observations now compare with zero semantic gaps using the corrected projection.
+All three retained vendor-saved edits also compare with zero semantic gaps after the production reader repair.
 Fresh licensed reruns and process regression results are recorded with the delivery evidence when available.
 The process regression fixtures retain their measured input hashes and original observation digests.
 Regression cases cover real decoding, installed CLI comparison and deliberately damaged observations.

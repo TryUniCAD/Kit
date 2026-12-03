@@ -1,6 +1,6 @@
 from dataclasses import dataclass as Dataclass
 
-from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
+from convert.adapters.solidworks.Resolved.ReadRectMap import ReadRectMap
 from convert.adapters.solidworks.Container.Archive import ArchiveError
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor
@@ -79,9 +79,14 @@ def TryRectBoss(
 
 
 # a typed rectangle must own the contour and reach the surrounding feature boundary
-def ReadRectPart(ConfigData: bytes, Resolved: bytes, Generation: int) -> RectanglePart:
-    ConfigMap, MapWalk = ReadOrdinaryMap(ConfigData, Generation)
-    HasAtom = MapWalk["atom_count"] == 1
+def ReadRectPart(
+    ConfigData: bytes,
+    Resolved: bytes,
+    Generation: int,
+    *,
+    HeaderData: bytes | None = None,
+) -> RectanglePart:
+    ConfigMap, HasAtom, EmptyRegions = ReadRectMap(ConfigData, Generation, HeaderData)
     Cursor = OpenResolved(Resolved, ConfigMap, 19 if HasAtom else 18)
     System = ReadSysPrefix(Cursor)
     Origin = ReadOrigin(Cursor, Generation)
@@ -125,8 +130,6 @@ def ReadRectPart(ConfigData: bytes, Resolved: bytes, Generation: int) -> Rectang
         Directions,
         Origin,
         BossValue,
-        IsSketchOnly=MapWalk["atom_count"] == 0
-        and EndKind == "resolved_list_end"
-        and not MapWalk["regions"],
+        IsSketchOnly=not HasAtom and EndKind == "resolved_list_end" and EmptyRegions,
         IsTerminalBaseBoss=BossValue is not None,
     )

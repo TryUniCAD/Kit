@@ -19,6 +19,24 @@
       "application_build": "34.4.1",
       "load_errors": [],
       "load_warnings": []
+    },
+    "SavedWidth": {
+      "native_source_sha256": "77021787d533128e5b39df379260cbcb5ece2857d1b3fe4bc2f5ee439cce965a",
+      "snapshot_sha256": "52037d227c0ffc352f27f12c5b571303040c2ecfae4c95932aeb0f3f681a6edf",
+      "application_build": "34.4.1",
+      "scope": "Native-saved controlled edit and its measured geometry; offline process regression only"
+    },
+    "SavedHeight": {
+      "native_source_sha256": "ca23e4a5d62020b02a69d1f4a3ed5a0329a0ab6fe207e9fd16e8b4b01d728af5",
+      "snapshot_sha256": "4b71d6150f745f3cb4293623b7e387236c7329b8664699b466afd1ecf63e26d9",
+      "application_build": "34.4.1",
+      "scope": "Native-saved controlled edit and its measured geometry; offline process regression only"
+    },
+    "SavedDepth": {
+      "native_source_sha256": "b4b8ec661f2e07de7b9c98c6cf52b31de78ade8cd584aeba1591cd9117c29831",
+      "snapshot_sha256": "57efe52903add1450f17fb257a43fd0384a96c6fb59e4adae82298e989c7474b",
+      "application_build": "34.4.1",
+      "scope": "Native-saved controlled edit and its measured geometry; offline process regression only"
     }
   }
 }

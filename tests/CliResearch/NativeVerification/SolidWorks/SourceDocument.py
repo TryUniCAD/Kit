@@ -16,7 +16,13 @@ def SourceDocument(TmpPath: FilePath, SourceName: str) -> FilePath:
         SourcePath = BuildColdSource(TmpPath, RootPath, InputsPath)
         Result = RunEncoder(TmpPath, "solidworks", SourcePath, OutputPath, "12.19")
     else:
-        AssetPath = "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-a.SLDPRT"
+        AssetPath = (
+            "re/solidworks/measurements/2026/AutomationSemantics/"
+            + SourceName
+            + ".SLDPRT"
+            if SourceName.startswith("Saved")
+            else "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-a.SLDPRT"
+        )
         Result = DirectReader(
             TmpPath,
             "SolidworksReader.py",
