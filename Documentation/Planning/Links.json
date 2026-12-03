@@ -2186,7 +2186,10 @@
       "Branch": "fix/ci-speed-20261203",
       "Exit": "Current-head PR CI and configured approval; candidate acceptance measured separately",
       "Blocker": "Native project sync unavailable: credential lacks read:project; remote validation pending",
-      "ExternalResource": "No vendor oracle; independent of PR435 scanner compatibility repair"
+      "ExternalResource": "No vendor oracle; independent of PR435 scanner compatibility repair",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/453",
+      "VerificationRevision": "d37e5dd89",
+      "Verification": "Planning generation and freshness, scoped formatting and diff checks pass; remote process checks and configured approval pending"
     }
   ],
   "Dependencies": {
