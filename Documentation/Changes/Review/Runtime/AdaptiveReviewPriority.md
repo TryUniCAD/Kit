@@ -23,3 +23,8 @@ CI at `e3b81f88d6fe36391ac18445df1eab02a43f5f59` rejected the expanded fixture's
 The fixture now declares its truncated documentation and verifies that a forged complete-input claim is rejected.
 The trusted coverage validator remains unchanged.
 [Failed process run](https://github.com/TryUniCAD/Kit/actions/runs/47086031220/job/144182366901).
+
+Review run `47086091425` failed publication because its selected head or live base changed.
+The revision guard remained effective; the failure did not establish a model-budget failure.
+Current main was integrated and planning outputs regenerated to resolve generated-file conflicts.
+[Fork mention admission](../../../Gotchas/Review/ForkMentionsAreIgnored.md) explains the separate missing acknowledgement on PR #449.
