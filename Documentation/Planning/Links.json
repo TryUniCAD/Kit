@@ -2363,7 +2363,7 @@
     {
       "Id": "SavedEditReaderRepair",
       "Name": "Repair native saved blind prism reader",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "Stephen316",
       "Agent": "Codex /root",
       "Runner": "OpenAI",
@@ -2372,9 +2372,9 @@
       "Source": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md",
       "Branch": "codex/solidworks-saved-edit-fix-20261203",
       "Exit": "All 20 formerly failing native saves retain exact typed dimensions sketch semantics and body geometry through independent saved edit reopen measurements while stale partitions remain unbound",
-      "Blocker": "Fresh licensed replay and current revision publication gates running",
+      "Blocker": "Bounded reader repair has revision-bound native evidence; current delivery head CI and review gates remain separate; broader conversion and merge-group acceptance remain unqualified",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/464",
-      "Verification": "80 original campaign comparisons pass and 20 substituted partitions remain unbound at production source 986fd63; native verification in progress"
+      "Verification": "At unchanged production source 986fd63, all 20 failed controls and 4 newly native-built held-outs pass fresh native comparisons plus 24 driving edit/save/reopen cycles with 6 healthy control pairs; 80 prior comparisons and 20 stale-partition refusals pass; 2 public CLI decode/comparison pairs pass; exact hashes and batch revisions in re/solidworks/measurements/2026/SavedEditRepair/Acceptance.json"
     }
   ],
   "Dependencies": {

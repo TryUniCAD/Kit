@@ -21,7 +21,7 @@ The existing public SDK and CLI commands require no new option.
 The [source and verification record](../../../../../re/solidworks/measurements/2026/SavedEditRepair/README.md) records the exact source anchors and replay procedure.
 The original campaign's 80 initial and saved-edit comparisons now pass against their retained native measurements.
 All 20 deliberate different-partition substitutions remain unbound.
-These are offline comparisons; fresh licensed verification is recorded separately when completed.
+Fresh licensed verification passes all 24 cases, including all 20 formerly failing saves and four newly native-built held-out controls. All 24 driving edits, saves and fresh reopens pass, with six healthy before/after control pairs. Two public CLI decode/comparison pairs also pass.
 The first long native batch stopped after 19 passing cases when Windows reused an earlier process identifier.
 Both controls remained healthy; the incomplete batch is retained separately.
 The runner now uses four models per independently bracketed batch with the existing fresh-process guard enabled.

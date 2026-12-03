@@ -1,7 +1,7 @@
 # Saved edit reader repair
 
 The repaired reader passes all 80 original campaign comparisons and refuses all 20 deliberately substituted saved partitions.
-Fresh licensed verification is running separately and is not included in that offline result.
+Fresh licensed verification also passes all 24 cases: the 20 formerly failing saves and four independently native-built triangle/notched controls, including all 24 driving edit/save/fresh reopen cycles. All six before/after control pairs are healthy.
 
 ## Rule and source
 
@@ -43,6 +43,8 @@ It retains saved edits before temporary measurement cleanup.
 
 The fixture pair is copied exactly from campaign Run01 Case02 and Run10 Case04 saved inputs, with their fresh native reopen snapshots.
 Both omit `BODY_MATCH` with manager suffix 1 and extra metadata.
+Both also share atom ID 101, producer/modifier ID 32 and equal archive match words 1745.
+Their different depths therefore test the geometry guard independently of those identity words.
 They are regression inputs rather than independent held-outs.
 The new triangle and notched profiles are held out from rule derivation.
 The complete suite discovers the CLI and SDK regressions through its existing merge-queue planning and shard path.
@@ -56,3 +58,11 @@ Its before and after controls were healthy and its SDK inventory was unchanged.
 The overall batch failed the existing fresh-process guard and is not reported as full acceptance.
 The retry preserves that guard and uses six independently bracketed four-model batches.
 The production reader source is unchanged during these runs.
+
+## Final acceptance evidence
+
+[Acceptance.json](Acceptance.json) binds the exact 20 original failed input hashes, unchanged production source, six native batch revisions, 48 initial/saved comparisons and independent held-out calculations.
+[LiveNativeManifest.json](LiveNativeManifest.json) indexes every retained live measurement and saved input.
+Home paths are scrubbed in published JSON and logs; the manifest records both original and retained digests. Runtime receipt references retain their original digests. Native CAD bytes are unchanged.
+`Pack.py SOURCE TARGET.tar.xz` performs that allowlisted evidence packaging. No vendor software is included.
+The full suite regressions retain the normal merge-queue planning and execution path. PR CI, current-head review and merge-group acceptance remain independently required.
