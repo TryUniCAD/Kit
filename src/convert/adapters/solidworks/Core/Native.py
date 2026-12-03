@@ -1168,6 +1168,7 @@ class NativeFeature:
     data: bytes = b""
     class_name: str = ""
     native_stream: str = ResolvedFeaturesStream
+    EmptySheetMetalMaster: bool = False
 
 
 # this definition exists because focused behavior needs one stable owner

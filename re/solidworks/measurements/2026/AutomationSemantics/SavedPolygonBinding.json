@@ -1,0 +1,118 @@
+{
+  "base_revision": "55270b82b173452ed7ab0328123212bd278b6745",
+  "capture": {
+    "application": "solidworks",
+    "build": "34.4.1",
+    "edited_asset": "re/solidworks/measurements/2026/AutomationSemantics/SavedPolygon.SLDPRT",
+    "edited_asset_sha256": "c44e86a7e1c09e2a3d0c330ed2bc807361c1ccb57853e1626d3bb9f6fe417958",
+    "observation_sha256": "bb8b9e534b01d5d71515b228627326c255f8f3133800d22fe54959e42834b109",
+    "observation_selection": "edits[0].measured",
+    "retained_measurement": "tests/CliResearch/NativeVerification/SolidWorks/SavedPolygon.json",
+    "retained_measurement_sha256": "7210beb9d73fbdfee7cd2a2100b4be2e6aea74310e131467e0c3513ce932fef2"
+  },
+  "resolved_layout": {
+    "manager_stream": "Contents/CMgr",
+    "f658": 0,
+    "configuration_stream": "Contents/Config-0",
+    "resolved_stream": "Contents/Config-0-ResolvedFeatures",
+    "configuration_map_counter": 122,
+    "resolved_inherited_map_base": 122,
+    "resolved_final_map_counter": 302,
+    "resolved_root_count": 19,
+    "resolved_suffix": null,
+    "configuration_report": {
+      "completed": true,
+      "missing_schemas": [],
+      "provisional_schemas": []
+    },
+    "resolved_report": {
+      "completed": true,
+      "missing_schemas": [],
+      "provisional_schemas": []
+    },
+    "writer_admission": "WriteResolMut still requires cmgr_f658 to equal int(WriteSource)."
+  },
+  "configured_body": {
+    "profile_id": 18,
+    "boss_id": 19,
+    "atom_id": 101,
+    "atom_producer": 19,
+    "atom_last_modifier": 19,
+    "atom_span": {
+      "stream": "Contents/Config-0",
+      "offset": 3062,
+      "length": 100
+    },
+    "archive_match_words": {
+      "f180": 2285,
+      "f1b0": 2285
+    },
+    "partition_span": {
+      "stream": "Contents/Config-0-Partition",
+      "offset": 0,
+      "length": 5159
+    },
+    "kernel_body_id": 2,
+    "owned_attributes": [
+      "BODY_IN_LIGHTWEIGHT_PERM",
+      "SDL/TYSA_TRANSLUCENCY_2",
+      "SDL/TYSA_COLOUR_2",
+      "SDL/TYSA_DENSITY",
+      "BODY_RECIPE_2001",
+      "SWIMPLICITBODYNAME_ID_U",
+      "LAST_BODY_MODIFYING_FEATURE_ID",
+      "ATOM_ID_2001",
+      "ENT_TIME_STAMP_2001"
+    ],
+    "owned_identity_values": {
+      "ATOM_ID_2001": 101,
+      "LAST_BODY_MODIFYING_FEATURE_ID": 19
+    },
+    "measured_volume_mm3": 8048.6560000000045
+  },
+  "empty_master": {
+    "configuration_presence_field": "f1014",
+    "configuration_presence_value": 1,
+    "configuration_owner_field": "f1018",
+    "native_class": "moSheetMetalMaster_c",
+    "schema": 1,
+    "body_count_field": "n370",
+    "body_count": 0,
+    "body_list_field": "f358",
+    "body_list": [],
+    "archive_object_map_index": null,
+    "matching_resolved_root_count": 0,
+    "keyword_placeholder": {
+      "id": "-1",
+      "Name": "",
+      "Type": "Sheet-Metal Master"
+    },
+    "provenance": {
+      "stream": "Contents/Config-0",
+      "offset": 25310,
+      "length": 149,
+      "record_kind": "typed-empty-sheet-metal-master"
+    }
+  },
+  "offline_verification": {
+    "command": ".rescratch/NativeEnv/Scripts/python.exe -B -",
+    "pythonpath": "src;re/automation",
+    "procedure": "Read the captured asset with SldprtAdapter.read. Pass the decoded document and the selected raw native measurement to NativeAcceptance.CompareDocument.CompareDocument with application solidworks.",
+    "passed_checks": 23,
+    "total_checks": 23,
+    "unchanged_geometry_rejection": {
+      "procedure": "Read the captured archive with ReadNativeLink and BindPrismIntent. Locate the unique little-endian f58 value within the selected depth parameter span and multiply it by 1.2. Repack the compound test file in memory with BuildSldprt and reparse it with SldprtArchive.from_bytes. The serialized partition stream is byte-identical. NativePartModel leaves saved_blind_body unset. Call BindSavedPrism on the newly read altered intent to identify the exact refusal.",
+      "changed_stream": "Contents/Config-0-ResolvedFeatures",
+      "changed_offset": 10604,
+      "changed_width": 8,
+      "original_f58_m": 0.010703000000000002,
+      "altered_f58_m": 0.012843600000000002,
+      "original_typed_length_mm": 10.703000000000003,
+      "altered_file_sha256": "6d228fde21eaace44425b7ee1ff31512ffa9a30680c89b0588e46bb117ae71e8",
+      "raised": "ValueError",
+      "message": "selected partition does not match the typed blind prism",
+      "serialized_negative_fixture": true,
+      "retained_negative_fixture": false
+    }
+  }
+}

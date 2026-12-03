@@ -87,6 +87,10 @@ Production conversion does not import or invoke these research oracles.
 
 ## Scope and limitations
 
+SOLIDWORKS uses an explicit [semantic projection](SolidWorksSemanticProjection.md) between archive labels and API inventories.
+It retains authored tree order and support bindings while representing shared sketch endpoints consistently.
+Unknown features, missing entities, changed operands and ambiguous identities remain failures.
+
 The report identifies its scope as `native_source_reader_verification`.
 It compares decoded source documents with their own application observations.
 It does not qualify a new writer or a cross-format conversion.
