@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-03",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Current delivery metadata refreshed from the forge; superseded delivery records and previous observations retained PR435 merged state and PR451 queue removal refreshed after PR454; prior observations retained.",
+  "Purpose": "Current open deliveries refreshed from the forge for PR457 integration; closed and superseded delivery records retained; CI and native acceptance require separate revision bound evidence",
   "PullRequests": [
     {
       "number": 409,
@@ -473,32 +473,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/121",
       "author": "odinglyn0",
       "headBranch": "codex/solidworks-2026-native",
+      "headSha": "2a7fb7d288f489aae6ae5ff941023f12e6f7220e",
       "baseBranch": "main",
+      "baseSha": "25270455c025d33a67997d7430fe0be7394c8684",
       "state": "open",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-12-01T21:37:11Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 121,
-          "title": "feat(solidworks): build generative archives and native construction research",
-          "url": "https://github.com/TryUniCAD/Kit/pull/121",
-          "author": "odinglyn0",
-          "headBranch": "codex/solidworks-2026-native",
-          "headSha": "9e622542ab662366a47eb45f7b4761c2e5682694",
-          "baseBranch": "main",
-          "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
-      "baseSha": "25270455c025d33a67997d7430fe0be7394c8684",
-      "headSha": "2a7fb7d288f489aae6ae5ff941023f12e6f7220e",
-      "observedOn": "2026-12-03"
+      "observedOn": "2026-12-03",
+      "updatedAt": "2026-12-01T21:37:11Z"
     },
     {
       "number": 225,
@@ -879,32 +860,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/169",
       "author": "Stephen316",
       "headBranch": "codex/read-scoreboard",
-      "baseBranch": "main",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-12-02T12:46:44Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 169,
-          "title": "Score how completely both readers decode the pinned corpus",
-          "url": "https://github.com/TryUniCAD/Kit/pull/169",
-          "author": "Stephen316",
-          "headBranch": "codex/read-scoreboard",
-          "headSha": "0c738898af66a49ba43c36ddff7f19e44500f695",
-          "baseBranch": "main",
-          "baseSha": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
-          "state": "open",
-          "isDraft": true,
-          "observedOn": "2026-12-01"
-        }
-      },
-      "baseSha": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
       "headSha": "96d85c7246d1f3a3dc4ea361a661d058887b3051",
-      "observedOn": "2026-12-03"
+      "baseBranch": "main",
+      "baseSha": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
+      "state": "merged",
+      "isDraft": false,
+      "observedOn": "2026-12-03",
+      "updatedAt": "2026-12-03T10:10:05Z"
     },
     {
       "number": 405,
@@ -1362,36 +1324,17 @@
     },
     {
       "number": 340,
-      "title": "fix(solidworks): recover active partition vertex boundaries",
+      "title": "fix(solidworks): consolidate bounded partition decoding and owner research",
       "url": "https://github.com/TryUniCAD/Kit/pull/340",
       "author": "Stephen316",
       "headBranch": "codex/sw-active-partition-vertex-read",
-      "baseBranch": "codex/solidworks-2026-native",
-      "state": "open",
+      "headSha": "922727b8b8c1deffc6ddc5497c9e2da30577229e",
+      "baseBranch": "main",
+      "baseSha": "79defca7384c014dee80de9165cce0ca289c3405",
+      "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-12-01T21:31:30Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 340,
-          "title": "fix(solidworks): recover active partition vertex boundaries",
-          "url": "https://github.com/TryUniCAD/Kit/pull/340",
-          "author": "Stephen316",
-          "headBranch": "codex/sw-active-partition-vertex-read",
-          "headSha": "e363096b3180a3e9ff9da94e2fd5a6b4031e0629",
-          "baseBranch": "codex/solidworks-2026-native",
-          "baseSha": "6cf4d8a9ec216fdb82a873f5fffd3f2aa48d586b",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
-      "baseSha": "2a7fb7d288f489aae6ae5ff941023f12e6f7220e",
-      "headSha": "637f9de579df5772455fbb285d631bdb68d5412a",
-      "observedOn": "2026-12-03"
+      "observedOn": "2026-12-03",
+      "updatedAt": "2026-12-03T17:42:43Z"
     },
     {
       "number": 345,
@@ -1399,32 +1342,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/345",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-active-owner-boundary",
-      "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-12-01T18:52:47Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 345,
-          "title": "docs(research): trace the complete saved SOLIDWORKS active owner graph",
-          "url": "https://github.com/TryUniCAD/Kit/pull/345",
-          "author": "Stephen316",
-          "headBranch": "codex/sw-p03-active-owner-boundary",
-          "headSha": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
-          "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
-          "baseSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
-      "baseSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
       "headSha": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
-      "observedOn": "2026-12-03"
+      "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
+      "baseSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
+      "state": "closed",
+      "isDraft": false,
+      "observedOn": "2026-12-03",
+      "updatedAt": "2026-12-03T10:04:42Z"
     },
     {
       "number": 343,
@@ -1432,32 +1356,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/343",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-trimmed-carrier-boundary",
-      "baseBranch": "codex/sw-active-partition-vertex-read",
-      "state": "open",
-      "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
-      "updatedAt": "2026-12-01T21:30:46Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 343,
-          "title": "docs(research): trace saved SOLIDWORKS trimmed curve records",
-          "url": "https://github.com/TryUniCAD/Kit/pull/343",
-          "author": "Stephen316",
-          "headBranch": "codex/sw-p03-trimmed-carrier-boundary",
-          "headSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
-          "baseBranch": "codex/sw-active-partition-vertex-read",
-          "baseSha": "e97ece6bf26ca1163fcc24b40333b5ddcb316c4b",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
-      "baseSha": "637f9de579df5772455fbb285d631bdb68d5412a",
       "headSha": "9a67cc0a859e9ad27840b70f11e503b185807aba",
-      "observedOn": "2026-12-03"
+      "baseBranch": "codex/sw-active-partition-vertex-read",
+      "baseSha": "ad0f09ad4763e1b7f67e61dd5598d845839f9a24",
+      "state": "closed",
+      "isDraft": false,
+      "observedOn": "2026-12-03",
+      "updatedAt": "2026-12-03T10:04:50Z"
     },
     {
       "number": 348,
@@ -2211,49 +2116,46 @@
       "updatedAt": "2026-12-01T13:07:44Z"
     },
     {
-      "author": "dependabot[bot]",
-      "baseBranch": "main",
-      "baseSha": "9b7e29207209788935cc5cab29f627a40d3f1715",
-      "headBranch": "dependabot/uv/checkov-3.4.11",
-      "headSha": "dc0ccf95e1a3f2da9ee0a279797239938f2287bd",
-      "isDraft": false,
       "number": 451,
-      "state": "open",
-      "title": "chore(deps-dev): bump checkov from 3.4.8 to 3.4.11",
-      "updatedAt": "2026-12-03T09:00:23Z",
+      "title": "fix(deps-dev): bump checkov from 3.4.8 to 3.4.11",
       "url": "https://github.com/TryUniCAD/Kit/pull/451",
+      "author": "dependabot[bot]",
+      "headBranch": "dependabot/uv/checkov-3.4.11",
+      "headSha": "66c4ca077e5625f1c3e77d34dc60f955ea2c93b6",
+      "baseBranch": "main",
+      "baseSha": "f248019ec71500b1746d2d8dd9092e0d0e247bb0",
+      "state": "merged",
+      "isDraft": false,
       "observedOn": "2026-12-03",
-      "BeforeCheckovIntegration": {
-        "author": "dependabot[bot]",
-        "baseBranch": "main",
-        "baseSha": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
-        "headBranch": "dependabot/uv/checkov-3.4.11",
-        "headSha": "2efacc616c8c1a92e04d68ff9a269f18117bc064",
-        "isDraft": false,
-        "number": 451,
-        "state": "open",
-        "title": "chore(deps-dev): bump checkov from 3.4.6 to 3.4.11",
-        "updatedAt": "2026-12-03T09:00:23Z",
-        "url": "https://github.com/TryUniCAD/Kit/pull/451",
-        "observedOn": "2026-12-03"
-      },
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "queueState": "removed for merge conflict after PR454 merged; integrated-head gates pending"
+      "updatedAt": "2026-12-03T11:08:18Z"
     },
     {
-      "author": "Stephen316",
-      "baseBranch": "main",
-      "baseSha": "4b94b0f02de57558cae98832ce1f599aca3d0192",
-      "headBranch": "codex/automatic-kit-run",
-      "headSha": "07104824b17cf1c00d17a69d237486a66a55d005",
-      "isDraft": false,
       "number": 449,
-      "state": "open",
       "title": "feat(cli): automate format runs, folder comparison and native verification hosts",
-      "updatedAt": "2026-12-03T09:15:47Z",
       "url": "https://github.com/TryUniCAD/Kit/pull/449",
-      "observedOn": "2026-12-03"
+      "author": "Stephen316",
+      "headBranch": "codex/automatic-kit-run",
+      "headSha": "5d9122b65de69fecffe784ce77a7c56bddec4251",
+      "baseBranch": "main",
+      "baseSha": "9b7e29207209788935cc5cab29f627a40d3f1715",
+      "state": "closed",
+      "isDraft": false,
+      "observedOn": "2026-12-03",
+      "updatedAt": "2026-12-03T11:58:30Z"
+    },
+    {
+      "number": 457,
+      "title": "feat(cli): automate format runs, folder comparison and native verification hosts",
+      "url": "https://github.com/TryUniCAD/Kit/pull/457",
+      "author": "Stephen316",
+      "headBranch": "codex/automatic-kit-run-upstream",
+      "headSha": "b5a4b61faacd7bcb74ebdda9ee95a31315c1bd9f",
+      "baseBranch": "main",
+      "baseSha": "79defca7384c014dee80de9165cce0ca289c3405",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-03",
+      "updatedAt": "2026-12-03T15:45:43Z"
     }
   ]
 }

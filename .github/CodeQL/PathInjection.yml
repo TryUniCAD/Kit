@@ -1,0 +1,11 @@
+name: CLI path boundary preflight
+
+disable-default-queries: true
+threat-models: local
+paths-ignore:
+  - re/**
+queries:
+  - uses: security-and-quality
+query-filters:
+  - include:
+      id: py/path-injection

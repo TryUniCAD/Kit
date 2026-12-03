@@ -1,3 +1,4 @@
+from convert.Commands.Fusion.FusionCommandArgs import AddFusionMut
 from argparse import ArgumentParser
 from pathlib import Path as FilePath
 
@@ -50,36 +51,22 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
     )
     _ = Decode.add_argument("Source", type=FilePath, metavar="SOURCE")
     AddDecodeMut(Decode)
+    _ = Commands.add_parser(
+        "compare",
+        help="Cross check two decoded folders with kit compare LEFT RIGHT",
+        allow_abbrev=False,
+    )
     Candidate = Commands.add_parser(
         "prepare-fusion",
         help="Prepare an unqualified Fusion circular span candidate for measurement",
         allow_abbrev=False,
-    )
-    _ = Candidate.add_argument("Source", type=FilePath, metavar="SOURCE.json")
-    _ = Candidate.add_argument("Destination", type=FilePath, metavar="DESTINATION.f3d")
-    _ = Candidate.add_argument(
-        "--finish-mode",
-        dest="FinishMode",
-        choices=("shared", "direct-modern-v1"),
-        default="shared",
-        help="Select the generated Fusion appearance relationship",
     )
     Published = Commands.add_parser(
         "publish-fusion",
         help="Publish an exact qualified Fusion circular span candidate",
         allow_abbrev=False,
     )
-    _ = Published.add_argument("Source", type=FilePath, metavar="SOURCE.json")
-    _ = Published.add_argument("CandidatePath", type=FilePath, metavar="CANDIDATE.f3d")
-    _ = Published.add_argument("ReceiptPath", type=FilePath, metavar="RECEIPT.json")
-    _ = Published.add_argument("Destination", type=FilePath, metavar="DESTINATION.f3d")
-    _ = Published.add_argument(
-        "--evidence",
-        dest="EvidencePath",
-        type=FilePath,
-        required=True,
-        metavar="DIRECTORY",
-    )
+    AddFusionMut(Candidate, Published)
     Research = Commands.add_parser(
         "research",
         help="Run PR94 deterministic research tools from a trusted checkout",
