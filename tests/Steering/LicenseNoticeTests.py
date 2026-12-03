@@ -32,7 +32,7 @@ KSourceValue = 1
 """
 
 # malformed notice variants must remain visible because legal recognition cannot admit ordinary commentary
-KSourceCases = (
+KMitCases = (
     (KMitText + KCleanSource, ""),
     ("#!/usr/bin/env python\n" + KMitText + KCleanSource, ""),
     ((KMitText + KCleanSource).replace("\n", "\r\n"), ""),
@@ -51,6 +51,10 @@ KSourceCases = (
     (KMitText + KMitText + KCleanSource, "CMT002"),
     (KMitText + "# ordinary explanations remain forbidden\n" + KCleanSource, "CMT002"),
     (KMitText + "\nKSourceValue = 1\n", "RAT001"),
+)
+
+# historical notice cases retain strict boundaries alongside the current repository license
+KSourceCases = (
     (KNoticeText + KCleanSource, ""),
     ((KNoticeText + KCleanSource).replace("\n", "\r\n"), ""),
     (
@@ -72,7 +76,7 @@ KSourceCases = (
 
 
 # both real checker entry forms must preserve exact notice and rationale decisions outside the repository directory
-@TestMarks.parametrize("SourceText,RuleCode", KSourceCases)
+@TestMarks.parametrize("SourceText,RuleCode", KSourceCases + KMitCases)
 @TestMarks.parametrize("EntryMode", ("module", "script"))
 def CheckNoticeCli(
     TmpPath: FilePath, SourceText: str, RuleCode: str, EntryMode: str
@@ -100,7 +104,7 @@ def CheckNoticeCli(
 
 
 # actual git revisions must enforce new comment and missing rationale rules while admitting only the complete notice
-@TestMarks.parametrize("SourceText,RuleCode", KSourceCases)
+@TestMarks.parametrize("SourceText,RuleCode", KSourceCases + KMitCases)
 def CheckNoticeDiff(TmpPath: FilePath, SourceText: str, RuleCode: str) -> None:
     FixtureInfo = RepoFixture(TmpPath)
     FixtureInfo.WriteFile("Alpha.py", KCleanSource)
