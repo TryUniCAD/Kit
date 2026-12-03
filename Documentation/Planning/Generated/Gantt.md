@@ -191,6 +191,10 @@ flowchart LR
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
   OfflinePartCorpusReplay["OfflinePartCorpusReplay: Strict offline replay of existing SOLIDWORKS and Fusion part corpus"]
   A03 --> OfflinePartCorpusReplay
+  OfflinePartReplayDecode["OfflinePartReplayDecode: Decode and verify the bounded 79-file offline replay"]
+  A03 --> OfflinePartReplayDecode
+  OfflineSemanticInventory["OfflineSemanticInventory: Document missing semantics and evidence needed after offline replay"]
+  OfflinePartReplayDecode --> OfflineSemanticInventory
 ```
 
 Source gates and detailed child prerequisites remain binding.

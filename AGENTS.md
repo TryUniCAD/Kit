@@ -58,7 +58,19 @@ catalogue and linked into planning before implementation. Include product, CLI,
 UI/UX, documentation, infrastructure and release work; label proposals explicitly.
 Project assignment records ownership; it does not launch an agent. Dispatch only
 through a configured supported runtime after live claim and dependency checks.
-If project access is unavailable, update the repo records and report the pending sync.
+If project access is unavailable, immediately request a classic GitHub personal access token with the `project` scope through
+the available private credential card or secret-input tool. Request only additional
+repository permissions required by the task. Never request a token in ordinary chat,
+print it, or put it in repository files. Retry project access with that credential.
+Do not silently substitute local planning edits for live project updates. If access
+remains unavailable, record the synchronization blocker and state that no remote
+update succeeded. Continue independent authorized work while access is pending.
+
+Keep the live project current at task start, each material progress change, PR
+publication or revision, blocker change, and handoff. Read back native Status,
+Assignees, Agent, Runner and evidence after updates. Mark only an evidenced bounded
+child Done; decoding receipts do not complete unresolved feature semantics or native
+qualification. Retain the broader scope In Progress when those requirements remain.
 
 ## Documentation and gotchas
 

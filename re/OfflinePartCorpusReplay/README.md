@@ -80,7 +80,15 @@ Each Fusion receipt retains the missing independent source/native inventory obse
 Complete semantic recovery, writing, lossless conversion, editability and native acceptance remain unverified.
 `portable_complete` remains false.
 
-Native project Status/Agent/Runner/Assignees synchronization is unavailable because the current GitHub credential lacks project access.
-No remote project change is claimed; only this task's local register is updated.
+Live project progress was synchronized after the user supplied a private project-enabled credential.
+[ProjectSync.json](ProjectSync.json) verifies the bounded replay child Done and delivery, inventory and broader feature scopes In Progress.
+Existing feature owners were preserved; the new task records have native assignees, Agent and provider Runner.
 The broader feature and conversion scopes remain unfinished.
 See the [change entry](../../Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md) and [planning record](../../Documentation/Planning/Links.json).
+
+## Missing semantics
+
+The [actionable semantic backlog](../../Documentation/Reference/Research/OfflinePartSemanticBacklog.md) distinguishes actual gaps, bookkeeping and qualification obligations.
+The [complete SOLIDWORKS ledger](Semantics/SolidworksGaps.json) retains all 21,244 receipt pointers and input hashes.
+The [Fusion ledger](Semantics/FusionGaps.json) identifies saved API evidence available offline and the five separate strict sketch refusals.
+The original offline replay added no new decoding rule.

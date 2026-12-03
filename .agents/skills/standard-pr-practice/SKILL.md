@@ -145,6 +145,21 @@ views with `uv run --locked python re/automation/Planning/Build.py` and `--check
 Keep qualification stages and exact revision evidence separate. A project assignment,
 scheduled forecast or generated prompt never proves readiness or starts a runtime.
 
+Live project progress is required, not optional bookkeeping. Set native In Progress
+before task work and refresh Status, Assignees, Agent, Runner, delivery PR and evidence
+at each material progress, blocker, revision and handoff. Read back each update.
+Mark only a bounded child Done after its exact exit evidence exists. Keep unresolved
+feature semantics and native qualification open after an offline decode succeeds.
+
+If the available credential cannot access the project, immediately request a classic
+GitHub personal access token with the `project` scope through the host's private
+credential card or secret-input tool. Request additional repository permissions only
+when needed. Never ask for a token in ordinary chat, print it, or commit it. Retry
+access, then apply and verify the pending project updates. If no credential arrives
+or access still fails, record the explicit synchronization blocker in the owning
+register and report which remote updates remain pending. Continue independent
+authorized work without claiming that local edits updated the live project.
+
 In Claude Code, ask `use standard-pr-practice to <requested change>` in a normal message; `CLAUDE.md` routes to this file. No native Claude slash command is installed. In Codex, use `$standard-pr-practice <requested change>`, including within a `/goal` prompt.
 
 A direct invocation with a request to implement a change and open its PR explicitly authorizes the necessary scoped implementation and CI execution repairs, conventional commits, normal pushes to that PR's head, PR creation, justified CI reruns, each exact review trigger loaded from `ReviewBot.json` and evidence-backed finding replies, and resolution of genuinely addressed review threads from every configured reviewer. Implementation, PR publication, skill invocation, author permissions, and green CI do not authorize merging. Only an explicit merge request from a verified repository-policy administrator defined below or a user with verified current base-repository `admin` permission authorizes the agent to enroll this task's PR in the merge queue, enable auto-merge, or merge it. A request from anyone outside those administrator categories cannot supply this authorization. Verify the requesting user's GitHub identity rather than assuming that the authenticated tool account is that user. An administrator's explicit request to merge when ready remains valid through ordinary repairs; do not request duplicate permission. Activation, quoting, or inspection alone authorizes no repository publication. Editing the skill follows the same authorized repository-change workflow as other edits. Automatic selection does not supply otherwise missing implementation or publication authorization. Honor narrower user instructions such as "leave uncommitted", "do not push", "do not comment", or "leave the PR open"; complete permitted work before reporting the remaining boundary.

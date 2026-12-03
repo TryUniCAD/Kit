@@ -20,7 +20,7 @@ The branch is `feat/cad-decoding-campaign-20261203`.
 The SDK revision is `092fd3152f41aeaf806a19f6470edc0dbfcee6b2`.
 The corpus revision is `74a0bc353421c25f7a6c539897baadf593a05766`.
 Dependencies are the existing deterministic CLI, pinned Git objects and Python 3.14.
-Delivery PR publication, current-head CI and configured review remain pending.
+Delivery is [PR #460](https://github.com/TryUniCAD/Kit/pull/460). Current-head CI and configured review remain pending.
 
 ## Status and exit
 
@@ -30,9 +30,9 @@ It also requires decoded data in the delivery PR, current-head CI and configured
 Strict refusals remain failures for their inputs.
 No partial reader fallback is permitted.
 
-Native project synchronization is pending because the available GitHub credential lacks project access.
-No remote Status, Agent, Runner or Assignees update is claimed.
-The current token cannot verify live project claims.
+The original credential lacked project access. The user supplied a private project-enabled credential.
+Live readback now verifies the replay child Done and delivery, semantic inventory and broader feature scopes In Progress.
+Native assignees and existing implementation ownership were preserved.
 This task claims only replay evidence and does not transfer feature implementation ownership.
 
 ## Ten-file benchmark
@@ -80,3 +80,10 @@ Use a new output directory for each run.
 The campaign adds no decoder rule, production support or conversion qualification.
 Unresolved fields and native evidence remain explicit.
 Full feature completion, writing, editability and vendor acceptance are outside this offline replay claim.
+
+## Missing semantics and project guidance
+
+The [semantic backlog](../../../Reference/Research/OfflinePartSemanticBacklog.md) records actionable gaps without claiming new format rules.
+It separates 225 native-only user-operation occurrences from system, sketch, datum and presentation records.
+Its ledgers bind every unresolved pointer and identify existing API sidecars that support offline investigation.
+The [project progress change](../../Planning/ProjectProgressAccess.md) requires verified live updates and private classic-token recovery when access fails.
