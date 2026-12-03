@@ -1,5 +1,7 @@
 from dataclasses import replace as ReplaceValue
 from pathlib import Path as FilePath
+from subprocess import run as RunProcess
+from sys import executable as KPythonPath
 
 from pytest import mark as TestMark, raises as RaisesError
 
@@ -46,3 +48,32 @@ def TestSourceWire(TmpPath: FilePath, CaseName: str) -> None:
         )
     assert Target.read_bytes() == Previous
     assert Source.read_bytes() == Payload and set(TmpPath.iterdir()) == {Source, Target}
+
+
+# the fresh sdk launcher must reject path arguments before reading or replacing fixture files
+@TestMark.parametrize("Extra", (False, True))
+def TestSdkBoundary(TmpPath: FilePath, Extra: bool) -> None:
+    Directory = TmpPath / "case"
+    Directory.mkdir()
+    Source = Directory / "design.json"
+    Original = AdapterCase("parameter").to_json()
+    _ = Source.write_text(Original, encoding="utf-8")
+    Outside = TmpPath / "outside.json"
+    _ = Outside.write_bytes(b"outside sentinel")
+    Refused = RunProcess(
+        (
+            KPythonPath,
+            str(FilePath(__file__).with_name("RunAttrSdk.py")),
+            *(("interchange.json", str(Outside)) if Extra else (str(Outside),)),
+        ),
+        cwd=Directory,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=90,
+    )
+    assert Refused.returncode == 1, Refused.stdout + Refused.stderr
+    assert "source-attribute fixture" in Refused.stderr.lower()
+    assert Source.read_text(encoding="utf-8") == Original
+    assert Outside.read_bytes() == b"outside sentinel"
+    assert set(Directory.iterdir()) == {Source}

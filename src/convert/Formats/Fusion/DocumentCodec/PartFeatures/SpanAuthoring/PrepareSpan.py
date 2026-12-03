@@ -67,7 +67,10 @@ def PrepareSpan(
     Author = Draft(PlanValue, Request)
     SetSpanMass(Author, PlanValue)
     Initial = EmitDesign(Author)
-    (BodyValue,) = BuildBodyPart(SpecValue, Initial)
+    BodyParts = BuildBodyPart(SpecValue, Initial)
+    if len(BodyParts) != 1:
+        raise ValueError("Fusion span preparation requires exactly one generated body")
+    BodyValue = BodyParts[0]
     Journal = ReadJournal(BodyValue.Payload)
     TagsValue = ReadSpanTags(Initial, Journal)
     Topology = BuildSpanTopo(PlanValue.Cylinder, Journal.Stamp, Journal.Header.IntWidth)

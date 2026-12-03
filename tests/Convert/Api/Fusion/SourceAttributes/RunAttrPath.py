@@ -10,14 +10,12 @@ def RunAttrPath(
     Arguments: tuple[str, ...]
     if EntryName == "sdk":
         Arguments = (
-            "tests.Convert.Api.Fusion.SourceAttributes.RunAttrSdk",
-            str(Source),
-            str(Target),
+            str(FilePath(__file__).with_name("RunAttrSdk.py")),
             FormatId,
         )
-        Directory = FilePath(__file__).resolve().parents[5]
     else:
         Arguments = (
+            "-m",
             EntryName,
             "convert",
             str(Source),
@@ -29,10 +27,9 @@ def RunAttrPath(
             "--overwrite",
             "--json",
         )
-        Directory = Source.parent
     return RunProcess(
-        (KPythonPath, "-m", *Arguments),
-        cwd=Directory,
+        (KPythonPath, *Arguments),
+        cwd=Source.parent,
         check=False,
         capture_output=True,
         text=True,
