@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-03",
-  "MainRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "MainRevision": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -541,6 +541,21 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "CliAutomaticWorkflow",
+      "Name": "Automatic catalogue workflow and cross platform native verification hosts",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root PR457 queue repair 2026-12-03",
+      "Runner": "OpenAI",
+      "Parent": "UxCli",
+      "Dependencies": ["B10"],
+      "Source": "Documentation/Changes/Commands/Automation/AutomaticWorkflow.md",
+      "Branch": "codex/automatic-kit-run-upstream",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/457",
+      "Exit": "CLI process acceptance plus revision bound SSH evidence transport; native host bootstrap and application acceptance on Windows macOS and Linux clients require PR test machine evidence",
+      "Blocker": "Live native acceptance deferred by the user to PR test machines; Windows SOLIDWORKS and Windows/macOS Fusion plus Linux remote dispatch remain unexecuted; native project synchronization pending; queue repair: collection passes; candidate 0c8018354fe48b91db07be2f2bec64027a91f90e failed two path injection findings; path validation repair and PR query preflight awaiting current head CI review and queue acceptance"
+    },
     {
       "Id": "ReviewerCompleteInputs20261129",
       "Name": "Complete immutable source access and verified input caching",
