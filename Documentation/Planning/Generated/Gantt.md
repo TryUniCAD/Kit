@@ -184,7 +184,11 @@ flowchart LR
   QueueEarlyRegression20261201["QueueEarlyRegression20261201: Catch recurring queue regressions on PRs and shorten Linux shard workloads"]
   A16-ConversionContracts20261202["A16-ConversionContracts20261202: Run serialization and conversion compatibility before queue enrollment"]
   QueueScannerConcurrency20261203["QueueScannerConcurrency20261203: Start independent queue security scans alongside test planning"]
+  CodeQualityRuntime20261203["CodeQualityRuntime20261203: Repair confirmed scene probe and optimized verification failures"]
   SbomCliQueue20261203["SbomCliQueue20261203: Repair locked CycloneDX command compatibility before queue enrollment"]
+  CheckovQueue20261203["CheckovQueue20261203: Integrate the Checkov dependency update after accepted SBOM repair"]
+  SbomCliQueue20261203 --> CheckovQueue20261203
+  ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
