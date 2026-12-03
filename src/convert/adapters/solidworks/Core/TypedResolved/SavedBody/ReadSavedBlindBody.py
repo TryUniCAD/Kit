@@ -131,10 +131,6 @@ def ReadSavedBody(
         FeatureId,
         Nodes,
         ReadBodyAttrs(Nodes, BodyValue),
-        AllowMissingMatch=(
-            LinkValue.ResolvedValue.ContextValue["cmgr_f658"] == 0
-            and LinkValue.ResolvedValue.ExtraFields is None
-        ),
     )
     Faces = ReadBodyFaces(Nodes, BodyValue, Sides + 2)
     if set(Faces) != {
