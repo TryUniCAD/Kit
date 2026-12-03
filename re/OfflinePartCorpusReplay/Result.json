@@ -30,7 +30,8 @@
   "native_acceptance": "not established",
   "portable_complete": false,
   "benchmark_replay_byte_matches": 10,
-  "project_sync": "verified live statuses and assignees; bounded offline child Done, broader semantic scopes In Progress",
+  "project_sync": "Verified: bounded offline replay and semantic inventory children Done; delivery and broader feature scopes In Progress",
   "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/460",
-  "semantic_inventory": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md"
+  "semantic_inventory": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+  "semantic_inventory_status": "complete at bounded documentation/inventory exit; no new decoder rule"
 }

@@ -28,7 +28,8 @@ The project REST request also returned 404.
 A privately supplied classic credential then read all 4,926 project items.
 The verified account was `jdharcourt`.
 
-The live project now has the bounded replay child Done and its delivery and semantic-inventory tasks In Progress.
+The live project now has the bounded replay and semantic-inventory children Done.
+Their delivery and broader feature qualification remain In Progress.
 The linked part-document and Fusion extrusion scopes remain In Progress.
 Readback verified native statuses and task assignees, Agent and Runner.
 Existing feature assignees were preserved.

@@ -2363,7 +2363,7 @@
       "Source": "Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md",
       "Branch": "feat/cad-decoding-campaign-20261203",
       "Exit": "Every selected input has an explicit strict outcome; every published document has verified source pins, receipt fingerprint, neutral hash and typed reconstruction; decoded data attached; current-head CI and configured review",
-      "Blocker": "Current-head CI and configured review pending; 79/79 offline replay child complete; semantic gap inventory documented separately; full semantic and native qualification remain unfinished",
+      "Blocker": "Offline replay and semantic inventory children complete; current-head delivery CI and configured review pending; full feature semantics and native qualification remain unfinished",
       "Evidence": "re/OfflinePartCorpusReplay/Result.json",
       "VerificationRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "Boundary": "Existing-file replay, missing-semantic inventory, live project progress and related agent guidance; no decoder rule or production support change",
@@ -2394,7 +2394,7 @@
     {
       "Id": "OfflineSemanticInventory",
       "Name": "Document missing semantics and evidence needed after offline replay",
-      "Status": "active",
+      "Status": "complete",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex session 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol high",
       "Runner": "OpenAI",
@@ -2408,7 +2408,9 @@
       "Exit": "Publish source-bound unresolved-pointer ledgers and actionable offline/capture boundaries; distinguish native-only system nodes from operation gaps and generic qualification markers; preserve existing implementation owners",
       "Boundary": "Inventory and planning only; proposed decoder follow-ups remain unclaimed and full semantic/native qualification stays open",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOQUso",
-      "ProjectEvidence": "re/OfflinePartCorpusReplay/ProjectSync.json"
+      "ProjectEvidence": "re/OfflinePartCorpusReplay/ProjectSync.json",
+      "AcceptedRevision": "0b2670eb9a1fa7fa629811f3b21fbf34b8412167",
+      "Blocker": "No inventory blocker; proposed decoder follow-ups, existing implementation ownership and full semantic/native qualification remain open"
     }
   ],
   "Dependencies": {

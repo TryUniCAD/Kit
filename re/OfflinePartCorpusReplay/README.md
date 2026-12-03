@@ -81,7 +81,7 @@ Complete semantic recovery, writing, lossless conversion, editability and native
 `portable_complete` remains false.
 
 Live project progress was synchronized after the user supplied a private project-enabled credential.
-[ProjectSync.json](ProjectSync.json) verifies the bounded replay child Done and delivery, inventory and broader feature scopes In Progress.
+[ProjectSync.json](ProjectSync.json) verifies the bounded replay and inventory children Done, with delivery and broader feature scopes In Progress.
 Existing feature owners were preserved; the new task records have native assignees, Agent and provider Runner.
 The broader feature and conversion scopes remain unfinished.
 See the [change entry](../../Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md) and [planning record](../../Documentation/Planning/Links.json).

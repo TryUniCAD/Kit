@@ -93,7 +93,8 @@ Those application runs remain deferred under the current offline-only instructio
 ## Ownership and project status
 
 The [project](https://github.com/orgs/TryUniCAD/projects/1) records `OfflinePartReplayDecode` as Done at its bounded replay exit.
-`OfflinePartCorpusReplay` and `OfflineSemanticInventory` remain In Progress during delivery and documentation.
+`OfflineSemanticInventory` is Done at the bounded source-bound inventory exit.
+`OfflinePartCorpusReplay` remains In Progress during delivery.
 The linked part-document and Fusion extrusion scopes remain In Progress.
 No feature family is marked Done from decode receipts.
 

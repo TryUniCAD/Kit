@@ -31,7 +31,8 @@ Strict refusals remain failures for their inputs.
 No partial reader fallback is permitted.
 
 The original credential lacked project access. The user supplied a private project-enabled credential.
-Live readback now verifies the replay child Done and delivery, semantic inventory and broader feature scopes In Progress.
+Live readback verifies the replay and semantic-inventory children Done.
+Delivery and broader feature scopes remain In Progress.
 Native assignees and existing implementation ownership were preserved.
 This task claims only replay evidence and does not transfer feature implementation ownership.
 

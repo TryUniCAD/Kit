@@ -325,6 +325,6 @@
 <text x="16" y="3714" fill="#66615b" font-size="10">complete · jdharcourt</text>
 <rect x="750.0" y="3689" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflinePartReplayDecode: All 79 selected files produce strict decoded documents with valid source pins, receipts, typed reconstruction, recomputed evidence and archived byte integrity; no claim of complete semantics or native acceptance</title></rect>
 <text x="16" y="3736">OfflineSemanticInventory · Document missing semantics and evidence needed a…</text>
-<text x="16" y="3750" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="820.0" y="3725" width="62.0" height="22" rx="2" fill="#9b773f"><title>OfflineSemanticInventory: Publish source-bound unresolved-pointer ledgers and actionable offline/capture boundaries; distinguish native-only system nodes from operation gaps and generic qualification markers; preserve existing implementation owners</title></rect>
+<text x="16" y="3750" fill="#66615b" font-size="10">complete · jdharcourt</text>
+<rect x="820.0" y="3725" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflineSemanticInventory: Publish source-bound unresolved-pointer ledgers and actionable offline/capture boundaries; distinguish native-only system nodes from operation gaps and generic qualification markers; preserve existing implementation owners</title></rect>
 </g></svg>
