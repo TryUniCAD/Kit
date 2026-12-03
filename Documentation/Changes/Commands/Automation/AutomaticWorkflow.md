@@ -40,7 +40,9 @@ Kit writes a fresh report directory below `~/.kit/Comparisons` and prints its pa
 Both inputs remain unchanged.
 The default geometry unit is millimeters, matching the default neutral model unit.
 Use `--unit` or both side-specific unit flags when exports use other units.
-When a folder contains `document.json`, Kit selects that filename recursively and retains receipts beside it.
+When a folder contains `document.json`, Kit checks both complete trees before selecting that filename recursively.
+Only bounded untyped `receipt.json` and `summary.json` sidecars are omitted automatically.
+Mixed layouts, tagged sidecars and other JSON names require an explicit `--pattern`.
 Otherwise, Kit selects JSON exports by relative path.
 Use `--pattern` to override selection.
 Comparison equality remains separate from export eligibility and native acceptance.
@@ -58,4 +60,5 @@ See [native host automation](AutomaticNativeHosts.md) for cross-platform dispatc
 
 Task `CliAutomaticWorkflow` is recorded in the planning links on branch `codex/automatic-kit-run-upstream`, delivered by [PR #457](https://github.com/TryUniCAD/Kit/pull/457).
 The [integration record](AutomaticWorkflowIntegration.md) identifies the conflict repair and its verification boundary.
+The [mixed-layout guard](MixedComparisonLayouts.md) prevents implicit omission of differently named exports.
 Native project synchronization and remote acceptance remain pending.
