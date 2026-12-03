@@ -59,12 +59,18 @@ def reader_state(root, *, resident=False):
     tool_names = ("SolidworksReader.py", "ReaderEvidence.py", "Corpus.py", "Evidence.py")
     if resident:
         tool_names += ("SolidworksReadSession.py",)
+    tools = {
+        name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+        for name in tool_names
+    }
+    if resident:
+        tools.update({
+            "sdk-data:" + path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted((root / "src").rglob("*.json"))
+        })
     return (
         source_digests(root),
-        {
-            name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-            for name in tool_names
-        },
+        tools,
         git(root, "rev-parse", "HEAD").decode().strip(),
     )
 

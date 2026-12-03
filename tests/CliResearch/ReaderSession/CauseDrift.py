@@ -30,6 +30,7 @@ def CauseDrift(Checkout: FilePath, Identity: str) -> None:
         Checkout
         / {
             "sdk": "src/convert/Commands/CliOptions.py",
+            "data": "src/convert/adapters/solidworks/Config/RootLayout.json",
             "tool": "re/automation/SolidworksReadSession.py",
         }[Identity]
     )

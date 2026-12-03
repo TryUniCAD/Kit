@@ -12,7 +12,7 @@ from tests.CliResearch.ResearchAssets import KSwAsset
 
 
 # changes behind the ready frame must stop the process before it publishes stale evidence
-@TestMark.parametrize("Identity", ("sdk", "tool", "head"))
+@TestMark.parametrize("Identity", ("sdk", "data", "tool", "head"))
 def CheckDrift(TmpPath: FilePath, Identity: str) -> None:
     Checkout = PrivateRoot(TmpPath)
     Output = TmpPath / "Decoded"

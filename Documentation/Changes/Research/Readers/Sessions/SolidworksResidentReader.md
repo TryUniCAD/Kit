@@ -23,11 +23,11 @@ The process emits a ready JSON line with protocol 1, its PID, SDK identity, init
 }
 ```
 
-Each response binds the request ID and the same PID. Requests may specify a manifest and configuration. Default batch mode accepts 1Ã¢â‚¬â€œ1000 distinct pinned source paths; `batch:false` requires one asset. Outputs must be unused. Native verification is a separate workflow; `--session` requires offline use through the installed launcher. Close input to shut down normally.
+Each response binds the request ID and the same PID. Requests may specify a manifest and configuration. Default batch mode accepts 1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“1000 distinct pinned source paths; `batch:false` requires one asset. Outputs must be unused. Native verification is a separate workflow; `--session` requires offline use through the installed launcher. Close input to shut down normally.
 
 ## Lifetime and refusal
 
-Requests execute sequentially. Ordinary invalid requests return an error without rebuilding the reader. SDK source, reader-tool or checkout revision changes invalidate the process; it reports a fatal error and requires an explicit restart. Source checks remain before and after each request. Request lines are bounded at 8 MiB. The owned client also enforces response limits and deadlines and closes its child process on exit. On Windows it uses the existing job-object process owner, including virtual-environment redirector descendants, and needs the locked pywin32 development extra. See [the launcher identity gotcha](../../../../Gotchas/Research/Supervisor/WindowsVenvLaunchers.md).
+Requests execute sequentially. Ordinary invalid requests return an error without rebuilding the reader. SDK Python source, JSON format-data, reader-tool or checkout revision changes invalidate the process; it reports a fatal error and requires an explicit restart. Source checks remain before and after each request. Request lines are bounded at 8 MiB. The owned client also enforces response limits and deadlines and closes its child process on exit. On Windows it uses the existing job-object process owner, including virtual-environment redirector descendants, and needs the locked pywin32 development extra. See [the launcher identity gotcha](../../../../Gotchas/Research/Supervisor/WindowsVenvLaunchers.md).
 
 The existing ordinary single and batch commands remain available. No CAD runtime, native writer qualification, portable-completeness flag or decoding grammar changes are introduced.
 
