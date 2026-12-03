@@ -2201,7 +2201,7 @@
       "Dependencies": [],
       "Source": "Documentation/Changes/Research/CodeQualityRuntimeRepairs.md",
       "Branch": "fix/codeql-quality-20261203",
-      "DeliveryPR": "pending",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/454",
       "Exit": "Scene probe reaches wire decoding and focused verification executes under optimized Python; current-head CI and configured review pass",
       "Blocker": "Native project sync pending because authenticated token lacks read:project; no CAD acceptance claimed"
     }

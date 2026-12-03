@@ -17,7 +17,7 @@ These commands inspect existing research fixtures. They do not establish native 
 
 Task `CodeQualityRuntime20261203` is active, owned by `jdharcourt`.
 Agent: T3 Code Codex `/root`, session `codeql-quality-20261203`. Runner: OpenAI.
-Branch: `fix/codeql-quality-20261203`. Delivery PR: pending publication.
+Branch: `fix/codeql-quality-20261203`. Delivery: [PR #454](https://github.com/TryUniCAD/Kit/pull/454).
 Dependencies: existing committed scene and focused feature fixtures, Python 3.14.
 No exclusive native resource is required.
 Exit: both process boundaries pass in normal and optimized Python, with current-head CI and configured approval.
