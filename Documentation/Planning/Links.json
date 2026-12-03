@@ -2340,10 +2340,10 @@
       "Source": "Documentation/Changes/Research/Automation/SolidWorksSemanticProjection.md",
       "Branch": "codex/solidworks-native-semantics",
       "Exit": "Recorded P03 and generated polygon candidates pass fresh controlled native semantic verification and process regressions retain negative coverage",
-      "Blocker": "Current revision verification and hosted review pending; native project connector unavailable",
+      "Blocker": "Hosted CI and configured current-head review pending; merge-group acceptance unrun without administrator merge request; native project connector unavailable",
       "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/459",
-      "Verification": "24 initial installed CLI regressions passed in 378.07 seconds; retained saved edit comparisons pass after complete config graph bridge and scalar conversion correction; fresh final native verification pending"
+      "Verification": "Code revision 7032f9d7d5766b4a5d86235fcab8a06cd585e325 passed 3 native cases, all 5 edit/save/fresh-reopen cycles and healthy controls with zero semantic gaps; 56 distinct process regressions passed after fixture repairs; evidence in re/solidworks/measurements/2026/AutomationSemantics/Acceptance703"
     }
   ],
   "Dependencies": {

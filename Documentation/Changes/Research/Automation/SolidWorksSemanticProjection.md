@@ -42,7 +42,12 @@ See [the saved-layout gotcha](../../../Gotchas/Conversion/Solidworks/SavedResolv
 The original campaign measured P03 and two seven-line polygon candidates on SOLIDWORKS executable build `34.4.1.1011`.
 All three recorded rebuilt observations now compare with zero semantic gaps using the corrected projection.
 All three retained vendor-saved edits also compare with zero semantic gaps after the production reader repair.
-Fresh licensed reruns and process regression results are recorded with the delivery evidence when available.
+The final licensed batch at code revision `7032f9d7d5766b4a5d86235fcab8a06cd585e325` passed all three source cases, five independent dimension edits and fresh reopen cycles, with healthy before/after controls, unchanged SDK sources and zero semantic gaps.
+Independent polygon calculations matched the measured 7316.96 and 9166.88 cubic millimetre volumes, centroids and 9/21/14 face/edge/vertex counts.
+All 56 distinct process regressions passed across the initial and repaired fixture reruns.
+The later test-only revision corrects the malformed-master negative fixture and leaves every native-tested Python source unchanged.
+[Native report](../../../../re/solidworks/measurements/2026/AutomationSemantics/Acceptance703/NativeVerification.json), [writer calculations](../../../../re/solidworks/measurements/2026/AutomationSemantics/Acceptance703/IndependentWriterChecks.json) and [process outcomes](../../../../re/solidworks/measurements/2026/AutomationSemantics/Acceptance703/ProcessResults.json) retain the revision and hashes.
+Attached writer measurement receipts remain research observations; their qualification and SDK publication flags remain pending.
 The process regression fixtures retain their measured input hashes and original observation digests.
 Regression cases cover real decoding, installed CLI comparison and deliberately damaged observations.
 Full cross-format preservation, broader features and merge-group acceptance remain separate requirements.
