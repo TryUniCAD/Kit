@@ -23,7 +23,7 @@ The process emits a ready JSON line with protocol 1, its PID, SDK identity, init
 }
 ```
 
-Each response binds the request ID and the same PID. Requests may specify a manifest and configuration. Default batch mode accepts 1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“1000 distinct pinned source paths; `batch:false` requires one asset. Outputs must be unused. Native verification is a separate workflow; `--session` requires offline use through the installed launcher. Close input to shut down normally.
+Each response binds the request ID and the same PID. Requests may specify a manifest and configuration. Default batch mode accepts 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ1000 distinct pinned source paths; `batch:false` requires one asset. Outputs must be unused. Native verification is a separate workflow; `--session` requires offline use through the installed launcher. Close input to shut down normally.
 
 ## Lifetime and refusal
 
@@ -33,6 +33,8 @@ The existing ordinary single and batch commands remain available. No CAD runtime
 
 ## Verification
 
-Five installed Windows CLI process cases passed for a reused PID and initialization across good/error/good requests, ordinary output parity, clean EOF, oversized input and fatal SDK/tool/HEAD drift in private clones. A separate owned-client run completed the original ten cases in sequential 8+2 requests, with one reader PID, one initialization and all ten document hashes equal to ordinary decoding. It measured 2.8624117 seconds of SDK initialization and 9.5263849 seconds for the complete two-request lifetime, including startup, custody checks and shutdown. Broader configured gates and final client cases remain in progress. This change is owned by task `SolidWorksResidentReader` in [planning links](../../../../Planning/Links.json), with native project synchronization unavailable. Merge-group acceptance remains separate.
+Five installed Windows CLI process cases passed for a reused PID and initialization across good/error/good requests, ordinary output parity, clean EOF, oversized input and fatal SDK/tool/HEAD drift in private clones. A separate owned-client run completed the original ten cases in sequential 8+2 requests, with one reader PID, one initialization and all ten document hashes equal to ordinary decoding. It measured 2.8624117 seconds of SDK initialization and 9.5263849 seconds for the complete two-request lifetime, including startup, custody checks and shutdown. All 18 distinct resident and existing compatibility process outcomes pass across the retained runs. The first broader local attempt found the licensed native API where three legacy cases expected unavailability; all ten compatibility cases subsequently passed unchanged in a separate runtime without pythoncom. JSON format-data drift also passes its focused fatal-invalidation case. A final same-client reentry and shutdown rerun is recorded separately. Hosted current-head CI and configured review remain required. This change is owned by task `SolidWorksResidentReader` in [planning links](../../../../Planning/Links.json), with native project synchronization unavailable. Merge-group acceptance remains separate.
 
 [Ten-case lifecycle evidence](../../../../../re/automation/Acceptance/ResidentReader20261203/LifetimeTen.json) records the same interpreter PID across both requests, the distinct Windows launcher PID, normal exit, input/output hashes and exact tool hashes.
+
+[Process outcomes and original environment mismatch](../../../../../re/automation/Acceptance/ResidentReader20261203/ProcessResults.json). The owned client also rejects reentry so one client object cannot accidentally start a second reader.

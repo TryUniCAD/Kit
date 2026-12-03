@@ -23,6 +23,8 @@ class SolidworksReadClient:
         self.reader_pid = None
 
     def __enter__(self):
+        if self.process is not None or self.returncode is not None:
+            raise ValueError('reader client already owns or has completed its session')
         self.errors = TemporaryFile()
         arguments = [sys.executable, '-B', str(self.root / 're/automation/SolidworksReader.py'), '--root', str(self.root), '--session']
         if self.manifest is not None:
@@ -94,6 +96,8 @@ class SolidworksReadClient:
             self.close()
             raise ValueError('SOLIDWORKS reader response differs from its request')
         if response.get('status') != 'ok':
+            if response.get('fatal') is True:
+                self.close()
             raise ValueError(response.get('error', 'SOLIDWORKS reader request failed'))
         result = response.get('result')
         if not isinstance(result, dict):

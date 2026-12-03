@@ -17,6 +17,12 @@ client = SolidworksReadClient(args.root, timeout=60)
 try:
     with client:
         ready = client.ready
+        try:
+            client.__enter__()
+        except ValueError as error:
+            assert 'already owns' in str(error)
+        else:
+            raise AssertionError('a second reader was started by the same client')
         if args.interrupt:
             raise RuntimeError('intentional decoder stop')
         first = client.decode([asset], args.output / 'First', batch=False)

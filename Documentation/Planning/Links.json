@@ -2342,8 +2342,8 @@
       "Exit": "Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates",
       "Blocker": "Implementation verification and hosted PR gates pending; native project connector unavailable",
       "ExternalResource": "No native oracle required",
-      "DeliveryPR": null,
-      "Verification": "Five installed Windows CLI lifecycle/drift cases pass at97ac8abf444376840db17083b740a534d757a829; actual owned client runs10 original cases in8+2 requests, one initialization and one interpreter PID, all document hashes equal ordinary output; source-bound re/automation/Acceptance/ResidentReader20261203/LifetimeTen.json; final client suite and current-head gates pending"
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/461",
+      "Verification": "18 distinct resident and existing compatibility CLI/process cases passed across retained runs; isolated no-API retry preserves legacy assertions; one owned interpreter across8+2 original cases with identical document hashes and one initialization; process and lifetime evidence in re/automation/Acceptance/ResidentReader20261203; final client reentry/shutdown and hosted current-head gates pending"
     }
   ],
   "Dependencies": {
