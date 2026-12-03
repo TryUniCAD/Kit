@@ -2266,6 +2266,21 @@
         "Reason": "PR454 moved main during queue enrollment; only forge snapshot and generated views conflict",
         "Remaining": "Fresh integrated-head CI, approval and complete queue acceptance"
       }
+    },
+    {
+      "Id": "ReviewerAdaptivePriority",
+      "Name": "Prioritize coherent important code within adaptive review budgets",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex gpt-6.1-sol session fix/adaptive-review-budget-20261203",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/AdaptiveReviewPriority.md",
+      "Branch": "fix/adaptive-review-budget-20261203",
+      "Exit": "Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured",
+      "Blocker": "Current-head CI, configured review and hosted cost verification pending; native project access lacks read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/455"
     }
   ],
   "Dependencies": {

@@ -268,3 +268,11 @@ changed-code scope even when context or evidence is omitted. Published limitatio
 remain explicit; code approval does not certify reconstruction, excluded source or
 native acceptance. Integrity, live revision, identity, CI and queue gates remain.
 See [changed-code approval](../Changes/Review/Runtime/ChangedCodeApproval.md).
+
+## Review scope priority
+
+[Adaptive review priority](../Changes/Review/Runtime/AdaptiveReviewPriority.md) ranks security and executable source before ordinary documentation.
+Small source changes retain complete diffs; large changes receive larger excerpts within the existing allowance.
+Complete planning snapshots replace duplicate excerpts when available.
+The model prioritizes changed contracts and failure paths and keeps its output concise.
+Scope selection reduces avoidable budget consumption but cannot guarantee provider completion or approval.

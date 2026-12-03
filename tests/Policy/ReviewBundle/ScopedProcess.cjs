@@ -71,6 +71,8 @@ try {
     ]),
   );
   write("Security.py", "permission = restricted\n");
+  write("Notes.md", "release notes\n".repeat(10000));
+  write("Adapter.py", "result = validated_input\n".repeat(150));
   write("Legacy.txt", Buffer.from([0x63, 0x61, 0x66, 0xe9, 0x0a]));
   write("Unicode.txt", "caf\u00e9\n".repeat(500));
   write("Oversized.txt", Buffer.alloc(134217729, 0x78));
@@ -107,6 +109,8 @@ try {
       FileList: [
         { filename: "Source.py", status: "modified" },
         { filename: "Security.py", status: "added" },
+        { filename: "Notes.md", status: "added" },
+        { filename: "Adapter.py", status: "added" },
       ],
     }),
   );
@@ -123,7 +127,14 @@ try {
   assert.equal(scope.mode, "adaptive-diff");
   assert.equal(scope.files[0].path, "Security.py");
   assert.ok(scope.selected_bytes <= 36000);
+  assert.equal(scope.files[1].path, "Adapter.py");
+  assert.equal(scope.files[1].truncated, false);
+  assert.ok(
+    scope.files.findIndex((entry) => entry.path === "Source.py") <
+      scope.files.findIndex((entry) => entry.path === "Notes.md"),
+  );
   assert.ok(scope.files.some((entry) => entry.truncated));
+  assert.ok(scope.material_excluded.includes("Notes.md"));
   const context = {
     evidence,
     title: "bounded change",
@@ -131,7 +142,7 @@ try {
     review_scope: scope,
     review_runtime: { budget_cents: 120, target_cents: 20 },
     bundle: summary,
-    input_complete: true,
+    input_complete: false,
     files: summary.files,
   };
   write("ReviewInput/Context.json", JSON.stringify(context));
@@ -152,6 +163,12 @@ try {
   assert.ok(prompt.includes("required acceptance at the end"));
   assert.ok(prompt.includes('"description_complete":true'));
   assert.match(prompt, /never claim excluded material was reviewed/);
+  write(
+    "ReviewInput/Context.json",
+    JSON.stringify({ ...context, input_complete: true }),
+  );
+  assert.throws(() => run(["Scoped/CheckScope.cjs", summary.sha256]));
+  write("ReviewInput/Context.json", JSON.stringify(context));
   assert.equal(
     JSON.parse(run(["Scoped/CheckScope.cjs", summary.sha256])).complete,
     true,
