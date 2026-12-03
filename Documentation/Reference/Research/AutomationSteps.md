@@ -302,6 +302,145 @@ If work pauses or changes owner, post a handoff with remaining tasks.
 
 ## Step register
 
+### SOLIDWORKS partition reader follow-up
+
+#### B04-SW2026-PARTITION-VERTEX-BOUNDARIES
+
+The SOLIDWORKS reader lane owns this active child on
+`codex/sw-active-partition-vertex-read`. [PR #340](https://github.com/TryUniCAD/Kit/pull/340) delivers this child.
+The branch starts from [PR #121](https://github.com/TryUniCAD/Kit/pull/121) at
+`c0a401a607759fb0c2589647c2a22af65ebb7ce1`. It depends on that revision's
+complete typed partition reader, the accepted
+[terminal-fin geometry rule](https://github.com/TryUniCAD/Kit/pull/171) and
+the [record-boundary evidence](https://github.com/TryUniCAD/Kit/pull/334).
+The original B04 and B08 owners and delivery boundaries remain in place.
+
+The child covers read-only geometry projection for one current-schema active
+partition when legacy projection returns no model. Complete typed record
+boundaries and fin, vertex and point ownership must explain every replacement
+in the full vertex-use table. The repair preserves successful legacy output,
+terminal-fin orientation, raw payloads and existing unsupported-profile behavior.
+
+Exit requires the published SDK process to preserve complete geometry on the
+four-line and locked vendor controls, reconstruct the five-line case with
+its signed outward rings, retain older and unsupported profile behavior, and
+pass an independently authored case sealed before implementation. Native
+acceptance and complete source preservation have separate exit criteria.
+
+#### B04-SW2026-P03-ATTRIBUTED-ACTIVE-BREP
+
+The SOLIDWORKS reader lane owns this active production child on
+`codex/sw-p03-attributed-active-brep`. The
+[ownership claim](https://github.com/TryUniCAD/Kit/pull/340#issuecomment-7184890467)
+is recorded. Delivery goes through [PR #348](https://github.com/TryUniCAD/Kit/pull/348).
+It starts from [PR #340](https://github.com/TryUniCAD/Kit/pull/340)
+at `a5ffad5483db0f99a6162e1934786da41cbc2063`. It uses the
+[trim research](https://github.com/TryUniCAD/Kit/pull/343), the
+[complete owner evidence](https://github.com/TryUniCAD/Kit/blob/3e679f036f48cce3b56950bad5a6cb6df637270d/re/solidworks/records/SavedActiveOwnerBoundary.md)
+and the [prior native measurements](https://github.com/TryUniCAD/Kit/pull/338).
+The child does not merge either research branch or change the reader
+ownership of [PR #121](https://github.com/TryUniCAD/Kit/pull/121),
+[PR #254](https://github.com/TryUniCAD/Kit/pull/254) or
+[PR #255](https://github.com/TryUniCAD/Kit/pull/255).
+
+After the normal and fin-shadow decoders both return no model, the new
+path may qualify a current active partition with one supported planar
+solid. It requires the complete typed active graph, reciprocal saved
+owners, finite vertex incidence, valid oriented boundaries and proved
+carrier links. It keeps all saved attributes and full original payloads
+and binds the source face annotations that the existing projection
+supports. The unchanged generic scanner, imported local and pocket
+readers, rollback records, raw extraction, and model-only behavior stay
+outside this child.
+
+Exit requires fresh installed SDK and CLI process evidence that the
+exact saved derivative restores its B-rep with all eight vertices and
+native-measured geometry, because its typed attributed rows are retained.
+The existing six-case matrix must stay correct. Unsupported or
+inconsistent graph, carrier and annotation cases must still refuse.
+The test records the exported payload hashes and exact admitted source.
+The merge queue, production writer and whole-source conversion remain
+separate. No new CAD run is required for this decoder evidence.
+
+The [reader evidence](../../Changes/Solidworks/Archive/Partition/SolidworksAttributedActivePartition.md)
+records the disclosed source's verified strict SDK and CLI geometry,
+matching raw and model-only output, and a passing planned component
+regression. Independent native-saved generalization remains open.
+
+#### B04-SW2026-P03-TRIMMED-CARRIER-BOUNDARY
+
+The SOLIDWORKS reader lane owns this active research child on
+`codex/sw-p03-trimmed-carrier-boundary`. The
+[ownership claim](https://github.com/TryUniCAD/Kit/pull/340#issuecomment-7183988012)
+is recorded. [PR #343](https://github.com/TryUniCAD/Kit/pull/343) delivers this child.
+It starts from [PR #340](https://github.com/TryUniCAD/Kit/pull/340)
+at `a5ffad5483db0f99a6162e1934786da41cbc2063` and uses
+[PR #121](https://github.com/TryUniCAD/Kit/pull/121) at
+`c0a401a607759fb0c2589647c2a22af65ebb7ce1` for the pinned comparison reader.
+The [P03 native lifecycle](https://github.com/TryUniCAD/Kit/pull/338)
+supplies the exact saved 12 mm control. [PR #255](https://github.com/TryUniCAD/Kit/pull/255)
+retains its indexed rollback scope and shared reader extension points.
+
+The active-cache source SHA-256 is
+`dcea552fa4751563c124fb1dc571f3e0b36c0ce37ce39610b45f7717d8687115`.
+In the repaired reader, typed traversal reached an unmapped kind 133 before
+vertex table validation. The generic geometry path independently reported
+a missing vertex use. The scope is read-only research on the active cache,
+its typed record boundaries and the relationship between those observations.
+
+Exit requires the exact loader class and effective saved-field layout,
+independently checked record extents, carrier and basis ownership, parameter
+domain and directed endpoint evidence, and a complete current traversal or
+the specific next unsupported record. The evidence must distinguish a
+consumed carrier from ancillary retained data, and compare the earlier
+missing vertex use against the physically decoded graph. The existing
+research pipeline records any unsupported owners and controls. A production
+reader change and native qualification have separate delivery and exit
+criteria.
+
+The [saved trim research](../../../re/solidworks/records/SavedTrimmedCarrierBoundary.md)
+confirmed the kind 133 descriptor and first 86-byte record, its line
+basis, and its endpoint agreement with the retained native measurement.
+The typed walk stops at kind 141 after 84 records. Full carrier ownership
+and the three missing vertex uses in the general reader remain open.
+
+#### B04-SW2026-P03-ACTIVE-OWNER-BOUNDARY
+
+The SOLIDWORKS reader lane owns this active research child on
+`codex/sw-p03-active-owner-boundary`. The
+[ownership claim](https://github.com/TryUniCAD/Kit/pull/340#issuecomment-7184604274)
+is recorded. [PR #345](https://github.com/TryUniCAD/Kit/pull/345) delivers this child.
+It starts from [PR #343](https://github.com/TryUniCAD/Kit/pull/343) at
+`0170e1a96b6972f48a5b2d0050b59eff792f25dd`. The two loader and wire
+evidence commands preserve the original trim findings.
+It retains the production
+and rollback ownership of [PR #340](https://github.com/TryUniCAD/Kit/pull/340),
+[PR #121](https://github.com/TryUniCAD/Kit/pull/121) and
+[PR #255](https://github.com/TryUniCAD/Kit/pull/255). The measured native save
+and controls remain bound to [PR #338](https://github.com/TryUniCAD/Kit/pull/338).
+
+The exact saved derivative active payload is
+`af3dd2ac0b09608ef1d48207b0cce8d0a395fdc4adabd97a53522e12c4c9cf56`.
+The typed research walk stops after 84 records at physical kind 141.
+This child qualifies its loader descriptor and pointer transfer, saved
+record extents and actual ownership. The offline walk must use the proved
+format layout, preserve record identities and stop at any further unknown.
+
+Exit requires the complete typed active graph or the exact subsequent
+boundary, and a comparison between the verified vertex records and the
+general reader's missing attributes 69, 73 and 78. Every newly claimed
+edge, point or carrier correspondence needs its actual reference and
+independent endpoints. If the remaining bytes prevent a join, record
+where the proof stops. The research does not change the production SDK
+or require a new native acquisition.
+
+The [active graph evidence](../../../re/solidworks/records/SavedActiveOwnerBoundary.md)
+reaches the exact terminator, resolves all declared pointers and retains
+the three saved attributed vertices. An independent native comparison
+matches all edge endpoints and outward face loops. The offline typed
+builder reproduces one closed solid. Public geometry recovery and source
+annotation binding remain separate.
+
 ### PR 158 implementation follow-up
 
 #### A08b-CatalogueThroughput: catalogue rescan groups and A03 overhead
