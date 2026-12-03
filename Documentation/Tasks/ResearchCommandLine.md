@@ -544,7 +544,7 @@ A request contains these fields.
 
 | Field                                     | Required value                                                                                                                                                |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `base`, `scope`                   | PascalCase patch name of 4â€“19 letters, full Git commit and exact scheduled scope                                                                              |
+| `name`, `base`, `scope`                   | PascalCase patch name of 4â€“19 letters, full Git commit and exact scheduled scope                                                                            |
 | `reference`, `rule`                       | Tracked research Markdown path under `re/` and a written interpretation of the corroborated finding                                                           |
 | `modules`                                 | Explicit Python source paths under `src/convert/adapters/` or `src/convert/Formats/`                                                                          |
 | `contract.mode`, `contract.target_suffix` | `reader` with an empty suffix, or `writer` with the output extension                                                                                          |

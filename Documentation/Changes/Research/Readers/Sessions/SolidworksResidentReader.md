@@ -15,17 +15,24 @@ kit research --offline --root /path/to/checkout solidworks --session --manifest 
 The process emits a ready JSON line with protocol 1, its PID, SDK identity, initialization count and import time. Send one JSON object per line:
 
 ```json
-{"id":"first","asset_paths":["re/solidworks/examples/.SLDPRT/example.SLDPRT"],"output":"/absolute/path/NewBatch","batch":true}
+{
+  "id": "first",
+  "asset_paths": ["re/solidworks/examples/.SLDPRT/example.SLDPRT"],
+  "output": "/absolute/path/NewBatch",
+  "batch": true
+}
 ```
 
-Each response binds the request ID and the same PID. Requests may specify a manifest and configuration. Default batch mode accepts 1–1000 distinct pinned source paths; `batch:false` requires one asset. Outputs must be unused. Native verification is a separate workflow; `--session` requires offline use through the installed launcher. Close input to shut down normally.
+Each response binds the request ID and the same PID. Requests may specify a manifest and configuration. Default batch mode accepts 1Ã¢â‚¬â€œ1000 distinct pinned source paths; `batch:false` requires one asset. Outputs must be unused. Native verification is a separate workflow; `--session` requires offline use through the installed launcher. Close input to shut down normally.
 
 ## Lifetime and refusal
 
-Requests execute sequentially. Ordinary invalid requests return an error without rebuilding the reader. SDK source, reader-tool or checkout revision changes invalidate the process; it reports a fatal error and requires an explicit restart. Source checks remain before and after each request. Request lines are bounded at 8 MiB. The owned client also enforces response limits and deadlines and closes its child process on exit.
+Requests execute sequentially. Ordinary invalid requests return an error without rebuilding the reader. SDK source, reader-tool or checkout revision changes invalidate the process; it reports a fatal error and requires an explicit restart. Source checks remain before and after each request. Request lines are bounded at 8 MiB. The owned client also enforces response limits and deadlines and closes its child process on exit. On Windows it uses the existing job-object process owner, including virtual-environment redirector descendants, and needs the locked pywin32 development extra. See [the launcher identity gotcha](../../../../Gotchas/Research/Supervisor/WindowsVenvLaunchers.md).
 
 The existing ordinary single and batch commands remain available. No CAD runtime, native writer qualification, portable-completeness flag or decoding grammar changes are introduced.
 
 ## Verification
 
-Process integration and revision-bound timing evidence are in progress. This change is owned by task `SolidWorksResidentReader` in [planning links](../../../../Planning/Links.json), with native project synchronization unavailable. Merge-group acceptance remains separate.
+Five installed Windows CLI process cases passed for a reused PID and initialization across good/error/good requests, ordinary output parity, clean EOF, oversized input and fatal SDK/tool/HEAD drift in private clones. A separate owned-client run completed the original ten cases in sequential 8+2 requests, with one reader PID, one initialization and all ten document hashes equal to ordinary decoding. It measured 2.8624117 seconds of SDK initialization and 9.5263849 seconds for the complete two-request lifetime, including startup, custody checks and shutdown. Broader configured gates and final client cases remain in progress. This change is owned by task `SolidWorksResidentReader` in [planning links](../../../../Planning/Links.json), with native project synchronization unavailable. Merge-group acceptance remains separate.
+
+[Ten-case lifecycle evidence](../../../../../re/automation/Acceptance/ResidentReader20261203/LifetimeTen.json) records the same interpreter PID across both requests, the distinct Windows launcher PID, normal exit, input/output hashes and exact tool hashes.

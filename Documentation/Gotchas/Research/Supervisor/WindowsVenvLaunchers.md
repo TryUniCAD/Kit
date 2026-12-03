@@ -29,3 +29,7 @@ Accept redirected execution only when the application's parent equals the launch
 Verify the caller, launcher and application against the supervisor's recorded job object.
 Check that every distinct recorded process has exited after the scenario.
 Do not replace identity checks with file existence or an arbitrary delay.
+
+## Resident reader verification
+
+The resident SOLIDWORKS reader reproduced this behavior locally on Python 3.14.6: launcher PID 16564 and SDK interpreter PID 26216 differed while the readiness protocol and normal EOF shutdown succeeded. The feature-session client now creates the worker with the existing Windows job mechanism, verifies the interpreter belongs to that owned job, and binds subsequent responses to the same interpreter PID. Deadline cleanup terminates the owned job tree. No vendor application is involved.

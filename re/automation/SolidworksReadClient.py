@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -19,6 +20,7 @@ class SolidworksReadClient:
         self.ready = None
         self.requests = 0
         self.returncode = None
+        self.reader_pid = None
 
     def __enter__(self):
         self.errors = TemporaryFile()
@@ -27,7 +29,12 @@ class SolidworksReadClient:
             arguments.extend(('--manifest', str(self.manifest)))
         self.executor = ThreadPoolExecutor(max_workers=1)
         try:
-            self.process = subprocess.Popen(arguments, cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.errors, text=True, encoding='utf-8', bufsize=1)
+            if os.name == 'nt':
+                from SolidworksWindowsReader import WindowsReaderProcess
+
+                self.process = WindowsReaderProcess(arguments, self.root, self.errors)
+            else:
+                self.process = subprocess.Popen(arguments, cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.errors, text=True, encoding='utf-8', bufsize=1)
             self.ready = self.receive()
             if self.ready.get('status') != 'ready' or self.ready.get('protocol') != 1 or self.ready.get('reader_initializations') != 1:
                 raise ValueError('the SOLIDWORKS reader did not initialize its session protocol')
@@ -53,7 +60,16 @@ class SolidworksReadClient:
         except ValueError:
             self.close()
             raise ValueError('SOLIDWORKS reader returned an invalid response') from None
-        if not isinstance(value, dict) or value.get('pid') != self.process.pid:
+        pid = value.get('pid') if isinstance(value, dict) else None
+        if self.reader_pid is None:
+            owned = type(pid) is int and pid > 0
+            if owned:
+                owned = self.process.owns_pid(pid) if os.name == 'nt' else pid == self.process.pid
+            if owned:
+                self.reader_pid = pid
+        else:
+            owned = pid == self.reader_pid
+        if not owned:
             self.close()
             raise ValueError('SOLIDWORKS reader response differs from its owned process')
         return value
@@ -106,6 +122,8 @@ class SolidworksReadClient:
                 self.returncode = process.returncode
                 if process.stdout is not None:
                     process.stdout.close()
+                if os.name == 'nt':
+                    process.release()
         finally:
             if self.executor is not None:
                 self.executor.shutdown(wait=True, cancel_futures=True)
