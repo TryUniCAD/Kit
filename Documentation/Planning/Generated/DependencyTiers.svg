@@ -321,13 +321,13 @@
 <text x="16" y="3664">ReviewerAdaptivePriority · Prioritize coherent important code within adapti…</text>
 <text x="16" y="3678" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="610.0" y="3653" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerAdaptivePriority: Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured</title></rect>
-<text x="16" y="3700">OfflinePartCorpusReplay · Strict offline replay of existing SOLIDWORKS and …</text>
+<text x="16" y="3700">OfflinePartCorpusReplay · Offline part replay delivery</text>
 <text x="16" y="3714" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="750.0" y="3689" width="62.0" height="22" rx="2" fill="#9b773f"><title>OfflinePartCorpusReplay: Every selected input has an explicit strict outcome; every published document has verified source pins, receipt fingerprint, neutral hash and typed reconstruction; decoded data attached; current-head CI and configured review</title></rect>
-<text x="16" y="3736">OfflinePartReplayDecode · Decode and verify the bounded 79-file offline replay</text>
+<rect x="750.0" y="3689" width="62.0" height="22" rx="2" fill="#9b773f"><title>OfflinePartCorpusReplay: 79 strict outcomes and bound receipts; published data; current-head CI and approval</title></rect>
+<text x="16" y="3736">OfflinePartReplayDecode · 79-file strict offline replay</text>
 <text x="16" y="3750" fill="#66615b" font-size="10">complete · jdharcourt</text>
-<rect x="750.0" y="3725" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflinePartReplayDecode: All 79 selected files produce strict decoded documents with valid source pins, receipts, typed reconstruction, recomputed evidence and archived byte integrity; no claim of complete semantics or native acceptance</title></rect>
-<text x="16" y="3772">OfflineSemanticInventory · Document missing semantics and evidence needed a…</text>
+<rect x="750.0" y="3725" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflinePartReplayDecode: 79 strict documents; verified source pins, receipts, reconstruction, evidence and archive</title></rect>
+<text x="16" y="3772">OfflineSemanticInventory · Source-bound semantic gap inventory</text>
 <text x="16" y="3786" fill="#66615b" font-size="10">complete · jdharcourt</text>
-<rect x="820.0" y="3761" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflineSemanticInventory: Publish source-bound unresolved-pointer ledgers and actionable offline/capture boundaries; distinguish native-only system nodes from operation gaps and generic qualification markers; preserve existing implementation owners</title></rect>
+<rect x="820.0" y="3761" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflineSemanticInventory: Publish verified gap ledger, evidence boundaries and ownership</title></rect>
 </g></svg>

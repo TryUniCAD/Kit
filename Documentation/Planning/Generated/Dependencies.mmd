@@ -182,9 +182,9 @@ flowchart LR
   PrQueueTimingProbe20261203["PrQueueTimingProbe20261203: Measure unchanged PR CI and merge-queue paths after native shard expansion"]
   NativeQueueFanout20261203["NativeQueueFanout20261203: Shorten native queue work through eight-way exact-once sharding"]
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
-  OfflinePartCorpusReplay["OfflinePartCorpusReplay: Strict offline replay of existing SOLIDWORKS and Fusion part corpus"]
+  OfflinePartCorpusReplay["OfflinePartCorpusReplay: Offline part replay delivery"]
   A03 --> OfflinePartCorpusReplay
-  OfflinePartReplayDecode["OfflinePartReplayDecode: Decode and verify the bounded 79-file offline replay"]
+  OfflinePartReplayDecode["OfflinePartReplayDecode: 79-file strict offline replay"]
   A03 --> OfflinePartReplayDecode
-  OfflineSemanticInventory["OfflineSemanticInventory: Document missing semantics and evidence needed after offline replay"]
+  OfflineSemanticInventory["OfflineSemanticInventory: Source-bound semantic gap inventory"]
   OfflinePartReplayDecode --> OfflineSemanticInventory

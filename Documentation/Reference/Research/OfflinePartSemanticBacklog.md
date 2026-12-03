@@ -61,7 +61,7 @@ The ledger records each sidecar's hash, sample pointer and evidence limits.
 
 Each successful Fusion receipt has one generic qualification marker.
 The reader adds that marker unconditionally; it does not identify a demonstrated grammar defect.
-See the [qualification-marker gotcha](../../Gotchas/Research/Readers/GenericResearchQualificationMarker.md).
+See the [qualification-marker gotcha](../../Gotchas/Research/Readers/Qualification/GenericResearchQualificationMarker.md).
 Existing sidecars must be inspected before concluding that a CAD connection is needed.
 Their limited fields do not establish exhaustive source preservation or fresh native acceptance.
 

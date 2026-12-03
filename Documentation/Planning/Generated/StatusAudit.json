@@ -605,7 +605,7 @@
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Bounded existing-file offline replay only; no full-family qualification or implementation ownership transfer",
+      "Boundary": "Replay only; full qualification remains open",
       "Stages": {
         "decode": {
           "Status": "checking",
@@ -617,7 +617,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Bounded existing-file offline replay only; no full-family qualification or implementation ownership transfer",
+      "Boundary": "Replay only; full qualification remains open",
       "Stages": {
         "decode": {
           "Status": "checking",

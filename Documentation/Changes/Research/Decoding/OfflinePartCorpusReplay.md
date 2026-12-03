@@ -88,3 +88,11 @@ The [semantic backlog](../../../Reference/Research/OfflinePartSemanticBacklog.md
 It separates 225 native-only user-operation occurrences from system, sketch, datum and presentation records.
 Its ledgers bind every unresolved pointer and identify existing API sidecars that support offline investigation.
 The [project progress change](../../Planning/ProjectProgressAccess.md) requires verified live updates and private classic-token recovery when access fails.
+
+## CI integration repairs
+
+The qualification-marker gotcha moved into a focused subdirectory to retain the 32-file directory limit.
+Task records were shortened without removing required fields or evidence.
+Complete duplicate integration observations moved into a linked history artifact.
+The [planning input limit](../../../Gotchas/Research/Planning/PlanningReviewInputLimit.md) explains the 160,000-byte review boundary.
+No review limit, CI assertion or acceptance gate changed.

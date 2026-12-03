@@ -18,4 +18,4 @@ Inspect and hash-bind existing captures before declaring a live CAD connection n
 Preserve the marker until its actual qualification requirements have independent evidence.
 Saved measurements do not establish complete source inventories or fresh native acceptance.
 
-See [the reader implementation](../../../../re/automation/ReaderEvidence.py), [Fusion ledger](../../../../re/OfflinePartCorpusReplay/Semantics/FusionGaps.json) and [semantic backlog](../../../Reference/Research/OfflinePartSemanticBacklog.md).
+See [the reader implementation](../../../../../re/automation/ReaderEvidence.py), [Fusion ledger](../../../../../re/OfflinePartCorpusReplay/Semantics/FusionGaps.json) and [semantic backlog](../../../../Reference/Research/OfflinePartSemanticBacklog.md).
