@@ -64,12 +64,19 @@ def CheckSourceBad(TmpPath: FilePath, DamageName: str) -> None:
         FeatureValue.update(
             id="unproved-master",
             name="",
+            order=max(
+                Value["order"] for Value in Document["feature_timeline"]["$tuple"]
+            )
+            + 1,
             attributes={
                 "native_type": "Sheet-Metal Master",
                 "solidworks.empty_sheet_metal_master": True,
             },
             provenance=None,
         )
+        FeatureValue["definition"]["object_data"][
+            "native_class"
+        ] = "moSheetMetalMaster_c"
         Document["feature_timeline"]["$tuple"].append(FeatureValue)
     RejectSource(TmpPath, DocumentPath, Document)
 
