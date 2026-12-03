@@ -134,6 +134,7 @@ try {
       scope.files.findIndex((entry) => entry.path === "Notes.md"),
   );
   assert.ok(scope.files.some((entry) => entry.truncated));
+  assert.ok(scope.material_excluded.includes("Notes.md"));
   const context = {
     evidence,
     title: "bounded change",
@@ -141,7 +142,7 @@ try {
     review_scope: scope,
     review_runtime: { budget_cents: 120, target_cents: 20 },
     bundle: summary,
-    input_complete: true,
+    input_complete: false,
     files: summary.files,
   };
   write("ReviewInput/Context.json", JSON.stringify(context));
@@ -162,6 +163,12 @@ try {
   assert.ok(prompt.includes("required acceptance at the end"));
   assert.ok(prompt.includes('"description_complete":true'));
   assert.match(prompt, /never claim excluded material was reviewed/);
+  write(
+    "ReviewInput/Context.json",
+    JSON.stringify({ ...context, input_complete: true }),
+  );
+  assert.throws(() => run(["Scoped/CheckScope.cjs", summary.sha256]));
+  write("ReviewInput/Context.json", JSON.stringify(context));
   assert.equal(
     JSON.parse(run(["Scoped/CheckScope.cjs", summary.sha256])).complete,
     true,

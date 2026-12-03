@@ -18,3 +18,8 @@ The existing scoped collector process fixture now mixes security code, ordinary 
 It checks security priority, complete small source, code ordering before documentation and the encoded scope bound.
 The shared merge-queue suite executes this fixture; local execution was not requested.
 Hosted cost, semantic quality and queue acceptance remain pending.
+
+CI at `e3b81f88d6fe36391ac18445df1eab02a43f5f59` rejected the expanded fixture's incorrect complete-input claim.
+The fixture now declares its truncated documentation and verifies that a forged complete-input claim is rejected.
+The trusted coverage validator remains unchanged.
+[Failed process run](https://github.com/TryUniCAD/Kit/actions/runs/47086031220/job/144182366901).
