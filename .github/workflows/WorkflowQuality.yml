@@ -183,6 +183,44 @@ jobs:
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
         run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
 
+  collection:
+    if: github.event_name == 'pull_request'
+    name: Test collection preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Synchronize the locked collection environment
+        run: uv sync --frozen --no-default-groups --extra dev --python 3.14
+
+      - name: Verify packaged native schema provenance
+        run: uv run --no-sync --python 3.14 python re/Fusion/Reconstruction/EntityGraph/PromoteCatalog.py --check
+
+      - name: Hydrate sealed original research inputs before collection
+        run: uv run --no-sync --python 3.14 python re/automation/CaptureHistory.py fetch
+
+      - name: Collect the complete test suite
+        run: |
+          set -euo pipefail
+          if ! uv run --no-sync --python 3.14 pytest --collect-only -q -p no:cacheprovider > "${RUNNER_TEMP}/Collected.txt"; then
+            cat "${RUNNER_TEMP}/Collected.txt"
+            exit 1
+          fi
+          tail -n 1 "${RUNNER_TEMP}/Collected.txt"
+
   policy:
     if: >-
       always() && !cancelled() && needs.pr-ci-reuse.result == 'success'

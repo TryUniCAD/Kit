@@ -95,6 +95,9 @@ those workflows and verify its reports during PR review follow-up.
 Removing metadata from the JSON does not change integration-owned settings.
 Do not change live rulesets as part of this workflow.
 
+PRs also run [complete-suite collection preflight](Documentation/Changes/Ci/Testing/CollectionPreflight.md)
+to catch cross-directory import failures before enrollment; test execution and planning remain on queue candidates.
+
 ## Phase selection and rollout
 
 The trusted `pull_request_target` aggregate uses the default branch's workflow
