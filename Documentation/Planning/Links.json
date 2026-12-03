@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-02",
-  "MainRevision": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
+  "ObservedOn": "2026-12-03",
+  "MainRevision": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2192,6 +2192,20 @@
       "Verification": "Planning generation and freshness, scoped formatting and diff checks pass; remote process checks and configured approval pending"
     },
     {
+      "Id": "CodeQualityRuntime20261203",
+      "Name": "Repair confirmed scene probe and optimized verification failures",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root codeql-quality-20261203",
+      "Runner": "OpenAI",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Research/Verification/CodeQualityRuntimeRepairs.md",
+      "Branch": "fix/codeql-quality-20261203",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/454",
+      "Exit": "Scene probe reaches wire decoding and focused verification executes under optimized Python; current-head CI and configured review pass",
+      "Blocker": "Native project sync pending because authenticated token lacks read:project; no CAD acceptance claimed"
+    },
+    {
       "Id": "SbomCliQueue20261203",
       "Name": "Repair locked CycloneDX command compatibility before queue enrollment",
       "Status": "complete",
@@ -2245,7 +2259,13 @@
       "Exit": "Checkov 3.4.11 and its required locked dependencies preserve accepted scanner compatibility and pass fresh PR gates and complete native queue acceptance",
       "Blocker": "Fresh checks and current-head approval pending; native project synchronization unavailable without read:project",
       "Verification": "Pinned uv 0.12.5 validates all 205 locked packages; frozen Python 3.11.15 installation reports Checkov 3.4.11; shared production SBOM script passes in 3.33 seconds and emits validated CycloneDX 1.6 JSON with its locked runtime component; lock bytes match refreshed Dependabot head exactly",
-      "RefreshedDependabotHead": "93fb1903f4e55ec0c35bcafd24954e25ed7d34e6"
+      "RefreshedDependabotHead": "93fb1903f4e55ec0c35bcafd24954e25ed7d34e6",
+      "RuntimeRepairIntegration": {
+        "PreviousHead": "dc0ccf95e1a3f2da9ee0a279797239938f2287bd",
+        "MainRevision": "f248019ec71500b1746d2d8dd9092e0d0e247bb0",
+        "Reason": "PR454 moved main during queue enrollment; only forge snapshot and generated views conflict",
+        "Remaining": "Fresh integrated-head CI, approval and complete queue acceptance"
+      }
     }
   ],
   "Dependencies": {

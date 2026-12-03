@@ -8,20 +8,22 @@ sys.path.insert(0, str(ROOT / 'src'))
 
 from convert.Formats.Fusion.GraphicsCodec.Model.State.GraphicsStream import GraphicsStream
 from convert.Formats.Fusion.GraphicsCodec.Wire.SceneCodec import SceneCodec
+from convert.Formats.Fusion.GraphicsCodec.Wire.ObjectValueMut import ObjectValueMut
+from convert.Formats.Fusion.GraphicsCodec.Fields.XferOverrideMut import XferOverrideMut
 from convert.Formats.Fusion.GraphicsCodec.Worlds.XferWorldMut import XferWorldMut
 
 PREFIX = 'FusionAssetName[Active]/OGS.BlobFolder/OGS/DefaultScene/'
 
 
 def members(name):
-    archive = zipfile.ZipFile(name)
-    return {info.filename[len(PREFIX):]: archive.read(info.filename) for info in archive.infolist() if info.filename.startswith(PREFIX) and not info.filename.endswith('/')}
+    with zipfile.ZipFile(name) as archive:
+        return {info.filename[len(PREFIX):]: archive.read(info.filename) for info in archive.infolist() if info.filename.startswith(PREFIX) and not info.filename.endswith('/')}
 
 
 def scene(found):
     streams = tuple(GraphicsStream(int(key[-3:]), value) for key, value in found.items() if key.startswith('stream_mesh_'))
     fusion = tuple(GraphicsStream(int(key[-3:]), value) for key, value in found.items() if key.startswith('Fusion_mesh_'))
-    return SceneCodec(found['world'], streams, fusion, None)
+    return SceneCodec(found['world'], streams, fusion, None, ObjectValueMut, XferOverrideMut)
 
 
 def show(data, position, before=64, after=192):
