@@ -18,6 +18,12 @@ KNoticeText = """\
 # to you under it immediately and permanently.
 """
 
+# repository licensed contributions must retain attribution without accepting arbitrary license prefixed comments
+KMitText = """\
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+"""
+
 # compliant owned code isolates legal notice behavior from unrelated declaration findings
 KCleanSource = """\
 
@@ -27,6 +33,24 @@ KSourceValue = 1
 
 # malformed notice variants must remain visible because legal recognition cannot admit ordinary commentary
 KSourceCases = (
+    (KMitText + KCleanSource, ""),
+    ("#!/usr/bin/env python\n" + KMitText + KCleanSource, ""),
+    ((KMitText + KCleanSource).replace("\n", "\r\n"), ""),
+    (
+        KMitText.replace(
+            "Parashell, Odin Glynn-Martin",
+            "Odin Glynn-Martin, Stephen Harcourt, James Harcourt",
+        )
+        + KCleanSource,
+        "",
+    ),
+    (KMitText.replace("MIT", "MIT extra commentary") + KCleanSource, "CMT002"),
+    (KMitText.replace("2026", "2025") + KCleanSource, "CMT002"),
+    (KMitText.splitlines()[0] + "\n" + KCleanSource, "CMT002"),
+    (KCleanSource + KMitText, "CMT002"),
+    (KMitText + KMitText + KCleanSource, "CMT002"),
+    (KMitText + "# ordinary explanations remain forbidden\n" + KCleanSource, "CMT002"),
+    (KMitText + "\nKSourceValue = 1\n", "RAT001"),
     (KNoticeText + KCleanSource, ""),
     ((KNoticeText + KCleanSource).replace("\n", "\r\n"), ""),
     (
