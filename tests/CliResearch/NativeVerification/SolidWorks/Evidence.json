@@ -37,6 +37,13 @@
       "snapshot_sha256": "04a56eb2fb02d2cba4442497389f6bbddd1c8b4dbc3739f94090fe539a8e35eb",
       "application_build": "34.4.1",
       "scope": "Native-saved controlled edit and its measured geometry; offline process regression only"
+    },
+    "SavedPolygon": {
+      "native_source_sha256": "c44e86a7e1c09e2a3d0c330ed2bc807361c1ccb57853e1626d3bb9f6fe417958",
+      "full_observation_sha256": "bb8b9e534b01d5d71515b228627326c255f8f3133800d22fe54959e42834b109",
+      "snapshot_sha256": "7210beb9d73fbdfee7cd2a2100b4be2e6aea74310e131467e0c3513ce932fef2",
+      "application_build": "34.4.1",
+      "scope": "Native-saved controlled seven-line polygon edit; offline process regression only"
     }
   }
 }

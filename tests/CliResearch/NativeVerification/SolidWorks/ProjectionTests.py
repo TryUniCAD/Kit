@@ -12,7 +12,8 @@ from tests.CliResearch.NativeVerification.SolidWorks.SourceDocument import (
 
 # recorded licensed observations expose representation differences that authored observation fixtures missed
 @TestMark.parametrize(
-    "SourceName", ("Rectangle", "Polygon", "SavedWidth", "SavedHeight", "SavedDepth")
+    "SourceName",
+    ("Rectangle", "Polygon", "SavedWidth", "SavedHeight", "SavedDepth", "SavedPolygon"),
 )
 def CheckProjection(TmpPath: FilePath, SourceName: str) -> None:
     DocumentPath = SourceDocument(TmpPath, SourceName)

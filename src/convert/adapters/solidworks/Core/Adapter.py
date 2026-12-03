@@ -3692,12 +3692,7 @@ def Timeline(
                 for _, ParamId in ParamEntries(Feature.object_id, Feature.dimensions)
             )
         )
-        Attributes: dict[str, object] = {
-            "native_object_id": Feature.object_id,
-            "native_type": Feature.kind,
-            "xml_tag": Feature.xml_tag,
-            "native_properties": Feature.properties,
-        }
+        Attributes = TimelineAttrs(Feature)
         OperationValue, Selected = TimelineOp(Operation, SelectionIds)
         if Operation is not None:
             ProfileValue = (
@@ -3737,6 +3732,19 @@ def Timeline(
             )
         )
     return tuple(Result)
+
+
+# the timeline keeps observed native metadata alongside its optional typed owner proof
+def TimelineAttrs(Feature: NativeFeature) -> dict[str, object]:
+    Attributes: dict[str, object] = {
+        "native_object_id": Feature.object_id,
+        "native_type": Feature.kind,
+        "xml_tag": Feature.xml_tag,
+        "native_properties": Feature.properties,
+    }
+    if Feature.EmptySheetMetalMaster:
+        Attributes["solidworks.empty_sheet_metal_master"] = True
+    return Attributes
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -4238,7 +4246,11 @@ def FeatureA(Feature: NativeFeature) -> Provenance:
             if Feature.native_offset is not None and Feature.native_end is not None
             else None
         ),
-        "feature-record",
+        (
+            "typed-empty-sheet-metal-master"
+            if Feature.EmptySheetMetalMaster
+            else "feature-record"
+        ),
         Confidence=1.0 if Feature.native_offset is not None else 0.6,
         Stream=Feature.native_stream,
     )

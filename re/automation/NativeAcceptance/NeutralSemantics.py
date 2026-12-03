@@ -1,7 +1,7 @@
 import math
 import re
 
-from NativeAcceptance.SolidWorksProjection import FeatureType, SketchProjection, ExtrudeDirection
+from NativeAcceptance.SolidWorksProjection import FeatureType, SketchProjection, ExtrudeDirection, EmptySheetMetalMaster
 
 
 def Vector(value):
@@ -171,6 +171,8 @@ def NeutralSemantics(document, application):
     features = []
     sketch_ids = {item.id for item in document.sketches}
     for item in document.feature_timeline:
+        if application == "solidworks" and EmptySheetMetalMaster(item):
+            continue
         native_type = FeatureType(item) if application == "solidworks" else item.attributes.get("native_type", "")
         if item.sketch_id in sketch_ids and item.operation is None:
             row = {"name": item.name, "kind": "sketch"}

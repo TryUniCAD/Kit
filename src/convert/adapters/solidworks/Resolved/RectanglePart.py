@@ -1,6 +1,6 @@
 from dataclasses import dataclass as Dataclass
 
-from convert.adapters.solidworks.Resolved.ReadRectMap import ReadRectMap
+from convert.adapters.solidworks.Resolved.Configuration.ReadRectMap import ReadRectMap
 from convert.adapters.solidworks.Container.Archive import ArchiveError
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor

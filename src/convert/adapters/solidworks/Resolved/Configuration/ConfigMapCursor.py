@@ -1,5 +1,4 @@
 from convert.adapters.solidworks.Archive.Config.ConfigGraph import ConfigGraph
-from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Objects.ExternalClass import ExternalClass
 from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
 from convert.adapters.solidworks.Container.Archive import ArchiveError
@@ -14,7 +13,7 @@ def ConfigMapCursor(ConfigData: bytes, GraphValue: ConfigGraph) -> ArchiveCursor
         NodeValue = EntryValue.EntryValue
         if isinstance(NodeValue, (RuntimeClass, ExternalClass)):
             Classes[EntryValue.IndexValue] = NodeValue.NameValue
-        elif isinstance(NodeValue, ArchiveNode):
+        else:
             Objects[EntryValue.IndexValue] = NodeValue.ClassValue.NameValue
     if tuple(Objects.values()).count("moAtom_c") != 1:
         raise ArchiveError("saved rectangle requires one configured body atom")

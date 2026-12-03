@@ -22,3 +22,7 @@ Corroboration now permits at most one floating conversion step and does not chan
 
 All three saved snapshots compare with zero semantic gaps after these corrections.
 Fresh complete native verification and current-revision CI remain separate evidence.
+
+SavedPolygon.SLDPRT is a separately retained native depth edit of the generated seven-line polygon.
+SavedPolygonBinding.json records its complete typed configuration, body ownership and stale-boundary rejection evidence.
+It exposes the saved-layout versus manager-suffix difference independently of rectangle-only parsing.

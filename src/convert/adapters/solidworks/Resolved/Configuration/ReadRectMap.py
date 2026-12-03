@@ -3,7 +3,9 @@ from convert.adapters.solidworks.Archive.Header.ReadNativeHeader import ReadHead
 from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
 from convert.adapters.solidworks.Container.Archive import ArchiveError
 from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor
-from convert.adapters.solidworks.Resolved.ConfigMapCursor import ConfigMapCursor
+from convert.adapters.solidworks.Resolved.Configuration.ConfigMapCursor import (
+    ConfigMapCursor,
+)
 
 
 # saved configuration variants must retain complete grammar validation before their map seeds profile reading

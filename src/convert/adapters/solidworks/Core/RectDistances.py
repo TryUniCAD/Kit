@@ -62,6 +62,8 @@ def CheckDistParam(
         ("length", Source.ScalarOffset, RowValue["metres"]),
         "typed scalar owns the existing public dimension",
     )
+    if Dimension.value_mm is None:
+        raise ValueError("saved distance lacks its public millimetre value")
     RequireArch(
         abs(Dimension.value_mm - RowValue["metres"] * 1000)
         <= max(FloatUlp(Dimension.value_mm), FloatUlp(RowValue["metres"] * 1000)),

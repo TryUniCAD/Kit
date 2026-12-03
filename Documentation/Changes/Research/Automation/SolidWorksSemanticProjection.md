@@ -3,12 +3,14 @@
 Native verification now compares the SDK and SOLIDWORKS API through one explicit representation boundary.
 It resolves archive class names and display labels to API feature types.
 The ordered operational tree retains principal planes, origin, sketches, authored features, names and suppression states.
-Known document folders and presentation records remain outside that operational graph.
+Known stock document folders and presentation records remain outside that operational graph.
 Unknown feature types still fail verification.
 
 Sketch comparison represents line endpoints as points in both inventories.
 Decoded external origin references remain constraint operands rather than local sketch entities.
 Validated inferred endpoint joins represent shared topology, not additional authored relations.
+Synthetic joins must be adjacent distinct endpoints of an actual closed profile, driving, unsuppressed, unparameterized and without authored provenance.
+Endpoint aliases require typed point provenance, marker identity and corroborating line incidence.
 Invalid inferred joins, missing points, duplicate geometric identities and changed operands still fail.
 Ordered constraint operands remain ordered.
 Line geometry permits reversed endpoint enumeration inside nested operands.
@@ -27,6 +29,13 @@ Unsupported or incomplete graphs retain the existing fallback.
 Recovered typed profiles restore origin references, distance operands, base-boss intent and active body association together.
 Exact scalar ownership remains required.
 Millimetre scalar corroboration permits one floating conversion step between the same metre value and its public decimal projection.
+
+Native-saved polygon readback selects saved feature layouts independently of the actual manager suffix.
+Suffix-free body association still requires complete typed graphs, exact boss-output and atom ownership, owned kernel identity attributes, and complete prism boundary agreement.
+A present `BODY_MATCH` remains mandatory to match its archive words.
+An empty keyword Sheet-Metal Master is configuration metadata only after proving its direct typed owner and zero body count, retaining its exact configuration span.
+Authored folders and unproven sheet-metal rows remain observable failures.
+See [the saved-layout gotcha](../../../Gotchas/Conversion/Solidworks/SavedResolvedLayoutDiffersFromManagerSuffix.md) and its recorded evidence.
 
 ## Verification
 
