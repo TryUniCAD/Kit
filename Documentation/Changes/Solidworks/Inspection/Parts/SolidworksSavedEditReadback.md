@@ -22,6 +22,10 @@ The [source and verification record](../../../../../re/solidworks/measurements/2
 The original campaign's 80 initial and saved-edit comparisons now pass against their retained native measurements.
 All 20 deliberate different-partition substitutions remain unbound.
 These are offline comparisons; fresh licensed verification is recorded separately when completed.
+The first long native batch stopped after 19 passing cases when Windows reused an earlier process identifier.
+Both controls remained healthy; the incomplete batch is retained separately.
+The runner now uses four models per independently bracketed batch with the existing fresh-process guard enabled.
+See [process identifier reuse](../../../../Gotchas/Research/Workers/Verification/WindowsProcessIdsCanRepeat.md).
 The suite adds two saved-file CLI comparisons and two stale-partition SDK regressions through its existing planner and shards.
 
 The supported family remains a single complete planar line-loop blind prism.

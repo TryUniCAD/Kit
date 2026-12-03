@@ -70,7 +70,7 @@ def main():
                         shutil.copyfile(path, target / path.name)
                 print(json.dumps({'native_process': target.name, 'status': result.get('status')}), flush=True)
     verification.MeasureFile = retain
-    samples = [{'path': str(path.relative_to(ROOT)), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'load': path.read_bytes} for path in paths]
+    samples = [{'path': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'load': path.read_bytes} for path in paths]
     reports = []
     try:
         for offset in range(0, len(samples), 4):

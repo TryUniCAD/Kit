@@ -34,9 +34,11 @@ python -X utf8 re/solidworks/measurements/2026/SavedEditRepair/Live.py --corpus 
 
 The first command verifies the corpus hashes, reads 80 original/saved cases through the public SDK, and uses the existing deterministic measurement comparator.
 It also transfers 20 deliberately different active partitions and requires each to remain unbound.
-The second command requires licensed SOLIDWORKS, the standard part template and the locked `pywin32` dependency.
+The second command accepts any unused output directory, including one outside the checkout.
+It requires licensed SOLIDWORKS, the standard part template and the locked `pywin32` dependency.
 It independently authors triangle and notched profiles, then verifies all 20 formerly failing saves and four held-out controls through the unchanged native verifier.
 Only one native process runs at a time under the existing oracle mutex.
+Four models share each independently bracketed batch.
 It retains saved edits before temporary measurement cleanup.
 
 The fixture pair is copied exactly from campaign Run01 Case02 and Run10 Case04 saved inputs, with their fresh native reopen snapshots.
@@ -46,3 +48,11 @@ The new triangle and notched profiles are held out from rule derivation.
 The complete suite discovers the CLI and SDK regressions through its existing merge-queue planning and shard path.
 
 No broad native conversion or public writer qualification is claimed.
+
+## Incomplete first native attempt
+
+The first 24-model batch completed 19 model comparisons successfully, then stopped because Windows reused PID 37676 from an earlier completed process.
+Its before and after controls were healthy and its SDK inventory was unchanged.
+The overall batch failed the existing fresh-process guard and is not reported as full acceptance.
+The retry preserves that guard and uses six independently bracketed four-model batches.
+The production reader source is unchanged during these runs.
