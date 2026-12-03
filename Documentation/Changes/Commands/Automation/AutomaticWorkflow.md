@@ -62,3 +62,6 @@ Task `CliAutomaticWorkflow` is recorded in the planning links on branch `codex/a
 The [integration record](AutomaticWorkflowIntegration.md) identifies the conflict repair and its verification boundary.
 The [mixed-layout guard](MixedComparisonLayouts.md) prevents implicit omission of differently named exports.
 Native project synchronization and remote acceptance remain pending.
+
+Comparison discovery and environment-selected checkout boundaries are described in
+[the path security repair](../../Ci/Testing/PathSecurityPreflight.md).

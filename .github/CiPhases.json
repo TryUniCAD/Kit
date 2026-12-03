@@ -16,7 +16,8 @@
       "Bandit preflight",
       "Verify CI policy and pytest compatibility",
       "SBOM CLI compatibility",
-      "Test collection preflight"
+      "Test collection preflight",
+      "Python path security preflight"
     ]
   },
   "MergeQueue": {

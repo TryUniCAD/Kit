@@ -4,12 +4,14 @@
 from pathlib import Path as FilePath
 from os import environ as KEnvironment
 
+from KitCli.RunDefaults.CheckoutPath import CheckoutPath
+
 
 # research shortcuts must select a complete local checkout before they execute any workflow
 def FindCheckout() -> FilePath:
     Configured = KEnvironment.get("KIT_RESEARCH_CHECKOUT")
     Candidates: tuple[FilePath, ...] = (
-        (FilePath(Configured).expanduser(),)
+        (CheckoutPath(Configured),)
         if Configured
         else (
             FilePath.cwd(),

@@ -4,6 +4,7 @@
 from os import walk as WalkFolders
 from pathlib import Path as FilePath
 
+from convert.Security.PathBoundary import ResolveFolder, ResolveWithin
 from KitCli.ComparisonSidecar import IsSidecar
 
 
@@ -13,7 +14,9 @@ def PickPattern(First: FilePath, Second: FilePath) -> str:
     JsonFiles: list[FilePath] = []
     HasDocument = False
     for Folder in (First, Second):
-        for Parent, Folders, Files in WalkFolders(Folder, followlinks=False):
+        for Parent, Folders, Files in WalkFolders(
+            ResolveFolder(Folder), followlinks=False
+        ):
             Visited += len(Folders) + len(Files) + 1
             if Visited > 100000:
                 raise ValueError("Comparison folders exceed the discovery budget")
@@ -29,6 +32,7 @@ def PickPattern(First: FilePath, Second: FilePath) -> str:
         return "*.json"
     TotalBytes = 0
     for JsonFile in JsonFiles:
+        JsonFile = ResolveWithin(JsonFile, FilePath.cwd(), True)
         TotalBytes += JsonFile.stat().st_size
         if TotalBytes > 32 * 1024 * 1024 or not IsSidecar(JsonFile):
             raise ValueError(

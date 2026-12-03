@@ -530,7 +530,7 @@
       "Branch": "codex/automatic-kit-run-upstream",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/457",
       "Exit": "CLI process acceptance plus revision bound SSH evidence transport; native host bootstrap and application acceptance on Windows macOS and Linux clients require PR test machine evidence",
-      "Blocker": "Live native acceptance deferred by the user to PR test machines; Windows SOLIDWORKS and Windows/macOS Fusion plus Linux remote dispatch remain unexecuted; native project synchronization pending; queue repair: duplicate pytest import name fixed; PR collection preflight and current-head CI/review pending"
+      "Blocker": "Live native acceptance deferred by the user to PR test machines; Windows SOLIDWORKS and Windows/macOS Fusion plus Linux remote dispatch remain unexecuted; native project synchronization pending; queue repair: collection passes; candidate 0c8018354fe48b91db07be2f2bec64027a91f90e failed two path injection findings; path validation repair and PR query preflight awaiting current head CI review and queue acceptance"
     },
     {
       "Id": "ReviewerCompleteInputs20261129",
