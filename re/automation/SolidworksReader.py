@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 from dataclasses import replace
+from functools import partial
 from pathlib import Path, PurePosixPath
 
 from Corpus import git, open_blob_batch, read_pinned_blob, read_tree
@@ -54,6 +55,20 @@ def source_digests(root):
     return digests
 
 
+def reader_state(root, *, resident=False):
+    tool_names = ("SolidworksReader.py", "ReaderEvidence.py", "Corpus.py", "Evidence.py")
+    if resident:
+        tool_names += ("SolidworksReadSession.py",)
+    return (
+        source_digests(root),
+        {
+            name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+            for name in tool_names
+        },
+        git(root, "rev-parse", "HEAD").decode().strip(),
+    )
+
+
 def write_private(path, payload):
     with path.open("xb") as target:
         os.chmod(target.name, 0o600)
@@ -62,7 +77,7 @@ def write_private(path, payload):
         os.fsync(target.fileno())
 
 
-def prepare_reader(root, configuration):
+def load_reader(root):
     sys.path.insert(0, str(root / "src"))
     from convert.adapters.solidworks.Core.Adapter import ReadSldprt
     from convert.adapters.solidworks.Container.Container import SldprtArchive
@@ -70,7 +85,7 @@ def prepare_reader(root, configuration):
     from interchange.Core.Common import FreezeMapping
     from interchange.document.Models.DocumentModel import CadDocument
 
-    def read(content, asset_path):
+    def read(content, asset_path, *, configuration):
         archive = SldprtArchive.from_bytes(content, asset_path)
         if archive.get(KitDocStream) is not None:
             raise ValueError("embedded Kit documents are not independent native reader evidence")
@@ -90,6 +105,10 @@ def prepare_reader(root, configuration):
         return archive, encoded
 
     return read
+
+
+def prepare_reader(root, configuration):
+    return partial(load_reader(root), configuration=configuration)
 
 
 def write_asset(asset, content, identity, directory, read):
@@ -117,7 +136,7 @@ def decode(root, manifest_path, asset_path, configuration, output):
     return decode_assets(root, manifest_path, [asset_path], configuration, output, batch=False)
 
 
-def decode_assets(root, manifest_path, asset_paths, configuration, output, *, batch=True):
+def decode_assets(root, manifest_path, asset_paths, configuration, output, *, batch=True, session=None):
     if output.exists() or output.is_symlink():
         raise ValueError("output already exists; select an unused directory")
     if not 1 <= len(asset_paths) <= 1000 or len(set(asset_paths)) != len(asset_paths):
@@ -126,13 +145,12 @@ def decode_assets(root, manifest_path, asset_paths, configuration, output, *, ba
     revision = manifest["source_revision"]
     entries = read_tree(root, revision)
     assets = [pinned_asset(manifest, entries, path) for path in asset_paths]
-    source_files = source_digests(root)
-    tool_files = {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() for name in ("SolidworksReader.py", "ReaderEvidence.py", "Corpus.py", "Evidence.py")}
+    source_files, tool_files, sdk_revision = reader_state(root) if session is None else session.check()
     source_digest = hashlib.sha256(json.dumps(source_files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     options = {"configuration": configuration, "strict": True, "include_brep": True, "include_tessellation": True}
     identity = {
         "corpus_revision": revision, "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
-        "sdk_revision": git(root, "rev-parse", "HEAD").decode().strip(),
+        "sdk_revision": sdk_revision,
         "sdk_sources_sha256": source_digest, "tool_sources": tool_files,
         "python": sys.version, "options": options, "receipt_version": 1,
     }
@@ -141,7 +159,7 @@ def decode_assets(root, manifest_path, asset_paths, configuration, output, *, ba
     try:
         results = []
         written = 0
-        read = None
+        read = None if session is None else partial(session.read, configuration=configuration)
         with open_blob_batch(root) as process:
             for asset in assets:
                 content = read_pinned_blob(process, asset)
@@ -159,7 +177,9 @@ def decode_assets(root, manifest_path, asset_paths, configuration, output, *, ba
                 if batch:
                     result = {**result, "path": asset["path"], "directory": directory.name}
                 results.append(result)
-        if source_files != source_digests(root) or identity["sdk_revision"] != git(root, "rev-parse", "HEAD").decode().strip():
+        if session is not None:
+            session.check()
+        elif (source_files, tool_files, sdk_revision) != reader_state(root):
             raise ValueError("SDK source changed during decoding; retry against a stable checkout")
         if batch:
             summary = {
@@ -189,21 +209,34 @@ def main():
     parser = argparse.ArgumentParser(description="Decode pinned SOLIDWORKS parts into research neutral JSON and explicit evidence")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("Corpus.json"))
-    parser.add_argument("--asset", required=True, action="append")
+    parser.add_argument("--asset", action="append")
     parser.add_argument("--batch", action="store_true", help="decode every supplied asset in order into a batch directory")
     parser.add_argument("--configuration")
     parser.add_argument("--native-verify", action="store_true")
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--session", action="store_true", help="decode multiple offline requests over stdin JSON lines")
     args = parser.parse_args()
+    if not args.session and (not args.asset or args.output is None):
+        parser.error("--asset and --output are required outside session mode")
     try:
-        if args.root.resolve() != Path(__file__).resolve().parents[2]:
+        root = args.root.resolve()
+        if root != Path(__file__).resolve().parents[2]:
             raise ValueError("root must be this reader's SDK checkout")
         if args.configuration is not None and not 1 <= len(args.configuration) <= 256:
             raise ValueError("configuration must contain 1–256 characters")
+        if args.session:
+            if args.asset or args.output is not None or args.batch or args.native_verify:
+                raise ValueError("--session is offline and takes assets, batching and output only in its requests")
+            from SolidworksReadSession import run_session
+
+            return run_session(
+                root, args.manifest, args.configuration,
+                partial(reader_state, root, resident=True), load_reader, decode_assets,
+            )
         if args.batch:
-            result = decode_assets(args.root.resolve(), args.manifest, args.asset, args.configuration, args.output)
+            result = decode_assets(root, args.manifest, args.asset, args.configuration, args.output)
         else:
-            result = decode(args.root.resolve(), args.manifest, args.asset[-1], args.configuration, args.output)
+            result = decode(root, args.manifest, args.asset[-1], args.configuration, args.output)
         if args.native_verify:
             from NativeAcceptance.ReaderBatch import VerifyReader
 

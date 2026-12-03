@@ -1,0 +1,120 @@
+from concurrent.futures import ThreadPoolExecutor, TimeoutError
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryFile
+
+MAX_FRAME_BYTES = 8 * 1024 * 1024
+
+
+class SolidworksReadClient:
+    def __init__(self, root, *, manifest=None, timeout=1200):
+        self.root = Path(root).resolve()
+        self.manifest = manifest
+        self.timeout = timeout
+        self.process = None
+        self.executor = None
+        self.errors = None
+        self.ready = None
+        self.requests = 0
+        self.returncode = None
+
+    def __enter__(self):
+        self.errors = TemporaryFile()
+        arguments = [sys.executable, '-B', str(self.root / 're/automation/SolidworksReader.py'), '--root', str(self.root), '--session']
+        if self.manifest is not None:
+            arguments.extend(('--manifest', str(self.manifest)))
+        self.executor = ThreadPoolExecutor(max_workers=1)
+        try:
+            self.process = subprocess.Popen(arguments, cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.errors, text=True, encoding='utf-8', bufsize=1)
+            self.ready = self.receive()
+            if self.ready.get('status') != 'ready' or self.ready.get('protocol') != 1 or self.ready.get('reader_initializations') != 1:
+                raise ValueError('the SOLIDWORKS reader did not initialize its session protocol')
+            return self
+        except BaseException:
+            self.close()
+            raise
+
+    def receive(self):
+        if self.process is None or self.process.stdout is None or self.executor is None:
+            raise ValueError('SOLIDWORKS reader session is not running')
+        future = self.executor.submit(self.process.stdout.readline, MAX_FRAME_BYTES + 1)
+        try:
+            line = future.result(timeout=self.timeout)
+        except TimeoutError:
+            self.close()
+            raise TimeoutError('SOLIDWORKS reader session response deadline expired') from None
+        if not line or len(line.encode('utf-8')) > MAX_FRAME_BYTES:
+            self.close()
+            raise ValueError('SOLIDWORKS reader session ended without a bounded response')
+        try:
+            value = json.loads(line)
+        except ValueError:
+            self.close()
+            raise ValueError('SOLIDWORKS reader returned an invalid response') from None
+        if not isinstance(value, dict) or value.get('pid') != self.process.pid:
+            self.close()
+            raise ValueError('SOLIDWORKS reader response differs from its owned process')
+        return value
+
+    def decode(self, paths, output, *, manifest=None, configuration=None, batch=True):
+        if self.process is None or self.process.stdin is None or self.process.poll() is not None:
+            raise ValueError('SOLIDWORKS reader session has stopped')
+        self.requests += 1
+        identity = str(self.requests)
+        request = {'id': identity, 'asset_paths': list(paths), 'output': str(Path(output).resolve()), 'batch': batch}
+        if manifest is not None:
+            request['manifest'] = str(manifest)
+        if configuration is not None:
+            request['configuration'] = configuration
+        encoded = json.dumps(request, ensure_ascii=False) + '\n'
+        if len(encoded.encode('utf-8')) > MAX_FRAME_BYTES:
+            raise ValueError('SOLIDWORKS reader request exceeds its line limit')
+        self.process.stdin.write(encoded)
+        self.process.stdin.flush()
+        response = self.receive()
+        if response.get('id') != identity or response.get('reader_initializations') != 1:
+            self.close()
+            raise ValueError('SOLIDWORKS reader response differs from its request')
+        if response.get('status') != 'ok':
+            raise ValueError(response.get('error', 'SOLIDWORKS reader request failed'))
+        result = response.get('result')
+        if not isinstance(result, dict):
+            self.close()
+            raise ValueError('SOLIDWORKS reader response has no decode result')
+        return result
+
+    def close(self):
+        process, self.process = self.process, None
+        try:
+            if process is not None:
+                if process.stdin is not None:
+                    try:
+                        process.stdin.close()
+                    except (OSError, BrokenPipeError):
+                        pass
+                try:
+                    process.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait(timeout=5)
+                self.returncode = process.returncode
+                if process.stdout is not None:
+                    process.stdout.close()
+        finally:
+            if self.executor is not None:
+                self.executor.shutdown(wait=True, cancel_futures=True)
+                self.executor = None
+            if self.errors is not None:
+                self.errors.close()
+                self.errors = None
+
+    def __exit__(self, kind, value, trace):
+        self.close()
+        if kind is None and self.returncode != 0:
+            raise ValueError('SOLIDWORKS reader session failed during shutdown')

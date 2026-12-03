@@ -9,6 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from SolidworksReadClient import SolidworksReadClient
+
 SOLIDWORKS_CHUNK_SIZE = 8
 
 
@@ -71,13 +73,10 @@ def fusion_chunk(root, output, paths, revision):
     return results
 
 
-def solidworks_chunk(root, output, paths, revision):
+def solidworks_chunk(root, output, paths, revision, reader):
     with TemporaryDirectory(prefix=".reader-chunk-", dir=output) as temporary:
         batch = Path(temporary) / "Decoded"
-        arguments = ["--batch", "--output", str(batch)]
-        for path in paths:
-            arguments.extend(("--asset", path))
-        run_reader(root, "SolidworksReader.py", arguments)
+        reader.decode(paths, batch)
         summary = json.loads((batch / "summary.json").read_bytes())
         directories = [hashlib.sha256(path.encode()).hexdigest() for path in paths]
         if summary["sdk_revision"] != revision or [
@@ -116,27 +115,19 @@ def main():
     solidworks = sorted(asset["path"] for asset in assets if asset.get("format") == "sldprt")
     if len(fusion) != 714 or len(solidworks) != 58:
         raise ValueError("the pinned corpus inventory changed; review the session scope")
-    with ThreadPoolExecutor(max_workers=4) as workers:
+    with SolidworksReadClient(root) as resident, ThreadPoolExecutor(max_workers=4) as workers:
+        if resident.ready["sdk_revision"] != actual:
+            raise ValueError("resident reader checkout differs from the requested session revision")
         futures = [workers.submit(fusion_chunk, root, args.output / f"Fusion-{index}", fusion[index::8], actual) for index in range(8)]
         results = [entry for future in futures for entry in future.result()]
         solidworks_output = args.output / "Solidworks"
         solidworks_output.mkdir(mode=0o700)
-        reader_help = run_reader(root, "SolidworksReader.py", ["--help"])
-        if re.search(r"(?m)^\s+--batch\s", reader_help):
-            futures = [
-                workers.submit(
-                    solidworks_chunk, root, solidworks_output,
-                    solidworks[index:index + SOLIDWORKS_CHUNK_SIZE], actual,
-                )
-                for index in range(0, len(solidworks), SOLIDWORKS_CHUNK_SIZE)
-            ]
-            results.extend(entry for future in futures for entry in future.result())
-        else:
-            futures = [
-                workers.submit(solidworks_part, root, solidworks_output, path, actual)
-                for path in solidworks
-            ]
-            results.extend(future.result() for future in futures)
+        for index in range(0, len(solidworks), SOLIDWORKS_CHUNK_SIZE):
+            results.extend(solidworks_chunk(
+                root, solidworks_output,
+                solidworks[index:index + SOLIDWORKS_CHUNK_SIZE], actual, resident,
+            ))
+        resident_evidence = {**resident.ready, "requests": resident.requests}
     definitions = Counter()
     for result in results:
         definitions.update(result.get("definition_types", {}))
@@ -151,6 +142,7 @@ def main():
         "parameters": sum(entry.get("parameters", 0) for entry in results),
         "semantic_qualification": "unverified", "portable_complete": False,
         "native_acceptance": "not_established", "files": sorted(results, key=lambda entry: entry["path"]),
+        "solidworks_reader_session": resident_evidence,
     }
     (args.output / "FeatureInventory.json").write_text(json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n")
     print(json.dumps({key: value for key, value in summary.items() if key != "files"}, sort_keys=True))

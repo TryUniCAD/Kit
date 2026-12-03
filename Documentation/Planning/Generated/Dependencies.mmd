@@ -180,3 +180,5 @@ flowchart LR
   PrQueueTimingProbe20261203["PrQueueTimingProbe20261203: Measure unchanged PR CI and merge-queue paths after native shard expansion"]
   NativeQueueFanout20261203["NativeQueueFanout20261203: Shorten native queue work through eight-way exact-once sharding"]
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
+  SolidWorksResidentReader["SolidWorksResidentReader: Keep one reader process for the complete decode session"]
+  A14 --> SolidWorksResidentReader
