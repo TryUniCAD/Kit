@@ -1,5 +1,9 @@
 {
   "artifacts": {
+    "AllSavedControlTraces.json": {
+      "bytes": 11722,
+      "sha256": "b9dca44ba5af3532069976c55c6b93eaf0317f9ab33613d13bf47d3bd23e9d15"
+    },
     "Corpus.json": {
       "bytes": 629,
       "sha256": "659d9fe1b29e67824ec0abb75dedc8e3ea2de978ba5daec30964496af7622593"
@@ -35,6 +39,10 @@
     "ProjectTaskSync.json": {
       "bytes": 426,
       "sha256": "97a5a81e352290271c55c1dae498d11f3b93ad525919afa3e26d81c83005b497"
+    },
+    "README.md": {
+      "bytes": 6105,
+      "sha256": "95b7be485b9ef1c406ea2e886ec17e1fabba974018096526a2f5d7629c6db5a7"
     },
     "RestrictedInferenceFailure.tar.xz": {
       "bytes": 126880,
@@ -136,9 +144,17 @@
       "bytes": 1774,
       "sha256": "1d259509dc14d4784f4caa3d38193a2e9039f767e131758855de322df8dec218"
     },
+    "SourceAttestation.json": {
+      "bytes": 776,
+      "sha256": "3503edb3a783eb8d4fea4d9dfd56f068a13bf1435939797bda0e5010894b6b2c"
+    },
     "Summary.json": {
-      "bytes": 10906,
-      "sha256": "928067612d20ee1a7638881f27c4de9ad43ed613fba0a3258431b1691bb847e2"
+      "bytes": 11066,
+      "sha256": "18fc1c45486746706f1781115f43165f58db9cc9f3fff350a35e4564182c0d89"
+    },
+    "TypedProjectionTrace.json": {
+      "bytes": 581,
+      "sha256": "d08f5d00ed6d46eda5fd1537a162b5347b40e01615cde0eac2b0e005901f67cf"
     }
   },
   "serial_order_verified": true,
