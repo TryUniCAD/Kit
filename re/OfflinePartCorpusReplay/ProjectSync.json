@@ -1,5 +1,5 @@
 {
-  "observed_at": "2026-12-03T22:14:15.443875+00:00",
+  "observed_at": "2026-12-03T23:08:24.337191+00:00",
   "project_url": "https://github.com/orgs/TryUniCAD/projects/1",
   "account": "jdharcourt",
   "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/460",
@@ -13,12 +13,12 @@
         "null": null,
         "Title": "OfflinePartCorpusReplay \u00b7 Strict offline replay and delivery of 79 existing part files",
         "Scope ID": "OfflinePartCorpusReplay",
-        "Status": "In Progress",
+        "Status": "Done",
         "Agent": "T3 Code Codex session 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol high",
         "Runner": "OpenAI",
         "Area": "SOLIDWORKS / Fusion",
         "Scope type": "Bounded research replay",
-        "Recorded status": "checking",
+        "Recorded status": "complete",
         "Source": "Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md",
         "Dependencies": "A03",
         "Dispatch": "Active task; https://github.com/TryUniCAD/Kit/pull/460"
@@ -129,6 +129,6 @@
     }
   ],
   "runner_provider_option": "OpenAI; existing option IDs retained",
-  "limits": "Done applies only to bounded offline replay and gap-inventory children. Delivery, full feature semantics and native qualification remain In Progress.",
-  "evidence_head": "0b2670eb9a1fa7fa629811f3b21fbf34b8412167"
+  "limits": "Done covers only the bounded replay, inventory and delivery exits. Full feature semantics and native CAD qualification remain In Progress. Planning closeout publication requires fresh current-head CI and review.",
+  "evidence_head": "25972b2c9ab65b51aff3784bdfec09b5d621bcca"
 }

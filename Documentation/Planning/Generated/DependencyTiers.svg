@@ -322,8 +322,8 @@
 <text x="16" y="3678" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="610.0" y="3653" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerAdaptivePriority: Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured</title></rect>
 <text x="16" y="3700">OfflinePartCorpusReplay · Offline replay delivery</text>
-<text x="16" y="3714" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="750.0" y="3689" width="62.0" height="22" rx="2" fill="#9b773f"><title>OfflinePartCorpusReplay: Verified archive, CI and approval</title></rect>
+<text x="16" y="3714" fill="#66615b" font-size="10">complete · jdharcourt</text>
+<rect x="750.0" y="3689" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflinePartCorpusReplay: Verified archive, CI and approval</title></rect>
 <text x="16" y="3736">OfflinePartReplayDecode · Offline replay</text>
 <text x="16" y="3750" fill="#66615b" font-size="10">complete · jdharcourt</text>
 <rect x="750.0" y="3725" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflinePartReplayDecode: 79 verified decodes</title></rect>

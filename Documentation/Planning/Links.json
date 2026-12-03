@@ -2370,21 +2370,21 @@
     {
       "Id": "OfflinePartCorpusReplay",
       "Name": "Offline replay delivery",
-      "Status": "checking",
+      "Status": "complete",
       "Owner": "jdharcourt",
-      "Agent": "T3 100c3313-e3dd-4430-aa6b-c231dfa6a502",
       "Runner": "OpenAI",
       "Dependencies": ["A03"],
       "Source": "re/OfflinePartCorpusReplay/Tasks.json",
       "Exit": "Verified archive, CI and approval",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460"
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460",
+      "Evidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json",
+      "AcceptedRevision": "25972b2c9ab65b51aff3784bdfec09b5d621bcca"
     },
     {
       "Id": "OfflinePartReplayDecode",
       "Name": "Offline replay",
       "Status": "complete",
       "Owner": "jdharcourt",
-      "Agent": "T3 100c3313-e3dd-4430-aa6b-c231dfa6a502",
       "Runner": "OpenAI",
       "Parent": "OfflinePartCorpusReplay",
       "Dependencies": ["A03"],
@@ -2398,7 +2398,6 @@
       "Name": "Gap inventory",
       "Status": "complete",
       "Owner": "jdharcourt",
-      "Agent": "T3 100c3313-e3dd-4430-aa6b-c231dfa6a502",
       "Runner": "OpenAI",
       "Parent": "OfflinePartCorpusReplay",
       "Dependencies": ["OfflinePartReplayDecode"],

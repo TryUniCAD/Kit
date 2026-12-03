@@ -1,6 +1,8 @@
 # Offline part corpus replay
 
-Task `OfflinePartCorpusReplay` is checking: all offline inputs and package checks passed; delivery CI and configured review remain pending.
+Task `OfflinePartCorpusReplay` completed its bounded delivery exit at `25972b2c9ab65b51aff3784bdfec09b5d621bcca`: offline inputs, package checks, every applicable PR check and configured approval passed.
+[DeliveryAcceptance.json](DeliveryAcceptance.json) retains the exact revision, check inventory and scoped approval evidence.
+The planning closeout publishes that historical acceptance; its own current-head CI and review are verified separately.
 Owner: jdharcourt. Agent: T3 Code Codex session `100c3313-e3dd-4430-aa6b-c231dfa6a502`, `gpt-6.1-sol`, high reasoning. Runner: OpenAI.
 
 ## Result
@@ -85,7 +87,7 @@ Complete semantic recovery, writing, lossless conversion, editability and native
 `portable_complete` remains false.
 
 Live project progress was synchronized after the user supplied a private project-enabled credential.
-[ProjectSync.json](ProjectSync.json) verifies the bounded replay and inventory children Done, with delivery and broader feature scopes In Progress.
+[ProjectSync.json](ProjectSync.json) verifies the replay, inventory and bounded delivery Done against [the accepted revision](DeliveryAcceptance.json); broader feature scopes stay In Progress.
 Existing feature owners were preserved; the new task records have native assignees, Agent and provider Runner.
 The broader feature and conversion scopes remain unfinished.
 See the [change entry](../../Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md) and [planning record](../../Documentation/Planning/Links.json).

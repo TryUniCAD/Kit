@@ -2449,15 +2449,19 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/460",
       "author": "jdharcourt",
       "headBranch": "feat/cad-decoding-campaign-20261203",
-      "headSha": "943040f4a8117c99746cc6c27c59064bf85df389",
+      "headSha": "25972b2c9ab65b51aff3784bdfec09b5d621bcca",
       "baseBranch": "main",
       "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "ObservationBoundary": "Published head before local CI repair and main integration; current delivery progress is read back separately",
-      "checksState": "failing",
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/post_integration_observations/460"
+      "ObservationBoundary": "Accepted bounded delivery; final planning closeout revision is separately checked and reviewed",
+      "checksState": "passing",
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/post_integration_observations/460",
+      "remoteHeadSha": "25972b2c9ab65b51aff3784bdfec09b5d621bcca",
+      "headRefVerified": true,
+      "reviewDecision": "approved",
+      "AcceptanceEvidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",

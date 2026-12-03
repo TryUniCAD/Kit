@@ -1382,5 +1382,21 @@
       "observedOn": "2026-12-03",
       "ObservationBoundary": "Task publication before conflict integration; later merge-resolution SHA and CI/review remain separately observed"
     }
+  },
+  "pre_closeout_delivery": {
+    "number": 460,
+    "title": "chore(research): publish offline decodes and semantic backlog",
+    "url": "https://github.com/TryUniCAD/Kit/pull/460",
+    "author": "jdharcourt",
+    "headBranch": "feat/cad-decoding-campaign-20261203",
+    "headSha": "943040f4a8117c99746cc6c27c59064bf85df389",
+    "baseBranch": "main",
+    "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+    "state": "open",
+    "isDraft": false,
+    "observedOn": "2026-12-03",
+    "ObservationBoundary": "Published head before local CI repair and main integration; current delivery progress is read back separately",
+    "checksState": "failing",
+    "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/post_integration_observations/460"
   }
 }

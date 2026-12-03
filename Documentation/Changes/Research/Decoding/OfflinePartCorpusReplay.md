@@ -20,11 +20,11 @@ The branch is `feat/cad-decoding-campaign-20261203`.
 The SDK revision is `092fd3152f41aeaf806a19f6470edc0dbfcee6b2`.
 The corpus revision is `74a0bc353421c25f7a6c539897baadf593a05766`.
 Dependencies are the existing deterministic CLI, pinned Git objects and Python 3.14.
-Delivery is [PR #460](https://github.com/TryUniCAD/Kit/pull/460). Current-head CI and configured review remain pending.
+Delivery is [PR #460](https://github.com/TryUniCAD/Kit/pull/460), accepted at `25972b2c9ab65b51aff3784bdfec09b5d621bcca`. The planning closeout publication receives fresh current-head CI and configured review.
 
 ## Status and exit
 
-The campaign is checking. All 79 selected inputs produced strict decoded documents and verified receipts.
+The bounded replay delivery is complete at its accepted revision. All 79 selected inputs produced strict decoded documents and verified receipts.
 Its bounded exit requires a recorded outcome for every selected input and verified receipts for every published document.
 It also requires decoded data in the delivery PR, current-head CI and configured review.
 Strict refusals remain failures for their inputs.
@@ -32,7 +32,7 @@ No partial reader fallback is permitted.
 
 The original credential lacked project access. The user supplied a private project-enabled credential.
 Live readback verifies the replay and semantic-inventory children Done.
-Delivery and broader feature scopes remain In Progress.
+Bounded delivery is also Done; broader feature scopes remain In Progress.
 Native assignees and existing implementation ownership were preserved.
 This task claims only replay evidence and does not transfer feature implementation ownership.
 
@@ -107,3 +107,10 @@ The original archive passes with 79 unique sources; its bytes are unchanged.
 [Process evidence](../../../../re/OfflinePartCorpusReplay/SourceCoverageChecks.json) records a consistently rehashed package containing 79 named copies of one valid pair passing the previous verifier and failing the repair in normal and optimized Python.
 Duplicate selection entries also fail in both modes.
 The [source coverage gotcha](../../../Gotchas/Research/Readers/Qualification/PackageCountsDoNotProveSourceCoverage.md) records why document counts and member hashes alone are insufficient.
+
+## Bounded delivery closeout
+
+[DeliveryAcceptance.json](../../../../re/OfflinePartCorpusReplay/DeliveryAcceptance.json) records all applicable PR checks passing and verified configured approval on `25972b2c9ab65b51aff3784bdfec09b5d621bcca`.
+The bounded delivery and its replay/inventory children are complete; full feature semantics and native acceptance remain open.
+Complete runtime/session records remain in [Tasks.json](../../../../re/OfflinePartCorpusReplay/Tasks.json) and the live project; concise planning links retain provider, ownership and exact acceptance evidence.
+The closeout publication requires its own current-head CI and configured review before handoff.
