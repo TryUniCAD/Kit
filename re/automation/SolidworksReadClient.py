@@ -129,6 +129,7 @@ class SolidworksReadClient:
                     try:
                         process.stdin.close()
                     except (OSError, BrokenPipeError):
+                        # The owned child may already have exited or broken its input pipe.
                         pass
                 try:
                     process.wait(timeout=15)

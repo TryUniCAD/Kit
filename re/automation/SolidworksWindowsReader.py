@@ -26,6 +26,7 @@ class WindowsReaderProcess:
                 try:
                     os.close(descriptor)
                 except OSError:
+                    # A stream wrapper may already own and have closed this descriptor.
                     pass
             raise
         finally:
