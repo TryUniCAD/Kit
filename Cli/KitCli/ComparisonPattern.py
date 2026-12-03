@@ -32,7 +32,6 @@ def PickPattern(First: FilePath, Second: FilePath) -> str:
         TotalBytes += JsonFile.stat().st_size
         if TotalBytes > 32 * 1024 * 1024 or not IsSidecar(JsonFile):
             raise ValueError(
-                "Comparison folders mix document.json with other JSON inputs; "
-                "supply --pattern explicitly"
+                "Comparison JSON layouts are mixed; supply --pattern explicitly"
             )
     return "document.json"
