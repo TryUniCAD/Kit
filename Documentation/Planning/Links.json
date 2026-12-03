@@ -2268,6 +2268,25 @@
       }
     },
     {
+      "Id": "PrQueueTimingProbe20261203",
+      "Name": "Measure unchanged PR CI and merge-queue paths after native shard expansion",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/Benchmarks/PrQueueProbe.md",
+      "Branch": "feat/ci-timing-probe-20261203",
+      "Exit": "Exact final-head PR checks and configured approval plus measured native queue candidate acceptance; disclose timings, reuse and retries without claiming general speedup",
+      "Blocker": "Native project synchronization pending without read:project; probe checks and queue measurement pending",
+      "Authorization": "Verified jdharcourt requested a test PR for both PR CI and queue speed measurement; normal readiness and candidate gates remain required",
+      "ExternalResource": "GitHub hosted runners only; no native vendor oracle",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/458",
+      "BaseRevision": "a45c617cca3845fe20862cfacd048313b195f793",
+      "Measurement": "Final head after this delivery-link update defines the PR measurement; initial bootstrap-head checks are not substituted for final-head checks"
+    },
+    {
       "Id": "NativeQueueFanout20261203",
       "Name": "Shorten native queue work through eight-way exact-once sharding",
       "Status": "active",
