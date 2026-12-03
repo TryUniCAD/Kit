@@ -1,0 +1,134 @@
+{
+  "observed_at": "2026-12-03T23:08:24.337191+00:00",
+  "project_url": "https://github.com/orgs/TryUniCAD/projects/1",
+  "account": "jdharcourt",
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/460",
+  "native_progress_verified": true,
+  "items": [
+    {
+      "scope": "OfflinePartCorpusReplay",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhOQUMY",
+      "numeric_id": "328224966",
+      "fields": {
+        "null": null,
+        "Title": "OfflinePartCorpusReplay \u00b7 Strict offline replay and delivery of 79 existing part files",
+        "Scope ID": "OfflinePartCorpusReplay",
+        "Status": "Done",
+        "Agent": "T3 Code Codex session 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Area": "SOLIDWORKS / Fusion",
+        "Scope type": "Bounded research replay",
+        "Recorded status": "complete",
+        "Source": "Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md",
+        "Dependencies": "A03",
+        "Dispatch": "Active task; https://github.com/TryUniCAD/Kit/pull/460"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ],
+      "title": "OfflinePartCorpusReplay \u00b7 Strict offline replay and delivery of 79 existing part files"
+    },
+    {
+      "scope": "OfflinePartReplayDecode",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhOQUb8",
+      "numeric_id": "328225215",
+      "fields": {
+        "null": null,
+        "Title": "OfflinePartReplayDecode \u00b7 Decode and verify the bounded 79-file offline replay",
+        "Scope ID": "OfflinePartReplayDecode",
+        "Status": "Done",
+        "Agent": "T3 Code Codex session 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Area": "SOLIDWORKS / Fusion",
+        "Scope type": "Bounded research replay",
+        "Recorded status": "complete",
+        "Source": "re/OfflinePartCorpusReplay/Result.json",
+        "Dependencies": "A03",
+        "Dispatch": "Active task; https://github.com/TryUniCAD/Kit/pull/460"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ],
+      "title": "OfflinePartReplayDecode \u00b7 Decode and verify the bounded 79-file offline replay"
+    },
+    {
+      "scope": "OfflineSemanticInventory",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhOQUso",
+      "numeric_id": "328225482",
+      "fields": {
+        "null": null,
+        "Title": "OfflineSemanticInventory \u00b7 Document missing semantics and evidence needed after offline replay",
+        "Scope ID": "OfflineSemanticInventory",
+        "Status": "Done",
+        "Agent": "T3 Code Codex session 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Area": "SOLIDWORKS / Fusion",
+        "Scope type": "Semantic gap inventory",
+        "Recorded status": "complete",
+        "Source": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+        "Dependencies": "OfflinePartReplayDecode",
+        "Dispatch": "Active task; https://github.com/TryUniCAD/Kit/pull/460"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ],
+      "title": "OfflineSemanticInventory \u00b7 Document missing semantics and evidence needed after offline replay"
+    },
+    {
+      "scope": "sw:family:document:part-document",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcUk0",
+      "numeric_id": "320623181",
+      "fields": {
+        "Title": "sw:family:document:part-document \u00b7 Document foundations / Part document",
+        "Scope ID": "sw:family:document:part-document",
+        "Agent": "Unassigned \u2014 refresh claims",
+        "Status": "In Progress",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "unverified",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Copy prompt from item body; runtime launch not configured"
+      },
+      "assignees": [],
+      "title": "sw:family:document:part-document \u00b7 Document foundations / Part document"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMch-U",
+      "numeric_id": "320636901",
+      "fields": {
+        "null": null,
+        "Title": "fusion:api:adsk.fusion.ExtrudeFeature \u00b7 API type declarations / ExtrudeFeature",
+        "Scope ID": "fusion:api:adsk.fusion.ExtrudeFeature",
+        "Status": "In Progress",
+        "Agent": "Unassigned \u2014 refresh claims",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Recorded status": "unverified",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "Copy prompt from item body; runtime launch not configured"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjYyNDI5ODYw",
+          "login": "Stephen316"
+        }
+      ],
+      "title": "fusion:api:adsk.fusion.ExtrudeFeature \u00b7 API type declarations / ExtrudeFeature"
+    }
+  ],
+  "runner_provider_option": "OpenAI; existing option IDs retained",
+  "limits": "Done covers only the bounded replay, inventory and delivery exits. Full feature semantics and native CAD qualification remain In Progress. Planning closeout publication requires fresh current-head CI and review.",
+  "evidence_head": "25972b2c9ab65b51aff3784bdfec09b5d621bcca"
+}

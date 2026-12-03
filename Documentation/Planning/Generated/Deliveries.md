@@ -130,3 +130,5 @@ Observed 2026-12-03; contacts are PR authors, not inferred owners. Refresh live 
 | [#451](https://github.com/TryUniCAD/Kit/pull/451) | fix(deps-dev): bump checkov from 3.4.8 to 3.4.11 | dependabot[bot] | dependabot/uv/checkov-3.4.11 → main |
 | [#449](https://github.com/TryUniCAD/Kit/pull/449) | feat(cli): automate format runs, folder comparison and native verification hosts | Stephen316 | codex/automatic-kit-run → main |
 | [#457](https://github.com/TryUniCAD/Kit/pull/457) | feat(cli): automate format runs, folder comparison and native verification hosts | Stephen316 | codex/automatic-kit-run-upstream → main |
+| [#459](https://github.com/TryUniCAD/Kit/pull/459) | fix(solidworks): preserve native feature and sketch semantics | Stephen316 | codex/solidworks-native-semantics → main |
+| [#460](https://github.com/TryUniCAD/Kit/pull/460) | chore(research): publish offline decodes and semantic backlog | jdharcourt | feat/cad-decoding-campaign-20261203 → main |

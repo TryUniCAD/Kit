@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-03",
-  "MainRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "MainRevision": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -511,6 +511,30 @@
           "Status": "checking",
           "Evidence": "re/Fusion/OffsetAdmission20261127/README.md",
           "Revision": "7ce58d3962f89c5c184e1fd993126e4927f9d73d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Offline replay only",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Offline replay only",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
         }
       }
     }
@@ -2342,6 +2366,45 @@
       "Exit": "Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured",
       "Blocker": "Current-head CI, configured review and hosted cost verification pending; native project access lacks read:project",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/455"
+    },
+    {
+      "Id": "OfflinePartCorpusReplay",
+      "Name": "Offline replay delivery",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Dependencies": ["A03"],
+      "Source": "re/OfflinePartCorpusReplay/Tasks.json",
+      "Exit": "Verified archive, CI and approval",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460",
+      "Evidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json",
+      "AcceptedRevision": "25972b2c9ab65b51aff3784bdfec09b5d621bcca"
+    },
+    {
+      "Id": "OfflinePartReplayDecode",
+      "Name": "Offline replay",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Parent": "OfflinePartCorpusReplay",
+      "Dependencies": ["A03"],
+      "Source": "re/OfflinePartCorpusReplay/Tasks.json",
+      "Exit": "79 verified decodes",
+      "Evidence": "re/OfflinePartCorpusReplay/Tasks.json",
+      "AcceptedRevision": "049a276feff9997c496b858f8ff504604bdbe725"
+    },
+    {
+      "Id": "OfflineSemanticInventory",
+      "Name": "Gap inventory",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Parent": "OfflinePartCorpusReplay",
+      "Dependencies": ["OfflinePartReplayDecode"],
+      "Source": "re/OfflinePartCorpusReplay/Tasks.json",
+      "Exit": "Verified gap ledger",
+      "Evidence": "re/OfflinePartCorpusReplay/Tasks.json",
+      "AcceptedRevision": "0b2670eb9a1fa7fa629811f3b21fbf34b8412167"
     },
     {
       "Id": "SolidWorksNativeSemanticRepair",

@@ -1,0 +1,2758 @@
+{
+  "status": "offline_artifact_checks_passed",
+  "sdk_revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+  "manifest_sha256": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "sdk_sources_sha256": "94d933c05177c6d305938d8829a2555d6a9464afcd13e9207b303c45e738686f",
+  "tool_sources": {
+    "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+    "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+    "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac",
+    "SolidworksReader.py": "786ce9f193853200b5127df9a57d5340ab03a0bf4ba827635ac729dfb5a5d827"
+  },
+  "python": "3.14.6 (main, Jul 23 2026, 14:51:00) [Clang 22.1.3 ]",
+  "selected_files": 57,
+  "decoded_files": 57,
+  "failed_files": 0,
+  "partial_fallback_files": 0,
+  "source_pins_verified": 57,
+  "receipt_fingerprints_verified": 57,
+  "neutral_hashes_verified": 57,
+  "typed_reconstructions_passed": 57,
+  "evidence_recomputations_matched": 57,
+  "batches": [
+    {
+      "batch": "solidworks-0",
+      "files": 15,
+      "summary_sha256": "ccff55a9f32d194bdc1ba186b9a40aee51c99f1705e61502640105657bdd4209",
+      "integrity": "passed"
+    },
+    {
+      "batch": "solidworks-1",
+      "files": 14,
+      "summary_sha256": "3470e31d3a9369786a80d083b2491b416947ebfcdb5f80ce76931e32f37e9d01",
+      "integrity": "passed"
+    },
+    {
+      "batch": "solidworks-2",
+      "files": 14,
+      "summary_sha256": "4e884ad0254abd9d7ed0f1988a3747a0e25b85ca0f76eb7e4d5e7895cda1c949",
+      "integrity": "passed"
+    },
+    {
+      "batch": "solidworks-3",
+      "files": 14,
+      "summary_sha256": "4aa6ba8e478d83b9da66d00e1404f0251c871fa122d0154a468f9c47f83cca0c",
+      "integrity": "passed"
+    }
+  ],
+  "totals": {
+    "feature_timeline": 3044,
+    "sketches": 743,
+    "parameters": 2456,
+    "bodies": 57
+  },
+  "receipt_totals": {
+    "records": 99137,
+    "fields": 751236,
+    "unresolved": 21244
+  },
+  "timeline_definition_types": {
+    "ChamferFeature": 56,
+    "ExtrusionFeature": 401,
+    "FilletFeature": 86,
+    "NativeFeatureDefinition": 2449,
+    "ReferencePlaneFeature": 17,
+    "RevolutionFeature": 30,
+    "ShellFeature": 5
+  },
+  "timeline_definition_categories": {
+    "native_only_definition": 2449,
+    "typed_non_native_definition": 595
+  },
+  "record_statuses": {
+    "native_only": 6458,
+    "typed_unverified": 92679
+  },
+  "unresolved_reasons": {
+    "direction_frame_operation_require_independent_evidence": 431,
+    "independent_source_inventory_and_native_acceptance_unavailable": 57,
+    "native_only_record": 6458,
+    "reader_diagnostic": 109,
+    "retained_bytes_are_not_portable_semantics": 12010,
+    "uninterpreted_native_code": 2175,
+    "unresolved_inch_dimension": 4
+  },
+  "files": [
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/10MM x 20MM x 13MM head 316 Stainless Steel Socket Head Screw.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "9e8a57758cd699f9bdc680c6dc0dcb65bc582ba1cd7d4e912948a0d36bcda020",
+      "counts": {
+        "feature_timeline": 43,
+        "sketches": 8,
+        "parameters": 26,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 2,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 38,
+        "RevolutionFeature": 2
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 38,
+        "typed_non_native_definition": 5
+      },
+      "record_statuses": {
+        "native_only": 54,
+        "typed_unverified": 324
+      },
+      "receipt_counts": {
+        "fields": 3781,
+        "records": 378,
+        "unresolved": 129
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 4,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 54,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 64,
+        "uninterpreted_native_code": 4
+      },
+      "source_sha256": "12ba4c36b4f0d5fe7d775f36f7f94a233b56d788d0fb53b84bf68d575d90e64b",
+      "source_blob": "9471736d36e0e970aa9a6e7a1005a8dafdf9d84c",
+      "source_split": "holdout",
+      "neutral_sha256": "d52496e070a49f0564497ae85bae474605574842340afbc232ceeba73d5cf65c",
+      "receipt_sha256": "de61714004dda5790c3133ab2b1cc5aa42acec9d2b81586481bd5c1a9cb0caba",
+      "fingerprint": "eb20f093167a9ba70943122e051848e35f3752d206fa4d3f32c8cb0e61dfb951",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIÓN_DERECHO.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "b6a3b681aad02301cd5d9177b7570cb4c9316c903f4b26619e2dadd231b8c0e5",
+      "counts": {
+        "feature_timeline": 60,
+        "sketches": 15,
+        "parameters": 47,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 8,
+        "NativeFeatureDefinition": 50,
+        "RevolutionFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 50,
+        "typed_non_native_definition": 10
+      },
+      "record_statuses": {
+        "native_only": 85,
+        "typed_unverified": 2380
+      },
+      "receipt_counts": {
+        "fields": 17005,
+        "records": 2465,
+        "unresolved": 431
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 9,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 85,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 304,
+        "uninterpreted_native_code": 30
+      },
+      "source_sha256": "73f0b499c5829b5bfbdcdbb0700eee22e97c7ad6dc0a4d78c177c4d45ff5aa2c",
+      "source_blob": "a4e7f529a03cfd70eb3d5af493055058d5aa8789",
+      "source_split": "holdout",
+      "neutral_sha256": "4de54fe4f614103dbdc5802790c284b703003748d905faa78e0595d52eff4eb1",
+      "receipt_sha256": "607df324aec82659e68238f964f4a22b90c54ae8e44198da3d46c085249bd05d",
+      "fingerprint": "d74dddfc1d757d7eb9e53938a9141909b2be5280cdc657dcc3a30cd39c484a04",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BANDA DE DISTRIBUCIÓN.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "4682df68e51bcef830046650fe22af439eb1fb2a8fe3674895065a2b51659139",
+      "counts": {
+        "feature_timeline": 27,
+        "sketches": 2,
+        "parameters": 10,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "NativeFeatureDefinition": 27
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 27
+      },
+      "record_statuses": {
+        "native_only": 34,
+        "typed_unverified": 1497
+      },
+      "receipt_counts": {
+        "fields": 9867,
+        "records": 1531,
+        "unresolved": 240
+      },
+      "unresolved_reasons": {
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 34,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 195,
+        "uninterpreted_native_code": 9
+      },
+      "source_sha256": "f958d53c32cb6eb76efac95a3568eb7f5e4e2cceba5db31afdc8f092f5c3718b",
+      "source_blob": "6718ec80ab149132cd59280ddbee429ba040da89",
+      "source_split": "holdout",
+      "neutral_sha256": "06de39ec43569bfb752d210d9659b34385f855c027bc0d264a25c8fb246cf7dd",
+      "receipt_sha256": "0e22e782c758f4d0551f4772ff6a82c14a27843d203ee8a7c6f6c0874392232e",
+      "fingerprint": "eadda494dce8e0e617fd69a704d3a3df394dfb54db8b818fa7936773a1c0bb7e",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CARRERA DE EMPUJE.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "40d0581863ee2f7289d03b9ec37a4bca89c88c185fba66ee4af412791bf53fea",
+      "counts": {
+        "feature_timeline": 47,
+        "sketches": 9,
+        "parameters": 25,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 9,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 36
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 36,
+        "typed_non_native_definition": 11
+      },
+      "record_statuses": {
+        "native_only": 54,
+        "typed_unverified": 309
+      },
+      "receipt_counts": {
+        "fields": 3871,
+        "records": 363,
+        "unresolved": 136
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 9,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 54,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 65,
+        "uninterpreted_native_code": 5
+      },
+      "source_sha256": "8a223fa7b6ef6e3a53f403f2d9aff4dd854fe01fbf9adc7580585491c10f4fbf",
+      "source_blob": "8f1a594ecf6bb8eddb31419fbb7114f2a2f17281",
+      "source_split": "holdout",
+      "neutral_sha256": "bfc70f8b611b826b6e800279d03135ad871aba7022f93375264d5c8251e24c84",
+      "receipt_sha256": "84ea3e447cf8910d03d3de6332f1838d81923aedd51be3c4fef4377c5b480d82",
+      "fingerprint": "24fb4c6b208a014eb9dc0d56b1b65d4318ecce6b2a7b1732d33e492639de0d24",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE SUPERIOR.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "1dccb5b97ddfac6be112ba5675b10f7bc1c4c18f609187468eb5db59f11082ea",
+      "counts": {
+        "feature_timeline": 29,
+        "sketches": 2,
+        "parameters": 5,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 2,
+        "NativeFeatureDefinition": 27
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 27,
+        "typed_non_native_definition": 2
+      },
+      "record_statuses": {
+        "native_only": 31,
+        "typed_unverified": 135
+      },
+      "receipt_counts": {
+        "fields": 1730,
+        "records": 166,
+        "unresolved": 74
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 31,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 35,
+        "uninterpreted_native_code": 4
+      },
+      "source_sha256": "746b03d3d1ba42393b938e3d01449f434683795f10497e09cbe65d511e2d599d",
+      "source_blob": "ca1d5b4f214ed79d2793679ee8bcf6c837cb6524",
+      "source_split": "holdout",
+      "neutral_sha256": "63fb4fad9b72f528a1a23af6037061fc89e2cccd1422e6f8e981ca6613fab1cb",
+      "receipt_sha256": "3df70f58105b8eb84288dc12f02b052c24f9730dab3773f2451c7cdf3289df8d",
+      "fingerprint": "08f750f340ca8b22e28db76aa6db9bf3902ae7eb83423e916fb956855094a7da",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "b3267da7cac542af91dcca54154ac3b1fb845a5a09ed701f0a7ba9892ec72350",
+      "counts": {
+        "feature_timeline": 128,
+        "sketches": 41,
+        "parameters": 165,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 2,
+        "ExtrusionFeature": 26,
+        "FilletFeature": 14,
+        "NativeFeatureDefinition": 83,
+        "RevolutionFeature": 3
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 83,
+        "typed_non_native_definition": 45
+      },
+      "record_statuses": {
+        "native_only": 255,
+        "typed_unverified": 2494
+      },
+      "receipt_counts": {
+        "fields": 24294,
+        "records": 2749,
+        "unresolved": 727
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 29,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 255,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 287,
+        "uninterpreted_native_code": 153
+      },
+      "source_sha256": "007bee3c796d22aeebcf3b48b6ca81b048b7a8bbe403d094aba34e98b2074138",
+      "source_blob": "14a693c9865aca81d03d7a3fb0cebbab3d822521",
+      "source_split": "holdout",
+      "neutral_sha256": "bc38eb9ab16a0da9ed1076da46484470e9e023f13c25d78fd6a4512aef64a97e",
+      "receipt_sha256": "1425dd5e75a7cabc43c238eadac3dd52e491b7d563ab771a7f2c32695c27d98a",
+      "fingerprint": "522c40b0f6ffe65450e90f932d34fd516bee03a6e6ef0b067713d0c0fa772ea8",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/EJE DE CONTROL DE VÁLVULAS.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "f105b0d94f294d7d9613008a7dbf3826b455b2026670e0d37ea97ef66f4cf71e",
+      "counts": {
+        "feature_timeline": 30,
+        "sketches": 2,
+        "parameters": 9,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 1,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 27,
+        "RevolutionFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 27,
+        "typed_non_native_definition": 3
+      },
+      "record_statuses": {
+        "native_only": 35,
+        "typed_unverified": 183
+      },
+      "receipt_counts": {
+        "fields": 2132,
+        "records": 218,
+        "unresolved": 86
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 35,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 39,
+        "uninterpreted_native_code": 7
+      },
+      "source_sha256": "7cde35b78fc2a00c02b2f86fa3c7e0dbe36ce13c65a6e61a387e0d294c990782",
+      "source_blob": "4f85b2a720bc7afef8c5bf425f031f60d38f6dbb",
+      "source_split": "holdout",
+      "neutral_sha256": "e5da11d1afab1f115d8553768a07587d11c02ce4ca1a900c276516526a8781e5",
+      "receipt_sha256": "fc5b6ca71bee4747f828d6453e95900a52e1849ef15d41830df27e1ddf3dd5e4",
+      "fingerprint": "578f93136449b54250ccac1014ee26be9094a3cb35660e110937f6f58bcd2c01",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIÓN.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "1e3a640f254631635be86f437eb26c9c831c715351320767705c8847ba32c3a8",
+      "counts": {
+        "feature_timeline": 88,
+        "sketches": 27,
+        "parameters": 86,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 17,
+        "FilletFeature": 5,
+        "NativeFeatureDefinition": 64,
+        "ReferencePlaneFeature": 1,
+        "ShellFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 64,
+        "typed_non_native_definition": 24
+      },
+      "record_statuses": {
+        "native_only": 383,
+        "typed_unverified": 4794
+      },
+      "receipt_counts": {
+        "fields": 38114,
+        "records": 5177,
+        "unresolved": 866
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 17,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 383,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 405,
+        "uninterpreted_native_code": 58
+      },
+      "source_sha256": "f80ac7122e2d4444d3540cd9290b49a1b80888414c7dfece7574f2f670e7d11c",
+      "source_blob": "a801abe7fc51cbbf76e23695801c94c519423a87",
+      "source_split": "holdout",
+      "neutral_sha256": "d9e37d941f7d8221589ee23a39439313a1655311c0853b6ad6a82c4e875b49f6",
+      "receipt_sha256": "bd212e91839cada20e50bca427418117629333c39428542468541a344bb4fcba",
+      "fingerprint": "a7d5c502198d03176c3375ebf52db75fb6f67090dd49764dca11f7ae92dfa984",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTÓN.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "cabd37c30f72726c6fe7b0dc455cfd0cfd250887a7d4357346fa9ebb2cfa069b",
+      "counts": {
+        "feature_timeline": 47,
+        "sketches": 10,
+        "parameters": 38,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 6,
+        "FilletFeature": 2,
+        "NativeFeatureDefinition": 36,
+        "ReferencePlaneFeature": 1,
+        "RevolutionFeature": 2
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 36,
+        "typed_non_native_definition": 11
+      },
+      "record_statuses": {
+        "native_only": 62,
+        "typed_unverified": 654
+      },
+      "receipt_counts": {
+        "fields": 6263,
+        "records": 716,
+        "unresolved": 180
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 8,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 62,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 70,
+        "uninterpreted_native_code": 38
+      },
+      "source_sha256": "988b3066cb60c1f967930e36e073e094cdb8e095028186eb953f08c4329a0e9d",
+      "source_blob": "4b1284c49d1a83d5621ebdfd7572c8ab4e49721a",
+      "source_split": "holdout",
+      "neutral_sha256": "1752f283127731c082c8b3783bcd2fa7b5055cd6382a0452a58cd8e7b1c96c05",
+      "receipt_sha256": "6d9820b3f745a863c8bd7ab6a951985b2a449dfa8e556ead0f28adeb794b5259",
+      "fingerprint": "7e1fde8d83f39ec38afddd9891ca817e6e68a6f520ca830851f7406b61717200",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RODAMIENTO DE BANDA.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "8f0e6be67b9c96802ff7c1d0b37da5c5d34505333684f27cfa9475487511f708",
+      "counts": {
+        "feature_timeline": 54,
+        "sketches": 12,
+        "parameters": 38,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 2,
+        "ExtrusionFeature": 10,
+        "NativeFeatureDefinition": 42
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 42,
+        "typed_non_native_definition": 12
+      },
+      "record_statuses": {
+        "native_only": 67,
+        "typed_unverified": 5170
+      },
+      "receipt_counts": {
+        "fields": 34267,
+        "records": 5237,
+        "unresolved": 666
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 10,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 67,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 573,
+        "uninterpreted_native_code": 14
+      },
+      "source_sha256": "d3b6e56ddadbfc81523d9f73c3da81b57956f11df5c248b03a6acbf12e2c891a",
+      "source_blob": "04462a2a9ccf297f923c7606de5f9627f43ad984",
+      "source_split": "holdout",
+      "neutral_sha256": "5b3b5e5891fc738d2c88848f6246327c917f4ebde16ee1e73beb2d6d768a82cb",
+      "receipt_sha256": "6bc35ed211e5330b0e036c1b7ca8931dccd8bcc9e7b08942515840e3c8880006",
+      "fingerprint": "9cc061de1da6631be5dd908836a0bb6d6aad8fdca3e7b22eb538717985e34f8e",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE VÁVULA.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "67feabe214aa3407e4c7028ec4452f3b670a792a12509635599166b17fadcc97",
+      "counts": {
+        "feature_timeline": 31,
+        "sketches": 3,
+        "parameters": 6,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 2,
+        "NativeFeatureDefinition": 29
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 29,
+        "typed_non_native_definition": 2
+      },
+      "record_statuses": {
+        "native_only": 36,
+        "typed_unverified": 576
+      },
+      "receipt_counts": {
+        "fields": 4350,
+        "records": 612,
+        "unresolved": 130
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 36,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 83,
+        "uninterpreted_native_code": 6
+      },
+      "source_sha256": "b6bf3e8eeeeaedd1c3ebda1ebf0728fe0ea4a9b1cdfaa35c9cac6114ec8e29f2",
+      "source_blob": "89f8266dec51fa09153cd262c47733d3514ed54e",
+      "source_split": "holdout",
+      "neutral_sha256": "2579792957f26dcbfe1716c524270bf993fd13d14e0e3f6db1e2e3aa3efbc260",
+      "receipt_sha256": "9bf88e20fb272eb58b32669fa11036db772e5b40e14621c05c4b259c12b2c2d7",
+      "fingerprint": "ff3e7b12db95fad2115b2c9b5d7ff480b95bcb71e41ef04e8c2bad654994c5c4",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SELLO DEL COMPRESOR.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "5404b0a26577ad9aa33c15dc022be4819a7cefaee5f37fb63c0c799b8cceb39d",
+      "counts": {
+        "feature_timeline": 93,
+        "sketches": 26,
+        "parameters": 89,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 3,
+        "ExtrusionFeature": 19,
+        "FilletFeature": 3,
+        "NativeFeatureDefinition": 67,
+        "ShellFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 67,
+        "typed_non_native_definition": 26
+      },
+      "record_statuses": {
+        "native_only": 135,
+        "typed_unverified": 1114
+      },
+      "receipt_counts": {
+        "fields": 11884,
+        "records": 1249,
+        "unresolved": 362
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 19,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 135,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 156,
+        "uninterpreted_native_code": 49
+      },
+      "source_sha256": "d10c316aef4882e2edbfa745004b277d01fd2d854c0dee332b129f9a57d6de48",
+      "source_blob": "e124d6a679e2f914337df6096cb301541c6dfbad",
+      "source_split": "holdout",
+      "neutral_sha256": "7d290dc9bbf4cce2db7af83fe33dbca063a0fff521294e54a28c08f0f6bbfb67",
+      "receipt_sha256": "daac622491f3244eb0d0ce4086447862831d2c5345d2ada2befdead160464d83",
+      "fingerprint": "8244a390ba40a8cd2a35d7dac2bd981a177e77dc37cadf82396391fbfdb3907c",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE SEGUIDOR DE VÁLVULA.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "e51f0dc1564f8b6e47cdf1ac5e33725d15fe429879d30f080af0bacd1cc4c6a5",
+      "counts": {
+        "feature_timeline": 30,
+        "sketches": 3,
+        "parameters": 16,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 3,
+        "NativeFeatureDefinition": 27
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 27,
+        "typed_non_native_definition": 3
+      },
+      "record_statuses": {
+        "native_only": 41,
+        "typed_unverified": 972
+      },
+      "receipt_counts": {
+        "fields": 7102,
+        "records": 1013,
+        "unresolved": 189
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 3,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 41,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 127,
+        "uninterpreted_native_code": 15
+      },
+      "source_sha256": "1fabc5ca0dae4cff2357ac4f49df8b6d4dd6ffc8a6156970cd257cb27d10eafa",
+      "source_blob": "12ee564918c543355679bfbaa1ee376510cdcd0e",
+      "source_split": "holdout",
+      "neutral_sha256": "dabdd00845a2c6144510bf1c01c1b56c6964935f7dfff26cc03516e34de315c2",
+      "receipt_sha256": "07d0f7a1aacd8deefa7b75cbb10d277571c6400ca60fe928e0b569e3deb180ed",
+      "fingerprint": "ae51c3643d960397d0623ef0ac30157651f50c20481a0e630f2776a6aa0683fc",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "eb11519f893ac729a05d0103b73944ff7d8f4bd602c51e49c8204f47da61696b",
+      "counts": {
+        "feature_timeline": 87,
+        "sketches": 27,
+        "parameters": 121,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 16,
+        "FilletFeature": 3,
+        "NativeFeatureDefinition": 65,
+        "ReferencePlaneFeature": 1,
+        "RevolutionFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 65,
+        "typed_non_native_definition": 22
+      },
+      "record_statuses": {
+        "native_only": 211,
+        "typed_unverified": 2322
+      },
+      "receipt_counts": {
+        "fields": 21049,
+        "records": 2533,
+        "unresolved": 603
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 17,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 211,
+        "reader_diagnostic": 4,
+        "retained_bytes_are_not_portable_semantics": 231,
+        "uninterpreted_native_code": 139
+      },
+      "source_sha256": "d3970516ddde0baaa3648bd774710509ae8ea9fdcc06de8e8a4ad5a1040109b0",
+      "source_blob": "452b98e94401a88798d1446274a871a765859274",
+      "source_split": "holdout",
+      "neutral_sha256": "73371b49d4bba96a765da54cfc8a273916bcc0439904638cb018ffa68bf3e293",
+      "receipt_sha256": "f4e2636ca8fa33567a139bc6a3eb60a13db9145f363a2ccff96545306341c09c",
+      "fingerprint": "d8bb268882982ef4a3361f7d00bab5d94d8d11e5d9c99ff74156904a2225b8b9",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/VÁLVULA.SLDPRT",
+      "batch": "solidworks-0",
+      "directory": "4f73ead8ce6a7f6dfd3988036e6df7bea1f864ccec40bfbb55b9fa7581a2fc9d",
+      "counts": {
+        "feature_timeline": 44,
+        "sketches": 7,
+        "parameters": 25,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 2,
+        "ExtrusionFeature": 4,
+        "FilletFeature": 3,
+        "NativeFeatureDefinition": 33,
+        "RevolutionFeature": 2
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 33,
+        "typed_non_native_definition": 11
+      },
+      "record_statuses": {
+        "native_only": 48,
+        "typed_unverified": 634
+      },
+      "receipt_counts": {
+        "fields": 5440,
+        "records": 682,
+        "unresolved": 163
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 6,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 48,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 92,
+        "uninterpreted_native_code": 14
+      },
+      "source_sha256": "ac21eddabb419b27bec03601c9250387f55d71446d4e57812bf41ab821e4c84f",
+      "source_blob": "f85f5df90d4cbafa6b566d8b10fd1926b44fe8b7",
+      "source_split": "holdout",
+      "neutral_sha256": "9f0380347642e389ac08141f1e24bb931a91709b5476c0400162898ef8343938",
+      "receipt_sha256": "ed31a6126b46e5c2cd897cac61c00a29c8c2a0973208be8d56348ccc7fd138ee",
+      "fingerprint": "57fb351d93556e3204157af6d674f0d7d2f44e81b8ed83415b0d3cc63460f476",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/6MM x 12MM -  Steel 12-Point Screw.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "eeed3e4422424d695fa760cb43e5267d092d8f4169d3cdeaf985dc7d41b8699c",
+      "counts": {
+        "feature_timeline": 43,
+        "sketches": 10,
+        "parameters": 26,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 1,
+        "NativeFeatureDefinition": 38,
+        "RevolutionFeature": 3
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 38,
+        "typed_non_native_definition": 5
+      },
+      "record_statuses": {
+        "native_only": 43,
+        "typed_unverified": 350
+      },
+      "receipt_counts": {
+        "fields": 3702,
+        "records": 393,
+        "unresolved": 107
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 4,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 43,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 54,
+        "uninterpreted_native_code": 3
+      },
+      "source_sha256": "fe262d3166486ad7c5611ab999900001e06ba57f7e8f7b0c1dd1ee9cf42ed5c6",
+      "source_blob": "78cb2bf65f905637b362f732db89f0502d1c88de",
+      "source_split": "holdout",
+      "neutral_sha256": "9ccdb2ee10cfcd6311ebca7aa2c38c2c6363b826749ac6e27cccc4f43f1feb05",
+      "receipt_sha256": "f4a1e34c3552640437611b3b66415197f6ceeabfac4e986d07d1dc8edb0b3022",
+      "fingerprint": "a22feaa551f5664121185bf1d9fdfc6bb0bd1586f4cdcaf4f234a2dea224cb07",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIÓN_IZQUIERDO.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "5471943959e16f327cbe4884b0926344661f33f6745ad3da28f9aae54b94d287",
+      "counts": {
+        "feature_timeline": 64,
+        "sketches": 16,
+        "parameters": 49,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 8,
+        "NativeFeatureDefinition": 54,
+        "RevolutionFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 54,
+        "typed_non_native_definition": 10
+      },
+      "record_statuses": {
+        "native_only": 91,
+        "typed_unverified": 2403
+      },
+      "receipt_counts": {
+        "fields": 17288,
+        "records": 2494,
+        "unresolved": 443
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 9,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 91,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 310,
+        "uninterpreted_native_code": 30
+      },
+      "source_sha256": "23e006616ceee47c8bcf789c1dbf5e1fbff2fc9c2f7db168c4c1c4eec3b914a5",
+      "source_blob": "222fedb8b1120094cc1239b2194b07eab23d6804",
+      "source_split": "holdout",
+      "neutral_sha256": "9e6235743447bd86653385f7248738383e8f93d1b8cd65e92c5b603c5548640a",
+      "receipt_sha256": "2852be5a0f55334de0ad183ec4fc2aeb66a2669d9a4e842f50b4fa665e607c42",
+      "fingerprint": "457300646de653484cd9a15852705c217dde5a94d7a20d4af82cc10c80f52a24",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BIELA.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "402aa209bf73b9694ee32ac72b2aee954aac7a39b9aeb194326ca9b49d293c58",
+      "counts": {
+        "feature_timeline": 43,
+        "sketches": 6,
+        "parameters": 34,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 4,
+        "ExtrusionFeature": 6,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 32
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 32,
+        "typed_non_native_definition": 11
+      },
+      "record_statuses": {
+        "native_only": 55,
+        "typed_unverified": 692
+      },
+      "receipt_counts": {
+        "fields": 6282,
+        "records": 747,
+        "unresolved": 161
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 6,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 55,
+        "reader_diagnostic": 3,
+        "retained_bytes_are_not_portable_semantics": 63,
+        "uninterpreted_native_code": 33
+      },
+      "source_sha256": "48837fdd1fc67cddd53449aa7308ec84805f2b117f30529037b11b9261c7e723",
+      "source_blob": "06d970168d5b3d444f74030d7957537ce46e4259",
+      "source_split": "holdout",
+      "neutral_sha256": "f80a6a68e077920e0464b442795049a85d998da38039635273a9c718d82a35f6",
+      "receipt_sha256": "e1b172bad205a59e44ef7a0096ded07325002a93cd99d61312bea45fad398d38",
+      "fingerprint": "80ee58074870dff62b92e9078db5ee9fa5776e022c0554204952c1e8a06ad6a3",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CARTER.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "98450af92e94b9b2030c2bfa24d056b6f85a06bfb2749ad7ec37860c074f3ae8",
+      "counts": {
+        "feature_timeline": 45,
+        "sketches": 9,
+        "parameters": 30,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 5,
+        "FilletFeature": 3,
+        "NativeFeatureDefinition": 36,
+        "ShellFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 36,
+        "typed_non_native_definition": 9
+      },
+      "record_statuses": {
+        "native_only": 69,
+        "typed_unverified": 2170
+      },
+      "receipt_counts": {
+        "fields": 15322,
+        "records": 2239,
+        "unresolved": 378
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 5,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 69,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 268,
+        "uninterpreted_native_code": 33
+      },
+      "source_sha256": "27145f032600d93b75a763b9e793512b29737dd3f068f4dac6a78d2e9d4b807c",
+      "source_blob": "f39cd28ce7321a55a16627afa462d0ce7a3bbf6a",
+      "source_split": "holdout",
+      "neutral_sha256": "08ab5d810d62edd4c8b7f07979ad97e84b29cbbce6bd5b7ae71822fc37d6e19e",
+      "receipt_sha256": "1e528092242d5a302cab2dcb9c8a177f9ecfa37ee4a5ac56cf9ac03379b144f9",
+      "fingerprint": "4840e46d4e90b88b2cd1a0a11f0caccb0dbcc307f44fef02d72c96371ede50db",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "691418eb64460d90a322ccaba3f8ed85a545b0bd28bb1d05eb5a61b1aea2a2ac",
+      "counts": {
+        "feature_timeline": 29,
+        "sketches": 2,
+        "parameters": 5,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 2,
+        "NativeFeatureDefinition": 27
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 27,
+        "typed_non_native_definition": 2
+      },
+      "record_statuses": {
+        "native_only": 29,
+        "typed_unverified": 105
+      },
+      "receipt_counts": {
+        "fields": 1517,
+        "records": 134,
+        "unresolved": 70
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 29,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 33,
+        "uninterpreted_native_code": 4
+      },
+      "source_sha256": "a714dffbf13a70f315c1d9fc14d53f8a2a2c9c4190d33bfde705c0987cd15031",
+      "source_blob": "ff38ffc5c42f1fae4403ebc11e8e11071854a094",
+      "source_split": "holdout",
+      "neutral_sha256": "387d4f1d1cabea4ddd7f41fbd437d3bc1b9cf3bad9b344eab683fd8850f7a020",
+      "receipt_sha256": "d83d84d1888507c66f8eb4f983ae4eabff4b32c81a404e52a32039c12db8d86d",
+      "fingerprint": "067a95e58e6df64277141638313371818d98b590dedea8ed16a6bf8a40360010",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "e72f091645a4f743b59d0f8aebaec091cd287737efb884d50e7229f680b5548c",
+      "counts": {
+        "feature_timeline": 95,
+        "sketches": 31,
+        "parameters": 140,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 16,
+        "FilletFeature": 5,
+        "NativeFeatureDefinition": 72,
+        "ReferencePlaneFeature": 1,
+        "RevolutionFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 72,
+        "typed_non_native_definition": 23
+      },
+      "record_statuses": {
+        "native_only": 233,
+        "typed_unverified": 2274
+      },
+      "receipt_counts": {
+        "fields": 21981,
+        "records": 2507,
+        "unresolved": 680
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 17,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 233,
+        "reader_diagnostic": 4,
+        "retained_bytes_are_not_portable_semantics": 257,
+        "uninterpreted_native_code": 168
+      },
+      "source_sha256": "0d999dae33b2ed7f901f420099f762c06b1f4045ad508a3328ba1d992aa61e8c",
+      "source_blob": "0d6295336f25b693966163e76eb9af6c1053460f",
+      "source_split": "holdout",
+      "neutral_sha256": "3cf598b8fb6a841ff6780f62f74c3fbc93b933ddca4d68ce3711f359db2a1d23",
+      "receipt_sha256": "81248fc8b3b805294867db057f746287bdd82cc27b47ad0c7a39ae7dfcc8d228",
+      "fingerprint": "8bfc257a34709cf42469b14334604e21162a2fa9e33848be4ca70bb797d86361",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENGRANE ARBOL DE LEVAS.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "7adc18b7597784d2b4a883c7eed75545a4327bb6100983586f20376362d53f1f",
+      "counts": {
+        "feature_timeline": 40,
+        "sketches": 8,
+        "parameters": 16,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 5,
+        "NativeFeatureDefinition": 35
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 35,
+        "typed_non_native_definition": 5
+      },
+      "record_statuses": {
+        "native_only": 67,
+        "typed_unverified": 455
+      },
+      "receipt_counts": {
+        "fields": 4665,
+        "records": 522,
+        "unresolved": 159
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 5,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 67,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 75,
+        "uninterpreted_native_code": 10
+      },
+      "source_sha256": "de2ad6a141b9b83a059ee75e513e7a34583b14a6fec7a43c930389358a6ec4c8",
+      "source_blob": "a40c278f0b8988bb6f92d9677ef1cd09f72f9614",
+      "source_split": "holdout",
+      "neutral_sha256": "1b02c0ac2b6378e98255e4d6bfcdd1fb6d1151b676bce484b8cd4a450c2eb7d4",
+      "receipt_sha256": "cb93f972c9cdb42565c601d2d29ce1516e667dc029441f0cb28f52b1baef2288",
+      "fingerprint": "ac9ae4fefc28acbcedc8ef7e67b4ba98cf770a3b913791955492633a9d0eeabe",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ESCAPE.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "3db9f9fd2ca40175e50d2e09824c39b76810e72872b81accd9ed32a88055d7c2",
+      "counts": {
+        "feature_timeline": 49,
+        "sketches": 12,
+        "parameters": 43,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 6,
+        "NativeFeatureDefinition": 42,
+        "ReferencePlaneFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 42,
+        "typed_non_native_definition": 7
+      },
+      "record_statuses": {
+        "native_only": 193,
+        "typed_unverified": 2524
+      },
+      "receipt_counts": {
+        "fields": 19562,
+        "records": 2717,
+        "unresolved": 432
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 6,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 193,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 202,
+        "uninterpreted_native_code": 28
+      },
+      "source_sha256": "12d5a434952ce247b3a0350e2ae4aaa20d8dad1eac3431073de96d39d0458463",
+      "source_blob": "1a30c11d4dde23902ae105bad5fa08244e44667c",
+      "source_split": "holdout",
+      "neutral_sha256": "97ca767714fe88d7053fe4c0569e179b6d7c72c63fa482f63fb796d09c1c2501",
+      "receipt_sha256": "34cf279012d85aef21d777ba7d5a06defe008718a8fb3aa3923ca2a4b7436f03",
+      "fingerprint": "c950be5ccb4a993613a515318130eca73bee9705ae7f1c73bcba7679d6d7fa32",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PLATO DEL COMPRESOR.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "ad8765dc6bbc087f55117b203c92891c2c1bbf20b2b13b349fc89e33afb67532",
+      "counts": {
+        "feature_timeline": 69,
+        "sketches": 20,
+        "parameters": 57,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 2,
+        "ExtrusionFeature": 16,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 50
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 50,
+        "typed_non_native_definition": 19
+      },
+      "record_statuses": {
+        "native_only": 87,
+        "typed_unverified": 7745
+      },
+      "receipt_counts": {
+        "fields": 53107,
+        "records": 7832,
+        "unresolved": 1264
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 16,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 87,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 1137,
+        "uninterpreted_native_code": 21
+      },
+      "source_sha256": "e474fbe748b82a13a8b192435b67a35b00aef2a8ff632116f0c1a9afb2260468",
+      "source_blob": "3892666ce11bcf0531f6229404c9168318baae56",
+      "source_split": "holdout",
+      "neutral_sha256": "b7902857e2de25f9cde9409c66e9503db3f09cbc4b5a8f4a1d95e1d1440ad94a",
+      "receipt_sha256": "4a17d25fca91b573ae67cdceec4242511e11b38a51a2c12ccd85d5dc07e3fa9a",
+      "fingerprint": "c1de46312ce6810fa872a17381959e81b60258265caff7ca24a46d75b87b462c",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RUEDA DE TURBINA.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "49f8f33726225d0ad5a8d672a1984699a8ac0ba09d4d83f6a5ea553536af948d",
+      "counts": {
+        "feature_timeline": 66,
+        "sketches": 18,
+        "parameters": 69,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 2,
+        "ExtrusionFeature": 12,
+        "NativeFeatureDefinition": 48,
+        "ReferencePlaneFeature": 1,
+        "RevolutionFeature": 3
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 48,
+        "typed_non_native_definition": 18
+      },
+      "record_statuses": {
+        "native_only": 100,
+        "typed_unverified": 961
+      },
+      "receipt_counts": {
+        "fields": 9724,
+        "records": 1061,
+        "unresolved": 299
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 15,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 100,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 115,
+        "uninterpreted_native_code": 66
+      },
+      "source_sha256": "a2220b4b1611bb4cfafbeb8ac0880170776811ca0e2ef03a8af413d387107a19",
+      "source_blob": "7de6a4e1c8d66dda0098b0f5bdb109ef6069b82c",
+      "source_split": "holdout",
+      "neutral_sha256": "fb6e8f2f10898cf26cde02b19ff15525961a53d838556f52e9820460d842cbda",
+      "receipt_sha256": "fc95b3c22b5ceaa5a86e1ba202373309da4274435dc774262bffb2c2fcb41fff",
+      "fingerprint": "4aa51609cdaf6a3231fea9a9c3969899e1a73f936c22551ec5443b8248105d8c",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGÜEÑAL DE 18mm.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "ccc67aba0b605773a22da6f771a823d176fe5d875bef123cf2a4fc8659bf7eff",
+      "counts": {
+        "feature_timeline": 36,
+        "sketches": 5,
+        "parameters": 18,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 2,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 32
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 32,
+        "typed_non_native_definition": 4
+      },
+      "record_statuses": {
+        "native_only": 52,
+        "typed_unverified": 366
+      },
+      "receipt_counts": {
+        "fields": 3853,
+        "records": 418,
+        "unresolved": 133
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 52,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 56,
+        "uninterpreted_native_code": 20
+      },
+      "source_sha256": "9d15011bce22077c93556f3d586baf9a71a2fb78dcc4131bcb36ebc92a375c50",
+      "source_blob": "d31fee9e17bf4adaadbc98562a7d636cac1111af",
+      "source_split": "holdout",
+      "neutral_sha256": "c623d4e97b3c93e2211182589c107fbf7b1bb3b847ae88717211f628340ac7dc",
+      "receipt_sha256": "645390e2eddb6163f8eb48467bd485e2296897337db4407593ccf061cfa1c2d6",
+      "fingerprint": "14728ac66720189b093a68deb090db85ddd795dec011054edf76fad554926fd1",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOMBRERETE DE BIELA.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "cf6fc688100afcef19d0105e1a91dbea5a073f4bcf9eff540c4e88839a72e5db",
+      "counts": {
+        "feature_timeline": 33,
+        "sketches": 4,
+        "parameters": 16,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 4,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 28
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 28,
+        "typed_non_native_definition": 5
+      },
+      "record_statuses": {
+        "native_only": 44,
+        "typed_unverified": 372
+      },
+      "receipt_counts": {
+        "fields": 3688,
+        "records": 416,
+        "unresolved": 121
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 4,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 44,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 50,
+        "uninterpreted_native_code": 21
+      },
+      "source_sha256": "8959a00270f0e884c2b03329a83935f03544e45853a0a01cc15affef92014221",
+      "source_blob": "d55825b6409eb9c16e1161ff566b3b8a0747ab4c",
+      "source_split": "holdout",
+      "neutral_sha256": "1924f01756ed54cfbd972262b2cf28d490039ac1229a010bfb7e2a0f75a912fd",
+      "receipt_sha256": "429e91479bf08dc52885bbbe49500a50783b5606b424e11705467f6eac23b926",
+      "fingerprint": "a59f41d6094912cff0a9bfa29d19874407f6fe205ff787ed205c56aa0cbf157d",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE EXTERNO DE ARBOL DE LEVAS.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "d4cffbb15f8eca735afae201156f113e6bb79310da1c5874c8371e6e52189e71",
+      "counts": {
+        "feature_timeline": 39,
+        "sketches": 5,
+        "parameters": 23,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 2,
+        "ExtrusionFeature": 2,
+        "FilletFeature": 5,
+        "NativeFeatureDefinition": 30
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 30,
+        "typed_non_native_definition": 9
+      },
+      "record_statuses": {
+        "native_only": 55,
+        "typed_unverified": 1272
+      },
+      "receipt_counts": {
+        "fields": 9290,
+        "records": 1327,
+        "unresolved": 240
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 55,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 157,
+        "uninterpreted_native_code": 23
+      },
+      "source_sha256": "6d58f4997eb75d90d67a45c080a5cdb9a8803c0d3bd6b4b1871b74b5b6a5b564",
+      "source_blob": "3cf21d2a70d9c34ecc5d821446a904786fbdc239",
+      "source_split": "holdout",
+      "neutral_sha256": "85b71eec2973413cb52b040d9bde3c3319b8f3a326fd8f3abb75a046d35c31f6",
+      "receipt_sha256": "44bd8ea879634d5b0daf2329d98c7ff1e719589af2820733fb05f85fee84f90c",
+      "fingerprint": "e57a8cad4637bef863b5663453721724dce97155aec89661747713d929959364",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TORNILLO CABEZA HEXAGONAL_RODAMIENTO.SLDPRT",
+      "batch": "solidworks-1",
+      "directory": "fcde67a2b2d340b1e669adacbb2d2cabe627ea96e5dd96feae5747a8e50df2be",
+      "counts": {
+        "feature_timeline": 34,
+        "sketches": 5,
+        "parameters": 14,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 4,
+        "NativeFeatureDefinition": 29,
+        "RevolutionFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 29,
+        "typed_non_native_definition": 5
+      },
+      "record_statuses": {
+        "native_only": 38,
+        "typed_unverified": 270
+      },
+      "receipt_counts": {
+        "fields": 2949,
+        "records": 308,
+        "unresolved": 101
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 5,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 38,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 45,
+        "uninterpreted_native_code": 11
+      },
+      "source_sha256": "dd0ee28764b1012eda9427507f8d4847131e5864526cd5af1620af6783ce07ef",
+      "source_blob": "6772476bbe2230472a31caa2bbab40062ebf9716",
+      "source_split": "holdout",
+      "neutral_sha256": "d45af173ce9039a67bad02cac7995d1bd83090da6e609158e0f69e4e73aaa7dc",
+      "receipt_sha256": "d995dadfe356ce6d76c887b008c7709ef9ec17c99f8694e622733641c5bd6941",
+      "fingerprint": "fec33b6f2408953f7accd766f14cf4d9f317cd587da59432051b8d93d64118e0",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/8MM x 15mm - 12 point screw.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "57c4af0d306b891cfc0eb45c466f3678b47cde565207027da1b5eba8ba3cae30",
+      "counts": {
+        "feature_timeline": 43,
+        "sketches": 10,
+        "parameters": 26,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 1,
+        "NativeFeatureDefinition": 38,
+        "RevolutionFeature": 3
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 38,
+        "typed_non_native_definition": 5
+      },
+      "record_statuses": {
+        "native_only": 43,
+        "typed_unverified": 350
+      },
+      "receipt_counts": {
+        "fields": 3702,
+        "records": 393,
+        "unresolved": 107
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 4,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 43,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 54,
+        "uninterpreted_native_code": 3
+      },
+      "source_sha256": "99a8a6efb3ae9913d9157266fea39d72ae4341517440da37ffd297caa94ea2f2",
+      "source_blob": "1dc02fe4ec12038dbdb9b25af9fa9616e72a33c4",
+      "source_split": "holdout",
+      "neutral_sha256": "54acbfb8933c9e79f8e0e30685c0409b7e883e15ef59590c632d47275fdd3bac",
+      "receipt_sha256": "9c527f9d29b696244911febdfaed955fe97a6d9a92ea4051142f51f9438fe5e0",
+      "fingerprint": "38ee4cb177e90071970cda6f3bb0ed59b169fd1be422eeff2dddcab5a15bf870",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ESCAPE_DERECHO.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "bc2418e5f52cff897ea266953af7069875e9be85ae30662f5da417f95eeecf61",
+      "counts": {
+        "feature_timeline": 62,
+        "sketches": 15,
+        "parameters": 47,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 8,
+        "NativeFeatureDefinition": 52,
+        "RevolutionFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 52,
+        "typed_non_native_definition": 10
+      },
+      "record_statuses": {
+        "native_only": 86,
+        "typed_unverified": 2383
+      },
+      "receipt_counts": {
+        "fields": 17033,
+        "records": 2469,
+        "unresolved": 433
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 9,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 86,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 305,
+        "uninterpreted_native_code": 30
+      },
+      "source_sha256": "e22edf843c720cfec965b02f5863249d33bcf0454b2c1cb55ef1d5776874ce5b",
+      "source_blob": "5d430816d946d3867d1e009e8b02fd549d2e04ac",
+      "source_split": "holdout",
+      "neutral_sha256": "73c01d1e9958a69c6836c221dd90b1c46cc95bdfb0ebabcaffe792879d141571",
+      "receipt_sha256": "87b0bb2b612327b4fc22b3df304811564cc32766eb07c543bd97895ef4fd7afa",
+      "fingerprint": "873fcfd9e0fc10b53c3d3c56ee2cf9bdfc4c3f177e46e3acd67b0af4cf2a73d9",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "28c632fcf04fba9a48e4416b12a9d495c80d936cc88562bd292b11989e351b2c",
+      "counts": {
+        "feature_timeline": 111,
+        "sketches": 40,
+        "parameters": 106,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 3,
+        "ExtrusionFeature": 21,
+        "FilletFeature": 2,
+        "NativeFeatureDefinition": 79,
+        "ReferencePlaneFeature": 4,
+        "ShellFeature": 2
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 79,
+        "typed_non_native_definition": 32
+      },
+      "record_statuses": {
+        "native_only": 472,
+        "typed_unverified": 3580
+      },
+      "receipt_counts": {
+        "fields": 32937,
+        "records": 4052,
+        "unresolved": 1104
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 21,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 472,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 501,
+        "uninterpreted_native_code": 107
+      },
+      "source_sha256": "a4611e1bebd809d421c49e772de65e75513c013d57e4bc4379e36f65f49b5851",
+      "source_blob": "8cf3e027801f135ee0905d9e5c0bd3d667fa2785",
+      "source_split": "holdout",
+      "neutral_sha256": "42e665a90d170519e85b7df098a4228448f12d6e90347213c3b4707bbc103125",
+      "receipt_sha256": "80a23805b973f1b66e3804b6d47ef6ae9918d6d464f3e81234350f15549ec046",
+      "fingerprint": "6848dde37df0d7a173e293b3f5809c44c017c5eedd368ae8fa7ea910eaad4b4a",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CIGUEÑAL.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "5e9b717024cbb563413cf216c794964e1a6be70a0e0d1d978ef3c8daac6c9b7d",
+      "counts": {
+        "feature_timeline": 79,
+        "sketches": 27,
+        "parameters": 59,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 24,
+        "FilletFeature": 2,
+        "NativeFeatureDefinition": 52
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 52,
+        "typed_non_native_definition": 27
+      },
+      "record_statuses": {
+        "native_only": 123,
+        "typed_unverified": 5782
+      },
+      "receipt_counts": {
+        "fields": 38483,
+        "records": 5905,
+        "unresolved": 917
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 24,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 123,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 743,
+        "uninterpreted_native_code": 25
+      },
+      "source_sha256": "9bea605a6cca572b95ff5ad95a7f52bd97f106809f5d1de45d5778b4251226ba",
+      "source_blob": "b25e9002af1766814698d3ce359e4d650e681e1b",
+      "source_split": "holdout",
+      "neutral_sha256": "1ca45f8f21e21c33a874c7d1e8aa338206a7d2945a5b1a2614d4d5bc6fb964f1",
+      "receipt_sha256": "c20cf4816f4e693ba291426403eb364bdc5cabea8d8da86d8884635c7918710f",
+      "fingerprint": "48c4e7cc1d367ca2ee3de45dada1fb10808deb8291fd52c6306f13cc6df07d8f",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE SOPORTE DE ARBOL DE LEVAS.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "2ec769ebe8be211434d5add9e98a5aa8c4a77e61cdbb1b23870b096df3af4173",
+      "counts": {
+        "feature_timeline": 30,
+        "sketches": 4,
+        "parameters": 12,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 1,
+        "NativeFeatureDefinition": 29
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 29,
+        "typed_non_native_definition": 1
+      },
+      "record_statuses": {
+        "native_only": 60,
+        "typed_unverified": 833
+      },
+      "receipt_counts": {
+        "fields": 6413,
+        "records": 893,
+        "unresolved": 210
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 1,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 60,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 127,
+        "uninterpreted_native_code": 19
+      },
+      "source_sha256": "27a7d3c6b8c383b8b33c2829f2115fa91dda09234a75ac4efd61bced4e5d6cc2",
+      "source_blob": "a006a005609c8ac84b8a7f581d33822567f9c659",
+      "source_split": "holdout",
+      "neutral_sha256": "f2d492ca0755fa413f6c8cd3fb1382197fbeb52eb1d86d2d010dc06e835bf457",
+      "receipt_sha256": "c55bc65c6950a73d0ae5d1d76ab77c2b8ee86380f3e3168bc675254b2628b673",
+      "fingerprint": "cb09f4d5ff6ff8ae60b0c98904724a2d9741ec206a97c3f1f6f824afe5bcc5b5",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "5701318cbb60992a2681b315bcbb42d494b059e71cd9e1cc91dab16254d5851f",
+      "counts": {
+        "feature_timeline": 115,
+        "sketches": 49,
+        "parameters": 172,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 5,
+        "ExtrusionFeature": 15,
+        "FilletFeature": 2,
+        "NativeFeatureDefinition": 93
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 93,
+        "typed_non_native_definition": 22
+      },
+      "record_statuses": {
+        "native_only": 616,
+        "typed_unverified": 5707
+      },
+      "receipt_counts": {
+        "fields": 49520,
+        "records": 6323,
+        "unresolved": 1500
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 15,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 616,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 641,
+        "uninterpreted_native_code": 225
+      },
+      "source_sha256": "0dd6591df07b40f33c2a963d9df39b7efaf912957fd28b8839d738dbce473ba9",
+      "source_blob": "e8bf64d79e5a750a232996fb1b2959ecb181c6d7",
+      "source_split": "holdout",
+      "neutral_sha256": "b852bfc1d8719728d4d496666f618b0e76f30d71b0e417f042704840c8ff77ab",
+      "receipt_sha256": "d2f2a8536f1ddb388eb8390c590966318641c22d85dab246d1d61fd8e21b4183",
+      "fingerprint": "1e4f41b64ae68464765e9dbfa8fec5cf5d2157804768a7ef46d8425b99b87b84",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENGRANE CIGUEÑAL.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "54e95aa38984e8e850b5734c5921e4d65cbe22e76d0838d9103a3d6d6684655e",
+      "counts": {
+        "feature_timeline": 35,
+        "sketches": 5,
+        "parameters": 14,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 5,
+        "NativeFeatureDefinition": 30
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 30,
+        "typed_non_native_definition": 5
+      },
+      "record_statuses": {
+        "native_only": 72,
+        "typed_unverified": 3811
+      },
+      "receipt_counts": {
+        "fields": 24962,
+        "records": 3883,
+        "unresolved": 563
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 5,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 72,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 480,
+        "uninterpreted_native_code": 4
+      },
+      "source_sha256": "f544b0a192ffd896542c49c59e9c5f6ae0296e0901862d131025ac2c7a773295",
+      "source_blob": "64d6e67c048f64eb279b9cc8b64c76dc292aea2f",
+      "source_split": "holdout",
+      "neutral_sha256": "bf580f193025c06f1a0d88c6d88c9861ba6df44582491b8fd4e8d642630df118",
+      "receipt_sha256": "71c23f525008cc2ff40c52dbf1a7a8932b71702970a03187e18cb2334e225077",
+      "fingerprint": "6899c6da5bcef8c4f5d46b572bc0e9ef414767f770d0dc409c59317b27d08d40",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PERNO HEXAGONAL HUECO_PARA SOPORTE DE RODAMIENTO DE BANDA.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "8a29534a1fe27798dc0101aa203c605f25a0c503cf826db7ae1a3a106040c46f",
+      "counts": {
+        "feature_timeline": 31,
+        "sketches": 3,
+        "parameters": 7,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 3,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 27
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 27,
+        "typed_non_native_definition": 4
+      },
+      "record_statuses": {
+        "native_only": 30,
+        "typed_unverified": 472
+      },
+      "receipt_counts": {
+        "fields": 3694,
+        "records": 502,
+        "unresolved": 108
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 3,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 30,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 72,
+        "uninterpreted_native_code": 1
+      },
+      "source_sha256": "3a992b12fa8e8b332a4ef6070748dea65afc92f633bb3f2117441d268052ab84",
+      "source_blob": "f3f1d413e18cac92f40b8a34e1fe35010a800bd6",
+      "source_split": "holdout",
+      "neutral_sha256": "152f2700464b47e2551baf836dfa4b13771ff1fb01e96b72800de8221e3d8a0c",
+      "receipt_sha256": "5e3aef6c11892cbb67a19b261a35d843fd8543bbe804635382bb08fe79ba0c02",
+      "fingerprint": "e1d64adf15434dad7cd24349a020bf0e3a9b72e0de46870ffeabcdaa7b8916a2",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Piston Ring KF.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "b8978c8b7e1a56f9c806fc9cac5ea5f33627d2c384db8391532f552583e6ee3d",
+      "counts": {
+        "feature_timeline": 28,
+        "sketches": 2,
+        "parameters": 5,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 1,
+        "NativeFeatureDefinition": 27
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 27,
+        "typed_non_native_definition": 1
+      },
+      "record_statuses": {
+        "native_only": 34,
+        "typed_unverified": 291
+      },
+      "receipt_counts": {
+        "fields": 2657,
+        "records": 325,
+        "unresolved": 97
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 1,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 34,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 56,
+        "unresolved_inch_dimension": 4
+      },
+      "source_sha256": "9a8cf4bc4d41512785c2aa3f18eafcd8a51296683eaff75a6bd9f3c8dfe23128",
+      "source_blob": "d653052b646bc670367ca9998a0508bab8b7c17a",
+      "source_split": "holdout",
+      "neutral_sha256": "4e8f3abd8eb31f7af0d4fa26d6b808d5aff05105a94e86341fa255fd7f26d200",
+      "receipt_sha256": "43b60ec75c5ab07c0e91e53045d8168f9c52e5bde32451ce3c7361e234d95473",
+      "fingerprint": "9fbca08d19bf69ac9a202a4a2db3978eba9c3f56aaf7f0c10fb07b2bcfe96c77",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Right Side Exhaust Tube.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "033a941fa580ed23a33429319bccb5365d8f2397881dabbcbb06dc35232f8259",
+      "counts": {
+        "feature_timeline": 74,
+        "sketches": 23,
+        "parameters": 39,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 3,
+        "ExtrusionFeature": 4,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 64,
+        "ReferencePlaneFeature": 2
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 64,
+        "typed_non_native_definition": 10
+      },
+      "record_statuses": {
+        "native_only": 158,
+        "typed_unverified": 627
+      },
+      "receipt_counts": {
+        "fields": 7929,
+        "records": 785,
+        "unresolved": 356
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 4,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 158,
+        "reader_diagnostic": 3,
+        "retained_bytes_are_not_portable_semantics": 173,
+        "uninterpreted_native_code": 17
+      },
+      "source_sha256": "a6f2ba8fbf300993c7843524d5453e2cd1e6c108bfae1c37effc7b4b47e3db15",
+      "source_blob": "f8cfb0e2f51f7356c69ea48660e26f53a500efb5",
+      "source_split": "holdout",
+      "neutral_sha256": "d4552f341349121eb01272437a3fab8290feb5b617391e0582b2cf663894bc4f",
+      "receipt_sha256": "8523bf7068d434b5610a2a7b5c4aa83bf4c61afddc30038a3e87240fe81ba0f7",
+      "fingerprint": "724eec8170567cfc3b89c2cc55b620fa3d69dec2bf42f94687bdb74fc10c0296",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGÜEÑAL DE 36mm.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "60e796788c040df598e8d07c261fa1a5271083cfe397e9db85748fbcfc715552",
+      "counts": {
+        "feature_timeline": 36,
+        "sketches": 5,
+        "parameters": 18,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 2,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 32
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 32,
+        "typed_non_native_definition": 4
+      },
+      "record_statuses": {
+        "native_only": 52,
+        "typed_unverified": 366
+      },
+      "receipt_counts": {
+        "fields": 3840,
+        "records": 418,
+        "unresolved": 133
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 52,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 56,
+        "uninterpreted_native_code": 20
+      },
+      "source_sha256": "b9b3d637667d95d9a98b4d53517eb62bfcb29cf22aa210f96adfed90bc83212a",
+      "source_blob": "cf3f68d8898d3a525eb6af892e620510c7ae4b95",
+      "source_split": "holdout",
+      "neutral_sha256": "6179f59d3081c685234ae6fbadff175421992e4c41cd108a1702cd6428361144",
+      "receipt_sha256": "7291dc9f1f439e70fdc328908781b666af91311cb3ec56d91586c7e61057e88c",
+      "fingerprint": "18c9df9579ea63acdecb55afaf3f5e88088c20e3eb9c6deb09f902c897e16642",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE ARBOL DE LEVAS.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "3839f6e9ab8d173d5154904c739626debce70c6a95f9718c0de3f4059c41ce1f",
+      "counts": {
+        "feature_timeline": 45,
+        "sketches": 11,
+        "parameters": 28,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 4,
+        "FilletFeature": 3,
+        "NativeFeatureDefinition": 38
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 38,
+        "typed_non_native_definition": 7
+      },
+      "record_statuses": {
+        "native_only": 105,
+        "typed_unverified": 1710
+      },
+      "receipt_counts": {
+        "fields": 12982,
+        "records": 1815,
+        "unresolved": 369
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 4,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 105,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 219,
+        "uninterpreted_native_code": 38
+      },
+      "source_sha256": "8cfc35472d63b3630c6111f6c8f69647498c049cf4009a2464586b32ba757d64",
+      "source_blob": "9af7faf07391125686377ea70d02d4b2c48ca9ed",
+      "source_split": "holdout",
+      "neutral_sha256": "7a1289f6f401f96a3529e26e69e75dbf2802f829f5747661165c01a41c65e9a8",
+      "receipt_sha256": "0094eea3ed54debc8842d26075ec3625a34727ddce229def43d5c41ba7bc1439",
+      "fingerprint": "4c0f63aa6b60ece1644eb1a62e822be3cd44a51a3eb8c4619a77bf201f96ac66",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "72866eb91203224345397d7e8c15a551c7bd89f6ddb0e94788b3c9b816fe7edd",
+      "counts": {
+        "feature_timeline": 58,
+        "sketches": 15,
+        "parameters": 60,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 12,
+        "FilletFeature": 5,
+        "NativeFeatureDefinition": 40
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 40,
+        "typed_non_native_definition": 18
+      },
+      "record_statuses": {
+        "native_only": 200,
+        "typed_unverified": 3572
+      },
+      "receipt_counts": {
+        "fields": 26855,
+        "records": 3772,
+        "unresolved": 777
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 12,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 200,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 496,
+        "uninterpreted_native_code": 66
+      },
+      "source_sha256": "3869128d008d027707854b6f34683732ed5aa3dbe047e388f13ada5d27be3190",
+      "source_blob": "bc685f7d30f43983e62e469ab358c2c222a695c3",
+      "source_split": "holdout",
+      "neutral_sha256": "cc38304a50f2cdee5d55854e97bcf033115d7f3f373eb083f6e5026079ab1dea",
+      "receipt_sha256": "2863d1ded658077c89c18b9a7918f04a35ef879f500f014ae9e853842b65dd87",
+      "fingerprint": "625942cb6ddbe5ff0cb1a29f9f2a8653cd9ec83b38c0b99fcf872c4e616658de",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TURBINA.SLDPRT",
+      "batch": "solidworks-2",
+      "directory": "1a4dbaeb48ea9e1594e9f8feb62a65f5b96487740229b134407be7888d039f41",
+      "counts": {
+        "feature_timeline": 51,
+        "sketches": 12,
+        "parameters": 51,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 7,
+        "NativeFeatureDefinition": 41,
+        "RevolutionFeature": 3
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 41,
+        "typed_non_native_definition": 10
+      },
+      "record_statuses": {
+        "native_only": 86,
+        "typed_unverified": 818
+      },
+      "receipt_counts": {
+        "fields": 8100,
+        "records": 904,
+        "unresolved": 252
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 10,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 86,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 98,
+        "uninterpreted_native_code": 55
+      },
+      "source_sha256": "cd31d5abe79a1bd71041082abfc119a018c458349084145ae1db351050b91e9e",
+      "source_blob": "c48539130cfe8139f23e0e8ed095fbb3f055a959",
+      "source_split": "holdout",
+      "neutral_sha256": "088f3207a96c2f29cc460b342ad0291bb6d168941e613598235b04645ab74e3f",
+      "receipt_sha256": "634fda11b878367a96ba6fc8b215bea5c73c388c6a28232e468ebb6fb1b72ee0",
+      "fingerprint": "f56050ea5831b2d59a427624976dfb112f8a3490c0f0d4efefc2401e7db9d85e",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ABRAZADERA DE CUBIERTA DE TURBINA.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "40bacbd07067ed06903c3d26fb08d1e165ff2f7938c96677ecc256ecda533f75",
+      "counts": {
+        "feature_timeline": 31,
+        "sketches": 2,
+        "parameters": 9,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 2,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 28
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 28,
+        "typed_non_native_definition": 3
+      },
+      "record_statuses": {
+        "native_only": 35,
+        "typed_unverified": 660
+      },
+      "receipt_counts": {
+        "fields": 5080,
+        "records": 695,
+        "unresolved": 142
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 35,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 98,
+        "uninterpreted_native_code": 4
+      },
+      "source_sha256": "e02257d4bfb77656f39c03ddafe0db521ca2e00b9528f621a6df3ee0908561ba",
+      "source_blob": "e795a89edb5756b8daa99562dc2415f733222bbe",
+      "source_split": "holdout",
+      "neutral_sha256": "f6050cbd6b7ad1a7fa8ffcb9ef5b07f4bc02c68589f742efb50457a3ee32808c",
+      "receipt_sha256": "c734467187c974f7725bfa19f9be1b313c58090e22b552dbac6742df26f62475",
+      "fingerprint": "241f7b8c31957a4cf06a39124fc195cf77621d85277f1c6cc0b23c5656b15abf",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ESCAPE_IZQUIERDO.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "c06e658c0a97bcdf8c0ef3428bf8acdf2fd996ed45aaf8b4fffd7132aa846139",
+      "counts": {
+        "feature_timeline": 62,
+        "sketches": 16,
+        "parameters": 49,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 8,
+        "NativeFeatureDefinition": 52,
+        "RevolutionFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 52,
+        "typed_non_native_definition": 10
+      },
+      "record_statuses": {
+        "native_only": 86,
+        "typed_unverified": 2399
+      },
+      "receipt_counts": {
+        "fields": 17140,
+        "records": 2485,
+        "unresolved": 433
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 9,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 86,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 305,
+        "uninterpreted_native_code": 30
+      },
+      "source_sha256": "1dc481eb72f38b81ce497a7e79561c796780bf638c8b19682224a27b26c830f4",
+      "source_blob": "19464e9e505b1b5f333ab5f1e5224f3b7e76c7d0",
+      "source_split": "holdout",
+      "neutral_sha256": "0c09ec8521d1fc7fb04e6025787203bcaa8f229904fb894f5afbfa64c19c11ad",
+      "receipt_sha256": "4f18a07fbae154a3c445c361e6fa5d6f07e53781bd8cf2893f4b7a53521f8640",
+      "fingerprint": "e6ea4d2f91506386c42ad381b7d648d418e2d786e18e05bf99a232da196517ac",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BULÓN.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "8cadc2bbd1d956742cc38d841e05da061c443f8f1e4d3e9ba3ea74c685416d17",
+      "counts": {
+        "feature_timeline": 30,
+        "sketches": 2,
+        "parameters": 7,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 2,
+        "NativeFeatureDefinition": 27
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 27,
+        "typed_non_native_definition": 3
+      },
+      "record_statuses": {
+        "native_only": 29,
+        "typed_unverified": 114
+      },
+      "receipt_counts": {
+        "fields": 1617,
+        "records": 143,
+        "unresolved": 71
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 29,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 33,
+        "uninterpreted_native_code": 5
+      },
+      "source_sha256": "20c5bbe995cf636662ecad5271a4db76cd5ff36559f42a90a0600e865b4a2209",
+      "source_blob": "75f9ec05d6f85dd97d6395970ba8a937f061f30b",
+      "source_split": "holdout",
+      "neutral_sha256": "def535fca846d433b8bbca621ca1931a68707771f8aa9c6286b437066a82b608",
+      "receipt_sha256": "618ac9d964b24c0906febe94eedca2abf74ceba71565abaa663ba5ae29a08740",
+      "fingerprint": "955a6da565097cba9c243a39aba30013921129748c982fecf9983e2202264ff3",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE INFERIOR.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "4eb29dc9e7eac179b7cdc336fb4d11ff7911b578eb7cb09b0e4a163ac4ec86bc",
+      "counts": {
+        "feature_timeline": 26,
+        "sketches": 1,
+        "parameters": 3,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 1,
+        "NativeFeatureDefinition": 25
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 25,
+        "typed_non_native_definition": 1
+      },
+      "record_statuses": {
+        "native_only": 27,
+        "typed_unverified": 251
+      },
+      "receipt_counts": {
+        "fields": 2252,
+        "records": 278,
+        "unresolved": 83
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 1,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 27,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 49,
+        "uninterpreted_native_code": 4
+      },
+      "source_sha256": "c9834f264bec844a19b605246f907f44104c5b97773938b124a93cef6c65fb90",
+      "source_blob": "f1688553e233633ddfb024c7a911c492e021d595",
+      "source_split": "holdout",
+      "neutral_sha256": "998e03c9df14c642b65b74315bde53ab4cee183300fb47981101cba02cd343fa",
+      "receipt_sha256": "9fbf9b13a13f686e3d33d1a3db5cdce6cf9d170e87998a38c92042a92b8767b1",
+      "fingerprint": "1e276393329e09f758858595999f8bd805d42fa0564242788396403f44b3d4b1",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "5f841f4b40024fd2f9714567fea71c84593488a34ed4c33d8ad543e342a2701b",
+      "counts": {
+        "feature_timeline": 77,
+        "sketches": 22,
+        "parameters": 131,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 14,
+        "FilletFeature": 5,
+        "NativeFeatureDefinition": 56,
+        "ReferencePlaneFeature": 1,
+        "RevolutionFeature": 1
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 56,
+        "typed_non_native_definition": 21
+      },
+      "record_statuses": {
+        "native_only": 174,
+        "typed_unverified": 1981
+      },
+      "receipt_counts": {
+        "fields": 18722,
+        "records": 2155,
+        "unresolved": 546
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 15,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 174,
+        "reader_diagnostic": 4,
+        "retained_bytes_are_not_portable_semantics": 191,
+        "uninterpreted_native_code": 161
+      },
+      "source_sha256": "2f5a5f9573b412625c9d1fe4b93af6d5f99b284dce01050b522aab2c205026a2",
+      "source_blob": "45e96cbb845e97e562d44f598d84a28a2bc57545",
+      "source_split": "holdout",
+      "neutral_sha256": "c09ae9267ed375a4daacfee2a43f418939dd615082fa315eac364f0b1cd0f8ac",
+      "receipt_sha256": "099692d41f789cac0007f5c0ff08372698675a1e19121b3b6461c3cf4650e5b0",
+      "fingerprint": "07cba0ebb30ec6300f6e2bd36280c31546b1fa354d175bf045b92a558b51d39b",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "ce365d2877cc80f3cd2f32880bd6bda74ad9528f2a4f75f6cb598c04462da700",
+      "counts": {
+        "feature_timeline": 101,
+        "sketches": 40,
+        "parameters": 155,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 4,
+        "ExtrusionFeature": 16,
+        "FilletFeature": 2,
+        "NativeFeatureDefinition": 79
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 79,
+        "typed_non_native_definition": 22
+      },
+      "record_statuses": {
+        "native_only": 503,
+        "typed_unverified": 4129
+      },
+      "receipt_counts": {
+        "fields": 38309,
+        "records": 4632,
+        "unresolved": 1240
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 16,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 503,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 527,
+        "uninterpreted_native_code": 191
+      },
+      "source_sha256": "972be7046e00a0febb5528f2a5f21506b9230abd3ea1b9c5d22f6b709080cb9a",
+      "source_blob": "58658305c13b2b61e62f692690f2f6a6e4114078",
+      "source_split": "holdout",
+      "neutral_sha256": "f55ad8d1444297c34ee2d779225023d22e1d3176406a433a1c4eec2f5b354da3",
+      "receipt_sha256": "4d80fa5f3d66d28ab38259e41826c055bb5db50294a2ad3b4535997612712984",
+      "fingerprint": "663963f79cb2211ebe95dfd5e7dfe6c29205e8ffc839dc49a1cc0b7013ab842e",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Left Side Exhaust Tube.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "5a2467f0c8d5ae90e6eacd8c3c5bf0cf9e191dc3d26111376fca9475c96e0a47",
+      "counts": {
+        "feature_timeline": 78,
+        "sketches": 24,
+        "parameters": 41,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 3,
+        "ExtrusionFeature": 5,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 67,
+        "ReferencePlaneFeature": 2
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 67,
+        "typed_non_native_definition": 11
+      },
+      "record_statuses": {
+        "native_only": 161,
+        "typed_unverified": 682
+      },
+      "receipt_counts": {
+        "fields": 8326,
+        "records": 843,
+        "unresolved": 363
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 5,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 161,
+        "reader_diagnostic": 3,
+        "retained_bytes_are_not_portable_semantics": 176,
+        "uninterpreted_native_code": 17
+      },
+      "source_sha256": "2be99dc205343a08c80814d2d8b56792c90032ffc5856db61cda3f8097ae895d",
+      "source_blob": "819b5afdfe09e0129c1ac664b0fc90c1baadbe0f",
+      "source_split": "holdout",
+      "neutral_sha256": "aa85d4108a1bd69247115371b15ae018f134ebfd760a40d31855571e5b0dbe88",
+      "receipt_sha256": "e0a8481a491da3168f4e75a37b13c5979097a02bcdab29bf6597e58fda41b67a",
+      "fingerprint": "991142ee007d5a0a6de5d49c5dde8a83737e346e0b08b1fb51adbe09af42fb20",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PINZA DE COMPRESOR.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "0e04ede5cad1710e9100eaf553943bc0b9fff170beee66bd1e2140777ce21903",
+      "counts": {
+        "feature_timeline": 26,
+        "sketches": 1,
+        "parameters": 8,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 1,
+        "NativeFeatureDefinition": 25
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 25,
+        "typed_non_native_definition": 1
+      },
+      "record_statuses": {
+        "native_only": 29,
+        "typed_unverified": 450
+      },
+      "receipt_counts": {
+        "fields": 3553,
+        "records": 479,
+        "unresolved": 108
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 1,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 29,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 68,
+        "uninterpreted_native_code": 7
+      },
+      "source_sha256": "223fb7a78a60b0f893ec8e4e91ff0df60587a87f592e5c15c56a8828f12cacb7",
+      "source_blob": "fc7baded3584c7675dd456476dc43d0a5bb1208a",
+      "source_split": "holdout",
+      "neutral_sha256": "684bff47df733cb40b493a47fffb04ef3c6d0cf14f5f8485afc07b6966229c61",
+      "receipt_sha256": "452172988c1e8cdd65f604158d4b988756b43ee64c8f03fad90968e3f185ac27",
+      "fingerprint": "34ef7e26bd4ca156b35e3d66ecc578aef1ccde8e196916f96c15f0c26838445e",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RESORTE DE VÁLVULA.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "83bd4ec648042228c8fcc02ba217d33208563a8439a7a0964f85aaa998cdbb41",
+      "counts": {
+        "feature_timeline": 53,
+        "sketches": 12,
+        "parameters": 24,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 7,
+        "FilletFeature": 2,
+        "NativeFeatureDefinition": 43
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 43,
+        "typed_non_native_definition": 10
+      },
+      "record_statuses": {
+        "native_only": 64,
+        "typed_unverified": 414
+      },
+      "receipt_counts": {
+        "fields": 4567,
+        "records": 478,
+        "unresolved": 158
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 7,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 64,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 78,
+        "uninterpreted_native_code": 6
+      },
+      "source_sha256": "757e3e41c18f2f7b312ab34c4d508d9c3dd2fdc81f959f2776052874e8f74eab",
+      "source_blob": "2788a2006b0ad68887b32f9675892c87d8aa3806",
+      "source_split": "holdout",
+      "neutral_sha256": "aa78b615582506ab6f7cbcb90e4de4dd55cbb487015d4e9c9aecccb0a21d18b1",
+      "receipt_sha256": "4b99eb141e179f35bcc9c59aa3e0f8a514a2a6506865157e3a7c63ed1c7e9351",
+      "fingerprint": "de09ab0aff326def075f0c5903098dfe2ca403f47788e6309b7b20b04dd06b3a",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE LEVA.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "4b5a4c062a821e0605a6693a21226c1d4dbe127460b23a046939c6f6a6a93f0f",
+      "counts": {
+        "feature_timeline": 27,
+        "sketches": 2,
+        "parameters": 3,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 1,
+        "NativeFeatureDefinition": 26
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 26,
+        "typed_non_native_definition": 1
+      },
+      "record_statuses": {
+        "native_only": 29,
+        "typed_unverified": 201
+      },
+      "receipt_counts": {
+        "fields": 1926,
+        "records": 230,
+        "unresolved": 77
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 1,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 29,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 42,
+        "uninterpreted_native_code": 2
+      },
+      "source_sha256": "a999f7ac24281f55e1a04d6ca0a492107d4a8a269f9b109642325fb07874f6d7",
+      "source_blob": "7bb7bb1abd0f3b5c63f9b97c646df277f983ef15",
+      "source_split": "holdout",
+      "neutral_sha256": "1a5a0c12e1193920d4f30d990ffd04d2222d2ce192730d4882f89f52647c27d1",
+      "receipt_sha256": "d9192914a85d3068a8d07ffcaa4f3c2fab77fdc098c62820552dab41976d466d",
+      "fingerprint": "8a4d09703cc63ae6555ec96ce1da3056da2da6b27d322b271ee99d00625d9ea3",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGÜEÑAL DE 38mm.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "7820b77523c307c24e6f7298c909cb624e05bda1a9e56e17c2f87a2157f260f0",
+      "counts": {
+        "feature_timeline": 36,
+        "sketches": 5,
+        "parameters": 18,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 2,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 32
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 32,
+        "typed_non_native_definition": 4
+      },
+      "record_statuses": {
+        "native_only": 52,
+        "typed_unverified": 366
+      },
+      "receipt_counts": {
+        "fields": 3840,
+        "records": 418,
+        "unresolved": 133
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 52,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 56,
+        "uninterpreted_native_code": 20
+      },
+      "source_sha256": "4325b7ad8bcf28107826d45fd3e9790c8e780e43c09e7d455c5469d36b62fcbe",
+      "source_blob": "51759869a11c508a25fd41b218cfdd9a234f2176",
+      "source_split": "holdout",
+      "neutral_sha256": "dd973a45cca74329ee849986774935cae879c5734aefe457825e21f12ec3a976",
+      "receipt_sha256": "af9efe825d989cd5befe44ec8c8da7c355420ca7ce4ca14c03b0e195e278f5b9",
+      "fingerprint": "5823b03b769d2d60171f36904f5e59f8e58f946da06b99c28eb899dc5d3019ce",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE RODAMIENTO PARA LA BANDA.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "f286e2ff7c4e670553e05c292151b4909f91c716412efd21aaeabaf49aac07ab",
+      "counts": {
+        "feature_timeline": 39,
+        "sketches": 10,
+        "parameters": 14,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ExtrusionFeature": 2,
+        "NativeFeatureDefinition": 37
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 37,
+        "typed_non_native_definition": 2
+      },
+      "record_statuses": {
+        "native_only": 72,
+        "typed_unverified": 957
+      },
+      "receipt_counts": {
+        "fields": 7195,
+        "records": 1029,
+        "unresolved": 228
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 72,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 133,
+        "uninterpreted_native_code": 19
+      },
+      "source_sha256": "242acd15b5cd9b311b6884839e1a0d8b573ba09f8ef1c9d3abbe2694979f7aa3",
+      "source_blob": "373e2d6f2cba0b1adc6f389a2215583a227d0fc3",
+      "source_split": "holdout",
+      "neutral_sha256": "cf958aad628e8b24f93036f637c766f5e3a5315d6c97488b6d33b3349cb92457",
+      "receipt_sha256": "35f362690824a3a2132b60f0b893235c3e868e0e9ece9834c4d2c73a1e2f7e04",
+      "fingerprint": "0b951189a078646235e5b67e6dcbce1cea5651be07135d5b7291300e726cb61d",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "8fd48181316c68db17d32a9344f7d87ef3792cc6d7388c2a56796a16d9259666",
+      "counts": {
+        "feature_timeline": 57,
+        "sketches": 14,
+        "parameters": 62,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 1,
+        "ExtrusionFeature": 11,
+        "FilletFeature": 6,
+        "NativeFeatureDefinition": 39
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 39,
+        "typed_non_native_definition": 18
+      },
+      "record_statuses": {
+        "native_only": 207,
+        "typed_unverified": 3520
+      },
+      "receipt_counts": {
+        "fields": 26688,
+        "records": 3727,
+        "unresolved": 789
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 11,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 207,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 502,
+        "uninterpreted_native_code": 66
+      },
+      "source_sha256": "ad56eb588f888685b257b915219b199b8f16adeccaf0c8795408d5d7ebacd33a",
+      "source_blob": "26abbeaf472b1f5c1ef6940070de8bac7fef32be",
+      "source_split": "holdout",
+      "neutral_sha256": "476e27986930b574678f1e21a43c57643f1bafcde9a41537fb76bbada87832c8",
+      "receipt_sha256": "d8e78721d1f206303b01f897d133176182203d563ce00ba8e4f8f8750cafa43f",
+      "fingerprint": "f19564ef188544a0e65662a0e1467d6de1166d40e6fb0929d60c7e70c60cbd6e",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Turbo Tube.SLDPRT",
+      "batch": "solidworks-3",
+      "directory": "3732b91338ce007105f76e1d2a3b20c7efa22ac6a9b6ec52d481dee64f3b1d54",
+      "counts": {
+        "feature_timeline": 80,
+        "sketches": 26,
+        "parameters": 42,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "ChamferFeature": 3,
+        "ExtrusionFeature": 7,
+        "FilletFeature": 1,
+        "NativeFeatureDefinition": 67,
+        "ReferencePlaneFeature": 2
+      },
+      "timeline_definition_categories": {
+        "native_only_definition": 67,
+        "typed_non_native_definition": 13
+      },
+      "record_statuses": {
+        "native_only": 166,
+        "typed_unverified": 736
+      },
+      "receipt_counts": {
+        "fields": 8835,
+        "records": 902,
+        "unresolved": 377
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 7,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 166,
+        "reader_diagnostic": 3,
+        "retained_bytes_are_not_portable_semantics": 183,
+        "uninterpreted_native_code": 17
+      },
+      "source_sha256": "eaee7c163b327c3c1330ec877fcb2d512bee011798cdeff71f080d93224d1169",
+      "source_blob": "36328eefa35be017f1d6dab97e4409ae7f238346",
+      "source_split": "holdout",
+      "neutral_sha256": "d103cdb37e69a03a4626b662195d2b275bb10e97d98f0db8e5087065f29145e1",
+      "receipt_sha256": "845f1547cb0bcc44bc73d87973646a4ea717232cc9ca52e1cdad9033498347ce",
+      "fingerprint": "d61780d98527f6e386065d3e6941243819a615d1b31f50726825ef050dd344d2",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "independent_evidence_recomputation": "matched"
+    }
+  ],
+  "native_acceptance": "not_established",
+  "portable_complete": false,
+  "rule_inference": "not_performed",
+  "source_holdout_policy": "Replay only; no rule inference or training",
+  "ownership": "Read-only audit of existing pinned files; no feature-family claims transferred; root owns batch execution and repository changes",
+  "cad_api_or_applications_contacted": false,
+  "audit_seconds": 24.471388,
+  "limits": [
+    "Strict reader acceptance and typed reconstruction do not establish complete portable semantics",
+    "NativeFeatureDefinition and retained bytes remain explicit unresolved evidence",
+    "No native loading, rebuild, measurements or driving edits were requested or executed",
+    "Record and field counts are instrumentation rather than reverse-engineered or fully supported feature counts"
+  ],
+  "stopping_conditions_quote": "There are two acceptable stopping conditions. The first is success under every criterion on this page. The second is the end of the available context."
+}

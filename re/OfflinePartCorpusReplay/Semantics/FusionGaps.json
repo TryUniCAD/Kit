@@ -1,0 +1,1283 @@
+{
+  "status": "documented_actionable_gaps_no_new_qualification",
+  "sdk_revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+  "success_scope": {
+    "fusion_files": 22,
+    "total_successful_campaign_inputs": 79,
+    "fusion_counts": {
+      "assets": 22,
+      "decoded": 22,
+      "partial": 0,
+      "reader_error": 0,
+      "rejected": 0,
+      "strict": 22
+    },
+    "document_totals": {
+      "feature_timeline": 40,
+      "sketches": 22,
+      "parameters": 42,
+      "bodies": 18
+    },
+    "audit": "/private/tmp/KitOfflinePartReplay20261203/FusionAudit.json",
+    "audit_sha256": "97d3475574f5a2784c9be9446fc577c069a4fb9c39fb273f44230d960a469053",
+    "semantic_qualification": "unverified",
+    "native_acceptance": "not_established",
+    "portable_complete": false,
+    "unresolved_reasons": {
+      "independent_source_inventory_and_native_acceptance_unavailable": 22
+    },
+    "assets": [
+      {
+        "source": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/diameter_driving.f3d",
+        "source_sha256": "d9f6919c150c93fbca1b2ad78540ff985757da7dbaacdbe25c9f8c8fe22e583b",
+        "source_git_blob": "a319689ea57d9d6ed3055aeb68e7a06b33276f46",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 1,
+          "sketches": 1,
+          "parameters": 1,
+          "bodies": 0
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-0/f1f963d6ec137697b083719b0bf4855986a8ac3352f99d49b1547e3168163804/receipt.json",
+        "receipt_sha256": "c589079ee1318fbb8395b2472e7579a12ca6f4a00c8023c3e0e5fb606fd0e3a9",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/ground_truth.json",
+          "sha256": "dabc64135de96c4c54a7cdb51a8c2829b54d2a8388ca17cc41e57a18692726c3",
+          "bytes": 10907,
+          "json_pointer": "/samples/2",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "c0da94937c684bb6a062cf1e57bc997932cb2188",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "dimension",
+          "file",
+          "geometry",
+          "kind",
+          "sketch_name"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/extents-f0f33a9a605f/distance_negative.f3d",
+        "source_sha256": "b768ddb426cddb33c87c30093b699fe5e1b340244d70f956f6209f136f33f030",
+        "source_git_blob": "6965d0f4a4d56176b5c54a13ab2bbae565154a19",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-0/f559a933ec5d4521cc9872b328f4ef650d32d45fc805b230eef90b9f3d5891e4/receipt.json",
+        "receipt_sha256": "91e442e370ca3150a65aebb07b823bced798ca773a9b40f4b23ae003fd5da189",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/extents-f0f33a9a605f/ground_truth.json",
+          "sha256": "26bd0b62fc010805faab5504a61616d850c003bb942a2db5d8448abeae61fb7b",
+          "bytes": 11802,
+          "json_pointer": "/samples/1",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "86291b013f7aca434baa705b17f2d0ef4ba89c4a",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "body_bounds_cm",
+          "extent_one",
+          "extent_two",
+          "file",
+          "name",
+          "parameters",
+          "start",
+          "taper_one"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/holdouts-f8c508a73323/independent_depth.f3d",
+        "source_sha256": "56501d4fb9121a9c44ee6dff4e5be1158731386cb643de40b032a0039c8d0ab5",
+        "source_git_blob": "8f49f6823e0e9a6b6224ea89c075946ecd0686ba",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-0/0c2e21532de9f82640fc4df9b3828728bcd1b7d1dad3191261ee15167c615dc4/receipt.json",
+        "receipt_sha256": "b63807a05cc39e9ad169381aaa0dd599de8d00c5ada9c961628e303df6227cd8",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/holdouts-f8c508a73323/ground_truth.json",
+          "sha256": "02a397f9ea599e1786940ad9d33e01bac52b4059381262d2f5c8834919d023de",
+          "bytes": 1767,
+          "json_pointer": "/samples/0",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "78318d78c33064f33e6515cf932f0b74fefa2f74",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "extrusions",
+          "file"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/models-b8a640dbddc6/two_sided.f3d",
+        "source_sha256": "f31fc9a7b9a0c77262fec339f4fd1e5ef10765cf500d61da3796ca51cfa210aa",
+        "source_git_blob": "25ec77159d77eef9c3a02606e2e04c4fca1fb734",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 4,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-0/1af79d93751289ff132408e4f2a18026458380e4baebc46786c354e5ca8544d5/receipt.json",
+        "receipt_sha256": "65e48099b1ce60a55ddea80235d83ab4ac48eb35f97be556a8ceeac5949ecd29",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/models-b8a640dbddc6/ground_truth.json",
+          "sha256": "bdbedbda755dc0676e64ed916009fa1ef7c6ebb4ff9f40dacd7efbaf86b2cecb",
+          "bytes": 9676,
+          "json_pointer": "/samples/6",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "984ac64bb0cd7870f750ca03d33ba218d69601e1",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "features",
+          "file",
+          "parameters"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth13.f3d",
+        "source_sha256": "f7153c32b51d4f9d38ccc047259fcd57b891b68883731abfa63766724c3ffa98",
+        "source_git_blob": "c99a7589e6c58557169f898736817acafa559eff",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-0/a9cbeb412dcf75bb8fee887d178cef28b09602aef4ddf65f9d2f1c5ec59330c5/receipt.json",
+        "receipt_sha256": "c354870bd3333331d39a898fa56f4f18d5138b93542a5d478c98bdbd824b058b",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/output-7230965e9265/inspection.json",
+          "sha256": "1224a9137d4f97720db50f8432686fb5eba93f6799542631dc9be7b06a75d32c",
+          "bytes": 55101,
+          "json_pointer": "/samples/2",
+          "role": "Saved historical API observation, not fresh native acceptance"
+        },
+        "available_saved_sample_fields": [
+          "api_depth_cm",
+          "api_volume_cm3",
+          "expected_depth_mm",
+          "file",
+          "interpretation",
+          "members",
+          "radius_mm",
+          "sha256"
+        ],
+        "source_binding_limit": "sample names the source file and records its exact source SHA-256",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/parametertexts-d16f951482fc/model_multiline_comment.f3d",
+        "source_sha256": "e772cade3e2cdc66aaff829d967b68bb5d9a864c0af0c81fffef0573c6044c62",
+        "source_git_blob": "dae76c4cf612a864a5feecfc29bb56b956891539",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-0/221bb753921dca4a5bc5a7cc38b5d4ca123466a0a12117c4b055d39cb12af932/receipt.json",
+        "receipt_sha256": "4e51c1bc73b62b390dd565985f9cb05185a7026adc5a6c439b2b8c77bbcd228c",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/parametertexts-d16f951482fc/ground_truth.json",
+          "sha256": "f96280f211ff86c12a705152a9d8dce0873b691b149c9949f69639d0007c6421",
+          "bytes": 2374,
+          "json_pointer": "/samples/4",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "0e75d7b3d02e6c75ce8fb6693b1430c793df67e1",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "file",
+          "parameter",
+          "requested_multiline"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/diameter_reference.f3d",
+        "source_sha256": "2bb5a639b34bda71a1ef423943c75606512a22ff358495d6acea49c48cc02406",
+        "source_git_blob": "1b64a48455a1485133bff0264f28059126d71feb",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 1,
+          "sketches": 1,
+          "parameters": 1,
+          "bodies": 0
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-1/64c21cee96f60ba3bcf9a60c9e5885873fd5a7a232a7da7041de91d4f386fc3d/receipt.json",
+        "receipt_sha256": "3a4aa02988c0c97b1bfd3868cfebc3121cf898c77aee2cdd493b7d2316e1b5a6",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/ground_truth.json",
+          "sha256": "dabc64135de96c4c54a7cdb51a8c2829b54d2a8388ca17cc41e57a18692726c3",
+          "bytes": 10907,
+          "json_pointer": "/samples/3",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "c0da94937c684bb6a062cf1e57bc997932cb2188",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "dimension",
+          "file",
+          "geometry",
+          "kind",
+          "sketch_name"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/extents-f0f33a9a605f/distance_positive.f3d",
+        "source_sha256": "dd9067920bccc513668d479ae4e32c88456aac037c2dcf976e5d9d7dc310ffe0",
+        "source_git_blob": "852e29f9a842507f376cbe60b67ad0e94f450c7c",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-1/3d223d25f8b48fd9e87a864839deee0de5f2c6bb05dc3a3d4057aeac2d881a34/receipt.json",
+        "receipt_sha256": "a5b7e504ec0b22a3cf92c8ab033b4bdcbc43fbc4cd68fe174bbbf748f6fb081c",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/extents-f0f33a9a605f/ground_truth.json",
+          "sha256": "26bd0b62fc010805faab5504a61616d850c003bb942a2db5d8448abeae61fb7b",
+          "bytes": 11802,
+          "json_pointer": "/samples/0",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "86291b013f7aca434baa705b17f2d0ef4ba89c4a",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "body_bounds_cm",
+          "extent_one",
+          "extent_two",
+          "file",
+          "name",
+          "parameters",
+          "start",
+          "taper_one"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/models-b8a640dbddc6/new_body.f3d",
+        "source_sha256": "305bec7089d9c6b226614b18ff0eb7fabb79a14b03f9f4a731bf5bf27eac890f",
+        "source_git_blob": "98693dee062ecd888759d3f4f563ef6bc2846599",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-1/eed08b3f4b8e62051e78eb5c8cd781cbd7fe0e092040b941f01ed9e4286b8335/receipt.json",
+        "receipt_sha256": "428dea3f8ebab2513253f15c18f0b7311230c9ec690311b310f8914e7544062f",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/models-b8a640dbddc6/ground_truth.json",
+          "sha256": "bdbedbda755dc0676e64ed916009fa1ef7c6ebb4ff9f40dacd7efbaf86b2cecb",
+          "bytes": 9676,
+          "json_pointer": "/samples/0",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "984ac64bb0cd7870f750ca03d33ba218d69601e1",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "features",
+          "file",
+          "parameters"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth07_a.f3d",
+        "source_sha256": "47683457b8b16b4463554c06a66ef4fef5c916fc7e6c926f73a65479b28b620b",
+        "source_git_blob": "f9bb042aabbae6b15a5c19e0e991f1468ec40840",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-1/2def88dc7ecd2a91e77af175705f0db1c3d84d1a3a8dcb63baeb03a7fe15abdc/receipt.json",
+        "receipt_sha256": "8a1b7bf89e1160908e3f5048b173888da50aa6148e03990cc3c5b829a893bc84",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/output-7230965e9265/inspection.json",
+          "sha256": "1224a9137d4f97720db50f8432686fb5eba93f6799542631dc9be7b06a75d32c",
+          "bytes": 55101,
+          "json_pointer": "/samples/0",
+          "role": "Saved historical API observation, not fresh native acceptance"
+        },
+        "available_saved_sample_fields": [
+          "api_depth_cm",
+          "api_volume_cm3",
+          "expected_depth_mm",
+          "file",
+          "interpretation",
+          "members",
+          "radius_mm",
+          "sha256"
+        ],
+        "source_binding_limit": "sample names the source file and records its exact source SHA-256",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth29.f3d",
+        "source_sha256": "f024244132a9aa48f904fc898ae6a3ab9e36d1017846b4723a228f777d74c8e3",
+        "source_git_blob": "53908c3d861e0d554d8fd3294aabd2f269d73d38",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-1/f4751f465c5483acd67a33004907476b89754139e2bf00d2f9cc7c776f081e69/receipt.json",
+        "receipt_sha256": "a2b8a3ec3a37ee6908add9edbcbd9eb4ced663b24c0b4eef75b4f9355193f7da",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/output-7230965e9265/inspection.json",
+          "sha256": "1224a9137d4f97720db50f8432686fb5eba93f6799542631dc9be7b06a75d32c",
+          "bytes": 55101,
+          "json_pointer": "/samples/3",
+          "role": "Saved historical API observation, not fresh native acceptance"
+        },
+        "available_saved_sample_fields": [
+          "api_depth_cm",
+          "api_volume_cm3",
+          "expected_depth_mm",
+          "file",
+          "interpretation",
+          "members",
+          "radius_mm",
+          "sha256"
+        ],
+        "source_binding_limit": "sample names the source file and records its exact source SHA-256",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+        "source_sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+        "source_git_blob": "9c79f41fd157e3657e353d0999bb2d7065919d76",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-1/881885317a634e1b8e41c0ba6055a0b409e35237424290a0a3be2c67c1f7d9c5/receipt.json",
+        "receipt_sha256": "fe4f01705bcbf5abe768a4d9de29299f7ddbd77f4500eac7325ac7dce6818003",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ground_truth.json",
+          "sha256": "9d6736ba99d6837cc0e18b4dab51ba85f2117df4a7e9c452fc4858feeeaf3ec9",
+          "bytes": 65100,
+          "json_pointer": "/samples/6",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "0e014bae48bed1ddf740c2316ce4d69e0a522576",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "actual_input",
+          "actual_is_thin_matches_request",
+          "case",
+          "close_owned_document_result",
+          "compute_all_returned",
+          "file",
+          "getter_errors",
+          "health_state",
+          "parameters",
+          "requested",
+          "result_bodies",
+          "root_body_count",
+          "set_extent_returned",
+          "settings",
+          "source_profile_before_feature",
+          "status",
+          "warning"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/radius_driving.f3d",
+        "source_sha256": "345668081d261cab25b0b3c21ab1edf3ac1bcbfe097738ab8d9add5f16c75205",
+        "source_git_blob": "6d0e4e31c84147819a9e3bba975d6aa23642e560",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 1,
+          "sketches": 1,
+          "parameters": 1,
+          "bodies": 0
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-2/5ba2081b3730e1ebab609ce565829ce89f4aae249543cfa0301fdee89ec276c6/receipt.json",
+        "receipt_sha256": "064a68f71a2b288ed40b27a3d170ea4c01c4d72ec732b8aef8e7b7c49a2c628e",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/ground_truth.json",
+          "sha256": "dabc64135de96c4c54a7cdb51a8c2829b54d2a8388ca17cc41e57a18692726c3",
+          "bytes": 10907,
+          "json_pointer": "/samples/0",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "c0da94937c684bb6a062cf1e57bc997932cb2188",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "dimension",
+          "file",
+          "geometry",
+          "kind",
+          "sketch_name"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/extents-f0f33a9a605f/taper.f3d",
+        "source_sha256": "d5e776fa897782747e699b1ed366f9bf51bf6652c19a21001676651c2cd4118f",
+        "source_git_blob": "4585f9fd19a0d8ef0a6b3082c369af673e774c64",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-2/6662dfb28ddc132910c434d3853b9870778423ba16f4c5f19ecd4388b31728fa/receipt.json",
+        "receipt_sha256": "e9872a8296385f835580ec68bd59e7ae3e5f21703eeb326fdf9dcf36c360a981",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/extents-f0f33a9a605f/ground_truth.json",
+          "sha256": "26bd0b62fc010805faab5504a61616d850c003bb942a2db5d8448abeae61fb7b",
+          "bytes": 11802,
+          "json_pointer": "/samples/10",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "86291b013f7aca434baa705b17f2d0ef4ba89c4a",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "body_bounds_cm",
+          "extent_one",
+          "extent_two",
+          "file",
+          "name",
+          "parameters",
+          "start",
+          "taper_one"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/models-b8a640dbddc6/symmetric_full.f3d",
+        "source_sha256": "7c3279dfdf3f4b46c0e476977345b1fb07640472f36ea0e38795a156e9df545d",
+        "source_git_blob": "8955f0d0f0f3413dae6cb516caadf6c46afe43f0",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-2/ea5949935758dc8135f950627ff08d710e266975bfe4fec13e1eebce9020b497/receipt.json",
+        "receipt_sha256": "6deb300c7727a74252973133fbb09a5a97ac46753fe4a2b788c5f97815b2a4d5",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/models-b8a640dbddc6/ground_truth.json",
+          "sha256": "bdbedbda755dc0676e64ed916009fa1ef7c6ebb4ff9f40dacd7efbaf86b2cecb",
+          "bytes": 9676,
+          "json_pointer": "/samples/4",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "984ac64bb0cd7870f750ca03d33ba218d69601e1",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "features",
+          "file",
+          "parameters"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth07_b.f3d",
+        "source_sha256": "feebc8ce61263c8102421c18d529af186201ab29340710bbd5d9b67faa86ff83",
+        "source_git_blob": "e6fba8555df0cfba4a573a9fa34f313ccab7f79b",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-2/6dbd4a3c8c8d42376ffa392eb794b92368511dd4c3ad8611cb8f6869406c7998/receipt.json",
+        "receipt_sha256": "9491b349117c97d025cd50dd6d45ab6d89c789293671096f0994d63853eb5d86",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/output-7230965e9265/inspection.json",
+          "sha256": "1224a9137d4f97720db50f8432686fb5eba93f6799542631dc9be7b06a75d32c",
+          "bytes": 55101,
+          "json_pointer": "/samples/1",
+          "role": "Saved historical API observation, not fresh native acceptance"
+        },
+        "available_saved_sample_fields": [
+          "api_depth_cm",
+          "api_volume_cm3",
+          "expected_depth_mm",
+          "file",
+          "interpretation",
+          "members",
+          "radius_mm",
+          "sha256"
+        ],
+        "source_binding_limit": "sample names the source file and records its exact source SHA-256",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/parametertexts-d16f951482fc/model_favorite_false.f3d",
+        "source_sha256": "7ab5088530dfe30680c9378b7e5889cd7c547208f1f19c762800da63e516bafb",
+        "source_git_blob": "78c0d2b08e67f1e6034582be0f8ad861c0f704e2",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-2/94078a0f0f45a7b7ba97105a17a1006f382f787c31296d4b65d78c95c1212b9b/receipt.json",
+        "receipt_sha256": "aebd3a41686968535757c101a0576acefafdf4ab77f2e6e9c3ddbe688f2c34fd",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/parametertexts-d16f951482fc/ground_truth.json",
+          "sha256": "f96280f211ff86c12a705152a9d8dce0873b691b149c9949f69639d0007c6421",
+          "bytes": 2374,
+          "json_pointer": "/samples/2",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "0e75d7b3d02e6c75ce8fb6693b1430c793df67e1",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "file",
+          "parameter",
+          "requested_multiline"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/radius_reference.f3d",
+        "source_sha256": "236bc3431b873f7b8e58bec1cd98640dabd66db436ebf2057da2c9ba6b976e18",
+        "source_git_blob": "51d5283c299549338c7d629a8484c7e1b213f93b",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 1,
+          "sketches": 1,
+          "parameters": 1,
+          "bodies": 0
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-3/9d3002cbf55057facebfc0be4d251dc961a2ee5fc4cbe384c449af5425c41532/receipt.json",
+        "receipt_sha256": "50a58015d2974b6e41752d32c812d2e79ae29c3980673852b4d872d6a431f1f0",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/ground_truth.json",
+          "sha256": "dabc64135de96c4c54a7cdb51a8c2829b54d2a8388ca17cc41e57a18692726c3",
+          "bytes": 10907,
+          "json_pointer": "/samples/1",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "c0da94937c684bb6a062cf1e57bc997932cb2188",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "dimension",
+          "file",
+          "geometry",
+          "kind",
+          "sketch_name"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/holdouts-f8c508a73323/drafted_extrusion.f3d",
+        "source_sha256": "8745a3c1396959165517d872f70078377411273cd7f5bcb1870554fc613785fa",
+        "source_git_blob": "986fe1e150e18c954492f04b8f122d42fc17ad27",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-3/f33349af1a65ba1f57c22918e8df5553068c3dcce3afacce458eaba0f4e42568/receipt.json",
+        "receipt_sha256": "d3c2ef1851a6b9b7306a50b1b1856b0ba1d71a38de939bc1e7e885fa8563bc99",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/holdouts-f8c508a73323/ground_truth.json",
+          "sha256": "02a397f9ea599e1786940ad9d33e01bac52b4059381262d2f5c8834919d023de",
+          "bytes": 1767,
+          "json_pointer": "/samples/3",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "78318d78c33064f33e6515cf932f0b74fefa2f74",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "extrusions",
+          "file"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/models-b8a640dbddc6/symmetric_half.f3d",
+        "source_sha256": "4a0f4f1ab96974f8f06da3ee8902f06dd84befc2c7738bd271cb13a4434453ae",
+        "source_git_blob": "6b49f292c321c72d9c7025304a312aa75c32b62b",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-3/74615a945e45918871bafc85c6c5b428734df40beb16704c2392e2acae4dfbbf/receipt.json",
+        "receipt_sha256": "161eb74a5ca14b0caa3bb319a3a285a08238c6705ddd1c0583f2534098ed819f",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/models-b8a640dbddc6/ground_truth.json",
+          "sha256": "bdbedbda755dc0676e64ed916009fa1ef7c6ebb4ff9f40dacd7efbaf86b2cecb",
+          "bytes": 9676,
+          "json_pointer": "/samples/5",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "984ac64bb0cd7870f750ca03d33ba218d69601e1",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "features",
+          "file",
+          "parameters"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth07_return.f3d",
+        "source_sha256": "2016d42d2d87b5c04d687085b1d3b4bafc9f4c274f12e54df6e172e3051e032a",
+        "source_git_blob": "151618a4ef96f177d556280ad5c8d9fbd732bb5d",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-3/db2486c83b162ea618cb3b523f0cfd484f2f1f01de3e3e763bd2fdd5836f1f50/receipt.json",
+        "receipt_sha256": "eefe1bfa8b5ee84b5c6536f7c8816c57ff866c6e6c17216b3be060fab69acbe5",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/output-7230965e9265/inspection.json",
+          "sha256": "1224a9137d4f97720db50f8432686fb5eba93f6799542631dc9be7b06a75d32c",
+          "bytes": 55101,
+          "json_pointer": "/samples/4",
+          "role": "Saved historical API observation, not fresh native acceptance"
+        },
+        "available_saved_sample_fields": [
+          "api_depth_cm",
+          "api_volume_cm3",
+          "expected_depth_mm",
+          "file",
+          "interpretation",
+          "members",
+          "radius_mm",
+          "sha256"
+        ],
+        "source_binding_limit": "sample names the source file and records its exact source SHA-256",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      },
+      {
+        "source": "re/Fusion/Study/parametertexts-d16f951482fc/model_favorite_true.f3d",
+        "source_sha256": "37ff5ba1803f1831369d5054c1917d2be1459c317d00672e904ada0e576224d6",
+        "source_git_blob": "558c9c98919bc566bc0b3efd9453ca3a389238d4",
+        "outcome": "strict_decoded",
+        "counts": {
+          "feature_timeline": 2,
+          "sketches": 1,
+          "parameters": 2,
+          "bodies": 1
+        },
+        "receipt": "/private/tmp/KitOfflinePartReplay20261203/fusion-3/08a21e40f0a6291e3f98085301cd92d67499d207a05643bb34d246bd54e350f7/receipt.json",
+        "receipt_sha256": "7283ea506ddb4687a58dcffd4f95f118dd898881cc89e8218257633bfcb8fd4f",
+        "unresolved_pointer": "/unresolved/0",
+        "unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+        "gap_id": "FusionSourceQualification",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/parametertexts-d16f951482fc/ground_truth.json",
+          "sha256": "f96280f211ff86c12a705152a9d8dce0873b691b149c9949f69639d0007c6421",
+          "bytes": 2374,
+          "json_pointer": "/samples/3",
+          "role": "Saved historical API observation, not fresh native acceptance",
+          "manifest_git_blob": "0e75d7b3d02e6c75ce8fb6693b1430c793df67e1",
+          "matches_pinned_manifest_sha256": true
+        },
+        "available_saved_sample_fields": [
+          "file",
+          "parameter",
+          "requested_multiline"
+        ],
+        "source_binding_limit": "sample names the source file; current sidecar bytes match the pinned corpus manifest",
+        "independent_completeness_proven": false,
+        "fresh_native_acceptance_proven": false
+      }
+    ]
+  },
+  "separate_rejected_scope": {
+    "included_in_successful_campaign": false,
+    "files": 5,
+    "counts": {
+      "assets": 5,
+      "decoded": 0,
+      "partial": 0,
+      "reader_error": 0,
+      "rejected": 5,
+      "strict": 0
+    },
+    "sdk_revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+    "summary": "/private/tmp/KitDecodeTen20261203/fusion/summary.json",
+    "summary_sha256": "2d8bdc10ab15128c6b0d605ce07b7084d99463e05bb87aa45ca101798e360f3f",
+    "reason_groups": {
+      "Native circular profile requires only an origin, center and full circle": 1,
+      "Unmodeled native Fusion semantic entity class": 4
+    },
+    "assets": [
+      {
+        "source": "re/Fusion/Study/sketches-0ccea2ac0f9c/baseline.f3d",
+        "source_sha256": "2ee5f72abdace2dddc4839e494efead3e1b94cad80bc8be7335b46d8eb1e22fe",
+        "source_git_blob": "d074eeb367487dbcf6de8e87d6d680e4e99c4968",
+        "outcome": "rejected",
+        "exact_reason": "Native circular profile requires only an origin, center and full circle",
+        "gap_id": "FusionMixedSketchTopology",
+        "offending_native_class_from_runtime_diagnostic": null,
+        "offending_class_disclosure": "The generic strict diagnostic contains no offending node or class identity. API class names below are saved sidecar observations, not a proven runtime offending-class trace.",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/sketches-0ccea2ac0f9c/ground_truth.json",
+          "sha256": "c616a369c63011a2fe014082472d31034607701b7b23a039c5ee25885ea89517",
+          "bytes": 4093,
+          "json_pointer": "/samples/0",
+          "role": "Saved native API geometry, relation types and dimension values",
+          "manifest_git_blob": "36c5b250cb56be40fabae4cd3a198bf33a4c016d",
+          "matches_pinned_manifest_sha256": true
+        },
+        "saved_api_constraint_types": [],
+        "saved_api_dimension_types": [],
+        "saved_api_geometry": {
+          "line_count": 2,
+          "circle_count": 1,
+          "circle_radius_cm": [
+            1.25
+          ]
+        },
+        "archived_partial_research_report": {
+          "path": "re/Fusion/Study/sketch-decoding.json",
+          "sha256": "cafd2fb445bc3335105ea6b35ee22777cfd8da86493c9b0c7719718c5c005db1",
+          "bytes": 16401,
+          "json_pointer": "/results/0",
+          "role": "Historical experimental partial observation only; no current strict success claim"
+        },
+        "included_in_successful_79_input_scope": false,
+        "promoted_to_complete": false
+      },
+      {
+        "source": "re/Fusion/Study/sketches-0ccea2ac0f9c/coincident.f3d",
+        "source_sha256": "fd940a5f75b50329683f0aaa797f7494f2b07d3bf6d3ec41bad8d9df18e484d0",
+        "source_git_blob": "03d2ea69c7023daaa2959908a11d377b164e7120",
+        "outcome": "rejected",
+        "exact_reason": "Unmodeled native Fusion semantic entity class",
+        "gap_id": "FusionMixedSketchConstraintProjection",
+        "offending_native_class_from_runtime_diagnostic": null,
+        "offending_class_disclosure": "The generic strict diagnostic contains no offending node or class identity. API class names below are saved sidecar observations, not a proven runtime offending-class trace.",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/sketches-0ccea2ac0f9c/ground_truth.json",
+          "sha256": "c616a369c63011a2fe014082472d31034607701b7b23a039c5ee25885ea89517",
+          "bytes": 4093,
+          "json_pointer": "/samples/3",
+          "role": "Saved native API geometry, relation types and dimension values",
+          "manifest_git_blob": "36c5b250cb56be40fabae4cd3a198bf33a4c016d",
+          "matches_pinned_manifest_sha256": true
+        },
+        "saved_api_constraint_types": [
+          "adsk::fusion::HorizontalConstraint",
+          "adsk::fusion::VerticalConstraint",
+          "adsk::fusion::CoincidentConstraint"
+        ],
+        "saved_api_dimension_types": [],
+        "saved_api_geometry": {
+          "line_count": 2,
+          "circle_count": 1,
+          "circle_radius_cm": [
+            1.25
+          ]
+        },
+        "archived_partial_research_report": null,
+        "included_in_successful_79_input_scope": false,
+        "promoted_to_complete": false
+      },
+      {
+        "source": "re/Fusion/Study/sketches-0ccea2ac0f9c/horizontal.f3d",
+        "source_sha256": "3ad5400f03cf72bdc7eb502297634759873888c4cd36a1e3de3f2c7322321da3",
+        "source_git_blob": "e9d3e1ffd18545bad56e4452552a10945f26af5f",
+        "outcome": "rejected",
+        "exact_reason": "Unmodeled native Fusion semantic entity class",
+        "gap_id": "FusionMixedSketchConstraintProjection",
+        "offending_native_class_from_runtime_diagnostic": null,
+        "offending_class_disclosure": "The generic strict diagnostic contains no offending node or class identity. API class names below are saved sidecar observations, not a proven runtime offending-class trace.",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/sketches-0ccea2ac0f9c/ground_truth.json",
+          "sha256": "c616a369c63011a2fe014082472d31034607701b7b23a039c5ee25885ea89517",
+          "bytes": 4093,
+          "json_pointer": "/samples/1",
+          "role": "Saved native API geometry, relation types and dimension values",
+          "manifest_git_blob": "36c5b250cb56be40fabae4cd3a198bf33a4c016d",
+          "matches_pinned_manifest_sha256": true
+        },
+        "saved_api_constraint_types": [
+          "adsk::fusion::HorizontalConstraint"
+        ],
+        "saved_api_dimension_types": [],
+        "saved_api_geometry": {
+          "line_count": 2,
+          "circle_count": 1,
+          "circle_radius_cm": [
+            1.25
+          ]
+        },
+        "archived_partial_research_report": null,
+        "included_in_successful_79_input_scope": false,
+        "promoted_to_complete": false
+      },
+      {
+        "source": "re/Fusion/Study/sketches-0ccea2ac0f9c/radius.f3d",
+        "source_sha256": "b4cd3fac6847f549c51c4a6ced747c016e3dc107ee9cc4456a61364e43be3ac8",
+        "source_git_blob": "5eb614871cb94025dea136c20aa12f65012a150d",
+        "outcome": "rejected",
+        "exact_reason": "Unmodeled native Fusion semantic entity class",
+        "gap_id": "FusionMixedSketchConstraintProjection",
+        "offending_native_class_from_runtime_diagnostic": null,
+        "offending_class_disclosure": "The generic strict diagnostic contains no offending node or class identity. API class names below are saved sidecar observations, not a proven runtime offending-class trace.",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/sketches-0ccea2ac0f9c/ground_truth.json",
+          "sha256": "c616a369c63011a2fe014082472d31034607701b7b23a039c5ee25885ea89517",
+          "bytes": 4093,
+          "json_pointer": "/samples/4",
+          "role": "Saved native API geometry, relation types and dimension values",
+          "manifest_git_blob": "36c5b250cb56be40fabae4cd3a198bf33a4c016d",
+          "matches_pinned_manifest_sha256": true
+        },
+        "saved_api_constraint_types": [
+          "adsk::fusion::HorizontalConstraint",
+          "adsk::fusion::VerticalConstraint",
+          "adsk::fusion::CoincidentConstraint"
+        ],
+        "saved_api_dimension_types": [
+          "adsk::fusion::SketchRadialDimension"
+        ],
+        "saved_api_geometry": {
+          "line_count": 2,
+          "circle_count": 1,
+          "circle_radius_cm": [
+            1.25
+          ]
+        },
+        "archived_partial_research_report": {
+          "path": "re/Fusion/Study/sketch-decoding.json",
+          "sha256": "cafd2fb445bc3335105ea6b35ee22777cfd8da86493c9b0c7719718c5c005db1",
+          "bytes": 16401,
+          "json_pointer": "/results/1",
+          "role": "Historical experimental partial observation only; no current strict success claim"
+        },
+        "included_in_successful_79_input_scope": false,
+        "promoted_to_complete": false
+      },
+      {
+        "source": "re/Fusion/Study/sketches-0ccea2ac0f9c/vertical.f3d",
+        "source_sha256": "c5a41b8369814e5a86a967a01d6efd617f25ce21fd8f83facc26c7ff169cde70",
+        "source_git_blob": "7b718c59766e34bd51bd9b114a8962c21bd418a7",
+        "outcome": "rejected",
+        "exact_reason": "Unmodeled native Fusion semantic entity class",
+        "gap_id": "FusionMixedSketchConstraintProjection",
+        "offending_native_class_from_runtime_diagnostic": null,
+        "offending_class_disclosure": "The generic strict diagnostic contains no offending node or class identity. API class names below are saved sidecar observations, not a proven runtime offending-class trace.",
+        "saved_api_evidence": {
+          "path": "re/Fusion/Study/sketches-0ccea2ac0f9c/ground_truth.json",
+          "sha256": "c616a369c63011a2fe014082472d31034607701b7b23a039c5ee25885ea89517",
+          "bytes": 4093,
+          "json_pointer": "/samples/2",
+          "role": "Saved native API geometry, relation types and dimension values",
+          "manifest_git_blob": "36c5b250cb56be40fabae4cd3a198bf33a4c016d",
+          "matches_pinned_manifest_sha256": true
+        },
+        "saved_api_constraint_types": [
+          "adsk::fusion::HorizontalConstraint",
+          "adsk::fusion::VerticalConstraint"
+        ],
+        "saved_api_dimension_types": [],
+        "saved_api_geometry": {
+          "line_count": 2,
+          "circle_count": 1,
+          "circle_radius_cm": [
+            1.25
+          ]
+        },
+        "archived_partial_research_report": null,
+        "included_in_successful_79_input_scope": false,
+        "promoted_to_complete": false
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "id": "FusionSourceQualification",
+      "affected_successful_files": 22,
+      "type": "evidence_obligation",
+      "native_record_class": null,
+      "exact_unresolved_reason": "independent_source_inventory_and_native_acceptance_unavailable",
+      "implementation_pointer": "re/automation/ReaderEvidence.py:233",
+      "observation": "The reader appends this marker to every document unconditionally. It is not a stream offset, native class identity or demonstrated missing grammar rule.",
+      "offline_next_actions": [
+        "Bind each saved API sidecar to its native source hash and recorded application build; preserve incomplete capture authorship qualification.",
+        "Compare saved dimensions, parameter names/roles/expressions, feature names/operation/extent modes, geometry or recorded volumes with the strict output in a separate deterministic evidence report.",
+        "Make every compared field explicit and retain missing source inventory entries. Prove exhaustive feature/sketch/constraint/parameter/body membership only where the saved source inventory actually enumerates it.",
+        "Keep public strict decode, byte-integrity verification, portable semantic qualification and native output acceptance as separate states. Do not remove the generic marker merely because a partial saved comparison passes."
+      ],
+      "existing_saved_evidence": {
+        "ground_truth.json": 17,
+        "inspection.json": 5
+      },
+      "fresh_cad_needed_for": [
+        "A complete independent source inventory when the saved sidecars omit the required field or membership roster. First exhaust existing pinned captures and controls.",
+        "Fresh revision-bound target open, rebuild, body count, volume, center of mass, feature tree, independent driving edits, restoration and reopen between healthy controls when claiming native output acceptance."
+      ],
+      "offline_work_blocked_by_cad": false,
+      "native_acceptance_claim_deferred": true
+    },
+    {
+      "id": "FusionMixedSketchTopology",
+      "affected_separate_rejected_files": 1,
+      "type": "current_strict_projection_boundary",
+      "exact_reason": "Native circular profile requires only an origin, center and full circle",
+      "implementation_pointer": "src/convert/adapters/Fusion/Native/Circular/ReadCircle.py:31",
+      "observed_saved_geometry": "The baseline API sidecar records two lines and one full circle; the archived partial report records six points, two lines and one circle. The strict circle-only guard forbids any Line3D and requires exactly two Point3D nodes.",
+      "offline_next_actions": [
+        "Use the existing saved baseline, sidecar, mixed-sketch findings and archived partial report to enumerate primitive membership and sketch ownership without new native capture.",
+        "Coordinate an explicit general mixed-sketch projection with the existing Fusion implementation owner, preserving the complete child roster, frame, primitive endpoint/center identities and unsupported-state refusals.",
+        "Validate a future implementation with existing independent mixed-profile captures and malformed/missing/duplicate membership controls through the normal deterministic pipeline. Keep the original rejection receipt."
+      ],
+      "fresh_cad_needed_for": [
+        "Only unrecorded mixed-geometry states, unsupported option/version axes, solver behavior or independent held-out controls that cannot be established from existing captures.",
+        "Fresh native edit/rebuild acceptance before any editable target claim."
+      ],
+      "offline_work_blocked_by_cad": false
+    },
+    {
+      "id": "FusionMixedSketchConstraintProjection",
+      "affected_separate_rejected_files": 4,
+      "type": "current_strict_semantic_admission_boundary",
+      "exact_reason": "Unmodeled native Fusion semantic entity class",
+      "implementation_pointer": "src/convert/adapters/Fusion/Native/Policy/CheckClasses.py:24",
+      "observed_saved_api_classes": [
+        "adsk::fusion::HorizontalConstraint",
+        "adsk::fusion::VerticalConstraint",
+        "adsk::fusion::CoincidentConstraint",
+        "adsk::fusion::SketchRadialDimension"
+      ],
+      "related_native_vocabulary_from_existing_findings": [
+        "SketchGeomConstraint",
+        "FusionSketchRadialDim"
+      ],
+      "offending_native_class_proven": false,
+      "offline_next_actions": [
+        "Identify the exact native node/class and owning sketch at the guard from existing saved typed graph evidence; the current runtime diagnostic does not identify it. Do not guess the offender from the API type name.",
+        "Compare the saved baseline-to-horizontal-to-vertical-to-coincident-to-radius ladder and its API sidecar; preserve the cumulative nature of these five states.",
+        "Reuse recorded geometric and dimensional relation knowledge to prove operand ordering, reciprocal references, driving/reference semantics, parameter binding and complete relation membership for a bounded future projection.",
+        "Keep CheckClasses fail-closed; do not broadly add class names to its allowlist or silently fall back to partial decoding.",
+        "Require fresh offline strict replay and deterministic counterexamples/held-out checks after any coordinated code change; these five failures remain outside the 79 successful inputs."
+      ],
+      "fresh_cad_needed_for": [
+        "A distinguishing controlled state only when existing captures cannot distinguish a remaining ownership/flag/domain hypothesis. Existing radial driving/reference and rectangle constraint captures should be checked first.",
+        "New independent holdouts or native solver/editability measurements missing from saved evidence."
+      ],
+      "offline_work_blocked_by_cad": false
+    }
+  ],
+  "references": [
+    {
+      "path": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/ground_truth.json",
+      "sha256": "dabc64135de96c4c54a7cdb51a8c2829b54d2a8388ca17cc41e57a18692726c3",
+      "bytes": 10907,
+      "json_pointer": "/samples/1",
+      "role": "Saved historical API observation, not fresh native acceptance",
+      "manifest_git_blob": "c0da94937c684bb6a062cf1e57bc997932cb2188",
+      "matches_pinned_manifest_sha256": true
+    },
+    {
+      "path": "re/Fusion/Study/extents-f0f33a9a605f/ground_truth.json",
+      "sha256": "26bd0b62fc010805faab5504a61616d850c003bb942a2db5d8448abeae61fb7b",
+      "bytes": 11802,
+      "json_pointer": "/samples/10",
+      "role": "Saved historical API observation, not fresh native acceptance",
+      "manifest_git_blob": "86291b013f7aca434baa705b17f2d0ef4ba89c4a",
+      "matches_pinned_manifest_sha256": true
+    },
+    {
+      "path": "re/Fusion/Study/holdouts-f8c508a73323/ground_truth.json",
+      "sha256": "02a397f9ea599e1786940ad9d33e01bac52b4059381262d2f5c8834919d023de",
+      "bytes": 1767,
+      "json_pointer": "/samples/3",
+      "role": "Saved historical API observation, not fresh native acceptance",
+      "manifest_git_blob": "78318d78c33064f33e6515cf932f0b74fefa2f74",
+      "matches_pinned_manifest_sha256": true
+    },
+    {
+      "path": "re/Fusion/Study/models-b8a640dbddc6/ground_truth.json",
+      "sha256": "bdbedbda755dc0676e64ed916009fa1ef7c6ebb4ff9f40dacd7efbaf86b2cecb",
+      "bytes": 9676,
+      "json_pointer": "/samples/5",
+      "role": "Saved historical API observation, not fresh native acceptance",
+      "manifest_git_blob": "984ac64bb0cd7870f750ca03d33ba218d69601e1",
+      "matches_pinned_manifest_sha256": true
+    },
+    {
+      "path": "re/Fusion/Study/output-7230965e9265/inspection.json",
+      "sha256": "1224a9137d4f97720db50f8432686fb5eba93f6799542631dc9be7b06a75d32c",
+      "bytes": 55101,
+      "json_pointer": "/samples/4",
+      "role": "Saved historical API observation, not fresh native acceptance"
+    },
+    {
+      "path": "re/Fusion/Study/parametertexts-d16f951482fc/ground_truth.json",
+      "sha256": "f96280f211ff86c12a705152a9d8dce0873b691b149c9949f69639d0007c6421",
+      "bytes": 2374,
+      "json_pointer": "/samples/3",
+      "role": "Saved historical API observation, not fresh native acceptance",
+      "manifest_git_blob": "0e75d7b3d02e6c75ce8fb6693b1430c793df67e1",
+      "matches_pinned_manifest_sha256": true
+    },
+    {
+      "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ground_truth.json",
+      "sha256": "9d6736ba99d6837cc0e18b4dab51ba85f2117df4a7e9c452fc4858feeeaf3ec9",
+      "bytes": 65100,
+      "json_pointer": "/samples/6",
+      "role": "Saved historical API observation, not fresh native acceptance",
+      "manifest_git_blob": "0e014bae48bed1ddf740c2316ce4d69e0a522576",
+      "matches_pinned_manifest_sha256": true
+    },
+    {
+      "path": "re/Fusion/Study/sketches-0ccea2ac0f9c/ground_truth.json",
+      "sha256": "c616a369c63011a2fe014082472d31034607701b7b23a039c5ee25885ea89517",
+      "bytes": 4093,
+      "json_pointer": "/samples/2",
+      "role": "Saved native API geometry, relation types and dimension values",
+      "manifest_git_blob": "36c5b250cb56be40fabae4cd3a198bf33a4c016d",
+      "matches_pinned_manifest_sha256": true
+    },
+    {
+      "path": "re/Fusion/Study/sketch-decoding.json",
+      "sha256": "cafd2fb445bc3335105ea6b35ee22777cfd8da86493c9b0c7719718c5c005db1",
+      "bytes": 16401,
+      "json_pointer": "/results/1",
+      "role": "Historical experimental partial observation only; no current strict success claim"
+    },
+    {
+      "path": "re/automation/ReaderEvidence.py",
+      "sha256": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac",
+      "bytes": 9585,
+      "role": "Adds the generic qualification marker unconditionally after record traversal"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Circular/ReadCircle.py",
+      "sha256": "ef7fb39af4a71ae940555cb7d579ac71f7dc942e277b44c9ca022b3531224d04",
+      "bytes": 4750,
+      "role": "Current strict circle-only geometry guard"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Policy/CheckClasses.py",
+      "sha256": "585634885434700267cb3ef8aa8eb9881e3f0251e30e93c5185a9b50f0260c44",
+      "bytes": 2564,
+      "role": "Current strict semantic class and member guard"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Policy/DesignClasses.py",
+      "sha256": "1998b257a529a2f3bdd6e045fce1f9212fc8e10b0d569ecf283cffac426029e8",
+      "bytes": 3059,
+      "role": "Strict Design class vocabulary"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Circular/RadialSpecs.py",
+      "sha256": "722fa3496592de55d2297c1b744e48c820c50c61991c60aba84c9aee0a166ea1",
+      "bytes": 720,
+      "role": "Scoped radial/diameter native dimension vocabulary"
+    },
+    {
+      "path": "re/Fusion/Study/GenerateSketchSamples.py",
+      "sha256": "6eab26f70b4cce546c0ef5c989344dea259917c107107a0471282c6cccc041d7",
+      "bytes": 3272,
+      "role": "Original sequential API sample generator, inspected only and not executed"
+    },
+    {
+      "path": "re/Fusion/Notes/Sketches.md",
+      "sha256": "a9291099cbaa4b06d8db9f1d171130b3709ac23d00b875af94aaa0c52983e21e",
+      "bytes": 36496,
+      "role": "Existing broader sketch projection findings and stated limits"
+    },
+    {
+      "path": "re/Fusion/Reconstruction/SketchConstraints/ConstraintModel.md",
+      "sha256": "b56935e0640fe9902ead741892d35e3220c5295077eeba947a81116a27857da0",
+      "bytes": 7855,
+      "role": "Recorded constraint ownership, scalar and operand findings"
+    },
+    {
+      "path": "re/Fusion/Reconstruction/SketchDimensions/DimensionModel.md",
+      "sha256": "f77c74b03ecefa314b28f18be0f4a3f02577363458115c01ace4fab0569b7944",
+      "bytes": 15804,
+      "role": "Recorded dimensional parameter and ownership findings"
+    },
+    {
+      "path": "Documentation/Changes/Fusion/Features/FusionSketchGeometryRoster.md",
+      "sha256": "556086f1552d308f24da6aa91fd8457d98b3cffd76733e025a4570a7568a9680",
+      "bytes": 2193,
+      "role": "Geometry membership does not establish constraints, dimensions or edit behavior"
+    },
+    {
+      "path": "Documentation/Reference/Research/FusionResearchReader.md",
+      "sha256": "0885047b6df2b607066448ac6a7a60cc7542d9c40420b4157bb7b217bc9487fe",
+      "bytes": 5683,
+      "role": "Strict research outcomes and unqualified output contract"
+    }
+  ],
+  "historical_census_policy": "The broader FusionOutcomes.json is old-revision evidence only. This report does not use its roster as a current-head result.",
+  "ownership": {
+    "recorded_register": "Documentation/Reference/Research/AutomationSteps.md",
+    "existing_scopes_preserved": [
+      "A05c",
+      "SwarmFusionClosure",
+      "A11"
+    ],
+    "recorded_fusion_implementation_session": "01a23133-1074-7432-8cfd-fad42ae14a55",
+    "disposition": "Read-only evidence audit. No implementation scope, native resource, PR or project claim was transferred. Live project access/claim synchronization remains with root."
+  },
+  "evidence_custody": {
+    "success_outputs": "/private/tmp/KitOfflinePartReplay20261203",
+    "success_audit": "/private/tmp/KitOfflinePartReplay20261203/FusionAudit.json",
+    "initial_refusal_outputs": "/private/tmp/KitDecodeTen20261203/fusion",
+    "saved_native_inputs": "Pinned Git objects in corpus revision 74a0bc353421c25f7a6c539897baadf593a05766",
+    "saved_sidecars": "Existing tracked study sidecars, referenced by exact path, sample pointer and SHA-256",
+    "native_sessions_or_resources_claimed": false
+  },
+  "work_performed": [
+    "Read saved summaries, receipts audit, sidecars, implementation guards and existing findings",
+    "Recorded source/sidecar/reference hashes and exact JSON pointers",
+    "Separated 22 successful strict reads from five earlier strict refusals",
+    "Documented next offline investigations and separately deferred native evidence"
+  ],
+  "decoder_or_parser_reruns": 0,
+  "native_api_or_ssh_calls": 0,
+  "new_format_rules_inferred": 0,
+  "repository_files_changed": []
+}
