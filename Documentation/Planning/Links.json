@@ -2199,7 +2199,7 @@
       "Agent": "T3 Code Codex /root codeql-quality-20261203",
       "Runner": "OpenAI",
       "Dependencies": [],
-      "Source": "Documentation/Changes/Research/CodeQualityRuntimeRepairs.md",
+      "Source": "Documentation/Changes/Research/Verification/CodeQualityRuntimeRepairs.md",
       "Branch": "fix/codeql-quality-20261203",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/454",
       "Exit": "Scene probe reaches wire decoding and focused verification executes under optimized Python; current-head CI and configured review pass",

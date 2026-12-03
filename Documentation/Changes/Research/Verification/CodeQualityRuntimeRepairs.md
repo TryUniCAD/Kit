@@ -31,3 +31,7 @@ The scene probe consumes both saved graphics controls in each Python mode.
 The focused verifier consumes the tracked revolve, shell and extrusion fixtures in each mode.
 Execution is deferred to remote CI under repository local execution policy.
 No local test pass or native acceptance is claimed.
+
+PR revision `7cbf4a1515ec8ae8a1264de094a5204626048794` failed steering and path policy checks.
+The repair shortens the test identifier and places the new documentation in focused subfolders.
+Current-head remote policy checks and configured approval remain pending.

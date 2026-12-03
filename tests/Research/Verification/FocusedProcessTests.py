@@ -11,7 +11,7 @@ from pytest import mark as MarkTests
     PythonVersion < (3, 14), reason="native Fusion fixture requires ZIP Zstandard"
 )
 @MarkTests.parametrize("OptimizeFlag", ((), ("-O",)))
-def TestFocusedProcess(OptimizeFlag: tuple[str, ...]) -> None:
+def TestFocusedRun(OptimizeFlag: tuple[str, ...]) -> None:
     RepoRoot = FilePath(__file__).resolve().parents[3]
     StudyRoot = RepoRoot / "re/Fusion/Study"
     Process = RunProcess(
