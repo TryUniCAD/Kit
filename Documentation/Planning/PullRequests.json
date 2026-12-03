@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-03",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Current delivery metadata refreshed from the forge; superseded delivery records and previous observations retained",
+  "Purpose": "Current delivery metadata refreshed from the forge; superseded delivery records and previous observations retained PR435 merged state and PR451 queue removal refreshed after PR454; prior observations retained.",
   "PullRequests": [
     {
       "number": 409,
@@ -2134,7 +2134,7 @@
       "author": "dependabot[bot]",
       "headBranch": "dependabot/uv/cyclonedx-bom-9.0.0",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
@@ -2164,7 +2164,9 @@
         "baseSha": "23a4776e93990f432935665684723af44b3db8b2",
         "observedOn": "2026-12-03",
         "queueState": "dequeued for evidenced CLI repair; candidate scans failed before manifest generation"
-      }
+      },
+      "queueState": "native candidate accepted and merged",
+      "mergeCommit": "9b7e29207209788935cc5cab29f627a40d3f1715"
     },
     {
       "number": 439,
@@ -2211,16 +2213,33 @@
     {
       "author": "dependabot[bot]",
       "baseBranch": "main",
-      "baseSha": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
+      "baseSha": "9b7e29207209788935cc5cab29f627a40d3f1715",
       "headBranch": "dependabot/uv/checkov-3.4.11",
-      "headSha": "2efacc616c8c1a92e04d68ff9a269f18117bc064",
+      "headSha": "dc0ccf95e1a3f2da9ee0a279797239938f2287bd",
       "isDraft": false,
       "number": 451,
       "state": "open",
-      "title": "chore(deps-dev): bump checkov from 3.4.6 to 3.4.11",
+      "title": "chore(deps-dev): bump checkov from 3.4.8 to 3.4.11",
       "updatedAt": "2026-12-03T09:00:23Z",
       "url": "https://github.com/TryUniCAD/Kit/pull/451",
-      "observedOn": "2026-12-03"
+      "observedOn": "2026-12-03",
+      "BeforeCheckovIntegration": {
+        "author": "dependabot[bot]",
+        "baseBranch": "main",
+        "baseSha": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
+        "headBranch": "dependabot/uv/checkov-3.4.11",
+        "headSha": "2efacc616c8c1a92e04d68ff9a269f18117bc064",
+        "isDraft": false,
+        "number": 451,
+        "state": "open",
+        "title": "chore(deps-dev): bump checkov from 3.4.6 to 3.4.11",
+        "updatedAt": "2026-12-03T09:00:23Z",
+        "url": "https://github.com/TryUniCAD/Kit/pull/451",
+        "observedOn": "2026-12-03"
+      },
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "queueState": "removed for merge conflict after PR454 merged; integrated-head gates pending"
     },
     {
       "author": "Stephen316",
