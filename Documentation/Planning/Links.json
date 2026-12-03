@@ -2284,8 +2284,30 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/456",
       "VerificationRevision": "a2ce0854b",
       "Verification": "Scoped formatting, diff integrity and planning freshness pass; remote process checks pending",
-      "IntegrationBase": "2a26d5b63ad4ae72f1fd97e0ccbc00e03b55de3d",
-      "Authorization": "Verified jdharcourt explicitly requested conflict repair and requeue; authorization persists through ordinary repairs under all existing gates"
+      "IntegrationBase": "d76312e4e1b6515d8d048abfdd69c52ede3bc7f2",
+      "Authorization": "Verified jdharcourt explicitly requested conflict repair and requeue; authorization persists through ordinary repairs under all existing gates",
+      "QueueConflict": {
+        "PreviousHead": "e64842c49c297606fddccc37b298d85e4188d7bc",
+        "Cause": "PR455 appended a different planning task at the same insertion point; no candidate test failure",
+        "Repair": "Preserve both task records and regenerate all views from combined source",
+        "Remaining": "Fresh head CI and approval before authorized requeue"
+      },
+      "ApprovalException": "User explicitly accepted current-head 5/5 scoped approval for requeue; no other gate is waived"
+    },
+    {
+      "Id": "ReviewerAdaptivePriority",
+      "Name": "Prioritize coherent important code within adaptive review budgets",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex gpt-6.1-sol session fix/adaptive-review-budget-20261203",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Review/Runtime/AdaptiveReviewPriority.md",
+      "Branch": "fix/adaptive-review-budget-20261203",
+      "Exit": "Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured",
+      "Blocker": "Current-head CI, configured review and hosted cost verification pending; native project access lacks read:project",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/455"
     }
   ],
   "Dependencies": {

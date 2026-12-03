@@ -187,6 +187,7 @@ flowchart LR
   CheckovQueue20261203["CheckovQueue20261203: Integrate the Checkov dependency update after accepted SBOM repair"]
   SbomCliQueue20261203 --> CheckovQueue20261203
   NativeQueueFanout20261203["NativeQueueFanout20261203: Shorten native queue work through eight-way exact-once sharding"]
+  ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

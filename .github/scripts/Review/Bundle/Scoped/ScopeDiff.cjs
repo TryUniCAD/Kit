@@ -1,8 +1,7 @@
 const { execFileSync } = require("node:child_process");
 const { ScopeEntry } = require("./ScopeEntry.cjs");
-const { MaterialPath } = require("./ScopeMaterial.cjs");
 
-function ScopeDiff(request) {
+function ScopeDiff(request, inputs) {
   if (
     !Number.isSafeInteger(request.Settings.ReviewBudgetCents) ||
     request.Settings.ReviewBudgetCents < 1 ||
@@ -15,18 +14,20 @@ function ScopeDiff(request) {
   );
   const ranked = request.FileList.map((file) => ({
     ...file,
-    risk: (request.GeneratedProof?.reviewed_inputs || []).includes(
-      file.filename,
+    risk: [file.filename, file.previous_filename || ""].some((name) =>
+      /auth|secret|token|security|permission|migration|workflow|\.github\//i.test(
+        name,
+      ),
     )
-      ? 4
-      : [file.filename, file.previous_filename].some(MaterialPath)
-        ? 5
-        : /auth|secret|token|security|permission|migration|workflow/i.test(
-              file.filename,
-            )
+      ? 5
+      : /\.(py|js|cjs|mjs|jsx|ts|tsx|c|cc|cpp|h|hpp|cs|java|kt|rs|go|swift|sh|ps1)$/i.test(
+            file.filename,
+          )
+        ? 4
+        : /evidence|receipt|verification|measur|acceptance/i.test(file.filename)
           ? 3
-          : /\.(py|js|cjs|ts|tsx|yml|yaml)$/.test(file.filename)
-            ? 2
+          : file.filename.startsWith("Documentation/Planning/Generated/")
+            ? 0
             : 1,
   })).sort(
     (left, right) =>
@@ -35,33 +36,28 @@ function ScopeDiff(request) {
   const selected = [];
   const unavailable = [];
   let used = 0;
-  let remaining = request.FileList.length;
   for (const file of ranked) {
-    if (used >= limit || remaining === 0) break;
-    if (Object.hasOwn(request.GeneratedProof?.files || {}, file.filename)) {
-      remaining--;
+    if (used >= limit) break;
+    if (
+      Object.hasOwn(request.GeneratedProof?.files || {}, file.filename) ||
+      inputs.files.some((input) => input.path === file.filename)
+    )
       continue;
-    }
     const patch = ReadPatch(request, file);
     if (patch === null) {
       unavailable.push(file.filename);
-      remaining--;
       continue;
     }
     const entry = ScopeEntry(
       file,
       patch,
-      Math.min(
-        limit - used,
-        Math.max(2000, Math.floor((limit - used) / remaining)),
-      ),
+      Math.min(limit - used, Math.max(8000, Math.floor(limit / 2))),
       limit - used,
     );
     if (entry) {
       selected.push(entry);
       used += Buffer.byteLength(JSON.stringify(entry));
     }
-    remaining--;
   }
   return {
     mode: "adaptive-diff",
@@ -86,7 +82,7 @@ function ReadPatch(request, file) {
         "--no-ext-diff",
         "--no-textconv",
         "--no-color",
-        "--unified=5",
+        "--unified=3",
         request.Evidence.merge_base_sha,
         request.Evidence.head_sha,
         "--",
