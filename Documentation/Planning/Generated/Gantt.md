@@ -186,6 +186,7 @@ flowchart LR
   SbomCliQueue20261203["SbomCliQueue20261203: Repair locked CycloneDX command compatibility before queue enrollment"]
   CheckovQueue20261203["CheckovQueue20261203: Integrate the Checkov dependency update after accepted SBOM repair"]
   SbomCliQueue20261203 --> CheckovQueue20261203
+  NativeQueueFanout20261203["NativeQueueFanout20261203: Shorten native queue work through eight-way exact-once sharding"]
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
 ```
 

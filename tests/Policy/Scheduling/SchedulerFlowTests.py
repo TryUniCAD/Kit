@@ -75,9 +75,13 @@ def CheckScheduler(CaseName: str) -> None:
         Shards = LoadJson(Evidence["Outputs"]["native"])
         assert len(Shards) == (
             5
-            if CaseName
-            in {"budget-new", "budget-previous", "budget-team", "budget-five"}
-            else 4
+            if CaseName in {"budget-previous", "budget-team"}
+            else (
+                4
+                if CaseName
+                in {"budget-legacy", "budget-previous-minimum", "budget-audit"}
+                else 8
+            )
         )
         assert [Shard["index"] for Shard in Shards] == list(range(len(Shards)))
         assert Evidence["Outputs"]["runtime-target"] == (

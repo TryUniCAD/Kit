@@ -290,3 +290,5 @@ Deleted candidate branches can leave `WorkflowQuality.yml` jobs waiting on share
 The same active-head, missing-ref, repository, event, and PR-entry checks protect current work.
 
 Independent scanners and test planning share workload admission, then execute concurrently. CI policy and pytest compatibility run on PRs, main cache warming, and candidates to expose workflow regressions before enrollment. This intentional duplicate validation follows the CI-speed request; see [concurrent queue scans](Documentation/Changes/Ci/Scheduling/ConcurrentQueueScans.md).
+
+Trusted Enterprise candidates use eight native process shards per platform; older resource markers and manual audits retain their prior counts. See [native shard expansion](Documentation/Changes/Ci/Scheduling/NativeShardExpansion.md) for reporting guarantees, timing evidence and runner cost.

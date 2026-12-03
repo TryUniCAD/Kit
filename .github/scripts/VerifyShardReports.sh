@@ -4,7 +4,7 @@ ReportPrefix="${2:?}"
 RunAttempt="${3:?}"
 NativePattern="${4:-}"
 ShardCount="${6:-4}"
-case "$ShardCount" in 4|5) ;; *) exit 1 ;; esac
+case "$ShardCount" in 4|5|8) ;; *) exit 1 ;; esac
 Collected=""
 SelectedFiles=()
 ReportFiles=()
