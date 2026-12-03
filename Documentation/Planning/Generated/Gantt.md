@@ -43,9 +43,9 @@ flowchart LR
   A01 --> A02
   A03["A03: Durable evidence store and job controller"]
   A01 --> A03
-  A04["A04: SOLIDWORKS → neutral reader integration"]
+  A04["A04: SOLIDWORKS â†’ neutral reader integration"]
   A01 --> A04
-  A05["A05: Fusion → neutral reader integration"]
+  A05["A05: Fusion â†’ neutral reader integration"]
   A01 --> A05
   A06["A06: Semantic graph comparison"]
   A04 --> A06
@@ -60,11 +60,11 @@ flowchart LR
   A07 --> A10
   A08 --> A10
   A09 --> A10
-  A11["A11: Portable neutral → Fusion writer"]
+  A11["A11: Portable neutral â†’ Fusion writer"]
   A01 --> A11
   A06 --> A11
   A09 --> A11
-  A12["A12: Portable neutral → SOLIDWORKS writer"]
+  A12["A12: Portable neutral â†’ SOLIDWORKS writer"]
   A01 --> A12
   A06 --> A12
   A09 --> A12
@@ -191,6 +191,8 @@ flowchart LR
   PrQueueTimingProbe20261203["PrQueueTimingProbe20261203: Measure unchanged PR CI and merge-queue paths after native shard expansion"]
   NativeQueueFanout20261203["NativeQueueFanout20261203: Shorten native queue work through eight-way exact-once sharding"]
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
+  SolidWorksSerialTen["SolidWorksSerialTen: Ten serial reader writer native research runs"]
+  A14 --> SolidWorksSerialTen
 ```
 
 Source gates and detailed child prerequisites remain binding.
