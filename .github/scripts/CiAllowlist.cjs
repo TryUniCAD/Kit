@@ -95,12 +95,24 @@ function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
       optional: [
         "CAD feature decoding session",
         "Test suite / Platform (windows-2025) / shard-5",
+        "Test suite / Platform (windows-2025) / shard-6",
+        "Test suite / Platform (windows-2025) / shard-7",
+        "Test suite / Platform (windows-2025) / shard-8",
         "Test suite / Platform (macos-26) / shard-5",
+        "Test suite / Platform (macos-26) / shard-6",
+        "Test suite / Platform (macos-26) / shard-7",
+        "Test suite / Platform (macos-26) / shard-8",
       ],
       skip: [
         "CAD feature decoding session",
         "Test suite / Platform (windows-2025) / shard-5",
+        "Test suite / Platform (windows-2025) / shard-6",
+        "Test suite / Platform (windows-2025) / shard-7",
+        "Test suite / Platform (windows-2025) / shard-8",
         "Test suite / Platform (macos-26) / shard-5",
+        "Test suite / Platform (macos-26) / shard-6",
+        "Test suite / Platform (macos-26) / shard-7",
+        "Test suite / Platform (macos-26) / shard-8",
       ],
     });
     return Workflows;
@@ -109,7 +121,13 @@ function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
   const QueueDeferred = [
     ...QueueJobs,
     "Test suite / Platform (windows-2025) / shard-5",
+    "Test suite / Platform (windows-2025) / shard-6",
+    "Test suite / Platform (windows-2025) / shard-7",
+    "Test suite / Platform (windows-2025) / shard-8",
     "Test suite / Platform (macos-26) / shard-5",
+    "Test suite / Platform (macos-26) / shard-6",
+    "Test suite / Platform (macos-26) / shard-7",
+    "Test suite / Platform (macos-26) / shard-8",
     "CAD feature decoding session",
     "Analyze ${{ matrix.language }}",
     "Test suite / Shard (${{ matrix.shard }})",

@@ -99,6 +99,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | QueueScannerConcurrency20261203 | Start independent queue security scans alongside test planning | active | jdharcourt | ; See source | Current-head PR CI and configured approval; candidate acceptance measured separately ([source](../../../Documentation/Changes/Ci/Scheduling/ConcurrentQueueScans.md)) |
 | CodeQualityRuntime20261203 | Repair confirmed scene probe and optimized verification failures | active | jdharcourt | ; See source | Scene probe reaches wire decoding and focused verification executes under optimized Python; current-head CI and configured review pass ([source](../../../Documentation/Changes/Research/Verification/CodeQualityRuntimeRepairs.md)) |
 | SbomCliQueue20261203 | Repair locked CycloneDX command compatibility before queue enrollment | active | jdharcourt | ; See source | Locked runtime SBOM generation passes on PRs and both unchanged heavy scanner gates pass on the queue candidate before merge ([source](../../../Documentation/Changes/Ci/Security/CycloneDxQueueCompatibility.md)) |
+| NativeQueueFanout20261203 | Shorten native queue work through eight-way exact-once sharding | active | jdharcourt | ; See source | Current-head PR processes and configured approval; new candidate measurements establish any actual timing gain ([source](../../../Documentation/Changes/Ci/Scheduling/NativeShardExpansion.md)) |
 
 ## Detailed research rows
 

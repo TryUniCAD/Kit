@@ -2237,6 +2237,21 @@
         "Reason": "PR453 added independent queue admission and PR policy validation; preserve both new PR gates and both planning claims",
         "Remaining": "Fresh integrated-head CI and approval; complete queue acceptance remains required"
       }
+    },
+    {
+      "Id": "NativeQueueFanout20261203",
+      "Name": "Shorten native queue work through eight-way exact-once sharding",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/Scheduling/NativeShardExpansion.md",
+      "Branch": "fix/ci-platform-fanout-20261203",
+      "Exit": "Current-head PR processes and configured approval; new candidate measurements establish any actual timing gain",
+      "Blocker": "Native project sync pending: credential lacks read:project; PR and candidate evidence pending",
+      "ExternalResource": "No vendor oracle; GitHub hosted native process coverage only"
     }
   ],
   "Dependencies": {
