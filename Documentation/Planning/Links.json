@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-02",
-  "MainRevision": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
+  "ObservedOn": "2026-12-03",
+  "MainRevision": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2190,6 +2190,20 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/453",
       "VerificationRevision": "d37e5dd89",
       "Verification": "Planning generation and freshness, scoped formatting and diff checks pass; remote process checks and configured approval pending"
+    },
+    {
+      "Id": "CodeQualityRuntime20261203",
+      "Name": "Repair confirmed scene probe and optimized verification failures",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root codeql-quality-20261203",
+      "Runner": "OpenAI",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Research/Verification/CodeQualityRuntimeRepairs.md",
+      "Branch": "fix/codeql-quality-20261203",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/454",
+      "Exit": "Scene probe reaches wire decoding and focused verification executes under optimized Python; current-head CI and configured review pass",
+      "Blocker": "Native project sync pending because authenticated token lacks read:project; no CAD acceptance claimed"
     },
     {
       "Id": "SbomCliQueue20261203",
