@@ -50,7 +50,8 @@ def MakeResolvedCtx(
         raise BodyUnsupported(
             "resolved context does not match the inherited ordinary model"
         )
-    if LinkContext["cmgr_f658"] != int(ReadSource):
+    SuffixValue = LinkContext["cmgr_f658"]
+    if SuffixValue not in (0, 1) or (SuffixValue and not ReadSource):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
@@ -64,6 +65,6 @@ def MakeResolvedCtx(
             else KResolvedSchemas
         ),
         UsageValue,
-        FlagsValue=dict(LinkContext),
+        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
         PartRootValue=OwnerValue,
     )

@@ -12,10 +12,12 @@ KAssetPath = (
 
 
 # a minimal pinned corpus keeps integration evidence tied to the candidate checkout objects
-def ControlManifest(TmpPath: FilePath) -> FilePath:
+def ControlManifest(
+    TmpPath: FilePath, AssetPath: str = KAssetPath, FormatName: str = "f3d"
+) -> FilePath:
     RootPath = ResearchRoot()
     GitBlob = RunProcess(
-        ["git", "-C", str(RootPath), "rev-parse", "--verify", "HEAD:" + KAssetPath],
+        ["git", "-C", str(RootPath), "rev-parse", "--verify", "HEAD:" + AssetPath],
         capture_output=True,
         text=True,
         check=True,
@@ -32,9 +34,9 @@ def ControlManifest(TmpPath: FilePath) -> FilePath:
         "source_revision": ReadHead(RootPath),
         "assets": [
             {
-                "path": KAssetPath,
+                "path": AssetPath,
                 "kind": "native",
-                "format": "f3d",
+                "format": FormatName,
                 "git_blob": GitBlob,
                 "size_bytes": len(ArchiveBytes),
                 "sha256": DigestBytes(ArchiveBytes).hexdigest(),

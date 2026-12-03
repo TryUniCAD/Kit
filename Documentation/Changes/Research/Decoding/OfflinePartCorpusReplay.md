@@ -92,7 +92,9 @@ The [project progress change](../../Planning/ProjectProgressAccess.md) requires 
 ## CI integration repairs
 
 The qualification-marker gotcha moved into a focused subdirectory to retain the 32-file directory limit.
-Task records were shortened without removing required fields or evidence.
+Concise planning entries link [complete task records](../../../../re/OfflinePartCorpusReplay/Tasks.json), preserving ownership, branch, project IDs and exact revision evidence.
 Complete duplicate integration observations moved into a linked history artifact.
 The [planning input limit](../../../Gotchas/Research/Planning/PlanningReviewInputLimit.md) explains the 160,000-byte review boundary.
 No review limit, CI assertion or acceptance gate changed.
+
+The replay and gap inventory bind the original SDK baseline. PR #459 later merged at `3148537f5ee87f0a9e867386b6090f41a911e7a9`; its changed adapters were not rerun by this campaign.

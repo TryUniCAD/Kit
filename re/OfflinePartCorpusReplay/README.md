@@ -31,6 +31,7 @@ The 22 Fusion inputs have matching path/blob/SHA records and prior strict-succes
 This bounds the replay to existing supported inputs instead of treating hundreds of unsupported inputs as successful work.
 Holdout inputs were replayed for verification only; none trained a new rule.
 Existing feature implementation owners retain their claims.
+The baseline predates PR #459, merged at `3148537f5ee87f0a9e867386b6090f41a911e7a9`; this evidence does not measure its changed adapters.
 
 ## Decoded data and verification
 
@@ -92,3 +93,5 @@ The [actionable semantic backlog](../../Documentation/Reference/Research/Offline
 The [complete SOLIDWORKS ledger](Semantics/SolidworksGaps.json) retains all 21,244 receipt pointers and input hashes.
 The [Fusion ledger](Semantics/FusionGaps.json) identifies saved API evidence available offline and the five separate strict sketch refusals.
 The original offline replay added no new decoding rule.
+
+[Tasks.json](Tasks.json) retains complete task records, revision evidence and project identities behind the concise generated planning entries.

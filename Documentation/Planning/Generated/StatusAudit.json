@@ -87,7 +87,6 @@
     260,
     244,
     242,
-    459,
     460
   ],
   "ExplicitActiveScopeLinks": [
@@ -605,7 +604,7 @@
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Replay only; full qualification remains open",
+      "Boundary": "Offline replay only",
       "Stages": {
         "decode": {
           "Status": "checking",
@@ -617,7 +616,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Replay only; full qualification remains open",
+      "Boundary": "Offline replay only",
       "Stages": {
         "decode": {
           "Status": "checking",

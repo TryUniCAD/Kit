@@ -1,0 +1,367 @@
+{
+  "scope": "Installed CLI, serialized input and observation process regressions; no native application required",
+  "runs": [
+    {
+      "name": "FinalProcess703",
+      "revision": "7032f9d7d5766b4a5d86235fcab8a06cd585e325",
+      "report_sha256": "bed6b16d7a091fabce20b7485563bbb16db47456af0b32588003495d70472cd4",
+      "passed": 42,
+      "failed": 14
+    },
+    {
+      "name": "EditedPrism703",
+      "revision": "7032f9d7d5766b4a5d86235fcab8a06cd585e325",
+      "report_sha256": "07f8b2cdc8812aa22958038d58a6a0376bfe7112770fec59ff0255c42cc9240b",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "name": "SourceFinal",
+      "revision": "f9f9cd73f721305596240c3938c581a0b39fe992",
+      "report_sha256": "3ab206947d1ed5f2b17e10ef169f2b95ab07287ab72c231b9a4d3e1265b6a371",
+      "passed": 10,
+      "failed": 0
+    }
+  ],
+  "resolved_initial_failures": "13 omitted local Fusion fixture files were provisioned in the pinned sparse checkout; the unproved master source mutation was repaired to have unique feature order and the actual master class, then its complete module reran",
+  "distinct_cases": 56,
+  "status": "passed",
+  "cases": [
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckBadCompare[FieldPath3-height_mm-failed]",
+      "outcome": "passed",
+      "duration_seconds": 23.04655480000656,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckBadCompare[FieldPath6-1-failed]",
+      "outcome": "passed",
+      "duration_seconds": 23.066019799996866,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckBadCompare[FieldPath0-None-unverified]",
+      "outcome": "passed",
+      "duration_seconds": 23.244828900002176,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckCompare[original]",
+      "outcome": "passed",
+      "duration_seconds": 23.294018599990522,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckBadCompare[FieldPath4-Replacement4-failed]",
+      "outcome": "passed",
+      "duration_seconds": 23.832934400008526,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckCompare[reordered]",
+      "outcome": "passed",
+      "duration_seconds": 24.233722499979194,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckBadCompare[FieldPath1-Replacement1-unverified]",
+      "outcome": "passed",
+      "duration_seconds": 24.310416099993745,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckAmbiguity",
+      "outcome": "passed",
+      "duration_seconds": 24.548275599983754,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[Width]",
+      "outcome": "passed",
+      "duration_seconds": 27.234549899993,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[Reset]",
+      "outcome": "passed",
+      "duration_seconds": 22.774595599999884,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckBadCompare[FieldPath5-7-failed]",
+      "outcome": "passed",
+      "duration_seconds": 22.160856100003002,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckCompare[near_boundary]",
+      "outcome": "passed",
+      "duration_seconds": 22.186766999977408,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/ComparisonTests.py::CheckBadCompare[FieldPath2-Replacement2-failed]",
+      "outcome": "passed",
+      "duration_seconds": 22.182623700005934,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[Height]",
+      "outcome": "passed",
+      "duration_seconds": 26.466806999989785,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[Depth]",
+      "outcome": "passed",
+      "duration_seconds": 27.17031909999787,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[Taper]",
+      "outcome": "passed",
+      "duration_seconds": 26.502527399978135,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[AngleNegative]",
+      "outcome": "passed",
+      "duration_seconds": 26.986218900012318,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[AnglePositive]",
+      "outcome": "passed",
+      "duration_seconds": 26.66500989999622,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[DraftPositive]",
+      "outcome": "passed",
+      "duration_seconds": 26.620148999994854,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[AngleSmall]",
+      "outcome": "passed",
+      "duration_seconds": 27.045074900001055,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[DraftSmall]",
+      "outcome": "passed",
+      "duration_seconds": 26.359370999998646,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[AngleSteep]",
+      "outcome": "passed",
+      "duration_seconds": 26.608396099996753,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[DraftSteep]",
+      "outcome": "passed",
+      "duration_seconds": 26.49511980000534,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/FileBoundaryTests.py::CheckFileInputs[stable]",
+      "outcome": "passed",
+      "duration_seconds": 22.231614599993918,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/EditedPrismTests.py::CheckSavedPrism[DraftNegative]",
+      "outcome": "passed",
+      "duration_seconds": 26.59357060000184,
+      "run": "EditedPrism703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/FileBoundaryTests.py::CheckFileInputs[measurement_link]",
+      "outcome": "passed",
+      "duration_seconds": 17.385454700008268,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/FileBoundaryTests.py::CheckFileInputs[document_link]",
+      "outcome": "passed",
+      "duration_seconds": 17.83837230000063,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/FileBoundaryTests.py::CheckFileInputs[oversized]",
+      "outcome": "passed",
+      "duration_seconds": 17.866996700002346,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckProjection[Polygon]",
+      "outcome": "passed",
+      "duration_seconds": 33.70843870000681,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/FileBoundaryTests.py::CheckFileInputs[directory]",
+      "outcome": "passed",
+      "duration_seconds": 17.68716289999429,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckProjection[SavedHeight]",
+      "outcome": "passed",
+      "duration_seconds": 19.007988700002898,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckProjection[Rectangle]",
+      "outcome": "passed",
+      "duration_seconds": 19.038133299996844,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckProjection[SavedWidth]",
+      "outcome": "passed",
+      "duration_seconds": 22.053472300001886,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckProjection[SavedPolygon]",
+      "outcome": "passed",
+      "duration_seconds": 22.268840500008082,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckTreeDamage[missing_feature]",
+      "outcome": "passed",
+      "duration_seconds": 22.43723539999337,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckProjection[SavedDepth]",
+      "outcome": "passed",
+      "duration_seconds": 22.536210499994922,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckTreeDamage[extra_feature]",
+      "outcome": "passed",
+      "duration_seconds": 24.009181200002786,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckTreeDamage[plane]",
+      "outcome": "passed",
+      "duration_seconds": 23.919084500026656,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckSketchBad[direction]",
+      "outcome": "passed",
+      "duration_seconds": 24.489117699995404,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckTreeDamage[suppression]",
+      "outcome": "passed",
+      "duration_seconds": 24.44077489999472,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckSketchBad[binding]",
+      "outcome": "passed",
+      "duration_seconds": 25.193635600007838,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckSketchBad[constraint]",
+      "outcome": "passed",
+      "duration_seconds": 24.678605199995218,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckSketchBad[point]",
+      "outcome": "passed",
+      "duration_seconds": 23.63823609999963,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckSketchBad[operand]",
+      "outcome": "passed",
+      "duration_seconds": 23.717158300016308,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckSketchBad[duplicate]",
+      "outcome": "passed",
+      "duration_seconds": 23.2927966999996,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/ProjectionTests.py::CheckSketchBad[support]",
+      "outcome": "passed",
+      "duration_seconds": 23.357801800011657,
+      "run": "FinalProcess703"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckSourceBad[self_join]",
+      "outcome": "passed",
+      "duration_seconds": 16.84792749999906,
+      "run": "SourceFinal"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckSourceBad[suppressed_join]",
+      "outcome": "passed",
+      "duration_seconds": 16.74103470001137,
+      "run": "SourceFinal"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckSourceBad[bound_join]",
+      "outcome": "passed",
+      "duration_seconds": 16.762890200014226,
+      "run": "SourceFinal"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckSourceBad[reference_join]",
+      "outcome": "passed",
+      "duration_seconds": 16.658359799999744,
+      "run": "SourceFinal"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckSourceBad[wrong_alias]",
+      "outcome": "passed",
+      "duration_seconds": 16.66217230001348,
+      "run": "SourceFinal"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckSourceBad[false_alias]",
+      "outcome": "passed",
+      "duration_seconds": 16.997393100027693,
+      "run": "SourceFinal"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckSourceBad[unproved_master]",
+      "outcome": "passed",
+      "duration_seconds": 15.247943700000178,
+      "run": "SourceFinal"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckSourceBad[identity_alias]",
+      "outcome": "passed",
+      "duration_seconds": 16.683273800008465,
+      "run": "SourceFinal"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckSourceBad[marker_alias]",
+      "outcome": "passed",
+      "duration_seconds": 16.82846019999124,
+      "run": "SourceFinal"
+    },
+    {
+      "nodeid": "tests/CliResearch/NativeVerification/SolidWorks/SourceDamageTests.py::CheckFolder",
+      "outcome": "passed",
+      "duration_seconds": 15.362728800013429,
+      "run": "SourceFinal"
+    }
+  ]
+}

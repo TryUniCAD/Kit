@@ -2430,16 +2430,18 @@
       "author": "Stephen316",
       "headBranch": "codex/solidworks-native-semantics",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
       "updatedAt": "2026-12-03T20:17:36Z",
       "headSha": "9fb9ff7223d2a61ac62e1fdc747c7ec86ce32c69",
       "observedOn": "2026-12-03",
-      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
-      "remoteHeadSha": "a9783984e21c62b9bd07537570a479d4dfa9f6ee",
-      "headRefVerified": true
+      "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+      "remoteHeadSha": "9fb9ff7223d2a61ac62e1fdc747c7ec86ce32c69",
+      "headRefVerified": true,
+      "mergeSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/post_integration_observations/459"
     },
     {
       "number": 460,
@@ -2447,21 +2449,22 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/460",
       "author": "jdharcourt",
       "headBranch": "feat/cad-decoding-campaign-20261203",
-      "headSha": "9bc773637739ebd9e4e220dd1a852ae96532702f",
+      "headSha": "943040f4a8117c99746cc6c27c59064bf85df389",
       "baseBranch": "main",
-      "baseSha": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
+      "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "ObservationBoundary": "Task publication before conflict integration; later merge-resolution SHA and CI/review remain separately observed"
+      "ObservationBoundary": "Published head before local CI repair and main integration; current delivery progress is read back separately",
+      "checksState": "failing",
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/post_integration_observations/460"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",
   "CurrentOpenNumbers": [
     120, 121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 459,
-    460
+    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 460
   ],
-  "CurrentMainRevision": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
-  "IntegrationBase": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e"
+  "CurrentMainRevision": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+  "IntegrationBase": "3148537f5ee87f0a9e867386b6090f41a911e7a9"
 }

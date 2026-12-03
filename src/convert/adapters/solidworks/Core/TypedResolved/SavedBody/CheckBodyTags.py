@@ -13,14 +13,22 @@ def CheckBodyTags(
     FeatureId: int,
     NodesValue: Mapping[int, XmtNode],
     Attributes: Mapping[str, XmtNode],
+    *,
+    AllowMissingMatch: bool = False,
 ) -> None:
     Expected = {
         "f140": ReadBodyScalar(NodesValue, Attributes, "ATOM_ID_2001", 1),
-        "f180": ReadBodyScalar(NodesValue, Attributes, "BODY_MATCH", 0),
-        "f1b0": ReadBodyScalar(NodesValue, Attributes, "BODY_MATCH", 0),
         "f12c": FeatureId,
         "f130": FeatureId,
     }
+    MatchValue: object
+    if "BODY_MATCH" in Attributes or not AllowMissingMatch:
+        MatchValue = ReadBodyScalar(NodesValue, Attributes, "BODY_MATCH", 0)
+    else:
+        MatchValue = AtomValue.FieldsValue.get("f180")
+    if type(MatchValue) is not int or MatchValue <= 0:
+        raise ValueError("native body atom has no positive match identity")
+    Expected.update(f180=MatchValue, f1b0=MatchValue)
     if (
         ReadBodyScalar(NodesValue, Attributes, "LAST_BODY_MODIFYING_FEATURE_ID", 1)
         != FeatureId
@@ -30,6 +38,5 @@ def CheckBodyTags(
             for NameValue, ValueData in Expected.items()
         )
         or Expected["f140"] <= 0
-        or Expected["f180"] <= 0
     ):
         raise ValueError("native body atom and feature identity domains disagree")

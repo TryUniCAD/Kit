@@ -1348,5 +1348,39 @@
       },
       "UpstreamRevision": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e"
     }
+  },
+  "post_integration_observations": {
+    "459": {
+      "number": 459,
+      "title": "fix(solidworks): preserve native feature and sketch semantics",
+      "url": "https://github.com/tryunicad/kit/pull/459",
+      "author": "Stephen316",
+      "headBranch": "codex/solidworks-native-semantics",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-03T20:17:36Z",
+      "headSha": "9fb9ff7223d2a61ac62e1fdc747c7ec86ce32c69",
+      "observedOn": "2026-12-03",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+      "remoteHeadSha": "a9783984e21c62b9bd07537570a479d4dfa9f6ee",
+      "headRefVerified": true
+    },
+    "460": {
+      "number": 460,
+      "title": "chore(research): publish offline decodes and semantic backlog",
+      "url": "https://github.com/TryUniCAD/Kit/pull/460",
+      "author": "jdharcourt",
+      "headBranch": "feat/cad-decoding-campaign-20261203",
+      "headSha": "9bc773637739ebd9e4e220dd1a852ae96532702f",
+      "baseBranch": "main",
+      "baseSha": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-03",
+      "ObservationBoundary": "Task publication before conflict integration; later merge-resolution SHA and CI/review remain separately observed"
+    }
   }
 }

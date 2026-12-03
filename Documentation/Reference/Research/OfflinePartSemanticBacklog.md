@@ -9,7 +9,9 @@ The bounded offline replay is complete; semantic qualification remains unfinishe
 
 The [SOLIDWORKS ledger](../../../re/OfflinePartCorpusReplay/Semantics/SolidworksGaps.json) contains every unresolved receipt pointer and its source identity.
 The [Fusion ledger](../../../re/OfflinePartCorpusReplay/Semantics/FusionGaps.json) binds saved API observations and the separate rejected sketch inputs.
-These ledgers describe current output, not universal vendor coverage or proven unknown format rules.
+These ledgers describe the pinned baseline output, not universal vendor coverage or proven unknown format rules.
+PR #459 subsequently merged at `3148537f5ee87f0a9e867386b6090f41a911e7a9`.
+This replay did not rerun its changed adapters; remaining gaps at that newer revision require a separate source-bound comparison.
 
 ## SOLIDWORKS priorities
 
@@ -98,7 +100,7 @@ The [project](https://github.com/orgs/TryUniCAD/projects/1) records `OfflinePart
 The linked part-document and Fusion extrusion scopes remain In Progress.
 No feature family is marked Done from decode receipts.
 
-[PR #459](https://github.com/TryUniCAD/Kit/pull/459), owned by Stephen316, already covers bounded native/API dialect, sketch alias/join, support-plane, saved-layout and body-owner repairs.
+[PR #459](https://github.com/TryUniCAD/Kit/pull/459), owned by Stephen316, merged bounded native/API dialect, sketch alias/join, support-plane, saved-layout and body-owner repairs.
 [PR #121](https://github.com/TryUniCAD/Kit/pull/121) and [PR #120](https://github.com/TryUniCAD/Kit/pull/120) retain separate delivery boundaries.
 The inventory records these contacts without transferring ownership or claiming their measurements were independently verified here.
 Proposed follow-ups require fresh ownership and dependency checks before implementation.
