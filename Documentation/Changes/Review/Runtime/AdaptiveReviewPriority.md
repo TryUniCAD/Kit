@@ -27,4 +27,4 @@ The trusted coverage validator remains unchanged.
 Review run `47086091425` failed publication because its selected head or live base changed.
 The revision guard remained effective; the failure did not establish a model-budget failure.
 Current main was integrated and planning outputs regenerated to resolve generated-file conflicts.
-[Fork mention admission](../../../Gotchas/Review/ForkMentionsAreIgnored.md) explains the separate missing acknowledgement on PR #449.
+[Fork mention admission](../../../Gotchas/Review/Admission/ForkMentionsAreIgnored.md) explains the separate missing acknowledgement on PR #449.
