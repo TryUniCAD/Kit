@@ -35,3 +35,12 @@ No local test pass or native acceptance is claimed.
 PR revision `7cbf4a1515ec8ae8a1264de094a5204626048794` failed steering and path policy checks.
 The repair shortens the test identifier and places the new documentation in focused subfolders.
 Current-head remote policy checks and configured approval remain pending.
+
+## Queue conflict repair
+
+The administrator requested dequeue, conflict repair and requeue on 2026-12-03.
+The preceding candidates landed at main `9b7e29207209788935cc5cab29f627a40d3f1715`.
+The merge preserves both task claims and the earlier CycloneDX queue repair observation.
+Generated planning views are rebuilt from those combined sources.
+Fresh current-head CI and review must pass before requeue.
+Native queue acceptance remains required before merge.
