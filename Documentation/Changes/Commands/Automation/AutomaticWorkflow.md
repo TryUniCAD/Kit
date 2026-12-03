@@ -56,5 +56,6 @@ Existing saved-default and comparison process checks remain part of the complete
 Native application acceptance is outside this CLI startup change.
 See [native host automation](AutomaticNativeHosts.md) for cross-platform dispatch and required live PR checks.
 
-Task `CliAutomaticWorkflow` is recorded in the planning links on branch `codex/automatic-kit-run`.
+Task `CliAutomaticWorkflow` is recorded in the planning links on branch `codex/automatic-kit-run-upstream`, delivered by [PR #457](https://github.com/TryUniCAD/Kit/pull/457).
+The [integration record](AutomaticWorkflowIntegration.md) identifies the conflict repair and its verification boundary.
 Native project synchronization and remote acceptance remain pending.
