@@ -2464,6 +2464,25 @@
       "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/459",
       "Verification": "Code revision 7032f9d7d5766b4a5d86235fcab8a06cd585e325 passed 3 native cases, all 5 edit/save/fresh-reopen cycles and healthy controls with zero semantic gaps; 56 distinct process regressions passed after fixture repairs; evidence in re/solidworks/measurements/2026/AutomationSemantics/Acceptance703"
+    },
+    {
+      "Id": "SolidWorksSerialTen",
+      "Name": "Ten serial reader writer native research runs",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A14"
+      ],
+      "Source": "Documentation/Changes/Research/Automation/SolidWorksSerialTen.md",
+      "Branch": "codex/solidworks-ten-serial-20261203",
+      "Exit": "Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes",
+      "Blocker": "Campaign running; full portable conversion, exact SDK publication, hosted CI and queue acceptance remain separate",
+      "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
+      "DeliveryPR": "pending evidence-only delivery; runtime combines PR 461 and PR 459",
+      "Verification": "Native preflight at d86620fc5070423e089d08db4a3eb36d8d008ff8 passed SOLIDWORKS 34.4.1; project item PVTI_lADOFJcHKs4BtfoKzhOQv1w is In Progress"
     }
   ],
   "Dependencies": {

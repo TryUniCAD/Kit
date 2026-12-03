@@ -195,6 +195,8 @@ flowchart LR
   A14 --> SolidWorksResidentReader
   SolidWorksNativeSemanticRepair["SolidWorksNativeSemanticRepair: Repair native feature and sketch semantic verification"]
   A14 --> SolidWorksNativeSemanticRepair
+  SolidWorksSerialTen["SolidWorksSerialTen: Ten serial reader writer native research runs"]
+  A14 --> SolidWorksSerialTen
 ```
 
 Source gates and detailed child prerequisites remain binding.
