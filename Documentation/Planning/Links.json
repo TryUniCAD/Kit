@@ -2251,7 +2251,10 @@
       "Branch": "fix/ci-platform-fanout-20261203",
       "Exit": "Current-head PR processes and configured approval; new candidate measurements establish any actual timing gain",
       "Blocker": "Native project sync pending: credential lacks read:project; PR and candidate evidence pending",
-      "ExternalResource": "No vendor oracle; GitHub hosted native process coverage only"
+      "ExternalResource": "No vendor oracle; GitHub hosted native process coverage only",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/456",
+      "VerificationRevision": "a2ce0854b",
+      "Verification": "Scoped formatting, diff integrity and planning freshness pass; remote process checks pending"
     }
   ],
   "Dependencies": {
