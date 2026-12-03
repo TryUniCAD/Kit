@@ -19,6 +19,9 @@ This is a discovery baseline, not held-out qualification or production writer ac
 Later cancellation and startup-budget repairs retain their own process regressions; this native campaign is bound to the revision above.
 At `9fe5a9f61dfa5d8bb2ec20c702316d8aa9799b9c`, all 13 pinned reader process checks passed, including eight actual controller rescans with ordinary SDK parity, active pause and abandoned-claim handling, fresh resume, startup budget enforcement and explicit reserve handling.
 The repeat native authoring smoke at that revision was blocked by the shared oracle's other owner after three attempts; it accepted no native samples.
+At `519bae0d1f2c53a460b52136d1a48c310d5d45d1`, a separate controller replay submitted eight new decode jobs using the genuine previously accepted native capture bundles.
+The probe preserved all nine original ledger rows, completed all eight new jobs through reader PID 12016 with one initialization and clean exit, and matched every one of the 70 archive results against both the prior record and an independent ordinary SDK execution.
+The replay registry contained only the decoder, so it launched no native application and claims no new native capture.
 
 ## Retained files
 
@@ -33,6 +36,7 @@ Every archive member was checked: only text records, controller SQLite state, ve
 `TaskRecordHistory.json` preserves the full task records moved out of the bounded planning input.
 `FinalProcessVerification.json` and `FinalRescanAcceptance.json` retain the final process suite and controller results.
 `BlockedNativeRepeat.tar.xz` and its manifest retain the refused native repeat separately from accepted evidence.
+`ReplayAcceptance.json` and `ReplayLedgerExcerpt.json` retain the latest controller job receipts, prior capture pins and exact archive/neutral hashes.
 `EarlierRejectedEvidence.tar.xz` and its separate manifest retain the original rejected face-supported-circle case and occupied-oracle control reports from revision `d1f65e8d9c94905d2bb23a1905c0afa5d41c0916`; they are not substituted for successful evidence.
 
 ## Reproduce verification
@@ -47,6 +51,15 @@ The verifier checks all original native receipts and files, controller-accepted 
 It also creates uniquely named negative evidence copies beside the extracted run and proves they are rejected.
 It does not launch a native application.
 Use the stated source revision when reproducing the campaign's exact decoded output.
+
+Verify the later resident controller path from those genuine accepted native inputs:
+
+```powershell
+python re/automation/Acceptance/CatalogueResident20261203/Replay.py CHECKOUT EXTRACTED/FreshFull UNUSED_REPLAY_DIRECTORY
+```
+
+This uses a private copy of the original controller store, submits new jobs at the selected checkout revision, and compares current resident results to ordinary SDK reads.
+The source-bound prior-record comparison is intended for the recorded SDK revision; deliberate future semantic changes require separate evidence.
 
 Repeat actual native authoring through the installed command with a trusted checkout and licensed external host config:
 

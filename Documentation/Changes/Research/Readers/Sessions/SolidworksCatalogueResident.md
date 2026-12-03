@@ -61,6 +61,8 @@ The [source-bound evidence and verifier](../../../../../re/automation/Acceptance
 Later cancellation and memory-lifetime repairs have separate process regression evidence; the recorded native campaign remains bound to its stated source revision.
 All 13 pinned reader compatibility checks passed at `9fe5a9f61dfa5d8bb2ec20c702316d8aa9799b9c`, including the actual installed-command controller probe, startup budget, abandoned claims and active pool pause.
 The native repeat at that revision refused an occupied shared oracle after three attempts and verified no native samples; it is retained as a blocked outcome rather than acceptance.
+At `519bae0d1f2c53a460b52136d1a48c310d5d45d1`, eight new real controller decode jobs consumed the prior genuine accepted native bundles through one reader, with 70 exact ordinary SDK comparisons, clean shutdown and unchanged prior capture receipts.
+This verifies the repaired capture-decoding path against recorded native inputs without claiming a new native capture.
 See [the reader ownership gotcha](../../../../Gotchas/Research/Supervisor/Readers/ResidentReaderOwnsDecoderLifetime.md).
 Current-head hosted CI, configured review and merge-group acceptance remain separate gates.
 Task `SolidWorksCatalogueResident` records ownership, dependencies and the exit condition in [planning links](../../../../Planning/Links.json).

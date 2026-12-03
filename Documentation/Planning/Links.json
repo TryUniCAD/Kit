@@ -2338,13 +2338,13 @@
       "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md",
       "Branch": "codex/solidworks-catalogue-resident",
       "Exit": "One reader across catalogue rescans and capture decodes, receipt and output parity, cleanup and current combined workflow evidence",
-      "Blocker": "PR461 dependency and current-head PR gates; latest native repeat refused an occupied shared oracle; portable semantics remain unfinished",
+      "Blocker": "PR461 dependency and current-head PR gates; fresh native repeat refused an occupied shared oracle; portable semantics remain unfinished",
       "ExternalResource": "Task owner alone uses the existing exclusive SOLIDWORKS oracle ownership protocol",
       "History": "re/automation/Acceptance/CatalogueResident20261203/TaskRecordHistory.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/462",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhORLaE",
       "Project": "https://github.com/orgs/TryUniCAD/projects/1",
-      "Verification": "681691cbe: 8 fresh-process native cases, 70 CAD archives, 8 resident decode receipts and SDK parity; 9fe5a9f61: all13 reader process checks including 8 rescan parity jobs pass; native repeat blocked by occupied oracle; 575 missing recipes and 10 unresolved entries retained; evidence: re/automation/Acceptance/CatalogueResident20261203"
+      "Verification": "681691cbe: 8 fresh native cases/70 archives; 9fe5a9f61: all13 reader process checks including8rescan parity jobs; 519bae0d: 8newcontroller decode jobs/70ordinarySDKparities, preserved prior receipts, same reader and cleanEOF; 575 missing recipes/10unresolved entries remain; evidence re/automation/Acceptance/CatalogueResident20261203"
     }
   ],
   "Dependencies": {
