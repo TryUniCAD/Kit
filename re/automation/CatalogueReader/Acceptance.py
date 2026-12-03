@@ -37,6 +37,8 @@ def main():
     reader = json.loads((run / "SolidworksReaderSession.json").read_bytes())
     if reader["reader_initializations"] != 1 or reader["returncode"] != 0 or reader["failures"]:
         raise ValueError("catalogue did not retain and close one healthy SDK reader")
+    if reader["reader_peak_memory_bytes"] <= 0 or reader["memory_failure"] is not None:
+        raise ValueError("resident process memory was not observed within its inherited runner budget")
     sys.path[:0] = [str(root / "re/automation"), str(root / "src")]
     from Ledger import Ledger
     from convert import open_document

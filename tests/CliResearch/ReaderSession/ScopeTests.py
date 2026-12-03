@@ -29,7 +29,7 @@ def CheckScopeFence(TmpPath: FilePath) -> None:
     )
     assert Result.returncode == 0, Result.stderr
     Ready, Rejected, Accepted = [
-        DecodeJson(Line) for Line in Result.stdout.splitlines()
+        DecodeJson(Frame) for Frame in Result.stdout.splitlines()
     ]
     assert Rejected["status"] == "error" and Rejected["fatal"] is False
     assert Accepted["status"] == "ok"

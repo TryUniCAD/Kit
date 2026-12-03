@@ -50,6 +50,7 @@ public sealed partial class SolidWorksCapture
             if(Feature.GetTypeName2()=="ProfileFeature") {
                 var Sketch=(ISketch)Feature.GetSpecificFeature2();
                 var SketchRow=MapValue(Sketch.GetSketchRegionCount()>0?DescribeSketch(Document,Feature,Sketch):OpenSketchRead(Feature,Sketch));
+                SketchRow["contours"]=ProfileContours(Sketch);
                 SketchRow["normal_world"]=ProgramNormal(Sketch);
                 Sketches.Add(SketchRow);
             }

@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from math import isclose, pi
+from CaptureTools.Catalogue.SolidWorks.CheckFaceLoop import CheckFaceLoop
 
 
 # explicit basis transforms prevent world geometry from hiding incorrect support planes
@@ -112,7 +113,10 @@ def CheckProfile(CaseValue, Observed):
             if len(Matches) != 1:
                 raise ValueError("SOLIDWORKS native profile edges differ")
             Remaining.remove(Matches[0])
-    if Sketch["region_count"] != (0 if Area is None else 1) or (
+    RegionCount = 0 if Area is None else 1
+    if Profile["support"] == "seed_top_face":
+        RegionCount = CheckFaceLoop(Profile, Sketch, Entities)
+    if Sketch["region_count"] != RegionCount or (
         Area is not None
         and not isclose(Sketch["section_area_mm2"], Area, rel_tol=1e-9, abs_tol=1e-6)
     ):

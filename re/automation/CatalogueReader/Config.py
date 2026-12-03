@@ -19,6 +19,7 @@ def configure_reader(config_path, directory):
     config = read_config(config_path)
     registry = read_bounded(config["registry"], 16 * 1024 * 1024)
     selected = 0
+    limits = {}
     for kind in ("inference.rescan", "catalogue.decode"):
         if kind not in registry["runners"]:
             continue
@@ -27,6 +28,7 @@ def configure_reader(config_path, directory):
         if not any(Path(argument).name == script for argument in entry["argv"]):
             raise ValueError("resident catalogue registry requires its fixed decoder entry point")
         entry["argv"].extend(("--resident-directory", str(directory)))
+        limits[kind] = entry["max_memory_mib"]
         selected += 1
     if not selected:
         raise ValueError("catalogue registry has no resident decoder runner")
@@ -36,4 +38,4 @@ def configure_reader(config_path, directory):
     value.update(state=str(config["state"]), registry=str(registry_path), controller=config["controller"])
     target = directory / "Supervisor.json"
     write_private(target, value)
-    return target, config["state"] / "sessions"
+    return target, config["state"] / "sessions", limits

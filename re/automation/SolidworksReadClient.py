@@ -1,6 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 import json
 import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -39,7 +40,7 @@ class SolidworksReadClient:
 
                 self.process = WindowsReaderProcess(arguments, self.root, self.errors)
             else:
-                self.process = subprocess.Popen(arguments, cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.errors, text=True, encoding='utf-8', bufsize=1)
+                self.process = subprocess.Popen(arguments, cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.errors, text=True, encoding='utf-8', bufsize=1, start_new_session=True)
             self.ready = self.receive()
             if self.ready.get('status') != 'ready' or self.ready.get('protocol') != 1 or self.ready.get('reader_initializations') != 1:
                 raise ValueError('the SOLIDWORKS reader did not initialize its session protocol')
@@ -141,11 +142,23 @@ class SolidworksReadClient:
         try:
             future.result(timeout=self.timeout)
         except BaseException as error:
-            self.process.kill()
+            self.kill()
             self.close()
             if isinstance(error, TimeoutError):
                 raise TimeoutError('SOLIDWORKS reader session request deadline expired') from None
             raise
+
+    def kill(self, process=None):
+        process = self.process if process is None else process
+        if process is None or process.poll() is not None:
+            return
+        if os.name == 'nt':
+            process.kill()
+        else:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
 
     def close(self):
         process, self.process = self.process, None
@@ -160,11 +173,11 @@ class SolidworksReadClient:
                 try:
                     process.wait(timeout=15)
                 except subprocess.TimeoutExpired:
-                    process.terminate()
+                    self.kill(process)
                     try:
                         process.wait(timeout=5)
                     except subprocess.TimeoutExpired:
-                        process.kill()
+                        self.kill(process)
                         process.wait(timeout=5)
                 self.returncode = process.returncode
                 if process.stdout is not None:
