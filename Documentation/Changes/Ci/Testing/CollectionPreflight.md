@@ -14,4 +14,7 @@ rejecting the collision. Setup and fixture downloads add variable time; this nar
 PR duplication is explicitly requested to prevent another queue-only failure.
 
 Evidence: [failed planner](https://github.com/TryUniCAD/Kit/actions/runs/47183715237/job/144529814359).
-Remote verification of the repair remains pending.
+The collection job reads the trusted phase marker before setup, matching other
+PR validation jobs. All 40 inline-phase process compatibility cases pass locally,
+including denied and invalid marker rejection. Complete local collection passes
+with 9,603 cases. Current-head remote verification remains pending.
