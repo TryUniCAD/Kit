@@ -85,7 +85,7 @@ Observed 2026-12-03; contacts are PR authors, not inferred owners. Refresh live 
 | [#339](https://github.com/TryUniCAD/Kit/pull/339) | feat(research): replay the witnessed P03 Fusion Boss | Stephen316 | codex/p03-fusion-boss-request → codex/p03-constrained-boss-candidate (stack parent #325) |
 | [#335](https://github.com/TryUniCAD/Kit/pull/335) | docs(research): record pinned P03 public admission evidence | Stephen316 | codex/p03-public-admission-matrix → codex/p03-constrained-boss-candidate (stack parent #325) |
 | [#342](https://github.com/TryUniCAD/Kit/pull/342) | feat(research): seal the P03 Fusion Boss witness plan | Stephen316 | codex/p03-fusion-native-plan → codex/p03-constrained-boss-candidate (stack parent #325) |
-| [#340](https://github.com/TryUniCAD/Kit/pull/340) | fix(solidworks): recover active partition vertex boundaries | Stephen316 | codex/sw-active-partition-vertex-read → codex/solidworks-2026-native (stack parent #121) |
+| [#340](https://github.com/TryUniCAD/Kit/pull/340) | fix(solidworks): consolidate bounded partition decoding and owner research | Stephen316 | codex/sw-active-partition-vertex-read → main |
 | [#345](https://github.com/TryUniCAD/Kit/pull/345) | docs(research): trace the complete saved SOLIDWORKS active owner graph | Stephen316 | codex/sw-p03-active-owner-boundary → codex/sw-p03-trimmed-carrier-boundary (stack parent #343) |
 | [#343](https://github.com/TryUniCAD/Kit/pull/343) | docs(research): trace saved SOLIDWORKS trimmed curve records | Stephen316 | codex/sw-p03-trimmed-carrier-boundary → codex/sw-active-partition-vertex-read (stack parent #340) |
 | [#348](https://github.com/TryUniCAD/Kit/pull/348) | fix(solidworks): recover attributed active partition geometry | Stephen316 | codex/sw-p03-attributed-active-brep → codex/sw-active-partition-vertex-read (stack parent #340) |
@@ -127,5 +127,7 @@ Observed 2026-12-03; contacts are PR authors, not inferred owners. Refresh live 
 | [#439](https://github.com/TryUniCAD/Kit/pull/439) | fix: preserve directory conflicts during bundle overwrite | Stephen316 | codex/swarm-shared-sdk-cli-20261201 → main |
 | [#438](https://github.com/TryUniCAD/Kit/pull/438) | docs: record reader writer swarm delivery | Stephen316 | codex/swarm-reader-writer-registers → main |
 | [#432](https://github.com/TryUniCAD/Kit/pull/432) | fix(review): pre-size cheap scoped assessments and finalize outcomes | jdharcourt | fix/review-budget-completion-20261130 → main |
-| [#451](https://github.com/TryUniCAD/Kit/pull/451) | chore(deps-dev): bump checkov from 3.4.8 to 3.4.11 | dependabot[bot] | dependabot/uv/checkov-3.4.11 → main |
+| [#451](https://github.com/TryUniCAD/Kit/pull/451) | fix(deps-dev): bump checkov from 3.4.8 to 3.4.11 | dependabot | dependabot/uv/checkov-3.4.11 → main |
 | [#449](https://github.com/TryUniCAD/Kit/pull/449) | feat(cli): automate format runs, folder comparison and native verification hosts | Stephen316 | codex/automatic-kit-run → main |
+| [#457](https://github.com/TryUniCAD/Kit/pull/457) | feat(cli): automate format runs, folder comparison and native verification hosts | Stephen316 | codex/automatic-kit-run-upstream → main |
+| [#459](https://github.com/TryUniCAD/Kit/pull/459) | fix(solidworks): preserve native feature and sketch semantics | Stephen316 | codex/solidworks-native-semantics → main |

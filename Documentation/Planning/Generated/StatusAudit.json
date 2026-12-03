@@ -80,19 +80,15 @@
     237,
     236,
     240,
-    169,
     120,
     250,
     257,
     262,
     260,
-    340,
-    345,
-    343,
     244,
     242,
-    451,
-    449
+    457,
+    459
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -603,6 +599,30 @@
           "Status": "checking",
           "Evidence": "re/Fusion/OffsetAdmission20261127/README.md",
           "Revision": "7ce58d3962f89c5c184e1fd993126e4927f9d73d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Bounded existing-file offline replay only; no full-family qualification or implementation ownership transfer",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Bounded existing-file offline replay only; no full-family qualification or implementation ownership transfer",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
         }
       }
     }

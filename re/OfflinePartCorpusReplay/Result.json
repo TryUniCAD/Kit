@@ -1,0 +1,35 @@
+{
+  "task": "OfflinePartCorpusReplay",
+  "sdk_revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+  "files": {
+    "selected": 79,
+    "decoded": 79,
+    "strict_rejected": 0,
+    "reader_error": 0,
+    "partial_fallback": 0
+  },
+  "decoding_wall_seconds": 51.55420833296375,
+  "workers": 4,
+  "timeline_entries": 3084,
+  "sketches": 765,
+  "parameters": 2498,
+  "bodies": 75,
+  "solidworks_typed_feature_definitions": 595,
+  "solidworks_native_only_definitions": 2449,
+  "fusion_extrusion_definitions": 18,
+  "fusion_sketch_steps": 22,
+  "unresolved": {
+    "solidworks": 21244,
+    "fusion": 22,
+    "total": 21266
+  },
+  "newly_reverse_engineered_rules": 0,
+  "fully_semantically_qualified_features": "not established",
+  "native_api_calls": 0,
+  "native_acceptance": "not established",
+  "portable_complete": false,
+  "benchmark_replay_byte_matches": 10,
+  "project_sync": "unavailable: credential lacks project access",
+  "delivery_pr": "pending"
+}

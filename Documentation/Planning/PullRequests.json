@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-03",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Current delivery metadata refreshed from the forge; superseded delivery records and previous observations retained PR435 merged state and PR451 queue removal refreshed after PR454; prior observations retained.",
+  "Purpose": "Fresh open-PR inventory and exact current head/base branch refs for offline replay selection; six previously open deliveries refreshed to observed closed/merged states; unrelated historical observations retain their recorded evidence",
   "PullRequests": [
     {
       "number": 409,
@@ -139,11 +139,15 @@
       "headBranch": "codex/solidworks-config-direct-owner",
       "headSha": "2512755540a65f835db2f6077892afec9566fb7e",
       "baseBranch": "main",
-      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-29T13:06:54Z"
+      "updatedAt": "2026-11-29T13:06:54Z",
+      "reviewDecision": "approved",
+      "checksState": "failing",
+      "remoteHeadSha": "2512755540a65f835db2f6077892afec9566fb7e",
+      "headRefVerified": true
     },
     {
       "number": 314,
@@ -496,9 +500,11 @@
           "observedOn": "2026-12-01"
         }
       },
-      "baseSha": "25270455c025d33a67997d7430fe0be7394c8684",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "headSha": "2a7fb7d288f489aae6ae5ff941023f12e6f7220e",
-      "observedOn": "2026-12-03"
+      "observedOn": "2026-12-03",
+      "remoteHeadSha": "2a7fb7d288f489aae6ae5ff941023f12e6f7220e",
+      "headRefVerified": true
     },
     {
       "number": 225,
@@ -508,11 +514,15 @@
       "headBranch": "codex/solidworks-config-sheet-metal",
       "headSha": "dcafdde163986b8a5f85515b82152215c42b5e6b",
       "baseBranch": "main",
-      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T22:44:25Z"
+      "updatedAt": "2026-11-28T22:44:25Z",
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "remoteHeadSha": "dcafdde163986b8a5f85515b82152215c42b5e6b",
+      "headRefVerified": true
     },
     {
       "number": 238,
@@ -522,11 +532,15 @@
       "headBranch": "codex/solidworks-sweep-main-delivery",
       "headSha": "3c55f9f0b30e67b4645774953c1684c1a198de16",
       "baseBranch": "main",
-      "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T22:42:02Z"
+      "updatedAt": "2026-11-28T22:42:02Z",
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "remoteHeadSha": "3c55f9f0b30e67b4645774953c1684c1a198de16",
+      "headRefVerified": true
     },
     {
       "number": 239,
@@ -536,11 +550,15 @@
       "headBranch": "codex/solidworks-circle-measured-main",
       "headSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
       "baseBranch": "main",
-      "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-29T16:30:05Z"
+      "updatedAt": "2026-11-29T16:30:05Z",
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "remoteHeadSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
+      "headRefVerified": true
     },
     {
       "number": 247,
@@ -550,11 +568,15 @@
       "headBranch": "codex/solidworks-measured-thin-revolve",
       "headSha": "2d8318b28c46119da0283f7254baf85137cd3ac2",
       "baseBranch": "codex/solidworks-measured-principal-revolve",
-      "baseSha": "fe199c82dbdfd50a9655a2868d94dbc783919e15",
+      "baseSha": "873e54b02059a5a6b590261ad38d3eb38f13ae69",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T22:41:57Z"
+      "updatedAt": "2026-11-28T22:41:57Z",
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "remoteHeadSha": "2d8318b28c46119da0283f7254baf85137cd3ac2",
+      "headRefVerified": true
     },
     {
       "number": 406,
@@ -597,11 +619,15 @@
       "headBranch": "codex/solidworks-part-visual-member",
       "headSha": "201db51ab16b8e8bec876423e7ef120bf95ee7f4",
       "baseBranch": "main",
-      "baseSha": "141f396f183220e691194907cdcacb7ba56d9ce6",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T21:55:49Z"
+      "updatedAt": "2026-11-28T21:55:49Z",
+      "reviewDecision": "changes-requested",
+      "checksState": "failing",
+      "remoteHeadSha": "201db51ab16b8e8bec876423e7ef120bf95ee7f4",
+      "headRefVerified": true
     },
     {
       "number": 318,
@@ -625,11 +651,15 @@
       "headBranch": "codex/solidworks-measured-rotated-mates",
       "headSha": "b4f273578fd83e66b0c7d95703ced106dbd17eac",
       "baseBranch": "codex/solidworks-measured-planar-mates",
-      "baseSha": "f45f428e27536fff961facd6143e6645fb45e91e",
+      "baseSha": "e2f86fd7225dc3a6872da2b4c259aed1476de33a",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:59Z"
+      "updatedAt": "2026-11-28T19:54:59Z",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "remoteHeadSha": "b4f273578fd83e66b0c7d95703ced106dbd17eac",
+      "headRefVerified": true
     },
     {
       "number": 259,
@@ -639,11 +669,15 @@
       "headBranch": "codex/solidworks-measured-concave-import",
       "headSha": "e6a83ad0204253dfb977fad503f9659a8aa77829",
       "baseBranch": "codex/solidworks-measured-local-import",
-      "baseSha": "3581b9a58d9150ad02d226e6d305bb9d3163d7cc",
+      "baseSha": "cefe5ce977e26a770455b35d1ef18b72cc6c107b",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:54Z"
+      "updatedAt": "2026-11-28T19:54:54Z",
+      "reviewDecision": null,
+      "checksState": "pending",
+      "remoteHeadSha": "e6a83ad0204253dfb977fad503f9659a8aa77829",
+      "headRefVerified": true
     },
     {
       "number": 258,
@@ -653,11 +687,15 @@
       "headBranch": "codex/solidworks-measured-width-depth",
       "headSha": "8ca1b7a0fe44b0bc028bc093de8cb90fb89a7d90",
       "baseBranch": "main",
-      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:51Z"
+      "updatedAt": "2026-11-28T19:54:51Z",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "remoteHeadSha": "8ca1b7a0fe44b0bc028bc093de8cb90fb89a7d90",
+      "headRefVerified": true
     },
     {
       "number": 256,
@@ -667,11 +705,15 @@
       "headBranch": "codex/solidworks-attached-radius-child",
       "headSha": "6cd3f2cab279f64e632618d2b6068ee4406d7c4a",
       "baseBranch": "codex/solidworks-circle-measured-main",
-      "baseSha": "8d98c4e347c5ee1cfdbeae52a09eb243517540b7",
+      "baseSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:46Z"
+      "updatedAt": "2026-11-28T19:54:46Z",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "remoteHeadSha": "6cd3f2cab279f64e632618d2b6068ee4406d7c4a",
+      "headRefVerified": true
     },
     {
       "number": 255,
@@ -681,11 +723,15 @@
       "headBranch": "codex/solidworks-open-shell-typed-read",
       "headSha": "2a0510659fc18386cec6daffd09e288c7034f44c",
       "baseBranch": "codex/solidworks-measured-distance-chamfer",
-      "baseSha": "48da1cc86a14490a10253ffe2782d7cf2415d895",
+      "baseSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:43Z"
+      "updatedAt": "2026-11-28T19:54:43Z",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "remoteHeadSha": "2a0510659fc18386cec6daffd09e288c7034f44c",
+      "headRefVerified": true
     },
     {
       "number": 254,
@@ -695,11 +741,15 @@
       "headBranch": "codex/solidworks-measured-local-import",
       "headSha": "cefe5ce977e26a770455b35d1ef18b72cc6c107b",
       "baseBranch": "main",
-      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:37Z"
+      "updatedAt": "2026-11-28T19:54:37Z",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "remoteHeadSha": "cefe5ce977e26a770455b35d1ef18b72cc6c107b",
+      "headRefVerified": true
     },
     {
       "number": 252,
@@ -709,11 +759,15 @@
       "headBranch": "codex/solidworks-open-shell-construction",
       "headSha": "80d2751243650487d8b800c46bf9e669c8138ced",
       "baseBranch": "codex/solidworks-measured-distance-chamfer",
-      "baseSha": "48da1cc86a14490a10253ffe2782d7cf2415d895",
+      "baseSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:28Z"
+      "updatedAt": "2026-11-28T19:54:28Z",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "remoteHeadSha": "80d2751243650487d8b800c46bf9e669c8138ced",
+      "headRefVerified": true
     },
     {
       "number": 249,
@@ -723,11 +777,15 @@
       "headBranch": "codex/solidworks-measured-two-stock-circle",
       "headSha": "856f8040b1e1a5ebdf3c882698295428b6ce8ff7",
       "baseBranch": "codex/solidworks-circle-measured-main",
-      "baseSha": "6881cf4529cd505f073eef72c62287ee82a3ecf3",
+      "baseSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:23Z"
+      "updatedAt": "2026-11-28T19:54:23Z",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "remoteHeadSha": "856f8040b1e1a5ebdf3c882698295428b6ce8ff7",
+      "headRefVerified": true
     },
     {
       "number": 248,
@@ -737,11 +795,15 @@
       "headBranch": "codex/solidworks-measured-revolve-ends",
       "headSha": "cf9182d82c8abe374725dd66f60d0c5bdd61a38e",
       "baseBranch": "codex/solidworks-measured-principal-revolve",
-      "baseSha": "fe199c82dbdfd50a9655a2868d94dbc783919e15",
+      "baseSha": "873e54b02059a5a6b590261ad38d3eb38f13ae69",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:18Z"
+      "updatedAt": "2026-11-28T19:54:18Z",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "remoteHeadSha": "cf9182d82c8abe374725dd66f60d0c5bdd61a38e",
+      "headRefVerified": true
     },
     {
       "number": 246,
@@ -751,11 +813,15 @@
       "headBranch": "codex/solidworks-measured-fcstd-box",
       "headSha": "7f95fd201171fcfa9a8d9e530cf62b0c1ba14369",
       "baseBranch": "main",
-      "baseSha": "c8d85d713dc357770115329e9f1bcb027dbfca4f",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:10Z"
+      "updatedAt": "2026-11-28T19:54:10Z",
+      "reviewDecision": "review-required",
+      "checksState": "pending",
+      "remoteHeadSha": "7f95fd201171fcfa9a8d9e530cf62b0c1ba14369",
+      "headRefVerified": true
     },
     {
       "number": 245,
@@ -765,11 +831,15 @@
       "headBranch": "codex/solidworks-saved-sweep-read",
       "headSha": "213009565de5fe1c8b25d57a6a45ad5db1ce55cf",
       "baseBranch": "codex/solidworks-sweep-main-delivery",
-      "baseSha": "228576933623a72fd547444950db922c2edd22a7",
+      "baseSha": "3c55f9f0b30e67b4645774953c1684c1a198de16",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:54:07Z"
+      "updatedAt": "2026-11-28T19:54:07Z",
+      "reviewDecision": null,
+      "checksState": "failing",
+      "remoteHeadSha": "213009565de5fe1c8b25d57a6a45ad5db1ce55cf",
+      "headRefVerified": true
     },
     {
       "number": 243,
@@ -779,11 +849,15 @@
       "headBranch": "codex/solidworks-measured-linear-pattern",
       "headSha": "885921675984748ade5b7aa53aac21e5df3a0299",
       "baseBranch": "main",
-      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:53:55Z"
+      "updatedAt": "2026-11-28T19:53:55Z",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "remoteHeadSha": "885921675984748ade5b7aa53aac21e5df3a0299",
+      "headRefVerified": true
     },
     {
       "number": 237,
@@ -793,11 +867,15 @@
       "headBranch": "codex/solidworks-ellipse-delivery",
       "headSha": "99213dfd00378610401d47d6fb88e761430915f6",
       "baseBranch": "main",
-      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:53:52Z"
+      "updatedAt": "2026-11-28T19:53:52Z",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "remoteHeadSha": "99213dfd00378610401d47d6fb88e761430915f6",
+      "headRefVerified": true
     },
     {
       "number": 236,
@@ -807,11 +885,15 @@
       "headBranch": "codex/solidworks-nested-assembly-delivery",
       "headSha": "7c8d6759274ee6174acdeeac069c1a2539d8cd14",
       "baseBranch": "main",
-      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:53:49Z"
+      "updatedAt": "2026-11-28T19:53:49Z",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "remoteHeadSha": "7c8d6759274ee6174acdeeac069c1a2539d8cd14",
+      "headRefVerified": true
     },
     {
       "number": 384,
@@ -853,11 +935,15 @@
       "headBranch": "codex/solidworks-measured-distance-chamfer",
       "headSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
       "baseBranch": "main",
-      "baseSha": "68cec987d0b720762ae95f2f92799eb113d23b44",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-28T19:45:39Z"
+      "updatedAt": "2026-11-28T19:45:39Z",
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "remoteHeadSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
+      "headRefVerified": true
     },
     {
       "number": 330,
@@ -876,11 +962,11 @@
     {
       "number": 169,
       "title": "Score how completely both readers decode the pinned corpus",
-      "url": "https://github.com/TryUniCAD/Kit/pull/169",
+      "url": "https://github.com/tryunicad/kit/pull/169",
       "author": "Stephen316",
       "headBranch": "codex/read-scoreboard",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
@@ -989,11 +1075,15 @@
       "headBranch": "codex/verified-solidworks-decodes",
       "headSha": "0e53a25ba88e3fa829065cac8bdf088c2e1c75c7",
       "baseBranch": "main",
-      "baseSha": "674af69c779e92bd936d917728331047c3ae20f9",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-12-01T23:37:50Z"
+      "updatedAt": "2026-12-01T23:37:50Z",
+      "reviewDecision": "changes-requested",
+      "checksState": "passing",
+      "remoteHeadSha": "0e53a25ba88e3fa829065cac8bdf088c2e1c75c7",
+      "headRefVerified": true
     },
     {
       "number": 250,
@@ -1003,11 +1093,15 @@
       "headBranch": "codex/solidworks-shell-source-evidence",
       "headSha": "e0f4201c2ffe6e2c6c2c753a18c6e12d31f68f1e",
       "baseBranch": "main",
-      "baseSha": "e5294382aad0c04ba26554dfe381fd03daec110a",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-27T17:31:31Z"
+      "updatedAt": "2026-11-27T17:31:31Z",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "remoteHeadSha": "e0f4201c2ffe6e2c6c2c753a18c6e12d31f68f1e",
+      "headRefVerified": true
     },
     {
       "number": 257,
@@ -1017,11 +1111,15 @@
       "headBranch": "codex/solidworks-open-shell-rollback",
       "headSha": "9810079614b14edd7ed61101b2505bad9dc94b09",
       "baseBranch": "codex/solidworks-open-shell-typed-read",
-      "baseSha": "31254df08b173d8cd218cf6b0b81b9703ae23fea",
+      "baseSha": "2a0510659fc18386cec6daffd09e288c7034f44c",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-27T17:31:31Z"
+      "updatedAt": "2026-11-27T17:31:31Z",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "remoteHeadSha": "9810079614b14edd7ed61101b2505bad9dc94b09",
+      "headRefVerified": true
     },
     {
       "number": 303,
@@ -1048,11 +1146,15 @@
       "headBranch": "codex/solidworks-cold-open-shell-read",
       "headSha": "89c882da4769c686023b71d128ae37ab8cf89ee7",
       "baseBranch": "codex/solidworks-open-shell-typed-read",
-      "baseSha": "15749182cdb3142fcab0fbe9719bea21d4a44ee7",
+      "baseSha": "2a0510659fc18386cec6daffd09e288c7034f44c",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-27T17:31:29Z"
+      "updatedAt": "2026-11-27T17:31:29Z",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "remoteHeadSha": "89c882da4769c686023b71d128ae37ab8cf89ee7",
+      "headRefVerified": true
     },
     {
       "number": 260,
@@ -1062,11 +1164,15 @@
       "headBranch": "codex/solidworks-sdk-assigned-material",
       "headSha": "92867e73232c291cefed42ee6c03832db3b9937a",
       "baseBranch": "main",
-      "baseSha": "c8d85d713dc357770115329e9f1bcb027dbfca4f",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-27T17:31:29Z"
+      "updatedAt": "2026-11-27T17:31:29Z",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "remoteHeadSha": "92867e73232c291cefed42ee6c03832db3b9937a",
+      "headRefVerified": true
     },
     {
       "number": 296,
@@ -1362,12 +1468,12 @@
     },
     {
       "number": 340,
-      "title": "fix(solidworks): recover active partition vertex boundaries",
-      "url": "https://github.com/TryUniCAD/Kit/pull/340",
+      "title": "fix(solidworks): consolidate bounded partition decoding and owner research",
+      "url": "https://github.com/tryunicad/kit/pull/340",
       "author": "Stephen316",
       "headBranch": "codex/sw-active-partition-vertex-read",
-      "baseBranch": "codex/solidworks-2026-native",
-      "state": "open",
+      "baseBranch": "main",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "passing",
@@ -1390,17 +1496,17 @@
         }
       },
       "baseSha": "2a7fb7d288f489aae6ae5ff941023f12e6f7220e",
-      "headSha": "637f9de579df5772455fbb285d631bdb68d5412a",
+      "headSha": "922727b8b8c1deffc6ddc5497c9e2da30577229e",
       "observedOn": "2026-12-03"
     },
     {
       "number": 345,
       "title": "docs(research): trace the complete saved SOLIDWORKS active owner graph",
-      "url": "https://github.com/TryUniCAD/Kit/pull/345",
+      "url": "https://github.com/tryunicad/kit/pull/345",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-active-owner-boundary",
       "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
-      "state": "open",
+      "state": "closed",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
@@ -1429,11 +1535,11 @@
     {
       "number": 343,
       "title": "docs(research): trace saved SOLIDWORKS trimmed curve records",
-      "url": "https://github.com/TryUniCAD/Kit/pull/343",
+      "url": "https://github.com/tryunicad/kit/pull/343",
       "author": "Stephen316",
       "headBranch": "codex/sw-p03-trimmed-carrier-boundary",
       "baseBranch": "codex/sw-active-partition-vertex-read",
-      "state": "open",
+      "state": "closed",
       "isDraft": false,
       "reviewDecision": "review-required",
       "checksState": "passing",
@@ -1483,11 +1589,15 @@
       "headBranch": "codex/solidworks-measured-principal-revolve",
       "headSha": "873e54b02059a5a6b590261ad38d3eb38f13ae69",
       "baseBranch": "main",
-      "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-27T17:31:16Z"
+      "updatedAt": "2026-11-27T17:31:16Z",
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "remoteHeadSha": "873e54b02059a5a6b590261ad38d3eb38f13ae69",
+      "headRefVerified": true
     },
     {
       "number": 242,
@@ -1501,7 +1611,11 @@
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-27T17:31:12Z"
+      "updatedAt": "2026-11-27T17:31:12Z",
+      "reviewDecision": null,
+      "checksState": "passing",
+      "remoteHeadSha": "e2f86fd7225dc3a6872da2b4c259aed1476de33a",
+      "headRefVerified": true
     },
     {
       "number": 410,
@@ -2211,17 +2325,17 @@
       "updatedAt": "2026-12-01T13:07:44Z"
     },
     {
-      "author": "dependabot[bot]",
+      "author": "dependabot",
       "baseBranch": "main",
       "baseSha": "9b7e29207209788935cc5cab29f627a40d3f1715",
       "headBranch": "dependabot/uv/checkov-3.4.11",
-      "headSha": "dc0ccf95e1a3f2da9ee0a279797239938f2287bd",
+      "headSha": "66c4ca077e5625f1c3e77d34dc60f955ea2c93b6",
       "isDraft": false,
       "number": 451,
-      "state": "open",
-      "title": "chore(deps-dev): bump checkov from 3.4.8 to 3.4.11",
+      "state": "merged",
+      "title": "fix(deps-dev): bump checkov from 3.4.8 to 3.4.11",
       "updatedAt": "2026-12-03T09:00:23Z",
-      "url": "https://github.com/TryUniCAD/Kit/pull/451",
+      "url": "https://github.com/tryunicad/kit/pull/451",
       "observedOn": "2026-12-03",
       "BeforeCheckovIntegration": {
         "author": "dependabot[bot]",
@@ -2246,14 +2360,57 @@
       "baseBranch": "main",
       "baseSha": "4b94b0f02de57558cae98832ce1f599aca3d0192",
       "headBranch": "codex/automatic-kit-run",
-      "headSha": "07104824b17cf1c00d17a69d237486a66a55d005",
+      "headSha": "5d9122b65de69fecffe784ce77a7c56bddec4251",
       "isDraft": false,
       "number": 449,
-      "state": "open",
+      "state": "closed",
       "title": "feat(cli): automate format runs, folder comparison and native verification hosts",
       "updatedAt": "2026-12-03T09:15:47Z",
-      "url": "https://github.com/TryUniCAD/Kit/pull/449",
+      "url": "https://github.com/tryunicad/kit/pull/449",
       "observedOn": "2026-12-03"
+    },
+    {
+      "number": 457,
+      "title": "feat(cli): automate format runs, folder comparison and native verification hosts",
+      "url": "https://github.com/TryUniCAD/Kit/pull/457",
+      "author": "Stephen316",
+      "headBranch": "codex/automatic-kit-run-upstream",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-03T21:26:48Z",
+      "headSha": "6beb7cc965bd6e1eb630f0f90ca885f801824cf7",
+      "observedOn": "2026-12-03",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+      "remoteHeadSha": "6beb7cc965bd6e1eb630f0f90ca885f801824cf7",
+      "headRefVerified": true
+    },
+    {
+      "number": 459,
+      "title": "fix(solidworks): preserve native feature and sketch semantics",
+      "url": "https://github.com/TryUniCAD/Kit/pull/459",
+      "author": "Stephen316",
+      "headBranch": "codex/solidworks-native-semantics",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-03T20:17:36Z",
+      "headSha": "a9783984e21c62b9bd07537570a479d4dfa9f6ee",
+      "observedOn": "2026-12-03",
+      "baseSha": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+      "remoteHeadSha": "a9783984e21c62b9bd07537570a479d4dfa9f6ee",
+      "headRefVerified": true
     }
-  ]
+  ],
+  "ObservedAt": "2026-12-03T21:35:43.903131+00:00",
+  "CurrentOpenNumbers": [
+    120, 121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 457,
+    459
+  ],
+  "CurrentMainRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
 }

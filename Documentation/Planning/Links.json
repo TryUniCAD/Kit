@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-03",
-  "MainRevision": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
+  "MainRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -511,6 +511,30 @@
           "Status": "checking",
           "Evidence": "re/Fusion/OffsetAdmission20261127/README.md",
           "Revision": "7ce58d3962f89c5c184e1fd993126e4927f9d73d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Bounded existing-file offline replay only; no full-family qualification or implementation ownership transfer",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Bounded existing-file offline replay only; no full-family qualification or implementation ownership transfer",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
         }
       }
     }
@@ -2327,6 +2351,22 @@
       "Exit": "Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured",
       "Blocker": "Current-head CI, configured review and hosted cost verification pending; native project access lacks read:project",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/455"
+    },
+    {
+      "Id": "OfflinePartCorpusReplay",
+      "Name": "Strict offline replay of existing SOLIDWORKS and Fusion part corpus",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex session 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Dependencies": ["A03"],
+      "Source": "Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md",
+      "Branch": "feat/cad-decoding-campaign-20261203",
+      "Exit": "Every selected input has an explicit strict outcome; every published document has verified source pins, receipt fingerprint, neutral hash and typed reconstruction; decoded data attached; current-head CI and configured review",
+      "Blocker": "79/79 strict offline inputs decoded and independently verified; delivery publication, current-head CI and configured review pending; native project synchronization unavailable because credential lacks project access; full semantic/native qualification unclaimed",
+      "Evidence": "re/OfflinePartCorpusReplay/Result.json",
+      "VerificationRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+      "Boundary": "Existing-file replay only: 57 pinned SOLIDWORKS parts and 22 previously strict-decoded Fusion controls; no decoder changes, holdout training, feature ownership transfer or production support claim"
     }
   ],
   "Dependencies": {
