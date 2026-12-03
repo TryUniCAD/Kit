@@ -183,6 +183,7 @@ flowchart LR
   A16-ConversionContracts20261202["A16-ConversionContracts20261202: Run serialization and conversion compatibility before queue enrollment"]
   QueueScannerConcurrency20261203["QueueScannerConcurrency20261203: Start independent queue security scans alongside test planning"]
   SbomCliQueue20261203["SbomCliQueue20261203: Repair locked CycloneDX command compatibility before queue enrollment"]
+  ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
