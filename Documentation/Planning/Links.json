@@ -518,6 +518,20 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "CodeQualityRuntime20261203",
+      "Name": "Repair confirmed scene probe and optimized verification failures",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root codeql-quality-20261203",
+      "Runner": "OpenAI",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Research/CodeQualityRuntimeRepairs.md",
+      "Branch": "fix/codeql-quality-20261203",
+      "DeliveryPR": "pending",
+      "Exit": "Scene probe reaches wire decoding and focused verification executes under optimized Python; current-head CI and configured review pass",
+      "Blocker": "Native project sync pending because authenticated token lacks read:project; no CAD acceptance claimed"
+    },
+    {
       "Id": "ReviewerCompleteInputs20261129",
       "Name": "Complete immutable source access and verified input caching",
       "Status": "active",
