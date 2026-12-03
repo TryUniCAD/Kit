@@ -1,7 +1,9 @@
 import hashlib
 import json
 import math
+from contextlib import closing
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -11,7 +13,7 @@ sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 're/automation'), str(ROOT / 're')
 
 SOURCE = 're/solidworks/measurements/2026/AutomationSemantics/Acceptance703/Writer/reconstruction.SLDPRT'
 DEPTHS = (2.37, 3.83, 5.29, 7.61, 11.47, 13.93, 17.89, 23.41, 31.67, 43.19)
-OUTPUT = ROOT / '.rescratch/SerialTenRetry01'
+OUTPUT = ROOT / '.rescratch/SerialTenAttempt03'
 
 
 def write(path, value):
@@ -77,12 +79,40 @@ def expected(points, depth):
             'faces': len(points) + 2, 'edges': 3 * len(points), 'vertices': 2 * len(points)}
 
 
+def verify_retaining(directory, samples):
+    import NativeAcceptance.VerifyBatch as verification
+
+    original = verification.MeasureFile
+    retained = directory / 'NativeInputs'
+    retained.mkdir()
+    serial = 0
+
+    def measure(*args, **kwargs):
+        nonlocal serial
+        serial += 1
+        target = retained / f'Case{serial:02}'
+        with closing(original(*args, **kwargs)) as generator:
+            work, result = next(generator)
+            try:
+                yield work, result
+            finally:
+                target.mkdir()
+                for path in work.iterdir():
+                    if path.is_file() and (path.suffix.lower() == '.sldprt' or path.name in ('request.json', 'response.json')):
+                        shutil.copyfile(path, target / path.name)
+
+    verification.MeasureFile = measure
+    try:
+        return verification.VerifyBatch(ROOT, 'solidworks', samples, directory / 'NativeVerification.json', local_only=True)
+    finally:
+        verification.MeasureFile = original
+
+
 def main():
     from convert import open_document
     from EncoderRoundTrip.Pipeline import run_round_trip
     from EncoderRoundTrip.Receipts import attach_receipt
     from EncoderRoundTrip.Solidworks import reconstruct
-    from NativeAcceptance.VerifyBatch import VerifyBatch
     from SolidworksReadClient import SolidworksReadClient
 
     OUTPUT.mkdir(parents=True, exist_ok=False)
@@ -133,12 +163,10 @@ def main():
                          directory / 'Writer/reconstruction.SLDPRT', directory / 'Writer/edited.SLDPRT']
                 samples = [{'path': str(path.relative_to(ROOT)), 'sha256': digest(path), 'load': path.read_bytes} for path in paths]
                 progress(number, 'native_verification')
-                native = VerifyBatch(ROOT, 'solidworks', samples, directory / 'NativeVerification.json', local_only=True)
+                native = verify_retaining(directory, samples)
                 row['native_status'] = native['status']
                 row['controls_healthy'] = native.get('controls_healthy', False)
                 row['full_semantics_verified'] = native['full_semantics_verified']
-                if native['status'] != 'passed':
-                    raise ValueError('native verification failed: ' + str(native.get('error', native.get('action'))))
                 evidence = directory / native['evidence_directory']
                 independent = []
                 for index, value in enumerate((source_depth, depth, source_depth, depth)):
@@ -158,7 +186,13 @@ def main():
                         write(receipt_path, receipt)
                         write(directory / 'Writer' / f'{role}-attachment.json', attach_receipt(directory / 'Writer', role, receipt_path))
                 write(directory / 'IndependentChecks.json', independent)
-                row['status'] = 'native_passed'
+                row['case_verdicts'] = [{'path': case['path'], 'status': case['status'],
+                                        'measurement_status': case['measurement_status'],
+                                        'full_semantics_verified': case['full_semantics_verified'],
+                                        'semantic_gap_count': case.get('semantic_gap_count')} for case in native['cases']]
+                row['status'] = 'native_passed' if native['status'] == 'passed' else 'failed'
+                if native['status'] != 'passed':
+                    row['error'] = 'Native verification retained failed or unavailable checks; inspect complete evidence'
                 row['edit_save_reopen_cycles'] = sum(len(json.loads((evidence / f'case-{index}-detail.json').read_bytes()).get('edits', [])) for index in range(4))
                 row['measurement_build'] = native['controls']['before']
             except Exception as error:
@@ -167,7 +201,7 @@ def main():
             write(directory / 'Result.json', row)
             write(OUTPUT / 'Summary.json', summary)
             progress(number, row['status'])
-            if row['status'] == 'failed':
+            if row['status'] == 'failed' and not row.get('controls_healthy', False):
                 break
         summary['reader_requests'] = reader.requests
     summary['reader_exit_code'] = reader.returncode
