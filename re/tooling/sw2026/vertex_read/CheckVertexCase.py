@@ -51,7 +51,7 @@ def check_case(root, case, output):
         assert ReadActiveModel(active.data) == legacy, case["role"]
         if case["role"] not in ("OneLight", "Legacy"):
             body, = legacy.bodies
-            public_body, = full.bodies
+            assert len(full.bodies) == 1
             bound, = full.brep.bodies
             assert set(bound.attributes).issubset({"solidworks.native_body"})
             if bound.provenance is not None:
