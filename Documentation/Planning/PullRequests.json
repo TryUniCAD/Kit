@@ -2018,7 +2018,7 @@
       "author": "dependabot",
       "headBranch": "dependabot/uv/cyclonedx-bom-9.0.0",
       "baseBranch": "main",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "reviewDecision": "approved",
       "checksState": "passing",
@@ -2040,10 +2040,11 @@
           "observedOn": "2026-12-01"
         }
       },
-      "headSha": "ff3daebedb425601bcee1af0dc77dbc708c323f3",
-      "baseSha": "23a4776e93990f432935665684723af44b3db8b2",
+      "headSha": "70c11253bcb0321cf82d78c30cab96c32c72551e",
+      "baseSha": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
       "observedOn": "2026-12-03",
-      "queueState": "dequeued for evidenced CLI repair; candidate scans failed before manifest generation"
+      "queueState": "native candidate accepted and merged",
+      "mergeCommit": "9b7e29207209788935cc5cab29f627a40d3f1715"
     },
     {
       "number": 439,
