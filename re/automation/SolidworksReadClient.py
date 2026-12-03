@@ -89,8 +89,7 @@ class SolidworksReadClient:
         encoded = json.dumps(request, ensure_ascii=False) + '\n'
         if len(encoded.encode('utf-8')) > MAX_FRAME_BYTES:
             raise ValueError('SOLIDWORKS reader request exceeds its line limit')
-        self.process.stdin.write(encoded)
-        self.process.stdin.flush()
+        self.send(encoded)
         response = self.receive()
         if response.get('id') != identity or response.get('reader_initializations') != 1:
             self.close()
@@ -104,6 +103,23 @@ class SolidworksReadClient:
             self.close()
             raise ValueError('SOLIDWORKS reader response has no decode result')
         return result
+
+    def send(self, encoded):
+        stream = self.process.stdin
+
+        def write():
+            stream.write(encoded)
+            stream.flush()
+
+        future = self.executor.submit(write)
+        try:
+            future.result(timeout=self.timeout)
+        except BaseException as error:
+            self.process.kill()
+            self.close()
+            if isinstance(error, TimeoutError):
+                raise TimeoutError('SOLIDWORKS reader session request deadline expired') from None
+            raise
 
     def close(self):
         process, self.process = self.process, None

@@ -23,11 +23,11 @@ The process emits a ready JSON line with protocol 1, its PID, SDK identity, init
 }
 ```
 
-Each response binds the request ID and the same PID. Requests may specify a manifest and configuration. Default batch mode accepts 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ1000 distinct pinned source paths; `batch:false` requires one asset. Outputs must be unused. Native verification is a separate workflow; `--session` requires offline use through the installed launcher. Close input to shut down normally.
+Each response binds the request ID and the same PID. Requests may specify a manifest and configuration. Default batch mode accepts 1 to 1000 distinct pinned source paths; `batch:false` requires one asset. Outputs must be unused. Native verification is a separate workflow; `--session` requires offline use through the installed launcher. Close input to shut down normally.
 
 ## Lifetime and refusal
 
-Requests execute sequentially. Ordinary invalid requests return an error without rebuilding the reader. SDK Python source, JSON format-data, reader-tool or checkout revision changes invalidate the process; it reports a fatal error and requires an explicit restart. Source checks remain before and after each request. Request lines are bounded at 8 MiB. The owned client also enforces response limits and deadlines and closes its child process on exit. On Windows it uses the existing job-object process owner, including virtual-environment redirector descendants, and needs the locked pywin32 development extra. See [the launcher identity gotcha](../../../../Gotchas/Research/Supervisor/WindowsVenvLaunchers.md).
+Requests execute sequentially. Ordinary invalid requests return an error without rebuilding the reader. SDK Python source, JSON format-data, reader-tool or checkout revision changes invalidate the process; it reports a fatal error and requires an explicit restart. Source checks remain before and after each request. Request lines are bounded at 8 MiB. The owned client enforces response limits, bounds both request writes and response reads, and closes its child process on exit. A blocked request write kills the owned process before closing its streams so cleanup cannot wait on the blocked writer lock. See [the blocked pipe gotcha](../../../../Gotchas/Research/Supervisor/BlockedReaderPipe.md). On Windows it uses the existing job-object process owner, including virtual-environment redirector descendants, and needs the locked pywin32 development extra. See [the launcher identity gotcha](../../../../Gotchas/Research/Supervisor/WindowsVenvLaunchers.md).
 
 The existing ordinary single and batch commands remain available. No CAD runtime, native writer qualification, portable-completeness flag or decoding grammar changes are introduced.
 
@@ -38,3 +38,5 @@ Five installed Windows CLI process cases passed for a reused PID and initializat
 [Ten-case lifecycle evidence](../../../../../re/automation/Acceptance/ResidentReader20261203/LifetimeTen.json) records the same interpreter PID across both requests, the distinct Windows launcher PID, normal exit, input/output hashes and exact tool hashes.
 
 [Process outcomes and original environment mismatch](../../../../../re/automation/Acceptance/ResidentReader20261203/ProcessResults.json). The owned client also rejects reentry so one client object cannot accidentally start a second reader.
+
+The blocked-write process check started a real endpoint that published readiness but never read stdin. A 2 MiB request exceeded pipe capacity; the 0.5 second deadline killed the owned process and completed cleanup in 0.525 seconds. Normal and interrupted session checks remain part of the complete process suite.
