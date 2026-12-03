@@ -1,0 +1,81 @@
+from copy import deepcopy as CopyValue
+from json import loads as DecodeJson
+from pathlib import Path as FilePath
+
+from pytest import mark as TestMark
+
+from tests.CliResearch.NativeVerification.SolidWorks.CompareSolid import CompareSolid
+from tests.CliResearch.NativeVerification.SolidWorks.SourceDocument import (
+    SourceDocument,
+)
+
+
+# recorded licensed observations expose representation differences that authored observation fixtures missed
+@TestMark.parametrize("SourceName", ("Rectangle", "Polygon"))
+def CheckProjection(TmpPath: FilePath, SourceName: str) -> None:
+    DocumentPath = SourceDocument(TmpPath, SourceName)
+    Evidence = DecodeJson(
+        FilePath(__file__).with_name(SourceName + ".json").read_bytes()
+    )
+    Result = CompareSolid(TmpPath, DocumentPath, Evidence)
+    assert Result.returncode == 0, Result.stderr or Result.stdout
+    Report = DecodeJson((TmpPath / "Compared.json").read_bytes())
+    assert Report["full_semantics_verified"] is True
+    assert Report["semantic_gaps"] == []
+    assert Report["scope"] == "offline_measurement_comparison"
+    assert Report["native_acceptance"] is Report["live_batch_verified"] is False
+
+
+# representation normalization must still reject authored omissions broken bindings and ambiguous point identity
+@TestMark.parametrize(
+    "DamageName",
+    (
+        "missing_feature",
+        "extra_feature",
+        "plane",
+        "suppression",
+        "direction",
+        "binding",
+        "constraint",
+        "operand",
+        "point",
+        "duplicate",
+        "support",
+    ),
+)
+def CheckRejections(TmpPath: FilePath, DamageName: str) -> None:
+    DocumentPath = SourceDocument(TmpPath, "Rectangle")
+    Evidence = DecodeJson(FilePath(__file__).with_name("Rectangle.json").read_bytes())
+    Features = Evidence["features"]
+    SketchValue = Evidence["semantics"]["sketches"][0]
+    if DamageName == "missing_feature":
+        Features.pop()
+    elif DamageName == "extra_feature":
+        Features.append(
+            {"name": "UnexpectedFillet", "type": "Fillet", "suppressed": False}
+        )
+    elif DamageName == "plane":
+        Features[:] = [Value for Value in Features if Value["name"] != "Front Plane"]
+    elif DamageName == "suppression":
+        Features[-1]["suppressed"] = True
+    elif DamageName == "direction":
+        Evidence["semantics"]["features"][-1]["direction"] = [0, 0, -1]
+    elif DamageName == "binding":
+        Evidence["semantics"]["features"][-1]["bindings"][
+            "length"
+        ] = "width_mm@RectangleSketch"
+    elif DamageName == "constraint":
+        SketchValue["constraints"].pop()
+    elif DamageName == "operand":
+        SketchValue["constraints"][0]["operands"].reverse()
+    elif DamageName == "point":
+        SketchValue["entities"].pop()
+    elif DamageName == "duplicate":
+        SketchValue["entities"].append(CopyValue(SketchValue["entities"][-1]))
+    else:
+        SketchValue["support"]["normal"] = [1, 0, 0]
+    Result = CompareSolid(TmpPath, DocumentPath, Evidence)
+    assert Result.returncode == 5, Result.stderr or Result.stdout
+    Report = DecodeJson((TmpPath / "Compared.json").read_bytes())
+    assert Report["full_semantics_verified"] is False
+    assert Report["native_acceptance"] is Report["live_batch_verified"] is False

@@ -2327,6 +2327,22 @@
       "Exit": "Scoped production collector prioritizes security and executable source, retains complete small changes, deduplicates available planning snapshots, and passes current-head CI and configured review; hosted spending quality remains separately measured",
       "Blocker": "Current-head CI, configured review and hosted cost verification pending; native project access lacks read:project",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/455"
+    },
+    {
+      "Id": "SolidWorksNativeSemanticRepair",
+      "Name": "Repair native feature and sketch semantic verification",
+      "Status": "active",
+      "Owner": "Codex /root",
+      "Agent": "Codex /root",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A14"],
+      "Source": "Documentation/Changes/Research/Automation/SolidWorksSemanticProjection.md",
+      "Branch": "codex/solidworks-native-semantics",
+      "Exit": "Recorded P03 and generated polygon candidates pass fresh controlled native semantic verification and process regressions retain negative coverage",
+      "Blocker": "Current revision verification and hosted review pending; native project connector unavailable",
+      "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
+      "DeliveryPR": ""
     }
   ],
   "Dependencies": {

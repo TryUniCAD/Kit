@@ -1,6 +1,8 @@
 import math
 import re
 
+from NativeAcceptance.SolidWorksProjection import FeatureType, SketchProjection, ExtrudeDirection
+
 
 def Vector(value):
     return [value.x, value.y, value.z]
@@ -75,7 +77,7 @@ def Reference(ref, entities):
     return {"kind": "point", "owner": entity["owner"], "geometry": {"point_mm": point}, "construction": False, "fixed": False}
 
 
-def SketchSemantics(sketch, document, names, gaps):
+def SketchSemantics(sketch, document, names, gaps, application):
     planes = {item.id: item for item in document.support_planes}
     plane = planes.get(sketch.support_plane_id)
     if plane is None:
@@ -108,10 +110,13 @@ def SketchSemantics(sketch, document, names, gaps):
         gaps.append("sketch:" + sketch.name + ":support_binding")
     if sketch.attributes.get("unresolved"):
         gaps.append("sketch:" + sketch.name + ":unresolved")
-    return {"name": sketch.name, "frame": {"origin_mm": Vector(plane.transform.origin), "x_axis": Vector(plane.transform.x_axis), "y_axis": Vector(plane.transform.y_axis)}, "support": support, "entities": [item for item in entities.values() if item is not None], "constraints": relations}
+    inventory = [item for item in entities.values() if item is not None]
+    if application == "solidworks":
+        inventory, relations = SketchProjection(sketch, entities, relations, gaps)
+    return {"name": sketch.name, "frame": {"origin_mm": Vector(plane.transform.origin), "x_axis": Vector(plane.transform.x_axis), "y_axis": Vector(plane.transform.y_axis)}, "support": support, "entities": inventory, "constraints": relations}
 
 
-def ExtrudeSemantics(item, document, names, gaps):
+def ExtrudeSemantics(item, document, names, gaps, application):
     from interchange.Features.FeatureDistExt import DistanceExtrude
     from interchange.Features.FeatureExtrude import ExtrudeFeature
 
@@ -144,7 +149,7 @@ def ExtrudeSemantics(item, document, names, gaps):
         gaps.append("feature:" + item.name + ":length_binding")
     if definition.offset is not None or definition.draft_angle is not None or angles:
         gaps.append("feature:" + item.name + ":parameter_roles")
-    direction = None if definition.direction is None else [(-1 if definition.reversed else 1) * value for value in Vector(definition.direction)]
+    direction = ExtrudeDirection(item, document) if application == "solidworks" else None if definition.direction is None else [(-1 if definition.reversed else 1) * value for value in Vector(definition.direction)]
     if direction is None:
         gaps.append("feature:" + item.name + ":direction")
     return {**common, "length_mm": Scalar(definition.length), "end_condition": str(definition.end_condition), "direction": direction, "side_mode": "one_sided", "taper_rad": Scalar(definition.draft_angle) if definition.draft_angle else 0.0, "start_offset_mm": Scalar(definition.offset) if definition.offset else 0.0, "bindings": {"length": length_binding, "taper": None, "start_offset": None}}
@@ -166,17 +171,17 @@ def NeutralSemantics(document, application):
     features = []
     sketch_ids = {item.id for item in document.sketches}
     for item in document.feature_timeline:
-        native_type = item.attributes.get("native_type", "")
+        native_type = FeatureType(item) if application == "solidworks" else item.attributes.get("native_type", "")
         if item.sketch_id in sketch_ids and item.operation is None:
             row = {"name": item.name, "kind": "sketch"}
         elif isinstance(item.definition, (DistanceExtrude, ExtrudeFeature)):
-            row = ExtrudeSemantics(item, document, names, gaps)
+            row = ExtrudeSemantics(item, document, names, gaps, application)
         elif application == "solidworks" and native_type == "RefPlane":
             plane = next((value for value in document.support_planes if value.attributes.get("native_object_id") == item.attributes.get("native_object_id")), None)
             if plane is None or not plane.attributes.get("principal"):
                 gaps.append("feature:" + item.name + ":constructed_plane")
             continue
-        elif application == "solidworks" and native_type in ("OriginProfileFeature", "HistoryFolder", "CommentsFolder", "FavoriteFolder", "SelectionSetFolder", "SensorFolder", "DetailCabinet", "MaterialFolder", "SolidBodyFolder", "SurfaceBodyFolder", "FtrFolder", "EqnFolder", "Attribute", "ICEFolder", "DocsFolder", "NotesAreaFtrFolder", "EnvFolder", "AmbientLight", "DirectionLight", "InkMarkupFolder", "AnnotationView", "NotesArea"):
+        elif application == "solidworks" and native_type in ("OriginProfileFeature", "HistoryFolder", "CommentsFolder", "FavoriteFolder", "SelectionSetFolder", "SensorFolder", "DetailCabinet", "MaterialFolder", "SolidBodyFolder", "SurfaceBodyFolder", "FtrFolder", "EqnFolder", "Attribute", "ICEFolder", "DocsFolder", "NotesAreaFtrFolder", "EnvFolder", "AmbientLight", "DirectionLight", "InkMarkupFolder", "AnnotationView", "NotesArea", "ExplodedViewsFolder"):
             continue
         else:
             gaps.append("feature:" + item.name + ":definition:" + type(item.definition).__name__)
@@ -192,4 +197,4 @@ def NeutralSemantics(document, application):
         gaps.append("assembly")
     if len(document.configurations) > 1 or any(item.configuration_states for item in document.feature_timeline):
         gaps.append("configuration_states")
-    return {"schema": 1, "features": features, "sketches": [SketchSemantics(item, document, names, gaps) for item in document.sketches], "parameters": parameters, "gaps": gaps}
+    return {"schema": 1, "features": features, "sketches": [SketchSemantics(item, document, names, gaps, application) for item in document.sketches], "parameters": parameters, "gaps": gaps}

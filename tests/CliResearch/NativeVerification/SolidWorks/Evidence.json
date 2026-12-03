@@ -1,0 +1,24 @@
+{
+  "tested_revision": "6f96374e410e08f3c2d5c1693880140e071d35ae",
+  "executable_build": "34.4.1.1011",
+  "scope": "Recorded native rebuilt observations for process comparison regressions only",
+  "native_acceptance": false,
+  "observations": {
+    "Rectangle": {
+      "native_source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+      "full_observation_sha256": "cb74b4a97b82c28bfcff9314a608d0a396df8a12fd69c38143118203cdf83365",
+      "snapshot_sha256": "8e3b54e9fa60dcd185e460c90f0943c48e7f4ce8c7161c7ecaed758b355e61b2",
+      "application_build": "34.4.1",
+      "load_errors": [],
+      "load_warnings": []
+    },
+    "Polygon": {
+      "native_source_sha256": "90f5ae5cd18d7882c8e1f789a13f303c72b8a6fc3824688a450409244caa54ad",
+      "full_observation_sha256": "3e60a363a3419004a2eca0cebae31e32e7e63799826e01cbaa24d324c9dfe58f",
+      "snapshot_sha256": "d242f407ad94daf44b1c18af58b0a0f56a74eb696ef9e422f410b0721ad2c293",
+      "application_build": "34.4.1",
+      "load_errors": [],
+      "load_warnings": []
+    }
+  }
+}

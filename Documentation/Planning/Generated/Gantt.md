@@ -189,6 +189,8 @@ flowchart LR
   PrQueueTimingProbe20261203["PrQueueTimingProbe20261203: Measure unchanged PR CI and merge-queue paths after native shard expansion"]
   NativeQueueFanout20261203["NativeQueueFanout20261203: Shorten native queue work through eight-way exact-once sharding"]
   ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
+  SolidWorksNativeSemanticRepair["SolidWorksNativeSemanticRepair: Repair native feature and sketch semantic verification"]
+  A14 --> SolidWorksNativeSemanticRepair
 ```
 
 Source gates and detailed child prerequisites remain binding.
