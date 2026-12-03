@@ -1807,9 +1807,18 @@
         "Status": "in progress",
         "Scope": "Reconcile accepted source and planning histories, preserve strict source guards and organize seven new promotion change entries into focused folders; preserve unqualified archive generation and strict public measurement/source-extension refusals and require both complete source-attribute modules in PR conversion preflight",
         "Evidence": "Documentation/Changes/Fusion/Readers/FusionClosureMainIntegration.md",
-        "Blocker": "Fresh current-head CI and configured review plus complete native queue acceptance; native project synchronization unavailable; native CAD acceptance remains separate",
+        "Blocker": "Approved nine-workflow Actions event policy20467 is active and verified by separate readback; fresh published-head CI and configured approval plus native merge-group acceptance remain required; native project synchronization unavailable",
         "Verification": "233 composed SDK reader cases pass22.93s; wider installed CLI/SDK run78 passed and3 stale measurement expectations failed in80.19s; repaired complete source-attribute directory7 passed18.20s;73 CI phase/aggregation processes passed4.27s; path policy and19 planning views pass; native acceptance unchanged",
-        "Receipt": "Documentation/Changes/Fusion/Readers/FusionClosureMainIntegration.json"
+        "Receipt": "Documentation/Changes/Fusion/Readers/FusionClosureMainIntegration.json",
+        "PolicyEvidence": "Documentation/Gotchas/Ci/Scheduling/GitHubTargetEventPolicyBlocksAggregation.md",
+        "PreviousPolicyBlocker": "GitHub default public-repository pull_request_target policy blocks all nine trusted metadata workflows during startup, including required CI Agg. Head dcb0e0c2ffbecb98a73ad5c7c192f34d7442103b has63 passing visible checks and current approval; auto-merge enabled but no queue entry. Explicit authorization is required for a narrowly scoped Actions event policy; all existing CI and queue gates remain enabled.",
+        "ActionsPolicy": {
+          "Id": 20467,
+          "ApprovedOn": "2026-12-03",
+          "Status": "active; creation and separate GET verified",
+          "Evidence": "Documentation/Changes/Ci/Scheduling/TrustedMetadataEventPolicy.md",
+          "Scope": "Exact nine existing metadata workflow paths; only pull_request_target and merge_group; no branch protection or CI/queue gate changes"
+        }
       }
     },
     {
