@@ -59,6 +59,8 @@ The corrected collector records authored contour ownership separately from suppo
 See [the native profile gotcha](../../../../Gotchas/Research/Workers/Verification/FaceSupportedSketchRegions.md).
 The [source-bound evidence and verifier](../../../../../re/automation/Acceptance/CatalogueResident20261203/README.md) retain the original CAD files, receipts, controls and controller results.
 Later cancellation and memory-lifetime repairs have separate process regression evidence; the recorded native campaign remains bound to its stated source revision.
-See [the reader ownership gotcha](../../../../Gotchas/Research/Supervisor/ResidentReaderOwnsDecoderLifetime.md).
+All 13 pinned reader compatibility checks passed at `9fe5a9f61dfa5d8bb2ec20c702316d8aa9799b9c`, including the actual installed-command controller probe, startup budget, abandoned claims and active pool pause.
+The native repeat at that revision refused an occupied shared oracle after three attempts and verified no native samples; it is retained as a blocked outcome rather than acceptance.
+See [the reader ownership gotcha](../../../../Gotchas/Research/Supervisor/Readers/ResidentReaderOwnsDecoderLifetime.md).
 Current-head hosted CI, configured review and merge-group acceptance remain separate gates.
 Task `SolidWorksCatalogueResident` records ownership, dependencies and the exit condition in [planning links](../../../../Planning/Links.json).

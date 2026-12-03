@@ -17,6 +17,8 @@ The full command returned exit 2, `coverage_incomplete`, with no supervisor fail
 All 70 native reads retained unresolved evidence.
 This is a discovery baseline, not held-out qualification or production writer acceptance.
 Later cancellation and startup-budget repairs retain their own process regressions; this native campaign is bound to the revision above.
+At `9fe5a9f61dfa5d8bb2ec20c702316d8aa9799b9c`, all 13 pinned reader process checks passed, including eight actual controller rescans with ordinary SDK parity, active pause and abandoned-claim handling, fresh resume, startup budget enforcement and explicit reserve handling.
+The repeat native authoring smoke at that revision was blocked by the shared oracle's other owner after three attempts; it accepted no native samples.
 
 ## Retained files
 
@@ -29,6 +31,8 @@ Every archive member was checked: only text records, controller SQLite state, ve
 `NativeAcceptance.json` contains the native roster, exact hashes, independent decoder parity, unresolved reasons and six negative-check outcomes.
 `RescanAcceptance.json` records the independent controller probe.
 `TaskRecordHistory.json` preserves the full task records moved out of the bounded planning input.
+`FinalProcessVerification.json` and `FinalRescanAcceptance.json` retain the final process suite and controller results.
+`BlockedNativeRepeat.tar.xz` and its manifest retain the refused native repeat separately from accepted evidence.
 `EarlierRejectedEvidence.tar.xz` and its separate manifest retain the original rejected face-supported-circle case and occupied-oracle control reports from revision `d1f65e8d9c94905d2bb23a1905c0afa5d41c0916`; they are not substituted for successful evidence.
 
 ## Reproduce verification

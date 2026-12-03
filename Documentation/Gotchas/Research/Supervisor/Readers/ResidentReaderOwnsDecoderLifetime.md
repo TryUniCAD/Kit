@@ -16,4 +16,4 @@ Reject out-of-range totals and preserve the user's saved configuration.
 
 Real Windows process probes exercised active pause, an abandoned queued worker, healthy later work, a new resumed reader, startup budget refusal, ordinary shutdown, reserve overrides and overflow refusal.
 The complete suite includes these process probes under `tests/CliResearch/ReaderSession/`.
-See the [delivery entry](../../../Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md) for revision-bound campaign evidence and limitations.
+See the [delivery entry](../../../../Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md) for revision-bound campaign evidence and limitations.
