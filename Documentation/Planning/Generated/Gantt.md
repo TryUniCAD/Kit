@@ -83,7 +83,6 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
-  CodeQualityRuntime20261203["CodeQualityRuntime20261203: Repair confirmed scene probe and optimized verification failures"]
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
   ReviewerCoverage --> ReviewerCompleteInputs20261129
   CaptureRpcRecovery["CaptureRpcRecovery: Count SOLIDWORKS RPC recovery independently of unrelated retries"]
@@ -182,6 +181,8 @@ flowchart LR
   A05c-FusionOffsetReader20261127["A05c-FusionOffsetReader20261127: Bounded signed offset circular SDK and CLI reader"]
   QueueEarlyRegression20261201["QueueEarlyRegression20261201: Catch recurring queue regressions on PRs and shorten Linux shard workloads"]
   A16-ConversionContracts20261202["A16-ConversionContracts20261202: Run serialization and conversion compatibility before queue enrollment"]
+  QueueScannerConcurrency20261203["QueueScannerConcurrency20261203: Start independent queue security scans alongside test planning"]
+  CodeQualityRuntime20261203["CodeQualityRuntime20261203: Repair confirmed scene probe and optimized verification failures"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
