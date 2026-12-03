@@ -52,7 +52,7 @@ async function SelectBudget(Github, Context, Logger) {
     Enabled && (await ReadExpansion(Github, Context.repo, Logger));
   const RuntimeEnabled = Enterprise || Expanded;
   const AuditRuns = Expanded && (await ReadAuditRuns(Github, Context.repo));
-  const Count = Expanded && !AuditRuns ? 5 : 4;
+  const Count = Enterprise ? 8 : Expanded && !AuditRuns ? 5 : 4;
   Logger.setOutput(
     "native",
     JSON.stringify(

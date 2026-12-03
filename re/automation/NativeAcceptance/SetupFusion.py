@@ -70,14 +70,15 @@ def SetupFusion(root):
         while time.monotonic() < deadline:
             try:
                 ready = ReadJson(Endpoint() / "ready.json")
-                if (
-                    ready.get("pid") == process.pid
-                    and ApiStatus("fusion")["status"] == "available"
-                ):
-                    process.wait(timeout=30)
-                    return
             except FileNotFoundError:
-                pass
+                ready = None
+            if (
+                ready is not None
+                and ready.get("pid") == process.pid
+                and ApiStatus("fusion")["status"] == "available"
+            ):
+                process.wait(timeout=30)
+                return
             if process.poll() is not None:
                 return
             time.sleep(0.25)

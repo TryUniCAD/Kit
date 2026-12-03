@@ -98,7 +98,6 @@ def RunSamples(root, request, directory):
 
 # replies replay exact saved artifacts after reconnect instead of rerunning the vendor process
 def EmitReply(request, revision, directory):
-    report = directory / "Report.json"
     artifacts = []
     total = 0
     for relative in ReadJson(directory / "State.json")["artifacts"]:
