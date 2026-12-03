@@ -23,4 +23,5 @@ it does not establish native CAD acceptance.
 [Failed candidate evidence](https://github.com/TryUniCAD/Kit/actions/runs/47204358769/job/144604396071).
 Local CLI and phase verification passed 64 cases. The new path-refusal process
 case plus CodeQL policy and phase compatibility passed 44 cases. Formatting and
-planning freshness pass. Current-head remote verification remains pending.
+planning freshness pass. The strict Zizmor audit passes after documenting the
+scanner metadata read permissions. Current-head remote verification remains pending.
