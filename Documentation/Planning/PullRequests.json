@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-01",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Reconciled recorded forge observations from both merge parents; PreviousObservation retains incoming revision-bound metadata where newer timestamped branch observations differed. Individual observations are checkpoints, not current readiness or acceptance evidence. PR 397 alone refreshed on 2026-12-02 before the documented main integration; other observations retain their original times. PRs 397 and 441 refreshed on 2026-12-02 before the documented #441 integration; all other entries retain their own observation times. PR435 refreshed on 2026-12-03 for its isolated CycloneDX queue repair; all other observations retain their recorded dates.",
+  "Purpose": "Reconciled recorded forge observations from both merge parents; PreviousObservation retains incoming revision-bound metadata where newer timestamped branch observations differed. Individual observations are checkpoints, not current readiness or acceptance evidence. PR 397 alone refreshed on 2026-12-02 before the documented main integration; other observations retain their original times. PRs 397 and 441 refreshed on 2026-12-02 before the documented #441 integration; all other entries retain their own observation times. PR435 refreshed on 2026-12-03 for its isolated CycloneDX queue repair; all other observations retain their recorded dates. PR451 refreshed on 2026-12-03 after PR435 merged; other observations retain their recorded dates.",
   "PullRequests": [
     {
       "number": 409,
@@ -2083,6 +2083,22 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-01"
+    },
+    {
+      "number": 451,
+      "title": "chore(deps-dev): bump checkov from 3.4.8 to 3.4.11",
+      "url": "https://github.com/TryUniCAD/Kit/pull/451",
+      "author": "dependabot",
+      "headBranch": "dependabot/uv/checkov-3.4.11",
+      "headSha": "93fb1903f4e55ec0c35bcafd24954e25ed7d34e6",
+      "baseBranch": "main",
+      "baseSha": "9b7e29207209788935cc5cab29f627a40d3f1715",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-03",
+      "reviewDecision": "review-required",
+      "checksState": "pending",
+      "queueState": "Dependabot refreshed against accepted main; current-head validation and approval pending"
     }
   ]
 }

@@ -2194,7 +2194,7 @@
     {
       "Id": "SbomCliQueue20261203",
       "Name": "Repair locked CycloneDX command compatibility before queue enrollment",
-      "Status": "active",
+      "Status": "complete",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
       "Runner": "OpenAI",
@@ -2205,11 +2205,11 @@
       "Branch": "fix/cyclonedx-queue-20261203",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/435",
       "Exit": "Locked runtime SBOM generation passes on PRs and both unchanged heavy scanner gates pass on the queue candidate before merge",
-      "Blocker": "Current-head verification and native queue acceptance pending; native project synchronization unavailable without read:project",
+      "Blocker": "Native project synchronization pending without read:project; bounded repository repair is merged",
       "RejectedCandidate": "443e686e988d150f1b8d8234c9c503619f80045b",
       "Failure": "CycloneDX SBOM and Grype reject removed --outfile argument before scanning",
-      "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/47071975064/job/144134096451",
-      "Verification": "Pinned uv 0.12.5 and Python 3.11.15 installed cyclonedx-bom 9.0.0 from the frozen lock; shared production script generated schema-validated CycloneDX 1.6 JSON with the locked runtime component in 3.46 seconds",
+      "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/47080788970/job/144168953492",
+      "Verification": "All 74 PR checks and configured approval passed on accepted head; CycloneDX SBOM, Grype, complete tests and native queue acceptance passed on the actual merged candidate",
       "LocalPolicyChecks": "Not run: automatic approval review rejected the local policy-test invocation as prohibited unit tests; existing remote CI remains enabled",
       "ApprovalRefresh": {
         "PreviousHead": "06ecf9a47d561b2f7796a796445cda041309728b",
@@ -2222,7 +2222,30 @@
         "IntegratedMain": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
         "Reason": "PR453 added independent queue admission and PR policy validation; preserve both new PR gates and both planning claims",
         "Remaining": "Fresh integrated-head CI and approval; complete queue acceptance remains required"
-      }
+      },
+      "AcceptedHead": "70c11253bcb0321cf82d78c30cab96c32c72551e",
+      "Acceptance": "https://github.com/TryUniCAD/Kit/actions/runs/47080788970/job/144168953492",
+      "AcceptedRevision": "9b7e29207209788935cc5cab29f627a40d3f1715",
+      "FailureEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/47071975064/job/144134096451"
+    },
+    {
+      "Id": "CheckovQueue20261203",
+      "Name": "Integrate the Checkov dependency update after accepted SBOM repair",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "Dependencies": ["SbomCliQueue20261203"],
+      "Source": "Documentation/Changes/Ci/Security/CheckovQueueIntegration.md",
+      "Branch": "fix/checkov-queue-20261203",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/451",
+      "IntegrationBase": "9b7e29207209788935cc5cab29f627a40d3f1715",
+      "PreviousHead": "2efacc616c8c1a92e04d68ff9a269f18117bc064",
+      "Exit": "Checkov 3.4.11 and its required locked dependencies preserve accepted scanner compatibility and pass fresh PR gates and complete native queue acceptance",
+      "Blocker": "Fresh checks and current-head approval pending; native project synchronization unavailable without read:project",
+      "Verification": "Pinned uv 0.12.5 validates all 205 locked packages; frozen Python 3.11.15 installation reports Checkov 3.4.11; shared production SBOM script passes in 3.33 seconds and emits validated CycloneDX 1.6 JSON with its locked runtime component; lock bytes match refreshed Dependabot head exactly",
+      "RefreshedDependabotHead": "93fb1903f4e55ec0c35bcafd24954e25ed7d34e6"
     }
   ],
   "Dependencies": {

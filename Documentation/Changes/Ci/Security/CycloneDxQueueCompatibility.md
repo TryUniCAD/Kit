@@ -32,3 +32,7 @@ PR #453 subsequently moved independent queue scans behind shared workload admiss
 That main integration retains both PR policy validation and SBOM CLI compatibility, both task claims and regenerated planning views.
 The two SBOM consumers keep their shared script and inherit the independent admission dependency.
 Fresh integrated-head checks, approval and complete queue acceptance remain pending.
+
+PR #435 merged as `9b7e29207209788935cc5cab29f627a40d3f1715` from approved head `70c11253bcb0321cf82d78c30cab96c32c72551e` after all 74 PR checks passed.
+The actual merged candidate passed CycloneDX SBOM, Grype, the complete test suite and [native queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/47080788970/job/144168953492).
+The bounded scanner compatibility repair is complete; native project synchronization remains pending.

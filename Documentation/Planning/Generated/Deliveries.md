@@ -127,3 +127,4 @@ Observed 2026-12-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#439](https://github.com/TryUniCAD/Kit/pull/439) | fix: preserve directory conflicts during bundle overwrite | Stephen316 | codex/swarm-shared-sdk-cli-20261201 → main |
 | [#438](https://github.com/TryUniCAD/Kit/pull/438) | docs: record reader writer swarm delivery | Stephen316 | codex/swarm-reader-writer-registers → main |
 | [#432](https://github.com/TryUniCAD/Kit/pull/432) | fix(review): complete budget-sized diff assessments with scoped approval | jdharcourt | fix/review-budget-completion-20261130 → main |
+| [#451](https://github.com/TryUniCAD/Kit/pull/451) | chore(deps-dev): bump checkov from 3.4.8 to 3.4.11 | dependabot | dependabot/uv/checkov-3.4.11 → main |
