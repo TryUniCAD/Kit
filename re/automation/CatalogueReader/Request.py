@@ -15,14 +15,17 @@ def request_session(directory, session):
     seconds = min(1200, packet["stop_at"] - time())
     if seconds <= 0:
         raise ValueError("resident reader request deadline expired")
-    request = directory / "Requests" / uuid4().hex
-    request.mkdir(mode=0o700)
-    write_private(request / "Request.json", {"session": str(session)})
+    name = f"{uuid4().hex}.json"
+    request = directory / "Requests" / name
+    response_path = directory / "Responses" / name
+    write_private(request, {"session": str(session)})
     deadline = monotonic() + seconds
     while monotonic() < deadline:
-        response_path = request / "Response.json"
         if response_path.is_file():
-            response = read_bounded(response_path, 8192)
+            try:
+                response = read_bounded(response_path, 8192)
+            finally:
+                response_path.unlink(missing_ok=True)
             if response.get("status") != "ok":
                 raise ValueError(response.get("error", "resident reader request failed"))
             if response.get("pid") != endpoint["pid"] or response.get("sdk_revision") != endpoint["sdk_revision"]:

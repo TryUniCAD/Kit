@@ -23,7 +23,7 @@ from Sessions import write_private
 
 
 # accepted native samples automatically continue through deterministic public decoding
-def RunDecode(SessionPath):
+def RunDecode(SessionPath, ResultPath=None):
     PacketValue, Execution = read_session(SessionPath)
     JobValue = PacketValue["job"]
     if (
@@ -53,7 +53,7 @@ def RunDecode(SessionPath):
                 "size_bytes": len(RawValue),
             }
     write_private(
-        SessionPath / "result.json",
+        SessionPath / "result.json" if ResultPath is None else ResultPath,
         {
             "outcome": "completed",
             "reason": "recorded deterministic reader results for accepted native samples",

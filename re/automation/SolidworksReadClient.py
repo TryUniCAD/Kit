@@ -11,11 +11,13 @@ MAX_FRAME_BYTES = 8 * 1024 * 1024
 
 
 class SolidworksReadClient:
-    def __init__(self, root, *, manifest=None, timeout=1200, inference_root=None):
+    def __init__(self, root, *, manifest=None, timeout=1200, inference_root=None, on_process=None, on_close=None):
         self.root = Path(root).resolve()
         self.manifest = manifest
         self.inference_root = inference_root
         self.timeout = timeout
+        self.on_process = on_process
+        self.on_close = on_close
         self.process = None
         self.executor = None
         self.errors = None
@@ -41,6 +43,12 @@ class SolidworksReadClient:
                 self.process = WindowsReaderProcess(arguments, self.root, self.errors)
             else:
                 self.process = subprocess.Popen(arguments, cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.errors, text=True, encoding='utf-8', bufsize=1, start_new_session=True)
+            if self.on_process is not None:
+                try:
+                    self.on_process()
+                except BaseException:
+                    self.kill()
+                    raise
             self.ready = self.receive()
             if self.ready.get('status') != 'ready' or self.ready.get('protocol') != 1 or self.ready.get('reader_initializations') != 1:
                 raise ValueError('the SOLIDWORKS reader did not initialize its session protocol')
@@ -161,6 +169,8 @@ class SolidworksReadClient:
                 pass
 
     def close(self):
+        if self.on_close is not None:
+            self.on_close()
         process, self.process = self.process, None
         try:
             if process is not None:

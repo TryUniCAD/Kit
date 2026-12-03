@@ -13,4 +13,6 @@ The verifier requires one closed contour, its exact nonconstruction entity ident
 It retains the existing geometry, parameter, body and lifecycle checks.
 
 The vendor documents [sketch regions](https://help.solidworks.com/2023/english/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.ISketch~GetSketchRegions.html) and [sketch contours](https://help.solidworks.com/2022/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISketch~GetSketchContours.html?format=P&value=) as separate inventories.
-Fresh native verification of the corrected collector remains required.
+Fresh native verification at `681691cbeb88232819caaa7998301c188a0bfce1` accepted the corrected collector through baseline, rebuild, parameter edits, restoration, units and basis variants, and independent process reopening.
+The complete native verifier rejected missing or extra contours, incorrect or construction entity ownership, and incorrect region count or area in six separately marked negative evidence copies.
+See the [retained campaign](../../../../../re/automation/Acceptance/CatalogueResident20261203/README.md).

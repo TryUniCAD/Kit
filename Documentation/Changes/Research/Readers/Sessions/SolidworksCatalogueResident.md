@@ -18,6 +18,10 @@ Each accepted worker result records its reader identity and request ID.
 Individual invocation records remain under `ReaderSessions/`.
 Pause and exit close the owned reader.
 Resume creates a new reader against the same required source revision.
+The normal catalogue pause drains active claims; an explicit supervisor pool pause cancels its live claim and stops the owned reader.
+Queued requests require a live matching worker and controller claim.
+Results remain staged until source, deadline and claim checks pass.
+Acknowledged requests leave the active mailbox, so completed work is not rescanned on every poll.
 
 ## Boundaries
 
@@ -26,6 +30,9 @@ Workers retain their ordinary controller sessions, input fingerprints, result va
 Only scheduled SOLIDWORKS rescan and capture-decoding jobs inside the owned supervisor sessions can reach the reader.
 Requests retain their controller deadlines.
 The resident process retains each active decoder runner's memory limit and records its separate peak memory.
+Initialization is measured before the ready frame.
+The derived supervisor config reserves the resident cap in addition to the effective user reserve.
+Worker adaptive memory history continues to describe proxy processes; the separate reservation is deliberately conservative.
 SDK, format-data, reader-tool, research-source or checkout revision drift stops the reader.
 There is no automatic process restart or fallback after a fatal failure.
 Saved supervisor configuration remains unchanged; each invocation uses a derived private registry.
@@ -37,11 +44,21 @@ Reader reuse does not establish support for additional CAD features or qualify n
 
 ## Verification
 
-Combined installed-command process checks and licensed native workflow verification are pending.
-The first combined revision passed eight real P03 controller rescans with ordinary SDK output parity and one reader initialization.
-Its complete discovery authoring run reached all eight executable cases and exposed a face-supported circle region-count mismatch.
-The collector now records authored contour ownership separately from support-face regions.
-The existing geometry, area and lifecycle assertions remain enforced.
+At source revision `681691cbeb88232819caaa7998301c188a0bfce1`, ten reader process checks passed.
+Eight real P03 controller rescans matched independent ordinary SDK hashes through one reader, with a measured peak of 144064512 bytes and clean shutdown.
+The fresh-process discovery authoring run accepted all eight executable native cases and all 70 saved CAD archives.
+Its eight decode jobs used reader PID 7548, one initialization and clean exit, with a measured peak of 243728384 bytes.
+Independent ordinary SDK reads matched all 70 recorded results.
+Six deliberately corrupted native evidence variants were rejected by the complete native verifier.
+
+The overall command returned exit 2 and `coverage_incomplete`: 575 feature entries lack authoring recipes and ten entries retain unresolved source semantics.
+These are eight distinct discovery cases serving ten feature entries, not a held-out qualification campaign.
+Native authoring acceptance does not qualify a Kit writer or establish portable semantic completeness.
+The original rejected face-supported-circle run and occupied-oracle controls remain separate from successful fresh-process evidence.
+The corrected collector records authored contour ownership separately from support-face regions while preserving geometry, area and lifecycle assertions.
 See [the native profile gotcha](../../../../Gotchas/Research/Workers/Verification/FaceSupportedSketchRegions.md).
+The [source-bound evidence and verifier](../../../../../re/automation/Acceptance/CatalogueResident20261203/README.md) retain the original CAD files, receipts, controls and controller results.
+Later cancellation and memory-lifetime repairs have separate process regression evidence; the recorded native campaign remains bound to its stated source revision.
+See [the reader ownership gotcha](../../../../Gotchas/Research/Supervisor/ResidentReaderOwnsDecoderLifetime.md).
 Current-head hosted CI, configured review and merge-group acceptance remain separate gates.
 Task `SolidWorksCatalogueResident` records ownership, dependencies and the exit condition in [planning links](../../../../Planning/Links.json).

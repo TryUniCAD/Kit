@@ -348,7 +348,7 @@ def RunSupervisor(
     try:
         LogPath = Directory / f"{Stage}Supervisor.log"
         with LogPath.open("ab" if Resume else "xb") as Log:
-            with ObserveCatalogue(Directory, LogPath, Log.tell()), CatalogueReader(Directory, SourceRoot, Config) as Reader:
+            with ObserveCatalogue(Directory, LogPath, Log.tell()), CatalogueReader(Directory, SourceRoot, Config, reserve=Reserve) as Reader:
                 Command = [
                     sys.executable,
                     "-B",
@@ -361,7 +361,7 @@ def RunSupervisor(
                     "--max-seconds",
                     str(MaxSeconds),
                     *AdviceArgs,
-                    *MemoryArgs,
+                    *(MemoryArgs if Reader.endpoint is None else []),
                     *HandoffArgs,
                     *PauseArgs,
                 ]

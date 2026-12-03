@@ -2338,13 +2338,13 @@
       "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md",
       "Branch": "codex/solidworks-catalogue-resident",
       "Exit": "One reader across catalogue rescans and capture decodes, receipt and output parity, cleanup and current combined workflow evidence",
-      "Blocker": "PR461 dependency; native workflow verification and current-head PR gates pending",
+      "Blocker": "PR461 dependency; final claim/budget process checks and current-head PR gates pending; portable feature semantics remain outside this integration",
       "ExternalResource": "Task owner alone uses the existing exclusive SOLIDWORKS oracle ownership protocol",
       "History": "re/automation/Acceptance/CatalogueResident20261203/TaskRecordHistory.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/462",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhORLaE",
       "Project": "https://github.com/orgs/TryUniCAD/projects/1",
-      "Verification": "d1f65e8d9c94905d2bb23a1905c0afa5d41c0916: 8 controller rescans share one SDK reader, match independent SDK hashes and shut down cleanly; initial native controls refused the occupied oracle; full authoring run in progress"
+      "Verification": "681691cbe: 10 reader process checks, 8 rescan parity jobs, 8 fresh-process native cases with 70 saved CAD archives and 8 same-reader decode receipts; no supervisor failures; 575 missing recipes and 10 unresolved feature entries retained; source-bound evidence in re/automation/Acceptance/CatalogueResident20261203"
     }
   ],
   "Dependencies": {

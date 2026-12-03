@@ -158,7 +158,7 @@ def run(session, resident=None):
         run_member(session, *read_session(session), resident=resident)
 
 
-def run_member(session, packet, execution, *, resident=None):
+def run_member(session, packet, execution, *, resident=None, result_path=None):
     job = packet["job"]
     inputs = packet["inputs"]
     options = job["options"]
@@ -238,7 +238,7 @@ def run_member(session, packet, execution, *, resident=None):
     else:
         raise ValueError("inference session does not match a registered job kind")
     write_private(
-        session / "result.json",
+        session / "result.json" if result_path is None else result_path,
         {
             "outcome": outcome,
             "reason": reason,

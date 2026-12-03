@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from Sessions import read_bounded, write_private
-from Supervisor import read_config
+from Supervisor import bound_memory_reserve, read_config
 
 
 def uses_solidworks(directory):
@@ -15,7 +15,7 @@ def uses_solidworks(directory):
     )
 
 
-def configure_reader(config_path, directory):
+def configure_reader(config_path, directory, reserve=None):
     config = read_config(config_path)
     registry = read_bounded(config["registry"], 16 * 1024 * 1024)
     selected = 0
@@ -32,10 +32,13 @@ def configure_reader(config_path, directory):
         selected += 1
     if not selected:
         raise ValueError("catalogue registry has no resident decoder runner")
+    base_reserve = config["reserved_memory_mib"] if reserve is None else bound_memory_reserve(reserve)
+    resident_reserve = max(limits.values())
+    combined_reserve = bound_memory_reserve(base_reserve + resident_reserve)
     registry_path = directory / "Registry.json"
     write_private(registry_path, registry)
     value = read_bounded(config_path)
-    value.update(state=str(config["state"]), registry=str(registry_path), controller=config["controller"])
+    value.update(state=str(config["state"]), registry=str(registry_path), controller=config["controller"], reserved_memory_mib=combined_reserve)
     target = directory / "Supervisor.json"
     write_private(target, value)
-    return target, config["state"] / "sessions", limits
+    return target, config["state"] / "sessions", limits, resident_reserve
