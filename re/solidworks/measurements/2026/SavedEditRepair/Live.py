@@ -68,15 +68,25 @@ def main():
                 for path in work.iterdir():
                     if path.is_file() and (path.suffix.lower() == '.sldprt' or path.name in ('request.json', 'response.json')):
                         shutil.copyfile(path, target / path.name)
-                print(json.dumps({'native_process': serial, 'status': result.get('status')}), flush=True)
+                print(json.dumps({'native_process': target.name, 'status': result.get('status')}), flush=True)
     verification.MeasureFile = retain
     samples = [{'path': str(path.relative_to(ROOT)), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'load': path.read_bytes} for path in paths]
+    reports = []
     try:
-        report = verification.VerifyBatch(ROOT, 'solidworks', samples, output / 'NativeVerification.json', local_only=True)
+        for offset in range(0, len(samples), 4):
+            batch = output / f'Batch{offset // 4 + 1:02}'
+            batch.mkdir()
+            report = verification.VerifyBatch(ROOT, 'solidworks', samples[offset:offset + 4], batch / 'NativeVerification.json', local_only=True)
+            reports.append(report)
+            print(json.dumps({'batch': batch.name, **{key: report.get(key) for key in ('status', 'full_semantics_verified', 'controls_healthy', 'sources_unchanged', 'error')}}), flush=True)
+            if report['status'] != 'passed':
+                break
     finally:
         verification.MeasureFile = original
-    print(json.dumps({key: report.get(key) for key in ('status', 'full_semantics_verified', 'controls_healthy', 'sources_unchanged', 'error')}), flush=True)
-    return 0 if report['status'] == 'passed' and len(report['cases']) == 24 else 1
+    passed = len(reports) == 6 and all(report['status'] == 'passed' for report in reports)
+    summary = {'status': 'passed' if passed else 'failed', 'batches': len(reports), 'cases': sum(len(report['cases']) for report in reports), 'reports': reports}
+    (output / 'Summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
+    return 0 if passed else 1
 
 
 if __name__ == '__main__':
