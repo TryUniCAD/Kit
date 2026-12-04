@@ -1247,7 +1247,360 @@
       "trials_recorded": 10,
       "trials_requested": 10,
       "verified_trials_per_hour": 103.963
+    },
+    {
+      "batch_result_sha256": "cda20d4d34236b32fa59d389af2dfab1741c5540df82095af51fe85f258ba454",
+      "campaign_elapsed_seconds": 631.672,
+      "complete_trial_latency_seconds": {
+        "total_seconds": {
+          "median": 613.984,
+          "peak": 618.503
+        },
+        "verification_seconds": {
+          "median": 517.476,
+          "peak": 517.476
+        }
+      },
+      "complete_wave_stage_amortized_seconds_per_trial": {
+        "build_seconds": {
+          "median": 3.696,
+          "peak": 3.696
+        },
+        "checks_and_receipts_seconds": {
+          "median": 0.503,
+          "peak": 0.503
+        },
+        "preparation_wall_seconds": {
+          "median": 3.706,
+          "peak": 3.706
+        },
+        "reader_seconds": {
+          "median": 2.648,
+          "peak": 2.648
+        },
+        "total_seconds": {
+          "median": 25.771,
+          "peak": 25.771
+        },
+        "verification_seconds": {
+          "median": 21.561,
+          "peak": 21.561
+        },
+        "writer_and_staging_seconds": {
+          "median": 0.988,
+          "peak": 0.988
+        }
+      },
+      "complete_wave_stage_seconds": {
+        "build_seconds": {
+          "median": 88.692,
+          "peak": 88.692
+        },
+        "checks_and_receipts_seconds": {
+          "median": 12.072,
+          "peak": 12.072
+        },
+        "preparation_wall_seconds": {
+          "median": 88.948,
+          "peak": 88.948
+        },
+        "reader_seconds": {
+          "median": 63.542,
+          "peak": 63.542
+        },
+        "total_seconds": {
+          "median": 618.503,
+          "peak": 618.503
+        },
+        "verification_seconds": {
+          "median": 517.476,
+          "peak": 517.476
+        },
+        "writer_and_staging_seconds": {
+          "median": 23.712,
+          "peak": 23.712
+        }
+      },
+      "corpus_manifest_sha256": "c81b52223d30140a30a71fcfb7ba20734ee2d8251ee3ab645091a2f8a15cde7b",
+      "execution_mode": {
+        "batch_size": 24,
+        "comparison_workers": 32,
+        "files_per_builder": 12,
+        "files_per_editor": 8,
+        "files_per_reopen": 8,
+        "keep_ready": true,
+        "launch_offset_seconds": 3.0,
+        "workers": 6,
+        "writer_workers": 24
+      },
+      "host_utilization": {
+        "admission_wait_samples_by_reason": {
+          "author_cooldown": 0,
+          "ceiling": 0,
+          "commit": 271,
+          "cpu": 0,
+          "exit_wait": 0,
+          "memory": 0,
+          "native_retry_cooldown": 0,
+          "sharing_cooldown": 0,
+          "startup": 68
+        },
+        "affinity_logical_cpus": 20,
+        "commit_available_bytes_min": 4575694848,
+        "commit_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "commit_limit_bytes": {
+          "max": 36392415232,
+          "min": 36392415232
+        },
+        "commit_reserve_observations": {
+          "configured_bytes": 2147483648,
+          "minimum_headroom_above_configured_reserve_bytes": 2428211200,
+          "observed_seconds_below_configured_reserve": 0,
+          "sample_count_below_configured_reserve": 0
+        },
+        "commit_used_percent": {
+          "median": 72.175,
+          "peak": 87.427
+        },
+        "coverage": "sampled_in_campaign",
+        "covered_campaign_fraction": 0.999,
+        "covered_seconds": 631.022,
+        "cpu_gte_90_percent": {
+          "fraction_of_covered_time": 0.024,
+          "interval_count": 15,
+          "observed_seconds": 15.176
+        },
+        "cpu_or_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.024,
+          "interval_count": 15,
+          "observed_seconds": 15.176
+        },
+        "final_native_resource_estimates": [
+          {
+            "estimated_commit_bytes": 4362859520,
+            "estimated_cores": 0.77,
+            "estimated_working_set_bytes": 810951680,
+            "max_files": 16,
+            "operation": "author",
+            "startup_commit_bytes": 4429185024,
+            "startup_working_set_bytes": 3221225472,
+            "successful_peak_samples": 4
+          },
+          {
+            "estimated_commit_bytes": 2147483648,
+            "estimated_cores": 1.164,
+            "estimated_working_set_bytes": 2147483648,
+            "max_files": 1,
+            "operation": "control",
+            "startup_commit_bytes": 2147483648,
+            "startup_working_set_bytes": 2147483648,
+            "successful_peak_samples": 2
+          },
+          {
+            "estimated_commit_bytes": 3598740480,
+            "estimated_cores": 0.819,
+            "estimated_working_set_bytes": 749271040,
+            "max_files": 8,
+            "operation": "edit",
+            "startup_commit_bytes": 3221225472,
+            "startup_working_set_bytes": 2147483648,
+            "successful_peak_samples": 12
+          },
+          {
+            "estimated_commit_bytes": 321510400,
+            "estimated_cores": 0.608,
+            "estimated_working_set_bytes": 542213120,
+            "max_files": 8,
+            "operation": "reopen",
+            "startup_commit_bytes": 3221225472,
+            "startup_working_set_bytes": 2147483648,
+            "successful_peak_samples": 12
+          },
+          {
+            "estimated_commit_bytes": 2147483648,
+            "estimated_cores": 0.2,
+            "estimated_working_set_bytes": 2147483648,
+            "max_files": 0,
+            "operation": "standby",
+            "startup_commit_bytes": 2147483648,
+            "startup_working_set_bytes": 2147483648,
+            "successful_peak_samples": 1
+          }
+        ],
+        "installed_logical_cpus": 20,
+        "interval_count": 625,
+        "max_sampled_native_pids": 7,
+        "max_sampled_work_pids": 6,
+        "max_utilization_monitor_admitted_work": 6,
+        "physical_memory_bytes": 34244931584,
+        "physical_ram_available_bytes_min": 13141110784,
+        "physical_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "physical_ram_used_percent": {
+          "median": 58.474,
+          "peak": 61.626
+        },
+        "sampled_per_group_phase_peaks": {
+          "author:12": {
+            "maximum_simultaneous_sampled_pids": 2,
+            "median_per_pid_peak_commit_bytes": 3431063552.0,
+            "peak_observed_commit_bytes": 3490287616,
+            "sampled_pids": 4
+          },
+          "control:1": {
+            "maximum_simultaneous_sampled_pids": 1,
+            "median_per_pid_peak_commit_bytes": 257499136.0,
+            "peak_observed_commit_bytes": 258424832,
+            "sampled_pids": 2
+          },
+          "edit:8": {
+            "maximum_simultaneous_sampled_pids": 3,
+            "median_per_pid_peak_commit_bytes": 2754363392.0,
+            "peak_observed_commit_bytes": 2878992384,
+            "sampled_pids": 12
+          },
+          "reopen:8": {
+            "maximum_simultaneous_sampled_pids": 6,
+            "median_per_pid_peak_commit_bytes": 256159744.0,
+            "peak_observed_commit_bytes": 257208320,
+            "sampled_pids": 12
+          },
+          "standby:0": {
+            "maximum_simultaneous_sampled_pids": 1,
+            "median_per_pid_peak_commit_bytes": 797667328,
+            "peak_observed_commit_bytes": 797667328,
+            "sampled_pids": 1
+          }
+        },
+        "system_cpu_busy_percent": {
+          "median": 20.435,
+          "peak": 98.805
+        },
+        "telemetry_sha256": "e2d55e8155de84996eed7156fe8e8bd9f8d9d7aab351c448e640ef1a45ef092e",
+        "telemetry_summary_sha256": "e578097fdaad24242fcd1b76ed3b8f68ee00b28b68067d25a351ac217196cedb"
+      },
+      "label": "verified24",
+      "native_process_lifetimes": {
+        "incomplete_author_group_file_counts": [],
+        "intentional_force_stops_by_operation": {
+          "author": 4,
+          "edit": 12,
+          "measure": 2,
+          "reopen": 12,
+          "standby": 1
+        },
+        "lifetime_receipts_sha256": "ea34755e34e3fe55a46e9668f920577f26ce33428e2ed43e18b898dc8b0e19e1",
+        "maximum_active_native_including_standby": 7,
+        "maximum_active_native_workers": 6,
+        "observed_failure_reasons": {},
+        "requested_process_groups_without_lifetime_receipt": {},
+        "retained_documents_per_successful_session": {
+          "author": {
+            "12": 4
+          },
+          "edit": {
+            "8": 12
+          },
+          "measure": {
+            "1": 2
+          },
+          "reopen": {
+            "8": 12
+          },
+          "standby": {
+            "0": 1
+          }
+        },
+        "retry_starts_by_operation": {},
+        "sessions_without_final_worker_record": {},
+        "starts_by_operation": {
+          "author": 4,
+          "edit": 12,
+          "measure": 2,
+          "reopen": 12,
+          "standby": 1
+        },
+        "unconfirmed_exits_by_operation": {},
+        "worker_result_without_lifetime_receipt": {}
+      },
+      "native_verification": {
+        "batches_with_healthy_controls": 1,
+        "case_native_outcomes": {
+          "passed": 96
+        },
+        "case_semantic_outcomes": {
+          "passed": 96
+        },
+        "saved_edit_reopen_outcomes": {
+          "passed": 96
+        },
+        "verification_reports_sha256": [
+          "b0896cbb28b74e0699b14cae27e0177d4db15703221ba2c034e47707f001cf86"
+        ]
+      },
+      "run_revision": "7c572864bdaf99458c5ea483764df88877a9b869",
+      "run_status": "passed",
+      "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+      "trial_outcomes": {
+        "passed": 24
+      },
+      "trials_recorded": 24,
+      "trials_requested": 24,
+      "verified_trials_per_hour": 136.78,
+      "wave_finalization_workers": [
+        16
+      ]
     }
   ],
+  "receipt_finalization_replay": {
+    "benchmark_sha256": "bc3be4a038df3af81cf0e5283cbea0b51621b0e9f855c66f31606855a3783f26",
+    "byte_identical_clean_receipts_and_attachments": true,
+    "input_batch_sha256": "890e5938627012ba1361da1027190573d1aab51c5037a23402c82d650e837791",
+    "measurements": [
+      {
+        "elapsed_seconds": 39.47361970000202,
+        "host_busy_cores_mean": 2.3305249999999997,
+        "host_busy_cores_peak": 3.115,
+        "host_logical_cpus": 20,
+        "host_samples": 41,
+        "mode": "serial",
+        "passed_trials": 10,
+        "rejected_trials": [],
+        "selected_workers": 1
+      },
+      {
+        "elapsed_seconds": 5.4936487000086345,
+        "host_busy_cores_mean": 6.050999999999999,
+        "host_busy_cores_peak": 8.79,
+        "host_logical_cpus": 20,
+        "host_samples": 7,
+        "mode": "adaptive",
+        "passed_trials": 10,
+        "rejected_trials": [],
+        "selected_workers": 10
+      },
+      {
+        "elapsed_seconds": 6.1788157999981195,
+        "host_busy_cores_mean": 6.309428571428572,
+        "host_busy_cores_peak": 8.929,
+        "host_logical_cpus": 20,
+        "host_samples": 8,
+        "mode": "reject_corruption",
+        "passed_trials": 9,
+        "rejected_trials": [
+          4
+        ],
+        "selected_workers": 10
+      }
+    ],
+    "native_inputs_unchanged": true
+  },
   "schema_version": 1
 }

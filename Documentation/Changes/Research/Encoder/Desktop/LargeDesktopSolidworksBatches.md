@@ -41,6 +41,7 @@ All configurations ran separately on one Windows desktop with 20 logical process
 | 48 trials, shared memory estimate | 0/48 | 1108.4 | 0.0 | 17.7% | 93.8% | 52.3% | 59.0% | 11.1 |
 | 48 trials, per-operation estimate | 0/48 | 1148.0 | 0.0 | 21.6% | 92.4% | 56.8% | 67.3% | 5.1 |
 | Final ten matched trials | 10/10 | 346.3 | 104.0 | 22.7% | 78.0% | 56.5% | 63.0% | 0.0 |
+| 24 trials, parallel receipt checks | 24/24 | 631.7 | 136.8 | 20.4% | 98.8% | 58.5% | 61.6% | 15.2 |
 
 Each 48-trial workload repeated the same ten depths in sequence, building new files and new native reference parts for every trial. A single wave shares its verification interval across all trials. Dividing by 48 measures amortized service time. A median over that wave cannot describe variability across 48 independent verification runs.
 
@@ -48,10 +49,11 @@ Each 48-trial workload repeated the same ten depths in sequence, building new fi
 | --- | ---: | ---: | ---: | ---: |
 | Four working instances | 473.5 | 552.2 | 47.4 | 56.4 |
 | Final ten matched trials | 247.6 | 319.3 | 24.8 | 34.6 |
+| 24 trials, parallel receipt checks | 517.5 | 614.0 | 21.6 | 26.3 |
 
 The six-runner campaign passed all 40 native and readback comparisons. A monitoring call interrupted in-process receipt replay, leaving three completed trials. Fresh-process replay of the retained evidence later produced all ten pairs of receipts. The first 48-trial campaign stopped during authoring. Its failed native reference saves and null document creation remain recorded. See the [capacity measurements and native evidence](../../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Capacity.json), the [writer replay finding](../../../../Gotchas/Research/Workers/SolidWorks/Verification/DesktopMonitorWriterReplay.md) and the [reference save finding](../../../../Gotchas/Research/Workers/SolidWorks/Verification/ConcurrentNativeReferenceSave.md).
 
-The fastest uninterrupted campaign verified ten trials in 346.278 seconds. Its six-worker ceiling admitted three simultaneous working SOLIDWORKS instances plus standby. Each builder held up to five documents and each editor or fresh verifier held up to seven. The run started processes at least three seconds apart, allowed up to eight SDK writers and used adaptive comparison workers. Forty original cases, forty fresh saved-edit reopens and all twenty writer receipts passed on the matched SDK. All owned native sessions stopped without a retry. The lowest observed free physical memory was 11.82 GiB and the lowest available system commit was 2.54 GiB.
+The matched campaign verified ten trials in 346.278 seconds. Its six-worker ceiling admitted three simultaneous working SOLIDWORKS instances plus standby. Each builder held up to five documents and each editor or fresh verifier held up to seven. The run started processes at least three seconds apart, allowed up to eight SDK writers and used adaptive comparison workers. Forty original cases, forty fresh saved-edit reopens and all twenty writer receipts passed on the matched SDK. All owned native sessions stopped without a retry. The lowest observed free physical memory was 11.82 GiB and the lowest available system commit was 2.54 GiB.
 
 To reproduce that workload, pass the ten reference depths from the [serial trial timings](../../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Timings.json) to the batch command with the following options.
 
@@ -62,3 +64,9 @@ To reproduce that workload, pass the ten reference depths from the [serial trial
 The 48-trial workload with a shared estimate stopped when one completed editor did not have a confirmed exit. The version with per-operation estimates reached 12 simultaneous working instances and completed all 192 original edits. It proved 132 fresh saved-edit reopens in the timed run. Windows committed memory reached 98.42% while physical RAM peaked at 67.25%. A zero-error null open and multiple COM registration failures interrupted that campaign. The final matched run used the startup guard and larger initial commit budgets. Windows retained its system-managed paging file throughout. The benchmark SDK matches the full Git tree for `src` on main at `734bdc6c3` (`423bd396dba62d36dbc93e7830b166209ac0d1ea`).
 
 A separate repair run reopened the remaining 60 saved edits in 15 fresh groups, using two workers and four documents per group. It took 270.486 seconds, passed both stock controls and needed zero retries. An independent offline audit then passed all 48 trials in 32.177 seconds. It checked the 192 original cases, 192 saved reopens, 96 byte-reproduced writer outputs and independent geometry against four stock controls. The original timed campaign retains its failed result. See the [supplemental verification and audit](../../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Recovery.json).
+
+The 24-trial campaign completed 24 verified trials in 631.672 seconds. Peak concurrency was 6 working instances plus standby. It retained at least 12.24 GiB of physical RAM and 4.26 GiB of commit. CPU or physical RAM reached 90% for 15.2 measured seconds. All 48 builds, 96 original cases, 96 fresh reopens and 48 paired-role writer receipts passed. Preparation took 88.9 seconds with 88.7 for the native builds, 63.5 for reading and 23.7 for writing and staging. Verification took 517.5 seconds for the wave. Final geometry and receipt checks used 16 workers and took 12.1 seconds.
+
+The 24-trial wave used six working slots, 12 files per builder, eight per editor or reopen group, a three-second launch offset, up to 24 writers and up to 32 comparison workers. The ten reference depths repeat in their original order.
+
+On the same ten retained trials, receipt finalization took 39.474 seconds with one worker and 5.494 seconds with ten. All clean receipts and attachments were byte-identical. In a separate replay with a corrupted fourth trial, the other nine passed and the corrupted trial published zero receipts. These timings cover finalization alone.
