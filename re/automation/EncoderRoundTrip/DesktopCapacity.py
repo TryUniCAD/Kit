@@ -23,7 +23,7 @@ from WindowsResources import MemoryStatus
 GIB = 1024**3
 MEMORY_RESERVE = 2 * GIB
 INITIAL_INSTANCE_BYTES = 2 * GIB
-MIN_INSTANCE_BYTES = int(1.25 * GIB)
+REPRESENTATIVE_WORK_SAMPLES = 3
 OFFLINE_WORKER_BYTES = GIB // 2
 CPU_RESERVE = 1
 SAMPLE_SECONDS = 1
@@ -127,6 +127,7 @@ class DesktopCapacity:
             "memory_reserve_bytes": MEMORY_RESERVE,
             "cpu_reserve_cores": CPU_RESERVE,
             "initial_instance_working_set_bytes": INITIAL_INSTANCE_BYTES,
+            "representative_peak_samples": len(self.completed_work_peaks),
             "estimated_instance_working_set_bytes": self.instance_bytes,
             "sample_seconds": SAMPLE_SECONDS,
             "samples": self.samples,
@@ -185,13 +186,15 @@ class DesktopCapacity:
                     running_work += 1
                     work_cpu_now += used
             if running_work:
-                observed = max(0.6, min(self.allowed_cpus, work_cpu_now / running_work * 1.15))
+                observed = max(0.2, min(self.allowed_cpus, work_cpu_now / running_work * 1.15))
                 self.cpu_per_instance = self.cpu_per_instance * 0.75 + observed * 0.25
             peaks = [state[2] for state in self.processes.values() if state[1] == "work"]
-            if self.completed_work_peaks:
-                self.instance_bytes = max(MIN_INSTANCE_BYTES, int(max([*self.completed_work_peaks, *peaks]) * 1.25))
-            elif peaks:
-                self.instance_bytes = max(INITIAL_INSTANCE_BYTES, int(max(peaks) * 1.25))
+            known_peaks = [*self.completed_work_peaks, *peaks]
+            measured_estimate = int(max(known_peaks, default=0) * 1.25)
+            if len(self.completed_work_peaks) >= REPRESENTATIVE_WORK_SAMPLES:
+                self.instance_bytes = measured_estimate
+            else:
+                self.instance_bytes = max(INITIAL_INSTANCE_BYTES, measured_estimate)
             resource = {
                 "elapsed_seconds": round(now - self.time_started, 3), "host_busy_cores": busy_cores,
                 "total_physical_bytes": total, "available_physical_bytes": available,
@@ -212,9 +215,6 @@ class DesktopCapacity:
                 self.cpu_samples += 1
                 self.cpu_sum += busy_cores
                 self.cpu_peak = max(self.cpu_peak, busy_cores)
-            limit = self.limit()
-            if self.waiters and limit is not None:
-                self.admission_limited_samples[limit] += 1
             self.stream.write(json.dumps(resource, separators=(",", ":")) + "\n")
             self.stream.flush()
             self.condition.notify_all()
@@ -294,10 +294,10 @@ class DesktopCapacity:
         if self.latest["available_physical_bytes"] < MEMORY_RESERVE + self.instance_bytes + reserved:
             return "memory"
         usable_cores = max(1, self.allowed_cpus - CPU_RESERVE)
-        if self.admitted >= usable_cores:
-            return "cpu"
         busy = self.latest["host_busy_cores"]
-        if self.admitted and busy is not None and busy + (pending + 1) * self.cpu_per_instance > usable_cores:
+        if busy is None:
+            busy = 0 if self.single_group else self.cpu_per_instance * (self.admitted - pending)
+        if self.admitted and busy + (pending + 1) * self.cpu_per_instance > usable_cores:
             return "cpu"
         return None
 
@@ -337,7 +337,7 @@ class DesktopCapacity:
             self.processes[process.pid] = [process, kind, 0, None]
             self.max_tracked_work = max(self.max_tracked_work, sum(s[1] == "work" for s in self.processes.values()))
 
-    def untrack(self, process):
+    def untrack(self, process, *, representative=True):
         with self.condition:
             state = self.processes.pop(process.pid, None)
             if state is not None:
@@ -348,5 +348,5 @@ class DesktopCapacity:
                     self.measured_cpu_seconds[kind] = self.measured_cpu_seconds.get(kind, 0.0) + cpu_seconds
                 if values is not None:
                     peak = max(peak, values[2] or 0)
-                if kind == "work" and peak:
+                if kind == "work" and representative and peak:
                     self.completed_work_peaks.append(peak)

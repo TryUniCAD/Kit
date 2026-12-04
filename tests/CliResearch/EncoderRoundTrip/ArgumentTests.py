@@ -34,7 +34,7 @@ def CheckPoolLimit(TmpPath: FilePath) -> None:
         "--depth-mm",
         "2.37",
         "--workers",
-        "13",
+        "33",
     )
     assert Result.returncode == 1, Result.stderr
     assert "workers" in Result.stderr and "attempts" in Result.stderr

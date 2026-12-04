@@ -210,11 +210,11 @@ def run_batch(
     comparison_workers=None,
 ):
     batch_size = min(len(depths), 64) if batch_size is None else batch_size
-    workers = min(12, max(2, batch_size)) if workers is None else workers
-    if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 64 and 1 <= workers <= 12 and 1 <= attempts <= 3):
-        raise ValueError("expected 1–128 trials, 1–64 per batch, 1–12 workers and 1–3 attempts")
+    workers = min(32, max(2, batch_size)) if workers is None else workers
+    if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 64 and 1 <= workers <= 32 and 1 <= attempts <= 3):
+        raise ValueError("expected 1–128 trials, 1–64 per batch, 1–32 workers and 1–3 attempts")
     author_group_size = (
-        min(32, max(4, math.ceil(min(len(depths), batch_size) * 2 / workers)))
+        (4 if batch_size <= 2 else min(32, 2 * math.ceil(min(len(depths), batch_size) / workers)))
         if author_group_size is None
         else author_group_size
     )
@@ -224,16 +224,16 @@ def run_batch(
         )
     reopen_group_size = max(4, editor_group_size) if reopen_group_size is None else reopen_group_size
     if writer_workers is None:
-        writer_workers = 1 if batch_size <= 2 else 8
+        writer_workers = 1 if batch_size <= 2 else 32
     if comparison_workers is None:
         comparison_workers = 1 if batch_size <= 2 else 32
     if (
         not all(1 <= n <= 32 for n in (author_group_size, editor_group_size, reopen_group_size))
-        or not 1 <= writer_workers <= 8
+        or not 1 <= writer_workers <= 32
         or not 1 <= comparison_workers <= 32
     ):
         raise ValueError(
-            "expected 1–32 files per native instance, 1–8 writer workers and 1–32 comparison workers"
+            "expected 1–32 files per native instance, 1–32 writer workers and 1–32 comparison workers"
         )
     if not all(math.isfinite(v) and v > 0 for v in depths):
         raise ValueError("depths must be finite and positive")

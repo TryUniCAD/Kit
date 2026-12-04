@@ -18,8 +18,8 @@ def generate_candidate(root, source, output, depth):
 def prepare_wave(
     root, source, rel, reader, trials, items, template, session, workers, author_group_size, writer_workers, wave
 ):
-    if not trials or not 1 <= writer_workers <= 8:
-        raise ValueError("expected a nonempty preparation batch and 1–8 writer workers")
+    if not trials or not 1 <= writer_workers <= 32:
+        raise ValueError("expected a nonempty preparation batch and 1–32 writer workers")
 
     def author():
         started = monotonic()

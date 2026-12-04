@@ -22,7 +22,7 @@ def worker_process(folder, pid, log, *, hold_stdin=False):
     )
 
 
-def stop_owned(cad, folder, life, capacity=None):
+def stop_owned(cad, folder, life, capacity=None, *, representative=False):
     try:
         if cad.poll() is None and cad.kill():
             life["forced_stop"] = True
@@ -31,7 +31,7 @@ def stop_owned(cad, folder, life, capacity=None):
     finally:
         try:
             if capacity is not None:
-                capacity.untrack(cad)
+                capacity.untrack(cad, representative=representative)
         finally:
             cad.close()
 
@@ -189,6 +189,7 @@ class DesktopSession:
         self.track(cad, "work")
         worker = None
         retry_delay = 0
+        representative = False
         record = {
             "pid": cad.pid,
             "started": start,
@@ -234,6 +235,7 @@ class DesktopSession:
                     result = ReadJson(folder / "Worker.json")
                     if result["nonce"] != token or result["pid"] != cad.pid:
                         raise ValueError("worker response identity mismatch")
+                    representative = request.get("role") != "control"
         finally:
             try:
                 if worker is not None:
@@ -244,7 +246,7 @@ class DesktopSession:
                     finally:
                         self.close_worker(worker)
             finally:
-                stop_owned(cad, folder, record, self.capacity)
+                stop_owned(cad, folder, record, self.capacity, representative=representative)
         if retryable:
             return folder, None, retry_delay
         if not record.get("forced_stop"):

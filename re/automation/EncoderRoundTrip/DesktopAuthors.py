@@ -5,8 +5,8 @@ from NativeAcceptance.Records import FileHash
 
 
 def build_controls(session, items, template, workers, group_size):
-    if not items or not 1 <= workers <= 12 or not 1 <= group_size <= 32:
-        raise ValueError("expected authoring requests, 1–12 workers and 1–32 documents per builder")
+    if not items or not 1 <= workers <= 32 or not 1 <= group_size <= 32:
+        raise ValueError("expected authoring requests, 1–32 workers and 1–32 documents per builder")
     names = [item["name"] for item in items]
     if any(PureWindowsPath(name).name != name or not name.endswith(".SLDPRT") for name in names):
         raise ValueError("authoring requires local SOLIDWORKS part filenames")

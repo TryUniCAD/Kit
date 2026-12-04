@@ -30,7 +30,7 @@ def main(argv=None):
     batch.add_argument("--template", type=Path, required=True)
     batch.add_argument("--depth-mm", type=float, action="append", required=True)
     batch.add_argument("--batch-size", type=int, help="trials per wave (up to 64)")
-    batch.add_argument("--workers", type=int, help="maximum simultaneous working native instances (up to 12)")
+    batch.add_argument("--workers", type=int, help="maximum simultaneous working native instances (up to 32)")
     batch.add_argument("--files-per-builder", type=int)
     batch.add_argument("--files-per-editor", type=int)
     batch.add_argument("--files-per-reopen", type=int)
