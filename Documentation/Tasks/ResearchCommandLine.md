@@ -14,7 +14,7 @@ For bounded SOLIDWORKS and Fusion reconstruction, use the [encoder round-trip wo
 It persists neutral JSON, generates reconstruction and depth-edited candidates, and records their runtime, hashes, and stage timings.
 Attach native observations with the workflow's separate receipt command.
 The manifest remains immutable and keeps native qualification pending.
-Fusion candidate preparation uses the public SDK’s unqualified generation mode and refuses dropped content, carriers or claimed native acceptance.
+Fusion candidate preparation uses the public SDKâ€™s unqualified generation mode and refuses dropped content, carriers or claimed native acceptance.
 See [unqualified candidate generation](../Changes/Research/Encoder/Generation/FusionUnqualifiedCandidates.md); strict SDK and CLI publication still require exact native measurement evidence.
 Receipt attachment writes a separate bound receipt; the format's measured SDK publication gate remains a separate step.
 
@@ -70,6 +70,10 @@ Declare the actual geometry units. Use `--left-unit` and `--right-unit` instead 
 The command reads existing decoded JSON and reports every pair.
 It copies the first folder's original JSON to `NewComparison/unified/` for each pair that compares equal at zero tolerance with no unresolved issues.
 See the [comparison procedure](CompareDecodedDocuments.md) for pairing rules, reports and exit codes.
+
+## Keep a reader alive across requests
+
+The SOLIDWORKS reader supports a resident offline session. The feature inventory session uses it automatically, keeping the same reader process across its sequential chunks. Use `kit research --offline --root CHECKOUT solidworks --session` for a controlled JSON-lines request stream. It initializes once, preserves per-request source checks and exits when input closes. See [the resident reader contract and verification](../Changes/Research/Readers/Sessions/SolidworksResidentReader.md).
 
 ## Decode committed inputs
 
@@ -325,7 +329,7 @@ plans keep their recorded grouping. See
 [larger SOLIDWORKS batches](../Changes/Research/Supervisor/Catalogue/LargeSolidWorksVerificationBatches.md).
 Native execution requires a Windows desktop context outside AppContainer.
 Native outputs persist under the run's `NativeAttempts` directory.
-New SOLIDWORKS authoring plans automatically share application startup across batches of up to three P01–P05 or written-recipe cases.
+New SOLIDWORKS authoring plans automatically share application startup across batches of up to three P01â€“P05 or written-recipe cases.
 Each batch uses one authoring process and a separate fresh verification process.
 Per-case decoder jobs start after native acceptance.
 Saved plans retain their original job definitions.
@@ -555,7 +559,7 @@ A request contains these fields.
 
 | Field                                     | Required value                                                                                                                                                |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `base`, `scope`                   | PascalCase patch name of 4–19 letters, full Git commit and exact scheduled scope                                                                              |
+| `name`, `base`, `scope`                   | PascalCase patch name of 4â€“19 letters, full Git commit and exact scheduled scope                                                                            |
 | `reference`, `rule`                       | Tracked research Markdown path under `re/` and a written interpretation of the corroborated finding                                                           |
 | `modules`                                 | Explicit Python source paths under `src/convert/adapters/` or `src/convert/Formats/`                                                                          |
 | `contract.mode`, `contract.target_suffix` | `reader` with an empty suffix, or `writer` with the output extension                                                                                          |
