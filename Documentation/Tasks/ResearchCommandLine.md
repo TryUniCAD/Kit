@@ -45,6 +45,11 @@ Preserve the original CAD files.
 
 The SOLIDWORKS `kit run --root CHECKOUT solidworks` entry point selects continuous catalogue execution when the checkout supplies the programme controller. Use `--directory OUTPUT` to select its saved run directory. The programme advances pending catalogue cases in hour-sized chunks and retains the catalogue ledger across pause and resume. See [continuous SOLIDWORKS programme controls](../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) for automatic continuation, native setup and the separate source/depth batch form.
 
+Modern programme startup selects the private desktop SOLIDWORKS host and fresh-process native authoring by default.
+Use `--offline` for catalogue research without automatic native authoring.
+Explicit-root commands retain their saved-preset bypass.
+See [native programme defaults](../Changes/Research/Encoder/Desktop/SolidworksProgrammeNativeDefaults.md) for host setup, explicit overrides and installation requirements.
+
 From a trusted research checkout, run `kit run solidworks` or `kit run fusion`.
 Saved presets retain precedence; an unconfigured command uses the selected checkout catalogue.
 Results go to fresh directories below `~/.kit/Runs`.
