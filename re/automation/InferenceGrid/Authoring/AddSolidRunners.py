@@ -7,7 +7,7 @@
 # to you under it immediately and permanently.
 
 from pathlib import Path
-from sys import executable
+from sys import executable,platform
 
 from Records import read_record
 from Sessions import write_private
@@ -17,6 +17,10 @@ from Sessions import write_private
 def AddSolidRunners(ConfigValue, SourceRoot, SchemaPath, HostFile):
     RegistryPath = Path(ConfigValue["registry"])
     RegistryValue = read_record(RegistryPath)
+    MemoryLimit = 8192
+    if "desktop_workers" in read_record(HostFile) and platform == "win32":
+        from EncoderRoundTrip.DesktopCapacity import memory_status
+        MemoryLimit = (memory_status()["total_physical_bytes"] + 1024**2 - 1) // 1024**2
     for KindValue, ScriptName in (
         ("capture.catalogue.solidworks", "SolidWorker.py"),
         ("capture.catalogue.solidworks.batch", "SolidBatchWorker.py"),
@@ -33,6 +37,6 @@ def AddSolidRunners(ConfigValue, SourceRoot, SchemaPath, HostFile):
             ],
             "result_schema": str(SchemaPath),
             "initial_peak_memory_mib": 2048,
-            "max_memory_mib": 8192,
+            "max_memory_mib": MemoryLimit,
         }
     write_private(RegistryPath, RegistryValue)
