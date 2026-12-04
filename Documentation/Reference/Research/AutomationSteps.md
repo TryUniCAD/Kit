@@ -15,6 +15,14 @@ Delivery is [PR #473](https://github.com/TryUniCAD/Kit/pull/473), stacked on PR 
 Current-head CI and configured approval remain pending; merge-group acceptance is deferred.
 See [the change entry](../../Changes/Research/Encoder/Desktop/SolidworksProgrammeNativeDefaults.md).
 
+Task `A08c-SolidWorksFailureDiagnostics` is checking, owned by Codex on `codex/catalogue-failure-diagnostics`.
+Scope: failed-phase receipt publication and preservation of original exceptions through native preference cleanup.
+It depends on the desktop batching delivery in PR #474.
+Delivery PR is pending publication.
+Exit requires compiler-bound failure receipts, current-revision CI and configured review.
+The local process check passed without starting SOLIDWORKS. Native diagnosis remains open.
+See [failed-phase diagnostics](../../Changes/Research/Encoder/Desktop/SolidWorksFailureDiagnostics.md).
+
 Task `A08c-SolidworksContinuousProgramme` is checking, owned by Stephen316 through Codex.
 Delivery is [PR #468](https://github.com/TryUniCAD/Kit/pull/468), depending on the desktop batching delivery in PR #466.
 Scope: continuous catalogue dispatch, at most 60 cases per chunk, automatic continuation, draining, durable controls and sealed receipts.

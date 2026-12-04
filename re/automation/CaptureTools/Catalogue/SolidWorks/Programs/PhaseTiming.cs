@@ -10,18 +10,41 @@ public sealed partial class SolidWorksCapture
     readonly List<object> StageTimings=new List<object>();
     readonly Stopwatch StageClock=new Stopwatch();
     string StageName;
+    int StageProcessId;
 
     void MarkStage(string name)
     {
+        if(StageProcessId==0) StageProcessId=app.GetProcessID();
         if(StageName!=null) StageTimings.Add(Row("stage",StageName,"seconds",StageClock.Elapsed.TotalSeconds));
         StageName=name;
         StageClock.Restart();
     }
 
-    void FinishStages(string phase, bool completed)
+    void FinishStages(string phase, bool completed, Exception failure=null)
     {
+        string failedStage=completed?null:StageName;
         MarkStage(null);
         Write(Path.Combine(output,phase+"-timings.json"),Row("phase",phase,"completed",completed,
-            "pid",app.GetProcessID(),"stages",StageTimings));
+            "pid",StageProcessId,"stages",StageTimings,"failed_stage",failedStage,
+            "failure",failure==null?null:failure.ToString()));
+    }
+
+    void FinishConfiguredStages(string phase,bool completed,Exception failure,Action restore)
+    {
+        try {
+            try { FinishStages(phase,completed,failure); }
+            catch(Exception diagnostic) {
+                if(failure==null) throw;
+                failure.Data["timing_failure"]=diagnostic.ToString();
+                Console.Error.WriteLine("Timing receipt failure: "+diagnostic);
+            }
+        } finally {
+            try { restore(); }
+            catch(Exception cleanup) {
+                if(failure==null) throw;
+                failure.Data["preference_restore_failure"]=cleanup.ToString();
+                Console.Error.WriteLine("Preference restoration failure: "+cleanup);
+            }
+        }
     }
 }
