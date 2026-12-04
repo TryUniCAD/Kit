@@ -110,8 +110,10 @@ def _verify_prepared_candidate(emit, prepared, manifest, role, suffix, candidate
         regenerated = emit(prepared, native_locator=locator, written_at=written_at)
     except Exception as error:
         raise ValueError(mismatch) from error
-    if type(regenerated) is not bytes or regenerated != candidate:
+    if type(regenerated) is not bytes:
         raise ValueError(mismatch)
+    if regenerated != candidate:
+        raise ValueError(f"{mismatch} (expected SHA-256 {digest(candidate)}, replay SHA-256 {digest(regenerated)})")
 
 
 def _check_writer_inputs(output, manifest, hashes, application, selected_role):
@@ -328,7 +330,7 @@ def _validate_solidworks_exact(envelope, manifest, role, candidate):
     }
 
 
-def attach_receipt(output, role, receipt):
+def validate_attachment(output, role, receipt):
     if role not in ROLES:
         raise ValueError("unknown round-trip candidate role")
     output = absolute(output)
@@ -341,12 +343,7 @@ def attach_receipt(output, role, receipt):
     else:
         evidence = _validate(record, manifest, role)
     destination = output / (role + "-receipt.json")
-    try:
-        write_new(destination, content)
-    except FileExistsError:
-        if ReadBytes(destination, RECORD_LIMIT) != content:
-            raise ValueError(f"{role} already has a different immutable receipt") from None
-    return {
+    return destination, content, {
         **evidence,
         "receipt": {"path": destination.name, "sha256": digest(content), "bytes": len(content)},
         "status": "receipt_attached",
@@ -354,3 +351,13 @@ def attach_receipt(output, role, receipt):
         "vendor_loadable": False,
         "application_usable": False,
     }
+
+
+def attach_receipt(output, role, receipt):
+    destination, content, evidence = validate_attachment(output, role, receipt)
+    try:
+        write_new(destination, content)
+    except FileExistsError:
+        if ReadBytes(destination, RECORD_LIMIT) != content:
+            raise ValueError(f"{role} already has a different immutable receipt") from None
+    return evidence

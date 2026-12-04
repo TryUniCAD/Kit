@@ -17,7 +17,6 @@ from ApplicationWorkers.WindowsIdentity import GET_PROCESS_TIMES
 from NativeAcceptance.Records import WriteJson
 from WindowsApi import KERNEL, require_success
 from WindowsCpuLoad import system_cpu_times, ticks
-from WindowsResources import MemoryStatus
 
 
 GIB = 1024**3
@@ -31,11 +30,39 @@ CPU_WINDOW_SECONDS = 8
 LOW_MEMORY_TIMEOUT = 45
 
 
-def physical_memory():
-    memory = MemoryStatus()
-    memory.length = ctypes.sizeof(memory)
-    require_success(KERNEL.GlobalMemoryStatusEx(ctypes.byref(memory)))
-    return int(memory.total_physical), int(memory.available_physical)
+class PerformanceInfo(ctypes.Structure):
+    _fields_ = [
+        ("size", wintypes.DWORD),
+        ("commit_total", ctypes.c_size_t),
+        ("commit_limit", ctypes.c_size_t),
+        ("commit_peak", ctypes.c_size_t),
+        ("physical_total", ctypes.c_size_t),
+        ("physical_available", ctypes.c_size_t),
+        ("system_cache", ctypes.c_size_t),
+        ("kernel_total", ctypes.c_size_t),
+        ("kernel_paged", ctypes.c_size_t),
+        ("kernel_nonpaged", ctypes.c_size_t),
+        ("page_size", ctypes.c_size_t),
+        ("handles", wintypes.DWORD),
+        ("processes", wintypes.DWORD),
+        ("threads", wintypes.DWORD),
+    ]
+
+
+KERNEL.K32GetPerformanceInfo.argtypes = [ctypes.POINTER(PerformanceInfo), wintypes.DWORD]
+KERNEL.K32GetPerformanceInfo.restype = wintypes.BOOL
+
+
+def memory_status():
+    state = PerformanceInfo()
+    state.size = ctypes.sizeof(state)
+    require_success(KERNEL.K32GetPerformanceInfo(ctypes.byref(state), state.size))
+    return {
+        "total_physical_bytes": state.physical_total * state.page_size,
+        "available_physical_bytes": state.physical_available * state.page_size,
+        "commit_limit_bytes": state.commit_limit * state.page_size,
+        "available_commit_bytes": max(0, state.commit_limit - state.commit_total) * state.page_size,
+    }
 
 
 def cpu_model():
@@ -57,8 +84,11 @@ def process_counters(process):
     try:
         memory = win32process.GetProcessMemoryInfo(process.handle)
     except pywintypes.error:
-        return cpu_seconds, None, None
-    return cpu_seconds, memory["WorkingSetSize"], memory["PeakWorkingSetSize"]
+        return cpu_seconds, None, None, None, None
+    return (
+        cpu_seconds, memory["WorkingSetSize"], memory["PeakWorkingSetSize"],
+        memory["PagefileUsage"], memory["PeakPagefileUsage"],
+    )
 
 
 class DesktopCapacity:
@@ -83,18 +113,20 @@ class DesktopCapacity:
         self.completed_work_peaks = deque(maxlen=12)
         self.cpu_per_instance = 0.6
         self.instance_bytes = INITIAL_INSTANCE_BYTES
+        self.instance_commit = INITIAL_INSTANCE_BYTES
         self.latest = None
         self.time_started = time.monotonic()
         self.cpu_samples = 0
         self.cpu_sum = 0.0
         self.cpu_peak = 0.0
         self.min_available = None
+        self.min_commit = None
         self.max_tracked_rss = 0
         self.max_running = 0
         self.max_tracked_work = 0
         self.measured_cpu_seconds = {}
         self.samples = 0
-        self.admission_limited_samples = {"cpu": 0, "memory": 0, "ceiling": 0, "sharing_cooldown": 0}
+        self.admission_limited_samples = {"cpu": 0, "memory": 0, "commit": 0, "ceiling": 0, "sharing_cooldown": 0}
         self.resume_at = 0.0
         self.restore_ceiling_at = 0.0
         self.sharing_violations = 0
@@ -124,6 +156,9 @@ class DesktopCapacity:
             "affinity_logical_cpus": self.allowed_cpus,
             "physical_memory_bytes": self.latest["total_physical_bytes"],
             "available_physical_bytes_min": self.min_available,
+            "available_commit_bytes_min": self.min_commit,
+            "commit_limit_bytes": self.latest["commit_limit_bytes"],
+            "estimated_instance_commit_bytes": self.instance_commit,
             "memory_reserve_bytes": MEMORY_RESERVE,
             "cpu_reserve_cores": CPU_RESERVE,
             "initial_instance_working_set_bytes": INITIAL_INSTANCE_BYTES,
@@ -160,26 +195,27 @@ class DesktopCapacity:
 
     def sample(self):
         with self.condition:
-            total, available = physical_memory()
+            memory = memory_status()
             now = time.monotonic()
             busy_cores = self.sample_cpu(now)
             rows = []
             running_work = 0
             work_cpu_now = 0.0
             for pid, state in self.processes.items():
-                process, kind, peak, previous = state
+                process, kind, peaks, previous = state
                 values = process_counters(process)
                 if values is None:
                     continue
-                cpu_seconds, rss, observed_peak = values
+                cpu_seconds, rss, observed_peak, commit, observed_commit_peak = values
                 used = None
                 if previous is not None:
                     used = max(0.0, (cpu_seconds - previous[1]) / (now - previous[0]))
-                state[2] = max(peak, observed_peak or 0)
+                state[2] = (max(peaks[0], observed_peak or 0), max(peaks[1], observed_commit_peak or 0))
                 state[3] = now, cpu_seconds
                 rows.append({
                     "pid": pid, "kind": kind, "cpu_seconds": round(cpu_seconds, 4),
                     "working_set_bytes": rss, "peak_working_set_bytes": observed_peak,
+                    "commit_bytes": commit, "peak_commit_bytes": observed_commit_peak,
                     "busy_cores": round(used, 3) if used is not None else None,
                 })
                 if kind == "work" and used is not None:
@@ -190,15 +226,19 @@ class DesktopCapacity:
                 self.cpu_per_instance = self.cpu_per_instance * 0.75 + observed * 0.25
             peaks = [state[2] for state in self.processes.values() if state[1] == "work"]
             known_peaks = [*self.completed_work_peaks, *peaks]
-            measured_estimate = int(max(known_peaks, default=0) * 1.25)
+            measured_rss = int(max((peak[0] for peak in known_peaks), default=0) * 1.25)
+            measured_commit = int(max((peak[1] for peak in known_peaks), default=0) * 1.25)
             if len(self.completed_work_peaks) >= REPRESENTATIVE_WORK_SAMPLES:
-                self.instance_bytes = measured_estimate
+                self.instance_bytes = measured_rss
+                self.instance_commit = measured_commit
             else:
-                self.instance_bytes = max(INITIAL_INSTANCE_BYTES, measured_estimate)
+                self.instance_bytes = max(INITIAL_INSTANCE_BYTES, measured_rss)
+                self.instance_commit = max(INITIAL_INSTANCE_BYTES, measured_commit)
             resource = {
                 "elapsed_seconds": round(now - self.time_started, 3), "host_busy_cores": busy_cores,
-                "total_physical_bytes": total, "available_physical_bytes": available,
+                **memory,
                 "estimated_instance_working_set_bytes": self.instance_bytes,
+                "estimated_instance_commit_bytes": self.instance_commit,
                 "estimated_instance_cores": round(self.cpu_per_instance, 3),
                 "admitted_work": self.admitted, "waiting_work": self.waiters, "owned_processes": rows,
                 "effective_worker_ceiling": self.effective_ceiling(now),
@@ -209,7 +249,10 @@ class DesktopCapacity:
             if limitation is not None:
                 self.admission_limited_samples[limitation] += 1
             self.samples += 1
+            available = memory["available_physical_bytes"]
             self.min_available = available if self.min_available is None else min(available, self.min_available)
+            commit_available = memory["available_commit_bytes"]
+            self.min_commit = commit_available if self.min_commit is None else min(commit_available, self.min_commit)
             self.max_tracked_rss = max(self.max_tracked_rss, sum(row["working_set_bytes"] or 0 for row in rows))
             if busy_cores is not None:
                 self.cpu_samples += 1
@@ -256,7 +299,10 @@ class DesktopCapacity:
         reserved = pending * self.instance_bytes + sum(
             max(0, self.instance_bytes - (row["working_set_bytes"] or 0)) for row in work
         )
-        return pending, reserved
+        commit = pending * self.instance_commit + sum(
+            max(0, self.instance_commit - (row["commit_bytes"] or 0)) for row in work
+        )
+        return pending, reserved, commit
 
     def offline_width(self, ready_count, ceiling=None):
         if ready_count < 0 or ceiling is not None and ceiling < 1:
@@ -264,16 +310,19 @@ class DesktopCapacity:
         if not ready_count:
             return 0
         with self.condition:
-            snapshot = self.latest
-            available = snapshot["available_physical_bytes"] if snapshot is not None else physical_memory()[1]
-            busy = snapshot["host_busy_cores"] if snapshot is not None else None
-            pending, reserved = self.pending_work()
+            snapshot = self.latest or memory_status()
+            available = snapshot["available_physical_bytes"]
+            commit_available = snapshot["available_commit_bytes"]
+            busy = snapshot.get("host_busy_cores")
+            pending, reserved, reserved_commit = self.pending_work()
             usable_cores = max(1, self.allowed_cpus - CPU_RESERVE)
             if busy is None:
                 cpu_slots = min(2, usable_cores)
             else:
                 cpu_slots = max(1, math.floor(usable_cores - busy - pending * self.cpu_per_instance))
-            memory_slots = max(1, (available - MEMORY_RESERVE - reserved) // OFFLINE_WORKER_BYTES)
+            memory_slots = max(1, min(
+                available - MEMORY_RESERVE - reserved, commit_available - MEMORY_RESERVE - reserved_commit
+            ) // OFFLINE_WORKER_BYTES)
             width = min(ready_count, ready_count if ceiling is None else ceiling, cpu_slots, memory_slots)
             self.offline_decision_count += 1
             self.offline_decisions.append({
@@ -281,18 +330,22 @@ class DesktopCapacity:
                 "ready": ready_count, "ceiling": ceiling, "selected_workers": width,
                 "available_physical_bytes": available, "host_busy_cores": busy,
                 "cpu_slots": cpu_slots, "memory_slots": memory_slots, "reserved_native_bytes": reserved,
+                "available_commit_bytes": commit_available, "reserved_native_commit_bytes": reserved_commit,
             })
             return width
 
-    def limit(self):
+    def limit(self, memory=None):
         now = time.monotonic()
         if now < self.resume_at:
             return "sharing_cooldown"
         if self.admitted >= self.effective_ceiling(now):
             return "ceiling"
-        pending, reserved = self.pending_work()
-        if self.latest["available_physical_bytes"] < MEMORY_RESERVE + self.instance_bytes + reserved:
+        pending, reserved, reserved_commit = self.pending_work()
+        memory = self.latest if memory is None else memory
+        if memory["available_physical_bytes"] < MEMORY_RESERVE + self.instance_bytes + reserved:
             return "memory"
+        if memory["available_commit_bytes"] < MEMORY_RESERVE + self.instance_commit + reserved_commit:
+            return "commit"
         usable_cores = max(1, self.allowed_cpus - CPU_RESERVE)
         busy = self.latest["host_busy_cores"]
         if busy is None:
@@ -302,7 +355,7 @@ class DesktopCapacity:
         return None
 
     @contextmanager
-    def admit(self):
+    def admit(self, launch=None):
         with self.condition:
             self.waiters += 1
             low_memory_since = None
@@ -310,23 +363,27 @@ class DesktopCapacity:
                 while True:
                     if self.error is not None or self.stopped.is_set():
                         raise RuntimeError("desktop utilization monitor is unavailable") from self.error
-                    limit = self.limit()
+                    limit = self.limit(memory_status() if launch is not None else None)
+                    wait_for = SAMPLE_SECONDS
                     if limit is None:
-                        self.admitted += 1
-                        self.max_running = max(self.max_running, self.admitted)
-                        break
-                    if limit == "memory" and not self.admitted:
+                        launched, delay = launch() if launch is not None else (None, 0)
+                        if not delay:
+                            self.admitted += 1
+                            self.max_running = max(self.max_running, self.admitted)
+                            break
+                        wait_for = min(delay, SAMPLE_SECONDS)
+                    if limit in ("memory", "commit") and not self.admitted:
                         now = time.monotonic()
                         low_memory_since = now if low_memory_since is None else low_memory_since
                         if now - low_memory_since >= LOW_MEMORY_TIMEOUT:
-                            raise RuntimeError("physical memory remained below the desktop launch reserve for 45 seconds")
+                            raise RuntimeError("physical memory or Windows commit headroom remained below the desktop launch reserve for 45 seconds")
                     else:
                         low_memory_since = None
-                    self.condition.wait(timeout=SAMPLE_SECONDS)
+                    self.condition.wait(timeout=wait_for)
             finally:
                 self.waiters -= 1
         try:
-            yield
+            yield launched
         finally:
             with self.condition:
                 self.admitted -= 1
@@ -334,19 +391,19 @@ class DesktopCapacity:
 
     def track(self, process, kind):
         with self.condition:
-            self.processes[process.pid] = [process, kind, 0, None]
+            self.processes[process.pid] = [process, kind, (0, 0), None]
             self.max_tracked_work = max(self.max_tracked_work, sum(s[1] == "work" for s in self.processes.values()))
 
     def untrack(self, process, *, representative=True):
         with self.condition:
             state = self.processes.pop(process.pid, None)
             if state is not None:
-                _, kind, peak, previous = state
+                _, kind, peaks, previous = state
                 values = process_counters(process)
                 if values is not None or previous is not None:
                     cpu_seconds = values[0] if values is not None else previous[1]
                     self.measured_cpu_seconds[kind] = self.measured_cpu_seconds.get(kind, 0.0) + cpu_seconds
                 if values is not None:
-                    peak = max(peak, values[2] or 0)
-                if kind == "work" and representative and peak:
-                    self.completed_work_peaks.append(peak)
+                    peaks = (max(peaks[0], values[2] or 0), max(peaks[1], values[4] or 0))
+                if kind == "work" and representative and all(peaks):
+                    self.completed_work_peaks.append(peaks)

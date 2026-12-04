@@ -12,7 +12,7 @@ from EncoderRoundTrip.DesktopSession import DesktopSession
 from EncoderRoundTrip.DesktopReopens import prepare_reopens
 from EncoderRoundTrip.Pipeline import ROLES
 from EncoderRoundTrip.DesktopPreparation import prepare_wave
-from EncoderRoundTrip.Receipts import attach_receipt
+from EncoderRoundTrip.DesktopReceipts import ReceiptReplayError, attach_desktop_receipts
 from EncoderRoundTrip.Solidworks import reconstruct
 from NativeAcceptance.Records import ReadBytes, ReadJson, WriteJson
 from NativeAcceptance.VerifyBatch import VerifyBatch
@@ -152,9 +152,7 @@ def complete_trial(trial, report, evidence, indexes, points, original):
                     "controls": {k: ReadJson(evidence / f"control-{k}.json") for k in ("before", "after")},
                 },
             )
-            WriteJson(
-                directory / (role + "-attachment.json"), attach_receipt(directory / "Writer", role, path)
-            )
+        attach_desktop_receipts(directory)
     return passed
 
 
@@ -349,16 +347,21 @@ def run_batch(
                     )
                     for i, row in enumerate(trials):
                         verdict = "incomplete"
+                        receipt_failure = {}
                         if complete:
-                            passed = complete_trial(
-                                row,
-                                report,
-                                wave / report["evidence_directory"],
-                                range(i, len(samples), len(trials)),
-                                points,
-                                original,
-                            )
-                            verdict = "passed" if passed else "failed"
+                            try:
+                                passed = complete_trial(
+                                    row,
+                                    report,
+                                    wave / report["evidence_directory"],
+                                    range(i, len(samples), len(trials)),
+                                    points,
+                                    original,
+                                )
+                                verdict = "passed" if passed else "failed"
+                            except ReceiptReplayError as error:
+                                verdict = "failed"
+                                receipt_failure = {"receipt_failure": str(error)}
                         summary["trials"].append(
                             {
                                 "trial": row["trial"],
@@ -367,6 +370,7 @@ def run_batch(
                                 "total_seconds": time.monotonic() - began,
                                 "batch": wave.name,
                                 "status": verdict,
+                                **receipt_failure,
                             }
                         )
                     summary["waves"].append(

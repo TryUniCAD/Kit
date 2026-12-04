@@ -31,12 +31,9 @@ def prepare_wave(
         started = monotonic()
         requests = [(root, source, Path(row["output"]) / "Writer", row["depth_mm"]) for row in trials]
         width = min(writer_workers, len(requests))
-        if width == 1:
-            generated = [generate_candidate(*request) for request in requests]
-        else:
-            with ProcessPoolExecutor(max_workers=width, mp_context=get_context("spawn")) as pool:
-                jobs = [pool.submit(generate_candidate, *request) for request in requests]
-                generated = [job.result() for job in jobs]
+        with ProcessPoolExecutor(max_workers=width, mp_context=get_context("spawn")) as pool:
+            jobs = [pool.submit(generate_candidate, *request) for request in requests]
+            generated = [job.result() for job in jobs]
         return generated, monotonic() - started
 
     started = monotonic()

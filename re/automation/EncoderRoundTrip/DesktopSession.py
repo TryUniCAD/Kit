@@ -98,8 +98,10 @@ class DesktopSession:
                 folder = Path(tempfile.mkdtemp(prefix="standby-", dir=self.directory))
                 nonce = secrets.token_hex(24)
                 WriteJson(folder / "Request.json", {"operation": "standby", "nonce": nonce})
-                started, cad = self.launch()
-                self.track(cad, "standby")
+                admission = self.capacity.admit(self.try_launch) if self.capacity is not None else nullcontext()
+                with admission as launched:
+                    started, cad = self.launch() if launched is None else launched
+                    self.track(cad, "standby")
                 life = {
                     "pid": cad.pid,
                     "started": started,
@@ -140,16 +142,23 @@ class DesktopSession:
     def __exit__(self, *_):
         self.stop_resident()
 
-    def launch(self):
+    def try_launch(self):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
 
         with self.launch_lock:
             delay = self.next_launch - time.monotonic()
             if delay > 0:
-                time.sleep(delay)
+                return None, delay
             self.next_launch = time.monotonic() + self.launch_offset
             started = time.time()
-            return started, DesktopProcess([str(self.exe)], self.exe.parent, allow_descendants=True)
+            return (started, DesktopProcess([str(self.exe)], self.exe.parent, allow_descendants=True)), 0
+
+    def launch(self):
+        while True:
+            result, delay = self.try_launch()
+            if result is not None:
+                return result
+            time.sleep(delay)
 
     def track(self, process, kind):
         if self.capacity is not None:
@@ -165,16 +174,17 @@ class DesktopSession:
     def run(self, request, payload=None, inputs=()):
         for retry in range(self.attempts):
             self.ensure_ready()
-            admission = self.capacity.admit() if self.capacity is not None else nullcontext()
-            with admission:
-                folder, result, delay = self.attempt(request, payload, inputs, retry)
+            folder, token = self.stage(request, payload, inputs)
+            admission = self.capacity.admit(self.try_launch) if self.capacity is not None else nullcontext()
+            with admission as launched:
+                _, result, delay = self.attempt(request, payload, inputs, retry, folder, token, launched)
             if result is not None:
                 return folder, result
             if delay and self.capacity is None and retry + 1 < self.attempts:
                 time.sleep(delay)
         raise RuntimeError(f"native infrastructure retry limit reached at {folder}")
 
-    def attempt(self, request, payload, inputs, retry):
+    def stage(self, request, payload, inputs):
         folder = Path(tempfile.mkdtemp(prefix="session-", dir=self.directory))
         token = secrets.token_hex(24)
         if payload is not None:
@@ -185,7 +195,10 @@ class DesktopSession:
                 raise ValueError("native input changed before staging")
             (folder / item["source"]).write_bytes(data)
         WriteJson(folder / "Request.json", {**request, "nonce": token})
-        start, cad = self.launch()
+        return folder, token
+
+    def attempt(self, request, payload, inputs, retry, folder, token, launched):
+        start, cad = self.launch() if launched is None else launched
         self.track(cad, "work")
         worker = None
         retry_delay = 0
