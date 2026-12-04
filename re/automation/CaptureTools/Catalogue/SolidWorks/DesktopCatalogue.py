@@ -20,6 +20,9 @@ def DesktopOptions(host):
         if {"desktop_group_size","desktop_schedule"} & host.keys():
             raise ValueError("desktop catalogue options require desktop_workers")
         return None
+    capability=read_record(Path(__file__).resolve().parents[3]/"InferenceGrid/Authoring/CatalogueDesktopCapability.json")
+    if capability!={"schema_version":1,"capability":"solidworks_catalogue_desktop","version":1}:
+        raise ValueError("unsupported catalogue desktop scheduler capability")
     size=host.get("desktop_group_size",4)
     schedule=host.get("desktop_schedule","staggered")
     if type(workers) is not int or not 1<=workers<=32 or type(size) is not int or not 1<=size<=12:

@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -37,11 +39,12 @@ def main():
     directory.mkdir()
     resource=directory/'WholeResources'
     resource.mkdir()
-    command=[sys.executable,'-B',str(root/'re/automation/InferenceGrid/RunFeatureCatalogue.py'),
-        '--directory',str(directory/'Catalogue'),'--solidworks-catalogue',inputs['catalogue']['path'],
-        '--author-samples','--capture-mode','discovery','--authoring-cases',inputs['cases']['path'],
+    command=[sys.executable,'-B','-m','KitCli','run','--root',str(root),'solidworks',
+        '--directory',str(directory/'Programme'),'--chunk-seconds',str(min(args.seconds,3600)),
+        '--chunk-cases',str(min(60,len(json.loads(args.cases.read_bytes())['cases']))),'--catalogue',inputs['catalogue']['path'],
+        '--author-samples','--capture-mode','discovery','--authoring-grid','baseline','--authoring-cases',inputs['cases']['path'],
         '--solidworks-host',inputs['host']['path'],'--native-ready','--workers',str(args.offline_workers),
-        '--reserved-memory-mib','2048','--max-seconds',str(args.seconds)]
+        '--reserved-memory-mib','2048']
     revision=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
     from EncoderRoundTrip.DesktopCapacity import DesktopCapacity
     record={'source_revision':revision,'started':started,'inputs':inputs,'command':command,'status':'failed'}
@@ -49,9 +52,26 @@ def main():
         with DesktopCapacity(resource,32) as monitor:
             with (directory/'Catalogue.log').open('xb') as log:
                 before=time.monotonic()
-                completed=subprocess.run(command,cwd=root,stdout=log,stderr=subprocess.STDOUT,check=False,
-                    creationflags=subprocess.CREATE_NO_WINDOW)
-                record.update(returncode=completed.returncode,child_wall_seconds=time.monotonic()-before)
+                from WindowsProcess import WindowsProcess
+                environment=dict(os.environ)
+                environment['PYTHONPATH']=os.pathsep.join(str(root/path) for path in ('Cli','src','re/automation'))
+                child=WindowsProcess(command,root,environment,log.fileno(),log.fileno())
+                try:
+                    record['returncode']=child.wait()
+                finally:
+                    try:
+                        if child.poll() is None:
+                            record['graceful_stop_requested']=child.signal(signal.SIGTERM)
+                            try:
+                                child.wait(timeout=45)
+                            except subprocess.TimeoutExpired:
+                                record['forced_owned_command_stop']=child.signal(9)
+                                child.wait(timeout=15)
+                        record['command_exit_proof']=child.finish()
+                        record['owned_command_exit_observed']=child.poll() is not None
+                        record['child_wall_seconds']=time.monotonic()-before
+                    finally:
+                        child.close()
                 monitor.sample()
         lines=[]
         for line in (resource/'DesktopUtilization.jsonl').read_text().splitlines():
@@ -61,9 +81,14 @@ def main():
             value['commit_used_percent']=(1-value['available_commit_bytes']/value['commit_limit_bytes'])*100
             lines.append(value)
         (directory/'WholeTimeline.jsonl').write_text(''.join(json.dumps(value,separators=(',',':'))+'\n' for value in lines))
-        result=directory/'Catalogue/CatalogueResult.json'
-        if result.exists():
-            record.update(catalogue_result_sha256=hashlib.sha256(result.read_bytes()).hexdigest(),catalogue_result=json.loads(result.read_bytes()))
+        for name,path in [('programme',directory/'Programme/ProgrammeCatalogueResult.json'),
+                          ('catalogue',directory/'Programme/Catalogue/CatalogueResult.json')]:
+            if path.exists():
+                record[name+'_result_path']=str(path)
+                record[name+'_result_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+                record[name+'_result']=json.loads(path.read_bytes())
+        record['chunk_receipts']=[{'path':str(path),'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'receipt':json.loads(path.read_bytes())}
+            for path in sorted((directory/'Programme').glob('CatalogueChunk*Receipt.json'))]
         record.update(status='measured',resource_summary=monitor.summary)
     finally:
         record.update(ended=time.time(),wall_seconds=time.monotonic()-began)
