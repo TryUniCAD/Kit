@@ -2468,8 +2468,9 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/solidworks-catalogue-gap-repair",
       "Exit": "Source-bound held-out comparisons, four public-reader integration cases, current-revision CI and configured review",
-      "Verification": "Sixteen source-bound native operation comparisons and four candidate integration cases pass; broader semantics and native conversion remain unqualified",
-      "ExternalResource": "Recorded native evidence only; no native session ownership"
+      "Verification": "At 49c84c49524b73f1032c80e23545b2e9e1a373cd sixteen source-bound native operation comparisons and four candidate integration cases pass; broader semantics and native conversion remain unqualified",
+      "ExternalResource": "Recorded native evidence only; no native session ownership",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/469"
     }
   ],
   "Dependencies": {

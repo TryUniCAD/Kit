@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import sqlite3
+import subprocess
 import sys
 import zipfile
 
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "re/automation")]
 
 from convert import open_document
+from convert import __file__ as convert_file
 from ReaderEvidence import reader_evidence
 
 
@@ -116,7 +118,12 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expect-native", action="store_true")
     args = parser.parse_args()
-    result = {"reports": [replay(args.store.resolve(), digest, args.expect_native) for digest in args.report]}
+    sdk_root = Path(convert_file).resolve().parents[2]
+    source_files = [(str(path.relative_to(sdk_root)).replace("\\", "/"), hashlib.sha256(path.read_bytes()).hexdigest())
+                    for path in sorted((sdk_root / "src").rglob("*.py"))]
+    result = {"sdk_revision": subprocess.check_output(["git", "-C", str(sdk_root), "rev-parse", "HEAD"], text=True).strip(),
+              "sdk_source_sha256": hashlib.sha256(json.dumps(source_files, separators=(",", ":")).encode()).hexdigest(),
+              "reports": [replay(args.store.resolve(), digest, args.expect_native) for digest in args.report]}
     with args.output.open("x", encoding="utf-8") as output:
         json.dump(result, output, indent=2)
         output.write("\n")

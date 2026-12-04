@@ -1,4 +1,6 @@
 {
+  "sdk_revision": "49c84c49524b73f1032c80e23545b2e9e1a373cd",
+  "sdk_source_sha256": "098ebe1ad32b6b26ffdf33e46fa75e60ce34fc2e1251d028cd0098c94456414a",
   "reports": [
     {
       "capture_result_sha256": "89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b",

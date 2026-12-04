@@ -2,7 +2,7 @@
 
 Task: `A04-MidplaneTermination`; owner: Codex; branch:
 `codex/solidworks-catalogue-gap-repair`; base: `734bdc6c3`.
-Delivery PR is pending publication. No native session was started by this task.
+Delivery is [PR #469](https://github.com/TryUniCAD/Kit/pull/469). No native session was started by this task.
 
 ## Existing knowledge and defect
 
@@ -53,7 +53,8 @@ The candidate passed all sixteen observations and deterministic repeat reads.
 Baseline runtime `0f151e86505684667b610f03a4f25ca50dbb7fd9` passed the same verifier
 with `--expect-native`, demonstrating sixteen retained `native:6` observations
 with false symmetry. The baseline module was imported before running the verifier;
-its runtime checkout was not modified. Candidate replay used the isolated source.
+its runtime checkout was not modified. Candidate replay used the isolated source at `49c84c49524b73f1032c80e23545b2e9e1a373cd`.
+The machine-readable candidate receipt binds that revision and the complete Python source digest.
 
 Four public-reader integration cases passed from the candidate source path.
 They cover ordinary, inclined, inch and independently edited native controls,

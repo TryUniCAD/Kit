@@ -1650,7 +1650,7 @@ Scope: normalize the established extrusion termination code 6 as `mid_plane`
 and retain symmetric intent in the public reader and operation attributes.
 Dependencies: the existing native end-condition map and two independent
 fresh-process catalogue captures from 2026-12-04.
-Delivery PR: pending publication.
+Delivery is [PR #469](https://github.com/TryUniCAD/Kit/pull/469).
 The bounded exit requires source-bound held-out comparisons, public-reader
 integration coverage, current-revision CI and configured review.
 Sixteen native archive observations match the candidate termination and depth.
