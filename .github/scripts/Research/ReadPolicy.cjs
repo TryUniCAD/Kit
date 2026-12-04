@@ -17,10 +17,12 @@ async function ReadPolicy(Github, Context, BaseSha) {
     Policy.Version !== 1 ||
     !Array.isArray(Policy.Prefixes) ||
     !Array.isArray(Policy.Files) ||
+    !Array.isArray(Policy.CompanionFiles) ||
     !Policy.Prefixes.every(
       (PathName) => typeof PathName === "string" && PathName.endsWith("/"),
     ) ||
-    !Policy.Files.every((PathName) => typeof PathName === "string")
+    !Policy.Files.every((PathName) => typeof PathName === "string") ||
+    !Policy.CompanionFiles.every((PathName) => typeof PathName === "string")
   )
     throw new Error("Invalid decoding research policy");
   return Policy;

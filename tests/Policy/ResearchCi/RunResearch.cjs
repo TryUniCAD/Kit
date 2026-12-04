@@ -23,6 +23,19 @@ if (CaseMode === "writer")
   Files[0].filename = "re/Fusion/SavedCuboidWriter/Write.py";
 if (CaseMode === "planning-code")
   Files[0].filename = "Documentation/Planning/Generated/Board.js";
+if (CaseMode === "nested-writer") Files[0].filename = "re/Decoding/Writer.py";
+if (CaseMode === "encoder") Files[0].filename = "re/Decoding/Encoder/Pack.py";
+if (CaseMode === "writer-rename")
+  Files[0].previous_filename = "re/Decoding/Writer.py";
+if (CaseMode === "planning-only")
+  Files[0].filename = "Documentation/Planning/Links.json";
+if (CaseMode === "planning-view")
+  Files[0].filename = "Documentation/Planning/Generated/Tasks.md";
+if (CaseMode === "companions")
+  Files.push({
+    filename: "Documentation/Planning/Links.json",
+    status: "modified",
+  });
 if (CaseMode === "large") while (Files.length < 300) Files.push(Files[0]);
 if (CaseMode === "empty") Files.length = 0;
 const Context = {
@@ -91,7 +104,16 @@ const Github = {
     Research &&
     (!Queue.required.includes("Decoding research checks") ||
       Queue.skip.includes("Merge queue acceptance") ||
-      !Queue.skip.includes("Bandit"))
+      !Queue.skip.includes("Bandit") ||
+      !Workflows.get(".github/workflows/PythonQuality.yml").required.includes(
+        "Pyright",
+      ) ||
+      !Workflows.get(".github/workflows/PythonQuality.yml").required.includes(
+        "Mypy",
+      ) ||
+      !Workflows.get(".github/workflows/PythonSteering.yml").required.includes(
+        "Python steering",
+      ))
   )
     throw new Error("Invalid research requirements");
   if (

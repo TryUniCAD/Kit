@@ -47,7 +47,7 @@ jobs:
       - *ReadPhase
 
       - name: Set up uv
-        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
+        if: steps.phase.outputs.phase != ''
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
@@ -55,11 +55,11 @@ jobs:
           cache-dependency-glob: uv.lock
 
       - name: Synchronize the locked environment
-        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
+        if: steps.phase.outputs.phase != ''
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
       - name: Verify tracked Python sources
-        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
+        if: steps.phase.outputs.phase != ''
         run: |
           mapfile -d '' PythonFiles < <(git ls-files -z -- '*.py')
           uv run python -m tools.Steering.SteeringCompliance \
@@ -67,5 +67,5 @@ jobs:
             "${PythonFiles[@]}"
 
       - name: Verify no recorded payloads
-        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
+        if: steps.phase.outputs.phase != ''
         run: uv run python -m tools.Donors.CheckReplays src

@@ -23,6 +23,9 @@ function BuildReports(CaseMode, Verdict, CheckName, NativeCount = 4) {
           "Merge queue acceptance",
           "Queue workload admission",
           "Decoding research checks",
+          "Pyright",
+          "Mypy",
+          "Python steering",
         ].includes(Check.name) &&
         !Check.name.startsWith("PR CI reuse") &&
         !Check.name.startsWith("Validation phase")

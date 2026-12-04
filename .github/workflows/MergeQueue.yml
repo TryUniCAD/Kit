@@ -109,12 +109,49 @@ jobs:
           enable-cache: true
           cache-python: true
 
+      - &InstallGitleaks
+        name: Install pinned Gitleaks
+        env:
+          GitleaksVersion: "8.30.1"
+          GitleaksSha256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          ArchivePath="${RUNNER_TEMP}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
+            --output "${ArchivePath}" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GitleaksVersion}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
+          echo "${GitleaksSha256}  ${ArchivePath}" | sha256sum --check --
+          tar --extract --gzip --file "${ArchivePath}" --directory "${RUNNER_TEMP}" gitleaks
+          chmod u+x "${RUNNER_TEMP}/gitleaks"
+
       - name: Check changed research artifacts without executing them
         env:
           ResearchBase: ${{ github.event.merge_group.base_sha }}
         run: |
           git diff --check "$ResearchBase" HEAD
           uv run --no-project --python 3.14 python .github/scripts/Research/CheckResearch.py "$ResearchBase"
+
+      - &ResearchControls
+        name: Verify research secret scan controls
+        run: |
+          set -euo pipefail
+          ScannerPath="${RUNNER_TEMP}/gitleaks"
+          ConfigPath="${GITHUB_WORKSPACE}/.github/scripts/Research/ResearchSecrets.toml"
+          printf 'ordinary research text\n' | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner
+          if printf 'ghp_%s\n' '0123456789abcdefghijklmnopqrstuvwxyz' | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner --exit-code 23; then
+            echo "::error::The research secret scan failed its detection control"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+
+      - name: Scan only the candidate research diff for secrets
+        env:
+          ResearchBase: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          git diff --no-ext-diff --unified=0 "$ResearchBase" HEAD \
+            | "${RUNNER_TEMP}/gitleaks" stdin --config .github/scripts/Research/ResearchSecrets.toml --redact --no-banner
 
   test-plan:
     needs: admission
@@ -1264,19 +1301,9 @@ jobs:
           persist-credentials: false
           ref: ${{ env.AuditSha }}
 
-      - name: Install pinned Gitleaks
-        env:
-          GitleaksVersion: "8.30.1"
-          GitleaksSha256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-        run: |
-          set -euo pipefail
-          ArchivePath="${RUNNER_TEMP}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
-          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
-            --output "${ArchivePath}" \
-            "https://github.com/gitleaks/gitleaks/releases/download/v${GitleaksVersion}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
-          echo "${GitleaksSha256}  ${ArchivePath}" | sha256sum --check --
-          tar --extract --gzip --file "${ArchivePath}" --directory "${RUNNER_TEMP}" gitleaks
-          chmod u+x "${RUNNER_TEMP}/gitleaks"
+      - *InstallGitleaks
+
+      - *ResearchControls
 
       - name: Verify the history exception stays narrow
         run: |

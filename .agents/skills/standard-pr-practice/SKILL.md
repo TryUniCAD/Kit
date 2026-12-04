@@ -188,7 +188,7 @@ Preserve unrelated files, staged changes, unpublished commits, and interrupted G
 
 The owner authorized a smaller queue check set for decoding-only research and evidence chores.
 Follow [the research queue policy](../../../Documentation/Changes/Ci/DecodingResearchQueue.md): only a trusted-base classifier can select the exception from the complete candidate diff.
-For eligible candidates, require the research smoke checks and both queue contexts; do not require intentionally excluded product, security, type or steering jobs.
+For eligible candidates, require artifact and changed-diff secret checks, Pyright, Mypy, Python steering and both queue contexts; do not require the intentionally excluded full product suite and deep scanner jobs.
 PR CI, configured current-head review, artifact restrictions and administrator merge authorization remain required.
 Mixed or unverified scope and manual audits retain full acceptance.
 The full-suite requirements below apply outside this explicit exception.

@@ -21,8 +21,8 @@
     "Documentation/Reference/Research/",
     "Documentation/Gotchas/Research/"
   ],
-  "Files": [
-    "re/solidworks/UnresolvedDecodes.md",
+  "Files": ["re/solidworks/UnresolvedDecodes.md"],
+  "CompanionFiles": [
     "Documentation/Planning/Links.json",
     "Documentation/Planning/PullRequests.json",
     "Documentation/Planning/Generated/Claims.jsonl",

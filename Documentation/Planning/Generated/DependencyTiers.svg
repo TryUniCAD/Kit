@@ -347,5 +347,5 @@
 <rect x="820.0" y="3941" width="62.0" height="22" rx="2" fill="#9b773f"><title>SavedEditReaderRepair: Full contract and unresolved scope retained in History</title></rect>
 <text x="16" y="3988">DecodingResearchCi · Fast queue acceptance for isolated decoding research</text>
 <text x="16" y="4002" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="3977" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingResearchCi: Trusted complete candidate classification selects syntax and artifact smoke checks only for allowlisted decoding research; mixed and unverified changes retain full acceptance; process policy evidence and current-head CI and configured approval</title></rect>
+<rect x="610.0" y="3977" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingResearchCi: Trusted complete candidate classification selects artifact and changed-diff secret checks for primary decoding research with optional planning companions; mandatory Python checks remain; writer mixed and unverified changes retain full acceptance; process policy evidence and current-head CI and configured approval</title></rect>
 </g></svg>

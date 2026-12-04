@@ -3,7 +3,7 @@
 Decoding research and evidence chores can use a small merge-queue check set.
 The policy is the explicit path allowlist in `.github/DecodingResearch.json`.
 New experiments can use `re/Decoding/`; existing listed decoder studies and research documentation also qualify.
-Planning records and generated views can accompany the research.
+Planning records and generated views can accompany a primary research path; planning-only changes retain full acceptance.
 Production sources, CLI code, dependencies, tests, workflows, writer studies and unlisted paths retain full acceptance.
 
 ## Selection
@@ -11,6 +11,8 @@ Production sources, CLI code, dependencies, tests, workflows, writer studies and
 The classifier reads the policy from the exact merge-group base commit.
 It compares that base with the complete candidate, including other queued changes.
 Every current and previous rename path must be allowed.
+Paths containing write, encode or generation markers retain full acceptance, including beneath an otherwise allowed prefix.
+Path classification is conservative routing rather than proof of a program’s semantics; unlisted work remains on full acceptance.
 An absent policy, empty comparison, nonancestor base, mismatched candidate or comparison with 300 or more files selects full acceptance.
 API failures and malformed policies fail validation.
 GitHub exposes at most 300 files in a [comparison response](https://docs.github.com/en/rest/commits/commits#compare-two-commits).
@@ -23,12 +25,16 @@ Manual source audits also retain full acceptance.
 ## Queue checks
 
 Eligible candidates run trusted classification, `git diff --check`, Python syntax checks using Python 3.14, JSON and JSONL parsing, and a check for symbolic links and executable artifacts.
+Pyright, Mypy and Python steering remain required on both phases.
+The research job uses the checksum-pinned Gitleaks CLI and upstream rules to scan only the candidate diff, including research paths; its positive and negative scanner controls must pass.
+This fast secret scan has no research-path exclusion and redacts scanner output.
 Changed research programs are inspected without execution.
 `Merge queue acceptance` requires classification and research checks to pass and the product jobs to be explicitly skipped.
 `CI Agg` independently classifies the exact candidate and accepts only the corresponding skips; reported failures remain blocking.
 
-Full test planning and execution, platform compatibility, product type and steering analysis, codec qualification, deep security analysis and SBOM jobs do not run on eligible candidates.
+Full test planning and execution, platform compatibility, codec qualification, deep security analysis and SBOM jobs do not run on eligible candidates.
 PR checks and configured current-head review remain unchanged.
+The owner-authorized exception is also recorded explicitly in `AGENTS.md`; deep product scanners and full-suite planning are intentionally inapplicable only to eligible research.
 The path removes those queue workloads; hosted scheduling and native queue batching can still add latency.
 It does not change repository protections, authorize queue enrollment, or claim decoding correctness, conversion support or native CAD acceptance.
 The owning research task must retain its deterministic decode receipts and unresolved evidence.

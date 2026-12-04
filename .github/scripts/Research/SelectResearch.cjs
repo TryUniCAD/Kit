@@ -1,3 +1,4 @@
+const { IsDecodeScope } = require("./IsDecodeScope.cjs");
 const { ReadPolicy } = require("./ReadPolicy.cjs");
 
 async function IsResearch(Github, Context) {
@@ -26,20 +27,7 @@ async function IsResearch(Github, Context) {
     Comparison.files.length >= 300
   )
     return false;
-  return Comparison.files.every((FileInfo) =>
-    [
-      FileInfo.filename,
-      ...(FileInfo.previous_filename ? [FileInfo.previous_filename] : []),
-    ].every(
-      (PathName) =>
-        typeof PathName === "string" &&
-        !PathName.split("/").some((Segment) =>
-          ["", ".", ".."].includes(Segment),
-        ) &&
-        (Policy.Files.includes(PathName) ||
-          Policy.Prefixes.some((Prefix) => PathName.startsWith(Prefix))),
-    ),
-  );
+  return IsDecodeScope(Comparison.files, Policy);
 }
 
 module.exports = { IsResearch };

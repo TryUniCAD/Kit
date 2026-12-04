@@ -9,6 +9,12 @@ from pytest import mark as TestMark
     "CaseMode",
     (
         "research",
+        "nested-writer",
+        "encoder",
+        "writer-rename",
+        "planning-only",
+        "planning-view",
+        "companions",
         "mixed",
         "rename",
         "ci",
@@ -35,9 +41,12 @@ def CheckScopeFlow(CaseMode: str) -> None:
         1 if CaseMode in {"denied", "invalid"} else 0
     ), Result.stderr
     if Result.returncode == 0:
-        assert f"research={str(CaseMode == 'research').lower()}" in Result.stdout
         assert (
-            f"phase={ 'research' if CaseMode == 'research' else 'pull_request' if CaseMode == 'pull' else 'merge_group'}"
+            f"research={str(CaseMode in {'research', 'companions'}).lower()}"
+            in Result.stdout
+        )
+        assert (
+            f"phase={ 'research' if CaseMode in {'research', 'companions'} else 'pull_request' if CaseMode == 'pull' else 'merge_group'}"
             in Result.stdout
         )
 
@@ -52,6 +61,9 @@ def CheckScopeFlow(CaseMode: str) -> None:
         ("Queue workload admission", "failure", 1),
         ("Merge queue acceptance", "skipped", 1),
         ("Bandit", "failure", 1),
+        ("Pyright", "skipped", 1),
+        ("Mypy", "skipped", 1),
+        ("Python steering", "skipped", 1),
     ),
 )
 def CheckQueueFlow(

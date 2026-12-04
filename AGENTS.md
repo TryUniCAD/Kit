@@ -131,6 +131,7 @@ read its complete standards index and every applicable rule before coding.
 - Unit tests are prohibited, including policy, security, and tooling unit
   tests. Validate through integration, end-to-end, smoke, compatibility, and
   repository policy checks at real component or process boundaries.
+- The owner authorized reduced candidate validation for decoding-only research and its evidence chores on 2026-12-04. The [research queue policy](Documentation/Changes/Ci/DecodingResearchQueue.md) is the explicit exception to the full acceptance and deep security scan inventory below. Only trusted complete candidate classification can select it. Require the research artifact and changed-diff secret checks, Pyright, Mypy, Python steering, both queue contexts and current-head configured approval. Planning records alone, writer or encoder paths, mixed scope and manual audits retain full acceptance. This authorization changes applicability for eligible research; it does not authorize direct merging or protection changes.
 - Run heavy acceptance and security checks on the merge-group candidate through
   [the native merge queue](MergeQueue.md). Keep every applicable CI gate enabled.
   Distinguish green PR checks from successful queue acceptance.

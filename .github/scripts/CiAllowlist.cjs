@@ -130,7 +130,11 @@ function CiWorkflows(
                 "Queue workload admission",
                 "Decoding research checks",
               ]
-            : [];
+            : ["PythonQuality.yml", "PythonSteering.yml"].some(
+                  (FileName) => PathName === WorkflowRoot + FileName,
+                )
+              ? Spec.required
+              : [];
         Spec.optional = Deferred;
         Spec.skip = Deferred.filter(
           (CheckName) => !Spec.required.includes(CheckName),

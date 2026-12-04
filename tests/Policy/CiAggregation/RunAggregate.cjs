@@ -53,6 +53,7 @@ const Github = {
               JSON.stringify({
                 Version: 1,
                 Prefixes: ["re/Decoding/"],
+                CompanionFiles: [],
                 Files: [],
               }),
             ).toString("base64"),
