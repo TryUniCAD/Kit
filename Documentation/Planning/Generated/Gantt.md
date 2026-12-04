@@ -199,6 +199,8 @@ flowchart LR
   OfflinePartReplayDecode --> OfflineSemanticInventory
   SolidWorksNativeSemanticRepair["SolidWorksNativeSemanticRepair: Repair native feature and sketch semantic verification"]
   A14 --> SolidWorksNativeSemanticRepair
+  SolidWorksResidentReader["SolidWorksResidentReader: Keep one reader process for the complete decode session"]
+  A14 --> SolidWorksResidentReader
 ```
 
 Source gates and detailed child prerequisites remain binding.

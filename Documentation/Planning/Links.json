@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-03",
-  "MainRevision": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
+  "ObservedOn": "2026-12-04",
+  "MainRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -1750,71 +1750,11 @@
       "QueueIntegration": {
         "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
         "Branch": "fix/pr440-queue-20261201",
-        "InputHead": "e5b4490c607e68e3687e7fc55f4e8d538bd9f370",
-        "AcceptedBase": "674af69c779e92bd936d917728331047c3ae20f9",
-        "Evidence": "Documentation/Changes/Research/Readers/Comparison/Ownership/FirstBodyResearchCompatibility.md",
         "Status": "in progress",
         "Blocker": "Fresh current-head CI and review and native merge-group acceptance; native project synchronization unavailable; existing native qualification limits remain unchanged",
         "Verification": "38 real SDK CLI source-custody saved-part and archive comparison/construction process cases passed in 50.09 seconds; static checks and planning freshness pass; source digests retained in FirstBodyResearchCompatibility.json",
-        "RegisterBase": "daa55e83a15e08c33b0ba95c8ac3f4632ae6fb2c",
-        "CiBase": "c76180535669afa6000769245aff6b9001e8be2f",
-        "FusionReceiptBase": "6c93bbe4a344302e6ced99d5e89137f6ac09572d",
-        "VerifiedHeadBeforeIntegration": "82ee618bcdb32e9843ea184cd902a5e91e1e21dd",
-        "FusionReceiptVerification": "54 selected SDK CLI saved-part source-custody receipt-refusal and archive reconstruction/direction process cases passed across attempts on the 82ee618bcdb32e9843ea184cd902a5e91e1e21dd and 6c93bbe4a344302e6ced99d5e89137f6ac09572d composition; initial sparse-checkout imports restored from the index; all nine retained compatibility source digests unchanged",
-        "FusionReceiptPlanningVerification": {
-          "Revision": "9a257a3ab3363d9cdb3223ff34257c865732e4ac",
-          "Cases": 8,
-          "Seconds": 52.84,
-          "Boundary": "trusted reconstruction and budget-pressure process checks only; hosted CI review and native queue acceptance remain pending"
-        },
-        "XmlSafetyRepair": {
-          "Candidate": "c35ebf0ff8729b39bed01f18e94d5dea46b4c10b",
-          "Status": "in progress",
-          "Evidence": "Documentation/Changes/Solidworks/Construction/Metadata/SavedPartXmlSafety.md",
-          "Boundary": "Hardened saved-index XML and declared runtime dependency with byte-identical output; fresh hosted CI review and native queue acceptance remain required",
-          "Verification": "All 22 public SDK process cases pass in 11.98 seconds; exact 21513 byte output and all31 members match baseline; clean wheel with SDK plus defusedxml reproduces digest and full/design readback; full production dlint and targeted static checks pass"
-        },
-        "ReleaseSmokeRepair": {
-          "Revision": "fc3d893d72d6d191904653b151a6bbfa54af5d69",
-          "Status": "in progress",
-          "Evidence": "Documentation/Changes/Packaging/ReleaseWheelDependencies.md",
-          "Verification": "Complete release script passes with uv 0.12.5 and CPython 3.11.15; source archives verified; wheel and sdist version 0.1.0.695; clean environment installs SDK and declared defusedxml; dependency consistency and public entry-point import pass",
-          "Boundary": "Repair the release smoke no-deps assumption; current-head hosted CI review and native merge-group acceptance remain required; no new native CAD acceptance"
-        },
-        "CodecRuntimeRepair": {
-          "Candidate": "dff6a898484f7f8a51fa40d8f1959a1351c81d1d",
-          "Revision": "88c0953ecbf49f1bc8c10ab0021c7aac652f8032",
-          "Status": "in progress",
-          "Evidence": "Documentation/Changes/Ci/Testing/CodecRuntimeDependencies.md",
-          "Verification": "Bare pinned image reproduces missing defusedxml; frozen hash-verified runtime image passes complete real Docker reader and writer promotion: baseline 0/2 and candidate 2/2 each, refuted evidence refused and both exported regressions pass",
-          "Boundary": "Existing network-disabled nonroot read-only sandbox and native acceptance gates unchanged; fresh hosted CI review and native merge-group acceptance required; native project synchronization unavailable"
-        },
-        "CandidateCompatibilityRepair": {
-          "Candidate": "683897d6c23ddede7cd0c18571d29a561c768332",
-          "InputHead": "d3fd1086f5c26d358117526dd5401bf4fb6c70fa",
-          "Status": "in progress",
-          "Evidence": "Documentation/Changes/Ci/Testing/SavedPartCandidateCompatibility.md",
-          "Scope": "Exact runtime dependency isolation and deferred saved-writer facade; first-body research witnesses and report receipt; actual degree-sign classification; saved-part driver path boundaries and nonstub exception marker",
-          "Blocker": "Fresh current-head hosted checks including first-party CodeQL review and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged",
-          "Verification": "180 unique SDK runtime CLI research and archive cases verified across exact-source runs; 35 SDK/runtime plus2 unchanged CLI cases pass at16cdba64d; complete boss replay passes44.92 seconds; broader139 archive passes and four initial failures resolved through retained sparse-control restoration and exact additive report proof; four report cases pass at680be67200a8541cc7731639f49d2da1c2c73ced in7.68 seconds",
-          "Receipt": "Documentation/Changes/Ci/Testing/SavedPartCandidateCompatibility.json"
-        },
-        "ColdCacheWheelRepair": {
-          "Candidate": "bb11c59e9bf5a699e61f0477bf284a33f6c9cbaf",
-          "Revision": "cb5f4493201fd294f620c077e6753b9fc24dc1dc",
-          "Status": "in progress",
-          "Evidence": "Documentation/Changes/Packaging/WheelColdCacheVerification.md",
-          "Verification": "Both actual wheel/deferred-import process cases pass with CI-pinned uv0.12.5 and Python3.14.6 in12.73 seconds; wheel case deliberately starts installation with an empty cache; runtime network and external hook blocks retained; both changed Python files pass Black steering Mypy and Pyright",
-          "Blocker": "Fresh current-head hosted checks review and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
-        },
-        "OwnershipComparisonRepair": {
-          "Candidate": "2a560a9707523e55abda413e56c1f53bf6e3f762",
-          "Revision": "c09d5351d12099ff61a0081769a678a48f2e8664",
-          "Status": "in progress",
-          "Evidence": "Documentation/Changes/Research/Readers/Comparison/Ownership/NativeSketchComparisonExpectations.md",
-          "Verification": "46 ownership semantic comparison and direction process cases pass in16.14 seconds; exact191 issue paths and25 native-only records per source retained; comparator and decoder unchanged; Black steering Mypy and Pyright pass",
-          "Blocker": "Fresh current-head hosted checks review and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
-        }
+        "History": "re/automation/Acceptance/ResidentReader20261203/PlanningHistory.json",
+        "Boundary": "Every unchanged historical revision, repair and qualification limit is retained in History"
       }
     },
     {
@@ -2422,6 +2362,38 @@
       "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/459",
       "Verification": "Code revision 7032f9d7d5766b4a5d86235fcab8a06cd585e325 passed 3 native cases, all 5 edit/save/fresh-reopen cycles and healthy controls with zero semantic gaps; 56 distinct process regressions passed after fixture repairs; evidence in re/solidworks/measurements/2026/AutomationSemantics/Acceptance703"
+    },
+    {
+      "Id": "SolidWorksResidentReader",
+      "Name": "Keep one reader process for the complete decode session",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A14"],
+      "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksResidentReader.md",
+      "Branch": "codex/solidworks-resident-reader",
+      "Exit": "Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates",
+      "Blocker": "Conflict repair integrates main 8c1b6e8c5aee5a0190730d8507cdb34f1739e17b and regenerates combined planning sources; fresh current-head hosted CI and configured review pending; queue acceptance remains deferred because verified requester Stephen316 has write permission and repository policy requires an administrator merge request",
+      "ExternalResource": "No native oracle required",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/461",
+      "Verification": "18 distinct resident and existing compatibility CLI/process cases passed across retained runs; isolated no-API retry preserves legacy assertions; one owned interpreter across8+2 original cases with identical document hashes and one initialization; process and lifetime evidence in re/automation/Acceptance/ResidentReader20261203; final client reentry/shutdown and hosted current-head gates pending",
+      "ConflictRepair": {
+        "Date": "2026-12-04",
+        "BaseRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+        "PreviousHead": "5f9d11061147740aa32c96516c3e9cf2fdee32cc",
+        "Scope": "Planning source merge and deterministic regeneration; preserve both histories and existing bounded acceptance evidence",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/461"
+      },
+      "ProjectSynchronization": {
+        "Date": "2026-12-04",
+        "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+        "Status": "In Progress",
+        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+        "Runner": "OpenAI",
+        "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+      }
     }
   ],
   "Dependencies": {
