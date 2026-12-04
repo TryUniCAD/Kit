@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import uuid
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
@@ -41,21 +42,36 @@ def main(argv=None):
     parser.add_argument("--programme", action="store_true", help="advance catalogue pending cases in automatic hour-sized chunks")
     parser.add_argument("--directory", type=Path)
     parser.add_argument("--chunk-seconds", type=int, default=3600)
+    parser.add_argument("--chunk-cases", type=int, default=60, help="maximum catalogue cases admitted per chunk")
+    parser.add_argument("--max-seconds", type=int, help="legacy budget cap applied to the chunk target")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--pause", action="store_true")
     mode.add_argument("--stop", action="store_true")
     mode.add_argument("--resume", action="store_true")
     options, arguments = parser.parse_known_args(argv)
+    if options.max_seconds is not None:
+        options.chunk_seconds = min(options.chunk_seconds, options.max_seconds)
     try:
         root = options.root.resolve(strict=True)
         if root != ROOT:
             raise ValueError("root must identify this programme checkout")
-        if options.programme or options.resume or options.pause or options.stop:
-            if options.directory is None or not 1 <= options.chunk_seconds <= 86400:
-                raise ValueError("a programme requires --directory and a 1-86400 second chunk target")
+        supplied = {value.partition("=")[0] for value in arguments}
+        catalogue_mode = not supplied.intersection({"--source", "--template", "--depth-mm", "--retry-from"})
+        if options.programme or options.resume or options.pause or options.stop or catalogue_mode:
+            if not 1 <= options.chunk_seconds <= 3600:
+                raise ValueError("a programme requires a 1-3600 second chunk target, leaving time for native work to drain")
+            if options.directory is None:
+                if options.resume or options.pause or options.stop:
+                    raise ValueError("programme controls require the existing --directory")
+                output_root = Path.home() / ".kit" / "Runs"
+                output_root.mkdir(parents=True, exist_ok=True)
+                options.directory = output_root / ("solidworks-" + uuid.uuid4().hex)
+            if not (options.resume or options.pause or options.stop) and not supplied.intersection({"--catalogue", "--solidworks-catalogue"}):
+                arguments = ["--catalogue", str(root / "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"), *arguments]
             from EncoderRoundTrip.CatalogueProgramme import main as catalogue_programme
             result = catalogue_programme(root, options.directory, options.chunk_seconds, arguments,
-                                         options.resume, options.pause, options.stop)
+                                         options.resume, options.pause, options.stop,
+                                         chunk_cases=options.chunk_cases)
             print(json.dumps(result, sort_keys=True))
             return 1 if result["status"] == "failed" else 2 if result["status"] == "blocked" else 0
         return invoke(root, arguments)

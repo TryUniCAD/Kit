@@ -21,7 +21,7 @@ def ApplyDefaults(Arguments: list[str]) -> list[str]:
     ExtraArgs = Arguments[2:]
     Names = {Value.split("=", 1)[0] for Value in ExtraArgs if Value.startswith("-")}
     Prefix = ["run", "--root", Preset.RootPath, FormatName]
-    if Names & {"--input", "--pause", "--resume", "--help", "-h"}:
+    if Names & {"--input", "--pause", "--resume", "--stop", "--help", "-h"}:
         return [*Prefix, *ExtraArgs]
     CatalogueFlags = {"--catalogue", f"--{FormatName}-catalogue"}
     for Option, Setting in Preset.Options.items():

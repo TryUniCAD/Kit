@@ -2,7 +2,6 @@ from pathlib import Path as FilePath
 
 from convert.Commands.CliOptions import CliOptions
 from KitCli.DetectVerify import CanNativeVerify
-from KitCli.ResearchScript import IsProgramme
 
 
 # reader capability detection preserves legacy artifacts while requiring explicit verification status
@@ -20,7 +19,7 @@ def ResearchArgs(
             for Value in Arguments
         ):
             raise ValueError("--offline cannot request native verification")
-    if Options.Command == "run" and not IsProgramme(Options):
+    if Options.Command == "run" and ScriptPath.name != "Programme.py":
         Arguments = [*Arguments, "--batch-format", Options.ResearchTool]
     elif Options.ResearchTool == "compare":
         Arguments = ["--unified", *Arguments]

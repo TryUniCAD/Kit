@@ -7,20 +7,18 @@ from KitCli.CanWindowsStop import CanWindowsStop
 
 
 # the shared route keeps programme selection and argument forwarding consistent
-def IsProgramme(Options: CliOptions) -> bool:
+def IsProgramme(Options: CliOptions, RootPath: FilePath) -> bool:
     if Options.Command != "run" or Options.ResearchTool != "solidworks":
         return False
     Names = {Value.partition("=")[0] for Value in Options.ToolArgs}
     if "--programme" in Names:
         return True
-    if Names & {
-        "--input",
-        "--catalogue",
-        "--solidworks-catalogue",
-        "--fusion-catalogue",
-    }:
+    if "--input" in Names:
         return False
-    return bool(Names & {"--source", "--template", "--depth-mm"})
+    return (
+        bool(Names & {"--source", "--template", "--depth-mm"})
+        or (RootPath / "re/automation/EncoderRoundTrip/Programme.py").is_file()
+    )
 
 
 # trusted checkout validation keeps research execution inside the selected source tree
@@ -33,7 +31,7 @@ def ResearchScript(Options: CliOptions) -> tuple[FilePath, FilePath]:
         if Options.Command == "run"
         else KResearchScripts.get(Options.ResearchTool)
     )
-    if IsProgramme(Options):
+    if IsProgramme(Options, RootPath):
         ScriptName = "EncoderRoundTrip/Programme.py"
     if ScriptName is None:
         raise ValueError("Unknown research tool")

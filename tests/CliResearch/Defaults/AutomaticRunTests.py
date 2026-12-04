@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
 
 from json import loads as LoadJson
+from hashlib import sha256 as HashBytes
 from os import environ as KEnvironment
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
@@ -26,8 +27,19 @@ def CheckLocalRun(TmpPath: FilePath, FormatName: str) -> None:
     )
     assert Reply.returncode == 2, Reply.stderr
     Outcome = LoadJson(Reply.stdout)
-    assert Outcome["status"] == "coverage_incomplete"
-    Result = FilePath(Outcome["result"])
+    if FormatName == "solidworks":
+        assert Outcome["status"] == "blocked"
+        assert Outcome["chunk"] >= 2
+        Directory = FilePath(Outcome["directory"])
+        Result = Directory / Outcome["catalogue_result"]
+        assert Result.name == f"CatalogueChunk{Outcome['chunk']:06}.json"
+        assert (
+            HashBytes(Result.read_bytes()).hexdigest()
+            == Outcome["catalogue_result_sha256"]
+        )
+    else:
+        assert Outcome["status"] == "coverage_incomplete"
+        Result = FilePath(Outcome["result"])
     assert Result.is_file() and Result.is_relative_to(TmpPath / ".kit/Runs")
     assert LoadJson(Result.read_bytes())["features"].get(FormatName)
 

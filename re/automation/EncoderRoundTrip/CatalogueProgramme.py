@@ -8,6 +8,7 @@ import time
 
 from ApplicationWorkers.ApplicationProtocol import write_new
 from Sessions import write_private
+from SolidworksCatalogueChunk import ENVIRONMENT as CHUNK_ENVIRONMENT
 from Supervisor import lock
 
 
@@ -42,7 +43,7 @@ def requested_action(directory):
     return read(control)["action"] if control.exists() else None
 
 
-def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory):
+def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory, case_limit):
     catalogue = directory / "Catalogue"
     pause_file = catalogue / "CataloguePause.json"
     command = [
@@ -51,11 +52,17 @@ def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory):
         "--max-seconds", "86400", *arguments,
     ]
     log_path = directory / f"CatalogueChunk{chunk:06}.log"
+    environment = {**os.environ}
+    environment.pop(CHUNK_ENVIRONMENT, None)
+    if case_limit is not None:
+        gate = directory / f"CatalogueChunk{chunk:06}Cases.json"
+        write_new(gate, json.dumps({"store": str(catalogue / "Store"), "case_limit": case_limit}).encode())
+        environment[CHUNK_ENVIRONMENT] = str(gate)
     started = time.monotonic()
     budget_reached = False
     with log_path.open("xb") as log:
         with subprocess.Popen(
-            command, cwd=invocation_directory, stdin=subprocess.DEVNULL, stdout=log,
+            command, cwd=invocation_directory, stdin=subprocess.DEVNULL, stdout=log, env=environment,
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0,
             start_new_session=sys.platform != "win32",
         ) as child:
@@ -109,6 +116,7 @@ def latest_result(directory, plan_hash):
     receipt = read(receipts[-1])
     index = receipt["chunk"]
     snapshot = receipt["catalogue_result"]
+    selected_sha256 = receipt.get("case_selection_sha256")
     if (
         receipt.get("schema") != 1 or receipt.get("plan_sha256") != plan_hash
         or receipts[-1].name != f"CatalogueChunk{index:06}Receipt.json"
@@ -117,6 +125,9 @@ def latest_result(directory, plan_hash):
             snapshot != f"CatalogueChunk{index:06}.json"
             or sha256((directory / snapshot).read_bytes()) != receipt["catalogue_result_sha256"]
         ))
+        or (selected_sha256 is not None and sha256(
+            (directory / f"CatalogueChunk{index:06}Cases.json").read_bytes()
+        ) != selected_sha256)
     ):
         raise ValueError("catalogue programme receipt or snapshot does not match its saved plan")
     if result is None or result.get("chunk", 0) < index:
@@ -154,6 +165,9 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached
     if data is not None:
         snapshot = f"CatalogueChunk{chunk:06}.json"
         write_new(directory / snapshot, data)
+    gate_path = directory / f"CatalogueChunk{chunk:06}Cases.json"
+    gate_data = gate_path.read_bytes() if gate_path.is_file() else None
+    gate = json.loads(gate_data) if gate_data is not None else None
     record = {
         "schema": 1, "plan_sha256": plan_hash, "chunk": chunk, "status": status,
         "catalogue_status": report.get("status"), "catalogue_exit_code": exit_code,
@@ -161,17 +175,25 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached
         "catalogue_result": snapshot,
         "catalogue_result_sha256": published_digest,
         "progress_sha256": sha256(json.dumps(progress_signature(report), sort_keys=True).encode()),
+        **({
+            "case_limit": gate["case_limit"], "selected_cases": len(gate.get("cases", [])),
+            "case_selection_sha256": sha256(gate_data),
+        } if gate is not None else {}),
         **({"error": error} if error else {}),
     }
     return record
 
 
-def main(root, directory, seconds, arguments, resume, pause, stop):
+def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60):
     root = Path(root).resolve(strict=True)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
     result_path = directory / RESULT
     request_path = directory / REQUEST
+    if not (pause or stop) and not 1 <= seconds <= 3600:
+        raise ValueError("chunk targets must leave time for native work to drain: expected 1-3600 seconds")
+    if not 1 <= chunk_cases <= 60:
+        raise ValueError("native catalogue chunk case limit must be between 1 and 60")
     if directory.is_relative_to(root):
         raise ValueError("use a new catalogue programme directory outside the source checkout")
     if not (resume or pause or stop):
@@ -187,12 +209,15 @@ def main(root, directory, seconds, arguments, resume, pause, stop):
         if not (resume or pause or stop):
             plan = {
                 "schema": 1, "source_revision": revision(root), "source_root": str(root),
-                "work_kind": "catalogue", "chunk_seconds": seconds, "arguments": arguments,
+                "work_kind": "catalogue", "chunk_seconds": seconds, "chunk_cases": chunk_cases,
+                "arguments": arguments,
                 "invocation_directory": str(Path.cwd()),
             }
             write_private(plan_path, plan)
         plan_bytes = plan_path.read_bytes()
         plan = json.loads(plan_bytes)
+        if not (pause or stop) and not 1 <= plan["chunk_seconds"] <= 3600:
+            raise ValueError("saved chunk target leaves insufficient native drain time")
         plan_hash = sha256(plan_bytes)
         if plan.get("schema") != 1 or plan.get("source_root") != str(root) or plan.get("source_revision") != revision(root):
             raise ValueError("catalogue programme requires its original pinned checkout")
@@ -219,8 +244,11 @@ def main(root, directory, seconds, arguments, resume, pause, stop):
         if catalogue.exists() and not saved:
             raise ValueError("catalogue preparation was interrupted before its ledger was saved")
         cmd_args = ["--resume"] if saved else plan["arguments"]
+        case_limit = plan.get("chunk_cases", 60) if "--author-samples" in plan["arguments"] else None
         chunk = 1 + max(
-            (int(path.stem.removeprefix("CatalogueChunk")) for path in directory.glob("CatalogueChunk*.log")),
+            (int(path.stem.removeprefix("CatalogueChunk").removesuffix("Cases"))
+             for pattern in ("CatalogueChunk*.log", "CatalogueChunk*Cases.json")
+             for path in directory.glob(pattern)),
             default=0,
         )
         while requested_action(directory) is None:
@@ -229,7 +257,7 @@ def main(root, directory, seconds, arguments, resume, pause, stop):
             print(f"solidworks catalogue chunk {chunk} started", file=sys.stderr, flush=True)
             exit_code, elapsed, budget_reached = run_chunk(
                 root, directory, plan["chunk_seconds"], cmd_args, chunk,
-                plan["invocation_directory"],
+                plan["invocation_directory"], case_limit,
             )
             record = chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached)
             if (

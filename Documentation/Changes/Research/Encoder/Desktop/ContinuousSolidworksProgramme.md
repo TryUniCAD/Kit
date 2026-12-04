@@ -1,5 +1,7 @@
 # Continuous SOLIDWORKS catalogue runs and desktop batches
 
+The bare `kit run --root CHECKOUT solidworks` command selects the continuous catalogue programme when that checkout supplies this implementation. It selects the bundled SOLIDWORKS catalogue, a new output directory below `~/.kit/Runs`, and a 3,600-second chunk target. Explicit arguments and saved presets can supply the native host, authoring cases, worker limits and output directory. `--max-seconds` from older presets caps the chunk target. Targets from 1 to 3,600 seconds leave time for active native operations to drain under the separate supervisor limit. Existing older checkouts retain their catalogue entry point.
+
 Start the SOLIDWORKS catalogue programme with a trusted checkout, a pinned catalogue, and a new output directory outside the checkout.
 
 ```powershell
@@ -7,6 +9,8 @@ kit run --root $checkout solidworks --programme --directory $run --catalogue $ca
 ```
 
 The programme starts draining the active catalogue chunk after 3600 seconds. A chunk can finish early when the scheduler runs out of eligible work, or run longer while active jobs finish. The next chunk resumes the same catalogue ledger with its prerequisites, worker results, and receipts. The existing catalogue options configure native workers, authoring, resources, and offline worker limits.
+
+With `--author-samples`, each chunk admits up to 60 planned SOLIDWORKS cases. A shared capture and its dependent decode count each case once. Native groups enter the chunk together and additional cases remain pending in the same ledger. Use `--chunk-cases` to choose a lower cap. An offline catalogue run without native authoring uses the time budget and its existing job scheduler.
 
 ```powershell
 kit run --root $checkout solidworks --programme --directory $run --pause
