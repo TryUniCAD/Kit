@@ -527,6 +527,7 @@ jobs:
             tests/CliResearch/ReaderRejectTests.py \
             tests/CliResearch/RimFillets \
             tests/CliResearch/NativeVerification \
+            tests/CliResearch/ReaderSession \
             tests/CliResearch/InterruptTests.py \
             tests/CliResearch/LeaseFlowTests.py > "${RUNNER_TEMP}/WindowsCli/Collection.txt"; then
             cat "${RUNNER_TEMP}/WindowsCli/Collection.txt"

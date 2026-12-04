@@ -136,3 +136,4 @@ Observed 2026-12-04; contacts are PR authors, not inferred owners. Refresh live 
 | [#462](https://github.com/TryUniCAD/Kit/pull/462) | feat(research): share resident reader across solidworks catalogue workers | Stephen316 | codex/solidworks-catalogue-resident → main |
 | [#463](https://github.com/TryUniCAD/Kit/pull/463) | test(research): retain ten serial solidworks native outcomes | Stephen316 | codex/solidworks-ten-report-20261203 → main |
 | [#464](https://github.com/TryUniCAD/Kit/pull/464) | fix(solidworks): preserve typed readback after native saved edits | Stephen316 | codex/solidworks-saved-edit-fix-20261203 → main |
+| [#465](https://github.com/TryUniCAD/Kit/pull/465) | chore(research): verify merged decoder against 79-part baseline | jdharcourt | feat/offline-merged-decoder-replay-20261204 → main |

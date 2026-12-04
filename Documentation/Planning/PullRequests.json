@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-04",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Refresh live open PR inventory and recent delivery states while preserving historical records; conflict repair does not establish CAD qualification or merge-queue acceptance",
+  "Purpose": "Current open delivery inventory and merged PR461 at main d3430fa; preserve historical records and distinct catalogue, campaign and saved-edit scopes; queue acceptance remains independently measured",
   "PullRequests": [
     {
       "number": 94,
@@ -2314,13 +2314,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/461",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-resident-reader",
-      "headSha": "5f9d11061147740aa32c96516c3e9cf2fdee32cc",
+      "headSha": "a2f726a31c65022978a202d9ed49d9570751066e",
       "baseBranch": "main",
-      "baseSha": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
-      "state": "open",
+      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T22:22:48Z"
+      "updatedAt": "2026-12-04T10:18:20Z"
     },
     {
       "number": 462,
@@ -2328,13 +2328,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/462",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-catalogue-resident",
-      "headSha": "0a120ef0e24c9d4252823582ecb346ab78adb8d3",
+      "headSha": "55ed3df84f9614b3b08dd75c462d49ed65aac7a4",
       "baseBranch": "main",
-      "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T23:56:17Z"
+      "updatedAt": "2026-12-04T09:50:55Z"
     },
     {
       "number": 463,
@@ -2342,13 +2342,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/463",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-ten-report-20261203",
-      "headSha": "1cd7f0652fea414fa89b043e4b876033121c130c",
+      "headSha": "9e41e90fe7bd85927d1aac63db37ebaaf73ac81a",
       "baseBranch": "main",
-      "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T23:24:05Z"
+      "updatedAt": "2026-12-04T09:53:38Z"
     },
     {
       "number": 464,
@@ -2356,13 +2356,27 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/464",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-saved-edit-fix-20261203",
-      "headSha": "3d7afd41c8c33d2022e47d75835f3cc6358feb67",
+      "headSha": "c61b835405435dff109846e0d7c05c70c1b41f31",
       "baseBranch": "main",
-      "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T23:58:55Z"
+      "updatedAt": "2026-12-04T09:53:37Z"
+    },
+    {
+      "number": 465,
+      "title": "chore(research): verify merged decoder against 79-part baseline",
+      "url": "https://github.com/TryUniCAD/Kit/pull/465",
+      "author": "jdharcourt",
+      "headBranch": "feat/offline-merged-decoder-replay-20261204",
+      "headSha": "37784c344864ed27e7d958e370cbf4ea6dcb6b4d",
+      "baseBranch": "main",
+      "baseSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-04",
+      "updatedAt": "2026-12-04T10:26:26Z"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",
