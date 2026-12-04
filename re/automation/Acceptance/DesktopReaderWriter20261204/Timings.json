@@ -1,0 +1,1125 @@
+{
+  "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda90230061df4200996372b773",
+  "serial": {
+    "revision": "e51c534d17ecb7f9e2723c39ae30a071cd289675",
+    "attempted_trials": 10,
+    "passed_trials": 10,
+    "elapsed_seconds": 1493.832,
+    "median_trial_verification_seconds": 127.621,
+    "median_trial_total_seconds": 144.578,
+    "stage_medians": {
+      "resident_decode": {
+        "elapsed_s": 1.679,
+        "peak_cores": 1.073,
+        "peak_working_set_mib": 188.701
+      },
+      "native_authoring": {
+        "elapsed_s": 12.713,
+        "peak_cores": 4.224,
+        "peak_working_set_mib": 1025.623
+      },
+      "writer_generation": {
+        "elapsed_s": 2.215,
+        "peak_cores": 1.067,
+        "peak_working_set_mib": 177.391
+      },
+      "native_verification": {
+        "elapsed_s": 127.621,
+        "peak_cores": 4.973,
+        "peak_working_set_mib": 1025.795
+      },
+      "checks_and_receipts": {
+        "elapsed_s": 0.356,
+        "peak_cores": 0.902,
+        "peak_working_set_mib": 177.52
+      },
+      "whole_trial": {
+        "elapsed_s": 144.578,
+        "peak_cores": 4.973,
+        "peak_working_set_mib": 1029.891
+      }
+    },
+    "raw_timing_summary_sha256": "3c32f8fad8dbb8e1aa6196a96dfd69154be2f5802f60aaa276630041da3f0ffe",
+    "trials": [
+      {
+        "trial": 1,
+        "depth_mm": 2.37,
+        "status": "native_passed",
+        "total_seconds": 157.586,
+        "verified_saved_edits": 4
+      },
+      {
+        "trial": 2,
+        "depth_mm": 3.83,
+        "status": "native_passed",
+        "total_seconds": 144.925,
+        "verified_saved_edits": 4
+      },
+      {
+        "trial": 3,
+        "depth_mm": 5.29,
+        "status": "native_passed",
+        "total_seconds": 142.563,
+        "verified_saved_edits": 4
+      },
+      {
+        "trial": 4,
+        "depth_mm": 7.61,
+        "status": "native_passed",
+        "total_seconds": 145.72,
+        "verified_saved_edits": 4
+      },
+      {
+        "trial": 5,
+        "depth_mm": 11.47,
+        "status": "native_passed",
+        "total_seconds": 144.541,
+        "verified_saved_edits": 4
+      },
+      {
+        "trial": 6,
+        "depth_mm": 13.93,
+        "status": "native_passed",
+        "total_seconds": 144.615,
+        "verified_saved_edits": 4
+      },
+      {
+        "trial": 7,
+        "depth_mm": 17.89,
+        "status": "native_passed",
+        "total_seconds": 143.845,
+        "verified_saved_edits": 4
+      },
+      {
+        "trial": 8,
+        "depth_mm": 23.41,
+        "status": "native_passed",
+        "total_seconds": 146.999,
+        "verified_saved_edits": 4
+      },
+      {
+        "trial": 9,
+        "depth_mm": 31.67,
+        "status": "native_passed",
+        "total_seconds": 143.576,
+        "verified_saved_edits": 4
+      },
+      {
+        "trial": 10,
+        "depth_mm": 43.19,
+        "status": "native_passed",
+        "total_seconds": 143.331,
+        "verified_saved_edits": 4
+      }
+    ],
+    "profiled_verification": {
+      "profiled_seconds": 123.10552639997331,
+      "operations_seconds": {
+        "start solidworks": 40.224355000129435,
+        "open document": 21.6242726999335,
+        "measure features, sketches and bodies": 33.39244509983109,
+        "set and restore dimensions, rebuild": 0.6556929000653327,
+        "save edit": 0.7423452000366524,
+        "close document and exit solidworks": 18.8908057003282,
+        "file_hashes": 3.55482169741299,
+        "sdk_decode": 0.9730820001568645,
+        "compare": 0.08110680006211624,
+        "other worker and batch overhead": 2.96659930201713
+      },
+      "source": "e51c534d17ecb7f9e2723c39ae30a071cd289675",
+      "trial_inputs": "Run06"
+    }
+  },
+  "campaigns": [
+    {
+      "revision": "673c0612797959e070024fda5f8bb17b5945134e",
+      "application_build": "34.4.1",
+      "attempted_trials": 10,
+      "completed_trials": 10,
+      "native_failures": [],
+      "passed_trials": 0,
+      "workers": 2,
+      "batch_size": 2,
+      "offset_seconds": 0,
+      "keep_ready": false,
+      "native_original_measurements_passed": 40,
+      "saved_edit_reopens_passed": 40,
+      "semantic_cases_passed": 25,
+      "median_trial_verification_seconds": 205.533,
+      "median_trial_total_seconds": 241.975,
+      "median_wave_seconds_per_trial": {
+        "build_seconds": 14.368,
+        "checks_and_receipts_seconds": 0.005,
+        "reader_seconds": 1.667,
+        "total_seconds": 120.989,
+        "verification_seconds": 102.767,
+        "writer_and_staging_seconds": 2.205
+      },
+      "elapsed_seconds": 1265.577,
+      "native_starts": 68,
+      "standby_instances": 0,
+      "peak_native_including_standby": 2,
+      "forced_terminations": 67,
+      "peak_simultaneous_native_instances": 2,
+      "infrastructure_retries": [
+        {
+          "operation": "reopen",
+          "attempt": 1,
+          "reason": "owned process did not register its PID-specific COM object"
+        },
+        {
+          "operation": "reopen",
+          "attempt": 1,
+          "reason": "unexpected native exit or timeout"
+        },
+        {
+          "operation": "reopen",
+          "attempt": 1,
+          "reason": "owned process did not register its PID-specific COM object"
+        }
+      ],
+      "native_cases_by_batch": [
+        [
+          "passed",
+          "failed",
+          "passed",
+          "failed",
+          "passed",
+          "passed",
+          "failed",
+          "passed"
+        ],
+        [
+          "failed",
+          "passed",
+          "passed",
+          "failed",
+          "passed",
+          "passed",
+          "failed",
+          "passed"
+        ],
+        [
+          "failed",
+          "passed",
+          "passed",
+          "failed",
+          "passed",
+          "passed",
+          "failed",
+          "passed"
+        ],
+        [
+          "passed",
+          "failed",
+          "passed",
+          "failed",
+          "passed",
+          "passed",
+          "failed",
+          "passed"
+        ],
+        [
+          "passed",
+          "failed",
+          "passed",
+          "failed",
+          "passed",
+          "passed",
+          "failed",
+          "passed"
+        ]
+      ],
+      "trials": [
+        {
+          "batch": "Batch001",
+          "depth_mm": 2.37,
+          "status": "failed",
+          "total_seconds": 227.499,
+          "trial": 1,
+          "verification_seconds": 190.853
+        },
+        {
+          "batch": "Batch001",
+          "depth_mm": 3.83,
+          "status": "failed",
+          "total_seconds": 227.503,
+          "trial": 2,
+          "verification_seconds": 190.853
+        },
+        {
+          "batch": "Batch002",
+          "depth_mm": 5.29,
+          "status": "failed",
+          "total_seconds": 285.733,
+          "trial": 3,
+          "verification_seconds": 250.326
+        },
+        {
+          "batch": "Batch002",
+          "depth_mm": 7.61,
+          "status": "failed",
+          "total_seconds": 285.738,
+          "trial": 4,
+          "verification_seconds": 250.326
+        },
+        {
+          "batch": "Batch003",
+          "depth_mm": 11.47,
+          "status": "failed",
+          "total_seconds": 222.868,
+          "trial": 5,
+          "verification_seconds": 186.318
+        },
+        {
+          "batch": "Batch003",
+          "depth_mm": 13.93,
+          "status": "failed",
+          "total_seconds": 222.874,
+          "trial": 6,
+          "verification_seconds": 186.318
+        },
+        {
+          "batch": "Batch004",
+          "depth_mm": 17.89,
+          "status": "failed",
+          "total_seconds": 241.973,
+          "trial": 7,
+          "verification_seconds": 205.533
+        },
+        {
+          "batch": "Batch004",
+          "depth_mm": 23.41,
+          "status": "failed",
+          "total_seconds": 241.978,
+          "trial": 8,
+          "verification_seconds": 205.533
+        },
+        {
+          "batch": "Batch005",
+          "depth_mm": 31.67,
+          "status": "failed",
+          "total_seconds": 283.042,
+          "trial": 9,
+          "verification_seconds": 247.077
+        },
+        {
+          "batch": "Batch005",
+          "depth_mm": 43.19,
+          "status": "failed",
+          "total_seconds": 283.047,
+          "trial": 10,
+          "verification_seconds": 247.077
+        }
+      ],
+      "waves": [
+        {
+          "build_seconds": 28.862,
+          "checks_and_receipts_seconds": 0.014,
+          "reader_seconds": 3.326,
+          "total_seconds": 227.503,
+          "trials": 2,
+          "verification_seconds": 190.853,
+          "writer_and_staging_seconds": 4.448
+        },
+        {
+          "build_seconds": 27.656,
+          "checks_and_receipts_seconds": 0.009,
+          "reader_seconds": 3.335,
+          "total_seconds": 285.738,
+          "trials": 2,
+          "verification_seconds": 250.326,
+          "writer_and_staging_seconds": 4.411
+        },
+        {
+          "build_seconds": 28.856,
+          "checks_and_receipts_seconds": 0.01,
+          "reader_seconds": 3.335,
+          "total_seconds": 222.874,
+          "trials": 2,
+          "verification_seconds": 186.318,
+          "writer_and_staging_seconds": 4.355
+        },
+        {
+          "build_seconds": 28.737,
+          "checks_and_receipts_seconds": 0.011,
+          "reader_seconds": 3.317,
+          "total_seconds": 241.978,
+          "trials": 2,
+          "verification_seconds": 205.533,
+          "writer_and_staging_seconds": 4.38
+        },
+        {
+          "build_seconds": 28.055,
+          "checks_and_receipts_seconds": 0.009,
+          "reader_seconds": 3.403,
+          "total_seconds": 283.047,
+          "trials": 2,
+          "verification_seconds": 247.077,
+          "writer_and_staging_seconds": 4.501
+        }
+      ],
+      "report_sha256": "a6bad7edfadf70fadbde92f78359b22489c7b9a3f0426cfedd324885acf72336",
+      "native_report_sha256": [
+        "3ea0fb6e30d03808633843c3dff4c161505b9aa9f36f69259311addae7ae5c3d",
+        "341e1da0582efc3a13894f11fd6dab8342ec759b75e009c9e51144a93e73c09a",
+        "3a1f0af511b5c5301a3eb8fb8c6284dde7647ca4eb859ac82f088bfebaa7634f",
+        "a964291f1fdb68a812253c3f61c44ee24a084f1fd3bdf81c9f41a34ce40e2a37",
+        "c9f3259b19ea035029e2b72121444ff5803593fe913cafe3b167dbb8d0777741"
+      ]
+    },
+    {
+      "revision": "75eeaf8a3e238b562b273535b5a36c545a48082d",
+      "application_build": "34.4.1",
+      "attempted_trials": 10,
+      "completed_trials": 10,
+      "native_failures": [],
+      "passed_trials": 10,
+      "workers": 2,
+      "batch_size": 2,
+      "offset_seconds": 12.0,
+      "keep_ready": true,
+      "native_original_measurements_passed": 40,
+      "saved_edit_reopens_passed": 40,
+      "semantic_cases_passed": 40,
+      "median_trial_verification_seconds": 149.222,
+      "median_trial_total_seconds": 172.323,
+      "median_wave_seconds_per_trial": {
+        "build_seconds": 7.168,
+        "checks_and_receipts_seconds": 0.352,
+        "reader_seconds": 1.71,
+        "total_seconds": 86.176,
+        "verification_seconds": 74.611,
+        "writer_and_staging_seconds": 2.252
+      },
+      "elapsed_seconds": 872.664,
+      "native_starts": 66,
+      "standby_instances": 1,
+      "peak_native_including_standby": 3,
+      "forced_terminations": 66,
+      "peak_simultaneous_native_instances": 2,
+      "infrastructure_retries": [],
+      "native_cases_by_batch": [
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ]
+      ],
+      "trials": [
+        {
+          "batch": "Batch001",
+          "depth_mm": 2.37,
+          "status": "passed",
+          "total_seconds": 172.596,
+          "trial": 1,
+          "verification_seconds": 148.602
+        },
+        {
+          "batch": "Batch001",
+          "depth_mm": 3.83,
+          "status": "passed",
+          "total_seconds": 172.932,
+          "trial": 2,
+          "verification_seconds": 148.602
+        },
+        {
+          "batch": "Batch002",
+          "depth_mm": 5.29,
+          "status": "passed",
+          "total_seconds": 171.864,
+          "trial": 3,
+          "verification_seconds": 148.785
+        },
+        {
+          "batch": "Batch002",
+          "depth_mm": 7.61,
+          "status": "passed",
+          "total_seconds": 172.21,
+          "trial": 4,
+          "verification_seconds": 148.785
+        },
+        {
+          "batch": "Batch003",
+          "depth_mm": 11.47,
+          "status": "passed",
+          "total_seconds": 171.867,
+          "trial": 5,
+          "verification_seconds": 149.313
+        },
+        {
+          "batch": "Batch003",
+          "depth_mm": 13.93,
+          "status": "passed",
+          "total_seconds": 172.352,
+          "trial": 6,
+          "verification_seconds": 149.313
+        },
+        {
+          "batch": "Batch004",
+          "depth_mm": 17.89,
+          "status": "passed",
+          "total_seconds": 172.497,
+          "trial": 7,
+          "verification_seconds": 149.987
+        },
+        {
+          "batch": "Batch004",
+          "depth_mm": 23.41,
+          "status": "passed",
+          "total_seconds": 172.853,
+          "trial": 8,
+          "verification_seconds": 149.987
+        },
+        {
+          "batch": "Batch005",
+          "depth_mm": 31.67,
+          "status": "passed",
+          "total_seconds": 171.938,
+          "trial": 9,
+          "verification_seconds": 149.222
+        },
+        {
+          "batch": "Batch005",
+          "depth_mm": 43.19,
+          "status": "passed",
+          "total_seconds": 172.293,
+          "trial": 10,
+          "verification_seconds": 149.222
+        }
+      ],
+      "waves": [
+        {
+          "build_seconds": 15.633,
+          "checks_and_receipts_seconds": 0.684,
+          "reader_seconds": 3.594,
+          "total_seconds": 172.932,
+          "trials": 2,
+          "verification_seconds": 148.602,
+          "writer_and_staging_seconds": 4.418
+        },
+        {
+          "build_seconds": 14.734,
+          "checks_and_receipts_seconds": 0.679,
+          "reader_seconds": 3.454,
+          "total_seconds": 172.21,
+          "trials": 2,
+          "verification_seconds": 148.785,
+          "writer_and_staging_seconds": 4.557
+        },
+        {
+          "build_seconds": 14.335,
+          "checks_and_receipts_seconds": 0.834,
+          "reader_seconds": 3.42,
+          "total_seconds": 172.352,
+          "trials": 2,
+          "verification_seconds": 149.313,
+          "writer_and_staging_seconds": 4.451
+        },
+        {
+          "build_seconds": 14.333,
+          "checks_and_receipts_seconds": 0.703,
+          "reader_seconds": 3.324,
+          "total_seconds": 172.853,
+          "trials": 2,
+          "verification_seconds": 149.987,
+          "writer_and_staging_seconds": 4.505
+        },
+        {
+          "build_seconds": 14.335,
+          "checks_and_receipts_seconds": 0.719,
+          "reader_seconds": 3.302,
+          "total_seconds": 172.293,
+          "trials": 2,
+          "verification_seconds": 149.222,
+          "writer_and_staging_seconds": 4.715
+        }
+      ],
+      "report_sha256": "274d61710b49c17f2a519421da7209982e1748b4059c89c1ec6de8af341ee487",
+      "native_report_sha256": [
+        "d1724a91e9462217609b62adb7e98dfaf585ba2d0891d2576da1b1c930df7ce6",
+        "8bec03e66d2c71e0b21946b579b165bb85e2ae595217e992bcb5f95befc8b065",
+        "10e5e6358600929e9d26ed134a107ffa9053771f2e0d6513001c966ce6a62871",
+        "d16f04cca60af80a2cfc73724368e782eb3f7967635d8b34949c08a55932d4fe",
+        "d731ff135649415f9589186c080693dcb6c80f03392714adf0bb512a9829ee62"
+      ]
+    },
+    {
+      "revision": "df7d93be93718bd832cccd274d2853a132601e28",
+      "application_build": "34.4.1",
+      "attempted_trials": 10,
+      "completed_trials": 2,
+      "native_failures": [
+        {
+          "operation": "reopen",
+          "error": "SOLIDWORKS load or rebuild failed (load errors=4194304, warnings=4)"
+        },
+        {
+          "operation": "measure",
+          "error": "SOLIDWORKS load or rebuild failed (load errors=4194304, warnings=4)"
+        },
+        {
+          "operation": "measure",
+          "error": "SOLIDWORKS load or rebuild failed (load errors=4194304, warnings=4)"
+        },
+        {
+          "operation": "measure",
+          "error": "(-2147417851, 'The server threw an exception.', None, None)"
+        }
+      ],
+      "passed_trials": 2,
+      "workers": 2,
+      "batch_size": 2,
+      "offset_seconds": 0.0,
+      "keep_ready": true,
+      "native_original_measurements_passed": 8,
+      "saved_edit_reopens_passed": 8,
+      "semantic_cases_passed": 8,
+      "median_trial_verification_seconds": 151.029,
+      "median_trial_total_seconds": 179.07,
+      "median_wave_seconds_per_trial": {
+        "build_seconds": 8.775,
+        "checks_and_receipts_seconds": 0.618,
+        "reader_seconds": 1.835,
+        "total_seconds": 89.749,
+        "verification_seconds": 75.515,
+        "writer_and_staging_seconds": 3.007
+      },
+      "elapsed_seconds": 664.436,
+      "native_starts": 49,
+      "standby_instances": 1,
+      "peak_native_including_standby": 3,
+      "forced_terminations": 48,
+      "peak_simultaneous_native_instances": 2,
+      "infrastructure_retries": [
+        {
+          "operation": "measure",
+          "attempt": 1,
+          "reason": "unexpected native exit or timeout"
+        },
+        {
+          "operation": "measure",
+          "attempt": 1,
+          "reason": "owned process did not register its PID-specific COM object"
+        }
+      ],
+      "native_cases_by_batch": [
+        [],
+        [],
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        [],
+        []
+      ],
+      "trials": [
+        {
+          "batch": "Batch001",
+          "depth_mm": 2.37,
+          "status": "incomplete",
+          "total_seconds": 98.122,
+          "trial": 1,
+          "verification_seconds": 73.352
+        },
+        {
+          "batch": "Batch001",
+          "depth_mm": 3.83,
+          "status": "incomplete",
+          "total_seconds": 98.122,
+          "trial": 2,
+          "verification_seconds": 73.352
+        },
+        {
+          "batch": "Batch002",
+          "depth_mm": 5.29,
+          "status": "incomplete",
+          "total_seconds": 101.294,
+          "trial": 3,
+          "verification_seconds": 64.201
+        },
+        {
+          "batch": "Batch002",
+          "depth_mm": 7.61,
+          "status": "incomplete",
+          "total_seconds": 101.294,
+          "trial": 4,
+          "verification_seconds": 64.201
+        },
+        {
+          "batch": "Batch003",
+          "depth_mm": 11.47,
+          "status": "passed",
+          "total_seconds": 178.642,
+          "trial": 5,
+          "verification_seconds": 151.029
+        },
+        {
+          "batch": "Batch003",
+          "depth_mm": 13.93,
+          "status": "passed",
+          "total_seconds": 179.498,
+          "trial": 6,
+          "verification_seconds": 151.029
+        },
+        {
+          "batch": "Batch004",
+          "depth_mm": 17.89,
+          "status": "incomplete",
+          "total_seconds": 175.393,
+          "trial": 7,
+          "verification_seconds": 140.284
+        },
+        {
+          "batch": "Batch004",
+          "depth_mm": 23.41,
+          "status": "incomplete",
+          "total_seconds": 175.393,
+          "trial": 8,
+          "verification_seconds": 140.284
+        },
+        {
+          "batch": "Batch005",
+          "depth_mm": 31.67,
+          "status": "incomplete",
+          "total_seconds": 99.282,
+          "trial": 9,
+          "verification_seconds": 76.375
+        },
+        {
+          "batch": "Batch005",
+          "depth_mm": 43.19,
+          "status": "incomplete",
+          "total_seconds": 99.282,
+          "trial": 10,
+          "verification_seconds": 76.375
+        }
+      ],
+      "waves": [
+        {
+          "build_seconds": 16.748,
+          "checks_and_receipts_seconds": 0.0,
+          "reader_seconds": 3.598,
+          "total_seconds": 98.122,
+          "trials": 2,
+          "verification_complete": false,
+          "verification_seconds": 73.352,
+          "writer_and_staging_seconds": 4.425
+        },
+        {
+          "build_seconds": 25.102,
+          "checks_and_receipts_seconds": 0.0,
+          "reader_seconds": 5.885,
+          "total_seconds": 101.294,
+          "trials": 2,
+          "verification_complete": false,
+          "verification_seconds": 64.201,
+          "writer_and_staging_seconds": 6.106
+        },
+        {
+          "build_seconds": 17.55,
+          "checks_and_receipts_seconds": 1.236,
+          "reader_seconds": 3.67,
+          "total_seconds": 179.498,
+          "trials": 2,
+          "verification_complete": true,
+          "verification_seconds": 151.029,
+          "writer_and_staging_seconds": 6.014
+        },
+        {
+          "build_seconds": 26.342,
+          "checks_and_receipts_seconds": 0.0,
+          "reader_seconds": 3.828,
+          "total_seconds": 175.393,
+          "trials": 2,
+          "verification_complete": false,
+          "verification_seconds": 140.284,
+          "writer_and_staging_seconds": 4.94
+        },
+        {
+          "build_seconds": 14.739,
+          "checks_and_receipts_seconds": 0.0,
+          "reader_seconds": 3.509,
+          "total_seconds": 99.282,
+          "trials": 2,
+          "verification_complete": false,
+          "verification_seconds": 76.375,
+          "writer_and_staging_seconds": 4.659
+        }
+      ],
+      "report_sha256": "bbae456df60b32ff4580ae3884e3e13ba41179c45f0b0a6ee76a5079a63d0c49",
+      "native_report_sha256": [
+        "04f1ae5aeacbe0d65be2c3ed8a398d4794c4f97eb13ffa52a7d6f7ce81be93f5",
+        "c5c4c4db524a9608d6bb926974c5aebd348c172f8dbae28c084b12f9b7cd98ba",
+        "eec5a131875b1cdc90a6eea52f4d21b76e199c57b0409182bed2ff79494dc30e",
+        "45ca90aa92526ac2a6c2d25fc60fecf5d533d08737a2812450f87d6b79e3cb3d",
+        "4e3f1a45f5c10e4a07606c4320f3cc290363d4d8c035555eb6ab80dd6ea3a3ed"
+      ]
+    },
+    {
+      "revision": "df7d93be93718bd832cccd274d2853a132601e28",
+      "application_build": "34.4.1",
+      "attempted_trials": 10,
+      "completed_trials": 10,
+      "native_failures": [],
+      "passed_trials": 10,
+      "workers": 2,
+      "batch_size": 2,
+      "offset_seconds": 6.0,
+      "keep_ready": true,
+      "native_original_measurements_passed": 40,
+      "saved_edit_reopens_passed": 40,
+      "semantic_cases_passed": 40,
+      "median_trial_verification_seconds": 120.92,
+      "median_trial_total_seconds": 143.809,
+      "median_wave_seconds_per_trial": {
+        "build_seconds": 7.474,
+        "checks_and_receipts_seconds": 0.359,
+        "reader_seconds": 1.88,
+        "total_seconds": 71.996,
+        "verification_seconds": 60.46,
+        "writer_and_staging_seconds": 2.389
+      },
+      "elapsed_seconds": 781.238,
+      "native_starts": 66,
+      "standby_instances": 1,
+      "peak_native_including_standby": 3,
+      "forced_terminations": 66,
+      "peak_simultaneous_native_instances": 2,
+      "infrastructure_retries": [],
+      "native_cases_by_batch": [
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ]
+      ],
+      "trials": [
+        {
+          "batch": "Batch001",
+          "depth_mm": 2.37,
+          "status": "passed",
+          "total_seconds": 180.997,
+          "trial": 1,
+          "verification_seconds": 147.565
+        },
+        {
+          "batch": "Batch001",
+          "depth_mm": 3.83,
+          "status": "passed",
+          "total_seconds": 181.61,
+          "trial": 2,
+          "verification_seconds": 147.565
+        },
+        {
+          "batch": "Batch002",
+          "depth_mm": 5.29,
+          "status": "passed",
+          "total_seconds": 169.086,
+          "trial": 3,
+          "verification_seconds": 143.352
+        },
+        {
+          "batch": "Batch002",
+          "depth_mm": 7.61,
+          "status": "passed",
+          "total_seconds": 169.445,
+          "trial": 4,
+          "verification_seconds": 143.352
+        },
+        {
+          "batch": "Batch003",
+          "depth_mm": 11.47,
+          "status": "passed",
+          "total_seconds": 136.232,
+          "trial": 5,
+          "verification_seconds": 112.394
+        },
+        {
+          "batch": "Batch003",
+          "depth_mm": 13.93,
+          "status": "passed",
+          "total_seconds": 136.579,
+          "trial": 6,
+          "verification_seconds": 112.394
+        },
+        {
+          "batch": "Batch004",
+          "depth_mm": 17.89,
+          "status": "passed",
+          "total_seconds": 137.291,
+          "trial": 7,
+          "verification_seconds": 114.484
+        },
+        {
+          "batch": "Batch004",
+          "depth_mm": 23.41,
+          "status": "passed",
+          "total_seconds": 137.639,
+          "trial": 8,
+          "verification_seconds": 114.484
+        },
+        {
+          "batch": "Batch005",
+          "depth_mm": 31.67,
+          "status": "passed",
+          "total_seconds": 143.625,
+          "trial": 9,
+          "verification_seconds": 120.92
+        },
+        {
+          "batch": "Batch005",
+          "depth_mm": 43.19,
+          "status": "passed",
+          "total_seconds": 143.992,
+          "trial": 10,
+          "verification_seconds": 120.92
+        }
+      ],
+      "waves": [
+        {
+          "build_seconds": 22.6,
+          "checks_and_receipts_seconds": 1.081,
+          "reader_seconds": 4.405,
+          "total_seconds": 181.61,
+          "trials": 2,
+          "verification_complete": true,
+          "verification_seconds": 147.565,
+          "writer_and_staging_seconds": 5.959
+        },
+        {
+          "build_seconds": 15.759,
+          "checks_and_receipts_seconds": 0.718,
+          "reader_seconds": 4.802,
+          "total_seconds": 169.445,
+          "trials": 2,
+          "verification_complete": true,
+          "verification_seconds": 143.352,
+          "writer_and_staging_seconds": 4.814
+        },
+        {
+          "build_seconds": 14.947,
+          "checks_and_receipts_seconds": 0.699,
+          "reader_seconds": 3.761,
+          "total_seconds": 136.579,
+          "trials": 2,
+          "verification_complete": true,
+          "verification_seconds": 112.394,
+          "writer_and_staging_seconds": 4.777
+        },
+        {
+          "build_seconds": 14.433,
+          "checks_and_receipts_seconds": 0.7,
+          "reader_seconds": 3.428,
+          "total_seconds": 137.639,
+          "trials": 2,
+          "verification_complete": true,
+          "verification_seconds": 114.484,
+          "writer_and_staging_seconds": 4.595
+        },
+        {
+          "build_seconds": 14.24,
+          "checks_and_receipts_seconds": 0.724,
+          "reader_seconds": 3.384,
+          "total_seconds": 143.992,
+          "trials": 2,
+          "verification_complete": true,
+          "verification_seconds": 120.92,
+          "writer_and_staging_seconds": 4.724
+        }
+      ],
+      "report_sha256": "1664fed989fb9240931d8546f330b5158b22459c81e455d37571e7158bd3786b",
+      "native_report_sha256": [
+        "78d18e171ae0b212eec87a786254437725d1e190c181b339b7f5ee7e899be95d",
+        "ee0f73430e34954bae24a82d3db729f2c7ef96f0bc7f92b14a0ce9fe8f9f553b",
+        "90fcf48f075daecd48de7cc8f6a020c1585413465fe07073362defde6b738df8",
+        "f47a7725c62d7c1557c14332e30b845122712a438df38068f2c63bc771d044c6",
+        "024b2c4b1ce1acd85932d7bfb069c325dbdb4268c04587f0d3ddde5e7e81946a"
+      ]
+    }
+  ],
+  "date": "2026-12-04",
+  "workload": "Four cases per trial: two independently native-built references and two generated candidates for one seven-edge blind boss. Ten matched edit depths in mm, identical SDK sources, one licensed Windows desktop. Parallel campaigns verify pairs within sequential batches.",
+  "pilot_always_on_zero_offset": {
+    "report_sha256": "f26d4de6f6b6dd54d968f8e64fe0679ae528b995ab6f4df050b104cc3a0122a3",
+    "controls_healthy": true,
+    "finding": "The pilot stopped in the first batch after a native load or rebuild failure. The later ten-attempt campaign retains incomplete pairs and continues between healthy control brackets."
+  },
+  "final_pr_smoke": {
+    "harness_revision": "13b6a7434f205cddbdb6462a9a37a36f0fba9153",
+    "report_sha256": "ce935ed8865f8425499b0596f736fea277238689bb6451180716b40d049d3a13",
+    "native_cases": [
+      {
+        "index": 0,
+        "native_status": "passed",
+        "pr_sdk": "failed",
+        "matched_sdk_original_and_edit": [
+          "passed",
+          "passed"
+        ]
+      },
+      {
+        "index": 1,
+        "native_status": "passed",
+        "pr_sdk": "failed",
+        "matched_sdk_original_and_edit": [
+          "passed",
+          "passed"
+        ]
+      },
+      {
+        "index": 2,
+        "native_status": "passed",
+        "pr_sdk": "failed",
+        "matched_sdk_original_and_edit": [
+          "passed",
+          "passed"
+        ]
+      },
+      {
+        "index": 3,
+        "native_status": "passed",
+        "pr_sdk": "failed",
+        "matched_sdk_original_and_edit": [
+          "passed",
+          "passed"
+        ]
+      },
+      {
+        "index": 4,
+        "native_status": "passed",
+        "pr_sdk": "passed",
+        "matched_sdk_original_and_edit": [
+          "passed",
+          "passed"
+        ]
+      },
+      {
+        "index": 5,
+        "native_status": "passed",
+        "pr_sdk": "passed",
+        "matched_sdk_original_and_edit": [
+          "passed",
+          "passed"
+        ]
+      },
+      {
+        "index": 6,
+        "native_status": "passed",
+        "pr_sdk": "passed",
+        "matched_sdk_original_and_edit": [
+          "passed",
+          "passed"
+        ]
+      },
+      {
+        "index": 7,
+        "native_status": "passed",
+        "pr_sdk": "passed",
+        "matched_sdk_original_and_edit": [
+          "passed",
+          "passed"
+        ]
+      }
+    ],
+    "controls_healthy": true,
+    "native_lifetimes": 14,
+    "forced_stops": 14
+  }
+}

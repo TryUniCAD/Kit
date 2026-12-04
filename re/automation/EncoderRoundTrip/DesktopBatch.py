@@ -168,7 +168,7 @@ def campaign_timings(summary):
 
 
 def run_batch(
-    root, source, output, depths, template, batch_size, workers, attempts, launch_offset=12.0, keep_ready=True
+    root, source, output, depths, template, batch_size, workers, attempts, launch_offset=6.0, keep_ready=True
 ):
     if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 12 and 1 <= workers <= 6 and 1 <= attempts <= 3):
         raise ValueError("expected 1–128 trials, 1–12 per batch, 1–6 workers and 1–3 attempts")

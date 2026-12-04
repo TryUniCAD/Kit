@@ -2446,7 +2446,7 @@
       "Branch": "codex/solidworks-reader-writer-batching",
       "Exit": "Ten matched trial timings, measured verification verdicts, fresh saved-edit readback and owned process exit evidence",
       "ExternalResource": "Licensed desktop SOLIDWORKS oracle",
-      "Verification": "Concurrent PID-bound control opens measured; ten paired trial campaign in progress",
+      "Verification": "Ten matched trials per configuration. Six-second stagger with standby passed 10/10 trials and 40/40 saved edit reopens in 781.238 seconds. Serial took 1493.832 seconds. Twelve-second stagger also passed 10/10; simultaneous starts produced incomplete or rejected trials. See re/automation/Acceptance/DesktopReaderWriter20261204/Timings.json; final PR native lifecycle smoke passed 8/8, current-main semantic comparison 4/8, identical bytes with the separate saved-body reader fix 8/8; final PR and merge-group gates remain separate",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"
     }

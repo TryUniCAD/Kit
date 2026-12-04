@@ -18,10 +18,28 @@ kit research --root $checkout encoder-round-trip solidworks-batch `
   --depth-mm 2.37 --depth-mm 3.83 --batch-size 2 --workers 2 --attempts 3
 ```
 
-The desktop must be available when the campaign acquires the native oracle. The command admits 1–12 trials per batch, 1–6 native workers and up to 128 depths per invocation. A new batch starts when the previous batch finishes. Use `--launch-offset 5` to space process starts at least five seconds apart while measurements overlap. The default spaces starts by twelve seconds. Set the offset to zero to compare simultaneous starts. Increasing worker count applies to independent original or saved-edit observations within a batch.
+The desktop must be available when the campaign acquires the native oracle. The command admits 1–12 trials per batch, 1–6 native workers and up to 128 depths per invocation. A new batch starts when the previous batch finishes. Use `--launch-offset 5` to space process starts at least five seconds apart while measurements overlap. The default spaces starts by six seconds. Set the offset to zero to compare simultaneous starts. Increasing worker count applies to independent original or saved-edit observations within a batch.
 
 `BatchResult.json` records trial outcome and latency, shared stage times and total campaign elapsed time. Its `timing_summary` includes the median trial latency, median batch stage durations, amortized time per completed trial and verified trials per hour. Each batch preserves its case-level native verification report, observations, saved edits and process lifetimes. Two trials in one batch share a verification interval. Divide a batch duration by its completed trial count to calculate service time per trial. Use campaign elapsed time and the number of passing trials to calculate verified throughput.
 
 A forced stop qualifies only the requested process disposal policy. Software that requires a normal native exit must use its existing acceptance procedure. An attached generic measurement receipt retains pending native qualification.
 
 See the [saved trimmed-curve readback finding](../../../Gotchas/Research/Workers/SolidWorks/Verification/BatchedSavedTrimmedCurveReadback.md) for a reproduced difference between native and reader results.
+
+## Measured desktop comparison
+
+SOLIDWORKS 2026 build 34.4.1 ran ten matched depths per configuration. Each parallel batch measured two trials together. The latency columns show the time a trial waited. Verified throughput includes startup, retries, incomplete attempts and shutdown.
+
+| Configuration | Passed | Median verification (s) | Median trial total (s) | Campaign wall time | Verified trials/h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Serial baseline | 10/10 | 127.6 | 144.6 | 24m 54s | 24.1 |
+| No standby, 0 s offset | 0/10 | 205.5 | 242.0 | 21m 06s | 0.0 |
+| Standby, 0 s offset | 2/10 | Incomplete | Incomplete | 11m 04s | 10.8 |
+| Standby, 6 s offset | 10/10 | 120.9 | 143.8 | 13m 01s | 46.1 |
+| Standby, 12 s offset | 10/10 | 149.2 | 172.3 | 14m 33s | 41.3 |
+
+The fastest fully verified campaign used two work instances, an empty standby and starts 6 seconds apart. The pair shared verification, giving an amortized median of 60.5 seconds per trial and 72.0 seconds for the full path. The ten trials passed all forty saved-edit reopens and semantic comparisons.
+
+The matched SDK combines the serial benchmark revision with two saved-body readback changes from [PR 464](https://github.com/TryUniCAD/Kit/pull/464). The research harness revisions and raw report hashes are recorded with the [per-trial results and stage timings](../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Timings.json). The report also retains the separate 123.1-second profile of serial trial six.
+
+A separate two-trial run on PR revision `13b6a7434` exercised the final Windows job ownership path. All eight native edit and fresh reopen cycles passed and all fourteen owned processes stopped. The PR checkout’s SDK passed four of the eight semantic cases. Offline comparison of the identical originals and saved edits against the retained native observations passed all eight with the matched readback repair. Reproducing the fully verified throughput on main depends on that separate reader change.
