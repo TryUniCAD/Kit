@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-04",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Current delivery inventory at main 024d4a4; preserve closed history and distinct scopes; remaining overlapping planning PRs enter the queue sequentially",
+  "Purpose": "Current delivery inventory after accepted catalogue queue merge; preserve closed history and distinct scope obligations",
   "PullRequests": [
     {
       "number": 94,
@@ -33,7 +33,13 @@
       "remoteHeadSha": "0e53a25ba88e3fa829065cac8bdf088c2e1c75c7",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/120",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/120"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/120",
+      "draft": false,
+      "headRefName": "codex/verified-solidworks-decodes",
+      "baseRefName": "main",
+      "headRefOid": "0e53a25ba88e3fa829065cac8bdf088c2e1c75c7",
+      "baseRefOid": "674af69c779e92bd936d917728331047c3ae20f9",
+      "mergedAt": null
     },
     {
       "number": 121,
@@ -68,7 +74,13 @@
       "remoteHeadSha": "2a7fb7d288f489aae6ae5ff941023f12e6f7220e",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/121",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/121"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/121",
+      "draft": false,
+      "headRefName": "codex/solidworks-2026-native",
+      "baseRefName": "main",
+      "headRefOid": "2a7fb7d288f489aae6ae5ff941023f12e6f7220e",
+      "baseRefOid": "25270455c025d33a67997d7430fe0be7394c8684",
+      "mergedAt": null
     },
     {
       "number": 158,
@@ -96,8 +108,6 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
       "updatedAt": "2026-12-03T10:10:05Z",
       "PreviousObservation": {
         "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
@@ -119,7 +129,13 @@
       "baseSha": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
       "headSha": "96d85c7246d1f3a3dc4ea361a661d058887b3051",
       "observedOn": "2026-12-03",
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/169"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/169",
+      "draft": false,
+      "headRefName": "codex/read-scoreboard",
+      "baseRefName": "main",
+      "headRefOid": "96d85c7246d1f3a3dc4ea361a661d058887b3051",
+      "baseRefOid": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
+      "mergedAt": "2026-12-03T10:10:03Z"
     },
     {
       "number": 200,
@@ -137,7 +153,13 @@
       "remoteHeadSha": "2512755540a65f835db2f6077892afec9566fb7e",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/200",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/200"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/200",
+      "draft": false,
+      "headRefName": "codex/solidworks-config-direct-owner",
+      "baseRefName": "main",
+      "headRefOid": "2512755540a65f835db2f6077892afec9566fb7e",
+      "baseRefOid": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "mergedAt": null
     },
     {
       "number": 225,
@@ -155,7 +177,13 @@
       "remoteHeadSha": "dcafdde163986b8a5f85515b82152215c42b5e6b",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/225",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/225"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/225",
+      "draft": false,
+      "headRefName": "codex/solidworks-config-sheet-metal",
+      "baseRefName": "main",
+      "headRefOid": "dcafdde163986b8a5f85515b82152215c42b5e6b",
+      "baseRefOid": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "mergedAt": null
     },
     {
       "number": 232,
@@ -173,7 +201,13 @@
       "remoteHeadSha": "201db51ab16b8e8bec876423e7ef120bf95ee7f4",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/232",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/232"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/232",
+      "draft": false,
+      "headRefName": "codex/solidworks-part-visual-member",
+      "baseRefName": "main",
+      "headRefOid": "201db51ab16b8e8bec876423e7ef120bf95ee7f4",
+      "baseRefOid": "141f396f183220e691194907cdcacb7ba56d9ce6",
+      "mergedAt": null
     },
     {
       "number": 236,
@@ -191,7 +225,13 @@
       "remoteHeadSha": "7c8d6759274ee6174acdeeac069c1a2539d8cd14",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/236",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/236"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/236",
+      "draft": true,
+      "headRefName": "codex/solidworks-nested-assembly-delivery",
+      "baseRefName": "main",
+      "headRefOid": "7c8d6759274ee6174acdeeac069c1a2539d8cd14",
+      "baseRefOid": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "mergedAt": null
     },
     {
       "number": 237,
@@ -209,7 +249,13 @@
       "remoteHeadSha": "99213dfd00378610401d47d6fb88e761430915f6",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/237",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/237"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/237",
+      "draft": true,
+      "headRefName": "codex/solidworks-ellipse-delivery",
+      "baseRefName": "main",
+      "headRefOid": "99213dfd00378610401d47d6fb88e761430915f6",
+      "baseRefOid": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "mergedAt": null
     },
     {
       "number": 238,
@@ -227,7 +273,13 @@
       "remoteHeadSha": "3c55f9f0b30e67b4645774953c1684c1a198de16",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/238",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/238"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/238",
+      "draft": false,
+      "headRefName": "codex/solidworks-sweep-main-delivery",
+      "baseRefName": "main",
+      "headRefOid": "3c55f9f0b30e67b4645774953c1684c1a198de16",
+      "baseRefOid": "2a11680d389beebd999619fb763b2c7df121b3b6",
+      "mergedAt": null
     },
     {
       "number": 239,
@@ -245,7 +297,13 @@
       "remoteHeadSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/239",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/239"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/239",
+      "draft": false,
+      "headRefName": "codex/solidworks-circle-measured-main",
+      "baseRefName": "main",
+      "headRefOid": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
+      "baseRefOid": "2a11680d389beebd999619fb763b2c7df121b3b6",
+      "mergedAt": null
     },
     {
       "number": 240,
@@ -263,7 +321,13 @@
       "remoteHeadSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/240",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/240"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/240",
+      "draft": false,
+      "headRefName": "codex/solidworks-measured-distance-chamfer",
+      "baseRefName": "main",
+      "headRefOid": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
+      "baseRefOid": "68cec987d0b720762ae95f2f92799eb113d23b44",
+      "mergedAt": null
     },
     {
       "number": 242,
@@ -281,7 +345,13 @@
       "remoteHeadSha": "e2f86fd7225dc3a6872da2b4c259aed1476de33a",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/242",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/242"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/242",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-planar-mates",
+      "baseRefName": "codex/solidworks-nested-assembly-delivery",
+      "headRefOid": "e2f86fd7225dc3a6872da2b4c259aed1476de33a",
+      "baseRefOid": "7c8d6759274ee6174acdeeac069c1a2539d8cd14",
+      "mergedAt": null
     },
     {
       "number": 243,
@@ -299,7 +369,13 @@
       "remoteHeadSha": "885921675984748ade5b7aa53aac21e5df3a0299",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/243",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/243"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/243",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-linear-pattern",
+      "baseRefName": "main",
+      "headRefOid": "885921675984748ade5b7aa53aac21e5df3a0299",
+      "baseRefOid": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "mergedAt": null
     },
     {
       "number": 244,
@@ -317,7 +393,13 @@
       "remoteHeadSha": "873e54b02059a5a6b590261ad38d3eb38f13ae69",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/244",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/244"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/244",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-principal-revolve",
+      "baseRefName": "main",
+      "headRefOid": "873e54b02059a5a6b590261ad38d3eb38f13ae69",
+      "baseRefOid": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "mergedAt": null
     },
     {
       "number": 245,
@@ -335,7 +417,13 @@
       "remoteHeadSha": "213009565de5fe1c8b25d57a6a45ad5db1ce55cf",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/245",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/245"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/245",
+      "draft": true,
+      "headRefName": "codex/solidworks-saved-sweep-read",
+      "baseRefName": "codex/solidworks-sweep-main-delivery",
+      "headRefOid": "213009565de5fe1c8b25d57a6a45ad5db1ce55cf",
+      "baseRefOid": "228576933623a72fd547444950db922c2edd22a7",
+      "mergedAt": null
     },
     {
       "number": 246,
@@ -353,7 +441,13 @@
       "remoteHeadSha": "7f95fd201171fcfa9a8d9e530cf62b0c1ba14369",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/246",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/246"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/246",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-fcstd-box",
+      "baseRefName": "main",
+      "headRefOid": "7f95fd201171fcfa9a8d9e530cf62b0c1ba14369",
+      "baseRefOid": "c8d85d713dc357770115329e9f1bcb027dbfca4f",
+      "mergedAt": null
     },
     {
       "number": 247,
@@ -371,7 +465,13 @@
       "remoteHeadSha": "2d8318b28c46119da0283f7254baf85137cd3ac2",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/247",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/247"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/247",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-thin-revolve",
+      "baseRefName": "codex/solidworks-measured-principal-revolve",
+      "headRefOid": "2d8318b28c46119da0283f7254baf85137cd3ac2",
+      "baseRefOid": "fe199c82dbdfd50a9655a2868d94dbc783919e15",
+      "mergedAt": null
     },
     {
       "number": 248,
@@ -389,7 +489,13 @@
       "remoteHeadSha": "cf9182d82c8abe374725dd66f60d0c5bdd61a38e",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/248",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/248"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/248",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-revolve-ends",
+      "baseRefName": "codex/solidworks-measured-principal-revolve",
+      "headRefOid": "cf9182d82c8abe374725dd66f60d0c5bdd61a38e",
+      "baseRefOid": "fe199c82dbdfd50a9655a2868d94dbc783919e15",
+      "mergedAt": null
     },
     {
       "number": 249,
@@ -407,7 +513,13 @@
       "remoteHeadSha": "856f8040b1e1a5ebdf3c882698295428b6ce8ff7",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/249",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/249"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/249",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-two-stock-circle",
+      "baseRefName": "codex/solidworks-circle-measured-main",
+      "headRefOid": "856f8040b1e1a5ebdf3c882698295428b6ce8ff7",
+      "baseRefOid": "6881cf4529cd505f073eef72c62287ee82a3ecf3",
+      "mergedAt": null
     },
     {
       "number": 250,
@@ -425,7 +537,13 @@
       "remoteHeadSha": "e0f4201c2ffe6e2c6c2c753a18c6e12d31f68f1e",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/250",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/250"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/250",
+      "draft": true,
+      "headRefName": "codex/solidworks-shell-source-evidence",
+      "baseRefName": "main",
+      "headRefOid": "e0f4201c2ffe6e2c6c2c753a18c6e12d31f68f1e",
+      "baseRefOid": "e5294382aad0c04ba26554dfe381fd03daec110a",
+      "mergedAt": null
     },
     {
       "number": 252,
@@ -443,7 +561,13 @@
       "remoteHeadSha": "80d2751243650487d8b800c46bf9e669c8138ced",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/252",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/252"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/252",
+      "draft": true,
+      "headRefName": "codex/solidworks-open-shell-construction",
+      "baseRefName": "codex/solidworks-measured-distance-chamfer",
+      "headRefOid": "80d2751243650487d8b800c46bf9e669c8138ced",
+      "baseRefOid": "48da1cc86a14490a10253ffe2782d7cf2415d895",
+      "mergedAt": null
     },
     {
       "number": 254,
@@ -461,7 +585,13 @@
       "remoteHeadSha": "cefe5ce977e26a770455b35d1ef18b72cc6c107b",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/254",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/254"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/254",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-local-import",
+      "baseRefName": "main",
+      "headRefOid": "cefe5ce977e26a770455b35d1ef18b72cc6c107b",
+      "baseRefOid": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "mergedAt": null
     },
     {
       "number": 255,
@@ -479,7 +609,13 @@
       "remoteHeadSha": "2a0510659fc18386cec6daffd09e288c7034f44c",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/255",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/255"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/255",
+      "draft": true,
+      "headRefName": "codex/solidworks-open-shell-typed-read",
+      "baseRefName": "codex/solidworks-measured-distance-chamfer",
+      "headRefOid": "2a0510659fc18386cec6daffd09e288c7034f44c",
+      "baseRefOid": "48da1cc86a14490a10253ffe2782d7cf2415d895",
+      "mergedAt": null
     },
     {
       "number": 256,
@@ -497,7 +633,13 @@
       "remoteHeadSha": "6cd3f2cab279f64e632618d2b6068ee4406d7c4a",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/256",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/256"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/256",
+      "draft": true,
+      "headRefName": "codex/solidworks-attached-radius-child",
+      "baseRefName": "codex/solidworks-circle-measured-main",
+      "headRefOid": "6cd3f2cab279f64e632618d2b6068ee4406d7c4a",
+      "baseRefOid": "8d98c4e347c5ee1cfdbeae52a09eb243517540b7",
+      "mergedAt": null
     },
     {
       "number": 257,
@@ -515,7 +657,13 @@
       "remoteHeadSha": "9810079614b14edd7ed61101b2505bad9dc94b09",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/257",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/257"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/257",
+      "draft": true,
+      "headRefName": "codex/solidworks-open-shell-rollback",
+      "baseRefName": "codex/solidworks-open-shell-typed-read",
+      "headRefOid": "9810079614b14edd7ed61101b2505bad9dc94b09",
+      "baseRefOid": "31254df08b173d8cd218cf6b0b81b9703ae23fea",
+      "mergedAt": null
     },
     {
       "number": 258,
@@ -533,7 +681,13 @@
       "remoteHeadSha": "8ca1b7a0fe44b0bc028bc093de8cb90fb89a7d90",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/258",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/258"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/258",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-width-depth",
+      "baseRefName": "main",
+      "headRefOid": "8ca1b7a0fe44b0bc028bc093de8cb90fb89a7d90",
+      "baseRefOid": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "mergedAt": null
     },
     {
       "number": 259,
@@ -551,7 +705,13 @@
       "remoteHeadSha": "e6a83ad0204253dfb977fad503f9659a8aa77829",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/259",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/259"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/259",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-concave-import",
+      "baseRefName": "codex/solidworks-measured-local-import",
+      "headRefOid": "e6a83ad0204253dfb977fad503f9659a8aa77829",
+      "baseRefOid": "3581b9a58d9150ad02d226e6d305bb9d3163d7cc",
+      "mergedAt": null
     },
     {
       "number": 260,
@@ -569,7 +729,13 @@
       "remoteHeadSha": "92867e73232c291cefed42ee6c03832db3b9937a",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/260",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/260"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/260",
+      "draft": true,
+      "headRefName": "codex/solidworks-sdk-assigned-material",
+      "baseRefName": "main",
+      "headRefOid": "92867e73232c291cefed42ee6c03832db3b9937a",
+      "baseRefOid": "c8d85d713dc357770115329e9f1bcb027dbfca4f",
+      "mergedAt": null
     },
     {
       "number": 261,
@@ -587,7 +753,13 @@
       "remoteHeadSha": "b4f273578fd83e66b0c7d95703ced106dbd17eac",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/261",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/261"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/261",
+      "draft": true,
+      "headRefName": "codex/solidworks-measured-rotated-mates",
+      "baseRefName": "codex/solidworks-measured-planar-mates",
+      "headRefOid": "b4f273578fd83e66b0c7d95703ced106dbd17eac",
+      "baseRefOid": "f45f428e27536fff961facd6143e6645fb45e91e",
+      "mergedAt": null
     },
     {
       "number": 262,
@@ -605,7 +777,13 @@
       "remoteHeadSha": "89c882da4769c686023b71d128ae37ab8cf89ee7",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/262",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/262"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/262",
+      "draft": true,
+      "headRefName": "codex/solidworks-cold-open-shell-read",
+      "baseRefName": "codex/solidworks-open-shell-typed-read",
+      "headRefOid": "89c882da4769c686023b71d128ae37ab8cf89ee7",
+      "baseRefOid": "15749182cdb3142fcab0fbe9719bea21d4a44ee7",
+      "mergedAt": null
     },
     {
       "number": 296,
@@ -616,8 +794,6 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
       "updatedAt": "2026-12-02T13:47:15Z",
       "PreviousObservation": {
         "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
@@ -638,7 +814,13 @@
       },
       "baseSha": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
       "headSha": "2600a1a31122fa1bc1496400764ebda9a5ace10a",
-      "observedOn": "2026-12-03"
+      "observedOn": "2026-12-03",
+      "draft": false,
+      "headRefName": "docs/solidworks-reader-writer-plan",
+      "baseRefName": "main",
+      "headRefOid": "2600a1a31122fa1bc1496400764ebda9a5ace10a",
+      "baseRefOid": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
+      "mergedAt": "2026-12-02T13:47:12Z"
     },
     {
       "number": 299,
@@ -652,10 +834,14 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": null,
-      "checksState": "passing",
       "ObservedOn": "2026-11-30",
-      "updatedAt": "2026-11-30T16:07:34Z"
+      "updatedAt": "2026-11-30T16:07:34Z",
+      "draft": false,
+      "headRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "baseRefName": "main",
+      "headRefOid": "b517b8dc4a4995a6cb63f84a12b27cb64255609d",
+      "baseRefOid": "05de907b907b010d8bbb88667004f344f4b644cd",
+      "mergedAt": "2026-11-30T16:07:30Z"
     },
     {
       "number": 301,
@@ -683,10 +869,14 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": null,
-      "checksState": "failing",
       "ObservedOn": "2026-11-30",
-      "updatedAt": "2026-11-30T15:44:51Z"
+      "updatedAt": "2026-11-30T15:44:51Z",
+      "draft": false,
+      "headRefName": "codex/fusion-saved-cuboid-writer",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "6b71f25cf3bca3eef4824e24fff07eeab4defb0d",
+      "baseRefOid": "44e4c090fd5f52574158ebf849069cb6a780ceaa",
+      "mergedAt": "2026-11-30T15:44:47Z"
     },
     {
       "number": 307,
@@ -700,10 +890,14 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": null,
-      "checksState": "failing",
       "ObservedOn": "2026-11-30",
-      "updatedAt": "2026-11-30T15:45:56Z"
+      "updatedAt": "2026-11-30T15:45:56Z",
+      "draft": false,
+      "headRefName": "codex/fusion-saved-cuboid-generation",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "ca511520e64ed6b58884ab2bff7b0a8b1bbdc516",
+      "baseRefOid": "58e9ccb39c38567021da9eb97a07cfa8eab9174e",
+      "mergedAt": "2026-11-30T15:45:52Z"
     },
     {
       "number": 313,
@@ -717,10 +911,14 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": null,
-      "checksState": "failing",
       "ObservedOn": "2026-11-30",
-      "updatedAt": "2026-11-30T15:46:27Z"
+      "updatedAt": "2026-11-30T15:46:27Z",
+      "draft": false,
+      "headRefName": "codex/fusion-saved-cuboid-snapshot-ownership",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "f6134f77a6a00336e8167f65a64f430270e60cc9",
+      "baseRefOid": "c313ca2d3fc1a05097889ff756d4506ae39c21ca",
+      "mergedAt": "2026-11-30T15:46:23Z"
     },
     {
       "number": 314,
@@ -734,9 +932,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": "approved",
-      "checksState": "failing",
-      "updatedAt": "2026-11-29T17:12:36Z"
+      "updatedAt": "2026-11-29T17:12:36Z",
+      "draft": false,
+      "headRefName": "codex/p03-constrained-boss-intent",
+      "baseRefName": "main",
+      "headRefOid": "21888e435c9f6a1b2a1c1e2fcfbf3468b8e9cf3e",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:12:32Z"
     },
     {
       "number": 318,
@@ -750,7 +952,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T15:47:04Z"
+      "updatedAt": "2026-11-30T15:47:04Z",
+      "draft": false,
+      "headRefName": "codex/fusion-generated-snapshot",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "8a303365c300ed4c27f48acc3a3c2b654a094531",
+      "baseRefOid": "757bd29e8138fa0a3c8e460c50d59bb1c14b0fc5",
+      "mergedAt": "2026-11-30T15:47:01Z"
     },
     {
       "number": 325,
@@ -764,7 +972,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-12-01T21:24:10Z"
+      "updatedAt": "2026-12-01T21:24:10Z",
+      "draft": false,
+      "headRefName": "codex/p03-constrained-boss-candidate",
+      "baseRefName": "main",
+      "headRefOid": "76b93ec08da87ecde5625a66d5344be9e2d03959",
+      "baseRefOid": "68e5e658743023b0884c277b9cc1c7080a8c3782",
+      "mergedAt": "2026-12-01T21:24:07Z"
     },
     {
       "number": 326,
@@ -778,10 +992,14 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": null,
-      "checksState": "failing",
       "ObservedOn": "2026-11-30",
-      "updatedAt": "2026-11-30T15:52:22Z"
+      "updatedAt": "2026-11-30T15:52:22Z",
+      "draft": false,
+      "headRefName": "codex/fusion-saved-parameter-bindings",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "c2d3c592b87c6375d9297aa680515ff62ec30122",
+      "baseRefOid": "7519fcd78609986d39735e0d77163d915bc1e866",
+      "mergedAt": "2026-11-30T15:47:25Z"
     },
     {
       "number": 327,
@@ -795,10 +1013,14 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": null,
-      "checksState": "failing",
       "ObservedOn": "2026-11-30",
-      "updatedAt": "2026-11-30T15:48:04Z"
+      "updatedAt": "2026-11-30T15:48:04Z",
+      "draft": false,
+      "headRefName": "codex/fusion-saved-named-cameras",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "e1bd590510915c3222270e404b033319638fa265",
+      "baseRefOid": "0dd458c747509c2b1a1783dfe503bfb105c23b23",
+      "mergedAt": "2026-11-30T15:48:00Z"
     },
     {
       "number": 328,
@@ -812,7 +1034,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T16:14:18Z"
+      "updatedAt": "2026-11-30T16:14:18Z",
+      "draft": false,
+      "headRefName": "codex/p03-independent-sdk-readback",
+      "baseRefName": "codex/p03-constrained-boss-candidate",
+      "headRefOid": "33d7e5e10eca892d7c3e8830c4c1a0983f375f83",
+      "baseRefOid": "91069da35b02ccbd0c7cc7a543c9a6fd016adb52",
+      "mergedAt": "2026-11-30T16:14:15Z"
     },
     {
       "number": 329,
@@ -826,7 +1054,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T16:18:40Z"
+      "updatedAt": "2026-11-30T16:18:40Z",
+      "draft": false,
+      "headRefName": "codex/p03-direction-owner-evidence",
+      "baseRefName": "codex/p03-constrained-boss-candidate",
+      "headRefOid": "cc5e75ac33bc3cefd77c9300e03b8f18fdb44ac7",
+      "baseRefOid": "35523cbaefefba0f21b34596bd42bbf2f6d7a857",
+      "mergedAt": "2026-11-30T16:18:37Z"
     },
     {
       "number": 330,
@@ -840,7 +1074,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T16:12:34Z"
+      "updatedAt": "2026-11-30T16:12:34Z",
+      "draft": false,
+      "headRefName": "codex/sw-p03-dimension-keyword-order",
+      "baseRefName": "codex/p03-constrained-boss-candidate",
+      "headRefOid": "c5665fc5edd894cf80cea207be76dfc29a77c659",
+      "baseRefOid": "91069da35b02ccbd0c7cc7a543c9a6fd016adb52",
+      "mergedAt": "2026-11-30T16:12:31Z"
     },
     {
       "number": 331,
@@ -854,10 +1094,14 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": null,
-      "checksState": "failing",
       "ObservedOn": "2026-11-30",
-      "updatedAt": "2026-11-30T15:52:21Z"
+      "updatedAt": "2026-11-30T15:52:21Z",
+      "draft": false,
+      "headRefName": "codex/fusion-saved-config-envelope",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "bc589173cd478a5cb8ad5a48e687ba7da9facd03",
+      "baseRefOid": "6bf6a53d01487ec83b6c3be8a8ad3f6088445009",
+      "mergedAt": "2026-11-30T15:52:16Z"
     },
     {
       "number": 333,
@@ -871,10 +1115,14 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": null,
-      "checksState": "passing",
       "ObservedOn": "2026-11-30",
-      "updatedAt": "2026-11-30T15:55:16Z"
+      "updatedAt": "2026-11-30T15:55:16Z",
+      "draft": false,
+      "headRefName": "codex/fusion-saved-material-properties",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "ffb89f2ee53e198f75856b0540de94f624ff9d3d",
+      "baseRefOid": "03a5ef099189637c14ba9d6ece0358a1696f0b24",
+      "mergedAt": "2026-11-30T15:55:13Z"
     },
     {
       "number": 335,
@@ -888,7 +1136,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T16:21:04Z"
+      "updatedAt": "2026-11-30T16:21:04Z",
+      "draft": false,
+      "headRefName": "codex/p03-public-admission-matrix",
+      "baseRefName": "codex/p03-constrained-boss-candidate",
+      "headRefOid": "c8f65e8500644cd0784c394cad46403b3dad43e1",
+      "baseRefOid": "9c7c91fe2aa399bb723f092cd9bcc84d3f4673c0",
+      "mergedAt": "2026-11-30T16:21:01Z"
     },
     {
       "number": 336,
@@ -902,7 +1156,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-12-01T21:11:13Z"
+      "updatedAt": "2026-12-01T21:11:13Z",
+      "draft": false,
+      "headRefName": "codex/fusion-material-folder-json",
+      "baseRefName": "main",
+      "headRefOid": "8a6b9246b5a32721326d2730ceae8226217078d5",
+      "baseRefOid": "e256f46be00f033df297b769d39ad7309c00d5d7",
+      "mergedAt": "2026-12-01T21:11:11Z"
     },
     {
       "number": 337,
@@ -916,7 +1176,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T15:57:06Z"
+      "updatedAt": "2026-11-30T15:57:06Z",
+      "draft": false,
+      "headRefName": "codex/fusion-distinct-material-appearances",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "510070e7e31fcfdf827bb0a314f895e8844b73cc",
+      "baseRefOid": "87c94edcc3b255c4b8b7046f78406f9eb052af09",
+      "mergedAt": "2026-11-30T15:57:03Z"
     },
     {
       "number": 338,
@@ -930,7 +1196,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T16:16:43Z"
+      "updatedAt": "2026-11-30T16:16:43Z",
+      "draft": false,
+      "headRefName": "codex/sw-p03-native-lifecycle-evidence",
+      "baseRefName": "codex/p03-constrained-boss-candidate",
+      "headRefOid": "1646b1506e6fd6cee3328d41e910c2c40599d113",
+      "baseRefOid": "f5dfb071487338dea9b683fad5ec8f032785d2b0",
+      "mergedAt": "2026-11-30T16:16:41Z"
     },
     {
       "number": 339,
@@ -944,7 +1216,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T16:27:21Z"
+      "updatedAt": "2026-11-30T16:27:21Z",
+      "draft": false,
+      "headRefName": "codex/p03-fusion-boss-request",
+      "baseRefName": "codex/p03-constrained-boss-candidate",
+      "headRefOid": "559b00782b480eb8cd60fbc132c9b9c43311f9e9",
+      "baseRefOid": "c9479708a934fddcc5ecbaaf9642f556381f1b35",
+      "mergedAt": "2026-11-30T16:27:18Z"
     },
     {
       "number": 340,
@@ -955,8 +1233,6 @@
       "baseBranch": "main",
       "state": "merged",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
       "updatedAt": "2026-12-03T17:42:43Z",
       "PreviousObservation": {
         "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
@@ -978,7 +1254,13 @@
       "baseSha": "79defca7384c014dee80de9165cce0ca289c3405",
       "headSha": "922727b8b8c1deffc6ddc5497c9e2da30577229e",
       "observedOn": "2026-12-03",
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/340"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/340",
+      "draft": false,
+      "headRefName": "codex/sw-active-partition-vertex-read",
+      "baseRefName": "main",
+      "headRefOid": "922727b8b8c1deffc6ddc5497c9e2da30577229e",
+      "baseRefOid": "79defca7384c014dee80de9165cce0ca289c3405",
+      "mergedAt": "2026-12-03T17:42:40Z"
     },
     {
       "number": 341,
@@ -992,7 +1274,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T15:58:34Z"
+      "updatedAt": "2026-11-30T15:58:34Z",
+      "draft": false,
+      "headRefName": "codex/fusion-design-texture-placement",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "816ec6a470e8bc1bf75a83b71ea3a76f9bc856e9",
+      "baseRefOid": "4b2d3e60c7c957b73d5709a776d8525751944398",
+      "mergedAt": "2026-11-30T15:58:29Z"
     },
     {
       "number": 342,
@@ -1006,7 +1294,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "updatedAt": "2026-11-30T16:32:04Z"
+      "updatedAt": "2026-11-30T16:32:04Z",
+      "draft": false,
+      "headRefName": "codex/p03-fusion-native-plan",
+      "baseRefName": "codex/p03-constrained-boss-candidate",
+      "headRefOid": "3933e5d8ef8d46712f4d07cd15c09021223462dc",
+      "baseRefOid": "711894fe7414ddec201d6792aaf5e37b9d117381",
+      "mergedAt": "2026-11-30T16:32:01Z"
     },
     {
       "number": 343,
@@ -1017,8 +1311,6 @@
       "baseBranch": "codex/sw-active-partition-vertex-read",
       "state": "closed",
       "isDraft": false,
-      "reviewDecision": "review-required",
-      "checksState": "passing",
       "updatedAt": "2026-12-03T10:04:50Z",
       "PreviousObservation": {
         "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
@@ -1040,7 +1332,13 @@
       "baseSha": "ad0f09ad4763e1b7f67e61dd5598d845839f9a24",
       "headSha": "9a67cc0a859e9ad27840b70f11e503b185807aba",
       "observedOn": "2026-12-03",
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/343"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/343",
+      "draft": false,
+      "headRefName": "codex/sw-p03-trimmed-carrier-boundary",
+      "baseRefName": "codex/sw-active-partition-vertex-read",
+      "headRefOid": "9a67cc0a859e9ad27840b70f11e503b185807aba",
+      "baseRefOid": "ad0f09ad4763e1b7f67e61dd5598d845839f9a24",
+      "mergedAt": null
     },
     {
       "number": 344,
@@ -1054,10 +1352,14 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": null,
-      "checksState": "passing",
       "ObservedOn": "2026-11-30",
-      "updatedAt": "2026-11-30T16:05:02Z"
+      "updatedAt": "2026-11-30T16:05:02Z",
+      "draft": false,
+      "headRefName": "codex/fusion-legacy-appearance-descriptor",
+      "baseRefName": "codex/fusion-saved-cuboid-roundtrip",
+      "headRefOid": "08af79183a04cc9447b57d44222f51a5c5fd7c59",
+      "baseRefOid": "13fa0130dd877d1ae5740331554a4692adb547de",
+      "mergedAt": "2026-11-30T16:04:59Z"
     },
     {
       "number": 345,
@@ -1068,8 +1370,6 @@
       "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
       "state": "closed",
       "isDraft": false,
-      "reviewDecision": "approved",
-      "checksState": "passing",
       "updatedAt": "2026-12-03T10:04:42Z",
       "PreviousObservation": {
         "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
@@ -1091,7 +1391,13 @@
       "baseSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
       "headSha": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
       "observedOn": "2026-12-03",
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/345"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/345",
+      "draft": false,
+      "headRefName": "codex/sw-p03-active-owner-boundary",
+      "baseRefName": "codex/sw-p03-trimmed-carrier-boundary",
+      "headRefOid": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
+      "baseRefOid": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
+      "mergedAt": null
     },
     {
       "number": 348,
@@ -1105,9 +1411,13 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-03",
-      "reviewDecision": "approved",
-      "checksState": "passing",
-      "updatedAt": "2026-11-29T23:19:05Z"
+      "updatedAt": "2026-11-29T23:19:05Z",
+      "draft": false,
+      "headRefName": "codex/sw-p03-attributed-active-brep",
+      "baseRefName": "codex/sw-active-partition-vertex-read",
+      "headRefOid": "66188764241fdfa7ce17d54764b866ac16ec150f",
+      "baseRefOid": "e97ece6bf26ca1163fcc24b40333b5ddcb316c4b",
+      "mergedAt": "2026-11-29T23:19:03Z"
     },
     {
       "number": 364,
@@ -1156,7 +1466,13 @@
       "baseSha": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
       "updatedAt": "2026-12-01T22:06:01Z",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/365"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/365",
+      "draft": false,
+      "headRefName": "dependabot/uv/ruff-0.17.6",
+      "baseRefName": "main",
+      "headRefOid": "e7048434b6306a433812bc232b80e9f01bc9f83d",
+      "baseRefOid": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
+      "mergedAt": "2026-12-01T22:05:59Z"
     },
     {
       "number": 366,
@@ -1203,7 +1519,13 @@
       "baseSha": "674af69c779e92bd936d917728331047c3ae20f9",
       "headSha": "ad0a1de119c61ac397060cf7003957eb1ccfb8b6",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/367"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/367",
+      "draft": false,
+      "headRefName": "codex/automation-register-pr288-status",
+      "baseRefName": "main",
+      "headRefOid": "ad0a1de119c61ac397060cf7003957eb1ccfb8b6",
+      "baseRefOid": "674af69c779e92bd936d917728331047c3ae20f9",
+      "mergedAt": "2026-12-01T23:50:53Z"
     },
     {
       "number": 368,
@@ -1218,7 +1540,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:25:09Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/368"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/368",
+      "draft": false,
+      "headRefName": "codex/solidworks-family-version-coverage",
+      "baseRefName": "main",
+      "headRefOid": "f52ab1f00c2106bfb0e85ed0f3f2a1c0e9b5e9d2",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:25:07Z"
     },
     {
       "number": 369,
@@ -1233,7 +1561,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:07:52Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/369"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/369",
+      "draft": false,
+      "headRefName": "codex/sketch-dimension-fields",
+      "baseRefName": "main",
+      "headRefOid": "72ff3aa752a1812c2a5b480b4b48b8260bf19676",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:07:50Z"
     },
     {
       "number": 370,
@@ -1248,7 +1582,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:10:31Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/370"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/370",
+      "draft": false,
+      "headRefName": "codex/nov25-capture-failures",
+      "baseRefName": "main",
+      "headRefOid": "73dd648118e662b16835a9ea6d67273ec2b7f796",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:10:29Z"
     },
     {
       "number": 371,
@@ -1263,7 +1603,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:10:31Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/371"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/371",
+      "draft": false,
+      "headRefName": "codex/v2026-control-admission",
+      "baseRefName": "main",
+      "headRefOid": "b49b3816d8d04db2c24c7fdd1c59f65b9224acc7",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:10:29Z"
     },
     {
       "number": 372,
@@ -1278,7 +1624,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:12:34Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/372"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/372",
+      "draft": false,
+      "headRefName": "codex/nov25-unresolved-decodes",
+      "baseRefName": "main",
+      "headRefOid": "6564656af724a48928ff12c6aa32381881ffe810",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:12:32Z"
     },
     {
       "number": 373,
@@ -1293,7 +1645,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:12:34Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/373"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/373",
+      "draft": false,
+      "headRefName": "codex/sketch-circle-relation-fields",
+      "baseRefName": "main",
+      "headRefOid": "0644b65c2c79170682d98d2f3b8722dadad84b5f",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:12:32Z"
     },
     {
       "number": 374,
@@ -1308,7 +1666,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:12:35Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/374"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/374",
+      "draft": false,
+      "headRefName": "codex/sketch-stream-inventory",
+      "baseRefName": "main",
+      "headRefOid": "021e569809e700ff4928f65f6e1ceb5c45b5965c",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:12:32Z"
     },
     {
       "number": 375,
@@ -1369,7 +1733,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:12:34Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/378"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/378",
+      "draft": false,
+      "headRefName": "offline/feature-definitions",
+      "baseRefName": "main",
+      "headRefOid": "74e3c4900bfe5195ff62828adcaa01c329af2217",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:12:32Z"
     },
     {
       "number": 379,
@@ -1384,7 +1754,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:12:34Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/379"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/379",
+      "draft": false,
+      "headRefName": "hoplite/solidworks-brep-carriers",
+      "baseRefName": "main",
+      "headRefOid": "1fa27078af3bdbc5261e29693a3a31d22433b00b",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:12:32Z"
     },
     {
       "number": 380,
@@ -1399,7 +1775,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T17:12:34Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/380"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/380",
+      "draft": false,
+      "headRefName": "offline-sketch-dimension-records",
+      "baseRefName": "main",
+      "headRefOid": "2cec5726f6197463c0fa84199cbc82b53f24dcd2",
+      "baseRefOid": "1619f00bf532caad262d1557bd69281179e5c497",
+      "mergedAt": "2026-11-29T17:12:32Z"
     },
     {
       "number": 381,
@@ -1414,7 +1796,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T20:40:17Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/381"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/381",
+      "draft": false,
+      "headRefName": "codex/capture-resilience",
+      "baseRefName": "main",
+      "headRefOid": "fbe83758d02a008cf5a50045b3ea6d7ac139483f",
+      "baseRefOid": "78a22a3df6eafb54b6b2eba36e462bbec9e8f27c",
+      "mergedAt": "2026-11-29T20:40:15Z"
     },
     {
       "number": 382,
@@ -1444,7 +1832,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-01T20:07:10Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/383"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/383",
+      "draft": false,
+      "headRefName": "hoplite/tegea-f1d4ae13--later-phases",
+      "baseRefName": "main",
+      "headRefOid": "54bd84c96e1fb580b084529e0ed3003606adaac4",
+      "baseRefOid": "b48f5b98a135883905558f85b3d29efa2e3c4187",
+      "mergedAt": "2026-12-01T20:07:07Z"
     },
     {
       "number": 384,
@@ -1459,7 +1853,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T21:39:02Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/384"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/384",
+      "draft": false,
+      "headRefName": "codex/sw-header-bounds",
+      "baseRefName": "main",
+      "headRefOid": "360ff96a4b221f1623799b4ab572ccb91ca16d53",
+      "baseRefOid": "e6c899a0821977f34f7168ac04a731eee63a6144",
+      "mergedAt": "2026-11-29T21:39:00Z"
     },
     {
       "number": 385,
@@ -1474,7 +1874,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T23:33:36Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/385"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/385",
+      "draft": false,
+      "headRefName": "hoplite/sybaris-29ba7c65",
+      "baseRefName": "main",
+      "headRefOid": "ebc532413582877777f60e62a9327fb014108443",
+      "baseRefOid": "91a73de348894a5791a51b977cd6fe0fe677a617",
+      "mergedAt": "2026-11-29T23:33:34Z"
     },
     {
       "number": 386,
@@ -1664,7 +2070,13 @@
       "baseSha": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
       "headSha": "86cb3bec7491748bd73bcd025c81a119dd7c8d43",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/396"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/396",
+      "draft": false,
+      "headRefName": "feat/fusion-offset-sdk-reader-20261127",
+      "baseRefName": "main",
+      "headRefOid": "86cb3bec7491748bd73bcd025c81a119dd7c8d43",
+      "baseRefOid": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
+      "mergedAt": "2026-12-01T23:25:39Z"
     },
     {
       "number": 397,
@@ -1699,7 +2111,13 @@
       "observedAt": "2026-12-02T23:31:55.190120+00:00",
       "mergeability": "unknown",
       "mergeCommit": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/397"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/397",
+      "draft": false,
+      "headRefName": "feat/decoded-cad-read-write-20261127",
+      "baseRefName": "main",
+      "headRefOid": "ae344812ac9c2436bd028e834983b13d31a5aa66",
+      "baseRefOid": "075bb51f35f79de903add5ec72c8bb2eedb809a0",
+      "mergedAt": "2026-12-02T23:19:33Z"
     },
     {
       "number": 398,
@@ -1789,7 +2207,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-30T20:44:01Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/403"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/403",
+      "draft": false,
+      "headRefName": "codex/provisional-inference-survivor",
+      "baseRefName": "main",
+      "headRefOid": "3f75751f520a0629d059114bfda4bb40610bf1c4",
+      "baseRefOid": "45134c149a82c4cf012ab2fcab8de3641ab1d18c",
+      "mergedAt": "2026-11-30T20:43:59Z"
     },
     {
       "number": 404,
@@ -1804,7 +2228,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-01T19:53:29Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/404"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/404",
+      "draft": false,
+      "headRefName": "codex/solidworks-assembly-tessellation",
+      "baseRefName": "main",
+      "headRefOid": "33349c8e907bcc42627c8ae30280ac827b6cfe67",
+      "baseRefOid": "1fd8c71979baabf6034a6e9de88362d468b73a15",
+      "mergedAt": "2026-12-01T19:53:26Z"
     },
     {
       "number": 405,
@@ -1819,7 +2249,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-01T20:22:44Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/405"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/405",
+      "draft": false,
+      "headRefName": "codex/solidworks-native-com-accessors",
+      "baseRefName": "main",
+      "headRefOid": "9060d5a1ca495a0cca16982cb1cd30488cd44ed4",
+      "baseRefOid": "ab15b513e2ea1c7cf2a08913bdf53ed0a2daf075",
+      "mergedAt": "2026-12-01T20:22:42Z"
     },
     {
       "number": 406,
@@ -1851,7 +2287,13 @@
       "baseSha": "c76180535669afa6000769245aff6b9001e8be2f",
       "headSha": "7d6b846dd9cbb86f9a6c1fb14767578b00603d3f",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/406"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/406",
+      "draft": false,
+      "headRefName": "codex/fusion-writer-native-measurement",
+      "baseRefName": "main",
+      "headRefOid": "7d6b846dd9cbb86f9a6c1fb14767578b00603d3f",
+      "baseRefOid": "c76180535669afa6000769245aff6b9001e8be2f",
+      "mergedAt": "2026-12-02T02:07:08Z"
     },
     {
       "number": 407,
@@ -1896,7 +2338,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-29T19:23:18Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/409"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/409",
+      "draft": false,
+      "headRefName": "codex/review-complete-source-budget",
+      "baseRefName": "main",
+      "headRefOid": "fa2d6fe5e2ea4e25ffa985a47dc73aba44aa9244",
+      "baseRefOid": "ddbc0f51970a8112913961b1638fa5a0ba227af3",
+      "mergedAt": "2026-11-29T19:23:16Z"
     },
     {
       "number": 410,
@@ -1926,7 +2374,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-01T20:48:18Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/411"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/411",
+      "draft": false,
+      "headRefName": "fix/review-runtime-scan-findings",
+      "baseRefName": "main",
+      "headRefOid": "49af2e35ce510505fc9641f38b396a937cc33367",
+      "baseRefOid": "5763c557b3ef571de0215ac26a5de93e1e653a5f",
+      "mergedAt": "2026-12-01T20:48:15Z"
     },
     {
       "number": 412,
@@ -1941,7 +2395,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-03T09:23:09Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/412"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/412",
+      "draft": false,
+      "headRefName": "fix/review-latent-codeql-aggregate",
+      "baseRefName": "main",
+      "headRefOid": "4f8f2507ecede8354e5ac25d5a2f1de62843a76b",
+      "baseRefOid": "78a22a3df6eafb54b6b2eba36e462bbec9e8f27c",
+      "mergedAt": null
     },
     {
       "number": 413,
@@ -1971,7 +2431,13 @@
       "baseSha": "7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61",
       "headSha": "0327f07c19f24039a985c322d2dfe1733aea1493",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/416"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/416",
+      "draft": false,
+      "headRefName": "fix/reviewer-complete-context-root-20261129",
+      "baseRefName": "main",
+      "headRefOid": "0327f07c19f24039a985c322d2dfe1733aea1493",
+      "baseRefOid": "7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61",
+      "mergedAt": "2026-11-30T01:27:40Z"
     },
     {
       "number": 417,
@@ -1986,7 +2452,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-03T09:08:43Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/417"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/417",
+      "draft": false,
+      "headRefName": "fix/reviewer-continuation-20261130-2",
+      "baseRefName": "main",
+      "headRefOid": "0d2d208e2bb400cec244dd9bea2eee3740ebf5e4",
+      "baseRefOid": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+      "mergedAt": null
     },
     {
       "number": 418,
@@ -2018,7 +2490,13 @@
       "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
       "headSha": "8421a4872b673ddbcb7326a56fd0fdd0b60b039b",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/418"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/418",
+      "draft": false,
+      "headRefName": "dependabot/github_actions/actions/create-github-app-token-3.4.0",
+      "baseRefName": "main",
+      "headRefOid": "8421a4872b673ddbcb7326a56fd0fdd0b60b039b",
+      "baseRefOid": "e256f46be00f033df297b769d39ad7309c00d5d7",
+      "mergedAt": "2026-12-02T07:47:48Z"
     },
     {
       "number": 419,
@@ -2050,7 +2528,13 @@
       "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "headSha": "a66d70efd95eface9949e9cb5b8bed5d763a99c1",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/419"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/419",
+      "draft": false,
+      "headRefName": "dependabot/uv/zizmor-1.33.1",
+      "baseRefName": "main",
+      "headRefOid": "a66d70efd95eface9949e9cb5b8bed5d763a99c1",
+      "baseRefOid": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+      "mergedAt": "2026-12-02T08:01:04Z"
     },
     {
       "number": 420,
@@ -2082,7 +2566,13 @@
       "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "headSha": "84d667ffa8e0999efe04d4578a7b7ae1e0cffb70",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/420"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/420",
+      "draft": false,
+      "headRefName": "dependabot/uv/types-pywin32-312.0.0.20261122",
+      "baseRefName": "main",
+      "headRefOid": "84d667ffa8e0999efe04d4578a7b7ae1e0cffb70",
+      "baseRefOid": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
+      "mergedAt": "2026-12-02T07:53:24Z"
     },
     {
       "number": 432,
@@ -2097,7 +2587,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-01T13:07:44Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/432"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/432",
+      "draft": false,
+      "headRefName": "fix/review-budget-completion-20261130",
+      "baseRefName": "main",
+      "headRefOid": "75e8e1658c6ebf10b05128b0eb25f97c92a83c5b",
+      "baseRefOid": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+      "mergedAt": "2026-12-01T12:59:48Z"
     },
     {
       "number": 434,
@@ -2129,7 +2625,13 @@
       "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
       "headSha": "59537fc27dce07f5e07783f53fd2fc88608be27d",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/434"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/434",
+      "draft": false,
+      "headRefName": "dependabot/uv/checkov-3.4.8",
+      "baseRefName": "main",
+      "headRefOid": "59537fc27dce07f5e07783f53fd2fc88608be27d",
+      "baseRefOid": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
+      "mergedAt": null
     },
     {
       "number": 435,
@@ -2169,7 +2671,13 @@
       },
       "queueState": "native candidate accepted and merged",
       "mergeCommit": "9b7e29207209788935cc5cab29f627a40d3f1715",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/435"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/435",
+      "draft": false,
+      "headRefName": "dependabot/uv/cyclonedx-bom-9.0.0",
+      "baseRefName": "main",
+      "headRefOid": "70c11253bcb0321cf82d78c30cab96c32c72551e",
+      "baseRefOid": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
+      "mergedAt": "2026-12-03T10:10:03Z"
     },
     {
       "number": 437,
@@ -2203,7 +2711,13 @@
       "baseSha": "25270455c025d33a67997d7430fe0be7394c8684",
       "updatedAt": "2026-12-01T22:24:55Z",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/437"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/437",
+      "draft": false,
+      "headRefName": "codex/swarm-shared-semantic-20261201",
+      "baseRefName": "main",
+      "headRefOid": "b76afb3d8aa88cfe08f638256b7fa5e6faf18724",
+      "baseRefOid": "25270455c025d33a67997d7430fe0be7394c8684",
+      "mergedAt": "2026-12-01T22:24:52Z"
     },
     {
       "number": 438,
@@ -2218,7 +2732,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-01T11:07:26Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/438"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/438",
+      "draft": false,
+      "headRefName": "codex/swarm-reader-writer-registers",
+      "baseRefName": "main",
+      "headRefOid": "70c15cab06a3d87f549890402730bf22d552882a",
+      "baseRefOid": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+      "mergedAt": null
     },
     {
       "number": 439,
@@ -2233,7 +2753,13 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-01T11:12:11Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/439"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/439",
+      "draft": false,
+      "headRefName": "codex/swarm-shared-sdk-cli-20261201",
+      "baseRefName": "main",
+      "headRefOid": "f7a46bed85e6532b61dc116f2bc4c4058ebef491",
+      "baseRefOid": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
+      "mergedAt": null
     },
     {
       "number": 440,
@@ -2265,7 +2791,13 @@
       "baseSha": "6c93bbe4a344302e6ced99d5e89137f6ac09572d",
       "headSha": "1cbc2bbcf5e829180de2ffa61bfe44ca51060667",
       "observedOn": "2026-12-04",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/440"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/440",
+      "draft": false,
+      "headRefName": "codex/swarm-sw-semantic-closure",
+      "baseRefName": "main",
+      "headRefOid": "1cbc2bbcf5e829180de2ffa61bfe44ca51060667",
+      "baseRefOid": "6c93bbe4a344302e6ced99d5e89137f6ac09572d",
+      "mergedAt": "2026-12-02T05:31:57Z"
     },
     {
       "number": 441,
@@ -2299,7 +2831,13 @@
       "mergeability": "conflicting",
       "observedOn": "2026-12-04",
       "observedAt": "2026-12-02T23:31:55.190204+00:00",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/441"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/441",
+      "draft": false,
+      "headRefName": "codex/fusion-closure-20261201",
+      "baseRefName": "main",
+      "headRefOid": "f2cd841eb4d6a74b25af0da5419b3a433f4e7722",
+      "baseRefOid": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
+      "mergedAt": "2026-12-03T08:58:44Z"
     },
     {
       "author": "Stephen316",
@@ -2315,7 +2853,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/449",
       "observedOn": "2026-12-04",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/449",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/449"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/449",
+      "draft": false,
+      "headRefName": "codex/automatic-kit-run",
+      "baseRefName": "main",
+      "headRefOid": "5d9122b65de69fecffe784ce77a7c56bddec4251",
+      "baseRefOid": "9b7e29207209788935cc5cab29f627a40d3f1715",
+      "mergedAt": null
     },
     {
       "author": "dependabot[bot]",
@@ -2346,7 +2890,13 @@
       },
       "queueState": "removed for merge conflict after PR454 merged; integrated-head gates pending",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/451",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/451"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/451",
+      "draft": false,
+      "headRefName": "dependabot/uv/checkov-3.4.11",
+      "baseRefName": "main",
+      "headRefOid": "66c4ca077e5625f1c3e77d34dc60f955ea2c93b6",
+      "baseRefOid": "f248019ec71500b1746d2d8dd9092e0d0e247bb0",
+      "mergedAt": "2026-12-03T11:08:15Z"
     },
     {
       "number": 457,
@@ -2364,7 +2914,13 @@
       "remoteHeadSha": "6beb7cc965bd6e1eb630f0f90ca885f801824cf7",
       "headRefVerified": true,
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/457",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/457"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/457",
+      "draft": false,
+      "headRefName": "codex/automatic-kit-run-upstream",
+      "baseRefName": "main",
+      "headRefOid": "6beb7cc965bd6e1eb630f0f90ca885f801824cf7",
+      "baseRefOid": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+      "mergedAt": "2026-12-03T21:55:05Z"
     },
     {
       "number": 459,
@@ -2383,7 +2939,13 @@
       "headRefVerified": true,
       "mergeSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/post_integration_observations/459",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/459"
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/459",
+      "draft": false,
+      "headRefName": "codex/solidworks-native-semantics",
+      "baseRefName": "main",
+      "headRefOid": "9fb9ff7223d2a61ac62e1fdc747c7ec86ce32c69",
+      "baseRefOid": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
+      "mergedAt": "2026-12-03T22:35:56Z"
     },
     {
       "number": 460,
@@ -2404,7 +2966,13 @@
       "AcceptanceEvidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json",
       "updatedAt": "2026-12-04T00:03:12Z",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/460",
-      "mergeSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b"
+      "mergeSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "draft": false,
+      "headRefName": "feat/cad-decoding-campaign-20261203",
+      "baseRefName": "main",
+      "headRefOid": "976bf15209e4546fbca7be6bb68bccac93bcc721",
+      "baseRefOid": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+      "mergedAt": "2026-12-04T00:03:09Z"
     },
     {
       "number": 461,
@@ -2422,7 +2990,13 @@
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/461",
       "mergeSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
       "ObservationBoundary": "Merged state independently verified during PR465 conflict repair; original head observation retained separately",
-      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/461"
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/461",
+      "draft": false,
+      "headRefName": "codex/solidworks-resident-reader",
+      "baseRefName": "main",
+      "headRefOid": "a2f726a31c65022978a202d9ed49d9570751066e",
+      "baseRefOid": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "mergedAt": "2026-12-04T10:18:18Z"
     },
     {
       "number": 462,
@@ -2433,12 +3007,18 @@
       "headSha": "3093c5801cf43559bec4973fa785819ce45fb8cb",
       "baseBranch": "main",
       "baseSha": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T11:27:48Z",
+      "updatedAt": "2026-12-04T12:32:29Z",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/462",
-      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/462"
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/462",
+      "draft": false,
+      "headRefName": "codex/solidworks-catalogue-resident",
+      "baseRefName": "main",
+      "headRefOid": "fcd308940d434a880fefdb8d9aba0f7facb79fd4",
+      "baseRefOid": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
+      "mergedAt": "2026-12-04T12:32:26Z"
     },
     {
       "number": 463,
@@ -2456,7 +3036,13 @@
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/463",
       "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/463",
       "mergeSha": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
-      "ObservationBoundary": "Merged state and head independently verified during second PR465 conflict repair; original observations retained separately"
+      "ObservationBoundary": "Merged state and head independently verified during second PR465 conflict repair; original observations retained separately",
+      "draft": false,
+      "headRefName": "codex/solidworks-ten-report-20261203",
+      "baseRefName": "main",
+      "headRefOid": "9ce705c8a48e8e5a815ca18d793e63a09a3e1183",
+      "baseRefOid": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+      "mergedAt": "2026-12-04T11:05:00Z"
     },
     {
       "number": 464,
@@ -2472,7 +3058,13 @@
       "observedOn": "2026-12-04",
       "updatedAt": "2026-12-04T11:28:08Z",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/464",
-      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/464"
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/464",
+      "draft": false,
+      "headRefName": "codex/solidworks-saved-edit-fix-20261203",
+      "baseRefName": "main",
+      "headRefOid": "ce7126294beb59695f5f7215b220f829b241badd",
+      "baseRefOid": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+      "mergedAt": null
     },
     {
       "number": 465,
@@ -2491,7 +3083,13 @@
       "remoteHeadSha": "37784c344864ed27e7d958e370cbf4ea6dcb6b4d",
       "headRefVerified": true,
       "updatedAt": "2026-12-04T11:38:40Z",
-      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/465"
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/465",
+      "draft": false,
+      "headRefName": "feat/offline-merged-decoder-replay-20261204",
+      "baseRefName": "main",
+      "headRefOid": "ab2080cb1aa62c438d59fbdff164d71815a70cce",
+      "baseRefOid": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+      "mergedAt": "2026-12-04T11:38:36Z"
     },
     {
       "number": 466,
@@ -2505,7 +3103,13 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T11:40:24Z"
+      "updatedAt": "2026-12-04T12:31:57Z",
+      "draft": false,
+      "headRefName": "codex/solidworks-reader-writer-batching",
+      "baseRefName": "main",
+      "headRefOid": "379e0151144b1970070d9bfe6c507febe5237909",
+      "baseRefOid": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
+      "mergedAt": null
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",

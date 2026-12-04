@@ -1,0 +1,130 @@
+[
+  {
+    "source": "TriangleSource.SLDPRT",
+    "native_sha256": "8be3e1e483a26e93c16cb549fad0253014811e5879a58533bcdaf2058626bdd6",
+    "points_m": [
+      [
+        -0.011,
+        -0.007
+      ],
+      [
+        0.019,
+        -0.005
+      ],
+      [
+        -0.003,
+        0.023
+      ]
+    ],
+    "depth_m": 0.006487,
+    "independent_volume_mm3": 2867.254,
+    "decoded_volume_mm3": 2867.2539999999995,
+    "passed": true
+  },
+  {
+    "source": "TriangleEditedControl.SLDPRT",
+    "native_sha256": "6818e25d581d9130cc6db1aeb51d497b5f1dd473b62507a55bc92637b26b07fe",
+    "points_m": [
+      [
+        -0.011,
+        -0.007
+      ],
+      [
+        0.019,
+        -0.005
+      ],
+      [
+        -0.003,
+        0.023
+      ]
+    ],
+    "depth_m": 0.014263,
+    "independent_volume_mm3": 6304.246,
+    "decoded_volume_mm3": 6304.245999999999,
+    "passed": true
+  },
+  {
+    "source": "NotchedSource.SLDPRT",
+    "native_sha256": "845c0018afb3faf9ca7841c7a831f4efa7a1d0b611a3f27cdc0a29f05c4e78b5",
+    "points_m": [
+      [
+        -0.017,
+        -0.009
+      ],
+      [
+        0.023,
+        -0.009
+      ],
+      [
+        0.023,
+        0.016
+      ],
+      [
+        0.007,
+        0.016
+      ],
+      [
+        0.007,
+        0.003
+      ],
+      [
+        -0.004,
+        0.003
+      ],
+      [
+        -0.004,
+        0.016
+      ],
+      [
+        -0.017,
+        0.016
+      ]
+    ],
+    "depth_m": 0.008357,
+    "independent_volume_mm3": 7161.949,
+    "decoded_volume_mm3": 7161.949,
+    "passed": true
+  },
+  {
+    "source": "NotchedEditedControl.SLDPRT",
+    "native_sha256": "69e6c7573dcadeb21a6ca8014e17b66c71efee3b7a9ecdc0ed558538cb6477fb",
+    "points_m": [
+      [
+        -0.017,
+        -0.009
+      ],
+      [
+        0.023,
+        -0.009
+      ],
+      [
+        0.023,
+        0.016
+      ],
+      [
+        0.007,
+        0.016
+      ],
+      [
+        0.007,
+        0.003
+      ],
+      [
+        -0.004,
+        0.003
+      ],
+      [
+        -0.004,
+        0.016
+      ],
+      [
+        -0.017,
+        0.016
+      ]
+    ],
+    "depth_m": 0.021941,
+    "independent_volume_mm3": 18803.436999999998,
+    "decoded_volume_mm3": 18803.437,
+    "passed": true
+  }
+]

@@ -13,8 +13,6 @@ def CheckBodyTags(
     FeatureId: int,
     NodesValue: Mapping[int, XmtNode],
     Attributes: Mapping[str, XmtNode],
-    *,
-    AllowMissingMatch: bool = False,
 ) -> None:
     Expected = {
         "f140": ReadBodyScalar(NodesValue, Attributes, "ATOM_ID_2001", 1),
@@ -22,7 +20,7 @@ def CheckBodyTags(
         "f130": FeatureId,
     }
     MatchValue: object
-    if "BODY_MATCH" in Attributes or not AllowMissingMatch:
+    if "BODY_MATCH" in Attributes:
         MatchValue = ReadBodyScalar(NodesValue, Attributes, "BODY_MATCH", 0)
     else:
         MatchValue = AtomValue.FieldsValue.get("f180")

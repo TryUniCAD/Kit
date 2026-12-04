@@ -207,6 +207,8 @@ flowchart LR
   A14 --> SolidWorksCatalogueResident
   SolidWorksResidentReader --> SolidWorksCatalogueResident
   SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
+  SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
+  A14 --> SavedEditReaderRepair
 ```
 
 Source gates and detailed child prerequisites remain binding.
