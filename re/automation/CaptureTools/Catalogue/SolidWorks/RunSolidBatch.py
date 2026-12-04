@@ -46,12 +46,13 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None):
     ManifestPath, ManifestPin = Prepared["manifest"], Prepared["manifest_sha256"]
     OutputPath = ManifestPath.parent
     Routine = HostConfig.get("verification_mode") == "document_reopen"
+    DesktopRejected = {}
     if Routine:
         from InferenceGrid.Authoring.SolidRoutine import RequestRoutine
 
         RequestRoutine(ManifestPath, HostConfig, Revision)
     if Desktop is not None:
-        RunDesktopPhases(Prepared, HostConfig)
+        DesktopRejected = RunDesktopPhases(Prepared, HostConfig)
         if sha256(ManifestPath.read_bytes()).hexdigest() != ManifestPin:
             raise ValueError("SOLIDWORKS desktop catalogue manifest changed")
     for PhaseName in (() if Routine or Desktop is not None else ("first", "second")):
@@ -67,6 +68,9 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None):
                     ReceiptFile.write(Evidence)
     Reports = []
     for CaseValue, CaseOutput in zip(Normal, CasePaths, strict=True):
+        if str(CaseOutput / "ConfiguredCase.json") in DesktopRejected:
+            Reports.append({"case": CaseValue, "native_rejection": DesktopRejected[str(CaseOutput / "ConfiguredCase.json")]})
+            continue
         try:
             Report = VerifySolid(CaseValue, CaseOutput, Routine=Routine)
         except ValueError as Error:

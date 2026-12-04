@@ -9,7 +9,7 @@ from threading import Lock
 from time import monotonic, sleep, time
 
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
-from CaptureTools.Catalogue.SolidWorks.SolidRecovery import RPC_LOST, SolidRecovery
+from CaptureTools.Catalogue.SolidWorks.DesktopRecovery import DesktopGroup, DesktopPhaseFailure, DesktopGroupFailure
 from Records import read_record
 from Sessions import write_private
 
@@ -100,6 +100,8 @@ class CatalogueDesktop:
                         life.update(attached=time(),created=attached["created"])
                         self.capacity.attached(cad)
                     if worker.poll()!=0 or cad.poll() is not None or monotonic()>=deadline:
+                        life.update(unexpected_native_exit=cad.poll() is not None,native_exit_code=cad.poll(),
+                            worker_exit_code=worker.poll(),timed_out=monotonic()>=deadline)
                         raise RuntimeError(f"catalogue {phase} native worker failed; inspect {folder}")
                     result=read_record(folder/"Native.json")
                     if result["pid"]!=cad.pid or result["nonce"]!=nonce or "attached" not in life or sha256(manifest.read_bytes()).hexdigest()!=pin or result["documents_at_stop"]>count:
@@ -123,7 +125,11 @@ class CatalogueDesktop:
         if failure is not None:
             if isinstance(failure,(KeyboardInterrupt,SystemExit,ValueError)):
                 raise failure
-            raise SolidRecovery(RPC_LOST,str(failure)) from failure
+            log=(folder/'Worker.log').read_text(errors='replace') if (folder/'Worker.log').exists() else ''
+            if life.get('exit_observed') is True and (life.get('unexpected_native_exit') or life.get('timed_out')
+                or any(code in log.upper() for code in ('800706BA','800706BE','800706BF','80010108','80010007','80010012','80010105'))):
+                raise DesktopPhaseFailure(folder,life) from failure
+            raise RuntimeError(str(failure)) from failure
         if not life.get("forced_stop") or life.get("exit_observed") is not True:
             raise ValueError("retained catalogue phase lacks confirmed owned force-stop")
         for item in result["retained_documents"]:
@@ -192,33 +198,42 @@ def RunDesktopPhases(prepared,host):
     groups=PlanDesktopGroups(root,manifest,size)
     capacity=None
     completed=False
+    rejected={}
     try:
         with HoldMutex(OracleMutex) as held:
             if not held or IsSolidWorksRunning():
                 raise ValueError("preserve the existing SOLIDWORKS owner and use an idle native host")
             with DesktopCapacity(root,workers) as capacity:
                 session=CatalogueDesktop(root,host,capacity)
-                def run(group,phase):
-                    path,rows=group
-                    retained=RetainedCount(rows,phase)
-                    folder=session.phase(path,phase,retained)
-                    for row in rows:
-                        for suffix in ("-owner.json","-native.json"):
-                            (Path(row["output"])/(phase+suffix)).write_bytes((folder/(phase+suffix)).read_bytes())
-                    return folder
+                recoveries=[DesktopGroup(session,group,RetainedCount) for group in groups]
                 def chain(group):
-                    run(group,"first")
-                    return run(group,"second")
+                    group.run("first")
+                    return group.run("second")
+                def collect(futures):
+                    errors=[]
+                    for future,group in futures:
+                        try:
+                            future.result()
+                        except DesktopGroupFailure as error:
+                            for row in group.rows:
+                                rejected[row['configuration']]=str(error)
+                        except Exception as error:
+                            errors.append(error)
+                    if errors:
+                        raise errors[0]
                 with ThreadPoolExecutor(max_workers=workers) as pool:
                     if schedule=="staggered":
-                        list(pool.map(chain,groups))
+                        collect([(pool.submit(chain,group),group) for group in recoveries])
                     else:
-                        list(pool.map(lambda group:run(group,"first"),groups))
-                        list(pool.map(lambda group:run(group,"second"),groups))
+                        collect([(pool.submit(group.run,"first"),group) for group in recoveries])
+                        collect([(pool.submit(group.run,"second"),group) for group in recoveries
+                            if not any(row['configuration'] in rejected for row in group.rows)])
         completed=True
+        return rejected
     finally:
         write_private(root/"DesktopSchedule.json",{"started":began,"ended":time(),"wall_seconds":time()-began,
-        "status":"completed" if completed else "failed","walltime_scope":"group preparation, admission, startup, native work and owned cleanup",
+        "status":("partial" if rejected else "completed") if completed else "failed","rejected_cases":rejected,
+        "walltime_scope":"group preparation, admission, startup, native work and owned cleanup",
             "workers":workers,"group_size":size,"schedule":schedule,"cases":len(manifest["cases"]),
         "groups":[{"manifest":path.name,"sha256":sha256(path.read_bytes()).hexdigest(),"case_count":len(rows)} for path,rows in groups],
         "utilization":getattr(capacity,"summary",None)})

@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: MIT
+from hashlib import sha256
+from pathlib import Path
+from secrets import token_hex
+
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import RPC_LOST, SolidRecovery
+from Records import read_record
+from Sessions import write_private
+
+
+class DesktopPhaseFailure(SolidRecovery):
+    def __init__(self, folder, life):
+        self.folder=folder
+        self.life=life
+        super().__init__(RPC_LOST,f"catalogue {life['phase']} native infrastructure failed; inspect {folder}")
+
+
+class DesktopGroupFailure(RuntimeError):
+    pass
+
+
+class DesktopGroup:
+    def __init__(self, session, group, retained_count):
+        self.session=session
+        self.path,self.rows=group
+        self.retained_count=retained_count
+        self.attempts={"first":0,"second":0}
+        self.sources={self.path:sha256(self.path.read_bytes()).hexdigest()}
+        self.directories=[]
+        root=session.root.resolve(strict=True)
+        self.root=root
+        for row in self.rows:
+            output=Path(row['output'])
+            configuration=Path(row['configuration'])
+            recipe=read_record(configuration)['recipe']
+            directory=output/recipe
+            if (output.is_symlink() or output.is_junction() or output.resolve(strict=True).parent!=root
+                or configuration.is_symlink() or configuration.resolve(strict=True).parent!=output.resolve()
+                or directory.parent!=output or directory.resolve().parent!=output.resolve()):
+                raise ValueError('catalogue recovery paths escape their owned case')
+            self.sources[configuration]=sha256(configuration.read_bytes()).hexdigest()
+            self.directories.append((output,directory))
+        self.baselines={}
+        self.failures=[]
+
+    def check_sources(self):
+        for output,directory in self.directories:
+            if output.is_symlink() or output.is_junction() or output.resolve(strict=True).parent!=self.root:
+                raise ValueError('catalogue recovery case directory changed ownership')
+        for path,pin in self.sources.items():
+            if path.is_symlink() or sha256(path.read_bytes()).hexdigest()!=pin:
+                raise ValueError('catalogue recovery source changed')
+
+    def capture_pins(self):
+        pins={}
+        for output,directory in self.directories:
+            recipe=directory.name
+            for path in (directory/(recipe+'-solidworks-baseline-a.SLDPRT'),directory/'first.json',
+                         output/'first-owner.json',output/'first-native.json'):
+                if path.is_symlink():
+                    raise ValueError('catalogue first-phase evidence is linked')
+                pins[path]=sha256(path.read_bytes()).hexdigest()
+            timing=output/'first-timings.json'
+            if timing.exists():
+                pins[timing]=sha256(timing.read_bytes()).hexdigest()
+            first=read_record(output/'first-native.json')
+            for item in first['retained_documents']:
+                path=Path(item['path'])
+                if path.is_symlink() or sha256(path.read_bytes()).hexdigest()!=item['sha256']:
+                    raise ValueError('catalogue first-phase retained bytes changed')
+                if not any(path.is_relative_to(folder) for _,folder in self.directories):
+                    self.sources[path]=item['sha256']
+                else:
+                    pins[path]=item['sha256']
+        self.baselines=pins
+
+    def archive(self,phase):
+        self.check_sources()
+        archive=self.session.root/('f-'+token_hex(4))
+        archive.mkdir()
+        moved=[]
+        for index,(output,directory) in enumerate(self.directories):
+            candidates=[]
+            if directory.exists():
+                if directory.is_symlink() or directory.is_junction() or directory.resolve().parent!=output.resolve():
+                    raise ValueError('catalogue recovery recipe directory changed ownership')
+                candidates=[directory] if phase=='first' else [path for path in directory.iterdir() if path not in self.baselines]
+            candidates.extend(output/(stage+suffix) for stage in (('first','second') if phase=='first' else ('second',))
+                              for suffix in ('-owner.json','-native.json','-timings.json'))
+            target=archive/str(index)
+            target.mkdir()
+            for path in candidates:
+                if not path.exists():
+                    continue
+                if path.is_symlink() or path.is_junction() or (path.is_dir() and any(child.is_symlink() or child.is_junction() for child in path.rglob('*'))):
+                    raise ValueError('catalogue recovery refuses linked artifacts')
+                destination=target/path.name
+                path.rename(destination)
+                moved.append({'from':str(path),'to':str(destination)})
+        write_private(archive/'Recovery.json',{'manifest':str(self.path),'phase':phase,'attempts':self.attempts,
+            'sources':{str(path):pin for path,pin in self.sources.items()},'moved':moved,'failures':self.failures})
+
+    def run(self,phase):
+        while True:
+            self.check_sources()
+            if phase=='second' and (not self.baselines or any(not path.exists() or path.is_symlink()
+                or sha256(path.read_bytes()).hexdigest()!=pin for path,pin in self.baselines.items())):
+                raise ValueError('catalogue verifier inputs changed before owned launch')
+            if self.attempts[phase]>=3:
+                raise DesktopGroupFailure(f'catalogue group {phase} exhausted three owned attempts; inspect {self.path}')
+            self.attempts[phase]+=1
+            try:
+                folder=self.session.phase(self.path,phase,self.retained_count(self.rows,phase))
+            except DesktopPhaseFailure as error:
+                if error.life.get('exit_observed') is not True:
+                    raise ValueError('catalogue retry requires confirmed owned process exit') from error
+                self.failures.append({'phase':phase,'attempt':self.attempts[phase],'folder':str(error.folder),
+                    'lifetime_sha256':sha256((error.folder/'Lifetime.json').read_bytes()).hexdigest()})
+                self.check_sources()
+                changed=phase=='second' and any(not path.exists() or path.is_symlink()
+                    or sha256(path.read_bytes()).hexdigest()!=pin for path,pin in self.baselines.items())
+                if self.attempts[phase]>=3:
+                    write_private(self.path.with_suffix('.Recovery.json'),{'status':'exhausted','phase':phase,
+                        'attempts':self.attempts,'failures':self.failures})
+                    raise DesktopGroupFailure(f'catalogue group {phase} exhausted three owned attempts; inspect {error.folder}') from error
+                self.archive('first' if phase=='first' or changed else 'second')
+                if changed:
+                    self.baselines={}
+                    self.run('first')
+                continue
+            self.check_sources()
+            for output,_ in self.directories:
+                for suffix in ('-owner.json','-native.json'):
+                    destination=output/(phase+suffix)
+                    with destination.open('xb') as receipt:
+                        receipt.write((folder/(phase+suffix)).read_bytes())
+            if phase=='first':
+                self.capture_pins()
+            elif any(not path.exists() or path.is_symlink() or sha256(path.read_bytes()).hexdigest()!=pin
+                     for path,pin in self.baselines.items()):
+                raise ValueError('catalogue successful verifier changed its first-phase evidence')
+            write_private(self.path.with_suffix('.Recovery.json'),{'status':phase+'-completed','attempts':self.attempts,
+                'failures':self.failures,'source_sha256':{str(path):pin for path,pin in self.sources.items()},
+                'baseline_sha256':{str(path):pin for path,pin in self.baselines.items()}})
+            return folder
+
+
+def RunDesktopGroup(session,group,retained_count):
+    recovery=DesktopGroup(session,group,retained_count)
+    recovery.run('first')
+    return recovery.run('second')
