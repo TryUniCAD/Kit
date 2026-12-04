@@ -8,7 +8,7 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "re/tooling/sw2026")]
 from EncoderRoundTrip.DesktopAuthorLock import DesktopEditSaveFailure
 from NativeAcceptance.Records import FileHash, ReadJson, WriteJson
 from NativeAcceptance.SolidWorksCom import Member
-from NativeAcceptance.SolidWorksMeasure import MeasureSource, NativeCleanReopenFailure, NativeDesktopReopenFailure, NativeSharingViolation
+from NativeAcceptance.SolidWorksMeasure import MeasureSource, NativeCleanReopenFailure, NativeDesktopLoadFailure, NativeSharingViolation
 from ObserveEncoderRoundTrip import NativeAuthorInfrastructure, author
 
 
@@ -141,7 +141,7 @@ if __name__ == "__main__":
                 author_destination=error.destination,
                 save_status=error.save_status,
             )
-        if isinstance(error, NativeDesktopReopenFailure):
+        if isinstance(error, NativeDesktopLoadFailure):
             clean_reopen = isinstance(error, NativeCleanReopenFailure)
             failure.update(clean_reopen_failure=clean_reopen, retryable=clean_reopen, **error.request)
         if isinstance(error, NativeRegistrationTimeout):

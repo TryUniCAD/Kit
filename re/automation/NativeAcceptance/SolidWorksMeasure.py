@@ -13,6 +13,7 @@ from SolidWorksAvailability import HoldMutex, IsSolidWorksRunning, OracleMutex
 
 # swFileLoadWarning_e identifies document sharing contention in OpenDoc6.
 SharingViolationWarning = 4
+RepairRequiredError = 2097152
 
 
 class NativeSharingViolation(ValueError):
@@ -25,14 +26,18 @@ class NativeSharingViolation(ValueError):
         self.load_warnings = load_warnings
 
 
-class NativeDesktopReopenFailure(ValueError):
+class NativeDesktopLoadFailure(ValueError):
     def __init__(self, request, load_errors, load_warnings):
         self.request = {
             "source": request["source"], "source_sha256": request["source_sha256"],
             "configuration": request.get("configuration"), "load_errors": load_errors,
             "load_warnings": load_warnings,
         }
-        super().__init__(f"SOLIDWORKS OpenDoc6 returned no document on a fresh desktop reopen: {self.request}")
+        super().__init__(f"SOLIDWORKS OpenDoc6 rejected the desktop verification input: {self.request}")
+
+
+class NativeDesktopReopenFailure(NativeDesktopLoadFailure):
+    pass
 
 
 class NativeCleanReopenFailure(NativeDesktopReopenFailure):
@@ -90,12 +95,17 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
     document = app.OpenDoc6(str(work / request["source"]), 1, 3, request.get("configuration") or "", errors, warnings)
     sharing_violation = retain_document and int(warnings.value) & SharingViolationWarning
     result = {"application": "solidworks", "build": str(Member(app, "RevisionNumber")), "load_errors": [int(errors.value)] if errors.value else [], "load_warnings": [int(warnings.value)] if warnings.value else [], "edits": []}
+    if retain_document and int(errors.value) & RepairRequiredError:
+        failure = NativeDesktopReopenFailure if fresh_reopen else NativeDesktopLoadFailure
+        raise failure(request, int(errors.value), int(warnings.value))
     if document is None:
         if sharing_violation:
             raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
         if retain_document and fresh_reopen and request["role"] == "control":
             failure = NativeCleanReopenFailure if errors.value == warnings.value == 0 else NativeDesktopReopenFailure
             raise failure(request, int(errors.value), int(warnings.value))
+        if retain_document and request["role"] == "candidate" and (errors.value or warnings.value):
+            raise NativeDesktopLoadFailure(request, int(errors.value), int(warnings.value))
         raise ValueError(f"SOLIDWORKS could not open the candidate: {errors.value}")
     try:
         if retain_document and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():

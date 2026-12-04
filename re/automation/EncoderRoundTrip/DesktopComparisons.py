@@ -1,5 +1,6 @@
 from collections import deque
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from dataclasses import dataclass
 import hashlib
 import json
 from multiprocessing import get_context
@@ -23,21 +24,31 @@ def observation_key(payload_sha256, observation, configuration):
 
 def compare_snapshot(path, key, rebuilt):
     from convert import open_document
+    from convert.adapters.solidworks.Container.SldprtFormat import SldprtFormat
+    from interchange.document.Models.DocumentError import DocumentError
 
     digest, _, _, configuration, _ = key
     payload = ReadBytes(path)
     if hashlib.sha256(payload).hexdigest() != digest:
         raise ValueError("offline comparison snapshot differs from its native input pin")
-    document = open_document(
-        payload,
-        source_format="solidworks.sldprt",
-        configuration=configuration,
-        strict=True,
-        include_brep=True,
-        include_tessellation=False,
-    )
+    try:
+        document = open_document(
+            payload,
+            source_format="solidworks.sldprt",
+            configuration=configuration,
+            strict=True,
+            include_brep=True,
+            include_tessellation=False,
+        )
+    except (SldprtFormat, DocumentError) as error:
+        return ComparisonInputRejected(f"{type(error).__name__}: {error}"[:2048])
     neutral_sha256 = hashlib.sha256(document.to_json(indent=None).encode()).hexdigest()
     return neutral_sha256, CompareDocument(document, rebuilt, "solidworks")
+
+
+@dataclass(frozen=True)
+class ComparisonInputRejected:
+    reason: str
 
 
 class ComparisonQueue:

@@ -1,9 +1,9 @@
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 import hashlib
 import json
 import math
 from statistics import median
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import subprocess
 import sys
 import time
@@ -12,11 +12,12 @@ from ApplicationWorkers.SolidWorksAvailability import HoldMutex, IsSolidWorksRun
 from EncoderRoundTrip.DesktopSession import DesktopSession
 from EncoderRoundTrip.DesktopReopens import prepare_reopens
 from EncoderRoundTrip.Pipeline import ROLES
-from EncoderRoundTrip.DesktopPreparation import prepare_wave
+from EncoderRoundTrip.DesktopPreparation import prepare_streamed, prepare_wave
 from EncoderRoundTrip.DesktopSourceCache import SourceDecodeCache
 from EncoderRoundTrip.DesktopReceipts import ReceiptReplayError, attach_desktop_receipts
 from EncoderRoundTrip.Solidworks import reconstruct
-from NativeAcceptance.Records import ReadBytes, ReadJson, WriteJson
+from NativeAcceptance.DesktopCaseRejected import DesktopCaseRejected
+from NativeAcceptance.Records import FileHash, ReadBytes, WriteJson
 from NativeAcceptance.VerifyBatch import VerifyBatch
 from SolidworksReadClient import SolidworksReadClient
 from convert import open_document
@@ -83,18 +84,58 @@ def source_plan(root, source, out):
     (loop,) = sketch.closed_profile_entity_ids
     entities = {e.id: e for e in sketch.entities}
     points = [[entities[k].geometry.start.x / 1000, entities[k].geometry.start.y / 1000] for k in loop]
-    return rel, points, doc.feature_timeline[0].definition.length.value
+    return rel, points, doc.feature_timeline[0].definition.length.value, digest
 
 
-def complete_trial(trial, report, evidence, indexes, points, original):
+def measurement_record(wave, reference, expected_name):
+    evidence = wave / expected_name
+    if reference["path"] != evidence.relative_to(wave).as_posix():
+        raise ValueError(f"unexpected native measurement evidence path: {reference['path']}")
+    encoded = ReadBytes(evidence, 16 * 1024 * 1024)
+    if hashlib.sha256(encoded).hexdigest() != reference["sha256"]:
+        raise ValueError(f"native measurement evidence changed: {reference['path']}")
+    return json.loads(encoded)
+
+
+def finalization_evidence(trials, report, wave):
+    evidence = report["evidence_directory"]
+    if PureWindowsPath(evidence).name != evidence or evidence in ("", ".", ".."):
+        raise ValueError("native measurement evidence directory must be a local directory")
+    controls = {
+        key: measurement_record(wave, report["controls"][key], f"{evidence}/control-{key}.json")
+        for key in ("before", "after")
+    }
+    observations = {}
+    for index, trial in enumerate(trials):
+        if "preparation_failure" in trial:
+            continue
+        indexes = range(index, len(report["cases"]), len(trials))
+        for idx, (source, digest) in zip(indexes, trial["prepared_hashes"].items(), strict=True):
+            case = report["cases"][idx]
+            if case["path"] != str(source.relative_to(wave.parent)) or case["source_sha256"] != digest:
+                raise ValueError(f"native result does not bind canonical case {idx}")
+            if "evidence" not in case:
+                continue
+            detail = measurement_record(wave, case["evidence"], f"{evidence}/case-{idx}-detail.json")
+            fields = ("path", "source_sha256", "measurement_status", "status", "full_semantics_verified")
+            if any(detail[key] != case[key] for key in fields):
+                raise ValueError(f"native case evidence does not bind canonical case {idx}")
+            if "measurement" in detail:
+                name = f"{evidence}/case-{idx}-measurement.json"
+                obs = measurement_record(wave, detail["measurement"], name)
+                if obs["source_sha256"] != digest:
+                    raise ValueError(f"native measurement does not bind canonical case {idx}")
+                observations[idx] = (detail["measurement"], name)
+            elif case["measurement_status"] == "passed":
+                raise ValueError(f"passing native case has no measurement evidence: {idx}")
+    return observations, controls
+
+
+def complete_trial(trial, wave, observations, controls, indexes, points, original):
     from ObserveEncoderRoundTrip import expected_profile
 
     written = trial["generated"]
     directory = Path(trial["output"])
-    passed = all(
-        report["cases"][idx].get("full_semantics_verified") and report["cases"][idx]["status"] == "passed"
-        for idx in indexes
-    )
     checks = []
     candidates = {}
     for role, idx, depth in zip(
@@ -103,7 +144,7 @@ def complete_trial(trial, report, evidence, indexes, points, original):
         (original, trial["depth_mm"], original, trial["depth_mm"]),
         strict=True,
     ):
-        obs = ReadJson(evidence / f"case-{idx}-measurement.json")
+        obs = measurement_record(wave, *observations[idx])
         bodies = obs["rebuilt"]["bodies"]
         pred = expected_profile(points, depth / 1000)
         expected = {
@@ -136,7 +177,7 @@ def complete_trial(trial, report, evidence, indexes, points, original):
         if role in ROLES:
             candidates[role] = obs
     WriteJson(directory / "IndependentChecks.json", checks)
-    passed = passed and all(check["matched"] for check in checks)
+    passed = all(check["matched"] for check in checks)
     if passed:
         for role, obs in candidates.items():
             path = directory / (role + "-measurement.json")
@@ -151,22 +192,34 @@ def complete_trial(trial, report, evidence, indexes, points, original):
                     "role": role,
                     "candidate_sha256": written["candidate_sha256"][role],
                     "candidate": obs,
-                    "controls": {k: ReadJson(evidence / f"control-{k}.json") for k in ("before", "after")},
+                    "controls": controls,
                 },
             )
         attach_desktop_receipts(directory)
     return passed
 
 
-def finalize_trials(trials, report, evidence, points, original, *, began, verify_seconds, batch, complete, workers):
+def finalize_trials(trials, report, wave, points, original, *, began, verify_seconds, eligible, workers):
+    observations, controls = finalization_evidence(trials, report, wave) if eligible else ({}, {})
+
     def finalize(item):
         index, trial = item
         outcome = {"status": "incomplete"}
-        if complete:
+        if "preparation_failure" in trial:
+            outcome = {"status": "failed", "preparation_failure": trial["preparation_failure"]}
+        elif eligible:
             try:
-                indexes = range(index, len(report["cases"]), len(trials))
-                passed = complete_trial(trial, report, evidence, indexes, points, original)
-                outcome["status"] = "passed" if passed else "failed"
+                indexes = range(index, len(trials) * (2 + len(ROLES)), len(trials))
+                cases = [report["cases"][case_index] for case_index in indexes]
+                if all("evidence" in case for case in cases):
+                    passed = all(
+                        case["measurement_status"] == "passed" and case["status"] == "passed"
+                        and case["full_semantics_verified"] is True
+                        for case in cases
+                    )
+                    if passed:
+                        passed = complete_trial(trial, wave, observations, controls, indexes, points, original)
+                    outcome["status"] = "passed" if passed else "failed"
             except ReceiptReplayError as error:
                 outcome = {"status": "failed", "receipt_failure": str(error)}
             except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
@@ -174,11 +227,11 @@ def finalize_trials(trials, report, evidence, points, original, *, began, verify
         return {
             "trial": trial["trial"], "depth_mm": trial["depth_mm"], "verification_seconds": verify_seconds,
             "total_seconds": time.monotonic() - began, "completed_at_epoch_seconds": time.time(),
-            "batch": batch, **outcome,
+            "batch": wave.name, **outcome,
         }
 
     indexed = sorted(enumerate(trials), key=lambda item: item[1]["trial"])
-    if not complete or workers == 1:
+    if not eligible or workers == 1:
         return list(map(finalize, indexed))
     with ThreadPoolExecutor(max_workers=min(workers, len(indexed))) as pool:
         return list(pool.map(finalize, indexed))
@@ -218,6 +271,116 @@ def campaign_timings(summary):
     }
 
 
+def ready_sample(output, path, digest):
+    return {
+        "path": str(path.relative_to(output)),
+        "sha256": digest,
+        "source_path": path,
+        "load": path.read_bytes,
+    }
+
+
+def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, schedule):
+    preparation = {}
+
+    def run_verification(samples, case_preparation):
+        started = time.monotonic()
+        report = VerifyBatch(
+            root, "solidworks", samples, wave / "NativeVerification.json",
+            local_only=True, local_measure=session.measure, prepare_cases=case_preparation,
+            partial_desktop_cases=True,
+        )
+        return report, started, time.monotonic()
+
+    if schedule == "wave":
+        paths, timings = prepare(prepare_wave)
+        samples = [
+            ready_sample(output, path, trial["prepared_hashes"][path])
+            for role_group in zip(*paths, strict=True)
+            for path, trial in zip(role_group, trials, strict=True)
+        ]
+        report, started, ended = run_verification(samples, prepare_cases)
+        return report, timings, started, ended, len(samples)
+
+    roles = ("native", "native_edit", *ROLES)
+    readiness = [[Future() for _ in roles] for _ in trials]
+    publication = [None] * len(trials)
+    samples = []
+    for role, futures in zip(roles, zip(*readiness, strict=True), strict=True):
+        for index, (trial, ready) in enumerate(zip(trials, futures, strict=True)):
+            samples.append({
+                "path": f"Trial{trial['trial']:03}/{role}.SLDPRT",
+                "source_ready": ready,
+                "load": lambda ready=ready: ready.result()["load"](),
+                "trial_index": index,
+                "role": role,
+            })
+
+    def publish(index, paths, error, *, global_failure=False):
+        trial = trials[index]
+        futures = readiness[index]
+        if any(future.done() for future in futures):
+            raise RuntimeError(f"duplicate preparation result for trial {trial['trial']}")
+        if error is not None:
+            reason = f"{type(error).__name__}: {error}"[:2048]
+            if not global_failure:
+                trial["preparation_failure"] = reason
+            for future in futures:
+                # Set independent exception objects because result() adds a traceback.
+                future.set_exception(DesktopCaseRejected(reason, stage="preparation"))
+        else:
+            prepared = [
+                {**ready_sample(output, path, trial["prepared_hashes"][path]),
+                 "trial_index": index, "role": role}
+                for path, role in zip(paths, roles, strict=True)
+            ]
+            publication[index] = {"trial": trial["trial"], "prepared_at_epoch_seconds": time.time()}
+            for future, sample in zip(futures, prepared, strict=True):
+                future.set_result(sample)
+
+    def producer():
+        preparation["started"] = time.monotonic()
+        preparation["started_epoch"] = time.time()
+        error = RuntimeError("streamed producer exited without publishing every trial")
+        try:
+            _, timings = prepare(prepare_streamed, on_trial=publish)
+            if any(not futures[0].done() for futures in readiness):
+                raise error
+            preparation["timings"] = timings
+        except BaseException as failure:
+            error = failure
+            raise
+        finally:
+            for index, futures in enumerate(readiness):
+                if not futures[0].done():
+                    publish(index, None, error, global_failure=True)
+            preparation["ended"] = time.monotonic()
+            preparation["ended_epoch"] = time.time()
+
+    def streamed_cases(inputs):
+        # VerifyBatch starts this callback only after its healthy before control.
+        with ThreadPoolExecutor(max_workers=1, thread_name_prefix="desktop-preparation") as pool:
+            job = pool.submit(producer)
+            case_measures = prepare_cases(inputs)
+            job.result()
+            return case_measures
+
+    report, started, ended = run_verification(samples, streamed_cases)
+    overlap = max(
+        0.0, min(ended, preparation.get("ended", ended)) - max(started, preparation.get("started", ended))
+    )
+    timings = {
+        **preparation.get("timings", {}),
+        "preparation_verification_overlap_seconds": overlap,
+        "preparation_timeline": {
+            "started_at_epoch_seconds": preparation.get("started_epoch"),
+            "finished_at_epoch_seconds": preparation.get("ended_epoch"),
+            "ready": [entry for entry in publication if entry is not None],
+        },
+    }
+    return report, timings, started, ended, len(samples)
+
+
 def run_batch(
     root,
     source,
@@ -237,11 +400,14 @@ def run_batch(
     *,
     native_schedule="phased",
     source_cache_mode="on",
+    preparation_schedule="wave",
 ):
     if native_schedule not in ("staggered", "phased"):
         raise ValueError("native schedule must be staggered or phased")
     if source_cache_mode not in ("on", "off"):
         raise ValueError("source cache must be on or off")
+    if preparation_schedule not in ("wave", "streamed"):
+        raise ValueError("preparation schedule must be wave or streamed")
     batch_size = min(len(depths), 64) if batch_size is None else batch_size
     workers = min(32, max(2, batch_size)) if workers is None else workers
     if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 64 and 1 <= workers <= 32 and 1 <= attempts <= 3):
@@ -285,7 +451,7 @@ def run_batch(
         if not held or IsSolidWorksRunning():
             raise ValueError("desktop already has a SOLIDWORKS owner")
         output.mkdir(parents=True, exist_ok=False)
-        rel, points, original = source_plan(root, source, output)
+        rel, points, original, source_sha256 = source_plan(root, source, output)
         from EncoderRoundTrip.DesktopCapacity import DesktopCapacity
 
         capacity = DesktopCapacity(output, workers)
@@ -299,6 +465,7 @@ def run_batch(
             "writer_workers": writer_workers,
             "comparison_workers": comparison_workers,
             "native_schedule": native_schedule,
+            "preparation_schedule": preparation_schedule,
             "source_cache": source_cache_mode,
             "requested_trials": len(depths),
             "launch_offset_seconds": launch_offset,
@@ -330,41 +497,19 @@ def run_batch(
                                     "points": points,
                                 }
                             )
-                    paths, timings = prepare_wave(
-                        root,
-                        source,
-                        rel,
-                        reader,
-                        trials,
-                        items,
-                        template,
-                        session,
-                        workers,
-                        author_group_size,
-                        capacity.offline_width(len(trials), writer_workers),
-                        wave,
-                        source_cache=cached_source,
-                    )
-                    interleaved = [p for role_group in zip(*paths, strict=True) for p in role_group]
-                    prepared_hashes = {p: h for row in trials for p, h in row["prepared_hashes"].items()}
-                    samples = [
-                        {
-                            "path": str(p.relative_to(output)),
-                            "sha256": prepared_hashes[p],
-                            "source_path": p,
-                            "load": p.read_bytes,
-                        }
-                        for p in interleaved
-                    ]
-                    verify_start = time.monotonic()
-                    report = VerifyBatch(
-                        root,
-                        "solidworks",
-                        samples,
-                        wave / "NativeVerification.json",
-                        local_only=True,
-                        local_measure=session.measure,
-                        prepare_cases=lambda inputs: prepare_reopens(
+                    def prepare(run_preparation, **kwargs):
+                        if FileHash(source) != source_sha256:
+                            raise ValueError("writer source bytes differ from the pinned campaign input")
+                        if run_preparation is prepare_streamed:
+                            kwargs["expected_source_sha256"] = source_sha256
+                        return run_preparation(
+                            root, source, rel, reader, trials, items, template, session, workers,
+                            author_group_size, capacity.offline_width(len(trials), writer_workers), wave,
+                            source_cache=cached_source, **kwargs,
+                        )
+
+                    def prepare_cases(inputs):
+                        return prepare_reopens(
                             session,
                             inputs,
                             workers,
@@ -373,32 +518,44 @@ def run_batch(
                             comparison_workers,
                             comparison_capacity=lambda ready: capacity.offline_width(ready, comparison_workers),
                             schedule=native_schedule,
-                        ),
+                        )
+
+                    report, timings, verify_start, verify_end, case_count = verify_wave(
+                        root, output, wave, session, trials, prepare, prepare_cases, preparation_schedule,
                     )
-                    verify_s = time.monotonic() - verify_start
+                    verify_s = verify_end - verify_start
+                    if FileHash(source) != source_sha256 or any(
+                        trial["generated"]["source_sha256"] != source_sha256
+                        for trial in trials if "generated" in trial
+                    ):
+                        raise ValueError("writer source bytes differ from the pinned campaign input")
                     if not report.get("controls_healthy") or not report.get("sources_unchanged"):
                         raise ValueError(
                             "unhealthy verification controls or source drift: "
                             + str(wave / "NativeVerification.json")
                         )
-                    complete = (
+                    eligible = (
                         not report.get("error")
-                        and len(report["cases"]) == len(samples)
-                        and all("evidence" in case for case in report["cases"])
+                        and len(report["cases"]) == case_count
                     )
-                    finalization_workers = capacity.offline_width(len(trials), comparison_workers) if complete else 1
+                    complete = eligible and all(
+                        "evidence" in case and case["measurement_status"] == "passed"
+                        for case in report["cases"]
+                    )
+                    finalization_workers = capacity.offline_width(len(trials), comparison_workers) if eligible else 1
                     summary["trials"].extend(finalize_trials(
-                        trials, report, wave / report["evidence_directory"] if complete else None,
-                        points, original, began=began, verify_seconds=verify_s, batch=wave.name,
-                        complete=complete, workers=finalization_workers,
+                        trials, report, wave,
+                        points, original, began=began, verify_seconds=verify_s,
+                        eligible=eligible, workers=finalization_workers,
                     ))
                     summary["waves"].append(
                         {
                             "trials": len(trials),
                             "verification_complete": complete,
+                            **({"verification_error": report["error"]} if report.get("error") else {}),
                             "finalization_workers": finalization_workers,
                             **timings,
-                            "checks_and_receipts_seconds": time.monotonic() - verify_start - verify_s,
+                            "checks_and_receipts_seconds": time.monotonic() - verify_end,
                             "verification_seconds": verify_s,
                             "total_seconds": time.monotonic() - began,
                         }

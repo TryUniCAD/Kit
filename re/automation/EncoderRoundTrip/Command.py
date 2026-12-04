@@ -45,6 +45,10 @@ def main(argv=None):
         help="reuse the pinned source decode within this resident reader session",
     )
     batch.add_argument(
+        "--preparation-schedule", choices=("wave", "streamed"), default="wave",
+        help="start native verification after the full wave or as individual trials become ready",
+    )
+    batch.add_argument(
         "--launch-offset", type=float, default=6.0, help="minimum seconds between native process starts"
     )
     batch.add_argument(
@@ -82,6 +86,7 @@ def main(argv=None):
                 args.comparison_workers,
                 native_schedule=args.native_schedule,
                 source_cache_mode=args.source_cache,
+                preparation_schedule=args.preparation_schedule,
             )
         else:
             result = run_round_trip(

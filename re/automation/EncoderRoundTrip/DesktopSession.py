@@ -25,6 +25,53 @@ def worker_process(folder, pid, log, *, hold_stdin=False):
 EXIT_WAIT_SECONDS = (30, 30, 30)
 
 
+class DesktopGroupFailure(RuntimeError):
+    def __init__(self, folder, failure, kind):
+        self.folder = folder
+        self.failure = failure
+        self.kind = kind
+        super().__init__(f"native {kind}; inspect {folder.name}")
+
+
+def rejection_kind(request, failure):
+    operation = request["operation"]
+    candidate = operation == "edit" or (operation == "measure" and request.get("role") == "candidate")
+    if (
+        (operation == "reopen" and failure.get("type") == "NativeDesktopReopenFailure")
+        or (candidate and failure.get("type") == "NativeDesktopLoadFailure")
+    ):
+        planned = request.get("items", [request])
+        matching = any(
+            item["source"] == failure.get("source")
+            and item["source_sha256"] == failure.get("source_sha256")
+            and item.get("configuration") == failure.get("configuration")
+            for item in planned
+        )
+        errors, warnings = failure.get("load_errors"), failure.get("load_warnings")
+        if not matching or type(errors) is not int or type(warnings) is not int or not (errors or warnings):
+            raise ValueError("native load rejection does not bind to its requested input and load flags")
+        return "native_load_rejected"
+    if (
+        candidate and failure.get("type") == "DesktopEditSaveFailure"
+        and failure.get("edit_save_failure") is True
+        and failure.get("retryable") is False
+    ):
+        errors = failure["save_status"]["errors"]
+        warnings = failure["save_status"]["warnings"]
+        destination = failure["destination"]
+        planned = request.get("items")
+        prefixes = [f"{Path(item['source']).stem}-edit-" for item in planned] if planned else ["edit-"]
+        if not isinstance(destination, str) or not any(
+            destination.startswith(prefix) and destination.endswith(".SLDPRT")
+            and destination[len(prefix):-len(".SLDPRT")].isdigit()
+            for prefix in prefixes
+        ):
+            raise ValueError("native save rejection does not bind to its requested edit")
+        if type(errors) is int and type(warnings) is int and (errors or warnings):
+            return "native_save_rejected"
+    return None
+
+
 def stop_owned(cad, folder, life, capacity=None, *, representative=False, on_unconfirmed=None):
     started = time.monotonic()
     life.update(exit_observed=False, exit_wait_timeouts=0, exit_wait_budget_seconds=sum(EXIT_WAIT_SECONDS))
@@ -95,7 +142,7 @@ def executable():
 
 
 class DesktopSession:
-    def __init__(self, directory, attempts, launch_offset=0.0, keep_ready=False, capacity=None):
+    def __init__(self, directory, attempts, launch_offset=0.0, keep_ready=False, capacity=None, *, attempt_ledger=None):
         self.directory = directory
         self.attempts = attempts
         self.exe = executable()
@@ -109,6 +156,7 @@ class DesktopSession:
         self.resident_attempt = 0
         self.desktop_save_campaign = secrets.token_hex(24)
         self.capacity = capacity
+        self.attempt_ledger = attempt_ledger
 
     def stop_resident(self):
         if self.resident is None:
@@ -254,6 +302,7 @@ class DesktopSession:
             worker.close()
 
     def run(self, request, payload=None, inputs=()):
+        ledger = self.attempt_ledger if request["operation"] in ("edit", "reopen", "measure") else None
         for retry in range(self.attempts):
             self.ensure_ready()
             folder, token = self.stage(request, payload, inputs)
@@ -263,12 +312,30 @@ class DesktopSession:
                 self.capacity.admit(self.try_launch, operation=operation, file_count=file_count)
                 if self.capacity is not None else nullcontext()
             )
-            with admission as launched:
-                _, result, delay = self.attempt(request, payload, inputs, retry, folder, token, launched)
+            intent = ledger.begin(request, folder, token, retry + 1) if ledger is not None else None
+            try:
+                with admission as launched:
+                    _, result, delay = self.attempt(request, payload, inputs, retry, folder, token, launched)
+            except DesktopGroupFailure as error:
+                if ledger is not None:
+                    ledger.finish(intent, "rejected", failure=error.failure)
+                raise
+            if ledger is not None:
+                ledger.finish(intent, "success" if result is not None else "retryable", result=result)
             if result is not None:
                 return folder, result
             if delay and self.capacity is None and retry + 1 < self.attempts:
                 time.sleep(delay)
+        if request["operation"] in ("edit", "reopen") or (
+            request["operation"] == "measure" and request.get("role") == "candidate"
+        ):
+            lifetime = ReadJson(folder / "Lifetime.json")
+            if lifetime.get("exit_observed") is True:
+                details = {
+                    key: lifetime[key] for key in
+                    ("worker_failure", "unexpected_native_exit", "native_exit_code", "worker_exit_code", "timed_out")
+                }
+                raise DesktopGroupFailure(folder, details, "retry_exhausted")
         raise RuntimeError(f"native infrastructure retry limit reached at {folder}")
 
     def stage(self, request, payload, inputs):
@@ -295,6 +362,7 @@ class DesktopSession:
         worker = None
         retry_delay = 0
         representative = False
+        rejected = None
         record = {
             "pid": cad.pid,
             "started": start,
@@ -313,12 +381,11 @@ class DesktopSession:
                 worker_code = worker.poll()
                 worker_crashed = worker_code is not None and (worker_code & 0xC0000000) == 0xC0000000
                 failure = ReadJson(folder / "Failure.json") if (folder / "Failure.json").exists() else {}
+                rejected = rejection_kind(request, failure)
                 author_failure = request["operation"] == "author" and failure.get("author_infrastructure") is True
                 reopen_failure = request["operation"] == "reopen" and failure.get("clean_reopen_failure") is True
-                retryable = (
-                    native_exited
-                    or worker_crashed
-                    or (
+                retryable = rejected is None and (
+                    (
                         failure.get("retryable", False)
                         and not failure.get("author_infrastructure")
                         and not failure.get("clean_reopen_failure")
@@ -326,7 +393,7 @@ class DesktopSession:
                     or author_failure
                     or reopen_failure
                     or failure.get("sharing_violation", False)
-                    or time.monotonic() >= limit
+                    or (not failure and (native_exited or worker_crashed or time.monotonic() >= limit))
                 )
                 if retryable:
                     if failure.get("sharing_violation"):
@@ -355,7 +422,11 @@ class DesktopSession:
                         worker_failure=failure,
                         timed_out=time.monotonic() >= limit,
                     )
-                elif worker_code != 0:
+                elif rejected is not None:
+                    if worker_code in (None, 0) or not self.observe_attachment(cad, folder, token, record):
+                        raise ValueError("native group rejection lacks an owned worker failure")
+                    record.update(worker_exit_code=worker_code, worker_failure=failure)
+                elif worker_code != 0 or failure:
                     raise RuntimeError(f"owned session incomplete; inspect {folder}")
                 else:
                     if not self.observe_attachment(cad, folder, token, record):
@@ -380,15 +451,17 @@ class DesktopSession:
                 )
         if retryable:
             return folder, None, retry_delay
-        if not record.get("forced_stop") or not record.get("exit_observed"):
+        if not record.get("exit_observed") or (rejected is None and not record.get("forced_stop")):
             raise ValueError("did not observe the owned batch termination")
         if payload is not None and FileHash(folder / "source.SLDPRT") != request["source_sha256"]:
             raise ValueError("native measurement changed its source")
-        if payload is not None:
-            result["source_sha256"] = request["source_sha256"]
         for item in request["items"] if inputs else ():
             if FileHash(folder / item["source"]) != item["source_sha256"]:
                 raise ValueError("native group changed its input")
+        if rejected is not None:
+            raise DesktopGroupFailure(folder, failure, rejected)
+        if payload is not None:
+            result["source_sha256"] = request["source_sha256"]
         return (
             folder,
             {

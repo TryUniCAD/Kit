@@ -6,12 +6,12 @@ import hashlib
 from itertools import count
 from pathlib import Path
 
-from EncoderRoundTrip.DesktopComparisons import ComparisonQueue, observation_key
+from EncoderRoundTrip.DesktopComparisons import ComparisonInputRejected, ComparisonQueue, observation_key
+from EncoderRoundTrip.DesktopSession import DesktopGroupFailure
+from NativeAcceptance.DesktopCaseRejected import DesktopCaseRejected
+from NativeAcceptance.DesktopProcessIdentity import OwnedDesktopProcesses, confirmed_lifetime
 from NativeAcceptance.Records import FileHash
-
-
-def chunks(values, size):
-    return [values[index : index + size] for index in range(0, len(values), size)]
+from NativeAcceptance.VerifyBatch import ResolveDesktopSample
 
 
 def group_observations(session, operation, requests, inputs):
@@ -43,16 +43,6 @@ class SavedEdit:
     editor_ended: float
 
 
-def confirmed_lifetime(observation):
-    life = observation["process_lifetime"]
-    if (
-        life.get("exit_observed") is not True or life.get("forced_stop") is not True
-        or life["pid"] != observation["pid"] or life["ended"] < life["started"]
-    ):
-        raise ValueError("native verification process exit was not confirmed")
-    return life
-
-
 def saved_edits(index, folder, observation, editor_group_size):
     life = confirmed_lifetime(observation)
     prefix = "edit-" if editor_group_size == 1 else f"{Path(observation['editor_source']).stem}-edit-"
@@ -66,37 +56,45 @@ def saved_edits(index, folder, observation, editor_group_size):
         )
 
 
-def verification_groups(stack, initial, reopen, groups, workers, reopen_size, editor_size, comparisons, schedule):
+def verification_groups(stack, initial, reopen, samples, workers, reopen_size, editor_size, comparisons, schedule):
     editor_pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
     pipelined = schedule == "staggered" and workers > 1
     reopen_pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers)) if pipelined else editor_pool
-    remaining = deque(groups)
+    pending = dict(enumerate(samples))
+    ready_editors = deque()
     ready = deque()
     editing = {}
     reopening = {}
     initial_by_index = {}
     reopened = {}
-    registered = {}
-    by_nonce = {}
+    preparation_failures = {}
+    editor_failures = {}
+    reopen_failures = {}
+    processes = OwnedDesktopProcesses()
     group_ids = count()
     phased_ordered = False
 
-    def register(phase, group, observation):
-        life = confirmed_lifetime(observation)
-        pid = life["pid"]
-        nonce = observation["nonce"]
-        identity = phase, group, nonce
-        if not nonce or registered.setdefault(pid, identity) != identity:
-            raise ValueError("native verification process identity was reused")
-        if by_nonce.setdefault(nonce, pid) != pid:
-            raise ValueError("native verification session identity was reused")
-
     try:
-        while remaining or ready or editing or reopening:
-            while remaining and len(editing) < workers:
-                group = remaining.popleft()
+        while pending or ready_editors or ready or editing or reopening:
+            waiting_sources = set()
+            for idx, sample in tuple(pending.items()):
+                source_ready = sample.get("source_ready")
+                if source_ready is not None and not source_ready.done():
+                    waiting_sources.add(source_ready)
+                    continue
+                del pending[idx]
+                try:
+                    samples[idx] = ResolveDesktopSample(sample)
+                except DesktopCaseRejected as failure:
+                    preparation_failures[idx] = failure
+                    continue
+                ready_editors.append(idx)
+            while ready_editors and len(editing) < workers:
+                if pending and editing and len(ready_editors) < editor_size:
+                    break
+                group = [ready_editors.popleft() for _ in range(min(editor_size, len(ready_editors)))]
                 editing[editor_pool.submit(initial, group)] = group, next(group_ids)
-            editors_remaining = bool(remaining or editing)
+            editors_remaining = bool(pending or ready_editors or editing)
             if pipelined or not editors_remaining:
                 if not pipelined and not phased_ordered:
                     ready = deque(sorted(ready, key=lambda edit: (edit.case_index, edit.edit_index)))
@@ -105,35 +103,54 @@ def verification_groups(stack, initial, reopen, groups, workers, reopen_size, ed
                     if pipelined and editors_remaining and reopening and len(ready) < reopen_size:
                         break
                     group = [ready.popleft() for _ in range(min(reopen_size, len(ready)))]
-                    reopening[reopen_pool.submit(reopen, group)] = next(group_ids)
+                    reopening[reopen_pool.submit(reopen, group)] = group, next(group_ids)
 
             done, _ = wait(
-                {*editing, *reopening}, timeout=1 if comparisons is not None else None,
+                {*editing, *reopening, *waiting_sources}, timeout=1 if comparisons is not None else None,
                 return_when=FIRST_COMPLETED,
             )
-            for future in sorted(done, key=lambda job: job not in editing):
+            for future in sorted(done - waiting_sources, key=lambda job: job not in editing):
                 if future in editing:
                     indexes, group_id = editing.pop(future)
-                    for idx, pair in zip(indexes, future.result(), strict=True):
+                    try:
+                        observations = future.result()
+                    except DesktopGroupFailure as failure:
+                        editor_failures.update(dict.fromkeys(indexes, failure))
+                        continue
+                    for idx, pair in zip(indexes, observations, strict=True):
                         folder, record = pair
-                        register("editor", group_id, record)
+                        processes.register("editor", group_id, record)
                         initial_by_index[idx] = pair
+                        if record.get("status") != "measured" or record.get("load_errors"):
+                            continue
                         ready.extend(saved_edits(idx, folder, record, editor_size))
                         if comparisons is not None:
                             comparisons.submit(idx, folder, record, original=True)
                 else:
-                    group_id = reopening.pop(future)
-                    for idx, edit_index, folder, record in future.result():
-                        register("reopen", group_id, record)
+                    group, group_id = reopening.pop(future)
+                    try:
+                        observations = future.result()
+                    except DesktopGroupFailure as failure:
+                        reopen_failures.update({(edit.case_index, edit.edit_index): failure for edit in group})
+                        continue
+                    for idx, edit_index, folder, record in observations:
+                        processes.register("reopen", group_id, record)
                         reopened[idx, edit_index] = folder, record
-                        if comparisons is not None:
+                        if comparisons is not None and record.get("status") == "measured" and not record.get("load_errors"):
                             comparisons.submit(idx, folder, record, original=False)
             if comparisons is not None:
                 comparisons.advance()
     finally:
         for future in (*editing, *reopening):
             future.cancel()
-    return initial_by_index, reopened
+    return initial_by_index, reopened, preparation_failures, editor_failures, reopen_failures
+
+
+def reject_group(failure, stage):
+    raise DesktopCaseRejected(
+        str(failure), stage=stage,
+        details={"kind": failure.kind, "session_directory": failure.folder.name, "native_failure": failure.failure},
+    ) from failure
 
 
 def prepare_reopens(
@@ -149,6 +166,7 @@ def prepare_reopens(
         comparison_workers = 32
     if not 1 <= comparison_workers <= 32:
         raise ValueError("offline comparison width must be between 1 and 32")
+    samples = list(samples)
 
     def initial(group):
         inputs = []
@@ -171,11 +189,17 @@ def prepare_reopens(
                 }
             )
         if editor_group_size == 1:
-            folder, result = next(
-                session.measure(
-                    "solidworks", None, inputs[0], ".SLDPRT", "candidate", requests[0]["configuration"]
+            if getattr(session, "attempt_ledger", None) is not None:
+                folder, result = session.run(
+                    {**requests[0], "operation": "measure", "source": "source.SLDPRT", "cohort_case_index": group[0]},
+                    payload=inputs[0],
                 )
-            )
+            else:
+                folder, result = next(
+                    session.measure(
+                        "solidworks", None, inputs[0], ".SLDPRT", "candidate", requests[0]["configuration"]
+                    )
+                )
             return [(folder, {**result, "editor_source": "source.SLDPRT", "editor_session": result["nonce"]})]
         return [
             (folder, {**result, "editor_session": result["nonce"], "editor_source": result["group_source"]})
@@ -217,11 +241,10 @@ def prepare_reopens(
             if comparison_workers > 1 and samples
             else None
         )
-        initial_by_index, reopened = verification_groups(
-            stack, initial, reopen, chunks(list(range(len(samples))), editor_group_size),
+        initial_by_index, reopened, preparation_failures, editor_failures, reopen_failures = verification_groups(
+            stack, initial, reopen, samples,
             workers, reopen_group_size, editor_group_size, comparisons, schedule,
         )
-        initial_results = [initial_by_index[idx] for idx in range(len(samples))]
         comparison_results = comparisons.finish() if comparisons is not None else None
 
     def for_case(idx):
@@ -230,10 +253,17 @@ def prepare_reopens(
         def measured(application, availability, payload, suffix, role, configuration=None):
             nonlocal edit_index
             if role == "candidate":
-                pair = initial_results[idx]
+                if idx in preparation_failures:
+                    raise preparation_failures[idx]
+                if idx in editor_failures:
+                    reject_group(editor_failures[idx], "editor")
+                pair = initial_by_index[idx]
             else:
-                pair = reopened[idx, edit_index]
+                edit_key = idx, edit_index
                 edit_index += 1
+                if edit_key in reopen_failures:
+                    reject_group(reopen_failures[edit_key], "reopen")
+                pair = reopened[edit_key]
             if pair[1]["source_sha256"] != hashlib.sha256(payload).hexdigest() or configuration != samples[
                 idx
             ].get("configuration"):
@@ -248,7 +278,11 @@ def prepare_reopens(
                 key = observation_key(hashlib.sha256(payload).hexdigest(), result, configuration)
                 if key not in comparison_results[idx]:
                     raise ValueError("offline comparison does not bind this payload and native observation")
-                return comparison_results[idx][key]
+                outcome = comparison_results[idx][key]
+                if isinstance(outcome, ComparisonInputRejected):
+                    stage = "reopen_comparison" if "reopen_session" in result else "editor_comparison"
+                    raise DesktopCaseRejected(outcome.reason, stage=stage)
+                return outcome
 
             measured.offline_comparison = offline_comparison
         return measured

@@ -1,0 +1,7 @@
+# Starting native verification when a trial is ready
+
+Use `--preparation-schedule streamed` with the [desktop batch command](../SolidworksDesktopReaderWriterBatch.md) to start measuring ready trials while other trials are still building. The `wave` setting waits until preparation has finished for the entire wave. This option is separate from `--native-schedule`, which controls when fresh verifiers may reopen saved edits relative to unrelated editors.
+
+A trial has two independently authored native references and two generated writer candidates. The producer publishes their four paths and SHA-256 values together after checking the on-disk bytes. Verification can consume a later trial first when its inputs are ready. The report retains the original trial and role order. The same native slot limit, launch spacing, physical-memory and commit reserves apply to every builder, editor and verifier. Reporting distinguishes wall time spent in overlapping stages from confirmed time an author and an editor were both attached and working.
+
+The wave has one before/after stock control bracket. Each passing trial also requires all four original measurements, every independent saved-edit reopen, semantic readback, prism measurements and both writer receipts. An integration check using retained files exercised a later trial becoming ready first and a separate trial's rejection under the same healthy bracket. The [group recovery rules](RetainedDesktopVerificationGroups.md) describe the checks when only part of a wave can pass.
