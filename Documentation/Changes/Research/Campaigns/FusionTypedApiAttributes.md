@@ -1,0 +1,9 @@
+# Decode typed Fusion API attribute records
+
+The Fusion document reader now decodes the observed API attribute record graph with exact class versions and inheritance. A separate read-only vocabulary preserves the existing authored class roster. Attribute values use bounded UTF-8 byte-count framing. Lookup sequences preserve repeated names on different owners.
+
+The strict native semantic policy is unchanged. This metadata codec does not qualify hole, chamfer, pattern or move projection. Body tracking remains unresolved. False `isCopied` behavior and unexercised lookup counts remain explicit semantic limits.
+
+Use the existing document reader or research decoder. See the [codec guide](../../../Reference/Research/FusionApiAttributeCodec.md), [native corpus evidence](../../../../re/CadCampaign20261204/FusionAttributes/EvidenceIndex.json), and [stream-slack gotcha](../../../Gotchas/Conversion/Fusion/Records/FusionIndexedPayloadIncludesStreamSlack.md).
+
+Verification: fourteen controlled files and ten real feature files contain 147 typed API records and 45 values. All 97 frozen semantic-record comparisons and complete segment metadata/bulk comparisons pass. Nineteen maintained native archive/scope integration cases pass. The additional qualification contrast raises the current total to twenty-five files, 153 API records, 48 values and 103 controlled semantic-record comparisons. Ten additional research record-graph boundary scenarios cover UTF-8 and bounds refusals. An extra native component contrast verifies two outer lookup groups. See the [bounded verification artifacts](../../../../re/CadCampaign20261204/FusionAttributes/TypedCodec/README.md). Tracking retains 548 opaque bytes; twelve stream-slack bytes remain semantically unresolved. Strict feature decoding and native conversion acceptance remain unqualified.

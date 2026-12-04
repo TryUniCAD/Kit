@@ -1,0 +1,35 @@
+{
+  "Id": "CadCampaign20261204SolidWorksThinIntent",
+  "Parent": "CadCampaign20261204SolidWorksThinSourceGrammar",
+  "Status": "InProgress",
+  "Stage": "revised dedicated feature and body proposal; source role investigation verified",
+  "Owner": "jdharcourt",
+  "Agent": "OpenAI Codex /root/sw_profile_region",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-decoding-campaign-20261204-1144",
+  "Scope": [
+    "sw:family:extrude:extrude-thin"
+  ],
+  "Dependencies": [
+    "root accepted source grammar delivery",
+    "root shared adapter and interchange path allocation"
+  ],
+  "NativeResource": "none; saved native corpus and matching binary readonly analysis only",
+  "DeliveryPR": null,
+  "ProductionPathsEdited": [],
+  "ActualSourceRoleRecords": 160,
+  "IndependentNativeRoleObservations": 120,
+  "NativeD6RoleObserved": false,
+  "D6RoleSourceProven": "internal driving0 from matching getter/setter semantics",
+  "D6ActivityQualification": false,
+  "D6EditQualification": false,
+  "FullyDecodedFeatures": 0,
+  "NativeAcceptance": "not_established",
+  "Evidence": [
+    "Evidence/DrivenStates.json",
+    "Evidence/RoleLoader.json",
+    "Evidence/RoleMeaning.json"
+  ],
+  "Proposal": "ProductionContract.md",
+  "Handoff": "root owns production path approval, central planning, native jobs and delivery"
+}

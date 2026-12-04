@@ -1,0 +1,110 @@
+{
+  "complete_overlap_inventory": false,
+  "status": "all listed cases are research-exposed and ineligible as new holdouts; other historical captures/legacy inputs/archives still need semantic inventory",
+  "cases": [
+    {
+      "recipe": "hole-simple",
+      "existing_research_case_id": "62ebabcb30b345e8",
+      "evidence": "re/CadCampaign20261204/FusionNative/PhaseVerification.json",
+      "evidence_sha256": "26fc8a79ff661a7fec0d3dd776da62f4ba47d07e40118ae5957b7588e13f24a2",
+      "edits": [
+        {
+          "parameter": "diameter_mm",
+          "value": 8.0
+        },
+        {
+          "parameter": "hole_depth_mm",
+          "value": 5.25
+        }
+      ]
+    },
+    {
+      "recipe": "chamfer-distance-distance",
+      "existing_research_case_id": "8ce9dfa86dea2842",
+      "evidence": "re/CadCampaign20261204/FusionNative/PhaseVerification.json",
+      "evidence_sha256": "26fc8a79ff661a7fec0d3dd776da62f4ba47d07e40118ae5957b7588e13f24a2",
+      "edits": [
+        {
+          "parameter": "distance_x_mm",
+          "value": 2.1
+        },
+        {
+          "parameter": "distance_y_mm",
+          "value": 3.15
+        }
+      ]
+    },
+    {
+      "recipe": "pattern-linear",
+      "existing_research_case_id": "05763c67d7847b78",
+      "evidence": "re/CadCampaign20261204/FusionNative/PatternMoveVerification.json",
+      "evidence_sha256": "d89acf95d056cb3dc885b836f7e984214b2730d0f54e16f8e991faf8b0339b23",
+      "edits": [
+        {
+          "parameter": "count",
+          "value": 3.0
+        }
+      ]
+    },
+    {
+      "recipe": "move-body",
+      "existing_research_case_id": "18dac5dd508fc2bf",
+      "evidence": "re/CadCampaign20261204/FusionNative/PatternMoveVerification.json",
+      "evidence_sha256": "d89acf95d056cb3dc885b836f7e984214b2730d0f54e16f8e991faf8b0339b23",
+      "edits": [
+        {
+          "parameter": "dx_mm",
+          "value": 15.0
+        }
+      ]
+    },
+    {
+      "recipe": "pattern-circular",
+      "existing_research_case_id": "539904e4bae3a245",
+      "evidence": "re/CadCampaign20261204/FusionNative/CircularScaleVerification.json",
+      "evidence_sha256": "c6cef78dc81ab74d533398de678fd1458c6524e71a3199cc8b13fe75b19823be",
+      "edits": [
+        {
+          "parameter": "count",
+          "value": 3.0
+        }
+      ]
+    },
+    {
+      "recipe": "scale-body",
+      "existing_research_case_id": "83a763ff529fa78e",
+      "evidence": "re/CadCampaign20261204/FusionNative/CircularScaleVerification.json",
+      "evidence_sha256": "c6cef78dc81ab74d533398de678fd1458c6524e71a3199cc8b13fe75b19823be",
+      "edits": [
+        {
+          "parameter": "scale_factor",
+          "value": 2.1
+        }
+      ]
+    },
+    {
+      "recipe": "mirror-body",
+      "existing_research_case_id": "91f19bebb3d41208",
+      "evidence": "re/CadCampaign20261204/FusionNative/MirrorVerification.json",
+      "evidence_sha256": "ebe70465602a7e6b3245be99a0e98c662ccc58261791f69f36c41ef604becb59",
+      "edits": [
+        {
+          "parameter": "seed_width_mm",
+          "value": 42.0
+        }
+      ]
+    },
+    {
+      "recipe": "offset-face",
+      "existing_research_case_id": "15b298028b9037b3",
+      "evidence": "re/CadCampaign20261204/FusionNative/OffsetVerification.json",
+      "evidence_sha256": "f4923c64ae9a960a89d43a88d99a3582aa1c81ba0704f85267db7fba6534b30f",
+      "edits": [
+        {
+          "parameter": "distance_mm",
+          "value": 3.0
+        }
+      ]
+    }
+  ]
+}

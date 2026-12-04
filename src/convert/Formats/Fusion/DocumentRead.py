@@ -41,6 +41,8 @@ from interchange.Payloads.PayloadRoles import PayloadRole
 from interchange.Records.RecordConfig import Configuration
 from interchange.Records.RecordDiagnostic import Diagnostic
 from interchange.Records.RecordSource import CadSource
+from convert.Formats.Fusion.Moves.MoveProject import ProjectMove
+from convert.Formats.Fusion.Holes.HoleProject import ProjectHole
 
 
 # callers must choose a native history when the archive has more than one owner
@@ -236,6 +238,8 @@ def FinishFusionDoc(
     Document = ProjectRectCtrl(Document, BulkData, Spans, History)
     Document = ProjectCutBody(Document, BulkData, Spans, LoadBlob)
     Document = ProjectScale(Document, BulkData, Spans, History, LoadBlob)
+    Document = ProjectMove(Document, BulkData, Spans, History, LoadBlob)
+    Document = ProjectHole(Document, History)
     Document = QualifySketches(Document, BulkData, Spans)
     Document.AssertValid()
     return Document

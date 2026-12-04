@@ -1,0 +1,56 @@
+{
+  "copied_inputs": "external private temporary files only",
+  "full_native_admission": false,
+  "kind": "provisional real-archive CLI integration and integrity refusals; not full native admission",
+  "native_calls": 0,
+  "passed": 4,
+  "raw_CAD_published": false,
+  "schema": 1,
+  "source_pins_sha256": "1078b6cca118da6027987f942ed6bf15f9750ad93f44cd7b8962509fffd38eef",
+  "tests": [
+    {
+      "expected": "pinned provisional repeat, no admission",
+      "name": "PinnedRepeat",
+      "output_created": true,
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": [],
+      "stdout": "{\"report_sha256\": \"15c5dcd1c089ab236a53a8eee91632ae3204ec9c3b7f3f6d3102c85fefcccd3f\", \"source_pins_sha256\": \"1078b6cca118da6027987f942ed6bf15f9750ad93f44cd7b8962509fffd38eef\", \"provisional\": true, \"full_native_admission\": false, \"strict_move_edit_qualified\": false, \"files_read\": 6, \"new_native_exports\": 5, \"ACT_records\": 60, \"cumulative_capacity_matches_with_all_width_guards\": 5, \"nonempty_suffix_replay_matches\": 2, \"comparisons\": 5, \"native_calls_by_child\": 0, \"raw_CAD_published\": 0, \"fully_admitted_new_corpus_files\": 0, \"semantic_tail_rules_added\": 0, \"completed_features\": 0}"
+    },
+    {
+      "expected": "reader source hashes differ",
+      "name": "WrongSourcePin",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: reader source hashes differ"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "native evidence hash differs: initial_assessment",
+      "name": "ChangedAssessment",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: native evidence hash differs: initial_assessment"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "native archive hash differs",
+      "name": "ChangedExport",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: native archive hash differs"
+      ],
+      "stdout": ""
+    }
+  ],
+  "tool_sha256": "515fe894e7652409909ce3291282875e08ed3aeb2bc88d0aa1cea4ebd5b99420",
+  "total": 4
+}

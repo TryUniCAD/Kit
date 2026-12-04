@@ -1,0 +1,2476 @@
+{
+  "deterministic": true,
+  "fully_decoded_features": 0,
+  "input": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+  "native_comparisons": [
+    {
+      "actual": "RecipeFeature",
+      "expected": "RecipeFeature",
+      "field": "scale.name",
+      "passed": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "field": "scale.order",
+      "passed": true
+    },
+    {
+      "actual": "scale",
+      "expected": "scale",
+      "field": "scale.kind",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "scale.uniform",
+      "passed": true
+    },
+    {
+      "actual": 2.0,
+      "expected": 2.0,
+      "field": "scale.factor.x",
+      "passed": true
+    },
+    {
+      "actual": 2.0,
+      "expected": 2.0,
+      "field": "scale.factor.y",
+      "passed": true
+    },
+    {
+      "actual": 2.0,
+      "expected": 2.0,
+      "field": "scale.factor.z",
+      "passed": true
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "field": "scale.center_mm.x",
+      "passed": true
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "field": "scale.center_mm.y",
+      "passed": true
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "field": "scale.center_mm.z",
+      "passed": true
+    },
+    {
+      "actual": [
+        "d4",
+        "d6",
+        "scale_factor",
+        "seed_depth_mm",
+        "seed_height_mm",
+        "seed_width_mm"
+      ],
+      "expected": [
+        "d4",
+        "d6",
+        "scale_factor",
+        "seed_depth_mm",
+        "seed_height_mm",
+        "seed_width_mm"
+      ],
+      "field": "parameters.names",
+      "passed": true
+    },
+    {
+      "actual": 2.0,
+      "expected": 2.0,
+      "field": "parameter.scale_factor.value_internal",
+      "passed": true
+    },
+    {
+      "actual": "2",
+      "expected": "2",
+      "field": "parameter.scale_factor.expression",
+      "passed": true
+    },
+    {
+      "actual": "",
+      "expected": "",
+      "field": "parameter.scale_factor.display_unit",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "field": "parameter.scale_factor.role",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "parameter.scale_factor.dependencies",
+      "passed": true
+    },
+    {
+      "actual": 4.0,
+      "expected": 4.0,
+      "field": "parameter.seed_width_mm.value_internal",
+      "passed": true
+    },
+    {
+      "actual": "40 mm",
+      "expected": "40 mm",
+      "field": "parameter.seed_width_mm.expression",
+      "passed": true
+    },
+    {
+      "actual": "mm",
+      "expected": "mm",
+      "field": "parameter.seed_width_mm.display_unit",
+      "passed": true
+    },
+    {
+      "actual": "Linear Dimension-2",
+      "expected": "Linear Dimension-2",
+      "field": "parameter.seed_width_mm.role",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "parameter.seed_width_mm.dependencies",
+      "passed": true
+    },
+    {
+      "actual": 2.0,
+      "expected": 2.0,
+      "field": "parameter.seed_depth_mm.value_internal",
+      "passed": true
+    },
+    {
+      "actual": "20 mm",
+      "expected": "20 mm",
+      "field": "parameter.seed_depth_mm.expression",
+      "passed": true
+    },
+    {
+      "actual": "mm",
+      "expected": "mm",
+      "field": "parameter.seed_depth_mm.display_unit",
+      "passed": true
+    },
+    {
+      "actual": "Linear Dimension-3",
+      "expected": "Linear Dimension-3",
+      "field": "parameter.seed_depth_mm.role",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "parameter.seed_depth_mm.dependencies",
+      "passed": true
+    },
+    {
+      "actual": 1.0,
+      "expected": 1.0,
+      "field": "parameter.seed_height_mm.value_internal",
+      "passed": true
+    },
+    {
+      "actual": "10 mm",
+      "expected": "10 mm",
+      "field": "parameter.seed_height_mm.expression",
+      "passed": true
+    },
+    {
+      "actual": "mm",
+      "expected": "mm",
+      "field": "parameter.seed_height_mm.display_unit",
+      "passed": true
+    },
+    {
+      "actual": "AlongDistance",
+      "expected": "AlongDistance",
+      "field": "parameter.seed_height_mm.role",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "parameter.seed_height_mm.dependencies",
+      "passed": true
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "field": "parameter.d4.value_internal",
+      "passed": true
+    },
+    {
+      "actual": "0.0 deg",
+      "expected": "0.0 deg",
+      "field": "parameter.d4.expression",
+      "passed": true
+    },
+    {
+      "actual": "deg",
+      "expected": "deg",
+      "field": "parameter.d4.display_unit",
+      "passed": true
+    },
+    {
+      "actual": "TaperAngle",
+      "expected": "TaperAngle",
+      "field": "parameter.d4.role",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "parameter.d4.dependencies",
+      "passed": true
+    },
+    {
+      "actual": 2.0,
+      "expected": 2.0,
+      "field": "parameter.d6.value_internal",
+      "passed": true
+    },
+    {
+      "actual": "scale_factor",
+      "expected": "scale_factor",
+      "field": "parameter.d6.expression",
+      "passed": true
+    },
+    {
+      "actual": "",
+      "expected": "",
+      "field": "parameter.d6.display_unit",
+      "passed": true
+    },
+    {
+      "actual": "ScaleFactor",
+      "expected": "ScaleFactor",
+      "field": "parameter.d6.role",
+      "passed": true
+    },
+    {
+      "actual": [
+        "scale_factor"
+      ],
+      "expected": [
+        "scale_factor"
+      ],
+      "field": "parameter.d6.dependencies",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-304",
+      "expected": "fusion-feature-35-304",
+      "field": "scale.factor.owner",
+      "passed": true
+    },
+    {
+      "actual": "scale_factor",
+      "expected": "scale_factor",
+      "field": "scale.factor.expression",
+      "passed": true
+    },
+    {
+      "actual": [
+        "scale_factor"
+      ],
+      "expected": [
+        "scale_factor"
+      ],
+      "field": "scale.factor.dependencies",
+      "passed": true
+    },
+    {
+      "actual": "component_origin_point",
+      "expected": "component_origin_point",
+      "field": "scale.center.kind",
+      "passed": true
+    },
+    {
+      "actual": "SeedExtrusion",
+      "expected": "SeedExtrusion",
+      "field": "scale.source_feature.name",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "field": "scale.source_body_count",
+      "passed": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "field": "body.count",
+      "passed": true
+    },
+    {
+      "actual": "SeedBody",
+      "expected": "SeedBody",
+      "field": "body.0.name",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "body.0.solid",
+      "passed": true
+    },
+    {
+      "actual": 64000.0,
+      "expected": 64000.0,
+      "field": "body.0.volume_mm3",
+      "passed": true
+    },
+    {
+      "actual": 11200.0,
+      "expected": 11200.0,
+      "field": "body.0.surface_area_mm2",
+      "passed": true
+    },
+    {
+      "actual": 6,
+      "expected": 6,
+      "field": "body.0.face_count",
+      "passed": true
+    },
+    {
+      "actual": 12,
+      "expected": 12,
+      "field": "body.0.edge_count",
+      "passed": true
+    },
+    {
+      "actual": 8,
+      "expected": 8,
+      "field": "body.0.vertex_count",
+      "passed": true
+    },
+    {
+      "actual": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          80.0,
+          40.0,
+          20.0
+        ]
+      ],
+      "expected": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          80.0,
+          40.0,
+          20.0
+        ]
+      ],
+      "field": "body.0.bounds_mm",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-304",
+      "expected": "fusion-feature-35-304",
+      "field": "body.0.final_feature_id",
+      "passed": true
+    }
+  ],
+  "remaining": [
+    "strict typed graph scale class and complete document projection",
+    "complete source sketch design intent qualification",
+    "materials appearance assembly and other native domains",
+    "same family reserved holdout qualification",
+    "generated output and native target conversion acceptance"
+  ],
+  "schema_version": 1,
+  "semantic": {
+    "bodies": {
+      "$tuple": [
+        {
+          "$type": "Body",
+          "attributes": {
+            "fusion.asm_body_handle": 0,
+            "fusion.asm_body_ordinal": 1,
+            "fusion.asm_history_member": "BREP.b49737f1-4299-4713-b6b9-e97f04fddd9e.smbh",
+            "fusion.component_object_id": 3,
+            "fusion.geometry_source": "source_profile_scale",
+            "fusion.native_body_anchor_id": 302,
+            "fusion.native_body_collection_id": 7,
+            "fusion.scale_source_feature_id": "fusion-feature-35-264"
+          },
+          "final_feature_id": "fusion-feature-35-304",
+          "id": "fusion-derived-body-fusion-feature-35-264",
+          "material_id": null,
+          "name": "SeedBody",
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "296",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 914,
+                  "offset": 34470,
+                  "record_kind": "D3937028-C20C-4E65-B010-94AD418A5C20",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 121,
+                  "offset": 36010,
+                  "record_kind": "D26351F0-5940-4D23-AA20-2C35475A6D9E",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 103,
+                  "offset": 2042,
+                  "record_kind": "CD57BC48-50EC-47DC-975A-FB6DEA72F4DA",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "topology": {
+            "$type": "TopologySummary",
+            "bounding_box": {
+              "$type": "BoundingBox",
+              "maximum": {
+                "$type": "Vector3",
+                "x": 80.0,
+                "y": 40.0,
+                "z": 20.0
+              },
+              "minimum": {
+                "$type": "Vector3",
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              }
+            },
+            "edge_count": 12,
+            "face_count": 6,
+            "shell_count": 1,
+            "solid_count": 1,
+            "surface_area": 11200.0,
+            "valid": true,
+            "vertex_count": 8,
+            "volume": 64000.0
+          }
+        }
+      ]
+    },
+    "brep": {
+      "$type": "BrepModel",
+      "bodies": {
+        "$tuple": [
+          {
+            "$type": "BrepBody",
+            "attributes": {},
+            "design_body_id": "fusion-derived-body-fusion-feature-35-264",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-body",
+            "provenance": null,
+            "region_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-region"
+              ]
+            },
+            "transform": {
+              "$type": "Transform",
+              "origin": {
+                "$type": "Vector3",
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "x_axis": {
+                "$type": "Vector3",
+                "x": 1.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "y_axis": {
+                "$type": "Vector3",
+                "x": 0.0,
+                "y": 1.0,
+                "z": 0.0
+              },
+              "z_axis": {
+                "$type": "Vector3",
+                "x": 0.0,
+                "y": 0.0,
+                "z": 1.0
+              }
+            },
+            "vertex_ids": {
+              "$tuple": []
+            },
+            "wire_ids": {
+              "$tuple": []
+            }
+          }
+        ]
+      },
+      "coedges": {
+        "$tuple": [
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-3",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-0-use-0",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-2",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-0-use-1",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-1",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-0-use-2",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-0",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-0-use-3",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-4",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-1-use-0",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-5",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-1-use-1",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-6",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-1-use-2",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-7",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-1-use-3",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-0",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-2-use-0",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-9",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-2-use-1",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-4",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-2-use-2",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-8",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-2-use-3",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-1",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-3-use-0",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-10",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-3-use-1",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-5",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-3-use-2",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-9",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-3-use-3",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-2",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-4-use-0",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-11",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-4-use-1",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-6",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-4-use-2",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-10",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-4-use-3",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-3",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-5-use-0",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-8",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-5-use-1",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-7",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-5-use-2",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          },
+          {
+            "$type": "BrepCoedge",
+            "attributes": {},
+            "edge_id": "fusion-derived-body-fusion-feature-35-264-prism-edge-11",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-5-use-3",
+            "pcurve_id": "",
+            "provenance": null,
+            "reversed": true
+          }
+        ]
+      },
+      "curves": {
+        "$tuple": [
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 1.0,
+              "z": 0.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-0",
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": -1.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-1",
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 40.0,
+              "z": 0.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": -1.0,
+              "z": 0.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-2",
+            "origin": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 40.0,
+              "z": 0.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 1.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-3",
+            "origin": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 1.0,
+              "z": 0.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-4",
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 0.0,
+              "z": 20.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": -1.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-5",
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 40.0,
+              "z": 20.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": -1.0,
+              "z": 0.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-6",
+            "origin": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 40.0,
+              "z": 20.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 1.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-7",
+            "origin": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 20.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-8",
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-9",
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 40.0,
+              "z": 0.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-10",
+            "origin": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 40.0,
+              "z": 0.0
+            },
+            "provenance": null
+          },
+          {
+            "$type": "LineCurve",
+            "attributes": {},
+            "direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-curve-11",
+            "origin": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "provenance": null
+          }
+        ]
+      },
+      "edges": {
+        "$tuple": [
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-0",
+            "degenerate": false,
+            "end_parameter": 40.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-1",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-0",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-0",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-1",
+            "degenerate": false,
+            "end_parameter": 80.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-2",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-1",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-1",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-2",
+            "degenerate": false,
+            "end_parameter": 40.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-3",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-2",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-2",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-3",
+            "degenerate": false,
+            "end_parameter": 80.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-0",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-3",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-3",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-4",
+            "degenerate": false,
+            "end_parameter": 40.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-5",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-4",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-4",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-5",
+            "degenerate": false,
+            "end_parameter": 80.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-6",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-5",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-5",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-6",
+            "degenerate": false,
+            "end_parameter": 40.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-7",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-6",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-6",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-7",
+            "degenerate": false,
+            "end_parameter": 80.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-4",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-7",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-7",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-8",
+            "degenerate": false,
+            "end_parameter": 20.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-4",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-8",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-0",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-9",
+            "degenerate": false,
+            "end_parameter": 20.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-5",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-9",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-1",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-10",
+            "degenerate": false,
+            "end_parameter": 20.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-6",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-10",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-2",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepEdge",
+            "attributes": {},
+            "curve_id": "fusion-derived-body-fusion-feature-35-264-prism-curve-11",
+            "degenerate": false,
+            "end_parameter": 20.0,
+            "end_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-7",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-edge-11",
+            "provenance": null,
+            "start_parameter": 0.0,
+            "start_vertex_id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-3",
+            "tolerance": 0.0
+          }
+        ]
+      },
+      "face_uses": {
+        "$tuple": [
+          {
+            "$type": "BrepFaceUse",
+            "attributes": {},
+            "face_id": "fusion-derived-body-fusion-feature-35-264-prism-face-0",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-0-use",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepFaceUse",
+            "attributes": {},
+            "face_id": "fusion-derived-body-fusion-feature-35-264-prism-face-1",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-1-use",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepFaceUse",
+            "attributes": {},
+            "face_id": "fusion-derived-body-fusion-feature-35-264-prism-face-2",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-2-use",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepFaceUse",
+            "attributes": {},
+            "face_id": "fusion-derived-body-fusion-feature-35-264-prism-face-3",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-3-use",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepFaceUse",
+            "attributes": {},
+            "face_id": "fusion-derived-body-fusion-feature-35-264-prism-face-4",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-4-use",
+            "provenance": null,
+            "reversed": false
+          },
+          {
+            "$type": "BrepFaceUse",
+            "attributes": {},
+            "face_id": "fusion-derived-body-fusion-feature-35-264-prism-face-5",
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-5-use",
+            "provenance": null,
+            "reversed": false
+          }
+        ]
+      },
+      "faces": {
+        "$tuple": [
+          {
+            "$type": "BrepFace",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-0",
+            "loop_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-0"
+              ]
+            },
+            "provenance": null,
+            "same_sense": true,
+            "surface_id": "fusion-derived-body-fusion-feature-35-264-prism-surface-0",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepFace",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-1",
+            "loop_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-1"
+              ]
+            },
+            "provenance": null,
+            "same_sense": true,
+            "surface_id": "fusion-derived-body-fusion-feature-35-264-prism-surface-1",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepFace",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-2",
+            "loop_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-2"
+              ]
+            },
+            "provenance": null,
+            "same_sense": true,
+            "surface_id": "fusion-derived-body-fusion-feature-35-264-prism-surface-2",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepFace",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-3",
+            "loop_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-3"
+              ]
+            },
+            "provenance": null,
+            "same_sense": true,
+            "surface_id": "fusion-derived-body-fusion-feature-35-264-prism-surface-3",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepFace",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-4",
+            "loop_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-4"
+              ]
+            },
+            "provenance": null,
+            "same_sense": true,
+            "surface_id": "fusion-derived-body-fusion-feature-35-264-prism-surface-4",
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepFace",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-face-5",
+            "loop_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-5"
+              ]
+            },
+            "provenance": null,
+            "same_sense": true,
+            "surface_id": "fusion-derived-body-fusion-feature-35-264-prism-surface-5",
+            "tolerance": 0.0
+          }
+        ]
+      },
+      "loops": {
+        "$tuple": [
+          {
+            "$type": "BrepLoop",
+            "attributes": {},
+            "coedge_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-0-use-0",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-0-use-1",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-0-use-2",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-0-use-3"
+              ]
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-0",
+            "outer": true,
+            "provenance": null
+          },
+          {
+            "$type": "BrepLoop",
+            "attributes": {},
+            "coedge_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-1-use-0",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-1-use-1",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-1-use-2",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-1-use-3"
+              ]
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-1",
+            "outer": true,
+            "provenance": null
+          },
+          {
+            "$type": "BrepLoop",
+            "attributes": {},
+            "coedge_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-2-use-0",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-2-use-1",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-2-use-2",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-2-use-3"
+              ]
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-2",
+            "outer": true,
+            "provenance": null
+          },
+          {
+            "$type": "BrepLoop",
+            "attributes": {},
+            "coedge_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-3-use-0",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-3-use-1",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-3-use-2",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-3-use-3"
+              ]
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-3",
+            "outer": true,
+            "provenance": null
+          },
+          {
+            "$type": "BrepLoop",
+            "attributes": {},
+            "coedge_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-4-use-0",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-4-use-1",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-4-use-2",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-4-use-3"
+              ]
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-4",
+            "outer": true,
+            "provenance": null
+          },
+          {
+            "$type": "BrepLoop",
+            "attributes": {},
+            "coedge_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-5-use-0",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-5-use-1",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-5-use-2",
+                "fusion-derived-body-fusion-feature-35-264-prism-loop-5-use-3"
+              ]
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-loop-5",
+            "outer": true,
+            "provenance": null
+          }
+        ]
+      },
+      "pcurves": {
+        "$tuple": []
+      },
+      "regions": {
+        "$tuple": [
+          {
+            "$type": "BrepRegion",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-region",
+            "provenance": null,
+            "shell_use_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-shell-use"
+              ]
+            },
+            "solid": true
+          }
+        ]
+      },
+      "schema_version": "1.0",
+      "shell_uses": {
+        "$tuple": [
+          {
+            "$type": "BrepShellUse",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-shell-use",
+            "provenance": null,
+            "reversed": false,
+            "shell_id": "fusion-derived-body-fusion-feature-35-264-prism-shell"
+          }
+        ]
+      },
+      "shells": {
+        "$tuple": [
+          {
+            "$type": "BrepShell",
+            "attributes": {},
+            "closed": true,
+            "face_use_ids": {
+              "$tuple": [
+                "fusion-derived-body-fusion-feature-35-264-prism-face-0-use",
+                "fusion-derived-body-fusion-feature-35-264-prism-face-1-use",
+                "fusion-derived-body-fusion-feature-35-264-prism-face-2-use",
+                "fusion-derived-body-fusion-feature-35-264-prism-face-3-use",
+                "fusion-derived-body-fusion-feature-35-264-prism-face-4-use",
+                "fusion-derived-body-fusion-feature-35-264-prism-face-5-use"
+              ]
+            },
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-shell",
+            "provenance": null
+          }
+        ]
+      },
+      "surfaces": {
+        "$tuple": [
+          {
+            "$type": "PlaneSurface",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-surface-0",
+            "normal": {
+              "$type": "Vector3",
+              "x": -0.0,
+              "y": -0.0,
+              "z": -1.0
+            },
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "provenance": null,
+            "reference_direction": {
+              "$type": "Vector3",
+              "x": 1.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          },
+          {
+            "$type": "PlaneSurface",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-surface-1",
+            "normal": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0
+            },
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 0.0,
+              "z": 20.0
+            },
+            "provenance": null,
+            "reference_direction": {
+              "$type": "Vector3",
+              "x": 1.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          },
+          {
+            "$type": "PlaneSurface",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-surface-2",
+            "normal": {
+              "$type": "Vector3",
+              "x": 1.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "provenance": null,
+            "reference_direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 1.0,
+              "z": 0.0
+            }
+          },
+          {
+            "$type": "PlaneSurface",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-surface-3",
+            "normal": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 1.0,
+              "z": -0.0
+            },
+            "origin": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 40.0,
+              "z": 0.0
+            },
+            "provenance": null,
+            "reference_direction": {
+              "$type": "Vector3",
+              "x": -1.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          },
+          {
+            "$type": "PlaneSurface",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-surface-4",
+            "normal": {
+              "$type": "Vector3",
+              "x": -1.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "origin": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 40.0,
+              "z": 0.0
+            },
+            "provenance": null,
+            "reference_direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": -1.0,
+              "z": 0.0
+            }
+          },
+          {
+            "$type": "PlaneSurface",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-surface-5",
+            "normal": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": -1.0,
+              "z": 0.0
+            },
+            "origin": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "provenance": null,
+            "reference_direction": {
+              "$type": "Vector3",
+              "x": 1.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        ]
+      },
+      "vertices": {
+        "$tuple": [
+          {
+            "$type": "BrepVertex",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-0",
+            "point": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "provenance": null,
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepVertex",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-1",
+            "point": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 40.0,
+              "z": 0.0
+            },
+            "provenance": null,
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepVertex",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-2",
+            "point": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 40.0,
+              "z": 0.0
+            },
+            "provenance": null,
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepVertex",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-3",
+            "point": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "provenance": null,
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepVertex",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-4",
+            "point": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 0.0,
+              "z": 20.0
+            },
+            "provenance": null,
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepVertex",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-5",
+            "point": {
+              "$type": "Vector3",
+              "x": 80.0,
+              "y": 40.0,
+              "z": 20.0
+            },
+            "provenance": null,
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepVertex",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-6",
+            "point": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 40.0,
+              "z": 20.0
+            },
+            "provenance": null,
+            "tolerance": 0.0
+          },
+          {
+            "$type": "BrepVertex",
+            "attributes": {},
+            "id": "fusion-derived-body-fusion-feature-35-264-prism-vertex-7",
+            "point": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 20.0
+            },
+            "provenance": null,
+            "tolerance": 0.0
+          }
+        ]
+      },
+      "wires": {
+        "$tuple": []
+      }
+    },
+    "diagnostics": {
+      "$tuple": [
+        {
+          "$type": "Diagnostic",
+          "attributes": {},
+          "code": "fusion.assembly.unsupported",
+          "entity_id": "",
+          "message": "Fusion MetaStream count exceeds limit",
+          "provenance": null,
+          "severity": {
+            "$enum": "Severity",
+            "value": "warning"
+          }
+        },
+        {
+          "$type": "Diagnostic",
+          "attributes": {},
+          "code": "fusion.history.partial",
+          "entity_id": "",
+          "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+          "provenance": null,
+          "severity": {
+            "$enum": "Severity",
+            "value": "warning"
+          }
+        }
+      ]
+    },
+    "feature_timeline": {
+      "$tuple": [
+        {
+          "$type": "FeatureStep",
+          "attributes": {
+            "fusion.history_group_id": null,
+            "fusion.rolled_back": false,
+            "fusion.state_known": true
+          },
+          "configuration_states": {
+            "$tuple": []
+          },
+          "definition": null,
+          "id": "fusion-feature-35-207",
+          "input_feature_ids": {
+            "$tuple": []
+          },
+          "kind": {
+            "$enum": "FeatureKind",
+            "value": "reference"
+          },
+          "name": "SeedProfile",
+          "operation": null,
+          "order": 0,
+          "output_body_ids": {
+            "$tuple": []
+          },
+          "parameter_ids": {
+            "$tuple": [
+              "fusion-parameter-245",
+              "fusion-parameter-255"
+            ]
+          },
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "207",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 312,
+                  "offset": 25315,
+                  "record_kind": "8DA771B7-52ED-42FC-94E2-2353FE141373",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "selection_ids": {
+            "$tuple": []
+          },
+          "sketch_id": "fusion-sketch-202",
+          "suppressed": false
+        },
+        {
+          "$type": "FeatureStep",
+          "attributes": {
+            "fusion.extrude.along_binding_object_id": 273,
+            "fusion.extrude.cache_object_id": 278,
+            "fusion.extrude.end_kind": "distance",
+            "fusion.extrude.native_direction": {
+              "$tuple": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "fusion.extrude.start_frame_id": "fusion-sketch-frame-202",
+            "fusion.extrude.start_kind": "profile_plane",
+            "fusion.history_group_id": null,
+            "fusion.profile_descriptor_id": 268,
+            "fusion.profile_entity_ids": {
+              "$tuple": [
+                "fusion-sketch-entity-237",
+                "fusion-sketch-entity-238",
+                "fusion-sketch-entity-239",
+                "fusion-sketch-entity-236"
+              ]
+            },
+            "fusion.profile_loop_object_id": 271,
+            "fusion.profile_native_directions": {
+              "$tuple": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "fusion.profile_native_members": {
+              "$tuple": [
+                "fusion-sketch-entity-237",
+                "fusion-sketch-entity-238",
+                "fusion-sketch-entity-236",
+                "fusion-sketch-entity-239"
+              ]
+            },
+            "fusion.rolled_back": false,
+            "fusion.state_known": true
+          },
+          "configuration_states": {
+            "$tuple": []
+          },
+          "definition": {
+            "$type": "DistanceExtrude",
+            "against_parameter_id": null,
+            "along_parameter_id": "fusion-parameter-272",
+            "direction": {
+              "$type": "Vector3",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.0
+            },
+            "second_taper_id": null,
+            "side_mode": "one_sided",
+            "start_offset_id": null,
+            "taper_parameter_id": "fusion-parameter-275"
+          },
+          "id": "fusion-feature-35-264",
+          "input_feature_ids": {
+            "$tuple": [
+              "fusion-feature-35-207"
+            ]
+          },
+          "kind": {
+            "$enum": "FeatureKind",
+            "value": "extrusion"
+          },
+          "name": "SeedExtrusion",
+          "operation": {
+            "$enum": "BooleanOperation",
+            "value": "create"
+          },
+          "order": 1,
+          "output_body_ids": {
+            "$tuple": []
+          },
+          "parameter_ids": {
+            "$tuple": [
+              "fusion-parameter-272",
+              "fusion-parameter-275"
+            ]
+          },
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "264",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 453,
+                  "offset": 31158,
+                  "record_kind": "DD405BC2-D673-44F0-8833-5CB2A1C186C7",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 216,
+                  "offset": 31905,
+                  "record_kind": "4BD53E5A-0B3E-45E5-AE8B-02044306485A",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 209,
+                  "offset": 32261,
+                  "record_kind": "0D57BD2F-D09B-43FC-AD57-1E89A118C453",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 124,
+                  "offset": 31641,
+                  "record_kind": "2CA5A1CD-C99B-4C9B-91AF-57989148E841",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 100,
+                  "offset": 33187,
+                  "record_kind": "0897AF07-EF1B-42E5-BDD9-1C746A085CBC",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 104,
+                  "offset": 32658,
+                  "record_kind": "D91D429C-1BB5-4640-B49F-69AF14F463E9",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 169,
+                  "offset": 32489,
+                  "record_kind": "7A6A3D31-BE74-4E19-9115-20642944C2E4",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "selection_ids": {
+            "$tuple": []
+          },
+          "sketch_id": "fusion-sketch-202",
+          "suppressed": false
+        },
+        {
+          "$type": "FeatureStep",
+          "attributes": {
+            "fusion.history_group_id": null,
+            "fusion.rolled_back": false,
+            "fusion.state_known": true
+          },
+          "configuration_states": {
+            "$tuple": []
+          },
+          "definition": {
+            "$type": "BoundScale",
+            "body_selection_ids": {
+              "$tuple": [
+                "fusion-body-pick-35-304-311"
+              ]
+            },
+            "center_selection_id": "fusion-scale-center-35-304",
+            "factor_parameter_ids": {
+              "$tuple": [
+                "fusion-parameter-305"
+              ]
+            }
+          },
+          "id": "fusion-feature-35-304",
+          "input_feature_ids": {
+            "$tuple": []
+          },
+          "kind": {
+            "$enum": "FeatureKind",
+            "value": "scale"
+          },
+          "name": "RecipeFeature",
+          "operation": null,
+          "order": 2,
+          "output_body_ids": {
+            "$tuple": []
+          },
+          "parameter_ids": {
+            "$tuple": [
+              "fusion-parameter-305"
+            ]
+          },
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "304",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 335,
+                  "offset": 36306,
+                  "record_kind": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "selection_ids": {
+            "$tuple": [
+              "fusion-body-pick-35-304-311",
+              "fusion-scale-center-35-304"
+            ]
+          },
+          "sketch_id": null,
+          "suppressed": false
+        }
+      ]
+    },
+    "parameters": {
+      "$tuple": [
+        {
+          "$type": "Parameter",
+          "attributes": {
+            "fusion.binding_id": 246,
+            "fusion.collection_id": 16,
+            "fusion.comment": "",
+            "fusion.display_unit": "mm",
+            "fusion.expression_metadata": "0000000000000000000000",
+            "fusion.native_role": "Linear Dimension-2",
+            "fusion.owner_class_guid": "8DA771B7-52ED-42FC-94E2-2353FE141373",
+            "fusion.owner_object_id": 207,
+            "fusion.parameter_index": 1
+          },
+          "expression": {
+            "$type": "Expression",
+            "language": "fusion",
+            "parameter_ids": {
+              "$tuple": []
+            },
+            "source": "40 mm"
+          },
+          "id": "fusion-parameter-245",
+          "name": "seed_width_mm",
+          "owner_id": "fusion-feature-35-207",
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "245",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 177,
+                  "offset": 29907,
+                  "record_kind": "7A6A3D31-BE74-4E19-9115-20642944C2E4",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 104,
+                  "offset": 30084,
+                  "record_kind": "D91D429C-1BB5-4640-B49F-69AF14F463E9",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "role": {
+            "$enum": "ParameterRole",
+            "value": "driving"
+          },
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "cm",
+            "value": 4.0
+          }
+        },
+        {
+          "$type": "Parameter",
+          "attributes": {
+            "fusion.binding_id": 256,
+            "fusion.collection_id": 16,
+            "fusion.comment": "",
+            "fusion.display_unit": "mm",
+            "fusion.expression_metadata": "0000000000000000000000",
+            "fusion.native_role": "Linear Dimension-3",
+            "fusion.owner_class_guid": "8DA771B7-52ED-42FC-94E2-2353FE141373",
+            "fusion.owner_object_id": 207,
+            "fusion.parameter_index": 2
+          },
+          "expression": {
+            "$type": "Expression",
+            "language": "fusion",
+            "parameter_ids": {
+              "$tuple": []
+            },
+            "source": "20 mm"
+          },
+          "id": "fusion-parameter-255",
+          "name": "seed_depth_mm",
+          "owner_id": "fusion-feature-35-207",
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "255",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 177,
+                  "offset": 30789,
+                  "record_kind": "7A6A3D31-BE74-4E19-9115-20642944C2E4",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 104,
+                  "offset": 30966,
+                  "record_kind": "D91D429C-1BB5-4640-B49F-69AF14F463E9",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "role": {
+            "$enum": "ParameterRole",
+            "value": "driving"
+          },
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "cm",
+            "value": 2.0
+          }
+        },
+        {
+          "$type": "Parameter",
+          "attributes": {
+            "fusion.binding_id": 273,
+            "fusion.collection_id": 16,
+            "fusion.comment": "",
+            "fusion.display_unit": "mm",
+            "fusion.expression_metadata": "0000000000000000000000",
+            "fusion.native_role": "AlongDistance",
+            "fusion.owner_class_guid": "DD405BC2-D673-44F0-8833-5CB2A1C186C7",
+            "fusion.owner_object_id": 264,
+            "fusion.parameter_index": 3
+          },
+          "expression": {
+            "$type": "Expression",
+            "language": "fusion",
+            "parameter_ids": {
+              "$tuple": []
+            },
+            "source": "10 mm"
+          },
+          "id": "fusion-parameter-272",
+          "name": "seed_height_mm",
+          "owner_id": "fusion-feature-35-264",
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "272",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 169,
+                  "offset": 32489,
+                  "record_kind": "7A6A3D31-BE74-4E19-9115-20642944C2E4",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 104,
+                  "offset": 32658,
+                  "record_kind": "D91D429C-1BB5-4640-B49F-69AF14F463E9",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "role": {
+            "$enum": "ParameterRole",
+            "value": "reference"
+          },
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "length"
+            },
+            "unit": "cm",
+            "value": 1.0
+          }
+        },
+        {
+          "$type": "Parameter",
+          "attributes": {
+            "fusion.binding_id": 276,
+            "fusion.collection_id": 16,
+            "fusion.comment": "",
+            "fusion.display_unit": "deg",
+            "fusion.expression_metadata": "0000000000000000000000",
+            "fusion.native_role": "TaperAngle",
+            "fusion.owner_class_guid": "DD405BC2-D673-44F0-8833-5CB2A1C186C7",
+            "fusion.owner_object_id": 264,
+            "fusion.parameter_index": 4
+          },
+          "expression": {
+            "$type": "Expression",
+            "language": "fusion",
+            "parameter_ids": {
+              "$tuple": []
+            },
+            "source": "0.0 deg"
+          },
+          "id": "fusion-parameter-275",
+          "name": "d4",
+          "owner_id": "fusion-feature-35-264",
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "275",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 145,
+                  "offset": 32850,
+                  "record_kind": "7A6A3D31-BE74-4E19-9115-20642944C2E4",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 104,
+                  "offset": 32995,
+                  "record_kind": "D91D429C-1BB5-4640-B49F-69AF14F463E9",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "role": {
+            "$enum": "ParameterRole",
+            "value": "reference"
+          },
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "angle"
+            },
+            "unit": "rad",
+            "value": 0.0
+          }
+        },
+        {
+          "$type": "Parameter",
+          "attributes": {
+            "fusion.binding_id": null,
+            "fusion.collection_id": 16,
+            "fusion.comment": "",
+            "fusion.display_unit": "",
+            "fusion.expression_metadata": "0000000000000000000001",
+            "fusion.native_role": "User Parameter",
+            "fusion.parameter_index": 5
+          },
+          "expression": {
+            "$type": "Expression",
+            "language": "fusion",
+            "parameter_ids": {
+              "$tuple": []
+            },
+            "source": "2"
+          },
+          "id": "fusion-parameter-303",
+          "name": "scale_factor",
+          "owner_id": "",
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "303",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 145,
+                  "offset": 36161,
+                  "record_kind": "7A6A3D31-BE74-4E19-9115-20642944C2E4",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "role": {
+            "$enum": "ParameterRole",
+            "value": "driving"
+          },
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "number"
+            },
+            "unit": "",
+            "value": 2.0
+          }
+        },
+        {
+          "$type": "Parameter",
+          "attributes": {
+            "fusion.binding_id": 306,
+            "fusion.collection_id": 16,
+            "fusion.comment": "",
+            "fusion.display_unit": "",
+            "fusion.expression_metadata": "0000000000000000000000",
+            "fusion.native_role": "ScaleFactor",
+            "fusion.owner_class_guid": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+            "fusion.owner_object_id": 304,
+            "fusion.parameter_index": 6
+          },
+          "expression": {
+            "$type": "Expression",
+            "language": "fusion",
+            "parameter_ids": {
+              "$tuple": [
+                "fusion-parameter-303"
+              ]
+            },
+            "source": "scale_factor"
+          },
+          "id": "fusion-parameter-305",
+          "name": "d6",
+          "owner_id": "fusion-feature-35-304",
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "305",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 151,
+                  "offset": 36671,
+                  "record_kind": "7A6A3D31-BE74-4E19-9115-20642944C2E4",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                },
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 104,
+                  "offset": 36822,
+                  "record_kind": "D91D429C-1BB5-4640-B49F-69AF14F463E9",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "role": {
+            "$enum": "ParameterRole",
+            "value": "reference"
+          },
+          "value": {
+            "$type": "ParameterValue",
+            "kind": {
+              "$enum": "ValueKind",
+              "value": "number"
+            },
+            "unit": "",
+            "value": 2.0
+          }
+        }
+      ]
+    },
+    "selections": {
+      "$tuple": [
+        {
+          "$type": "Selection",
+          "attributes": {
+            "fusion.anchor_guid": "baeb640d-0bff-4d54-b397-ddc06f933146",
+            "fusion.association_object_id": null,
+            "fusion.context_object_ids": {
+              "$tuple": []
+            },
+            "fusion.descriptor_object_id": 311,
+            "fusion.proxy_object_id": 308,
+            "fusion.recipe_object_id": 314,
+            "fusion.support_object_id": 312
+          },
+          "id": "fusion-body-pick-35-304-311",
+          "name": "Historical body 296",
+          "path": {
+            "$tuple": []
+          },
+          "point": null,
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "311",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 298,
+                  "offset": 37278,
+                  "record_kind": "9716F783-676D-42E0-93F9-EBF273E7C035",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "query": {
+            "kind": "historical_body",
+            "native_anchor_id": 302,
+            "native_body_id": 296,
+            "native_component_id": 3,
+            "native_history_id": 35,
+            "native_scope_id": 33,
+            "native_source_id": 264,
+            "ordinal": 0,
+            "role": "input",
+            "source_feature_id": "fusion-feature-35-264"
+          }
+        },
+        {
+          "$type": "Selection",
+          "attributes": {
+            "fusion.center_backend_id": 319,
+            "fusion.center_terminal_id": 318
+          },
+          "id": "fusion-scale-center-35-304",
+          "name": "Scale center",
+          "path": {
+            "$tuple": []
+          },
+          "point": {
+            "$type": "Vector3",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "provenance": {
+            "$type": "Provenance",
+            "adapter": "fusion.f3d",
+            "attributes": {},
+            "confidence": 1.0,
+            "native_id": "315",
+            "spans": {
+              "$tuple": [
+                {
+                  "$type": "ProvenanceSpan",
+                  "length": 282,
+                  "offset": 37888,
+                  "record_kind": "5A1BF548-241F-46FD-9FB5-E4B05126EB9D",
+                  "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                }
+              ]
+            }
+          },
+          "query": {
+            "kind": "component_origin_point",
+            "native_component_id": 3,
+            "native_point_id": 38
+          }
+        }
+      ]
+    }
+  },
+  "sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+  "status": "scale_stage_verified_partial_document",
+  "wire": {
+    "cached_uniform_factor": 2.0,
+    "center_backend_id": 319,
+    "factor_binding_ids": [
+      306
+    ],
+    "input_proxy_id": 308,
+    "repeated_proxy_markers": [
+      "04010000",
+      "04010000"
+    ],
+    "scale_feature_id": 304
+  }
+}

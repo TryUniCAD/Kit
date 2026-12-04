@@ -1,0 +1,23 @@
+{
+  "completed_features": 0,
+  "files": {
+    "Documentation/Changes/Research/Readers/FusionHoleBoundIntentProposal.md": "3837174c666525625e0b72c54f1fa4f9fc692b8d2980294b7a5510ea7f52f5ab",
+    "Documentation/Gotchas/Conversion/Fusion/Features/HolePositionGetterDoesNotImplyAssociation.md": "03032f4432515fcb5681921b44eaa815aa1d3c1ffcd6e84bd89acff2c8c27d59",
+    "Documentation/Gotchas/Conversion/Fusion/Features/HoleSupportFaceChangesAcrossTimeline.md": "b04edf9e3ec2942afe253c9d463b3ac59f5e62c936c880ba4240aa65a0fd1a1b",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/ApiSources.json": "db7a384d008310effd43dd1c9ab91fce8d60f6f671f4b9e46620cbd249824419",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/GetterCorrelation.json": "2560d32c2fab9ac90ba8d45bc720f337f2d10471c4257448e213883a1d6049a8",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/HoleGetterReceipt.json": "db659371409591a51a0c17c7a11685a863168af47e4a2fafd4c7932d6856329e",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/HoleGetterReport.json": "852efd843cd4b8d5e189660fefafcec048fef6e4935c0602bebe2255c3463a66",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/OriginalGetterCorrelation.json": "868cc99c4719135306c04888c204b5ce485246ae0589eb6fe640f31aaaea96c1",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/README.md": "ecb93acabbfd41f606d9b7ec04c22b03fe7ad9846378fb28f1eb46079cc37333",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/ReceiptCustody.json": "b952bb0bc0050c9312f54d3bef3c477a47f272de2575320df824b3b514b5dec6",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Native/VerifyGetters.py": "6504a60f9fe6791242c4b23325a6ddc6ffaaa00d817581a7cbd58358e5f1d900",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/NativeReadbackPlan.json": "86625b6fecfc4aa1e31217ec899be432a6efff62e43442020d56177a0daa4617",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/ProbeHoleGetters.py": "0210d4a7eb4f64bdbb9ad780a457ce2d6ef17290803c8a4ce0194806c8160566"
+  },
+  "indexed_files": 13,
+  "native_dispatch_by_child": false,
+  "raw_receipt_text_normalization": "publishedLF JSON and privatecapturedCRLF hashes bound inReceiptCustody; parsedJSONidentical and bothcorrelationsretained",
+  "schema": 1,
+  "stage": "isolated root-executed native getter facts; no production files"
+}

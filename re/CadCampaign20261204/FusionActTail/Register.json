@@ -1,0 +1,34 @@
+{
+  "central_project_sync": "root owns synchronization",
+  "completed_features": 0,
+  "delivery_pr": null,
+  "dependencies": [
+    "existing ACT codec and captured reflection metadata",
+    "root approval/dispatch of any new native contrast"
+  ],
+  "exit_condition": "source-bound exhaustive ACT cursor/index audit and evidence-supported semantic owner/domain, or exact unresolved boundary plus concrete root-only native contrast",
+  "native_calls": 0,
+  "native_contrast_executed_by_child": false,
+  "native_contrast_plan": "NativeContrastPlan.md",
+  "native_contrast_script_sha256": "377f535f6cfdf50063e1ea4f069e9d0fdcfa09800ba3887b0dffe2bc3ef94dd1",
+  "native_resource": "none; root owns oracle",
+  "open_requirements": [
+    "root-controlled native contrast and independent result verification",
+    "tail semantic owner and legal value domain",
+    "generative non-donor emission",
+    "native generated acceptance"
+  ],
+  "owner": "/root/sw_semantic_correlate",
+  "parent": "CadCampaign20261204",
+  "phase": "checking_native_contrast",
+  "production_ownership": [],
+  "report_sha256": "4cd43696a43c923b51b4a86c01024426f8df80868cf6a7c2ab3d81341b7f3a8e",
+  "research_exit": "39-input ACT cursor/index audit and explicit hypothesis checks passed; tail semantic owner remains unresolved",
+  "runner": "OpenAI",
+  "scope": "35 existing controls plus four source-bound recorded predecessors; 39 immutable inputs, 14 explicit source-related comparisons",
+  "semantic_tail_rules_added": 0,
+  "source_pins_sha256": "2db1e9e7a4b52e0a67c5ca32448dd6b5e69d24bb4d60523c3de03e44af309923",
+  "status": "InProgress",
+  "strict_move_edit_qualified": false,
+  "task_id": "CadCampaignFusionActTail"
+}

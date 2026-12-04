@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "sample": "MoveBodyBaseline",
+      "mode": "strict",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "convert",
+        "decode",
+        "/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+        "-o",
+        "/private/tmp/KitMoveCli20261204/MoveBodyBaseline-strict.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Native Fusion projection requires a sketch followed by one extrusion\"}\n",
+      "output_exists": false,
+      "seconds": 1.197
+    },
+    {
+      "sample": "MoveBodyBaseline",
+      "mode": "partial",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "convert",
+        "decode",
+        "/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+        "-o",
+        "/private/tmp/KitMoveCli20261204/MoveBodyBaseline-partial.json",
+        "--partial"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "output_exists": true,
+      "seconds": 0.86,
+      "output_sha256": "56a6448a334c002ac90fa2e01bf14a3c5814a9c5ea058229684ee41b452525c7",
+      "output_size_bytes": 220733,
+      "actual_definition_type": "BoundMove",
+      "translation_mm": [
+        10.0,
+        0.0,
+        0.0
+      ],
+      "partial_wrapper": true,
+      "writer_qualified": false,
+      "classification": "unqualified research projection"
+    },
+    {
+      "sample": "MoveBodyEditDxMm",
+      "mode": "strict",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "convert",
+        "decode",
+        "/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+        "-o",
+        "/private/tmp/KitMoveCli20261204/MoveBodyEditDxMm-strict.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Native Fusion projection requires a sketch followed by one extrusion\"}\n",
+      "output_exists": false,
+      "seconds": 0.853
+    },
+    {
+      "sample": "MoveBodyEditDxMm",
+      "mode": "partial",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "convert",
+        "decode",
+        "/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+        "-o",
+        "/private/tmp/KitMoveCli20261204/MoveBodyEditDxMm-partial.json",
+        "--partial"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "output_exists": true,
+      "seconds": 0.825,
+      "output_sha256": "5afdbd7e1d6493904de75715b79fb542dad27c70eda805aed31818c0c07b868b",
+      "output_size_bytes": 221234,
+      "actual_definition_type": "BoundMove",
+      "translation_mm": [
+        15.0,
+        0.0,
+        0.0
+      ],
+      "partial_wrapper": true,
+      "writer_qualified": false,
+      "classification": "unqualified research projection"
+    }
+  ]
+}

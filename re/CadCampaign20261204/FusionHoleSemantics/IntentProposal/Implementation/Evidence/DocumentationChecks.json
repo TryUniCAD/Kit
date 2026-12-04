@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "/Users/jdharc/.npm/_npx/75399663b1768a01/node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    "Documentation/Changes/Research/Readers/FusionPartialBoundHoleIntent.md",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/README.md"
+  ],
+  "exit_code": 0,
+  "schema": 1,
+  "stderr": "",
+  "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n"
+}

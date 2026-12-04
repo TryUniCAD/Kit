@@ -1,0 +1,108 @@
+{
+  "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7",
+  "plan_sha256": "bab8c472c5911700ccb50f9bc4d4682f0667e312c0829bbfc33e7784293f6baa",
+  "phases": [
+    {
+      "phase": "a",
+      "report_sha256": "9eca47bdf927fe284c81dfca2742af00c851cb07bf3cecf57405a747621b2643",
+      "process": {
+        "pid": 5024,
+        "start_unix_seconds": 1796397288,
+        "started": "windows:134408708883424401"
+      },
+      "status": "complete"
+    },
+    {
+      "phase": "b",
+      "report_sha256": "070b8be7605432c902634fa2cedcabc0de34ab62e37b6562f522e27435000609",
+      "process": {
+        "pid": 18572,
+        "start_unix_seconds": 1796397317,
+        "started": "windows:134408709172131550"
+      },
+      "status": "complete"
+    }
+  ],
+  "strict_decode_qualified": false,
+  "completed_features": 0,
+  "cases": [
+    {
+      "id": "91f19bebb3d41208",
+      "recipe": "mirror-body",
+      "files": [
+        {
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d",
+          "sha256": "63866b3ba016bb612483fc0dfe801d08e06fb1bdaaed732b0f8f9f43de2c339c",
+          "size_bytes": 76430
+        },
+        {
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyEditSeedWidthMm.f3d",
+          "sha256": "39e7cf71addbc593a9b2bd0df8672d82fb5ca019de86e9ff12e5cebc396ad768",
+          "size_bytes": 77691
+        }
+      ],
+      "edits": [
+        {
+          "parameter": "seed_width_mm",
+          "value": 42.0,
+          "changed": "verified",
+          "reopened": "verified",
+          "restored": "verified",
+          "expected": {
+            "bodies": [
+              {
+                "bounds_mm": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    42.0,
+                    20.0,
+                    10.0
+                  ]
+                ],
+                "volume_mm3": 8400.0
+              },
+              {
+                "bounds_mm": [
+                  [
+                    -42.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    20.0,
+                    10.0
+                  ]
+                ],
+                "volume_mm3": 8400.0
+              }
+            ],
+            "body_count": 2,
+            "bounds_mm": [
+              [
+                -42.0,
+                0.0,
+                0.0
+              ],
+              [
+                42.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "center_of_mass_mm": [
+              0.0,
+              10.0,
+              5.0
+            ],
+            "volume_mm3": 16800.0
+          }
+        }
+      ]
+    }
+  ]
+}

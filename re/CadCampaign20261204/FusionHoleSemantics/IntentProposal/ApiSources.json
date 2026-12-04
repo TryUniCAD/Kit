@@ -1,0 +1,54 @@
+{
+  "native_facts_not_supplied_by_documentation": true,
+  "native_probe_execution": "not performed by this worker",
+  "primary_sources_only": true,
+  "read_on": "2026-12-04",
+  "schema": 1,
+  "sources": [
+    {
+      "paraphrased_fact": "A Point3D is projected onto the support plane and does not create vertex association; a vertex is associative. Natural drilling opposes the face/construction-plane normal.",
+      "subject": "HoleFeatureInput.setPositionByPoint",
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/HoleFeatureInput_setPositionByPoint.htm"
+    },
+    {
+      "paraphrased_fact": "The definition provides point and planarEntity getters; point returns Base, so inspect its actual type.",
+      "subject": "PointHolePositionDefinition",
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_PointHolePositionDefinition.htm"
+    },
+    {
+      "paraphrased_fact": "Read-only Base getter for the actual position-defining point.",
+      "subject": "PointHolePositionDefinition.point",
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_PointHolePositionDefinition_point.htm"
+    },
+    {
+      "paraphrased_fact": "Read-only Base getter for the plane defining orientation and hole start.",
+      "subject": "PointHolePositionDefinition.planarEntity",
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_PointHolePositionDefinition_planarEntity.htm"
+    },
+    {
+      "paraphrased_fact": "Returns the position-definition object for a parametric hole; nonparametric cases return null.",
+      "subject": "HoleFeature.holePositionDefinition",
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_HoleFeature_holePositionDefinition.htm"
+    },
+    {
+      "paraphrased_fact": "Read-only Vector3D physical hole direction.",
+      "subject": "HoleFeature.direction",
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_HoleFeature_direction.htm"
+    },
+    {
+      "paraphrased_fact": "Boolean direction-control property; proposed probe reads but never sets it.",
+      "subject": "HoleFeature.isDefaultDirection",
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_HoleFeature_isDefaultDirection.htm"
+    },
+    {
+      "paraphrased_fact": "Read the participating-body list only with the timeline immediately before the feature, restoring the original marker afterward.",
+      "subject": "HoleFeature.participantBodies",
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_HoleFeature_participantBodies.htm"
+    },
+    {
+      "paraphrased_fact": "Token strings are not stable entity comparisons; resolve them within the same design and compare actual resolved entities.",
+      "subject": "HoleFeature entity identity guidance",
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_HoleFeature.htm"
+    }
+  ]
+}

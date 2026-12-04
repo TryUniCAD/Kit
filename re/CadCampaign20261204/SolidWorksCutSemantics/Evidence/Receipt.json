@@ -1,0 +1,6 @@
+{
+  "native_acceptance": false,
+  "report_sha256": "dd8b322263d86aa989c7c980022437ffd0a51a6f903966abb7aaf4b3dcd90b74",
+  "tool_sha256": "fc1173d7722900099a87743fcba348de5d043f97202d9c3c3c0fb264ebe84ed5",
+  "truth_sha256": "2b4387e82e212d11af30666b10d6c0b3da9e8f759f041188428cdbcc5d22261c"
+}

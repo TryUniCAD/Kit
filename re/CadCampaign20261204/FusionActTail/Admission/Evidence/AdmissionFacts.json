@@ -1,0 +1,255 @@
+{
+  "act_tail_semantics_qualified": false,
+  "area_authored_script_sha256": "1960ca2df1cdbf5f56311df01aecb7369cada26f50d0de2f48d11010ff47182e",
+  "area_executed_wrapper_sha256": "ce625cff3d2fb03e8ef9d33d35ec0a836b6a566e5aefd7f239d50b9f7b38c0b6",
+  "area_report_sha256": "42dadf8203b5c990e1042317dc56abe333f971db560d5e98256afc0509761ce8",
+  "canonical_control_verifier_sha256": "39965c05a906f111fcceb8b32d281a146827ebf6195077e938faa057b78886be",
+  "capture_process": {
+    "desktop_actor_verified": true,
+    "executable_name": "Fusion360.exe",
+    "pid": 29584,
+    "session_id": 4,
+    "start_unix_seconds": 1796411726.6783028
+  },
+  "capture_report_sha256": "d76cee709831fd24c98a20570ad0d529b0c0dad7765afbf94f8aa05efe395956",
+  "capture_script_sha256": "75a1a2d106835897e0a6569b1544afbe7c7e22b141f580b81eca2e09b742672c",
+  "cases": [
+    {
+      "analytic_area_mm2": 2800.0,
+      "bounds_mm": [
+        [
+          10.0,
+          0.0,
+          0.0
+        ],
+        [
+          50.0,
+          20.0,
+          10.0
+        ]
+      ],
+      "center_mm": [
+        30.0,
+        10.0,
+        5.0
+      ],
+      "driver_expression": "10 mm",
+      "driver_internal": 1.0,
+      "edges": 12,
+      "exact_input_preserved": true,
+      "faces": 6,
+      "file": "00-current.f3d",
+      "fresh_area_pose_value_verified": true,
+      "native_area_accuracy": "HighCalculationAccuracy",
+      "native_area_mm2": 2800.0,
+      "sha256": "f47f06f09e33e9e219fe6c0994d1ed3865b406ee00630e95aaa5dc1aac00ad15",
+      "vertices": 8,
+      "volume_mm3": 8000.0
+    },
+    {
+      "analytic_area_mm2": 2800.0,
+      "bounds_mm": [
+        [
+          10.0,
+          0.0,
+          0.0
+        ],
+        [
+          50.0,
+          20.0,
+          10.0
+        ]
+      ],
+      "center_mm": [
+        30.0,
+        10.0,
+        5.0
+      ],
+      "driver_expression": "10 mm",
+      "driver_internal": 1.0,
+      "edges": 12,
+      "exact_input_preserved": true,
+      "faces": 6,
+      "file": "01-noop.f3d",
+      "fresh_area_pose_value_verified": true,
+      "native_area_accuracy": "HighCalculationAccuracy",
+      "native_area_mm2": 2800.0,
+      "sha256": "dfd198e37c52d4cf47cd88fdd309961fb79c9baec14ad3a4dda09cbe90115c47",
+      "vertices": 8,
+      "volume_mm3": 8000.0
+    },
+    {
+      "analytic_area_mm2": 2800.0,
+      "bounds_mm": [
+        [
+          10.125,
+          0.0,
+          0.0
+        ],
+        [
+          50.125,
+          20.0,
+          10.0
+        ]
+      ],
+      "center_mm": [
+        30.125,
+        10.0,
+        5.0
+      ],
+      "driver_expression": "10.125 mm",
+      "driver_internal": 1.0125,
+      "edges": 12,
+      "exact_input_preserved": true,
+      "faces": 6,
+      "file": "02-value-edit.f3d",
+      "fresh_area_pose_value_verified": true,
+      "native_area_accuracy": "HighCalculationAccuracy",
+      "native_area_mm2": 2800.0,
+      "sha256": "ff776af75f4223f17499742aaed3d6f0902f8a7e5065229800d386dcab2e5819",
+      "vertices": 8,
+      "volume_mm3": 8000.0
+    },
+    {
+      "analytic_area_mm2": 2800.0,
+      "bounds_mm": [
+        [
+          10.0,
+          0.0,
+          0.0
+        ],
+        [
+          50.0,
+          20.0,
+          10.0
+        ]
+      ],
+      "center_mm": [
+        30.0,
+        10.0,
+        5.0
+      ],
+      "driver_expression": "10 mm",
+      "driver_internal": 1.0,
+      "edges": 12,
+      "exact_input_preserved": true,
+      "faces": 6,
+      "file": "03-restored.f3d",
+      "fresh_area_pose_value_verified": true,
+      "native_area_accuracy": "HighCalculationAccuracy",
+      "native_area_mm2": 2800.0,
+      "sha256": "30ac62248f916f583572d6e8ea4d8221a1b0dd125caf28bc1d2398d0d90bd1b2",
+      "vertices": 8,
+      "volume_mm3": 8000.0
+    },
+    {
+      "analytic_area_mm2": 2800.0,
+      "bounds_mm": [
+        [
+          10.0,
+          0.0,
+          0.0
+        ],
+        [
+          50.0,
+          20.0,
+          10.0
+        ]
+      ],
+      "center_mm": [
+        30.0,
+        10.0,
+        5.0
+      ],
+      "driver_expression": "10 mm",
+      "driver_internal": 1.0,
+      "edges": 12,
+      "exact_input_preserved": true,
+      "faces": 6,
+      "file": "04-restored-reopened.f3d",
+      "fresh_area_pose_value_verified": true,
+      "native_area_accuracy": "HighCalculationAccuracy",
+      "native_area_mm2": 2800.0,
+      "sha256": "bca39bb21048e04b6480bb57aca5ff6278fb19aa91a692d9addad55a6c5632f7",
+      "vertices": 8,
+      "volume_mm3": 8000.0
+    }
+  ],
+  "completed_features": 0,
+  "control_pin": {
+    "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+    "sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+    "size_bytes": 67084
+  },
+  "control_revalidation": {
+    "area_deep_copy_envelope_canonical_controls_passed": true,
+    "only_added_field": "pins.control = exact original predeclared capture control",
+    "original_capture_canonical_controls_passed": true,
+    "raw_measurements_and_failure_unchanged": true
+  },
+  "fresh_independent_process_verified": true,
+  "independent_area_process": {
+    "desktop_actor_verified": true,
+    "pid": 34144,
+    "session_id": 4,
+    "start_unix_seconds": 1796412202.8294468
+  },
+  "native_calls_by_child": 0,
+  "native_research_files_admitted": 5,
+  "original_initial_assessment": {
+    "checks": [],
+    "errors": [
+      "KeyError('surface_area_mm2')"
+    ],
+    "status": "failed"
+  },
+  "raw_CAD_published": false,
+  "raw_area_inspection_failure": "missing top-level pins.control; unchanged raw failure retained",
+  "raw_area_inspection_status": "failed",
+  "raw_capture_status": "complete",
+  "remote_preservation": {
+    "archives": [
+      {
+        "file": "00-current.f3d",
+        "preserved": true,
+        "sha256": "f47f06f09e33e9e219fe6c0994d1ed3865b406ee00630e95aaa5dc1aac00ad15"
+      },
+      {
+        "file": "01-noop.f3d",
+        "preserved": true,
+        "sha256": "dfd198e37c52d4cf47cd88fdd309961fb79c9baec14ad3a4dda09cbe90115c47"
+      },
+      {
+        "file": "02-value-edit.f3d",
+        "preserved": true,
+        "sha256": "ff776af75f4223f17499742aaed3d6f0902f8a7e5065229800d386dcab2e5819"
+      },
+      {
+        "file": "03-restored.f3d",
+        "preserved": true,
+        "sha256": "30ac62248f916f583572d6e8ea4d8221a1b0dd125caf28bc1d2398d0d90bd1b2"
+      },
+      {
+        "file": "04-restored-reopened.f3d",
+        "preserved": true,
+        "sha256": "bca39bb21048e04b6480bb57aca5ff6278fb19aa91a692d9addad55a6c5632f7"
+      }
+    ],
+    "authored_request_payload_sha256": "1960ca2df1cdbf5f56311df01aecb7369cada26f50d0de2f48d11010ff47182e",
+    "authored_script_present_in_executed_wrapper": true,
+    "executed_wrapper_matches_report": true,
+    "executed_wrapper_sha256": "ce625cff3d2fb03e8ef9d33d35ec0a836b6a566e5aefd7f239d50b9f7b38c0b6",
+    "input_package_preserved": true,
+    "input_package_sha256": "ff5bf7bb5465aed698750e3acf324d0c2628ec3f84b81f14c816acc32140f82a",
+    "job_id": "784683a19952cae56c5b374f36a877f1",
+    "report_sha256": "42dadf8203b5c990e1042317dc56abe333f971db560d5e98256afc0509761ce8",
+    "source_pins_unchanged": true
+  },
+  "root_driver_sha256": "91311ba75c47b0bbc633a227e9c762b1d50334bec77c1841c1bfe725181c5fdd",
+  "root_revalidation_sha256": "f1ecb0ef9467f8b61a8420c82b22dc3dce6f6f18b65499f2d58240dbe70e085e",
+  "schema": 1,
+  "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+  "status": "five exact native exports admitted for bounded ACT correlation with independent high-accuracy area/pose; tail grammar unqualified",
+  "strict_move_edit_qualified": false,
+  "task_id": "CadCampaignFusionActTail"
+}

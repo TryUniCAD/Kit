@@ -1,0 +1,3 @@
+src/convert/adapters/solidworks/Core/Native.py:1302:1: SPL001 declaration 'ReadHeaderObjs' has 37 logical lines and must be split at 30
+src/convert/adapters/solidworks/Core/Native.py:1725:1: SPL001 declaration 'DecodeNative' has 36 logical lines and must be split at 30
+steering compliance failed with 2 violations

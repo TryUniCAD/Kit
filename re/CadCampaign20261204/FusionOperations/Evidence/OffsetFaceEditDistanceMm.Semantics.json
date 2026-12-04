@@ -1,0 +1,129 @@
+{
+  "confidence": "partial; independent field agreement without same-family heldouts or complete conversion",
+  "definition": {
+    "parameters": {
+      "distance_mm": {
+        "dependencies": [
+          "distance_mm"
+        ],
+        "expression": "distance_mm",
+        "name": "d6",
+        "unit": "mm",
+        "value_internal": 0.30000000000000004
+      }
+    },
+    "parametric": true,
+    "type": "OffsetFacesFeature"
+  },
+  "feature_id": 304,
+  "native_class": "DcOffsetFacesFeature",
+  "native_comparisons": [
+    {
+      "decoded": "d6",
+      "field": "parameters/distance_mm/name",
+      "native": "d6"
+    },
+    {
+      "decoded": "distance_mm",
+      "field": "parameters/distance_mm/expression",
+      "native": "distance_mm"
+    },
+    {
+      "decoded": 0.30000000000000004,
+      "field": "parameters/distance_mm/value_internal",
+      "native": 0.30000000000000004
+    },
+    {
+      "decoded": "mm",
+      "field": "parameters/distance_mm/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": "distance_mm",
+      "field": "parameters/distance_mm/dependencies/0",
+      "native": "distance_mm"
+    },
+    {
+      "decoded": "OffsetFacesFeature",
+      "field": "type",
+      "native": "OffsetFacesFeature"
+    },
+    {
+      "decoded": true,
+      "field": "parametric",
+      "native": true
+    }
+  ],
+  "native_definition_fields_unprojected": [
+    "input_faces"
+  ],
+  "native_report": "Offset",
+  "parameter_bindings": [
+    {
+      "binding_class": "DcDoubleParameter",
+      "binding_id": 313,
+      "live_dependencies": [
+        {
+          "expression": "3 mm",
+          "id": 303,
+          "name": "distance_mm",
+          "unit": "mm",
+          "value_internal": 0.30000000000000004
+        }
+      ],
+      "model_parameter_id": 312,
+      "owner_feature_id": 304,
+      "quantity": {
+        "dependencies": [
+          "distance_mm"
+        ],
+        "expression": "distance_mm",
+        "name": "d6",
+        "unit": "mm",
+        "value_internal": 0.30000000000000004
+      },
+      "semantic_field": "rParamDistance"
+    }
+  ],
+  "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+  "recipe": "offset-face",
+  "reference_provenance": [
+    {
+      "class": "DcDoubleParameter",
+      "field": "rParamDistance",
+      "owner": 304,
+      "target": 313
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 313,
+      "target": 312
+    },
+    {
+      "class": "DcOffsetFacesFeature",
+      "field": "rrOwnerFeature",
+      "owner": 313,
+      "target": 304
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "dcParameter",
+      "owner": 312,
+      "target": 313
+    }
+  ],
+  "repeat_decode_identical": true,
+  "semantics": {
+    "distance_mm": 3.0000000000000004,
+    "operation": "offset_faces"
+  },
+  "sha256": "fa14408aa3ba1279ca2b5730e5b470f4b51cc17f41d2326316c00bcaee9d0ace",
+  "unresolved": [
+    "complete source field ownership and legal variant domain",
+    "final JournalModel and snapshot topology projection",
+    "same-family held-out qualification",
+    "native acceptance of a generated conversion",
+    "selected ASMRecipe face-to-history-topology mapping; input face is not invented from final cache"
+  ]
+}
