@@ -855,3 +855,15 @@ The principal XZ extension reads all 68 committed draft sources through pinned S
 The measured cold-part CLI parity child reaches the existing SDK writer contract without changing its complete regenerated-document comparison or exact native receipt gate.
 The rim-fillet reader child adds bounded strict SDK/CLI projection of all 22 measured circular sources, with selected rim, parameter/mode bindings and full prior/current/snapshot validation. Its source output remains read-only; current production/native acceptance and full decoded-feature writing remain unfinished.
 Full decoded-feature writing remains active implementation work, with native acceptance unavailable while the API is down.
+
+### B02-SW-EXTRUSION-PRIMARY-CONSUMPTION
+
+Task `A04-ExtrusionPrimaryConsumption` is checking, owned by Codex on
+`codex/native-depth-mismatch`. It depends on accepted native catalogue evidence
+and PR #471's binding transport. Scope: consume the existing selected primary
+length and its native-copy offset together. Delivery PR is pending.
+Exit: revision-bound worker replay, public-reader regressions, current PR CI and
+configured review. The 223-source replay changed 24 primary-depth mismatches to
+matches while retaining all qualification gaps. The existing native-offset
+selection policy remains unproven as a general ownership rule.
+[Evidence and remaining requirements](../../re/solidworks/DepthPrimary/Findings.md).
