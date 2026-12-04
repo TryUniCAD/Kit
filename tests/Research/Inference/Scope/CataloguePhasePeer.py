@@ -4,7 +4,7 @@ from hashlib import sha256 as HashBytes
 from json import dumps as EncodeJson
 from os import getpid as GetPid
 from pathlib import Path as FilePath
-from sys import argv as Arguments
+from sys import argv as Arguments, stderr as ErrorOutput
 
 
 # native files are represented by disposable payloads for process recovery checks
@@ -47,6 +47,14 @@ def WritePhase(
 def RunPhase() -> int:
     Marker, PhaseInput, Outcome = Arguments[1:]
     PhaseName = {"first": "first", "second": "second"}[PhaseInput]
+    if Outcome in {"registration", "validation"}:
+        Message = (
+            "Owned SOLIDWORKS automation unavailable global_rot=0 owned_rot=587 rejected_calls=0 process_exited=False"
+            if Outcome == "registration"
+            else "Configured authoring input hash changed"
+        )
+        print(Message, file=ErrorOutput)
+        return 1
     CasePath = FilePath.cwd()
     Roster = [WritePhase(CasePath, CasePath.name, PhaseName, Outcome, Marker)]
     print(EncodeJson({"pid": GetPid(), "retained_documents": Roster}))

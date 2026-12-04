@@ -53,11 +53,27 @@ class CrashSession:
             "exit_code": Process.returncode,
             "manifest_sha256": HashBytes(Manifest.read_bytes()).hexdigest(),
             "planned_retained_documents": CountValue,
+            "unexpected_native_exit": Outcome not in {"registration", "validation"},
+            "native_exit_code": (
+                None
+                if Outcome in {"registration", "validation"}
+                else Process.returncode
+            ),
+            "worker_exit_code": Process.returncode,
+            "timed_out": False,
         }
         _ = (Folder / "Lifetime.json").write_text(
             EncodeJson(Lifetime), encoding="utf-8"
         )
         if Process.returncode == 1:
+            Classifier = ImportModule(
+                "CaptureTools.Catalogue.SolidWorks.DesktopRetryKind"
+            )
+            RetryKind = Classifier.DesktopRetryKind(Lifetime, Process.stderr.decode())
+            if RetryKind is None and Outcome != "unconfirmed":
+                raise RuntimeError("nonretryable owned worker failure")
+            if Outcome == "registration":
+                assert RetryKind == "owned_registration_timeout"
             raise Recovery.DesktopPhaseFailure(Folder, Lifetime)
         Process.check_returncode()
         _ = (Folder / f"{PhaseName}-owner.json").write_text(

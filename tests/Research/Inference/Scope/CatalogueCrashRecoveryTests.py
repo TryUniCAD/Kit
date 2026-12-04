@@ -95,6 +95,10 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
     Group = MakeGroup(RootPath, Recipe)
     Outcomes, Expected = {
         "AuthorCrash": (("crash", "success", "success"), ["first", "first", "second"]),
+        "Registration": (
+            ("registration", "success", "success"),
+            ["first", "first", "second"],
+        ),
         "Unchanged": (("success", "crash", "success"), ["first", "second", "second"]),
         "Changed": (
             ("success", "changed", "success", "success"),
@@ -102,9 +106,10 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
         ),
         "Exhaustion": (("crash", "crash", "crash"), ["first", "first", "first"]),
         "Unconfirmed": (("unconfirmed",), ["first"]),
+        "Validation": (("validation",), ["first"]),
     }[Recipe]
     Session = Peers.CrashSession(RootPath, Outcomes)
-    if Recipe in {"Exhaustion", "Unconfirmed"}:
+    if Recipe in {"Exhaustion", "Unconfirmed", "Validation"}:
         InspectRefusal(Session.AsSession(), Group, Recipe)
     else:
         Recovery.RunDesktopGroup(Session.AsSession(), Group, RetainedCount)
@@ -116,11 +121,17 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
 # recovery limits and uncertain process ownership must fail before another launch
 def InspectRefusal(Session: object, Group: object, Recipe: str) -> None:
     Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
-    Error = ValueError if Recipe == "Unconfirmed" else Recovery.DesktopGroupFailure
+    Error = {"Unconfirmed": ValueError, "Validation": RuntimeError}.get(
+        Recipe, Recovery.DesktopGroupFailure
+    )
     Message = (
         "confirmed owned process exit"
         if Recipe == "Unconfirmed"
-        else "exhausted three owned attempts"
+        else (
+            "nonretryable owned worker failure"
+            if Recipe == "Validation"
+            else "exhausted three owned attempts"
+        )
     )
     with ExpectError(Error, match=Message):
         Recovery.RunDesktopGroup(Session, Group, RetainedCount)
@@ -128,7 +139,16 @@ def InspectRefusal(Session: object, Group: object, Recipe: str) -> None:
 
 # subprocess isolation exercises the same imports as an operated catalogue checkout
 @MarkTests.parametrize(
-    "Recipe", ("AuthorCrash", "Unchanged", "Changed", "Exhaustion", "Unconfirmed")
+    "Recipe",
+    (
+        "AuthorCrash",
+        "Unchanged",
+        "Changed",
+        "Exhaustion",
+        "Unconfirmed",
+        "Registration",
+        "Validation",
+    ),
 )
 def TestRetryGroup(Recipe: str) -> None:
     Process = RunProcess(
@@ -154,6 +174,8 @@ if __name__ == "__main__":
             "Changed",
             "Exhaustion",
             "Unconfirmed",
+            "Registration",
+            "Validation",
         )
     }[Arguments[1]]
     with TemporaryDirectory(prefix="CatalogueRecovery") as Temporary:

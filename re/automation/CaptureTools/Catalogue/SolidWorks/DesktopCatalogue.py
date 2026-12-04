@@ -10,6 +10,7 @@ from time import monotonic, sleep, time
 
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
 from CaptureTools.Catalogue.SolidWorks.DesktopRecovery import DesktopGroup, DesktopPhaseFailure, DesktopGroupFailure
+from CaptureTools.Catalogue.SolidWorks.DesktopRetryKind import DesktopRetryKind
 from Records import read_record
 from Sessions import write_private
 
@@ -126,8 +127,10 @@ class CatalogueDesktop:
             if isinstance(failure,(KeyboardInterrupt,SystemExit,ValueError)):
                 raise failure
             log=(folder/'Worker.log').read_text(errors='replace') if (folder/'Worker.log').exists() else ''
-            if life.get('exit_observed') is True and (life.get('unexpected_native_exit') or life.get('timed_out')
-                or any(code in log.upper() for code in ('800706BA','800706BE','800706BF','80010108','80010007','80010012','80010105'))):
+            kind=DesktopRetryKind(life,log)
+            if kind is not None:
+                life['retry_kind']=kind
+                write_private(folder/'Lifetime.json',life)
                 raise DesktopPhaseFailure(folder,life) from failure
             raise RuntimeError(str(failure)) from failure
         if not life.get("forced_stop") or life.get("exit_observed") is not True:
