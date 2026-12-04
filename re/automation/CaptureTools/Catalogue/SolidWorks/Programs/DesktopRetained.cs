@@ -12,8 +12,10 @@ public sealed partial class SolidWorksCapture
     static string DesktopSaveCampaign;
     static readonly HashSet<string> DesktopRetained=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-    public static object RunRetainedBatch(ISldWorks application,string repository,string output,string manifest,string phase,string campaign)
+    public static object RunRetainedBatch(object native,string repository,string output,string manifest,string phase,string campaign)
     {
+        var application=native as ISldWorks;
+        Check(application!=null,"Retained batch requires the owned SOLIDWORKS interface");
         Check(!DesktopRetain && application.GetDocumentCount()==0,"Retained batch requires a fresh empty owned process");
         Check(campaign.Length==48 && campaign.All(value=>"0123456789abcdef".IndexOf(value)>=0),"Invalid desktop save campaign");
         DesktopSaveCampaign=campaign;
