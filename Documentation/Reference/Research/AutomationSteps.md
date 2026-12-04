@@ -1704,3 +1704,8 @@ and native-copy offsets. Exit: source-fingerprinted worker replay, public-reader
 regressions, current PR CI and configured review. The 223-source replay repairs
 24 scalar mismatches; no complete semantic ownership or conversion acceptance is
 claimed. [Evidence](../../../re/solidworks/DepthPrimary/Findings.md).
+
+## A08-CATALOGUE-DESKTOP-BATCHING
+
+Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
+Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.

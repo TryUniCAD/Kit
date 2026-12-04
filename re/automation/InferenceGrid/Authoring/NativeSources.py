@@ -13,6 +13,9 @@ from Corpus import git
 # native claims must include nested builders and their shared recipe compiler rather than only entry scripts
 KSourceFolders = (
     "re/automation/InferenceGrid/Authoring",
+    "re/automation/EncoderRoundTrip",
+    "re/automation/NativeAcceptance",
+    "re/automation/ApplicationWorkers",
     "re/automation/CaptureTools/Catalogue/SolidWorks",
     "re/automation/CaptureTools/Catalogue/Recipes",
 )
@@ -30,6 +33,8 @@ KSourceFiles = (
     "re/automation/InferenceSession.py",
     "re/automation/Sessions.py",
     "re/automation/Processes.py",
+    "re/automation/WindowsApi.py",
+    "re/automation/WindowsCpuLoad.py",
     "re/automation/LogCapture.py",
     "re/automation/LinuxOomProof.py",
     "re/automation/OutputManifest.py",

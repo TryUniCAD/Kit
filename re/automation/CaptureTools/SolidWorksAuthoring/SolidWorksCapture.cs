@@ -297,6 +297,11 @@ public sealed partial class SolidWorksCapture
     static void Rebuild(IModelDoc2 doc) { Check(doc.ForceRebuild3(false),"Rebuild " + doc.GetTitle()); }
     void Close(IModelDoc2 doc) {
         string path=doc.GetPathName();
+        if(DesktopRetain && (DesktopAuthorPhase || doc.IsOpenedReadOnly() || StageName=="saved_file_verification")) {
+            Check(!String.IsNullOrEmpty(path),"Retained native document must have a saved identity");
+            DesktopRetained.Add(Path.GetFullPath(path));
+            return;
+        }
         app.CloseDoc(doc.GetTitle());
         if(RoutineReadback) {
             Check(app.GetDocumentCount()==0,"Routine document close retained an open document");
@@ -350,6 +355,23 @@ public sealed partial class SolidWorksCapture
         throw new InvalidOperationException("Open attempts exhausted "+path);
     }
     Dictionary<string,object> Save(IModelDoc2 doc, string path, bool copy)
+    {
+        if(!DesktopRetain) return SaveUnlocked(doc,path,copy);
+        var elapsed=System.Diagnostics.Stopwatch.StartNew();
+        using(var mutex=new System.Threading.Mutex(false,"Local\\KitDesktopAuthorSave-"+DesktopSaveCampaign)) {
+            bool held=false;
+            try {
+                try { held=mutex.WaitOne(45000); }
+                catch(System.Threading.AbandonedMutexException) { held=true; }
+                Check(held,"Desktop catalogue save mutex timed out");
+                double seconds=elapsed.Elapsed.TotalSeconds;
+                var saved=SaveUnlocked(doc,path,copy);
+                saved["save_mutex_wait_seconds"]=seconds;
+                return saved;
+            } finally { if(held) mutex.ReleaseMutex(); }
+        }
+    }
+    Dictionary<string,object> SaveUnlocked(IModelDoc2 doc, string path, bool copy)
     {
         Check(!File.Exists(path),"Capture file already exists " + path);
         int errors=0,warnings=0;
@@ -498,7 +520,7 @@ public sealed partial class SolidWorksCapture
         finally
         {
             // the sole read-only stock control can close without entering the save path
-            if (discard && doc.IsOpenedReadOnly() && app.GetDocumentCount() == 1
+            if (!DesktopRetain && discard && doc.IsOpenedReadOnly() && app.GetDocumentCount() == 1
                 && string.Equals(doc.GetPathName(), path, StringComparison.OrdinalIgnoreCase))
             {
                 app.QuitDoc(doc.GetTitle());
