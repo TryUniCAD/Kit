@@ -8,10 +8,10 @@ Status: unresolved native inventory qualification. No production acceptance is e
 | --- | --- |
 | Task | NativeInventoryMismatch |
 | Owner | codex/native-inventory-mismatch |
-| Scope | Explain the reader-only `Exploded Views 19` label from the accepted offset-start capture |
+| Scope | Explain the reader-only `Exploded Views 19` label and prepare a bounded native inventory probe |
 | Dependency | Accepted capture report and deterministic replay identified below |
-| Delivery | [PR #470](https://github.com/TryUniCAD/Kit/pull/470); no reader or capture behavior changes |
-| Exit condition | Record the generated-name cause and preserve the unresolved native inventory distinction |
+| Delivery | [PR #470](https://github.com/TryUniCAD/Kit/pull/470); no production reader or catalogue capture behavior changes |
+| Exit condition | Record the generated-name cause and measure the remaining native inventory distinction |
 | Remaining requirement | Establish whether keyword object 19 represents an API-visible node, another inventory, or an empty placeholder |
 
 ## Evidence identity
@@ -83,5 +83,31 @@ The parent task owns the SOLIDWORKS oracle. No competing native process was star
 After the active capture finishes, inspect the exact source hash above in a fresh read-only session.
 Record `FirstFeature`/`GetNextFeature`, the `FeatureManager.GetFeatureTreeRootItem2` tree, and the active configuration's exploded-view names.
 Keep the inventories separate, with node type and name, rather than normalizing generated labels into source names.
-Use the existing capture pipeline and retain its receipts. No current automation capability was found that records all three inventories together.
+The prepared [owned-session probe](ProbeNativeInventory.ps1) records these inventories separately.
+It uses the trusted runtime's existing `Start-OwnedSolid`, `SolidOwner.AttachOwned`, and shared oracle mutex.
+It verifies the exact bundle and source hashes above and extracts only the fixed source member into an unused output directory.
+It opens that copy read-only and records non-deduplicated features and subfeatures, UI panes 0 and 1, and exploded-view counts and names per configuration.
+It retains the document open, verifies the owned PID, creation time, and executable, and force-stops only that process.
+This follows the user's instruction to avoid native document-close crashes.
+It checks the source hash again and records forced termination and observed process exit in `Inventory.json`.
+It never saves or closes the source and never requests normal application shutdown.
+It may show the owned application while measuring the UI tree.
+Its research receipt is not an accepted controller capture or a portable qualification result.
+
+PowerShell parser validation and compilation of the existing dependencies passed on 2026-12-04 without starting SOLIDWORKS.
+The exact registered executable and matching interop report build `34.4.1.1011`.
+The native probe itself has not yet run. Its parent task retains exclusive oracle ownership.
+Invoke it with 64-bit Windows PowerShell 5.1 in STA mode, the trusted runtime root, the pinned bundle path, an unused output directory, and exact-build installation paths:
+
+```powershell
+powershell.exe -NoProfile -STA -File re/solidworks/CatalogueEvidence/ProbeNativeInventory.ps1 `
+  -ToolRoot <trusted-runtime-checkout> -BundlePath <accepted-bundle-object> `
+  -OutputDirectory <unused-output-directory> -InteropAssembly <matching-interop-dll> `
+  -ExecutablePath <registered-SLDWORKS-exe>
+```
+
+Add `-CompileOnly` to validate the existing dependency compilation without extracting or opening a source.
+Use the existing capture pipeline and retain its receipts for any later qualification claim.
 Until that evidence exists, neither capture completeness nor reader semantic correctness is established.
+
+The vendor documents [UI tree traversal](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ITreeControlItem.html) separately from [part exploded-view APIs](https://help.solidworks.com/2024/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.ipartdoc_methods.html).
