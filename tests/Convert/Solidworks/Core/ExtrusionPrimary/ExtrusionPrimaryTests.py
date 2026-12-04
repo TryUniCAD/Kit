@@ -40,7 +40,9 @@ def CheckDepthRead(FixtureName: str) -> None:
     )
     assert FirstRead.to_json() == SecondRead.to_json()
     Feature = next(
-        Step for Step in FirstRead.feature_timeline if Step.name == "RecipeFeature"
+        StepItem
+        for StepItem in FirstRead.feature_timeline
+        if StepItem.name == "RecipeFeature"
     )
     assert isinstance(Feature.definition, ExtrudeFeature)
     assert Feature.definition.length is not None
