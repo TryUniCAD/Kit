@@ -4,7 +4,6 @@ from pathlib import Path
 import subprocess
 import sys
 
-
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "re" / "automation"), str(ROOT / "re"), str(ROOT / "src")]
 
@@ -25,6 +24,14 @@ def main(argv=None):
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--depth-mm", type=float, required=True)
     run.add_argument("--native-locator-directory")
+    batch = commands.add_parser("solidworks-batch", allow_abbrev=False)
+    batch.add_argument("--source", type=Path, required=True)
+    batch.add_argument("--output", type=Path, required=True)
+    batch.add_argument("--template", type=Path, required=True)
+    batch.add_argument("--depth-mm", type=float, action="append", required=True)
+    batch.add_argument("--batch-size", type=int, default=2)
+    batch.add_argument("--workers", type=int, default=2)
+    batch.add_argument("--attempts", type=int, default=2)
     attach = commands.add_parser("attach-receipt", allow_abbrev=False)
     attach.add_argument("--output", type=Path, required=True)
     attach.add_argument("--role", choices=ROLES, required=True)
@@ -35,6 +42,19 @@ def main(argv=None):
             raise ValueError("root must be this round-trip tool's SDK checkout")
         if args.command == "attach-receipt":
             result = attach_receipt(args.output, args.role, args.receipt)
+        elif args.command == "solidworks-batch":
+            from EncoderRoundTrip.DesktopBatch import run_batch
+
+            result = run_batch(
+                ROOT,
+                args.source,
+                args.output,
+                args.depth_mm,
+                args.template,
+                args.batch_size,
+                args.workers,
+                args.attempts,
+            )
         else:
             result = run_round_trip(
                 ROOT,
@@ -45,9 +65,12 @@ def main(argv=None):
                 native_locator_directory=args.native_locator_directory,
             )
         print(json.dumps(result, sort_keys=True, allow_nan=False))
-        return 3 if result["status"] == "incomplete" else 0
-    except (OSError, ValueError, RecursionError, subprocess.SubprocessError) as error:
-        print(json.dumps({"error": str(error)[:2048], "error_type": type(error).__name__}, sort_keys=True), file=sys.stderr)
+        return 3 if result["status"] in {"incomplete", "failed"} else 0
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        print(
+            json.dumps({"error": str(error)[:2048], "error_type": type(error).__name__}, sort_keys=True),
+            file=sys.stderr,
+        )
         return 1
 
 

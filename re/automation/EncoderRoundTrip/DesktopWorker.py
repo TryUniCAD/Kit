@@ -1,0 +1,91 @@
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "re/tooling/sw2026")]
+
+from NativeAcceptance.Records import ReadJson, WriteJson
+from NativeAcceptance.SolidWorksCom import Member
+
+
+def attach(pid):
+    import pythoncom
+    from win32com.client import Dispatch
+
+    expected = f"solidworks_pid_{pid}"
+    ctx = pythoncom.CreateBindCtx(0)
+    until = time.monotonic() + 60
+    while time.monotonic() < until:
+        table = pythoncom.GetRunningObjectTable()
+        for moniker in table.EnumRunning():
+            try:
+                name = moniker.GetDisplayName(ctx, None).lower().lstrip("!")
+            except pythoncom.com_error:
+                continue
+            if name == expected:
+                obj = table.GetObject(moniker)
+                app = Dispatch(obj.QueryInterface(pythoncom.IID_IDispatch))
+                if int(Member(app, "GetProcessID")) != pid or Member(app, "GetDocumentCount"):
+                    raise ValueError("owned process identity or initial document count differs")
+                return app
+        time.sleep(0.15)
+    raise TimeoutError("owned process did not register its PID-specific COM object")
+
+
+def main(folder, pid):
+    from NativeAcceptance.SolidWorksMeasure import MeasureSource
+    import ObserveEncoderRoundTrip as oracle
+
+    request = ReadJson(folder / "Request.json")
+    app = attach(pid)
+    app.UserControlBackground = True
+    app.Visible = False
+    if request["operation"] == "author":
+        rows = []
+        for item in request["items"]:
+            name = item["name"]
+            if Path(name).name != name or not name.endswith(".SLDPRT"):
+                raise ValueError("invalid native control name")
+            rows.append(
+                oracle.author(
+                    app,
+                    Path(request["template"]),
+                    folder / name,
+                    item["points"],
+                    item["depth_m"],
+                    retain_document=True,
+                )
+            )
+        result = {"observations": rows}
+    elif request["operation"] == "measure":
+        result = MeasureSource(app, folder, request, retain_document=True)
+    elif request["operation"] == "reopen":
+        rows = []
+        for item in request["items"]:
+            rows.append(MeasureSource(app, folder, item, retain_document=True))
+        result = {"observations": rows}
+    else:
+        raise ValueError("unknown batch operation")
+    count = int(Member(app, "GetDocumentCount"))
+    if count != len(request.get("items", [request])):
+        raise ValueError("retained document count differs from the batch")
+    WriteJson(
+        folder / "Worker.json", {**result, "pid": pid, "nonce": request["nonce"], "documents_at_stop": count}
+    )
+
+
+if __name__ == "__main__":
+    try:
+        main(Path(sys.argv[1]), int(sys.argv[2]))
+    except Exception as error:
+        WriteJson(
+            Path(sys.argv[1]) / "Failure.json",
+            {
+                "error": str(error),
+                "type": type(error).__name__,
+                "retryable": isinstance(error, TimeoutError)
+                or getattr(error, "hresult", None) in (-2147417848, -2147023174, -2147023170),
+            },
+        )
+        raise

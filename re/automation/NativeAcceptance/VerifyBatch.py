@@ -55,7 +55,12 @@ def HealthyControl(result):
     return CheckMeasurement(result) and len(result["rebuilt"]["bodies"]) == 1 and NumericEqual(result["rebuilt"]["bodies"][0]["volume_mm3"], 8000.0) and SameValues(result["rebuilt"]["bodies"][0]["center_mm"], [20.0, 10.0, 5.0])
 
 
-def VerifyBatch(root, application, samples, output, *, local_only=False):
+def VerifyBatch(root, application, samples, output, *, local_only=False, local_measure=None, prepare_cases=None):
+    if local_measure is not None and (not local_only or application != "solidworks"):
+        raise ValueError("owned desktop measurement requires local SOLIDWORKS verification")
+    measure = local_measure if local_measure is not None else MeasureFile
+    if prepare_cases is not None and local_measure is None:
+        raise ValueError("batched reopen requires local owned measurements")
     if not local_only:
         from NativeAcceptance.RemoteBatch import RemoteBatch
 
@@ -96,7 +101,7 @@ def VerifyBatch(root, application, samples, output, *, local_only=False):
     build = None
     before_healthy = False
     try:
-        with closing(MeasureFile(application, availability, control, suffix, "control")) as measurement:
+        with closing(measure(application, availability, control, suffix, "control")) as measurement:
             _, before = next(measurement)
             report["controls"]["before"] = Persist("control-before", before)
         before_healthy = HealthyControl(before)
@@ -104,8 +109,24 @@ def VerifyBatch(root, application, samples, output, *, local_only=False):
             raise ValueError("starting control failed; native verification batch is invalid")
         process_ids.add(before["pid"])
         build = before["build"]
+        case_measures = prepare_cases(samples) if prepare_cases is not None else None
+        reopened_sessions = {}
+
+        def register(result, reopening=False):
+            token = result.get("reopen_session") if reopening and case_measures else None
+            if result["build"] != build:
+                return False
+            if result["pid"] in process_ids:
+                return bool(token and reopened_sessions.get(result["pid"]) == token)
+            process_ids.add(result["pid"])
+            if token:
+                reopened_sessions[result["pid"]] = token
+            return True
+
         for case_index, sample in enumerate(samples):
+            case_measure = case_measures(case_index) if case_measures else measure
             entry = {"source_sha256": sample["sha256"], "path": sample["path"], "status": "failed", "measurement_status": "failed", "full_semantics_verified": False}
+
             report["cases"].append(entry)
             payload = sample["load"]()
             if hashlib.sha256(payload).hexdigest() != sample["sha256"]:
@@ -122,15 +143,15 @@ def VerifyBatch(root, application, samples, output, *, local_only=False):
             else:
                 document = open_document(payload, source_format=source_format, configuration=sample.get("configuration"), strict=True, include_brep=True, include_tessellation=False)
                 entry["neutral_sha256"] = hashlib.sha256(document.to_json(indent=None).encode()).hexdigest()
-            with closing(MeasureFile(application, availability, payload, suffix, "candidate", sample.get("configuration"))) as measurement:
+            with closing(case_measure(application, availability, payload, suffix, "candidate", sample.get("configuration"))) as measurement:
                 work, result = next(measurement)
                 entry["measurement"] = Persist(f"case-{case_index}-measurement", result)
                 if not CheckMeasurement(result):
                     entry["reason"] = result.get("error", "native load or rebuild measurement failed")
                     continue
-                if result["pid"] in process_ids or result["build"] != build:
+                if not register(result):
                     raise ValueError("native case did not use a fresh process and the same application build")
-                process_ids.add(result["pid"])
+
                 checks = CompareDocument(document, result["rebuilt"], application)
                 entry["checks"] = Persist(f"case-{case_index}-checks", checks)
                 verdicts = [{"field": item["field"], "status": item["status"]} for item in checks]
@@ -141,10 +162,10 @@ def VerifyBatch(root, application, samples, output, *, local_only=False):
                         raise ValueError("edited output escapes its private verification directory")
                     edited = ReadBytes(saved)
                     edited_document = open_document(edited, source_format=source_format, configuration=sample.get("configuration"), strict=True, include_brep=True, include_tessellation=False)
-                    with closing(MeasureFile(application, availability, edited, suffix, "control", sample.get("configuration"))) as reopening:
+                    with closing(case_measure(application, availability, edited, suffix, "control", sample.get("configuration"))) as reopening:
                         _, reopened = next(reopening)
-                        fresh = CheckMeasurement(reopened) and reopened["pid"] not in process_ids and reopened["build"] == build
-                        process_ids.add(reopened.get("pid"))
+                        fresh = CheckMeasurement(reopened) and register(reopened, reopening=True)
+
                         checks = CompareDocument(edited_document, reopened["rebuilt"], application) if fresh else []
                     restored = SameValues(edit["restored"], result["rebuilt"])
                     changed = not SameValues(edit["measured"]["bodies"], result["rebuilt"]["bodies"])
@@ -170,7 +191,7 @@ def VerifyBatch(root, application, samples, output, *, local_only=False):
         report["error"] = f"{type(error).__name__}: {error}"[:2048]
     finally:
         try:
-            with closing(MeasureFile(application, availability, control, suffix, "control")) as measurement:
+            with closing(measure(application, availability, control, suffix, "control")) as measurement:
                 _, after = next(measurement)
                 report["controls"]["after"] = Persist("control-after", after)
             healthy = before_healthy and HealthyControl(after) and after["pid"] not in process_ids and after["build"] == build

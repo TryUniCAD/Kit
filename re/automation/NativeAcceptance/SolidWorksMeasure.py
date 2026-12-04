@@ -53,7 +53,7 @@ def MeasurePart(document, app):
     return {"bodies": bodies, "features": features, "parameters": parameters, "sketches": sketches, "semantics": semantics, "configuration": str(document.ConfigurationManager.ActiveConfiguration.Name)}
 
 
-def MeasureSource(app, work, request):
+def MeasureSource(app, work, request, *, retain_document=False):
     import pythoncom
     from win32com.client import VARIANT
 
@@ -64,6 +64,8 @@ def MeasureSource(app, work, request):
     if document is None:
         raise ValueError(f"SOLIDWORKS could not open the candidate: {errors.value}")
     try:
+        if retain_document and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
+            raise ValueError("owned batch opened a different document")
         result["opened"] = MeasurePart(document, app)
         if errors.value or warnings.value & ~2 or not document.ForceRebuild3(False):
             raise ValueError("SOLIDWORKS reported a load or rebuild problem")
@@ -99,7 +101,8 @@ def MeasureSource(app, work, request):
                 result["edits"][-1]["restored"] = MeasurePart(document, app)
         return {**result, "status": "measured"}
     finally:
-        app.QuitDoc(str(Member(document, "GetTitle")))
+        if not retain_document:
+            app.QuitDoc(str(Member(document, "GetTitle")))
 
 
 def MainMeasure():

@@ -1,0 +1,23 @@
+# Batched SOLIDWORKS reader/writer verification on one desktop
+
+The opt-in `solidworks-batch` research command measures independent depth edits to one pinned, generated line-loop blind boss. A resident reader decodes the source for every trial. One SOLIDWORKS instance builds both native references for each trial in the batch. The writer emits a reconstruction and an edited candidate per trial.
+
+Each original opens in an initially empty process. The worker rebuilds, measures, edits each driving parameter, saves it, restores the parameter and records the result. After every editor exits, fresh verifiers open up to four distinct saved files together and retain them through the last observation. Both ends of the batch measure the same known control in separate processes. The coordinator checks file hashes, shape, semantic readback, process identity and independent prism measurements.
+
+After a worker has written its observations, the coordinator forcibly terminates the specific SOLIDWORKS process it launched and waits for exit. The lifetime record distinguishes deliberate termination, a crash and a timeout. The command retries infrastructure failures in a fresh directory, up to three attempts when requested. A semantic mismatch is recorded against the trial. A failed bracketing control invalidates the batch.
+
+## Running a campaign
+
+Use the trusted Windows research checkout with its Python dependencies and a licensed SOLIDWORKS installation. Specify a committed `reconstruction.SLDPRT` or `edited.SLDPRT` alongside its matching writer manifest, a part template, an unused output directory and one depth per trial.
+
+```powershell
+kit research --root $checkout encoder-round-trip solidworks-batch `
+  --source $candidate --output $output --template $partTemplate `
+  --depth-mm 2.37 --depth-mm 3.83 --batch-size 2 --workers 2 --attempts 3
+```
+
+The desktop must be available when the campaign acquires the native oracle. The command admits 1–12 trials per batch, 1–6 native workers and up to 128 depths per invocation. A new batch starts when the previous batch finishes. Increasing worker count applies to independent original or saved-edit observations within a batch.
+
+`BatchResult.json` records trial outcome and latency, shared stage times and total campaign elapsed time. Each batch preserves its case-level native verification report, observations, saved edits and process lifetimes. Two trials in one batch share a verification interval. Divide a batch duration by its completed trial count to calculate service time per trial. Use campaign elapsed time and the number of passing trials to calculate verified throughput.
+
+A forced stop qualifies only the requested process disposal policy. Software that requires a normal native exit must use its existing acceptance procedure. An attached generic measurement receipt retains pending native qualification.

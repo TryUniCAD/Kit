@@ -201,6 +201,8 @@ flowchart LR
   A14 --> SolidWorksNativeSemanticRepair
   SolidWorksResidentReader["SolidWorksResidentReader: Keep one reader process for the complete decode session"]
   A14 --> SolidWorksResidentReader
+  SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh saved-edit verification on one Windows desktop"]
+  SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
 ```
 
 Source gates and detailed child prerequisites remain binding.

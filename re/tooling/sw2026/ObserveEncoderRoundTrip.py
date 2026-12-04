@@ -70,7 +70,7 @@ def save(document, path):
     return result
 
 
-def author(app, template, path, points, depth):
+def author(app, template, path, points, depth, *, retain_document=False):
     document = app.NewDocument(str(template), 0, 0.0, 0.0)
     require(document is not None, "SOLIDWORKS could not create a part from its template")
     try:
@@ -100,7 +100,8 @@ def author(app, template, path, points, depth):
         status = save(document, path)
         return {"body": observation, "save_status": status, "extrusion_args": args}
     finally:
-        app.QuitDoc(str(member(document, "GetTitle")))
+        if not retain_document:
+            app.QuitDoc(str(member(document, "GetTitle")))
 
 
 def inspect(document):

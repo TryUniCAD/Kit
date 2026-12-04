@@ -2394,6 +2394,24 @@
         "Runner": "OpenAI",
         "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
       }
+    },
+    {
+      "Id": "SolidWorksDesktopReaderWriterBatch",
+      "Name": "Batch native builds and fresh saved-edit verification on one Windows desktop",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex 01a24063-11bb-7021-b254-8062238759c5",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "SolidWorksResidentReader"
+      ],
+      "Source": "Documentation/Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md",
+      "Branch": "codex/solidworks-reader-writer-batching",
+      "Exit": "Ten matched trial timings, measured verification verdicts, fresh saved-edit readback and owned process exit evidence",
+      "ExternalResource": "Licensed desktop SOLIDWORKS oracle",
+      "Verification": "Concurrent PID-bound control opens measured; ten paired trial campaign in progress",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE"
     }
   ],
   "Dependencies": {
