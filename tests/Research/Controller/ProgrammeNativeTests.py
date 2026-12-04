@@ -11,7 +11,7 @@ from tests.Research.Controller.CatalogueExhaustedTests import PrepareFixture
 
 # startup defaults must reach a revision pinned child without modifying operator configuration or starting native applications
 @TestMark.parametrize("SelectMode", ("desktop", "explicit", "offline", "missing"))
-def CheckNativeStart(TmpPath: FilePath, SelectMode: str) -> None:
+def CheckNativeBoot(TmpPath: FilePath, SelectMode: str) -> None:
     Checkout = PrepareFixture(TmpPath)
     RunPath = TmpPath / "Run"
     HostPath = TmpPath / ".kit/desktop/SolidWorksHost.json"

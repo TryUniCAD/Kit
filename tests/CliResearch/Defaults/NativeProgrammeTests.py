@@ -8,7 +8,7 @@ from pytest import mark as TestMark
 
 # explicit checkout startup must refuse missing native configuration without reading malformed global presets or launching cad
 @TestMark.parametrize("RootEquals", (False, True))
-def CheckMissingHost(TmpPath: FilePath, RootEquals: bool) -> None:
+def CheckHostAbsent(TmpPath: FilePath, RootEquals: bool) -> None:
     Checkout = FilePath(__file__).resolve().parents[3]
     ConfigPath = TmpPath / "RunDefaults.json"
     _ = ConfigPath.write_text("{", encoding="utf-8")
