@@ -9,11 +9,14 @@ public sealed partial class SolidWorksCapture
 {
     static bool DesktopRetain;
     static bool DesktopAuthorPhase;
+    static string DesktopSaveCampaign;
     static readonly HashSet<string> DesktopRetained=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-    public static object RunRetainedBatch(ISldWorks application,string repository,string output,string manifest,string phase)
+    public static object RunRetainedBatch(ISldWorks application,string repository,string output,string manifest,string phase,string campaign)
     {
         Check(!DesktopRetain && application.GetDocumentCount()==0,"Retained batch requires a fresh empty owned process");
+        Check(campaign.Length==48 && campaign.All(value=>"0123456789abcdef".IndexOf(value)>=0),"Invalid desktop save campaign");
+        DesktopSaveCampaign=campaign;
         DesktopRetain=true;
         DesktopAuthorPhase=phase=="first";
         DesktopRetained.Clear();
@@ -34,6 +37,7 @@ public sealed partial class SolidWorksCapture
         } finally {
             DesktopRetain=false;
             DesktopAuthorPhase=false;
+            DesktopSaveCampaign=null;
         }
     }
 }

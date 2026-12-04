@@ -40,6 +40,7 @@ class CatalogueDesktop:
         self.capacity=capacity
         self.launch_lock=Lock()
         self.next_launch=0.0
+        self.campaign=token_hex(24)
 
     def launch(self):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
@@ -74,7 +75,7 @@ class CatalogueDesktop:
                 command=[str(shell),"-NoProfile","-NonInteractive","-STA","-ExecutionPolicy","Bypass","-File",str(script),
                     "-CasePath",str(manifest),"-OutputDirectory",str(manifest.parent),"-SessionDirectory",str(folder),
                     "-InteropAssembly",self.host["interop_assembly"],"-ExecutablePath",str(self.exe),
-                    "-OwnedPid",str(cad.pid),"-OwnedCreated",str(created),"-Nonce",nonce,"-Phase",phase]
+                    "-OwnedPid",str(cad.pid),"-OwnedCreated",str(created),"-Campaign",self.campaign,"-Nonce",nonce,"-Phase",phase]
                 with (folder/"Worker.log").open("xb") as log:
                     worker=DesktopProcess(command,Path(__file__).resolve().parents[5],stdout=log,
                         environment=NativeSolidEnv(self.host))

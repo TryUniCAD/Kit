@@ -356,6 +356,23 @@ public sealed partial class SolidWorksCapture
     }
     Dictionary<string,object> Save(IModelDoc2 doc, string path, bool copy)
     {
+        if(!DesktopRetain) return SaveUnlocked(doc,path,copy);
+        var elapsed=System.Diagnostics.Stopwatch.StartNew();
+        using(var mutex=new System.Threading.Mutex(false,"Local\\KitDesktopAuthorSave-"+DesktopSaveCampaign)) {
+            bool held=false;
+            try {
+                try { held=mutex.WaitOne(45000); }
+                catch(System.Threading.AbandonedMutexException) { held=true; }
+                Check(held,"Desktop catalogue save mutex timed out");
+                double seconds=elapsed.Elapsed.TotalSeconds;
+                var saved=SaveUnlocked(doc,path,copy);
+                saved["save_mutex_wait_seconds"]=seconds;
+                return saved;
+            } finally { if(held) mutex.ReleaseMutex(); }
+        }
+    }
+    Dictionary<string,object> SaveUnlocked(IModelDoc2 doc, string path, bool copy)
+    {
         Check(!File.Exists(path),"Capture file already exists " + path);
         int errors=0,warnings=0;
         bool ok = doc.Extension.SaveAs(path,0,copy?3:1,null,ref errors,ref warnings);
