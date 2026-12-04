@@ -1,9 +1,9 @@
 {
-  "MainRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "MainRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
   "ObservedOn": "2026-12-04",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "f4f3b64d052a7768fccb7cf3f543ddab8b6f498cd1363f11d1ad57212076dd74",
-    "Documentation/Planning/PullRequests.json": "f4e7e1ff5665187b164d8189900462e2674b2a0853f02b66e12c09523ce69b67",
+    "Documentation/Planning/Links.json": "e904c3f59d144f6b91e558e149e7bc45ecfb8ff1722c014bda8278ffb4ac9b10",
+    "Documentation/Planning/PullRequests.json": "a4ecaf25e40eb1cb5af149c252bbfe804875a08ff0b7b26f2676d8e98df660d0",
     "Documentation/Planning/SdkScopes.json": "f4b9157b835e504d914d71160ee65e19305e69409261226e1179905df12027b5",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
     "Documentation/Maintenance/ConversionBacklog.md": "828619809fece9ab615704fa5f96f084692c5f94e68e899de16e9fc5b6c26d1f",
@@ -24,6 +24,6 @@
   "RegisterRows": 85,
   "Scopes": 4580,
   "OpenPullRequests": 33,
-  "DeliveryRecords": 132,
+  "DeliveryRecords": 133,
   "ProseClaims": 96
 }

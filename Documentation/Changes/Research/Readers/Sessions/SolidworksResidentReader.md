@@ -40,3 +40,9 @@ Five installed Windows CLI process cases passed for a reused PID and initializat
 [Process outcomes and original environment mismatch](../../../../../re/automation/Acceptance/ResidentReader20261203/ProcessResults.json). The owned client also rejects reentry so one client object cannot accidentally start a second reader.
 
 The blocked-write process check started a real endpoint that published readiness but never read stdin. A 2 MiB request exceeded pipe capacity; the 0.5 second deadline killed the owned process and completed cleanup in 0.525 seconds. Normal and interrupted session checks remain part of the complete process suite.
+
+## Conflict repair on 4 December 2026
+
+Integrated main `8c1b6e8c5aee5a0190730d8507cdb34f1739e17b`, preserving both planning histories and the original bounded implementation. Refreshed the live PR inventory and regenerated all planning views from the combined sources. The UTF-8 generation and deterministic freshness check passed. Native project Status, Agent, Runner and delivery were synchronized and read back. No local tests or fresh CAD qualification were run for this planning repair. Current-head remote CI and configured review remain required; merge-group acceptance is deferred pending an administrator merge request.
+
+The first repaired revision exposed the existing 160,000-byte complete-source review limit: its combined planning input exceeded that limit and the real reviewer compatibility process rejected incomplete input. [Complete historical observations](../../../../../re/automation/Acceptance/ResidentReader20261203/PlanningHistory.json) now retain the unchanged integration object from main, with an explicit link from the task register. The regenerated source fits the existing limit, including the process fixture serialization. The generator, source limit, compatibility assertions and CI gates are unchanged. Fresh hosted process verification remains required.

@@ -72,3 +72,9 @@ Task `SolidWorksCatalogueResident` records ownership, dependencies and the exit 
 Integrated main `8c1b6e8c5aee5a0190730d8507cdb34f1739e17b`, preserving both planning histories and the original bounded implementation. Refreshed the live PR inventory and regenerated all planning views from the combined sources. The UTF-8 generation and deterministic freshness check passed. Native project Status, Agent, Runner and delivery were synchronized and read back. No local tests or fresh CAD qualification were run for this planning repair. Current-head remote CI and configured review remain required; merge-group acceptance is deferred pending an administrator merge request.
 
 Also removed the verifier's two unused imports and documented the expected process-group exit race reported in the three open quality threads. Runtime behavior and existing acceptance assertions remain unchanged.
+
+## Integration after PR461 merged
+
+Integrated main `d3430fa4d61ada0138ab85e0177536bb576bec3a` after the resident-reader delivery merged. Preserved the current main planning records and this PR's separate bounded scope. Complete earlier observations and conflict dispositions are retained in `re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json`. Regenerated planning views are verified against the combined sources; no fresh native CAD qualification is claimed. Current-head remote CI and configured review remain required.
+
+Incoming reader files exactly match the previously integrated resident-reader revision `5f9d11061147740aa32c96516c3e9cf2fdee32cc`. The resolution retains the catalogue extension, inference ownership checks, request deadlines, memory callbacks and process-group cleanup, together with the resident session contract and both command-line guide sections.

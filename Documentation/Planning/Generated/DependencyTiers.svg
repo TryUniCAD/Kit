@@ -332,10 +332,10 @@
 <rect x="820.0" y="3761" width="62.0" height="22" rx="2" fill="#526d50"><title>OfflineSemanticInventory: Verified gap ledger</title></rect>
 <text x="16" y="3808">SolidWorksNativeSemanticRepair · Repair native feature and sketch semantic …</text>
 <text x="16" y="3822" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="820.0" y="3797" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksNativeSemanticRepair: P03 and polygon native semantic verification and negative process coverage; exact contract retained in History</title></rect>
+<rect x="820.0" y="3797" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksNativeSemanticRepair: Recorded P03 and generated polygon candidates pass fresh controlled native semantic verification and process regressions retain negative coverage</title></rect>
 <text x="16" y="3844">SolidWorksResidentReader · Keep one reader process for the complete decode …</text>
 <text x="16" y="3858" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="820.0" y="3833" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksResidentReader: One reader and initialization, output parity, error and drift guards, deadlines and cleanup; full contract retained in History</title></rect>
+<rect x="820.0" y="3833" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksResidentReader: Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates</title></rect>
 <text x="16" y="3880">SolidWorksCatalogueResident · Share the resident reader across automatic SO…</text>
 <text x="16" y="3894" fill="#66615b" font-size="10">active · Stephen316</text>
 <rect x="890.0" y="3869" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksCatalogueResident: One reader across catalogue rescans and capture decodes, receipt and output parity, cleanup and current combined workflow evidence</title></rect>
