@@ -869,7 +869,7 @@ This scope preserves native-only and output acceptance gaps and does not change 
 Task `A04-ExtrusionPrimaryConsumption` is checking, owned by Codex on
 `codex/native-depth-mismatch`. It depends on accepted native catalogue evidence
 and PR #471's binding transport. Scope: consume the existing selected primary
-length and its native-copy offset together. Delivery PR is pending.
+length and its native-copy offset together. Delivery is [PR #472](https://github.com/TryUniCAD/Kit/pull/472).
 Exit: revision-bound worker replay, public-reader regressions, current PR CI and
 configured review. The 223-source replay changed 24 primary-depth mismatches to
 matches while retaining all qualification gaps. The existing native-offset

@@ -1697,7 +1697,7 @@ B02–B05 and all unsupported native semantics remain open; no production suppor
 
 ### A04-ExtrusionPrimaryConsumption
 
-Owner: Codex `codex/native-depth-mismatch`; status checking; delivery PR pending.
+Owner: Codex `codex/native-depth-mismatch`; status checking; delivery [PR #472](https://github.com/TryUniCAD/Kit/pull/472).
 Dependencies: accepted source captures, PR #471 evidence binding and public SDK.
 Scope: use the existing primary bound length consistently for extrusion depth
 and native-copy offsets. Exit: source-fingerprinted worker replay, public-reader

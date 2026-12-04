@@ -3,7 +3,7 @@
 Task `A04-ExtrusionPrimaryConsumption`; owner Codex `/root/fix_native_depth_mismatches`, branch `codex/native-depth-mismatch`.
 Dependencies: accepted native catalogue bundles, PR #471 evidence binding and the existing public reader.
 Scope: consume the existing primary dimension consistently for the extrusion scalar and native depth copies.
-Delivery PR: pending. Exit: pinned worker replay and public-reader regression evidence, current PR CI and configured approval. No native oracle ownership is claimed.
+Delivery: [PR #472](https://github.com/TryUniCAD/Kit/pull/472), source commit `0c6220ceab98a16915af35cd7ea71af5864413c4`. Exit: pinned worker replay and public-reader regression evidence, current PR CI and configured approval. No native oracle ownership is claimed.
 
 ## Confirmed source defect
 
