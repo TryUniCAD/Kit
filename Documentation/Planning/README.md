@@ -175,6 +175,11 @@ Update those fields through GitHub when work changes, then update the owning rep
 register in the delivery PR. This is explicit synchronization, not a background
 two-way sync service. The repo board remains a dated offline snapshot.
 
+Keep live project progress synchronized at each material state change and verify the native field readback.
+If project access fails, request a classic GitHub token with the `project` scope through a private credential tool.
+Retry access before reporting a remote update.
+If access remains unavailable, record the synchronization blocker without claiming that local edits changed the live project.
+
 The provisioner is invoked with `--owner-id`, `--token-file` and a separate `--state`
 path outside the repository. Add `--populate` to import missing scope items. The
 credential file must be supplied through a private secret channel; never paste its

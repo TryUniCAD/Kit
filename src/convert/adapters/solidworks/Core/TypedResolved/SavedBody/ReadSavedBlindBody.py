@@ -126,7 +126,16 @@ def ReadSavedBody(
     _ = ReadHistMarks(Payloads[1].data, Nodes)
     BodyValue = ReadWorldBody(Nodes)
     CheckXmtAttrs(Nodes, BodyValue)
-    CheckBodyTags(AtomValue, FeatureId, Nodes, ReadBodyAttrs(Nodes, BodyValue))
+    CheckBodyTags(
+        AtomValue,
+        FeatureId,
+        Nodes,
+        ReadBodyAttrs(Nodes, BodyValue),
+        AllowMissingMatch=(
+            LinkValue.ResolvedValue.ContextValue["cmgr_f658"] == 0
+            and LinkValue.ResolvedValue.ExtraFields is None
+        ),
+    )
     Faces = ReadBodyFaces(Nodes, BodyValue, Sides + 2)
     if set(Faces) != {
         NodeValue.IndexValue
