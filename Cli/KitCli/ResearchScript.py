@@ -15,10 +15,7 @@ def IsProgramme(Options: CliOptions, RootPath: FilePath) -> bool:
         return True
     if "--input" in Names:
         return False
-    return (
-        bool(Names & {"--source", "--template", "--depth-mm"})
-        or (RootPath / "re/automation/EncoderRoundTrip/Programme.py").is_file()
-    )
+    return (RootPath / "re/automation/EncoderRoundTrip/Programme.py").is_file()
 
 
 # trusted checkout validation keeps research execution inside the selected source tree
