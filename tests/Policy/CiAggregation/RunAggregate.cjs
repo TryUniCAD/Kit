@@ -24,7 +24,11 @@ const Context = {
     action: "opened",
     pull_request: PullData,
     repository: { id: 1 },
-    merge_group: { base_ref: "refs/heads/main", head_sha: "a".repeat(40) },
+    merge_group: {
+      base_ref: "refs/heads/main",
+      base_sha: "b".repeat(40),
+      head_sha: "a".repeat(40),
+    },
   },
 };
 const Responses = {
@@ -40,7 +44,28 @@ const Github = {
     checks: { listForRef: "listForRef" },
     repos: {
       listCommitStatusesForRef: "listCommitStatusesForRef",
-      compareCommits: async () => ({ data: { status: "ahead" } }),
+      getContent: async () => {
+        if (!process.argv[2].startsWith("queue-research"))
+          throw Object.assign(new Error("No research policy"), { status: 404 });
+        return {
+          data: {
+            content: Buffer.from(
+              JSON.stringify({
+                Version: 1,
+                Prefixes: ["re/Decoding/"],
+                Files: [],
+              }),
+            ).toString("base64"),
+          },
+        };
+      },
+      compareCommits: async () => ({
+        data: {
+          status: "ahead",
+          merge_base_commit: { sha: "b".repeat(40) },
+          files: Inputs.Files,
+        },
+      }),
     },
     pulls: {
       get: async () => ({ data: PullData }),

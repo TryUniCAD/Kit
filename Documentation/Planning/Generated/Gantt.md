@@ -209,6 +209,7 @@ flowchart LR
   SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
   SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
   A14 --> SavedEditReaderRepair
+  DecodingResearchCi["DecodingResearchCi: Fast queue acceptance for isolated decoding research"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

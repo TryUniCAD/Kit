@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-04",
-  "MainRevision": "3f01994a50d643e08ce4ff7d1cc607d265cfbd7a",
+  "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2443,6 +2443,21 @@
       "Verification": "Source bound measurements retained in History; no new native acceptance",
       "Blocker": "Current head CI and review required; queue acceptance remains separate",
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
+    },
+    {
+      "Id": "DecodingResearchCi",
+      "Name": "Fast queue acceptance for isolated decoding research",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root feat/decoding-research-ci-20261204 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/DecodingResearchQueue.md",
+      "Branch": "feat/decoding-research-ci-20261204",
+      "Exit": "Trusted complete candidate classification selects syntax and artifact smoke checks only for allowlisted decoding research; mixed and unverified changes retain full acceptance; process policy evidence and current-head CI and configured approval",
+      "Blocker": "Native project status and assignee synchronization unavailable because credential lacks read:project; current-head PR evidence and merge-group acceptance pending",
+      "Resource": "No native CAD host claimed"
     }
   ],
   "Dependencies": {

@@ -186,6 +186,13 @@ Preserve unrelated files, staged changes, unpublished commits, and interrupted G
 
 ## Kit merge queue
 
+The owner authorized a smaller queue check set for decoding-only research and evidence chores.
+Follow [the research queue policy](../../../Documentation/Changes/Ci/DecodingResearchQueue.md): only a trusted-base classifier can select the exception from the complete candidate diff.
+For eligible candidates, require the research smoke checks and both queue contexts; do not require intentionally excluded product, security, type or steering jobs.
+PR CI, configured current-head review, artifact restrictions and administrator merge authorization remain required.
+Mixed or unverified scope and manual audits retain full acceptance.
+The full-suite requirements below apply outside this explicit exception.
+
 Read [../../../MergeQueue.md](../../../MergeQueue.md) for the checked-in queue configuration and activation sequence. PR checks cover jobs measured below 45 seconds and also run Pyright, Mypy and Python steering. Jobs at or above 45 seconds run in the merge queue. On 2026-12-02 the owner explicitly authorized the conversion contract compatibility preflight as a permanent PR-phase exception even if complete hosted duration exceeds that threshold; its cases still run in complete candidate acceptance. The phase allocation and measured durations are documented in `MergeQueue.md`. The `Merge queue acceptance` check records deferral on pull requests and fails closed on merge groups unless every acceptance and heavy security job succeeds. A green PR is eligible for enrollment, not proof that acceptance passed. Do not wait for deferred heavy jobs before authorized enrollment, and never bypass them to merge.
 
 Add specialised end-to-end and compatibility tests to the complete suite under `tests/`. Run them through the existing merge-queue planner, shards, and completeness report. Fusion, CLI, and new specialised coverage share this workflow and its runners. Keep required preparation in the shared queue jobs. Use this execution path for new specialised tests.

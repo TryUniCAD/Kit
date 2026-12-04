@@ -8,13 +8,30 @@ function BuildReports(CaseMode, Verdict, CheckName, NativeCount = 4) {
   const Runs = Built.Runs;
   const Checks = Built.Checks;
   const Expected = Checks.map(({ name, html_url }) => ({ name, html_url }));
-  const Files =
-    CaseMode === "quality-docs"
+  const Files = CaseMode.startsWith("queue-research")
+    ? [{ filename: "re/Decoding/Example.py", status: "modified" }]
+    : CaseMode === "quality-docs"
       ? [{ filename: "Documentation/Index.md", status: "modified" }]
       : [{ filename: "src/Example.py", status: "modified" }];
   const Reviews = BuildReviews(Verdict);
   const Statuses = Reviews.Statuses;
 
+  if (CaseMode.startsWith("queue-research")) {
+    for (const Check of Checks) {
+      if (
+        ![
+          "Merge queue acceptance",
+          "Queue workload admission",
+          "Decoding research checks",
+        ].includes(Check.name) &&
+        !Check.name.startsWith("PR CI reuse") &&
+        !Check.name.startsWith("Validation phase")
+      )
+        Check.conclusion = "skipped";
+    }
+    if (CheckName)
+      Checks.find((Check) => Check.name === CheckName).conclusion = Verdict;
+  }
   if (CaseMode === "check")
     Checks.find((Check) => Check.name === CheckName).conclusion = Verdict;
   if (CaseMode === "status")

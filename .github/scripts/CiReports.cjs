@@ -1,4 +1,5 @@
 const Fs = require("node:fs");
+const { IsResearch } = require("./Research/SelectResearch.cjs");
 const { CiWorkflows } = require("./CiAllowlist.cjs");
 
 async function ReadReports(Github, Context, Refs, Workflows, Gate) {
@@ -263,7 +264,11 @@ async function QueueRunsSettled(Github, Context, Workflows, Gate) {
     if (
       Run.status !== "completed" &&
       (await NewJobFailure(
-        Github, Context, Gate, Run, Workflows.get(Run.path?.split("@")[0]),
+        Github,
+        Context,
+        Gate,
+        Run,
+        Workflows.get(Run.path?.split("@")[0]),
       ))
     )
       Failed = true;
@@ -303,6 +308,7 @@ async function Aggregate({ github: Github, context: Context, core: Core }) {
     IsPull,
     false,
     Context.payload.action === "opened",
+    await IsResearch(Github, Context),
   );
   const Deadline = Date.now() + 80 * 60000;
   const Gate = {};

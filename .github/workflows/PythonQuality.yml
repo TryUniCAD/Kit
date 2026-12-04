@@ -105,7 +105,7 @@ jobs:
       - *ReadPhase
 
       - name: Set up uv
-        if: steps.phase.outputs.phase != ''
+        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
@@ -113,11 +113,11 @@ jobs:
           cache-dependency-glob: uv.lock
 
       - name: Synchronize the locked environment
-        if: steps.phase.outputs.phase != ''
+        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
       - name: Run strict Pyright
-        if: steps.phase.outputs.phase != ''
+        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
         run: uv run pyright
 
   mypy:
@@ -134,7 +134,7 @@ jobs:
       - *ReadPhase
 
       - name: Set up uv
-        if: steps.phase.outputs.phase != ''
+        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
@@ -142,9 +142,9 @@ jobs:
           cache-dependency-glob: uv.lock
 
       - name: Synchronize the locked environment
-        if: steps.phase.outputs.phase != ''
+        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
       - name: Run strict Mypy
-        if: steps.phase.outputs.phase != ''
+        if: steps.phase.outputs.phase != '' && steps.phase.outputs.phase != 'research'
         run: uv run mypy

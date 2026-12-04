@@ -287,7 +287,7 @@ jobs:
 
   policy:
     if: >-
-      always() && !cancelled() && needs.pr-ci-reuse.result == 'success'
+      always() && !cancelled() && needs.pr-ci-reuse.result == 'success' && needs.pr-ci-reuse.outputs.phase != 'research'
     needs: pr-ci-reuse
     name: Verify CI policy and pytest compatibility
     runs-on: ubuntu-24.04
@@ -316,6 +316,7 @@ jobs:
           tests/Convert/Api/ApiMetadataTests.py tests/Policy/DiffBreakdownTests.py
           tests/Policy/Shards/PlatformPlanTests.py
           tests/Policy/QueueTailTests.py
+          tests/Policy/ResearchCi
           tests/Policy/ShardPlanTests.py
           tests/Convert/Commands/CliRuntimeTests.py
 

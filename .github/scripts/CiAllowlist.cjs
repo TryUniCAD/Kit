@@ -61,7 +61,12 @@ const TargetChecks = {
   "PullRequestDiffBreakdown.yml": "Publish diff breakdown",
 };
 
-function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
+function CiWorkflows(
+  IsPull,
+  IncludeAgg = false,
+  Opened = false,
+  Research = false,
+) {
   const Event = IsPull ? "pull_request" : "merge_group";
   const Required = IsPull ? Phases.PullRequest : Phases.MergeQueue;
   const Deferred = IsPull ? Phases.MergeQueue : Phases.PullRequest;
@@ -115,11 +120,40 @@ function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
         "Test suite / Platform (macos-26) / shard-8",
       ],
     });
+    if (Research) {
+      for (const [PathName, Spec] of Workflows) {
+        const Deferred = [...Spec.required, ...(Spec.optional ?? [])];
+        Spec.required =
+          PathName === QueuePath
+            ? [
+                QueueGate,
+                "Queue workload admission",
+                "Decoding research checks",
+              ]
+            : [];
+        Spec.optional = Deferred;
+        Spec.skip = Deferred.filter(
+          (CheckName) => !Spec.required.includes(CheckName),
+        );
+      }
+      const MatrixSkips = [
+        "Analyze ${{ matrix.language }}",
+        "Test suite / Shard (${{ matrix.shard }})",
+        "Test suite / Platform (windows-2025) / ${{ matrix.group }}",
+        "Test suite / Platform (macos-26) / ${{ matrix.group }}",
+      ];
+      Workflows.get(QueuePath).skip.push(...MatrixSkips);
+      Workflows.get(QueuePath).optional.push(...MatrixSkips);
+    } else {
+      Workflows.get(QueuePath).optional.push("Decoding research checks");
+      Workflows.get(QueuePath).skip.push("Decoding research checks");
+    }
     return Workflows;
   }
 
   const QueueDeferred = [
     ...QueueJobs,
+    "Decoding research checks",
     "Test suite / Platform (windows-2025) / shard-5",
     "Test suite / Platform (windows-2025) / shard-6",
     "Test suite / Platform (windows-2025) / shard-7",

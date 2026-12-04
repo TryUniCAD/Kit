@@ -1,0 +1,106 @@
+const FileStore = require("node:fs");
+const FilePaths = require("node:path");
+const {
+  IsResearch,
+} = require("../../../.github/scripts/Research/SelectResearch.cjs");
+const { SetPhase } = require("../../../.github/scripts/CiPhase.cjs");
+const { CiWorkflows } = require("../../../.github/scripts/CiAllowlist.cjs");
+const CaseMode = process.argv[2];
+const BaseSha = "b".repeat(40);
+const HeadSha = "a".repeat(40);
+const Policy = JSON.parse(
+  FileStore.readFileSync(
+    FilePaths.resolve(__dirname, "../../../.github/DecodingResearch.json"),
+    "utf8",
+  ),
+);
+const Files = [{ filename: "re/Decoding/Example.py", status: "modified" }];
+if (CaseMode === "mixed")
+  Files.push({ filename: "src/Example.py", status: "modified" });
+if (CaseMode === "rename") Files[0].previous_filename = "src/Example.py";
+if (CaseMode === "ci") Files[0].filename = ".github/workflows/MergeQueue.yml";
+if (CaseMode === "writer")
+  Files[0].filename = "re/Fusion/SavedCuboidWriter/Write.py";
+if (CaseMode === "planning-code")
+  Files[0].filename = "Documentation/Planning/Generated/Board.js";
+if (CaseMode === "large") while (Files.length < 300) Files.push(Files[0]);
+if (CaseMode === "empty") Files.length = 0;
+const Context = {
+  eventName: CaseMode === "pull" ? "pull_request" : "merge_group",
+  sha: HeadSha,
+  repo: { owner: "TryUniCAD", repo: "Kit" },
+  payload: {
+    merge_group: { base_sha: BaseSha, head_sha: HeadSha },
+    pull_request: { base: { sha: BaseSha } },
+  },
+};
+const Github = {
+  rest: {
+    repos: {
+      async getContent(Request) {
+        if (Request.ref !== BaseSha)
+          throw new Error("Untrusted policy revision");
+        if (Request.path === ".github/CiPhases.json")
+          return {
+            data: { content: Buffer.from('{"Version":1}').toString("base64") },
+          };
+        if (CaseMode === "missing" || CaseMode === "denied")
+          throw Object.assign(new Error("Policy unavailable"), {
+            status: CaseMode === "missing" ? 404 : 403,
+          });
+        return {
+          data: {
+            content: Buffer.from(
+              JSON.stringify(CaseMode === "invalid" ? { Version: 2 } : Policy),
+            ).toString("base64"),
+          },
+        };
+      },
+      async compareCommits(Request) {
+        if (Request.base !== BaseSha || Request.head !== HeadSha)
+          throw new Error("Wrong comparison");
+        return {
+          data: {
+            status: "ahead",
+            merge_base_commit: {
+              sha: CaseMode === "diverged" ? HeadSha : BaseSha,
+            },
+            files: Files,
+          },
+        };
+      },
+    },
+  },
+};
+(async () => {
+  const Research = await IsResearch(Github, Context);
+  process.stdout.write(`research=${Research}\n`);
+  await SetPhase({
+    github: Github,
+    context: Context,
+    core: {
+      info() {},
+      setOutput(OutputName, Value) {
+        process.stdout.write(`${OutputName}=${Value}\n`);
+      },
+    },
+  });
+  const Workflows = CiWorkflows(false, false, false, Research);
+  const Queue = Workflows.get(".github/workflows/MergeQueue.yml");
+  if (
+    Research &&
+    (!Queue.required.includes("Decoding research checks") ||
+      Queue.skip.includes("Merge queue acceptance") ||
+      !Queue.skip.includes("Bandit"))
+  )
+    throw new Error("Invalid research requirements");
+  if (
+    !Research &&
+    (!Queue.required.includes("Bandit") ||
+      !Queue.skip.includes("Decoding research checks"))
+  )
+    throw new Error("Full acceptance was weakened");
+})().catch((Failure) => {
+  process.stderr.write(Failure.message + "\n");
+  process.exitCode = 1;
+});

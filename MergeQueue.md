@@ -18,6 +18,15 @@ PRs also run [early reviewer regression and Bandit checks](Documentation/Changes
 Runtime-enabled Linux shards target 600 test-seconds and at most 500 cases; the full candidate suite remains required.
 PRs also run [conversion contract compatibility](Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md): complete document and Python compatibility modules, real rim SDK/JSON reads, installed-CLI conversion refusals, Fusion source-custody and publication-refusal modules, and cold SOLIDWORKS source guards. The owner explicitly authorized this permanent PR-phase check on 2026-12-02 even if its complete hosted duration exceeds the general 45-second split. The same cases remain in complete candidate acceptance; their PR outcomes do not replace candidate results.
 
+## Decoding research exception
+
+[Decoding research queue](Documentation/Changes/Ci/DecodingResearchQueue.md) defines a smaller candidate check set for explicit decoding research paths and their evidence chores.
+The trusted base policy and complete candidate diff select it automatically.
+Mixed changes and unknown scope retain full acceptance.
+Eligible candidates require syntax, JSON, artifact and diff checks instead of product tests and deep scans; PR CI and current-head review still run.
+Native queue protections remain in place, and the acceptance gate still fails closed.
+This exception takes precedence over the full candidate job inventory below only for verified eligible candidates.
+
 ## Validation phases
 
 The [post-merge rationale audit](Documentation/Changes/Ci/PostMergeQueueAudit.md)

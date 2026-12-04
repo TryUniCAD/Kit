@@ -31,6 +31,7 @@ def CheckTailGate(TmpPath: FilePath, CheckName: str, Verdict: str) -> None:
     assert "verify-end-to-end" not in Needs
     assert {"admission", "test-plan", "test-shard", "test-report"}.issubset(Needs)
     Outcomes = {InputName: {"result": "success"} for InputName in Needs}
+    Outcomes["decoding-research"]["result"] = "skipped"
     Outcomes[CheckName]["result"] = Verdict
     ScriptPath = TmpPath / "Gate.sh"
     _ = ScriptPath.write_text(DedentText(ScriptMatch[1]), encoding="utf-8")
@@ -43,12 +44,14 @@ def ExecuteGate(
     Outcomes: dict[str, dict[str, str]],
     TempRoot: FilePath,
     IsPassing: bool,
+    ResearchOnly: bool = False,
 ) -> None:
     Outcome = RunProcess(
         [FindTestShell(), ScriptPath.as_posix()],
         env={
             **KEnvironment,
             "EVENT_NAME": "merge_group",
+            "RESEARCH_ONLY": str(ResearchOnly).lower(),
             "JOB_RESULTS": DumpJson(Outcomes),
             "GITHUB_STEP_SUMMARY": (TempRoot / "Summary.md").as_posix(),
         },

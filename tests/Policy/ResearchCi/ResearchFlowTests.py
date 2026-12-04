@@ -1,0 +1,74 @@
+from pathlib import Path as FilePath
+from subprocess import run as RunProcess
+
+from pytest import mark as TestMark
+
+
+# process coverage verifies the selector phase and aggregate requirements across the real command boundary
+@TestMark.parametrize(
+    "CaseMode",
+    (
+        "research",
+        "mixed",
+        "rename",
+        "ci",
+        "writer",
+        "planning-code",
+        "large",
+        "empty",
+        "missing",
+        "denied",
+        "invalid",
+        "diverged",
+        "pull",
+    ),
+)
+def CheckScopeFlow(CaseMode: str) -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    Result = RunProcess(
+        ["node", str(RootPath / "tests/Policy/ResearchCi/RunResearch.cjs"), CaseMode],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert Result.returncode == (
+        1 if CaseMode in {"denied", "invalid"} else 0
+    ), Result.stderr
+    if Result.returncode == 0:
+        assert f"research={str(CaseMode == 'research').lower()}" in Result.stdout
+        assert (
+            f"phase={ 'research' if CaseMode == 'research' else 'pull_request' if CaseMode == 'pull' else 'merge_group'}"
+            in Result.stdout
+        )
+
+
+# the real aggregate process must accept only scoped skips while retaining every research gate and reported failure
+@TestMark.parametrize(
+    "CheckName,Verdict,ExitCode",
+    (
+        ("Decoding research checks", "success", 0),
+        ("Decoding research checks", "failure", 1),
+        ("Decoding research checks", "skipped", 1),
+        ("Queue workload admission", "failure", 1),
+        ("Merge queue acceptance", "skipped", 1),
+        ("Bandit", "failure", 1),
+    ),
+)
+def CheckQueueFlow(
+    CheckName: str, Verdict: str, ExitCode: int, TmpPath: FilePath
+) -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    Result = RunProcess(
+        [
+            "node",
+            str(RootPath / "tests/Policy/CiAggregation/RunAggregate.cjs"),
+            "queue-research",
+            Verdict,
+            CheckName,
+        ],
+        cwd=TmpPath,
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert Result.returncode == ExitCode, Result.stdout + Result.stderr
