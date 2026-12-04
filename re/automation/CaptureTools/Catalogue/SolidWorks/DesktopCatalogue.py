@@ -35,6 +35,17 @@ def DesktopOptions(host):
     return workers,size,schedule
 
 
+def StopCatalogueWorker(worker,capacity):
+    if worker is not None:
+        try:
+            if worker.poll() is None:
+                worker.kill()
+                worker.wait(timeout=15)
+        finally:
+            capacity.untrack(worker,representative=False)
+            worker.close()
+
+
 class CatalogueDesktop:
     def __init__(self,root,host,capacity):
         from EncoderRoundTrip.DesktopSession import executable
@@ -141,14 +152,7 @@ class CatalogueDesktop:
                             life['failure']=str(error)
                         life['resource_monitor_error']=str(error)
                         result=None
-                    if worker is not None:
-                        try:
-                            if worker.poll() is None:
-                                worker.kill()
-                                worker.wait(timeout=15)
-                        finally:
-                            self.capacity.untrack(worker,representative=False)
-                            worker.close()
+                    StopCatalogueWorker(worker,self.capacity)
                 finally:
                     stop_owned(cad,folder,life,self.capacity,representative=result is not None,
                         on_unconfirmed=self.capacity.block_launches)

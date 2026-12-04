@@ -54,6 +54,11 @@ class DesktopProcess:
                     ctypes.byref(completion),ctypes.sizeof(completion)):
                     raise ctypes.WinError(ctypes.get_last_error())
             win32job.SetInformationJobObject(self.job, win32job.JobObjectExtendedLimitInformation, limits)
+            if commit_limit_bytes is not None:
+                applied=win32job.QueryInformationJobObject(self.job,win32job.JobObjectExtendedLimitInformation)
+                self.commit_limit_bytes=int(applied['ProcessMemoryLimit'])
+                if not 0<self.commit_limit_bytes<=commit_limit_bytes:
+                    raise ValueError('owned process commit limit readback differs from admission')
             if hold_stdin:
                 source, writer = os.pipe()
                 try:
