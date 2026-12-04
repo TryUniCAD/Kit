@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 from hashlib import sha256 as HashBytes
 from json import dumps as EncodeJson
 from os import getpid as GetPid
@@ -15,7 +16,9 @@ def WritePhase(
     if PhaseName == "first":
         RecipePath.mkdir()
         _ = Baseline.write_text(Marker, encoding="ascii")
-        ConfigHash = HashBytes((CasePath / "ConfiguredCase.json").read_bytes()).hexdigest()
+        ConfigHash = HashBytes(
+            (CasePath / "ConfiguredCase.json").read_bytes()
+        ).hexdigest()
         _ = (RecipePath / "first.json").write_text(
             EncodeJson({"configuration_sha256": ConfigHash}),
             encoding="ascii",
@@ -42,13 +45,10 @@ def WritePhase(
 
 # a fresh operating system process must leave the partial files behind when it fails
 def RunPhase() -> int:
-    FolderName, PhaseName, Outcome, *Inputs = Arguments[1:]
-    FolderPath = FilePath(FolderName)
-    Marker = FolderPath.name
-    Roster = [
-        WritePhase(FilePath(CaseName), Recipe, PhaseName, Outcome, Marker)
-        for CaseName, Recipe in zip(Inputs[::2], Inputs[1::2], strict=True)
-    ]
+    Marker, PhaseInput, Outcome = Arguments[1:]
+    PhaseName = {"first": "first", "second": "second"}[PhaseInput]
+    CasePath = FilePath.cwd()
+    Roster = [WritePhase(CasePath, CasePath.name, PhaseName, Outcome, Marker)]
     print(EncodeJson({"pid": GetPid(), "retained_documents": Roster}))
     return int(Outcome != "success")
 
