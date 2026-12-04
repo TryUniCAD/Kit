@@ -38,9 +38,9 @@ from convert.Formats.Fusion.SegmentCodec.Features.Model.LocalRef import LocalRef
 from convert.Formats.Fusion.Moves.MoveControls import ReadMoveNodes
 from convert.Formats.Fusion.Moves.MoveRecords import ReadMoveRecords
 from interchange.Enums.EnumFeatures import FeatureKind
-from interchange.Features.FeatureBoundMove import BoundMove
+from interchange.Features.Move.FeatureBoundMove import BoundMove
 from interchange.Features.FeatureStep import FeatureStep
-from interchange.Features.MoveValues import GetMoveValues
+from interchange.Features.Move.MoveValues import GetMoveValues
 from interchange.geometry.Models.Selection import Selection
 from interchange.geometry.Models.VectorSpace import SpaceVector
 from interchange.Records.RecordParameter import Parameter

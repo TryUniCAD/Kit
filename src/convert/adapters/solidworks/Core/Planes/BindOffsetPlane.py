@@ -10,7 +10,7 @@ from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
 )
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
-from interchange.Features.FeatureOffsetPlane import OffsetPlane
+from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 
 
 # the selected definition control and support link must enter the document as one complete change

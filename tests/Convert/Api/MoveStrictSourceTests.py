@@ -10,7 +10,7 @@ from convert.Formats.Fusion.DocumentCodec.ReadDocument import ReadDocument
 from convert.Formats.Fusion.EntityCodec.Model.ValueTypes import KEntityValue
 from convert.Formats.Fusion.EntityCodec.Model.ValueObject import ValueObject
 from convert.Formats.Fusion.SegmentCodec.Features.Model.LocalRef import LocalRef
-from interchange.Features.FeatureBoundMove import BoundMove
+from interchange.Features.Move.FeatureBoundMove import BoundMove
 from tests.Convert.Api.ApiFusionAssemblyTests import KRequiresCodec
 from tests.Convert.Api.Fusion.MoveNative.MoveArchive import (
     ChangeField,

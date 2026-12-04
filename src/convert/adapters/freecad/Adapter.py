@@ -126,7 +126,7 @@ from convert.adapters.freecad.Replay.NativeOuter import NativeOuter
 from convert.adapters.freecad.Replay.PrepareReplay import PrepareReplay
 from convert.adapters.freecad.Replay.ReadCache import KReplayReadCache
 from interchange.Features.FeatureBoundPlane import BoundDatum
-from interchange.Features.FeatureOffsetPlane import OffsetPlane
+from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 
 # shared empty set keeps parameter defaults free of repeated constructor calls
 KNoNativeBreps: frozenset[NativeBrepKey] = frozenset()

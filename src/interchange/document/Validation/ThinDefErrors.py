@@ -1,8 +1,8 @@
 from typing import Mapping as TypeMap
 
 from interchange.Features.FeatureStep import FeatureStep
-from interchange.Features.FeatureThinExt import ThinExtrude
-from interchange.Features.ThinValues import GetThinValues
+from interchange.Features.Thin.FeatureThinExt import ThinExtrude
+from interchange.Features.Thin.ThinValues import GetThinValues
 from interchange.geometry.Models.Sketch import Sketch
 from interchange.geometry.Models.SupportPlane import SupportPlane
 from interchange.Records.RecordParameter import Parameter

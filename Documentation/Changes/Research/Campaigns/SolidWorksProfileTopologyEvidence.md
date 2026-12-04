@@ -6,6 +6,6 @@ The collector does not alter geometry, select a region, or change admission crit
 
 Use the existing source-pinned SOLIDWORKS capture workflow after committing the added `Programs/ProfileRegionRead.cs` and regenerating source receipts. Recursive native source inventories and `Programs/**/*.cs` compilation include the new helper. Compile on the actual PC before capture and retain the original failed attempts.
 
-[The investigation procedure](../../../../re/CadCampaign20261204/ProfileRegions/README.md) describes the native contrasts and same-family holdouts required before any geometry-bound verifier repair. [The gotcha](../../../Gotchas/Research/Workers/SolidWorks/FaceSupportedSketchRegionCount.md) explains the observed two-region scalar mismatch.
+[The investigation procedure](../../../../re/CadCampaign20261204/ProfileRegions/README.md) describes the native contrasts and same-family holdouts required before any geometry-bound verifier repair. [The gotcha](../../../Gotchas/Research/Workers/SolidWorks/Profiles/FaceSupportedSketchRegionCount.md) explains the observed two-region scalar mismatch.
 
 Verification so far: the sealed original native measurement was independently inspected across 17 readings, each with a two-region face-supported circle and matching circle section area. Source diff whitespace checks passed. Native compilation and execution of this added instrumentation are pending; no case is newly admitted, no feature is qualified, and no completion claim follows from these diagnostic fields.

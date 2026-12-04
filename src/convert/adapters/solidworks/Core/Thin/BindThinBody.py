@@ -16,7 +16,7 @@ from interchange.brep.Topology.BrepModel import BrepModel
 from interchange.Core.Common import FreezeMapping
 from interchange.Features.FeatureBody import DesignBody
 from interchange.Features.FeatureStep import FeatureStep
-from interchange.Features.FeatureThinExt import ThinExtrude
+from interchange.Features.Thin.FeatureThinExt import ThinExtrude
 from interchange.geometry.Models.Sketch import Sketch
 from interchange.geometry.Models.SupportPlane import SupportPlane
 from interchange.Records.RecordParameter import Parameter

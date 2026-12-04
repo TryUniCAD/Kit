@@ -14,4 +14,4 @@ The independently reopened API reports retain both values. The native end record
 
 Bind each dimension through its actual display owner. Preserve all unrelated dimensions. The raw start code 5 normalizes to the API's offset start code 3. Apply the saved start-direction flag to the offset independently of the extrusion's reverse flag. Do not repair this with name-order assumptions, sample-specific offsets or a lookup table.
 
-[Campaign findings](../../../../../re/CadCampaign20261204/SolidWorksSemantics/README.md) · [Reader change](../../../../Changes/Research/Readers/SolidWorksSymmetricAndOffsetIntent.md)
+[Campaign findings](../../../../../re/CadCampaign20261204/SolidWorksSemantics/README.md) · [Reader change](../../../../Changes/Research/Readers/SolidWorks/Intent/SolidWorksSymmetricAndOffsetIntent.md)

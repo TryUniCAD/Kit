@@ -15,7 +15,7 @@ from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumFeatures import BooleanOp, FeatureKind
-from interchange.Features.FeatureThinExt import ThinExtrude
+from interchange.Features.Thin.FeatureThinExt import ThinExtrude
 
 
 # thin source refinement must apply atomically after every live owner and saved face corroborates its intent

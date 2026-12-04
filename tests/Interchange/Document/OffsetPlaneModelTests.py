@@ -11,9 +11,9 @@ from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumFeatures import FeatureKind
 from interchange.Enums.EnumValues import ParameterRole, ValueKind
 from interchange.Features.FeatureKinds import NativeFeature, RefPlaneFeature
-from interchange.Features.FeatureOffsetPlane import OffsetPlane
+from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 from interchange.Features.FeatureStep import FeatureStep
-from interchange.Features.OffsetPlaneValues import GetOffsetFrame
+from interchange.Features.Planes.OffsetPlaneValues import GetOffsetFrame
 from interchange.geometry.Models.SupportPlane import SupportPlane
 from interchange.geometry.Models.Transform import Transform
 from interchange.geometry.Models.VectorSpace import SpaceVector

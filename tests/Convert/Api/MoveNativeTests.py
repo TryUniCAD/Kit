@@ -12,8 +12,8 @@ from convert.Formats.Fusion.SegmentCodec.Features.Model.LocalRef import LocalRef
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.document.Validation.DocumentDefValidate import GetDefErrors
 from interchange.Enums.EnumFeatures import FeatureKind
-from interchange.Features.FeatureBoundMove import BoundMove
-from interchange.Features.MoveValues import GetMoveValues
+from interchange.Features.Move.FeatureBoundMove import BoundMove
+from interchange.Features.Move.MoveValues import GetMoveValues
 from interchange.geometry.Models.VectorSpace import SpaceVector
 from tests.Convert.Api.ApiFusionAssemblyTests import KRequiresCodec
 from tests.Convert.Api.Fusion.MoveNative.MoveArchive import (

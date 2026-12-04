@@ -2,8 +2,8 @@ from typing import Mapping as TypeMap
 
 from interchange.document.Validation.BoundPlaneValidate import CheckBoundPlane
 from interchange.Features.BoundScaleValues import GetScaleValues
-from interchange.Features.BoundHoleValues import GetHoleValues
-from interchange.Features.FeatureBoundHole import BoundHole
+from interchange.Features.Hole.BoundHoleValues import GetHoleValues
+from interchange.Features.Hole.FeatureBoundHole import BoundHole
 from interchange.Features.FeatureBoundPlane import BoundDatum
 from interchange.Features.FeatureBoundScale import BoundScale
 from interchange.Features.FeaturePlaneExt import PlaneExtrude

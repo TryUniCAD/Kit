@@ -16,4 +16,4 @@ Read the complete source graph and follow the selected plane-data record to its 
 
 A future dedicated bound definition also needs explicit writer accounting. The direct FreeCAD writer currently excludes native reference-plane records before inspecting their definition. The model stage must prove that a bound offset is required and refused by unsupported writers, including after source qualification markers are removed.
 
-[The source-ownership inspection](../../../../Changes/Research/Readers/SolidWorksOffsetPlaneOwnershipInspection.md) records the current evidence and limitations. No production binding repair or native output qualification is claimed.
+[The source-ownership inspection](../../../../Changes/Research/Readers/SolidWorks/Intent/SolidWorksOffsetPlaneOwnershipInspection.md) records the current evidence and limitations. No production binding repair or native output qualification is claimed.
