@@ -49,7 +49,7 @@ def RunPhase() -> int:
     PhaseName = {"first": "first", "second": "second"}[PhaseInput]
     if Outcome in {"registration", "validation"}:
         Message = (
-            "Owned SOLIDWORKS automation unavailable global_rot=0 owned_rot=587 rejected_calls=0 process_exited=False"
+            "Owned SOLIDWORKS automation \r\r\nunavailable global_rot=0 owned_rot=587 rejected_calls=0 process_exited=False"
             if Outcome == "registration"
             else "Configured authoring input hash changed"
         )
