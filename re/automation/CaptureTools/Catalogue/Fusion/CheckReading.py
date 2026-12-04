@@ -11,10 +11,14 @@ from math import degrees, isclose, isfinite
 from CaptureTools.Catalogue.Fusion.FusionExpected import ExpectFusion
 from CaptureTools.Catalogue.Fusion.FusionParams import ValidateFusion
 from CaptureTools.Catalogue.Fusion.FusionSketch import CheckSketch
+from CaptureTools.Catalogue.Fusion.FusionRecipes import KFusionRecipes
+from CaptureTools.Catalogue.Fusion.CheckRecipe import CheckRecipe
 
 
 # native reports must independently retain measured parameters geometry and executable history
 def CheckReading(Reading, Case):
+    if Case["recipe"] in KFusionRecipes:
+        return CheckRecipe(Reading, Case)
     Normal = ValidateFusion(Case)
     Expected = ExpectFusion(Normal)
     if Reading["design_type"] != "parametric" or not Reading["feature_tree"]:

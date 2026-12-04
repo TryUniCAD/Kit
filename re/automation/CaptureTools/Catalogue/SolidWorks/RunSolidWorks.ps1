@@ -71,17 +71,22 @@ $ExitObserved = $false
 $ForcedCleanup = $false
 $Failure = $null
 $RpcLost = $false
+$OracleBusy = $false
+$ExistingProcesses = @()
+$UnrelatedUnchanged = $true
 . (Join-Path $PSScriptRoot 'StartOwnedSolid.ps1')
 $FrameHandle = 0
 try {
     try { $Acquired = $Mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $Acquired = $true }
-    if (-not $Acquired) { throw 'The shared SOLIDWORKS oracle is owned by another operation.' }
-    if (Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue) {
-        throw 'Preserve the existing SOLIDWORKS session and use an idle native host.'
+    if (-not $Acquired) {
+        $OracleBusy = $true
+        throw 'The shared SOLIDWORKS oracle is owned by another operation.'
     }
+    $ExistingProcesses = @(Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue |
+        Sort-Object Id | ForEach-Object { '{0}:{1}' -f $_.Id, $_.StartTime.ToUniversalTime().ToFileTimeUtc() })
     $Native = Start-OwnedSolid -Executable $Executable -Destination $Destination -Phase $Phase
     $Created = $Native.StartTime.ToUniversalTime().ToFileTimeUtc()
-    if (@(Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue).Count -ne 1 -or
+    if ($Native.HasExited -or
         $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $Created) {
         throw 'The application identity changed before authoring.'
     }
@@ -123,10 +128,17 @@ try {
             }
         }
         $ProcessId = $Native.Id
+        $RemainingProcesses = @(Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue |
+            Where-Object { $_.Id -ne $ProcessId } | Sort-Object Id |
+            ForEach-Object { '{0}:{1}' -f $_.Id, $_.StartTime.ToUniversalTime().ToFileTimeUtc() })
+        $UnrelatedUnchanged = ($ExistingProcesses -join ',') -ceq ($RemainingProcesses -join ',')
         $Native.Dispose()
         if (-not (Test-Path -LiteralPath $Destination)) { [IO.Directory]::CreateDirectory($Destination) | Out-Null }
         $OwnerPath = Join-Path $Destination ($Phase + '-owner.json')
         $Owner = [ordered]@{ phase = $Phase; pid = $ProcessId; created = $Created; owned_process_exit_observed = $ExitObserved; forced_owned_cleanup = $ForcedCleanup }
+        $Owner.existing_processes_before = $ExistingProcesses
+        $Owner.existing_processes_after = $RemainingProcesses
+        $Owner.unrelated_processes_preserved = $UnrelatedUnchanged
         $Owner.window_close_requested = $NativeExit.CloseRequested
         if ($null -ne $NativeExit.CloseError) { $Owner.window_close_error = $NativeExit.CloseError }
         $OwnerJson = ($Owner | ConvertTo-Json -Compress) + [Environment]::NewLine
@@ -136,6 +148,11 @@ try {
     }
     if ($Acquired) { $Mutex.ReleaseMutex() }
     $Mutex.Dispose()
+}
+if (-not $UnrelatedUnchanged) { throw 'The unrelated SOLIDWORKS process inventory changed during authoring.' }
+if ($OracleBusy) {
+    [Console]::Error.WriteLine('The shared SOLIDWORKS oracle is owned by another operation.')
+    exit 73
 }
 if ($RpcLost -and ($ExitObserved -or $ForcedCleanup) -and -not $QueueDirectory) {
     [Console]::Error.WriteLine("SOLIDWORKS COM/RPC session lost: " + $Failure.Exception.ToString())

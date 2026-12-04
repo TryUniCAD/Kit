@@ -1,0 +1,18 @@
+{
+  "sdk_revision": "d38d36090b265ea81e23c3f978336241485cecbd",
+  "source_sha256": "4be94373bfb1ae9f08c74985a291e3161422b6b863f58b8d19de0a0c88f083eb",
+  "size_bytes": 53555,
+  "native_capture_verified": false,
+  "feature_id": "sldprt:feature:35",
+  "feature_name": "RecipeFeature",
+  "saved_native_type": "Center of Mass Reference Point",
+  "saved_native_class": "moCenterOfMassRefPoint_c",
+  "neutral_kind": {
+    "$enum": "FeatureKind",
+    "value": "native"
+  },
+  "neutral_definition_type": "NativeFeatureDefinition",
+  "runtime_COM_interface_type": "not recorded; no new native query performed",
+  "native_calls": 0,
+  "raw_cad_egress": false
+}

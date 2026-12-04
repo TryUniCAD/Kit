@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-04 16:33:00 UTC",
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "attempt": "18ee1928c4b11810-b55b0f52",
+  "decode_jobs": 11,
+  "source_archives": 102,
+  "all_repeat_decodes_deterministic": true,
+  "portable_complete_files": 0,
+  "fully_decoded_features": 0,
+  "status": "decode_unresolved",
+  "jobs": [
+    {
+      "job": "catalogue-decode:025d2c960eafcdd3c0c9abea57d135fd5ea45d26acedf8de771416d750268c96",
+      "result_sha256": "88479bfee357972b839c9e1023932d5f4948899fa48dbfc7094c0435fcda2de4",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:1c6035fe70508f8f647d6add70aa730a416ac83ff0cc728bbac948145cab389e",
+      "result_sha256": "6145d2c345570ebf485e331d64faabbc9ae827f7108c144f51a2d7c37023d9e6",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:327945ab7ad1c5472ef8c42dab2603e6d0341dc19c0247b462502f0dce9f051d",
+      "result_sha256": "5d6146e068ff499cefea276e2a6fa9c117000bdf70c7de54ec4ca0ffe93eacd5",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:4dc2df7b70eebaacb3f4251dcf78105baa926d24cd7e2f261183061808061bce",
+      "result_sha256": "4634cda035992ce31d4891f2318364f713b8ef64e8811048350ca9263ea0a614",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:8bceb3858737ec2763bf2dcd6d6119a3777c28e7e4ccfe1a4de7e5120dbc5bc2",
+      "result_sha256": "c8756b9191fc55d4aa2f62d544725a1828e1a8546c3d031ca40cc084c96674fc",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:bd4b8f9e1f6e918723d070d29498f65de963715b81ef39085118c6ca614c6fe3",
+      "result_sha256": "e4b64535ce61cd98aa58af301535fd3237fa1c666641ed3f09025bdff0965160",
+      "status": "decode_unresolved",
+      "files": 6,
+      "statuses": {
+        "unresolved": 6
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:e08e1a1143c1df8ea2c4022a0ef011a3fbfd2159aa8aaaec6a6d62c5513df0d6",
+      "result_sha256": "03c962fa35916c046377164cbf95de094f62aa5b5f4b64d7c02b77d1eee105fa",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:f33a60244c1d7864f3f7bd7b377bcaf7eb5476a9111e7b068ac720862f2dc374",
+      "result_sha256": "4f6481323d503b80012e4e4462ca9325dd43a4a6255870547a1c2bf0b5abbb21",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:f514b6a9e23f89a624e7f9d1b08d41ecbd6f3eabc3979ccc92d66e7b2aa559ee",
+      "result_sha256": "bbbe61fdb10a3ffe9b086c8babfb28ea0be5199d93d15017607691a1081f71e3",
+      "status": "decode_unresolved",
+      "files": 8,
+      "statuses": {
+        "unresolved": 8
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics",
+        "uninterpreted_native_code"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:f5fec037683b4bf6328bef3c0b7b7704252f39b8a76094deb711ec4a75ccc85a",
+      "result_sha256": "7c6d3ae1e8b7efe91d0f22cc2cc943f6ef16093070fb9b27805667b8b17e064f",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics",
+        "uninterpreted_native_code"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:ff9fd91b4e100f79994d5d66138daa9cd9362851c1de49c1717b61779c746c91",
+      "result_sha256": "d991535887cd8ecfe7b041a9521c5967917e1a735a7bbdb0f3f020f40b0cd52c",
+      "status": "decode_unresolved",
+      "files": 8,
+      "statuses": {
+        "unresolved": 8
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics",
+        "uninterpreted_native_code"
+      ],
+      "refusals": []
+    }
+  ],
+  "remaining": "Resolve recorded direction/frame/operation evidence, native-only retained records and uninterpreted native codes; held-out qualification and native target acceptance remain separate"
+}

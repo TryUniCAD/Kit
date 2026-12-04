@@ -1,0 +1,7 @@
+# Same-family Fusion holdout proposal
+
+The [campaign proposal](../../../../re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/Proposal.md) documents the missing unused same-family holdout path for the eight existing Fusion bindings. It records exact source boundaries, private immutable reservations, frozen decoder/source commitments, semantic overlap exclusion for baseline and all edits, phase/controller receipt propagation and strict SDK verification through the existing complete-suite planner.
+
+This addition is documentation only. No mode guard, capture tool, decoder, controller or CI workflow changes. No values are selected, cases reserved, applications launched or features completed. The current [mode probe](../../../../re/CadCampaign20261204/FusionNative/CurrentResearch/HoldoutModeProbe.json) records seven refusals and one prepared but research-exposed mirror family. Linear count exhaustion requires a separately qualified seed variation before independent validation is possible.
+
+Source inspection found that the current catalogue decoder uses partial Fusion reading and native proof accounting recognizes only SolidWorks kinds. The proposal retains these as explicit implementation prerequisites. It does not claim that a mode label, capture success or a named typed feature establishes complete CAD acceptance. See the [specific gotcha](../../../Gotchas/Research/Workers/Verification/FusionRecipeModesDoNotReserveUnusedCases.md).

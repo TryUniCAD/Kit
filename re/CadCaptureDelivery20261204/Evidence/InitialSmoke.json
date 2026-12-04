@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "original_private_receipt_sha256": "8819d423c0dab703d6db3864f0e526548ad4315050c881d1b43e451df396fc00",
+  "tests": 59,
+  "failures": 2,
+  "seconds": 30.548,
+  "cases": [
+    {
+      "class": "tests.Research.CaptureResilience.BusyOracleTests",
+      "name": "CheckBusyBudget",
+      "seconds": 1.092,
+      "passed": false,
+      "failure_message_sha256": "e70e79c1a0ad19c416e843fda003b0920dc2c4dc6387e3005f0c60ba637a9c17"
+    },
+    {
+      "class": "tests.Research.CaptureResilience.BusyOracleTests",
+      "name": "CheckOtherKind",
+      "seconds": 3.852,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.CaptureResilience.CaptureRecoveryTests",
+      "name": "CheckRecovery",
+      "seconds": 8.508,
+      "passed": false,
+      "failure_message_sha256": "510213f7f17be60c9b46b2e3c7bde5472cd1a8a9e5a390bf18044602b48a21ed"
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Fusion.PrepareCaptureTests",
+      "name": "CheckPlan",
+      "seconds": 0.349,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Fusion.PrepareCaptureTests",
+      "name": "CheckRefusals",
+      "seconds": 1.566,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Fusion.PrepareCaptureTests",
+      "name": "CheckModes",
+      "seconds": 1.107,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckCompile[extrude-two-direction-Params0]",
+      "seconds": 0.241,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckCompile[extrude-midplane-Params1]",
+      "seconds": 0.231,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckCompile[extrude-offset-start-Params2]",
+      "seconds": 0.228,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckCompile[extrude-thin-Params3]",
+      "seconds": 0.226,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckCompile[extrude-up-to-Params4]",
+      "seconds": 0.226,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckCompile[revolve-two-direction-Params5]",
+      "seconds": 0.23,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckCompile[revolve-midplane-Params6]",
+      "seconds": 0.227,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckCompile[revolve-thin-Params7]",
+      "seconds": 0.226,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckCompile[revolve-cut-Params8]",
+      "seconds": 0.224,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue0]",
+      "seconds": 0.113,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue1]",
+      "seconds": 0.112,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue2]",
+      "seconds": 0.113,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue3]",
+      "seconds": 0.114,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue4]",
+      "seconds": 0.115,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue5]",
+      "seconds": 0.115,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue6]",
+      "seconds": 0.114,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue7]",
+      "seconds": 0.114,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue8]",
+      "seconds": 0.115,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue9]",
+      "seconds": 0.114,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue10]",
+      "seconds": 0.115,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue11]",
+      "seconds": 0.115,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue12]",
+      "seconds": 0.115,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue13]",
+      "seconds": 0.116,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue14]",
+      "seconds": 0.116,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue15]",
+      "seconds": 0.114,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue16]",
+      "seconds": 0.114,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue17]",
+      "seconds": 0.117,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue18]",
+      "seconds": 0.116,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue19]",
+      "seconds": 0.115,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue20]",
+      "seconds": 0.12,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckBadInputs[CaseValue21]",
+      "seconds": 0.116,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckProgramPin[schema]",
+      "seconds": 0.23,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckProgramPin[effect]",
+      "seconds": 0.23,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckProgramPin[owner]",
+      "seconds": 0.229,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.CompileProcessTests",
+      "name": "CheckProgramPin[source]",
+      "seconds": 0.229,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckEditRoster[extrude-two-direction]",
+      "seconds": 0.569,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckEditRoster[extrude-midplane]",
+      "seconds": 0.452,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckEditRoster[extrude-offset-start]",
+      "seconds": 0.571,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckEditRoster[extrude-thin]",
+      "seconds": 0.451,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckEditRoster[extrude-up-to]",
+      "seconds": 0.344,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckEditRoster[revolve-two-direction]",
+      "seconds": 0.684,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckEditRoster[revolve-midplane]",
+      "seconds": 0.569,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckEditRoster[revolve-thin]",
+      "seconds": 0.595,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckEditRoster[revolve-cut]",
+      "seconds": 0.567,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckVariants[extrude-two-direction]",
+      "seconds": 0.58,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckVariants[extrude-midplane]",
+      "seconds": 0.496,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckVariants[extrude-offset-start]",
+      "seconds": 0.565,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckVariants[extrude-thin]",
+      "seconds": 0.675,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckVariants[extrude-up-to]",
+      "seconds": 0.447,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckVariants[revolve-two-direction]",
+      "seconds": 0.228,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckVariants[revolve-midplane]",
+      "seconds": 0.227,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckVariants[revolve-thin]",
+      "seconds": 0.228,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Recipes.ProgramRosterTests",
+      "name": "CheckVariants[revolve-cut]",
+      "seconds": 0.226,
+      "passed": true,
+      "failure_message_sha256": null
+    }
+  ],
+  "privacy": "host name and raw traceback omitted; original XML remains in external private tmp"
+}

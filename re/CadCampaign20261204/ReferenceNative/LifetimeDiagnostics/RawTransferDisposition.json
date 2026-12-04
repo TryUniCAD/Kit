@@ -1,0 +1,9 @@
+{
+  "status": "automatic_review_rejected_raw_transfer; no retry",
+  "requested_files": 3,
+  "review_reason": "sensitive raw CAD egress beyond sanitized-metadata workflow",
+  "alternative": "accepted SDK source staged on PC; only whitelisted scalar/reference/span/frame/hash metadata returned",
+  "raw_files_copied_by_rejected_action": 0,
+  "permission_pending": false,
+  "native_scope": "stopped separately by lifecycle failures"
+}

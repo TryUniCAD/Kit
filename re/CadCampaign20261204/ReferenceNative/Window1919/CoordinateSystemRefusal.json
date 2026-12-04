@@ -1,0 +1,213 @@
+{
+  "status": "native_captured_independent_geometry_refused",
+  "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+  "cases": [
+    {
+      "case_id": "ref-csys-discovery-0",
+      "expected_basis": {
+        "x_axis": [
+          0,
+          1,
+          0
+        ],
+        "y_axis": [
+          -1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "actual_basis": {
+        "x_axis": [
+          0,
+          1,
+          0
+        ],
+        "y_axis": [
+          1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "x_edge_mm": {
+        "start_mm": [
+          40,
+          0,
+          0
+        ],
+        "end_mm": [
+          40,
+          20,
+          0
+        ]
+      },
+      "z_edge_mm": {
+        "start_mm": [
+          40,
+          0,
+          10
+        ],
+        "end_mm": [
+          40,
+          0,
+          0
+        ]
+      },
+      "flipped": {
+        "x_flipped": false,
+        "y_flipped": false,
+        "z_flipped": false
+      },
+      "measurements_sha256": "1b96929335e313687729db434a74f50bb033050befdd2b8afc6dbce89b77be9c"
+    },
+    {
+      "case_id": "ref-csys-discovery-1",
+      "expected_basis": {
+        "x_axis": [
+          0,
+          1,
+          0
+        ],
+        "y_axis": [
+          -1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "actual_basis": {
+        "x_axis": [
+          0,
+          1,
+          0
+        ],
+        "y_axis": [
+          1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "x_edge_mm": {
+        "start_mm": [
+          31.415900000000004,
+          0,
+          0
+        ],
+        "end_mm": [
+          31.415900000000004,
+          17.1234,
+          0
+        ]
+      },
+      "z_edge_mm": {
+        "start_mm": [
+          31.415900000000004,
+          0,
+          12.3456
+        ],
+        "end_mm": [
+          31.415900000000004,
+          0,
+          0
+        ]
+      },
+      "flipped": {
+        "x_flipped": false,
+        "y_flipped": false,
+        "z_flipped": false
+      },
+      "measurements_sha256": "75a07a2ec0197d4a92cea5fc1b8dc768151a37f0402b05f61bc89aab4a5f8397"
+    },
+    {
+      "case_id": "ref-csys-discovery-2",
+      "expected_basis": {
+        "x_axis": [
+          0,
+          1,
+          0
+        ],
+        "y_axis": [
+          -1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ]
+      },
+      "actual_basis": {
+        "x_axis": [
+          0,
+          0.9999999999999999,
+          0
+        ],
+        "y_axis": [
+          1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "x_edge_mm": {
+        "start_mm": [
+          57.2718,
+          0,
+          0
+        ],
+        "end_mm": [
+          57.2718,
+          29.0101,
+          0
+        ]
+      },
+      "z_edge_mm": {
+        "start_mm": [
+          57.2718,
+          0,
+          23.4242
+        ],
+        "end_mm": [
+          57.2718,
+          0,
+          0
+        ]
+      },
+      "flipped": {
+        "x_flipped": false,
+        "y_flipped": false,
+        "z_flipped": false
+      },
+      "measurements_sha256": "e866c28cc22615b69e5aea280ff62fb91321ec88fb0f6ceed7eee8795283fbbf"
+    }
+  ],
+  "normal_owned_cleanup_all_phases": true,
+  "unrelated_processes_unchanged_all_phases": true,
+  "solidworks_processes_after": [],
+  "verifier_stderr": "coordinate system y_axis: differs from independent expectation\n",
+  "raw_cad_published": false,
+  "fully_decoded_features": 0
+}

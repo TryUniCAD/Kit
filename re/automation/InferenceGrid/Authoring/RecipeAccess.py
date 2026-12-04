@@ -7,12 +7,15 @@
 # to you under it immediately and permanently.
 
 from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+from CaptureTools.Catalogue.Fusion.FusionRecipes import KFusionRecipes
 
 
 # written instructions cannot grant execution without an explicit application and evidence mode binding
 def CanBuildRecipe(Application, Written, ModeValue):
     if Written is None or not Written.get("entries", {}).get(Application):
         return False
+    if Application == "fusion" and Written["id"] in KFusionRecipes:
+        return KFusionRecipes[Written["id"]]["mode"] == ModeValue
     Builder = KRecipeBuilders.get(Written["id"])
     return (
         Builder is not None

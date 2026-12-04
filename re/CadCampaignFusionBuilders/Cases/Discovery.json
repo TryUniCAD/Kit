@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "fusion",
+      "feature": "api:adsk.fusion.HoleFeature"
+    },
+    {
+      "application": "fusion",
+      "feature": "api:adsk.fusion.ChamferFeature"
+    },
+    {
+      "application": "fusion",
+      "feature": "api:adsk.fusion.RectangularPatternFeature"
+    },
+    {
+      "application": "fusion",
+      "feature": "api:adsk.fusion.MoveFeature"
+    },
+    {
+      "application": "fusion",
+      "feature": "api:adsk.fusion.OffsetFacesFeature"
+    },
+    {
+      "application": "fusion",
+      "feature": "api:adsk.fusion.RectangularPatternFeature",
+      "parameters": {
+        "count": 2
+      }
+    }
+  ]
+}

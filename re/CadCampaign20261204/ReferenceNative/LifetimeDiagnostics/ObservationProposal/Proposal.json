@@ -1,0 +1,93 @@
+{
+  "status": "proposal_only_not_implemented_or_dispatched",
+  "scope": "one exact-owned diagnostic observation path after separate root authorization; native currently stopped",
+  "api_observations": {
+    "stages": [
+      "after exact-PID attachment",
+      "before first healthy control",
+      "after phase completion or failure",
+      "immediately before ExitApp"
+    ],
+    "read_only_fields": [
+      "GetProcessID()",
+      "StartupProcessCompleted",
+      "UserControl",
+      "UserControlBackground",
+      "CommandInProgress",
+      "Visible",
+      "GetDocumentCount()"
+    ],
+    "record_failures": "Per-getter HRESULT/type/message hash and explicit unknown state; never substitute false or overwrite original native failure",
+    "lifetime": "Use the existing application RCW only; do not obtain Frame, another active application or additional vendor object graphs"
+  },
+  "windows_observations": {
+    "identity_guards": [
+      "exact PID",
+      "captured creation time",
+      "session",
+      "executable identity"
+    ],
+    "bound": {
+      "maximum_windows": 256,
+      "maximum_child_depth": 8,
+      "maximum_samples": 64
+    },
+    "stages": [
+      "before exit request",
+      "after exit request during separately authorized bounded diagnostic wait"
+    ],
+    "fields": [
+      "window and owner handles",
+      "class name or hash",
+      "visible/enabled state",
+      "style flags",
+      "caption length/hash only"
+    ],
+    "privacy": "No raw titles, edit text, CAD content or unrelated-window records; filter owner PID before reading any window metadata",
+    "classification": "Record dialog class and disabled-owner observations separately; do not assert modal status from class name alone"
+  },
+  "preserved": [
+    "all source/manifest receipts",
+    "original exception and cleanup errors",
+    "owned-PID creation guard",
+    "ordinary default30s wait, bounded diagnostic180s only when explicitly selected, and exact-owned fallback",
+    "unrelated process invariants",
+    "mutex and native controls",
+    "failed historical runs and budgets"
+  ],
+  "forbidden": [
+    "native launch under this proposal",
+    "flag setters",
+    "document saves",
+    "dialog clicks or dismissal",
+    "activation or focus changes",
+    "global COM lookup",
+    "unrelated process or service actions",
+    "desktop/machine restart",
+    "blind retries"
+  ],
+  "exit": "A separately authorized, source-pinned diagnostic must return actual state observations before any recovery rule is proposed",
+  "native_calls": 0,
+  "proposed_source_paths": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs": "read only existing owned application primitive state into current native phase receipt before ExitApp; no additional RCW graph",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.ps1": "source-pinned diagnostic-only wait bound and exact-owned OS window observations before/after existing exit request; retain finalization/fallback/gates"
+  },
+  "diagnostic_exit_wait": {
+    "status": "proposal_only_no_implementation_or_dispatch",
+    "existing_seconds": 30,
+    "proposed_maximum_seconds": 180,
+    "selection": "separately authorized explicit diagnostic option only; ordinary default remains30s",
+    "timing": "monotonic elapsed seconds from owned exit request; observe at0,5,10,20,30,45,60,90,120,150,180s or process exit, at most11 wait samples",
+    "identity": "before every surviving-process/window observation verify original PID and creation time, executable and session; PID reuse stops observation with identity failure",
+    "fields": [
+      "elapsed_seconds",
+      "owned_process_alive",
+      "owned_creation_time_matches",
+      "bounded owned window metadata defined above"
+    ],
+    "normal_exit": "only actual original process exit with all existing source/unrelated/control gates can establish normal exit; finalizer success or vanished window is insufficient",
+    "timeout": "at180s retain current exact-owned forced fallback and failed cleanup outcome; preserve original native error and all prior failure receipts",
+    "scope": "distinguish delayed exit within30..180s from still alive at180s; neither observation proves a permanent hang or fixes its cause",
+    "no_budget_reset": true
+  }
+}

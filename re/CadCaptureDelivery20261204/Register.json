@@ -1,0 +1,31 @@
+{
+  "Id": "CadCampaignCaptureDelivery",
+  "Name": "Bounded capture/controller companion PR integration",
+  "Status": "checking",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "Runner": "OpenAI",
+  "Source": "re/CadCampaign20261204/DeliveryPreparation/ProposalManifest.json",
+  "Branch": "feat/cad-capture-controller-20261204",
+  "Dependencies": [
+    "CadCampaign20261204"
+  ],
+  "Scope": "Exact capture_controller partition only, fresh-main integration; root retains orchestration/planning and all publication",
+  "ExternalResource": "None; no CAD/native dispatch authorized",
+  "DeliveryPR": null,
+  "Exit": "Coherent capture-tool source closure on freshly verified main, preserved main contour instrumentation, relevant process/compile checks, concrete root handoff; no broader native qualification",
+  "Worktree": "/private/tmp/KitCadCaptureDelivery20261204",
+  "BaseRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "CaptureControllerSourceRevision": "ccf371266543a1f7affaac94a381a3b0646a79a3",
+  "ProjectSynchronization": "root-owned",
+  "TestedSource": "AcceptedPaths.json",
+  "Evidence": "ProcessChecks.json",
+  "Blockers": [
+    "root candidate commit required before canonical reference committed-source checks",
+    "automatic approval rejected PC source transfer and compile; pack untransferred and unexecuted"
+  ],
+  "CompletedFeatures": 0,
+  "NativeCalls": 0,
+  "SourceGuard": "unchanged",
+  "Handoff": "Handoff.md"
+}
