@@ -1651,5 +1651,5 @@ The root task owns the desktop oracle; this child performs offline replay only.
 Project item `PVTI_lADOFJcHKs4BtfoKzhOh_zs` is In Progress with the assigned agent and OpenAI runner.
 Scope: stage the report, bind case and archive identities, expose bounded name/depth comparisons and retain every unproven acceptance requirement.
 The exit requires revision-bound real worker process coverage, fresh capture artifact replay, current PR CI and configured review.
-The [change entry](../../Changes/Research/Readers/CatalogueNativeEvidenceBinding.md) and [evidence record](../../../re/solidworks/CatalogueEvidence/Findings.md) retain the limits.
+The [change entry](../../Changes/Research/Readers/Catalogue/CatalogueNativeEvidenceBinding.md) and [evidence record](../../../re/solidworks/CatalogueEvidence/Findings.md) retain the limits.
 B02–B05 and all unsupported native semantics remain open; no production support boundary changes.

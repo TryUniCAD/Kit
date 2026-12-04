@@ -45,5 +45,5 @@ Eleven process cases exercise the actual decoder worker with retained native inp
 They cover observation attachment, wrong case, source digest, missing observations, duplicate cases, oversized reports, structural limits, artifact mismatch and conflicting verification mode.
 Two additional cases retain ambiguous names and contradictory primary depths as unresolved findings.
 The contract fixture explicitly has no independent native qualification.
-Actual capture replay results are recorded in the [research evidence](../../../../re/solidworks/CatalogueEvidence/Findings.md).
+Actual capture replay results are recorded in the [research evidence](../../../../../re/solidworks/CatalogueEvidence/Findings.md).
 Remote PR CI, configured review and merge-group acceptance remain separate requirements.

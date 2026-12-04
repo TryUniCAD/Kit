@@ -14,7 +14,7 @@ Filenames repeat across cases, so a report-wide filename lookup can attach obser
 
 ## Workaround
 
-Use the [bound report reader](../../../Changes/Research/Readers/CatalogueNativeEvidenceBinding.md) for newly submitted jobs or isolated offline replay.
+Use the [bound report reader](../../../../Changes/Research/Readers/Catalogue/CatalogueNativeEvidenceBinding.md) for newly submitted jobs or isolated offline replay.
 It selects the accepted bundle case before matching archive names and hashes.
 The report has a 16 MiB bound and the existing structural limits.
 Keep all comparison discrepancies and native-only gaps.
