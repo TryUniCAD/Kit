@@ -6,7 +6,7 @@ Start the SOLIDWORKS catalogue programme with a trusted checkout, a pinned catal
 kit run --root $checkout solidworks --programme --directory $run --catalogue $catalogue --solidworks-sha256 $catalogueHash
 ```
 
-The programme runs the existing catalogue scheduler with a 3600-second work budget per chunk. A chunk can finish early when the scheduler runs out of eligible work. The next chunk resumes the same catalogue ledger with its prerequisites, worker results, and receipts. The existing catalogue options configure native workers, authoring, resources, and offline worker limits.
+The programme starts draining the active catalogue chunk after 3600 seconds. A chunk can finish early when the scheduler runs out of eligible work, or run longer while active jobs finish. The next chunk resumes the same catalogue ledger with its prerequisites, worker results, and receipts. The existing catalogue options configure native workers, authoring, resources, and offline worker limits.
 
 ```powershell
 kit run --root $checkout solidworks --programme --directory $run --pause
@@ -14,7 +14,7 @@ kit run --root $checkout solidworks --programme --directory $run --resume
 kit run --root $checkout solidworks --programme --directory $run --stop
 ```
 
-Pause and stop drain active operations and prevent the programme from starting another chunk. Pause can be resumed with the original checkout and run directory. Stop closes that programme. Completed coverage, a failed chunk, or repeated incomplete work without progress also ends the run. The programme directory contains each chunk's receipt and a hashed copy of the catalogue report. The live worker logs and ledger are in its `Catalogue` subdirectory.
+Pause and stop drain active operations and prevent the programme from starting another chunk. Pause can be resumed with the original checkout and run directory. Stop closes that programme. Completed coverage, a failed chunk, or repeated early completion without progress also ends the run. The programme directory contains each chunk's receipt and a hashed copy of its authenticated catalogue report. Resume recovers the latest sealed receipt if the process stopped before updating the current status. The live worker logs and ledger are in its `Catalogue` subdirectory.
 
 The same CLI can start an independent desktop reader/writer batch using source, template, and depth arguments.
 

@@ -36,7 +36,10 @@ def ResearchArgs(
         ):
             raise ValueError("Set research --root once, before the tool name")
         Arguments = ["--root", str(RootPath), *Arguments]
-        if Options.Command != "run" and Options.ResearchTool in ("solidworks", "fusion"):
+        if Options.Command != "run" and Options.ResearchTool in (
+            "solidworks",
+            "fusion",
+        ):
             if (
                 not Options.Offline
                 and "--help" not in Arguments

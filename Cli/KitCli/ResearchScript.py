@@ -13,7 +13,12 @@ def IsProgramme(Options: CliOptions) -> bool:
     Names = {Value.partition("=")[0] for Value in Options.ToolArgs}
     if "--programme" in Names:
         return True
-    if Names & {"--input", "--catalogue", "--solidworks-catalogue", "--fusion-catalogue"}:
+    if Names & {
+        "--input",
+        "--catalogue",
+        "--solidworks-catalogue",
+        "--fusion-catalogue",
+    }:
         return False
     return bool(Names & {"--source", "--template", "--depth-mm"})
 

@@ -14,6 +14,7 @@ from Supervisor import lock
 PLAN = "ProgrammeCataloguePlan.json"
 RESULT = "ProgrammeCatalogueResult.json"
 REQUEST = "ProgrammeCatalogueControl.json"
+STOP = "ProgrammeCatalogueStop.json"
 
 
 def read(path):
@@ -31,7 +32,14 @@ def revision(root):
 
 
 def request(directory, action):
-    write_private(directory / REQUEST, {"action": action})
+    write_private(directory / (STOP if action == "stop" else REQUEST), {"action": action})
+
+
+def requested_action(directory):
+    if (directory / STOP).exists():
+        return "stop"
+    control = directory / REQUEST
+    return read(control)["action"] if control.exists() else None
 
 
 def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory):
@@ -40,10 +48,11 @@ def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory):
     command = [
         sys.executable, "-B", str(root / "re/automation/InferenceGrid/RunFeatureCatalogue.py"),
         "--directory", str(catalogue), "--batch-format", "solidworks",
-        "--max-seconds", str(seconds), *arguments,
+        "--max-seconds", "86400", *arguments,
     ]
     log_path = directory / f"CatalogueChunk{chunk:06}.log"
     started = time.monotonic()
+    budget_reached = False
     with log_path.open("xb") as log:
         with subprocess.Popen(
             command, cwd=invocation_directory, stdin=subprocess.DEVNULL, stdout=log,
@@ -52,16 +61,17 @@ def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory):
         ) as child:
             while True:
                 try:
-                    if (directory / REQUEST).exists() and catalogue.is_dir() and not pause_file.exists():
+                    budget_reached = budget_reached or time.monotonic() - started >= seconds
+                    if (budget_reached or requested_action(directory)) and catalogue.is_dir() and not pause_file.exists():
                         write_private(pause_file, {"paused": True})
                     exit_code = child.wait(timeout=1)
                     break
                 except subprocess.TimeoutExpired:
                     continue
                 except KeyboardInterrupt:
-                    if not (directory / REQUEST).exists():
+                    if not requested_action(directory):
                         request(directory, "pause")
-    return exit_code, round(time.monotonic() - started, 3)
+    return exit_code, round(time.monotonic() - started, 3), budget_reached
 
 
 def progress_signature(report):
@@ -74,17 +84,70 @@ def progress_signature(report):
     }}
 
 
-def chunk_report(directory, plan_hash, chunk, exit_code, elapsed):
+def child_report(directory, chunk, exit_code):
     source = directory / "Catalogue" / "CatalogueResult.json"
-    data = source.read_bytes() if source.is_file() else None
+    log_path = directory / f"CatalogueChunk{chunk:06}.log"
+    if exit_code not in (0, 2) or not source.is_file():
+        return None, {}
+    data = source.read_bytes()
+    report = json.loads(data)
+    with log_path.open(encoding="utf-8") as log:
+        published = json.load(log)
+    if published.pop("result", None) != str(source) or published != report:
+        raise ValueError(f"catalogue chunk {chunk} report differs from the child result")
+    return data, report
+
+
+def latest_result(directory, plan_hash):
+    result_path = directory / RESULT
+    result = read(result_path) if result_path.exists() else None
+    if result is not None and result.get("plan_sha256") != plan_hash:
+        raise ValueError("catalogue programme result does not match its saved plan")
+    receipts = sorted(directory.glob("CatalogueChunk*Receipt.json"))
+    if not receipts:
+        return result
+    receipt = read(receipts[-1])
+    index = receipt["chunk"]
+    snapshot = receipt["catalogue_result"]
+    if (
+        receipt.get("schema") != 1 or receipt.get("plan_sha256") != plan_hash
+        or receipts[-1].name != f"CatalogueChunk{index:06}Receipt.json"
+        or (snapshot is None and receipt["catalogue_result_sha256"] is not None)
+        or (snapshot is not None and (
+            snapshot != f"CatalogueChunk{index:06}.json"
+            or sha256((directory / snapshot).read_bytes()) != receipt["catalogue_result_sha256"]
+        ))
+    ):
+        raise ValueError("catalogue programme receipt or snapshot does not match its saved plan")
+    if result is None or result.get("chunk", 0) < index:
+        write_private(result_path, receipt)
+        return receipt
+    if result.get("chunk", 0) != index or any(
+        result.get(key) != value for key, value in receipt.items() if key != "status"
+    ):
+        raise ValueError("catalogue programme result differs from its latest sealed receipt")
+    if result["status"] != receipt["status"] and result["status"] not in {"paused", "stopped"}:
+        raise ValueError("catalogue programme result has an inconsistent status")
+    return result
+
+
+def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached):
+    error = None
+    try:
+        data, report = child_report(directory, chunk, exit_code)
+    except (OSError, ValueError, TypeError) as failure:
+        data, report = None, {}
+        error = str(failure)
     published_digest = sha256(data) if data is not None else None
-    report = json.loads(data) if data is not None else {}
-    if exit_code not in (0, 2) or report.get("status") not in {"paused", "coverage_incomplete", "completed"}:
+    action = requested_action(directory)
+    if report.get("status") not in {"paused", "coverage_incomplete", "completed"}:
         status = "failed"
     elif report["status"] == "completed":
         status = "completed"
-    elif (directory / REQUEST).exists():
-        status = {"pause": "paused", "stop": "stopped"}[read(directory / REQUEST)["action"]]
+    elif action is not None:
+        status = {"pause": "paused", "stop": "stopped"}[action]
+    elif budget_reached and report["status"] == "paused":
+        status = "coverage_incomplete"
     else:
         status = report["status"]
     snapshot = None
@@ -94,9 +157,11 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed):
     record = {
         "schema": 1, "plan_sha256": plan_hash, "chunk": chunk, "status": status,
         "catalogue_status": report.get("status"), "catalogue_exit_code": exit_code,
-        "elapsed_seconds": elapsed, "catalogue_result": snapshot,
+        "elapsed_seconds": elapsed, "budget_reached": budget_reached,
+        "catalogue_result": snapshot,
         "catalogue_result_sha256": published_digest,
         "progress_sha256": sha256(json.dumps(progress_signature(report), sort_keys=True).encode()),
+        **({"error": error} if error else {}),
     }
     return record
 
@@ -137,13 +202,14 @@ def main(root, directory, seconds, arguments, resume, pause, stop):
             catalogue = directory / "Catalogue"
             if catalogue.is_dir():
                 write_private(catalogue / "CataloguePause.json", {"paused": True})
-            return {"status": "stopping" if stop else "pausing", "directory": str(directory)}
-        previous = read(result_path) if result_path.exists() else None
-        if previous is not None and previous.get("plan_sha256") != plan_hash:
-            raise ValueError("catalogue programme result does not match its saved plan")
+            return {
+                "status": "stopping" if requested_action(directory) == "stop" else "pausing",
+                "directory": str(directory),
+            }
+        previous = latest_result(directory, plan_hash)
         if previous is not None and previous.get("status") in {"completed", "stopped"}:
             return previous
-        if request_path.exists() and read(request_path)["action"] == "stop":
+        if requested_action(directory) == "stop":
             result = {**(previous or {}), "plan_sha256": plan_hash, "status": "stopped", "directory": str(directory)}
             write_private(result_path, result)
             return result
@@ -157,19 +223,19 @@ def main(root, directory, seconds, arguments, resume, pause, stop):
             (int(path.stem.removeprefix("CatalogueChunk")) for path in directory.glob("CatalogueChunk*.log")),
             default=0,
         )
-        while not request_path.exists():
+        while requested_action(directory) is None:
             if revision(root) != plan["source_revision"]:
                 raise ValueError("catalogue programme checkout changed during execution")
             print(f"solidworks catalogue chunk {chunk} started", file=sys.stderr, flush=True)
-            exit_code, elapsed = run_chunk(
+            exit_code, elapsed, budget_reached = run_chunk(
                 root, directory, plan["chunk_seconds"], cmd_args, chunk,
                 plan["invocation_directory"],
             )
-            record = chunk_report(directory, plan_hash, chunk, exit_code, elapsed)
+            record = chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached)
             if (
                 record["status"] == "coverage_incomplete" and previous
-                and elapsed < plan["chunk_seconds"]
-                and record["progress_sha256"] == previous["progress_sha256"]
+                and not budget_reached
+                and record["progress_sha256"] == previous.get("progress_sha256")
             ):
                 record["status"] = "blocked"
             record["directory"] = str(directory)
@@ -181,7 +247,7 @@ def main(root, directory, seconds, arguments, resume, pause, stop):
             previous = record
             cmd_args = ["--resume"]
             chunk += 1
-        action = read(request_path)["action"]
+        action = requested_action(directory)
         result = {**(previous or {}), "plan_sha256": plan_hash, "status": "stopped" if action == "stop" else "paused", "directory": str(directory)}
         write_private(result_path, result)
         return result

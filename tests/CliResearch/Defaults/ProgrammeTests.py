@@ -21,9 +21,7 @@ def CheckProgramme(TmpPath: FilePath, Arguments: tuple[str, ...]) -> None:
     ScriptPath = Checkout / "re/automation/EncoderRoundTrip/Programme.py"
     ScriptPath.parent.mkdir()
     _ = ScriptPath.write_text(
-        "import json, sys\n"
-        "print(json.dumps(sys.argv[1:]))\n"
-        "raise SystemExit(7)\n",
+        "import json, sys\nprint(json.dumps(sys.argv[1:]))\nraise SystemExit(7)\n",
         encoding="utf-8",
     )
     Reply = ShortcutCli(
