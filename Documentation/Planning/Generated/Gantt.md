@@ -209,7 +209,7 @@ flowchart LR
   SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
   SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
   A14 --> SavedEditReaderRepair
-  A04-MidplaneTermination["A04-MidplaneTermination: Preserve established midplane termination in the public SOLIDWORKS reader"]
+  A04-MidplaneTermination["A04-MidplaneTermination: Preserve midplane reader intent"]
   A04 --> A04-MidplaneTermination
 ```
 

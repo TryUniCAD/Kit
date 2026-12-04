@@ -345,7 +345,7 @@
 <text x="16" y="3952">SavedEditReaderRepair · Repair native saved blind prism reader</text>
 <text x="16" y="3966" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="820.0" y="3941" width="62.0" height="22" rx="2" fill="#9b773f"><title>SavedEditReaderRepair: Full contract and unresolved scope retained in History</title></rect>
-<text x="16" y="3988">A04-MidplaneTermination · Preserve established midplane termination in the …</text>
-<text x="16" y="4002" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="750.0" y="3977" width="62.0" height="22" rx="2" fill="#9b773f"><title>A04-MidplaneTermination: Source-bound held-out comparisons, four public-reader integration cases, current-revision CI and configured review</title></rect>
+<text x="16" y="3988">A04-MidplaneTermination · Preserve midplane reader intent</text>
+<text x="16" y="4002" fill="#66615b" font-size="10">checking · Codex</text>
+<rect x="750.0" y="3977" width="62.0" height="22" rx="2" fill="#9b773f"><title>A04-MidplaneTermination: Source comparisons, SDK replay, CI and review</title></rect>
 </g></svg>

@@ -44,6 +44,7 @@ def TestMidRead(IndexValue: int) -> None:
     assert Feature.attributes["end_condition"] == ExtrudeEnd.MID_PLANE.value
     assert Definition.length is not None
     assert Definition.length.unit == "mm"
+    assert isinstance(Definition.length.value, (int, float))
     assert IsClose(
         Definition.length.value,
         Evidence["native_depth_mm"],

@@ -94,7 +94,7 @@
     {
       "ScopeId": "sw:family:extrude:midplane-extrude",
       "TaskId": "A04-MidplaneTermination",
-      "Boundary": "Established termination code 6 and symmetric public-reader projection only; existing broader family ownership and acceptance remain unchanged",
+      "Boundary": "Code 6 and symmetry only; broader ownership unchanged",
       "Stages": {
         "decode": {
           "Status": "active",
