@@ -34,7 +34,11 @@ The separate `kit research` commands retain their existing behavior.
 Four process checks passed against a disposable revision-pinned catalogue child.
 They cover desktop defaults, explicit host precedence, offline mode and missing-host refusal.
 The desktop-host bytes remained unchanged and the private copy selected `fresh_process`.
-Installed CLI checks and current-head remote CI and review remain pending.
+Nine installed CLI process cases passed for programme routing, explicit-root spelling and malformed-preset recovery.
+The real offline catalogue continued through multiple chunks and stopped through its durable control command.
+Changed-path rationale policy checks passed for all three changed test modules.
+These checks ran against implementation revision `c307264803814e45d9a15dff4157aff83c42b21b`.
+Current-head remote CI and review remain pending.
 No native application was launched for this startup repair.
 This change does not establish CAD acceptance or resolve unavailable feature recipes.
 

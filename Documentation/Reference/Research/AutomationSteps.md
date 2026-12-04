@@ -6,9 +6,12 @@ Task `A08c-SolidworksProgrammeDefaults` is active, owned by Codex on `codex/expl
 It depends on PR #468 and changes only modern programme startup defaults.
 The scope preserves explicit-root preset bypass, legacy routing, source batches and durable controls.
 Automatic desktop authoring uses a private fresh-process host copy; explicit hosts retain precedence.
-Four disposable catalogue process checks passed without native application execution.
+Four disposable catalogue process checks and ten installed CLI cases passed at `c307264803814e45d9a15dff4157aff83c42b21b`.
+The installed cases include real offline chunk continuation and durable stop.
+No native application was launched for these checks.
 The exit requires installed-command process evidence, current-head CI and configured approval.
-Delivery PR and live project synchronization remain pending.
+The live project draft `A08c-SolidworksProgrammeDefaults` records Codex and Local Codex with In Progress status.
+Delivery PR and remote acceptance remain pending.
 See [the change entry](../../Changes/Research/Encoder/Desktop/SolidworksProgrammeNativeDefaults.md).
 
 Task `A08c-SolidworksContinuousProgramme` is checking, owned by Stephen316 through Codex.
