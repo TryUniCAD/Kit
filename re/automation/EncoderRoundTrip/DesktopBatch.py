@@ -92,6 +92,8 @@ def complete_trial(trial, report, evidence, indexes, points, original):
         report["cases"][idx].get("full_semantics_verified") and report["cases"][idx]["status"] == "passed"
         for idx in indexes
     )
+    checks = []
+    candidates = {}
     for role, idx, depth in zip(
         ("native", "native_edit", *ROLES),
         indexes,
@@ -99,19 +101,41 @@ def complete_trial(trial, report, evidence, indexes, points, original):
         strict=True,
     ):
         obs = ReadJson(evidence / f"case-{idx}-measurement.json")
-        (body,) = obs["rebuilt"]["bodies"]
+        bodies = obs["rebuilt"]["bodies"]
         pred = expected_profile(points, depth / 1000)
-        if (
-            not math.isclose(body["volume_mm3"], pred["volume_m3"] * 1e9, rel_tol=1e-9, abs_tol=1e-6)
-            or not all(
-                math.isclose(a, b * 1000, rel_tol=1e-9, abs_tol=1e-6)
-                for a, b in zip(body["center_mm"], pred["centre_of_mass_m"], strict=True)
+        expected = {
+            "volume_mm3": pred["volume_m3"] * 1e9,
+            "center_mm": [v * 1000 for v in pred["centre_of_mass_m"]],
+            **{k: pred[k] for k in ("faces", "edges", "vertices")},
+        }
+        measured = [{k: body[k] for k in expected} for body in bodies]
+        geometry_matches = len(measured) == 1
+        if geometry_matches:
+            body = measured[0]
+            geometry_matches = (
+                math.isclose(body["volume_mm3"], expected["volume_mm3"], rel_tol=1e-9, abs_tol=1e-6)
+                and len(body["center_mm"]) == len(expected["center_mm"])
+                and all(
+                    math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-6)
+                    for a, b in zip(body["center_mm"], expected["center_mm"], strict=True)
+                )
+                and all(body[k] == expected[k] for k in ("faces", "edges", "vertices"))
             )
-            or (body["faces"], body["edges"], body["vertices"])
-            != (len(points) + 2, len(points) * 3, len(points) * 2)
-        ):
-            raise ValueError("independent prism measurements differ")
-        if role in ROLES and passed:
+        checks.append(
+            {
+                "role": role,
+                "case": idx,
+                "matched": geometry_matches,
+                "expected": expected,
+                "measured_bodies": measured,
+            }
+        )
+        if role in ROLES:
+            candidates[role] = obs
+    WriteJson(directory / "IndependentChecks.json", checks)
+    passed = passed and all(check["matched"] for check in checks)
+    if passed:
+        for role, obs in candidates.items():
             path = directory / (role + "-measurement.json")
             receipt = {
                 k: written[k] for k in ("application", "sdk_revision", "source_sha256", "run_fingerprint")
