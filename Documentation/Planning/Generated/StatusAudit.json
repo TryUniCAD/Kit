@@ -92,6 +92,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:midplane-extrude",
+      "TaskId": "A04-MidplaneTermination",
+      "Boundary": "Code 6 and symmetry only; broader ownership unchanged",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a04-midplanetermination-established-midplane-projection",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",

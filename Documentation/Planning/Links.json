@@ -4,6 +4,18 @@
   "MainRevision": "3f01994a50d643e08ce4ff7d1cc607d265cfbd7a",
   "ScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:midplane-extrude",
+      "TaskId": "A04-MidplaneTermination",
+      "Boundary": "Code 6 and symmetry only; broader ownership unchanged",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a04-midplanetermination-established-midplane-projection",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
@@ -2560,6 +2572,17 @@
       "Verification": "147.7/h (24/24), 48/64 retained, 4/4 retry; re/automation/Acceptance/DesktopReaderWriter20261204",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"
+    },
+    {
+      "Id": "A04-MidplaneTermination",
+      "Name": "Preserve midplane reader intent",
+      "Status": "checking",
+      "Owner": "Codex",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A04"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Exit": "Source comparisons, SDK replay, CI and review",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/469"
     }
   ],
   "Dependencies": {

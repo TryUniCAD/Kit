@@ -141,6 +141,7 @@ from convert.adapters.solidworks.Container.Format import (
     SOLID_BODY_FEATURE_TYPES as SolidBodyFeatureTypes,
     SUFFIX_BY_FORMAT_ID as SuffixByFormatId,
 )
+from convert.adapters.solidworks.Core.Extrusion.ReadEndMode import ReadEndMode
 from convert.adapters.solidworks.Core.FeatureKindByNative import KFeatureKindByNative
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BuildRevolve import BuildRevolve as BuildRevolve
@@ -3808,6 +3809,7 @@ def OperationAttrs(Operation: NativeOperation) -> dict[str, object]:
         "mode": Operation.mode,
     }
     if Operation.length_mm is not None:
+        EndMode = ReadEndMode(Operation.termination_code)
         Result.update(
             {
                 "length_mm": Operation.length_mm,
@@ -3818,9 +3820,9 @@ def OperationAttrs(Operation: NativeOperation) -> dict[str, object]:
                     else 1
                 ),
                 "end_condition": (
-                    "blind"
-                    if Operation.termination_code == 0
-                    else f"native:{Operation.termination_code}"
+                    EndMode.value
+                    if isinstance(EndMode, ExtrusionEndCondition)
+                    else EndMode
                 ),
             }
         )
@@ -3921,10 +3923,9 @@ def BuildExtrude(Operation: NativeOperation | None) -> ExtrusionFeature | None:
         return None
     return ExtrusionFeature(
         length=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm"),
-        end_condition=(
-            ExtrusionEndCondition.BLIND
-            if Operation.termination_code == 0
-            else f"native:{Operation.termination_code}"
+        end_condition=ReadEndMode(Operation.termination_code),
+        symmetric=(
+            ReadEndMode(Operation.termination_code) == ExtrusionEndCondition.MID_PLANE
         ),
         reversed=Operation.kind == "cut" or IsBossReversed(Operation),
         second_length=(

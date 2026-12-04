@@ -1660,3 +1660,25 @@ Use the [desktop batch command](../../Changes/Research/Encoder/SolidworksDesktop
 Use `--source-cache on` when trials decode identical input bytes in the same campaign. Use `--preparation-schedule streamed` to release each trial after both controls and both writer files are ready. The separate `--native-schedule` option controls editor and fresh-verifier overlap. [Cache measurements](../../Changes/Research/Encoder/Desktop/CampaignSourceDecodeReuse.md) · [Streamed preparation](../../Changes/Research/Encoder/Desktop/StreamedDesktopPreparation.md) · [Native scheduling results](../../Changes/Research/Encoder/Desktop/StaggeredDesktopVerification.md)
 
 Use `--record-recovery` on the original campaign to retain the evidence needed for a selective retry. A closed partial campaign can retry eligible transient failures in a fresh output directory. Each retried trial earns new native observations and both writer receipts. [Retained groups](../../Changes/Research/Encoder/Desktop/RetainedDesktopVerificationGroups.md) · [Retry command](../../Changes/Research/Encoder/Desktop/TargetedDesktopVerificationRetries.md)
+
+## A04-MidplaneTermination: established midplane projection
+
+Task `A04-MidplaneTermination` is checking, owned by Codex on
+`codex/solidworks-catalogue-gap-repair`.
+Scope: normalize the established extrusion termination code 6 as `mid_plane`
+and retain symmetric intent in the public reader and operation attributes.
+Dependencies: the existing native end-condition map and two independent
+fresh-process catalogue captures from 2026-12-04.
+Delivery is [PR #469](https://github.com/TryUniCAD/Kit/pull/469).
+The bounded exit requires source-bound held-out comparisons, public-reader
+integration coverage, current-revision CI and configured review.
+Sixteen native archive observations match the candidate termination and depth.
+The four archived integration cases pass with the candidate source path.
+The baseline reports `native:6` and `symmetric: false` for all sixteen.
+See the [change entry](../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md)
+and [research evidence](../../../re/solidworks/CatalogueEndModes/README.md).
+Full portable semantics, independent acceptance wiring, and native target
+conversion remain open. No production writer boundary changes.
+The [midplane family project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhMcXs4)
+remains owned by the existing CadCampaign20261204 agent.
+The separate reader child is [in progress](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhOhlFU).

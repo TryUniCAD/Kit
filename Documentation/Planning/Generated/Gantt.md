@@ -211,6 +211,8 @@ flowchart LR
   A14 --> SavedEditReaderRepair
   SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
+  A04-MidplaneTermination["A04-MidplaneTermination: Preserve midplane reader intent"]
+  A04 --> A04-MidplaneTermination
 ```
 
 Source gates and detailed child prerequisites remain binding.
