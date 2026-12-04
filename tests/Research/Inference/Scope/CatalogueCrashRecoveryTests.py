@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 from hashlib import sha256 as HashBytes
 from importlib import import_module as ImportModule
 from json import dumps as EncodeJson, loads as DecodeJson
@@ -6,9 +7,9 @@ from os import environ as ProcessEnv
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import argv as Arguments, executable as PythonBinary
+from tempfile import TemporaryDirectory
 
 from pytest import mark as MarkTests, raises as ExpectError
-
 
 # the test subprocess resolves the checkout under verification even inside a shard
 KRepoRoot = FilePath(__file__).resolve().parents[4]
@@ -21,14 +22,16 @@ def MakeGroup(RootPath: FilePath, Recipe: str) -> tuple[FilePath, list[dict[str,
     Configuration = Output / "ConfiguredCase.json"
     _ = Configuration.write_text(EncodeJson({"recipe": Recipe}), encoding="utf-8")
     Manifest = RootPath / f"{Recipe}.json"
-    Rows = [{"output": str(Output), "configuration": str(Configuration)}]
-    _ = Manifest.write_text(EncodeJson({"schema": 1, "cases": Rows}), encoding="utf-8")
-    return Manifest, Rows
+    CaseRows = [{"output": str(Output), "configuration": str(Configuration)}]
+    _ = Manifest.write_text(
+        EncodeJson({"schema": 1, "cases": CaseRows}), encoding="utf-8"
+    )
+    return Manifest, CaseRows
 
 
 # counters stand in for admission planning while the phase peer exercises disk recovery
-def RetainedCount(Rows: list[dict[str, str]], PhaseName: str) -> int:
-    return 1 + len(Rows) * (1 if PhaseName == "first" else 6)
+def RetainedCount(CaseRows: list[dict[str, str]], PhaseName: str) -> int:
+    return 1 + len(CaseRows) * (1 if PhaseName == "first" else 6)
 
 
 # byte comparisons distinguish kept author evidence from deliberate recapture
@@ -51,7 +54,9 @@ def InspectRetry(
     Manifest = DecodeJson((Archive / "Recovery.json").read_bytes())
     for Failure in Manifest["failures"]:
         Lifetime = FilePath(Failure["folder"]) / "Lifetime.json"
-        assert Failure["lifetime_sha256"] == HashBytes(Lifetime.read_bytes()).hexdigest()
+        assert (
+            Failure["lifetime_sha256"] == HashBytes(Lifetime.read_bytes()).hexdigest()
+        )
 
 
 # failed second phase outputs must never reach the replacement verifier as existing files
@@ -90,6 +95,10 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
     Group = MakeGroup(RootPath, Recipe)
     Outcomes, Expected = {
         "AuthorCrash": (("crash", "success", "success"), ["first", "first", "second"]),
+        "Registration": (
+            ("registration", "success", "success"),
+            ["first", "first", "second"],
+        ),
         "Unchanged": (("success", "crash", "success"), ["first", "second", "second"]),
         "Changed": (
             ("success", "changed", "success", "success"),
@@ -97,9 +106,10 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
         ),
         "Exhaustion": (("crash", "crash", "crash"), ["first", "first", "first"]),
         "Unconfirmed": (("unconfirmed",), ["first"]),
+        "Validation": (("validation",), ["first"]),
     }[Recipe]
     Session = Peers.CrashSession(RootPath, Outcomes)
-    if Recipe in {"Exhaustion", "Unconfirmed"}:
+    if Recipe in {"Exhaustion", "Unconfirmed", "Validation"}:
         InspectRefusal(Session.AsSession(), Group, Recipe)
     else:
         Recovery.RunDesktopGroup(Session.AsSession(), Group, RetainedCount)
@@ -111,11 +121,17 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
 # recovery limits and uncertain process ownership must fail before another launch
 def InspectRefusal(Session: object, Group: object, Recipe: str) -> None:
     Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
-    Error = ValueError if Recipe == "Unconfirmed" else Recovery.DesktopGroupFailure
+    Error = {"Unconfirmed": ValueError, "Validation": RuntimeError}.get(
+        Recipe, Recovery.DesktopGroupFailure
+    )
     Message = (
         "confirmed owned process exit"
         if Recipe == "Unconfirmed"
-        else "exhausted three owned attempts"
+        else (
+            "nonretryable owned worker failure"
+            if Recipe == "Validation"
+            else "exhausted three owned attempts"
+        )
     )
     with ExpectError(Error, match=Message):
         Recovery.RunDesktopGroup(Session, Group, RetainedCount)
@@ -123,11 +139,20 @@ def InspectRefusal(Session: object, Group: object, Recipe: str) -> None:
 
 # subprocess isolation exercises the same imports as an operated catalogue checkout
 @MarkTests.parametrize(
-    "Recipe", ("AuthorCrash", "Unchanged", "Changed", "Exhaustion", "Unconfirmed")
+    "Recipe",
+    (
+        "AuthorCrash",
+        "Unchanged",
+        "Changed",
+        "Exhaustion",
+        "Unconfirmed",
+        "Registration",
+        "Validation",
+    ),
 )
-def TestRetryGroup(TmpPath: FilePath, Recipe: str) -> None:
+def TestRetryGroup(Recipe: str) -> None:
     Process = RunProcess(
-        [PythonBinary, "-B", str(FilePath(__file__).resolve()), str(TmpPath), Recipe],
+        [PythonBinary, "-B", str(FilePath(__file__).resolve()), Recipe],
         cwd=KRepoRoot,
         env={**ProcessEnv, "PYTHONPATH": str(KRepoRoot / "re/automation")},
         capture_output=True,
@@ -139,4 +164,19 @@ def TestRetryGroup(TmpPath: FilePath, Recipe: str) -> None:
 
 
 if __name__ == "__main__":
-    RunRecovery(FilePath(Arguments[1]), Arguments[2])
+
+    # fixed scenario names prevent process arguments from choosing filesystem paths
+    Selected = {
+        NameValue: NameValue
+        for NameValue in (
+            "AuthorCrash",
+            "Unchanged",
+            "Changed",
+            "Exhaustion",
+            "Unconfirmed",
+            "Registration",
+            "Validation",
+        )
+    }[Arguments[1]]
+    with TemporaryDirectory(prefix="CatalogueRecovery") as Temporary:
+        RunRecovery(FilePath(Temporary), Selected)

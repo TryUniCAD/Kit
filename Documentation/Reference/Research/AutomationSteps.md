@@ -1668,6 +1668,10 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 
 ## SOLIDWORKS desktop batch trials
 
+### A08c-CatalogueGroupRecovery
+
+Owner: Codex catalogue recovery agent, branch `codex/catalogue-group-recovery`. Status: active. Scope: bounded per-group/per-phase infrastructure retry, failed-output retention and hash-bound verifier recapture. Dependencies: PR 474 at `367e5f2000cc506ac3871aab7e569337c2f74e9e`, its desktop ownership/admission controls, and the parent-owned exclusive native oracle. Delivery: [PR 475](https://github.com/TryUniCAD/Kit/pull/475), stacked on PR 474. Exit: real process-boundary regression evidence, parent-owned native crash recovery with unchanged qualification guards, current-head CI and configured review. Five process scenarios passed against source `c901b57c447755e947837c30e67a68c7fa82cde4` with Windows Python 3.14.6 and pytest 9.1.1 in 6.26 seconds. Native recovery acceptance remains pending; no wider conversion milestone closes. [Change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueGroupRecovery.md).
+
 Use the [desktop batch command](../../Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md) to time native control builds, generation, independent edit-and-reopen checks, and handle-scoped force stops on the local Windows oracle.
 
 Use `--source-cache on` when trials decode identical input bytes in the same campaign. Use `--preparation-schedule streamed` to release each trial after both controls and both writer files are ready. The separate `--native-schedule` option controls editor and fresh-verifier overlap. [Cache measurements](../../Changes/Research/Encoder/Desktop/CampaignSourceDecodeReuse.md) · [Streamed preparation](../../Changes/Research/Encoder/Desktop/StreamedDesktopPreparation.md) · [Native scheduling results](../../Changes/Research/Encoder/Desktop/StaggeredDesktopVerification.md)

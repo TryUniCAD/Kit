@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 from hashlib import sha256 as HashBytes
 from importlib import import_module as ImportModule
 from json import dumps as EncodeJson
@@ -13,6 +14,7 @@ class CrashSession:
 
     # each group gets its own attempt sequence so accidental replay remains observable
     def __init__(self, RootPath: FilePath, Outcomes: tuple[str, ...]) -> None:
+        super().__init__()
         self.RootPath = RootPath
         self.Outcomes = Outcomes
         self.Phases: list[str] = []
@@ -31,34 +33,51 @@ class CrashSession:
         self.Phases.append(PhaseName)
         self.Attempts.append(Folder)
         Outcome = self.Outcomes[Index]
-        Inputs = (self.RootPath / Manifest.stem, Manifest.stem)
         Process = RunProcess(
             [
                 PythonBinary,
                 "-B",
                 str(FilePath(__file__).with_name("CataloguePhasePeer.py")),
-                str(Folder),
+                Folder.name,
                 PhaseName,
                 Outcome,
-                *map(str, Inputs),
             ],
+            cwd=self.RootPath / Manifest.stem,
             capture_output=True,
             check=False,
             timeout=15,
         )
-        Life = {
+        Lifetime = {
             "phase": PhaseName,
             "exit_observed": Outcome != "unconfirmed",
             "exit_code": Process.returncode,
             "manifest_sha256": HashBytes(Manifest.read_bytes()).hexdigest(),
             "planned_retained_documents": CountValue,
+            "unexpected_native_exit": Outcome not in {"registration", "validation"},
+            "native_exit_code": (
+                None
+                if Outcome in {"registration", "validation"}
+                else Process.returncode
+            ),
+            "worker_exit_code": Process.returncode,
+            "timed_out": False,
         }
-        _ = (Folder / "Lifetime.json").write_text(EncodeJson(Life), encoding="utf-8")
+        _ = (Folder / "Lifetime.json").write_text(
+            EncodeJson(Lifetime), encoding="utf-8"
+        )
         if Process.returncode == 1:
-            raise Recovery.DesktopPhaseFailure(Folder, Life)
+            Classifier = ImportModule(
+                "CaptureTools.Catalogue.SolidWorks.DesktopRetryKind"
+            )
+            RetryKind = Classifier.DesktopRetryKind(Lifetime, Process.stderr.decode())
+            if RetryKind is None and Outcome != "unconfirmed":
+                raise RuntimeError("nonretryable owned worker failure")
+            if Outcome == "registration":
+                assert RetryKind == "owned_registration_timeout"
+            raise Recovery.DesktopPhaseFailure(Folder, Lifetime)
         Process.check_returncode()
         _ = (Folder / f"{PhaseName}-owner.json").write_text(
-            EncodeJson(Life), encoding="utf-8"
+            EncodeJson(Lifetime), encoding="utf-8"
         )
         _ = (Folder / f"{PhaseName}-native.json").write_bytes(Process.stdout)
         return Folder
