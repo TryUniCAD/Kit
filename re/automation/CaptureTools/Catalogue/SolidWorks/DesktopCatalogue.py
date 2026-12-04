@@ -137,6 +137,51 @@ class CatalogueDesktop:
         return folder
 
 
+def RetainedCount(rows,phase):
+    if phase=="first":
+        return 1+len(rows)
+    count=1
+    for row in rows:
+        case=read_record(Path(row["configuration"]))
+        program=case["options"].get("program")
+        count+=2+len(program["edits"])+len(program["variants"]) if program else 6+len(case["parameters"])
+    return count
+
+
+def PlanDesktopGroups(root,manifest,size):
+    from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,memory_status,startup_estimates,workload_key
+    memory=memory_status()
+    def fits(rows):
+        for phase,operation in (("first","author"),("second","reopen")):
+            rss,commit=startup_estimates(workload_key(operation,RetainedCount(rows,phase)))
+            if memory["available_physical_bytes"]<MEMORY_RESERVE+rss or memory["available_commit_bytes"]<MEMORY_RESERVE+commit:
+                return False
+        return True
+    partitions=[]
+    for row in manifest["cases"]:
+        recipe=read_record(Path(row["configuration"]))["recipe"]
+        for rows,recipes in partitions:
+            if len(rows)<size and recipe not in recipes and fits([*rows,row]):
+                rows.append(row)
+                recipes.add(recipe)
+                break
+        else:
+            if not fits([row]):
+                write_private(root/"DesktopGroupPlan.json",{"status":"refused","headroom":memory,
+                    "reserve_bytes":MEMORY_RESERVE,"reason":"one catalogue case cannot fit initial verifier admission"})
+                raise ValueError("one catalogue case cannot fit initial native memory/commit headroom")
+            partitions.append(([row],{recipe}))
+    groups=[]
+    for index,(rows,_) in enumerate(partitions):
+        path=root/(f"DesktopGroup{index}.json")
+        write_private(path,{"schema":1,"cases":rows})
+        groups.append((path,rows))
+    write_private(root/"DesktopGroupPlan.json",{"status":"planned","headroom":memory,"reserve_bytes":MEMORY_RESERVE,
+        "requested_group_size":size,"groups":[{"manifest":path.name,"cases":len(rows),
+            "author_documents":RetainedCount(rows,"first"),"verifier_documents":RetainedCount(rows,"second")} for path,rows in groups]})
+    return groups
+
+
 def RunDesktopPhases(prepared,host):
     from ApplicationWorkers.SolidWorksAvailability import HoldMutex,IsSolidWorksRunning,OracleMutex
     from EncoderRoundTrip.DesktopCapacity import DesktopCapacity
@@ -144,21 +189,7 @@ def RunDesktopPhases(prepared,host):
     root=prepared["manifest"].parent
     began=time()
     manifest=read_record(prepared["manifest"])
-    groups=[]
-    partitions=[]
-    for row in manifest["cases"]:
-        recipe=read_record(Path(row["configuration"]))["recipe"]
-        for rows,recipes in partitions:
-            if len(rows)<size and recipe not in recipes:
-                rows.append(row)
-                recipes.add(recipe)
-                break
-        else:
-            partitions.append(([row],{recipe}))
-    for index,(rows,_) in enumerate(partitions):
-        path=root/(f"DesktopGroup{index}.json")
-        write_private(path,{"schema":1,"cases":rows})
-        groups.append((path,rows))
+    groups=PlanDesktopGroups(root,manifest,size)
     capacity=None
     completed=False
     try:
@@ -169,14 +200,7 @@ def RunDesktopPhases(prepared,host):
                 session=CatalogueDesktop(root,host,capacity)
                 def run(group,phase):
                     path,rows=group
-                    if phase=="first":
-                        retained=1+len(rows)
-                    else:
-                        retained=1
-                        for row in rows:
-                            case=read_record(Path(row["configuration"]))
-                            program=case["options"].get("program")
-                            retained+=2+len(program["edits"])+len(program["variants"]) if program else 6+len(case["parameters"])
+                    retained=RetainedCount(rows,phase)
                     folder=session.phase(path,phase,retained)
                     for row in rows:
                         for suffix in ("-owner.json","-native.json"):
