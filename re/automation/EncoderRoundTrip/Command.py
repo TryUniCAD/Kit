@@ -28,7 +28,11 @@ def main(argv=None):
     batch.add_argument("--source", type=Path, required=True)
     batch.add_argument("--output", type=Path, required=True)
     batch.add_argument("--template", type=Path, required=True)
-    batch.add_argument("--depth-mm", type=float, action="append", required=True)
+    trial_inputs = batch.add_mutually_exclusive_group(required=True)
+    trial_inputs.add_argument("--depth-mm", type=float, action="append")
+    trial_inputs.add_argument("--retry-from", type=Path, help="original closed partial desktop campaign")
+    batch.add_argument("--retry-sha256", help="expected SHA-256 of that campaign's terminal BatchResult.json")
+    batch.add_argument("--record-recovery", action="store_true", help="record a pinned plan and native attempt evidence for a later selective retry")
     batch.add_argument("--batch-size", type=int, help="trials per wave (up to 64)")
     batch.add_argument("--workers", type=int, help="maximum simultaneous working native instances (up to 32)")
     batch.add_argument("--files-per-builder", type=int)
@@ -66,13 +70,15 @@ def main(argv=None):
         if args.command == "attach-receipt":
             result = attach_receipt(args.output, args.role, args.receipt)
         elif args.command == "solidworks-batch":
+            if (args.retry_from is None) != (args.retry_sha256 is None):
+                parser.error("--retry-from and --retry-sha256 must be supplied together")
             from EncoderRoundTrip.DesktopBatch import run_batch
 
             result = run_batch(
                 ROOT,
                 args.source,
                 args.output,
-                args.depth_mm,
+                args.depth_mm or [],
                 args.template,
                 args.batch_size,
                 args.workers,
@@ -87,6 +93,9 @@ def main(argv=None):
                 native_schedule=args.native_schedule,
                 source_cache_mode=args.source_cache,
                 preparation_schedule=args.preparation_schedule,
+                record_recovery=args.record_recovery,
+                retry_from=args.retry_from,
+                retry_sha256=args.retry_sha256,
             )
         else:
             result = run_round_trip(

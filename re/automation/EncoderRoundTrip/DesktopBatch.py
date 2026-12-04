@@ -1,4 +1,5 @@
 from concurrent.futures import Future, ThreadPoolExecutor
+from contextlib import closing
 import hashlib
 import json
 import math
@@ -17,7 +18,7 @@ from EncoderRoundTrip.DesktopSourceCache import SourceDecodeCache
 from EncoderRoundTrip.DesktopReceipts import ReceiptReplayError, attach_desktop_receipts
 from EncoderRoundTrip.Solidworks import reconstruct
 from NativeAcceptance.DesktopCaseRejected import DesktopCaseRejected
-from NativeAcceptance.Records import FileHash, ReadBytes, WriteJson
+from NativeAcceptance.Records import FileHash, ReadBytes, ReadJson, WriteJson
 from NativeAcceptance.VerifyBatch import VerifyBatch
 from SolidworksReadClient import SolidworksReadClient
 from convert import open_document
@@ -226,6 +227,7 @@ def finalize_trials(trials, report, wave, points, original, *, began, verify_sec
                 outcome = {"status": "failed", "finalization_failure": f"{type(error).__name__}: {error}"}
         return {
             "trial": trial["trial"], "depth_mm": trial["depth_mm"], "verification_seconds": verify_seconds,
+            **({"local_trial": trial["local_trial"]} if "local_trial" in trial else {}),
             "total_seconds": time.monotonic() - began, "completed_at_epoch_seconds": time.time(),
             "batch": wave.name, **outcome,
         }
@@ -276,23 +278,31 @@ def ready_sample(output, path, digest):
         "path": str(path.relative_to(output)),
         "sha256": digest,
         "source_path": path,
-        "load": path.read_bytes,
+        "load": lambda: ReadBytes(path),
     }
 
 
-def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, schedule):
+def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, schedule, *, required_build=None):
     preparation = {}
+
+    def measure_stock(*args, **kwargs):
+        with closing(session.measure(*args, **kwargs)) as measured:
+            folder, result = next(measured)
+            if result["build"] != required_build:
+                raise ValueError("stock control build differs from the original desktop campaign")
+            yield folder, result
 
     def run_verification(samples, case_preparation):
         started = time.monotonic()
         report = VerifyBatch(
             root, "solidworks", samples, wave / "NativeVerification.json",
-            local_only=True, local_measure=session.measure, prepare_cases=case_preparation,
+            local_only=True, local_measure=session.measure if required_build is None else measure_stock,
+            prepare_cases=case_preparation,
             partial_desktop_cases=True,
         )
         return report, started, time.monotonic()
 
-    if schedule == "wave":
+    if schedule == "wave" and required_build is None:
         paths, timings = prepare(prepare_wave)
         samples = [
             ready_sample(output, path, trial["prepared_hashes"][path])
@@ -343,7 +353,12 @@ def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, sch
         preparation["started_epoch"] = time.time()
         error = RuntimeError("streamed producer exited without publishing every trial")
         try:
-            _, timings = prepare(prepare_streamed, on_trial=publish)
+            if schedule == "wave":
+                paths, timings = prepare(prepare_wave)
+                for index, trial_paths in enumerate(paths):
+                    publish(index, trial_paths, None)
+            else:
+                _, timings = prepare(prepare_streamed, on_trial=publish)
             if any(not futures[0].done() for futures in readiness):
                 raise error
             preparation["timings"] = timings
@@ -361,6 +376,8 @@ def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, sch
         # VerifyBatch starts this callback only after its healthy before control.
         with ThreadPoolExecutor(max_workers=1, thread_name_prefix="desktop-preparation") as pool:
             job = pool.submit(producer)
+            if schedule == "wave":
+                job.result()
             case_measures = prepare_cases(inputs)
             job.result()
             return case_measures
@@ -401,6 +418,9 @@ def run_batch(
     native_schedule="phased",
     source_cache_mode="on",
     preparation_schedule="wave",
+    record_recovery=False,
+    retry_from=None,
+    retry_sha256=None,
 ):
     if native_schedule not in ("staggered", "phased"):
         raise ValueError("native schedule must be staggered or phased")
@@ -408,6 +428,29 @@ def run_batch(
         raise ValueError("source cache must be on or off")
     if preparation_schedule not in ("wave", "streamed"):
         raise ValueError("preparation schedule must be wave or streamed")
+    if (retry_from is None) != (retry_sha256 is None):
+        raise ValueError("desktop retry requires both the original campaign and its BatchResult SHA-256")
+    if retry_from is not None and (depths or record_recovery):
+        raise ValueError("desktop retry selects its own depths and uses its original campaign ledger")
+    start = time.monotonic()
+    retry_plan = None
+    if retry_from is not None:
+        from EncoderRoundTrip.DesktopRecovery import plan_desktop_recovery
+
+        template = template.resolve(strict=True)
+        source = source.resolve(strict=True)
+        output = output.resolve()
+        retry_from = Path(retry_from).resolve(strict=True)
+        if output.is_relative_to(retry_from) or retry_from.is_relative_to(output):
+            raise ValueError("desktop retry output must be disjoint from the original campaign")
+        retry_plan = plan_desktop_recovery(root, retry_from, source, template, retry_sha256)
+        if not retry_plan["retry_trials"]:
+            raise ValueError("no desktop trials have a proven transient failure")
+        depths = [item["depth_mm"] for item in retry_plan["retry_trials"]]
+        trial_numbers = [item["trial"] for item in retry_plan["retry_trials"]]
+    else:
+        depths = list(depths or ())
+        trial_numbers = list(range(1, len(depths) + 1))
     batch_size = min(len(depths), 64) if batch_size is None else batch_size
     workers = min(32, max(2, batch_size)) if workers is None else workers
     if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 64 and 1 <= workers <= 32 and 1 <= attempts <= 3):
@@ -438,20 +481,31 @@ def run_batch(
         raise ValueError("depths must be finite and positive")
     if not math.isfinite(launch_offset) or not 0 <= launch_offset <= 60:
         raise ValueError("launch offset must be between zero and sixty seconds")
-    start = time.monotonic()
     if sys.platform != "win32":
         raise ValueError("desktop batches require a licensed Windows SOLIDWORKS host")
     tooling = str(root / "re/tooling/sw2026")
     if tooling not in sys.path:
         sys.path.insert(0, tooling)
-    template = template.resolve(strict=True)
-    source = source.resolve(strict=True)
-    output = output.resolve()
+    if retry_plan is None:
+        template = template.resolve(strict=True)
+        source = source.resolve(strict=True)
+        output = output.resolve()
+    if record_recovery:
+        from EncoderRoundTrip.DesktopRecovery import begin_recovery_wave, seal_recovery_wave
+
     with HoldMutex(OracleMutex) as held:
         if not held or IsSolidWorksRunning():
             raise ValueError("desktop already has a SOLIDWORKS owner")
         output.mkdir(parents=True, exist_ok=False)
         rel, points, original, source_sha256 = source_plan(root, source, output)
+        corpus_sha256 = FileHash(output / "Corpus.json")
+        if retry_plan is not None and (
+            source_sha256 != retry_plan["source_sha256"]
+            or ReadJson(output / "Corpus.json")["source_revision"] != retry_plan["source_revision"]
+            or FileHash(template) != retry_plan["template_sha256"]
+            or corpus_sha256 != retry_plan["corpus_sha256"]
+        ):
+            raise ValueError("desktop retry source, template or SDK revision differs from its plan")
         from EncoderRoundTrip.DesktopCapacity import DesktopCapacity
 
         capacity = DesktopCapacity(output, workers)
@@ -474,6 +528,10 @@ def run_batch(
             "trials": [],
             "waves": [],
         }
+        if retry_plan is not None:
+            summary["retry"] = {"original_campaign": str(retry_from), **retry_plan}
+        if record_recovery:
+            summary["record_recovery"] = True
         WriteJson(output / "BatchResult.json", summary)
         try:
             with capacity, session, SolidworksReadClient(root, manifest=output / "Corpus.json") as reader:
@@ -484,10 +542,15 @@ def run_batch(
                     began = time.monotonic()
                     trials = []
                     items = []
-                    for j, depth in enumerate(depths[offset : offset + batch_size], offset + 1):
+                    stop = offset + batch_size
+                    for local, (j, depth) in enumerate(
+                        zip(trial_numbers[offset:stop], depths[offset:stop], strict=True), offset + 1,
+                    ):
                         directory = output / f"Trial{j:03}"
                         directory.mkdir()
                         row = {"trial": j, "depth_mm": depth, "output": str(directory)}
+                        if retry_plan is not None:
+                            row["local_trial"] = local
                         trials.append(row)
                         for label, value in (("Source", original), ("Edited", depth)):
                             items.append(
@@ -498,7 +561,7 @@ def run_batch(
                                 }
                             )
                     def prepare(run_preparation, **kwargs):
-                        if FileHash(source) != source_sha256:
+                        if FileHash(source) != source_sha256 or FileHash(output / "Corpus.json") != corpus_sha256:
                             raise ValueError("writer source bytes differ from the pinned campaign input")
                         if run_preparation is prepare_streamed:
                             kwargs["expected_source_sha256"] = source_sha256
@@ -520,15 +583,30 @@ def run_batch(
                             schedule=native_schedule,
                         )
 
-                    report, timings, verify_start, verify_end, case_count = verify_wave(
-                        root, output, wave, session, trials, prepare, prepare_cases, preparation_schedule,
+                    ledger = (
+                        begin_recovery_wave(root, output, wave, trials, template)
+                        if record_recovery else None
                     )
+                    if ledger is not None:
+                        session.attempt_ledger = ledger
+                    try:
+                        report, timings, verify_start, verify_end, case_count = verify_wave(
+                            root, output, wave, session, trials, prepare, prepare_cases, preparation_schedule,
+                            required_build=retry_plan["original_application_build"] if retry_plan else None,
+                        )
+                    finally:
+                        if ledger is not None:
+                            session.attempt_ledger = None
                     verify_s = verify_end - verify_start
-                    if FileHash(source) != source_sha256 or any(
+                    if FileHash(source) != source_sha256 or FileHash(output / "Corpus.json") != corpus_sha256 or any(
                         trial["generated"]["source_sha256"] != source_sha256
                         for trial in trials if "generated" in trial
                     ):
                         raise ValueError("writer source bytes differ from the pinned campaign input")
+                    if retry_plan is not None and plan_desktop_recovery(
+                        root, retry_from, source, template, retry_sha256,
+                    ) != retry_plan:
+                        raise ValueError("desktop retry inputs changed after planning")
                     if not report.get("controls_healthy") or not report.get("sources_unchanged"):
                         raise ValueError(
                             "unhealthy verification controls or source drift: "
@@ -543,15 +621,17 @@ def run_batch(
                         for case in report["cases"]
                     )
                     finalization_workers = capacity.offline_width(len(trials), comparison_workers) if eligible else 1
-                    summary["trials"].extend(finalize_trials(
+                    outcomes = finalize_trials(
                         trials, report, wave,
                         points, original, began=began, verify_seconds=verify_s,
                         eligible=eligible, workers=finalization_workers,
-                    ))
+                    )
+                    summary["trials"].extend(outcomes)
                     summary["waves"].append(
                         {
                             "trials": len(trials),
                             "verification_complete": complete,
+                            **({"recovery": seal_recovery_wave(output, wave, outcomes)} if record_recovery else {}),
                             **({"verification_error": report["error"]} if report.get("error") else {}),
                             "finalization_workers": finalization_workers,
                             **timings,
