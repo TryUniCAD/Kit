@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-03",
-  "MainRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "ObservedOn": "2026-12-04",
+  "MainRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -511,6 +511,30 @@
           "Status": "checking",
           "Evidence": "re/Fusion/OffsetAdmission20261127/README.md",
           "Revision": "7ce58d3962f89c5c184e1fd993126e4927f9d73d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Offline replay only",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Offline replay only",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
         }
       }
     }
@@ -2287,6 +2311,45 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/455"
     },
     {
+      "Id": "OfflinePartCorpusReplay",
+      "Name": "Offline replay delivery",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Dependencies": ["A03"],
+      "Source": "re/OfflinePartCorpusReplay/Tasks.json",
+      "Exit": "Verified archive, CI and approval",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460",
+      "Evidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json",
+      "AcceptedRevision": "25972b2c9ab65b51aff3784bdfec09b5d621bcca"
+    },
+    {
+      "Id": "OfflinePartReplayDecode",
+      "Name": "Offline replay",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Parent": "OfflinePartCorpusReplay",
+      "Dependencies": ["A03"],
+      "Source": "re/OfflinePartCorpusReplay/Tasks.json",
+      "Exit": "79 verified decodes",
+      "Evidence": "re/OfflinePartCorpusReplay/Tasks.json",
+      "AcceptedRevision": "049a276feff9997c496b858f8ff504604bdbe725"
+    },
+    {
+      "Id": "OfflineSemanticInventory",
+      "Name": "Gap inventory",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Parent": "OfflinePartCorpusReplay",
+      "Dependencies": ["OfflinePartReplayDecode"],
+      "Source": "re/OfflinePartCorpusReplay/Tasks.json",
+      "Exit": "Verified gap ledger",
+      "Evidence": "re/OfflinePartCorpusReplay/Tasks.json",
+      "AcceptedRevision": "0b2670eb9a1fa7fa629811f3b21fbf34b8412167"
+    },
+    {
       "Id": "SolidWorksNativeSemanticRepair",
       "Name": "Repair native feature and sketch semantic verification",
       "Status": "active",
@@ -2327,7 +2390,7 @@
       "Name": "Share the resident reader across automatic SOLIDWORKS catalogue workers",
       "Status": "active",
       "Owner": "Stephen316",
-      "Agent": "Codex /root",
+      "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
       "Runner": "OpenAI",
       "Area": "SOLIDWORKS",
       "Dependencies": [
@@ -2338,13 +2401,29 @@
       "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md",
       "Branch": "codex/solidworks-catalogue-resident",
       "Exit": "One reader across catalogue rescans and capture decodes, receipt and output parity, cleanup and current combined workflow evidence",
-      "Blocker": "PR461 dependency and current-head PR gates; fresh native repeat refused an occupied shared oracle; portable semantics remain unfinished",
+      "Blocker": "Conflict repair integrates main 8c1b6e8c5aee5a0190730d8507cdb34f1739e17b and regenerates combined planning sources; fresh current-head hosted CI and configured review pending; queue acceptance remains deferred because verified requester Stephen316 has write permission and repository policy requires an administrator merge request",
       "ExternalResource": "Task owner alone uses the existing exclusive SOLIDWORKS oracle ownership protocol",
       "History": "re/automation/Acceptance/CatalogueResident20261203/TaskRecordHistory.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/462",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhORLaE",
       "Project": "https://github.com/orgs/TryUniCAD/projects/1",
-      "Verification": "681691cbe: 8 fresh native cases/70 archives; 9fe5a9f61: all13 reader process checks including8rescan parity jobs; 519bae0d: 8newcontroller decode jobs/70ordinarySDKparities, preserved prior receipts, same reader and cleanEOF; 575 missing recipes/10unresolved entries remain; evidence re/automation/Acceptance/CatalogueResident20261203"
+      "Verification": "681691cbe: 8 fresh native cases/70 archives; 9fe5a9f61: all13 reader process checks including8rescan parity jobs; 519bae0d: 8newcontroller decode jobs/70ordinarySDKparities, preserved prior receipts, same reader and cleanEOF; 575 missing recipes/10unresolved entries remain; evidence re/automation/Acceptance/CatalogueResident20261203",
+      "ConflictRepair": {
+        "Date": "2026-12-04",
+        "BaseRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+        "PreviousHead": "0a120ef0e24c9d4252823582ecb346ab78adb8d3",
+        "Scope": "Planning source merge and deterministic regeneration; preserve both histories and existing bounded acceptance evidence",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/462",
+        "QualityFollowup": "Remove two unused verifier imports and explain the expected process exit race; no behavior or acceptance assertions changed"
+      },
+      "ProjectSynchronization": {
+        "Date": "2026-12-04",
+        "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+        "Status": "In Progress",
+        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+        "Runner": "OpenAI",
+        "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+      }
     }
   ],
   "Dependencies": {

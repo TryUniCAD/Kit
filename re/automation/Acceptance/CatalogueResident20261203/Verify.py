@@ -3,7 +3,6 @@ import hashlib
 import json
 import pathlib
 import shutil
-import subprocess
 import sys
 import tempfile
 
@@ -14,7 +13,6 @@ sys.path[:0] = [str(root / 're/automation'), str(root / 'src')]
 from CaptureTools.Catalogue.SolidWorks.VerifySolid import VerifySolid
 from InferenceGrid.Authoring.ReadNative import ReadBundle
 from InferenceGrid.Authoring.DecodeCapture import DecodeCapture
-from InferenceSession import read_session
 from Ledger import Ledger
 
 def load(path):

@@ -1,0 +1,841 @@
+{
+  "archive": "DecodedDocuments.tar.zst",
+  "compression": "Zstandard level 3",
+  "sha256": "59d098a53369aca507667ce7c8581a997b1fd93f26a156eb2483c2b9dc5b885e",
+  "size_bytes": 42638904,
+  "uncompressed_member_bytes": 574909645,
+  "members": [
+    {
+      "path": "fusion-0/summary.json",
+      "size_bytes": 3563,
+      "sha256": "1a5d33ec1983dceeeb82f15e0c3631ac03520bbe45f4e69610be3a0e49e85b99"
+    },
+    {
+      "path": "fusion-0/f1f963d6ec137697b083719b0bf4855986a8ac3352f99d49b1547e3168163804/document.json",
+      "size_bytes": 3802,
+      "sha256": "805b3e457e3de48f13b5e73f9a84adab38c58972af9e42b9fdc893a076e4d340"
+    },
+    {
+      "path": "fusion-0/f1f963d6ec137697b083719b0bf4855986a8ac3352f99d49b1547e3168163804/receipt.json",
+      "size_bytes": 18035,
+      "sha256": "c589079ee1318fbb8395b2472e7579a12ca6f4a00c8023c3e0e5fb606fd0e3a9"
+    },
+    {
+      "path": "fusion-0/f559a933ec5d4521cc9872b328f4ef650d32d45fc805b230eef90b9f3d5891e4/document.json",
+      "size_bytes": 12706,
+      "sha256": "2615e9c40b8a9ba6462788f7ada1e0a33e6f24f1a150adf857144a8a3c475db4"
+    },
+    {
+      "path": "fusion-0/f559a933ec5d4521cc9872b328f4ef650d32d45fc805b230eef90b9f3d5891e4/receipt.json",
+      "size_bytes": 55052,
+      "sha256": "91e442e370ca3150a65aebb07b823bced798ca773a9b40f4b23ae003fd5da189"
+    },
+    {
+      "path": "fusion-0/0c2e21532de9f82640fc4df9b3828728bcd1b7d1dad3191261ee15167c615dc4/document.json",
+      "size_bytes": 3288309,
+      "sha256": "13312ad0b351257521f5db92a23dc672bb2375c58d061043ebcb081e204d285f"
+    },
+    {
+      "path": "fusion-0/0c2e21532de9f82640fc4df9b3828728bcd1b7d1dad3191261ee15167c615dc4/receipt.json",
+      "size_bytes": 13651854,
+      "sha256": "b63807a05cc39e9ad169381aaa0dd599de8d00c5ada9c961628e303df6227cd8"
+    },
+    {
+      "path": "fusion-0/1af79d93751289ff132408e4f2a18026458380e4baebc46786c354e5ca8544d5/document.json",
+      "size_bytes": 13763,
+      "sha256": "869b1e96a3f8826712e44946f420903c7a07ef5b2f12ae93ab3bdc1cb3b8f5b9"
+    },
+    {
+      "path": "fusion-0/1af79d93751289ff132408e4f2a18026458380e4baebc46786c354e5ca8544d5/receipt.json",
+      "size_bytes": 59389,
+      "sha256": "65e48099b1ce60a55ddea80235d83ab4ac48eb35f97be556a8ceeac5949ecd29"
+    },
+    {
+      "path": "fusion-0/a9cbeb412dcf75bb8fee887d178cef28b09602aef4ddf65f9d2f1c5ec59330c5/document.json",
+      "size_bytes": 3286695,
+      "sha256": "bd6b4e576ad4da65e411f1b5161edab7431cae4ea56cf9f4815fdd94ed267573"
+    },
+    {
+      "path": "fusion-0/a9cbeb412dcf75bb8fee887d178cef28b09602aef4ddf65f9d2f1c5ec59330c5/receipt.json",
+      "size_bytes": 13973936,
+      "sha256": "c354870bd3333331d39a898fa56f4f18d5138b93542a5d478c98bdbd824b058b"
+    },
+    {
+      "path": "fusion-0/221bb753921dca4a5bc5a7cc38b5d4ca123466a0a12117c4b055d39cb12af932/document.json",
+      "size_bytes": 3246564,
+      "sha256": "3fe1f829fb2b0a5799ceb0394ce42c143a6907a84ceaece73b48ad1801d4b1c1"
+    },
+    {
+      "path": "fusion-0/221bb753921dca4a5bc5a7cc38b5d4ca123466a0a12117c4b055d39cb12af932/receipt.json",
+      "size_bytes": 14217460,
+      "sha256": "4e51c1bc73b62b390dd565985f9cb05185a7026adc5a6c439b2b8c77bbcd228c"
+    },
+    {
+      "path": "fusion-1/summary.json",
+      "size_bytes": 3555,
+      "sha256": "58e8bb1453e126952b60648bb696b912f2d7ad4e19552c163eedba7d9f397540"
+    },
+    {
+      "path": "fusion-1/64c21cee96f60ba3bcf9a60c9e5885873fd5a7a232a7da7041de91d4f386fc3d/document.json",
+      "size_bytes": 3805,
+      "sha256": "ca72ba81626b299a47ee9e682c9e55801eaa344aad65b8eb26712c9bba31fb09"
+    },
+    {
+      "path": "fusion-1/64c21cee96f60ba3bcf9a60c9e5885873fd5a7a232a7da7041de91d4f386fc3d/receipt.json",
+      "size_bytes": 18037,
+      "sha256": "3a4aa02988c0c97b1bfd3868cfebc3121cf898c77aee2cdd493b7d2316e1b5a6"
+    },
+    {
+      "path": "fusion-1/3d223d25f8b48fd9e87a864839deee0de5f2c6bb05dc3a3d4057aeac2d881a34/document.json",
+      "size_bytes": 12694,
+      "sha256": "868aac3234f15c66492149b2e53eafbb8a3fde98a317beaa6b5acb1eb7f171e0"
+    },
+    {
+      "path": "fusion-1/3d223d25f8b48fd9e87a864839deee0de5f2c6bb05dc3a3d4057aeac2d881a34/receipt.json",
+      "size_bytes": 55052,
+      "sha256": "a5b7e504ec0b22a3cf92c8ab033b4bdcbc43fbc4cd68fe174bbbf748f6fb081c"
+    },
+    {
+      "path": "fusion-1/eed08b3f4b8e62051e78eb5c8cd781cbd7fe0e092040b941f01ed9e4286b8335/document.json",
+      "size_bytes": 12696,
+      "sha256": "68dafd3b1fbff55b21036cb4b111dffb146d825f39c98cb7525c24bb5a256cf6"
+    },
+    {
+      "path": "fusion-1/eed08b3f4b8e62051e78eb5c8cd781cbd7fe0e092040b941f01ed9e4286b8335/receipt.json",
+      "size_bytes": 55042,
+      "sha256": "428dea3f8ebab2513253f15c18f0b7311230c9ec690311b310f8914e7544062f"
+    },
+    {
+      "path": "fusion-1/2def88dc7ecd2a91e77af175705f0db1c3d84d1a3a8dcb63baeb03a7fe15abdc/document.json",
+      "size_bytes": 3206275,
+      "sha256": "f5adb09c87ed77c7557bfc902d0aed57580e9a4b0baa5eba92ac1d1413ea334e"
+    },
+    {
+      "path": "fusion-1/2def88dc7ecd2a91e77af175705f0db1c3d84d1a3a8dcb63baeb03a7fe15abdc/receipt.json",
+      "size_bytes": 13651844,
+      "sha256": "8a1b7bf89e1160908e3f5048b173888da50aa6148e03990cc3c5b829a893bc84"
+    },
+    {
+      "path": "fusion-1/f4751f465c5483acd67a33004907476b89754139e2bf00d2f9cc7c776f081e69/document.json",
+      "size_bytes": 3335382,
+      "sha256": "fcddc2c3cbc8226fade63263f480391fa4a862309febf8953d19645ae9f26eb9"
+    },
+    {
+      "path": "fusion-1/f4751f465c5483acd67a33004907476b89754139e2bf00d2f9cc7c776f081e69/receipt.json",
+      "size_bytes": 13973936,
+      "sha256": "a2b8a3ec3a37ee6908add9edbcbd9eb4ced663b24c0b4eef75b4f9355193f7da"
+    },
+    {
+      "path": "fusion-1/881885317a634e1b8e41c0ba6055a0b409e35237424290a0a3be2c67c1f7d9c5/document.json",
+      "size_bytes": 3251568,
+      "sha256": "15e49b5f267f2327fd7b69dd975038d9bfa0c25eace57f0a2bcec698e3175825"
+    },
+    {
+      "path": "fusion-1/881885317a634e1b8e41c0ba6055a0b409e35237424290a0a3be2c67c1f7d9c5/receipt.json",
+      "size_bytes": 14216829,
+      "sha256": "fe4f01705bcbf5abe768a4d9de29299f7ddbd77f4500eac7325ac7dce6818003"
+    },
+    {
+      "path": "fusion-2/summary.json",
+      "size_bytes": 3124,
+      "sha256": "280d5763a56d955c3eb3838924ba28067d0d4b00cc1ff96f9694a062bec6e418"
+    },
+    {
+      "path": "fusion-2/5ba2081b3730e1ebab609ce565829ce89f4aae249543cfa0301fdee89ec276c6/document.json",
+      "size_bytes": 3827,
+      "sha256": "71e8e5694c67e3db24c6222b663828b88fecd84876ff25188325c54aac255c8f"
+    },
+    {
+      "path": "fusion-2/5ba2081b3730e1ebab609ce565829ce89f4aae249543cfa0301fdee89ec276c6/receipt.json",
+      "size_bytes": 18033,
+      "sha256": "064a68f71a2b288ed40b27a3d170ea4c01c4d72ec732b8aef8e7b7c49a2c628e"
+    },
+    {
+      "path": "fusion-2/6662dfb28ddc132910c434d3853b9870778423ba16f4c5f19ecd4388b31728fa/document.json",
+      "size_bytes": 3261740,
+      "sha256": "12794be9dd181738b34c086444e5046289d631deb294d01d5a9ffa20be71ff25"
+    },
+    {
+      "path": "fusion-2/6662dfb28ddc132910c434d3853b9870778423ba16f4c5f19ecd4388b31728fa/receipt.json",
+      "size_bytes": 13775677,
+      "sha256": "e9872a8296385f835580ec68bd59e7ae3e5f21703eeb326fdf9dcf36c360a981"
+    },
+    {
+      "path": "fusion-2/ea5949935758dc8135f950627ff08d710e266975bfe4fec13e1eebce9020b497/document.json",
+      "size_bytes": 12861,
+      "sha256": "f0711a92c7a7e5d6a496262512ed8149d2bbc011c5c339b1152e98400f6ecf2d"
+    },
+    {
+      "path": "fusion-2/ea5949935758dc8135f950627ff08d710e266975bfe4fec13e1eebce9020b497/receipt.json",
+      "size_bytes": 55048,
+      "sha256": "6deb300c7727a74252973133fbb09a5a97ac46753fe4a2b788c5f97815b2a4d5"
+    },
+    {
+      "path": "fusion-2/6dbd4a3c8c8d42376ffa392eb794b92368511dd4c3ad8611cb8f6869406c7998/document.json",
+      "size_bytes": 3248016,
+      "sha256": "a65c2c14f032103cec7337040ac3c1c15b94466720d856816132032472f5d0c1"
+    },
+    {
+      "path": "fusion-2/6dbd4a3c8c8d42376ffa392eb794b92368511dd4c3ad8611cb8f6869406c7998/receipt.json",
+      "size_bytes": 13973938,
+      "sha256": "9491b349117c97d025cd50dd6d45ab6d89c789293671096f0994d63853eb5d86"
+    },
+    {
+      "path": "fusion-2/94078a0f0f45a7b7ba97105a17a1006f382f787c31296d4b65d78c95c1212b9b/document.json",
+      "size_bytes": 3246456,
+      "sha256": "2902fc3835f95b9e3d2cabf64793aeb993643286d7e408080c92534dc9927fea"
+    },
+    {
+      "path": "fusion-2/94078a0f0f45a7b7ba97105a17a1006f382f787c31296d4b65d78c95c1212b9b/receipt.json",
+      "size_bytes": 14217542,
+      "sha256": "aebd3a41686968535757c101a0576acefafdf4ab77f2e6e9c3ddbe688f2c34fd"
+    },
+    {
+      "path": "fusion-3/summary.json",
+      "size_bytes": 3143,
+      "sha256": "db8263261967d129188df10ed3e46a6b11db3596ecb2e5a166ca1b2da215960b"
+    },
+    {
+      "path": "fusion-3/9d3002cbf55057facebfc0be4d251dc961a2ee5fc4cbe384c449af5425c41532/document.json",
+      "size_bytes": 3830,
+      "sha256": "502550505fc7ebf6e5044363a2b42f2a362128c943073ca8fc13e33590119927"
+    },
+    {
+      "path": "fusion-3/9d3002cbf55057facebfc0be4d251dc961a2ee5fc4cbe384c449af5425c41532/receipt.json",
+      "size_bytes": 18035,
+      "sha256": "50a58015d2974b6e41752d32c812d2e79ae29c3980673852b4d872d6a431f1f0"
+    },
+    {
+      "path": "fusion-3/f33349af1a65ba1f57c22918e8df5553068c3dcce3afacce458eaba0f4e42568/document.json",
+      "size_bytes": 3282893,
+      "sha256": "3601ca1c50b43867af3fb08afdab1f84e994994f63913797f2fd920f8b703d2c"
+    },
+    {
+      "path": "fusion-3/f33349af1a65ba1f57c22918e8df5553068c3dcce3afacce458eaba0f4e42568/receipt.json",
+      "size_bytes": 13775693,
+      "sha256": "d3c2ef1851a6b9b7306a50b1b1856b0ba1d71a38de939bc1e7e885fa8563bc99"
+    },
+    {
+      "path": "fusion-3/74615a945e45918871bafc85c6c5b428734df40beb16704c2392e2acae4dfbbf/document.json",
+      "size_bytes": 12859,
+      "sha256": "a8142ecb17a562cfea2faf0a8786cef041066e75d93bdc696217b5b24fc721ad"
+    },
+    {
+      "path": "fusion-3/74615a945e45918871bafc85c6c5b428734df40beb16704c2392e2acae4dfbbf/receipt.json",
+      "size_bytes": 55048,
+      "sha256": "161eb74a5ca14b0caa3bb319a3a285a08238c6705ddd1c0583f2534098ed819f"
+    },
+    {
+      "path": "fusion-3/db2486c83b162ea618cb3b523f0cfd484f2f1f01de3e3e763bd2fdd5836f1f50/document.json",
+      "size_bytes": 3248011,
+      "sha256": "8ce9b5051845ee7cd4b101587fec930b03eb477aebe437be5fe95b50b7798e94"
+    },
+    {
+      "path": "fusion-3/db2486c83b162ea618cb3b523f0cfd484f2f1f01de3e3e763bd2fdd5836f1f50/receipt.json",
+      "size_bytes": 13973943,
+      "sha256": "eefe1bfa8b5ee84b5c6536f7c8816c57ff866c6e6c17216b3be060fab69acbe5"
+    },
+    {
+      "path": "fusion-3/08a21e40f0a6291e3f98085301cd92d67499d207a05643bb34d246bd54e350f7/document.json",
+      "size_bytes": 3246467,
+      "sha256": "3c9982d2b357abd4775bd67d5c80e23e2762e3931aec1e069c8f9c34020903bc"
+    },
+    {
+      "path": "fusion-3/08a21e40f0a6291e3f98085301cd92d67499d207a05643bb34d246bd54e350f7/receipt.json",
+      "size_bytes": 14217448,
+      "sha256": "7283ea506ddb4687a58dcffd4f95f118dd898881cc89e8218257633bfcb8fd4f"
+    },
+    {
+      "path": "solidworks-0/summary.json",
+      "size_bytes": 7437,
+      "sha256": "ccff55a9f32d194bdc1ba186b9a40aee51c99f1705e61502640105657bdd4209"
+    },
+    {
+      "path": "solidworks-0/9e8a57758cd699f9bdc680c6dc0dcb65bc582ba1cd7d4e912948a0d36bcda020/document.json",
+      "size_bytes": 1625890,
+      "sha256": "d52496e070a49f0564497ae85bae474605574842340afbc232ceeba73d5cf65c"
+    },
+    {
+      "path": "solidworks-0/9e8a57758cd699f9bdc680c6dc0dcb65bc582ba1cd7d4e912948a0d36bcda020/receipt.json",
+      "size_bytes": 1604355,
+      "sha256": "de61714004dda5790c3133ab2b1cc5aa42acec9d2b81586481bd5c1a9cb0caba"
+    },
+    {
+      "path": "solidworks-0/b6a3b681aad02301cd5d9177b7570cb4c9316c903f4b26619e2dadd231b8c0e5/document.json",
+      "size_bytes": 1500463,
+      "sha256": "4de54fe4f614103dbdc5802790c284b703003748d905faa78e0595d52eff4eb1"
+    },
+    {
+      "path": "solidworks-0/b6a3b681aad02301cd5d9177b7570cb4c9316c903f4b26619e2dadd231b8c0e5/receipt.json",
+      "size_bytes": 4509829,
+      "sha256": "607df324aec82659e68238f964f4a22b90c54ae8e44198da3d46c085249bd05d"
+    },
+    {
+      "path": "solidworks-0/4682df68e51bcef830046650fe22af439eb1fb2a8fe3674895065a2b51659139/document.json",
+      "size_bytes": 632405,
+      "sha256": "06de39ec43569bfb752d210d9659b34385f855c027bc0d264a25c8fb246cf7dd"
+    },
+    {
+      "path": "solidworks-0/4682df68e51bcef830046650fe22af439eb1fb2a8fe3674895065a2b51659139/receipt.json",
+      "size_bytes": 2269027,
+      "sha256": "0e22e782c758f4d0551f4772ff6a82c14a27843d203ee8a7c6f6c0874392232e"
+    },
+    {
+      "path": "solidworks-0/40d0581863ee2f7289d03b9ec37a4bca89c88c185fba66ee4af412791bf53fea/document.json",
+      "size_bytes": 661534,
+      "sha256": "bfc70f8b611b826b6e800279d03135ad871aba7022f93375264d5c8251e24c84"
+    },
+    {
+      "path": "solidworks-0/40d0581863ee2f7289d03b9ec37a4bca89c88c185fba66ee4af412791bf53fea/receipt.json",
+      "size_bytes": 1628988,
+      "sha256": "84ea3e447cf8910d03d3de6332f1838d81923aedd51be3c4fef4377c5b480d82"
+    },
+    {
+      "path": "solidworks-0/1dccb5b97ddfac6be112ba5675b10f7bc1c4c18f609187468eb5db59f11082ea/document.json",
+      "size_bytes": 228328,
+      "sha256": "63fb4fad9b72f528a1a23af6037061fc89e2cccd1422e6f8e981ca6613fab1cb"
+    },
+    {
+      "path": "solidworks-0/1dccb5b97ddfac6be112ba5675b10f7bc1c4c18f609187468eb5db59f11082ea/receipt.json",
+      "size_bytes": 682460,
+      "sha256": "3df70f58105b8eb84288dc12f02b052c24f9730dab3773f2451c7cdf3289df8d"
+    },
+    {
+      "path": "solidworks-0/b3267da7cac542af91dcca54154ac3b1fb845a5a09ed701f0a7ba9892ec72350/document.json",
+      "size_bytes": 3962942,
+      "sha256": "bc38eb9ab16a0da9ed1076da46484470e9e023f13c25d78fd6a4512aef64a97e"
+    },
+    {
+      "path": "solidworks-0/b3267da7cac542af91dcca54154ac3b1fb845a5a09ed701f0a7ba9892ec72350/receipt.json",
+      "size_bytes": 11062426,
+      "sha256": "1425dd5e75a7cabc43c238eadac3dd52e491b7d563ab771a7f2c32695c27d98a"
+    },
+    {
+      "path": "solidworks-0/f105b0d94f294d7d9613008a7dbf3826b455b2026670e0d37ea97ef66f4cf71e/document.json",
+      "size_bytes": 292550,
+      "sha256": "e5da11d1afab1f115d8553768a07587d11c02ce4ca1a900c276516526a8781e5"
+    },
+    {
+      "path": "solidworks-0/f105b0d94f294d7d9613008a7dbf3826b455b2026670e0d37ea97ef66f4cf71e/receipt.json",
+      "size_bytes": 864505,
+      "sha256": "fc5b6ca71bee4747f828d6453e95900a52e1849ef15d41830df27e1ddf3dd5e4"
+    },
+    {
+      "path": "solidworks-0/1e3a640f254631635be86f437eb26c9c831c715351320767705c8847ba32c3a8/document.json",
+      "size_bytes": 5258223,
+      "sha256": "d9e37d941f7d8221589ee23a39439313a1655311c0853b6ad6a82c4e875b49f6"
+    },
+    {
+      "path": "solidworks-0/1e3a640f254631635be86f437eb26c9c831c715351320767705c8847ba32c3a8/receipt.json",
+      "size_bytes": 17889590,
+      "sha256": "bd212e91839cada20e50bca427418117629333c39428542468541a344bb4fcba"
+    },
+    {
+      "path": "solidworks-0/cabd37c30f72726c6fe7b0dc455cfd0cfd250887a7d4357346fa9ebb2cfa069b/document.json",
+      "size_bytes": 1126299,
+      "sha256": "1752f283127731c082c8b3783bcd2fa7b5055cd6382a0452a58cd8e7b1c96c05"
+    },
+    {
+      "path": "solidworks-0/cabd37c30f72726c6fe7b0dc455cfd0cfd250887a7d4357346fa9ebb2cfa069b/receipt.json",
+      "size_bytes": 2770873,
+      "sha256": "6d9820b3f745a863c8bd7ab6a951985b2a449dfa8e556ead0f28adeb794b5259"
+    },
+    {
+      "path": "solidworks-0/8f0e6be67b9c96802ff7c1d0b37da5c5d34505333684f27cfa9475487511f708/document.json",
+      "size_bytes": 3207907,
+      "sha256": "5b3b5e5891fc738d2c88848f6246327c917f4ebde16ee1e73beb2d6d768a82cb"
+    },
+    {
+      "path": "solidworks-0/8f0e6be67b9c96802ff7c1d0b37da5c5d34505333684f27cfa9475487511f708/receipt.json",
+      "size_bytes": 6280244,
+      "sha256": "6bc35ed211e5330b0e036c1b7ca8931dccd8bcc9e7b08942515840e3c8880006"
+    },
+    {
+      "path": "solidworks-0/67feabe214aa3407e4c7028ec4452f3b670a792a12509635599166b17fadcc97/document.json",
+      "size_bytes": 394554,
+      "sha256": "2579792957f26dcbfe1716c524270bf993fd13d14e0e3f6db1e2e3aa3efbc260"
+    },
+    {
+      "path": "solidworks-0/67feabe214aa3407e4c7028ec4452f3b670a792a12509635599166b17fadcc97/receipt.json",
+      "size_bytes": 1284229,
+      "sha256": "9bf88e20fb272eb58b32669fa11036db772e5b40e14621c05c4b259c12b2c2d7"
+    },
+    {
+      "path": "solidworks-0/5404b0a26577ad9aa33c15dc022be4819a7cefaee5f37fb63c0c799b8cceb39d/document.json",
+      "size_bytes": 2986772,
+      "sha256": "7d290dc9bbf4cce2db7af83fe33dbca063a0fff521294e54a28c08f0f6bbfb67"
+    },
+    {
+      "path": "solidworks-0/5404b0a26577ad9aa33c15dc022be4819a7cefaee5f37fb63c0c799b8cceb39d/receipt.json",
+      "size_bytes": 5278340,
+      "sha256": "daac622491f3244eb0d0ce4086447862831d2c5345d2ada2befdead160464d83"
+    },
+    {
+      "path": "solidworks-0/e51f0dc1564f8b6e47cdf1ac5e33725d15fe429879d30f080af0bacd1cc4c6a5/document.json",
+      "size_bytes": 560242,
+      "sha256": "dabdd00845a2c6144510bf1c01c1b56c6964935f7dfff26cc03516e34de315c2"
+    },
+    {
+      "path": "solidworks-0/e51f0dc1564f8b6e47cdf1ac5e33725d15fe429879d30f080af0bacd1cc4c6a5/receipt.json",
+      "size_bytes": 1943493,
+      "sha256": "07d0f7a1aacd8deefa7b75cbb10d277571c6400ca60fe928e0b569e3deb180ed"
+    },
+    {
+      "path": "solidworks-0/eb11519f893ac729a05d0103b73944ff7d8f4bd602c51e49c8204f47da61696b/document.json",
+      "size_bytes": 3123866,
+      "sha256": "73371b49d4bba96a765da54cfc8a273916bcc0439904638cb018ffa68bf3e293"
+    },
+    {
+      "path": "solidworks-0/eb11519f893ac729a05d0103b73944ff7d8f4bd602c51e49c8204f47da61696b/receipt.json",
+      "size_bytes": 9668788,
+      "sha256": "f4e2636ca8fa33567a139bc6a3eb60a13db9145f363a2ccff96545306341c09c"
+    },
+    {
+      "path": "solidworks-0/4f73ead8ce6a7f6dfd3988036e6df7bea1f864ccec40bfbb55b9fa7581a2fc9d/document.json",
+      "size_bytes": 531471,
+      "sha256": "9f0380347642e389ac08141f1e24bb931a91709b5476c0400162898ef8343938"
+    },
+    {
+      "path": "solidworks-0/4f73ead8ce6a7f6dfd3988036e6df7bea1f864ccec40bfbb55b9fa7581a2fc9d/receipt.json",
+      "size_bytes": 1806908,
+      "sha256": "ed31a6126b46e5c2cd897cac61c00a29c8c2a0973208be8d56348ccc7fd138ee"
+    },
+    {
+      "path": "solidworks-1/summary.json",
+      "size_bytes": 6979,
+      "sha256": "3470e31d3a9369786a80d083b2491b416947ebfcdb5f80ce76931e32f37e9d01"
+    },
+    {
+      "path": "solidworks-1/eeed3e4422424d695fa760cb43e5267d092d8f4169d3cdeaf985dc7d41b8699c/document.json",
+      "size_bytes": 1781067,
+      "sha256": "9ccdb2ee10cfcd6311ebca7aa2c38c2c6363b826749ac6e27cccc4f43f1feb05"
+    },
+    {
+      "path": "solidworks-1/eeed3e4422424d695fa760cb43e5267d092d8f4169d3cdeaf985dc7d41b8699c/receipt.json",
+      "size_bytes": 1577887,
+      "sha256": "f4a1e34c3552640437611b3b66415197f6ceeabfac4e986d07d1dc8edb0b3022"
+    },
+    {
+      "path": "solidworks-1/5471943959e16f327cbe4884b0926344661f33f6745ad3da28f9aae54b94d287/document.json",
+      "size_bytes": 1727043,
+      "sha256": "9e6235743447bd86653385f7248738383e8f93d1b8cd65e92c5b603c5548640a"
+    },
+    {
+      "path": "solidworks-1/5471943959e16f327cbe4884b0926344661f33f6745ad3da28f9aae54b94d287/receipt.json",
+      "size_bytes": 4635430,
+      "sha256": "2852be5a0f55334de0ad183ec4fc2aeb66a2669d9a4e842f50b4fa665e607c42"
+    },
+    {
+      "path": "solidworks-1/402aa209bf73b9694ee32ac72b2aee954aac7a39b9aeb194326ca9b49d293c58/document.json",
+      "size_bytes": 1020363,
+      "sha256": "f80a6a68e077920e0464b442795049a85d998da38039635273a9c718d82a35f6"
+    },
+    {
+      "path": "solidworks-1/402aa209bf73b9694ee32ac72b2aee954aac7a39b9aeb194326ca9b49d293c58/receipt.json",
+      "size_bytes": 2781760,
+      "sha256": "e1b172bad205a59e44ef7a0096ded07325002a93cd99d61312bea45fad398d38"
+    },
+    {
+      "path": "solidworks-1/98450af92e94b9b2030c2bfa24d056b6f85a06bfb2749ad7ec37860c074f3ae8/document.json",
+      "size_bytes": 1276225,
+      "sha256": "08ab5d810d62edd4c8b7f07979ad97e84b29cbbce6bd5b7ae71822fc37d6e19e"
+    },
+    {
+      "path": "solidworks-1/98450af92e94b9b2030c2bfa24d056b6f85a06bfb2749ad7ec37860c074f3ae8/receipt.json",
+      "size_bytes": 4196787,
+      "sha256": "1e528092242d5a302cab2dcb9c8a177f9ecfa37ee4a5ac56cf9ac03379b144f9"
+    },
+    {
+      "path": "solidworks-1/691418eb64460d90a322ccaba3f8ed85a545b0bd28bb1d05eb5a61b1aea2a2ac/document.json",
+      "size_bytes": 221835,
+      "sha256": "387d4f1d1cabea4ddd7f41fbd437d3bc1b9cf3bad9b344eab683fd8850f7a020"
+    },
+    {
+      "path": "solidworks-1/691418eb64460d90a322ccaba3f8ed85a545b0bd28bb1d05eb5a61b1aea2a2ac/receipt.json",
+      "size_bytes": 581671,
+      "sha256": "d83d84d1888507c66f8eb4f983ae4eabff4b32c81a404e52a32039c12db8d86d"
+    },
+    {
+      "path": "solidworks-1/e72f091645a4f743b59d0f8aebaec091cd287737efb884d50e7229f680b5548c/document.json",
+      "size_bytes": 3903582,
+      "sha256": "3cf598b8fb6a841ff6780f62f74c3fbc93b933ddca4d68ce3711f359db2a1d23"
+    },
+    {
+      "path": "solidworks-1/e72f091645a4f743b59d0f8aebaec091cd287737efb884d50e7229f680b5548c/receipt.json",
+      "size_bytes": 10049907,
+      "sha256": "81248fc8b3b805294867db057f746287bdd82cc27b47ad0c7a39ae7dfcc8d228"
+    },
+    {
+      "path": "solidworks-1/7adc18b7597784d2b4a883c7eed75545a4327bb6100983586f20376362d53f1f/document.json",
+      "size_bytes": 1843755,
+      "sha256": "1b02c0ac2b6378e98255e4d6bfcdd1fb6d1151b676bce484b8cd4a450c2eb7d4"
+    },
+    {
+      "path": "solidworks-1/7adc18b7597784d2b4a883c7eed75545a4327bb6100983586f20376362d53f1f/receipt.json",
+      "size_bytes": 2029867,
+      "sha256": "cb93f972c9cdb42565c601d2d29ce1516e667dc029441f0cb28f52b1baef2288"
+    },
+    {
+      "path": "solidworks-1/3db9f9fd2ca40175e50d2e09824c39b76810e72872b81accd9ed32a88055d7c2/document.json",
+      "size_bytes": 2417091,
+      "sha256": "97ca767714fe88d7053fe4c0569e179b6d7c72c63fa482f63fb796d09c1c2501"
+    },
+    {
+      "path": "solidworks-1/3db9f9fd2ca40175e50d2e09824c39b76810e72872b81accd9ed32a88055d7c2/receipt.json",
+      "size_bytes": 9147027,
+      "sha256": "34cf279012d85aef21d777ba7d5a06defe008718a8fb3aa3923ca2a4b7436f03"
+    },
+    {
+      "path": "solidworks-1/ad8765dc6bbc087f55117b203c92891c2c1bbf20b2b13b349fc89e33afb67532/document.json",
+      "size_bytes": 3501118,
+      "sha256": "b7902857e2de25f9cde9409c66e9503db3f09cbc4b5a8f4a1d95e1d1440ad94a"
+    },
+    {
+      "path": "solidworks-1/ad8765dc6bbc087f55117b203c92891c2c1bbf20b2b13b349fc89e33afb67532/receipt.json",
+      "size_bytes": 9479460,
+      "sha256": "4a17d25fca91b573ae67cdceec4242511e11b38a51a2c12ccd85d5dc07e3fa9a"
+    },
+    {
+      "path": "solidworks-1/49f8f33726225d0ad5a8d672a1984699a8ac0ba09d4d83f6a5ea553536af948d/document.json",
+      "size_bytes": 2639704,
+      "sha256": "fb6e8f2f10898cf26cde02b19ff15525961a53d838556f52e9820460d842cbda"
+    },
+    {
+      "path": "solidworks-1/49f8f33726225d0ad5a8d672a1984699a8ac0ba09d4d83f6a5ea553536af948d/receipt.json",
+      "size_bytes": 4340715,
+      "sha256": "fc95b3c22b5ceaa5a86e1ba202373309da4274435dc774262bffb2c2fcb41fff"
+    },
+    {
+      "path": "solidworks-1/ccc67aba0b605773a22da6f771a823d176fe5d875bef123cf2a4fc8659bf7eff/document.json",
+      "size_bytes": 524624,
+      "sha256": "c623d4e97b3c93e2211182589c107fbf7b1bb3b847ae88717211f628340ac7dc"
+    },
+    {
+      "path": "solidworks-1/ccc67aba0b605773a22da6f771a823d176fe5d875bef123cf2a4fc8659bf7eff/receipt.json",
+      "size_bytes": 1652632,
+      "sha256": "645390e2eddb6163f8eb48467bd485e2296897337db4407593ccf061cfa1c2d6"
+    },
+    {
+      "path": "solidworks-1/cf6fc688100afcef19d0105e1a91dbea5a073f4bcf9eff540c4e88839a72e5db/document.json",
+      "size_bytes": 624347,
+      "sha256": "1924f01756ed54cfbd972262b2cf28d490039ac1229a010bfb7e2a0f75a912fd"
+    },
+    {
+      "path": "solidworks-1/cf6fc688100afcef19d0105e1a91dbea5a073f4bcf9eff540c4e88839a72e5db/receipt.json",
+      "size_bytes": 1580954,
+      "sha256": "429e91479bf08dc52885bbbe49500a50783b5606b424e11705467f6eac23b926"
+    },
+    {
+      "path": "solidworks-1/d4cffbb15f8eca735afae201156f113e6bb79310da1c5874c8371e6e52189e71/document.json",
+      "size_bytes": 792543,
+      "sha256": "85b71eec2973413cb52b040d9bde3c3319b8f3a326fd8f3abb75a046d35c31f6"
+    },
+    {
+      "path": "solidworks-1/d4cffbb15f8eca735afae201156f113e6bb79310da1c5874c8371e6e52189e71/receipt.json",
+      "size_bytes": 2736608,
+      "sha256": "44bd8ea879634d5b0daf2329d98c7ff1e719589af2820733fb05f85fee84f90c"
+    },
+    {
+      "path": "solidworks-1/fcde67a2b2d340b1e669adacbb2d2cabe627ea96e5dd96feae5747a8e50df2be/document.json",
+      "size_bytes": 389844,
+      "sha256": "d45af173ce9039a67bad02cac7995d1bd83090da6e609158e0f69e4e73aaa7dc"
+    },
+    {
+      "path": "solidworks-1/fcde67a2b2d340b1e669adacbb2d2cabe627ea96e5dd96feae5747a8e50df2be/receipt.json",
+      "size_bytes": 1238342,
+      "sha256": "d995dadfe356ce6d76c887b008c7709ef9ec17c99f8694e622733641c5bd6941"
+    },
+    {
+      "path": "solidworks-2/summary.json",
+      "size_bytes": 6997,
+      "sha256": "4e884ad0254abd9d7ed0f1988a3747a0e25b85ca0f76eb7e4d5e7895cda1c949"
+    },
+    {
+      "path": "solidworks-2/57c4af0d306b891cfc0eb45c466f3678b47cde565207027da1b5eba8ba3cae30/document.json",
+      "size_bytes": 1556734,
+      "sha256": "54acbfb8933c9e79f8e0e30685c0409b7e883e15ef59590c632d47275fdd3bac"
+    },
+    {
+      "path": "solidworks-2/57c4af0d306b891cfc0eb45c466f3678b47cde565207027da1b5eba8ba3cae30/receipt.json",
+      "size_bytes": 1578012,
+      "sha256": "9c527f9d29b696244911febdfaed955fe97a6d9a92ea4051142f51f9438fe5e0"
+    },
+    {
+      "path": "solidworks-2/bc2418e5f52cff897ea266953af7069875e9be85ae30662f5da417f95eeecf61/document.json",
+      "size_bytes": 1567799,
+      "sha256": "73c01d1e9958a69c6836c221dd90b1c46cc95bdfb0ebabcaffe792879d141571"
+    },
+    {
+      "path": "solidworks-2/bc2418e5f52cff897ea266953af7069875e9be85ae30662f5da417f95eeecf61/receipt.json",
+      "size_bytes": 4522780,
+      "sha256": "87b0bb2b612327b4fc22b3df304811564cc32766eb07c543bd97895ef4fd7afa"
+    },
+    {
+      "path": "solidworks-2/28c632fcf04fba9a48e4416b12a9d495c80d936cc88562bd292b11989e351b2c/document.json",
+      "size_bytes": 4681538,
+      "sha256": "42e665a90d170519e85b7df098a4228448f12d6e90347213c3b4707bbc103125"
+    },
+    {
+      "path": "solidworks-2/28c632fcf04fba9a48e4416b12a9d495c80d936cc88562bd292b11989e351b2c/receipt.json",
+      "size_bytes": 15271172,
+      "sha256": "80a23805b973f1b66e3804b6d47ef6ae9918d6d464f3e81234350f15549ec046"
+    },
+    {
+      "path": "solidworks-2/5e9b717024cbb563413cf216c794964e1a6be70a0e0d1d978ef3c8daac6c9b7d/document.json",
+      "size_bytes": 2894867,
+      "sha256": "1ca45f8f21e21c33a874c7d1e8aa338206a7d2945a5b1a2614d4d5bc6fb964f1"
+    },
+    {
+      "path": "solidworks-2/5e9b717024cbb563413cf216c794964e1a6be70a0e0d1d978ef3c8daac6c9b7d/receipt.json",
+      "size_bytes": 8991089,
+      "sha256": "c20cf4816f4e693ba291426403eb364bdc5cabea8d8da86d8884635c7918710f"
+    },
+    {
+      "path": "solidworks-2/2ec769ebe8be211434d5add9e98a5aa8c4a77e61cdbb1b23870b096df3af4173/document.json",
+      "size_bytes": 565529,
+      "sha256": "f2d492ca0755fa413f6c8cd3fb1382197fbeb52eb1d86d2d010dc06e835bf457"
+    },
+    {
+      "path": "solidworks-2/2ec769ebe8be211434d5add9e98a5aa8c4a77e61cdbb1b23870b096df3af4173/receipt.json",
+      "size_bytes": 1927835,
+      "sha256": "c55bc65c6950a73d0ae5d1d76ab77c2b8ee86380f3e3168bc675254b2628b673"
+    },
+    {
+      "path": "solidworks-2/5701318cbb60992a2681b315bcbb42d494b059e71cd9e1cc91dab16254d5851f/document.json",
+      "size_bytes": 6858116,
+      "sha256": "b852bfc1d8719728d4d496666f618b0e76f30d71b0e417f042704840c8ff77ab"
+    },
+    {
+      "path": "solidworks-2/5701318cbb60992a2681b315bcbb42d494b059e71cd9e1cc91dab16254d5851f/receipt.json",
+      "size_bytes": 23181597,
+      "sha256": "d2f2a8536f1ddb388eb8390c590966318641c22d85dab246d1d61fd8e21b4183"
+    },
+    {
+      "path": "solidworks-2/54e95aa38984e8e850b5734c5921e4d65cbe22e76d0838d9103a3d6d6684655e/document.json",
+      "size_bytes": 1760276,
+      "sha256": "bf580f193025c06f1a0d88c6d88c9861ba6df44582491b8fd4e8d642630df118"
+    },
+    {
+      "path": "solidworks-2/54e95aa38984e8e850b5734c5921e4d65cbe22e76d0838d9103a3d6d6684655e/receipt.json",
+      "size_bytes": 4675558,
+      "sha256": "71c23f525008cc2ff40c52dbf1a7a8932b71702970a03187e18cb2334e225077"
+    },
+    {
+      "path": "solidworks-2/8a29534a1fe27798dc0101aa203c605f25a0c503cf826db7ae1a3a106040c46f/document.json",
+      "size_bytes": 348392,
+      "sha256": "152f2700464b47e2551baf836dfa4b13771ff1fb01e96b72800de8221e3d8a0c"
+    },
+    {
+      "path": "solidworks-2/8a29534a1fe27798dc0101aa203c605f25a0c503cf826db7ae1a3a106040c46f/receipt.json",
+      "size_bytes": 1064850,
+      "sha256": "5e3aef6c11892cbb67a19b261a35d843fd8543bbe804635382bb08fe79ba0c02"
+    },
+    {
+      "path": "solidworks-2/b8978c8b7e1a56f9c806fc9cac5ea5f33627d2c384db8391532f552583e6ee3d/document.json",
+      "size_bytes": 281842,
+      "sha256": "4e8f3abd8eb31f7af0d4fa26d6b808d5aff05105a94e86341fa255fd7f26d200"
+    },
+    {
+      "path": "solidworks-2/b8978c8b7e1a56f9c806fc9cac5ea5f33627d2c384db8391532f552583e6ee3d/receipt.json",
+      "size_bytes": 839905,
+      "sha256": "43b60ec75c5ab07c0e91e53045d8168f9c52e5bde32451ce3c7361e234d95473"
+    },
+    {
+      "path": "solidworks-2/033a941fa580ed23a33429319bccb5365d8f2397881dabbcbb06dc35232f8259/document.json",
+      "size_bytes": 2347774,
+      "sha256": "d4552f341349121eb01272437a3fab8290feb5b617391e0582b2cf663894bc4f"
+    },
+    {
+      "path": "solidworks-2/033a941fa580ed23a33429319bccb5365d8f2397881dabbcbb06dc35232f8259/receipt.json",
+      "size_bytes": 3464443,
+      "sha256": "8523bf7068d434b5610a2a7b5c4aa83bf4c61afddc30038a3e87240fe81ba0f7"
+    },
+    {
+      "path": "solidworks-2/60e796788c040df598e8d07c261fa1a5271083cfe397e9db85748fbcfc715552/document.json",
+      "size_bytes": 519968,
+      "sha256": "6179f59d3081c685234ae6fbadff175421992e4c41cd108a1702cd6428361144"
+    },
+    {
+      "path": "solidworks-2/60e796788c040df598e8d07c261fa1a5271083cfe397e9db85748fbcfc715552/receipt.json",
+      "size_bytes": 1651007,
+      "sha256": "7291dc9f1f439e70fdc328908781b666af91311cb3ec56d91586c7e61057e88c"
+    },
+    {
+      "path": "solidworks-2/3839f6e9ab8d173d5154904c739626debce70c6a95f9718c0de3f4059c41ce1f/document.json",
+      "size_bytes": 1261856,
+      "sha256": "7a1289f6f401f96a3529e26e69e75dbf2802f829f5747661165c01a41c65e9a8"
+    },
+    {
+      "path": "solidworks-2/3839f6e9ab8d173d5154904c739626debce70c6a95f9718c0de3f4059c41ce1f/receipt.json",
+      "size_bytes": 4284288,
+      "sha256": "0094eea3ed54debc8842d26075ec3625a34727ddce229def43d5c41ba7bc1439"
+    },
+    {
+      "path": "solidworks-2/72866eb91203224345397d7e8c15a551c7bd89f6ddb0e94788b3c9b816fe7edd/document.json",
+      "size_bytes": 2338746,
+      "sha256": "cc38304a50f2cdee5d55854e97bcf033115d7f3f373eb083f6e5026079ab1dea"
+    },
+    {
+      "path": "solidworks-2/72866eb91203224345397d7e8c15a551c7bd89f6ddb0e94788b3c9b816fe7edd/receipt.json",
+      "size_bytes": 8473247,
+      "sha256": "2863d1ded658077c89c18b9a7918f04a35ef879f500f014ae9e853842b65dd87"
+    },
+    {
+      "path": "solidworks-2/1a4dbaeb48ea9e1594e9f8feb62a65f5b96487740229b134407be7888d039f41/document.json",
+      "size_bytes": 2473427,
+      "sha256": "088f3207a96c2f29cc460b342ad0291bb6d168941e613598235b04645ab74e3f"
+    },
+    {
+      "path": "solidworks-2/1a4dbaeb48ea9e1594e9f8feb62a65f5b96487740229b134407be7888d039f41/receipt.json",
+      "size_bytes": 3610394,
+      "sha256": "634fda11b878367a96ba6fc8b215bea5c73c388c6a28232e468ebb6fb1b72ee0"
+    },
+    {
+      "path": "solidworks-3/summary.json",
+      "size_bytes": 6967,
+      "sha256": "4aa6ba8e478d83b9da66d00e1404f0251c871fa122d0154a468f9c47f83cca0c"
+    },
+    {
+      "path": "solidworks-3/40bacbd07067ed06903c3d26fb08d1e165ff2f7938c96677ecc256ecda533f75/document.json",
+      "size_bytes": 403018,
+      "sha256": "f6050cbd6b7ad1a7fa8ffcb9ef5b07f4bc02c68589f742efb50457a3ee32808c"
+    },
+    {
+      "path": "solidworks-3/40bacbd07067ed06903c3d26fb08d1e165ff2f7938c96677ecc256ecda533f75/receipt.json",
+      "size_bytes": 1272487,
+      "sha256": "c734467187c974f7725bfa19f9be1b313c58090e22b552dbac6742df26f62475"
+    },
+    {
+      "path": "solidworks-3/c06e658c0a97bcdf8c0ef3428bf8acdf2fd996ed45aaf8b4fffd7132aa846139/document.json",
+      "size_bytes": 1519638,
+      "sha256": "0c09ec8521d1fc7fb04e6025787203bcaa8f229904fb894f5afbfa64c19c11ad"
+    },
+    {
+      "path": "solidworks-3/c06e658c0a97bcdf8c0ef3428bf8acdf2fd996ed45aaf8b4fffd7132aa846139/receipt.json",
+      "size_bytes": 4569596,
+      "sha256": "4f18a07fbae154a3c445c361e6fa5d6f07e53781bd8cf2893f4b7a53521f8640"
+    },
+    {
+      "path": "solidworks-3/8cadc2bbd1d956742cc38d841e05da061c443f8f1e4d3e9ba3ea74c685416d17/document.json",
+      "size_bytes": 256961,
+      "sha256": "def535fca846d433b8bbca621ca1931a68707771f8aa9c6286b437066a82b608"
+    },
+    {
+      "path": "solidworks-3/8cadc2bbd1d956742cc38d841e05da061c443f8f1e4d3e9ba3ea74c685416d17/receipt.json",
+      "size_bytes": 622006,
+      "sha256": "618ac9d964b24c0906febe94eedca2abf74ceba71565abaa663ba5ae29a08740"
+    },
+    {
+      "path": "solidworks-3/4eb29dc9e7eac179b7cdc336fb4d11ff7911b578eb7cb09b0e4a163ac4ec86bc/document.json",
+      "size_bytes": 212504,
+      "sha256": "998e03c9df14c642b65b74315bde53ab4cee183300fb47981101cba02cd343fa"
+    },
+    {
+      "path": "solidworks-3/4eb29dc9e7eac179b7cdc336fb4d11ff7911b578eb7cb09b0e4a163ac4ec86bc/receipt.json",
+      "size_bytes": 658450,
+      "sha256": "9fbf9b13a13f686e3d33d1a3db5cdce6cf9d170e87998a38c92042a92b8767b1"
+    },
+    {
+      "path": "solidworks-3/5f841f4b40024fd2f9714567fea71c84593488a34ed4c33d8ad543e342a2701b/document.json",
+      "size_bytes": 3148652,
+      "sha256": "c09ae9267ed375a4daacfee2a43f418939dd615082fa315eac364f0b1cd0f8ac"
+    },
+    {
+      "path": "solidworks-3/5f841f4b40024fd2f9714567fea71c84593488a34ed4c33d8ad543e342a2701b/receipt.json",
+      "size_bytes": 8541093,
+      "sha256": "099692d41f789cac0007f5c0ff08372698675a1e19121b3b6461c3cf4650e5b0"
+    },
+    {
+      "path": "solidworks-3/ce365d2877cc80f3cd2f32880bd6bda74ad9528f2a4f75f6cb598c04462da700/document.json",
+      "size_bytes": 5861319,
+      "sha256": "f55ad8d1444297c34ee2d779225023d22e1d3176406a433a1c4eec2f5b354da3"
+    },
+    {
+      "path": "solidworks-3/ce365d2877cc80f3cd2f32880bd6bda74ad9528f2a4f75f6cb598c04462da700/receipt.json",
+      "size_bytes": 17785321,
+      "sha256": "4d80fa5f3d66d28ab38259e41826c055bb5db50294a2ad3b4535997612712984"
+    },
+    {
+      "path": "solidworks-3/5a2467f0c8d5ae90e6eacd8c3c5bf0cf9e191dc3d26111376fca9475c96e0a47/document.json",
+      "size_bytes": 3214433,
+      "sha256": "aa85d4108a1bd69247115371b15ae018f134ebfd760a40d31855571e5b0dbe88"
+    },
+    {
+      "path": "solidworks-3/5a2467f0c8d5ae90e6eacd8c3c5bf0cf9e191dc3d26111376fca9475c96e0a47/receipt.json",
+      "size_bytes": 3648320,
+      "sha256": "e0a8481a491da3168f4e75a37b13c5979097a02bcdab29bf6597e58fda41b67a"
+    },
+    {
+      "path": "solidworks-3/0e04ede5cad1710e9100eaf553943bc0b9fff170beee66bd1e2140777ce21903/document.json",
+      "size_bytes": 281926,
+      "sha256": "684bff47df733cb40b493a47fffb04ef3c6d0cf14f5f8485afc07b6966229c61"
+    },
+    {
+      "path": "solidworks-3/0e04ede5cad1710e9100eaf553943bc0b9fff170beee66bd1e2140777ce21903/receipt.json",
+      "size_bytes": 977588,
+      "sha256": "452172988c1e8cdd65f604158d4b988756b43ee64c8f03fad90968e3f185ac27"
+    },
+    {
+      "path": "solidworks-3/83bd4ec648042228c8fcc02ba217d33208563a8439a7a0964f85aaa998cdbb41/document.json",
+      "size_bytes": 1235666,
+      "sha256": "aa78b615582506ab6f7cbcb90e4de4dd55cbb487015d4e9c9aecccb0a21d18b1"
+    },
+    {
+      "path": "solidworks-3/83bd4ec648042228c8fcc02ba217d33208563a8439a7a0964f85aaa998cdbb41/receipt.json",
+      "size_bytes": 1952373,
+      "sha256": "4b99eb141e179f35bcc9c59aa3e0f8a514a2a6506865157e3a7c63ed1c7e9351"
+    },
+    {
+      "path": "solidworks-3/4b5a4c062a821e0605a6693a21226c1d4dbe127460b23a046939c6f6a6a93f0f/document.json",
+      "size_bytes": 229491,
+      "sha256": "1a5a0c12e1193920d4f30d990ffd04d2222d2ce192730d4882f89f52647c27d1"
+    },
+    {
+      "path": "solidworks-3/4b5a4c062a821e0605a6693a21226c1d4dbe127460b23a046939c6f6a6a93f0f/receipt.json",
+      "size_bytes": 651573,
+      "sha256": "d9192914a85d3068a8d07ffcaa4f3c2fab77fdc098c62820552dab41976d466d"
+    },
+    {
+      "path": "solidworks-3/7820b77523c307c24e6f7298c909cb624e05bda1a9e56e17c2f87a2157f260f0/document.json",
+      "size_bytes": 531848,
+      "sha256": "dd973a45cca74329ee849986774935cae879c5734aefe457825e21f12ec3a976"
+    },
+    {
+      "path": "solidworks-3/7820b77523c307c24e6f7298c909cb624e05bda1a9e56e17c2f87a2157f260f0/receipt.json",
+      "size_bytes": 1651007,
+      "sha256": "af9efe825d989cd5befe44ec8c8da7c355420ca7ce4ca14c03b0e195e278f5b9"
+    },
+    {
+      "path": "solidworks-3/f286e2ff7c4e670553e05c292151b4909f91c716412efd21aaeabaf49aac07ab/document.json",
+      "size_bytes": 607273,
+      "sha256": "cf958aad628e8b24f93036f637c766f5e3a5315d6c97488b6d33b3349cb92457"
+    },
+    {
+      "path": "solidworks-3/f286e2ff7c4e670553e05c292151b4909f91c716412efd21aaeabaf49aac07ab/receipt.json",
+      "size_bytes": 2359791,
+      "sha256": "35f362690824a3a2132b60f0b893235c3e868e0e9ece9834c4d2c73a1e2f7e04"
+    },
+    {
+      "path": "solidworks-3/8fd48181316c68db17d32a9344f7d87ef3792cc6d7388c2a56796a16d9259666/document.json",
+      "size_bytes": 2267637,
+      "sha256": "476e27986930b574678f1e21a43c57643f1bafcde9a41537fb76bbada87832c8"
+    },
+    {
+      "path": "solidworks-3/8fd48181316c68db17d32a9344f7d87ef3792cc6d7388c2a56796a16d9259666/receipt.json",
+      "size_bytes": 8387186,
+      "sha256": "d8e78721d1f206303b01f897d133176182203d563ce00ba8e4f8f8750cafa43f"
+    },
+    {
+      "path": "solidworks-3/3732b91338ce007105f76e1d2a3b20c7efa22ac6a9b6ec52d481dee64f3b1d54/document.json",
+      "size_bytes": 3543348,
+      "sha256": "d103cdb37e69a03a4626b662195d2b275bb10e97d98f0db8e5087065f29145e1"
+    },
+    {
+      "path": "solidworks-3/3732b91338ce007105f76e1d2a3b20c7efa22ac6a9b6ec52d481dee64f3b1d54/receipt.json",
+      "size_bytes": 3886555,
+      "sha256": "845f1547cb0bcc44bc73d87973646a4ea717232cc9ca52e1cdad9033498347ce"
+    }
+  ],
+  "member_policy": "Only unchanged deterministic reader JSON documents, receipts and batch summaries; no vendor software or native source files",
+  "packaging_seconds": 1.0782351669622585
+}

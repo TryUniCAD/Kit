@@ -4,7 +4,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 
 | Format | Family / wave | Scope ID | Feature | Linked tasks |
 | --- | --- | --- | --- | --- |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | Unmapped — check current claims |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | OfflinePartCorpusReplay |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | Unmapped — check current claims |
@@ -1874,7 +1874,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtendFeatures | ExtendFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtentDefinition | ExtentDefinition | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtentDirections | ExtentDirections | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtrudeFeature | ExtrudeFeature | A11-FusionMeasuredPublication, PR299, PR303, PR339, PR394, SwarmFusionClosure, A11-GeneratedOffsetSpan20261127, A11-CircularStatePromotion20261127, A11-DualDraftGeometry20261127, A11-DualDraftRead20261127, A11-DualDraftFrame20261127, A05c-FusionOffsetReader20261127 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtrudeFeature | ExtrudeFeature | A11-FusionMeasuredPublication, PR299, PR303, PR339, PR394, SwarmFusionClosure, A11-GeneratedOffsetSpan20261127, A11-CircularStatePromotion20261127, A11-DualDraftGeometry20261127, A11-DualDraftRead20261127, A11-DualDraftFrame20261127, A05c-FusionOffsetReader20261127, OfflinePartCorpusReplay |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtrudeFeatureInput | ExtrudeFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ExtrudeFeatures | ExtrudeFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.FaceGroup | FaceGroup | Unmapped — check current claims |

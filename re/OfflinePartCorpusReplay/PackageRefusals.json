@@ -1,0 +1,15 @@
+{
+  "process_boundary_checks": [
+    {
+      "python_optimized": false,
+      "exit_code": 1,
+      "result": "tampered archive digest refused"
+    },
+    {
+      "python_optimized": true,
+      "exit_code": 1,
+      "result": "tampered archive digest refused"
+    }
+  ],
+  "cad_api_calls": 0
+}

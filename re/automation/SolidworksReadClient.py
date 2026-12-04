@@ -166,6 +166,7 @@ class SolidworksReadClient:
             try:
                 os.killpg(process.pid, signal.SIGKILL)
             except ProcessLookupError:
+                # The owned process group may exit before its kill signal is delivered.
                 pass
 
     def close(self):
