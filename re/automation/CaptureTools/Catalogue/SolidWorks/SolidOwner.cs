@@ -78,15 +78,10 @@ public static class SolidOwner
             Verify(process,executable,created,session);
             object found=null;
             try {
-                try { found=Marshal.GetActiveObject("SldWorks.Application"); }
+                try { found=FindOwned(process.Id); }
                 catch(COMException error) {
                     if(error.ErrorCode!=MissingObject) throw;
-                    missingGlobal++;
-                    try { found=FindOwned(process.Id); }
-                    catch(COMException owned) {
-                        if(owned.ErrorCode!=MissingObject) throw;
-                        missingOwned++;
-                    }
+                    missingOwned++;
                 }
                 if(found!=null) {
                     var application=found as ISldWorks;

@@ -25,7 +25,7 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None):
         not isinstance(HostConfig, dict)
         or not {"interop_assembly", "executable"} <= HostConfig.keys()
         or HostConfig.keys()
-        - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_queue"}
+        - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_queue", "desktop_workers", "desktop_group_size", "desktop_schedule"}
     ):
         raise ValueError("SOLIDWORKS host requires executable and interop paths")
     if "native_environment" in HostConfig:
@@ -37,6 +37,8 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None):
     PhaseSeconds = HostConfig.get("phase_seconds", 600)
     if type(PhaseSeconds) is not int or not 1 <= PhaseSeconds <= 86400:
         raise ValueError("SOLIDWORKS phase timeout must be between 1 and 86400 seconds")
+    from CaptureTools.Catalogue.SolidWorks.DesktopCatalogue import DesktopOptions, RunDesktopPhases
+    Desktop = DesktopOptions(HostConfig)
     Prepared = PrepareBatch(Cases, OutputDirectory)
     Normal, CasePaths = Prepared["cases"], Prepared["outputs"]
     if "phase_seconds" not in HostConfig:
@@ -48,7 +50,11 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None):
         from InferenceGrid.Authoring.SolidRoutine import RequestRoutine
 
         RequestRoutine(ManifestPath, HostConfig, Revision)
-    for PhaseName in (() if Routine else ("first", "second")):
+    if Desktop is not None:
+        RunDesktopPhases(Prepared, HostConfig)
+        if sha256(ManifestPath.read_bytes()).hexdigest() != ManifestPin:
+            raise ValueError("SOLIDWORKS desktop catalogue manifest changed")
+    for PhaseName in (() if Routine or Desktop is not None else ("first", "second")):
         RunSolidPhase(ManifestPath, OutputPath, HostConfig, PhaseName, IsBatch=True)
         if sha256(ManifestPath.read_bytes()).hexdigest() != ManifestPin:
             raise ValueError(

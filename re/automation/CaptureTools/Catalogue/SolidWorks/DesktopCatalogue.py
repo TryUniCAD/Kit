@@ -1,0 +1,196 @@
+# SPDX-License-Identifier: MIT
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from os import environ
+from pathlib import Path
+from secrets import token_hex
+from tempfile import mkdtemp
+from threading import Lock
+from time import monotonic, sleep, time
+
+from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import RPC_LOST, SolidRecovery
+from Records import read_record
+from Sessions import write_private
+
+
+def DesktopOptions(host):
+    workers=host.get("desktop_workers")
+    if workers is None:
+        if {"desktop_group_size","desktop_schedule"} & host.keys():
+            raise ValueError("desktop catalogue options require desktop_workers")
+        return None
+    size=host.get("desktop_group_size",4)
+    schedule=host.get("desktop_schedule","staggered")
+    if type(workers) is not int or not 1<=workers<=32 or type(size) is not int or not 1<=size<=12:
+        raise ValueError("desktop workers must be 1..32 and group size 1..12")
+    if schedule not in {"staggered","phased"} or host.get("verification_mode")!="fresh_process":
+        raise ValueError("desktop scheduling requires fresh_process and staggered or phased")
+    return workers,size,schedule
+
+
+class CatalogueDesktop:
+    def __init__(self,root,host,capacity):
+        from EncoderRoundTrip.DesktopSession import executable
+        self.exe=executable()
+        if self.exe!=Path(host["executable"]).resolve(strict=True):
+            raise ValueError("catalogue host differs from registered desktop executable")
+        self.root=root
+        self.host=host
+        self.capacity=capacity
+        self.launch_lock=Lock()
+        self.next_launch=0.0
+
+    def launch(self):
+        from EncoderRoundTrip.DesktopProcess import DesktopProcess
+        with self.launch_lock:
+            delay=self.next_launch-monotonic()
+            if delay>0:
+                return None,delay
+            self.next_launch=monotonic()+1.0
+            return (time(),DesktopProcess([str(self.exe)],self.exe.parent,allow_descendants=True,
+                environment=NativeSolidEnv(self.host))),0
+
+    def phase(self,manifest,phase,count):
+        from EncoderRoundTrip.DesktopProcess import DesktopProcess
+        from EncoderRoundTrip.DesktopSession import stop_owned
+        from ApplicationWorkers.WindowsIdentity import creation_time
+        folder=Path(mkdtemp(prefix=phase+'-',dir=self.root))
+        nonce=token_hex(24)
+        pin=sha256(manifest.read_bytes()).hexdigest()
+        operation="author" if phase=="first" else "reopen"
+        life={"phase":phase,"operation":operation,"manifest_sha256":pin,"nonce":nonce,"planned_retained_documents":count}
+        failure=None
+        result=None
+        with self.capacity.admit(self.launch,operation=operation,file_count=count) as (started,cad):
+            life.update(pid=cad.pid,started=started)
+            worker=None
+            try:
+                created=int(creation_time(cad.handle).split(":",1)[1])
+                life["created"]=created
+                self.capacity.track(cad,"work")
+                shell=Path(environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
+                script=Path(__file__).with_name("RunRetainedSolid.ps1")
+                command=[str(shell),"-NoProfile","-NonInteractive","-STA","-ExecutionPolicy","Bypass","-File",str(script),
+                    "-CasePath",str(manifest),"-OutputDirectory",str(manifest.parent),"-SessionDirectory",str(folder),
+                    "-InteropAssembly",self.host["interop_assembly"],"-ExecutablePath",str(self.exe),
+                    "-OwnedPid",str(cad.pid),"-OwnedCreated",str(created),"-Nonce",nonce,"-Phase",phase]
+                with (folder/"Worker.log").open("xb") as log:
+                    worker=DesktopProcess(command,Path(__file__).resolve().parents[5],stdout=log,
+                        environment=NativeSolidEnv(self.host))
+                    self.capacity.track(worker,"worker")
+                    deadline=monotonic()+self.host.get("phase_seconds",2400)
+                    marker=folder/"Attached.json"
+                    while worker.poll() is None and cad.poll() is None and monotonic()<deadline:
+                        if marker.exists() and "attached" not in life:
+                            attached=read_record(marker)
+                            if attached["pid"]!=cad.pid or attached["nonce"]!=nonce or attached["created"]!=created:
+                                raise ValueError("catalogue phase attachment identity differs")
+                            life.update(attached=time(),created=attached["created"])
+                            self.capacity.attached(cad)
+                        sleep(.1)
+                    if marker.exists() and "attached" not in life:
+                        attached=read_record(marker)
+                        if attached["pid"]!=cad.pid or attached["nonce"]!=nonce or attached["created"]!=created:
+                            raise ValueError("catalogue phase attachment identity differs")
+                        life.update(attached=time(),created=attached["created"])
+                        self.capacity.attached(cad)
+                    if worker.poll()!=0 or cad.poll() is not None or monotonic()>=deadline:
+                        raise RuntimeError(f"catalogue {phase} native worker failed; inspect {folder}")
+                    result=read_record(folder/"Native.json")
+                    if result["pid"]!=cad.pid or result["nonce"]!=nonce or "attached" not in life or sha256(manifest.read_bytes()).hexdigest()!=pin or result["documents_at_stop"]>count:
+                        raise ValueError("catalogue phase response identity differs")
+            except BaseException as error:
+                failure=error
+                life["failure"]=str(error)
+            finally:
+                try:
+                    if worker is not None:
+                        try:
+                            if worker.poll() is None:
+                                worker.kill()
+                                worker.wait(timeout=15)
+                        finally:
+                            self.capacity.untrack(worker,representative=False)
+                            worker.close()
+                finally:
+                    stop_owned(cad,folder,life,self.capacity,representative=result is not None,
+                        on_unconfirmed=self.capacity.block_launches)
+        if failure is not None:
+            if isinstance(failure,(KeyboardInterrupt,SystemExit,ValueError)):
+                raise failure
+            raise SolidRecovery(RPC_LOST,str(failure)) from failure
+        if not life.get("forced_stop") or life.get("exit_observed") is not True:
+            raise ValueError("retained catalogue phase lacks confirmed owned force-stop")
+        for item in result["retained_documents"]:
+            if sha256(Path(item["path"]).read_bytes()).hexdigest()!=item["sha256"]:
+                raise ValueError("retained native bytes changed during owned stop")
+        owner={"phase":phase,"pid":life["pid"],"created":life["created"],
+            "owned_process_exit_observed":True,"forced_owned_cleanup":True,"lifetime":life,
+            "exit_method":"owned_force_stop","manifest_sha256":pin}
+        write_private(folder/(phase+"-owner.json"),owner)
+        write_private(folder/(phase+"-native.json"),result)
+        return folder
+
+
+def RunDesktopPhases(prepared,host):
+    from ApplicationWorkers.SolidWorksAvailability import HoldMutex,IsSolidWorksRunning,OracleMutex
+    from EncoderRoundTrip.DesktopCapacity import DesktopCapacity
+    workers,size,schedule=DesktopOptions(host)
+    root=prepared["manifest"].parent
+    began=time()
+    manifest=read_record(prepared["manifest"])
+    groups=[]
+    partitions=[]
+    for row in manifest["cases"]:
+        recipe=read_record(Path(row["configuration"]))["recipe"]
+        for rows,recipes in partitions:
+            if len(rows)<size and recipe not in recipes:
+                rows.append(row)
+                recipes.add(recipe)
+                break
+        else:
+            partitions.append(([row],{recipe}))
+    for index,(rows,_) in enumerate(partitions):
+        path=root/(f"DesktopGroup{index}.json")
+        write_private(path,{"schema":1,"cases":rows})
+        groups.append((path,rows))
+    capacity=None
+    completed=False
+    try:
+        with HoldMutex(OracleMutex) as held:
+            if not held or IsSolidWorksRunning():
+                raise ValueError("preserve the existing SOLIDWORKS owner and use an idle native host")
+            with DesktopCapacity(root,workers) as capacity:
+                session=CatalogueDesktop(root,host,capacity)
+                def run(group,phase):
+                    path,rows=group
+                    if phase=="first":
+                        retained=1+len(rows)
+                    else:
+                        retained=1
+                        for row in rows:
+                            case=read_record(Path(row["configuration"]))
+                            program=case["options"].get("program")
+                            retained+=2+len(program["edits"])+len(program["variants"]) if program else 6+len(case["parameters"])
+                    folder=session.phase(path,phase,retained)
+                    for row in rows:
+                        for suffix in ("-owner.json","-native.json"):
+                            (Path(row["output"])/(phase+suffix)).write_bytes((folder/(phase+suffix)).read_bytes())
+                    return folder
+                def chain(group):
+                    run(group,"first")
+                    return run(group,"second")
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    if schedule=="staggered":
+                        list(pool.map(chain,groups))
+                    else:
+                        list(pool.map(lambda group:run(group,"first"),groups))
+                        list(pool.map(lambda group:run(group,"second"),groups))
+        completed=True
+    finally:
+        write_private(root/"DesktopSchedule.json",{"started":began,"ended":time(),"wall_seconds":time()-began,
+        "status":"completed" if completed else "failed","walltime_scope":"group preparation, admission, startup, native work and owned cleanup",
+            "workers":workers,"group_size":size,"schedule":schedule,"cases":len(manifest["cases"]),
+        "groups":[{"manifest":path.name,"sha256":sha256(path.read_bytes()).hexdigest(),"case_count":len(rows)} for path,rows in groups],
+        "utilization":getattr(capacity,"summary",None)})

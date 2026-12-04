@@ -29,7 +29,14 @@ def CheckResume(TmpPath: FilePath) -> None:
         _ = BinaryPath.write_bytes(b"not executed unavailable native host")
     _ = HostPath.write_text(
         EncodeJson(
-            {"executable": str(BinaryPaths[0]), "interop_assembly": str(BinaryPaths[1])}
+            {
+                "executable": str(BinaryPaths[0]),
+                "interop_assembly": str(BinaryPaths[1]),
+                "verification_mode": "fresh_process",
+                "desktop_workers": 3,
+                "desktop_group_size": 4,
+                "desktop_schedule": "staggered",
+            }
         ),
         encoding="utf-8",
     )
@@ -102,6 +109,10 @@ def CheckResume(TmpPath: FilePath) -> None:
     assert Final == Initial
     ConfigPath = RunPath / "SolidWorksHost.json"
     Settings = DecodeJson(ConfigPath.read_bytes())
+    assert Settings["verification_mode"] == "fresh_process"
+    assert Settings["desktop_workers"] == 3
+    assert Settings["desktop_group_size"] == 4
+    assert Settings["desktop_schedule"] == "staggered"
     Settings["phase_seconds"] = 1
     _ = ConfigPath.write_text(EncodeJson(Settings), encoding="utf-8")
     Rejected = RunProcess(

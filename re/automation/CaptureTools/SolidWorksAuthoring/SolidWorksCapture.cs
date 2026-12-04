@@ -297,6 +297,11 @@ public sealed partial class SolidWorksCapture
     static void Rebuild(IModelDoc2 doc) { Check(doc.ForceRebuild3(false),"Rebuild " + doc.GetTitle()); }
     void Close(IModelDoc2 doc) {
         string path=doc.GetPathName();
+        if(DesktopRetain && (DesktopAuthorPhase || doc.IsOpenedReadOnly() || StageName=="saved_file_verification")) {
+            Check(!String.IsNullOrEmpty(path),"Retained native document must have a saved identity");
+            DesktopRetained.Add(Path.GetFullPath(path));
+            return;
+        }
         app.CloseDoc(doc.GetTitle());
         if(RoutineReadback) {
             Check(app.GetDocumentCount()==0,"Routine document close retained an open document");
@@ -498,7 +503,7 @@ public sealed partial class SolidWorksCapture
         finally
         {
             // the sole read-only stock control can close without entering the save path
-            if (discard && doc.IsOpenedReadOnly() && app.GetDocumentCount() == 1
+            if (!DesktopRetain && discard && doc.IsOpenedReadOnly() && app.GetDocumentCount() == 1
                 && string.Equals(doc.GetPathName(), path, StringComparison.OrdinalIgnoreCase))
             {
                 app.QuitDoc(doc.GetTitle());
