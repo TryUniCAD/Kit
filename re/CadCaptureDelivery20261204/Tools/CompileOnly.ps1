@@ -25,6 +25,7 @@ foreach($Name in @('RunSolidWorks.ps1','Reference/RunReference.ps1')){
     $Parsers+=@{path=$Name;errors=0;sha256=(Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash.ToLowerInvariant()}
 }
 $Web=Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()) 'System.Web.Extensions.dll'
+Add-Type -Path $InteropAssembly
 Add-Type -Path $Sources -ReferencedAssemblies @($InteropAssembly,'System.Core.dll',$Web)
 foreach($Pin in $Pins.sources){if((Get-FileHash -LiteralPath (Join-Path $Root $Pin.path) -Algorithm SHA256).Hash.ToLowerInvariant() -cne $Pin.sha256){throw 'Compile source changed during audit.'}}
 $Result=@{schema_version=1;native_calls=0;compiled=$true;source_count=$Sources.Count;sources=$Pins.sources;parsers=$Parsers;cad_activation=$false;process_inventory_actions=0;mutex_actions=0;interop_sha256=(Get-FileHash -LiteralPath $InteropAssembly -Algorithm SHA256).Hash.ToLowerInvariant();powershell_version=$PSVersionTable.PSVersion.ToString();pins_sha256=(Get-FileHash -LiteralPath $PinsPath -Algorithm SHA256).Hash.ToLowerInvariant()}
