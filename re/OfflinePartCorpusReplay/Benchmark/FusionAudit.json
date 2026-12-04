@@ -1,0 +1,199 @@
+{
+  "status": "passed_offline_integrity_checks",
+  "sdk_revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+  "manifest_sha256": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "sdk_source_files_hashed": 4734,
+  "sdk_sources_sha256": "94d933c05177c6d305938d8829a2555d6a9464afcd13e9207b303c45e738686f",
+  "counts": {
+    "assets": 5,
+    "decoded": 5,
+    "partial": 0,
+    "reader_error": 0,
+    "rejected": 0,
+    "strict": 5
+  },
+  "document_totals": {
+    "feature_timeline": 10,
+    "sketches": 5,
+    "parameters": 10,
+    "bodies": 5
+  },
+  "unresolved_reasons": {
+    "independent_source_inventory_and_native_acceptance_unavailable": 5
+  },
+  "assets": [
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth07_a.f3d",
+      "source_sha256": "47683457b8b16b4463554c06a66ef4fef5c916fc7e6c926f73a65479b28b620b",
+      "source_git_blob": "f9bb042aabbae6b15a5c19e0e991f1468ec40840",
+      "source_size_bytes": 112079,
+      "neutral_sha256": "f5adb09c87ed77c7557bfc902d0aed57580e9a4b0baa5eba92ac1d1413ea334e",
+      "neutral_size_bytes": 3206275,
+      "fingerprint": "e85b29aeb24f0edcd28959f1e573023feee39a7cf7e36056fce710b28e87d179",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 63816,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "profiled_document_identical": true
+    },
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth07_b.f3d",
+      "source_sha256": "feebc8ce61263c8102421c18d529af186201ab29340710bbd5d9b67faa86ff83",
+      "source_git_blob": "e6fba8555df0cfba4a573a9fa34f313ccab7f79b",
+      "source_size_bytes": 112885,
+      "neutral_sha256": "a65c2c14f032103cec7337040ac3c1c15b94466720d856816132032472f5d0c1",
+      "neutral_size_bytes": 3248016,
+      "fingerprint": "caa058a79e9c1cfa20b8291666e596eba1df44841f6cf3d83bfd2f97eb1c7445",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 65047,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "profiled_document_identical": true
+    },
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth07_return.f3d",
+      "source_sha256": "2016d42d2d87b5c04d687085b1d3b4bafc9f4c274f12e54df6e172e3051e032a",
+      "source_git_blob": "151618a4ef96f177d556280ad5c8d9fbd732bb5d",
+      "source_size_bytes": 112765,
+      "neutral_sha256": "8ce9b5051845ee7cd4b101587fec930b03eb477aebe437be5fe95b50b7798e94",
+      "neutral_size_bytes": 3248011,
+      "fingerprint": "a9b2edaa6e9e3d9b15f491c09bb2e1e4dc609cb61240334329d22d17fc231642",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 65047,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "profiled_document_identical": true
+    },
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth13.f3d",
+      "source_sha256": "f7153c32b51d4f9d38ccc047259fcd57b891b68883731abfa63766724c3ffa98",
+      "source_git_blob": "c99a7589e6c58557169f898736817acafa559eff",
+      "source_size_bytes": 142313,
+      "neutral_sha256": "bd6b4e576ad4da65e411f1b5161edab7431cae4ea56cf9f4815fdd94ed267573",
+      "neutral_size_bytes": 3286695,
+      "fingerprint": "74c7b1531319a2ab85a86c1761a291f74d38d28c9f2682f0c7629dd995a7913d",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 65047,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "profiled_document_identical": true
+    },
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth29.f3d",
+      "source_sha256": "f024244132a9aa48f904fc898ae6a3ab9e36d1017846b4723a228f777d74c8e3",
+      "source_git_blob": "53908c3d861e0d554d8fd3294aabd2f269d73d38",
+      "source_size_bytes": 180086,
+      "neutral_sha256": "fcddc2c3cbc8226fade63263f480391fa4a862309febf8953d19645ae9f26eb9",
+      "neutral_size_bytes": 3335382,
+      "fingerprint": "b896fd8665dc028aecbee15ab62dc078f388cd33b4968d21731b5f55de429332",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 65047,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "profiled_document_identical": true
+    }
+  ],
+  "profiled_replay_available": true,
+  "profiled_identical_documents": 5,
+  "auditor_decoder_reruns": 0,
+  "auditor_native_api_calls": 0,
+  "semantic_qualification": "unverified",
+  "native_acceptance": "not_established",
+  "portable_complete": false,
+  "limitations": [
+    "Typed reconstruction, source integrity and strict reader success do not establish native acceptance or complete portable semantics",
+    "Each document retains independent_source_inventory_and_native_acceptance_unavailable"
+  ],
+  "checks": [
+    "Five distinct strict decoded inputs without partial fallback",
+    "Each original Git blob and path checked at pinned corpus revision",
+    "Source size, SHA-256 and prefix verified",
+    "Current SDK source digest and research tool hashes verified",
+    "Receipt identity fingerprint recomputed",
+    "Neutral document digest checked against receipt and summary",
+    "Actual serialized top-level collection counts measured",
+    "CadDocument reconstructed, assert_valid called and exact serialization reproduced",
+    "Published profiled replay documents compared byte-for-byte when available"
+  ]
+}

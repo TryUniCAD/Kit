@@ -1,0 +1,72 @@
+{
+  "verification_tool_sha256": "5cd1f9fbee2b347ea69fe5dabd9ad20818525ca21d06e08c91537d29617172e9",
+  "original_archive_unchanged": true,
+  "selected_sources": 79,
+  "mutation": "79 uniquely named copies of one original document/receipt plus eight original summaries, with consistently rebuilt member and archive hashes",
+  "previous_revision": "e003c2e2c7eb25d96cc7edaa092411f259c8463e",
+  "process_boundary_checks": [
+    {
+      "case": "original_archive",
+      "python_optimized": false,
+      "exit_code": 0,
+      "outcome": {
+        "status": "package_integrity_passed",
+        "verification_tool_sha256": "5cd1f9fbee2b347ea69fe5dabd9ad20818525ca21d06e08c91537d29617172e9",
+        "python": "3.14.6 (main, Jul 23 2026, 14:51:00) [Clang 22.1.3 ]",
+        "members": 166,
+        "documents": 79,
+        "receipts": 79,
+        "sources": 79,
+        "partial_fallback": 0,
+        "archive_sha256": "59d098a53369aca507667ce7c8581a997b1fd93f26a156eb2483c2b9dc5b885e",
+        "seconds": 4.875881582964212,
+        "native_acceptance": "not established",
+        "portable_complete": false
+      }
+    },
+    {
+      "case": "previous_verifier_duplicate_sources",
+      "python_optimized": false,
+      "exit_code": 0,
+      "outcome": {
+        "status": "package_integrity_passed",
+        "verification_tool_sha256": "2fb6e92e98f80bf23e544ca024696d5ff327e3cc05bc23464b692adb4d729145",
+        "python": "3.14.6 (main, Jul 23 2026, 14:51:00) [Clang 22.1.3 ]",
+        "members": 166,
+        "documents": 79,
+        "receipts": 79,
+        "partial_fallback": 0,
+        "archive_sha256": "ecdb4b30d3d99c2de94a7d204c4848c7424e0c158d1b3d0fc9cec1fe850902a3",
+        "seconds": 0.01908466703025624,
+        "native_acceptance": "not established",
+        "portable_complete": false
+      }
+    },
+    {
+      "case": "duplicate_sources",
+      "python_optimized": false,
+      "exit_code": 1,
+      "outcome": "ValueError: Duplicate selected source in package receipts"
+    },
+    {
+      "case": "duplicate_sources",
+      "python_optimized": true,
+      "exit_code": 1,
+      "outcome": "ValueError: Duplicate selected source in package receipts"
+    },
+    {
+      "case": "duplicate_selection_entry",
+      "python_optimized": false,
+      "exit_code": 1,
+      "outcome": "ValueError: Package integrity check failed at verification step 23"
+    },
+    {
+      "case": "duplicate_selection_entry",
+      "python_optimized": true,
+      "exit_code": 1,
+      "outcome": "ValueError: Package integrity check failed at verification step 23"
+    }
+  ],
+  "cad_api_calls": 0,
+  "native_acceptance": "not established"
+}

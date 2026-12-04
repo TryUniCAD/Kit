@@ -1,0 +1,16 @@
+{
+  "matched_documents": 10,
+  "paths": [
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PINZA DE COMPRESOR.SLDPRT",
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE INFERIOR.SLDPRT",
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE SUPERIOR.SLDPRT",
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE LEVA.SLDPRT",
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ABRAZADERA DE CUBIERTA DE TURBINA.SLDPRT",
+    "re/Fusion/Study/output-7230965e9265/depth07_a.f3d",
+    "re/Fusion/Study/output-7230965e9265/depth07_b.f3d",
+    "re/Fusion/Study/output-7230965e9265/depth07_return.f3d",
+    "re/Fusion/Study/output-7230965e9265/depth13.f3d",
+    "re/Fusion/Study/output-7230965e9265/depth29.f3d"
+  ],
+  "comparison": "Exact bytes between independent benchmark and larger replay processes"
+}

@@ -32,3 +32,7 @@ The supported family remains a single complete planar line-loop blind prism.
 No writer, runtime dependency, measurement tolerance, comparator or publication flag changes.
 Broader conversion and feature qualification remain separate requirements.
 See [manager metadata and saved body identity](../../../../Gotchas/Conversion/Solidworks/SavedPrismMatchMetadata.md).
+
+## Conflict repair on 4 December 2026
+
+Integrated main `8c1b6e8c5aee5a0190730d8507cdb34f1739e17b`, preserving both planning histories and the original bounded implementation. Refreshed the live PR inventory and regenerated all planning views from the combined sources. The UTF-8 generation and deterministic freshness check passed. Native project Status, Agent, Runner and delivery were synchronized and read back. No local tests or fresh CAD qualification were run for this planning repair. Current-head remote CI and configured review remain required; merge-group acceptance is deferred pending an administrator merge request.

@@ -1,0 +1,724 @@
+{
+  "accepted_revision": "25972b2c9ab65b51aff3784bdfec09b5d621bcca",
+  "base_revision": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/460",
+  "mergeability": "MERGEABLE",
+  "configured_approval": {
+    "state": "APPROVED",
+    "url": "https://github.com/TryUniCAD/Kit/pull/460#pullrequestreview-6180130026",
+    "reviewed_revision": "25972b2c9ab65b51aff3784bdfec09b5d621bcca",
+    "identity_verified_against_registry": true,
+    "registry_sha256": "fb97e649b51020e5566e6de45f76e88d0c7e34cfe45f2e064f1e4c8139e77749",
+    "native_report_conclusion": "success",
+    "native_report_revision": "25972b2c9ab65b51aff3784bdfec09b5d621bcca",
+    "scope": "13 of 55 selected changed files; partial excerpts; excluded source and archive not certified"
+  },
+  "checks": [
+    {
+      "name": "CI Agg",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222168221/job/144667003793",
+      "databaseId": 144667003793,
+      "startedAt": "2026-12-03T22:54:18Z",
+      "completedAt": "2026-12-03T22:56:58Z"
+    },
+    {
+      "name": "Queue workload admission",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666751754",
+      "databaseId": 144666751754,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Analyze (csharp)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222093048/job/144666725959",
+      "databaseId": 144666725959,
+      "startedAt": "2026-12-03T22:53:50Z",
+      "completedAt": "2026-12-03T22:56:05Z"
+    },
+    {
+      "name": "PR CI reuse (Explicit imports)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102093/job/144666747935",
+      "databaseId": 144666747935,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:19Z"
+    },
+    {
+      "name": "Validation phase (PathPolicies)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102218/job/144666748034",
+      "databaseId": 144666748034,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:20Z"
+    },
+    {
+      "name": "Label CI changes",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222098961/job/144666737483",
+      "databaseId": 144666737483,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:56Z"
+    },
+    {
+      "name": "Label declared breaking changes",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222168140/job/144666978491",
+      "databaseId": 144666978491,
+      "startedAt": "2026-12-03T22:54:16Z",
+      "completedAt": "2026-12-03T22:54:20Z"
+    },
+    {
+      "name": "Label dependency changes",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222099065/job/144666736344",
+      "databaseId": 144666736344,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:57Z"
+    },
+    {
+      "name": "Publish diff breakdown",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222099112/job/144666737477",
+      "databaseId": 144666737477,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:07Z"
+    },
+    {
+      "name": "Label dominant change direction",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222098891/job/144666735887",
+      "databaseId": 144666735887,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:55Z"
+    },
+    {
+      "name": "Label documentation changes",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222099057/job/144666736511",
+      "databaseId": 144666736511,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:56Z"
+    },
+    {
+      "name": "Label changed LOC ratio",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222098901/job/144666736011",
+      "databaseId": 144666736011,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:54:00Z"
+    },
+    {
+      "name": "Label test changes",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222099235/job/144666738819",
+      "databaseId": 144666738819,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:53:55Z"
+    },
+    {
+      "name": "PR CI reuse (Python quality gate)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102336/job/144666748905",
+      "databaseId": 144666748905,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:18Z"
+    },
+    {
+      "name": "PR CI reuse (Python steering)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102281/job/144666748403",
+      "databaseId": 144666748403,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:19Z"
+    },
+    {
+      "name": "Validation phase (RationaleComments)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102192/job/144666748040",
+      "databaseId": 144666748040,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:22Z"
+    },
+    {
+      "name": "Build and verify release artifacts",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102276/job/144666748569",
+      "databaseId": 144666748569,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:57Z"
+    },
+    {
+      "name": "PR CI reuse (Steering synchronization)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102152/job/144666748501",
+      "databaseId": 144666748501,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:20Z"
+    },
+    {
+      "name": "PR CI reuse (Workflow pins)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102203/job/144666749015",
+      "databaseId": 144666749015,
+      "startedAt": "2026-12-03T22:53:53Z",
+      "completedAt": "2026-12-03T22:54:21Z"
+    },
+    {
+      "name": "PR CI reuse (Workflow quality)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144666747733",
+      "databaseId": 144666747733,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:19Z"
+    },
+    {
+      "name": "Analyze (java-kotlin)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222093048/job/144666726132",
+      "databaseId": 144666726132,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:56:07Z"
+    },
+    {
+      "name": "Analyze (javascript-typescript)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222093048/job/144666726032",
+      "databaseId": 144666726032,
+      "startedAt": "2026-12-03T22:53:50Z",
+      "completedAt": "2026-12-03T22:55:22Z"
+    },
+    {
+      "name": "Analyze (python)",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222093048/job/144666725483",
+      "databaseId": 144666725483,
+      "startedAt": "2026-12-03T22:53:50Z",
+      "completedAt": "2026-12-03T23:04:36Z"
+    },
+    {
+      "name": "Test suite / Plan",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666834162",
+      "databaseId": 144666834162,
+      "startedAt": "2026-12-03T22:53:59Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Reject Python wildcard imports",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102093/job/144666748363",
+      "databaseId": 144666748363,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:31Z"
+    },
+    {
+      "name": "Verify path policies",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102218/job/144666747661",
+      "databaseId": 144666747661,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:30Z"
+    },
+    {
+      "name": "Ruff",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102336/job/144666748978",
+      "databaseId": 144666748978,
+      "startedAt": "2026-12-03T22:53:53Z",
+      "completedAt": "2026-12-03T22:54:37Z"
+    },
+    {
+      "name": "Python steering",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102281/job/144666749020",
+      "databaseId": 144666749020,
+      "startedAt": "2026-12-03T22:53:53Z",
+      "completedAt": "2026-12-03T22:55:15Z"
+    },
+    {
+      "name": "Verify rationale comments on changed sources",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102192/job/144666747698",
+      "databaseId": 144666747698,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:29Z"
+    },
+    {
+      "name": "Verify repository skill",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102152/job/144666747844",
+      "databaseId": 144666747844,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:39Z"
+    },
+    {
+      "name": "Verify immutable workflow dependencies",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102203/job/144666748340",
+      "databaseId": 144666748340,
+      "startedAt": "2026-12-03T22:53:53Z",
+      "completedAt": "2026-12-03T22:54:34Z"
+    },
+    {
+      "name": "Reviewer process compatibility",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144666748138",
+      "databaseId": 144666748138,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:55:00Z"
+    },
+    {
+      "name": "Analyze ${{ matrix.language }}",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752684",
+      "databaseId": 144666752684,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Black",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102336/job/144666749544",
+      "databaseId": 144666749544,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:50Z"
+    },
+    {
+      "name": "Conversion contract compatibility",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144666748228",
+      "databaseId": 144666748228,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:55:24Z"
+    },
+    {
+      "name": "Bandit",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752573",
+      "databaseId": 144666752573,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Pyright",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102336/job/144666748601",
+      "databaseId": 144666748601,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:55:59Z"
+    },
+    {
+      "name": "Bandit preflight",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144666748069",
+      "databaseId": 144666748069,
+      "startedAt": "2026-12-03T22:53:53Z",
+      "completedAt": "2026-12-03T22:54:43Z"
+    },
+    {
+      "name": "Semgrep",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666753296",
+      "databaseId": 144666753296,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Mypy",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102336/job/144666748992",
+      "databaseId": 144666748992,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:51Z"
+    },
+    {
+      "name": "SBOM CLI compatibility",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144666748139",
+      "databaseId": 144666748139,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:31Z"
+    },
+    {
+      "name": "pip-audit",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666821777",
+      "databaseId": 144666821777,
+      "startedAt": "2026-12-03T22:53:58Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Test collection preflight",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144666748219",
+      "databaseId": 144666748219,
+      "startedAt": "2026-12-03T22:53:53Z",
+      "completedAt": "2026-12-03T22:55:04Z"
+    },
+    {
+      "name": "Safety",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752352",
+      "databaseId": 144666752352,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Zizmor",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144666747931",
+      "databaseId": 144666747931,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:29Z"
+    },
+    {
+      "name": "Checkov",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752904",
+      "databaseId": 144666752904,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "actionlint",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144666748075",
+      "databaseId": 144666748075,
+      "startedAt": "2026-12-03T22:53:52Z",
+      "completedAt": "2026-12-03T22:54:21Z"
+    },
+    {
+      "name": "detect-secrets",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666803306",
+      "databaseId": 144666803306,
+      "startedAt": "2026-12-03T22:53:56Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Python path security preflight",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144667027118",
+      "databaseId": 144667027118,
+      "startedAt": "2026-12-03T22:54:21Z",
+      "completedAt": "2026-12-03T22:56:41Z"
+    },
+    {
+      "name": "Syft",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666819230",
+      "databaseId": 144666819230,
+      "startedAt": "2026-12-03T22:53:58Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Verify CI policy and pytest compatibility",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144667027019",
+      "databaseId": 144667027019,
+      "startedAt": "2026-12-03T22:54:21Z",
+      "completedAt": "2026-12-03T22:55:22Z"
+    },
+    {
+      "name": "CycloneDX SBOM",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752663",
+      "databaseId": 144666752663,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Native file compatibility / ${{ matrix.group }}",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144667030787",
+      "databaseId": 144667030787,
+      "startedAt": "2026-12-03T22:54:19Z",
+      "completedAt": "2026-12-03T22:54:19Z"
+    },
+    {
+      "name": "dlint",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666753101",
+      "databaseId": 144666753101,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Qualify reader and writer patches",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144667029921",
+      "databaseId": 144667029921,
+      "startedAt": "2026-12-03T22:54:19Z",
+      "completedAt": "2026-12-03T22:54:19Z"
+    },
+    {
+      "name": "Gitleaks",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666808195",
+      "databaseId": 144666808195,
+      "startedAt": "2026-12-03T22:53:56Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Research CLI Windows compatibility / ${{ matrix.group }}",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144667029367",
+      "databaseId": 144667029367,
+      "startedAt": "2026-12-03T22:54:19Z",
+      "completedAt": "2026-12-03T22:54:19Z"
+    },
+    {
+      "name": "Grype",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752779",
+      "databaseId": 144666752779,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Native file compatibility",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144667032522",
+      "databaseId": 144667032522,
+      "startedAt": "2026-12-03T22:54:20Z",
+      "completedAt": "2026-12-03T22:54:19Z"
+    },
+    {
+      "name": "OSV-Scanner",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752743",
+      "databaseId": 144666752743,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Research CLI Windows compatibility",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102076/job/144667030087",
+      "databaseId": 144667030087,
+      "startedAt": "2026-12-03T22:54:19Z",
+      "completedAt": "2026-12-03T22:54:19Z"
+    },
+    {
+      "name": "Scorecard",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752902",
+      "databaseId": 144666752902,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Trivy",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666838567",
+      "databaseId": 144666838567,
+      "startedAt": "2026-12-03T22:53:59Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "TruffleHog",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752952",
+      "databaseId": 144666752952,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "CAD feature decoding session",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752951",
+      "databaseId": 144666752951,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Test suite / Shard (${{ matrix.shard }})",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666753175",
+      "databaseId": 144666753175,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Test suite / Platform (windows-2025) / ${{ matrix.group }}",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666754712",
+      "databaseId": 144666754712,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Test suite / Platform (macos-26) / ${{ matrix.group }}",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666752900",
+      "databaseId": 144666752900,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Linux kernel OOM witness",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666753611",
+      "databaseId": 144666753611,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Test suite / Report",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666753912",
+      "databaseId": 144666753912,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Test suite / Platform (windows-2025)",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666754296",
+      "databaseId": 144666754296,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Test suite / Platform (macos-26)",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666754923",
+      "databaseId": 144666754923,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:50Z"
+    },
+    {
+      "name": "Run the complete test suite",
+      "status": "COMPLETED",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666754677",
+      "databaseId": 144666754677,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:51Z"
+    },
+    {
+      "name": "Merge queue acceptance",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222102184/job/144666751757",
+      "databaseId": 144666751757,
+      "startedAt": "2026-12-03T22:53:53Z",
+      "completedAt": "2026-12-03T22:53:56Z"
+    },
+    {
+      "name": "Account review result",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://unifiedcad.org",
+      "databaseId": 144669535081,
+      "startedAt": "2026-12-03T22:58:41Z",
+      "completedAt": "2026-12-03T22:58:41Z"
+    },
+    {
+      "context": "Devin Review",
+      "state": "SUCCESS",
+      "targetUrl": "https://app.devin.ai/review/tryunicad/kit/pull/460"
+    }
+  ],
+  "superseded_checks": [
+    {
+      "name": "CI Agg",
+      "status": "COMPLETED",
+      "conclusion": "CANCELLED",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222099076/job/144666737036",
+      "databaseId": 144666737036,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:54:16Z"
+    },
+    {
+      "name": "Label declared breaking changes",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/TryUniCAD/Kit/actions/runs/47222099083/job/144666736455",
+      "databaseId": 144666736455,
+      "startedAt": "2026-12-03T22:53:51Z",
+      "completedAt": "2026-12-03T22:53:55Z"
+    }
+  ],
+  "check_selection": "Newest native check-run database ID per name; superseded runs retained separately. CI Agg cancellation was superseded by a later successful run on the same head.",
+  "bounded_exit": "79 strict source-bound decodes, complete archive and semantic inventory published; source coverage repaired; all applicable PR CI and configured review passed",
+  "merge_queue_acceptance": "deferred; no enrollment or merge authorized",
+  "native_cad_acceptance": "not established",
+  "new_decoder_rules": 0,
+  "semantic_qualification": "unfinished; broader scopes remain open"
+}

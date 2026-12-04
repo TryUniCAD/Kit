@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-03",
-  "MainRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "ObservedOn": "2026-12-04",
+  "MainRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -511,6 +511,30 @@
           "Status": "checking",
           "Evidence": "re/Fusion/OffsetAdmission20261127/README.md",
           "Revision": "7ce58d3962f89c5c184e1fd993126e4927f9d73d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Offline replay only",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Offline replay only",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
         }
       }
     }
@@ -2344,6 +2368,45 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/455"
     },
     {
+      "Id": "OfflinePartCorpusReplay",
+      "Name": "Offline replay delivery",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Dependencies": ["A03"],
+      "Source": "re/OfflinePartCorpusReplay/Tasks.json",
+      "Exit": "Verified archive, CI and approval",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460",
+      "Evidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json",
+      "AcceptedRevision": "25972b2c9ab65b51aff3784bdfec09b5d621bcca"
+    },
+    {
+      "Id": "OfflinePartReplayDecode",
+      "Name": "Offline replay",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Parent": "OfflinePartCorpusReplay",
+      "Dependencies": ["A03"],
+      "Source": "re/OfflinePartCorpusReplay/Tasks.json",
+      "Exit": "79 verified decodes",
+      "Evidence": "re/OfflinePartCorpusReplay/Tasks.json",
+      "AcceptedRevision": "049a276feff9997c496b858f8ff504604bdbe725"
+    },
+    {
+      "Id": "OfflineSemanticInventory",
+      "Name": "Gap inventory",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Parent": "OfflinePartCorpusReplay",
+      "Dependencies": ["OfflinePartReplayDecode"],
+      "Source": "re/OfflinePartCorpusReplay/Tasks.json",
+      "Exit": "Verified gap ledger",
+      "Evidence": "re/OfflinePartCorpusReplay/Tasks.json",
+      "AcceptedRevision": "0b2670eb9a1fa7fa629811f3b21fbf34b8412167"
+    },
+    {
       "Id": "SolidWorksNativeSemanticRepair",
       "Name": "Repair native feature and sketch semantic verification",
       "Status": "active",
@@ -2365,16 +2428,31 @@
       "Name": "Repair native saved blind prism reader",
       "Status": "checking",
       "Owner": "Stephen316",
-      "Agent": "Codex /root",
+      "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
       "Runner": "OpenAI",
       "Area": "SOLIDWORKS",
       "Dependencies": ["A14"],
       "Source": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md",
       "Branch": "codex/solidworks-saved-edit-fix-20261203",
       "Exit": "All 20 formerly failing native saves retain exact typed dimensions sketch semantics and body geometry through independent saved edit reopen measurements while stale partitions remain unbound",
-      "Blocker": "Bounded reader repair has revision-bound native evidence; current delivery head CI and review gates remain separate; broader conversion and merge-group acceptance remain unqualified",
+      "Blocker": "Conflict repair integrates main 8c1b6e8c5aee5a0190730d8507cdb34f1739e17b and regenerates combined planning sources; fresh current-head hosted CI and configured review pending; queue acceptance remains deferred because verified requester Stephen316 has write permission and repository policy requires an administrator merge request",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/464",
-      "Verification": "At unchanged production source 986fd63, all 20 failed controls and 4 newly native-built held-outs pass fresh native comparisons plus 24 driving edit/save/reopen cycles with 6 healthy control pairs; 80 prior comparisons and 20 stale-partition refusals pass; 2 public CLI decode/comparison pairs pass; exact hashes and batch revisions in re/solidworks/measurements/2026/SavedEditRepair/Acceptance.json"
+      "Verification": "At unchanged production source 986fd63, all 20 failed controls and 4 newly native-built held-outs pass fresh native comparisons plus 24 driving edit/save/reopen cycles with 6 healthy control pairs; 80 prior comparisons and 20 stale-partition refusals pass; 2 public CLI decode/comparison pairs pass; exact hashes and batch revisions in re/solidworks/measurements/2026/SavedEditRepair/Acceptance.json",
+      "ConflictRepair": {
+        "Date": "2026-12-04",
+        "BaseRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+        "PreviousHead": "3d7afd41c8c33d2022e47d75835f3cc6358feb67",
+        "Scope": "Planning source merge and deterministic regeneration; preserve both histories and existing bounded acceptance evidence",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/464"
+      },
+      "ProjectSynchronization": {
+        "Date": "2026-12-04",
+        "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+        "Status": "In Progress",
+        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+        "Runner": "OpenAI",
+        "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+      }
     }
   ],
   "Dependencies": {
