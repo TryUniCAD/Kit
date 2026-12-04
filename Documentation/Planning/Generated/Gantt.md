@@ -83,6 +83,8 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  A08c-SolidworksProgrammeDefaults["A08c-SolidworksProgrammeDefaults: Native startup defaults for the modern SOLIDWORKS programme"]
+  A08 --> A08c-SolidworksProgrammeDefaults
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
