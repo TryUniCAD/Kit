@@ -35,7 +35,8 @@ $Web = Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirect
 Add-Type -Path $Interop.FullName
 $Programs = @(Get-ChildItem -LiteralPath (Join-Path $Capture 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $Capture '../../SolidWorksAuthoring/SolidWorksCapture.cs'),
-    (Join-Path $Capture 'ConfiguredCapture.cs'), (Join-Path $Capture 'SolidOwner.cs')) + $Programs) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll', $Web)
+    (Join-Path $Capture 'ConfiguredCapture.cs'), (Join-Path $Capture 'SolidOwner.cs'),
+    (Join-Path $PSScriptRoot 'NativeInventoryRead.cs')) + $Programs) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll', $Web)
 . (Join-Path $Capture 'StartOwnedSolid.ps1')
 if ($CompileOnly) { Write-Output 'Compiled owned-session dependencies without starting SOLIDWORKS'; return }
 if (Test-Path -LiteralPath $Destination) { throw 'Output directory already exists.' }
@@ -54,40 +55,11 @@ try {
 $SourcePin = '46064cd7d7c5f66ae732df7e55512069fc504e9f9dc643dd044e06e26e32d0eb'
 if ((Get-FileHash -LiteralPath $Source -Algorithm SHA256).Hash.ToLowerInvariant() -cne $SourcePin) { throw 'Source hash differs.' }
 
-function Read-Features {
-    param($Feature, [int]$ParentIndex, [int]$Depth, [bool]$Subfeature, $Rows)
-    if ($Depth -gt 128) { throw 'Native feature traversal depth exceeded.' }
-    while ($null -ne $Feature) {
-        if ($Rows.Count -ge 4096) { throw 'Native feature traversal count exceeded.' }
-        $Index = $Rows.Count
-        $Rows.Add([ordered]@{ index=$Index; parent=$ParentIndex; depth=$Depth; name=$Feature.Name; type=$Feature.GetTypeName2() })
-        Read-Features -Feature $Feature.GetFirstSubFeature() -ParentIndex $Index -Depth ($Depth + 1) -Subfeature $true -Rows $Rows
-        if ($Subfeature) { $Feature = $Feature.GetNextSubFeature() }
-        else { $Feature = $Feature.GetNextFeature() }
-    }
-}
-
-function Read-Tree {
-    param($Node, [int]$ParentIndex, [int]$Depth, $Rows)
-    if ($Depth -gt 128) { throw 'Native UI traversal depth exceeded.' }
-    while ($null -ne $Node) {
-        if ($Rows.Count -ge 4096) { throw 'Native UI traversal count exceeded.' }
-        $Index = $Rows.Count
-        $Row = [ordered]@{ index=$Index; parent=$ParentIndex; depth=$Depth; text=$Node.Text; object_type=$Node.ObjectType }
-        $Object = $Node.Object
-        if ($Object -is [SolidWorks.Interop.sldworks.IFeature]) { $Row.feature_name=$Object.Name; $Row.feature_type=$Object.GetTypeName2() }
-        $Rows.Add($Row)
-        Read-Tree -Node $Node.GetFirstChild() -ParentIndex $Index -Depth ($Depth + 1) -Rows $Rows
-        $Node = $Node.GetNext()
-    }
-}
-
 $Record = [ordered]@{ source_sha256=$SourcePin; tool_revision=$ToolRevision; probe_sha256=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant(); portable_complete=$false; native_acceptance='not_established'; normal_exit_requested=$false; termination_policy='retain_open_document_then_force_stop_owned_instance' }
+$Record.typed_probe_sha256=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'NativeInventoryRead.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 $Mutex = [Threading.Mutex]::new($false, 'Local\KitResearchControllerOracle')
 $Acquired = $false
 $Native = $null
-$Application = $null
-$Document = $null
 $Failure = $null
 try {
     try { $Acquired = $Mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $Acquired=$true }
@@ -97,37 +69,10 @@ try {
     $Created = $Native.StartTime.ToUniversalTime().ToFileTimeUtc()
     $Record.pid=$Native.Id
     $Record.created=$Created
-    $Application = [SolidOwner]::AttachOwned($Native, $Executable.FullName, 120)
-    if ($Application.GetDocumentCount() -ne 0) { throw 'The owned application is not empty.' }
-    $Application.UserControlBackground=$true
-    if (-not $Application.UserControlBackground) { throw 'Background lifetime control unavailable.' }
-    $Application.Visible=$true
-    $Errors=0
-    $Warnings=0
-    $Document=$Application.OpenDoc6($Source, 1, 3, '', [ref]$Errors, [ref]$Warnings)
-    $Record.open_errors=$Errors
-    $Record.open_warnings=$Warnings
-    if ($null -eq $Document -or $Errors -ne 0 -or -not $Document.IsOpenedReadOnly() -or $Application.GetDocumentCount() -ne 1) { throw 'Read-only source open failed.' }
-    $Rows=[Collections.Generic.List[object]]::new()
-    Read-Features -Feature $Document.FirstFeature() -ParentIndex -1 -Depth 0 -Subfeature $false -Rows $Rows
-    $Record.features=@($Rows.ToArray())
-    $Panes=[ordered]@{}
-    foreach ($Pane in @(0,1)) {
-        $Rows=[Collections.Generic.List[object]]::new()
-        $Root=$Document.FeatureManager.GetFeatureTreeRootItem2($Pane)
-        $Available=$null -ne $Root
-        Read-Tree -Node $Root -ParentIndex -1 -Depth 0 -Rows $Rows
-        $Panes[[string]$Pane]=[ordered]@{ root_available=$Available; nodes=@($Rows.ToArray()) }
-    }
-    $Record.feature_manager_panes=$Panes
-    $Configurations=[Collections.Generic.List[object]]::new()
-    $Part=[SolidWorks.Interop.sldworks.IPartDoc]$Document
-    foreach ($Name in @($Document.GetConfigurationNames())) {
-        $Configurations.Add([ordered]@{ name=$Name; exploded_view_count=$Part.GetExplodedViewCount($Name); exploded_view_names=@($Part.GetExplodedViewNames($Name)) })
-    }
-    $Record.configurations=@($Configurations.ToArray())
-    $Record.document_retained_open=$true
-} catch { $Failure=$_; $Record.failure=$_.Exception.ToString() }
+    $Observation=[NativeInventoryRead]::Read($Native, $Executable.FullName, $Source)
+    foreach ($Item in $Observation.GetEnumerator()) { $Record[$Item.Key]=$Item.Value }
+    if ($Record.Contains('failure')) { throw 'Typed native observation failed; see retained receipt.' }
+} catch { $Failure=$_; if (-not $Record.Contains('failure')) { $Record.failure=$_.Exception.ToString() } }
 finally {
     if ($null -ne $Native) {
         $Native.Refresh()
@@ -141,13 +86,6 @@ finally {
         }
         $Record.owned_process_exit_observed=$Native.WaitForExit(0)
         $Native.Dispose()
-    }
-    $Document=$null
-    $Part=$null
-    $Root=$null
-    if ($null -ne $Application) {
-        try { [Runtime.InteropServices.Marshal]::FinalReleaseComObject($Application) | Out-Null }
-        catch { $Record.reference_release_error=$_.Exception.Message }
     }
     [GC]::Collect()
     [Runtime.InteropServices.Marshal]::CleanupUnusedObjectsInCurrentContext()

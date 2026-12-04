@@ -96,7 +96,8 @@ Its research receipt is not an accepted controller capture or a portable qualifi
 
 PowerShell parser validation and compilation of the existing dependencies passed on 2026-12-04 without starting SOLIDWORKS.
 The exact registered executable and matching interop report build `34.4.1.1011`.
-The native probe itself has not yet run. Its parent task retains exclusive oracle ownership.
+The first native probe failed before opening the source, as recorded below.
+The repaired probe's native inventories remain unmeasured. Its parent task retains exclusive oracle ownership.
 Invoke it with 64-bit Windows PowerShell 5.1 in STA mode, the trusted runtime root, the pinned bundle path, an unused output directory, and exact-build installation paths:
 
 ```powershell
@@ -111,3 +112,18 @@ Use the existing capture pipeline and retain its receipts for any later qualific
 Until that evidence exists, neither capture completeness nor reader semantic correctness is established.
 
 The vendor documents [UI tree traversal](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ITreeControlItem.html) separately from [part exploded-view APIs](https://help.solidworks.com/2024/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.ipartdoc_methods.html).
+
+## First probe failure and repair
+
+The parent ran the first probe with script SHA-256 `3bea28e2d2f1be7c5463d294cdd96243777251ac86dd99400a128ed769d0f24e`.
+The script is retained in commit `acf181f5a57e62c34b22a044d34f2020a32d03c0`.
+It failed at PowerShell's first direct `$Application.GetDocumentCount()` call with `TYPE_E_ELEMENTNOTFOUND` (`0x8002802B`).
+The stack identifies PowerShell `GetITypeInfoFromIDispatch` discovery, before any source-open call.
+The private receipt is `KitNativeInventoryProbe/Inventory.json` under the operating-system temporary directory.
+It identifies PID 34344, creation time `134408847682893513`, forced cleanup, observed exit, and an unchanged source hash.
+No inventory observation can be inferred from this failed attempt.
+
+The repaired [typed reader](NativeInventoryRead.cs) invokes COM members through the installed interop interfaces, as the existing capture tooling does.
+PowerShell handles only owned-process control, file hashes, and the plain dictionary receipt.
+The wrapper records both its own hash and the typed reader's hash.
+Compilation against the exact registered build passed without starting SOLIDWORKS.

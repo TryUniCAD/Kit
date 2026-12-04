@@ -16,7 +16,8 @@ The probe uses existing owned-session helpers and opens a verified source copy r
 It retains that document open and force-stops only the instance whose process identity it owns.
 The receipt distinguishes forced termination from normal application shutdown.
 Its output is research evidence and does not qualify a controller capture.
-The parent task owns native execution. The probe has not yet run.
+The parent task owns native execution. Its first attempt failed before opening the source.
+The [COM discovery gotcha](../../../Gotchas/Conversion/Solidworks/Readers/PowerShellComTypeDiscoveryCanFail.md) records that failure and the typed-interface repair.
 
 ## Verification
 
@@ -25,4 +26,6 @@ Verified the bundle and source SHA-256 values before an offline strict public-re
 The reader returned 26 timeline nodes. The bound native observation contains 25 nodes.
 The unmatched label belongs to keyword object 19, whose retained `Name` attribute is empty.
 PowerShell parser validation and dependency compilation passed without starting a native application.
+The first parent-run probe recorded successful owned-process cleanup and an unchanged source hash after the COM discovery failure.
+The repaired typed probe compiles against the exact registered build. Its native retry remains pending.
 No output acceptance was claimed, and no tests were run.
