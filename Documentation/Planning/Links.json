@@ -2457,7 +2457,8 @@
       "Branch": "feat/decoding-research-ci-20261204",
       "Exit": "Trusted complete candidate classification selects syntax and artifact smoke checks only for allowlisted decoding research; mixed and unverified changes retain full acceptance; process policy evidence and current-head CI and configured approval",
       "Blocker": "Native project status and assignee synchronization unavailable because credential lacks read:project; current-head PR evidence and merge-group acceptance pending",
-      "Resource": "No native CAD host claimed"
+      "Resource": "No native CAD host claimed",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467"
     }
   ],
   "Dependencies": {
