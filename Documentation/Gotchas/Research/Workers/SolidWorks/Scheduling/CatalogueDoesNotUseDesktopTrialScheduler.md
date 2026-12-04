@@ -10,4 +10,4 @@ Source/template/depth mode uses the desktop scheduler. Catalogue mode delegates 
 
 ## Workaround
 
-Use the explicit fresh-process catalogue desktop host settings in [catalogue desktop batching](../../../../Changes/Research/Supervisor/Catalogue/CatalogueDesktopBatching.md). Compare the same selected catalogue cases through the complete invocation, with all startup, preparation, retry and shutdown time. Preserve native receipts and unresolved qualification flags. Throughput measurements from another corpus cannot substitute for that comparison.
+Use the explicit fresh-process catalogue desktop host settings in [catalogue desktop batching](../../../../../Changes/Research/Supervisor/Catalogue/CatalogueDesktopBatching.md). Compare the same selected catalogue cases through the complete invocation, with all startup, preparation, retry and shutdown time. Preserve native receipts and unresolved qualification flags. Throughput measurements from another corpus cannot substitute for that comparison.
