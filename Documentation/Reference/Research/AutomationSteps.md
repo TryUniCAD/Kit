@@ -1644,10 +1644,14 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 
 ### A04-ExtrusionPrimaryConsumption
 
-Owner: Codex `codex/native-depth-mismatch`; status checking; delivery [PR #472](https://github.com/TryUniCAD/Kit/pull/472).
+Owner: Codex `codex/native-depth-mismatch`; status complete at bounded consumption scope; delivery [PR #472](https://github.com/TryUniCAD/Kit/pull/472).
 Dependencies: accepted source captures, PR #471 evidence binding and public SDK.
 Scope: use the existing primary bound length consistently for extrusion depth
 and native-copy offsets. Exit: source-fingerprinted worker replay, public-reader
 regressions, current PR CI and configured review. The 223-source replay repairs
 24 scalar mismatches; no complete semantic ownership or conversion acceptance is
 claimed. [Evidence](../../../re/solidworks/DepthPrimary/Findings.md).
+
+Source `d46d3a1f89e4ef9be16467a118e569d6fd96f292` passed all applicable PR checks and configured approval [6195673795](https://github.com/TryUniCAD/Kit/pull/472#pullrequestreview-6195673795).
+The replay matches all 96 measured depths while retaining unproven general ownership and conversion requirements.
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.

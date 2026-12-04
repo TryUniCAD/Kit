@@ -13,3 +13,9 @@ Eight public-reader integration cases passed: four receipt-pinned competing-dime
 ## Limits
 
 This repairs consumption of the existing primary-selection policy. It does not prove that the policy's native-offset preference is a general field-ownership rule. The full typed graph still rejects these saved modes. No new dimension-name, byte-offset or corpus-fitted rule was added. Offset starts, thin walls and second-direction semantics still require complete typed ownership, generalization and target-application acceptance. Source scalar agreement does not qualify a native conversion.
+
+## Bounded completion record
+
+The owning automation register records the satisfied bounded exit and exact approved implementation revision.
+The completion audit preserves unproven general ownership, native conversion and queue acceptance requirements.
+Final documentation-head CI and configured review precede project closure.
