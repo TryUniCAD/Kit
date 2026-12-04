@@ -108,6 +108,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | OfflinePartReplayDecode | Offline replay | complete | jdharcourt | A03; See source | 79 verified decodes ([source](../../../re/OfflinePartCorpusReplay/Tasks.json)) |
 | OfflineSemanticInventory | Gap inventory | complete | jdharcourt | OfflinePartReplayDecode; See source | Verified gap ledger ([source](../../../re/OfflinePartCorpusReplay/Tasks.json)) |
 | SolidWorksNativeSemanticRepair | Repair native feature and sketch semantic verification | active | Stephen316 | A14; See source | Recorded P03 and generated polygon candidates pass fresh controlled native semantic verification and process regressions retain negative coverage ([source](../../../Documentation/Changes/Research/Automation/SolidWorksSemanticProjection.md)) |
+| SolidWorksResidentReader | Keep one reader process for the complete decode session | active | Stephen316 | A14; See source | Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates ([source](../../../Documentation/Changes/Research/Readers/Sessions/SolidworksResidentReader.md)) |
 
 ## Detailed research rows
 

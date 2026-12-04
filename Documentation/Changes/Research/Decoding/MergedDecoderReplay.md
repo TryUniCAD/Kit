@@ -32,3 +32,7 @@ See the [research package](../../../../re/MergedDecoderReplay20261204/README.md)
 No new format gotcha was found. Existing qualification-marker, source-coverage and planning-input limits remain applicable.
 
 Delivery is [PR #465](https://github.com/TryUniCAD/Kit/pull/465), with the decoded archive attached.
+
+## Delivery integration
+
+Conflict repair integrates main `d3430fa4d61ada0138ab85e0177536bb576bec3a`, preserves both dated PR snapshot histories and regenerates the combined planning views. The [resolution record](../../../../re/MergedDecoderReplay20261204/ConflictResolution.json) binds the unchanged decoded archive. Tested decoder revision and measurements remain unchanged; this replay does not measure the subsequently merged resident-reader workflow. The repaired publication receives fresh current-head CI and configured review.

@@ -1687,7 +1687,14 @@
       "DecoderRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
       "ExternalResource": "None; offline immutable inputs; no CAD oracle",
       "AcceptedRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
-      "Evidence": "re/MergedDecoderReplay20261204/Result.json"
+      "Evidence": "re/MergedDecoderReplay20261204/Result.json",
+      "DeliveryRepair": {
+        "status": "conflicts resolved and verified locally; publication CI/review pending",
+        "previous_head": "d722576a7f6b9aea2a0aed1b094da9665a6d0d3e",
+        "base_revision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+        "evidence": "re/MergedDecoderReplay20261204/ConflictResolution.json",
+        "remaining": "Publish repaired head and obtain fresh CI/configured approval"
+      }
     }
   ]
 }

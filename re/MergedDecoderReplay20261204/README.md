@@ -47,3 +47,9 @@ Every document retains `kit.research_read_status: unqualified`. The existing [se
 The task's bounded decode/verify/compare exit is separate from PR CI and configured review. Existing broad feature owners remain unchanged. [Task.json](Task.json) and [ProjectClaim.json](ProjectClaim.json) retain ownership and the initial verified In Progress claim; final project progress is recorded separately. Dependencies: completed `OfflinePartCorpusReplay`; branch `feat/offline-merged-decoder-replay-20261204`; delivery [PR #465](https://github.com/TryUniCAD/Kit/pull/465) contains the decoded data; current-head CI and configured review remain separate delivery gates.
 
 [PriorScopeLinks.json](PriorScopeLinks.json) preserves earlier replay annotations in full while concise catalogue links continue pointing to their owning evidence. [PriorDeliverySnapshot.json](PriorDeliverySnapshot.json) preserves the previous PR snapshot before its verified merged state was recorded.
+
+## Delivery conflict repair
+
+The task branch integrated main `d3430fa4d61ada0138ab85e0177536bb576bec3a` after the resident-reader PR merged. [PlanningConflictHistory.json](PlanningConflictHistory.json) retains both complete observations for every differing snapshot record. The current view preserves the union of records and both tasks. Generated views use the unchanged trusted planning builder.
+
+[ConflictResolution.json](ConflictResolution.json) binds the integration parents and unchanged decoded archive. Decode evidence remains pinned to SDK `8c1b6e8c5aee5a0190730d8507cdb34f1739e17b`; the newer resident-reader workflow was not executed by this replay. The repair publication requires fresh current-head CI and configured review.
