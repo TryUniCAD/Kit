@@ -116,12 +116,19 @@ def workload_key(operation, file_count):
     return operation, next(size for size in (1, 4, 8, 16, 32) if file_count <= size)
 
 
-def startup_bytes(workload):
+def startup_estimates(workload):
     operation, size = workload
-    if operation == "standby":
-        return INITIAL_INSTANCE_BYTES
-    per_document = GIB // (8 if operation == "author" else 16)
-    return INITIAL_INSTANCE_BYTES + max(0, size - 8) * per_document
+    if size <= 1:
+        return INITIAL_INSTANCE_BYTES, INITIAL_INSTANCE_BYTES
+    rss_per_document = GIB // (8 if operation == "author" else 16)
+    rss = INITIAL_INSTANCE_BYTES + max(0, size - 8) * rss_per_document
+    if operation in ("author", "edit", "reopen"):
+        commit = INITIAL_INSTANCE_BYTES + size * (GIB // 8)
+        if operation == "author":
+            commit += GIB // 8
+    else:
+        commit = rss
+    return rss, commit
 
 
 class DesktopCapacity:
@@ -343,18 +350,22 @@ class DesktopCapacity:
             for state in self.processes.values() if state.workload == workload
         ]
         known = [*profile.completed, *peaks]
-        startup = startup_bytes(workload) if len(profile.completed) < REPRESENTATIVE_WORK_SAMPLES else 0
-        rss = max(startup, math.ceil(max((peak[0] for peak in known), default=0) * 1.25))
-        commit = max(startup, math.ceil(max((peak[1] for peak in known), default=0) * 1.25))
+        startup_rss, startup_commit = (
+            startup_estimates(workload) if len(profile.completed) < REPRESENTATIVE_WORK_SAMPLES else (0, 0)
+        )
+        rss = max(startup_rss, math.ceil(max((peak[0] for peak in known), default=0) * 1.25))
+        commit = max(startup_commit, math.ceil(max((peak[1] for peak in known), default=0) * 1.25))
         return rss, commit, profile.cpu_cores
 
     def resource_estimates(self):
         result = []
         for workload, profile in sorted(self.profiles.items()):
             rss, commit, cpu = self.estimate(workload)
+            startup_rss, startup_commit = startup_estimates(workload)
             result.append({
                 "operation": workload[0], "max_files": workload[1],
-                "successful_peak_samples": len(profile.completed), "startup_bytes": startup_bytes(workload),
+                "successful_peak_samples": len(profile.completed),
+                "startup_working_set_bytes": startup_rss, "startup_commit_bytes": startup_commit,
                 "estimated_working_set_bytes": rss, "estimated_commit_bytes": commit,
                 "estimated_cores": round(cpu, 3),
             })
