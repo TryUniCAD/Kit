@@ -81,7 +81,7 @@ class DesktopSession:
                 finally:
                     self.close_worker(worker)
         finally:
-            stop_owned(cad, folder, life, self.capacity)
+            stop_owned(cad, folder, life, self.capacity, representative="ready" in life)
 
     def ensure_ready(self):
         if not self.keep_ready:
@@ -99,7 +99,10 @@ class DesktopSession:
                 folder = Path(tempfile.mkdtemp(prefix="standby-", dir=self.directory))
                 nonce = secrets.token_hex(24)
                 WriteJson(folder / "Request.json", {"operation": "standby", "nonce": nonce})
-                admission = self.capacity.admit(self.try_launch) if self.capacity is not None else nullcontext()
+                admission = (
+                    self.capacity.admit(self.try_launch, operation="standby", file_count=0)
+                    if self.capacity is not None else nullcontext()
+                )
                 with admission as launched:
                     started, cad = self.launch() if launched is None else launched
                     self.track(cad, "standby")
@@ -176,7 +179,12 @@ class DesktopSession:
         for retry in range(self.attempts):
             self.ensure_ready()
             folder, token = self.stage(request, payload, inputs)
-            admission = self.capacity.admit(self.try_launch) if self.capacity is not None else nullcontext()
+            operation = "control" if request["operation"] == "measure" and request.get("role") == "control" else request["operation"]
+            file_count = len(request["items"]) if "items" in request else 1
+            admission = (
+                self.capacity.admit(self.try_launch, operation=operation, file_count=file_count)
+                if self.capacity is not None else nullcontext()
+            )
             with admission as launched:
                 _, result, delay = self.attempt(request, payload, inputs, retry, folder, token, launched)
             if result is not None:
@@ -257,7 +265,7 @@ class DesktopSession:
                     result = ReadJson(folder / "Worker.json")
                     if result["nonce"] != token or result["pid"] != cad.pid:
                         raise ValueError("worker response identity mismatch")
-                    representative = request.get("role") != "control"
+                    representative = True
         finally:
             try:
                 if worker is not None:
