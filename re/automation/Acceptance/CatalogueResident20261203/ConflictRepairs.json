@@ -250,6 +250,12 @@
         }
       },
       "Resolution": "Preserve all current main scope records; retain the complete owned task contract and prior verification here while keeping the planning index within the existing complete-source limit"
+    },
+    {
+      "PreviousHead": "3093c5801cf43559bec4973fa785819ce45fb8cb",
+      "IntegratedBase": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
+      "Resolution": "Preserve both snapshot inventories, refresh live forge records and regenerate combined planning output; enter the overlapping selected PRs into the native merge queue one at a time",
+      "ImplementationChanged": false
     }
   ]
 }

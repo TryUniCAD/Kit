@@ -11,7 +11,9 @@ The [SOLIDWORKS ledger](../../../re/OfflinePartCorpusReplay/Semantics/Solidworks
 The [Fusion ledger](../../../re/OfflinePartCorpusReplay/Semantics/FusionGaps.json) binds saved API observations and the separate rejected sketch inputs.
 These ledgers describe the pinned baseline output, not universal vendor coverage or proven unknown format rules.
 PR #459 subsequently merged at `3148537f5ee87f0a9e867386b6090f41a911e7a9`.
-This replay did not rerun its changed adapters; remaining gaps at that newer revision require a separate source-bound comparison.
+The initial replay did not rerun its changed adapters.
+The subsequent [merged-decoder replay](../../../re/MergedDecoderReplay20261204/README.md) executed the same 79 pinned inputs at SDK `8c1b6e8c5aee5a0190730d8507cdb34f1739e17b`: all document bytes and unresolved inventories were identical.
+The ledgers remain bound to their original baseline; the follow-up establishes unchanged observations only for this selected corpus.
 
 ## SOLIDWORKS priorities
 

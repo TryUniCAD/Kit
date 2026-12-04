@@ -82,3 +82,7 @@ Incoming reader files exactly match the previously integrated resident-reader re
 ## Integration after PR463 merged
 
 Integrated main `2fa6359ee45503036edca9e45bc1b53b56ed593f` after the serial campaign merged, preserving its bounded records and this PR's separate scope. `re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json` retains every previous task field, contract, revision, measurement and unresolved requirement. The planning index links that complete record and stays within the unchanged review source limit. Generated views are rebuilt from the combined sources. The implementation and acceptance gates are unchanged; fresh current-head CI and configured review remain required.
+
+## Sequential queue integration
+
+Integrated main `024d4a4e4e8b9c697923ea608a52da2f9d409433` after the decoder-baseline delivery merged. Both planning inventories and the current SDK scope records are preserved; generated views are rebuilt from those sources. The catalogue implementation is unchanged. This delivery enters the native queue before the remaining saved-edit PR is updated from its merged base, avoiding a shared planning-file collision between those selected deliveries. Existing source limits, CI, review and queue acceptance gates remain unchanged.

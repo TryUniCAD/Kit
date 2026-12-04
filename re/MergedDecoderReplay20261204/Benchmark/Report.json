@@ -1,0 +1,56 @@
+{
+  "sdk_revision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "strict_inputs": 10,
+  "cli_total_seconds": 21.910919499990996,
+  "setup_seconds": 0.02262462500948459,
+  "format_batches": [
+    {
+      "format": "solidworks",
+      "inputs": 5,
+      "seconds": 11.669175,
+      "exit_code": 0
+    },
+    {
+      "format": "fusion",
+      "inputs": 5,
+      "seconds": 21.885108,
+      "exit_code": 0
+    }
+  ],
+  "separate_instrumented_replay": [
+    {
+      "format": "solidworks",
+      "module_import_seconds": 0.008644375018775463,
+      "reader_seconds": 2.531194042006973,
+      "instrumented_total_seconds": 2.539974167011678,
+      "stages": {
+        "load_manifest": 0.009763000009115785,
+        "read_tree": 0.15550191700458527,
+        "source_digests": 0.5786764990771189,
+        "read_pinned_blob": 0.012679956969805062,
+        "prepare_reader": 0.7354832080309279,
+        "parse_validate_serialize_reconstruct": 0.8875078319688328,
+        "write_private": 0.008482375007588416,
+        "write_asset": 0.9978974990081042
+      }
+    },
+    {
+      "format": "fusion",
+      "module_import_seconds": 0.008556500019039959,
+      "reader_seconds": 6.659555124992039,
+      "instrumented_total_seconds": 6.66823570796987,
+      "stages": {
+        "load_manifest": 0.009944334044121206,
+        "read_tree": 0.15960849996190518,
+        "source_digests": 0.5586490000132471,
+        "read_pinned_blob": 0.011691209976561368,
+        "read_document": 1.8304590420448221,
+        "encode_document": 2.7230347500299104,
+        "build_receipt": 1.1732459589838982,
+        "write_private": 0.11014762701233849,
+        "decode_asset": 5.897346458106767
+      }
+    }
+  ],
+  "timing_limits": "CLI benchmark includes integrity checks, SDK reading/validation, JSON reconstruction and durable output. Installation, project setup and later audits excluded. Instrumented replay is separate with different cache/load conditions; inclusive event totals overlap and must not be added."
+}

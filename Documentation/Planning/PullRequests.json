@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-04",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Current open deliveries and merged PR461/463 at main 2fa6359; retain historical records and distinct bounded qualification obligations",
+  "Purpose": "Current delivery inventory at main 024d4a4; preserve closed history and distinct scopes; remaining overlapping planning PRs enter the queue sequentially",
   "PullRequests": [
     {
       "number": 94,
@@ -32,7 +32,8 @@
       "updatedAt": "2026-12-01T23:37:50Z",
       "remoteHeadSha": "0e53a25ba88e3fa829065cac8bdf088c2e1c75c7",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/120"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/120",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/120"
     },
     {
       "number": 121,
@@ -66,7 +67,8 @@
       },
       "remoteHeadSha": "2a7fb7d288f489aae6ae5ff941023f12e6f7220e",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/121"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/121",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/121"
     },
     {
       "number": 158,
@@ -134,7 +136,8 @@
       "updatedAt": "2026-11-29T13:06:54Z",
       "remoteHeadSha": "2512755540a65f835db2f6077892afec9566fb7e",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/200"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/200",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/200"
     },
     {
       "number": 225,
@@ -151,7 +154,8 @@
       "updatedAt": "2026-11-28T22:44:25Z",
       "remoteHeadSha": "dcafdde163986b8a5f85515b82152215c42b5e6b",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/225"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/225",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/225"
     },
     {
       "number": 232,
@@ -168,7 +172,8 @@
       "updatedAt": "2026-11-28T21:55:49Z",
       "remoteHeadSha": "201db51ab16b8e8bec876423e7ef120bf95ee7f4",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/232"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/232",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/232"
     },
     {
       "number": 236,
@@ -185,7 +190,8 @@
       "updatedAt": "2026-11-28T19:53:49Z",
       "remoteHeadSha": "7c8d6759274ee6174acdeeac069c1a2539d8cd14",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/236"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/236",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/236"
     },
     {
       "number": 237,
@@ -202,7 +208,8 @@
       "updatedAt": "2026-11-28T19:53:52Z",
       "remoteHeadSha": "99213dfd00378610401d47d6fb88e761430915f6",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/237"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/237",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/237"
     },
     {
       "number": 238,
@@ -219,7 +226,8 @@
       "updatedAt": "2026-11-28T22:42:02Z",
       "remoteHeadSha": "3c55f9f0b30e67b4645774953c1684c1a198de16",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/238"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/238",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/238"
     },
     {
       "number": 239,
@@ -236,7 +244,8 @@
       "updatedAt": "2026-11-29T16:30:05Z",
       "remoteHeadSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/239"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/239",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/239"
     },
     {
       "number": 240,
@@ -253,7 +262,8 @@
       "updatedAt": "2026-11-28T19:45:39Z",
       "remoteHeadSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/240"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/240",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/240"
     },
     {
       "number": 242,
@@ -270,7 +280,8 @@
       "updatedAt": "2026-11-27T17:31:12Z",
       "remoteHeadSha": "e2f86fd7225dc3a6872da2b4c259aed1476de33a",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/242"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/242",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/242"
     },
     {
       "number": 243,
@@ -287,7 +298,8 @@
       "updatedAt": "2026-11-28T19:53:55Z",
       "remoteHeadSha": "885921675984748ade5b7aa53aac21e5df3a0299",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/243"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/243",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/243"
     },
     {
       "number": 244,
@@ -304,7 +316,8 @@
       "updatedAt": "2026-11-27T17:31:16Z",
       "remoteHeadSha": "873e54b02059a5a6b590261ad38d3eb38f13ae69",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/244"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/244",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/244"
     },
     {
       "number": 245,
@@ -321,7 +334,8 @@
       "updatedAt": "2026-11-28T19:54:07Z",
       "remoteHeadSha": "213009565de5fe1c8b25d57a6a45ad5db1ce55cf",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/245"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/245",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/245"
     },
     {
       "number": 246,
@@ -338,7 +352,8 @@
       "updatedAt": "2026-11-28T19:54:10Z",
       "remoteHeadSha": "7f95fd201171fcfa9a8d9e530cf62b0c1ba14369",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/246"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/246",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/246"
     },
     {
       "number": 247,
@@ -355,7 +370,8 @@
       "updatedAt": "2026-11-28T22:41:57Z",
       "remoteHeadSha": "2d8318b28c46119da0283f7254baf85137cd3ac2",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/247"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/247",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/247"
     },
     {
       "number": 248,
@@ -372,7 +388,8 @@
       "updatedAt": "2026-11-28T19:54:18Z",
       "remoteHeadSha": "cf9182d82c8abe374725dd66f60d0c5bdd61a38e",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/248"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/248",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/248"
     },
     {
       "number": 249,
@@ -389,7 +406,8 @@
       "updatedAt": "2026-11-28T19:54:23Z",
       "remoteHeadSha": "856f8040b1e1a5ebdf3c882698295428b6ce8ff7",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/249"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/249",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/249"
     },
     {
       "number": 250,
@@ -406,7 +424,8 @@
       "updatedAt": "2026-11-27T17:31:31Z",
       "remoteHeadSha": "e0f4201c2ffe6e2c6c2c753a18c6e12d31f68f1e",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/250"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/250",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/250"
     },
     {
       "number": 252,
@@ -423,7 +442,8 @@
       "updatedAt": "2026-11-28T19:54:28Z",
       "remoteHeadSha": "80d2751243650487d8b800c46bf9e669c8138ced",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/252"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/252",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/252"
     },
     {
       "number": 254,
@@ -440,7 +460,8 @@
       "updatedAt": "2026-11-28T19:54:37Z",
       "remoteHeadSha": "cefe5ce977e26a770455b35d1ef18b72cc6c107b",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/254"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/254",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/254"
     },
     {
       "number": 255,
@@ -457,7 +478,8 @@
       "updatedAt": "2026-11-28T19:54:43Z",
       "remoteHeadSha": "2a0510659fc18386cec6daffd09e288c7034f44c",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/255"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/255",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/255"
     },
     {
       "number": 256,
@@ -474,7 +496,8 @@
       "updatedAt": "2026-11-28T19:54:46Z",
       "remoteHeadSha": "6cd3f2cab279f64e632618d2b6068ee4406d7c4a",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/256"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/256",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/256"
     },
     {
       "number": 257,
@@ -491,7 +514,8 @@
       "updatedAt": "2026-11-27T17:31:31Z",
       "remoteHeadSha": "9810079614b14edd7ed61101b2505bad9dc94b09",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/257"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/257",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/257"
     },
     {
       "number": 258,
@@ -508,7 +532,8 @@
       "updatedAt": "2026-11-28T19:54:51Z",
       "remoteHeadSha": "8ca1b7a0fe44b0bc028bc093de8cb90fb89a7d90",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/258"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/258",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/258"
     },
     {
       "number": 259,
@@ -525,7 +550,8 @@
       "updatedAt": "2026-11-28T19:54:54Z",
       "remoteHeadSha": "e6a83ad0204253dfb977fad503f9659a8aa77829",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/259"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/259",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/259"
     },
     {
       "number": 260,
@@ -542,7 +568,8 @@
       "updatedAt": "2026-11-27T17:31:29Z",
       "remoteHeadSha": "92867e73232c291cefed42ee6c03832db3b9937a",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/260"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/260",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/260"
     },
     {
       "number": 261,
@@ -559,7 +586,8 @@
       "updatedAt": "2026-11-28T19:54:59Z",
       "remoteHeadSha": "b4f273578fd83e66b0c7d95703ced106dbd17eac",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/261"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/261",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/261"
     },
     {
       "number": 262,
@@ -576,7 +604,8 @@
       "updatedAt": "2026-11-27T17:31:29Z",
       "remoteHeadSha": "89c882da4769c686023b71d128ae37ab8cf89ee7",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/262"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/262",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/262"
     },
     {
       "number": 296,
@@ -1092,7 +1121,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T16:44:39Z"
+      "updatedAt": "2026-11-29T16:44:39Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/364"
     },
     {
       "number": 365,
@@ -1125,7 +1155,8 @@
       "MergeRevision": "0d3d2fc0be9c8ffa919501c967c7118f868a592a",
       "baseSha": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
       "updatedAt": "2026-12-01T22:06:01Z",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/365"
     },
     {
       "number": 366,
@@ -1139,7 +1170,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T16:45:17Z"
+      "updatedAt": "2026-11-29T16:45:17Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/366"
     },
     {
       "number": 367,
@@ -1170,7 +1202,8 @@
       },
       "baseSha": "674af69c779e92bd936d917728331047c3ae20f9",
       "headSha": "ad0a1de119c61ac397060cf7003957eb1ccfb8b6",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/367"
     },
     {
       "number": 368,
@@ -1184,7 +1217,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:25:09Z"
+      "updatedAt": "2026-11-29T17:25:09Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/368"
     },
     {
       "number": 369,
@@ -1198,7 +1232,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:07:52Z"
+      "updatedAt": "2026-11-29T17:07:52Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/369"
     },
     {
       "number": 370,
@@ -1212,7 +1247,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:10:31Z"
+      "updatedAt": "2026-11-29T17:10:31Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/370"
     },
     {
       "number": 371,
@@ -1226,7 +1262,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:10:31Z"
+      "updatedAt": "2026-11-29T17:10:31Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/371"
     },
     {
       "number": 372,
@@ -1240,7 +1277,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:12:34Z"
+      "updatedAt": "2026-11-29T17:12:34Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/372"
     },
     {
       "number": 373,
@@ -1254,7 +1292,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:12:34Z"
+      "updatedAt": "2026-11-29T17:12:34Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/373"
     },
     {
       "number": 374,
@@ -1268,7 +1307,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:12:35Z"
+      "updatedAt": "2026-11-29T17:12:35Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/374"
     },
     {
       "number": 375,
@@ -1283,7 +1323,8 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-27T13:32:04Z",
-      "ObservedOn": "2026-11-29"
+      "ObservedOn": "2026-11-29",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/375"
     },
     {
       "number": 376,
@@ -1297,7 +1338,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-27T17:31:34Z"
+      "updatedAt": "2026-11-27T17:31:34Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/376"
     },
     {
       "number": 377,
@@ -1311,7 +1353,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-27T17:31:32Z"
+      "updatedAt": "2026-11-27T17:31:32Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/377"
     },
     {
       "number": 378,
@@ -1325,7 +1368,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:12:34Z"
+      "updatedAt": "2026-11-29T17:12:34Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/378"
     },
     {
       "number": 379,
@@ -1339,7 +1383,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:12:34Z"
+      "updatedAt": "2026-11-29T17:12:34Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/379"
     },
     {
       "number": 380,
@@ -1353,7 +1398,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T17:12:34Z"
+      "updatedAt": "2026-11-29T17:12:34Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/380"
     },
     {
       "number": 381,
@@ -1367,7 +1413,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T20:40:17Z"
+      "updatedAt": "2026-11-29T20:40:17Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/381"
     },
     {
       "number": 382,
@@ -1381,7 +1428,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T16:45:17Z"
+      "updatedAt": "2026-11-29T16:45:17Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/382"
     },
     {
       "number": 383,
@@ -1395,7 +1443,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-01T20:07:10Z"
+      "updatedAt": "2026-12-01T20:07:10Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/383"
     },
     {
       "number": 384,
@@ -1409,7 +1458,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T21:39:02Z"
+      "updatedAt": "2026-11-29T21:39:02Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/384"
     },
     {
       "number": 385,
@@ -1423,7 +1473,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T23:33:36Z"
+      "updatedAt": "2026-11-29T23:33:36Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/385"
     },
     {
       "number": 386,
@@ -1438,7 +1489,8 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-27T15:26:41Z",
-      "ObservedOn": "2026-11-29"
+      "ObservedOn": "2026-11-29",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/386"
     },
     {
       "number": 387,
@@ -1453,7 +1505,8 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-27T15:40:07Z",
-      "ObservedOn": "2026-11-29"
+      "ObservedOn": "2026-11-29",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/387"
     },
     {
       "number": 388,
@@ -1468,7 +1521,8 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-27T15:24:13Z",
-      "ObservedOn": "2026-11-29"
+      "ObservedOn": "2026-11-29",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/388"
     },
     {
       "number": 389,
@@ -1483,7 +1537,8 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-27T15:22:45Z",
-      "ObservedOn": "2026-11-29"
+      "ObservedOn": "2026-11-29",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/389"
     },
     {
       "number": 390,
@@ -1498,7 +1553,8 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-27T15:37:49Z",
-      "ObservedOn": "2026-11-29"
+      "ObservedOn": "2026-11-29",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/390"
     },
     {
       "number": 391,
@@ -1513,7 +1569,8 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-27T16:43:56Z",
-      "ObservedOn": "2026-11-29"
+      "ObservedOn": "2026-11-29",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/391"
     },
     {
       "number": 392,
@@ -1527,7 +1584,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-27T22:56:08Z"
+      "updatedAt": "2026-11-27T22:56:08Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/392"
     },
     {
       "number": 393,
@@ -1542,7 +1600,8 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-27T17:31:12Z",
-      "ObservedOn": "2026-11-29"
+      "ObservedOn": "2026-11-29",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/393"
     },
     {
       "number": 394,
@@ -1557,7 +1616,8 @@
       "isDraft": false,
       "observedOn": "2026-12-04",
       "updatedAt": "2026-11-27T17:31:12Z",
-      "ObservedOn": "2026-11-29"
+      "ObservedOn": "2026-11-29",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/394"
     },
     {
       "number": 395,
@@ -1571,7 +1631,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-28T00:10:16Z"
+      "updatedAt": "2026-11-28T00:10:16Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/395"
     },
     {
       "number": 396,
@@ -1602,7 +1663,8 @@
       },
       "baseSha": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
       "headSha": "86cb3bec7491748bd73bcd025c81a119dd7c8d43",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/396"
     },
     {
       "number": 397,
@@ -1636,7 +1698,8 @@
       "observedOn": "2026-12-04",
       "observedAt": "2026-12-02T23:31:55.190120+00:00",
       "mergeability": "unknown",
-      "mergeCommit": "01fc9a04d4c6397dd1deb2cfa719199447904f37"
+      "mergeCommit": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/397"
     },
     {
       "number": 398,
@@ -1650,7 +1713,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T16:17:39Z"
+      "updatedAt": "2026-11-29T16:17:39Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/398"
     },
     {
       "number": 399,
@@ -1664,7 +1728,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-28T15:17:51Z"
+      "updatedAt": "2026-11-28T15:17:51Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/399"
     },
     {
       "number": 400,
@@ -1678,7 +1743,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-28T16:01:40Z"
+      "updatedAt": "2026-11-28T16:01:40Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/400"
     },
     {
       "number": 401,
@@ -1692,7 +1758,8 @@
       "state": "closed",
       "isDraft": true,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T11:51:46Z"
+      "updatedAt": "2026-11-29T11:51:46Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/401"
     },
     {
       "number": 402,
@@ -1706,7 +1773,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-28T17:33:29Z"
+      "updatedAt": "2026-11-28T17:33:29Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/402"
     },
     {
       "number": 403,
@@ -1720,7 +1788,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-30T20:44:01Z"
+      "updatedAt": "2026-11-30T20:44:01Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/403"
     },
     {
       "number": 404,
@@ -1734,7 +1803,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-01T19:53:29Z"
+      "updatedAt": "2026-12-01T19:53:29Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/404"
     },
     {
       "number": 405,
@@ -1748,7 +1818,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-01T20:22:44Z"
+      "updatedAt": "2026-12-01T20:22:44Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/405"
     },
     {
       "number": 406,
@@ -1779,7 +1850,8 @@
       },
       "baseSha": "c76180535669afa6000769245aff6b9001e8be2f",
       "headSha": "7d6b846dd9cbb86f9a6c1fb14767578b00603d3f",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/406"
     },
     {
       "number": 407,
@@ -1793,7 +1865,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-28T18:47:22Z"
+      "updatedAt": "2026-11-28T18:47:22Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/407"
     },
     {
       "number": 408,
@@ -1807,7 +1880,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-28T19:59:05Z"
+      "updatedAt": "2026-11-28T19:59:05Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/408"
     },
     {
       "number": 409,
@@ -1821,7 +1895,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T19:23:18Z"
+      "updatedAt": "2026-11-29T19:23:18Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/409"
     },
     {
       "number": 410,
@@ -1835,7 +1910,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T11:02:45Z"
+      "updatedAt": "2026-11-29T11:02:45Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/410"
     },
     {
       "number": 411,
@@ -1849,7 +1925,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-01T20:48:18Z"
+      "updatedAt": "2026-12-01T20:48:18Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/411"
     },
     {
       "number": 412,
@@ -1863,7 +1940,8 @@
       "state": "closed",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T09:23:09Z"
+      "updatedAt": "2026-12-03T09:23:09Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/412"
     },
     {
       "number": 413,
@@ -1877,7 +1955,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-11-29T15:50:20Z"
+      "updatedAt": "2026-11-29T15:50:20Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/413"
     },
     {
       "number": 416,
@@ -1891,7 +1970,8 @@
       "updatedAt": "2026-11-30T01:27:42Z",
       "baseSha": "7154eb154fa58e591d74f5ec1d1eb8c7d62bdf61",
       "headSha": "0327f07c19f24039a985c322d2dfe1733aea1493",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/416"
     },
     {
       "number": 417,
@@ -1905,7 +1985,8 @@
       "state": "closed",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T09:08:43Z"
+      "updatedAt": "2026-12-03T09:08:43Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/417"
     },
     {
       "number": 418,
@@ -1936,7 +2017,8 @@
       },
       "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
       "headSha": "8421a4872b673ddbcb7326a56fd0fdd0b60b039b",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/418"
     },
     {
       "number": 419,
@@ -1967,7 +2049,8 @@
       },
       "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "headSha": "a66d70efd95eface9949e9cb5b8bed5d763a99c1",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/419"
     },
     {
       "number": 420,
@@ -1998,7 +2081,8 @@
       },
       "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "headSha": "84d667ffa8e0999efe04d4578a7b7ae1e0cffb70",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/420"
     },
     {
       "number": 432,
@@ -2012,7 +2096,8 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-01T13:07:44Z"
+      "updatedAt": "2026-12-01T13:07:44Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/432"
     },
     {
       "number": 434,
@@ -2043,7 +2128,8 @@
       },
       "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
       "headSha": "59537fc27dce07f5e07783f53fd2fc88608be27d",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/434"
     },
     {
       "number": 435,
@@ -2082,7 +2168,8 @@
         "queueState": "dequeued for evidenced CLI repair; candidate scans failed before manifest generation"
       },
       "queueState": "native candidate accepted and merged",
-      "mergeCommit": "9b7e29207209788935cc5cab29f627a40d3f1715"
+      "mergeCommit": "9b7e29207209788935cc5cab29f627a40d3f1715",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/435"
     },
     {
       "number": 437,
@@ -2115,7 +2202,8 @@
       "MergeRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
       "baseSha": "25270455c025d33a67997d7430fe0be7394c8684",
       "updatedAt": "2026-12-01T22:24:55Z",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/437"
     },
     {
       "number": 438,
@@ -2129,7 +2217,8 @@
       "state": "closed",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-01T11:07:26Z"
+      "updatedAt": "2026-12-01T11:07:26Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/438"
     },
     {
       "number": 439,
@@ -2143,7 +2232,8 @@
       "state": "closed",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-01T11:12:11Z"
+      "updatedAt": "2026-12-01T11:12:11Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/439"
     },
     {
       "number": 440,
@@ -2174,7 +2264,8 @@
       },
       "baseSha": "6c93bbe4a344302e6ced99d5e89137f6ac09572d",
       "headSha": "1cbc2bbcf5e829180de2ffa61bfe44ca51060667",
-      "observedOn": "2026-12-04"
+      "observedOn": "2026-12-04",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/440"
     },
     {
       "number": 441,
@@ -2207,7 +2298,8 @@
       "baseSha": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
       "mergeability": "conflicting",
       "observedOn": "2026-12-04",
-      "observedAt": "2026-12-02T23:31:55.190204+00:00"
+      "observedAt": "2026-12-02T23:31:55.190204+00:00",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/441"
     },
     {
       "author": "Stephen316",
@@ -2222,7 +2314,8 @@
       "updatedAt": "2026-12-03T11:58:30Z",
       "url": "https://github.com/TryUniCAD/Kit/pull/449",
       "observedOn": "2026-12-04",
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/449"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/449",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/449"
     },
     {
       "author": "dependabot[bot]",
@@ -2252,7 +2345,8 @@
         "observedOn": "2026-12-03"
       },
       "queueState": "removed for merge conflict after PR454 merged; integrated-head gates pending",
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/451"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/451",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/451"
     },
     {
       "number": 457,
@@ -2269,7 +2363,8 @@
       "updatedAt": "2026-12-03T21:55:07Z",
       "remoteHeadSha": "6beb7cc965bd6e1eb630f0f90ca885f801824cf7",
       "headRefVerified": true,
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/457"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/457",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/457"
     },
     {
       "number": 459,
@@ -2287,7 +2382,8 @@
       "remoteHeadSha": "9fb9ff7223d2a61ac62e1fdc747c7ec86ce32c69",
       "headRefVerified": true,
       "mergeSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
-      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/post_integration_observations/459"
+      "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/post_integration_observations/459",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/459"
     },
     {
       "number": 460,
@@ -2306,7 +2402,9 @@
       "remoteHeadSha": "25972b2c9ab65b51aff3784bdfec09b5d621bcca",
       "headRefVerified": true,
       "AcceptanceEvidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json",
-      "updatedAt": "2026-12-04T00:03:12Z"
+      "updatedAt": "2026-12-04T00:03:12Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/460",
+      "mergeSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b"
     },
     {
       "number": 461,
@@ -2320,7 +2418,11 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T10:18:20Z"
+      "updatedAt": "2026-12-04T10:18:20Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/461",
+      "mergeSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+      "ObservationBoundary": "Merged state independently verified during PR465 conflict repair; original head observation retained separately",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/461"
     },
     {
       "number": 462,
@@ -2328,13 +2430,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/462",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-catalogue-resident",
-      "headSha": "8ba26adf45017239bea450c91922917cc50fc85b",
+      "headSha": "3093c5801cf43559bec4973fa785819ce45fb8cb",
       "baseBranch": "main",
-      "baseSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+      "baseSha": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T10:35:51Z"
+      "updatedAt": "2026-12-04T11:27:48Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/462",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/462"
     },
     {
       "number": 463,
@@ -2348,7 +2452,11 @@
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T11:05:02Z"
+      "updatedAt": "2026-12-04T11:05:02Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/463",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/463",
+      "mergeSha": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+      "ObservationBoundary": "Merged state and head independently verified during second PR465 conflict repair; original observations retained separately"
     },
     {
       "number": 464,
@@ -2356,13 +2464,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/464",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-saved-edit-fix-20261203",
-      "headSha": "4b3e4984690f51b9130e6a58e6844b47a2452b6c",
+      "headSha": "ce7126294beb59695f5f7215b220f829b241badd",
       "baseBranch": "main",
-      "baseSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+      "baseSha": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T10:35:33Z"
+      "updatedAt": "2026-12-04T11:28:08Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/464",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/464"
     },
     {
       "number": 465,
@@ -2373,10 +2483,15 @@
       "headSha": "ab2080cb1aa62c438d59fbdff164d71815a70cce",
       "baseBranch": "main",
       "baseSha": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T11:15:51Z"
+      "ObservationBoundary": "Before second repair, head37784c344passed76checks and5/5review against d3430fa; new repair-head CI/review required",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/465",
+      "remoteHeadSha": "37784c344864ed27e7d958e370cbf4ea6dcb6b4d",
+      "headRefVerified": true,
+      "updatedAt": "2026-12-04T11:38:40Z",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/465"
     },
     {
       "number": 466,
@@ -2384,20 +2499,20 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/466",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-reader-writer-batching",
-      "headSha": "9793357be77b4343fe898acbf7de540ea94a2888",
+      "headSha": "13b6a7434f205cddbdb6462a9a37a36f0fba9153",
       "baseBranch": "main",
-      "baseSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+      "baseSha": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T11:17:27Z"
+      "updatedAt": "2026-12-04T11:40:24Z"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",
   "CurrentOpenNumbers": [
     120, 121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 460
+    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 465
   ],
-  "CurrentMainRevision": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
-  "IntegrationBase": "3148537f5ee87f0a9e867386b6090f41a911e7a9"
+  "CurrentMainRevision": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+  "IntegrationBase": "2fa6359ee45503036edca9e45bc1b53b56ed593f"
 }

@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-04",
-  "MainRevision": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+  "MainRevision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -517,26 +517,32 @@
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Offline replay only",
       "Stages": {
         "decode": {
           "Status": "checking",
-          "Evidence": "re/OfflinePartCorpusReplay/README.md",
-          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+          "Evidence": "re/OfflinePartCorpusReplay/README.md"
         }
       }
     },
     {
       "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Offline replay only",
       "Stages": {
         "decode": {
           "Status": "checking",
-          "Evidence": "re/OfflinePartCorpusReplay/README.md",
-          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+          "Evidence": "re/OfflinePartCorpusReplay/README.md"
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "Replay20261204",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "Replay20261204",
+      "Stages": {}
     }
   ],
   "Schedules": [],

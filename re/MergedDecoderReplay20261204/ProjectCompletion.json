@@ -1,0 +1,24 @@
+{
+  "item_id": "PVTI_lADOFJcHKs4BtfoKzhOZD6U",
+  "fields": {
+    "null": null,
+    "Title": "Replay20261204 \u00b7 merged decoder offline replay",
+    "Status": "Done",
+    "Scope ID": "Replay20261204",
+    "Agent": "T3 Code Codex 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol high",
+    "Runner": "OpenAI",
+    "Recorded status": "complete",
+    "Source": "re/MergedDecoderReplay20261204/README.md",
+    "Dependencies": "OfflinePartCorpusReplay",
+    "Area": "SOLIDWORKS / Fusion",
+    "Scope type": "Bounded offline replay",
+    "Dispatch": "Running in T3 Code session 100c3313-e3dd-4430-aa6b-c231dfa6a502"
+  },
+  "assignees": [
+    {
+      "login": "jdharcourt"
+    }
+  ],
+  "tested_revision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "result": "bounded run Done; delivery CI/review tracked separately"
+}
