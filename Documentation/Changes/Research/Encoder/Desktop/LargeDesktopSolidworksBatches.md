@@ -28,3 +28,35 @@ The probe increases the driving depth of the pinned generated blind boss by 10 p
 The output includes the input and saved-file hashes, owned process lifetimes, measurement records and any native open errors or warnings. Exit code 0 means the concurrent measurement and independent reopen agreed, 2 means setup failed, and 3 means the measured handoff did not complete. The cohort verifier above still checks fresh reopen after all editors exit.
 
 On SOLIDWORKS 2026 build 34.4.1 the editor saved a 9.73 mm boss at 10.703 mm. A second instance opened both the exact saved path and a byte-identical private copy read-only in separate tests. Both opens returned zero errors and warnings while the editor held the document. The receiver rebuilt the part again after the editor was force-stopped. A third process then opened the same bytes and reproduced the measured body, features, parameters, sketch and configuration. Each mode passed on its first attempt. These tests cover this single-document part and a completed save. The batch command retains its post-editor-exit fresh reopen check. See the [native handoff evidence](../../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Handoff.json).
+
+## Measured desktop throughput
+
+All configurations ran separately on one Windows desktop with 20 logical processors and 31.9 GiB of physical RAM. Fully verified throughput counts trials with successful native reference builds, exact source and saved-edit comparisons, independent geometry checks and paired writer receipts. Startup, retries and shutdown are included in campaign wall time.
+
+| Configuration | Verified trials | Campaign seconds | Verified trials/hour | Median CPU | Peak CPU | Median RAM used | Peak RAM used | Measured seconds ≥90% CPU or RAM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Four working instances | 10/10 | 564.1 | 63.8 | 26.9% | 72.2% | 50.4% | 51.9% | 0.0 |
+| Six, grouped editors | 3/10 | 412.5 | 26.2 | 31.0% | 88.0% | 53.9% | 60.6% | 0.0 |
+| 48 trials, three files per builder | 0/48 | 358.7 | 0.0 | 30.5% | 91.0% | 51.2% | 53.1% | 2.0 |
+| 48 trials, shared memory estimate | 0/48 | 1108.4 | 0.0 | 17.7% | 93.8% | 52.3% | 59.0% | 11.1 |
+| 48 trials, per-operation estimate | 0/48 | 1148.0 | 0.0 | 21.6% | 92.4% | 56.8% | 67.3% | 5.1 |
+| Final ten matched trials | 10/10 | 346.3 | 104.0 | 22.7% | 78.0% | 56.5% | 63.0% | 0.0 |
+
+Each 48-trial workload repeated the same ten depths in sequence, building new files and new native reference parts for every trial. A single wave shares its verification interval across all trials. Dividing by 48 measures amortized service time. A median over that wave cannot describe variability across 48 independent verification runs.
+
+| Fully passing configuration | Shared verification seconds | Median trial total seconds | Verification seconds per trial | Campaign seconds per trial |
+| --- | ---: | ---: | ---: | ---: |
+| Four working instances | 473.5 | 552.2 | 47.4 | 56.4 |
+| Final ten matched trials | 247.6 | 319.3 | 24.8 | 34.6 |
+
+The six-runner campaign passed all 40 native and readback comparisons. A monitoring call interrupted in-process receipt replay, leaving three completed trials. Fresh-process replay of the retained evidence later produced all ten pairs of receipts. The first 48-trial campaign stopped during authoring. Its failed native reference saves and null document creation remain recorded. See the [capacity measurements and native evidence](../../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Capacity.json), the [writer replay finding](../../../../Gotchas/Research/Workers/SolidWorks/Verification/DesktopMonitorWriterReplay.md) and the [reference save finding](../../../../Gotchas/Research/Workers/SolidWorks/Verification/ConcurrentNativeReferenceSave.md).
+
+The fastest uninterrupted campaign verified ten trials in 346.278 seconds. Its six-worker ceiling admitted three simultaneous working SOLIDWORKS instances plus standby. Each builder held up to five documents and each editor or fresh verifier held up to seven. The run started processes at least three seconds apart, allowed up to eight SDK writers and used adaptive comparison workers. Forty original cases, forty fresh saved-edit reopens and all twenty writer receipts passed on the matched SDK. All owned native sessions stopped without a retry. The lowest observed free physical memory was 11.82 GiB and the lowest available system commit was 2.54 GiB.
+
+To reproduce that workload, pass the ten reference depths from the [serial trial timings](../../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Timings.json) to the batch command with the following options.
+
+```text
+--batch-size 10 --workers 6 --files-per-builder 5 --files-per-editor 7 --files-per-reopen 7 --writer-workers 8 --comparison-workers 32 --launch-offset 3 --attempts 3
+```
+
+The 48-trial workload with a shared estimate stopped when one completed editor did not have a confirmed exit. The version with per-operation estimates reached 12 simultaneous working instances and completed all 192 original edits. It proved 132 fresh saved-edit reopens in the timed run. Windows committed memory reached 98.42% while physical RAM peaked at 67.25%. A zero-error null open and multiple COM registration failures interrupted that campaign. The final matched run used the startup guard and larger initial commit budgets. Windows retained its system-managed paging file throughout. The benchmark SDK matches the full Git tree for `src` on main at `734bdc6c3` (`423bd396dba62d36dbc93e7830b166209ac0d1ea`).
