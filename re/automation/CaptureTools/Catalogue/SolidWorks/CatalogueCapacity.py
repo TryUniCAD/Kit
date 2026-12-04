@@ -58,7 +58,7 @@ class CatalogueCapacity(DesktopCapacity):
         key=str(manifest)
         with self.condition:
             now=monotonic()
-            if phase=='first' and succeeded:
+            if phase=='first' and succeeded or phase=='second' and not succeeded:
                 self.phase_intents[key]={'ready':False,'prepare_until':now+self.phase_prepare_seconds}
                 self.phase_max_pending=max(self.phase_max_pending,len(self.phase_intents))
                 self.phase_event('announced',key,phase=phase)
@@ -113,6 +113,8 @@ class CatalogueCapacity(DesktopCapacity):
         key=str(manifest)
         if phase=='second':
             self.phase_ready(manifest)
+        else:
+            self.phase_cancel(manifest)
         self.phase_requests.request=(key,phase)
         operation='author' if phase=='first' else 'reopen'
         try:

@@ -73,6 +73,12 @@ def InspectOrder(RootPath: FilePath, ModeValue: str) -> None:
     ]
     if ModeValue == "Atomic":
         assert Granted == [("Alpha", "first"), ("Alpha", "second"), ("Bravo", "first")]
+    elif ModeValue in {"Retry", "Recapture"}:
+        assert [PhaseName for _, PhaseName in Granted] == (
+            ["first", "second", "second"]
+            if ModeValue == "Retry"
+            else ["first", "second", "first", "second"]
+        )
     elif ModeValue == "Fair":
         assert Granted[3:] == [
             ("Alpha", "second"),
@@ -104,7 +110,9 @@ def InspectOrder(RootPath: FilePath, ModeValue: str) -> None:
 
 # real peer processes exercise ordering expiration and fair handoff without cad
 @MarkTests.skipif(HostPlatform != "win32", reason="Windows process admission")
-@MarkTests.parametrize("ModeValue", ("Atomic", "Cancel", "Expire", "Fair"))
+@MarkTests.parametrize(
+    "ModeValue", ("Atomic", "Cancel", "Expire", "Fair", "Retry", "Recapture")
+)
 def CheckPhaseOrder(ModeValue: str) -> None:
     Process = RunProcess(
         [PythonBinary, "-B", str(FilePath(__file__).resolve()), ModeValue],
@@ -118,6 +126,25 @@ def CheckPhaseOrder(ModeValue: str) -> None:
     assert Process.returncode == 0, Process.stdout + Process.stderr
 
 
+# failed verifier peers retain or replace their baseline through actual fresh processes
+def RunRetry(Session: Any, RootPath: FilePath, ModeValue: str) -> None:
+    Session.RunPhase("Alpha", "first")
+    Baseline = RootPath / "Alpha.baseline"
+    Original = Baseline.read_bytes()
+    Outcome = "changed" if ModeValue == "Recapture" else "failure"
+    Session.RunPhase("Alpha", "second", Outcome=Outcome)
+    if ModeValue == "Recapture":
+        assert Baseline.read_text(encoding="ascii") == "changed"
+        Session.RunPhase("Alpha", "first")
+        assert Baseline.read_bytes() != Original
+    else:
+        assert Baseline.read_bytes() == Original
+    Current = Baseline.read_bytes()
+    Session.RunPhase("Alpha", "second")
+    assert Baseline.read_bytes() == Current
+    Session.Capacity.phase_cancel(RootPath / "Alpha")
+
+
 # each scenario owns the actual monitor and all disposable process artifacts
 def RunProbe(ModeValue: str) -> None:
     Capacity = ImportModule("CaptureTools.Catalogue.SolidWorks.CatalogueCapacity")
@@ -128,6 +155,8 @@ def RunProbe(ModeValue: str) -> None:
             Session = Peers.QueueSession(RootPath, Monitor)
             if ModeValue == "Fair":
                 RunFair(Session, RootPath)
+            elif ModeValue in {"Retry", "Recapture"}:
+                RunRetry(Session, RootPath, ModeValue)
             else:
                 RunAtomic(Session, RootPath, ModeValue)
         InspectOrder(RootPath, ModeValue)
@@ -135,5 +164,8 @@ def RunProbe(ModeValue: str) -> None:
 
 if __name__ == "__main__":
     RunProbe(
-        {Value: Value for Value in ("Atomic", "Cancel", "Expire", "Fair")}[Arguments[1]]
+        {
+            Value: Value
+            for Value in ("Atomic", "Cancel", "Expire", "Fair", "Retry", "Recapture")
+        }[Arguments[1]]
     )
