@@ -34,7 +34,7 @@ public sealed partial class SolidWorksCapture
         try {
             try { FinishStages(phase,completed,failure); }
             catch(Exception diagnostic) {
-                if(failure==null) throw;
+                if(failure==null) { failure=diagnostic; throw; }
                 failure.Data["timing_failure"]=diagnostic.ToString();
                 Console.Error.WriteLine("Timing receipt failure: "+diagnostic);
             }

@@ -23,9 +23,10 @@ $Type.GetField('output', $Flags).SetValue($Capture, $Missing)
 $Method.Invoke($Capture, @('first', $false, $Failure, $Restore))
 if (-not $Failure.Data.Contains('timing_failure')) { throw 'Timing write failure was lost' }
 try {
-    $Method.Invoke($Capture, @('first', $true, $null, [Action]{}))
+    $Method.Invoke($Capture, @('first', $true, $null, $Restore))
     throw 'Successful work masked a timing failure'
 } catch {
     if ($_.Exception.GetBaseException() -isnot [IO.DirectoryNotFoundException]) { throw }
+    if (-not $_.Exception.GetBaseException().Data.Contains('preference_restore_failure')) { throw 'Publication failure lost cleanup evidence' }
 }
 Write-Output 'compiled diagnostics retained the primary failure without a native application'
