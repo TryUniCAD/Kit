@@ -1,0 +1,1359 @@
+{
+  "source_revision": "681691cbeb88232819caaa7998301c188a0bfce1",
+  "archive": "WorkflowEvidence.tar.xz",
+  "sha256": "288ece2ced0bd6a2ba25925e1f9855ebd0a0289de3b55b0d4f968bd08ff5809d",
+  "bytes": 2948764,
+  "members": [
+    {
+      "path": "BossBudget/Acceptance.json",
+      "sha256": "b7c7061419925035364d9618dd074639d07174a7aa9fd7d5816dbec6fe699258",
+      "bytes": 3886
+    },
+    {
+      "path": "BossBudget/Run/CataloguePlan.json",
+      "sha256": "b2b8145e0a1ad5eca0eb7897b2fefaddf81ef0711f1d0679d64189d70eefcd1b",
+      "bytes": 607
+    },
+    {
+      "path": "BossBudget/Run/CatalogueResult.json",
+      "sha256": "6dd1ba96339f88ec9d01d7c6284343a36f88129c737d1a257a45ae177b3044e3",
+      "bytes": 5970
+    },
+    {
+      "path": "BossBudget/Run/CatalogueRun.json",
+      "sha256": "9e28be89fe19faf14f4554c6d122b5dfa0b940bfa8ebe14601b11be151d63d00",
+      "bytes": 194
+    },
+    {
+      "path": "BossBudget/Run/InferenceResult.json",
+      "sha256": "cb82cc3ca6828835089fc5b557c63e5608adc0c4b108b48b3dbd75b73ed42d42",
+      "bytes": 949
+    },
+    {
+      "path": "BossBudget/Run/NativeVerification-solidworks.json",
+      "sha256": "a3f23286bcb2f93051079b8364dbd2ad515b3f88c5c98fd775c0c15c929be5ff",
+      "bytes": 1162
+    },
+    {
+      "path": "BossBudget/Run/Registry.json",
+      "sha256": "60d209613870da2486c21c7f9393398ed31830934739e70ef92e9b7fd3017b0d",
+      "bytes": 1553
+    },
+    {
+      "path": "BossBudget/Run/SolidworksReaderSession.json",
+      "sha256": "372bec88560d6375b333fb0b9d1c6dfc4f472f289ab7b1b7347ba6a73f8b372f",
+      "bytes": 558
+    },
+    {
+      "path": "BossBudget/Run/Submission1.json",
+      "sha256": "b501d638c51ae45c515781650a3d3413314b943a56b0177f140230e5b67d68e9",
+      "bytes": 2884
+    },
+    {
+      "path": "BossBudget/Run/Supervisor.json",
+      "sha256": "2477685fd799e3397ba020ad867e9b711145fb46d7f39866a31abd8eefced0d5",
+      "bytes": 553
+    },
+    {
+      "path": "BossBudget/Stderr.log",
+      "sha256": "91d4f20316a27bc7c921761ba4476b9bea988cd32528bf71395a135cd4c08e47",
+      "bytes": 410
+    },
+    {
+      "path": "BossBudget/Stdout.log",
+      "sha256": "fd3f1c5ff95b3140003b8b49a1e163607431528fc716ceaadd8a89b1326867a7",
+      "bytes": 6099
+    },
+    {
+      "path": "FreshFull/AuthoringPlan.json",
+      "sha256": "d8acb2a3c6c0f4c5e27df55b2c16fc16997ee07a569fa09a916e762c1f2823ed",
+      "bytes": 82835
+    },
+    {
+      "path": "FreshFull/AuthoringRun.json",
+      "sha256": "9a08c83039168bce602edb4f2ba41d16740bd5c6d1308acc4fa5055ce33047e8",
+      "bytes": 907
+    },
+    {
+      "path": "FreshFull/AuthoringSubmissions.json",
+      "sha256": "ad17821be4877aa6620499e3038fafb4889c5e9ba960d334bf6acb2252dd1e19",
+      "bytes": 1939
+    },
+    {
+      "path": "FreshFull/AuthoringSupervisor.log",
+      "sha256": "7437aeb4acbbbdda3f27d955c12348d6313420809af727bf613def6e03697c29",
+      "bytes": 28643
+    },
+    {
+      "path": "FreshFull/AuthorResultSchema.json",
+      "sha256": "9091a8164f97eaca182b3d06d0e5a59e923c880ebc0148056c453c651f5b46cb",
+      "bytes": 18
+    },
+    {
+      "path": "FreshFull/Catalogue.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FreshFull/CatalogueResult.json",
+      "sha256": "fc90bb27a565df6057e3c841df1f10436a300cf370b6403ad46c5e6066b57a25",
+      "bytes": 9519
+    },
+    {
+      "path": "FreshFull/InferenceResult.json",
+      "sha256": "cb82cc3ca6828835089fc5b557c63e5608adc0c4b108b48b3dbd75b73ed42d42",
+      "bytes": 949
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/BatchManifest.json",
+      "sha256": "1f66847baa858b737ac54a9fa1cec56397269a8d450e116288c1df83f687d568",
+      "bytes": 3097
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/ConfiguredCase.json",
+      "sha256": "21f4a83016045dc1ce4aaf5dfdfbe03ac2fe3ba91e71f781ff33fe5eeb7a6d22",
+      "bytes": 6436
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/extrude-midplane-solidworks-baseline-a.SLDPRT",
+      "sha256": "c6b90e20b036c7eacc29126435484b3aade80481cf892befb8003fcb8d7a5d66",
+      "bytes": 53215
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/extrude-midplane-solidworks-baseline-b.SLDPRT",
+      "sha256": "04d4aac72f528063893533224b30126e06ab0584b578c1eaa8730fae1d4aa65b",
+      "bytes": 54427
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/extrude-midplane-solidworks-basis-xz.SLDPRT",
+      "sha256": "cdd58d3dbc5747b5bb45b88d1458411ce27dff87006864d366d4956020b43e54",
+      "bytes": 54599
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/extrude-midplane-solidworks-basis-yz.SLDPRT",
+      "sha256": "f713103507cde8493d936fc7a609f67ed495147181abda93663047406ab397f6",
+      "bytes": 49397
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+      "sha256": "2e0a04659c7266de14516e198ed80e4eaa244affd11b6476dbc3cc6d9bad641e",
+      "bytes": 55791
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+      "sha256": "9eb459972e39e9a6758cd10142190ad3f1209c26d573fc0802b950af2c2773eb",
+      "bytes": 54609
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+      "sha256": "67582c56f345552b2b4acb4761e8a4e6918c9e6a950b4b28bc9f586c9e7f0d00",
+      "bytes": 54917
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/extrude-midplane-solidworks-units-inch.SLDPRT",
+      "sha256": "e865f715f9f2c9051319196c4e4968702d523a3f1824d96117bbc7eeef20c876",
+      "bytes": 53461
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/first.json",
+      "sha256": "0ea211c0675b7c1dd2febd5add367b82051f7cef0e3aa9fba64b01ea6f37d075",
+      "bytes": 12899
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/measurements.json",
+      "sha256": "5208f5f7575808e6e7b66849599b2229dca2a19f5f86f4dbdca20536df6394f9",
+      "bytes": 138222
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/extrude-midplane/receipt.json",
+      "sha256": "ae3c576be1e80f012286de13574ce03c8ab93d2f1033c59f6d19756eb27b7c21",
+      "bytes": 1785
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/first-native.json",
+      "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+      "bytes": 270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/first-owner.json",
+      "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+      "bytes": 155
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/first-timings.json",
+      "sha256": "52f6d75f106c7dbbb657b0334ca7169daccb9caaafe2e1fd38002a9c642b0c44",
+      "bytes": 217
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/open-attempts.jsonl",
+      "sha256": "86517fbb10f770f0543bab8fb651bf2929ea339d869605172112f707fd764b36",
+      "bytes": 3857
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/second-native.json",
+      "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+      "bytes": 271
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/second-owner.json",
+      "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+      "bytes": 156
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case21f4a83016045dc1/second-timings.json",
+      "sha256": "80b1be242cf00d8bce26fd92e6c4a595a297f084f64f7ddcd1087254b279da51",
+      "bytes": 453
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/ConfiguredCase.json",
+      "sha256": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "bytes": 9192
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-baseline-a.SLDPRT",
+      "sha256": "b38316cc1fccb8d469234e6a40cdcc3f3fcc8e5b68ecdc05557f77c4a99bffe8",
+      "bytes": 54105
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-baseline-b.SLDPRT",
+      "sha256": "56fbce1d15176e377444063dc8b128ced1db81f2b98190a425119f1ca54e5831",
+      "bytes": 55778
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-basis-xz.SLDPRT",
+      "sha256": "5211cb4e1e05a34c4ce09bce3fda8a7cf625a11581bf56d1ec75ba6fa9d11197",
+      "bytes": 55424
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "sha256": "49e38d431e7311ecfe805b6faa8a9d4900033c1f91aab46f0a223c7668f753bc",
+      "bytes": 50100
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-direction-negative.SLDPRT",
+      "sha256": "7ead2db5ecd76775b5aa53bb1eef0d20559d4d088a89316d3dae65b5b558a00f",
+      "bytes": 53541
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-edit-depth1_mm-10.5.SLDPRT",
+      "sha256": "1da7c0f901eea82491a0905d59c122a562635f430a65cf2a4dcdbe9ea2ece110",
+      "bytes": 57961
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-edit-depth2_mm-8.SLDPRT",
+      "sha256": "cc8fa71cb3760d0aed2735c22a32218d8a06cdca5a09f56912446d80ee66ebfb",
+      "bytes": 55648
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-edit-height_mm-21.SLDPRT",
+      "sha256": "9765373e5427a9147d100e07b8f62a53f25334467793f866e8093ebfe440b175",
+      "bytes": 56159
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-edit-width_mm-42.SLDPRT",
+      "sha256": "868637e717f2b19f3bdd157ad486afa8b0cca7d82171fa1cf72e97173a90c377",
+      "bytes": 56058
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "sha256": "cd94e1844e77cb19e2c78852e852dab48e5a4678488ad2e6b00420fbabd94b3a",
+      "bytes": 53951
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/first.json",
+      "sha256": "c9876d71aa11c15483263edaee794bbe523cc1369e1b7977975f5020d44fae74",
+      "bytes": 15623
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/measurements.json",
+      "sha256": "3a154a101b9b729685c5dd33ff0007ae1d886634ec5dfb0ee9f74fb131fcf210",
+      "bytes": 179411
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/extrude-two-direction/receipt.json",
+      "sha256": "c5dc1901d6f8252afdc91887beabdf8b5b6e33363413c32017499259548cbfb6",
+      "bytes": 2229
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/first-native.json",
+      "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+      "bytes": 270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/first-owner.json",
+      "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+      "bytes": 155
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/first-timings.json",
+      "sha256": "a4e1ad13485681f00334a565958f69fc64b761ef9c05df28813137ba45cfa078",
+      "bytes": 221
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/open-attempts.jsonl",
+      "sha256": "2c22b7c29128494ec07d5fb62cfd0b2fe24dc334accda45a316e81184d0c1607",
+      "bytes": 4731
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/second-native.json",
+      "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+      "bytes": 271
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/second-owner.json",
+      "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+      "bytes": 156
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case597b67b19654e3a0/second-timings.json",
+      "sha256": "b7e2faf1e71971a5a6bcb59d74f3c79339a8ecec0f7726333d7ca617e9acbff8",
+      "bytes": 443
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/ConfiguredCase.json",
+      "sha256": "807bc444704dde781a61d6fc886f1420adbe789e0ea2dd6ae3cf52b0d70c5943",
+      "bytes": 5424
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-baseline-a.SLDPRT",
+      "sha256": "e2cfb649dd4740ceb999b020586f63f479dfa3839496281b813c874170f76438",
+      "bytes": 77801
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-baseline-b.SLDPRT",
+      "sha256": "6cc6b88471c4e7a4643f441f377d6f830db708be977ba832c5f1b03b6caceaca",
+      "bytes": 79748
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-basis-xz.SLDPRT",
+      "sha256": "ebe28f65d6d39c5c550503afd77b1c84f894a6ed0e363220e7b862cfd980c408",
+      "bytes": 71737
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-basis-yz.SLDPRT",
+      "sha256": "7ad19afc563966cf94fde2e33c7d727af955e8fbba3b7e2c6af55ed169fa7e58",
+      "bytes": 71713
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-edit-diameter_mm-10.5.SLDPRT",
+      "sha256": "e82bee284fe99e01ccc73653a5a7fb2e742088978617132bce1a822882494fa3",
+      "bytes": 78820
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-edit-plane_z_mm-40.SLDPRT",
+      "sha256": "993b2178962e138879a436920e6c2840a25f063205726b606490e0f61ce3ff84",
+      "bytes": 78666
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-units-inch.SLDPRT",
+      "sha256": "c462e847032a87abc3ae806ee3b3559bea8a7005f6e5cddcd9daea789ede1e6f",
+      "bytes": 78257
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/first.json",
+      "sha256": "0da622fdced24cf6772c29719cf2574539e77a1cf32f46787e0df6114a634605",
+      "bytes": 14009
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/measurements.json",
+      "sha256": "c03f3d73a436a80c46092520ca83d79a834b5b2b6fdc5f138963f658ce37d9db",
+      "bytes": 153659
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/extrude-up-to/receipt.json",
+      "sha256": "a02a3c86f90b170ac01d67653571266071e13cbf97c7ea56aecd894db50ef576",
+      "bytes": 1575
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/first-native.json",
+      "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+      "bytes": 270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/first-owner.json",
+      "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+      "bytes": 155
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/first-timings.json",
+      "sha256": "23dbae019313b4f4865108d5f1e18bcbbc5920e797027d9212c30e31adea3ccb",
+      "bytes": 230
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/open-attempts.jsonl",
+      "sha256": "c4f2d947cc83e57d30cbce3bd5c0baedba84681af37fe67ef9ce62c287dd8c43",
+      "bytes": 3438
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/second-native.json",
+      "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+      "bytes": 271
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/second-owner.json",
+      "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+      "bytes": 156
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Case807bc444704dde78/second-timings.json",
+      "sha256": "7f2d87dd62ce6497416c7b321b1d6ee892e0c4a6c8d4d1e783b5e76487d1a2f4",
+      "bytes": 423
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/ConfiguredCase.json",
+      "sha256": "a432b3c7c4e3ff26726b6c5b31332529dc3f272ed65fb6a388ebd7d81df1d09d",
+      "bytes": 8699
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-baseline-a.SLDPRT",
+      "sha256": "b835b495200dc1713ce6c2288668a87b266690df80290579a5aa637578846edf",
+      "bytes": 52149
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-baseline-b.SLDPRT",
+      "sha256": "4cea6ada123aac433cd53e659030ce73ec098ff3c348df089e791b681b9b257e",
+      "bytes": 53470
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-basis-xz.SLDPRT",
+      "sha256": "f80d03c4bcdae250d976b66e61d69617407dedbdf0aec067da79ae00514e353f",
+      "bytes": 52653
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-basis-yz.SLDPRT",
+      "sha256": "06787c099e67d9f25311d253758e5340f3fa1f120db223fc053b86a8360202ef",
+      "bytes": 47336
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-direction-negative.SLDPRT",
+      "sha256": "9225935812987f0721ebcc7461d3cce6519f15fe6ff8a98d18846281d26a7649",
+      "bytes": 51956
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-edit-depth_mm-10.5.SLDPRT",
+      "sha256": "23cf640f55fd0b193bf6e3d4bad592bd5761f14c4dc9eab151938589ab09914a",
+      "bytes": 54452
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-edit-length_mm-42.SLDPRT",
+      "sha256": "2dcdbca951552780083dbd9078964c3d406417a741548cf4b241ebce198df0d9",
+      "bytes": 55044
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+      "sha256": "42298df64ee2ab393fd6515bf01c6a7dcc8b8db601bfd5466af9826d24bb1dde",
+      "bytes": 54917
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-midplane-wall.SLDPRT",
+      "sha256": "748263c864a4a2732ebdfef66d2379ea50690f6447860c10e52567b9b789cf13",
+      "bytes": 52240
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/extrude-thin-solidworks-units-inch.SLDPRT",
+      "sha256": "a65c6752fd5c685fb9fced7499f58603e80c23112d92a6f2794255a8d813c5de",
+      "bytes": 52546
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/first.json",
+      "sha256": "58c4f031d77a60c625eced5a6e9379987f7b97eed5d9671771e30834ea21e25a",
+      "bytes": 13955
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/measurements.json",
+      "sha256": "a070958673dd5ac40c49e2eb846f45148c5eade223d719b3576bf7dbf6515fd5",
+      "bytes": 141539
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/extrude-thin/receipt.json",
+      "sha256": "060400b6e29223ff2be6fefe86ea1a2bfee4b028702f2ad5f99a056d76d09114",
+      "bytes": 2129
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/first-native.json",
+      "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+      "bytes": 270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/first-owner.json",
+      "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+      "bytes": 155
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/first-timings.json",
+      "sha256": "c63c219ad9c8bc46b062bf01a1414f100d7fd3931c4b10abb60e6e0f3055916d",
+      "bytes": 220
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/open-attempts.jsonl",
+      "sha256": "a553ef3b3a65dd340d6ad0c738ec2d086ba8e000b2b3379137bb8608db73fa8f",
+      "bytes": 4511
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/second-native.json",
+      "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+      "bytes": 271
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/second-owner.json",
+      "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+      "bytes": 156
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea432b3c7c4e3ff26/second-timings.json",
+      "sha256": "eb64f655373d517c747244566132cd15979fd5e24e96d54ae0ac93603bd88140",
+      "bytes": 423
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/ConfiguredCase.json",
+      "sha256": "a6cc779b24b4f1ca500c6058f83fcf83d284fff8c8b6fbe311df9e566cb64ef0",
+      "bytes": 210
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/first-native.json",
+      "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+      "bytes": 270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/first-owner.json",
+      "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+      "bytes": 155
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/first-timings.json",
+      "sha256": "d9f62d841403cae61513a97e2699bac67a76537e9ffffe7295cc4d82ef31b2ed",
+      "bytes": 217
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/open-attempts.jsonl",
+      "sha256": "3a1822c158add846733ffb877d70ec341644e9ca7ef40362e01d77dbfba15397",
+      "bytes": 4694
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/first.json",
+      "sha256": "9a9c3ed39dd9981c9180b6a350665e797933c32e93bf73663aa897ba818d6c54",
+      "bytes": 8745
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/measurements.json",
+      "sha256": "5e1f4906b3fe68f111c0fa81d2d619e9e5ba4a26523e5330a84df0ccb5571d32",
+      "bytes": 239020
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-baseline-a.SLDPRT",
+      "sha256": "f616f8565245b17cf1fa0a088c2b7854e9275b7d73f2115ee9323e0965c23756",
+      "bytes": 63731
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-baseline-b.SLDPRT",
+      "sha256": "34139c228e0ff23d914000bba51bcb0b8ab44293f7c6b4ce3a8aae524ab3ebc6",
+      "bytes": 64627
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-edit-cut_depth_mm-7.SLDPRT",
+      "sha256": "6cab3fe18c25feb628a49e648f021ff42b762a785f99375af9ed29745b067fb0",
+      "bytes": 65270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-edit-cut_height_mm-14.SLDPRT",
+      "sha256": "18977f06e7d938361457ffb6275d5e56b77e1d8f8b922d30afd4ce078b03f59c",
+      "bytes": 65250
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-edit-cut_width_mm-25.SLDPRT",
+      "sha256": "16ff592702525e85c3b1bf0b9c930269b4ac68303423fc2c763bae17f4d36ab3",
+      "bytes": 66231
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-edit-depth_mm-11.SLDPRT",
+      "sha256": "29866a4d4e1fc34d98df8ba61962e074b7046fe64fdeca952c5a87d81a704dff",
+      "bytes": 65811
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-edit-height_mm-22.SLDPRT",
+      "sha256": "c4dc39ad684ba7a24b9f3ac74bb364ce4815da89023d12308ce08a72e66f1779",
+      "bytes": 65044
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-edit-width_mm-44.SLDPRT",
+      "sha256": "c2efd3633524467e173e34ed4aeecb4d35fdecb40d32253304cfeb0b695f55f8",
+      "bytes": 65680
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-plane-yz.SLDPRT",
+      "sha256": "d797312fee5d3ceb7cb4842badb5f6dc3a873ba930a7836d81bf392a62a6732a",
+      "bytes": 60448
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-termination-through-all.SLDPRT",
+      "sha256": "b3c717dab905b2b74c464cdb99bb7b3ba82261526ac061ad858d031da4bb76db",
+      "bytes": 63481
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/P04-solidworks-units-inch.SLDPRT",
+      "sha256": "a30bc62fb635015c5a46507dc399b67ade8391b30d8afc39631c20404c3c0251",
+      "bytes": 65381
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/P04/receipt.json",
+      "sha256": "cae18947abbe6ca6332fe9e70665ba81d2a7d6c03adc26ebcb22befa2f809b90",
+      "bytes": 2232
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/second-native.json",
+      "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+      "bytes": 271
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/second-owner.json",
+      "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+      "bytes": 156
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casea6cc779b24b4f1ca/second-timings.json",
+      "sha256": "9f6e80bb32173e09043516394ec81e31ac47a6a2b9437b62c4d0e5a2fbf64273",
+      "bytes": 426
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/ConfiguredCase.json",
+      "sha256": "b2da282dc54d46d1c90366de13bd068bb8f5c608f4e588a178ab0f3790dc4efd",
+      "bytes": 151
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/first-native.json",
+      "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+      "bytes": 270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/first-owner.json",
+      "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+      "bytes": 155
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/first-timings.json",
+      "sha256": "b5b7d8ac074f4bdbfd8d78023bb687489cbd3051fc14c14512f4a64cd020a289",
+      "bytes": 210
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/open-attempts.jsonl",
+      "sha256": "5ef065be6d83fc2ecda4809669da59d4d80ce24c9b7e0cfd209ba0e41291bad1",
+      "bytes": 3603
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/first.json",
+      "sha256": "e9aaca48bc847b52f35138868d2977bfec7dbd714e7203ab4e2cc81eeddbea32",
+      "bytes": 6052
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/measurements.json",
+      "sha256": "0a545616553a863537da892b7cdb0cc7320e1f017c1f8408ea8695d72180d7fe",
+      "bytes": 109978
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/P03-solidworks-baseline-a.SLDPRT",
+      "sha256": "ffbad7b5988d23fd020ea35e30a3a68615020b2f54ead48d967c8ef790c75925",
+      "bytes": 53954
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/P03-solidworks-baseline-b.SLDPRT",
+      "sha256": "aad3da2b2a0acda2ae5cd1b17473ae865956106896ab60b203c3c5f9ba970d5b",
+      "bytes": 53811
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/P03-solidworks-direction-negative.SLDPRT",
+      "sha256": "463767bf9622557912a76910ace532aa8f5d92c668764a9093240274264f4deb",
+      "bytes": 53261
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/P03-solidworks-edit-depth_mm-11.SLDPRT",
+      "sha256": "049a4872133d5a32cc055fac50f78b4bb9779b92247a672d31953488f87bdef3",
+      "bytes": 54906
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/P03-solidworks-edit-height_mm-22.SLDPRT",
+      "sha256": "861208483de3281dbc5f2ef0ccd91e8f66ae2701452b9d2cd031c0abde7dea83",
+      "bytes": 54647
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/P03-solidworks-edit-width_mm-44.SLDPRT",
+      "sha256": "ca6a4106b73122973b56c7278e64b5405f0c817dc1dac37bc151cbc257e97dd1",
+      "bytes": 55031
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/P03-solidworks-plane-yz.SLDPRT",
+      "sha256": "447ae5db95581f909bf9a9d690433425c586c5376eb10256a3e85c949ea1b0f2",
+      "bytes": 48536
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/P03-solidworks-units-inch.SLDPRT",
+      "sha256": "7925d1fe0101f6a0bea0a5b893835f859f039ba9a208670b4764771cb522df75",
+      "bytes": 54743
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/P03/receipt.json",
+      "sha256": "f211fdf0a0e319638b2ed3b7aa13ab27f59e517781f0904caf006b3392871281",
+      "bytes": 1678
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/second-native.json",
+      "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+      "bytes": 271
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/second-owner.json",
+      "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+      "bytes": 156
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Caseb2da282dc54d46d1/second-timings.json",
+      "sha256": "46bb721a53386d733f613e39925727e789a231be34de04d5c74eb0c4c5f2e2c5",
+      "bytes": 434
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/ConfiguredCase.json",
+      "sha256": "e542ddffcf09ab2e050e2bd01fe2b345cdb829e562405cd7e8aa2da4bedfc948",
+      "bytes": 9064
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-baseline-a.SLDPRT",
+      "sha256": "f42394f583c8a731f7966be7232a51d12a4c6787bd9dec1b086a00a022f15875",
+      "bytes": 53325
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-baseline-b.SLDPRT",
+      "sha256": "de7979be673ce3738b54e23fb03a32480510b7d83f4e0c4c331a80c15b953e23",
+      "bytes": 54975
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-basis-xz.SLDPRT",
+      "sha256": "42abcd4826c1e8527ca11ca7edc6ec20e3a1158226f8aa6e0e38a6cecabecbf6",
+      "bytes": 55834
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-basis-yz.SLDPRT",
+      "sha256": "ff78e69b356a7db49618b441b469b2328b8dbf9b26039bc8829519ef91453ccc",
+      "bytes": 49676
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-direction-negative.SLDPRT",
+      "sha256": "9bd81a5a91ccc7240b5adde1823e25200aaf56788e0759b3caa873ba7b746a1e",
+      "bytes": 54136
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-edit-depth_mm-10.5.SLDPRT",
+      "sha256": "92f68092fa1f0050a033b56faa486b0f8554064076590f375c6415c8bb3c4400",
+      "bytes": 55019
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-edit-height_mm-21.SLDPRT",
+      "sha256": "8188c4e23b97f84b04d6864e8c4d3c780d0ea1b9f6aee1bde61ce9235b08fb4b",
+      "bytes": 55309
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+      "sha256": "f789e001cbd7b905a0d9994b014568eab8453b42ca1774e789db2751dc223d7d",
+      "bytes": 55769
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-edit-width_mm-42.SLDPRT",
+      "sha256": "d8a4b0426c0d12a2e4ae326518ca6f9e9997244bf84989194b7f4bcac8ab974e",
+      "bytes": 55341
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/extrude-offset-start-solidworks-units-inch.SLDPRT",
+      "sha256": "cefc577d9fe09da77863b4d291344fd5915a38b7fe8ca6e1af54f0894d1ece59",
+      "bytes": 54356
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/first.json",
+      "sha256": "3bd039265a382c1fd42681a54f6785054b20dbbe6943c576e07fa9470f87cfbc",
+      "bytes": 15482
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/measurements.json",
+      "sha256": "c1ee968055208302fad13ef2f0884a34a0c814434e1549b9e1d29b3dc4c481a7",
+      "bytes": 179076
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/extrude-offset-start/receipt.json",
+      "sha256": "a27649f37675af3f08a914574ccc2c346f6a6c0f347c10857b755449ccbb6892",
+      "bytes": 2217
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/first-native.json",
+      "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+      "bytes": 270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/first-owner.json",
+      "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+      "bytes": 155
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/first-timings.json",
+      "sha256": "251128f1ecf565496735f018b0e0ac6156272a3f44a3c886ace498a889fd45eb",
+      "bytes": 207
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/open-attempts.jsonl",
+      "sha256": "41440a3157f94271842bf881d1c0484c13f8dd926ea8cf9258c42afafb491516",
+      "bytes": 4668
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/second-native.json",
+      "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+      "bytes": 271
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/second-owner.json",
+      "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+      "bytes": 156
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casee542ddffcf09ab2e/second-timings.json",
+      "sha256": "cc57f15ef44eb92082e1b3d7d0a77e3e30c094c0da56c7dbc68d303bb5ea5c85",
+      "bytes": 426
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/ConfiguredCase.json",
+      "sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+      "bytes": 135
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/first-native.json",
+      "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+      "bytes": 270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/first-owner.json",
+      "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+      "bytes": 155
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/first-timings.json",
+      "sha256": "1683a1665360d7a2c83ba8fca4e931b5c6e8fc86b59e28b99a68f396d2733dc7",
+      "bytes": 215
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/open-attempts.jsonl",
+      "sha256": "2dded6517d510a10ead08e1e30302a1a23a80dd3656ac74e9d2c3b284aaaebb1",
+      "bytes": 2905
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/P01/first.json",
+      "sha256": "584775f398b001aea6eaf8cbacf487ef60f8e71466292ebc53aecc11bf7900ab",
+      "bytes": 5716
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/P01/measurements.json",
+      "sha256": "eb9adc683726cc198a47bad944ed8ac1ac18c3612949815eeb0b7b4c45cc3b2a",
+      "bytes": 77547
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/P01/P01-solidworks-baseline-a.SLDPRT",
+      "sha256": "1ed6e38c886ec1762ff63461a5131328174b912034a40e504d2876777f8e6e80",
+      "bytes": 45113
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/P01/P01-solidworks-baseline-b.SLDPRT",
+      "sha256": "5eb00424c6eaab731f9c11782f5b9935d2142adb8c305bec246fdad6ee4dcfdb",
+      "bytes": 45622
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/P01/P01-solidworks-edit-height_mm-22.SLDPRT",
+      "sha256": "76755ddc4790c5dfd542070e9e6aa7f56c8dd21c905b5e5a937778e6a10dfb21",
+      "bytes": 45882
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/P01/P01-solidworks-edit-width_mm-44.SLDPRT",
+      "sha256": "dc12b5beafbfa40042b4bdc147f66053adf3ce3ecdd67bcc280658ee7375ef28",
+      "bytes": 45918
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/P01/P01-solidworks-plane-yz.SLDPRT",
+      "sha256": "67a2c441e3fbd2f5462904f81684fab059663c406f3ec3828b8019a473ba105f",
+      "bytes": 40985
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/P01/P01-solidworks-units-inch.SLDPRT",
+      "sha256": "67922127f32bc2715c5bf0fe8f66e27612747e07ae2e93dba22ec64b52afd50e",
+      "bytes": 45619
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/P01/receipt.json",
+      "sha256": "56d727a7efbf8bdad722aee583cf32a25c967cd72e9e18252b16989d840b391c",
+      "bytes": 1318
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/second-native.json",
+      "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+      "bytes": 271
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/second-owner.json",
+      "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+      "bytes": 156
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/Casef7f266c562fe6939/second-timings.json",
+      "sha256": "5033576b8de6282af964ff084534427d2ae501f5626b4d2c3788bd4cb8070a66",
+      "bytes": 442
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/first-native.json",
+      "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+      "bytes": 270
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/first-owner.json",
+      "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+      "bytes": 155
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/first-startup.json",
+      "sha256": "2b24b62de95bc51032629ac087d7aa91a16ece1bb21e44e6d259d5a46a755f7c",
+      "bytes": 150
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/first-startup.jsonl",
+      "sha256": "440274b197dc60fed38a93649d127cc5119511785b9ee553a185190834bc2d20",
+      "bytes": 70
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/first.log",
+      "sha256": "7b1c29218296e9515f1fbcc8209aa0aec40d68d22d14ec762278e919fb2e1952",
+      "bytes": 939
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/first.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/second-native.json",
+      "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+      "bytes": 271
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/second-owner.json",
+      "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+      "bytes": 156
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/second-startup.json",
+      "sha256": "195572308ccbfe62fd2e4f8c340f182299b63bae59fc8a2cf2baac2faf1bfd1c",
+      "bytes": 141
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/second-startup.jsonl",
+      "sha256": "5d0dfc995c2173d1be8dea823684424a3a56643b8d76f6d8d16749b2f54e2560",
+      "bytes": 70
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/second.log",
+      "sha256": "77dd1401f7d9169b4d3d1d24bc24db2d298b0c29925ccc021dcfea5f71020f31",
+      "bytes": 3791
+    },
+    {
+      "path": "FreshFull/NativeAttempts/18ede19031c0593c-4353a57d/Capture/second.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Endpoint.json",
+      "sha256": "c8058785a287085c14496473868485012813ce133f4fdef3a9fb399c1f0ce1fc",
+      "bytes": 251
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Registry.json",
+      "sha256": "72ae5e3612eb545cf2a083b14617e2492ae692bc49e31e151883b808002fa7b9",
+      "bytes": 3621
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/0d4032aba73d422a8db9582dbaec88d2/Request.json",
+      "sha256": "9ff3bc1b902858b688adef885c8d9ce53ee04fe33904d757bb58a2c65d784709",
+      "bytes": 149
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/0d4032aba73d422a8db9582dbaec88d2/Response.json",
+      "sha256": "9d961e4739817663af42c26b3d6fa11401afd1da9c19139c0083add7891df43c",
+      "bytes": 326
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/19ec059e6aae49aeb7fed29e55df2c4d/Request.json",
+      "sha256": "a579b90bf466cc9b54ba83356aadd9a3bb438cffe4880f5e09fc5261fe039c0f",
+      "bytes": 149
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/19ec059e6aae49aeb7fed29e55df2c4d/Response.json",
+      "sha256": "954518df056ead14f403dcd970ae2554eb66cb6375f1eb26892958c0f4069f42",
+      "bytes": 326
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/43c5786dac8b4538b3d5aa6ee8418883/Request.json",
+      "sha256": "af06959f5e146e7571231ac61fe5394c396385aba4d07f130a3eda3edfdf2303",
+      "bytes": 149
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/43c5786dac8b4538b3d5aa6ee8418883/Response.json",
+      "sha256": "2ee01e52857e9f3f5abd7a2e8a71f1f50a84ed82bd7d33dce78e13176c8765f3",
+      "bytes": 326
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/4e4b3127651f4d779abf8d288b4fac77/Request.json",
+      "sha256": "49a79a7c8670ebf58a957ddac9a56f6909c87a41a259a7d1f19b86d587b5cd1b",
+      "bytes": 149
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/4e4b3127651f4d779abf8d288b4fac77/Response.json",
+      "sha256": "bc08998162668df0bc71ca8ea63d0a8d92ba2e8eb1e40431d26c13d26b87175d",
+      "bytes": 326
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/b24b225ae9154d9ea7633ec91cf07af1/Request.json",
+      "sha256": "c6aba03ccb466fbb6a600fd2b318fe5897d008ea598b3c5c7ba9411793b0428b",
+      "bytes": 149
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/b24b225ae9154d9ea7633ec91cf07af1/Response.json",
+      "sha256": "e0ca2139d7e2acdf9dec0870725cb99f012c533ad4f9db736922a94848fbc399",
+      "bytes": 326
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/cfb8dd728f7c46069b9d6b5f58ad5505/Request.json",
+      "sha256": "6b82b6ec37f9ae8cf684b247300e931c1ae37a49c9825f55bf8d7d93afe68f61",
+      "bytes": 149
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/cfb8dd728f7c46069b9d6b5f58ad5505/Response.json",
+      "sha256": "dbee9de0addfeac91382375e206965d9f0a9318f373ecdb7d16a07d7c36c6ee2",
+      "bytes": 326
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/d5fcc33088274386b5dcf4c947e5f9bf/Request.json",
+      "sha256": "c2bc9ae5beb32264c4d3b23e5c2dc0bcbb09d115a9a7196c86c6a402159cb711",
+      "bytes": 149
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/d5fcc33088274386b5dcf4c947e5f9bf/Response.json",
+      "sha256": "a8e215aac8569c67d57eb38eec9681bb7ae01171f2c81f6584dc58e69ae001ae",
+      "bytes": 326
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/e07408121bcc409993d670d923edabd3/Request.json",
+      "sha256": "7cbf6d8ef2aba8acbeb73e39cf1f0867dd8243943e320c4a1a8da302d0399992",
+      "bytes": 149
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Requests/e07408121bcc409993d670d923edabd3/Response.json",
+      "sha256": "5a30be34271c21c85a3af4ad940c551b7a9431434ebb0e22321928ab0e9fd594",
+      "bytes": 326
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Stopped.json",
+      "sha256": "fa606c0374e36334778377f7171aca5e860fb282697826f67af2389e8abdeab9",
+      "bytes": 575
+    },
+    {
+      "path": "FreshFull/ReaderSessions/748d871aee164d6b8f6e041a191691c3/Supervisor.json",
+      "sha256": "acf1c9272a550a73a0facd57bc7d39daf3c470b2ae85fa144136bc521059c0a9",
+      "bytes": 679
+    },
+    {
+      "path": "FreshFull/Registry.json",
+      "sha256": "c20f41f1a830a1a75eaa012fabf34bdd739b86a452aa940e34d5b4928b18db7a",
+      "bytes": 3291
+    },
+    {
+      "path": "FreshFull/SolidWorksHost.json",
+      "sha256": "5b7d210f738397482742024229505a7148c33988707412d3cf216fc46661628c",
+      "bytes": 847
+    },
+    {
+      "path": "FreshFull/SolidworksReaderSession.json",
+      "sha256": "fa606c0374e36334778377f7171aca5e860fb282697826f67af2389e8abdeab9",
+      "bytes": 575
+    },
+    {
+      "path": "FreshFull/State/memory-history.json",
+      "sha256": "7114ad56af383329a6e011d32dedda987ff8d9674f561a93527bc91cb65a10cd",
+      "bytes": 872
+    },
+    {
+      "path": "FreshFull/State/supervisor.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FreshFull/Store/ledger.sqlite3",
+      "sha256": "3abb1a0fd962907066f45c1cf8df4b2ed896a49256dc6a7f6367124059f50778",
+      "bytes": 163840
+    },
+    {
+      "path": "FreshFull/Store/objects/06/06b94fbfb0dd9694471eb709e33d1cf8217514aa9c347e290faab08da34eb3c6",
+      "sha256": "06b94fbfb0dd9694471eb709e33d1cf8217514aa9c347e290faab08da34eb3c6",
+      "bytes": 431796
+    },
+    {
+      "path": "FreshFull/Store/objects/08/081817c146c8c3018349f7c78e1037db38af49be83b642e716faead903b106d0",
+      "sha256": "081817c146c8c3018349f7c78e1037db38af49be83b642e716faead903b106d0",
+      "bytes": 712636
+    },
+    {
+      "path": "FreshFull/Store/objects/11/111f08560438da2297110d996762a6aa886ada49108227e0a92167c90cbf47c6",
+      "sha256": "111f08560438da2297110d996762a6aa886ada49108227e0a92167c90cbf47c6",
+      "bytes": 1407
+    },
+    {
+      "path": "FreshFull/Store/objects/15/154137ef089a0d75cd0544e7dd0d6a65d6a62073063d30b0e199888fbeaae42f",
+      "sha256": "154137ef089a0d75cd0544e7dd0d6a65d6a62073063d30b0e199888fbeaae42f",
+      "bytes": 36369
+    },
+    {
+      "path": "FreshFull/Store/objects/17/174f03eb649f681aa8884f709522974cd4750c5e6d25f70f7c8d7d0e090c4699",
+      "sha256": "174f03eb649f681aa8884f709522974cd4750c5e6d25f70f7c8d7d0e090c4699",
+      "bytes": 50812
+    },
+    {
+      "path": "FreshFull/Store/objects/29/2933deabad261cab607938bfc0425b49d5eeab0d9278106fa3585aaf822e7ad0",
+      "sha256": "2933deabad261cab607938bfc0425b49d5eeab0d9278106fa3585aaf822e7ad0",
+      "bytes": 1407
+    },
+    {
+      "path": "FreshFull/Store/objects/31/31109df066f4b31eb51f4f0fce03941a284c38e3a5660257f7217c6cf12aa268",
+      "sha256": "31109df066f4b31eb51f4f0fce03941a284c38e3a5660257f7217c6cf12aa268",
+      "bytes": 1407
+    },
+    {
+      "path": "FreshFull/Store/objects/43/43e1bba62febafe4a90beead66bbe035bdd69b0b627c18642068657edb5d8f24",
+      "sha256": "43e1bba62febafe4a90beead66bbe035bdd69b0b627c18642068657edb5d8f24",
+      "bytes": 797
+    },
+    {
+      "path": "FreshFull/Store/objects/48/4861a99fbb2b1ce29a48140b463ed06f53ee3d7286c326ec2813ef1a9ee6bbb3",
+      "sha256": "4861a99fbb2b1ce29a48140b463ed06f53ee3d7286c326ec2813ef1a9ee6bbb3",
+      "bytes": 797
+    },
+    {
+      "path": "FreshFull/Store/objects/48/48e889ee7b73cf0c1e0a92a1ac4c7099570f028422121d000e4696cddf6f4afd",
+      "sha256": "48e889ee7b73cf0c1e0a92a1ac4c7099570f028422121d000e4696cddf6f4afd",
+      "bytes": 50234
+    },
+    {
+      "path": "FreshFull/Store/objects/49/49e17f987818b4b36183c278d9968423db3c98e89d22ac03c52e9ff7c5ec798d",
+      "sha256": "49e17f987818b4b36183c278d9968423db3c98e89d22ac03c52e9ff7c5ec798d",
+      "bytes": 797
+    },
+    {
+      "path": "FreshFull/Store/objects/4b/4b05195f794d052425bf9c214a65c0f789420997f2aecf2fdb0bda57c772c0cd",
+      "sha256": "4b05195f794d052425bf9c214a65c0f789420997f2aecf2fdb0bda57c772c0cd",
+      "bytes": 1407
+    },
+    {
+      "path": "FreshFull/Store/objects/53/53fd26b68616ee26044aa6294a13024772677010aab6c41897b784899ed2d486",
+      "sha256": "53fd26b68616ee26044aa6294a13024772677010aab6c41897b784899ed2d486",
+      "bytes": 63121
+    },
+    {
+      "path": "FreshFull/Store/objects/56/56e025d3c7f64ce254cc143824c85bb9362e3adc4a7481422b0dfa40a6430aad",
+      "sha256": "56e025d3c7f64ce254cc143824c85bb9362e3adc4a7481422b0dfa40a6430aad",
+      "bytes": 70193
+    },
+    {
+      "path": "FreshFull/Store/objects/5c/5ce14177873c7ebc040dd42f881bd667697c0263dc07c8b3d750f8388bcda23a",
+      "sha256": "5ce14177873c7ebc040dd42f881bd667697c0263dc07c8b3d750f8388bcda23a",
+      "bytes": 732
+    },
+    {
+      "path": "FreshFull/Store/objects/69/692d9887c351b8a2522a7966c4ccf987218b251f96b2bc453a6b63252be04138",
+      "sha256": "692d9887c351b8a2522a7966c4ccf987218b251f96b2bc453a6b63252be04138",
+      "bytes": 921
+    },
+    {
+      "path": "FreshFull/Store/objects/6c/6ce060ff4850918f3e7c7873577993ea287aa78df7b0f2c78d1ae03f9c9348db",
+      "sha256": "6ce060ff4850918f3e7c7873577993ea287aa78df7b0f2c78d1ae03f9c9348db",
+      "bytes": 550571
+    },
+    {
+      "path": "FreshFull/Store/objects/71/718cde392a72192b9f1cd85fab8a7fcbbbfe50012a75d3d2ce33b61d0adfba4a",
+      "sha256": "718cde392a72192b9f1cd85fab8a7fcbbbfe50012a75d3d2ce33b61d0adfba4a",
+      "bytes": 588
+    },
+    {
+      "path": "FreshFull/Store/objects/7d/7d1d010d7412c59eb3b1d1a8b9f25118b5f48e3e63f83dbe377c7ecde2a0b6cc",
+      "sha256": "7d1d010d7412c59eb3b1d1a8b9f25118b5f48e3e63f83dbe377c7ecde2a0b6cc",
+      "bytes": 545564
+    },
+    {
+      "path": "FreshFull/Store/objects/80/8073a47ee4b051ee4b7d77c4620a7124bf95d0dd42b338c9e1a57f5ca17efe93",
+      "sha256": "8073a47ee4b051ee4b7d77c4620a7124bf95d0dd42b338c9e1a57f5ca17efe93",
+      "bytes": 732
+    },
+    {
+      "path": "FreshFull/Store/objects/81/8136cc93b58741824b6949d4dc495cb631d47588f6ffd2cf24f0b6a479805d11",
+      "sha256": "8136cc93b58741824b6949d4dc495cb631d47588f6ffd2cf24f0b6a479805d11",
+      "bytes": 1406
+    },
+    {
+      "path": "FreshFull/Store/objects/83/830f04d1a27f7228e44d329cfb9bad28952125e81b573fbbaf54b189c63b97fb",
+      "sha256": "830f04d1a27f7228e44d329cfb9bad28952125e81b573fbbaf54b189c63b97fb",
+      "bytes": 48889
+    },
+    {
+      "path": "FreshFull/Store/objects/84/8452588fc720218e9bcb12afdbffb51a24bf788a22e13c4338b0e3ec1d484988",
+      "sha256": "8452588fc720218e9bcb12afdbffb51a24bf788a22e13c4338b0e3ec1d484988",
+      "bytes": 797
+    },
+    {
+      "path": "FreshFull/Store/objects/86/86d7350508790683bf77a77b1974bed139e41c9319081c85b1c83c45c8fce5c9",
+      "sha256": "86d7350508790683bf77a77b1974bed139e41c9319081c85b1c83c45c8fce5c9",
+      "bytes": 76033
+    },
+    {
+      "path": "FreshFull/Store/objects/8b/8b8c6a7c9f1ca425c89f5f6cee3861079a31e2a9164b76873121c74c8c100d49",
+      "sha256": "8b8c6a7c9f1ca425c89f5f6cee3861079a31e2a9164b76873121c74c8c100d49",
+      "bytes": 1406
+    },
+    {
+      "path": "FreshFull/Store/objects/8c/8c4eb24abb8bb3343371eadd5c5ac6cc365f17e54eb77f14223e60d26f113a28",
+      "sha256": "8c4eb24abb8bb3343371eadd5c5ac6cc365f17e54eb77f14223e60d26f113a28",
+      "bytes": 732
+    },
+    {
+      "path": "FreshFull/Store/objects/8f/8f535d1bf3f4020b2856c9c2f262ee2225a17a135b9946e05cd991f9dde82a62",
+      "sha256": "8f535d1bf3f4020b2856c9c2f262ee2225a17a135b9946e05cd991f9dde82a62",
+      "bytes": 1406
+    },
+    {
+      "path": "FreshFull/Store/objects/91/91195b3d750001050208cc6b4aaa37af77a9a30c039f74e7345f38a98a77b443",
+      "sha256": "91195b3d750001050208cc6b4aaa37af77a9a30c039f74e7345f38a98a77b443",
+      "bytes": 797
+    },
+    {
+      "path": "FreshFull/Store/objects/91/91aae4a3cf3eb55803e6d63e232f1bc56b8fbb524e1bc91edbc29a1cf85ae0cf",
+      "sha256": "91aae4a3cf3eb55803e6d63e232f1bc56b8fbb524e1bc91edbc29a1cf85ae0cf",
+      "bytes": 732
+    },
+    {
+      "path": "FreshFull/Store/objects/9d/9d60ec5a751c8999a87a7b40b6810147614eafd4be00ba0ed04e6ee3441ff3aa",
+      "sha256": "9d60ec5a751c8999a87a7b40b6810147614eafd4be00ba0ed04e6ee3441ff3aa",
+      "bytes": 797
+    },
+    {
+      "path": "FreshFull/Store/objects/9f/9f12546633a02cbb36aa0d847c52a5a2974a2e7c7b8ab1e91d5e57dbd69d338b",
+      "sha256": "9f12546633a02cbb36aa0d847c52a5a2974a2e7c7b8ab1e91d5e57dbd69d338b",
+      "bytes": 797
+    },
+    {
+      "path": "FreshFull/Store/objects/a4/a44b184feacfcd68e7ad7b609854ccb21b7b9b70cd06acf35e7807b4aefff99a",
+      "sha256": "a44b184feacfcd68e7ad7b609854ccb21b7b9b70cd06acf35e7807b4aefff99a",
+      "bytes": 732
+    },
+    {
+      "path": "FreshFull/Store/objects/bc/bcb7218a3008cb859794a94af0bb255561f42e2f80de9c3a319f6f259ee22c5a",
+      "sha256": "bcb7218a3008cb859794a94af0bb255561f42e2f80de9c3a319f6f259ee22c5a",
+      "bytes": 732
+    },
+    {
+      "path": "FreshFull/Store/objects/bc/bccf6d09e8c16cf01e9c0af66546552401fbb9ceecc7b788b2cd5c27d288f9bd",
+      "sha256": "bccf6d09e8c16cf01e9c0af66546552401fbb9ceecc7b788b2cd5c27d288f9bd",
+      "bytes": 732
+    },
+    {
+      "path": "FreshFull/Store/objects/be/be5ef4173af672d2f1dc1858a7215104d6af17ebbed9a051a7780ad7be1905b9",
+      "sha256": "be5ef4173af672d2f1dc1858a7215104d6af17ebbed9a051a7780ad7be1905b9",
+      "bytes": 1406
+    },
+    {
+      "path": "FreshFull/Store/objects/c6/c6318f377035a613d5f7411c15ea1ee21d6533f9219743ac2812cc0568f7329c",
+      "sha256": "c6318f377035a613d5f7411c15ea1ee21d6533f9219743ac2812cc0568f7329c",
+      "bytes": 270023
+    },
+    {
+      "path": "FreshFull/Store/objects/c9/c93a08b662155a6a486482c7c5cf625f3a3510306c24032bd954b7c0578fd3ef",
+      "sha256": "c93a08b662155a6a486482c7c5cf625f3a3510306c24032bd954b7c0578fd3ef",
+      "bytes": 528427
+    },
+    {
+      "path": "FreshFull/Store/objects/d7/d7d4ba0929ac24e2091eb1e0425edc7a2d257aed9169debf7c357e652ccf29a7",
+      "sha256": "d7d4ba0929ac24e2091eb1e0425edc7a2d257aed9169debf7c357e652ccf29a7",
+      "bytes": 430081
+    },
+    {
+      "path": "FreshFull/Store/objects/db/db84957cf1a891d3fb457ed314a65c6921f13fe71e688a9aba9fa9fc3bdc244c",
+      "sha256": "db84957cf1a891d3fb457ed314a65c6921f13fe71e688a9aba9fa9fc3bdc244c",
+      "bytes": 294
+    },
+    {
+      "path": "FreshFull/Store/objects/df/dff39cadfd886910ba14894b82a3f5f7e6d268e8dddf6ab80da5d0e332d50862",
+      "sha256": "dff39cadfd886910ba14894b82a3f5f7e6d268e8dddf6ab80da5d0e332d50862",
+      "bytes": 797
+    },
+    {
+      "path": "FreshFull/Store/objects/e0/e02bacd60fdb15b0749186b02ea8069efc4228ddf1dd8013eb4304589417934f",
+      "sha256": "e02bacd60fdb15b0749186b02ea8069efc4228ddf1dd8013eb4304589417934f",
+      "bytes": 732
+    },
+    {
+      "path": "FreshFull/Store/objects/ed/ed48746c47139935bde6ac6d295e8b2d7530befef58cadf1e3956256e54fd304",
+      "sha256": "ed48746c47139935bde6ac6d295e8b2d7530befef58cadf1e3956256e54fd304",
+      "bytes": 62925
+    },
+    {
+      "path": "FreshFull/Store/objects/f1/f19408d0782c1a6e5779f954ff67b95b983a8af40e05f7c0e374fbac7d72c23e",
+      "sha256": "f19408d0782c1a6e5779f954ff67b95b983a8af40e05f7c0e374fbac7d72c23e",
+      "bytes": 1449028
+    },
+    {
+      "path": "FreshFull/Store/objects/f1/f1c01c1b249782d20ca5510b0ad313b71abcdcdb95fe4c23bb45a43f429fb365",
+      "sha256": "f1c01c1b249782d20ca5510b0ad313b71abcdcdb95fe4c23bb45a43f429fb365",
+      "bytes": 36372
+    },
+    {
+      "path": "FreshFull/Store/objects/fb/fbc352794613ef72d60687ca6038f53e4e7cd60100e0badc89325fe019c5947a",
+      "sha256": "fbc352794613ef72d60687ca6038f53e4e7cd60100e0badc89325fe019c5947a",
+      "bytes": 537914
+    },
+    {
+      "path": "FreshFull/Store/objects/fc/fc90661116d8e12153bc675a359dad5a1a557d2ad1c02b006ae2e1caec82bead",
+      "sha256": "fc90661116d8e12153bc675a359dad5a1a557d2ad1c02b006ae2e1caec82bead",
+      "bytes": 61090
+    },
+    {
+      "path": "FreshFull/Store/supervisor.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FreshFull/Supervisor.json",
+      "sha256": "1cc7c2e5452e954da9213998596023d2ecdfb2695be784a2f9e724e75e23b427",
+      "bytes": 629
+    },
+    {
+      "path": "FreshFull.log",
+      "sha256": "72af702d65acf91e4e5c0449df4901665bbf4841abd0729251094ae53a295b17",
+      "bytes": 10268
+    },
+    {
+      "path": "NativeAcceptance.json",
+      "sha256": "34c4a5bd7ef1a7f0e7b9516c1f6d774cc2bbb67f85b5a49490c165107b1878b0",
+      "bytes": 42171
+    },
+    {
+      "path": "NativeAcceptance.log",
+      "sha256": "2c5c39e44c868f1df6954dab8ec4ba604c3bc69f56df21f814312ce2aafad7b9",
+      "bytes": 167
+    },
+    {
+      "path": "PlanningBudget.log",
+      "sha256": "e828ce7f066fabb218f0256c7bc3646130c2fff1bc0d90845cbe79693b100ed6",
+      "bytes": 112
+    },
+    {
+      "path": "ReaderTests.log",
+      "sha256": "2265139a685364577446515dd3ee8b31dc0f6b852763811357aa98a7ec4c81bc",
+      "bytes": 113
+    }
+  ],
+  "inspection": "all members are UTF-8 records/logs, SQLite controller state, receipt-verified native CAD files, or ZIP bundles containing only those CAD files; no vendor software"
+}

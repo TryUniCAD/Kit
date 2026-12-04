@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-04",
-  "MainRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+  "MainRevision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2430,6 +2430,28 @@
         "Runner": "OpenAI",
         "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
       }
+    },
+    {
+      "Id": "SolidWorksCatalogueResident",
+      "Name": "Share the resident reader across automatic SOLIDWORKS catalogue workers",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A14",
+        "SolidWorksResidentReader",
+        "SolidWorksNativeSemanticRepair"
+      ],
+      "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md",
+      "Branch": "codex/solidworks-catalogue-resident",
+      "ExternalResource": "Task owner alone uses the existing exclusive SOLIDWORKS oracle ownership protocol",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/462",
+      "Exit": "Full contract and unresolved scope retained in History",
+      "Verification": "Source bound measurements retained in History; no new native acceptance",
+      "Blocker": "Current head CI and review required; queue acceptance remains separate",
+      "History": "re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json"
     }
   ],
   "Dependencies": {

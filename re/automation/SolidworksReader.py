@@ -55,7 +55,7 @@ def source_digests(root):
     return digests
 
 
-def reader_state(root, *, resident=False):
+def reader_state(root, *, resident=False, inference=False):
     tool_names = ("SolidworksReader.py", "ReaderEvidence.py", "Corpus.py", "Evidence.py")
     if resident:
         tool_names += ("SolidworksReadSession.py",)
@@ -67,6 +67,11 @@ def reader_state(root, *, resident=False):
         tools.update({
             "sdk-data:" + path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted((root / "src").rglob("*.json"))
+        })
+    if inference:
+        tools.update({
+            "inference:" + path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted((root / "re/automation").rglob("*.py"))
         })
     return (
         source_digests(root),
@@ -221,6 +226,7 @@ def main():
     parser.add_argument("--native-verify", action="store_true")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--session", action="store_true", help="decode multiple offline requests over stdin JSON lines")
+    parser.add_argument("--inference-root", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if not args.session and (not args.asset or args.output is None):
         parser.error("--asset and --output are required outside session mode")
@@ -230,6 +236,8 @@ def main():
             raise ValueError("root must be this reader's SDK checkout")
         if args.configuration is not None and not 1 <= len(args.configuration) <= 256:
             raise ValueError("configuration must contain 1–256 characters")
+        if args.inference_root is not None and not args.session:
+            raise ValueError("an owned inference root requires session mode")
         if args.session:
             if args.asset or args.output is not None or args.batch or args.native_verify:
                 raise ValueError("--session is offline and takes assets, batching and output only in its requests")
@@ -237,7 +245,8 @@ def main():
 
             return run_session(
                 root, args.manifest, args.configuration,
-                partial(reader_state, root, resident=True), load_reader, decode_assets,
+                partial(reader_state, root, resident=True, inference=args.inference_root is not None), load_reader, decode_assets,
+                inference_root=args.inference_root,
             )
         if args.batch:
             result = decode_assets(root, args.manifest, args.asset, args.configuration, args.output)
