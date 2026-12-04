@@ -22,16 +22,62 @@ def worker_process(folder, pid, log, *, hold_stdin=False):
     )
 
 
-def stop_owned(cad, folder, life, capacity=None, *, representative=False):
+EXIT_WAIT_SECONDS = (30, 30, 30)
+
+
+def stop_owned(cad, folder, life, capacity=None, *, representative=False, on_unconfirmed=None):
+    started = time.monotonic()
+    life.update(exit_observed=False, exit_wait_timeouts=0, exit_wait_budget_seconds=sum(EXIT_WAIT_SECONDS))
+    receipt = folder / "Lifetime.json"
+    extended_wait = False
     try:
-        if cad.poll() is None and cad.kill():
-            life["forced_stop"] = True
-        life.update(exit_code=cad.wait(timeout=30), ended=time.time())
-        WriteJson(folder / "Lifetime.json", life)
+        try:
+            if cad.poll() is None and cad.kill():
+                life["forced_stop"] = True
+        except Exception as error:
+            life["termination_error"] = f"{type(error).__name__}: {error}"
+        for timeout in EXIT_WAIT_SECONDS:
+            try:
+                status = cad.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                life["exit_wait_timeouts"] += 1
+                if capacity is not None and not extended_wait:
+                    capacity.defer_for_exit(cad)
+                    extended_wait = True
+            except Exception as error:
+                life["exit_wait_error"] = f"{type(error).__name__}: {error}"
+                break
+            else:
+                if status is not None:
+                    life.update(
+                        exit_code=status,
+                        ended=time.time(),
+                        exit_observed=True,
+                        exit_wait_seconds=time.monotonic() - started,
+                    )
+                    WriteJson(receipt, life)
+                    return
+                life["exit_wait_error"] = "owned process wait returned no exit code"
+                break
+
+        error = RuntimeError(f"owned process exit could not be confirmed; inspect {receipt}")
+        life.update(
+            exit_unconfirmed_at=time.time(),
+            exit_wait_seconds=time.monotonic() - started,
+            exit_observation_error=str(error),
+        )
+        if on_unconfirmed is not None:
+            on_unconfirmed(error)
+        elif capacity is not None:
+            capacity.block_launches(error)
+        WriteJson(receipt, life)
+        raise error
     finally:
         try:
             if capacity is not None:
-                capacity.untrack(cad, representative=representative)
+                if extended_wait:
+                    capacity.resume_after_exit_wait(cad)
+                capacity.untrack(cad, representative=representative and life["exit_observed"])
         finally:
             cad.close()
 
@@ -56,6 +102,7 @@ class DesktopSession:
         self.launch_offset = launch_offset
         self.launch_lock = Lock()
         self.next_launch = 0.0
+        self.launch_failure = None
         self.keep_ready = keep_ready
         self.resident_lock = Lock()
         self.resident = None
@@ -81,7 +128,9 @@ class DesktopSession:
                 finally:
                     self.close_worker(worker)
         finally:
-            stop_owned(cad, folder, life, self.capacity, representative="ready" in life)
+            stop_owned(
+                cad, folder, life, self.capacity, representative="ready" in life, on_unconfirmed=self.block_launches
+            )
 
     def ensure_ready(self):
         if not self.keep_ready:
@@ -146,10 +195,19 @@ class DesktopSession:
     def __exit__(self, *_):
         self.stop_resident()
 
+    def block_launches(self, error):
+        with self.launch_lock:
+            if self.launch_failure is None:
+                self.launch_failure = error
+        if self.capacity is not None:
+            self.capacity.block_launches(error)
+
     def try_launch(self):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
 
         with self.launch_lock:
+            if self.launch_failure is not None:
+                raise RuntimeError("native launches blocked after unconfirmed owned process exit") from self.launch_failure
             delay = self.next_launch - time.monotonic()
             if delay > 0:
                 return None, delay
@@ -276,10 +334,13 @@ class DesktopSession:
                     finally:
                         self.close_worker(worker)
             finally:
-                stop_owned(cad, folder, record, self.capacity, representative=representative)
+                stop_owned(
+                    cad, folder, record, self.capacity, representative=representative,
+                    on_unconfirmed=self.block_launches,
+                )
         if retryable:
             return folder, None, retry_delay
-        if not record.get("forced_stop"):
+        if not record.get("forced_stop") or not record.get("exit_observed"):
             raise ValueError("did not observe the owned batch termination")
         if payload is not None and FileHash(folder / "source.SLDPRT") != request["source_sha256"]:
             raise ValueError("native measurement changed its source")

@@ -139,6 +139,8 @@ class DesktopCapacity:
         self.stopped = Event()
         self.thread = Thread(target=self.monitor, daemon=True, name="desktop-utilization")
         self.error = None
+        self.launch_failure = None
+        self.extended_exit_waits = set()
         self.summary = {}
         self.admitted = 0
         self.processes = {}
@@ -167,6 +169,7 @@ class DesktopCapacity:
         self.author_restore_at = 0.0
         self.author_ceiling = ceiling
         self.admission_limited_samples["author_cooldown"] = 0
+        self.admission_limited_samples["exit_wait"] = 0
         self.waiters = 0
         self.offline_decision_count = 0
         self.offline_decisions = deque(maxlen=32)
@@ -215,6 +218,7 @@ class DesktopCapacity:
             "offline_decision_count": self.offline_decision_count,
             "recent_offline_decisions": list(self.offline_decisions),
             "monitor_error": str(self.error) if self.error is not None else None,
+            "launch_failure": str(self.launch_failure) if self.launch_failure is not None else None,
         }
         WriteJson(self.output / "DesktopUtilization.json", self.summary)
         if self.error is not None and error_type is None:
@@ -267,6 +271,7 @@ class DesktopCapacity:
                 "native_resource_estimates": self.resource_estimates(),
                 "admitted_work": self.admitted, "waiting_work": self.waiters, "owned_processes": rows,
                 "effective_worker_ceiling": self.effective_ceiling(now),
+                "extended_exit_waits": len(self.extended_exit_waits),
                 "sharing_cooldown_remaining_seconds": round(max(0.0, self.resume_at - now), 3),
                 "author_cooldown_remaining_seconds": round(max(0.0, self.author_resume_at - now), 3),
             }
@@ -404,7 +409,25 @@ class DesktopCapacity:
             })
             return width
 
+    def defer_for_exit(self, process):
+        with self.condition:
+            self.extended_exit_waits.add(process)
+            self.condition.notify_all()
+
+    def resume_after_exit_wait(self, process):
+        with self.condition:
+            self.extended_exit_waits.discard(process)
+            self.condition.notify_all()
+
+    def block_launches(self, error):
+        with self.condition:
+            if self.launch_failure is None:
+                self.launch_failure = error
+            self.condition.notify_all()
+
     def limit(self, memory=None, *, workload=("measure", 1)):
+        if self.extended_exit_waits or self.launch_failure is not None:
+            return "exit_wait"
         now = time.monotonic()
         if now < self.author_resume_at:
             return "author_cooldown"
@@ -437,6 +460,8 @@ class DesktopCapacity:
             low_memory_since = None
             try:
                 while True:
+                    if self.launch_failure is not None:
+                        raise RuntimeError("native launches blocked after unconfirmed owned process exit") from self.launch_failure
                     if self.error is not None or self.stopped.is_set():
                         raise RuntimeError("desktop utilization monitor is unavailable") from self.error
                     limit = self.limit(memory_status() if launch is not None else None, workload=workload)
