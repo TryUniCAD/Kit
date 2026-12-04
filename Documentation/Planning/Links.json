@@ -4,6 +4,18 @@
   "MainRevision": "3f01994a50d643e08ce4ff7d1cc607d265cfbd7a",
   "ScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:midplane-extrude",
+      "TaskId": "A04-MidplaneTermination",
+      "Boundary": "Established termination code 6 and symmetric public-reader projection only; existing broader family ownership and acceptance remain unchanged",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a04-midplanetermination-established-midplane-projection",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
@@ -2443,6 +2455,21 @@
       "Verification": "Source bound measurements retained in History; no new native acceptance",
       "Blocker": "Current head CI and review required; queue acceptance remains separate",
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
+    },
+    {
+      "Id": "A04-MidplaneTermination",
+      "Name": "Preserve established midplane termination in the public SOLIDWORKS reader",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/fix_unresolved_cases",
+      "Runner": "Local Codex",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A04"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/solidworks-catalogue-gap-repair",
+      "Exit": "Source-bound held-out comparisons, four public-reader integration cases, current-revision CI and configured review",
+      "Verification": "Sixteen source-bound native operation comparisons and four candidate integration cases pass; broader semantics and native conversion remain unqualified",
+      "ExternalResource": "Recorded native evidence only; no native session ownership"
     }
   ],
   "Dependencies": {

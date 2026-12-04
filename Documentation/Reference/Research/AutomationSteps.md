@@ -1641,3 +1641,25 @@ On 2026-12-03 the repository administrator explicitly approved the prepared nine
 
 Candidate `a6c5f1c6061b69fabb06827a24b32f465786baee` failed five first-party CodeQL findings after the Actions event policy was restored. Four traces originate in unrestricted SDK fixture path arguments, and one identifies an unchecked generated-body unpack. The [repair entry](../../Changes/Ci/Security/FusionQueueCodeqlContracts.md) and source-bound receipt retain the exact paths, original artifacts and verification. The process driver now uses fixed names and a supported-format selector, while span preparation validates exactly one body. All12 span SDK/CLI cases pass in28.51 seconds. Production path handling and CodeQL severity/threat-model/query gates remain unchanged. Fresh hosted CI/review and complete candidate acceptance remain required.
 The final complete source-attribute process directory passes all9 cases in31.65 seconds, including two rejected path-input invocations that preserve fixture and outside sentinel bytes. Black, steering, Mypy and Pyright pass the repaired files. The source-bound receipt retains both process-report hashes. Native candidate CodeQL has not yet been rerun.
+
+## A04-MidplaneTermination: established midplane projection
+
+Task `A04-MidplaneTermination` is checking, owned by Codex on
+`codex/solidworks-catalogue-gap-repair`.
+Scope: normalize the established extrusion termination code 6 as `mid_plane`
+and retain symmetric intent in the public reader and operation attributes.
+Dependencies: the existing native end-condition map and two independent
+fresh-process catalogue captures from 2026-12-04.
+Delivery PR: pending publication.
+The bounded exit requires source-bound held-out comparisons, public-reader
+integration coverage, current-revision CI and configured review.
+Sixteen native archive observations match the candidate termination and depth.
+The four archived integration cases pass with the candidate source path.
+The baseline reports `native:6` and `symmetric: false` for all sixteen.
+See the [change entry](../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md)
+and [research evidence](../../../re/solidworks/CatalogueEndModes/README.md).
+Full portable semantics, independent acceptance wiring, and native target
+conversion remain open. No production writer boundary changes.
+The [midplane family project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhMcXs4)
+remains owned by the existing CadCampaign20261204 agent.
+The separate reader child is [in progress](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhOhlFU).
