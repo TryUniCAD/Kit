@@ -1,0 +1,7 @@
+# Learned commit below bootstrap
+
+The first experimental mature reopen cap was 3,952,775,168 bytes, below its unchanged 4,294,967,296-byte cold-start admission estimate. CM1's thin-extrude verifier reached that cap after 138.6231377 seconds; Windows delivered a process-memory-limit notification for the exact owned PID. The interrupted result was rejected, owned exit was confirmed, failed outputs were archived, baseline hashes were retained and the conservative retry completed. The complete 12-case command took 683.4061666 seconds versus 678.7978388 for its same-source conservative control, so this pair showed no net gain.
+
+The experiment now retains the bootstrap commit estimate as a minimum, including the candidate estimate, conservative monitor view, pending untracked startup reservations and applied per-process cap. Flooring only the cap would allow growth that the lane never reserved. Flooring only candidate admission would leave the launched process unnecessarily constrained. Windows page-rounding is read back before resume and must never increase the cap above its admitted budget.
+
+The floor is a strengthened experimental guard, not proof that every future allocation fits or that performance improves. Default/generic policies, RSS, CPU, reserve and qualification guards remain unchanged. Unknown failures do not acquire a retry permission merely because a cap exists. See [the experiment entry](../../../../../Changes/Research/Supervisor/Catalogue/CatalogueLearnedCommitExperiment.md).

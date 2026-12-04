@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from time import monotonic,sleep,time
 
 from CaptureTools.Catalogue.SolidWorks.CatalogueCommitCapacity import CatalogueCommitCapacity
-from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,memory_status,workload_key
+from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,memory_status,startup_estimates,workload_key
 from EncoderRoundTrip.DesktopProcess import DesktopProcess
 from EncoderRoundTrip.DesktopSession import stop_owned
 from ApplicationWorkers.WindowsIdentity import creation_time
@@ -25,10 +25,14 @@ def peer(root,size,limit=None):
         root,commit_limit_bytes=limit)
 
 
-def phase(capacity,root,name,size,*,startup_gap=False):
+def phase(capacity,root,name,size,*,startup_gap=False,stronger_limit=None):
     manifest=root/name
     def launch():
-        return (time(),peer(root,size,capacity.native_commit_limit())),0
+        limit=capacity.native_commit_limit()
+        if stronger_limit is not None:
+            assert limit is not None and 0<stronger_limit<=limit
+            limit=stronger_limit
+        return (time(),peer(root,size,limit)),0
     began=monotonic()
     folder=root/(name+'-'+str(time()).replace('.',''))
     folder.mkdir()
@@ -39,6 +43,7 @@ def phase(capacity,root,name,size,*,startup_gap=False):
             life['created']=creation_time(process.handle)
             if startup_gap:
                 assert process.commit_limit_bytes is not None
+                assert process.commit_limit_bytes>=startup_estimates(workload_key('author',2))[1]-4096
                 limits=win32job.QueryInformationJobObject(process.job,win32job.JobObjectExtendedLimitInformation)
                 assert limits['ProcessMemoryLimit']==process.commit_limit_bytes
                 assert limits['BasicLimitInformation']['LimitFlags'] & win32job.JOB_OBJECT_LIMIT_PROCESS_MEMORY
@@ -88,7 +93,7 @@ def learning(root,experimental):
         assert str(root/'Unknown') in capacity.conservative_groups
         assert len(capacity.profiles[key].completed)==successful
         assert 'conservative_after_unknown_failure' in (root/'PhaseScheduling.jsonl').read_text()
-        life,resource,failed_seconds=phase(capacity,root,'Retry',256)
+        life,resource,failed_seconds=phase(capacity,root,'Retry',256,stronger_limit=128*1024*1024)
         assert resource is not None and resource['reason']=='process_commit_limit'
         assert resource['events'][0]['pid']==life['pid']
         assert resource['conservative_retry'] is True and failed_seconds>0

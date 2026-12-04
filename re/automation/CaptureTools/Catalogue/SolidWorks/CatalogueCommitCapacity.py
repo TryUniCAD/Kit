@@ -4,7 +4,7 @@ import math
 from threading import local
 
 from CaptureTools.Catalogue.SolidWorks.CatalogueCapacity import CatalogueCapacity
-from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE, REPRESENTATIVE_WORK_SAMPLES, process_counters, workload_key
+from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE, REPRESENTATIVE_WORK_SAMPLES, process_counters, startup_estimates, workload_key
 from NativeAcceptance.Records import WriteJson
 
 
@@ -30,6 +30,7 @@ class CatalogueCommitCapacity(CatalogueCapacity):
             WriteJson(self.output/'CommitExperiment.json',{'enabled':self.experimental_commit,
                 'learned_commit_multiplier':1.10 if self.experimental_commit else 1.25,
                 'rss_multiplier':1.25,'successful_samples_required':REPRESENTATIVE_WORK_SAMPLES,
+                'experimental_bootstrap_commit_floor':self.experimental_commit,
                 'pressure_reserve_bytes':self.pressure_reserve_bytes,
                 'conservative_retry_groups':sorted(self.conservative_groups),
                 'all_observed_commit_peaks':[{'operation':key[0],'max_files':key[1],'bytes':value}
@@ -48,10 +49,11 @@ class CatalogueCommitCapacity(CatalogueCapacity):
         self.all_commit_peaks[workload]=peak
         request=getattr(self.commit_requests,'request',None)
         reduced=request is not None and request[0] not in self.conservative_groups
+        floor=startup_estimates(workload)[1]
         if reduced and len(profile.completed)>=REPRESENTATIVE_WORK_SAMPLES:
-            commit=math.ceil(peak*1.10)
+            commit=max(floor,math.ceil(peak*1.10))
         else:
-            commit=max(commit,math.ceil(peak*1.25))
+            commit=max(commit,floor,math.ceil(peak*1.25))
         return rss,commit,cpu
 
     def native_commit_limit(self):
@@ -70,7 +72,7 @@ class CatalogueCommitCapacity(CatalogueCapacity):
         pending_cpu=live_cpu=reserved_rss=reserved_commit=0
         for workload,pid in self.lanes.values():
             rss,commit,cores=super().estimate(workload)
-            commit=max(commit,math.ceil(self.all_commit_peaks.get(workload,0)*1.25))
+            commit=max(commit,startup_estimates(workload)[1],math.ceil(self.all_commit_peaks.get(workload,0)*1.25))
             state=self.processes.get(pid)
             if state is not None and state.process.commit_limit_bytes is not None:
                 commit=state.process.commit_limit_bytes
