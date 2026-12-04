@@ -1694,3 +1694,13 @@ Scope: stage the report, bind case and archive identities, expose bounded name/d
 The exit requires revision-bound real worker process coverage, fresh capture artifact replay, current PR CI and configured review.
 The [change entry](../../Changes/Research/Readers/Catalogue/CatalogueNativeEvidenceBinding.md) and [evidence record](../../../re/solidworks/CatalogueEvidence/Findings.md) retain the limits.
 B02–B05 and all unsupported native semantics remain open; no production support boundary changes.
+
+### A04-ExtrusionPrimaryConsumption
+
+Owner: Codex `codex/native-depth-mismatch`; status checking; delivery PR pending.
+Dependencies: accepted source captures, PR #471 evidence binding and public SDK.
+Scope: use the existing primary bound length consistently for extrusion depth
+and native-copy offsets. Exit: source-fingerprinted worker replay, public-reader
+regressions, current PR CI and configured review. The 223-source replay repairs
+24 scalar mismatches; no complete semantic ownership or conversion acceptance is
+claimed. [Evidence](../../../re/solidworks/DepthPrimary/Findings.md).
