@@ -109,10 +109,12 @@ def CheckResume(TmpPath: FilePath) -> None:
     assert Final == Initial
     ConfigPath = RunPath / "SolidWorksHost.json"
     Settings = DecodeJson(ConfigPath.read_bytes())
-    assert Settings["verification_mode"] == "fresh_process"
-    assert Settings["desktop_workers"] == 3
-    assert Settings["desktop_group_size"] == 4
-    assert Settings["desktop_schedule"] == "staggered"
+    assert (
+        Settings["verification_mode"],
+        Settings["desktop_workers"],
+        Settings["desktop_group_size"],
+        Settings["desktop_schedule"],
+    ) == ("fresh_process", 3, 4, "staggered")
     Settings["phase_seconds"] = 1
     _ = ConfigPath.write_text(EncodeJson(Settings), encoding="utf-8")
     Rejected = RunProcess(
