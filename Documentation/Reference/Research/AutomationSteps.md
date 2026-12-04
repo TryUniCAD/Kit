@@ -5,7 +5,7 @@
 Task `A08c-SolidWorksFailureDiagnostics` is checking, owned by Codex on `codex/catalogue-failure-diagnostics`.
 Scope: failed-phase receipt publication and preservation of original exceptions through native preference cleanup.
 It depends on the desktop batching delivery in PR #474.
-Delivery PR is pending publication.
+Delivery is [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 Exit requires compiler-bound failure receipts, current-revision CI and configured review.
 The local process check passed without starting SOLIDWORKS. Native diagnosis remains open.
 See [failed-phase diagnostics](../../Changes/Research/Encoder/Desktop/SolidWorksFailureDiagnostics.md).
