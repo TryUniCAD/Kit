@@ -2,6 +2,15 @@
 
 ## Status and ownership
 
+Task `A08c-SolidworksProgrammeDefaults` is active, owned by Codex on `codex/explicit-root-run-defaults`.
+It depends on PR #468 and changes only modern programme startup defaults.
+The scope preserves explicit-root preset bypass, legacy routing, source batches and durable controls.
+Automatic desktop authoring uses a private fresh-process host copy; explicit hosts retain precedence.
+Four disposable catalogue process checks passed without native application execution.
+The exit requires installed-command process evidence, current-head CI and configured approval.
+Delivery PR and live project synchronization remain pending.
+See [the change entry](../../Changes/Research/Encoder/Desktop/SolidworksProgrammeNativeDefaults.md).
+
 Task `A08c-SolidworksContinuousProgramme` is checking, owned by Stephen316 through Codex.
 Delivery is [PR #468](https://github.com/TryUniCAD/Kit/pull/468), depending on the desktop batching delivery in PR #466.
 Scope: continuous catalogue dispatch, at most 60 cases per chunk, automatic continuation, draining, durable controls and sealed receipts.

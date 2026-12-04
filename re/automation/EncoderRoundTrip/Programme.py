@@ -40,6 +40,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="SOLIDWORKS reader/writer batches with automatic native scheduling", allow_abbrev=False)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--programme", action="store_true", help="advance catalogue pending cases in automatic hour-sized chunks")
+    parser.add_argument("--offline", action="store_true", help="run catalogue research without automatic native authoring")
     parser.add_argument("--directory", type=Path)
     parser.add_argument("--chunk-seconds", type=int, default=3600)
     parser.add_argument("--chunk-cases", type=int, default=60, help="maximum catalogue cases admitted per chunk")
@@ -57,6 +58,10 @@ def main(argv=None):
             raise ValueError("root must identify this programme checkout")
         supplied = {value.partition("=")[0] for value in arguments}
         catalogue_mode = not supplied.intersection({"--source", "--template", "--depth-mm", "--retry-from"})
+        if options.offline and not catalogue_mode and not options.programme:
+            raise ValueError("--offline selects catalogue research and cannot run a native desktop batch")
+        if options.offline and supplied.intersection({"--author-samples", "--native-ready", "--solidworks-host", "--native-config"}):
+            raise ValueError("--offline cannot request native authoring or native hosts")
         if options.programme or options.resume or options.pause or options.stop or catalogue_mode:
             if not 1 <= options.chunk_seconds <= 3600:
                 raise ValueError("a programme requires a 1-3600 second chunk target, leaving time for native work to drain")
@@ -71,7 +76,7 @@ def main(argv=None):
             from EncoderRoundTrip.CatalogueProgramme import main as catalogue_programme
             result = catalogue_programme(root, options.directory, options.chunk_seconds, arguments,
                                          options.resume, options.pause, options.stop,
-                                         chunk_cases=options.chunk_cases)
+                                         chunk_cases=options.chunk_cases, native_defaults=not options.offline)
             print(json.dumps(result, sort_keys=True))
             return 1 if result["status"] == "failed" else 2 if result["status"] == "blocked" else 0
         return invoke(root, arguments)
