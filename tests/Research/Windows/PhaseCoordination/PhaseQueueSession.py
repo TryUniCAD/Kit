@@ -2,16 +2,22 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 from importlib import import_module as ImportModule
 from pathlib import Path as FilePath
-from sys import _base_executable as PythonBinary
+import sys as SystemRuntime
 from time import monotonic as ClockTime, sleep as PausePeer, time as WallTime
-from typing import Any
+from typing import cast as CastValue
+
+from tests.Research.Windows.PhaseCoordination.PhaseQueueTypes import (
+    PeerProcess,
+    PhaseBudget,
+)
 
 
 # actual owned peers exercise capacity admission without launching a cad application
 class QueueSession:
 
     # each probe owns its capacity monitor and disposable peer directory
-    def __init__(self, RootPath: FilePath, Capacity: Any) -> None:
+    def __init__(self, RootPath: FilePath, Capacity: PhaseBudget) -> None:
+        super().__init__()
         self.RootPath = RootPath
         self.Capacity = Capacity
 
@@ -29,17 +35,20 @@ class QueueSession:
         PeerPath = FilePath(__file__).with_name("PhaseQueuePeer.py")
 
         # controlled peers retain the production launch and ownership boundaries
-        def LaunchPeer() -> tuple[tuple[float, Any], int]:
-            Process = Processes.DesktopProcess(
-                [
-                    PythonBinary,
-                    "-B",
-                    str(PeerPath),
-                    str(ReadyPath),
-                    str(GatePath or ""),
-                    Outcome,
-                ],
-                self.RootPath,
+        def LaunchPeer() -> tuple[tuple[float, PeerProcess], int]:
+            Process = CastValue(
+                PeerProcess,
+                Processes.DesktopProcess(
+                    [
+                        PeerBinary(),
+                        "-B",
+                        str(PeerPath),
+                        str(ReadyPath),
+                        str(GatePath or ""),
+                        Outcome,
+                    ],
+                    self.RootPath,
+                ),
             )
             return (WallTime(), Process), 0
 
@@ -69,7 +78,9 @@ class QueueSession:
 
 
 # acknowledgement proves the process under observation is the held peer
-def AwaitReady(Capacity: Any, Process: Any, ReadyPath: FilePath) -> None:
+def AwaitReady(
+    Capacity: PhaseBudget, Process: PeerProcess, ReadyPath: FilePath
+) -> None:
     Deadline = ClockTime() + 15
     while not ReadyPath.exists():
         assert Process.poll() is None
@@ -81,7 +92,7 @@ def AwaitReady(Capacity: Any, Process: Any, ReadyPath: FilePath) -> None:
 
 # every probe confirms exit before releasing the real admission lane
 def RunOwned(
-    Capacity: Any, Process: Any, ReadyPath: FilePath, ExpectedCode: int
+    Capacity: PhaseBudget, Process: PeerProcess, ReadyPath: FilePath, ExpectedCode: int
 ) -> int:
     Capacity.track(Process, "work")
     try:
@@ -92,8 +103,8 @@ def RunOwned(
     finally:
         try:
             if Process.poll() is None:
-                Process.kill()
-                Process.wait(timeout=10)
+                _ = Process.kill()
+                _ = Process.wait(timeout=10)
             Capacity.untrack(Process, representative=False)
         finally:
             Process.close()
@@ -105,3 +116,11 @@ def WaitMarker(RootPath: FilePath, NameValue: str) -> None:
     while not (RootPath / NameValue).exists():
         assert ClockTime() < Deadline
         PausePeer(0.01)
+
+
+# the direct interpreter avoids the separate windows virtual environment redirector
+def PeerBinary() -> str:
+    Executable = getattr(SystemRuntime, "_base_executable", SystemRuntime.executable)
+    if not isinstance(Executable, str):
+        raise TypeError("base interpreter path must be text")
+    return Executable
