@@ -1,0 +1,87 @@
+# Generated keyword name and native traversal discrepancy
+
+Status: unresolved native inventory qualification. No production acceptance is established.
+
+## Task boundary
+
+| Field | Value |
+| --- | --- |
+| Task | NativeInventoryMismatch |
+| Owner | codex/native-inventory-mismatch |
+| Scope | Explain the reader-only `Exploded Views 19` label from the accepted offset-start capture |
+| Dependency | Accepted capture report and deterministic replay identified below |
+| Delivery | Separate documentation PR; no reader or capture behavior changes |
+| Exit condition | Record the generated-name cause and preserve the unresolved native inventory distinction |
+| Remaining requirement | Establish whether keyword object 19 represents an API-visible node, another inventory, or an empty placeholder |
+
+## Evidence identity
+
+The immutable object store is `.rescratch/SolidworksCatalogueFresh20261204/Catalogue/Store` relative to the repository checkout.
+
+| Artifact | Identity |
+| --- | --- |
+| Source filename | `extrude-offset-start-solidworks-baseline-a.SLDPRT` |
+| Source SHA-256 | `46064cd7d7c5f66ae732df7e55512069fc504e9f9dc643dd044e06e26e32d0eb` |
+| Accepted capture result | `89943ca56e6e28c8989be85d4686f5ac7f69b6a74fb08e84b60a8f49d9ea1a0b` |
+| Report SHA-256 | `ce32d0f252a794f10162c3eb6e74bd6d3831e04aefd95aa70e06938db9a0b8ff` |
+| Bundle SHA-256 | `4bed216542609130fd883c4fbf9ccc688abdf687d54f790afaf352f93367a430` |
+| Reader revision | `734bdc6c3236733cab1feb4538a53979e1f9902f` |
+| Replay result | `.rescratch/NativeCaptureEvidenceBinding/.rescratch/ReplayFixed/Session0000/result.json` |
+
+The replay binds the source to the accepted bundle and report. It reports 26 reader timeline nodes and 25 native feature nodes.
+All 25 other reader timeline names occur in the native traversal. The single name-presence discrepancy is at `/feature_timeline/$tuple/23/name`.
+The comparison scope is `reader_name_presence_only`, not complete inventory equivalence.
+
+## Confirmed reader behavior
+
+On 2026-12-04, an offline public-reader inspection verified the bundle and source SHA-256 values before reading the source.
+It used Python 3.14.6 and `open_document` with strict SOLIDWORKS reading and both geometry inclusion options disabled.
+The projected object has this data:
+
+```json
+{
+  "name": "Exploded Views 19",
+  "attributes": {
+    "native_object_id": 19,
+    "native_type": "Exploded Views",
+    "xml_tag": "Feature",
+    "native_properties": {
+      "id": "19",
+      "Name": "",
+      "Type": "Exploded Views"
+    }
+  }
+}
+```
+
+[`Native.py`](../../../src/convert/adapters/solidworks/Core/Native.py) uses the keyword name, then the native name record, then a generated type-and-id label.
+The keyword-only object vocabulary explicitly includes `(19, "", "Exploded Views")`.
+[`Adapter.py`](../../../src/convert/adapters/solidworks/Core/Adapter.py) retains the keyword attributes in `FeatureStep.attributes.native_properties`.
+Thus `Exploded Views 19` is a generated display label, not a stored source name.
+This finding confirms Kit behavior only; it does not confirm the vendor meaning of object 19.
+
+## Native observation and unresolved meaning
+
+The bound report records one solid body, zero surface bodies, volume `10400.000000000002 mm3`, and center of mass `(20, 13.000000000000002, 10) mm`.
+It records no open errors or warnings. These are source measurements, not conversion-output acceptance.
+
+The native feature list contains no node named `Exploded Views 19` and no `Exploded Views` node.
+The catalogue program measures nodes returned by `Features(Document)`.
+The report does not establish that this feature inventory includes every keyword metadata object or configuration-manager item.
+
+Confidence: **not found** for object 19's native inventory membership and semantic role.
+The evidence supports neither deleting the keyword object nor adding an invented native node.
+Retain `missing_native_name`, `complete_inventory_comparison: not_established`, and portable qualification as unresolved.
+
+Refuted: the unmatched label is a nonempty source keyword `Name` value.
+Unproven: the native capture skipped a real feature.
+Unproven: the reader invented an object absent from the source.
+
+## Next bounded native check
+
+The parent task owns the SOLIDWORKS oracle. No competing native process was started for this investigation.
+After the active capture finishes, inspect the exact source hash above in a fresh read-only session.
+Record `FirstFeature`/`GetNextFeature`, the `FeatureManager.GetFeatureTreeRootItem2` tree, and the active configuration's exploded-view names.
+Keep the inventories separate, with node type and name, rather than normalizing generated labels into source names.
+Use the existing capture pipeline and retain its receipts. No current automation capability was found that records all three inventories together.
+Until that evidence exists, neither capture completeness nor reader semantic correctness is established.
