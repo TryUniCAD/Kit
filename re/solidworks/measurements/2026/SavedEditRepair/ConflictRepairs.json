@@ -99,5 +99,43 @@
       }
     }
   },
-  "Resolution": "Retain the current main records and complete linked history; keep the catalogue or campaign scope separate; regenerate views from combined source records"
+  "Resolution": "Retain the current main records and complete linked history; keep the catalogue or campaign scope separate; regenerate views from combined source records",
+  "LaterRepairs": [
+    {
+      "PreviousHead": "4b3e4984690f51b9130e6a58e6844b47a2452b6c",
+      "IntegratedBase": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+      "PreviousTaskRecord": {
+        "Id": "SavedEditReaderRepair",
+        "Name": "Repair native saved blind prism reader",
+        "Status": "checking",
+        "Owner": "Stephen316",
+        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+        "Runner": "OpenAI",
+        "Area": "SOLIDWORKS",
+        "Dependencies": [
+          "A14"
+        ],
+        "Source": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md",
+        "Branch": "codex/solidworks-saved-edit-fix-20261203",
+        "Exit": "All 20 formerly failing native saves retain exact typed dimensions sketch semantics and body geometry through independent saved edit reopen measurements while stale partitions remain unbound",
+        "Blocker": "Fresh current-head CI and configured review required after integrating d3430fa4d61ada0138ab85e0177536bb576bec3a; broader qualification and native queue acceptance remain separate",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/464",
+        "Verification": "At unchanged production source 986fd63, all 20 failed controls and 4 newly native-built held-outs pass fresh native comparisons plus 24 driving edit/save/reopen cycles with 6 healthy control pairs; 80 prior comparisons and 20 stale-partition refusals pass; 2 public CLI decode/comparison pairs pass; exact hashes and batch revisions in re/solidworks/measurements/2026/SavedEditRepair/Acceptance.json",
+        "ConflictRepair": {
+          "BaseRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+          "PreviousHead": "c61b835405435dff109846e0d7c05c70c1b41f31",
+          "Evidence": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
+        },
+        "ProjectSynchronization": {
+          "Date": "2026-12-04",
+          "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+          "Status": "In Progress",
+          "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+          "Runner": "OpenAI",
+          "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+        }
+      },
+      "Resolution": "Preserve all current main scope records; retain the complete owned task contract and prior verification here while keeping the planning index within the existing complete-source limit"
+    }
+  ]
 }

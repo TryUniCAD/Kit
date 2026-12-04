@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-04",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Current open delivery inventory and merged PR461 at main d3430fa; preserve historical records and distinct catalogue, campaign and saved-edit scopes; queue acceptance remains independently measured",
+  "Purpose": "Current open deliveries and merged PR461/463 at main 2fa6359; retain historical records and distinct bounded qualification obligations",
   "PullRequests": [
     {
       "number": 94,
@@ -2328,13 +2328,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/462",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-catalogue-resident",
-      "headSha": "55ed3df84f9614b3b08dd75c462d49ed65aac7a4",
+      "headSha": "8ba26adf45017239bea450c91922917cc50fc85b",
       "baseBranch": "main",
-      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "baseSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T09:50:55Z"
+      "updatedAt": "2026-12-04T10:35:51Z"
     },
     {
       "number": 463,
@@ -2342,13 +2342,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/463",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-ten-report-20261203",
-      "headSha": "9e41e90fe7bd85927d1aac63db37ebaaf73ac81a",
+      "headSha": "9ce705c8a48e8e5a815ca18d793e63a09a3e1183",
       "baseBranch": "main",
-      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
-      "state": "open",
+      "baseSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T09:53:38Z"
+      "updatedAt": "2026-12-04T11:05:02Z"
     },
     {
       "number": 464,
@@ -2356,13 +2356,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/464",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-saved-edit-fix-20261203",
-      "headSha": "c61b835405435dff109846e0d7c05c70c1b41f31",
+      "headSha": "4b3e4984690f51b9130e6a58e6844b47a2452b6c",
       "baseBranch": "main",
-      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "baseSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T09:53:37Z"
+      "updatedAt": "2026-12-04T10:35:33Z"
     },
     {
       "number": 465,
@@ -2370,13 +2370,27 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/465",
       "author": "jdharcourt",
       "headBranch": "feat/offline-merged-decoder-replay-20261204",
-      "headSha": "37784c344864ed27e7d958e370cbf4ea6dcb6b4d",
+      "headSha": "ab2080cb1aa62c438d59fbdff164d71815a70cce",
+      "baseBranch": "main",
+      "baseSha": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-04",
+      "updatedAt": "2026-12-04T11:15:51Z"
+    },
+    {
+      "number": 466,
+      "title": "feat(research): batch SOLIDWORKS builds and fresh saved-edit checks on one desktop",
+      "url": "https://github.com/TryUniCAD/Kit/pull/466",
+      "author": "Stephen316",
+      "headBranch": "codex/solidworks-reader-writer-batching",
+      "headSha": "9793357be77b4343fe898acbf7de540ea94a2888",
       "baseBranch": "main",
       "baseSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T10:26:26Z"
+      "updatedAt": "2026-12-04T11:17:27Z"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",
