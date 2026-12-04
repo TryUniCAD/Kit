@@ -110,17 +110,18 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
         process_ids.add(before["pid"])
         build = before["build"]
         case_measures = prepare_cases(samples) if prepare_cases is not None else None
-        reopened_sessions = {}
+        owned_sessions = {}
 
         def register(result, reopening=False):
-            token = result.get("reopen_session") if reopening and case_measures else None
+            phase = "reopen" if reopening else "editor"
+            token = result.get(phase + "_session") if case_measures else None
             if result["build"] != build:
                 return False
             if result["pid"] in process_ids:
-                return bool(token and reopened_sessions.get(result["pid"]) == token)
+                return bool(token and owned_sessions.get(result["pid"]) == (phase, token))
             process_ids.add(result["pid"])
             if token:
-                reopened_sessions[result["pid"]] = token
+                owned_sessions[result["pid"]] = (phase, token)
             return True
 
         for case_index, sample in enumerate(samples):
@@ -131,6 +132,7 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
             payload = sample["load"]()
             if hashlib.sha256(payload).hexdigest() != sample["sha256"]:
                 raise ValueError("native batch source differs from its decoded input pin")
+            offline = getattr(case_measure, "offline_comparison", None) if case_measures and sample.get("neutral_path") is None else None
             if sample.get("neutral_path") is not None:
                 encoded = ReadBytes(sample["neutral_path"], 64 * 1024 * 1024)
                 if hashlib.sha256(encoded).hexdigest() != sample["neutral_sha256"]:
@@ -140,7 +142,7 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
                 if document.source.sha256 != sample["sha256"]:
                     raise ValueError("published reader document does not bind the pinned native source")
                 entry["neutral_sha256"] = sample["neutral_sha256"]
-            else:
+            elif offline is None:
                 document = open_document(payload, source_format=source_format, configuration=sample.get("configuration"), strict=True, include_brep=True, include_tessellation=False)
                 entry["neutral_sha256"] = hashlib.sha256(document.to_json(indent=None).encode()).hexdigest()
             with closing(case_measure(application, availability, payload, suffix, "candidate", sample.get("configuration"))) as measurement:
@@ -152,7 +154,10 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
                 if not register(result):
                     raise ValueError("native case did not use a fresh process and the same application build")
 
-                checks = CompareDocument(document, result["rebuilt"], application)
+                if offline is None:
+                    checks = CompareDocument(document, result["rebuilt"], application)
+                else:
+                    entry["neutral_sha256"], checks = offline(payload, result, sample.get("configuration"))
                 entry["checks"] = Persist(f"case-{case_index}-checks", checks)
                 verdicts = [{"field": item["field"], "status": item["status"]} for item in checks]
                 entry["edits"] = []
@@ -161,12 +166,18 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
                     if saved.parent != work or saved.name != edit["saved"]:
                         raise ValueError("edited output escapes its private verification directory")
                     edited = ReadBytes(saved)
-                    edited_document = open_document(edited, source_format=source_format, configuration=sample.get("configuration"), strict=True, include_brep=True, include_tessellation=False)
+                    if offline is None:
+                        edited_document = open_document(edited, source_format=source_format, configuration=sample.get("configuration"), strict=True, include_brep=True, include_tessellation=False)
                     with closing(case_measure(application, availability, edited, suffix, "control", sample.get("configuration"))) as reopening:
                         _, reopened = next(reopening)
                         fresh = CheckMeasurement(reopened) and register(reopened, reopening=True)
 
-                        checks = CompareDocument(edited_document, reopened["rebuilt"], application) if fresh else []
+                        checks = []
+                        if fresh:
+                            if offline is None:
+                                checks = CompareDocument(edited_document, reopened["rebuilt"], application)
+                            else:
+                                _, checks = offline(edited, reopened, sample.get("configuration"))
                     restored = SameValues(edit["restored"], result["rebuilt"])
                     changed = not SameValues(edit["measured"]["bodies"], result["rebuilt"]["bodies"])
                     measured = bool(fresh and restored and changed and SameValues(edit["measured"], reopened.get("rebuilt")))

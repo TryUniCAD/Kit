@@ -1,12 +1,14 @@
+from contextlib import nullcontext
 from pathlib import Path
 import secrets
+import hashlib
 import subprocess
 import sys
 import time
 import tempfile
 from threading import Lock
 
-from NativeAcceptance.Records import FileHash, ReadJson, WriteJson
+from NativeAcceptance.Records import FileHash, ReadBytes, ReadJson, WriteJson
 
 
 def worker_process(folder, pid, log, *, hold_stdin=False):
@@ -14,18 +16,24 @@ def worker_process(folder, pid, log, *, hold_stdin=False):
 
     return DesktopProcess(
         [sys.executable, "-B", str(Path(__file__).with_name("DesktopWorker.py")), str(folder), str(pid)],
-        Path.cwd(), stdout=log, hold_stdin=hold_stdin,
+        Path.cwd(),
+        stdout=log,
+        hold_stdin=hold_stdin,
     )
 
 
-def stop_owned(cad, folder, life):
+def stop_owned(cad, folder, life, capacity=None):
     try:
         if cad.poll() is None and cad.kill():
             life["forced_stop"] = True
         life.update(exit_code=cad.wait(timeout=30), ended=time.time())
         WriteJson(folder / "Lifetime.json", life)
     finally:
-        cad.close()
+        try:
+            if capacity is not None:
+                capacity.untrack(cad)
+        finally:
+            cad.close()
 
 
 def executable():
@@ -41,7 +49,7 @@ def executable():
 
 
 class DesktopSession:
-    def __init__(self, directory, attempts, launch_offset=0.0, keep_ready=False):
+    def __init__(self, directory, attempts, launch_offset=0.0, keep_ready=False, capacity=None):
         self.directory = directory
         self.attempts = attempts
         self.exe = executable()
@@ -52,6 +60,7 @@ class DesktopSession:
         self.resident_lock = Lock()
         self.resident = None
         self.resident_attempt = 0
+        self.capacity = capacity
 
     def stop_resident(self):
         if self.resident is None:
@@ -69,9 +78,9 @@ class DesktopSession:
                         worker.wait(timeout=15)
                     life["worker_exit_code"] = worker.returncode
                 finally:
-                    worker.close()
+                    self.close_worker(worker)
         finally:
-            stop_owned(cad, folder, life)
+            stop_owned(cad, folder, life, self.capacity)
 
     def ensure_ready(self):
         if not self.keep_ready:
@@ -90,6 +99,7 @@ class DesktopSession:
                 nonce = secrets.token_hex(24)
                 WriteJson(folder / "Request.json", {"operation": "standby", "nonce": nonce})
                 started, cad = self.launch()
+                self.track(cad, "standby")
                 life = {
                     "pid": cad.pid,
                     "started": started,
@@ -102,6 +112,7 @@ class DesktopSession:
                     with (folder / "Worker.log").open("xb") as log:
                         worker = worker_process(folder, cad.pid, log, hold_stdin=True)
                     self.resident = cad, folder, life, worker
+                    self.track(worker, "standby_worker")
                     deadline = time.monotonic() + 70
                     marker = folder / "Ready.json"
                     while worker.poll() is None and cad.poll() is None and time.monotonic() < deadline:
@@ -131,6 +142,7 @@ class DesktopSession:
 
     def launch(self):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
+
         with self.launch_lock:
             delay = self.next_launch - time.monotonic()
             if delay > 0:
@@ -139,85 +151,121 @@ class DesktopSession:
             started = time.time()
             return started, DesktopProcess([str(self.exe)], self.exe.parent, allow_descendants=True)
 
-    def run(self, request, payload=None, reopen_inputs=()):
+    def track(self, process, kind):
+        if self.capacity is not None:
+            self.capacity.track(process, kind)
+
+    def close_worker(self, worker):
+        try:
+            if self.capacity is not None:
+                self.capacity.untrack(worker)
+        finally:
+            worker.close()
+
+    def run(self, request, payload=None, inputs=()):
         for retry in range(self.attempts):
             self.ensure_ready()
-            folder = Path(tempfile.mkdtemp(prefix="session-", dir=self.directory))
-            token = secrets.token_hex(24)
-            if payload is not None:
-                (folder / "source.SLDPRT").write_bytes(payload)
-            for item, content in zip(
-                request.get("items", []) if reopen_inputs else [], reopen_inputs, strict=True
-            ):
-                (folder / item["source"]).write_bytes(content)
-            WriteJson(folder / "Request.json", {**request, "nonce": token})
-            start, cad = self.launch()
-            worker = None
-            record = {
-                "pid": cad.pid,
-                "started": start,
-                "attempt": retry + 1,
-                "operation": request["operation"],
-            }
-            try:
-                with (folder / "Worker.log").open("xb") as log:
-                    worker = worker_process(folder, cad.pid, log)
-                    limit = time.monotonic() + 180 + 15 * len(request.get("items", []))
-                    while worker.poll() is None and cad.poll() is None and time.monotonic() < limit:
-                        time.sleep(0.1)
-                    native_exited = cad.poll() is not None
-                    worker_code = worker.poll()
-                    worker_crashed = worker_code is not None and (worker_code & 0xC0000000) == 0xC0000000
-                    failure = ReadJson(folder / "Failure.json") if (folder / "Failure.json").exists() else {}
-                    retryable = (
-                        native_exited
-                        or worker_crashed
-                        or failure.get("retryable", False)
-                        or time.monotonic() >= limit
-                    )
-                    if retryable:
-                        record.update(
-                            unexpected_native_exit=native_exited,
-                            native_exit_code=cad.returncode,
-                            worker_exit_code=worker_code,
-                            worker_failure=failure,
-                            timed_out=time.monotonic() >= limit,
+            admission = self.capacity.admit() if self.capacity is not None else nullcontext()
+            with admission:
+                folder, result, delay = self.attempt(request, payload, inputs, retry)
+            if result is not None:
+                return folder, result
+            if delay and self.capacity is None and retry + 1 < self.attempts:
+                time.sleep(delay)
+        raise RuntimeError(f"native infrastructure retry limit reached at {folder}")
+
+    def attempt(self, request, payload, inputs, retry):
+        folder = Path(tempfile.mkdtemp(prefix="session-", dir=self.directory))
+        token = secrets.token_hex(24)
+        if payload is not None:
+            (folder / "source.SLDPRT").write_bytes(payload)
+        for item, content in zip(request.get("items", []) if inputs else [], inputs, strict=True):
+            data = ReadBytes(content) if isinstance(content, Path) else content
+            if hashlib.sha256(data).hexdigest() != item["source_sha256"]:
+                raise ValueError("native input changed before staging")
+            (folder / item["source"]).write_bytes(data)
+        WriteJson(folder / "Request.json", {**request, "nonce": token})
+        start, cad = self.launch()
+        self.track(cad, "work")
+        worker = None
+        retry_delay = 0
+        record = {
+            "pid": cad.pid,
+            "started": start,
+            "attempt": retry + 1,
+            "operation": request["operation"],
+        }
+        try:
+            with (folder / "Worker.log").open("xb") as log:
+                worker = worker_process(folder, cad.pid, log)
+                self.track(worker, "worker")
+                limit = time.monotonic() + 180 + 15 * len(request.get("items", []))
+                while worker.poll() is None and cad.poll() is None and time.monotonic() < limit:
+                    time.sleep(0.1)
+                native_exited = cad.poll() is not None
+                worker_code = worker.poll()
+                worker_crashed = worker_code is not None and (worker_code & 0xC0000000) == 0xC0000000
+                failure = ReadJson(folder / "Failure.json") if (folder / "Failure.json").exists() else {}
+                retryable = (
+                    native_exited
+                    or worker_crashed
+                    or failure.get("retryable", False)
+                    or failure.get("sharing_violation", False)
+                    or time.monotonic() >= limit
+                )
+                if retryable:
+                    if failure.get("sharing_violation"):
+                        retry_delay = (
+                            self.capacity.sharing_violation(retry)
+                            if self.capacity is not None
+                            else min(8, 2 ** (retry + 1))
                         )
-                    elif worker_code != 0:
-                        raise RuntimeError(f"owned session incomplete; inspect {folder}")
-                    else:
-                        result = ReadJson(folder / "Worker.json")
-                        if result["nonce"] != token or result["pid"] != cad.pid:
-                            raise ValueError("worker response identity mismatch")
+                        record["sharing_retry_delay_seconds"] = retry_delay
+                    record.update(
+                        unexpected_native_exit=native_exited,
+                        native_exit_code=cad.returncode,
+                        worker_exit_code=worker_code,
+                        worker_failure=failure,
+                        timed_out=time.monotonic() >= limit,
+                    )
+                elif worker_code != 0:
+                    raise RuntimeError(f"owned session incomplete; inspect {folder}")
+                else:
+                    result = ReadJson(folder / "Worker.json")
+                    if result["nonce"] != token or result["pid"] != cad.pid:
+                        raise ValueError("worker response identity mismatch")
+        finally:
+            try:
+                if worker is not None:
+                    try:
+                        if worker.poll() is None:
+                            worker.kill()
+                            worker.wait(timeout=15)
+                    finally:
+                        self.close_worker(worker)
             finally:
-                try:
-                    if worker is not None:
-                        try:
-                            if worker.poll() is None:
-                                worker.kill()
-                                worker.wait(timeout=15)
-                        finally:
-                            worker.close()
-                finally:
-                    stop_owned(cad, folder, record)
-            if retryable:
-                continue
-            if not record.get("forced_stop"):
-                raise ValueError("did not observe the owned batch termination")
-            if payload is not None and FileHash(folder / "source.SLDPRT") != request["source_sha256"]:
-                raise ValueError("native measurement changed its source")
-            if payload is not None:
-                result["source_sha256"] = request["source_sha256"]
-            for item in request["items"] if reopen_inputs else ():
-                if FileHash(folder / item["source"]) != item["source_sha256"]:
-                    raise ValueError("native reopen changed its input")
-            return folder, {
+                stop_owned(cad, folder, record, self.capacity)
+        if retryable:
+            return folder, None, retry_delay
+        if not record.get("forced_stop"):
+            raise ValueError("did not observe the owned batch termination")
+        if payload is not None and FileHash(folder / "source.SLDPRT") != request["source_sha256"]:
+            raise ValueError("native measurement changed its source")
+        if payload is not None:
+            result["source_sha256"] = request["source_sha256"]
+        for item in request["items"] if inputs else ():
+            if FileHash(folder / item["source"]) != item["source_sha256"]:
+                raise ValueError("native group changed its input")
+        return (
+            folder,
+            {
                 **result,
                 "process_lifetime": record,
                 "documents_after": 0,
                 "document_count_basis": "owned_process_terminated",
-            }
-        raise RuntimeError(f"native infrastructure retry limit reached at {folder}")
+            },
+            0,
+        )
 
     def measure(self, application, availability, payload, suffix, role, configuration=None):
         import hashlib

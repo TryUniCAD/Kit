@@ -1,0 +1,352 @@
+from collections import deque
+from contextlib import contextmanager
+import ctypes
+from ctypes import wintypes
+import json
+import math
+import os
+from threading import Condition, Event, Thread
+import time
+import winreg
+
+import pywintypes
+import win32api
+import win32process
+
+from ApplicationWorkers.WindowsIdentity import GET_PROCESS_TIMES
+from NativeAcceptance.Records import WriteJson
+from WindowsApi import KERNEL, require_success
+from WindowsCpuLoad import system_cpu_times, ticks
+from WindowsResources import MemoryStatus
+
+
+GIB = 1024**3
+MEMORY_RESERVE = 2 * GIB
+INITIAL_INSTANCE_BYTES = 2 * GIB
+MIN_INSTANCE_BYTES = int(1.25 * GIB)
+OFFLINE_WORKER_BYTES = GIB // 2
+CPU_RESERVE = 1
+SAMPLE_SECONDS = 1
+CPU_WINDOW_SECONDS = 8
+LOW_MEMORY_TIMEOUT = 45
+
+
+def physical_memory():
+    memory = MemoryStatus()
+    memory.length = ctypes.sizeof(memory)
+    require_success(KERNEL.GlobalMemoryStatusEx(ctypes.byref(memory)))
+    return int(memory.total_physical), int(memory.available_physical)
+
+
+def cpu_model():
+    try:
+        with winreg.OpenKey(
+            winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0"
+        ) as key:
+            return winreg.QueryValueEx(key, "ProcessorNameString")[0].strip()
+    except OSError:
+        return None
+
+
+def process_counters(process):
+    creation, exit_time, kernel, user = (wintypes.FILETIME() for _ in range(4))
+    arguments = [ctypes.byref(item) for item in (creation, exit_time, kernel, user)]
+    if not GET_PROCESS_TIMES(process.handle, *arguments):
+        return None
+    cpu_seconds = (ticks(kernel) + ticks(user)) / 10**7
+    try:
+        memory = win32process.GetProcessMemoryInfo(process.handle)
+    except pywintypes.error:
+        return cpu_seconds, None, None
+    return cpu_seconds, memory["WorkingSetSize"], memory["PeakWorkingSetSize"]
+
+
+class DesktopCapacity:
+    def __init__(self, output, ceiling):
+        if ceiling < 1:
+            raise ValueError("capacity ceiling must be positive")
+        self.output = output
+        self.ceiling = ceiling
+        self.logical_cpus = os.cpu_count()
+        affinity, _ = win32process.GetProcessAffinityMask(win32api.GetCurrentProcess())
+        self.allowed_cpus = max(1, min(self.logical_cpus or 1, affinity.bit_count()))
+        self.processor_model = cpu_model()
+        self.single_group = KERNEL.GetActiveProcessorGroupCount() == 1
+        self.condition = Condition()
+        self.stopped = Event()
+        self.thread = Thread(target=self.monitor, daemon=True, name="desktop-utilization")
+        self.error = None
+        self.summary = {}
+        self.admitted = 0
+        self.processes = {}
+        self.cpu_ticks = deque()
+        self.completed_work_peaks = deque(maxlen=12)
+        self.cpu_per_instance = 0.6
+        self.instance_bytes = INITIAL_INSTANCE_BYTES
+        self.latest = None
+        self.time_started = time.monotonic()
+        self.cpu_samples = 0
+        self.cpu_sum = 0.0
+        self.cpu_peak = 0.0
+        self.min_available = None
+        self.max_tracked_rss = 0
+        self.max_running = 0
+        self.max_tracked_work = 0
+        self.measured_cpu_seconds = {}
+        self.samples = 0
+        self.admission_limited_samples = {"cpu": 0, "memory": 0, "ceiling": 0, "sharing_cooldown": 0}
+        self.resume_at = 0.0
+        self.restore_ceiling_at = 0.0
+        self.sharing_violations = 0
+        self.waiters = 0
+        self.offline_decision_count = 0
+        self.offline_decisions = deque(maxlen=32)
+
+    def __enter__(self):
+        self.stream = (self.output / "DesktopUtilization.jsonl").open("x", encoding="utf-8")
+        try:
+            self.sample()
+            self.thread.start()
+        except BaseException:
+            self.stream.close()
+            raise
+        return self
+
+    def __exit__(self, error_type, *_):
+        self.stopped.set()
+        with self.condition:
+            self.condition.notify_all()
+        self.thread.join()
+        self.stream.close()
+        self.summary = {
+            "processor_model": self.processor_model,
+            "installed_logical_cpus": self.logical_cpus,
+            "affinity_logical_cpus": self.allowed_cpus,
+            "physical_memory_bytes": self.latest["total_physical_bytes"],
+            "available_physical_bytes_min": self.min_available,
+            "memory_reserve_bytes": MEMORY_RESERVE,
+            "cpu_reserve_cores": CPU_RESERVE,
+            "initial_instance_working_set_bytes": INITIAL_INSTANCE_BYTES,
+            "estimated_instance_working_set_bytes": self.instance_bytes,
+            "sample_seconds": SAMPLE_SECONDS,
+            "samples": self.samples,
+            "worker_ceiling": self.ceiling,
+            "max_admitted_instances": self.max_running,
+            "max_tracked_work_instances": self.max_tracked_work,
+            "measured_process_cpu_seconds": {k: round(v, 3) for k, v in self.measured_cpu_seconds.items()},
+            "host_busy_cores_mean": self.cpu_sum / self.cpu_samples if self.cpu_samples else None,
+            "host_busy_cores_peak": self.cpu_peak if self.cpu_samples else None,
+            "tracked_working_set_bytes_peak": self.max_tracked_rss,
+            "limits_while_waiting_samples": self.admission_limited_samples,
+            "sharing_violations": self.sharing_violations,
+            "offline_worker_budget_bytes": OFFLINE_WORKER_BYTES,
+            "offline_decision_count": self.offline_decision_count,
+            "recent_offline_decisions": list(self.offline_decisions),
+            "monitor_error": str(self.error) if self.error is not None else None,
+        }
+        WriteJson(self.output / "DesktopUtilization.json", self.summary)
+        if self.error is not None and error_type is None:
+            raise RuntimeError("desktop utilization sampling failed") from self.error
+
+    def monitor(self):
+        try:
+            while not self.stopped.wait(SAMPLE_SECONDS):
+                self.sample()
+        except Exception as error:
+            with self.condition:
+                self.error = error
+                self.condition.notify_all()
+
+    def sample(self):
+        with self.condition:
+            total, available = physical_memory()
+            now = time.monotonic()
+            busy_cores = self.sample_cpu(now)
+            rows = []
+            running_work = 0
+            work_cpu_now = 0.0
+            for pid, state in self.processes.items():
+                process, kind, peak, previous = state
+                values = process_counters(process)
+                if values is None:
+                    continue
+                cpu_seconds, rss, observed_peak = values
+                used = None
+                if previous is not None:
+                    used = max(0.0, (cpu_seconds - previous[1]) / (now - previous[0]))
+                state[2] = max(peak, observed_peak or 0)
+                state[3] = now, cpu_seconds
+                rows.append({
+                    "pid": pid, "kind": kind, "cpu_seconds": round(cpu_seconds, 4),
+                    "working_set_bytes": rss, "peak_working_set_bytes": observed_peak,
+                    "busy_cores": round(used, 3) if used is not None else None,
+                })
+                if kind == "work" and used is not None:
+                    running_work += 1
+                    work_cpu_now += used
+            if running_work:
+                observed = max(0.6, min(self.allowed_cpus, work_cpu_now / running_work * 1.15))
+                self.cpu_per_instance = self.cpu_per_instance * 0.75 + observed * 0.25
+            peaks = [state[2] for state in self.processes.values() if state[1] == "work"]
+            if self.completed_work_peaks:
+                self.instance_bytes = max(MIN_INSTANCE_BYTES, int(max([*self.completed_work_peaks, *peaks]) * 1.25))
+            elif peaks:
+                self.instance_bytes = max(INITIAL_INSTANCE_BYTES, int(max(peaks) * 1.25))
+            resource = {
+                "elapsed_seconds": round(now - self.time_started, 3), "host_busy_cores": busy_cores,
+                "total_physical_bytes": total, "available_physical_bytes": available,
+                "estimated_instance_working_set_bytes": self.instance_bytes,
+                "estimated_instance_cores": round(self.cpu_per_instance, 3),
+                "admitted_work": self.admitted, "waiting_work": self.waiters, "owned_processes": rows,
+                "effective_worker_ceiling": self.effective_ceiling(now),
+                "sharing_cooldown_remaining_seconds": round(max(0.0, self.resume_at - now), 3),
+            }
+            self.latest = resource
+            limitation = self.limit() if self.waiters else None
+            if limitation is not None:
+                self.admission_limited_samples[limitation] += 1
+            self.samples += 1
+            self.min_available = available if self.min_available is None else min(available, self.min_available)
+            self.max_tracked_rss = max(self.max_tracked_rss, sum(row["working_set_bytes"] or 0 for row in rows))
+            if busy_cores is not None:
+                self.cpu_samples += 1
+                self.cpu_sum += busy_cores
+                self.cpu_peak = max(self.cpu_peak, busy_cores)
+            limit = self.limit()
+            if self.waiters and limit is not None:
+                self.admission_limited_samples[limit] += 1
+            self.stream.write(json.dumps(resource, separators=(",", ":")) + "\n")
+            self.stream.flush()
+            self.condition.notify_all()
+
+    def sample_cpu(self, now):
+        if not self.single_group:
+            return None
+        idle, total = system_cpu_times()
+        self.cpu_ticks.append((now, idle, total))
+        while len(self.cpu_ticks) > 2 and now - self.cpu_ticks[1][0] >= CPU_WINDOW_SECONDS:
+            self.cpu_ticks.popleft()
+        then, first_idle, first_total = self.cpu_ticks[0]
+        if now - then < SAMPLE_SECONDS / 2 or not 0 <= idle - first_idle <= total - first_total:
+            return None
+        if total == first_total:
+            return None
+        fraction = 1 - (idle - first_idle) / (total - first_total)
+        return round(fraction * (self.logical_cpus or self.allowed_cpus), 3)
+
+    def effective_ceiling(self, now):
+        return max(1, self.ceiling - int(now < self.restore_ceiling_at))
+
+    def sharing_violation(self, attempt):
+        delay = min(8, 2 ** (attempt + 1))
+        with self.condition:
+            now = time.monotonic()
+            self.sharing_violations += 1
+            self.resume_at = max(self.resume_at, now + delay)
+            self.restore_ceiling_at = max(self.restore_ceiling_at, now + 15)
+            self.condition.notify_all()
+        return delay
+
+    def pending_work(self):
+        work = [
+            row for row in self.latest["owned_processes"]
+            if row["kind"] == "work" and row["pid"] in self.processes
+        ] if self.latest is not None else []
+        pending = max(0, self.admitted - len(work))
+        reserved = pending * self.instance_bytes + sum(
+            max(0, self.instance_bytes - (row["working_set_bytes"] or 0)) for row in work
+        )
+        return pending, reserved
+
+    def offline_width(self, ready_count, ceiling=None):
+        if ready_count < 0 or ceiling is not None and ceiling < 1:
+            raise ValueError("offline worker planning requires a nonnegative task count and positive ceiling")
+        if not ready_count:
+            return 0
+        with self.condition:
+            snapshot = self.latest
+            available = snapshot["available_physical_bytes"] if snapshot is not None else physical_memory()[1]
+            busy = snapshot["host_busy_cores"] if snapshot is not None else None
+            pending, reserved = self.pending_work()
+            usable_cores = max(1, self.allowed_cpus - CPU_RESERVE)
+            if busy is None:
+                cpu_slots = min(2, usable_cores)
+            else:
+                cpu_slots = max(1, math.floor(usable_cores - busy - pending * self.cpu_per_instance))
+            memory_slots = max(1, (available - MEMORY_RESERVE - reserved) // OFFLINE_WORKER_BYTES)
+            width = min(ready_count, ready_count if ceiling is None else ceiling, cpu_slots, memory_slots)
+            self.offline_decision_count += 1
+            self.offline_decisions.append({
+                "elapsed_seconds": round(time.monotonic() - self.time_started, 3),
+                "ready": ready_count, "ceiling": ceiling, "selected_workers": width,
+                "available_physical_bytes": available, "host_busy_cores": busy,
+                "cpu_slots": cpu_slots, "memory_slots": memory_slots, "reserved_native_bytes": reserved,
+            })
+            return width
+
+    def limit(self):
+        now = time.monotonic()
+        if now < self.resume_at:
+            return "sharing_cooldown"
+        if self.admitted >= self.effective_ceiling(now):
+            return "ceiling"
+        pending, reserved = self.pending_work()
+        if self.latest["available_physical_bytes"] < MEMORY_RESERVE + self.instance_bytes + reserved:
+            return "memory"
+        usable_cores = max(1, self.allowed_cpus - CPU_RESERVE)
+        if self.admitted >= usable_cores:
+            return "cpu"
+        busy = self.latest["host_busy_cores"]
+        if self.admitted and busy is not None and busy + (pending + 1) * self.cpu_per_instance > usable_cores:
+            return "cpu"
+        return None
+
+    @contextmanager
+    def admit(self):
+        with self.condition:
+            self.waiters += 1
+            low_memory_since = None
+            try:
+                while True:
+                    if self.error is not None or self.stopped.is_set():
+                        raise RuntimeError("desktop utilization monitor is unavailable") from self.error
+                    limit = self.limit()
+                    if limit is None:
+                        self.admitted += 1
+                        self.max_running = max(self.max_running, self.admitted)
+                        break
+                    if limit == "memory" and not self.admitted:
+                        now = time.monotonic()
+                        low_memory_since = now if low_memory_since is None else low_memory_since
+                        if now - low_memory_since >= LOW_MEMORY_TIMEOUT:
+                            raise RuntimeError("physical memory remained below the desktop launch reserve for 45 seconds")
+                    else:
+                        low_memory_since = None
+                    self.condition.wait(timeout=SAMPLE_SECONDS)
+            finally:
+                self.waiters -= 1
+        try:
+            yield
+        finally:
+            with self.condition:
+                self.admitted -= 1
+                self.condition.notify_all()
+
+    def track(self, process, kind):
+        with self.condition:
+            self.processes[process.pid] = [process, kind, 0, None]
+            self.max_tracked_work = max(self.max_tracked_work, sum(s[1] == "work" for s in self.processes.values()))
+
+    def untrack(self, process):
+        with self.condition:
+            state = self.processes.pop(process.pid, None)
+            if state is not None:
+                _, kind, peak, previous = state
+                values = process_counters(process)
+                if values is not None or previous is not None:
+                    cpu_seconds = values[0] if values is not None else previous[1]
+                    self.measured_cpu_seconds[kind] = self.measured_cpu_seconds.get(kind, 0.0) + cpu_seconds
+                if values is not None:
+                    peak = max(peak, values[2] or 0)
+                if kind == "work" and peak:
+                    self.completed_work_peaks.append(peak)

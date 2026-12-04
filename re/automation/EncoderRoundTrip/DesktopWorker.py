@@ -5,8 +5,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "re/tooling/sw2026")]
 
-from NativeAcceptance.Records import ReadJson, WriteJson
+from NativeAcceptance.Records import FileHash, ReadJson, WriteJson
 from NativeAcceptance.SolidWorksCom import Member
+from NativeAcceptance.SolidWorksMeasure import MeasureSource, NativeSharingViolation
 
 
 RETRYABLE_COM_ERRORS = {
@@ -42,7 +43,6 @@ def attach(pid):
 
 
 def main(folder, pid):
-    from NativeAcceptance.SolidWorksMeasure import MeasureSource
     import ObserveEncoderRoundTrip as oracle
 
     request = ReadJson(folder / "Request.json")
@@ -72,10 +72,25 @@ def main(folder, pid):
         result = {"observations": rows}
     elif request["operation"] == "measure":
         result = MeasureSource(app, folder, request, retain_document=True)
-    elif request["operation"] == "reopen":
+    elif request["operation"] in ("edit", "reopen"):
+        role = "candidate" if request["operation"] == "edit" else "control"
         rows = []
+        names = set()
         for item in request["items"]:
-            rows.append(MeasureSource(app, folder, item, retain_document=True))
+            name = Path(item["source"])
+            if (
+                name.name != item["source"] or not name.stem.isascii() or not name.stem.isalnum()
+                or name.suffix != ".SLDPRT" or name.name.lower() in names
+                or item["role"] != role
+                or FileHash(folder / name) != item["source_sha256"]
+            ):
+                raise ValueError("invalid native group source identity")
+            names.add(name.name.lower())
+            record = MeasureSource(app, folder, item, retain_document=True, edit_prefix=f"{name.stem}-edit-")
+            rows.append({
+                **record, "group_source": name.name, "source_sha256": item["source_sha256"],
+                "requested_configuration": item.get("configuration"),
+            })
         result = {"observations": rows}
     else:
         raise ValueError("unknown batch operation")
@@ -92,13 +107,18 @@ if __name__ == "__main__":
     try:
         main(Path(sys.argv[1]), int(sys.argv[2]))
     except Exception as error:
-        WriteJson(
-            Path(sys.argv[1]) / "Failure.json",
-            {
-                "error": str(error),
-                "type": type(error).__name__,
-                "retryable": isinstance(error, TimeoutError)
-                or getattr(error, "hresult", None) in RETRYABLE_COM_ERRORS,
-            },
-        )
+        failure = {
+            "error": str(error),
+            "type": type(error).__name__,
+            "retryable": isinstance(error, (TimeoutError, NativeSharingViolation))
+            or getattr(error, "hresult", None) in RETRYABLE_COM_ERRORS,
+        }
+        if isinstance(error, NativeSharingViolation):
+            failure.update(
+                sharing_violation=True,
+                source=error.source,
+                load_errors=error.load_errors,
+                load_warnings=error.load_warnings,
+            )
+        WriteJson(Path(sys.argv[1]) / "Failure.json", failure)
         raise

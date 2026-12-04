@@ -11,6 +11,20 @@ from NativeAcceptance.SolidWorksSemantics import MeasureSemantics
 from SolidWorksAvailability import HoldMutex, IsSolidWorksRunning, OracleMutex
 
 
+# swFileLoadWarning_e identifies document sharing contention in OpenDoc6.
+SharingViolationWarning = 4
+
+
+class NativeSharingViolation(ValueError):
+    def __init__(self, source, load_errors, load_warnings):
+        super().__init__(
+            f"SOLIDWORKS OpenDoc6 sharing violation for {source} (load errors={load_errors}, warnings={load_warnings})"
+        )
+        self.source = source
+        self.load_errors = load_errors
+        self.load_warnings = load_warnings
+
+
 def MeasurePart(document, app):
     import pythoncom
     from win32com.client import VARIANT
@@ -53,19 +67,24 @@ def MeasurePart(document, app):
     return {"bodies": bodies, "features": features, "parameters": parameters, "sketches": sketches, "semantics": semantics, "configuration": str(document.ConfigurationManager.ActiveConfiguration.Name)}
 
 
-def MeasureSource(app, work, request, *, retain_document=False):
+def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edit-"):
     import pythoncom
     from win32com.client import VARIANT
 
     errors = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
     warnings = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
     document = app.OpenDoc6(str(work / request["source"]), 1, 3, request.get("configuration") or "", errors, warnings)
+    sharing_violation = retain_document and int(warnings.value) & SharingViolationWarning
     result = {"application": "solidworks", "build": str(Member(app, "RevisionNumber")), "load_errors": [int(errors.value)] if errors.value else [], "load_warnings": [int(warnings.value)] if warnings.value else [], "edits": []}
     if document is None:
+        if sharing_violation:
+            raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
         raise ValueError(f"SOLIDWORKS could not open the candidate: {errors.value}")
     try:
         if retain_document and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
             raise ValueError("owned batch opened a different document")
+        if sharing_violation:
+            raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
         result["opened"] = MeasurePart(document, app)
         if errors.value or warnings.value & ~2 or not document.ForceRebuild3(False):
             raise ValueError(f"SOLIDWORKS load or rebuild failed (load errors={int(errors.value)}, warnings={int(warnings.value)})")
@@ -88,10 +107,10 @@ def MeasureSource(app, work, request, *, retain_document=False):
                     if not document.ForceRebuild3(False) or not math.isclose(float(handle.SystemValue), value, rel_tol=1e-9, abs_tol=1e-12):
                         raise ValueError("SOLIDWORKS driving edit was not applied or did not rebuild")
                     measured = MeasurePart(document, app)
-                    saved = work / f"edit-{index}.SLDPRT"
+                    saved = work / f"{edit_prefix}{index}.SLDPRT"
                     if not document.Extension.SaveAs(str(saved), 0, 1, export_data, errors, warnings) or errors.value or warnings.value:
                         raise ValueError("SOLIDWORKS could not save the edited candidate without warnings")
-                    if sum(path.stat().st_size for path in work.glob("edit-*.SLDPRT")) > 256 * 1024 * 1024:
+                    if sum(path.stat().st_size for path in work.glob(f"{edit_prefix}*.SLDPRT")) > 256 * 1024 * 1024:
                         raise ValueError("edited native output exceeds 256 MiB")
                     result["edits"].append({"parameter": parameter["name"], "original_value": original, "edited_value": value, "unit": parameter["unit"], "measured": measured, "saved": saved.name})
                 finally:

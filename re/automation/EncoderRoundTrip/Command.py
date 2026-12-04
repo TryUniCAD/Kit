@@ -29,8 +29,13 @@ def main(argv=None):
     batch.add_argument("--output", type=Path, required=True)
     batch.add_argument("--template", type=Path, required=True)
     batch.add_argument("--depth-mm", type=float, action="append", required=True)
-    batch.add_argument("--batch-size", type=int, default=2)
-    batch.add_argument("--workers", type=int, default=2)
+    batch.add_argument("--batch-size", type=int, help="trials per wave (up to 64)")
+    batch.add_argument("--workers", type=int, help="maximum simultaneous working native instances (up to 12)")
+    batch.add_argument("--files-per-builder", type=int)
+    batch.add_argument("--files-per-editor", type=int)
+    batch.add_argument("--files-per-reopen", type=int)
+    batch.add_argument("--writer-workers", type=int)
+    batch.add_argument("--comparison-workers", type=int)
     batch.add_argument(
         "--launch-offset", type=float, default=6.0, help="minimum seconds between native process starts"
     )
@@ -62,6 +67,11 @@ def main(argv=None):
                 args.attempts,
                 args.launch_offset,
                 not args.no_standby,
+                args.files_per_builder,
+                args.files_per_editor,
+                args.files_per_reopen,
+                args.writer_workers,
+                args.comparison_workers,
             )
         else:
             result = run_round_trip(

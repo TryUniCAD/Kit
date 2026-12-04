@@ -10,10 +10,11 @@ import time
 from ApplicationWorkers.SolidWorksAvailability import HoldMutex, IsSolidWorksRunning, OracleMutex
 from EncoderRoundTrip.DesktopSession import DesktopSession
 from EncoderRoundTrip.DesktopReopens import prepare_reopens
-from EncoderRoundTrip.Pipeline import ROLES, run_round_trip
+from EncoderRoundTrip.Pipeline import ROLES
+from EncoderRoundTrip.DesktopPreparation import prepare_wave
 from EncoderRoundTrip.Receipts import attach_receipt
 from EncoderRoundTrip.Solidworks import reconstruct
-from NativeAcceptance.Records import FileHash, ReadBytes, ReadJson, WriteJson
+from NativeAcceptance.Records import ReadBytes, ReadJson, WriteJson
 from NativeAcceptance.VerifyBatch import VerifyBatch
 from SolidworksReadClient import SolidworksReadClient
 from convert import open_document
@@ -192,10 +193,48 @@ def campaign_timings(summary):
 
 
 def run_batch(
-    root, source, output, depths, template, batch_size, workers, attempts, launch_offset=6.0, keep_ready=True
+    root,
+    source,
+    output,
+    depths,
+    template,
+    batch_size,
+    workers,
+    attempts,
+    launch_offset=6.0,
+    keep_ready=True,
+    author_group_size=None,
+    editor_group_size=None,
+    reopen_group_size=None,
+    writer_workers=None,
+    comparison_workers=None,
 ):
-    if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 12 and 1 <= workers <= 6 and 1 <= attempts <= 3):
-        raise ValueError("expected 1–128 trials, 1–12 per batch, 1–6 workers and 1–3 attempts")
+    batch_size = min(len(depths), 64) if batch_size is None else batch_size
+    workers = min(12, max(2, batch_size)) if workers is None else workers
+    if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 64 and 1 <= workers <= 12 and 1 <= attempts <= 3):
+        raise ValueError("expected 1–128 trials, 1–64 per batch, 1–12 workers and 1–3 attempts")
+    author_group_size = (
+        min(32, max(4, math.ceil(min(len(depths), batch_size) * 2 / workers)))
+        if author_group_size is None
+        else author_group_size
+    )
+    if editor_group_size is None:
+        editor_group_size = (
+            1 if batch_size <= 2 else min(16, max(2, math.ceil(min(len(depths), batch_size) * 4 / workers)))
+        )
+    reopen_group_size = max(4, editor_group_size) if reopen_group_size is None else reopen_group_size
+    if writer_workers is None:
+        writer_workers = 1 if batch_size <= 2 else 8
+    if comparison_workers is None:
+        comparison_workers = 1 if batch_size <= 2 else 32
+    if (
+        not all(1 <= n <= 32 for n in (author_group_size, editor_group_size, reopen_group_size))
+        or not 1 <= writer_workers <= 8
+        or not 1 <= comparison_workers <= 32
+    ):
+        raise ValueError(
+            "expected 1–32 files per native instance, 1–8 writer workers and 1–32 comparison workers"
+        )
     if not all(math.isfinite(v) and v > 0 for v in depths):
         raise ValueError("depths must be finite and positive")
     if not math.isfinite(launch_offset) or not 0 <= launch_offset <= 60:
@@ -214,10 +253,18 @@ def run_batch(
             raise ValueError("desktop already has a SOLIDWORKS owner")
         output.mkdir(parents=True, exist_ok=False)
         rel, points, original = source_plan(root, source, output)
-        session = DesktopSession(output, attempts, launch_offset, keep_ready)
+        from EncoderRoundTrip.DesktopCapacity import DesktopCapacity
+
+        capacity = DesktopCapacity(output, workers)
+        session = DesktopSession(output, attempts, launch_offset, keep_ready, capacity=capacity)
         summary = {
             "status": "running",
             "workers": workers,
+            "files_per_builder": author_group_size,
+            "files_per_editor": editor_group_size,
+            "files_per_reopen": reopen_group_size,
+            "writer_workers": writer_workers,
+            "comparison_workers": comparison_workers,
             "requested_trials": len(depths),
             "launch_offset_seconds": launch_offset,
             "keep_ready": keep_ready,
@@ -227,7 +274,7 @@ def run_batch(
         }
         WriteJson(output / "BatchResult.json", summary)
         try:
-            with session, SolidworksReadClient(root, manifest=output / "Corpus.json") as reader:
+            with capacity, session, SolidworksReadClient(root, manifest=output / "Corpus.json") as reader:
                 for offset in range(0, len(depths), batch_size):
                     wave = output / f"Batch{offset//batch_size+1:03}"
                     wave.mkdir()
@@ -237,7 +284,6 @@ def run_batch(
                     for j, depth in enumerate(depths[offset : offset + batch_size], offset + 1):
                         directory = output / f"Trial{j:03}"
                         directory.mkdir()
-                        reader.decode([rel], directory / "Decoded", batch=False)
                         row = {"trial": j, "depth_mm": depth, "output": str(directory)}
                         trials.append(row)
                         for label, value in (("Source", original), ("Edited", depth)):
@@ -248,31 +294,29 @@ def run_batch(
                                     "points": points,
                                 }
                             )
-                    after_decode = time.monotonic()
-                    folder, authored = session.run(
-                        {"operation": "author", "items": items, "template": str(template)}
+                    paths, timings = prepare_wave(
+                        root,
+                        source,
+                        rel,
+                        reader,
+                        trials,
+                        items,
+                        template,
+                        session,
+                        workers,
+                        author_group_size,
+                        capacity.offline_width(len(trials), writer_workers),
+                        wave,
                     )
-                    WriteJson(wave / "Author.json", {"folder": str(folder), **authored})
-                    after_build = time.monotonic()
-                    paths = []
-                    for row in trials:
-                        directory = Path(row["output"])
-                        row["generated"] = run_round_trip(
-                            root,
-                            source,
-                            directory / "Writer",
-                            "solidworks",
-                            {"dimension": "depth", "value_mm": row["depth_mm"]},
-                        )
-                        if row["generated"]["status"] != "awaiting_native":
-                            raise ValueError("writer did not generate both candidates")
-                        paths.append(
-                            [folder / f"Trial{row['trial']:03}{k}.SLDPRT" for k in ("Source", "Edited")]
-                            + [directory / "Writer" / (k + ".SLDPRT") for k in ROLES]
-                        )
                     interleaved = [p for role_group in zip(*paths, strict=True) for p in role_group]
+                    prepared_hashes = {p: h for row in trials for p, h in row["prepared_hashes"].items()}
                     samples = [
-                        {"path": str(p.relative_to(output)), "sha256": FileHash(p), "load": p.read_bytes}
+                        {
+                            "path": str(p.relative_to(output)),
+                            "sha256": prepared_hashes[p],
+                            "source_path": p,
+                            "load": p.read_bytes,
+                        }
                         for p in interleaved
                     ]
                     verify_start = time.monotonic()
@@ -283,7 +327,14 @@ def run_batch(
                         wave / "NativeVerification.json",
                         local_only=True,
                         local_measure=session.measure,
-                        prepare_cases=lambda inputs: prepare_reopens(session, inputs, workers, 4),
+                        prepare_cases=lambda inputs: prepare_reopens(
+                            session,
+                            inputs,
+                            workers,
+                            reopen_group_size,
+                            editor_group_size,
+                            lambda ready: capacity.offline_width(ready, comparison_workers),
+                        ),
                     )
                     verify_s = time.monotonic() - verify_start
                     if not report.get("controls_healthy") or not report.get("sources_unchanged"):
@@ -322,9 +373,7 @@ def run_batch(
                         {
                             "trials": len(trials),
                             "verification_complete": complete,
-                            "reader_seconds": after_decode - began,
-                            "build_seconds": after_build - after_decode,
-                            "writer_and_staging_seconds": verify_start - after_build,
+                            **timings,
                             "checks_and_receipts_seconds": time.monotonic() - verify_start - verify_s,
                             "verification_seconds": verify_s,
                             "total_seconds": time.monotonic() - began,
@@ -340,5 +389,6 @@ def run_batch(
         finally:
             summary["elapsed_seconds"] = time.monotonic() - start
             summary["timing_summary"] = campaign_timings(summary)
+            summary["capacity"] = capacity.summary
             WriteJson(output / "BatchResult.json", summary)
     return summary
