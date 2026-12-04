@@ -41,7 +41,11 @@ def main(folder, pid):
     app = attach(pid)
     app.UserControlBackground = True
     app.Visible = False
-    if request["operation"] == "author":
+    if request["operation"] == "standby":
+        WriteJson(folder / "Ready.json", {"pid": pid, "nonce": request["nonce"], "documents": 0})
+        sys.stdin.buffer.read(1)
+        result = {"status": "standby_released"}
+    elif request["operation"] == "author":
         rows = []
         for item in request["items"]:
             name = item["name"]
@@ -68,7 +72,8 @@ def main(folder, pid):
     else:
         raise ValueError("unknown batch operation")
     count = int(Member(app, "GetDocumentCount"))
-    if count != len(request.get("items", [request])):
+    expected = 0 if request["operation"] == "standby" else len(request.get("items", [request]))
+    if count != expected:
         raise ValueError("retained document count differs from the batch")
     WriteJson(
         folder / "Worker.json", {**result, "pid": pid, "nonce": request["nonce"], "documents_at_stop": count}

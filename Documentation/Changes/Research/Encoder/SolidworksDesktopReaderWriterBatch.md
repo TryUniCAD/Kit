@@ -4,6 +4,8 @@ The opt-in `solidworks-batch` research command measures independent depth edits 
 
 Each original opens in an initially empty process. The worker rebuilds, measures, edits each driving parameter, saves it, restores the parameter and records the result. After every editor exits, fresh verifiers open up to four distinct saved files together and retain them through the last observation. Both ends of the batch measure the same known control in separate processes. The coordinator checks file hashes, shape, semantic readback, process identity and independent prism measurements.
 
+A separate, empty SOLIDWORKS instance stays ready for the campaign. Its worker keeps the COM reference alive until the campaign exits. Every measured file still belongs to a separate builder, editor or verifier. The worker limit counts active work instances, so two workers with standby can produce three simultaneous native processes. Use `--no-standby` to measure a desktop that becomes empty between batches of work.
+
 After a worker has written its observations, the coordinator forcibly terminates the specific SOLIDWORKS process it launched and waits for exit. The lifetime record distinguishes deliberate termination, a crash and a timeout. The command retries infrastructure failures in a fresh directory, up to three attempts when requested. A semantic mismatch is recorded against the trial. A failed bracketing control invalidates the batch.
 
 ## Running a campaign
