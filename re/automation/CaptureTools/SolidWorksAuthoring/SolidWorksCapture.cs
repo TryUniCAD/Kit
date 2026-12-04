@@ -506,13 +506,21 @@ public sealed partial class SolidWorksCapture
     {
         var path=Path.Combine(repo,"re","solidworks","examples",".SLDPRT","example.SLDPRT");
         object status;
-        var doc=Open(path,out status,true);
+        string pin=Hash(path);
+        var doc=DesktopRetain ? app.GetOpenDocumentByName(path) as IModelDoc2 : null;
+        if(doc!=null) {
+            Check(DesktopRetained.Contains(Path.GetFullPath(path)) && doc.IsOpenedReadOnly()
+                && String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
+                "Retained control identity differs");
+            status=Row("basis","retained_readonly_control","open_call_performed",false);
+        } else doc=Open(path,out status,true);
         try
         {
             Rebuild(doc);
             var row=Measure(doc,label,false);
             Check((int)row["body_count"]>0 && (double)row["volume_mm3"]>0,"Healthy control " + label);
             row["native_sha256"]=Hash(path);
+            Check((string)row["native_sha256"]==pin,"Control bytes changed during measurement");
             row["open_status"]=status;
             Console.WriteLine("Control " + label + " volume " + row["volume_mm3"]);
             return row;
