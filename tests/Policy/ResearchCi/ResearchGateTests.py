@@ -32,9 +32,9 @@ def CheckScopeGate(
     ScriptMatch = SearchText(r"        run: \|\n([\s\S]+)", GateText)
     assert NeedsMatch is not None and ScriptMatch is not None
     Outcomes = {
-        Name.strip(): {"result": "skipped"}
-        for Name in NeedsMatch[1].split(",")
-        if Name.strip()
+        CheckNameValue.strip(): {"result": "skipped"}
+        for CheckNameValue in NeedsMatch[1].split(",")
+        if CheckNameValue.strip()
     }
     Outcomes["admission"]["result"] = "success"
     Outcomes["decoding-research"]["result"] = "success"

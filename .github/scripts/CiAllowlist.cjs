@@ -136,6 +136,7 @@ function CiWorkflows(
           (CheckName) => !Spec.required.includes(CheckName),
         );
       }
+      Workflows.get(QueuePath).skipMatching = [ShardJobs];
       const MatrixSkips = [
         "Analyze ${{ matrix.language }}",
         "Test suite / Shard (${{ matrix.shard }})",

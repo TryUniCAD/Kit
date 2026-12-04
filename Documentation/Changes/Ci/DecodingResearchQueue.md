@@ -39,5 +39,9 @@ The executable check does not inspect compressed archives for vendor software; t
 Process checks cover the real phase selector and aggregate, eligible and mixed changes, renamed production sources, writer and planning-code exclusions, large and empty comparisons, missing and malformed policies, denied API access, ancestor mismatch, research gate failures, skipped required gates and reported scanner failures.
 They execute through the existing CI policy preflight and complete queue suite.
 At implementation, planning generation and freshness checks passed locally.
+At `09871c003cd6f628e6aa73815d4408c4866d8599`, the remote policy job passed 633 of 634 process checks, including all eight artifact inspection cases and all eight research gate shell cases.
+The remaining aggregate case exposed missing permission for skipped dynamic shard names; the repair limits pattern-based skips to independently classified research candidates.
+Reviewer compatibility passed 74 of 75 cases; compact fixture JSON repairs the existing generated-context boundary without changing snapshot limits or assertions.
+See [planning snapshot formatting](../../Gotchas/Ci/Testing/PlanningSnapshotFormatting.md).
 Current-head PR CI, configured approval and native merge-group acceptance remain pending.
 No live speed measurement or successful research-only queue candidate is claimed.

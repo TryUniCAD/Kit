@@ -2456,9 +2456,10 @@
       "Source": "Documentation/Changes/Ci/DecodingResearchQueue.md",
       "Branch": "feat/decoding-research-ci-20261204",
       "Exit": "Trusted complete candidate classification selects syntax and artifact smoke checks only for allowlisted decoding research; mixed and unverified changes retain full acceptance; process policy evidence and current-head CI and configured approval",
-      "Blocker": "Native project status and assignee synchronization unavailable because credential lacks read:project; current-head PR evidence and merge-group acceptance pending",
+      "Blocker": "PR467 current-head CI and review pending; first preflight found style and dynamic shard skip defects, plus an indented planning fixture exceeding the snapshot limit. Native project sync lacks read:project. Queue acceptance remains deferred",
       "Resource": "No native CAD host claimed",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467"
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
+      "Verification": "At 09871c003cd6f628e6aa73815d4408c4866d8599 the remote CI policy job passed 633 of 634 cases and reviewer compatibility passed 74 of 75; repair retains all assertions and snapshot limits"
     }
   ],
   "Dependencies": {

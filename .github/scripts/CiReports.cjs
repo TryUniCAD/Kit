@@ -73,7 +73,9 @@ async function ReadReports(Github, Context, Refs, Workflows, Gate) {
     )
       continue;
     Seen.add(Check.id);
-    const AllowedSkip = Spec.skip?.includes(Check.name);
+    const AllowedSkip =
+      Spec.skip?.includes(Check.name) ||
+      Spec.skipMatching?.some((Pattern) => Pattern.test(Check.name));
     Rows.push({
       name: Check.name,
       workflow: Run.workflow,
@@ -217,7 +219,9 @@ async function NewJobFailure(Github, Context, Gate, Run, Spec) {
       if (
         Job.status !== "completed" ||
         Job.conclusion === "success" ||
-        (Job.conclusion === "skipped" && Spec.skip?.includes(Job.name))
+        (Job.conclusion === "skipped" &&
+          (Spec.skip?.includes(Job.name) ||
+            Spec.skipMatching?.some((Pattern) => Pattern.test(Job.name))))
       )
         continue;
       Gate.jobFailure = true;

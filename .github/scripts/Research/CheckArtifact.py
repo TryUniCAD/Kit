@@ -2,7 +2,7 @@ import ast as SyntaxTree
 import json as JsonCodec
 
 
-# research files need syntax and executable checks without running their code or CAD loaders
+# research files need syntax and executable checks without running their code or cad loaders
 def CheckArtifact(SourcePath):
     if SourcePath.is_symlink():
         raise ValueError(f"Research artifact cannot be a symbolic link: {SourcePath}")
