@@ -43,7 +43,9 @@ def CheckReference(TmpPath: FilePath, SplitName: str, CaseCount: int) -> None:
         Receipt["manifest_sha256"] == ShaDigest(ManifestPath.read_bytes()).hexdigest()
     )
     assert Receipt == {
-        Key: Value for Key, Value in Frozen.items() if Key != "expectations"
+        FieldName: Value
+        for FieldName, Value in Frozen.items()
+        if FieldName != "expectations"
     }
     for SourcePin in Receipt["source_pins"]:
         SourcePath = SourceRoot / SourcePin["path"]

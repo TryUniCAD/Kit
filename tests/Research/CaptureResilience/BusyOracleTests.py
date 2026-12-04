@@ -2,6 +2,7 @@ import json as JsonCodec
 import subprocess as Subprocess
 import sys as System
 from pathlib import Path as FilePath
+from typing import cast as CastValue
 
 from tests.Research.SupervisorClient import FixtureJob, KRepoRoot, SessionHost
 
@@ -52,7 +53,8 @@ def AssertParked(Harness: SessionHost, Attempt: int) -> None:
     ), Observed
     Evidence = Harness.ReadResult("capture:busy")
     assert (
-        Evidence["receipt"]["exit_status"] == 73 and Evidence["result"] is None
+        CastValue(dict[str, object], Evidence["receipt"])["exit_status"] == 73
+        and Evidence["result"] is None
     ), Evidence
     _ = Harness.RunIdle(IdleSeconds=0.25)
     assert Harness.ReadJob("capture:busy")["attempts"] == Attempt
@@ -87,7 +89,9 @@ def CheckBusyBudget(TmpPath: FilePath) -> None:
         ), Observed
         Expected = 0 if ModeName == "busy" else 1
         Evidence = Harness.ReadResult("capture:busy")
-        assert Evidence["receipt"]["exit_status"] == Expected
+        assert (
+            CastValue(dict[str, object], Evidence["receipt"])["exit_status"] == Expected
+        )
         if ModeName == "busy-fault":
             assert "exit 19" in str(Evidence["stderr_tail"])
 

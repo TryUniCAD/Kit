@@ -6,4 +6,4 @@ The scalar collector did not record either region's boundaries or the extrusion'
 
 Keep these cases withheld. Record the complete region, contour and support-face boundary geometry, then match the selected feature profile to the authored circle before changing verification. Do not accept an arbitrary count, replace one with two, or infer native acceptance from a correct whole-sketch section area. Preserve every remaining geometry, feature, edit, reopen and control gate.
 
-[Evidence and collector procedure](../../../../../re/CadCampaign20261204/ProfileRegions/README.md) records 17 preserved native readings, source hashes and the required qualification steps. Collector instrumentation is not yet a qualified verification rule.
+[Evidence and collector procedure in companion semantic PR #476](https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/ProfileRegions/README.md) records 17 preserved native readings, source hashes and the required qualification steps. Collector instrumentation is not yet a qualified verification rule.

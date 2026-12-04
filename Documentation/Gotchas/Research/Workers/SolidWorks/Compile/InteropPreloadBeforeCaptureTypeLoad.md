@@ -15,6 +15,6 @@ The original exception did not expose its loader exceptions, so its precise
 inner cause remains unproven. This bounded comparison establishes the successful
 audit configuration. It does not establish a native lifecycle or geometry fix.
 
-[Failure evidence](../../../../../re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/Receipt.json)
-and [successful audit](../../../../../re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt2/Receipt.json)
+[Failure evidence](../../../../../../re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/Receipt.json)
+and [successful audit](../../../../../../re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt2/Receipt.json)
 retain separate hashes and outcomes.

@@ -9,6 +9,6 @@ Use a three-way merge from the common ancestor. Retain the `contours` reading,
 The existing recursive source inventories must include both reader files before
 compiling or freezing a new capture. Retain old source receipts unchanged.
 
-[Source inventory](../../../../../re/CadCaptureDelivery20261204/CompileSourcePins.json)
+[Source inventory](../../../../../../re/CadCaptureDelivery20261204/CompileSourcePins.json)
 records the combined compile set. Compilation or preparation does not establish
 native geometry or lifecycle acceptance.
