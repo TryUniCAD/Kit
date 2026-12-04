@@ -83,3 +83,7 @@ See [assignee identifier migration](../../../Gotchas/Planning/GitHubAssigneeNode
 The native preflight passed at composite revision `d86620fc5070423e089d08db4a3eb36d8d008ff8`.
 It measured one healthy control on SOLIDWORKS API build `34.4.1`, with zero retained documents.
 The campaign record distinguishes completed execution, passing measurements, failing semantics and unperformed publication gates.
+
+## Conflict repair on 4 December 2026
+
+Integrated main `8c1b6e8c5aee5a0190730d8507cdb34f1739e17b`, preserving both planning histories and the original bounded implementation. Refreshed the live PR inventory and regenerated all planning views from the combined sources. The UTF-8 generation and deterministic freshness check passed. Native project Status, Agent, Runner and delivery were synchronized and read back. No local tests or fresh CAD qualification were run for this planning repair. Current-head remote CI and configured review remain required; merge-group acceptance is deferred pending an administrator merge request.

@@ -1,0 +1,59 @@
+{
+  "setup_seconds": 0.03895479202037677,
+  "total_seconds": 9.822915917029604,
+  "batches": [
+    {
+      "format": "solidworks",
+      "inputs": 5,
+      "exit_code": 0,
+      "seconds": 5.634629,
+      "command": [
+        "/private/tmp/KitOfflineTools20261203/bin/kit",
+        "research",
+        "--offline",
+        "--root",
+        "${checkout}",
+        "solidworks",
+        "--batch",
+        "--asset",
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PINZA DE COMPRESOR.SLDPRT",
+        "--asset",
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE INFERIOR.SLDPRT",
+        "--asset",
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE SUPERIOR.SLDPRT",
+        "--asset",
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE LEVA.SLDPRT",
+        "--asset",
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ABRAZADERA DE CUBIERTA DE TURBINA.SLDPRT",
+        "--output",
+        "${benchmark}/solidworks"
+      ]
+    },
+    {
+      "format": "fusion",
+      "inputs": 5,
+      "exit_code": 0,
+      "seconds": 9.780938,
+      "command": [
+        "/private/tmp/KitOfflineTools20261203/bin/kit",
+        "research",
+        "--offline",
+        "--root",
+        "${checkout}",
+        "fusion",
+        "--asset",
+        "re/Fusion/Study/output-7230965e9265/depth07_a.f3d",
+        "--asset",
+        "re/Fusion/Study/output-7230965e9265/depth07_b.f3d",
+        "--asset",
+        "re/Fusion/Study/output-7230965e9265/depth07_return.f3d",
+        "--asset",
+        "re/Fusion/Study/output-7230965e9265/depth13.f3d",
+        "--asset",
+        "re/Fusion/Study/output-7230965e9265/depth29.f3d",
+        "--output",
+        "${benchmark}/fusion"
+      ]
+    }
+  ]
+}
