@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "01362ce387eafe61bfba9d3ac9ebabb45e90bd7e5ab76bc03cba0b434e7cc591",
+  "files": {
+    "Replay.json": {
+      "sha256": "8fc51c49ae5eeae132a968c788acea4650e48588ce1e986077e04c1c1ff48a36",
+      "bytes": 5949409
+    }
+  },
+  "production_revision": "986fd63ec6ebd3cb8aef19a07de56210b4ddd1a8",
+  "comparisons": 80,
+  "passed": 80,
+  "stale_partitions_rejected": 20,
+  "native_application_started": false
+}

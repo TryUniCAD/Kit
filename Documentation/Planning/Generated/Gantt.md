@@ -207,6 +207,8 @@ flowchart LR
   A14 --> SolidWorksCatalogueResident
   SolidWorksResidentReader --> SolidWorksCatalogueResident
   SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
+  SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
+  A14 --> SavedEditReaderRepair
   SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
 ```

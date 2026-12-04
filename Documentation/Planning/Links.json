@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-04",
-  "MainRevision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
+  "MainRevision": "3f01994a50d643e08ce4ff7d1cc607d265cfbd7a",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2475,11 +2475,11 @@
       "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksResidentReader.md",
       "Branch": "codex/solidworks-resident-reader",
       "Exit": "Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates",
-      "Blocker": "Conflict repair integrates main 8c1b6e8c5aee5a0190730d8507cdb34f1739e17b and regenerates combined planning sources; fresh current-head hosted CI and configured review pending; queue acceptance remains deferred because verified requester Stephen316 has write permission and repository policy requires an administrator merge request",
+      "Blocker": "Bounded delivery merged at d3430fa4d61ada0138ab85e0177536bb576bec3a; broader acceptance requirements remain as recorded",
       "ExternalResource": "No native oracle required",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/461",
       "Verification": "18 distinct resident and existing compatibility CLI/process cases passed across retained runs; isolated no-API retry preserves legacy assertions; one owned interpreter across8+2 original cases with identical document hashes and one initialization; process and lifetime evidence in re/automation/Acceptance/ResidentReader20261203; final client reentry/shutdown and hosted current-head gates pending",
-      "History": "https://github.com/TryUniCAD/Kit/blob/3f01994a50d643e08ce4ff7d1cc607d265cfbd7a/Documentation/Planning/Links.json#L2373"
+      "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
     },
     {
       "Id": "SolidWorksSerialTen",
@@ -2495,23 +2495,11 @@
       "Source": "Documentation/Changes/Research/Automation/SolidWorksSerialTen.md",
       "Branch": "codex/solidworks-ten-report-20261203",
       "Exit": "Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes",
-      "Blocker": "Fresh current-head CI and configured review required after integrating d3430fa4d61ada0138ab85e0177536bb576bec3a; broader qualification and native queue acceptance remain separate",
+      "Blocker": "Bounded delivery merged at 2fa6359ee45503036edca9e45bc1b53b56ed593f; broader acceptance requirements remain as recorded",
       "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/463",
       "Verification": "At 1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5 all 10 serial executions finished; 20 generated candidates passed native semantic/edit/reopen comparison, 20 native-built controls failed saved-edit reader semantics, 40 edit/save/reopen cycles completed, all 10 control pairs healthy; one reader PID, one initialization, 10 requests, exit 0; all 20 failed controls trace to BODY_MATCH; archive and source attestation in re/solidworks/measurements/2026/SerialTen20261203",
-      "ConflictRepair": {
-        "BaseRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
-        "PreviousHead": "9e41e90fe7bd85927d1aac63db37ebaaf73ac81a",
-        "Evidence": "re/solidworks/measurements/2026/SerialTen20261203/ConflictRepairs.json"
-      },
-      "ProjectSynchronization": {
-        "Date": "2026-12-04",
-        "Project": "https://github.com/orgs/TryUniCAD/projects/1",
-        "Status": "In Progress",
-        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
-        "Runner": "OpenAI",
-        "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
-      }
+      "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
     },
     {
       "Id": "SolidWorksCatalogueResident",
@@ -2536,6 +2524,25 @@
       "History": "re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json"
     },
     {
+      "Id": "SavedEditReaderRepair",
+      "Name": "Repair native saved blind prism reader",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A14"
+      ],
+      "Source": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md",
+      "Branch": "codex/solidworks-saved-edit-fix-20261203",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/464",
+      "Exit": "Full contract and unresolved scope retained in History",
+      "Verification": "Source bound measurements retained in History; no new native acceptance",
+      "Blocker": "Current head CI and review required; queue acceptance remains separate",
+      "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
+    },
+    {
       "Id": "SolidWorksDesktopReaderWriterBatch",
       "Name": "Batch native builds and fresh reopens",
       "Status": "active",
@@ -2550,7 +2557,7 @@
       "Branch": "codex/solidworks-reader-writer-batching",
       "Exit": "Matched timings, edit receipts and owned exits",
       "ExternalResource": "Licensed Windows desktop",
-      "Verification": "Measured timings and handoff: re/automation/Acceptance/DesktopReaderWriter20261204",
+      "Verification": "10/10 at 104.0/h, two live handoffs; re/automation/Acceptance/DesktopReaderWriter20261204",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"
     }

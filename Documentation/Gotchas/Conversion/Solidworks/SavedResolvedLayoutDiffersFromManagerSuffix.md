@@ -7,7 +7,7 @@ that word is zero. Its resolved feature graph ends immediately after the roots.
 Its active partition also has no `BODY_MATCH` attribute.
 
 Select the saved feature layout independently of the manager suffix. In the
-suffix-free saved lane, require the matching owned `ATOM_ID_2001` and
+saved blind-prism lane, require the matching owned `ATOM_ID_2001` and
 `LAST_BODY_MODIFYING_FEATURE_ID` attributes and the complete prism boundary
 check before binding a partition. If `BODY_MATCH` exists, verify it against the
 archive match words. [Saved partition atom IDs can repeat](SavedPartitionAtomIdsCanRepeat.md)
