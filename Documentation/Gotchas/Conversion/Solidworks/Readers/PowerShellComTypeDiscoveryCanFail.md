@@ -17,5 +17,6 @@ Keep native member calls inside compiled code that uses the installed interop in
 Return plain dictionaries to PowerShell for receipt handling.
 Record the actual native retry result before claiming that compilation repaired application behavior.
 Preserve the failed receipt and verify owned-process cleanup.
+The typed retry completed with exit code zero and recorded all requested inventories for the bound source.
 
 The [probe finding](../../../../../re/solidworks/CatalogueEvidence/GeneratedKeywordName.md#first-probe-failure-and-repair) records the failed script revision and receipt identity.

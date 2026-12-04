@@ -13,6 +13,9 @@ The bound native traversal contains no node with that name.
 
 This discrepancy does not establish that the capture missed a feature or that the reader should discard the object.
 The reader preserves the original keyword attributes under `FeatureStep.attributes.native_properties`.
+The native probe reproduced the capture's 25 unique feature names and types.
+Neither UI pane contained the generated label, and the only configuration reported no exploded views.
+This evidence applies to the bound source only.
 
 ## Workaround and limits
 
