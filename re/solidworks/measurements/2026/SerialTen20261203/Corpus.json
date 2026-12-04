@@ -1,0 +1,18 @@
+{
+  "assets": [
+    {
+      "capture_authorship": "kit_generated",
+      "format": "sldprt",
+      "git_blob": "7d90ae1c20b5dae4bb7f184262cdb68f80858cc3",
+      "kind": "native",
+      "path": "re/solidworks/measurements/2026/AutomationSemantics/Acceptance703/Writer/reconstruction.SLDPRT",
+      "prefix_hex": "ec6e23860000000464d8004514000600",
+      "producer": "kit",
+      "sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+      "size_bytes": 9659,
+      "split": "discovery"
+    }
+  ],
+  "manifest_version": 1,
+  "source_revision": "1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5"
+}

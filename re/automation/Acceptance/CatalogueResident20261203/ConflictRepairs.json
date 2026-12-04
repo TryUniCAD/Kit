@@ -207,5 +207,49 @@
     }
   },
   "Resolution": "Retain the current main records and complete linked history; keep the catalogue or campaign scope separate; regenerate views from combined source records",
-  "ReaderResolution": "Every incoming reader file equals the verified PR461 reader source at 5f9d11061147740aa32c96516c3e9cf2fdee32cc; retain the PR462 extension with inference scope, custody, memory callbacks and process group cleanup"
+  "ReaderResolution": "Every incoming reader file equals the verified PR461 reader source at 5f9d11061147740aa32c96516c3e9cf2fdee32cc; retain the PR462 extension with inference scope, custody, memory callbacks and process group cleanup",
+  "LaterRepairs": [
+    {
+      "PreviousHead": "8ba26adf45017239bea450c91922917cc50fc85b",
+      "IntegratedBase": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+      "PreviousTaskRecord": {
+        "Id": "SolidWorksCatalogueResident",
+        "Name": "Share the resident reader across automatic SOLIDWORKS catalogue workers",
+        "Status": "active",
+        "Owner": "Stephen316",
+        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+        "Runner": "OpenAI",
+        "Area": "SOLIDWORKS",
+        "Dependencies": [
+          "A14",
+          "SolidWorksResidentReader",
+          "SolidWorksNativeSemanticRepair"
+        ],
+        "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md",
+        "Branch": "codex/solidworks-catalogue-resident",
+        "Exit": "One reader across catalogue rescans and capture decodes, receipt and output parity, cleanup and current combined workflow evidence",
+        "Blocker": "Fresh current-head CI and configured review required after integrating d3430fa4d61ada0138ab85e0177536bb576bec3a; broader qualification and native queue acceptance remain separate",
+        "ExternalResource": "Task owner alone uses the existing exclusive SOLIDWORKS oracle ownership protocol",
+        "History": "re/automation/Acceptance/CatalogueResident20261203/TaskRecordHistory.json",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/462",
+        "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhORLaE",
+        "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+        "Verification": "681691cbe: 8 fresh native cases/70 archives; 9fe5a9f61: all13 reader process checks including8rescan parity jobs; 519bae0d: 8newcontroller decode jobs/70ordinarySDKparities, preserved prior receipts, same reader and cleanEOF; 575 missing recipes/10unresolved entries remain; evidence re/automation/Acceptance/CatalogueResident20261203",
+        "ConflictRepair": {
+          "BaseRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+          "PreviousHead": "55ed3df84f9614b3b08dd75c462d49ed65aac7a4",
+          "Evidence": "re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json"
+        },
+        "ProjectSynchronization": {
+          "Date": "2026-12-04",
+          "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+          "Status": "In Progress",
+          "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+          "Runner": "OpenAI",
+          "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+        }
+      },
+      "Resolution": "Preserve all current main scope records; retain the complete owned task contract and prior verification here while keeping the planning index within the existing complete-source limit"
+    }
+  ]
 }

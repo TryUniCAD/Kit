@@ -78,3 +78,7 @@ Also removed the verifier's two unused imports and documented the expected proce
 Integrated main `d3430fa4d61ada0138ab85e0177536bb576bec3a` after the resident-reader delivery merged. Preserved the current main planning records and this PR's separate bounded scope. Complete earlier observations and conflict dispositions are retained in `re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json`. Regenerated planning views are verified against the combined sources; no fresh native CAD qualification is claimed. Current-head remote CI and configured review remain required.
 
 Incoming reader files exactly match the previously integrated resident-reader revision `5f9d11061147740aa32c96516c3e9cf2fdee32cc`. The resolution retains the catalogue extension, inference ownership checks, request deadlines, memory callbacks and process-group cleanup, together with the resident session contract and both command-line guide sections.
+
+## Integration after PR463 merged
+
+Integrated main `2fa6359ee45503036edca9e45bc1b53b56ed593f` after the serial campaign merged, preserving its bounded records and this PR's separate scope. `re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json` retains every previous task field, contract, revision, measurement and unresolved requirement. The planning index links that complete record and stays within the unchanged review source limit. Generated views are rebuilt from the combined sources. The implementation and acceptance gates are unchanged; fresh current-head CI and configured review remain required.

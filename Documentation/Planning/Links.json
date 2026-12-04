@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-04",
-  "MainRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+  "MainRevision": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2396,6 +2396,36 @@
       }
     },
     {
+      "Id": "SolidWorksSerialTen",
+      "Name": "Ten serial reader writer native research runs",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A14"],
+      "Source": "Documentation/Changes/Research/Automation/SolidWorksSerialTen.md",
+      "Branch": "codex/solidworks-ten-report-20261203",
+      "Exit": "Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes",
+      "Blocker": "Fresh current-head CI and configured review required after integrating d3430fa4d61ada0138ab85e0177536bb576bec3a; broader qualification and native queue acceptance remain separate",
+      "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/463",
+      "Verification": "At 1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5 all 10 serial executions finished; 20 generated candidates passed native semantic/edit/reopen comparison, 20 native-built controls failed saved-edit reader semantics, 40 edit/save/reopen cycles completed, all 10 control pairs healthy; one reader PID, one initialization, 10 requests, exit 0; all 20 failed controls trace to BODY_MATCH; archive and source attestation in re/solidworks/measurements/2026/SerialTen20261203",
+      "ConflictRepair": {
+        "BaseRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+        "PreviousHead": "9e41e90fe7bd85927d1aac63db37ebaaf73ac81a",
+        "Evidence": "re/solidworks/measurements/2026/SerialTen20261203/ConflictRepairs.json"
+      },
+      "ProjectSynchronization": {
+        "Date": "2026-12-04",
+        "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+        "Status": "In Progress",
+        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+        "Runner": "OpenAI",
+        "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+      }
+    },
+    {
       "Id": "SolidWorksCatalogueResident",
       "Name": "Share the resident reader across automatic SOLIDWORKS catalogue workers",
       "Status": "active",
@@ -2410,27 +2440,12 @@
       ],
       "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md",
       "Branch": "codex/solidworks-catalogue-resident",
-      "Exit": "One reader across catalogue rescans and capture decodes, receipt and output parity, cleanup and current combined workflow evidence",
-      "Blocker": "Fresh current-head CI and configured review required after integrating d3430fa4d61ada0138ab85e0177536bb576bec3a; broader qualification and native queue acceptance remain separate",
       "ExternalResource": "Task owner alone uses the existing exclusive SOLIDWORKS oracle ownership protocol",
-      "History": "re/automation/Acceptance/CatalogueResident20261203/TaskRecordHistory.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/462",
-      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhORLaE",
-      "Project": "https://github.com/orgs/TryUniCAD/projects/1",
-      "Verification": "681691cbe: 8 fresh native cases/70 archives; 9fe5a9f61: all13 reader process checks including8rescan parity jobs; 519bae0d: 8newcontroller decode jobs/70ordinarySDKparities, preserved prior receipts, same reader and cleanEOF; 575 missing recipes/10unresolved entries remain; evidence re/automation/Acceptance/CatalogueResident20261203",
-      "ConflictRepair": {
-        "BaseRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
-        "PreviousHead": "55ed3df84f9614b3b08dd75c462d49ed65aac7a4",
-        "Evidence": "re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json"
-      },
-      "ProjectSynchronization": {
-        "Date": "2026-12-04",
-        "Project": "https://github.com/orgs/TryUniCAD/projects/1",
-        "Status": "In Progress",
-        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
-        "Runner": "OpenAI",
-        "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
-      }
+      "Exit": "Full contract and unresolved scope retained in History",
+      "Verification": "Source bound measurements retained in History; no new native acceptance",
+      "Blocker": "Current head CI and review required; queue acceptance remains separate",
+      "History": "re/automation/Acceptance/CatalogueResident20261203/ConflictRepairs.json"
     }
   ],
   "Dependencies": {
