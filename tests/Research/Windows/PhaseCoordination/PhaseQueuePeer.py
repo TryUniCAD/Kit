@@ -7,7 +7,7 @@ from time import monotonic as ClockTime, sleep as PausePeer
 
 
 # a disposable acknowledged peer supplies real process readiness and exit
-def RunPeer() -> None:
+def RunPeer() -> int:
     ReadyPath = FilePath(Arguments[1])
     _ = ReadyPath.write_text(str(GetPid()), encoding="ascii")
     GatePath = FilePath(Arguments[2]) if Arguments[2] else None
@@ -16,7 +16,17 @@ def RunPeer() -> None:
         if ClockTime() >= Deadline:
             raise TimeoutError("phase peer gate did not open")
         PausePeer(0.01)
+    GroupName, PhaseName = ReadyPath.stem.rsplit("-", 1)
+    Baseline = ReadyPath.with_name(GroupName + ".baseline")
+    Outcome = Arguments[3]
+    if PhaseName == "first":
+        _ = Baseline.write_text(str(GetPid()), encoding="ascii")
+    elif Outcome == "changed":
+        _ = Baseline.write_text("changed", encoding="ascii")
+    else:
+        assert Baseline.read_text(encoding="ascii").isdigit()
+    return 0 if Outcome == "success" else 3
 
 
 if __name__ == "__main__":
-    RunPeer()
+    raise SystemExit(RunPeer())

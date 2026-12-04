@@ -17,10 +17,15 @@ class QueueSession:
 
     # a real child holds the slot until its explicit filesystem gate opens
     def RunPhase(
-        self, GroupName: str, PhaseName: str, GatePath: FilePath | None = None
+        self,
+        GroupName: str,
+        PhaseName: str,
+        GatePath: FilePath | None = None,
+        Outcome: str = "success",
     ) -> None:
         Processes = ImportModule("EncoderRoundTrip.DesktopProcess")
         ReadyPath = self.RootPath / f"{GroupName}-{PhaseName}.ready"
+        ReadyPath.unlink(missing_ok=True)
         PeerPath = FilePath(__file__).with_name("PhaseQueuePeer.py")
 
         # controlled peers retain the production launch and ownership boundaries
@@ -32,6 +37,7 @@ class QueueSession:
                     str(PeerPath),
                     str(ReadyPath),
                     str(GatePath or ""),
+                    Outcome,
                 ],
                 self.RootPath,
             )
@@ -41,8 +47,10 @@ class QueueSession:
         with self.Capacity.admit_phase(
             GroupPath, PhaseName, LaunchPeer, file_count=1
         ) as (_, Process):
-            RunOwned(self.Capacity, Process, ReadyPath)
-            self.Capacity.phase_finished(GroupPath, PhaseName, True)
+            ExitCode = RunOwned(
+                self.Capacity, Process, ReadyPath, 0 if Outcome == "success" else 3
+            )
+            self.Capacity.phase_finished(GroupPath, PhaseName, ExitCode == 0)
 
     # marker waiting remains available on the scenario session
     def AwaitMarker(self, NameValue: str) -> None:
@@ -72,11 +80,15 @@ def AwaitReady(Capacity: Any, Process: Any, ReadyPath: FilePath) -> None:
 
 
 # every probe confirms exit before releasing the real admission lane
-def RunOwned(Capacity: Any, Process: Any, ReadyPath: FilePath) -> None:
+def RunOwned(
+    Capacity: Any, Process: Any, ReadyPath: FilePath, ExpectedCode: int
+) -> int:
     Capacity.track(Process, "work")
     try:
         AwaitReady(Capacity, Process, ReadyPath)
-        assert Process.wait(timeout=25) == 0
+        ExitCode = Process.wait(timeout=25)
+        assert ExitCode == ExpectedCode
+        return ExitCode
     finally:
         try:
             if Process.poll() is None:
