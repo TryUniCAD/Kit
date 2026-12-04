@@ -1670,7 +1670,21 @@ Use `--record-recovery` on the original campaign to retain the evidence needed f
 Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
 Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
 
-
 ## A08-CATALOGUE-PHASE-COORDINATION
 
-Status: active. Owner: Codex catalogue phase-coordination agent on `codex/catalogue-phase-coordination`. Scope: bounded ready-phase handoff inside staggered catalogue capture, without changing resource or native acceptance guards. Dependencies: PR 474 and PR 475, with the parent retaining exclusive licensed oracle ownership. Delivery: [PR 479](https://github.com/TryUniCAD/Kit/pull/479). Exit: meaningful owned-process ordering checks, current-head CI and configured review, then complete matched-case native timing. Six real controlled-process checks passed without CAD, including verifier retry and recapture. Parent-owned CD7 at combined source `afe218a4acfb8d41648e53cae29eb596457fc7af` freshly verified all 12 native cases in 740.32137 seconds of complete wrapper time, with all 12 decodes unresolved and the programme blocked. No matched throughput improvement is established. Shared resource profiles and parked prewarming are deferred.
+Task `A08-CATALOGUE-PHASE-COORDINATION` is complete at its bounded scheduling scope.
+Owner: Stephen316 through Codex on `codex/catalogue-phase-coordination`.
+Dependencies: PR #474 desktop admission and PR #475 group recovery.
+Delivery is [PR #479](https://github.com/TryUniCAD/Kit/pull/479).
+Scope: atomic verifier intent, bounded verifier priority, author opportunities, cancellation, retry and changed-baseline recapture.
+The exit requires real process ordering, native qualification, matched-case timing/resource evidence, current PR CI and configured review.
+Six actual Windows peer-process scenarios pass. CD7 records four author and four verifier grants, seven bounded waits and no remaining intents.
+Combined source `afe218a4acfb8d41648e53cae29eb596457fc7af` completes all 12 fresh-native samples and 106 archives in 740.32137 seconds.
+The matched ceiling-one reference completes the same 12 cases and 106 archives in 840.1841254 seconds.
+Its source `e5f8533b83800f9ffaef38648a9c275c27f0fe58` adds diagnostic cleanup only; case grouping and reader semantics are unchanged.
+Both commands retain unresolved decodes, blocked outcomes, confirmed owned exits and zero supervisor failures.
+One observation per configuration establishes neither an isolated priority speedup nor a median, optimum or automatic default.
+The [change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueReadyPhaseCoordination.md) records exact receipts and limitations.
+Source `626a0c0cedec2c41d7f438d37cec6fb937d9d1f8` passed applicable PR checks and configured approval [6198338779](https://github.com/TryUniCAD/Kit/pull/479#pullrequestreview-6198338779).
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
+Broad PR #474 optimization, default integration, portable semantics and native conversion acceptance remain open.
