@@ -1645,11 +1645,15 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 ## A04-CatalogueNativeEvidence — bound catalogue source observations
 
 Codex `/root/fix_native_evidence_binding` owns the bounded research transport repair on `codex/native-capture-evidence-binding`.
-Status is active; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
+Status is complete at the bounded evidence-transport scope; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
 Dependencies are the accepted native capture receipt, published report, selected bundle and source hashes.
 The root task owns the desktop oracle; this child performs offline replay only.
-Project item `PVTI_lADOFJcHKs4BtfoKzhOh_zs` is In Progress with the assigned agent and OpenAI runner.
+Project item `PVTI_lADOFJcHKs4BtfoKzhOh_zs` records this bounded child with the assigned agent and OpenAI runner.
 Scope: stage the report, bind case and archive identities, expose bounded name/depth comparisons and retain every unproven acceptance requirement.
 The exit requires revision-bound real worker process coverage, fresh capture artifact replay, current PR CI and configured review.
 The [change entry](../../Changes/Research/Readers/Catalogue/CatalogueNativeEvidenceBinding.md) and [evidence record](../../../re/solidworks/CatalogueEvidence/Findings.md) retain the limits.
 B02–B05 and all unsupported native semantics remain open; no production support boundary changes.
+
+The source-fingerprinted replay covers 24 bundles and 223 archives, preserving all discrepancies and qualification gaps.
+Source `e87ffc717d1a39bd720fd67977883f240fa8e178` passed all applicable PR checks and configured approval [6195371472](https://github.com/TryUniCAD/Kit/pull/471#pullrequestreview-6195371472).
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.

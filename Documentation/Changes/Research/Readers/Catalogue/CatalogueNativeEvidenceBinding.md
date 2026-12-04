@@ -47,3 +47,9 @@ Two additional cases retain ambiguous names and contradictory primary depths as 
 The contract fixture explicitly has no independent native qualification.
 Actual capture replay results are recorded in the [research evidence](../../../../../re/solidworks/CatalogueEvidence/Findings.md).
 Remote PR CI, configured review and merge-group acceptance remain separate requirements.
+
+## Bounded completion record
+
+The owning automation register records the satisfied bounded exit and exact approved implementation revision.
+The completion audit preserves broader semantic, native conversion and queue acceptance requirements.
+Final documentation-head CI and configured review precede project closure.
