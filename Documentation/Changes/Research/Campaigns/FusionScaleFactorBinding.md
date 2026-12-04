@@ -8,4 +8,4 @@ The existing verifier still requires a uniform feature at the origin, the exact 
 
 Evidence: job `082e4b3ce3df1aa1fe6cd791e36b7ca8`, source `44b4e49cb2286c83aca7c4df26aea728eaa3df74`, report SHA-256 `d728d60f57fe537ab5c834f2b3cbea9de360e4b8d4faaf68401a43de07e86d96`.
 
-See [the named-input gotcha](../../../Gotchas/Research/Workers/Verification/FusionScaleNamedInputExpression.md) and [Autodesk's scale sample](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/scaleFeatures_add_Sample.htm).
+See [the named-input gotcha](../../../Gotchas/Research/Workers/Verification/Fusion/FusionScaleNamedInputExpression.md) and [Autodesk's scale sample](https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/scaleFeatures_add_Sample.htm).

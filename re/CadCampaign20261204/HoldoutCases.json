@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:revolve:cut-revolve"
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:revolve:two-direction-revolve"
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:revolve:midplane-revolve"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "scopes": [
+    {
+      "scope_id": "sw:family:sketchlines:corner-rectangle",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcV3s",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:sketchlines:corner-rectangle \u00b7 Sketch linear geometry / Corner rectangle",
+        "Scope ID": "sw:family:sketchlines:corner-rectangle",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Status": "In Progress",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:sketchdimensions:diameter-dimension",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcWsM",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:sketchdimensions:diameter-dimension \u00b7 Sketch dimensions / Diameter dimension",
+        "Scope ID": "sw:family:sketchdimensions:diameter-dimension",
+        "Status": "In Progress",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:cut-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXk4",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:extrude:cut-extrude \u00b7 Extrusion family / Cut extrude",
+        "Status": "In Progress",
+        "Scope ID": "sw:family:extrude:cut-extrude",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:thin-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXpA",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:extrude:thin-extrude \u00b7 Extrusion family / Thin extrude",
+        "Scope ID": "sw:family:extrude:thin-extrude",
+        "Status": "In Progress",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:two-direction-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXqw",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:extrude:two-direction-extrude \u00b7 Extrusion family / Two direction extrude",
+        "Scope ID": "sw:family:extrude:two-direction-extrude",
+        "Status": "In Progress",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:midplane-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXs4",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:extrude:midplane-extrude \u00b7 Extrusion family / Midplane extrude",
+        "Scope ID": "sw:family:extrude:midplane-extrude",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Status": "In Progress",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:offset-start-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXvU",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:extrude:offset-start-extrude \u00b7 Extrusion family / Offset start extrude",
+        "Scope ID": "sw:family:extrude:offset-start-extrude",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:up-to-geometry-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXwE",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:extrude:up-to-geometry-extrude \u00b7 Extrusion family / Up to geometry extrude",
+        "Scope ID": "sw:family:extrude:up-to-geometry-extrude",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:revolve:cut-revolve",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXx4",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:revolve:cut-revolve \u00b7 Revolution family / Cut revolve",
+        "Scope ID": "sw:family:revolve:cut-revolve",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:revolve:two-direction-revolve",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcX44",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:revolve:two-direction-revolve \u00b7 Revolution family / Two direction revolve",
+        "Scope ID": "sw:family:revolve:two-direction-revolve",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Status": "In Progress",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:revolve:midplane-revolve",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcX5Y",
+      "fields": {
+        "null": null,
+        "Title": "sw:family:revolve:midplane-revolve \u00b7 Revolution family / Midplane revolve",
+        "Scope ID": "sw:family:revolve:midplane-revolve",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    }
+  ],
+  "delivery_handoff": {
+    "observed_at": "2026-12-04T22:22:40.210138+00:00",
+    "semantic_pr": "https://github.com/TryUniCAD/Kit/pull/476",
+    "capture_pr": "https://github.com/TryUniCAD/Kit/pull/477",
+    "native_authorization": "withdrawn; no experiments authorized",
+    "historical_rows_preserved": true,
+    "completed_feature_families": 0
+  }
+}
