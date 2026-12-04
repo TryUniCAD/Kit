@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "b0dc834bba5f3ca478b2c1d4030cf49d2f7a1549b1410dabc62b4ffaf98984f1",
+  "files": {
+    "Catalogues.json": {
+      "sha256": "2d103e733dc63fbec84fe82ab015a48c05e7f0e94351c82af14418bbef424ef7",
+      "size": 122
+    },
+    "FileScope.json": {
+      "sha256": "b47a10452f607463a43ab02d7fcefefb0c44c3a7be1b97d72ced5847affac72e",
+      "size": 1578
+    },
+    "bb457171029fd821667fcc036088cda6ddc5590cb3ff8caef14ee1324a3f2aac.sldprt": {
+      "sha256": "bb457171029fd821667fcc036088cda6ddc5590cb3ff8caef14ee1324a3f2aac",
+      "size": 49228
+    },
+    "f5b9291ea52b1ede309ed7f89dbd38110e991b5f1ac38bad60edba9fa7bbd8b3.sldprt": {
+      "sha256": "f5b9291ea52b1ede309ed7f89dbd38110e991b5f1ac38bad60edba9fa7bbd8b3",
+      "size": 48707
+    },
+    "input.sldprt": {
+      "sha256": "0a586ffa0954d8fbf01d820246e9f17957c35752beea8543fed547da72165846",
+      "size": 50101
+    }
+  }
+}

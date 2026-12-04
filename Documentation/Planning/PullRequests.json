@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-04",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Preserve both dated planning histories during PR465 conflict repair; only PR461 merged state and PR465 delivery refs were refreshed here; other record observation dates remain intact",
+  "Purpose": "Three-way planning reconciliation for the second PR465 conflict repair; original record dates and both earlier histories retained; PR463 merged state and PR465 refs explicitly refreshed",
   "PullRequests": [
     {
       "number": 94,
@@ -2414,14 +2414,15 @@
       "headBranch": "codex/solidworks-resident-reader",
       "headSha": "a2f726a31c65022978a202d9ed49d9570751066e",
       "baseBranch": "main",
-      "baseSha": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
+      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
       "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T22:22:48Z",
+      "updatedAt": "2026-12-04T10:18:20Z",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/461",
       "mergeSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
-      "ObservationBoundary": "Merged state independently verified during PR465 conflict repair; original head observation retained separately"
+      "ObservationBoundary": "Merged state independently verified during PR465 conflict repair; original head observation retained separately",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/461"
     },
     {
       "number": 462,
@@ -2429,14 +2430,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/462",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-catalogue-resident",
-      "headSha": "0a120ef0e24c9d4252823582ecb346ab78adb8d3",
+      "headSha": "55ed3df84f9614b3b08dd75c462d49ed65aac7a4",
       "baseBranch": "main",
-      "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T23:56:17Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/462"
+      "updatedAt": "2026-12-04T09:50:55Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/462",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/462"
     },
     {
       "number": 463,
@@ -2444,14 +2446,17 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/463",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-ten-report-20261203",
-      "headSha": "1cd7f0652fea414fa89b043e4b876033121c130c",
+      "headSha": "9ce705c8a48e8e5a815ca18d793e63a09a3e1183",
       "baseBranch": "main",
-      "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
-      "state": "open",
+      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T23:24:05Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/463"
+      "updatedAt": "2026-12-04T09:53:38Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/463",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/463",
+      "mergeSha": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+      "ObservationBoundary": "Merged state and head independently verified during second PR465 conflict repair; original observations retained separately"
     },
     {
       "number": 464,
@@ -2459,14 +2464,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/464",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-saved-edit-fix-20261203",
-      "headSha": "3d7afd41c8c33d2022e47d75835f3cc6358feb67",
+      "headSha": "c61b835405435dff109846e0d7c05c70c1b41f31",
       "baseBranch": "main",
-      "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-03T23:58:55Z",
-      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/464"
+      "updatedAt": "2026-12-04T09:53:37Z",
+      "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/464",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/464"
     },
     {
       "number": 465,
@@ -2474,18 +2480,20 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/465",
       "author": "jdharcourt",
       "headBranch": "feat/offline-merged-decoder-replay-20261204",
-      "headSha": "d722576a7f6b9aea2a0aed1b094da9665a6d0d3e",
+      "headSha": "37784c344864ed27e7d958e370cbf4ea6dcb6b4d",
       "baseBranch": "main",
-      "baseSha": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+      "baseSha": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-04",
-      "ObservationBoundary": "Pre-repair head had76passingchecks and5/5approval; fresh repair-head CI and review remain pending",
+      "ObservationBoundary": "Before second repair, head37784c344passed76checks and5/5review against d3430fa; new repair-head CI/review required",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/465",
-      "remoteHeadSha": "d722576a7f6b9aea2a0aed1b094da9665a6d0d3e",
+      "remoteHeadSha": "37784c344864ed27e7d958e370cbf4ea6dcb6b4d",
       "headRefVerified": true,
       "checksState": "passing",
-      "reviewDecision": "approved"
+      "reviewDecision": "approved",
+      "updatedAt": "2026-12-04T10:26:26Z",
+      "LatestConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json#/records/465"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",
@@ -2493,6 +2501,6 @@
     120, 121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246,
     247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 465
   ],
-  "CurrentMainRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
-  "IntegrationBase": "d3430fa4d61ada0138ab85e0177536bb576bec3a"
+  "CurrentMainRevision": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+  "IntegrationBase": "2fa6359ee45503036edca9e45bc1b53b56ed593f"
 }

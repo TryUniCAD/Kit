@@ -155,6 +155,8 @@ The offline option also supports Fusion and must precede the tool name.
 Offline runs preserve reader exit codes and artifacts without contacting a native API.
 Native verification remains pending, and vendor acceptance is not established.
 Read `NativeVerification.json` for the application observations and case comparisons.
+The [ten-run SOLIDWORKS campaign](../Changes/Research/Automation/SolidWorksSerialTen.md) records independent native construction and cold-part writer verification separately.
+Its fixed-model regression scope does not establish project-driven job selection or wider conversion qualification.
 An unavailable API returns status `4` with instructions for the local machine.
 Failed or invalid native verification returns status `5`.
 Fusion decoding failures retain status `3`.

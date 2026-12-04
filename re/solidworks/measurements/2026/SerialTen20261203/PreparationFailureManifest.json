@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "cb1eb5bcab6541caf2a2056feb6e72229f4824c36b20ea24653f047efe359590",
+  "files": {
+    "Corpus.json": {
+      "sha256": "800a191bcc2cb32407066694e47368e1923d8623f5abf2df6e90a905513c36ae",
+      "size": 629
+    },
+    "LaunchFailure.json": {
+      "sha256": "8f5a8f6986e098ecff909671d2c0741acd471c26f33b58bc4f3203b9cb468c93",
+      "size": 485
+    }
+  }
+}
