@@ -15,6 +15,6 @@ The native catalogue observations independently reported end condition 6.
 ## Workaround
 
 Use the repaired reader described in
-[midplane termination](../../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md).
+[midplane termination](../../../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md).
 Keep the remaining unresolved receipt entries.
 Normalizing this established end condition does not qualify a complete conversion.

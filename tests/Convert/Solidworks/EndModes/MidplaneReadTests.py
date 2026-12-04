@@ -20,7 +20,7 @@ KFixtureRoot = (
 
 # source bound native measurements keep expected depths independent of reader observations
 @TestMark.parametrize("IndexValue", range(4))
-def TestMidplaneRead(IndexValue: int) -> None:
+def TestMidRead(IndexValue: int) -> None:
     Evidence = ReadJson((KFixtureRoot / "Evidence.json").read_text())[IndexValue]
     Content = (KFixtureRoot / Evidence["fixture"]).read_bytes()
     assert CalcSha(Content).hexdigest() == Evidence["source_sha256"]
