@@ -29,3 +29,18 @@ kit run --root $checkout solidworks --source $source --template $template --outp
 The desktop batch starts with six native slots, one builder, up to 24 trials in a wave, 12 files per builder, 16 per editor and 24 per fresh verifier. It uses streamed preparation, phased reopen, source caching and recovery recording for new batches. Resource admission checks CPU, physical memory and Windows commit headroom. Explicit batch options override these starting values. The equivalent `kit research --root CHECKOUT encoder-round-trip solidworks-batch` command is also available.
 
 The catalogue uses its existing native evidence and verification paths. The encoder round-trip batch independently supports pinned writer-generated SOLIDWORKS parts within its measured extrusion cohort. Its benchmark receipts cover that cohort. See the [desktop batch command](../SolidworksDesktopReaderWriterBatch.md) and [catalogue setup](../../../../Tasks/ResearchCommandLine.md#run-a-cad-catalogue-with-optional-advice).
+
+## Measured catalogue execution
+
+The licensed desktop run used source revision `0f151e86505684667b610f03a4f25ca50dbb7fd9` and explicit `fresh_process` verification on 2026-12-04.
+The first chunk selected 60 cases and took 3,222.316 seconds.
+The programme automatically selected the remaining two cases in its second chunk, which took 174.987 seconds.
+All 62 samples passed native verification, with zero native rejections and no reported supervisor failures.
+The combined chunk time was 3,397.303 seconds.
+
+All 62 decode results remained unresolved.
+The programme ended as `blocked` because its authoring jobs had settled with unresolved coverage.
+It did not launch an empty third native chunk.
+These observations establish the recorded controller and native capture behavior, not portable completeness or conversion acceptance.
+The [source-bound run record](../../../../../re/automation/Acceptance/SolidworksCatalogue20261204/FreshRun.json) retains the original chunk receipts and report digests.
+The full ledger and native observations remain in the recorded local output directory.

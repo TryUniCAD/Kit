@@ -2,6 +2,17 @@
 
 ## Status and ownership
 
+Task `A08c-SolidworksContinuousProgramme` is checking, owned by Stephen316 through Codex.
+Delivery is [PR #468](https://github.com/TryUniCAD/Kit/pull/468), depending on the desktop batching delivery in PR #466.
+Scope: continuous catalogue dispatch, at most 60 cases per chunk, automatic continuation, draining, durable controls and sealed receipts.
+Exit requires real controller proofs, licensed native dispatch, current-revision CI and configured approval.
+Source `0f151e86505684667b610f03a4f25ca50dbb7fd9` completed automatic 60-case and two-case chunks in 3,397.303 seconds.
+All 62 samples passed fresh-process native verification; all 62 decodes remained unresolved.
+The programme stopped as `blocked` without an empty third native chunk.
+The [run record](../../../re/automation/Acceptance/SolidworksCatalogue20261204/FreshRun.json) preserves revision-bound receipt and report digests.
+The [change entry](../../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) states the remaining acceptance limits.
+The observation does not close A04c or native conversion acceptance.
+
 Task `A08c-SolidWorksVerifyDispatch` is active and owned by the reader
 verification swarm on `codex/solidworks-native-com-accessors`.
 Delivery is [PR #405](https://github.com/TryUniCAD/Kit/pull/405).
