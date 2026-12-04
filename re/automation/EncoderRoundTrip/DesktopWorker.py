@@ -9,6 +9,14 @@ from NativeAcceptance.Records import ReadJson, WriteJson
 from NativeAcceptance.SolidWorksCom import Member
 
 
+RETRYABLE_COM_ERRORS = {
+    -2147417851,  # RPC_E_SERVERFAULT
+    -2147417848,  # RPC_E_DISCONNECTED
+    -2147023174,  # RPC_S_SERVER_UNAVAILABLE
+    -2147023170,  # RPC_S_CALL_FAILED
+}
+
+
 def attach(pid):
     import pythoncom
     from win32com.client import Dispatch
@@ -90,7 +98,7 @@ if __name__ == "__main__":
                 "error": str(error),
                 "type": type(error).__name__,
                 "retryable": isinstance(error, TimeoutError)
-                or getattr(error, "hresult", None) in (-2147417848, -2147023174, -2147023170),
+                or getattr(error, "hresult", None) in RETRYABLE_COM_ERRORS,
             },
         )
         raise
