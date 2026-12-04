@@ -131,6 +131,7 @@ public sealed partial class SolidWorksCapture
         bool preference=owned.GetUserPreferenceToggle(10);
         owned.SetUserPreferenceToggle(10,false);
         bool completed=false;
+        Exception failure=null;
         run.MarkStage("preparation");
         try {
             var specification=run.IsProgram()?null:run.ConfiguredRecipe(recipe);
@@ -162,9 +163,11 @@ public sealed partial class SolidWorksCapture
             }
             Check(Hash(configuration)==pin, "Configured authoring input changed during execution");
             completed=true;
+        } catch(Exception error) {
+            failure=error;
+            throw;
         } finally {
-            try { run.FinishStages(phase,completed); }
-            finally { owned.SetUserPreferenceToggle(10,preference); }
+            run.FinishConfiguredStages(phase,completed,failure,()=>owned.SetUserPreferenceToggle(10,preference));
         }
     }
 }
