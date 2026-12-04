@@ -1,0 +1,499 @@
+{
+  "rate_basis": "fully verified trials divided by end-to-end campaign wall time",
+  "samples": [
+    {
+      "attached_verified_overlap_seconds": 0,
+      "batch_result_sha256": "cda20d4d34236b32fa59d389af2dfab1741c5540df82095af51fe85f258ba454",
+      "both_roles_active_cpu_samples": 0,
+      "campaign": "Verified24-20261204T131849Z-84563188",
+      "configuration": {
+        "batch_size": 24,
+        "comparison_workers": 32,
+        "files_per_builder": 12,
+        "files_per_editor": 8,
+        "files_per_reopen": 8,
+        "keep_ready": true,
+        "launch_offset_seconds": 3.0,
+        "native_schedule": "phased",
+        "workers": 6,
+        "writer_workers": 24
+      },
+      "corpus_sha256": "c81b52223d30140a30a71fcfb7ba20734ee2d8251ee3ab645091a2f8a15cde7b",
+      "detailed_overlap_audit_sha256": "9dc21ded85504582cdaaf561f1c0c4a51deef87deef3cf2adfdc101dc0da7b90",
+      "elapsed_seconds": 631.6724114000099,
+      "failure_reasons": {},
+      "fresh_reopens": 96,
+      "host_utilization": {
+        "admission_wait_samples_by_reason": {
+          "author_cooldown": 0,
+          "ceiling": 0,
+          "commit": 271,
+          "cpu": 0,
+          "exit_wait": 0,
+          "memory": 0,
+          "native_retry_cooldown": 0,
+          "sharing_cooldown": 0,
+          "startup": 68
+        },
+        "affinity_logical_cpus": 20,
+        "commit_available_bytes_min": 4575694848,
+        "commit_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "commit_limit_bytes": {
+          "max": 36392415232,
+          "min": 36392415232
+        },
+        "commit_reserve_observations": {
+          "configured_bytes": 2147483648,
+          "minimum_headroom_above_configured_reserve_bytes": 2428211200,
+          "observed_seconds_below_configured_reserve": 0,
+          "sample_count_below_configured_reserve": 0
+        },
+        "commit_used_percent": {
+          "median": 72.175,
+          "peak": 87.427
+        },
+        "coverage": "sampled_in_campaign",
+        "covered_campaign_fraction": 0.999,
+        "covered_seconds": 631.022,
+        "cpu_gte_90_percent": {
+          "fraction_of_covered_time": 0.024,
+          "interval_count": 15,
+          "observed_seconds": 15.176
+        },
+        "cpu_or_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.024,
+          "interval_count": 15,
+          "observed_seconds": 15.176
+        },
+        "installed_logical_cpus": 20,
+        "interval_count": 625,
+        "max_sampled_native_pids": 7,
+        "max_sampled_work_pids": 6,
+        "max_utilization_monitor_admitted_work": 6,
+        "physical_memory_bytes": 34244931584,
+        "physical_ram_available_bytes_min": 13141110784,
+        "physical_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "physical_ram_used_percent": {
+          "median": 58.474,
+          "peak": 61.626
+        },
+        "system_cpu_busy_percent": {
+          "median": 20.435,
+          "peak": 98.805
+        },
+        "telemetry_sha256": "e2d55e8155de84996eed7156fe8e8bd9f8d9d7aab351c448e640ef1a45ef092e",
+        "telemetry_summary_sha256": "e578097fdaad24242fcd1b76ed3b8f68ee00b28b68067d25a351ac217196cedb"
+      },
+      "lifetime_receipt_set_sha256": "ea34755e34e3fe55a46e9668f920577f26ce33428e2ed43e18b898dc8b0e19e1",
+      "lifetime_verified_overlap_seconds": 0,
+      "native_results": {
+        "batches_with_healthy_controls": 1,
+        "case_native_outcomes": {
+          "passed": 96
+        },
+        "case_semantic_outcomes": {
+          "passed": 96
+        },
+        "saved_edit_reopen_outcomes": {
+          "passed": 96
+        },
+        "verification_reports_sha256": [
+          "b0896cbb28b74e0699b14cae27e0177d4db15703221ba2c034e47707f001cf86"
+        ]
+      },
+      "original_exact_saves": 96,
+      "peak_processes": {
+        "admitted_work_slots": 6,
+        "attached_edit_pids": 3,
+        "attached_reopen_pids": 6,
+        "including_standby_pids": 7,
+        "waiting_work": 5,
+        "work_pids": 6
+      },
+      "record_issue_count": 0,
+      "requested_trials": 24,
+      "retry_starts": {},
+      "runtime_revision": "7c572864bdaf99458c5ea483764df88877a9b869",
+      "schedule": "phased_before_explicit_schedule",
+      "status": "passed",
+      "timing_summary": {
+        "attempted_trials": 24,
+        "completed_trials": 24,
+        "median_batch_seconds_per_trial": {
+          "total_seconds": 25.77097107499867,
+          "verification_seconds": 21.56148706249951
+        },
+        "median_batch_stage_seconds": {
+          "build_seconds": 88.69209359999513,
+          "checks_and_receipts_seconds": 12.072089899971616,
+          "preparation_wall_seconds": 88.9480228999746,
+          "reader_seconds": 63.5424689000356,
+          "total_seconds": 618.5033057999681,
+          "verification_seconds": 517.4756894999882,
+          "writer_and_staging_seconds": 23.71152800001437
+        },
+        "median_trial_seconds": {
+          "total_seconds": 613.9839745500067,
+          "verification_seconds": 517.4756894999882
+        },
+        "passed_trials": 24,
+        "verified_trials_per_hour": 136.77975868616295
+      },
+      "trial_outcomes": {
+        "passed": 24
+      },
+      "verified_trials_per_hour": 136.78,
+      "wave": {
+        "build_seconds": 88.69209359999513,
+        "checks_and_receipts_seconds": 12.072089899971616,
+        "finalization_workers": 16,
+        "preparation_wall_seconds": 88.9480228999746,
+        "reader_seconds": 63.5424689000356,
+        "total_seconds": 618.5033057999681,
+        "trials": 24,
+        "verification_complete": true,
+        "verification_seconds": 517.4756894999882,
+        "writer_and_staging_seconds": 23.71152800001437
+      }
+    },
+    {
+      "attached_verified_overlap_seconds": 309.58,
+      "batch_result_sha256": "ef32a4d80c25f2db5675e4a1fac0ca83b668a0aa7071a0e52644c6f5f52d9c3e",
+      "both_roles_active_cpu_samples": 308,
+      "campaign": "MatchedNativeSchedule24-staggered-20261204T135427Z-12f5bb7f",
+      "configuration": {
+        "batch_size": 24,
+        "comparison_workers": 32,
+        "files_per_builder": 12,
+        "files_per_editor": 8,
+        "files_per_reopen": 8,
+        "keep_ready": true,
+        "launch_offset_seconds": 3.0,
+        "native_schedule": "staggered",
+        "workers": 6,
+        "writer_workers": 24
+      },
+      "corpus_sha256": "8c8ec2ceb23ef6fd8df2ecad0ddc105753c1084af1d3d95126e88a6291ea0190",
+      "detailed_overlap_audit_sha256": "6585e0aa3e05d56afddb46f9ef7e7103f73a6d1866316fa10b8f60c985c810ae",
+      "elapsed_seconds": 640.5825813999982,
+      "failure_reasons": {},
+      "fresh_reopens": 96,
+      "host_utilization": {
+        "admission_wait_samples_by_reason": {
+          "author_cooldown": 0,
+          "ceiling": 0,
+          "commit": 378,
+          "cpu": 0,
+          "exit_wait": 0,
+          "memory": 0,
+          "native_retry_cooldown": 0,
+          "sharing_cooldown": 0,
+          "startup": 79
+        },
+        "affinity_logical_cpus": 20,
+        "commit_available_bytes_min": 4775378944,
+        "commit_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "commit_limit_bytes": {
+          "max": 36392415232,
+          "min": 36392415232
+        },
+        "commit_reserve_observations": {
+          "configured_bytes": 2147483648,
+          "minimum_headroom_above_configured_reserve_bytes": 2627895296,
+          "observed_seconds_below_configured_reserve": 0,
+          "sample_count_below_configured_reserve": 0
+        },
+        "commit_used_percent": {
+          "median": 74.011,
+          "peak": 86.878
+        },
+        "coverage": "sampled_in_campaign",
+        "covered_campaign_fraction": 0.999,
+        "covered_seconds": 639.772,
+        "cpu_gte_90_percent": {
+          "fraction_of_covered_time": 0.027,
+          "interval_count": 17,
+          "observed_seconds": 17.196
+        },
+        "cpu_or_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.027,
+          "interval_count": 17,
+          "observed_seconds": 17.196
+        },
+        "installed_logical_cpus": 20,
+        "interval_count": 633,
+        "max_sampled_native_pids": 5,
+        "max_sampled_work_pids": 4,
+        "max_utilization_monitor_admitted_work": 4,
+        "physical_memory_bytes": 34244931584,
+        "physical_ram_available_bytes_min": 13762801664,
+        "physical_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "physical_ram_used_percent": {
+          "median": 58.331,
+          "peak": 59.811
+        },
+        "system_cpu_busy_percent": {
+          "median": 20.755,
+          "peak": 99.24
+        },
+        "telemetry_sha256": "7efd089973dbe032aa7e8567863485cf0388b668c5566e5bbc315287549bf12c",
+        "telemetry_summary_sha256": "93e1dd4448fe1db5cb71ba5165ef3283383a37b204967c61041a92fe807f0ac8"
+      },
+      "lifetime_receipt_set_sha256": "06a0a4def291ff14300728bad9b42e6ef005374160ca37e9bac09bcd03c62484",
+      "lifetime_verified_overlap_seconds": 372.185,
+      "native_results": {
+        "batches_with_healthy_controls": 1,
+        "case_native_outcomes": {
+          "passed": 96
+        },
+        "case_semantic_outcomes": {
+          "passed": 96
+        },
+        "saved_edit_reopen_outcomes": {
+          "passed": 96
+        },
+        "verification_reports_sha256": [
+          "583d5516f958a3e397ef1a37b839b11338f224939ce8eade3e654e6955f2108b"
+        ]
+      },
+      "original_exact_saves": 96,
+      "peak_processes": {
+        "admitted_work_slots": 4,
+        "attached_edit_pids": 3,
+        "attached_reopen_pids": 2,
+        "including_standby_pids": 5,
+        "waiting_work": 7,
+        "work_pids": 4
+      },
+      "record_issue_count": 0,
+      "requested_trials": 24,
+      "retry_starts": {},
+      "runtime_revision": "9d860db8bbdcc1e2e37da6453d5b81b02388cc08",
+      "schedule": "staggered",
+      "status": "passed",
+      "timing_summary": {
+        "attempted_trials": 24,
+        "completed_trials": 24,
+        "median_batch_seconds_per_trial": {
+          "total_seconds": 26.283963291665714,
+          "verification_seconds": 20.97523360833293
+        },
+        "median_batch_stage_seconds": {
+          "build_seconds": 115.65221610001754,
+          "checks_and_receipts_seconds": 11.480849899991881,
+          "preparation_wall_seconds": 115.92086730001029,
+          "reader_seconds": 90.60694019997027,
+          "total_seconds": 630.8151189999771,
+          "verification_seconds": 503.4056065999903,
+          "writer_and_staging_seconds": 24.87007150001591
+        },
+        "median_trial_seconds": {
+          "total_seconds": 626.0458347999956,
+          "verification_seconds": 503.4056065999903
+        },
+        "passed_trials": 24,
+        "verified_trials_per_hour": 134.87722349735475
+      },
+      "trial_outcomes": {
+        "passed": 24
+      },
+      "verified_trials_per_hour": 134.877,
+      "wave": {
+        "build_seconds": 115.65221610001754,
+        "checks_and_receipts_seconds": 11.480849899991881,
+        "finalization_workers": 15,
+        "preparation_wall_seconds": 115.92086730001029,
+        "reader_seconds": 90.60694019997027,
+        "total_seconds": 630.8151189999771,
+        "trials": 24,
+        "verification_complete": true,
+        "verification_seconds": 503.4056065999903,
+        "writer_and_staging_seconds": 24.87007150001591
+      }
+    },
+    {
+      "attached_verified_overlap_seconds": 354.056,
+      "batch_result_sha256": "4b2f4c2792083494e86eef921f5a62d618cb2abed1c4229fd9134367e068dc6b",
+      "both_roles_active_cpu_samples": 370,
+      "campaign": "MatchedNativeSchedule24-staggered-20261204T140516Z-cf3c0fcf",
+      "configuration": {
+        "batch_size": 24,
+        "comparison_workers": 32,
+        "files_per_builder": 12,
+        "files_per_editor": 8,
+        "files_per_reopen": 4,
+        "keep_ready": true,
+        "launch_offset_seconds": 2.0,
+        "native_schedule": "staggered",
+        "workers": 12,
+        "writer_workers": 24
+      },
+      "corpus_sha256": "8c8ec2ceb23ef6fd8df2ecad0ddc105753c1084af1d3d95126e88a6291ea0190",
+      "detailed_overlap_audit_sha256": "89d9e8dc3453a6155c78e3cc82e43f5fa79c08e88fcaad6d8f1eee6951ef9a35",
+      "elapsed_seconds": 731.9270421999972,
+      "failure_reasons": {
+        "NativeCleanReopenFailure": 1
+      },
+      "fresh_reopens": 96,
+      "host_utilization": {
+        "admission_wait_samples_by_reason": {
+          "author_cooldown": 0,
+          "ceiling": 17,
+          "commit": 353,
+          "cpu": 0,
+          "exit_wait": 0,
+          "memory": 0,
+          "native_retry_cooldown": 3,
+          "sharing_cooldown": 0,
+          "startup": 154
+        },
+        "affinity_logical_cpus": 20,
+        "commit_available_bytes_min": 4833144832,
+        "commit_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "commit_limit_bytes": {
+          "max": 36392415232,
+          "min": 36392415232
+        },
+        "commit_reserve_observations": {
+          "configured_bytes": 2147483648,
+          "minimum_headroom_above_configured_reserve_bytes": 2685661184,
+          "observed_seconds_below_configured_reserve": 0,
+          "sample_count_below_configured_reserve": 0
+        },
+        "commit_used_percent": {
+          "median": 75.853,
+          "peak": 86.719
+        },
+        "coverage": "sampled_in_campaign",
+        "covered_campaign_fraction": 0.999,
+        "covered_seconds": 731.297,
+        "cpu_gte_90_percent": {
+          "fraction_of_covered_time": 0.021,
+          "interval_count": 15,
+          "observed_seconds": 15.188
+        },
+        "cpu_or_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.021,
+          "interval_count": 15,
+          "observed_seconds": 15.188
+        },
+        "installed_logical_cpus": 20,
+        "interval_count": 724,
+        "max_sampled_native_pids": 9,
+        "max_sampled_work_pids": 8,
+        "max_utilization_monitor_admitted_work": 8,
+        "physical_memory_bytes": 34244931584,
+        "physical_ram_available_bytes_min": 12753154048,
+        "physical_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "physical_ram_used_percent": {
+          "median": 58.063,
+          "peak": 62.759
+        },
+        "system_cpu_busy_percent": {
+          "median": 25.125,
+          "peak": 98.265
+        },
+        "telemetry_sha256": "ab6137bff5087c60e33d61ac87174b52d143fa89e7ee97a3b5e151164921badc",
+        "telemetry_summary_sha256": "272243e86d29f9e98e68428adc157e880b6ea46d23b49e69e844f9546887c622"
+      },
+      "lifetime_receipt_set_sha256": "08ef4cd1cb4a8ded655b6d80f7188b2e58853482ab98918c2d117e5230a5d1f1",
+      "lifetime_verified_overlap_seconds": 451.59,
+      "native_results": {
+        "batches_with_healthy_controls": 1,
+        "case_native_outcomes": {
+          "passed": 96
+        },
+        "case_semantic_outcomes": {
+          "passed": 96
+        },
+        "saved_edit_reopen_outcomes": {
+          "passed": 96
+        },
+        "verification_reports_sha256": [
+          "bb6680b896ec0ea9cc145577967b3ec9184ddb405fea9e37fb43b81d6e88748e"
+        ]
+      },
+      "original_exact_saves": 96,
+      "peak_processes": {
+        "admitted_work_slots": 8,
+        "attached_edit_pids": 3,
+        "attached_reopen_pids": 5,
+        "including_standby_pids": 9,
+        "waiting_work": 12,
+        "work_pids": 8
+      },
+      "record_issue_count": 0,
+      "requested_trials": 24,
+      "retry_starts": {
+        "reopen": 1
+      },
+      "runtime_revision": "9d860db8bbdcc1e2e37da6453d5b81b02388cc08",
+      "schedule": "staggered",
+      "status": "passed",
+      "timing_summary": {
+        "attempted_trials": 24,
+        "completed_trials": 24,
+        "median_batch_seconds_per_trial": {
+          "total_seconds": 29.95976227083156,
+          "verification_seconds": 25.589669954167523
+        },
+        "median_batch_stage_seconds": {
+          "build_seconds": 91.67089629999828,
+          "checks_and_receipts_seconds": 12.949793000007048,
+          "preparation_wall_seconds": 91.92400130000897,
+          "reader_seconds": 65.88609350001207,
+          "total_seconds": 719.0342944999575,
+          "verification_seconds": 614.1520789000206,
+          "writer_and_staging_seconds": 24.59688249998726
+        },
+        "median_trial_seconds": {
+          "total_seconds": 713.7841910499847,
+          "verification_seconds": 614.1520789000206
+        },
+        "passed_trials": 24,
+        "verified_trials_per_hour": 118.044552282564
+      },
+      "trial_outcomes": {
+        "passed": 24
+      },
+      "verified_trials_per_hour": 118.045,
+      "wave": {
+        "build_seconds": 91.67089629999828,
+        "checks_and_receipts_seconds": 12.949793000007048,
+        "finalization_workers": 15,
+        "preparation_wall_seconds": 91.92400130000897,
+        "reader_seconds": 65.88609350001207,
+        "total_seconds": 719.0342944999575,
+        "trials": 24,
+        "verification_complete": true,
+        "verification_seconds": 614.1520789000206,
+        "writer_and_staging_seconds": 24.59688249998726
+      }
+    }
+  ],
+  "schema_version": 1
+}

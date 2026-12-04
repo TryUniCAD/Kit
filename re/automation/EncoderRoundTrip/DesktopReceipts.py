@@ -10,7 +10,7 @@ if __name__ == "__main__":
 from ApplicationWorkers.ApplicationProtocol import write_new
 from EncoderRoundTrip.Artifacts import RECORD_LIMIT, digest
 from EncoderRoundTrip.Pipeline import ROLES
-from EncoderRoundTrip.Receipts import validate_attachment
+from EncoderRoundTrip.Receipts import validate_attachment_pair
 from NativeAcceptance.Records import ReadBytes, WriteJson
 
 
@@ -19,18 +19,19 @@ class ReceiptReplayError(ValueError):
 
 
 def replay(trial):
-    replayed = {}
     try:
-        for role in ROLES:
-            _, _, replayed[role] = validate_attachment(trial / "Writer", role, trial / (role + "-measurement.json"))
+        measurements = {role: trial / (role + "-measurement.json") for role in ROLES}
+        validated = validate_attachment_pair(trial / "Writer", measurements)
     except Exception as error:
+        role = getattr(error, "role", None)
         messages = []
         while error is not None:
             messages.append({"type": type(error).__name__, "message": str(error)[:2048]})
             error = error.__cause__
         print(json.dumps({"status": "failed", "role": role, "errors": messages}))
         return 1
-    print(json.dumps({"status": "passed", "attachments": replayed}, allow_nan=False))
+    attachments = {role: value[2] for role, value in validated.items()}
+    print(json.dumps({"status": "passed", "attachments": attachments}, allow_nan=False))
     return 0
 
 

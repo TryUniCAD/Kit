@@ -13,6 +13,7 @@ from EncoderRoundTrip.DesktopSession import DesktopSession
 from EncoderRoundTrip.DesktopReopens import prepare_reopens
 from EncoderRoundTrip.Pipeline import ROLES
 from EncoderRoundTrip.DesktopPreparation import prepare_wave
+from EncoderRoundTrip.DesktopSourceCache import SourceDecodeCache
 from EncoderRoundTrip.DesktopReceipts import ReceiptReplayError, attach_desktop_receipts
 from EncoderRoundTrip.Solidworks import reconstruct
 from NativeAcceptance.Records import ReadBytes, ReadJson, WriteJson
@@ -234,10 +235,13 @@ def run_batch(
     writer_workers=None,
     comparison_workers=None,
     *,
-    native_schedule="staggered",
+    native_schedule="phased",
+    source_cache_mode="on",
 ):
     if native_schedule not in ("staggered", "phased"):
         raise ValueError("native schedule must be staggered or phased")
+    if source_cache_mode not in ("on", "off"):
+        raise ValueError("source cache must be on or off")
     batch_size = min(len(depths), 64) if batch_size is None else batch_size
     workers = min(32, max(2, batch_size)) if workers is None else workers
     if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 64 and 1 <= workers <= 32 and 1 <= attempts <= 3):
@@ -295,6 +299,7 @@ def run_batch(
             "writer_workers": writer_workers,
             "comparison_workers": comparison_workers,
             "native_schedule": native_schedule,
+            "source_cache": source_cache_mode,
             "requested_trials": len(depths),
             "launch_offset_seconds": launch_offset,
             "keep_ready": keep_ready,
@@ -305,6 +310,7 @@ def run_batch(
         WriteJson(output / "BatchResult.json", summary)
         try:
             with capacity, session, SolidworksReadClient(root, manifest=output / "Corpus.json") as reader:
+                cached_source = SourceDecodeCache(reader, source, rel) if source_cache_mode == "on" else None
                 for offset in range(0, len(depths), batch_size):
                     wave = output / f"Batch{offset//batch_size+1:03}"
                     wave.mkdir()
@@ -337,6 +343,7 @@ def run_batch(
                         author_group_size,
                         capacity.offline_width(len(trials), writer_workers),
                         wave,
+                        source_cache=cached_source,
                     )
                     interleaved = [p for role_group in zip(*paths, strict=True) for p in role_group]
                     prepared_hashes = {p: h for row in trials for p, h in row["prepared_hashes"].items()}

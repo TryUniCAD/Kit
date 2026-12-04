@@ -138,7 +138,7 @@ def verification_groups(stack, initial, reopen, groups, workers, reopen_size, ed
 
 def prepare_reopens(
     session, samples, workers, reopen_group_size, editor_group_size=1, comparison_workers=1, *,
-    comparison_capacity=None, schedule="staggered",
+    comparison_capacity=None, schedule="phased",
 ):
     if schedule not in ("staggered", "phased"):
         raise ValueError("native verification schedule must be staggered or phased")

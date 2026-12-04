@@ -37,8 +37,12 @@ def main(argv=None):
     batch.add_argument("--writer-workers", type=int)
     batch.add_argument("--comparison-workers", type=int)
     batch.add_argument(
-        "--native-schedule", choices=("staggered", "phased"), default="staggered",
+        "--native-schedule", choices=("staggered", "phased"), default="phased",
         help="when to start fresh reopen groups after their own editors exit",
+    )
+    batch.add_argument(
+        "--source-cache", choices=("on", "off"), default="on",
+        help="reuse the pinned source decode within this resident reader session",
     )
     batch.add_argument(
         "--launch-offset", type=float, default=6.0, help="minimum seconds between native process starts"
@@ -77,6 +81,7 @@ def main(argv=None):
                 args.writer_workers,
                 args.comparison_workers,
                 native_schedule=args.native_schedule,
+                source_cache_mode=args.source_cache,
             )
         else:
             result = run_round_trip(

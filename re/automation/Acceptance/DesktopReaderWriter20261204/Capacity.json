@@ -1557,6 +1557,259 @@
       "wave_finalization_workers": [
         16
       ]
+    },
+    {
+      "batch_result_sha256": "c174799e894b73cf70bff5d6dc482564faee7e331e20a072cd5df6501c84a5c2",
+      "campaign_elapsed_seconds": 1393.011,
+      "complete_trial_latency_seconds": {
+        "total_seconds": null,
+        "verification_seconds": null
+      },
+      "complete_wave_stage_amortized_seconds_per_trial": {},
+      "complete_wave_stage_seconds": {},
+      "corpus_manifest_sha256": "c81b52223d30140a30a71fcfb7ba20734ee2d8251ee3ab645091a2f8a15cde7b",
+      "execution_mode": {
+        "batch_size": 64,
+        "comparison_workers": 32,
+        "files_per_builder": 16,
+        "files_per_editor": 16,
+        "files_per_reopen": 16,
+        "keep_ready": true,
+        "launch_offset_seconds": 3.0,
+        "workers": 16,
+        "writer_workers": 32
+      },
+      "host_utilization": {
+        "admission_wait_samples_by_reason": {
+          "author_cooldown": 0,
+          "ceiling": 31,
+          "commit": 791,
+          "cpu": 0,
+          "exit_wait": 0,
+          "memory": 0,
+          "native_retry_cooldown": 12,
+          "sharing_cooldown": 0,
+          "startup": 245
+        },
+        "affinity_logical_cpus": 20,
+        "commit_available_bytes_min": 4481904640,
+        "commit_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "commit_limit_bytes": {
+          "max": 36392415232,
+          "min": 36392415232
+        },
+        "commit_reserve_observations": {
+          "configured_bytes": 2147483648,
+          "minimum_headroom_above_configured_reserve_bytes": 2334420992,
+          "observed_seconds_below_configured_reserve": 0,
+          "sample_count_below_configured_reserve": 0
+        },
+        "commit_used_percent": {
+          "median": 75.25,
+          "peak": 87.685
+        },
+        "coverage": "sampled_in_campaign",
+        "covered_campaign_fraction": 0.999,
+        "covered_seconds": 1391.686,
+        "cpu_gte_90_percent": {
+          "fraction_of_covered_time": 0.022,
+          "interval_count": 30,
+          "observed_seconds": 30.345
+        },
+        "cpu_or_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.022,
+          "interval_count": 30,
+          "observed_seconds": 30.345
+        },
+        "final_native_resource_estimates": [
+          {
+            "estimated_commit_bytes": 5090421760,
+            "estimated_cores": 0.694,
+            "estimated_working_set_bytes": 847334400,
+            "max_files": 16,
+            "operation": "author",
+            "startup_commit_bytes": 4429185024,
+            "startup_working_set_bytes": 3221225472,
+            "successful_peak_samples": 8
+          },
+          {
+            "estimated_commit_bytes": 2147483648,
+            "estimated_cores": 1.125,
+            "estimated_working_set_bytes": 2147483648,
+            "max_files": 1,
+            "operation": "control",
+            "startup_commit_bytes": 2147483648,
+            "startup_working_set_bytes": 2147483648,
+            "successful_peak_samples": 2
+          },
+          {
+            "estimated_commit_bytes": 4853913600,
+            "estimated_cores": 0.705,
+            "estimated_working_set_bytes": 818416640,
+            "max_files": 16,
+            "operation": "edit",
+            "startup_commit_bytes": 4294967296,
+            "startup_working_set_bytes": 2684354560,
+            "successful_peak_samples": 12
+          },
+          {
+            "estimated_commit_bytes": 334013440,
+            "estimated_cores": 0.585,
+            "estimated_working_set_bytes": 570449920,
+            "max_files": 16,
+            "operation": "reopen",
+            "startup_commit_bytes": 4294967296,
+            "startup_working_set_bytes": 2684354560,
+            "successful_peak_samples": 12
+          },
+          {
+            "estimated_commit_bytes": 2147483648,
+            "estimated_cores": 0.2,
+            "estimated_working_set_bytes": 2147483648,
+            "max_files": 0,
+            "operation": "standby",
+            "startup_commit_bytes": 2147483648,
+            "startup_working_set_bytes": 2147483648,
+            "successful_peak_samples": 1
+          }
+        ],
+        "installed_logical_cpus": 20,
+        "interval_count": 1378,
+        "max_sampled_native_pids": 10,
+        "max_sampled_work_pids": 9,
+        "max_utilization_monitor_admitted_work": 9,
+        "physical_memory_bytes": 34244931584,
+        "physical_ram_available_bytes_min": 12309848064,
+        "physical_ram_gte_90_percent": {
+          "fraction_of_covered_time": 0.0,
+          "interval_count": 0,
+          "observed_seconds": 0
+        },
+        "physical_ram_used_percent": {
+          "median": 58.524,
+          "peak": 64.054
+        },
+        "sampled_per_group_phase_peaks": {
+          "author:16": {
+            "maximum_simultaneous_sampled_pids": 2,
+            "median_per_pid_peak_commit_bytes": 3971643392.0,
+            "peak_observed_commit_bytes": 4072337408,
+            "sampled_pids": 8
+          },
+          "control:1": {
+            "maximum_simultaneous_sampled_pids": 1,
+            "median_per_pid_peak_commit_bytes": 257478656.0,
+            "peak_observed_commit_bytes": 257859584,
+            "sampled_pids": 2
+          },
+          "edit:16": {
+            "maximum_simultaneous_sampled_pids": 2,
+            "median_per_pid_peak_commit_bytes": 3870121984,
+            "peak_observed_commit_bytes": 3883130880,
+            "sampled_pids": 15
+          },
+          "reopen:16": {
+            "maximum_simultaneous_sampled_pids": 8,
+            "median_per_pid_peak_commit_bytes": 263757824,
+            "peak_observed_commit_bytes": 438284288,
+            "sampled_pids": 21
+          },
+          "standby:0": {
+            "maximum_simultaneous_sampled_pids": 1,
+            "median_per_pid_peak_commit_bytes": 804241408,
+            "peak_observed_commit_bytes": 804241408,
+            "sampled_pids": 1
+          }
+        },
+        "system_cpu_busy_percent": {
+          "median": 17.6,
+          "peak": 99.895
+        },
+        "telemetry_sha256": "8c7288323f5d4d15a9e13cb41f1797b9fb603e10f93edca983ec8a6ed3172207",
+        "telemetry_summary_sha256": "010d43790e3d03752b97fc22ce3be5e71e4b4a471567ef7e8ba3781078b8c581"
+      },
+      "independent_session_audit": {
+        "audit_sha256": "65863d1570f0ff3f4f27a54e20635604ef25bee01f08f40ccfc1efefab052b83",
+        "confirmed_fresh_reopens": 224,
+        "confirmed_saved_edits": 256
+      },
+      "label": "verified64",
+      "native_process_lifetimes": {
+        "incomplete_author_group_file_counts": [],
+        "intentional_force_stops_by_operation": {
+          "author": 8,
+          "edit": 16,
+          "measure": 2,
+          "reopen": 20,
+          "standby": 1
+        },
+        "lifetime_receipts_sha256": "5173bf8d37d348d1de1ce61b24e65e4baa54d25924811a444ace666ad99f4fbf",
+        "maximum_active_native_including_standby": 10,
+        "maximum_active_native_workers": 9,
+        "observed_failure_reasons": {
+          "NativeDesktopReopenFailure": 2,
+          "NativeRegistrationTimeout": 4,
+          "com_error": 2
+        },
+        "requested_process_groups_without_lifetime_receipt": {},
+        "retained_documents_per_successful_session": {
+          "author": {
+            "16": 8
+          },
+          "edit": {
+            "16": 16
+          },
+          "measure": {
+            "1": 2
+          },
+          "reopen": {
+            "16": 14
+          },
+          "standby": {
+            "0": 1
+          }
+        },
+        "retry_starts_by_operation": {
+          "reopen": 6
+        },
+        "sessions_without_final_worker_record": {
+          "reopen": 8
+        },
+        "starts_by_operation": {
+          "author": 8,
+          "edit": 16,
+          "measure": 2,
+          "reopen": 22,
+          "standby": 1
+        },
+        "unconfirmed_exits_by_operation": {},
+        "worker_result_without_lifetime_receipt": {}
+      },
+      "native_verification": {
+        "batches_with_healthy_controls": 1,
+        "case_native_outcomes": {},
+        "case_semantic_outcomes": {},
+        "saved_edit_reopen_outcomes": {},
+        "verification_reports_sha256": [
+          "a410878ccdce97fc0df44c900a1aad47b6f626141fa9a5ed956dbab4d2522e7e"
+        ]
+      },
+      "run_revision": "7c572864bdaf99458c5ea483764df88877a9b869",
+      "run_status": "failed",
+      "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+      "trial_outcomes": {
+        "incomplete": 64
+      },
+      "trials_recorded": 64,
+      "trials_requested": 64,
+      "verified_trials_per_hour": 0.0,
+      "wave_finalization_workers": [
+        1
+      ]
     }
   ],
   "receipt_finalization_replay": {

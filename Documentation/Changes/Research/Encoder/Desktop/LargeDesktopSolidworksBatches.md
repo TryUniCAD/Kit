@@ -42,6 +42,7 @@ All configurations ran separately on one Windows desktop with 20 logical process
 | 48 trials, per-operation estimate | 0/48 | 1148.0 | 0.0 | 21.6% | 92.4% | 56.8% | 67.3% | 5.1 |
 | Final ten matched trials | 10/10 | 346.3 | 104.0 | 22.7% | 78.0% | 56.5% | 63.0% | 0.0 |
 | 24 trials, parallel receipt checks | 24/24 | 631.7 | 136.8 | 20.4% | 98.8% | 58.5% | 61.6% | 15.2 |
+| 64 trials, 16 files per instance | 0/64 | 1393.0 | 0.0 | 17.6% | 99.9% | 58.5% | 64.1% | 30.3 |
 
 Each 48-trial workload repeated the same ten depths in sequence, building new files and new native reference parts for every trial. A single wave shares its verification interval across all trials. Dividing by 48 measures amortized service time. A median over that wave cannot describe variability across 48 independent verification runs.
 
@@ -70,3 +71,5 @@ The 24-trial campaign completed 24 verified trials in 631.672 seconds. Peak conc
 The 24-trial wave used six working slots, 12 files per builder, eight per editor or reopen group, a three-second launch offset, up to 24 writers and up to 32 comparison workers. The ten reference depths repeat in their original order.
 
 On the same ten retained trials, receipt finalization took 39.474 seconds with one worker and 5.494 seconds with ten. All clean receipts and attachments were byte-identical. In a separate replay with a corrupted fourth trial, the other nine passed and the corrupted trial published zero receipts. These timings cover finalization alone.
+
+The 64-trial wave used a 16-worker ceiling, 16 files per native group, up to 32 writers and comparison workers, and a three-second launch offset. It completed 0/64 trials in 1393.011 seconds (0.0 verified trials per hour). There were up to 9 simultaneous working instances plus standby. CPU reached 99.9% with a median of 17.6%. Physical RAM reached 64.1% and Windows commit reached 87.7%. Available physical RAM and commit stayed at or above 11.46 and 4.17 GiB respectively. The desktop spent 30.3 seconds at or above 90% CPU or physical RAM. An independent audit matched 224 fresh files to their editor exits and saved bytes. Two groups stopped on a repair-required native load error, which left the timed batch incomplete. See the [repair flag and exact inputs](../../../../Gotchas/Research/Workers/SolidWorks/Verification/FreshReopenRepairFlag.md).

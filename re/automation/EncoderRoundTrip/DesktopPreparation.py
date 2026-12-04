@@ -16,7 +16,8 @@ def generate_candidate(root, source, output, depth):
 
 
 def prepare_wave(
-    root, source, rel, reader, trials, items, template, session, workers, author_group_size, writer_workers, wave
+    root, source, rel, reader, trials, items, template, session, workers, author_group_size, writer_workers, wave,
+    *, source_cache=None,
 ):
     if not trials or not 1 <= writer_workers <= 32:
         raise ValueError("expected a nonempty preparation batch and 1–32 writer workers")
@@ -41,8 +42,13 @@ def prepare_wave(
         build_job = pool.submit(author)
         write_job = pool.submit(write)
         reader_started = monotonic()
-        for row in trials:
-            reader.decode([rel], Path(row["output"]) / "Decoded", batch=False)
+        if source_cache is None:
+            for row in trials:
+                reader.decode([rel], Path(row["output"]) / "Decoded", batch=False)
+            reader_work = {"reader_decodes": len(trials), "reader_cache_hits": 0,
+                           "reader_decode_seconds": monotonic() - reader_started}
+        else:
+            reader_work = source_cache.decode_trials(reader, source, rel, trials)
         reader_seconds = monotonic() - reader_started
         native_paths, author_records, build_seconds = build_job.result()
         generations, writer_seconds = write_job.result()
@@ -67,6 +73,7 @@ def prepare_wave(
     ended = monotonic()
     return paths, {
         "reader_seconds": reader_seconds,
+        **reader_work,
         "build_seconds": build_seconds,
         "writer_and_staging_seconds": writer_seconds + ended - staging_started,
         "preparation_wall_seconds": ended - started,
