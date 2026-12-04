@@ -32,3 +32,9 @@ Each case completed both measured phases in the other attempt.
 Both worker logs ended with RPC error `0x800706BA` after healthy before-controls.
 Neither failed case published first-phase timings.
 These receipts support an instrumentation repair, without proving a deterministic recipe defect.
+
+## Bounded completion record
+
+The owning automation register records the satisfied bounded exit and exact approved implementation revision.
+The completion audit preserves broader semantic, native conversion and queue acceptance requirements.
+Final documentation-head CI and configured review precede project closure.

@@ -2,12 +2,15 @@
 
 ## Status and ownership
 
-Task `A08c-SolidWorksFailureDiagnostics` is checking, owned by Codex on `codex/catalogue-failure-diagnostics`.
+Task `A08c-SolidWorksFailureDiagnostics` is complete at its bounded diagnostic scope, owned by Codex on `codex/catalogue-failure-diagnostics`.
 Scope: failed-phase receipt publication and preservation of original exceptions through native preference cleanup.
 It depends on the desktop batching delivery in PR #474.
 Delivery is [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 Exit requires compiler-bound failure receipts, current-revision CI and configured review.
-The local process check passed without starting SOLIDWORKS. Native diagnosis remains open.
+The compiler-bound process check passed without starting SOLIDWORKS at `099467b6e4f1448599c8991129f7311945348122`.
+That revision passed all applicable PR checks and received configured approval [6197925730](https://github.com/TryUniCAD/Kit/pull/478#pullrequestreview-6197925730).
+Native diagnosis remains open. This diagnostic result does not establish a repaired native API failure or conversion acceptance.
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
 See [failed-phase diagnostics](../../Changes/Research/Encoder/Desktop/SolidWorksFailureDiagnostics.md).
 
 Task `A08c-SolidworksContinuousProgramme` is checking, owned by Stephen316 through Codex.
