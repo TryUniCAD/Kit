@@ -16,10 +16,12 @@ All rows used 24 trials with identical depth order and source bytes, 12 files pe
 | Staggered | 6 | 8 / 8 | 3.0 | 24/24 | 640.6 | 134.9 | 503.4 | 626.0 | 309.6 | 4 |
 | Staggered | 12 | 8 / 4 | 2.0 | 24/24 | 731.9 | 118.0 | 614.2 | 713.8 | 354.1 | 8 |
 
-The fastest fully passing 24-trial sample used the phased schedule at 136.8 verified trials per hour. This rate is extrapolated from 631.7 seconds. Reproduce the sample with the ten measured depths repeated up to 24 trials and the following options.
+Of these three schedules, the fastest fully passing sample used the phased schedule at 136.8 verified trials per hour. This rate is extrapolated from 631.7 seconds. Reproduce the sample with the ten measured depths repeated up to 24 trials and the following options.
 
 ```text
 --batch-size 24 --workers 6 --files-per-builder 12 --files-per-editor 8 --files-per-reopen 8 --launch-offset 3 --writer-workers 24 --comparison-workers 32 --attempts 3 --native-schedule phased --source-cache off
 ```
 
 The overlap column measures intersections between authenticated editor and verifier working intervals from attachment to publication of the native observation. The audit checks each verifier against its own editor’s confirmed exit, source hash, saved path, configuration and observed geometry. The [matched schedule evidence](../../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Staggered.json) includes utilization, retries and final receipt timing.
+
+The [streamed preparation comparison](StreamedDesktopPreparation.md#matched-desktop-measurements) also varies builder concurrency and group sizes.

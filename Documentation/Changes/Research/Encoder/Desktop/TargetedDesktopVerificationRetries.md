@@ -15,3 +15,7 @@ Run the selected depths in a fresh output directory with the original source byt
 An offline staged retry used the wider 24-trial campaign's original controls, receipts and a recorded transient fresh-open failure. The plan selected trials 5–8 and preserved the other 20 receipt pairs. Marking one trial with a substantive rejection excluded it while retaining the other retry candidates.
 
 See [retained verification groups](RetainedDesktopVerificationGroups.md) for per-case outcomes and [repair-required reopens](../../../../Gotchas/Research/Workers/SolidWorks/Verification/FreshReopenRepairFlag.md) for the recorded hard-failure example.
+
+## Fresh native retry
+
+The installed CLI ran the four selected trials on the same desktop using the runtime-bound staged fixture. SOLIDWORKS built eight references, measured 16 original cases and freshly reopened all 16 saved edits. Trials 5–8 passed both writer receipts. The 20 previously passing receipt pairs and their attachments still matched their sealed hashes. Those 20 trials are excluded from fresh throughput. [Retry evidence](../../../../../re/automation/Acceptance/DesktopReaderWriter20261204/TargetedRetry.json) · [Checkout byte requirements](../../../../Gotchas/Research/Workers/SolidWorks/Verification/DesktopRecoveryCheckoutLineEndings.md)
