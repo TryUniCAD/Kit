@@ -1641,3 +1641,15 @@ On 2026-12-03 the repository administrator explicitly approved the prepared nine
 
 Candidate `a6c5f1c6061b69fabb06827a24b32f465786baee` failed five first-party CodeQL findings after the Actions event policy was restored. Four traces originate in unrestricted SDK fixture path arguments, and one identifies an unchecked generated-body unpack. The [repair entry](../../Changes/Ci/Security/FusionQueueCodeqlContracts.md) and source-bound receipt retain the exact paths, original artifacts and verification. The process driver now uses fixed names and a supported-format selector, while span preparation validates exactly one body. All12 span SDK/CLI cases pass in28.51 seconds. Production path handling and CodeQL severity/threat-model/query gates remain unchanged. Fresh hosted CI/review and complete candidate acceptance remain required.
 The final complete source-attribute process directory passes all9 cases in31.65 seconds, including two rejected path-input invocations that preserve fixture and outside sentinel bytes. Black, steering, Mypy and Pyright pass the repaired files. The source-bound receipt retains both process-report hashes. Native candidate CodeQL has not yet been rerun.
+
+## A04-CatalogueNativeEvidence — bound catalogue source observations
+
+Codex `/root/fix_native_evidence_binding` owns the bounded research transport repair on `codex/native-capture-evidence-binding`.
+Status is active; delivery PR is pending.
+Dependencies are the accepted native capture receipt, published report, selected bundle and source hashes.
+The root task owns the desktop oracle; this child performs offline replay only.
+Project item `PVTI_lADOFJcHKs4BtfoKzhOh_zs` is In Progress with the assigned agent and OpenAI runner.
+Scope: stage the report, bind case and archive identities, expose bounded name/depth comparisons and retain every unproven acceptance requirement.
+The exit requires revision-bound real worker process coverage, fresh capture artifact replay, current PR CI and configured review.
+The [change entry](../../Changes/Research/Readers/CatalogueNativeEvidenceBinding.md) and [evidence record](../../../re/solidworks/CatalogueEvidence/Findings.md) retain the limits.
+B02–B05 and all unsupported native semantics remain open; no production support boundary changes.

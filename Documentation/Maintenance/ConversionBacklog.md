@@ -855,3 +855,11 @@ The principal XZ extension reads all 68 committed draft sources through pinned S
 The measured cold-part CLI parity child reaches the existing SDK writer contract without changing its complete regenerated-document comparison or exact native receipt gate.
 The rim-fillet reader child adds bounded strict SDK/CLI projection of all 22 measured circular sources, with selected rim, parameter/mode bindings and full prior/current/snapshot validation. Its source output remains read-only; current production/native acceptance and full decoded-feature writing remain unfinished.
 Full decoded-feature writing remains active implementation work, with native acceptance unavailable while the API is down.
+
+## Catalogue source evidence transport
+
+Task `A04-CatalogueNativeEvidence` is active in the [owning register](../Reference/Research/AutomationSteps.md#a04-cataloguenativeevidence--bound-catalogue-source-observations).
+Codex owns the offline report binding repair on `codex/native-capture-evidence-binding`; delivery PR is pending.
+Accepted capture receipts, selected native bundles and hash-bound reports are prerequisites.
+Exit requires real worker transport coverage, revision-bound capture replay and current PR readiness.
+This scope preserves native-only and output acceptance gaps and does not change the production snapshot.

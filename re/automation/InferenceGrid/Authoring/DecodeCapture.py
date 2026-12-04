@@ -10,10 +10,11 @@ from hashlib import sha256
 from json import loads
 
 from ReaderEvidence import reader_evidence
+from NativeSourceEvidence import native_source_evidence
 
 
 # fresh native samples must exercise the public reader and retain every unresolved field
-def DecodeCapture(Content, Application, NameValue):
+def DecodeCapture(Content, Application, NameValue, NativeEvidence=None):
     from convert import open_document
 
     FormatValue = {"fusion": "fusion.f3d", "solidworks": "solidworks.sldprt"}[
@@ -42,9 +43,16 @@ def DecodeCapture(Content, Application, NameValue):
             "file": NameValue,
             "source_sha256": sha256(Content).hexdigest(),
             "status": "unsupported",
+            "portable_complete": False,
+            "native_acceptance": "not_established",
+            "native_source_evidence": (
+                native_source_evidence(None, NativeEvidence)
+                if NativeEvidence is not None
+                else None
+            ),
             "reason": str(ErrorValue)[:2048],
         }, None
-    Evidence = reader_evidence(loads(Neutral))
+    Evidence = reader_evidence(loads(Neutral), native_evidence=NativeEvidence)
     Issues = sorted(
         {(Entry["path"], Entry["reason"]) for Entry in Evidence["unresolved"]}
     )
@@ -56,6 +64,7 @@ def DecodeCapture(Content, Application, NameValue):
         "deterministic": True,
         "portable_complete": Evidence["portable_complete"],
         "native_acceptance": Evidence["native_acceptance"],
+        "native_source_evidence": Evidence.get("native_source_evidence"),
         "counts": Evidence["counts"],
         "unresolved": [
             {"path": PathValue, "reason": ReasonValue}
