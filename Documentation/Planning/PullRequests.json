@@ -2452,23 +2452,24 @@
       "headSha": "25972b2c9ab65b51aff3784bdfec09b5d621bcca",
       "baseBranch": "main",
       "baseSha": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-03",
-      "ObservationBoundary": "Accepted bounded delivery; final planning closeout revision is separately checked and reviewed",
+      "observedOn": "2026-12-04",
+      "ObservationBoundary": "Merge independently verified before the next offline replay",
       "checksState": "passing",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/post_integration_observations/460",
       "remoteHeadSha": "25972b2c9ab65b51aff3784bdfec09b5d621bcca",
       "headRefVerified": true,
       "reviewDecision": "approved",
-      "AcceptanceEvidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json"
+      "AcceptanceEvidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json",
+      "mergeSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",
   "CurrentOpenNumbers": [
     120, 121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 460
+    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262
   ],
-  "CurrentMainRevision": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+  "CurrentMainRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
   "IntegrationBase": "3148537f5ee87f0a9e867386b6090f41a911e7a9"
 }
