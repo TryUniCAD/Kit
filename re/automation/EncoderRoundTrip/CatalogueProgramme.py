@@ -9,6 +9,7 @@ import time
 from ApplicationWorkers.ApplicationProtocol import write_new
 from Sessions import write_private
 from SolidworksCatalogueChunk import ENVIRONMENT as CHUNK_ENVIRONMENT
+from SolidworksCatalogueChunk import TERMINAL as TERMINAL_CASE_JOBS
 from Supervisor import lock
 
 
@@ -142,6 +143,14 @@ def latest_result(directory, plan_hash):
     return result
 
 
+def authoring_work_exhausted(report):
+    samples = report.get("samples")
+    return bool(samples) and all(
+        sample.get("jobs") and all(job["state"] in TERMINAL_CASE_JOBS for job in sample["jobs"])
+        for sample in samples.values()
+    )
+
+
 def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached):
     error = None
     try:
@@ -161,6 +170,10 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached
         status = "coverage_incomplete"
     else:
         status = report["status"]
+    blocked_reason = None
+    if status == "coverage_incomplete" and authoring_work_exhausted(report):
+        status = "blocked"
+        blocked_reason = "authoring jobs are settled with unresolved coverage"
     snapshot = None
     if data is not None:
         snapshot = f"CatalogueChunk{chunk:06}.json"
@@ -175,6 +188,7 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached
         "catalogue_result": snapshot,
         "catalogue_result_sha256": published_digest,
         "progress_sha256": sha256(json.dumps(progress_signature(report), sort_keys=True).encode()),
+        **({"blocked_reason": blocked_reason} if blocked_reason else {}),
         **({
             "case_limit": gate["case_limit"], "selected_cases": len(gate.get("cases", [])),
             "case_selection_sha256": sha256(gate_data),
