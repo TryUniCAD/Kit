@@ -107,7 +107,7 @@ class DesktopSession:
         self.resident_lock = Lock()
         self.resident = None
         self.resident_attempt = 0
-        self.author_save_campaign = secrets.token_hex(24)
+        self.desktop_save_campaign = secrets.token_hex(24)
         self.capacity = capacity
 
     def stop_resident(self):
@@ -262,8 +262,10 @@ class DesktopSession:
                 raise ValueError("native input changed before staging")
             (folder / item["source"]).write_bytes(data)
         staged_request = {**request, "nonce": token}
-        if request["operation"] == "author":
-            staged_request["author_save_campaign"] = self.author_save_campaign
+        if request["operation"] in ("author", "edit") or (
+            request["operation"] == "measure" and request.get("role") == "candidate"
+        ):
+            staged_request["desktop_save_campaign"] = self.desktop_save_campaign
         WriteJson(folder / "Request.json", staged_request)
         return folder, token
 

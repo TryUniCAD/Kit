@@ -67,7 +67,7 @@ def MeasurePart(document, app):
     return {"bodies": bodies, "features": features, "parameters": parameters, "sketches": sketches, "semantics": semantics, "configuration": str(document.ConfigurationManager.ActiveConfiguration.Name)}
 
 
-def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edit-"):
+def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edit-", save_campaign=None):
     import pythoncom
     from win32com.client import VARIANT
 
@@ -102,21 +102,41 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
                 handle = document.Parameter(parameter["name"])
                 original = float(handle.SystemValue)
                 value = original * 1.1 if abs(original) > 1e-12 else (0.1 if parameter["unit"] == "rad" else 0.001)
+                edit_failure = None
                 try:
                     handle.SystemValue = value
                     if not document.ForceRebuild3(False) or not math.isclose(float(handle.SystemValue), value, rel_tol=1e-9, abs_tol=1e-12):
                         raise ValueError("SOLIDWORKS driving edit was not applied or did not rebuild")
                     measured = MeasurePart(document, app)
                     saved = work / f"{edit_prefix}{index}.SLDPRT"
-                    if not document.Extension.SaveAs(str(saved), 0, 1, export_data, errors, warnings) or errors.value or warnings.value:
+                    save_status = None
+                    if save_campaign is not None:
+                        from EncoderRoundTrip.DesktopAuthorLock import save_desktop_edit
+
+                        save_status = save_desktop_edit(document, saved, save_campaign)
+                    elif not document.Extension.SaveAs(str(saved), 0, 1, export_data, errors, warnings) or errors.value or warnings.value:
                         raise ValueError("SOLIDWORKS could not save the edited candidate without warnings")
                     if sum(path.stat().st_size for path in work.glob(f"{edit_prefix}*.SLDPRT")) > 256 * 1024 * 1024:
                         raise ValueError("edited native output exceeds 256 MiB")
                     result["edits"].append({"parameter": parameter["name"], "original_value": original, "edited_value": value, "unit": parameter["unit"], "measured": measured, "saved": saved.name})
+                    if save_status is not None:
+                        result["edits"][-1]["save_status"] = save_status
+                except Exception as error:
+                    edit_failure = error
+                    raise
                 finally:
-                    handle.SystemValue = original
-                    if not document.ForceRebuild3(False):
-                        raise ValueError("SOLIDWORKS driving parameter restore did not rebuild")
+                    try:
+                        handle.SystemValue = original
+                        if not document.ForceRebuild3(False):
+                            raise ValueError("SOLIDWORKS driving parameter restore did not rebuild")
+                    except Exception as restore_error:
+                        if save_campaign is None or edit_failure is None:
+                            raise
+                        edit_failure.restore_failure = {
+                            "type": type(restore_error).__name__,
+                            "error": str(restore_error), "hresult": getattr(restore_error, "hresult", None),
+                        }
+                        edit_failure.add_note(f"Parameter restore also failed: {restore_error}")
                 result["edits"][-1]["restored"] = MeasurePart(document, app)
         return {**result, "status": "measured"}
     finally:

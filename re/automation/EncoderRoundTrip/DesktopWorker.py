@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "re/tooling/sw2026")]
 
+from EncoderRoundTrip.DesktopAuthorLock import DesktopEditSaveFailure
 from NativeAcceptance.Records import FileHash, ReadJson, WriteJson
 from NativeAcceptance.SolidWorksCom import Member
 from NativeAcceptance.SolidWorksMeasure import MeasureSource, NativeSharingViolation
@@ -67,16 +68,18 @@ def main(folder, pid):
                     item["depth_m"],
                     retain_document=True,
                     desktop_author=True,
-                    save_campaign=request["author_save_campaign"],
+                    save_campaign=request["desktop_save_campaign"],
                 )
             )
         result = {"observations": rows}
     elif request["operation"] == "measure":
-        result = MeasureSource(app, folder, request, retain_document=True)
+        campaign = request["desktop_save_campaign"] if request["role"] == "candidate" else None
+        result = MeasureSource(app, folder, request, retain_document=True, save_campaign=campaign)
     elif request["operation"] in ("edit", "reopen"):
         role = "candidate" if request["operation"] == "edit" else "control"
         rows = []
         names = set()
+        campaign = request["desktop_save_campaign"] if role == "candidate" else None
         for item in request["items"]:
             name = Path(item["source"])
             if (
@@ -87,7 +90,9 @@ def main(folder, pid):
             ):
                 raise ValueError("invalid native group source identity")
             names.add(name.name.lower())
-            record = MeasureSource(app, folder, item, retain_document=True, edit_prefix=f"{name.stem}-edit-")
+            record = MeasureSource(
+                app, folder, item, retain_document=True, edit_prefix=f"{name.stem}-edit-", save_campaign=campaign
+            )
             rows.append({
                 **record, "group_source": name.name, "source_sha256": item["source_sha256"],
                 "requested_configuration": item.get("configuration"),
@@ -128,5 +133,15 @@ if __name__ == "__main__":
                 author_destination=error.destination,
                 save_status=error.save_status,
             )
+        if isinstance(error, DesktopEditSaveFailure):
+            failure.update(
+                edit_save_failure=True, destination=error.destination, save_status=error.save_status,
+                hresult=error.hresult, retryable=error.retryable or (
+                    error.save_status["errors"] == error.save_status["warnings"] == 0
+                    and error.hresult in RETRYABLE_COM_ERRORS
+                ),
+            )
+        if hasattr(error, "restore_failure"):
+            failure["restore_failure"] = error.restore_failure
         WriteJson(Path(sys.argv[1]) / "Failure.json", failure)
         raise
