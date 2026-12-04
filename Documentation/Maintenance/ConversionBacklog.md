@@ -859,7 +859,7 @@ Full decoded-feature writing remains active implementation work, with native acc
 ## Catalogue source evidence transport
 
 Task `A04-CatalogueNativeEvidence` is active in the [owning register](../Reference/Research/AutomationSteps.md#a04-cataloguenativeevidence--bound-catalogue-source-observations).
-Codex owns the offline report binding repair on `codex/native-capture-evidence-binding`; delivery PR is pending.
+Codex owns the offline report binding repair on `codex/native-capture-evidence-binding`; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
 Accepted capture receipts, selected native bundles and hash-bound reports are prerequisites.
 Exit requires real worker transport coverage, revision-bound capture replay and current PR readiness.
 This scope preserves native-only and output acceptance gaps and does not change the production snapshot.

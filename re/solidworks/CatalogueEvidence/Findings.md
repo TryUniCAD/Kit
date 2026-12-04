@@ -4,7 +4,8 @@ Task `A04-CatalogueNativeEvidence` is a bounded research evidence transport repa
 Owner: Codex `/root/fix_native_evidence_binding`; branch `codex/native-capture-evidence-binding`.
 Dependencies: accepted native capture artifacts, source hashes and the deterministic public reader.
 No native resource is claimed; the root task owns the desktop oracle.
-Delivery PR and current revision verification remain pending.
+Delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471), initially published at `a64530e129f37a1141eb36cb2ccefa9e5ecbf740`.
+Current PR CI and configured review remain pending.
 Exit: revision-bound worker transport and real capture replay, preserved semantic gaps, current PR CI and configured review.
 
 ## Recorded observation

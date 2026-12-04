@@ -1645,7 +1645,7 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 ## A04-CatalogueNativeEvidence — bound catalogue source observations
 
 Codex `/root/fix_native_evidence_binding` owns the bounded research transport repair on `codex/native-capture-evidence-binding`.
-Status is active; delivery PR is pending.
+Status is active; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
 Dependencies are the accepted native capture receipt, published report, selected bundle and source hashes.
 The root task owns the desktop oracle; this child performs offline replay only.
 Project item `PVTI_lADOFJcHKs4BtfoKzhOh_zs` is In Progress with the assigned agent and OpenAI runner.
