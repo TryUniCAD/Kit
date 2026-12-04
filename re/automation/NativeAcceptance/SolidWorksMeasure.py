@@ -25,6 +25,20 @@ class NativeSharingViolation(ValueError):
         self.load_warnings = load_warnings
 
 
+class NativeDesktopReopenFailure(ValueError):
+    def __init__(self, request, load_errors, load_warnings):
+        self.request = {
+            "source": request["source"], "source_sha256": request["source_sha256"],
+            "configuration": request.get("configuration"), "load_errors": load_errors,
+            "load_warnings": load_warnings,
+        }
+        super().__init__(f"SOLIDWORKS OpenDoc6 returned no document on a fresh desktop reopen: {self.request}")
+
+
+class NativeCleanReopenFailure(NativeDesktopReopenFailure):
+    pass
+
+
 def MeasurePart(document, app):
     import pythoncom
     from win32com.client import VARIANT
@@ -67,7 +81,7 @@ def MeasurePart(document, app):
     return {"bodies": bodies, "features": features, "parameters": parameters, "sketches": sketches, "semantics": semantics, "configuration": str(document.ConfigurationManager.ActiveConfiguration.Name)}
 
 
-def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edit-", save_campaign=None):
+def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edit-", save_campaign=None, fresh_reopen=False):
     import pythoncom
     from win32com.client import VARIANT
 
@@ -79,6 +93,9 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
     if document is None:
         if sharing_violation:
             raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
+        if retain_document and fresh_reopen and request["role"] == "control":
+            failure = NativeCleanReopenFailure if errors.value == warnings.value == 0 else NativeDesktopReopenFailure
+            raise failure(request, int(errors.value), int(warnings.value))
         raise ValueError(f"SOLIDWORKS could not open the candidate: {errors.value}")
     try:
         if retain_document and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():

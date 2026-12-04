@@ -171,16 +171,23 @@ class DesktopSession:
                     deadline = time.monotonic() + 70
                     marker = folder / "Ready.json"
                     while worker.poll() is None and cad.poll() is None and time.monotonic() < deadline:
+                        self.observe_attachment(cad, folder, nonce, life)
                         if marker.exists():
                             record = ReadJson(marker)
                             if record != {"pid": cad.pid, "nonce": nonce, "documents": 0}:
                                 raise ValueError("standby ownership or initial document count differs")
+                            if not self.observe_attachment(cad, folder, nonce, life):
+                                raise ValueError("standby readiness lacks the native attachment receipt")
                             life["ready"] = time.time()
                             ready = True
                             return
                         time.sleep(0.1)
                     failure = ReadJson(folder / "Failure.json") if (folder / "Failure.json").exists() else {}
                     life.update(worker_failure=failure, timed_out=time.monotonic() >= deadline)
+                    if failure.get("registration_timeout") and self.capacity is not None:
+                        life["native_retry_backoff"] = self.capacity.native_retry_backoff(
+                            "registration_timeout", self.resident_attempt - 1
+                        )
                     if cad.poll() is None and not life["timed_out"] and not failure.get("retryable"):
                         raise RuntimeError(f"standby could not establish ownership; inspect {folder}")
                 finally:
@@ -225,6 +232,19 @@ class DesktopSession:
     def track(self, process, kind):
         if self.capacity is not None:
             self.capacity.track(process, kind)
+
+    def observe_attachment(self, process, folder, nonce, record):
+        if "attached" in record:
+            return True
+        marker = folder / "Attached.json"
+        if not marker.exists():
+            return False
+        if ReadJson(marker) != {"pid": process.pid, "nonce": nonce}:
+            raise ValueError("native attachment receipt identity differs")
+        if self.capacity is not None:
+            self.capacity.attached(process)
+        record["attached"] = time.time()
+        return True
 
     def close_worker(self, worker):
         try:
@@ -287,17 +307,24 @@ class DesktopSession:
                 self.track(worker, "worker")
                 limit = time.monotonic() + 180 + 15 * len(request.get("items", []))
                 while worker.poll() is None and cad.poll() is None and time.monotonic() < limit:
+                    self.observe_attachment(cad, folder, token, record)
                     time.sleep(0.1)
                 native_exited = cad.poll() is not None
                 worker_code = worker.poll()
                 worker_crashed = worker_code is not None and (worker_code & 0xC0000000) == 0xC0000000
                 failure = ReadJson(folder / "Failure.json") if (folder / "Failure.json").exists() else {}
                 author_failure = request["operation"] == "author" and failure.get("author_infrastructure") is True
+                reopen_failure = request["operation"] == "reopen" and failure.get("clean_reopen_failure") is True
                 retryable = (
                     native_exited
                     or worker_crashed
-                    or (failure.get("retryable", False) and not failure.get("author_infrastructure"))
+                    or (
+                        failure.get("retryable", False)
+                        and not failure.get("author_infrastructure")
+                        and not failure.get("clean_reopen_failure")
+                    )
                     or author_failure
+                    or reopen_failure
                     or failure.get("sharing_violation", False)
                     or time.monotonic() >= limit
                 )
@@ -312,6 +339,15 @@ class DesktopSession:
                     elif author_failure:
                         retry_delay = self.capacity.author_failure(retry) if self.capacity is not None else min(8, 3 * (retry + 1))
                         record["author_retry_delay_seconds"] = retry_delay
+                    elif reopen_failure or failure.get("registration_timeout"):
+                        reason = "clean_reopen_failure" if reopen_failure else "registration_timeout"
+                        backoff = (
+                            self.capacity.native_retry_backoff(reason, retry)
+                            if self.capacity is not None
+                            else {"delay_seconds": min(8, 3 * (retry + 1))}
+                        )
+                        retry_delay = backoff["delay_seconds"]
+                        record["native_retry_backoff"] = {"reason": reason, **backoff}
                     record.update(
                         unexpected_native_exit=native_exited,
                         native_exit_code=cad.returncode,
@@ -322,6 +358,8 @@ class DesktopSession:
                 elif worker_code != 0:
                     raise RuntimeError(f"owned session incomplete; inspect {folder}")
                 else:
+                    if not self.observe_attachment(cad, folder, token, record):
+                        raise ValueError("native measurement lacks the attachment receipt")
                     result = ReadJson(folder / "Worker.json")
                     if result["nonce"] != token or result["pid"] != cad.pid:
                         raise ValueError("worker response identity mismatch")

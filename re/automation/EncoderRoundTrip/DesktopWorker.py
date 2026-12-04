@@ -8,7 +8,7 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "re/tooling/sw2026")]
 from EncoderRoundTrip.DesktopAuthorLock import DesktopEditSaveFailure
 from NativeAcceptance.Records import FileHash, ReadJson, WriteJson
 from NativeAcceptance.SolidWorksCom import Member
-from NativeAcceptance.SolidWorksMeasure import MeasureSource, NativeSharingViolation
+from NativeAcceptance.SolidWorksMeasure import MeasureSource, NativeCleanReopenFailure, NativeDesktopReopenFailure, NativeSharingViolation
 from ObserveEncoderRoundTrip import NativeAuthorInfrastructure, author
 
 
@@ -18,6 +18,12 @@ RETRYABLE_COM_ERRORS = {
     -2147023174,  # RPC_S_SERVER_UNAVAILABLE
     -2147023170,  # RPC_S_CALL_FAILED
 }
+
+
+class NativeRegistrationTimeout(TimeoutError):
+    def __init__(self, pid):
+        self.pid = pid
+        super().__init__("owned process did not register its PID-specific COM object")
 
 
 def attach(pid):
@@ -41,12 +47,13 @@ def attach(pid):
                     raise ValueError("owned process identity or initial document count differs")
                 return app
         time.sleep(0.15)
-    raise TimeoutError("owned process did not register its PID-specific COM object")
+    raise NativeRegistrationTimeout(pid)
 
 
 def main(folder, pid):
     request = ReadJson(folder / "Request.json")
     app = attach(pid)
+    WriteJson(folder / "Attached.json", {"pid": pid, "nonce": request["nonce"]})
     app.UserControlBackground = True
     app.Visible = False
     if request["operation"] == "standby":
@@ -91,7 +98,8 @@ def main(folder, pid):
                 raise ValueError("invalid native group source identity")
             names.add(name.name.lower())
             record = MeasureSource(
-                app, folder, item, retain_document=True, edit_prefix=f"{name.stem}-edit-", save_campaign=campaign
+                app, folder, item, retain_document=True, edit_prefix=f"{name.stem}-edit-",
+                save_campaign=campaign, fresh_reopen=request["operation"] == "reopen",
             )
             rows.append({
                 **record, "group_source": name.name, "source_sha256": item["source_sha256"],
@@ -133,6 +141,11 @@ if __name__ == "__main__":
                 author_destination=error.destination,
                 save_status=error.save_status,
             )
+        if isinstance(error, NativeDesktopReopenFailure):
+            clean_reopen = isinstance(error, NativeCleanReopenFailure)
+            failure.update(clean_reopen_failure=clean_reopen, retryable=clean_reopen, **error.request)
+        if isinstance(error, NativeRegistrationTimeout):
+            failure.update(registration_timeout=True, owned_pid=error.pid)
         if isinstance(error, DesktopEditSaveFailure):
             failure.update(
                 edit_save_failure=True, destination=error.destination, save_status=error.save_status,

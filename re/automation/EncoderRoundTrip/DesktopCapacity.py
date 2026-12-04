@@ -154,6 +154,12 @@ class DesktopCapacity:
         self.cpu_ticks = deque()
         self.profiles = {}
         self.lanes = {}
+        self.startup_ceiling = 2
+        self.starting_pids = set()
+        self.attached_pids = set()
+        self.max_starting = 0
+        self.max_attached = 0
+        self.max_attached_work = 0
         self.waiting_workloads = Counter()
         self.latest = None
         self.time_started = time.monotonic()
@@ -172,11 +178,19 @@ class DesktopCapacity:
         self.restore_ceiling_at = 0.0
         self.sharing_violations = 0
         self.author_failures = 0
+        self.clean_reopen_failures = 0
+        self.registration_timeouts = 0
+        self.recent_registration_timeouts = deque()
+        self.native_retry_resume_at = 0.0
+        self.native_retry_restore_at = 0.0
+        self.native_retry_ceiling = ceiling
+        self.admission_limited_samples["native_retry_cooldown"] = 0
         self.author_resume_at = 0.0
         self.author_restore_at = 0.0
         self.author_ceiling = ceiling
         self.admission_limited_samples["author_cooldown"] = 0
         self.admission_limited_samples["exit_wait"] = 0
+        self.admission_limited_samples["startup"] = 0
         self.waiters = 0
         self.offline_decision_count = 0
         self.offline_decisions = deque(maxlen=32)
@@ -214,6 +228,11 @@ class DesktopCapacity:
             "worker_ceiling": self.ceiling,
             "max_admitted_instances": self.max_running,
             "max_tracked_work_instances": self.max_tracked_work,
+            "native_startup_ceiling": self.startup_ceiling,
+            "max_native_starting": self.max_starting,
+            "max_native_attached": self.max_attached,
+            "max_native_attached_work": self.max_attached_work,
+            "native_startup_wait_samples": self.admission_limited_samples["startup"],
             "measured_process_cpu_seconds": {k: round(v, 3) for k, v in self.measured_cpu_seconds.items()},
             "host_busy_cores_mean": self.cpu_sum / self.cpu_samples if self.cpu_samples else None,
             "host_busy_cores_peak": self.cpu_peak if self.cpu_samples else None,
@@ -221,6 +240,8 @@ class DesktopCapacity:
             "limits_while_waiting_samples": self.admission_limited_samples,
             "sharing_violations": self.sharing_violations,
             "author_infrastructure_failures": self.author_failures,
+            "clean_reopen_failures": self.clean_reopen_failures,
+            "registration_timeouts": self.registration_timeouts,
             "offline_worker_budget_bytes": OFFLINE_WORKER_BYTES,
             "offline_decision_count": self.offline_decision_count,
             "recent_offline_decisions": list(self.offline_decisions),
@@ -261,6 +282,9 @@ class DesktopCapacity:
                 state.previous_cpu = now, cpu_seconds
                 rows.append({
                     "pid": pid, "kind": state.kind, "workload": state.workload,
+                    "native_startup_state": (
+                        "starting" if pid in self.starting_pids else "attached" if pid in self.attached_pids else None
+                    ),
                     "cpu_seconds": round(cpu_seconds, 4), "working_set_bytes": rss,
                     "peak_working_set_bytes": observed_peak, "commit_bytes": commit,
                     "peak_commit_bytes": observed_commit_peak,
@@ -278,9 +302,12 @@ class DesktopCapacity:
                 "native_resource_estimates": self.resource_estimates(),
                 "admitted_work": self.admitted, "waiting_work": self.waiters, "owned_processes": rows,
                 "effective_worker_ceiling": self.effective_ceiling(now),
+                "native_starting": len(self.starting_pids),
+                "native_attached": len(self.attached_pids),
                 "extended_exit_waits": len(self.extended_exit_waits),
                 "sharing_cooldown_remaining_seconds": round(max(0.0, self.resume_at - now), 3),
                 "author_cooldown_remaining_seconds": round(max(0.0, self.author_resume_at - now), 3),
+                "native_retry_cooldown_remaining_seconds": round(max(0.0, self.native_retry_resume_at - now), 3),
             }
             self.latest = resource
             limitations = {self.limit(workload=workload) for workload in self.waiting_workloads}
@@ -317,7 +344,8 @@ class DesktopCapacity:
 
     def effective_ceiling(self, now):
         sharing_ceiling = max(1, self.ceiling - int(now < self.restore_ceiling_at))
-        return min(sharing_ceiling, self.author_ceiling) if now < self.author_restore_at else sharing_ceiling
+        ceiling = min(sharing_ceiling, self.author_ceiling) if now < self.author_restore_at else sharing_ceiling
+        return min(ceiling, self.native_retry_ceiling) if now < self.native_retry_restore_at else ceiling
 
     def sharing_violation(self, attempt):
         delay = min(8, 2 ** (attempt + 1))
@@ -340,6 +368,29 @@ class DesktopCapacity:
             self.author_restore_at = max(self.author_restore_at, now + 15)
             self.condition.notify_all()
         return delay
+
+    def native_retry_backoff(self, reason, attempt):
+        with self.condition:
+            now = time.monotonic()
+            if reason == "registration_timeout":
+                self.registration_timeouts += 1
+                while self.recent_registration_timeouts and now - self.recent_registration_timeouts[0] > 90:
+                    self.recent_registration_timeouts.popleft()
+                self.recent_registration_timeouts.append(now)
+                if len(self.recent_registration_timeouts) < 2:
+                    return {"delay_seconds": 0, "admitted_work": self.admitted}
+            else:
+                self.clean_reopen_failures += 1
+            delay = min(8, 3 * (attempt + 1))
+            ceiling = max(1, self.admitted * 3 // 4)
+            self.native_retry_ceiling = min(self.effective_ceiling(now), ceiling)
+            self.native_retry_resume_at = max(self.native_retry_resume_at, now + delay)
+            self.native_retry_restore_at = max(self.native_retry_restore_at, now + 20)
+            self.condition.notify_all()
+            return {
+                "delay_seconds": delay, "admitted_work": self.admitted,
+                "temporary_worker_ceiling": self.native_retry_ceiling,
+            }
 
     def estimate(self, workload):
         profile = self.profiles.get(workload)
@@ -440,12 +491,16 @@ class DesktopCapacity:
         if self.extended_exit_waits or self.launch_failure is not None:
             return "exit_wait"
         now = time.monotonic()
+        if now < self.native_retry_resume_at:
+            return "native_retry_cooldown"
         if now < self.author_resume_at:
             return "author_cooldown"
         if now < self.resume_at:
             return "sharing_cooldown"
         if self.admitted >= self.effective_ceiling(now):
             return "ceiling"
+        if len(self.starting_pids) >= self.startup_ceiling:
+            return "startup"
         pending_cpu, live_cpu, reserved_rss, reserved_commit = self.pending_work()
         rss, commit, cores = self.estimate(workload)
         memory = self.latest if memory is None else memory
@@ -481,6 +536,9 @@ class DesktopCapacity:
                         launched, delay = launch() if launch is not None else (None, 0)
                         if not delay:
                             pid = launched[1].pid if launched is not None else None
+                            if pid is not None:
+                                self.starting_pids.add(pid)
+                                self.max_starting = max(self.max_starting, len(self.starting_pids))
                             self.lanes[lane] = (workload, pid)
                             self.admitted += 1
                             self.max_running = max(self.max_running, self.admitted)
@@ -515,9 +573,27 @@ class DesktopCapacity:
                 self.max_tracked_work, sum(state.kind == "work" for state in self.processes.values())
             )
 
+    def attached(self, process):
+        with self.condition:
+            pid = process.pid
+            reading = self.processes.get(pid)
+            if pid not in self.starting_pids or reading is None or reading.process is not process:
+                raise ValueError("native attachment does not belong to an admitted startup")
+            self.starting_pids.remove(pid)
+            self.attached_pids.add(pid)
+            self.max_attached = max(self.max_attached, len(self.attached_pids))
+            self.max_attached_work = max(
+                self.max_attached_work,
+                sum(self.processes[pid].kind == "work" for pid in self.attached_pids),
+            )
+            self.condition.notify_all()
+
     def untrack(self, process, *, representative=True):
         with self.condition:
             state = self.processes.pop(process.pid, None)
+            self.starting_pids.discard(process.pid)
+            self.attached_pids.discard(process.pid)
+            self.condition.notify_all()
             if state is not None:
                 values = process_counters(process)
                 if values is not None or state.previous_cpu is not None:
