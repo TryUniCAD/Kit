@@ -2557,7 +2557,7 @@
       "Branch": "codex/solidworks-reader-writer-batching",
       "Exit": "Matched timings, edit receipts and owned exits",
       "ExternalResource": "Licensed Windows desktop",
-      "Verification": "24/24 at 147.7/h, 96 reopens, 2 handoffs, 48/64 retained, 4/4 fresh retry; re/automation/Acceptance/DesktopReaderWriter20261204",
+      "Verification": "147.7/h (24/24), 48/64 retained, 4/4 retry; re/automation/Acceptance/DesktopReaderWriter20261204",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"
     }
