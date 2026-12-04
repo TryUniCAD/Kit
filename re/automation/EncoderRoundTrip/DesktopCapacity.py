@@ -130,6 +130,11 @@ class DesktopCapacity:
         self.resume_at = 0.0
         self.restore_ceiling_at = 0.0
         self.sharing_violations = 0
+        self.author_failures = 0
+        self.author_resume_at = 0.0
+        self.author_restore_at = 0.0
+        self.author_ceiling = ceiling
+        self.admission_limited_samples["author_cooldown"] = 0
         self.waiters = 0
         self.offline_decision_count = 0
         self.offline_decisions = deque(maxlen=32)
@@ -175,6 +180,7 @@ class DesktopCapacity:
             "tracked_working_set_bytes_peak": self.max_tracked_rss,
             "limits_while_waiting_samples": self.admission_limited_samples,
             "sharing_violations": self.sharing_violations,
+            "author_infrastructure_failures": self.author_failures,
             "offline_worker_budget_bytes": OFFLINE_WORKER_BYTES,
             "offline_decision_count": self.offline_decision_count,
             "recent_offline_decisions": list(self.offline_decisions),
@@ -243,6 +249,7 @@ class DesktopCapacity:
                 "admitted_work": self.admitted, "waiting_work": self.waiters, "owned_processes": rows,
                 "effective_worker_ceiling": self.effective_ceiling(now),
                 "sharing_cooldown_remaining_seconds": round(max(0.0, self.resume_at - now), 3),
+                "author_cooldown_remaining_seconds": round(max(0.0, self.author_resume_at - now), 3),
             }
             self.latest = resource
             limitation = self.limit() if self.waiters else None
@@ -278,7 +285,8 @@ class DesktopCapacity:
         return round(fraction * (self.logical_cpus or self.allowed_cpus), 3)
 
     def effective_ceiling(self, now):
-        return max(1, self.ceiling - int(now < self.restore_ceiling_at))
+        sharing_ceiling = max(1, self.ceiling - int(now < self.restore_ceiling_at))
+        return min(sharing_ceiling, self.author_ceiling) if now < self.author_restore_at else sharing_ceiling
 
     def sharing_violation(self, attempt):
         delay = min(8, 2 ** (attempt + 1))
@@ -287,6 +295,18 @@ class DesktopCapacity:
             self.sharing_violations += 1
             self.resume_at = max(self.resume_at, now + delay)
             self.restore_ceiling_at = max(self.restore_ceiling_at, now + 15)
+            self.condition.notify_all()
+        return delay
+
+    def author_failure(self, attempt):
+        delay = min(8, 3 * (attempt + 1))
+        with self.condition:
+            now = time.monotonic()
+            self.author_failures += 1
+            ceiling = max(1, min(self.ceiling - 1, self.admitted - 1))
+            self.author_ceiling = min(self.effective_ceiling(now), ceiling)
+            self.author_resume_at = max(self.author_resume_at, now + delay)
+            self.author_restore_at = max(self.author_restore_at, now + 15)
             self.condition.notify_all()
         return delay
 
@@ -336,6 +356,8 @@ class DesktopCapacity:
 
     def limit(self, memory=None):
         now = time.monotonic()
+        if now < self.author_resume_at:
+            return "author_cooldown"
         if now < self.resume_at:
             return "sharing_cooldown"
         if self.admitted >= self.effective_ceiling(now):

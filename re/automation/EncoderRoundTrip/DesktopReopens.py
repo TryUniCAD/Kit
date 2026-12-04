@@ -1,8 +1,9 @@
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from contextlib import ExitStack
 import hashlib
 from pathlib import Path
 
-from EncoderRoundTrip.DesktopComparisons import collect_comparisons, observation_key
+from EncoderRoundTrip.DesktopComparisons import ComparisonQueue, observation_key
 from NativeAcceptance.Records import FileHash
 
 
@@ -28,10 +29,25 @@ def group_observations(session, operation, requests, inputs):
         yield folder, {**observed, **shared, "nonce": result["nonce"]}
 
 
-def prepare_reopens(session, samples, workers, reopen_group_size, editor_group_size=1, comparison_workers=1):
+def completed_groups(pool, operation, groups, comparisons):
+    pending = {pool.submit(operation, group): group for group in groups}
+    while pending:
+        done, _ = wait(pending, timeout=1 if comparisons is not None else None, return_when=FIRST_COMPLETED)
+        for future in done:
+            yield pending.pop(future), future.result()
+        if comparisons is not None:
+            comparisons.advance()
+
+
+def prepare_reopens(
+    session, samples, workers, reopen_group_size, editor_group_size=1, comparison_workers=1, *, comparison_capacity=None
+):
     if reopen_group_size < 1 or editor_group_size < 1:
         raise ValueError("native verification group sizes must be positive")
-    if not callable(comparison_workers) and not 1 <= comparison_workers <= 32:
+    if callable(comparison_workers) and comparison_capacity is None:
+        comparison_capacity = comparison_workers
+        comparison_workers = 32
+    if not 1 <= comparison_workers <= 32:
         raise ValueError("offline comparison width must be between 1 and 32")
 
     def initial(group):
@@ -67,12 +83,22 @@ def prepare_reopens(session, samples, workers, reopen_group_size, editor_group_s
         ]
 
     collected = []
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        initial_results = [
-            item
-            for rows in pool.map(initial, chunks(list(range(len(samples))), editor_group_size))
-            for item in rows
-        ]
+    with ExitStack() as stack:
+        pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
+        comparisons = (
+            stack.enter_context(ComparisonQueue(samples, comparison_workers, comparison_capacity))
+            if comparison_workers > 1 and samples
+            else None
+        )
+        initial_by_index = {}
+        for indexes, observations in completed_groups(
+            pool, initial, chunks(list(range(len(samples))), editor_group_size), comparisons
+        ):
+            for idx, pair in zip(indexes, observations, strict=True):
+                initial_by_index[idx] = pair
+                if comparisons is not None:
+                    comparisons.submit(idx, *pair, original=True)
+        initial_results = [initial_by_index[idx] for idx in range(len(samples))]
         editor_pids = {record["pid"] for _, record in initial_results}
         editors_ended = max((record["process_lifetime"]["ended"] for _, record in initial_results), default=0)
         for idx, (folder, record) in enumerate(initial_results):
@@ -113,19 +139,13 @@ def prepare_reopens(session, samples, workers, reopen_group_size, editor_group_s
                 )
             return reopened
 
-        reopened = {
-            (i, j): (folder, rec)
-            for rows in pool.map(reopen, chunks(collected, reopen_group_size))
-            for i, j, folder, rec in rows
-        }
-
-    if callable(comparison_workers):
-        comparison_workers = comparison_workers(len(initial_results) + len(reopened))
-    comparisons = (
-        collect_comparisons(samples, initial_results, reopened, comparison_workers)
-        if comparison_workers > 1 and samples
-        else None
-    )
+        reopened = {}
+        for _, observations in completed_groups(pool, reopen, chunks(collected, reopen_group_size), comparisons):
+            for idx, edit_index, folder, record in observations:
+                reopened[idx, edit_index] = folder, record
+                if comparisons is not None:
+                    comparisons.submit(idx, folder, record, original=False)
+        comparison_results = comparisons.finish() if comparisons is not None else None
 
     def for_case(idx):
         edit_index = 0
@@ -143,15 +163,15 @@ def prepare_reopens(session, samples, workers, reopen_group_size, editor_group_s
                 raise ValueError("native result does not bind this case")
             yield pair
 
-        if comparisons is not None:
+        if comparison_results is not None and samples[idx].get("neutral_path") is None:
 
             def offline_comparison(payload, result, configuration):
                 if configuration != samples[idx].get("configuration"):
                     raise ValueError("offline comparison configuration differs from the native request")
                 key = observation_key(hashlib.sha256(payload).hexdigest(), result, configuration)
-                if key not in comparisons[idx]:
+                if key not in comparison_results[idx]:
                     raise ValueError("offline comparison does not bind this payload and native observation")
-                return comparisons[idx][key]
+                return comparison_results[idx][key]
 
             measured.offline_comparison = offline_comparison
         return measured

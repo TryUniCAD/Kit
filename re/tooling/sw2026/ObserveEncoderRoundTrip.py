@@ -24,6 +24,14 @@ CASES = {
 MATERIAL_DENSITY = 7  # swMaterialPropertyDensity
 
 
+class NativeAuthorInfrastructure(ValueError):
+    def __init__(self, operation, destination, detail, *, save_status=None):
+        super().__init__(detail)
+        self.operation = operation
+        self.destination = destination
+        self.save_status = save_status
+
+
 def require(condition, detail):
     if not condition:
         raise ValueError(detail)
@@ -56,7 +64,7 @@ def statuses():
     )
 
 
-def save(document, path):
+def save(document, path, *, desktop_author=False):
     import pythoncom
     from win32com.client import VARIANT
 
@@ -66,12 +74,18 @@ def save(document, path):
         str(path), 0, 1, VARIANT(pythoncom.VT_DISPATCH, None), errors, warnings,
     )
     result = {"saved": bool(saved), "errors": errors.value, "warnings": warnings.value}
+    if desktop_author and not saved and errors.value == 1 and warnings.value == 0:
+        raise NativeAuthorInfrastructure("save_as", path.name, str(result), save_status=result)
     require(saved and errors.value == warnings.value == 0 and path.is_file(), str(result))
     return result
 
 
-def author(app, template, path, points, depth, *, retain_document=False):
+def author(app, template, path, points, depth, *, retain_document=False, desktop_author=False):
     document = app.NewDocument(str(template), 0, 0.0, 0.0)
+    if desktop_author and document is None:
+        raise NativeAuthorInfrastructure(
+            "new_document", path.name, "SOLIDWORKS could not create a part from its template"
+        )
     require(document is not None, "SOLIDWORKS could not create a part from its template")
     try:
         plane = document.FeatureByName("Front Plane")
@@ -97,7 +111,7 @@ def author(app, template, path, points, depth, *, retain_document=False):
         boss.Name = "Boss-Extrude1"
         require(document.ForceRebuild3(False), "authored part did not rebuild")
         observation = inspect(document)
-        status = save(document, path)
+        status = save(document, path, desktop_author=desktop_author)
         return {"body": observation, "save_status": status, "extrusion_args": args}
     finally:
         if not retain_document:

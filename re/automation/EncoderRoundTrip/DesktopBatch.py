@@ -331,7 +331,8 @@ def run_batch(
                             workers,
                             reopen_group_size,
                             editor_group_size,
-                            lambda ready: capacity.offline_width(ready, comparison_workers),
+                            comparison_workers,
+                            comparison_capacity=lambda ready: capacity.offline_width(ready, comparison_workers),
                         ),
                     )
                     verify_s = time.monotonic() - verify_start

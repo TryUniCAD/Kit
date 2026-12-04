@@ -220,10 +220,12 @@ class DesktopSession:
                 worker_code = worker.poll()
                 worker_crashed = worker_code is not None and (worker_code & 0xC0000000) == 0xC0000000
                 failure = ReadJson(folder / "Failure.json") if (folder / "Failure.json").exists() else {}
+                author_failure = request["operation"] == "author" and failure.get("author_infrastructure") is True
                 retryable = (
                     native_exited
                     or worker_crashed
-                    or failure.get("retryable", False)
+                    or (failure.get("retryable", False) and not failure.get("author_infrastructure"))
+                    or author_failure
                     or failure.get("sharing_violation", False)
                     or time.monotonic() >= limit
                 )
@@ -235,6 +237,9 @@ class DesktopSession:
                             else min(8, 2 ** (retry + 1))
                         )
                         record["sharing_retry_delay_seconds"] = retry_delay
+                    elif author_failure:
+                        retry_delay = self.capacity.author_failure(retry) if self.capacity is not None else min(8, 3 * (retry + 1))
+                        record["author_retry_delay_seconds"] = retry_delay
                     record.update(
                         unexpected_native_exit=native_exited,
                         native_exit_code=cad.returncode,

@@ -8,6 +8,7 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "re/tooling/sw2026")]
 from NativeAcceptance.Records import FileHash, ReadJson, WriteJson
 from NativeAcceptance.SolidWorksCom import Member
 from NativeAcceptance.SolidWorksMeasure import MeasureSource, NativeSharingViolation
+from ObserveEncoderRoundTrip import NativeAuthorInfrastructure, author
 
 
 RETRYABLE_COM_ERRORS = {
@@ -43,8 +44,6 @@ def attach(pid):
 
 
 def main(folder, pid):
-    import ObserveEncoderRoundTrip as oracle
-
     request = ReadJson(folder / "Request.json")
     app = attach(pid)
     app.UserControlBackground = True
@@ -60,13 +59,14 @@ def main(folder, pid):
             if Path(name).name != name or not name.endswith(".SLDPRT"):
                 raise ValueError("invalid native control name")
             rows.append(
-                oracle.author(
+                author(
                     app,
                     Path(request["template"]),
                     folder / name,
                     item["points"],
                     item["depth_m"],
                     retain_document=True,
+                    desktop_author=True,
                 )
             )
         result = {"observations": rows}
@@ -110,7 +110,7 @@ if __name__ == "__main__":
         failure = {
             "error": str(error),
             "type": type(error).__name__,
-            "retryable": isinstance(error, (TimeoutError, NativeSharingViolation))
+            "retryable": isinstance(error, (TimeoutError, NativeSharingViolation, NativeAuthorInfrastructure))
             or getattr(error, "hresult", None) in RETRYABLE_COM_ERRORS,
         }
         if isinstance(error, NativeSharingViolation):
@@ -119,6 +119,13 @@ if __name__ == "__main__":
                 source=error.source,
                 load_errors=error.load_errors,
                 load_warnings=error.load_warnings,
+            )
+        if isinstance(error, NativeAuthorInfrastructure):
+            failure.update(
+                author_infrastructure=True,
+                author_operation=error.operation,
+                author_destination=error.destination,
+                save_status=error.save_status,
             )
         WriteJson(Path(sys.argv[1]) / "Failure.json", failure)
         raise
