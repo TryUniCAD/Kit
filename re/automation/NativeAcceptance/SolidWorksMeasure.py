@@ -68,7 +68,7 @@ def MeasureSource(app, work, request, *, retain_document=False):
             raise ValueError("owned batch opened a different document")
         result["opened"] = MeasurePart(document, app)
         if errors.value or warnings.value & ~2 or not document.ForceRebuild3(False):
-            raise ValueError("SOLIDWORKS reported a load or rebuild problem")
+            raise ValueError(f"SOLIDWORKS load or rebuild failed (load errors={int(errors.value)}, warnings={int(warnings.value)})")
         result["rebuilt"] = MeasurePart(document, app)
         if any(item["health"] for item in result["rebuilt"]["features"]):
             raise ValueError("SOLIDWORKS feature tree contains a rebuild error or warning")

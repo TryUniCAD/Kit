@@ -32,7 +32,7 @@ def main(argv=None):
     batch.add_argument("--batch-size", type=int, default=2)
     batch.add_argument("--workers", type=int, default=2)
     batch.add_argument(
-        "--launch-offset", type=float, default=0.0, help="minimum seconds between native process starts"
+        "--launch-offset", type=float, default=12.0, help="minimum seconds between native process starts"
     )
     batch.add_argument(
         "--no-standby", action="store_true", help="release the desktop between owned work sessions"

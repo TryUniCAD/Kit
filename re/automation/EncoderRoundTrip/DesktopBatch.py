@@ -1,4 +1,5 @@
 import hashlib
+import json
 import math
 from statistics import median
 from pathlib import Path
@@ -18,20 +19,35 @@ from SolidworksReadClient import SolidworksReadClient
 from convert import open_document
 
 
+def pinned_blob(root, revision, path, data):
+    rel = path.relative_to(root).as_posix()
+    blob = subprocess.check_output(
+        ["git", "--no-replace-objects", "rev-parse", revision + ":" + rel], cwd=root, text=True, timeout=15
+    ).strip()
+    if (
+        subprocess.check_output(["git", "hash-object", "--stdin"], cwd=root, input=data, timeout=15)
+        .decode()
+        .strip()
+        != blob
+    ):
+        raise ValueError(f"benchmark input differs from its pinned Git blob: {rel}")
+    return blob
+
+
 def source_plan(root, source, out):
     rel = source.relative_to(root).as_posix()
     data = ReadBytes(source)
-    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
-    blob = subprocess.check_output(["git", "rev-parse", "HEAD:" + rel], cwd=root, text=True).strip()
+    digest = hashlib.sha256(data).hexdigest()
+    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True, timeout=15).strip()
+    blob = pinned_blob(root, rev, source, data)
+    manifest_path = source.parent / "manifest.json"
+    manifest_data = ReadBytes(manifest_path, 16 * 1024 * 1024)
+    pinned_blob(root, rev, manifest_path, manifest_data)
+    manifest = json.loads(manifest_data)
     if (
-        subprocess.check_output(["git", "hash-object", "--stdin"], cwd=root, input=data).decode().strip()
-        != blob
-    ):
-        raise ValueError("benchmark source differs from its pinned Git blob")
-    manifest = ReadJson(source.parent / "manifest.json")
-    if (
-        manifest.get("application") != "solidworks"
-        or manifest.get("candidate_sha256", {}).get(source.stem) != hashlib.sha256(data).hexdigest()
+        source.stem not in ROLES
+        or manifest.get("application") != "solidworks"
+        or manifest.get("candidate_sha256", {}).get(source.stem) != digest
     ):
         raise ValueError(
             "benchmark expects a pinned SOLIDWORKS round-trip candidate with its writer manifest"
@@ -48,7 +64,7 @@ def source_plan(root, source, out):
                     "path": rel,
                     "git_blob": blob,
                     "size_bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest(),
+                    "sha256": digest,
                     "prefix_hex": data[:16].hex(),
                     "split": "discovery",
                     "producer": "kit",
@@ -118,11 +134,12 @@ def complete_trial(trial, report, evidence, indexes, points, original):
 
 
 def campaign_timings(summary):
-    trials = summary["trials"]
-    waves = summary["waves"]
+    trials = [r for r in summary["trials"] if r["status"] != "incomplete"]
+    waves = [w for w in summary["waves"] if w.get("verification_complete", True)]
     passed = sum(trial["status"] == "passed" for trial in trials)
     elapsed = summary["elapsed_seconds"]
     return {
+        "attempted_trials": len(summary["trials"]),
         "completed_trials": len(trials),
         "passed_trials": passed,
         "verified_trials_per_hour": 3600 * passed / elapsed if elapsed > 0 else None,
@@ -151,7 +168,7 @@ def campaign_timings(summary):
 
 
 def run_batch(
-    root, source, output, depths, template, batch_size, workers, attempts, launch_offset=0.0, keep_ready=True
+    root, source, output, depths, template, batch_size, workers, attempts, launch_offset=12.0, keep_ready=True
 ):
     if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 12 and 1 <= workers <= 6 and 1 <= attempts <= 3):
         raise ValueError("expected 1–128 trials, 1–12 per batch, 1–6 workers and 1–3 attempts")
@@ -245,24 +262,24 @@ def run_batch(
                         prepare_cases=lambda inputs: prepare_reopens(session, inputs, workers, 4),
                     )
                     verify_s = time.monotonic() - verify_start
-                    if (
-                        not report.get("controls_healthy")
-                        or not report.get("sources_unchanged")
-                        or report.get("error")
-                        or len(report["cases"]) != len(samples)
-                    ):
+                    if not report.get("controls_healthy") or not report.get("sources_unchanged"):
                         raise ValueError(
-                            "native verification failed: " + str(wave / "NativeVerification.json")
+                            "unhealthy verification controls or source drift: "
+                            + str(wave / "NativeVerification.json")
                         )
+                    complete = not report.get("error") and len(report["cases"]) == len(samples)
                     for i, row in enumerate(trials):
-                        passed = complete_trial(
-                            row,
-                            report,
-                            wave / report["evidence_directory"],
-                            range(i, len(samples), len(trials)),
-                            points,
-                            original,
-                        )
+                        verdict = "incomplete"
+                        if complete:
+                            passed = complete_trial(
+                                row,
+                                report,
+                                wave / report["evidence_directory"],
+                                range(i, len(samples), len(trials)),
+                                points,
+                                original,
+                            )
+                            verdict = "passed" if passed else "failed"
                         summary["trials"].append(
                             {
                                 "trial": row["trial"],
@@ -270,12 +287,13 @@ def run_batch(
                                 "verification_seconds": verify_s,
                                 "total_seconds": time.monotonic() - began,
                                 "batch": wave.name,
-                                "status": "passed" if passed else "failed",
+                                "status": verdict,
                             }
                         )
                     summary["waves"].append(
                         {
                             "trials": len(trials),
+                            "verification_complete": complete,
                             "reader_seconds": after_decode - began,
                             "build_seconds": after_build - after_decode,
                             "writer_and_staging_seconds": verify_start - after_build,

@@ -6,7 +6,7 @@ Each original opens in an initially empty process. The worker rebuilds, measures
 
 A separate, empty SOLIDWORKS instance stays ready for the campaign. Its worker keeps the COM reference alive until the campaign exits. Every measured file still belongs to a separate builder, editor or verifier. The worker limit counts active work instances, so two workers with standby can produce three simultaneous native processes. Use `--no-standby` to measure a desktop that becomes empty between batches of work.
 
-After a worker has written its observations, the coordinator forcibly terminates the specific SOLIDWORKS process it launched and waits for exit. The lifetime record distinguishes deliberate termination, a crash and a timeout. The command retries infrastructure failures in a fresh directory, up to three attempts when requested. A semantic mismatch is recorded against the trial. A failed bracketing control invalidates the batch.
+After a worker has written its observations, the coordinator forcibly terminates the specific SOLIDWORKS process it launched and waits for exit. The lifetime record distinguishes deliberate termination, a crash and a timeout. The command retries infrastructure failures in a fresh directory, up to three attempts when requested. A semantic mismatch is recorded against the trial. A healthy bracket permits the next batch to run after an incomplete verification. Incomplete attempts are retained and excluded from complete-path latency medians. A failed bracketing control stops the campaign.
 
 ## Running a campaign
 
@@ -18,7 +18,7 @@ kit research --root $checkout encoder-round-trip solidworks-batch `
   --depth-mm 2.37 --depth-mm 3.83 --batch-size 2 --workers 2 --attempts 3
 ```
 
-The desktop must be available when the campaign acquires the native oracle. The command admits 1–12 trials per batch, 1–6 native workers and up to 128 depths per invocation. A new batch starts when the previous batch finishes. Use `--launch-offset 5` to space process starts at least five seconds apart while measurements overlap. The default allows simultaneous starts. Increasing worker count applies to independent original or saved-edit observations within a batch.
+The desktop must be available when the campaign acquires the native oracle. The command admits 1–12 trials per batch, 1–6 native workers and up to 128 depths per invocation. A new batch starts when the previous batch finishes. Use `--launch-offset 5` to space process starts at least five seconds apart while measurements overlap. The default spaces starts by twelve seconds. Set the offset to zero to compare simultaneous starts. Increasing worker count applies to independent original or saved-edit observations within a batch.
 
 `BatchResult.json` records trial outcome and latency, shared stage times and total campaign elapsed time. Its `timing_summary` includes the median trial latency, median batch stage durations, amortized time per completed trial and verified trials per hour. Each batch preserves its case-level native verification report, observations, saved edits and process lifetimes. Two trials in one batch share a verification interval. Divide a batch duration by its completed trial count to calculate service time per trial. Use campaign elapsed time and the number of passing trials to calculate verified throughput.
 
