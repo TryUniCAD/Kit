@@ -1644,7 +1644,7 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 
 ## A04-MidplaneTermination: established midplane projection
 
-Task `A04-MidplaneTermination` is checking, owned by Codex on
+Task `A04-MidplaneTermination` is complete at its bounded reader scope, owned by Codex on
 `codex/solidworks-catalogue-gap-repair`.
 Scope: normalize the established extrusion termination code 6 as `mid_plane`
 and retain symmetric intent in the public reader and operation attributes.
@@ -1662,4 +1662,7 @@ Full portable semantics, independent acceptance wiring, and native target
 conversion remain open. No production writer boundary changes.
 The [midplane family project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhMcXs4)
 remains owned by the existing CadCampaign20261204 agent.
-The separate reader child is [in progress](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhOhlFU).
+The separate reader child is [complete at bounded scope](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhOhlFU).
+
+Completion evidence: source `475863acce58a3da862291cf2bb52e046179f1f4` passed all applicable PR checks and configured approval [6194893830](https://github.com/TryUniCAD/Kit/pull/469#pullrequestreview-6194893830).
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
