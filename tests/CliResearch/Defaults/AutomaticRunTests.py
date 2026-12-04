@@ -34,6 +34,34 @@ def CheckLocalRun(TmpPath: FilePath, FormatName: str) -> None:
     assert LoadJson(Result.read_bytes())["features"].get(FormatName)
 
 
+# graceful teardown must drain the active chunk before the launcher exits
+def StopProgramme(
+    Child: OpenProcess[str],
+    Command: tuple[str, ...],
+    TmpPath: FilePath,
+    Environment: dict[str, str],
+) -> None:
+    try:
+        Plans = list((TmpPath / ".kit/Runs").glob("*/ProgrammeCataloguePlan.json"))
+        if Child.poll() is None and Plans:
+            StopReply = RunProcess(
+                (*Command, "--directory", str(Plans[0].parent), "--stop"),
+                cwd=TmpPath,
+                env=Environment,
+                capture_output=True,
+                timeout=20,
+                check=False,
+                text=True,
+            )
+            assert StopReply.returncode == 0, StopReply.stderr
+    finally:
+        try:
+            _ = Child.wait(timeout=30)
+        except TimeoutExpired:
+            Child.kill()
+            _ = Child.wait(timeout=10)
+
+
 # two completed chunk receipts show that catalogue work advances before an operator stops it
 def CheckContinuous(TmpPath: FilePath) -> None:
     Environment = {**KEnvironment, "HOME": str(TmpPath), "USERPROFILE": str(TmpPath)}
@@ -52,6 +80,7 @@ def CheckContinuous(TmpPath: FilePath) -> None:
             env=Environment,
             stdout=Output,
             stderr=Progress,
+            text=True,
         ) as Child:
             Deadline = ClockNow() + 85
             Receipts: list[FilePath] = []
@@ -62,33 +91,14 @@ def CheckContinuous(TmpPath: FilePath) -> None:
                         break
                     WaitFor(0.1)
             finally:
-                try:
-                    Plans = list(RunsPath.glob("*/ProgrammeCataloguePlan.json"))
-                    if Child.poll() is None and Plans:
-                        StopReply = RunProcess(
-                            (*Command, "--directory", str(Plans[0].parent), "--stop"),
-                            cwd=TmpPath,
-                            env=Environment,
-                            capture_output=True,
-                            timeout=20,
-                            check=False,
-                            text=True,
-                        )
-                        assert StopReply.returncode == 0, StopReply.stderr
-                finally:
-                    try:
-                        _ = Child.wait(timeout=30)
-                    except TimeoutExpired:
-                        Child.kill()
-                        _ = Child.wait(timeout=10)
+                StopProgramme(Child, Command, TmpPath, Environment)
             assert Receipts, StdErr.read_text(encoding="utf-8")
             assert Child.returncode == 0, StdErr.read_text(encoding="utf-8")
     Outcome = LoadJson(StdOut.read_bytes())
     assert Outcome["status"] == "stopped"
     assert Outcome["chunk"] >= 2
-    Directory = FilePath(Outcome["directory"])
-    assert Directory == Receipts[0].parent
-    Result = Directory / Outcome["catalogue_result"]
+    assert FilePath(Outcome["directory"]) == Receipts[0].parent
+    Result = Receipts[0].parent / Outcome["catalogue_result"]
     assert Result.name == f"CatalogueChunk{Outcome['chunk']:06}.json"
     Snapshot = Result.read_bytes()
     assert HashBytes(Snapshot).hexdigest() == Outcome["catalogue_result_sha256"]
