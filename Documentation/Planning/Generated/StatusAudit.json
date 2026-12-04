@@ -88,7 +88,6 @@
     261,
     262,
     462,
-    463,
     464,
     465
   ],
@@ -607,26 +606,32 @@
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Offline replay only",
       "Stages": {
         "decode": {
           "Status": "checking",
-          "Evidence": "re/OfflinePartCorpusReplay/README.md",
-          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+          "Evidence": "re/OfflinePartCorpusReplay/README.md"
         }
       }
     },
     {
       "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Offline replay only",
       "Stages": {
         "decode": {
           "Status": "checking",
-          "Evidence": "re/OfflinePartCorpusReplay/README.md",
-          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+          "Evidence": "re/OfflinePartCorpusReplay/README.md"
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "Replay20261204",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "Replay20261204",
+      "Stages": {}
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"
