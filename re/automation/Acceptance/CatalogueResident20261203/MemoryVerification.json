@@ -1,0 +1,26 @@
+{
+  "scope": "resident reader development process check on Windows",
+  "base_revision": "681691cbeb88232819caaa7998301c188a0bfce1",
+  "source_state": "working tree with reader memory changes; rerun the process check on the candidate revision",
+  "command": {
+    "program": "python",
+    "arguments": [
+      "-B",
+      "re/automation/ReaderSessionFixtures/BudgetScenario.py",
+      "<absolute research checkout>",
+      "<new empty output directory>"
+    ]
+  },
+  "result": {
+    "startup_measurement_before_ready_bytes": 2191360,
+    "normal_exit": 0,
+    "insufficient_startup_budget_mib": 0,
+    "startup_refusal_exit": 1,
+    "explicit_base_reserve_mib": 17,
+    "resident_reserve_mib": 768,
+    "combined_reserve_mib": 785,
+    "out_of_range_reserve_refused": true,
+    "saved_supervisor_and_registry_unchanged": true,
+    "fixture_exit": 0
+  }
+}

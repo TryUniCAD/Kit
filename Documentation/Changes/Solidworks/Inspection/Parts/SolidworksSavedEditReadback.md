@@ -46,3 +46,7 @@ Integrated main `d3430fa4d61ada0138ab85e0177536bb576bec3a` after the resident-re
 ## Integration after PR463 merged
 
 Integrated main `2fa6359ee45503036edca9e45bc1b53b56ed593f` after the serial campaign merged, preserving its bounded records and this PR's separate scope. `re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json` retains every previous task field, contract, revision, measurement and unresolved requirement. The planning index links that complete record and stays within the unchanged review source limit. Generated views are rebuilt from the combined sources. The implementation and acceptance gates are unchanged; fresh current-head CI and configured review remain required.
+
+## Sequential queue integration
+
+Integrated main `3f01994a50d643e08ce4ff7d1cc607d265cfbd7a` after the catalogue delivery passed native queue acceptance and merged. The saved-edit implementation is unchanged. Current scope ownership, dependencies, contracts, unresolved requirements and source-bound measurements remain preserved. The linked conflict-history record retains complete earlier merged-task records and accepted queue receipts; the planning index replaces redundant integration observations and stale blockers with concise evidence references so the existing review source limit and fixture margin remain satisfied. Both inventories are preserved and refreshed before deterministic regeneration. Current-head CI, configured approval and native queue acceptance remain required. No local tests or new CAD qualification are claimed.

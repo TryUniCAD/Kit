@@ -136,6 +136,1037 @@
         }
       },
       "Resolution": "Preserve all current main scope records; retain the complete owned task contract and prior verification here while keeping the planning index within the existing complete-source limit"
+    },
+    {
+      "PreviousHead": "ce7126294beb59695f5f7215b220f829b241badd",
+      "IntegratedBase": "3f01994a50d643e08ce4ff7d1cc607d265cfbd7a",
+      "PreviousTaskRecord": {
+        "Id": "SavedEditReaderRepair",
+        "Name": "Repair native saved blind prism reader",
+        "Status": "checking",
+        "Owner": "Stephen316",
+        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+        "Runner": "OpenAI",
+        "Area": "SOLIDWORKS",
+        "Dependencies": [
+          "A14"
+        ],
+        "Source": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md",
+        "Branch": "codex/solidworks-saved-edit-fix-20261203",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/464",
+        "Exit": "Full contract and unresolved scope retained in History",
+        "Verification": "Source bound measurements retained in History; no new native acceptance",
+        "Blocker": "Current head CI and review required; queue acceptance remains separate",
+        "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
+      },
+      "ArchivedMergedTaskRecords": {
+        "SolidWorksResidentReader": {
+          "Id": "SolidWorksResidentReader",
+          "Name": "Keep one reader process for the complete decode session",
+          "Status": "active",
+          "Owner": "Stephen316",
+          "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+          "Runner": "OpenAI",
+          "Area": "SOLIDWORKS",
+          "Dependencies": [
+            "A14"
+          ],
+          "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksResidentReader.md",
+          "Branch": "codex/solidworks-resident-reader",
+          "Exit": "Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates",
+          "Blocker": "Conflict repair integrates main 8c1b6e8c5aee5a0190730d8507cdb34f1739e17b and regenerates combined planning sources; fresh current-head hosted CI and configured review pending; queue acceptance remains deferred because verified requester Stephen316 has write permission and repository policy requires an administrator merge request",
+          "ExternalResource": "No native oracle required",
+          "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/461",
+          "Verification": "18 distinct resident and existing compatibility CLI/process cases passed across retained runs; isolated no-API retry preserves legacy assertions; one owned interpreter across8+2 original cases with identical document hashes and one initialization; process and lifetime evidence in re/automation/Acceptance/ResidentReader20261203; final client reentry/shutdown and hosted current-head gates pending",
+          "ConflictRepair": {
+            "Date": "2026-12-04",
+            "BaseRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+            "PreviousHead": "5f9d11061147740aa32c96516c3e9cf2fdee32cc",
+            "Scope": "Planning source merge and deterministic regeneration; preserve both histories and existing bounded acceptance evidence",
+            "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/461"
+          },
+          "ProjectSynchronization": {
+            "Date": "2026-12-04",
+            "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+            "Status": "In Progress",
+            "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+            "Runner": "OpenAI",
+            "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+          }
+        },
+        "SolidWorksSerialTen": {
+          "Id": "SolidWorksSerialTen",
+          "Name": "Ten serial reader writer native research runs",
+          "Status": "checking",
+          "Owner": "Stephen316",
+          "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+          "Runner": "OpenAI",
+          "Area": "SOLIDWORKS",
+          "Dependencies": [
+            "A14"
+          ],
+          "Source": "Documentation/Changes/Research/Automation/SolidWorksSerialTen.md",
+          "Branch": "codex/solidworks-ten-report-20261203",
+          "Exit": "Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes",
+          "Blocker": "Fresh current-head CI and configured review required after integrating d3430fa4d61ada0138ab85e0177536bb576bec3a; broader qualification and native queue acceptance remain separate",
+          "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
+          "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/463",
+          "Verification": "At 1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5 all 10 serial executions finished; 20 generated candidates passed native semantic/edit/reopen comparison, 20 native-built controls failed saved-edit reader semantics, 40 edit/save/reopen cycles completed, all 10 control pairs healthy; one reader PID, one initialization, 10 requests, exit 0; all 20 failed controls trace to BODY_MATCH; archive and source attestation in re/solidworks/measurements/2026/SerialTen20261203",
+          "ConflictRepair": {
+            "BaseRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+            "PreviousHead": "9e41e90fe7bd85927d1aac63db37ebaaf73ac81a",
+            "Evidence": "re/solidworks/measurements/2026/SerialTen20261203/ConflictRepairs.json"
+          },
+          "ProjectSynchronization": {
+            "Date": "2026-12-04",
+            "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+            "Status": "In Progress",
+            "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+            "Runner": "OpenAI",
+            "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+          }
+        }
+      },
+      "AcceptedMergeEvidence": {
+        "repository": "TryUniCAD/Kit",
+        "accepted": [
+          {
+            "pr": 461,
+            "candidate": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+            "treeMatchesReviewedHead": true,
+            "workflows": [
+              {
+                "id": 47312627311,
+                "name": "Pull Request",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627311"
+              },
+              {
+                "id": 47312627284,
+                "name": "Merge queue",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627284"
+              },
+              {
+                "id": 47312627233,
+                "name": "Explicit imports",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627233"
+              },
+              {
+                "id": 47312627240,
+                "name": "Steering synchronization",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627240"
+              },
+              {
+                "id": 47312627148,
+                "name": "Path policies",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627148"
+              },
+              {
+                "id": 47312627250,
+                "name": "Workflow pins",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627250"
+              },
+              {
+                "id": 47312627177,
+                "name": "Rationale comments",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627177"
+              },
+              {
+                "id": 47312627256,
+                "name": "Python steering",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627256"
+              },
+              {
+                "id": 47312627167,
+                "name": "Python quality gate",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627167"
+              },
+              {
+                "id": 47312627388,
+                "name": "Workflow quality",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47312627388"
+              }
+            ],
+            "jobs": 103,
+            "nonpass": [],
+            "skips": [
+              "CAD feature decoding session",
+              "Python path security preflight",
+              "Test collection preflight",
+              "Verify immutable workflow dependencies",
+              "Zizmor",
+              "actionlint",
+              "Bandit preflight",
+              "Reviewer process compatibility",
+              "Conversion contract compatibility",
+              "SBOM CLI compatibility",
+              "Reject Python wildcard imports",
+              "Ruff",
+              "Black",
+              "Verify repository skill",
+              "Verify rationale comments on changed sources",
+              "Verify path policies"
+            ]
+          },
+          {
+            "pr": 463,
+            "candidate": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+            "treeMatchesReviewedHead": true,
+            "workflows": [
+              {
+                "id": 47319924135,
+                "name": "Workflow quality",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924135"
+              },
+              {
+                "id": 47319924192,
+                "name": "Merge queue",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924192"
+              },
+              {
+                "id": 47319924150,
+                "name": "Pull Request",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924150"
+              },
+              {
+                "id": 47319924196,
+                "name": "Workflow pins",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924196"
+              },
+              {
+                "id": 47319924166,
+                "name": "Rationale comments",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924166"
+              },
+              {
+                "id": 47319924191,
+                "name": "Steering synchronization",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924191"
+              },
+              {
+                "id": 47319924179,
+                "name": "Explicit imports",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924179"
+              },
+              {
+                "id": 47319924155,
+                "name": "Python steering",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924155"
+              },
+              {
+                "id": 47319924106,
+                "name": "Python quality gate",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924106"
+              },
+              {
+                "id": 47319924113,
+                "name": "Path policies",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47319924113"
+              }
+            ],
+            "jobs": 104,
+            "nonpass": [],
+            "skips": [
+              "CAD feature decoding session",
+              "Python path security preflight",
+              "Verify repository skill",
+              "Verify rationale comments on changed sources",
+              "Ruff",
+              "Black",
+              "Test collection preflight",
+              "Bandit preflight",
+              "Verify immutable workflow dependencies",
+              "actionlint",
+              "Zizmor",
+              "SBOM CLI compatibility",
+              "Reject Python wildcard imports",
+              "Conversion contract compatibility",
+              "Reviewer process compatibility",
+              "Verify path policies"
+            ]
+          },
+          {
+            "pr": 462,
+            "candidate": "3f01994a50d643e08ce4ff7d1cc607d265cfbd7a",
+            "reviewedHead": "fcd308940d434a880fefdb8d9aba0f7facb79fd4",
+            "treeMatchesReviewedHead": true,
+            "workflows": [
+              {
+                "id": 47333099909,
+                "name": "Explicit imports",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099909"
+              },
+              {
+                "id": 47333100115,
+                "name": "Steering synchronization",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100115"
+              },
+              {
+                "id": 47333100102,
+                "name": "Rationale comments",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100102"
+              },
+              {
+                "id": 47333099995,
+                "name": "Path policies",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099995"
+              },
+              {
+                "id": 47333100056,
+                "name": "Workflow pins",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100056"
+              },
+              {
+                "id": 47333100000,
+                "name": "Python steering",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100000"
+              },
+              {
+                "id": 47333099951,
+                "name": "Python quality gate",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099951"
+              },
+              {
+                "id": 47333100090,
+                "name": "Workflow quality",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090"
+              },
+              {
+                "id": 47333100210,
+                "name": "Merge queue",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210"
+              },
+              {
+                "id": 47333100038,
+                "name": "Pull Request",
+                "status": "completed",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100038"
+              }
+            ],
+            "checkCount": 104,
+            "checks": [
+              {
+                "id": 145048048003,
+                "name": "Merge queue acceptance",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145048048003"
+              },
+              {
+                "id": 145045741587,
+                "name": "Run the complete test suite",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145045741587"
+              },
+              {
+                "id": 145045238470,
+                "name": "Test suite / Report",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145045238470"
+              },
+              {
+                "id": 145044979427,
+                "name": "Research CLI Windows compatibility",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145044979427"
+              },
+              {
+                "id": 145044831134,
+                "name": "Test suite / Platform (windows-2025)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145044831134"
+              },
+              {
+                "id": 145044756841,
+                "name": "Test suite / Platform (macos-26)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145044756841"
+              },
+              {
+                "id": 145043218151,
+                "name": "Native file compatibility",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145043218151"
+              },
+              {
+                "id": 145042257221,
+                "name": "CAD feature decoding session",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042257221"
+              },
+              {
+                "id": 145042256120,
+                "name": "Test suite / Shard (5)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042256120"
+              },
+              {
+                "id": 145042255694,
+                "name": "Test suite / Shard (18)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255694"
+              },
+              {
+                "id": 145042255577,
+                "name": "Test suite / Shard (16)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255577"
+              },
+              {
+                "id": 145042255573,
+                "name": "Test suite / Shard (20)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255573"
+              },
+              {
+                "id": 145042255510,
+                "name": "Test suite / Shard (15)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255510"
+              },
+              {
+                "id": 145042255506,
+                "name": "Test suite / Shard (13)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255506"
+              },
+              {
+                "id": 145042255483,
+                "name": "Test suite / Shard (4)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255483"
+              },
+              {
+                "id": 145042255460,
+                "name": "Test suite / Shard (9)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255460"
+              },
+              {
+                "id": 145042255457,
+                "name": "Test suite / Shard (21)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255457"
+              },
+              {
+                "id": 145042255454,
+                "name": "Test suite / Shard (7)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255454"
+              },
+              {
+                "id": 145042255444,
+                "name": "Test suite / Shard (8)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255444"
+              },
+              {
+                "id": 145042255442,
+                "name": "Test suite / Shard (19)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255442"
+              },
+              {
+                "id": 145042255441,
+                "name": "Test suite / Shard (11)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255441"
+              },
+              {
+                "id": 145042255437,
+                "name": "Test suite / Shard (1)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255437"
+              },
+              {
+                "id": 145042255427,
+                "name": "Test suite / Shard (17)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255427"
+              },
+              {
+                "id": 145042255417,
+                "name": "Test suite / Shard (12)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255417"
+              },
+              {
+                "id": 145042255402,
+                "name": "Test suite / Shard (6)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255402"
+              },
+              {
+                "id": 145042255394,
+                "name": "Test suite / Shard (10)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255394"
+              },
+              {
+                "id": 145042255382,
+                "name": "Test suite / Shard (14)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255382"
+              },
+              {
+                "id": 145042255356,
+                "name": "Test suite / Shard (2)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255356"
+              },
+              {
+                "id": 145042255340,
+                "name": "Test suite / Shard (3)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255340"
+              },
+              {
+                "id": 145042255138,
+                "name": "Test suite / Platform (macos-26) / shard-2",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255138"
+              },
+              {
+                "id": 145042255135,
+                "name": "Test suite / Platform (windows-2025) / shard-8",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255135"
+              },
+              {
+                "id": 145042255113,
+                "name": "Test suite / Platform (windows-2025) / shard-1",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255113"
+              },
+              {
+                "id": 145042255082,
+                "name": "Test suite / Platform (macos-26) / shard-5",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255082"
+              },
+              {
+                "id": 145042255067,
+                "name": "Test suite / Platform (macos-26) / shard-4",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255067"
+              },
+              {
+                "id": 145042255052,
+                "name": "Test suite / Platform (windows-2025) / shard-7",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255052"
+              },
+              {
+                "id": 145042255051,
+                "name": "Test suite / Platform (macos-26) / shard-7",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255051"
+              },
+              {
+                "id": 145042255038,
+                "name": "Test suite / Platform (windows-2025) / shard-4",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255038"
+              },
+              {
+                "id": 145042255033,
+                "name": "Test suite / Platform (macos-26) / shard-1",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255033"
+              },
+              {
+                "id": 145042255032,
+                "name": "Test suite / Platform (windows-2025) / shard-3",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255032"
+              },
+              {
+                "id": 145042255027,
+                "name": "Test suite / Platform (windows-2025) / shard-2",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255027"
+              },
+              {
+                "id": 145042255008,
+                "name": "Test suite / Platform (macos-26) / shard-6",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042255008"
+              },
+              {
+                "id": 145042254984,
+                "name": "Test suite / Platform (windows-2025) / shard-5",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042254984"
+              },
+              {
+                "id": 145042254979,
+                "name": "Test suite / Platform (windows-2025) / shard-6",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042254979"
+              },
+              {
+                "id": 145042254945,
+                "name": "Test suite / Platform (macos-26) / shard-3",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042254945"
+              },
+              {
+                "id": 145042254931,
+                "name": "Test suite / Platform (macos-26) / shard-8",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042254931"
+              },
+              {
+                "id": 145042254640,
+                "name": "Linux kernel OOM witness",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145042254640"
+              },
+              {
+                "id": 145041848624,
+                "name": "Python path security preflight",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041848624"
+              },
+              {
+                "id": 145041845682,
+                "name": "Native file compatibility / shard-2",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845682"
+              },
+              {
+                "id": 145041845678,
+                "name": "Research CLI Windows compatibility / shard-2",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845678"
+              },
+              {
+                "id": 145041845588,
+                "name": "Research CLI Windows compatibility / shard-3",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845588"
+              },
+              {
+                "id": 145041845583,
+                "name": "Research CLI Windows compatibility / shard-1",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845583"
+              },
+              {
+                "id": 145041845574,
+                "name": "Native file compatibility / shard-4",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845574"
+              },
+              {
+                "id": 145041845572,
+                "name": "Research CLI Windows compatibility / shard-4",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845572"
+              },
+              {
+                "id": 145041845539,
+                "name": "Native file compatibility / shard-1",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845539"
+              },
+              {
+                "id": 145041845537,
+                "name": "Native file compatibility / shard-3",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845537"
+              },
+              {
+                "id": 145041845526,
+                "name": "Verify CI policy and pytest compatibility",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845526"
+              },
+              {
+                "id": 145041845447,
+                "name": "Qualify reader and writer patches",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041845447"
+              },
+              {
+                "id": 145041567530,
+                "name": "Test suite / Plan",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041567530"
+              },
+              {
+                "id": 145041567524,
+                "name": "dlint",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041567524"
+              },
+              {
+                "id": 145041567511,
+                "name": "Analyze python",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041567511"
+              },
+              {
+                "id": 145041567494,
+                "name": "Analyze java-kotlin",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041567494"
+              },
+              {
+                "id": 145041567485,
+                "name": "Semgrep",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041567485"
+              },
+              {
+                "id": 145041567439,
+                "name": "detect-secrets",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041567439"
+              },
+              {
+                "id": 145041567433,
+                "name": "Trivy",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041567433"
+              },
+              {
+                "id": 145041567432,
+                "name": "Scorecard",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041567432"
+              },
+              {
+                "id": 145041567429,
+                "name": "Bandit",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041567429"
+              },
+              {
+                "id": 145041566388,
+                "name": "TruffleHog",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566388"
+              },
+              {
+                "id": 145041566271,
+                "name": "Analyze actions",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566271"
+              },
+              {
+                "id": 145041566203,
+                "name": "CycloneDX SBOM",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566203"
+              },
+              {
+                "id": 145041566200,
+                "name": "OSV-Scanner",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566200"
+              },
+              {
+                "id": 145041566185,
+                "name": "Grype",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566185"
+              },
+              {
+                "id": 145041566162,
+                "name": "Gitleaks",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566162"
+              },
+              {
+                "id": 145041566103,
+                "name": "Safety",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566103"
+              },
+              {
+                "id": 145041566066,
+                "name": "Syft",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566066"
+              },
+              {
+                "id": 145041566061,
+                "name": "pip-audit",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566061"
+              },
+              {
+                "id": 145041566048,
+                "name": "Analyze javascript-typescript",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041566048"
+              },
+              {
+                "id": 145041565946,
+                "name": "Checkov",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041565946"
+              },
+              {
+                "id": 145041514679,
+                "name": "Verify repository skill",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100115/job/145041514679"
+              },
+              {
+                "id": 145041514264,
+                "name": "SBOM CLI compatibility",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041514264"
+              },
+              {
+                "id": 145041514248,
+                "name": "Conversion contract compatibility",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041514248"
+              },
+              {
+                "id": 145041514228,
+                "name": "Reviewer process compatibility",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041514228"
+              },
+              {
+                "id": 145041514068,
+                "name": "Test collection preflight",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041514068"
+              },
+              {
+                "id": 145041513992,
+                "name": "Zizmor",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041513992"
+              },
+              {
+                "id": 145041513873,
+                "name": "Bandit preflight",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041513873"
+              },
+              {
+                "id": 145041513753,
+                "name": "actionlint",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041513753"
+              },
+              {
+                "id": 145041513714,
+                "name": "Reject Python wildcard imports",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099909/job/145041513714"
+              },
+              {
+                "id": 145041513646,
+                "name": "Verify rationale comments on changed sources",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100102/job/145041513646"
+              },
+              {
+                "id": 145041513519,
+                "name": "Verify immutable workflow dependencies",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100056/job/145041513519"
+              },
+              {
+                "id": 145041513457,
+                "name": "Black",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099951/job/145041513457"
+              },
+              {
+                "id": 145041513310,
+                "name": "Ruff",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099951/job/145041513310"
+              },
+              {
+                "id": 145041513129,
+                "name": "Verify path policies",
+                "result": "skipped",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099995/job/145041513129"
+              },
+              {
+                "id": 145041512743,
+                "name": "PR CI reuse (Steering synchronization)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100115/job/145041512743"
+              },
+              {
+                "id": 145041512066,
+                "name": "PR CI reuse (Workflow quality)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100090/job/145041512066"
+              },
+              {
+                "id": 145041511694,
+                "name": "Queue workload admission",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100210/job/145041511694"
+              },
+              {
+                "id": 145041511634,
+                "name": "Python steering",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100000/job/145041511634"
+              },
+              {
+                "id": 145041511534,
+                "name": "Pyright",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099951/job/145041511534"
+              },
+              {
+                "id": 145041511497,
+                "name": "Mypy",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099951/job/145041511497"
+              },
+              {
+                "id": 145041511308,
+                "name": "Validation phase (RationaleComments)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100102/job/145041511308"
+              },
+              {
+                "id": 145041511266,
+                "name": "PR CI reuse (Workflow pins)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100056/job/145041511266"
+              },
+              {
+                "id": 145041511154,
+                "name": "Validation phase (PathPolicies)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099995/job/145041511154"
+              },
+              {
+                "id": 145041511126,
+                "name": "PR CI reuse (Python steering)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100000/job/145041511126"
+              },
+              {
+                "id": 145041510998,
+                "name": "PR CI reuse (Python quality gate)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099951/job/145041510998"
+              },
+              {
+                "id": 145041510822,
+                "name": "PR CI reuse (Explicit imports)",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333099909/job/145041510822"
+              },
+              {
+                "id": 145041510494,
+                "name": "CI Agg",
+                "result": "success",
+                "url": "https://github.com/TryUniCAD/Kit/actions/runs/47333100038/job/145041510494"
+              }
+            ],
+            "skips": [
+              "CAD feature decoding session",
+              "Python path security preflight",
+              "Verify repository skill",
+              "SBOM CLI compatibility",
+              "Conversion contract compatibility",
+              "Reviewer process compatibility",
+              "Test collection preflight",
+              "Zizmor",
+              "Bandit preflight",
+              "actionlint",
+              "Reject Python wildcard imports",
+              "Verify rationale comments on changed sources",
+              "Verify immutable workflow dependencies",
+              "Black",
+              "Ruff",
+              "Verify path policies"
+            ],
+            "skipReason": "PR-phase jobs are deferred by the unchanged phase registry; CAD feature decoding session is manual-only and inapplicable to merge_group",
+            "statuses": [
+              {
+                "context": "Devin Review",
+                "state": "success",
+                "description": "Passed on the pull request before it was queued"
+              }
+            ],
+            "mergedAt": "2026-12-04T12:32:26Z",
+            "destination": "main",
+            "repairedShard": {
+              "job": 145042255437,
+              "passed": 437,
+              "skipped": 17,
+              "previousFailure": 145031039850
+            }
+          }
+        ],
+        "phaseSkips": "PR-only jobs are deferred on merge groups under CiPhases.json; CAD feature decoding session is workflow_dispatch-only per MergeQueue.yml feature-session condition; later post-merge account-review jobs are not merge_group CI"
+      },
+      "Resolution": "Integrate the catalogue delivery after its accepted native queue merge; preserve current main scope records and both inventories. Retain the complete previous merged task records here, replacing only redundant integration/project observations and stale blockers in the planning index. Implementation and acceptance gates are unchanged."
     }
   ]
 }
