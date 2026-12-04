@@ -75,6 +75,11 @@ See the [comparison procedure](CompareDecodedDocuments.md) for pairing rules, re
 
 The SOLIDWORKS reader supports a resident offline session. The feature inventory session uses it automatically, keeping the same reader process across its sequential chunks. Use `kit research --offline --root CHECKOUT solidworks --session` for a controlled JSON-lines request stream. It initializes once, preserves per-request source checks and exits when input closes. See [the resident reader contract and verification](../Changes/Research/Readers/Sessions/SolidworksResidentReader.md).
 
+`kit run solidworks` also shares one reader across its scheduled SOLIDWORKS rescans and native-authoring decode jobs.
+Inspect `SolidworksReaderSession.json` in the run directory for process reuse and shutdown evidence.
+Pause closes the reader, and resume starts a new invocation at the same required source revision.
+See [catalogue reader reuse](../Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md) for its receipt, deadline and coverage boundaries.
+
 ## Decode committed inputs
 
 Decode a pinned SOLIDWORKS part:

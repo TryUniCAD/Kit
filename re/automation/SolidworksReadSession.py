@@ -68,7 +68,7 @@ def parse_request(request, default_manifest, default_config):
     return manifest, assets, config, output, batch
 
 
-def run_session(root, manifest, config, snapshot, load_reader, decode_assets):
+def run_session(root, manifest, config, snapshot, load_reader, decode_assets, *, inference_root=None):
     session = ReaderSession(root, snapshot, load_reader)
     source_files, _, revision = session.state
     digest = hashlib.sha256(json.dumps(source_files, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -94,10 +94,17 @@ def run_session(root, manifest, config, snapshot, load_reader, decode_assets):
             if not isinstance(request, dict):
                 raise ValueError("request must be a JSON object")
             identity = request_id(request)
-            request_manifest, assets, configuration, output, batch = parse_request(request, manifest, config)
-            result = decode_assets(
-                root, request_manifest, assets, configuration, output, batch=batch, session=session
-            )
+            if "inference_session" in request:
+                if inference_root is None or set(request) != {"id", "inference_session"}:
+                    raise ValueError("inference requests require an explicitly owned supervisor scope")
+                from CatalogueReader.Execute import execute_session
+
+                result = execute_session(root, inference_root, request["inference_session"], session, identity)
+            else:
+                request_manifest, assets, configuration, output, batch = parse_request(request, manifest, config)
+                result = decode_assets(
+                    root, request_manifest, assets, configuration, output, batch=batch, session=session
+                )
         except REQUEST_ERRORS as error:
             if not isinstance(error, ReaderStateDrift):
                 try:

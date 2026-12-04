@@ -10,6 +10,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from functools import partial
 
 from InferenceInputs import (
     SPLITS,
@@ -148,19 +149,24 @@ def scan_archive(scope, assessment, content, source_format):
     }
 
 
-def run(session):
+def run(session, resident=None):
     session = session.resolve()
     group = session / "group.json"
     if group.exists() or group.is_symlink():
-        run_rescans(session, RESCAN_KIND, run_member)
+        run_rescans(session, RESCAN_KIND, partial(run_member, resident=resident))
     else:
-        run_member(session, *read_session(session))
+        run_member(session, *read_session(session), resident=resident)
 
 
-def run_member(session, packet, execution):
+def run_member(session, packet, execution, *, resident=None, result_path=None):
     job = packet["job"]
     inputs = packet["inputs"]
     options = job["options"]
+    if resident is not None and job["kind"] == RESCAN_KIND and options.get("source_format") == "solidworks.sldprt":
+        from CatalogueReader.Request import request_session
+
+        request_session(resident, session)
+        return
     scope = label(options["scope"])
     outcome = "completed"
     if job["kind"] == FIELD_KIND and set(options) == {"scope"}:
@@ -232,7 +238,7 @@ def run_member(session, packet, execution):
     else:
         raise ValueError("inference session does not match a registered job kind")
     write_private(
-        session / "result.json",
+        session / "result.json" if result_path is None else result_path,
         {
             "outcome": outcome,
             "reason": reason,
@@ -308,12 +314,13 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--schema", action="store_true")
     mode.add_argument("session", nargs="?", type=Path)
+    parser.add_argument("--resident-directory", type=Path)
     arguments = parser.parse_args()
     try:
         if arguments.schema:
             print(canonical(result_schema()))
         else:
-            run(arguments.session)
+            run(arguments.session, arguments.resident_directory)
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as error:
         parser.exit(1, f"inference refused: {error}\n")
 

@@ -1,0 +1,891 @@
+{
+  "source_revision": "681691cbeb88232819caaa7998301c188a0bfce1",
+  "run": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\SwCatalogueAcceptance20261203\\FreshFull",
+  "status": "coverage_incomplete",
+  "features": {
+    "solidworks": {
+      "authoring_recipe_unavailable": 575,
+      "decode_unresolved": 10
+    }
+  },
+  "native_verified_samples": 8,
+  "reader": {
+    "directory": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\SwCatalogueAcceptance20261203\\FreshFull\\ReaderSessions\\748d871aee164d6b8f6e041a191691c3",
+    "failures": [],
+    "init_seconds": 2.1831707999808714,
+    "memory_failure": null,
+    "memory_limits_mib": {
+      "catalogue.decode": 1024,
+      "inference.rescan": 768
+    },
+    "pid": 7548,
+    "protocol": 1,
+    "reader_initializations": 1,
+    "reader_peak_memory_bytes": 243728384,
+    "requests": 8,
+    "returncode": 0,
+    "sdk_revision": "681691cbeb88232819caaa7998301c188a0bfce1",
+    "sdk_sources_sha256": "107d39822f11c5d9a120e891a81dac8802bc84b51f9293cc5a618bcb77471f24",
+    "status": "ready"
+  },
+  "native_cases": [
+    {
+      "recipe": "extrude-midplane",
+      "parameters": {
+        "depth_mm": 10.0,
+        "height_mm": 20.0,
+        "width_mm": 40.0
+      },
+      "authoring_pid": 10204,
+      "reopen_pid": 10688,
+      "archives": 8,
+      "files": [
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\ConfiguredCase.json",
+          "sha256": "21f4a83016045dc1ce4aaf5dfdfbe03ac2fe3ba91e71f781ff33fe5eeb7a6d22",
+          "bytes": 6436
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\measurements.json",
+          "sha256": "5208f5f7575808e6e7b66849599b2229dca2a19f5f86f4dbdca20536df6394f9",
+          "bytes": 138222
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\receipt.json",
+          "sha256": "ae3c576be1e80f012286de13574ce03c8ab93d2f1033c59f6d19756eb27b7c21",
+          "bytes": 1785
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\first-owner.json",
+          "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+          "bytes": 155
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\first-native.json",
+          "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+          "bytes": 270
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\second-owner.json",
+          "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+          "bytes": 156
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\second-native.json",
+          "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+          "bytes": 271
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "sha256": "c6b90e20b036c7eacc29126435484b3aade80481cf892befb8003fcb8d7a5d66",
+          "bytes": 53215
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "sha256": "04d4aac72f528063893533224b30126e06ab0584b578c1eaa8730fae1d4aa65b",
+          "bytes": 54427
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "67582c56f345552b2b4acb4761e8a4e6918c9e6a950b4b28bc9f586c9e7f0d00",
+          "bytes": 54917
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "9eb459972e39e9a6758cd10142190ad3f1209c26d573fc0802b950af2c2773eb",
+          "bytes": 54609
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+          "sha256": "2e0a04659c7266de14516e198ed80e4eaa244affd11b6476dbc3cc6d9bad641e",
+          "bytes": 55791
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\extrude-midplane-solidworks-units-inch.SLDPRT",
+          "sha256": "e865f715f9f2c9051319196c4e4968702d523a3f1824d96117bbc7eeef20c876",
+          "bytes": 53461
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "sha256": "f713103507cde8493d936fc7a609f67ed495147181abda93663047406ab397f6",
+          "bytes": 49397
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case21f4a83016045dc1\\extrude-midplane\\extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "sha256": "cdd58d3dbc5747b5bb45b88d1458411ce27dff87006864d366d4956020b43e54",
+          "bytes": 54599
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-two-direction",
+      "parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 5.0,
+        "height_mm": 20.0,
+        "width_mm": 40.0
+      },
+      "authoring_pid": 10204,
+      "reopen_pid": 10688,
+      "archives": 10,
+      "files": [
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\ConfiguredCase.json",
+          "sha256": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+          "bytes": 9192
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\measurements.json",
+          "sha256": "3a154a101b9b729685c5dd33ff0007ae1d886634ec5dfb0ee9f74fb131fcf210",
+          "bytes": 179411
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\receipt.json",
+          "sha256": "c5dc1901d6f8252afdc91887beabdf8b5b6e33363413c32017499259548cbfb6",
+          "bytes": 2229
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\first-owner.json",
+          "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+          "bytes": 155
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\first-native.json",
+          "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+          "bytes": 270
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\second-owner.json",
+          "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+          "bytes": 156
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\second-native.json",
+          "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+          "bytes": 271
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-baseline-a.SLDPRT",
+          "sha256": "b38316cc1fccb8d469234e6a40cdcc3f3fcc8e5b68ecdc05557f77c4a99bffe8",
+          "bytes": 54105
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-baseline-b.SLDPRT",
+          "sha256": "56fbce1d15176e377444063dc8b128ced1db81f2b98190a425119f1ca54e5831",
+          "bytes": 55778
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "868637e717f2b19f3bdd157ad486afa8b0cca7d82171fa1cf72e97173a90c377",
+          "bytes": 56058
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "9765373e5427a9147d100e07b8f62a53f25334467793f866e8093ebfe440b175",
+          "bytes": 56159
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-edit-depth1_mm-10.5.SLDPRT",
+          "sha256": "1da7c0f901eea82491a0905d59c122a562635f430a65cf2a4dcdbe9ea2ece110",
+          "bytes": 57961
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-edit-depth2_mm-8.SLDPRT",
+          "sha256": "cc8fa71cb3760d0aed2735c22a32218d8a06cdca5a09f56912446d80ee66ebfb",
+          "bytes": 55648
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-units-inch.SLDPRT",
+          "sha256": "cd94e1844e77cb19e2c78852e852dab48e5a4678488ad2e6b00420fbabd94b3a",
+          "bytes": 53951
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-basis-yz.SLDPRT",
+          "sha256": "49e38d431e7311ecfe805b6faa8a9d4900033c1f91aab46f0a223c7668f753bc",
+          "bytes": 50100
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-basis-xz.SLDPRT",
+          "sha256": "5211cb4e1e05a34c4ce09bce3fda8a7cf625a11581bf56d1ec75ba6fa9d11197",
+          "bytes": 55424
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case597b67b19654e3a0\\extrude-two-direction\\extrude-two-direction-solidworks-direction-negative.SLDPRT",
+          "sha256": "7ead2db5ecd76775b5aa53bb1eef0d20559d4d088a89316d3dae65b5b558a00f",
+          "bytes": 53541
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-up-to",
+      "parameters": {
+        "diameter_mm": 10.0,
+        "plane_z_mm": 30.0
+      },
+      "authoring_pid": 10204,
+      "reopen_pid": 10688,
+      "archives": 7,
+      "files": [
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\ConfiguredCase.json",
+          "sha256": "807bc444704dde781a61d6fc886f1420adbe789e0ea2dd6ae3cf52b0d70c5943",
+          "bytes": 5424
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\extrude-up-to\\measurements.json",
+          "sha256": "c03f3d73a436a80c46092520ca83d79a834b5b2b6fdc5f138963f658ce37d9db",
+          "bytes": 153659
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\extrude-up-to\\receipt.json",
+          "sha256": "a02a3c86f90b170ac01d67653571266071e13cbf97c7ea56aecd894db50ef576",
+          "bytes": 1575
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\first-owner.json",
+          "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+          "bytes": 155
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\first-native.json",
+          "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+          "bytes": 270
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\second-owner.json",
+          "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+          "bytes": 156
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\second-native.json",
+          "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+          "bytes": 271
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\extrude-up-to\\extrude-up-to-solidworks-baseline-a.SLDPRT",
+          "sha256": "e2cfb649dd4740ceb999b020586f63f479dfa3839496281b813c874170f76438",
+          "bytes": 77801
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\extrude-up-to\\extrude-up-to-solidworks-baseline-b.SLDPRT",
+          "sha256": "6cc6b88471c4e7a4643f441f377d6f830db708be977ba832c5f1b03b6caceaca",
+          "bytes": 79748
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\extrude-up-to\\extrude-up-to-solidworks-edit-diameter_mm-10.5.SLDPRT",
+          "sha256": "e82bee284fe99e01ccc73653a5a7fb2e742088978617132bce1a822882494fa3",
+          "bytes": 78820
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\extrude-up-to\\extrude-up-to-solidworks-edit-plane_z_mm-40.SLDPRT",
+          "sha256": "993b2178962e138879a436920e6c2840a25f063205726b606490e0f61ce3ff84",
+          "bytes": 78666
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\extrude-up-to\\extrude-up-to-solidworks-units-inch.SLDPRT",
+          "sha256": "c462e847032a87abc3ae806ee3b3559bea8a7005f6e5cddcd9daea789ede1e6f",
+          "bytes": 78257
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\extrude-up-to\\extrude-up-to-solidworks-basis-yz.SLDPRT",
+          "sha256": "7ad19afc563966cf94fde2e33c7d727af955e8fbba3b7e2c6af55ed169fa7e58",
+          "bytes": 71713
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Case807bc444704dde78\\extrude-up-to\\extrude-up-to-solidworks-basis-xz.SLDPRT",
+          "sha256": "ebe28f65d6d39c5c550503afd77b1c84f894a6ed0e363220e7b862cfd980c408",
+          "bytes": 71737
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-thin",
+      "parameters": {
+        "depth_mm": 10.0,
+        "length_mm": 40.0,
+        "thickness_mm": 2.0
+      },
+      "authoring_pid": 10204,
+      "reopen_pid": 10688,
+      "archives": 10,
+      "files": [
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\ConfiguredCase.json",
+          "sha256": "a432b3c7c4e3ff26726b6c5b31332529dc3f272ed65fb6a388ebd7d81df1d09d",
+          "bytes": 8699
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\measurements.json",
+          "sha256": "a070958673dd5ac40c49e2eb846f45148c5eade223d719b3576bf7dbf6515fd5",
+          "bytes": 141539
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\receipt.json",
+          "sha256": "060400b6e29223ff2be6fefe86ea1a2bfee4b028702f2ad5f99a056d76d09114",
+          "bytes": 2129
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\first-owner.json",
+          "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+          "bytes": 155
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\first-native.json",
+          "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+          "bytes": 270
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\second-owner.json",
+          "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+          "bytes": 156
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\second-native.json",
+          "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+          "bytes": 271
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-baseline-a.SLDPRT",
+          "sha256": "b835b495200dc1713ce6c2288668a87b266690df80290579a5aa637578846edf",
+          "bytes": 52149
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-baseline-b.SLDPRT",
+          "sha256": "4cea6ada123aac433cd53e659030ce73ec098ff3c348df089e791b681b9b257e",
+          "bytes": 53470
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-edit-length_mm-42.SLDPRT",
+          "sha256": "2dcdbca951552780083dbd9078964c3d406417a741548cf4b241ebce198df0d9",
+          "bytes": 55044
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-edit-depth_mm-10.5.SLDPRT",
+          "sha256": "23cf640f55fd0b193bf6e3d4bad592bd5761f14c4dc9eab151938589ab09914a",
+          "bytes": 54452
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+          "sha256": "42298df64ee2ab393fd6515bf01c6a7dcc8b8db601bfd5466af9826d24bb1dde",
+          "bytes": 54917
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-units-inch.SLDPRT",
+          "sha256": "a65c6752fd5c685fb9fced7499f58603e80c23112d92a6f2794255a8d813c5de",
+          "bytes": 52546
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-basis-yz.SLDPRT",
+          "sha256": "06787c099e67d9f25311d253758e5340f3fa1f120db223fc053b86a8360202ef",
+          "bytes": 47336
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-basis-xz.SLDPRT",
+          "sha256": "f80d03c4bcdae250d976b66e61d69617407dedbdf0aec067da79ae00514e353f",
+          "bytes": 52653
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-direction-negative.SLDPRT",
+          "sha256": "9225935812987f0721ebcc7461d3cce6519f15fe6ff8a98d18846281d26a7649",
+          "bytes": 51956
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea432b3c7c4e3ff26\\extrude-thin\\extrude-thin-solidworks-midplane-wall.SLDPRT",
+          "sha256": "748263c864a4a2732ebdfef66d2379ea50690f6447860c10e52567b9b789cf13",
+          "bytes": 52240
+        }
+      ]
+    },
+    {
+      "recipe": "P04",
+      "parameters": {
+        "cut_depth_mm": 4,
+        "cut_height_mm": 8,
+        "cut_width_mm": 10,
+        "depth_mm": 10,
+        "height_mm": 20,
+        "width_mm": 40
+      },
+      "authoring_pid": 10204,
+      "reopen_pid": 10688,
+      "archives": 11,
+      "files": [
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\ConfiguredCase.json",
+          "sha256": "a6cc779b24b4f1ca500c6058f83fcf83d284fff8c8b6fbe311df9e566cb64ef0",
+          "bytes": 210
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\measurements.json",
+          "sha256": "5e1f4906b3fe68f111c0fa81d2d619e9e5ba4a26523e5330a84df0ccb5571d32",
+          "bytes": 239020
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\receipt.json",
+          "sha256": "cae18947abbe6ca6332fe9e70665ba81d2a7d6c03adc26ebcb22befa2f809b90",
+          "bytes": 2232
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\first-owner.json",
+          "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+          "bytes": 155
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\first-native.json",
+          "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+          "bytes": 270
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\second-owner.json",
+          "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+          "bytes": 156
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\second-native.json",
+          "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+          "bytes": 271
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-baseline-a.SLDPRT",
+          "sha256": "f616f8565245b17cf1fa0a088c2b7854e9275b7d73f2115ee9323e0965c23756",
+          "bytes": 63731
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-baseline-b.SLDPRT",
+          "sha256": "34139c228e0ff23d914000bba51bcb0b8ab44293f7c6b4ce3a8aae524ab3ebc6",
+          "bytes": 64627
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-edit-cut_depth_mm-7.SLDPRT",
+          "sha256": "6cab3fe18c25feb628a49e648f021ff42b762a785f99375af9ed29745b067fb0",
+          "bytes": 65270
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-edit-cut_height_mm-14.SLDPRT",
+          "sha256": "18977f06e7d938361457ffb6275d5e56b77e1d8f8b922d30afd4ce078b03f59c",
+          "bytes": 65250
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-edit-cut_width_mm-25.SLDPRT",
+          "sha256": "16ff592702525e85c3b1bf0b9c930269b4ac68303423fc2c763bae17f4d36ab3",
+          "bytes": 66231
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-edit-depth_mm-11.SLDPRT",
+          "sha256": "29866a4d4e1fc34d98df8ba61962e074b7046fe64fdeca952c5a87d81a704dff",
+          "bytes": 65811
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-edit-height_mm-22.SLDPRT",
+          "sha256": "c4dc39ad684ba7a24b9f3ac74bb364ce4815da89023d12308ce08a72e66f1779",
+          "bytes": 65044
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-edit-width_mm-44.SLDPRT",
+          "sha256": "c2efd3633524467e173e34ed4aeecb4d35fdecb40d32253304cfeb0b695f55f8",
+          "bytes": 65680
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-units-inch.SLDPRT",
+          "sha256": "a30bc62fb635015c5a46507dc399b67ade8391b30d8afc39631c20404c3c0251",
+          "bytes": 65381
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-plane-yz.SLDPRT",
+          "sha256": "d797312fee5d3ceb7cb4842badb5f6dc3a873ba930a7836d81bf392a62a6732a",
+          "bytes": 60448
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casea6cc779b24b4f1ca\\P04\\P04-solidworks-termination-through-all.SLDPRT",
+          "sha256": "b3c717dab905b2b74c464cdb99bb7b3ba82261526ac061ad858d031da4bb76db",
+          "bytes": 63481
+        }
+      ]
+    },
+    {
+      "recipe": "P03",
+      "parameters": {
+        "depth_mm": 10,
+        "height_mm": 20,
+        "width_mm": 40
+      },
+      "authoring_pid": 10204,
+      "reopen_pid": 10688,
+      "archives": 8,
+      "files": [
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\ConfiguredCase.json",
+          "sha256": "b2da282dc54d46d1c90366de13bd068bb8f5c608f4e588a178ab0f3790dc4efd",
+          "bytes": 151
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\measurements.json",
+          "sha256": "0a545616553a863537da892b7cdb0cc7320e1f017c1f8408ea8695d72180d7fe",
+          "bytes": 109978
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\receipt.json",
+          "sha256": "f211fdf0a0e319638b2ed3b7aa13ab27f59e517781f0904caf006b3392871281",
+          "bytes": 1678
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\first-owner.json",
+          "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+          "bytes": 155
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\first-native.json",
+          "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+          "bytes": 270
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\second-owner.json",
+          "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+          "bytes": 156
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\second-native.json",
+          "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+          "bytes": 271
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\P03-solidworks-baseline-a.SLDPRT",
+          "sha256": "ffbad7b5988d23fd020ea35e30a3a68615020b2f54ead48d967c8ef790c75925",
+          "bytes": 53954
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\P03-solidworks-baseline-b.SLDPRT",
+          "sha256": "aad3da2b2a0acda2ae5cd1b17473ae865956106896ab60b203c3c5f9ba970d5b",
+          "bytes": 53811
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\P03-solidworks-edit-depth_mm-11.SLDPRT",
+          "sha256": "049a4872133d5a32cc055fac50f78b4bb9779b92247a672d31953488f87bdef3",
+          "bytes": 54906
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\P03-solidworks-edit-height_mm-22.SLDPRT",
+          "sha256": "861208483de3281dbc5f2ef0ccd91e8f66ae2701452b9d2cd031c0abde7dea83",
+          "bytes": 54647
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\P03-solidworks-edit-width_mm-44.SLDPRT",
+          "sha256": "ca6a4106b73122973b56c7278e64b5405f0c817dc1dac37bc151cbc257e97dd1",
+          "bytes": 55031
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\P03-solidworks-units-inch.SLDPRT",
+          "sha256": "7925d1fe0101f6a0bea0a5b893835f859f039ba9a208670b4764771cb522df75",
+          "bytes": 54743
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\P03-solidworks-plane-yz.SLDPRT",
+          "sha256": "447ae5db95581f909bf9a9d690433425c586c5376eb10256a3e85c949ea1b0f2",
+          "bytes": 48536
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Caseb2da282dc54d46d1\\P03\\P03-solidworks-direction-negative.SLDPRT",
+          "sha256": "463767bf9622557912a76910ace532aa8f5d92c668764a9093240274264f4deb",
+          "bytes": 53261
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-offset-start",
+      "parameters": {
+        "depth_mm": 10.0,
+        "height_mm": 20.0,
+        "offset_mm": 5.0,
+        "width_mm": 40.0
+      },
+      "authoring_pid": 10204,
+      "reopen_pid": 10688,
+      "archives": 10,
+      "files": [
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\ConfiguredCase.json",
+          "sha256": "e542ddffcf09ab2e050e2bd01fe2b345cdb829e562405cd7e8aa2da4bedfc948",
+          "bytes": 9064
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\measurements.json",
+          "sha256": "c1ee968055208302fad13ef2f0884a34a0c814434e1549b9e1d29b3dc4c481a7",
+          "bytes": 179076
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\receipt.json",
+          "sha256": "a27649f37675af3f08a914574ccc2c346f6a6c0f347c10857b755449ccbb6892",
+          "bytes": 2217
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\first-owner.json",
+          "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+          "bytes": 155
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\first-native.json",
+          "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+          "bytes": 270
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\second-owner.json",
+          "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+          "bytes": 156
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\second-native.json",
+          "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+          "bytes": 271
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-baseline-a.SLDPRT",
+          "sha256": "f42394f583c8a731f7966be7232a51d12a4c6787bd9dec1b086a00a022f15875",
+          "bytes": 53325
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-baseline-b.SLDPRT",
+          "sha256": "de7979be673ce3738b54e23fb03a32480510b7d83f4e0c4c331a80c15b953e23",
+          "bytes": 54975
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "d8a4b0426c0d12a2e4ae326518ca6f9e9997244bf84989194b7f4bcac8ab974e",
+          "bytes": 55341
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "8188c4e23b97f84b04d6864e8c4d3c780d0ea1b9f6aee1bde61ce9235b08fb4b",
+          "bytes": 55309
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-edit-depth_mm-10.5.SLDPRT",
+          "sha256": "92f68092fa1f0050a033b56faa486b0f8554064076590f375c6415c8bb3c4400",
+          "bytes": 55019
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+          "sha256": "f789e001cbd7b905a0d9994b014568eab8453b42ca1774e789db2751dc223d7d",
+          "bytes": 55769
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-units-inch.SLDPRT",
+          "sha256": "cefc577d9fe09da77863b4d291344fd5915a38b7fe8ca6e1af54f0894d1ece59",
+          "bytes": 54356
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-basis-yz.SLDPRT",
+          "sha256": "ff78e69b356a7db49618b441b469b2328b8dbf9b26039bc8829519ef91453ccc",
+          "bytes": 49676
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-basis-xz.SLDPRT",
+          "sha256": "42abcd4826c1e8527ca11ca7edc6ec20e3a1158226f8aa6e0e38a6cecabecbf6",
+          "bytes": 55834
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casee542ddffcf09ab2e\\extrude-offset-start\\extrude-offset-start-solidworks-direction-negative.SLDPRT",
+          "sha256": "9bd81a5a91ccc7240b5adde1823e25200aaf56788e0759b3caa873ba7b746a1e",
+          "bytes": 54136
+        }
+      ]
+    },
+    {
+      "recipe": "P01",
+      "parameters": {
+        "height_mm": 20,
+        "width_mm": 40
+      },
+      "authoring_pid": 10204,
+      "reopen_pid": 10688,
+      "archives": 6,
+      "files": [
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\ConfiguredCase.json",
+          "sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+          "bytes": 135
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\P01\\measurements.json",
+          "sha256": "eb9adc683726cc198a47bad944ed8ac1ac18c3612949815eeb0b7b4c45cc3b2a",
+          "bytes": 77547
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\P01\\receipt.json",
+          "sha256": "56d727a7efbf8bdad722aee583cf32a25c967cd72e9e18252b16989d840b391c",
+          "bytes": 1318
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\first-owner.json",
+          "sha256": "99785b8cf33858f073bcf85574dee686028070b1d2505e4c4697d552a2ed7383",
+          "bytes": 155
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\first-native.json",
+          "sha256": "0c9988a7010a33d867642b7986a006d01e03c0e5a2eef8fd4c4604a0e6738053",
+          "bytes": 270
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\second-owner.json",
+          "sha256": "a90c29419aec6bea1de2aef9a4a42325c53035d76b2d91900c78c3d154f64040",
+          "bytes": 156
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\second-native.json",
+          "sha256": "c923283c9a6a074b8d4b05f900d4d606326eb18fb6b2ecbe5b5d6134c1b19ccb",
+          "bytes": 271
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\P01\\P01-solidworks-baseline-a.SLDPRT",
+          "sha256": "1ed6e38c886ec1762ff63461a5131328174b912034a40e504d2876777f8e6e80",
+          "bytes": 45113
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\P01\\P01-solidworks-baseline-b.SLDPRT",
+          "sha256": "5eb00424c6eaab731f9c11782f5b9935d2142adb8c305bec246fdad6ee4dcfdb",
+          "bytes": 45622
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\P01\\P01-solidworks-edit-height_mm-22.SLDPRT",
+          "sha256": "76755ddc4790c5dfd542070e9e6aa7f56c8dd21c905b5e5a937778e6a10dfb21",
+          "bytes": 45882
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\P01\\P01-solidworks-edit-width_mm-44.SLDPRT",
+          "sha256": "dc12b5beafbfa40042b4bdc147f66053adf3ce3ecdd67bcc280658ee7375ef28",
+          "bytes": 45918
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\P01\\P01-solidworks-units-inch.SLDPRT",
+          "sha256": "67922127f32bc2715c5bf0fe8f66e27612747e07ae2e93dba22ec64b52afd50e",
+          "bytes": 45619
+        },
+        {
+          "path": "NativeAttempts\\18ede19031c0593c-4353a57d\\Capture\\Casef7f266c562fe6939\\P01\\P01-solidworks-plane-yz.SLDPRT",
+          "sha256": "67a2c441e3fbd2f5462904f81684fab059663c406f3ec3828b8019a473ba105f",
+          "bytes": 40985
+        }
+      ]
+    }
+  ],
+  "decoder_jobs": [
+    {
+      "job": "catalogue-decode:027aa66e5f29822ab7e913cba6e5f2d217da1edfb255b3b03f58621f976a6908",
+      "files": 8,
+      "pid": 7548,
+      "statuses": {
+        "unresolved": 8
+      },
+      "result_sha256": "830f04d1a27f7228e44d329cfb9bad28952125e81b573fbbaf54b189c63b97fb"
+    },
+    {
+      "job": "catalogue-decode:28209f38e55901dacd2363bd14f03b36b45d9bc7232fc130f331faa4fed3b80e",
+      "files": 11,
+      "pid": 7548,
+      "statuses": {
+        "unresolved": 11
+      },
+      "result_sha256": "56e025d3c7f64ce254cc143824c85bb9362e3adc4a7481422b0dfa40a6430aad"
+    },
+    {
+      "job": "catalogue-decode:323efcb1d487fac27e6b30161b561e4d7eb305210b42f06dd90dfa8ea321f07a",
+      "files": 10,
+      "pid": 7548,
+      "statuses": {
+        "unresolved": 10
+      },
+      "result_sha256": "53fd26b68616ee26044aa6294a13024772677010aab6c41897b784899ed2d486"
+    },
+    {
+      "job": "catalogue-decode:3755c5f6cf1a2baf6a56810e57751852f320d2ee6eea3a09a57c97ac54cd7220",
+      "files": 8,
+      "pid": 7548,
+      "statuses": {
+        "unresolved": 8
+      },
+      "result_sha256": "174f03eb649f681aa8884f709522974cd4750c5e6d25f70f7c8d7d0e090c4699"
+    },
+    {
+      "job": "catalogue-decode:520934e49b089c30643ba829d095e5d3b7c8a85041ed49c49a4cad8132085f9d",
+      "files": 10,
+      "pid": 7548,
+      "statuses": {
+        "unresolved": 10
+      },
+      "result_sha256": "fc90661116d8e12153bc675a359dad5a1a557d2ad1c02b006ae2e1caec82bead"
+    },
+    {
+      "job": "catalogue-decode:55cf474a3ee50d16f630c067bbd36d6b41b6d07a38f9c758bab61a436449a9db",
+      "files": 6,
+      "pid": 7548,
+      "statuses": {
+        "unresolved": 6
+      },
+      "result_sha256": "154137ef089a0d75cd0544e7dd0d6a65d6a62073063d30b0e199888fbeaae42f"
+    },
+    {
+      "job": "catalogue-decode:778d35bbd66a74c2b65fbeb615f76200affcca546d928be24f0ad004250b6c5b",
+      "files": 7,
+      "pid": 7548,
+      "statuses": {
+        "unresolved": 7
+      },
+      "result_sha256": "48e889ee7b73cf0c1e0a92a1ac4c7099570f028422121d000e4696cddf6f4afd"
+    },
+    {
+      "job": "catalogue-decode:aa316d8e8f6cb511b4e8d62a35d35e739381bdf7bc57de7f3cfeaddb2e65b37f",
+      "files": 10,
+      "pid": 7548,
+      "statuses": {
+        "unresolved": 10
+      },
+      "result_sha256": "ed48746c47139935bde6ac6d295e8b2d7530befef58cadf1e3956256e54fd304"
+    }
+  ],
+  "ordinary_sdk_parity": true,
+  "unresolved_reasons": {
+    "independent_source_inventory_and_native_acceptance_unavailable": 70,
+    "reader_diagnostic": 70,
+    "native_only_record": 1804,
+    "retained_bytes_are_not_portable_semantics": 1874,
+    "direction_frame_operation_require_independent_evidence": 75,
+    "uninterpreted_native_code": 43
+  },
+  "negative_native_evidence_checks": [
+    {
+      "mutation": "missing-contour",
+      "rejected": true,
+      "reason": "face supported circle requires exactly one closed authored contour"
+    },
+    {
+      "mutation": "extra-contour",
+      "rejected": true,
+      "reason": "face supported circle requires exactly one closed authored contour"
+    },
+    {
+      "mutation": "wrong-entity",
+      "rejected": true,
+      "reason": "face supported circle contour does not own its authored entity"
+    },
+    {
+      "mutation": "construction-entity",
+      "rejected": true,
+      "reason": "face supported circle contour does not own its authored entity"
+    },
+    {
+      "mutation": "wrong-regions",
+      "rejected": true,
+      "reason": "SOLIDWORKS native profile region or area differs"
+    },
+    {
+      "mutation": "wrong-area",
+      "rejected": true,
+      "reason": "SOLIDWORKS native profile region or area differs"
+    }
+  ],
+  "report_sha256": "fc90bb27a565df6057e3c841df1f10436a300cf370b6403ad46c5e6066b57a25",
+  "limitations": [
+    "discovery baseline, not a held-out qualification campaign",
+    "native authoring acceptance does not establish portable semantics or Kit writer acceptance",
+    "575 catalogue features have no executable authoring recipe"
+  ]
+}
