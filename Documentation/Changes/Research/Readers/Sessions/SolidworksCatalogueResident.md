@@ -32,6 +32,7 @@ Requests retain their controller deadlines.
 The resident process retains each active decoder runner's memory limit and records its separate peak memory.
 Initialization is measured before the ready frame.
 The derived supervisor config reserves the resident cap in addition to the effective user reserve.
+The [capacity fixture repair](CatalogueCapacityFixture.md) preserves the existing progress contract while accounting for that shared reservation.
 Worker adaptive memory history continues to describe proxy processes; the separate reservation is deliberately conservative.
 SDK, format-data, reader-tool, research-source or checkout revision drift stops the reader.
 There is no automatic process restart or fallback after a fatal failure.

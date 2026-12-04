@@ -257,5 +257,19 @@
       "Resolution": "Preserve both snapshot inventories, refresh live forge records and regenerate combined planning output; enter the overlapping selected PRs into the native merge queue one at a time",
       "ImplementationChanged": false
     }
+  ],
+  "QueueRepairs": [
+    {
+      "Candidate": "f80922b974256338b07c9d82468bc4c505722976",
+      "ReviewedHead": "4a3fbd9ed3e6a6d71cf756486debcf20b45fbda4",
+      "Run": 47329835850,
+      "CausalJob": 145031039850,
+      "RootCause": "Existing progress fixture requested the entire supervisor maximum before the required 768 MiB resident reservation; combined reservation was correctly refused. Retain all original acceptance assertions and assert the resulting maximum with a valid user reserve. Dedicated overflow refusal remains unchanged.",
+      "TerminalChecks": 104,
+      "QueueEviction": "GitHub removed the failed selected entry; later cancellations are not the cause",
+      "RuntimeChanged": false,
+      "AssertionsRemoved": false,
+      "Verification": "Black and whitespace checks passed; fresh hosted CI, configured approval and native queue acceptance required"
+    }
   ]
 }
