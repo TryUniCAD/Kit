@@ -1,8 +1,7 @@
 from collections import Counter, deque
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-import ctypes
-from ctypes import wintypes
+import ctypes.wintypes
 import json
 import math
 import os
@@ -33,7 +32,7 @@ LOW_MEMORY_TIMEOUT = 45
 
 class PerformanceInfo(ctypes.Structure):
     _fields_ = [
-        ("size", wintypes.DWORD),
+        ("size", ctypes.wintypes.DWORD),
         ("commit_total", ctypes.c_size_t),
         ("commit_limit", ctypes.c_size_t),
         ("commit_peak", ctypes.c_size_t),
@@ -44,14 +43,14 @@ class PerformanceInfo(ctypes.Structure):
         ("kernel_paged", ctypes.c_size_t),
         ("kernel_nonpaged", ctypes.c_size_t),
         ("page_size", ctypes.c_size_t),
-        ("handles", wintypes.DWORD),
-        ("processes", wintypes.DWORD),
-        ("threads", wintypes.DWORD),
+        ("handles", ctypes.wintypes.DWORD),
+        ("processes", ctypes.wintypes.DWORD),
+        ("threads", ctypes.wintypes.DWORD),
     ]
 
 
-KERNEL.K32GetPerformanceInfo.argtypes = [ctypes.POINTER(PerformanceInfo), wintypes.DWORD]
-KERNEL.K32GetPerformanceInfo.restype = wintypes.BOOL
+KERNEL.K32GetPerformanceInfo.argtypes = [ctypes.POINTER(PerformanceInfo), ctypes.wintypes.DWORD]
+KERNEL.K32GetPerformanceInfo.restype = ctypes.wintypes.BOOL
 
 
 def memory_status():
@@ -77,7 +76,7 @@ def cpu_model():
 
 
 def process_counters(process):
-    creation, exit_time, kernel, user = (wintypes.FILETIME() for _ in range(4))
+    creation, exit_time, kernel, user = (ctypes.wintypes.FILETIME() for _ in range(4))
     arguments = [ctypes.byref(item) for item in (creation, exit_time, kernel, user)]
     if not GET_PROCESS_TIMES(process.handle, *arguments):
         return None

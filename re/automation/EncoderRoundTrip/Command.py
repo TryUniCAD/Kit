@@ -37,6 +37,10 @@ def main(argv=None):
     batch.add_argument("--writer-workers", type=int)
     batch.add_argument("--comparison-workers", type=int)
     batch.add_argument(
+        "--native-schedule", choices=("staggered", "phased"), default="staggered",
+        help="when to start fresh reopen groups after their own editors exit",
+    )
+    batch.add_argument(
         "--launch-offset", type=float, default=6.0, help="minimum seconds between native process starts"
     )
     batch.add_argument(
@@ -72,6 +76,7 @@ def main(argv=None):
                 args.files_per_reopen,
                 args.writer_workers,
                 args.comparison_workers,
+                native_schedule=args.native_schedule,
             )
         else:
             result = run_round_trip(

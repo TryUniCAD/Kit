@@ -1,6 +1,9 @@
+from collections import deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import ExitStack
+from dataclasses import dataclass
 import hashlib
+from itertools import count
 from pathlib import Path
 
 from EncoderRoundTrip.DesktopComparisons import ComparisonQueue, observation_key
@@ -29,19 +32,116 @@ def group_observations(session, operation, requests, inputs):
         yield folder, {**observed, **shared, "nonce": result["nonce"]}
 
 
-def completed_groups(pool, operation, groups, comparisons):
-    pending = {pool.submit(operation, group): group for group in groups}
-    while pending:
-        done, _ = wait(pending, timeout=1 if comparisons is not None else None, return_when=FIRST_COMPLETED)
-        for future in done:
-            yield pending.pop(future), future.result()
-        if comparisons is not None:
-            comparisons.advance()
+@dataclass(frozen=True)
+class SavedEdit:
+    case_index: int
+    edit_index: int
+    path: Path
+    digest: str
+    editor_pid: int
+    editor_session: str
+    editor_ended: float
+
+
+def confirmed_lifetime(observation):
+    life = observation["process_lifetime"]
+    if (
+        life.get("exit_observed") is not True or life.get("forced_stop") is not True
+        or life["pid"] != observation["pid"] or life["ended"] < life["started"]
+    ):
+        raise ValueError("native verification process exit was not confirmed")
+    return life
+
+
+def saved_edits(index, folder, observation, editor_group_size):
+    life = confirmed_lifetime(observation)
+    prefix = "edit-" if editor_group_size == 1 else f"{Path(observation['editor_source']).stem}-edit-"
+    for edit_index, edit in enumerate(observation["edits"]):
+        if edit["saved"] != f"{prefix}{edit_index}.SLDPRT":
+            raise ValueError("invalid saved edit identity")
+        path = folder / edit["saved"]
+        yield SavedEdit(
+            index, edit_index, path, FileHash(path),
+            life["pid"], observation["editor_session"], life["ended"],
+        )
+
+
+def verification_groups(stack, initial, reopen, groups, workers, reopen_size, editor_size, comparisons, schedule):
+    editor_pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
+    pipelined = schedule == "staggered" and workers > 1
+    reopen_pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers)) if pipelined else editor_pool
+    remaining = deque(groups)
+    ready = deque()
+    editing = {}
+    reopening = {}
+    initial_by_index = {}
+    reopened = {}
+    registered = {}
+    by_nonce = {}
+    group_ids = count()
+    phased_ordered = False
+
+    def register(phase, group, observation):
+        life = confirmed_lifetime(observation)
+        pid = life["pid"]
+        nonce = observation["nonce"]
+        identity = phase, group, nonce
+        if not nonce or registered.setdefault(pid, identity) != identity:
+            raise ValueError("native verification process identity was reused")
+        if by_nonce.setdefault(nonce, pid) != pid:
+            raise ValueError("native verification session identity was reused")
+
+    try:
+        while remaining or ready or editing or reopening:
+            while remaining and len(editing) < workers:
+                group = remaining.popleft()
+                editing[editor_pool.submit(initial, group)] = group, next(group_ids)
+            editors_remaining = bool(remaining or editing)
+            if pipelined or not editors_remaining:
+                if not pipelined and not phased_ordered:
+                    ready = deque(sorted(ready, key=lambda edit: (edit.case_index, edit.edit_index)))
+                    phased_ordered = True
+                while ready and len(reopening) < workers:
+                    if pipelined and editors_remaining and reopening and len(ready) < reopen_size:
+                        break
+                    group = [ready.popleft() for _ in range(min(reopen_size, len(ready)))]
+                    reopening[reopen_pool.submit(reopen, group)] = next(group_ids)
+
+            done, _ = wait(
+                {*editing, *reopening}, timeout=1 if comparisons is not None else None,
+                return_when=FIRST_COMPLETED,
+            )
+            for future in sorted(done, key=lambda job: job not in editing):
+                if future in editing:
+                    indexes, group_id = editing.pop(future)
+                    for idx, pair in zip(indexes, future.result(), strict=True):
+                        folder, record = pair
+                        register("editor", group_id, record)
+                        initial_by_index[idx] = pair
+                        ready.extend(saved_edits(idx, folder, record, editor_size))
+                        if comparisons is not None:
+                            comparisons.submit(idx, folder, record, original=True)
+                else:
+                    group_id = reopening.pop(future)
+                    for idx, edit_index, folder, record in future.result():
+                        register("reopen", group_id, record)
+                        reopened[idx, edit_index] = folder, record
+                        if comparisons is not None:
+                            comparisons.submit(idx, folder, record, original=False)
+            if comparisons is not None:
+                comparisons.advance()
+    finally:
+        for future in (*editing, *reopening):
+            future.cancel()
+    return initial_by_index, reopened
 
 
 def prepare_reopens(
-    session, samples, workers, reopen_group_size, editor_group_size=1, comparison_workers=1, *, comparison_capacity=None
+    session, samples, workers, reopen_group_size, editor_group_size=1, comparison_workers=1, *,
+    comparison_capacity=None, schedule="staggered",
 ):
+    if schedule not in ("staggered", "phased"):
+        raise ValueError("native verification schedule must be staggered or phased")
     if reopen_group_size < 1 or editor_group_size < 1:
         raise ValueError("native verification group sizes must be positive")
     if callable(comparison_workers) and comparison_capacity is None:
@@ -82,69 +182,46 @@ def prepare_reopens(
             for folder, result in group_observations(session, "edit", requests, inputs)
         ]
 
-    collected = []
+    def reopen(group):
+        requests = [
+            {
+                "source": f"Part{edit.case_index:04}Edit{edit.edit_index:02}.SLDPRT",
+                "role": "control",
+                "configuration": samples[edit.case_index].get("configuration"),
+                "source_sha256": edit.digest,
+            }
+            for edit in group
+        ]
+        observations = group_observations(session, "reopen", requests, [edit.path for edit in group])
+        reopened = []
+        for edit, (folder, result) in zip(group, observations, strict=True):
+            life = confirmed_lifetime(result)
+            if life["started"] < edit.editor_ended or life["pid"] == edit.editor_pid or result["nonce"] == edit.editor_session:
+                raise ValueError("saved edit lacks independent fresh-process measurement")
+            reopened.append((
+                edit.case_index, edit.edit_index, folder,
+                {
+                    **result,
+                    "reopen_session": result["nonce"],
+                    "reopen_source": result["group_source"],
+                    "editor_exit_proof": {
+                        "pid": edit.editor_pid, "session": edit.editor_session, "ended": edit.editor_ended,
+                    },
+                },
+            ))
+        return reopened
+
     with ExitStack() as stack:
-        pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
         comparisons = (
             stack.enter_context(ComparisonQueue(samples, comparison_workers, comparison_capacity))
             if comparison_workers > 1 and samples
             else None
         )
-        initial_by_index = {}
-        for indexes, observations in completed_groups(
-            pool, initial, chunks(list(range(len(samples))), editor_group_size), comparisons
-        ):
-            for idx, pair in zip(indexes, observations, strict=True):
-                initial_by_index[idx] = pair
-                if comparisons is not None:
-                    comparisons.submit(idx, *pair, original=True)
+        initial_by_index, reopened = verification_groups(
+            stack, initial, reopen, chunks(list(range(len(samples))), editor_group_size),
+            workers, reopen_group_size, editor_group_size, comparisons, schedule,
+        )
         initial_results = [initial_by_index[idx] for idx in range(len(samples))]
-        editor_pids = {record["pid"] for _, record in initial_results}
-        editors_ended = max((record["process_lifetime"]["ended"] for _, record in initial_results), default=0)
-        for idx, (folder, record) in enumerate(initial_results):
-            prefix = "edit-" if editor_group_size == 1 else f"{Path(record['editor_source']).stem}-edit-"
-            for edit_index, edit in enumerate(record["edits"]):
-                if edit["saved"] != f"{prefix}{edit_index}.SLDPRT":
-                    raise ValueError("invalid saved edit identity")
-                saved = folder / edit["saved"]
-                collected.append((idx, edit_index, saved, FileHash(saved)))
-
-        def reopen(group):
-            requests = [
-                {
-                    "source": f"Part{i:04}Edit{j:02}.SLDPRT",
-                    "role": "control",
-                    "configuration": samples[i].get("configuration"),
-                    "source_sha256": digest,
-                }
-                for i, j, _, digest in group
-            ]
-            observations = group_observations(session, "reopen", requests, [value[2] for value in group])
-            reopened = []
-            for (i, j, _, _), (folder, result) in zip(group, observations, strict=True):
-                life = result["process_lifetime"]
-                if life["started"] < editors_ended or life["pid"] in editor_pids:
-                    raise ValueError("saved edit lacks independent fresh-process measurement")
-                reopened.append(
-                    (
-                        i,
-                        j,
-                        folder,
-                        {
-                            **result,
-                            "reopen_session": result["nonce"],
-                            "reopen_source": result["group_source"],
-                        },
-                    )
-                )
-            return reopened
-
-        reopened = {}
-        for _, observations in completed_groups(pool, reopen, chunks(collected, reopen_group_size), comparisons):
-            for idx, edit_index, folder, record in observations:
-                reopened[idx, edit_index] = folder, record
-                if comparisons is not None:
-                    comparisons.submit(idx, folder, record, original=False)
         comparison_results = comparisons.finish() if comparisons is not None else None
 
     def for_case(idx):

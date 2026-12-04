@@ -233,7 +233,11 @@ def run_batch(
     reopen_group_size=None,
     writer_workers=None,
     comparison_workers=None,
+    *,
+    native_schedule="staggered",
 ):
+    if native_schedule not in ("staggered", "phased"):
+        raise ValueError("native schedule must be staggered or phased")
     batch_size = min(len(depths), 64) if batch_size is None else batch_size
     workers = min(32, max(2, batch_size)) if workers is None else workers
     if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 64 and 1 <= workers <= 32 and 1 <= attempts <= 3):
@@ -290,6 +294,7 @@ def run_batch(
             "files_per_reopen": reopen_group_size,
             "writer_workers": writer_workers,
             "comparison_workers": comparison_workers,
+            "native_schedule": native_schedule,
             "requested_trials": len(depths),
             "launch_offset_seconds": launch_offset,
             "keep_ready": keep_ready,
@@ -360,6 +365,7 @@ def run_batch(
                             editor_group_size,
                             comparison_workers,
                             comparison_capacity=lambda ready: capacity.offline_width(ready, comparison_workers),
+                            schedule=native_schedule,
                         ),
                     )
                     verify_s = time.monotonic() - verify_start
