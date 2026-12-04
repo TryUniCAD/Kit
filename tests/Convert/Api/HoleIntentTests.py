@@ -12,8 +12,8 @@ from convert.Formats.Fusion.EntityCodec.Model.ValueTypes import KEntityValue
 from convert.Formats.Fusion.SegmentCodec.Features.Model.LocalRef import LocalRef
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumFeatures import BooleanOp, FeatureKind
-from interchange.Features.BoundHoleValues import GetHoleValues
-from interchange.Features.FeatureBoundHole import BoundHole
+from interchange.Features.Hole.BoundHoleValues import GetHoleValues
+from interchange.Features.Hole.FeatureBoundHole import BoundHole
 from interchange.geometry.Models.VectorSpace import SpaceVector
 from tests.Convert.Api.ApiFusionAssemblyTests import KRequiresCodec
 from tests.Convert.Api.Fusion.HoleIntent.HoleArchive import (

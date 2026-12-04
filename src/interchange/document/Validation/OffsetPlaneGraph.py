@@ -1,7 +1,7 @@
 from typing import Mapping as TypeMap
 
 from interchange.Features.FeatureKinds import RefPlaneFeature
-from interchange.Features.FeatureOffsetPlane import OffsetPlane
+from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 from interchange.Features.FeatureStep import FeatureStep
 from interchange.Enums.EnumFeatures import FeatureKind
 from interchange.Records.RecordConfig import Configuration

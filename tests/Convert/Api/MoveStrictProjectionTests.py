@@ -18,8 +18,8 @@ from convert.Formats.Fusion.EntityCodec.Model.ValueTypes import KEntityValue
 from convert.Formats.Fusion.EntityCodec.Model.ValueSeries import ValueSeries
 from convert.Formats.Fusion.SegmentCodec.Features.Model.LocalRef import LocalRef
 from interchange.document.Models.DocumentModel import CadDocument
-from interchange.Features.FeatureBoundMove import BoundMove
-from interchange.Features.MoveValues import GetMoveValues
+from interchange.Features.Move.FeatureBoundMove import BoundMove
+from interchange.Features.Move.MoveValues import GetMoveValues
 from interchange.geometry.Models.VectorSpace import SpaceVector
 from interchange.Records.RecordSource import CadSource
 from tests.Convert.Api.ApiFusionAssemblyTests import KRequiresCodec

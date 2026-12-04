@@ -4,8 +4,8 @@ from typing import Mapping as TypeMap
 from convert.Geometry.Extrude.Polygon.PolygonExtrude import BuildPrism
 from interchange.brep.Topology.BrepModel import BrepModel
 from interchange.Features.FeatureStep import FeatureStep
-from interchange.Features.FeatureThinExt import ThinExtrude
-from interchange.Features.ThinValues import GetThinValues
+from interchange.Features.Thin.FeatureThinExt import ThinExtrude
+from interchange.Features.Thin.ThinValues import GetThinValues
 from interchange.geometry.Models.BoundingBox import BoundingBox
 from interchange.geometry.Models.GeometryCurves import LineGeometry
 from interchange.geometry.Models.Sketch import Sketch

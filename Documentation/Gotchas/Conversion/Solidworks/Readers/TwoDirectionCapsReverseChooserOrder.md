@@ -14,4 +14,4 @@ The first enumerated length can be `D2`. Its edited keyword text can also be rou
 
 Keep ordinary caller defaults unchanged. In the complete two-direction rectangle route, require the exact cap order and both-direction end flag together, retain all cap source and alias checks, and read both live parameter owners. Bind each native binary64 metre value to the corresponding public millimetre parameter. Reject duplicate cap occurrences, a swapped cap pair with a single-ended flag, and a two-ended flag with the ordinary cap order. Do not assign a universal geometric meaning to a cap occurrence from one observed ordering.
 
-[Research verification](../../../../../re/CadCampaign20261204/SolidWorksBidirectionalSemantics/README.md) · [Reader change](../../../../Changes/Research/Readers/SolidWorksTwoDirectionExtentOwners.md)
+[Research verification](../../../../../re/CadCampaign20261204/SolidWorksBidirectionalSemantics/README.md) · [Reader change](../../../../Changes/Research/Readers/SolidWorks/Intent/SolidWorksTwoDirectionExtentOwners.md)

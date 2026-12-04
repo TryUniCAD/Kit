@@ -1,9 +1,0 @@
-# SOLIDWORKS thin extrusion research graph closure
-
-The campaign adds a research-only complete typed graph reader for 40 existing native thin extrusions. Matching-build PE exports, RTTI, accessors and bounded serializer analysis establish the ThinSpec member order and dependent class layouts. The batch reads each unchanged archive twice, preserves object aliases and source spans, resolves actual D1/D5/D6 parameters, verifies profile constraints and proves configured atom/body ownership.
-
-[The packet](../../../../re/CadCampaign20261204/SolidWorksThinSemantics/Loader/README.md) contains exact source pins, file fingerprints, the [40-file report](../../../../re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Evidence/Closure.json) and a bounded [production proposal](../../../../re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ProductionContract.md). All 760 native comparisons agree. Intent-derived volume, integrated volume, center of mass, bounds and every directed face ring match. Four vertical profiles and three observed wall modes retain their actual source semantics.
-
-The first unwind interval did not bound the full ThinSpec routine; [the loader gotcha](../../../Gotchas/Research/Workers/Verification/UnwindEntryDoesNotBoundSerializer.md) records the corrected branch traversal. Eight files retain a stale zero D6 display cache while the live parameter and native API report 0.001 m; [the cache gotcha](../../../Gotchas/Conversion/Solidworks/Readers/ThinThicknessDisplayCacheIsNotLiveParameter.md) preserves that distinction.
-
-This addition does not change production decoding, write native files or run a CAD application. The original source and native controls remain immutable. No vendor executable, listing or private CAD archive is published. Thin intent promotion, isolated second-control edits, unclassified ancillary fields, same-family holdouts and full native acceptance remain open. Zero features are marked fully decoded.

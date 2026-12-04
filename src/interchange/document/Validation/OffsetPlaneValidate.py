@@ -1,9 +1,9 @@
 from math import dist as Distance
 from typing import Mapping as TypeMap
 
-from interchange.Features.FeatureOffsetPlane import OffsetPlane
+from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 from interchange.Features.FeatureStep import FeatureStep
-from interchange.Features.OffsetPlaneValues import GetOffsetFrame
+from interchange.Features.Planes.OffsetPlaneValues import GetOffsetFrame
 from interchange.Features.PlaneExtAxis import GetExtVector
 from interchange.Features.PlaneExtFrame import GetExtFrame
 from interchange.geometry.Models.SupportPlane import SupportPlane

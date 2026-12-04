@@ -4,7 +4,7 @@ from pytest import mark as TestMark
 
 from convert.api import open_document as OpenDocument
 from interchange.document.Models.DocumentModel import CadDocument
-from interchange.Features.FeatureOffsetPlane import OffsetPlane
+from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 from tests.Convert.Api.ApiTestPaths import KRootPath
 
 

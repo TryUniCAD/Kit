@@ -12,8 +12,8 @@ from convert.Formats.Fusion.Holes.ReadHolePlace import ReadHolePlace
 from convert.Formats.Fusion.Holes.ReadHoleSupport import ReadHoleSupport
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumFeatures import BooleanOp, FeatureKind
-from interchange.Features.BoundHoleValues import GetHoleValues
-from interchange.Features.FeatureBoundHole import BoundHole
+from interchange.Features.Hole.BoundHoleValues import GetHoleValues
+from interchange.Features.Hole.FeatureBoundHole import BoundHole
 from interchange.Features.FeatureExtrude import ExtrudeEnd
 from interchange.geometry.Models.Selection import Selection
 

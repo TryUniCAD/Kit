@@ -1,7 +1,7 @@
 from dataclasses import replace as Replace
 from typing import Mapping as TypeMap
 
-from convert.adapters.solidworks.Core.BindBossDims import BindBossDims
+from convert.adapters.solidworks.Core.Dimensions.BindBossDims import BindBossDims
 from convert.adapters.solidworks.Core.Native import (
     NativeModel,
     NativeOperation,

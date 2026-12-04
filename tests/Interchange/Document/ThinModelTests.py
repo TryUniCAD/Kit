@@ -11,7 +11,7 @@ from interchange.Enums.EnumValues import ParameterRole, ValueKind
 from interchange.Features.FeatureBody import DesignBody
 from interchange.Features.FeatureExtrude import ExtrudeFeature
 from interchange.Features.FeatureStep import FeatureStep
-from interchange.Features.FeatureThinExt import ThinExtrude
+from interchange.Features.Thin.FeatureThinExt import ThinExtrude
 from interchange.geometry.Models.GeometryCurves import LineGeometry
 from interchange.geometry.Models.Sketch import Sketch, SketchEntity
 from interchange.geometry.Models.SupportPlane import SupportPlane

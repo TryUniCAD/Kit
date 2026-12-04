@@ -22,9 +22,9 @@ from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumFeatures import FeatureKind
 from interchange.Enums.EnumDocument import Capability
-from interchange.Features.FeatureBoundMove import BoundMove
+from interchange.Features.Move.FeatureBoundMove import BoundMove
 from interchange.Features.FeatureStep import FeatureStep
-from interchange.Features.MoveValues import GetMoveValues
+from interchange.Features.Move.MoveValues import GetMoveValues
 
 
 # complete translation projection keeps live controls and historical identities alongside independently verified final geometry
