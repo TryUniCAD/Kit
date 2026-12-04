@@ -164,3 +164,14 @@ The measured absence is consistent with an empty metadata placeholder, but does 
 No production parser or capture change is justified by this evidence alone.
 Preserve the keyword object, the name-presence discrepancy, and every unresolved portable requirement.
 There is no claim of target output loadability, geometry equivalence, editability, or complete conversion acceptance.
+
+## Review repair after native measurement
+
+The exact measured typed helper is retained in commit `60bb86e591b7222fb8d1af1931b95d024480ae5d`.
+Code-quality review requested specific exception catches in place of its two broad catches.
+The final helper narrows those catches to expected COM, interop, argument, and explicit guard failures.
+Unexpected failures still reach the PowerShell wrapper's receipt and verified owned-process cleanup boundary.
+No native read, traversal, source custody, or process ownership operation changed.
+Compilation of the final helper against the registered exact-build interop passed without starting SOLIDWORKS.
+The recorded native run applies to the measured helper hash above, not to an unexecuted final-helper native run.
+No further native run or broader acceptance is claimed for this exception-only repair.

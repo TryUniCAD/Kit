@@ -34,4 +34,7 @@ Both UI panes contained 11 nodes. Neither contained the generated label.
 The only configuration reported zero exploded views and an empty name list.
 The source hash remained unchanged, and forced owned cleanup and observed exit both passed.
 Both exact receipts remain beside the finding. No production acceptance is claimed.
+Review then narrowed two broad exception catches to expected failures without changing native reads or process ownership.
+The final helper compiled successfully. The native receipt remains bound to its original measured helper hash.
+No later native run is claimed for this exception-only repair.
 No output acceptance was claimed, and no tests were run.

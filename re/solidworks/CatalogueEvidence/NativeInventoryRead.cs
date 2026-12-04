@@ -75,11 +75,18 @@ public static class NativeInventoryRead
                     {"exploded_view_count",part.GetExplodedViewCount(name)},
                     {"exploded_view_names",exploded ?? new string[0]}});
             }
-        } catch (Exception error) { result["failure"]=error.ToString(); }
+        } catch (COMException error) { result["failure"]=error.ToString(); }
+        catch (InvalidOperationException error) { result["failure"]=error.ToString(); }
+        catch (ExternalException error) { result["failure"]=error.ToString(); }
+        catch (InvalidComObjectException error) { result["failure"]=error.ToString(); }
+        catch (ArgumentException error) { result["failure"]=error.ToString(); }
         finally {
             if (application!=null) {
                 try { Marshal.FinalReleaseComObject(application); }
-                catch (Exception error) { result["reference_release_error"]=error.Message; }
+                catch (COMException error) { result["reference_release_error"]=error.Message; }
+                catch (ExternalException error) { result["reference_release_error"]=error.Message; }
+                catch (InvalidComObjectException error) { result["reference_release_error"]=error.Message; }
+                catch (ArgumentException error) { result["reference_release_error"]=error.Message; }
             }
         }
         return result;
