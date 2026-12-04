@@ -1,5 +1,6 @@
 import hashlib
 import math
+from statistics import median
 from pathlib import Path
 import subprocess
 import sys
@@ -116,6 +117,39 @@ def complete_trial(trial, report, evidence, indexes, points, original):
     return passed
 
 
+def campaign_timings(summary):
+    trials = summary["trials"]
+    waves = summary["waves"]
+    passed = sum(trial["status"] == "passed" for trial in trials)
+    elapsed = summary["elapsed_seconds"]
+    return {
+        "completed_trials": len(trials),
+        "passed_trials": passed,
+        "verified_trials_per_hour": 3600 * passed / elapsed if elapsed > 0 else None,
+        "median_trial_seconds": (
+            {
+                name: median(trial[name] for trial in trials)
+                for name in ("verification_seconds", "total_seconds")
+            }
+            if trials
+            else {}
+        ),
+        "median_batch_stage_seconds": (
+            {name: median(wave[name] for wave in waves) for name in waves[0] if name.endswith("_seconds")}
+            if waves
+            else {}
+        ),
+        "median_batch_seconds_per_trial": (
+            {
+                name: median(wave[name] / wave["trials"] for wave in waves)
+                for name in ("verification_seconds", "total_seconds")
+            }
+            if waves
+            else {}
+        ),
+    }
+
+
 def run_batch(
     root, source, output, depths, template, batch_size, workers, attempts, launch_offset=0.0, keep_ready=True
 ):
@@ -143,6 +177,7 @@ def run_batch(
         summary = {
             "status": "running",
             "workers": workers,
+            "requested_trials": len(depths),
             "launch_offset_seconds": launch_offset,
             "keep_ready": keep_ready,
             "batch_size": batch_size,
@@ -258,5 +293,6 @@ def run_batch(
             raise
         finally:
             summary["elapsed_seconds"] = time.monotonic() - start
+            summary["timing_summary"] = campaign_timings(summary)
             WriteJson(output / "BatchResult.json", summary)
     return summary

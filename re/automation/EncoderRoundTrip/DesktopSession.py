@@ -147,7 +147,6 @@ class DesktopSession:
             WriteJson(folder / "Request.json", {**request, "nonce": token})
             start, cad = self.launch()
             worker = None
-            crashed = False
             record = {
                 "pid": cad.pid,
                 "started": start,
@@ -170,16 +169,25 @@ class DesktopSession:
                     limit = time.monotonic() + 180 + 15 * len(request.get("items", []))
                     while worker.poll() is None and cad.poll() is None and time.monotonic() < limit:
                         time.sleep(0.1)
-                    crashed = cad.poll() is not None and cad.returncode != 0
+                    native_exited = cad.poll() is not None
+                    worker_code = worker.poll()
+                    worker_crashed = worker_code is not None and (worker_code & 0xC0000000) == 0xC0000000
                     failure = ReadJson(folder / "Failure.json") if (folder / "Failure.json").exists() else {}
-                    retryable = crashed or failure.get("retryable", False) or time.monotonic() >= limit
+                    retryable = (
+                        native_exited
+                        or worker_crashed
+                        or failure.get("retryable", False)
+                        or time.monotonic() >= limit
+                    )
                     if retryable:
                         record.update(
-                            crash_exit_code=cad.returncode,
+                            unexpected_native_exit=native_exited,
+                            native_exit_code=cad.returncode,
+                            worker_exit_code=worker_code,
                             worker_failure=failure,
                             timed_out=time.monotonic() >= limit,
                         )
-                    elif cad.poll() is not None or worker.poll() != 0:
+                    elif worker_code != 0:
                         raise RuntimeError(f"owned session incomplete; inspect {folder}")
                     else:
                         result = ReadJson(folder / "Worker.json")
