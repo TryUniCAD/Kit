@@ -121,9 +121,11 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
 # recovery limits and uncertain process ownership must fail before another launch
 def InspectRefusal(Session: object, Group: object, Recipe: str) -> None:
     Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
-    Error = {"Unconfirmed": ValueError, "Validation": RuntimeError}.get(
-        Recipe, Recovery.DesktopGroupFailure
-    )
+    Error: type[Exception] = Recovery.DesktopGroupFailure
+    if Recipe == "Unconfirmed":
+        Error = ValueError
+    elif Recipe == "Validation":
+        Error = RuntimeError
     Message = (
         "confirmed owned process exit"
         if Recipe == "Unconfirmed"
@@ -166,7 +168,7 @@ def TestRetryGroup(Recipe: str) -> None:
 if __name__ == "__main__":
 
     # fixed scenario names prevent process arguments from choosing filesystem paths
-    Selected = {
+    KSelected = {
         NameValue: NameValue
         for NameValue in (
             "AuthorCrash",
@@ -179,4 +181,4 @@ if __name__ == "__main__":
         )
     }[Arguments[1]]
     with TemporaryDirectory(prefix="CatalogueRecovery") as Temporary:
-        RunRecovery(FilePath(Temporary), Selected)
+        RunRecovery(FilePath(Temporary), KSelected)
