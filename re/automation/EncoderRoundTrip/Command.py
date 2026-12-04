@@ -35,6 +35,9 @@ def main(argv=None):
     batch.add_argument("--record-recovery", action="store_true", help="record a pinned plan and native attempt evidence for a later selective retry")
     batch.add_argument("--batch-size", type=int, help="trials per wave (up to 64)")
     batch.add_argument("--workers", type=int, help="maximum simultaneous working native instances (up to 32)")
+    batch.add_argument(
+        "--builder-workers", type=int, help="maximum simultaneous native builders (1–32, capped by --workers)"
+    )
     batch.add_argument("--files-per-builder", type=int)
     batch.add_argument("--files-per-editor", type=int)
     batch.add_argument("--files-per-reopen", type=int)
@@ -90,6 +93,7 @@ def main(argv=None):
                 args.files_per_reopen,
                 args.writer_workers,
                 args.comparison_workers,
+                builder_workers=args.builder_workers,
                 native_schedule=args.native_schedule,
                 source_cache_mode=args.source_cache,
                 preparation_schedule=args.preparation_schedule,

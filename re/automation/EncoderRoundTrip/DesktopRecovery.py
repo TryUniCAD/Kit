@@ -6,6 +6,7 @@ import subprocess
 from ApplicationWorkers.ApplicationProtocol import write_new
 from EncoderRoundTrip.DesktopAttemptLedger import DesktopAttemptLedger
 from EncoderRoundTrip.Pipeline import ROLES
+from NativeAcceptance.DesktopProcessIdentity import OwnedDesktopProcesses
 from NativeAcceptance.Records import FileHash, ReadBytes, ReadJson
 from NativeAcceptance.VerifyBatch import DesktopIdentity, DesktopRetryCandidate, HealthyControl, ReadControl, SameValues
 
@@ -109,13 +110,18 @@ def control_build(wave, report, binding, authenticated):
         or after_life["started"] < before_life["ended"]
     ):
         raise ValueError("desktop recovery requires healthy stock controls on the same SolidWorks build")
-    for row, _, _ in authenticated:
+    processes = OwnedDesktopProcesses()
+    processes.register("control-before", "stock", before)
+    processes.register("control-after", "stock", after)
+    for row, _, result in authenticated:
         if row["phase"] in ("editor", "reopen"):
             lifetime = row["lifetime"]
             if lifetime["started"] < before_life["ended"] or after_life["started"] < lifetime["ended"]:
                 raise ValueError("desktop recovery native attempt lies outside its stock controls")
-            if row["status"] == "success" and row["build"] != before["build"]:
-                raise ValueError("desktop recovery group used a different oracle build")
+            if row["status"] == "success":
+                if row["build"] != before["build"] or result["pid"] in (before["pid"], after["pid"]):
+                    raise ValueError("desktop recovery group used a different build or a stock control PID")
+                processes.register(row["phase"], row["session"], result)
     return before["build"]
 
 
@@ -134,6 +140,8 @@ def read_recovery_plan(root, campaign, source, template, expected_batch_sha256):
     summary = read_pinned(campaign / "BatchResult.json", expected_batch_sha256)
     if summary["status"] != "failed" or summary.get("error"):
         raise ValueError("desktop recovery requires a closed partial campaign")
+    if sorted(row["trial"] for row in summary["trials"]) != list(range(1, summary["requested_trials"] + 1)):
+        raise ValueError("desktop recovery trial ID is ambiguous")
     corpus = ReadJson(campaign / "Corpus.json")
     (asset,) = corpus["assets"]
     revision = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
@@ -200,8 +208,9 @@ def recover_wave(campaign, wave, trials, report, outcomes, sealed, authenticated
     sessions = {row["session"]: row for row, _, _ in authenticated}
     if len(sessions) != len(authenticated):
         raise ValueError("desktop recovery session is ambiguous")
-    rows = {row["trial"]: row for row in outcomes if row["batch"] == wave.name}
-    if len(rows) != len(trials) or len({row["trial"] for row in trials}) != len(trials):
+    reported = [row for row in outcomes if row["batch"] == wave.name]
+    rows = {row["trial"]: row for row in reported}
+    if len(reported) != len(rows) or sorted(rows) != sorted(trial["trial"] for trial in trials):
         raise ValueError("desktop recovery trial ID is ambiguous")
     candidates, preserved, excluded = [], [], []
     for offset, trial in enumerate(trials):

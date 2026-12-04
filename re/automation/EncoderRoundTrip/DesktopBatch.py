@@ -415,6 +415,7 @@ def run_batch(
     writer_workers=None,
     comparison_workers=None,
     *,
+    builder_workers=None,
     native_schedule="phased",
     source_cache_mode="on",
     preparation_schedule="wave",
@@ -428,6 +429,8 @@ def run_batch(
         raise ValueError("source cache must be on or off")
     if preparation_schedule not in ("wave", "streamed"):
         raise ValueError("preparation schedule must be wave or streamed")
+    if builder_workers is not None and not 1 <= builder_workers <= 32:
+        raise ValueError("--builder-workers must be between 1 and 32")
     if (retry_from is None) != (retry_sha256 is None):
         raise ValueError("desktop retry requires both the original campaign and its BatchResult SHA-256")
     if retry_from is not None and (depths or record_recovery):
@@ -455,6 +458,7 @@ def run_batch(
     workers = min(32, max(2, batch_size)) if workers is None else workers
     if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 64 and 1 <= workers <= 32 and 1 <= attempts <= 3):
         raise ValueError("expected 1–128 trials, 1–64 per batch, 1–32 workers and 1–3 attempts")
+    builder_width = workers if builder_workers is None else min(builder_workers, workers)
     author_group_size = (
         (4 if batch_size <= 2 else min(32, 2 * math.ceil(min(len(depths), batch_size) / workers)))
         if author_group_size is None
@@ -513,6 +517,8 @@ def run_batch(
         summary = {
             "status": "running",
             "workers": workers,
+            "builder_workers": builder_width,
+            "builder_workers_requested": builder_workers,
             "files_per_builder": author_group_size,
             "files_per_editor": editor_group_size,
             "files_per_reopen": reopen_group_size,
@@ -566,7 +572,7 @@ def run_batch(
                         if run_preparation is prepare_streamed:
                             kwargs["expected_source_sha256"] = source_sha256
                         return run_preparation(
-                            root, source, rel, reader, trials, items, template, session, workers,
+                            root, source, rel, reader, trials, items, template, session, builder_width,
                             author_group_size, capacity.offline_width(len(trials), writer_workers), wave,
                             source_cache=cached_source, **kwargs,
                         )
