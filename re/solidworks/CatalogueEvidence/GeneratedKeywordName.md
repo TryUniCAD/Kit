@@ -10,7 +10,7 @@ Status: unresolved native inventory qualification. No production acceptance is e
 | Owner | codex/native-inventory-mismatch |
 | Scope | Explain the reader-only `Exploded Views 19` label from the accepted offset-start capture |
 | Dependency | Accepted capture report and deterministic replay identified below |
-| Delivery | Separate documentation PR; no reader or capture behavior changes |
+| Delivery | [PR #470](https://github.com/TryUniCAD/Kit/pull/470); no reader or capture behavior changes |
 | Exit condition | Record the generated-name cause and preserve the unresolved native inventory distinction |
 | Remaining requirement | Establish whether keyword object 19 represents an API-visible node, another inventory, or an empty placeholder |
 
