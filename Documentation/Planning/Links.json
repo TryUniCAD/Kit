@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-04",
-  "MainRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "MainRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -517,26 +517,32 @@
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Offline replay only",
       "Stages": {
         "decode": {
           "Status": "checking",
-          "Evidence": "re/OfflinePartCorpusReplay/README.md",
-          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+          "Evidence": "re/OfflinePartCorpusReplay/README.md"
         }
       }
     },
     {
       "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
       "TaskId": "OfflinePartCorpusReplay",
-      "Boundary": "Offline replay only",
       "Stages": {
         "decode": {
           "Status": "checking",
-          "Evidence": "re/OfflinePartCorpusReplay/README.md",
-          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+          "Evidence": "re/OfflinePartCorpusReplay/README.md"
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "Replay20261204",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "Replay20261204",
+      "Stages": {}
     }
   ],
   "Schedules": [],
@@ -2385,6 +2391,36 @@
         "PreviousHead": "5f9d11061147740aa32c96516c3e9cf2fdee32cc",
         "Scope": "Planning source merge and deterministic regeneration; preserve both histories and existing bounded acceptance evidence",
         "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/461"
+      },
+      "ProjectSynchronization": {
+        "Date": "2026-12-04",
+        "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+        "Status": "In Progress",
+        "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+        "Runner": "OpenAI",
+        "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+      }
+    },
+    {
+      "Id": "SolidWorksSerialTen",
+      "Name": "Ten serial reader writer native research runs",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A14"],
+      "Source": "Documentation/Changes/Research/Automation/SolidWorksSerialTen.md",
+      "Branch": "codex/solidworks-ten-report-20261203",
+      "Exit": "Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes",
+      "Blocker": "Fresh current-head CI and configured review required after integrating d3430fa4d61ada0138ab85e0177536bb576bec3a; broader qualification and native queue acceptance remain separate",
+      "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/463",
+      "Verification": "At 1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5 all 10 serial executions finished; 20 generated candidates passed native semantic/edit/reopen comparison, 20 native-built controls failed saved-edit reader semantics, 40 edit/save/reopen cycles completed, all 10 control pairs healthy; one reader PID, one initialization, 10 requests, exit 0; all 20 failed controls trace to BODY_MATCH; archive and source attestation in re/solidworks/measurements/2026/SerialTen20261203",
+      "ConflictRepair": {
+        "BaseRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+        "PreviousHead": "9e41e90fe7bd85927d1aac63db37ebaaf73ac81a",
+        "Evidence": "re/solidworks/measurements/2026/SerialTen20261203/ConflictRepairs.json"
       },
       "ProjectSynchronization": {
         "Date": "2026-12-04",

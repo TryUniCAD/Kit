@@ -1,0 +1,1304 @@
+{
+  "status": "passed_offline_integrity_checks",
+  "sdk_revision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+  "manifest_sha256": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "sdk_source_files_hashed": 4738,
+  "sdk_sources_sha256": "d31c84108723ca655f516ddd9f88e28a5e41859c0cf2b611a87a849d4463eb0b",
+  "counts": {
+    "assets": 22,
+    "decoded": 22,
+    "partial": 0,
+    "reader_error": 0,
+    "rejected": 0,
+    "strict": 22
+  },
+  "document_totals": {
+    "feature_timeline": 40,
+    "sketches": 22,
+    "parameters": 42,
+    "bodies": 18
+  },
+  "timeline_definition_types": {
+    "DistanceExtrude": 18
+  },
+  "typed_reference_sketch_steps": 22,
+  "record_types": {
+    "CadDocument": 22,
+    "Configuration": 22,
+    "FeatureStep": 40,
+    "Parameter": 42,
+    "Expression": 42,
+    "ParameterValue": 42,
+    "Sketch": 22,
+    "SketchConstraint": 4,
+    "ConstraintReference": 4,
+    "SketchEntity": 90,
+    "PointGeometry": 56,
+    "Vector2": 106,
+    "CircleGeometry": 18,
+    "CadSource": 22,
+    "SupportPlane": 22,
+    "Transform": 40,
+    "Vector3": 652,
+    "Body": 18,
+    "TopologySummary": 18,
+    "BoundingBox": 18,
+    "BrepModel": 18,
+    "BrepBody": 18,
+    "BrepCoedge": 152,
+    "CircleCurve": 28,
+    "BrepEdge": 76,
+    "BrepFaceUse": 66,
+    "BrepFace": 66,
+    "BrepLoop": 80,
+    "BrepRegion": 18,
+    "BrepShellUse": 18,
+    "BrepShell": 18,
+    "PlaneSurface": 52,
+    "CylinderSurface": 12,
+    "BrepVertex": 60,
+    "DistanceExtrude": 18,
+    "MaterialRecord": 18,
+    "LineCurve": 48,
+    "LineGeometry": 16,
+    "ConeSurface": 2
+  },
+  "sketch_geometry_types": {
+    "PointGeometry": 56,
+    "CircleGeometry": 18,
+    "LineGeometry": 16
+  },
+  "unresolved_reasons": {
+    "independent_source_inventory_and_native_acceptance_unavailable": 22
+  },
+  "shards": [
+    {
+      "directory": "fusion-0",
+      "summary_sha256": "cf9765abb2bc9be5917ae44f101e4f56970a899a5c1bd46fe1553e95ab303a1f",
+      "counts": {
+        "assets": 6,
+        "decoded": 6,
+        "partial": 0,
+        "reader_error": 0,
+        "rejected": 0,
+        "strict": 6
+      }
+    },
+    {
+      "directory": "fusion-1",
+      "summary_sha256": "66671b02dfa1255a41e8ec0c1bade434cfc68583c8d9b29d99fb5c8832bfa89d",
+      "counts": {
+        "assets": 6,
+        "decoded": 6,
+        "partial": 0,
+        "reader_error": 0,
+        "rejected": 0,
+        "strict": 6
+      }
+    },
+    {
+      "directory": "fusion-2",
+      "summary_sha256": "d85daa707254c0d94fa931a67e1a877280475b1d1f8d25af41a3a5706c90a141",
+      "counts": {
+        "assets": 5,
+        "decoded": 5,
+        "partial": 0,
+        "reader_error": 0,
+        "rejected": 0,
+        "strict": 5
+      }
+    },
+    {
+      "directory": "fusion-3",
+      "summary_sha256": "1715312bed063f980d847d71b43ecc2b4cd7ead5862942151f431ee1e382837e",
+      "counts": {
+        "assets": 5,
+        "decoded": 5,
+        "partial": 0,
+        "reader_error": 0,
+        "rejected": 0,
+        "strict": 5
+      }
+    }
+  ],
+  "assets": [
+    {
+      "source": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/diameter_driving.f3d",
+      "source_sha256": "d9f6919c150c93fbca1b2ad78540ff985757da7dbaacdbe25c9f8c8fe22e583b",
+      "source_git_blob": "a319689ea57d9d6ed3055aeb68e7a06b33276f46",
+      "source_size_bytes": 85309,
+      "neutral_sha256": "805b3e457e3de48f13b5e73f9a84adab38c58972af9e42b9fdc893a076e4d340",
+      "neutral_size_bytes": 3802,
+      "receipt_sha256": "e5eb21882e19fa294befdfa59f2b74440a1512e621d5b75271da874013f1a591",
+      "fingerprint": "3499a9be49186d0305072a6fbaa4e50088227e144323250ee72fb4700754dcc1",
+      "counts": {
+        "feature_timeline": 1,
+        "sketches": 1,
+        "parameters": 1,
+        "bodies": 0
+      },
+      "timeline_definition_types": {},
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 114,
+        "records": 25,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-0/f1f963d6ec137697b083719b0bf4855986a8ac3352f99d49b1547e3168163804/document.json",
+        "baseline_document_sha256": "805b3e457e3de48f13b5e73f9a84adab38c58972af9e42b9fdc893a076e4d340",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/extents-f0f33a9a605f/distance_negative.f3d",
+      "source_sha256": "b768ddb426cddb33c87c30093b699fe5e1b340244d70f956f6209f136f33f030",
+      "source_git_blob": "6965d0f4a4d56176b5c54a13ab2bbae565154a19",
+      "source_size_bytes": 157735,
+      "neutral_sha256": "2615e9c40b8a9ba6462788f7ada1e0a33e6f24f1a150adf857144a8a3c475db4",
+      "neutral_size_bytes": 12706,
+      "receipt_sha256": "ed5753cbe946447149a24b703d11ebc5469a0cfc1751fa15dfe7ee6a4d89ddc2",
+      "fingerprint": "b71e10b0c01fd8c81b1db6a02369e4bf73307db138894847cb5721a3a78e1b87",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 385,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-0/f559a933ec5d4521cc9872b328f4ef650d32d45fc805b230eef90b9f3d5891e4/document.json",
+        "baseline_document_sha256": "2615e9c40b8a9ba6462788f7ada1e0a33e6f24f1a150adf857144a8a3c475db4",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/holdouts-f8c508a73323/independent_depth.f3d",
+      "source_sha256": "56501d4fb9121a9c44ee6dff4e5be1158731386cb643de40b032a0039c8d0ab5",
+      "source_git_blob": "8f49f6823e0e9a6b6224ea89c075946ecd0686ba",
+      "source_size_bytes": 173180,
+      "neutral_sha256": "13312ad0b351257521f5db92a23dc672bb2375c58d061043ebcb081e204d285f",
+      "neutral_size_bytes": 3288309,
+      "receipt_sha256": "62e8e2425044ae0987399acaf651f98d3a2facbe6f0794503ead2d46363133ba",
+      "fingerprint": "31196470e531df4515eaf5d77746f769d4a063d4f1ec1757c3d29b84b1f189c4",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 63816,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-0/0c2e21532de9f82640fc4df9b3828728bcd1b7d1dad3191261ee15167c615dc4/document.json",
+        "baseline_document_sha256": "13312ad0b351257521f5db92a23dc672bb2375c58d061043ebcb081e204d285f",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/models-b8a640dbddc6/two_sided.f3d",
+      "source_sha256": "f31fc9a7b9a0c77262fec339f4fd1e5ef10765cf500d61da3796ca51cfa210aa",
+      "source_git_blob": "25ec77159d77eef9c3a02606e2e04c4fca1fb734",
+      "source_size_bytes": 183938,
+      "neutral_sha256": "869b1e96a3f8826712e44946f420903c7a07ef5b2f12ae93ab3bdc1cb3b8f5b9",
+      "neutral_size_bytes": 13763,
+      "receipt_sha256": "102348cdb13e19d59760abced964bcde89338324c71c44ea37bcc7b7ec053a89",
+      "fingerprint": "6049bc097accfa54286c430cd78d4ebb28614703ba218cda721fa38f010e2839",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 4,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 419,
+        "records": 91,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-0/1af79d93751289ff132408e4f2a18026458380e4baebc46786c354e5ca8544d5/document.json",
+        "baseline_document_sha256": "869b1e96a3f8826712e44946f420903c7a07ef5b2f12ae93ab3bdc1cb3b8f5b9",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth13.f3d",
+      "source_sha256": "f7153c32b51d4f9d38ccc047259fcd57b891b68883731abfa63766724c3ffa98",
+      "source_git_blob": "c99a7589e6c58557169f898736817acafa559eff",
+      "source_size_bytes": 142313,
+      "neutral_sha256": "bd6b4e576ad4da65e411f1b5161edab7431cae4ea56cf9f4815fdd94ed267573",
+      "neutral_size_bytes": 3286695,
+      "receipt_sha256": "aed283427fd6bfc8cce7bec0967682cf1e8a79d8739ca6af6e96659f555f2dbe",
+      "fingerprint": "6caa358b0bf12dc305c02baf812d4e1fa62a86235b5a6f924197c03805eb4a45",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 65047,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-0/a9cbeb412dcf75bb8fee887d178cef28b09602aef4ddf65f9d2f1c5ec59330c5/document.json",
+        "baseline_document_sha256": "bd6b4e576ad4da65e411f1b5161edab7431cae4ea56cf9f4815fdd94ed267573",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/parametertexts-d16f951482fc/model_multiline_comment.f3d",
+      "source_sha256": "e772cade3e2cdc66aaff829d967b68bb5d9a864c0af0c81fffef0573c6044c62",
+      "source_git_blob": "dae76c4cf612a864a5feecfc29bb56b956891539",
+      "source_size_bytes": 61558,
+      "neutral_sha256": "3fe1f829fb2b0a5799ceb0394ce42c143a6907a84ceaece73b48ad1801d4b1c1",
+      "neutral_size_bytes": 3246564,
+      "receipt_sha256": "5d791dfa50106b14357d2b2d9f4720ef626116e28b2757cb2a7e1a190db78275",
+      "fingerprint": "48173f5e3b82477de4bab6594e8e72ce2ae5253470d9079ef75d3f452fe53ee1",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 66663,
+        "records": 197,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-0/221bb753921dca4a5bc5a7cc38b5d4ca123466a0a12117c4b055d39cb12af932/document.json",
+        "baseline_document_sha256": "3fe1f829fb2b0a5799ceb0394ce42c143a6907a84ceaece73b48ad1801d4b1c1",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/diameter_reference.f3d",
+      "source_sha256": "2bb5a639b34bda71a1ef423943c75606512a22ff358495d6acea49c48cc02406",
+      "source_git_blob": "1b64a48455a1485133bff0264f28059126d71feb",
+      "source_size_bytes": 85393,
+      "neutral_sha256": "ca72ba81626b299a47ee9e682c9e55801eaa344aad65b8eb26712c9bba31fb09",
+      "neutral_size_bytes": 3805,
+      "receipt_sha256": "3f3fcc87dc919492820bbb729274f991680a564f344595d7e36dbefcac5e39f2",
+      "fingerprint": "ba8b6de6d044b85873ab06e8921d2f7d24ffe913c4dd4d65eecb37219130b822",
+      "counts": {
+        "feature_timeline": 1,
+        "sketches": 1,
+        "parameters": 1,
+        "bodies": 0
+      },
+      "timeline_definition_types": {},
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 114,
+        "records": 25,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-1/64c21cee96f60ba3bcf9a60c9e5885873fd5a7a232a7da7041de91d4f386fc3d/document.json",
+        "baseline_document_sha256": "ca72ba81626b299a47ee9e682c9e55801eaa344aad65b8eb26712c9bba31fb09",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/extents-f0f33a9a605f/distance_positive.f3d",
+      "source_sha256": "dd9067920bccc513668d479ae4e32c88456aac037c2dcf976e5d9d7dc310ffe0",
+      "source_git_blob": "852e29f9a842507f376cbe60b67ad0e94f450c7c",
+      "source_size_bytes": 157536,
+      "neutral_sha256": "868aac3234f15c66492149b2e53eafbb8a3fde98a317beaa6b5acb1eb7f171e0",
+      "neutral_size_bytes": 12694,
+      "receipt_sha256": "d8d99df2618149acb70213fadd060b099f5056c6338415007d24596ed302d1ea",
+      "fingerprint": "4d4db0d1f6320f8a6ebf57e7607b0f655467deabb106884678a1cef52161fc8d",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 385,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-1/3d223d25f8b48fd9e87a864839deee0de5f2c6bb05dc3a3d4057aeac2d881a34/document.json",
+        "baseline_document_sha256": "868aac3234f15c66492149b2e53eafbb8a3fde98a317beaa6b5acb1eb7f171e0",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/models-b8a640dbddc6/new_body.f3d",
+      "source_sha256": "305bec7089d9c6b226614b18ff0eb7fabb79a14b03f9f4a731bf5bf27eac890f",
+      "source_git_blob": "98693dee062ecd888759d3f4f563ef6bc2846599",
+      "source_size_bytes": 157538,
+      "neutral_sha256": "68dafd3b1fbff55b21036cb4b111dffb146d825f39c98cb7525c24bb5a256cf6",
+      "neutral_size_bytes": 12696,
+      "receipt_sha256": "996ee9928b130ff313166e4bb26c4d27a132e9fb4b87e9a9f5395069060b62ee",
+      "fingerprint": "9ad9c0514265733566b67217adcb493461b43bfce52a3e3ce4a4f81a9c3233a2",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 385,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-1/eed08b3f4b8e62051e78eb5c8cd781cbd7fe0e092040b941f01ed9e4286b8335/document.json",
+        "baseline_document_sha256": "68dafd3b1fbff55b21036cb4b111dffb146d825f39c98cb7525c24bb5a256cf6",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth07_a.f3d",
+      "source_sha256": "47683457b8b16b4463554c06a66ef4fef5c916fc7e6c926f73a65479b28b620b",
+      "source_git_blob": "f9bb042aabbae6b15a5c19e0e991f1468ec40840",
+      "source_size_bytes": 112079,
+      "neutral_sha256": "f5adb09c87ed77c7557bfc902d0aed57580e9a4b0baa5eba92ac1d1413ea334e",
+      "neutral_size_bytes": 3206275,
+      "receipt_sha256": "c28aa515cff23d385b6066c7a86b73c5ea198ea8c4dfed0d4f84d04997cd9275",
+      "fingerprint": "3c06c0f3d37ae0fd05e520048fc689deea27735a346126901d8c2b42e4ecc8ae",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 63816,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-1/2def88dc7ecd2a91e77af175705f0db1c3d84d1a3a8dcb63baeb03a7fe15abdc/document.json",
+        "baseline_document_sha256": "f5adb09c87ed77c7557bfc902d0aed57580e9a4b0baa5eba92ac1d1413ea334e",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth29.f3d",
+      "source_sha256": "f024244132a9aa48f904fc898ae6a3ab9e36d1017846b4723a228f777d74c8e3",
+      "source_git_blob": "53908c3d861e0d554d8fd3294aabd2f269d73d38",
+      "source_size_bytes": 180086,
+      "neutral_sha256": "fcddc2c3cbc8226fade63263f480391fa4a862309febf8953d19645ae9f26eb9",
+      "neutral_size_bytes": 3335382,
+      "receipt_sha256": "de19f2fc11f347e3ff7435a972c3be4dfd13e906d42e87db0dd0d4961c457ef7",
+      "fingerprint": "20f859edf4bc24ff5a055e3d238fb1b280e2a29b0f44f37d998475baf50aa6f7",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 65047,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-1/f4751f465c5483acd67a33004907476b89754139e2bf00d2f9cc7c776f081e69/document.json",
+        "baseline_document_sha256": "fcddc2c3cbc8226fade63263f480391fa4a862309febf8953d19645ae9f26eb9",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+      "source_sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+      "source_git_blob": "9c79f41fd157e3657e353d0999bb2d7065919d76",
+      "source_size_bytes": 67084,
+      "neutral_sha256": "15e49b5f267f2327fd7b69dd975038d9bfa0c25eace57f0a2bcec698e3175825",
+      "neutral_size_bytes": 3251568,
+      "receipt_sha256": "5caf253ef346c0c98f20c4c6eddbe2cf2a56bbac259585606f237a4048ce5367",
+      "fingerprint": "d237c186479449f4d6e0ba93432ca77a242526e9aa78e22f7f126f4e755bb532",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 66659,
+        "records": 197,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-1/881885317a634e1b8e41c0ba6055a0b409e35237424290a0a3be2c67c1f7d9c5/document.json",
+        "baseline_document_sha256": "15e49b5f267f2327fd7b69dd975038d9bfa0c25eace57f0a2bcec698e3175825",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/radius_driving.f3d",
+      "source_sha256": "345668081d261cab25b0b3c21ab1edf3ac1bcbfe097738ab8d9add5f16c75205",
+      "source_git_blob": "6d0e4e31c84147819a9e3bba975d6aa23642e560",
+      "source_size_bytes": 85397,
+      "neutral_sha256": "71e8e5694c67e3db24c6222b663828b88fecd84876ff25188325c54aac255c8f",
+      "neutral_size_bytes": 3827,
+      "receipt_sha256": "ffc8810acd5913a3a572fbaa8e5855063c3022fc7840dff7dd43457ffe6df308",
+      "fingerprint": "902063462f24c56678fc574925bf5bd3e1e8dbef1ed7a4a4dda6921e40edfd8a",
+      "counts": {
+        "feature_timeline": 1,
+        "sketches": 1,
+        "parameters": 1,
+        "bodies": 0
+      },
+      "timeline_definition_types": {},
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 114,
+        "records": 25,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-2/5ba2081b3730e1ebab609ce565829ce89f4aae249543cfa0301fdee89ec276c6/document.json",
+        "baseline_document_sha256": "71e8e5694c67e3db24c6222b663828b88fecd84876ff25188325c54aac255c8f",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/extents-f0f33a9a605f/taper.f3d",
+      "source_sha256": "d5e776fa897782747e699b1ed366f9bf51bf6652c19a21001676651c2cd4118f",
+      "source_git_blob": "4585f9fd19a0d8ef0a6b3082c369af673e774c64",
+      "source_size_bytes": 137618,
+      "neutral_sha256": "12794be9dd181738b34c086444e5046289d631deb294d01d5a9ffa20be71ff25",
+      "neutral_size_bytes": 3261740,
+      "receipt_sha256": "b5fe6ec08cddbedd52d575415c6b046098d94f4d92723760f469a82900befe88",
+      "fingerprint": "e2875fed2a75d19e16130fe81765cc918db4696d669708cc19753bf16e215592",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 64470,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-2/6662dfb28ddc132910c434d3853b9870778423ba16f4c5f19ecd4388b31728fa/document.json",
+        "baseline_document_sha256": "12794be9dd181738b34c086444e5046289d631deb294d01d5a9ffa20be71ff25",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/models-b8a640dbddc6/symmetric_full.f3d",
+      "source_sha256": "7c3279dfdf3f4b46c0e476977345b1fb07640472f36ea0e38795a156e9df545d",
+      "source_git_blob": "8955f0d0f0f3413dae6cb516caadf6c46afe43f0",
+      "source_size_bytes": 174698,
+      "neutral_sha256": "f0711a92c7a7e5d6a496262512ed8149d2bbc011c5c339b1152e98400f6ecf2d",
+      "neutral_size_bytes": 12861,
+      "receipt_sha256": "3479ae31b648f855fda8536dbfb11d4878b005ea73f0129612722257d685f967",
+      "fingerprint": "3189a89b3a350393c7d12335c7282a292086cfc354102fb9ab1a48842d7b066a",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 385,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-2/ea5949935758dc8135f950627ff08d710e266975bfe4fec13e1eebce9020b497/document.json",
+        "baseline_document_sha256": "f0711a92c7a7e5d6a496262512ed8149d2bbc011c5c339b1152e98400f6ecf2d",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth07_b.f3d",
+      "source_sha256": "feebc8ce61263c8102421c18d529af186201ab29340710bbd5d9b67faa86ff83",
+      "source_git_blob": "e6fba8555df0cfba4a573a9fa34f313ccab7f79b",
+      "source_size_bytes": 112885,
+      "neutral_sha256": "a65c2c14f032103cec7337040ac3c1c15b94466720d856816132032472f5d0c1",
+      "neutral_size_bytes": 3248016,
+      "receipt_sha256": "ecec1152fe4c5b2df2fad18df1beead3575242d1c51a3825d92da94d8f722e3a",
+      "fingerprint": "5f28a1f7a6bdc1836dbc94701e47b8c11da138ad2f53291093cd9367e9423c94",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 65047,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-2/6dbd4a3c8c8d42376ffa392eb794b92368511dd4c3ad8611cb8f6869406c7998/document.json",
+        "baseline_document_sha256": "a65c2c14f032103cec7337040ac3c1c15b94466720d856816132032472f5d0c1",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/parametertexts-d16f951482fc/model_favorite_false.f3d",
+      "source_sha256": "7ab5088530dfe30680c9378b7e5889cd7c547208f1f19c762800da63e516bafb",
+      "source_git_blob": "78c0d2b08e67f1e6034582be0f8ad861c0f704e2",
+      "source_size_bytes": 61574,
+      "neutral_sha256": "2902fc3835f95b9e3d2cabf64793aeb993643286d7e408080c92534dc9927fea",
+      "neutral_size_bytes": 3246456,
+      "receipt_sha256": "4eb64b6e7d36f2cbb65d1a00c43fe9c5ebaf91991e003f4e295f185683fe6f79",
+      "fingerprint": "a825e502be6f790edc69f824bd54bb960092ea716e779b70cecef50aa0cad41e",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 66663,
+        "records": 197,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-2/94078a0f0f45a7b7ba97105a17a1006f382f787c31296d4b65d78c95c1212b9b/document.json",
+        "baseline_document_sha256": "2902fc3835f95b9e3d2cabf64793aeb993643286d7e408080c92534dc9927fea",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/dimcontrols-2a0d0bdbc8a6/radius_reference.f3d",
+      "source_sha256": "236bc3431b873f7b8e58bec1cd98640dabd66db436ebf2057da2c9ba6b976e18",
+      "source_git_blob": "51d5283c299549338c7d629a8484c7e1b213f93b",
+      "source_size_bytes": 85355,
+      "neutral_sha256": "502550505fc7ebf6e5044363a2b42f2a362128c943073ca8fc13e33590119927",
+      "neutral_size_bytes": 3830,
+      "receipt_sha256": "c07375c6acea56eaf9e8a1dfd170893bf8e35186bff5e337243128b042f73e00",
+      "fingerprint": "e1e16204135c63c15d3b92e02fcacf393d2dc58c97e10ca4c3e0b24916e30980",
+      "counts": {
+        "feature_timeline": 1,
+        "sketches": 1,
+        "parameters": 1,
+        "bodies": 0
+      },
+      "timeline_definition_types": {},
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 114,
+        "records": 25,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-3/9d3002cbf55057facebfc0be4d251dc961a2ee5fc4cbe384c449af5425c41532/document.json",
+        "baseline_document_sha256": "502550505fc7ebf6e5044363a2b42f2a362128c943073ca8fc13e33590119927",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/holdouts-f8c508a73323/drafted_extrusion.f3d",
+      "source_sha256": "8745a3c1396959165517d872f70078377411273cd7f5bcb1870554fc613785fa",
+      "source_git_blob": "986fe1e150e18c954492f04b8f122d42fc17ad27",
+      "source_size_bytes": 153750,
+      "neutral_sha256": "3601ca1c50b43867af3fb08afdab1f84e994994f63913797f2fd920f8b703d2c",
+      "neutral_size_bytes": 3282893,
+      "receipt_sha256": "ce7930e966df63f6fd479cb60452ba93257c84a633be54ccd02435af6110a340",
+      "fingerprint": "0809a1ba1abf571e7447903f02e5df651fac6912315903c5a341aae359bfd6f6",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 64470,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-3/f33349af1a65ba1f57c22918e8df5553068c3dcce3afacce458eaba0f4e42568/document.json",
+        "baseline_document_sha256": "3601ca1c50b43867af3fb08afdab1f84e994994f63913797f2fd920f8b703d2c",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/models-b8a640dbddc6/symmetric_half.f3d",
+      "source_sha256": "4a0f4f1ab96974f8f06da3ee8902f06dd84befc2c7738bd271cb13a4434453ae",
+      "source_git_blob": "6b49f292c321c72d9c7025304a312aa75c32b62b",
+      "source_size_bytes": 183097,
+      "neutral_sha256": "a8142ecb17a562cfea2faf0a8786cef041066e75d93bdc696217b5b24fc721ad",
+      "neutral_size_bytes": 12859,
+      "receipt_sha256": "cd857a027ce03fd4f00cf5db57700833d8227c2524d7f0b33c5fb0def40c0644",
+      "fingerprint": "bc04e0b2e01e2cc48d3e548f7943f83d8440fe8cfe4183e2dc0c5a164070c2f3",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 385,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-3/74615a945e45918871bafc85c6c5b428734df40beb16704c2392e2acae4dfbbf/document.json",
+        "baseline_document_sha256": "a8142ecb17a562cfea2faf0a8786cef041066e75d93bdc696217b5b24fc721ad",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/output-7230965e9265/depth07_return.f3d",
+      "source_sha256": "2016d42d2d87b5c04d687085b1d3b4bafc9f4c274f12e54df6e172e3051e032a",
+      "source_git_blob": "151618a4ef96f177d556280ad5c8d9fbd732bb5d",
+      "source_size_bytes": 112765,
+      "neutral_sha256": "8ce9b5051845ee7cd4b101587fec930b03eb477aebe437be5fe95b50b7798e94",
+      "neutral_size_bytes": 3248011,
+      "receipt_sha256": "b2c97ff704a770875f03785b66161f7112d5599c8eca0b5c7f34dc09628df74a",
+      "fingerprint": "c5fbb7568bf30f2e9d01be4ec8590bd25047a3ca7073fa2978093c7b87678b9f",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 65047,
+        "records": 85,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-3/db2486c83b162ea618cb3b523f0cfd484f2f1f01de3e3e763bd2fdd5836f1f50/document.json",
+        "baseline_document_sha256": "8ce9b5051845ee7cd4b101587fec930b03eb477aebe437be5fe95b50b7798e94",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    },
+    {
+      "source": "re/Fusion/Study/parametertexts-d16f951482fc/model_favorite_true.f3d",
+      "source_sha256": "37ff5ba1803f1831369d5054c1917d2be1459c317d00672e904ada0e576224d6",
+      "source_git_blob": "558c9c98919bc566bc0b3efd9453ca3a389238d4",
+      "source_size_bytes": 61679,
+      "neutral_sha256": "3c9982d2b357abd4775bd67d5c80e23e2762e3931aec1e069c8f9c34020903bc",
+      "neutral_size_bytes": 3246467,
+      "receipt_sha256": "16eb9f3e96501a6d6697c17466abbfbe925ecba76da49c7553618e0e95ef515c",
+      "fingerprint": "1d3374bba96b45b1ab80d892e1431cffc84d7a698f0a13570d392e7973270d3b",
+      "counts": {
+        "feature_timeline": 2,
+        "sketches": 1,
+        "parameters": 2,
+        "bodies": 1
+      },
+      "timeline_definition_types": {
+        "DistanceExtrude": 1
+      },
+      "typed_reference_sketch_steps": 1,
+      "receipt_counts": {
+        "fields": 66663,
+        "records": 197,
+        "unresolved": 1
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ],
+      "source_pins_verified": true,
+      "fingerprint_verified": true,
+      "typed_reconstruction_and_assert_valid": true,
+      "reader_evidence_exact_match": true,
+      "baseline_comparison": {
+        "baseline_member": "fusion-3/08a21e40f0a6291e3f98085301cd92d67499d207a05643bb34d246bd54e350f7/document.json",
+        "baseline_document_sha256": "3c9982d2b357abd4775bd67d5c80e23e2762e3931aec1e069c8f9c34020903bc",
+        "document_bytes_identical": true,
+        "document_semantics_equal": true,
+        "changed_top_level_fields": [],
+        "unresolved_inventory_identical": true,
+        "evidence_counts_identical": true,
+        "baseline_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        },
+        "current_unresolved_reasons": {
+          "independent_source_inventory_and_native_acceptance_unavailable": 1
+        }
+      }
+    }
+  ],
+  "baseline_comparison": {
+    "baseline_sdk_revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+    "current_sdk_revision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+    "baseline_archive": "re/OfflinePartCorpusReplay/DecodedDocuments.tar.zst",
+    "baseline_archive_sha256": "59d098a53369aca507667ce7c8581a997b1fd93f26a156eb2483c2b9dc5b885e",
+    "baseline_fusion_members_verified": 48,
+    "identical_document_bytes": 22,
+    "identical_document_semantics": 22,
+    "changed_documents": 0,
+    "identical_unresolved_inventories": 22,
+    "baseline_document_totals": {
+      "feature_timeline": 40,
+      "sketches": 22,
+      "parameters": 42,
+      "bodies": 18
+    },
+    "current_document_totals": {
+      "feature_timeline": 40,
+      "sketches": 22,
+      "parameters": 42,
+      "bodies": 18
+    },
+    "baseline_unresolved_reasons": {
+      "independent_source_inventory_and_native_acceptance_unavailable": 22
+    },
+    "current_unresolved_reasons": {
+      "independent_source_inventory_and_native_acceptance_unavailable": 22
+    },
+    "semantic_change_summary": "No document or unresolved-inventory semantic changes"
+  },
+  "benchmark_comparison": {
+    "summary_sha256": "8642e2b8de8324136dd51d75d41f97ab19abc1c943c893d1ed1118a9053012c6",
+    "matched_documents": 5,
+    "assets": [
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth07_a.f3d",
+        "sha256": "f5adb09c87ed77c7557bfc902d0aed57580e9a4b0baa5eba92ac1d1413ea334e",
+        "larger_run_hash_matches": true
+      },
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth07_b.f3d",
+        "sha256": "a65c2c14f032103cec7337040ac3c1c15b94466720d856816132032472f5d0c1",
+        "larger_run_hash_matches": true
+      },
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth07_return.f3d",
+        "sha256": "8ce9b5051845ee7cd4b101587fec930b03eb477aebe437be5fe95b50b7798e94",
+        "larger_run_hash_matches": true
+      },
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth13.f3d",
+        "sha256": "bd6b4e576ad4da65e411f1b5161edab7431cae4ea56cf9f4815fdd94ed267573",
+        "larger_run_hash_matches": true
+      },
+      {
+        "source": "re/Fusion/Study/output-7230965e9265/depth29.f3d",
+        "sha256": "fcddc2c3cbc8226fade63263f480391fa4a862309febf8953d19645ae9f26eb9",
+        "larger_run_hash_matches": true
+      }
+    ]
+  },
+  "auditor_decoder_reruns": 0,
+  "auditor_native_api_calls": 0,
+  "semantic_qualification": "unverified",
+  "native_acceptance": "not_established",
+  "portable_complete": false,
+  "limitations": [
+    "Strict reader output, typed reconstruction and integrity checks do not establish native acceptance or complete portable semantics",
+    "FeatureStep counts include sketch reference steps; definition counts identify observed typed definitions, not independently qualified feature families",
+    "No new grammar, model inference, holdout training or native measurement was performed"
+  ],
+  "checks": [
+    "22 distinct strict decoded inputs without partial fallback",
+    "Every original Git blob and path checked at pinned corpus revision",
+    "Source size, SHA-256 and prefix verified",
+    "Current SDK source digest and research tool hashes verified",
+    "Receipt identity fingerprint recomputed",
+    "Neutral document digest checked against receipt and summary",
+    "Actual serialized top-level collection and typed definition counts measured",
+    "CadDocument reconstructed, assert_valid called and exact serialization reproduced",
+    "ReaderEvidence records, fields, unresolved issues and counts recomputed and matched exactly",
+    "Original compressed baseline archive and selected Fusion member hashes verified before comparison",
+    "All baseline document bytes, parsed content and unresolved inventories compared",
+    "Five benchmark documents independently hashed and matched to larger run"
+  ]
+}

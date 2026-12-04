@@ -1,0 +1,17 @@
+{
+  "accepted_remote_revision": "1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5",
+  "all_native_source_inventories_unchanged": true,
+  "checked_main": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+  "public_reader_repair_applied": false,
+  "public_sdk_diff_from_checked_main": [],
+  "qualification_passed": false,
+  "reader_exit_code": 0,
+  "reader_initializations": 1,
+  "reader_pid": 41880,
+  "reader_requests": 10,
+  "recorded_script_sha256": "6016c7b948224630314bd4b9bfcf9995d19b9da564422fa59e9ce196c1a1fdee",
+  "replay_script_sha256": "6016c7b948224630314bd4b9bfcf9995d19b9da564422fa59e9ce196c1a1fdee",
+  "runner_exit_code": 1,
+  "runtime_remote_branch": "codex/solidworks-ten-runtime-20261203",
+  "tested_revision": "1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5"
+}

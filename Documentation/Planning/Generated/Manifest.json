@@ -1,10 +1,10 @@
 {
-  "MainRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "MainRevision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
   "ObservedOn": "2026-12-04",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "59dd6ce3ca8b918535d939d60f338a9ef604ed891a96ca8f2505f3a21e75c6a9",
-    "Documentation/Planning/PullRequests.json": "f4e7e1ff5665187b164d8189900462e2674b2a0853f02b66e12c09523ce69b67",
-    "Documentation/Planning/SdkScopes.json": "f4b9157b835e504d914d71160ee65e19305e69409261226e1179905df12027b5",
+    "Documentation/Planning/Links.json": "adc28391225eb8e6aadab7103d3883b52519020bb7acde9e771a5afdd89502a1",
+    "Documentation/Planning/PullRequests.json": "8cabf39e4a351046eddf66146b64a1f4eca6978a78d670a021850c09f6bb5ec0",
+    "Documentation/Planning/SdkScopes.json": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
     "Documentation/Maintenance/ConversionBacklog.md": "828619809fece9ab615704fa5f96f084692c5f94e68e899de16e9fc5b6c26d1f",
     "Documentation/Reference/Research/AutomationSteps.md": "4a961552c61f24686daf3b6f8ac31b5d483460215e28f9922b955929bbd7f5ee",
@@ -20,10 +20,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 106,
+  "ParentTasks": 107,
   "RegisterRows": 85,
   "Scopes": 4580,
-  "OpenPullRequests": 33,
-  "DeliveryRecords": 132,
+  "OpenPullRequests": 32,
+  "DeliveryRecords": 133,
   "ProseClaims": 96
 }

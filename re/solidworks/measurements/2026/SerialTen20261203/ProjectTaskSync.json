@@ -1,0 +1,16 @@
+{
+  "item_id": "PVTI_lADOFJcHKs4BtfoKzhOQv1w",
+  "numeric_id": "328253276",
+  "helper": "Planning.Batch.missing_values and Planning.Project.rest",
+  "updated_fields": [
+    "Area",
+    "Dependencies",
+    "Dispatch",
+    "Recorded status",
+    "Scope type",
+    "Source"
+  ],
+  "readback_verified": true,
+  "native_status_preserved": "In Progress",
+  "scope": "only the explicitly requested serial campaign"
+}

@@ -1,0 +1,409 @@
+{
+  "tested_revision": "1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5",
+  "files": 20,
+  "all_saved_controls_raise_body_match": true,
+  "sdk_modified": false,
+  "native_application_started": false,
+  "records": [
+    {
+      "file": "Run01/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "0a586ffa0954d8fbf01d820246e9f17957c35752beea8543fed547da72165846",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run01/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "bd5113c22d8e9affefc467588ab18d543f5597992bd679cf3d763521344d27a6",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run02/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "2514bb2374d556d9232ce3ca1dedef3821694ed141cefdf0cac0324842db68b7",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run02/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "0a91dca3d4db4e5989913e0b12e6f79792edba9a851eccac2d335d3bc8b59b96",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run03/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "9a5183f5179a16ffd8e82f115645fb31c6bea6a57df7374afc7ed27d6747e1b8",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run03/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "d1769738456a7516a37f5eaf06e9178e9fd8a5cc60efd2e45e502f8003bda9f7",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run04/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "02fa9a69d96f0b08fc28fe8a47b614885c5d6f9f1f32a5e2b1c90f9214055f15",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run04/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "a928d0330751c2b8394211cfe9b9bd8b8af799ebd34bc3b6d2a289d7dbd7988f",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run05/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "96c1f7f8e8acb886bd413478cdba2fbefef5e38637d9da5df832b11ee1071c7c",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run05/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "6750eabda0e9c92456a434f46d599ca69c3cfbe06b8a84c3067f47fc690f5d81",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run06/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "8f885ee10ffa6db8f0a863b60dcf3ff53094e2dadce384811078054c1008d505",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run06/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "7e4fe36125845b9df197fee4eaa9c884d231d1255db02bfaa33e69541f92f9bf",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run07/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "46ff99fa5e84d8507ebe8ffb9a70afb9f15283465ce89982f490be9befcc708b",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run07/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "0247a2f08a605ab7cd5032e4c42625023ab9586e905bc7087660a58cb01c8b2f",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run08/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "28a571135fb08b3dd5fda2d66cbcf4d1a81e130544e18bb7d986701c80559a6d",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run08/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "f488794b15ae8067a1c33e0adf127e0f252e90d020eb2c9b53eaaf18b91c8b2a",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run09/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "e03092860b506e74a5b9c97f4feba4ad4d49b35678acd4e9f1dd28af6043d17d",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run09/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "504524540a6889e68cf94334f98ac9ec70794544d853e3f60984bce8949d09f1",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run10/NativeInputs/Case02/edit-0.SLDPRT",
+      "sha256": "883997b606627f476885e4e3415436c0678830bedc37d877aa08cc9185ce7e2c",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    },
+    {
+      "file": "Run10/NativeInputs/Case04/edit-0.SLDPRT",
+      "sha256": "4af18dca9b95bc973682f6fe425715c3ab3752cb71e86e012c03c8cb203d6da8",
+      "exceptions": [
+        {
+          "function": "BindSavedPrism",
+          "line": 131,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        },
+        {
+          "function": "WithTypedNative",
+          "line": 65,
+          "message": "'BODY_MATCH'",
+          "cmgr_f658": 1,
+          "extra_fields_present": true
+        }
+      ]
+    }
+  ]
+}
