@@ -1,0 +1,71 @@
+{
+  "source_sha256": "80ffb4bed76faec6602228c4db65e1a33acf99fd3799e49afcf1a57cc2cccf0e",
+  "declarations": [
+    {
+      "declaration": {
+        "Name": "APIAssetAttributeOwnerMetaType",
+        "_AddInMod": "EntityTracking",
+        "_BaseID": "D77FB9D3-4981-418D-B38D-42D1EB0A804A",
+        "_Derived": "Yes",
+        "_ID": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+        "_InternalType": "No",
+        "_Valid": "Yes",
+        "_Version": "0"
+      },
+      "members": "MemberSet information: size=1 Names=owningRootEntityName"
+    },
+    {
+      "declaration": {
+        "Name": "APIAttributeMetaType",
+        "_AddInMod": "EntityTracking",
+        "_BaseID": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+        "_Derived": "Yes",
+        "_ID": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "_InternalType": "No",
+        "_Valid": "Yes",
+        "_Version": "1"
+      },
+      "members": "MemberSet information: size=5 Names=group isCopied name owner value"
+    },
+    {
+      "declaration": {
+        "Name": "APIAttributeAssetRootMetaType",
+        "_AddInMod": "EntityTracking",
+        "_BaseID": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+        "_Derived": "Yes",
+        "_ID": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+        "_InternalType": "No",
+        "_Valid": "Yes",
+        "_Version": "0"
+      },
+      "members": "MemberSet information: size=0"
+    },
+    {
+      "declaration": {
+        "Name": "APIAttributeLookupTableMetaType",
+        "_AddInMod": "EntityTracking",
+        "_BaseID": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+        "_Derived": "Yes",
+        "_ID": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+        "_InternalType": "No",
+        "_Valid": "Yes",
+        "_Version": "0"
+      },
+      "members": "MemberSet information: size=1 Names=attributes"
+    },
+    {
+      "declaration": {
+        "Name": "APIAttributesMetaType",
+        "_AddInMod": "EntityTracking",
+        "_BaseID": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+        "_Derived": "Yes",
+        "_ID": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+        "_InternalType": "No",
+        "_Valid": "Yes",
+        "_Version": "0"
+      },
+      "members": "MemberSet information: size=2 Names=owners parent"
+    }
+  ],
+  "limitation": "names and inheritance only; wire types derive from controlled correlation"
+}

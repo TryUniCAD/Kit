@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "capture_source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+  "plan_sha256": "201333ac2a51973e1c476189029486ece1aabe3f562f799ee2d352de5cb95af1",
+  "native_verification": "passed",
+  "decode_qualified": false,
+  "completed_features": 0,
+  "phases": [
+    {
+      "phase": "a",
+      "report_sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
+      "receipt_sha256": "98e2556528e8cb82cbff73ba734f3565b4fb184514ea20a1a856992e51610aa1",
+      "process": {
+        "pid": 21048,
+        "start_unix_seconds": 1796388274,
+        "started": "windows:134408618740277592"
+      },
+      "status": "complete",
+      "errors": [],
+      "case_count": 2
+    },
+    {
+      "phase": "b",
+      "report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+      "receipt_sha256": "f76a3c10d56a63cae74654250f30939b8271d897e66d747e1392e2617f0f6308",
+      "process": {
+        "pid": 37144,
+        "start_unix_seconds": 1796388717,
+        "started": "windows:134408623172640537"
+      },
+      "status": "complete",
+      "errors": [],
+      "case_count": 2
+    }
+  ],
+  "cases": [
+    {
+      "id": "62ebabcb30b345e8",
+      "recipe": "hole-simple",
+      "rebuilt": "verified",
+      "reopened": "verified",
+      "edits": [
+        {
+          "parameter": "diameter_mm",
+          "value": 8.0,
+          "changed": "verified",
+          "reopened": "verified",
+          "restored": "verified",
+          "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+          "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+          "size_bytes": 91798,
+          "expected": {
+            "bodies": [
+              {
+                "bounds_mm": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    40.0,
+                    20.0,
+                    10.0
+                  ]
+                ],
+                "volume_mm3": 7748.6725877128165
+              }
+            ],
+            "body_count": 1,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "center_of_mass_mm": [
+              20.324348989381377,
+              10.0,
+              4.918912752654656
+            ],
+            "volume_mm3": 7748.6725877128165
+          }
+        },
+        {
+          "parameter": "hole_depth_mm",
+          "value": 5.25,
+          "changed": "verified",
+          "reopened": "verified",
+          "restored": "verified",
+          "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+          "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+          "size_bytes": 87794,
+          "expected": {
+            "bodies": [
+              {
+                "bounds_mm": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    40.0,
+                    20.0,
+                    10.0
+                  ]
+                ],
+                "volume_mm3": 7851.559747117883
+              }
+            ],
+            "body_count": 1,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "center_of_mass_mm": [
+              20.18905829881331,
+              10.0,
+              4.955098654031838
+            ],
+            "volume_mm3": 7851.559747117883
+          }
+        }
+      ]
+    },
+    {
+      "id": "8ce9dfa86dea2842",
+      "recipe": "chamfer-distance-distance",
+      "rebuilt": "verified",
+      "reopened": "verified",
+      "edits": [
+        {
+          "parameter": "distance_x_mm",
+          "value": 2.1,
+          "changed": "verified",
+          "reopened": "verified",
+          "restored": "verified",
+          "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+          "sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+          "size_bytes": 77661,
+          "expected": {
+            "bodies": [
+              {
+                "bounds_mm": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    40.0,
+                    20.0,
+                    10.0
+                  ]
+                ],
+                "volume_mm3": 7968.5
+              }
+            ],
+            "body_count": 1,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "center_of_mass_mm": [
+              19.923705841751897,
+              9.96442241325218,
+              5.0
+            ],
+            "volume_mm3": 7968.5
+          }
+        },
+        {
+          "parameter": "distance_y_mm",
+          "value": 3.15,
+          "changed": "verified",
+          "reopened": "verified",
+          "restored": "verified",
+          "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+          "sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1",
+          "size_bytes": 78774,
+          "expected": {
+            "bodies": [
+              {
+                "bounds_mm": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    40.0,
+                    20.0,
+                    10.0
+                  ]
+                ],
+                "volume_mm3": 7968.5
+              }
+            ],
+            "body_count": 1,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "center_of_mass_mm": [
+              19.923574072912093,
+              9.96462006651189,
+              5.0
+            ],
+            "volume_mm3": 7968.5
+          }
+        }
+      ]
+    }
+  ],
+  "strict_decode": {
+    "status": "rejected",
+    "count": 2,
+    "reason": "API attribute graph lacks qualified typed schema; feature semantics remain unqualified",
+    "class_guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E"
+  },
+  "raw_evidence_storage": "private external capture directory; raw hashes retained; no private paths published"
+}

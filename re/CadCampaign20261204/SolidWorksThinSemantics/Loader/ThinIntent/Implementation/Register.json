@@ -1,0 +1,41 @@
+{
+  "Id": "CadCampaign20261204SolidWorksBoundThinIntent",
+  "Parent": "CadCampaign20261204SolidWorksThinIntent",
+  "Owner": "jdharcourt",
+  "Agent": "OpenAI Codex /root/sw_profile_region",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-decoding-campaign-20261204-1144",
+  "Status": "InProgress",
+  "Stage": "bounded source intent and body inspection implemented and offline verified; root revision acceptance and delivery pending",
+  "Scope": [
+    "sw:family:extrude:extrude-thin"
+  ],
+  "DeliveryPR": null,
+  "NativeResource": "none; existing private captures only",
+  "AcceptedGrammarRevision": "d38d36090",
+  "Manifest": "StageManifest.json",
+  "Evidence": [
+    "Evidence/DecodedIntent.json",
+    "Evidence/Intent.json",
+    "Evidence/Contradictions.json",
+    "Evidence/OrdinaryCurrent.json",
+    "Evidence/Checks.json"
+  ],
+  "DecodedIntentArchives": 40,
+  "PublicModeReads": 80,
+  "LiveParameterBindings": 160,
+  "NativeComparisons": 920,
+  "NativeMismatches": 0,
+  "FullyDecodedFeatures": 0,
+  "D6ActivityQualification": false,
+  "D6IndependentEditQualification": false,
+  "NativeOutputAcceptance": "not_established",
+  "Unfinished": [
+    "unclassified ancillary semantics",
+    "two direction caps bends nonblind and multiline domains",
+    "same family holdouts",
+    "private corpus remote availability and suite registration",
+    "native editable conversion and all applicable CAD acceptance"
+  ],
+  "Handoff": "root owns central planning live status current revision acceptance commit review and PR; no native jobs or writer output in child"
+}

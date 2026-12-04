@@ -62,7 +62,7 @@ def CheckCutLoop(SketchValue: Sketch) -> None:
     )
 
 
-# only the earlier active join identified by the cap can own a new sketch face support
+# only the earlier active extrusion identified by the cap can own a new sketch face support
 def FindCutBoss(
     Document: CadDocument, ProfileStep: FeatureStep, BossId: int
 ) -> FeatureStep:
@@ -73,11 +73,11 @@ def FindCutBoss(
     RequireArch(
         (
             BossStep.kind,
-            BossStep.operation,
+            BossStep.operation in (BooleanOp.KCreate, BooleanOp.KJoin),
             BossStep.suppressed,
             BossStep.order < ProfileStep.order,
         ),
-        (FeatureKind.KExtrusion, BooleanOp.KJoin, False, True),
+        (FeatureKind.KExtrusion, True, False, True),
         "active earlier boss owns cut support",
     )
     return BossStep

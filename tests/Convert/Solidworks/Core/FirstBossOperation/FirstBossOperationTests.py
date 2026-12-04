@@ -124,7 +124,7 @@ def TestScopedCut() -> None:
         if StepItem.operation is not None
     )
     assert (BossStep.operation, CutStep.operation) == (
-        BooleanOp.KJoin,
+        BooleanOp.KCreate,
         BooleanOp.KCutOperation,
     )
     assert (

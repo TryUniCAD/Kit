@@ -1,0 +1,7 @@
+# Closed circular vertices can retain different owner indices
+
+The existing production planar point reader accepts owner index `0` or `1` and checks the corresponding edge endpoint. The campaign's linear-pattern archives also contain index `2` on full circular boss edges. Each affected edge has the same start and end vertex; its stored point agrees with the parameterized circle. Hole-control circular edges retain index `0`, so closed geometry alone does not establish a universal rule that chooses index `2`.
+
+Do not treat this as an ordinary polygon vertex or silently accept arbitrary owner indices. The [bounded axial research reader](../../../../../re/CadCampaign20261204/FusionCurvedSemantics/README.md) handles the observed index only when both endpoint identities, complete circle interval, reciprocal topology and exact carrier point agree. It preserves the raw code as unqualified knowledge. Its legal domain and the vendor's selection condition remain unresolved; the production planar reader is unchanged.
+
+The [source-pinned report](../../../../../re/CadCampaign20261204/FusionCurvedSemantics/Evidence/AxialReport.json) identifies the affected baseline/edit files and retains their complete loop geometry. All seven bounded curved-body measurements match independent native API observations without mass-cache fitting. This geometric agreement does not qualify generic index handling or complete native feature conversion.

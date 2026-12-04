@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "observed_binary_sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+  "vendor_software_distributed": false,
+  "vendor_listing_distributed": false,
+  "metadata_only": true,
+  "inventories": [
+    {
+      "private_file": "Inventory.sanitized.json",
+      "private_sha256": "3fcde8a15481e4b5df338366ee5d914672d0e2cbcb3d00f42496caae813698e9",
+      "private_size_bytes": 7570,
+      "data": {
+        "schema_version": 1,
+        "sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+        "bytes": 46521432,
+        "image_base": "0x4b140000",
+        "export_count": 45848,
+        "capstone_installed": false,
+        "reader_sources": {
+          "Exports.py": "bb47a5dac3da3ed3c5446ecd3c22f2d96fca16126e015ad1ff1f69b41741f1f8",
+          "Pemap.py": "1f7a9c0a7c4fd5e2b236aadfa845c0a4ab983eeff71322a96d2240dcfcd2c7d1"
+        },
+        "classes": [
+          {
+            "class": "moThinSpec_c",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@moThinSpec_c@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x9c9190",
+                "va": "0x4bb09190"
+              },
+              {
+                "name": "?GetThisClass@moThinSpec_c@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x9c9190",
+                "va": "0x4bb09190"
+              },
+              {
+                "name": "?classmoThinSpec_c@moThinSpec_c@@2UCRuntimeClass@@A",
+                "rva": "0x2994e80",
+                "va": "0x4dad4e80"
+              },
+              {
+                "name": "?getAddBends@moThinSpec_c@@QEAAHXZ",
+                "rva": "0x143970",
+                "va": "0x4b283970"
+              },
+              {
+                "name": "?getBendRadius@moThinSpec_c@@QEAANXZ",
+                "rva": "0x15acda0",
+                "va": "0x4c6ecda0"
+              },
+              {
+                "name": "?getBendRadiusDim@moThinSpec_c@@QEBAPEAVmoDisplayRadialDim_c@@XZ",
+                "rva": "0x1457a0",
+                "va": "0x4b2857a0"
+              },
+              {
+                "name": "?getDirection@moThinSpec_c@@QEAAHXZ",
+                "rva": "0x144620",
+                "va": "0x4b284620"
+              },
+              {
+                "name": "?getEndThickness@moThinSpec_c@@QEAANXZ",
+                "rva": "0x2075a0",
+                "va": "0x4b3475a0"
+              },
+              {
+                "name": "?getThickness2@moThinSpec_c@@QEAANXZ",
+                "rva": "0x15acdb0",
+                "va": "0x4c6ecdb0"
+              },
+              {
+                "name": "?getThickness@moThinSpec_c@@QEAANXZ",
+                "rva": "0x15acdc0",
+                "va": "0x4c6ecdc0"
+              },
+              {
+                "name": "?getThicknessDim@moThinSpec_c@@QEAAPEAVmoDisplayDim_c@@XZ",
+                "rva": "0x145170",
+                "va": "0x4b285170"
+              },
+              {
+                "name": "?isCapEnds@moThinSpec_c@@QEAAHXZ",
+                "rva": "0x149a80",
+                "va": "0x4b289a80"
+              },
+              {
+                "name": "?setAddBends@moThinSpec_c@@QEAAXH@Z",
+                "rva": "0x151170",
+                "va": "0x4b291170"
+              },
+              {
+                "name": "?setBendRadius@moThinSpec_c@@QEAAXN@Z",
+                "rva": "0x15acfd0",
+                "va": "0x4c6ecfd0"
+              },
+              {
+                "name": "?setCapEnds@moThinSpec_c@@QEAAXH@Z",
+                "rva": "0x1543b0",
+                "va": "0x4b2943b0"
+              },
+              {
+                "name": "?setDirection@moThinSpec_c@@QEAAXH@Z",
+                "rva": "0x152740",
+                "va": "0x4b292740"
+              },
+              {
+                "name": "?setEndThickness@moThinSpec_c@@QEAAXN@Z",
+                "rva": "0x20f910",
+                "va": "0x4b34f910"
+              },
+              {
+                "name": "?setThickness2@moThinSpec_c@@QEAAXN@Z",
+                "rva": "0x15acff0",
+                "va": "0x4c6ecff0"
+              },
+              {
+                "name": "?setThickness@moThinSpec_c@@QEAAXN@Z",
+                "rva": "0x15ad010",
+                "va": "0x4c6ed010"
+              },
+              {
+                "name": "?useSharedThicknessParam@moThinSpec_c@@QEAAHPEAVmoParameter_c@@@Z",
+                "rva": "0x15ad0c0",
+                "va": "0x4c6ed0c0"
+              },
+              {
+                "name": "?usesSharedThickness@moThinSpec_c@@QEBAHXZ",
+                "rva": "0x15ad0f0",
+                "va": "0x4c6ed0f0"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x2a021e0",
+                "locators": [
+                  {
+                    "locator_rva": "0x22298f8",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x20bf1c8",
+                        "serializer_slot5_rva": "0x9e1f70",
+                        "slot_rvas": [
+                          "0x9c9190",
+                          "0x15acd00",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x9e1f70"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "moExtruThin_c",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@moExtruThin_c@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x9c16e0",
+                "va": "0x4bb016e0"
+              },
+              {
+                "name": "?GetThisClass@moExtruThin_c@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x9c16e0",
+                "va": "0x4bb016e0"
+              },
+              {
+                "name": "?classmoExtruThin_c@moExtruThin_c@@2UCRuntimeClass@@A",
+                "rva": "0x2995240",
+                "va": "0x4dad5240"
+              },
+              {
+                "name": "?iCapEndBase@moExtruThin_c@@QEAA?AVutStatus_c@@PEAVgcBody_w@@AEAVgcEntityList_c@@1PEAV4@H@Z",
+                "rva": "0x9a4350",
+                "va": "0x4bae4350"
+              },
+              {
+                "name": "?iOffsetWire@moExtruThin_c@@QEAA?AVutStatus_c@@AEAVgcEntityList_c@@PEAVsgSketch@@0PEAVmgXform_c@@@Z",
+                "rva": "0x9a5e50",
+                "va": "0x4bae5e50"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29f0768",
+                "locators": [
+                  {
+                    "locator_rva": "0x21eaf18",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x1e04028",
+                        "serializer_slot5_rva": "0x9d0570",
+                        "slot_rvas": [
+                          "0x9c16e0",
+                          "0x993d20",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x9d0570"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "locator_rva": "0x21eb000",
+                    "receiver_offset": 144,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x1e066e0",
+                        "serializer_slot5_rva": "0xd608c0",
+                        "slot_rvas": [
+                          "0x993960",
+                          "0x145e00",
+                          "0x145e90",
+                          "0x13cc10",
+                          "0xd5eea0",
+                          "0xd608c0"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "sgSketch",
+            "exports": [
+              {
+                "name": "?Serialize@sgSketch@@MEAAXAEAVsu_CArchive@@@Z",
+                "rva": "0x144f790",
+                "va": "0x4c58f790"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29f1628",
+                "locators": [
+                  {
+                    "locator_rva": "0x221f608",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x2076500",
+                        "serializer_slot5_rva": "0x144f790",
+                        "slot_rvas": [
+                          "0x1440140",
+                          "0x1355b10",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x144f790"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "capstone": {
+          "version": "5.0.6",
+          "wheel_sha256": "761c3deae00b22ac697081cdae1383bb90659dd0d79387a09cf5bdbb22b17064",
+          "isolated": true
+        }
+      }
+    },
+    {
+      "private_file": "SurfaceInventory.json",
+      "private_sha256": "f4bf45cbbfa1beb7b50b5e314f2e455dc929506542cd56af9150152e3b9b5814",
+      "private_size_bytes": 3019,
+      "data": {
+        "schema_version": 1,
+        "sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+        "bytes": 46521432,
+        "image_base": "0x4b140000",
+        "export_count": 45848,
+        "classes": [
+          {
+            "class": "moThinOffsetSurfIdRep_c",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@moThinOffsetSurfIdRep_c@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0xa62920",
+                "va": "0x4bba2920"
+              },
+              {
+                "name": "?GetThisClass@moThinOffsetSurfIdRep_c@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0xa62920",
+                "va": "0x4bba2920"
+              },
+              {
+                "name": "?classmoThinOffsetSurfIdRep_c@moThinOffsetSurfIdRep_c@@2UCRuntimeClass@@A",
+                "rva": "0x2999600",
+                "va": "0x4dad9600"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29f2058",
+                "locators": [
+                  {
+                    "locator_rva": "0x21f0230",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x1e28590",
+                        "serializer_slot5_rva": "0xa69930",
+                        "slot_rvas": [
+                          "0xa62920",
+                          "0xa61770",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0xa69930"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "moThinClosingSurfIdRep_c",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@moThinClosingSurfIdRep_c@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0xa62900",
+                "va": "0x4bba2900"
+              },
+              {
+                "name": "?GetThisClass@moThinClosingSurfIdRep_c@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0xa62900",
+                "va": "0x4bba2900"
+              },
+              {
+                "name": "?classmoThinClosingSurfIdRep_c@moThinClosingSurfIdRep_c@@2UCRuntimeClass@@A",
+                "rva": "0x299a320",
+                "va": "0x4dada320"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29f2378",
+                "locators": [
+                  {
+                    "locator_rva": "0x21f0d30",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x1e2dae8",
+                        "serializer_slot5_rva": "0xa63480",
+                        "slot_rvas": [
+                          "0xa62900",
+                          "0xa61770",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0xa63480"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "capstone_installed": false,
+        "reader_sources": {
+          "Exports.py": "bb47a5dac3da3ed3c5446ecd3c22f2d96fca16126e015ad1ff1f69b41741f1f8",
+          "Pemap.py": "1f7a9c0a7c4fd5e2b236aadfa845c0a4ab983eeff71322a96d2240dcfcd2c7d1"
+        }
+      }
+    },
+    {
+      "private_file": "DimensionInventory.json",
+      "private_sha256": "8aa964ebd4535c99c5cb9401720186324e8093580ee1b1d8e9d13d8d90e365a5",
+      "private_size_bytes": 7552,
+      "data": {
+        "schema_version": 1,
+        "sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+        "bytes": 46521432,
+        "image_base": "0x4b140000",
+        "export_count": 45848,
+        "classes": [
+          {
+            "class": "moSkDimHandleValG2_c",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@moSkDimHandleValG2_c@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e71f0",
+                "va": "0x4c8271f0"
+              },
+              {
+                "name": "?GetThisClass@moSkDimHandleValG2_c@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e71f0",
+                "va": "0x4c8271f0"
+              },
+              {
+                "name": "?classmoSkDimHandleValG2_c@moSkDimHandleValG2_c@@2UCRuntimeClass@@A",
+                "rva": "0x29c0028",
+                "va": "0x4db00028"
+              },
+              {
+                "name": "?getChamferDim@moSkDimHandleValG2_c@@UEAAXPEAN0@Z",
+                "rva": "0x16ff3d0",
+                "va": "0x4c83f3d0"
+              },
+              {
+                "name": "?getEntHandle@moSkDimHandleValG2_c@@UEBAHHPEAPEAVsgEntHandle@@@Z",
+                "rva": "0x17003d0",
+                "va": "0x4c8403d0"
+              },
+              {
+                "name": "?iGetMoDim@moSkDimHandleValG2_c@@UEBAPEAVDimension_c@@H@Z",
+                "rva": "0x1703f10",
+                "va": "0x4c843f10"
+              },
+              {
+                "name": "?swapDims@moSkDimHandleValG2_c@@UEAAXPEAVmoDimHandle_c@@@Z",
+                "rva": "0x170c2a0",
+                "va": "0x4c84c2a0"
+              },
+              {
+                "name": "?swapEnts@moSkDimHandleValG2_c@@QEAAXXZ",
+                "rva": "0x170c330",
+                "va": "0x4c84c330"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29feb08",
+                "locators": [
+                  {
+                    "locator_rva": "0x221ec68",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x2074648",
+                        "serializer_slot5_rva": "0x16f4da0",
+                        "slot_rvas": [
+                          "0x16e71f0",
+                          "0x13250b0",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x16f4da0"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "moSkDimHandleRadial_c",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@moSkDimHandleRadial_c@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e71d0",
+                "va": "0x4c8271d0"
+              },
+              {
+                "name": "?GetThisClass@moSkDimHandleRadial_c@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e71d0",
+                "va": "0x4c8271d0"
+              },
+              {
+                "name": "?classmoSkDimHandleRadial_c@moSkDimHandleRadial_c@@2UCRuntimeClass@@A",
+                "rva": "0x29bff38",
+                "va": "0x4dafff38"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x2a03d88",
+                "locators": [
+                  {
+                    "locator_rva": "0x222f6d0",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x20ffb48",
+                        "serializer_slot5_rva": "0x16f4da0",
+                        "slot_rvas": [
+                          "0x16e71d0",
+                          "0x16fc030",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x16f4da0"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "sgPntPntDist",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@sgPntPntDist@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x14400c0",
+                "va": "0x4c5800c0"
+              },
+              {
+                "name": "?GetThisClass@sgPntPntDist@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x14400c0",
+                "va": "0x4c5800c0"
+              },
+              {
+                "name": "?classsgPntPntDist@sgPntPntDist@@2UCRuntimeClass@@A",
+                "rva": "0x29b7a38",
+                "va": "0x4daf7a38"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29fe3a0",
+                "locators": [
+                  {
+                    "locator_rva": "0x221d2d0",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x206d308",
+                        "serializer_slot5_rva": "0x145d120",
+                        "slot_rvas": [
+                          "0x14400c0",
+                          "0x12d1720",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x145d120"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "sgPntPntHorDist",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@sgPntPntHorDist@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x1437730",
+                "va": "0x4c577730"
+              },
+              {
+                "name": "?GetThisClass@sgPntPntHorDist@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x1437730",
+                "va": "0x4c577730"
+              },
+              {
+                "name": "?classsgPntPntHorDist@sgPntPntHorDist@@2UCRuntimeClass@@A",
+                "rva": "0x29b7a98",
+                "va": "0x4daf7a98"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29fe3c8",
+                "locators": [
+                  {
+                    "locator_rva": "0x221d378",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x206d820",
+                        "serializer_slot5_rva": "0x145d120",
+                        "slot_rvas": [
+                          "0x1437730",
+                          "0x12d1780",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x145d120"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "sgPntPntVertDist",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@sgPntPntVertDist@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x14377d0",
+                "va": "0x4c5777d0"
+              },
+              {
+                "name": "?GetThisClass@sgPntPntVertDist@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x14377d0",
+                "va": "0x4c5777d0"
+              },
+              {
+                "name": "?classsgPntPntVertDist@sgPntPntVertDist@@2UCRuntimeClass@@A",
+                "rva": "0x29b7af8",
+                "va": "0x4daf7af8"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29fe3f0",
+                "locators": [
+                  {
+                    "locator_rva": "0x221d420",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x206dd38",
+                        "serializer_slot5_rva": "0x145d120",
+                        "slot_rvas": [
+                          "0x14377d0",
+                          "0x12d17e0",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x145d120"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "capstone_installed": false,
+        "reader_sources": {
+          "Exports.py": "bb47a5dac3da3ed3c5446ecd3c22f2d96fca16126e015ad1ff1f69b41741f1f8",
+          "Pemap.py": "1f7a9c0a7c4fd5e2b236aadfa845c0a4ab983eeff71322a96d2240dcfcd2c7d1"
+        }
+      }
+    },
+    {
+      "private_file": "RadiusInventory.json",
+      "private_sha256": "25d30a04ba775247a476607df057492b3a23b538737c4edb1144244f47b4695f",
+      "private_size_bytes": 3097,
+      "data": {
+        "schema_version": 1,
+        "sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+        "bytes": 46521432,
+        "image_base": "0x4b140000",
+        "export_count": 45848,
+        "classes": [
+          {
+            "class": "ThreeDRadiusDim_c",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@ThreeDRadiusDim_c@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e3680",
+                "va": "0x4c823680"
+              },
+              {
+                "name": "?GetThisClass@ThreeDRadiusDim_c@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e3680",
+                "va": "0x4c823680"
+              },
+              {
+                "name": "?classThreeDRadiusDim_c@ThreeDRadiusDim_c@@2UCRuntimeClass@@A",
+                "rva": "0x29bfc68",
+                "va": "0x4daffc68"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29fd860",
+                "locators": [
+                  {
+                    "locator_rva": "0x221a660",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x20479e0",
+                        "serializer_slot5_rva": "0x16f1c60",
+                        "slot_rvas": [
+                          "0x16e3680",
+                          "0x1248510",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x16f1c60"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "RadiusDim_c",
+            "exports": [],
+            "rtti": []
+          },
+          {
+            "class": "ParallelPlaneDistanceDim_c",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@ParallelPlaneDistanceDim_c@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e6ea0",
+                "va": "0x4c826ea0"
+              },
+              {
+                "name": "?GetThisClass@ParallelPlaneDistanceDim_c@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e6ea0",
+                "va": "0x4c826ea0"
+              },
+              {
+                "name": "?classParallelPlaneDistanceDim_c@ParallelPlaneDistanceDim_c@@2UCRuntimeClass@@A",
+                "rva": "0x29bfc38",
+                "va": "0x4daffc38"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29fe558",
+                "locators": [
+                  {
+                    "locator_rva": "0x221db80",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x2071bd8",
+                        "serializer_slot5_rva": "0x16f1c60",
+                        "slot_rvas": [
+                          "0x16e6ea0",
+                          "0x12d0aa0",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x16f1c60"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "capstone_installed": false,
+        "reader_sources": {
+          "Exports.py": "bb47a5dac3da3ed3c5446ecd3c22f2d96fca16126e015ad1ff1f69b41741f1f8",
+          "Pemap.py": "1f7a9c0a7c4fd5e2b236aadfa845c0a4ab983eeff71322a96d2240dcfcd2c7d1"
+        }
+      }
+    },
+    {
+      "private_file": "DisplayInventory.json",
+      "private_sha256": "d459d2e0e46dcd84f93331f4061372945529bdfbcdc9f17f7eb2820df639a19b",
+      "private_size_bytes": 5769,
+      "data": {
+        "schema_version": 1,
+        "sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+        "bytes": 46521432,
+        "image_base": "0x4b140000",
+        "export_count": 45848,
+        "classes": [
+          {
+            "class": "moDisplayDistanceDim_c",
+            "exports": [
+              {
+                "name": "?GetRuntimeClass@moDisplayDistanceDim_c@@UEBAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e31d0",
+                "va": "0x4c8231d0"
+              },
+              {
+                "name": "?GetThisClass@moDisplayDistanceDim_c@@SAPEAUCRuntimeClass@@XZ",
+                "rva": "0x16e31d0",
+                "va": "0x4c8231d0"
+              },
+              {
+                "name": "?addNullFraction@moDisplayDistanceDim_c@@UEAAXAEAPEA_WPEAVmoModel_c@@H@Z",
+                "rva": "0x1725660",
+                "va": "0x4c865660"
+              },
+              {
+                "name": "?canBeDoubleDistance@moDisplayDistanceDim_c@@QEBAHPEAPEAVsgEntHandle@@@Z",
+                "rva": "0x1763230",
+                "va": "0x4c8a3230"
+              },
+              {
+                "name": "?canSetExtraLeaderDistance@moDisplayDistanceDim_c@@UEBAHXZ",
+                "rva": "0x13e180",
+                "va": "0x4b27e180"
+              },
+              {
+                "name": "?classmoDisplayDistanceDim_c@moDisplayDistanceDim_c@@2UCRuntimeClass@@A",
+                "rva": "0x29c0388",
+                "va": "0x4db00388"
+              },
+              {
+                "name": "?getBentLeaderPoints@moDisplayDistanceDim_c@@UEAAHPEAVmoModel_c@@PEBVmoComponent_c@@AEAVmgPoint_c@@2@Z",
+                "rva": "0x1765220",
+                "va": "0x4c8a5220"
+              },
+              {
+                "name": "?getBentPt@moDisplayDistanceDim_c@@QEAAAEAVmoBentPoint_c@@H@Z",
+                "rva": "0x17652d0",
+                "va": "0x4c8a52d0"
+              },
+              {
+                "name": "?getDDMask@moDisplayDistanceDim_c@@UEAAIXZ",
+                "rva": "0x145850",
+                "va": "0x4b285850"
+              },
+              {
+                "name": "?getModelRefPts@moDisplayDistanceDim_c@@QEAAXPEAVmgPoint_c@@000@Z",
+                "rva": "0x1765430",
+                "va": "0x4c8a5430"
+              },
+              {
+                "name": "?getShowExtnLines@moDisplayDistanceDim_c@@QEAAHXZ",
+                "rva": "0x17658b0",
+                "va": "0x4c8a58b0"
+              },
+              {
+                "name": "?getVirtualPt@moDisplayDistanceDim_c@@QEAA?AVmgPoint_c@@AEAH@Z",
+                "rva": "0x14ace0",
+                "va": "0x4b28ace0"
+              },
+              {
+                "name": "?hasCenterline@moDisplayDistanceDim_c@@QEBAHXZ",
+                "rva": "0x17658d0",
+                "va": "0x4c8a58d0"
+              },
+              {
+                "name": "?iSetUserDim@moDisplayDistanceDim_c@@CAXPEAVuoDim_w@@@Z",
+                "rva": "0x1766090",
+                "va": "0x4c8a6090"
+              },
+              {
+                "name": "?isCoveringIncluded@moDisplayDistanceDim_c@@QEBAHXZ",
+                "rva": "0x17677e0",
+                "va": "0x4c8a77e0"
+              },
+              {
+                "name": "?isDoubleDistance@moDisplayDistanceDim_c@@QEBAHXZ",
+                "rva": "0x1767800",
+                "va": "0x4c8a7800"
+              },
+              {
+                "name": "?isRouteCenterlineDim@moDisplayDistanceDim_c@@QEBAHXZ",
+                "rva": "0x1767840",
+                "va": "0x4c8a7840"
+              },
+              {
+                "name": "?regenDimRef@moDisplayDistanceDim_c@@QEAAHAEAVmgPoint_c@@0PEAVmgUnitVector_c@@1@Z",
+                "rva": "0x17679c0",
+                "va": "0x4c8a79c0"
+              },
+              {
+                "name": "?setAsDoubleDistance@moDisplayDistanceDim_c@@QEAAXH@Z",
+                "rva": "0x1767da0",
+                "va": "0x4c8a7da0"
+              },
+              {
+                "name": "?setCheckForPerpendicularEdges@moDisplayDistanceDim_c@@QEAAX_N@Z",
+                "rva": "0x1767f40",
+                "va": "0x4c8a7f40"
+              },
+              {
+                "name": "?setDimHasSnappedDirection@moDisplayDistanceDim_c@@QEAAXH@Z",
+                "rva": "0x1767f70",
+                "va": "0x4c8a7f70"
+              },
+              {
+                "name": "?setIncludeCovering@moDisplayDistanceDim_c@@QEAAXH@Z",
+                "rva": "0x1768020",
+                "va": "0x4c8a8020"
+              },
+              {
+                "name": "?setIsConcentricDim@moDisplayDistanceDim_c@@QEAAXH@Z",
+                "rva": "0x1768130",
+                "va": "0x4c8a8130"
+              },
+              {
+                "name": "?setRouteCenterlineDim@moDisplayDistanceDim_c@@QEAAXH@Z",
+                "rva": "0x17681c0",
+                "va": "0x4c8a81c0"
+              },
+              {
+                "name": "?setShowExtnLines@moDisplayDistanceDim_c@@QEAAXH@Z",
+                "rva": "0x17681f0",
+                "va": "0x4c8a81f0"
+              },
+              {
+                "name": "?setVirtualPt@moDisplayDistanceDim_c@@QEAAXVmgPoint_c@@H@Z",
+                "rva": "0x1756f30",
+                "va": "0x4c896f30"
+              },
+              {
+                "name": "?snapConcentricDim@moDisplayDistanceDim_c@@QEAAHVmgPoint_c@@@Z",
+                "rva": "0x17682f0",
+                "va": "0x4c8a82f0"
+              }
+            ],
+            "rtti": [
+              {
+                "type_descriptor_rva": "0x29ccd00",
+                "locators": [
+                  {
+                    "locator_rva": "0x22307c0",
+                    "receiver_offset": 0,
+                    "tables": [
+                      {
+                        "vtable_rva": "0x21101a0",
+                        "serializer_slot5_rva": "0x16eee40",
+                        "slot_rvas": [
+                          "0x16e31d0",
+                          "0x1762770",
+                          "0x1a5c2a5",
+                          "0x13e150",
+                          "0x13e150",
+                          "0x16eee40"
+                        ],
+                        "value_slot868_rva": "0x1746aa0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "capstone_installed": false,
+        "reader_sources": {
+          "Exports.py": "bb47a5dac3da3ed3c5446ecd3c22f2d96fca16126e015ad1ff1f69b41741f1f8",
+          "Pemap.py": "1f7a9c0a7c4fd5e2b236aadfa845c0a4ab983eeff71322a96d2240dcfcd2c7d1"
+        }
+      }
+    }
+  ],
+  "private_receipts": [
+    {
+      "file": "LoadEntryFacts.json",
+      "sha256": "cd43572c14a07ad8d9ffb7766368914395d01a3130a462748e8235cda52f5d8c",
+      "size_bytes": 4420
+    },
+    {
+      "file": "ThinSpecBranchFacts.json",
+      "sha256": "57220fc2ed96bbfc6fce3b88e5eebd3ad9aa1eb832e2e1a8b30c4106e2073a8e",
+      "size_bytes": 26657
+    },
+    {
+      "file": "ThinStaticFacts.json",
+      "sha256": "244438c289e3fec5bee166d4a907d6a74bfadf039f761aef7a9e230ac2708a6f",
+      "size_bytes": 32244
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+  "plan_sha256": "37161cb17e66b601439f8ef3e708c0958f9d253988fabd4845a438943f34e3de",
+  "phases": [
+    {
+      "phase": "a",
+      "report_sha256": "0f3beae5ae4f2c0f64f301736b2c8aba19eec1e943c4cbed986b6d25fe9adb42",
+      "process": {
+        "pid": 540,
+        "start_unix_seconds": 1796397446,
+        "started": "windows:134408710466654046"
+      },
+      "status": "complete"
+    },
+    {
+      "phase": "b",
+      "report_sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+      "process": {
+        "pid": 41828,
+        "start_unix_seconds": 1796397491,
+        "started": "windows:134408710910610629"
+      },
+      "status": "complete"
+    }
+  ],
+  "strict_decode_qualified": false,
+  "completed_features": 0,
+  "cases": [
+    {
+      "id": "539904e4bae3a245",
+      "recipe": "pattern-circular",
+      "files": [
+        {
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularBaseline.f3d",
+          "sha256": "878cb7bda5c81ec213d58975e20d4b9064d0282207a3a88467de21214f480de5",
+          "size_bytes": 188214
+        },
+        {
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularEditCount.f3d",
+          "sha256": "f3415115c06b3e85417739b4af4286ce4bb7d81081835c41a342bc19c1423c8f",
+          "size_bytes": 173314
+        }
+      ],
+      "edits": [
+        {
+          "parameter": "count",
+          "value": 3.0,
+          "changed": "verified",
+          "reopened": "verified",
+          "restored": "verified",
+          "expected": {
+            "bodies": [
+              {
+                "bounds_mm": [
+                  [
+                    -10.0,
+                    -10.0,
+                    0.0
+                  ],
+                  [
+                    10.0,
+                    10.0,
+                    10.0
+                  ]
+                ],
+                "volume_mm3": 2764.6015351590177
+              }
+            ],
+            "body_count": 1,
+            "bounds_mm": [
+              [
+                -10.0,
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                10.0,
+                10.0
+              ]
+            ],
+            "center_of_mass_mm": [
+              0.0,
+              0.0,
+              5.0
+            ],
+            "volume_mm3": 2764.6015351590177
+          }
+        }
+      ]
+    },
+    {
+      "id": "83a763ff529fa78e",
+      "recipe": "scale-body",
+      "files": [
+        {
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+          "sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+          "size_bytes": 77704
+        },
+        {
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+          "sha256": "c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8",
+          "size_bytes": 79054
+        }
+      ],
+      "edits": [
+        {
+          "parameter": "scale_factor",
+          "value": 2.1,
+          "changed": "verified",
+          "reopened": "verified",
+          "restored": "verified",
+          "expected": {
+            "bodies": [
+              {
+                "bounds_mm": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    84.0,
+                    42.0,
+                    21.0
+                  ]
+                ],
+                "volume_mm3": 74088.00000000001
+              }
+            ],
+            "body_count": 1,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                84.0,
+                42.0,
+                21.0
+              ]
+            ],
+            "center_of_mass_mm": [
+              42.0,
+              21.0,
+              10.5
+            ],
+            "volume_mm3": 74088.00000000001
+          }
+        }
+      ]
+    }
+  ]
+}

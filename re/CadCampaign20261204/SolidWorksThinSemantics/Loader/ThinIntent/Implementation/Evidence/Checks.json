@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "stage_manifest_sha256": "7b6ce0e79837371020a7b3ff73a3f51527fa15e012dd256d20869b74fb06ad7b",
+  "frozen_files_before_after": 4808,
+  "owned_source_test_paths": 25,
+  "owned_source_matches_frozen_snapshot": true,
+  "previous23research24grammar12proposal_artifacts_unchanged": true,
+  "private40_public_sdk": {
+    "archives": 40,
+    "modes": 80,
+    "native_comparisons": 920,
+    "mismatches": 0,
+    "live_parameter_bindings": 160,
+    "source_proven_body_bindings": 40,
+    "design_only_metrics_not_requested": 40,
+    "deterministic_repeats_and_json_roundtrips": 80
+  },
+  "ordinary_json_compatibility": {
+    "archives": 228,
+    "documents": 456,
+    "refusals": 0,
+    "byte_identical_before_after": true
+  },
+  "normal_suite": {
+    "command": ".venv/bin/python -m pytest -q tests/Interchange/Document/ThinModelTests.py tests/Convert/Geometry/ThinExtrudeTests.py tests/Convert/Solidworks/Core tests/Convert/Solidworks/SketchDimensionRecords tests/Convert/Integration/Solidworks tests/Convert/Geometry/BrepCarriers/SolidworksCarrierTests.py",
+    "passes": 391,
+    "existing_optional_corpus_skips": 54,
+    "seconds": 58.38,
+    "log_sha256": "77a42e93d37242ab20a1bd26b3fff2165a6fb2e7e07b840bea9ae316f012c16d",
+    "scope": "local current campaign checkout; owned file hashes sealed separately"
+  },
+  "decoded_graph_contradictions": 9,
+  "writer_gates_stripped_metadata": "refused; no output",
+  "black": {
+    "result": "passed",
+    "files": 25
+  },
+  "steering": {
+    "result": "steering compliance passed for 25 python files",
+    "files": 25
+  },
+  "mypy": {
+    "result": "Success: no issues found in 25 source files",
+    "files": 25
+  },
+  "pyright": {
+    "result": "0 errors 0 warnings 0 informations",
+    "files": 25,
+    "python_path": "campaign .venv/bin/python",
+    "existing_config_notices": [
+      "Config contains unrecognized setting \"reportImplicitAbstractClass\".",
+      "Config contains unrecognized setting \"reportIncompleteStubValue\".",
+      "Config contains unrecognized setting \"reportUnsafeMultipleInheritance\"."
+    ]
+  },
+  "remote_private_corpus_availability_and_suite_registration": "unresolved; no new CI lane or bypass",
+  "native_calls": 0,
+  "writer_outputs": 0,
+  "fully_decoded_features": 0
+}

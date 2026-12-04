@@ -1,0 +1,18 @@
+{
+  "files": {
+    "Documentation/Changes/Research/Readers/FusionActProvisionalNativeContrast.md": "75eb6acadb11223c8feba01def90694abd91dc7e6ae916ee6aefebfc0def7e5f",
+    "Documentation/Gotchas/Conversion/Fusion/Records/FixedActExtentDoesNotFixTailValues.md": "ac76137d4e160cb5a0eb368f864f338696244ec570eeb80d6781b3fc8225c533",
+    "re/CadCampaign20261204/FusionActTail/NativeContrast/Evidence/ProcessChecks.json": "96cf3c5f0df42dd3f0dd59f1deca037e9ea0f2ea179ccec54c17f207d18b057f",
+    "re/CadCampaign20261204/FusionActTail/NativeContrast/Evidence/ProvisionalReport.json": "15c5dcd1c089ab236a53a8eee91632ae3204ec9c3b7f3f6d3102c85fefcccd3f",
+    "re/CadCampaign20261204/FusionActTail/NativeContrast/Evidence/Receipt.json": "5d3504219ca32f010a7d79fd451a0948025bf4e4d419ac8d0a49403d2654b0a2",
+    "re/CadCampaign20261204/FusionActTail/NativeContrast/Evidence/SourcePins.json": "1078b6cca118da6027987f942ed6bf15f9750ad93f44cd7b8962509fffd38eef",
+    "re/CadCampaign20261204/FusionActTail/NativeContrast/Handoff.md": "58e893b4594a5acaf8d0284f53abe5866edceba2726920d9499c0f16aec3beac",
+    "re/CadCampaign20261204/FusionActTail/NativeContrast/InputScope.json": "75508afb159874d8634c5633ff21359903b2fc74a57bc9eb7aa4a91af54a0747",
+    "re/CadCampaign20261204/FusionActTail/NativeContrast/ProcessChecks.py": "515fe894e7652409909ce3291282875e08ed3aeb2bc88d0aa1cea4ebd5b99420",
+    "re/CadCampaign20261204/FusionActTail/NativeContrast/README.md": "4899dfa47d4061c5545bb42a8225af9a7786a3e67aae05ec5ce4230f85b07052",
+    "re/CadCampaign20261204/FusionActTail/NativeContrast/VerifyProvisional.py": "4665617b98f17b69449d4b8ec2e5dfce4925b52db9c038ce33e07a2cff4c2483"
+  },
+  "owned_file_count": 11,
+  "stage": "provisional-new-native-contrast-analysis",
+  "task_id": "CadCampaignFusionActTail"
+}

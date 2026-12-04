@@ -16,6 +16,7 @@ KWireKind: TypeAlias = Literal[
     "f32",
     "f64",
     "ascii",
+    "utf8",
     "utf16",
     "ref",
     "sequence",

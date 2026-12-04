@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "accepted_base_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "overlay_files": {
+    "src/convert/adapters/solidworks/Sketch/Geometry.py": "f4add6fd839fc7893489e1f6bfec25413b7cf7aed0e867a456ee7182bccf6e37"
+  },
+  "reader_pins_sha256": "f22ab2bfa62390e6cf1518bdb273a0f25dfbbfc2f090a236ede3c35a347d675c",
+  "research_source_pins": {
+    "ThinLayouts.py": "de6826be8452d4778491c45383ac894590848acf25ee11d01ca53ea0e05838dc",
+    "ThinProfileProof.py": "107a05913055a8c1c0c647da0654398b6de7693d4a368eefff899f1213d9e028",
+    "ThinClosureMetrics.py": "69867aff5fcaead68656c004b6cb6f9663fcfd6c1aa554686c4180baaa4657b9",
+    "VerifyThinClosure.py": "f05024a38afeca57022523409a46f9698e9d3b74d279d80779e83ee350a21679",
+    "ReadThinGraph.py": "840a67657a29f6e6f21b6737e852e597979af95dabde75141221b574802d44fe",
+    "ProbeClosedGraph.py": "7b475054d004ec0f91afbb9e2994b6e34f0622ed88c14cf13941ea20026cb74f",
+    "InspectControlRoster.py": "9d745cf4a94a17c07e432d317b06c676ae717d5a5b000ead8620f8229f99ddc5"
+  },
+  "native_truth_sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde",
+  "archives": 40,
+  "native_semantic_and_intent_geometry_agreements": 760,
+  "mismatches": 0,
+  "retained_secondary_parameter_vs_api_differences": 0,
+  "stale_secondary_display_caches": 8,
+  "secondary_activity_qualification": false,
+  "complete_source_graphs": 40,
+  "actual_atom_body_owner_proofs": 40,
+  "all_source_face_rings_match": true,
+  "fully_decoded_features": 0,
+  "production_qualification": false,
+  "native_output_acceptance": "not_established",
+  "closure_report_sha256": "72a848eecba308db204af9bc2a89393f1c82fa0bcec6fcff13e61900230ba272",
+  "direction_roster": {
+    "1": 32,
+    "0": 4,
+    "2": 4
+  },
+  "actual_axis_relation_roster": {
+    "4": 36,
+    "5": 4
+  },
+  "cap_and_unclassified_fields": {
+    "f2c": [
+      0
+    ],
+    "f30": [
+      0.0,
+      0.001
+    ],
+    "f38": [
+      -2.0
+    ],
+    "f40": [
+      0
+    ],
+    "f50": [
+      0
+    ],
+    "f54": [
+      0
+    ]
+  },
+  "resolved_bytes": [
+    17467,
+    17469,
+    17539,
+    17541,
+    17837
+  ],
+  "root_counts": [
+    19
+  ],
+  "schema_counts": [
+    141
+  ],
+  "final_map_counters": [
+    296,
+    297
+  ],
+  "fresh_native_calls": 0,
+  "private_cad_distributed": false,
+  "sdk_body_design_id_binding": "research proof only; not promoted into SDK",
+  "holdouts": "none; all40 are discovery"
+}

@@ -79,3 +79,36 @@ It retains the native absence of sketch constraints and validates the signed or 
 New projections are read-only, including after marker removal and native-state reprojection.
 The [independent controls and process checks](../../../re/Fusion/RectangleRecovery/README.md) record the measured numerical comparisons and remaining refusals.
 This does not qualify general placement, native writing, complete semantics or editable conversion.
+
+## Saved scale semantic evidence
+
+The [bounded scale decoder](../../../re/CadCampaign20261204/FusionScaleSemantics/README.md) projects two saved native states through the legacy research reader.
+It retains the live scale-factor dependency, selected origin, preceding source body and cache-verified final geometry.
+The source-bound replay compares these fields with independent native measurements.
+The [exact saved scale declaration](../../Changes/Fusion/History/SavedScaleNamedSchema.md) now qualifies its version-3 named graph profile.
+The [bounded strict Scale baseline](../../Changes/Conversion/Fusion/History/FusionStrictScaleBaseline.md) now admits the closed sketch → extrusion → uniform Scale profile after complete schema, per-entity graph, selected body/origin, dependency, auxiliary and derived-geometry checks. Its source-bound replay verifies 53 strict baseline native facts separately from the retained 114 legacy partial comparisons. Complete neutral JSON and native state roundtrip exactly; writer gates retain their refusal.
+The saved edit still refuses its two uninterpreted ACT-tail bytes, and all six older wider-profile controls remain strict refusals. Same-family holdouts, wider scale/center/history profiles, native writing and vendor conversion acceptance remain unqualified. Completed feature families remain zero.
+See [target-style scale inputs](../../Changes/Fusion/History/ScaleTargetInputProjection.md).
+
+## Partial bound Hole intent
+
+The [partial Hole intent reader](../../Changes/Research/Readers/FusionPartialBoundHoleIntent.md) exposes the exact simple blind flat-tip non-associative-point profile in three native baseline/edit archives. It preserves live diameter, depth and tip controls, the historical source body and predecessor support face, the actual point and physical drilling direction. Six public reads reproduce264 native comparison groups; source and parameter records, full JSON roundtrips and read-only flags remain traceable. Current curved body projection, strict whole-graph qualification, other hole domains, heldouts and native converted-output acceptance remain open. The attached decoded documents retain zero current bodies and all original unsupported diagnostics; writers refuse them even after metadata stripping.
+
+For a fresh semantic-delivery checkout, prepare a [current candidate corpus](../../Changes/Research/Readers/CandidateSemanticCorpus.md) after committing its source and inputs:
+
+```sh
+python re/CadCampaign20261204/SemanticDelivery/CandidateCorpus.py \
+  --root "$PWD" --output /tmp/UnusedSemanticCorpus.json
+kit research --root "$PWD" --offline fusion \
+  --manifest /tmp/UnusedSemanticCorpus.json \
+  --asset re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d \
+  --allow-partial --output /tmp/UnusedSemanticHole
+```
+
+The prepared manifest binds the 18 unchanged control blobs to the current committed Git tree. Historical manifests and capture source revisions remain preserved separately. Existing complete-history, input-blob and SDK-source guards remain required.
+
+## Strict Move baseline
+
+The [bounded strict Move reader](../../Changes/Conversion/Fusion/History/FusionStrictMoveBaseline.md) checks the complete dynamic sketch → extrusion → Move graph, actual saved seed constraints, live controls, source-body selection, historical snapshot roles, attributes and current geometry. Its accepted baseline retains all eight parameters and complete V2 native state. JSON and native-state roundtrips pass, and writer gates refuse the read-only projection even after metadata removal. The edited control still refuses its two uninterpreted ACT tail bytes.
+
+The [current 18-input replay](../../Changes/Research/Readers/CampaignCurrentFusionReplay.md) runs four parallel research processes and records one strict success plus 17 strict refusals. Explicit strict-first fallback preserves all 18 document/receipt pairs, including 17 partial projections. The separate [ACT measurement admission](../../../re/CadCampaign20261204/FusionActTail/Admission/README.md) verifies five exact native exports without assigning meaning to their retained tail values. None of these stages completes a feature family or qualifies generated conversion output.

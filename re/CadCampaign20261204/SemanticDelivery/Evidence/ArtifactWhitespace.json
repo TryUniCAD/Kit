@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "path": "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/Evidence/InitialHarness.txt",
+  "sha256": "873535e0b0d34361fd930bc9cebadaaae32a228b42b198ade538964353b557a9",
+  "captured_source_revision": "8e22f606e144e3080d89c8b58946cf3eb101363d",
+  "classification": "immutable raw process evidence; research formatting exemption",
+  "preservation": "original bytes and historical indices unchanged",
+  "check": "git diff --cached --check on all remaining paths; no source or CI exclusions changed"
+}

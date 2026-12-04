@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "scope": "metadata inventory only; no heldout CAD or raw streams read",
+  "corpus_manifest_sha256": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "manifest_sldprt_assets": 58,
+  "manifest_splits": {
+    "quarantine": 1,
+    "holdout": 57
+  },
+  "eligible_manifest_discovery_assets": 0,
+  "paired_discovery_measurement_inventory": [
+    {
+      "path": "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/measurements.json",
+      "sha256": "cea7ce1d29020a4102a134dd89695ddbdf58a7cd65373c3f579934c0400e67b5",
+      "recipe_id": "P01",
+      "exact_application_build": "34.4.1",
+      "independent_api_authorship_recorded": true,
+      "counts": {
+        "native_reference_plane_rows": 45
+      },
+      "nonprincipal_reference_plane_rows": []
+    },
+    {
+      "path": "re/automation/PairedCaptures/P02/solidworks-4a9e35f34a39/measurements.json",
+      "sha256": "d81ae336e4fe2e572b2afb53e18156a482cb13ba17e04776a80aa217a50dee65",
+      "recipe_id": "P02",
+      "exact_application_build": "34.4.1",
+      "independent_api_authorship_recorded": true,
+      "counts": {
+        "native_reference_plane_rows": 36
+      },
+      "nonprincipal_reference_plane_rows": []
+    },
+    {
+      "path": "re/automation/PairedCaptures/P03/solidworks-db1390476325/measurements.json",
+      "sha256": "7d39e0e206340b1c699969064cb343f9ec3b66bd530b98e1bb6498367f6aba85",
+      "recipe_id": "P03",
+      "exact_application_build": "34.4.1",
+      "independent_api_authorship_recorded": true,
+      "counts": {
+        "native_reference_plane_rows": 60
+      },
+      "nonprincipal_reference_plane_rows": []
+    },
+    {
+      "path": "re/automation/PairedCaptures/P04/solidworks-c1986308375a/measurements.json",
+      "sha256": "05755f809550c9c2c09bbc9fde248291fa4179063d9ca0aa4df6aa5ca5ca0ab4",
+      "recipe_id": "P04",
+      "exact_application_build": "34.4.1",
+      "independent_api_authorship_recorded": true,
+      "counts": {
+        "native_reference_plane_rows": 87
+      },
+      "nonprincipal_reference_plane_rows": []
+    },
+    {
+      "path": "re/automation/PairedCaptures/P05/solidworks-c3d4361662e0/measurements.json",
+      "sha256": "5125746e34d20af0896c334be63711e59f2d1b7f0beae8069a336bf6d269c9e1",
+      "recipe_id": "P05",
+      "exact_application_build": "34.4.1",
+      "independent_api_authorship_recorded": true,
+      "counts": {
+        "native_reference_plane_rows": 57
+      },
+      "nonprincipal_reference_plane_rows": []
+    }
+  ],
+  "qualified_signed_offset_evidence_found": 0,
+  "conclusion": "No independently measured signed offset plane was found in the eligible discovery metadata examined; paired principal-plane support variants do not prove construction offset sign",
+  "native_calls": 0
+}

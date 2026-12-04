@@ -1,0 +1,39 @@
+{
+  "AcceptedOffsetPaths": 67,
+  "AcceptedOffsetSource": "b6ae99f727f6bf0bdb66f4f9d0f8e508a69c6d2c",
+  "AcceptedSemanticSource": "ccf371266543a1f7affaac94a381a3b0646a79a3",
+  "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "BaseRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "Blocker": "root initial source/assets commit required for committed-candidate corpus and final CLI replay; remote CI/review/publication remain root-owned",
+  "Branch": "feat/cad-semantic-decoding-20261204",
+  "CurrentCandidateCorpus": "new external unused manifest; historical corpus/receipts unchanged; precommit correctly refused",
+  "DeliveryPR": null,
+  "Dependencies": [
+    "CadCampaign20261204"
+  ],
+  "Exit": "exact accepted source/data closure on fresh main; current committed-candidate input linkage; real SDK/CLI/negative/policy checks; root review/commit/publication",
+  "ExternalResource": "None; no CAD/native dispatch authorized",
+  "Id": "CadCampaignSemanticDelivery",
+  "MaterializedPartitions": [
+    "semantic_solidworks",
+    "semantic_fusion",
+    "semantic_shared"
+  ],
+  "MaterializedPaths": 763,
+  "Name": "Measured semantic readers and decoded data PR integration",
+  "NativeCalls": 0,
+  "OffsetCandidate": "accepted20-source dedicated bound offset plane; imported exact accepted source/evidence roster",
+  "Owner": "jdharcourt",
+  "Phase": "ready_for_root_source_review_and_initial_commit",
+  "Policy": "171 source/test paths pass Black Pyright Mypy and exact existing CI-baseline steering",
+  "Runner": "OpenAI",
+  "Scope": "Exact three semantic partitions, acceptedHoleccf plus root-approvedOffsetwhenavailable; fresh-main integration and source-bound reader/CLI proof",
+  "SdkChecks": 304,
+  "Source": "re/CadCampaign20261204/SemanticDelivery/Register.json",
+  "SourceAssembly": "re/CadCampaign20261204/SemanticDelivery/SourceAssembly.json",
+  "SourceAssemblySha256": "50c402f5f3ed516f384fbbac4d0bfe21c7c1c23a027c2672ba521bd4a17d3ae3",
+  "SourcePartitionManifestSha256": "c0ddd1cf75ce28be9b4290a9a620bb47ce638891474065436e8a8db6ab53a22d",
+  "SourceReceiptMutation": false,
+  "Status": "active",
+  "Worktree": "/private/tmp/KitCadSemanticDelivery20261204"
+}

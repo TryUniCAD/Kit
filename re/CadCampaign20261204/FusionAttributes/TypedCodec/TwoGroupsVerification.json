@@ -1,0 +1,26 @@
+{
+  "input_sha256": "234b4026d68b33bcefa6213ffadb4e31472cb92e1528e50f9434bf5d0627374c",
+  "lookup_outer_counts": [
+    2
+  ],
+  "typed_values": [
+    {
+      "group": "FirstGroup",
+      "name": "Shared",
+      "value": "alpha-31"
+    },
+    {
+      "group": "FirstGroup",
+      "name": "SecondName",
+      "value": "beta-47"
+    },
+    {
+      "group": "SecondGroup",
+      "name": "Shared",
+      "value": "gamma-71"
+    }
+  ],
+  "exact_public_readback": true,
+  "exact_segment_bytes": true,
+  "strict_decode_qualified": false
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "files": {
+    "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/SourcePins.json": {
+      "bytes": 465,
+      "sha256": "fc966223efe56445f5e634581afebcc3ab3635c6aa423e96affb7902812c8536"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/README.md": {
+      "bytes": 3987,
+      "sha256": "8357fcd9baad044a7c33f95bdfb06259c8db70e2c413467ab776cdd6a8ca7b45"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/Register.json": {
+      "bytes": 1112,
+      "sha256": "ab8f77bea3c8cf4369e536368e5077459bdecc1f363a1a29241bf4ba0ea27a55"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/VerifyRosterRepair.py": {
+      "bytes": 7344,
+      "sha256": "9d84a822a15a32d0aa73ce90f5cbef36a75bc154379d81baf7e102617136b286"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/ReaderPins.json": {
+      "bytes": 664689,
+      "sha256": "f22ab2bfa62390e6cf1518bdb273a0f25dfbbfc2f090a236ede3c35a347d675c"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/Evidence/Report.json": {
+      "bytes": 302371,
+      "sha256": "f0446e12f41923c67c27e5c36082e9d0414aea9c8bd5d1af6de9a7bb1e7d9926"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/Evidence/ProcessChecks.json": {
+      "bytes": 2987,
+      "sha256": "bc6c762280fc64b730cfa1d3744d5ba8f0453c0c7c8f8b2068fc1f5131c97313"
+    },
+    "src/convert/adapters/solidworks/Sketch/Geometry.py": {
+      "bytes": 5621,
+      "sha256": "f4add6fd839fc7893489e1f6bfec25413b7cf7aed0e867a456ee7182bccf6e37"
+    },
+    "tests/Convert/Solidworks/SketchDimensionRecords/LineRosterGuardTests.py": {
+      "bytes": 2292,
+      "sha256": "6f907abf3640146337b3088dafe580974c4285b8ca2b947d0925886b0ded42ef"
+    },
+    "Documentation/Changes/Research/Readers/SolidWorksLineRosterBindings.md": {
+      "bytes": 1575,
+      "sha256": "af38e230a8c70ee9fd4bf70aba0167138cc6a54efe3e343698a56360ed4e1ee9"
+    }
+  },
+  "validation": "source/report/program hashes and local links verified; all JSON parse; original baseline evidence remains immutable"
+}

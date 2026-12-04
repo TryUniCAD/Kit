@@ -1,0 +1,7 @@
+# Scale origin cache does not identify the selection
+
+A zero-valued Scale point cache is insufficient to identify a component origin. In the measured baseline, `DcScaleFeature.refPoint` selects a `DRPoint`; its single `EntityDataRef` owns an `EntityRecipe` that identifies the actual `WorkPoint`. That point belongs reciprocally to the selected component's complete `OriginWorkGeometry` container. The descriptor's point cache has a separate `EntityProgenitor` and recipe naming that same point.
+
+The source sketch plane has a second descriptor/cache/progenitor chain. Treating every `EntityDataRef` as the sketch plane rejects a valid Scale history; permitting extra compatible nodes without a consumed-instance census can instead admit an orphan recipe. The strict Scale reader uses existing scoped placement checks and exhausts all plane/point `EntityRecipe` and `EntityProgenitor` instances against their selected owners. Point coordinates, cached geometry and annotations never establish identity by themselves.
+
+Real archive contradictions alter the selected point, its origin parent, either cache recipe, a cache progenitor, body/feature owners and dependency stamps. The public strict reader refuses them. [Evidence and remaining limitations](../../../../../re/CadCampaign20261204/FusionScaleSemantics/StrictGate/README.md) preserve the separate edited-file ACT-tail refusal. No global class-policy or coordinate-based fallback is added.
