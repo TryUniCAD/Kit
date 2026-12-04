@@ -125,8 +125,11 @@ class CatalogueCommitCapacity(CatalogueCapacity):
                     'events':list(process.memory_limit_events)}
                 self.pressure_stops[process.pid]=reason
             if reason is None and failed and process.commit_limit_bytes is not None:
-                reason={'reason':'failed_capped_phase','limit_bytes':process.commit_limit_bytes,
-                    'memory_notification_observed':False}
+                group=self.process_groups[process.pid]
+                self.conservative_groups.add(group)
+                self.phase_event('conservative_after_unknown_failure',group,pid=process.pid,
+                    process_commit_limit_bytes=process.commit_limit_bytes,
+                    memory_notification_observed=False,original_classification_preserved=True)
             if reason is not None:
                 group=self.process_groups[process.pid]
                 if process not in self.reported_stops:
