@@ -16,7 +16,7 @@
   "Format": "SOLIDWORKS / Fusion",
   "Stages": {},
   "Branch": "feat/offline-merged-decoder-replay-20261204",
-  "DeliveryPR": "pending publication",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/465",
   "DecoderRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
   "ExternalResource": "None; offline immutable inputs; no CAD oracle",
   "AcceptedRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",

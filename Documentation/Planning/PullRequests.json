@@ -2463,12 +2463,26 @@
       "reviewDecision": "approved",
       "AcceptanceEvidence": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json",
       "mergeSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b"
+    },
+    {
+      "number": 465,
+      "title": "chore(research): verify merged decoder against 79-part baseline",
+      "url": "https://github.com/TryUniCAD/Kit/pull/465",
+      "author": "jdharcourt",
+      "headBranch": "feat/offline-merged-decoder-replay-20261204",
+      "headSha": "fad400e24c4a0f80a20e4e64b0f5c374eb7312b1",
+      "baseBranch": "main",
+      "baseSha": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-04",
+      "ObservationBoundary": "Verified initial publication of actual decoded data; current CI and configured review tracked separately"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",
   "CurrentOpenNumbers": [
     120, 121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262
+    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 465
   ],
   "CurrentMainRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
   "IntegrationBase": "3148537f5ee87f0a9e867386b6090f41a911e7a9"

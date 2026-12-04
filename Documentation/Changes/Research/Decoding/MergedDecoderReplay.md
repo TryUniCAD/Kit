@@ -30,3 +30,5 @@ All 79 outputs passed independent pin, provenance, fingerprint, neutral hash, ty
 See the [research package](../../../../re/MergedDecoderReplay20261204/README.md), [results](../../../../re/MergedDecoderReplay20261204/Result.json), [decoded archive](../../../../re/MergedDecoderReplay20261204/DecodedDocuments.tar.zst) and [timing report](../../../../re/MergedDecoderReplay20261204/Benchmark/Report.md).
 
 No new format gotcha was found. Existing qualification-marker, source-coverage and planning-input limits remain applicable.
+
+Delivery is [PR #465](https://github.com/TryUniCAD/Kit/pull/465), with the decoded archive attached.

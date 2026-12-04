@@ -3,8 +3,8 @@
   "ObservedOn": "2026-12-03",
   "SourceHashes": {
     "Documentation/Planning/Links.json": "f8e541f1abed3ca3c9aee4f32ced0d6cc839958a4a7b433b2cbd45d1e21fc030",
-    "Documentation/Planning/PullRequests.json": "5830ee7fbefc32b2c4dcf0e58b06ecc32b21f81fdded799fcdd71781c90b435c",
-    "Documentation/Planning/SdkScopes.json": "ce784af88467ba6fb5db15021f51b43655b76eefb11f74fb72f5b64ccbf60947",
+    "Documentation/Planning/PullRequests.json": "476c30e35daae14ad79342eef8ce5de6364f185c84f1ef2c154f75fe3e626c7e",
+    "Documentation/Planning/SdkScopes.json": "0b1e4ded9f271b7879d0961491e3e989f8e4e1c75658f713e9aa8a7b7ce2f239",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
     "Documentation/Maintenance/ConversionBacklog.md": "828619809fece9ab615704fa5f96f084692c5f94e68e899de16e9fc5b6c26d1f",
     "Documentation/Reference/Research/AutomationSteps.md": "a11ee2a0e185ddb3f654e13482cf773228785a7d5e70761c0b8b6ea2ced09fa7",
@@ -23,7 +23,7 @@
   "ParentTasks": 104,
   "RegisterRows": 85,
   "Scopes": 4580,
-  "OpenPullRequests": 29,
-  "DeliveryRecords": 128,
+  "OpenPullRequests": 30,
+  "DeliveryRecords": 129,
   "ProseClaims": 96
 }
