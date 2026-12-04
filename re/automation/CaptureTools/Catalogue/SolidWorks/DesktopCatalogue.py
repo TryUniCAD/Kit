@@ -18,7 +18,7 @@ from Sessions import write_private
 def DesktopOptions(host):
     workers=host.get("desktop_workers")
     if workers is None:
-        if {"desktop_group_size","desktop_schedule"} & host.keys():
+        if {"desktop_group_size","desktop_schedule","desktop_learned_commit_margin"} & host.keys():
             raise ValueError("desktop catalogue options require desktop_workers")
         return None
     capability=read_record(Path(__file__).resolve().parents[3]/"InferenceGrid/Authoring/CatalogueDesktopCapability.json")
@@ -30,6 +30,8 @@ def DesktopOptions(host):
         raise ValueError("desktop workers must be 1..32 and group size 1..12")
     if schedule not in {"staggered","phased"} or host.get("verification_mode")!="fresh_process":
         raise ValueError("desktop scheduling requires fresh_process and staggered or phased")
+    if 'desktop_learned_commit_margin' in host and (type(host['desktop_learned_commit_margin']) is not float or host['desktop_learned_commit_margin']!=1.10):
+        raise ValueError('experimental catalogue learned commit margin must be 1.10')
     return workers,size,schedule
 
 
@@ -54,7 +56,7 @@ class CatalogueDesktop:
                 return None,delay
             self.next_launch=monotonic()+1.0
             return (time(),DesktopProcess([str(self.exe)],self.exe.parent,allow_descendants=True,
-                environment=NativeSolidEnv(self.host))),0
+                environment=NativeSolidEnv(self.host),commit_limit_bytes=self.capacity.native_commit_limit())),0
 
     def phase(self,manifest,phase,count):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
@@ -68,7 +70,7 @@ class CatalogueDesktop:
         failure=None
         result=None
         with self.capacity.admit_phase(manifest,phase,self.launch,file_count=count) as (started,cad):
-            life.update(pid=cad.pid,started=started)
+            life.update(pid=cad.pid,started=started,process_commit_limit_bytes=cad.commit_limit_bytes)
             worker=None
             try:
                 created=int(creation_time(cad.handle).split(":",1)[1])
@@ -87,6 +89,10 @@ class CatalogueDesktop:
                     deadline=monotonic()+self.host.get("phase_seconds",2400)
                     marker=folder/"Attached.json"
                     while worker.poll() is None and cad.poll() is None and monotonic()<deadline:
+                        resource=self.capacity.resource_failure(cad)
+                        if resource is not None:
+                            life['resource_stop']=resource
+                            raise RuntimeError('catalogue owned native resource protection stopped phase')
                         if marker.exists() and "attached" not in life:
                             attached=read_record(marker)
                             if attached["pid"]!=cad.pid or attached["nonce"]!=nonce or attached["created"]!=created:
@@ -94,6 +100,10 @@ class CatalogueDesktop:
                             life.update(attached=time(),created=attached["created"])
                             self.capacity.attached(cad)
                         sleep(.1)
+                    resource=self.capacity.resource_failure(cad)
+                    if resource is not None:
+                        life['resource_stop']=resource
+                        raise RuntimeError('catalogue owned native resource protection stopped phase')
                     if marker.exists() and "attached" not in life:
                         attached=read_record(marker)
                         if attached["pid"]!=cad.pid or attached["nonce"]!=nonce or attached["created"]!=created:
@@ -109,9 +119,28 @@ class CatalogueDesktop:
                         raise ValueError("catalogue phase response identity differs")
             except BaseException as error:
                 failure=error
+                result=None
                 life["failure"]=str(error)
+                if not isinstance(error,(KeyboardInterrupt,SystemExit,ValueError)):
+                    resource=self.capacity.resource_failure(cad,failed=True)
+                    if resource is not None:
+                        life['resource_stop']=resource
             finally:
                 try:
+                    try:
+                        resource=self.capacity.resource_failure(cad)
+                        if resource is not None:
+                            life['resource_stop']=resource
+                            if failure is None:
+                                failure=RuntimeError('catalogue owned native resource protection stopped phase')
+                                life['failure']=str(failure)
+                            result=None
+                    except BaseException as error:
+                        if failure is None:
+                            failure=error
+                            life['failure']=str(error)
+                        life['resource_monitor_error']=str(error)
+                        result=None
                     if worker is not None:
                         try:
                             if worker.poll() is None:
@@ -128,7 +157,8 @@ class CatalogueDesktop:
             if isinstance(failure,(KeyboardInterrupt,SystemExit,ValueError)):
                 raise failure
             log=(folder/'Worker.log').read_text(errors='replace') if (folder/'Worker.log').exists() else ''
-            kind=DesktopRetryKind(life,log)
+            kind=(life['resource_stop']['reason'] if life.get('resource_stop') is not None and life.get('exit_observed') is True
+                else DesktopRetryKind(life,log))
             if kind is not None:
                 life['retry_kind']=kind
                 write_private(folder/'Lifetime.json',life)
@@ -194,7 +224,7 @@ def PlanDesktopGroups(root,manifest,size):
 
 def RunDesktopPhases(prepared,host):
     from ApplicationWorkers.SolidWorksAvailability import HoldMutex,IsSolidWorksRunning,OracleMutex
-    from CaptureTools.Catalogue.SolidWorks.CatalogueCapacity import CatalogueCapacity
+    from CaptureTools.Catalogue.SolidWorks.CatalogueCommitCapacity import CatalogueCommitCapacity
     workers,size,schedule=DesktopOptions(host)
     root=prepared["manifest"].parent
     began=time()
@@ -207,7 +237,8 @@ def RunDesktopPhases(prepared,host):
         with HoldMutex(OracleMutex) as held:
             if not held or IsSolidWorksRunning():
                 raise ValueError("preserve the existing SOLIDWORKS owner and use an idle native host")
-            with CatalogueCapacity(root,workers,enabled=schedule=="staggered") as capacity:
+            with CatalogueCommitCapacity(root,workers,enabled=schedule=="staggered",
+                experimental=host.get('desktop_learned_commit_margin')==1.10) as capacity:
                 session=CatalogueDesktop(root,host,capacity)
                 recoveries=[DesktopGroup(session,group,RetainedCount) for group in groups]
                 def chain(group):
