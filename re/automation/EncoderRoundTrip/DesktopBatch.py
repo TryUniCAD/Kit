@@ -267,7 +267,11 @@ def run_batch(
                             "unhealthy verification controls or source drift: "
                             + str(wave / "NativeVerification.json")
                         )
-                    complete = not report.get("error") and len(report["cases"]) == len(samples)
+                    complete = (
+                        not report.get("error")
+                        and len(report["cases"]) == len(samples)
+                        and all("evidence" in case for case in report["cases"])
+                    )
                     for i, row in enumerate(trials):
                         verdict = "incomplete"
                         if complete:

@@ -50,7 +50,7 @@ def require_success(result):
     return result
 
 
-def create_suspended(argv, root, environment, stdout, stderr, job, *, stdin=None):
+def create_suspended(argv, root, environment, stdout, stderr, job, *, stdin=None, hidden=False):
     executable = shutil.which(argv[0], path=environment.get("PATH"))
     if executable is None:
         raise FileNotFoundError(f"runner executable is unavailable: {argv[0]}")
@@ -58,6 +58,9 @@ def create_suspended(argv, root, environment, stdout, stderr, job, *, stdin=None
     startup = StartupInfoEx()
     startup.StartupInfo.cb = ctypes.sizeof(startup)
     startup.StartupInfo.dwFlags = 0x100
+    if hidden:
+        startup.StartupInfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        startup.StartupInfo.wShowWindow = subprocess.SW_HIDE
     attribute_size = SIZE()
     KERNEL.InitializeProcThreadAttributeList(None, 2, 0, ctypes.byref(attribute_size))
     if ctypes.get_last_error() != 122 or not attribute_size.value:
@@ -67,12 +70,13 @@ def create_suspended(argv, root, environment, stdout, stderr, job, *, stdin=None
     startup.lpAttributeList = ctypes.cast(attributes, POINTER)
     source = os.open(os.devnull, os.O_RDONLY) if stdin is None else stdin
     handles = [msvcrt.get_osfhandle(source), msvcrt.get_osfhandle(stdout), msvcrt.get_osfhandle(stderr)]
-    previous = [os.get_handle_inheritable(handle) for handle in handles]
+    unique = list(dict.fromkeys(handles))
+    previous = [os.get_handle_inheritable(handle) for handle in unique]
     try:
-        for handle in handles:
+        for handle in unique:
             os.set_handle_inheritable(handle, True)
         startup.StartupInfo.hStdInput, startup.StartupInfo.hStdOutput, startup.StartupInfo.hStdError = handles
-        inherited = (wintypes.HANDLE * len(handles))(*handles)
+        inherited = (wintypes.HANDLE * len(unique))(*unique)
         require_success(KERNEL.UpdateProcThreadAttribute(startup.lpAttributeList, 0, 0x20002, inherited, ctypes.sizeof(inherited), None, None))
         jobs = (wintypes.HANDLE * 1)(job)
         require_success(KERNEL.UpdateProcThreadAttribute(startup.lpAttributeList, 0, 0x2000D, jobs, ctypes.sizeof(jobs), None, None))
@@ -81,7 +85,7 @@ def create_suspended(argv, root, environment, stdout, stderr, job, *, stdin=None
         require_success(KERNEL.CreateProcessW(executable, command, None, None, True, 0x4 | 0x200 | 0x400 | 0x80000, env, str(root), ctypes.byref(startup), ctypes.byref(info)))
         return info
     finally:
-        for handle, inheritable in zip(handles, previous, strict=True):
+        for handle, inheritable in zip(unique, previous, strict=True):
             os.set_handle_inheritable(handle, inheritable)
         if stdin is None:
             os.close(source)

@@ -9,6 +9,25 @@ from threading import Lock
 from NativeAcceptance.Records import FileHash, ReadJson, WriteJson
 
 
+def worker_process(folder, pid, log, *, hold_stdin=False):
+    from EncoderRoundTrip.DesktopProcess import DesktopProcess
+
+    return DesktopProcess(
+        [sys.executable, "-B", str(Path(__file__).with_name("DesktopWorker.py")), str(folder), str(pid)],
+        Path.cwd(), stdout=log, hold_stdin=hold_stdin,
+    )
+
+
+def stop_owned(cad, folder, life):
+    try:
+        if cad.poll() is None and cad.kill():
+            life["forced_stop"] = True
+        life.update(exit_code=cad.wait(timeout=30), ended=time.time())
+        WriteJson(folder / "Lifetime.json", life)
+    finally:
+        cad.close()
+
+
 def executable():
     import winreg
 
@@ -38,22 +57,21 @@ class DesktopSession:
         if self.resident is None:
             return
         cad, folder, life, worker = self.resident
+        self.resident = None
         try:
             if worker is not None:
-                worker.stdin.close()
                 try:
-                    worker.wait(timeout=8)
-                except subprocess.TimeoutExpired:
-                    worker.kill()
-                    worker.wait(timeout=15)
-                life["worker_exit_code"] = worker.returncode
+                    worker.stdin.close()
+                    try:
+                        worker.wait(timeout=8)
+                    except subprocess.TimeoutExpired:
+                        worker.kill()
+                        worker.wait(timeout=15)
+                    life["worker_exit_code"] = worker.returncode
+                finally:
+                    worker.close()
         finally:
-            if cad.poll() is None:
-                cad.kill()
-                life["forced_stop"] = True
-            life.update(ended=time.time(), exit_code=cad.wait(timeout=30))
-            WriteJson(folder / "Lifetime.json", life)
-            self.resident = None
+            stop_owned(cad, folder, life)
 
     def ensure_ready(self):
         if not self.keep_ready:
@@ -82,18 +100,7 @@ class DesktopSession:
                 ready = False
                 try:
                     with (folder / "Worker.log").open("xb") as log:
-                        worker = subprocess.Popen(
-                            [
-                                sys.executable,
-                                "-B",
-                                str(Path(__file__).with_name("DesktopWorker.py")),
-                                str(folder),
-                                str(cad.pid),
-                            ],
-                            stdin=subprocess.PIPE,
-                            stdout=log,
-                            stderr=subprocess.STDOUT,
-                        )
+                        worker = worker_process(folder, cad.pid, log, hold_stdin=True)
                     self.resident = cad, folder, life, worker
                     deadline = time.monotonic() + 70
                     marker = folder / "Ready.json"
@@ -123,15 +130,14 @@ class DesktopSession:
         self.stop_resident()
 
     def launch(self):
-        hidden = subprocess.STARTUPINFO()
-        hidden.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        from EncoderRoundTrip.DesktopProcess import DesktopProcess
         with self.launch_lock:
             delay = self.next_launch - time.monotonic()
             if delay > 0:
                 time.sleep(delay)
             self.next_launch = time.monotonic() + self.launch_offset
             started = time.time()
-            return started, subprocess.Popen([str(self.exe)], cwd=self.exe.parent, startupinfo=hidden)
+            return started, DesktopProcess([str(self.exe)], self.exe.parent, allow_descendants=True)
 
     def run(self, request, payload=None, reopen_inputs=()):
         for retry in range(self.attempts):
@@ -155,17 +161,7 @@ class DesktopSession:
             }
             try:
                 with (folder / "Worker.log").open("xb") as log:
-                    worker = subprocess.Popen(
-                        [
-                            sys.executable,
-                            "-B",
-                            str(Path(__file__).with_name("DesktopWorker.py")),
-                            str(folder),
-                            str(cad.pid),
-                        ],
-                        stdout=log,
-                        stderr=subprocess.STDOUT,
-                    )
+                    worker = worker_process(folder, cad.pid, log)
                     limit = time.monotonic() + 180 + 15 * len(request.get("items", []))
                     while worker.poll() is None and cad.poll() is None and time.monotonic() < limit:
                         time.sleep(0.1)
@@ -195,15 +191,15 @@ class DesktopSession:
                             raise ValueError("worker response identity mismatch")
             finally:
                 try:
-                    if worker is not None and worker.poll() is None:
-                        worker.kill()
-                        worker.wait(timeout=15)
+                    if worker is not None:
+                        try:
+                            if worker.poll() is None:
+                                worker.kill()
+                                worker.wait(timeout=15)
+                        finally:
+                            worker.close()
                 finally:
-                    if cad.poll() is None:
-                        cad.kill()
-                        record["forced_stop"] = True
-                    record.update(exit_code=cad.wait(timeout=30), ended=time.time())
-                    WriteJson(folder / "Lifetime.json", record)
+                    stop_owned(cad, folder, record)
             if retryable:
                 continue
             if not record.get("forced_stop"):
