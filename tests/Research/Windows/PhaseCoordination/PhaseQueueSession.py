@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+from importlib import import_module as ImportModule
+from pathlib import Path as FilePath
+from sys import _base_executable as PythonBinary
+from time import monotonic as ClockTime, sleep as PausePeer, time as WallTime
+from typing import Any
+
+
+# actual owned peers exercise capacity admission without launching a cad application
+class QueueSession:
+
+    # each probe owns its capacity monitor and disposable peer directory
+    def __init__(self, RootPath: FilePath, Capacity: Any) -> None:
+        self.RootPath = RootPath
+        self.Capacity = Capacity
+
+    # a real child holds the slot until its explicit filesystem gate opens
+    def RunPhase(
+        self, GroupName: str, PhaseName: str, GatePath: FilePath | None = None
+    ) -> None:
+        Processes = ImportModule("EncoderRoundTrip.DesktopProcess")
+        ReadyPath = self.RootPath / f"{GroupName}-{PhaseName}.ready"
+        PeerPath = FilePath(__file__).with_name("PhaseQueuePeer.py")
+
+        # controlled peers retain the production launch and ownership boundaries
+        def LaunchPeer() -> tuple[tuple[float, Any], int]:
+            Process = Processes.DesktopProcess(
+                [
+                    PythonBinary,
+                    "-B",
+                    str(PeerPath),
+                    str(ReadyPath),
+                    str(GatePath or ""),
+                ],
+                self.RootPath,
+            )
+            return (WallTime(), Process), 0
+
+        GroupPath = self.RootPath / GroupName
+        with self.Capacity.admit_phase(
+            GroupPath, PhaseName, LaunchPeer, file_count=1
+        ) as (_, Process):
+            RunOwned(self.Capacity, Process, ReadyPath)
+            self.Capacity.phase_finished(GroupPath, PhaseName, True)
+
+    # marker waiting remains available on the scenario session
+    def AwaitMarker(self, NameValue: str) -> None:
+        WaitMarker(self.RootPath, NameValue)
+
+    # waiting workloads establish contention before the owner releases its slot
+    def AwaitQueued(self, CountValue: int) -> None:
+        Deadline = ClockTime() + 15
+        while True:
+            with self.Capacity.condition:
+                Queued = sum(self.Capacity.waiting_workloads.values())
+            if Queued >= CountValue:
+                return
+            assert ClockTime() < Deadline
+            PausePeer(0.01)
+
+
+# acknowledgement proves the process under observation is the held peer
+def AwaitReady(Capacity: Any, Process: Any, ReadyPath: FilePath) -> None:
+    Deadline = ClockTime() + 15
+    while not ReadyPath.exists():
+        assert Process.poll() is None
+        assert ClockTime() < Deadline
+        PausePeer(0.01)
+    assert int(ReadyPath.read_text(encoding="ascii")) == Process.pid
+    Capacity.attached(Process)
+
+
+# every probe confirms exit before releasing the real admission lane
+def RunOwned(Capacity: Any, Process: Any, ReadyPath: FilePath) -> None:
+    Capacity.track(Process, "work")
+    try:
+        AwaitReady(Capacity, Process, ReadyPath)
+        assert Process.wait(timeout=25) == 0
+    finally:
+        try:
+            if Process.poll() is None:
+                Process.kill()
+                Process.wait(timeout=10)
+            Capacity.untrack(Process, representative=False)
+        finally:
+            Process.close()
+
+
+# marker deadlines avoid busy waiting while real peers establish readiness
+def WaitMarker(RootPath: FilePath, NameValue: str) -> None:
+    Deadline = ClockTime() + 15
+    while not (RootPath / NameValue).exists():
+        assert ClockTime() < Deadline
+        PausePeer(0.01)
