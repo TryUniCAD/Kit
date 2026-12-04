@@ -60,6 +60,7 @@ class DesktopSession:
         self.resident_lock = Lock()
         self.resident = None
         self.resident_attempt = 0
+        self.author_save_campaign = secrets.token_hex(24)
         self.capacity = capacity
 
     def stop_resident(self):
@@ -194,7 +195,10 @@ class DesktopSession:
             if hashlib.sha256(data).hexdigest() != item["source_sha256"]:
                 raise ValueError("native input changed before staging")
             (folder / item["source"]).write_bytes(data)
-        WriteJson(folder / "Request.json", {**request, "nonce": token})
+        staged_request = {**request, "nonce": token}
+        if request["operation"] == "author":
+            staged_request["author_save_campaign"] = self.author_save_campaign
+        WriteJson(folder / "Request.json", staged_request)
         return folder, token
 
     def attempt(self, request, payload, inputs, retry, folder, token, launched):

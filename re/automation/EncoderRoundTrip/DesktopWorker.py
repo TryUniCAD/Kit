@@ -67,6 +67,7 @@ def main(folder, pid):
                     item["depth_m"],
                     retain_document=True,
                     desktop_author=True,
+                    save_campaign=request["author_save_campaign"],
                 )
             )
         result = {"observations": rows}

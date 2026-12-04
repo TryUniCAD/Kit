@@ -1,6 +1,6 @@
 # Batched SOLIDWORKS reader/writer verification on one desktop
 
-The opt-in `solidworks-batch` research command measures independent depth edits to one pinned, generated line-loop blind boss. A resident reader decodes the source for every trial. One SOLIDWORKS instance builds both native references for each trial in the batch. The writer emits a reconstruction and an edited candidate per trial.
+The opt-in `solidworks-batch` research command measures independent depth edits to one pinned, generated line-loop blind boss. A resident reader decodes the source for every trial. A native builder creates the two references for each trial. Large waves can distribute reference creation across several builders. The writer emits a reconstruction and an edited candidate per trial.
 
 In the two-trial configuration each original opens in an initially empty process. Larger editor groups stage distinct originals in one initially empty process. The worker rebuilds, measures, edits each driving parameter, saves it, restores the parameter and records the result. After every editor exits, fresh verifiers open up to four distinct saved files together and retain them through the last observation. Both ends of the batch measure the same known control in separate processes. The coordinator checks file hashes, shape, semantic readback, process identity and independent prism measurements.
 
@@ -40,7 +40,7 @@ SOLIDWORKS 2026 build 34.4.1 ran ten matched depths per configuration. Each para
 | Standby, 6 s offset | 10/10 | 120.9 | 143.8 | 13m 01s | 46.1 |
 | Standby, 12 s offset | 10/10 | 149.2 | 172.3 | 14m 33s | 41.3 |
 
-The fastest fully verified campaign used two work instances, an empty standby and starts 6 seconds apart. The pair shared verification, giving an amortized median of 60.5 seconds per trial and 72.0 seconds for the full path. The ten trials passed all forty saved-edit reopens and semantic comparisons.
+The fastest two-trial-batch campaign used two work instances, an empty standby and starts 6 seconds apart. The pair shared verification, giving an amortized median of 60.5 seconds per trial and 72.0 seconds for the full path. The ten trials passed all forty saved-edit reopens and semantic comparisons.
 
 The matched SDK combines the serial benchmark revision with two saved-body readback changes from [PR 464](https://github.com/TryUniCAD/Kit/pull/464). The research harness revisions and raw report hashes are recorded with the [per-trial results and stage timings](../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Timings.json). The report also retains the separate 123.1-second profile of serial trial six.
 

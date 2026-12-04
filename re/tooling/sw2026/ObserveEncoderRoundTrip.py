@@ -1,10 +1,12 @@
 from argparse import ArgumentParser
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 import math
 from pathlib import Path
 import subprocess
 import sys
+import time
 import traceback
 
 
@@ -64,23 +66,40 @@ def statuses():
     )
 
 
-def save(document, path, *, desktop_author=False):
+def save(document, path, *, desktop_author=False, save_campaign=None):
     import pythoncom
     from win32com.client import VARIANT
 
-    require(not path.exists(), "save destination already exists")
+    guard = nullcontext()
+    if save_campaign is not None:
+        from EncoderRoundTrip.DesktopAuthorLock import AuthorSaveTimeout, author_save_lock
+
+        guard = author_save_lock(save_campaign)
     errors, warnings = statuses()
-    saved = document.Extension.SaveAs(
-        str(path), 0, 1, VARIANT(pythoncom.VT_DISPATCH, None), errors, warnings,
-    )
+    try:
+        with guard as wait_seconds:
+            require(not path.exists(), "save destination already exists")
+            started = time.monotonic()
+            saved = document.Extension.SaveAs(
+                str(path), 0, 1, VARIANT(pythoncom.VT_DISPATCH, None), errors, warnings,
+            )
+            save_seconds = time.monotonic() - started
+    except TimeoutError as error:
+        if save_campaign is None or not isinstance(error, AuthorSaveTimeout):
+            raise
+        raise NativeAuthorInfrastructure(
+            "save_mutex", path.name, str(error), save_status={"save_mutex_wait_seconds": error.wait_seconds}
+        ) from error
     result = {"saved": bool(saved), "errors": errors.value, "warnings": warnings.value}
+    if wait_seconds is not None:
+        result.update(save_mutex_wait_seconds=wait_seconds, save_call_seconds=save_seconds)
     if desktop_author and not saved and errors.value == 1 and warnings.value == 0:
         raise NativeAuthorInfrastructure("save_as", path.name, str(result), save_status=result)
     require(saved and errors.value == warnings.value == 0 and path.is_file(), str(result))
     return result
 
 
-def author(app, template, path, points, depth, *, retain_document=False, desktop_author=False):
+def author(app, template, path, points, depth, *, retain_document=False, desktop_author=False, save_campaign=None):
     document = app.NewDocument(str(template), 0, 0.0, 0.0)
     if desktop_author and document is None:
         raise NativeAuthorInfrastructure(
@@ -111,7 +130,7 @@ def author(app, template, path, points, depth, *, retain_document=False, desktop
         boss.Name = "Boss-Extrude1"
         require(document.ForceRebuild3(False), "authored part did not rebuild")
         observation = inspect(document)
-        status = save(document, path, desktop_author=desktop_author)
+        status = save(document, path, desktop_author=desktop_author, save_campaign=save_campaign)
         return {"body": observation, "save_status": status, "extrusion_args": args}
     finally:
         if not retain_document:
