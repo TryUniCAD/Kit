@@ -3,6 +3,7 @@ import secrets
 import subprocess
 import sys
 import time
+from threading import Lock
 
 from NativeAcceptance.Records import FileHash, ReadJson, WriteJson
 
@@ -20,10 +21,24 @@ def executable():
 
 
 class DesktopSession:
-    def __init__(self, directory, attempts):
+    def __init__(self, directory, attempts, launch_offset=0.0):
         self.directory = directory
         self.attempts = attempts
         self.exe = executable()
+        self.launch_offset = launch_offset
+        self.launch_lock = Lock()
+        self.next_launch = 0.0
+
+    def launch(self):
+        hidden = subprocess.STARTUPINFO()
+        hidden.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        with self.launch_lock:
+            delay = self.next_launch - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            self.next_launch = time.monotonic() + self.launch_offset
+            started = time.time()
+            return started, subprocess.Popen([str(self.exe)], cwd=self.exe.parent, startupinfo=hidden)
 
     def run(self, request, payload=None, reopen_inputs=()):
         import tempfile
@@ -38,10 +53,7 @@ class DesktopSession:
             ):
                 (folder / item["source"]).write_bytes(content)
             WriteJson(folder / "Request.json", {**request, "nonce": token})
-            hidden = subprocess.STARTUPINFO()
-            hidden.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-            start = time.time()
-            cad = subprocess.Popen([str(self.exe)], cwd=self.exe.parent, startupinfo=hidden)
+            start, cad = self.launch()
             worker = None
             crashed = False
             record = {

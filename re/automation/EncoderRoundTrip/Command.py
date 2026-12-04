@@ -31,6 +31,9 @@ def main(argv=None):
     batch.add_argument("--depth-mm", type=float, action="append", required=True)
     batch.add_argument("--batch-size", type=int, default=2)
     batch.add_argument("--workers", type=int, default=2)
+    batch.add_argument(
+        "--launch-offset", type=float, default=0.0, help="minimum seconds between native process starts"
+    )
     batch.add_argument("--attempts", type=int, default=2)
     attach = commands.add_parser("attach-receipt", allow_abbrev=False)
     attach.add_argument("--output", type=Path, required=True)
@@ -54,6 +57,7 @@ def main(argv=None):
                 args.batch_size,
                 args.workers,
                 args.attempts,
+                args.launch_offset,
             )
         else:
             result = run_round_trip(

@@ -116,11 +116,13 @@ def complete_trial(trial, report, evidence, indexes, points, original):
     return passed
 
 
-def run_batch(root, source, output, depths, template, batch_size, workers, attempts):
+def run_batch(root, source, output, depths, template, batch_size, workers, attempts, launch_offset=0.0):
     if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 12 and 1 <= workers <= 6 and 1 <= attempts <= 3):
         raise ValueError("expected 1–128 trials, 1–12 per batch, 1–6 workers and 1–3 attempts")
     if not all(math.isfinite(v) and v > 0 for v in depths):
         raise ValueError("depths must be finite and positive")
+    if not math.isfinite(launch_offset) or not 0 <= launch_offset <= 60:
+        raise ValueError("launch offset must be between zero and sixty seconds")
     start = time.monotonic()
     if sys.platform != "win32":
         raise ValueError("desktop batches require a licensed Windows SOLIDWORKS host")
@@ -135,10 +137,11 @@ def run_batch(root, source, output, depths, template, batch_size, workers, attem
             raise ValueError("desktop already has a SOLIDWORKS owner")
         output.mkdir(parents=True, exist_ok=False)
         rel, points, original = source_plan(root, source, output)
-        session = DesktopSession(output, attempts)
+        session = DesktopSession(output, attempts, launch_offset)
         summary = {
             "status": "running",
             "workers": workers,
+            "launch_offset_seconds": launch_offset,
             "batch_size": batch_size,
             "trials": [],
             "waves": [],
