@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: MIT
+from hashlib import sha256 as HashBytes
+from json import dumps as EncodeJson
+from os import getpid as GetPid
+from pathlib import Path as FilePath
+from sys import argv as Arguments
+
+
+# native files are represented by disposable payloads for process recovery checks
+def WritePhase(
+    CasePath: FilePath, Recipe: str, PhaseName: str, Outcome: str, Marker: str
+) -> dict[str, str]:
+    RecipePath = CasePath / Recipe
+    Baseline = RecipePath / f"{Recipe}-solidworks-baseline-a.SLDPRT"
+    if PhaseName == "first":
+        RecipePath.mkdir()
+        _ = Baseline.write_text(Marker, encoding="ascii")
+        ConfigHash = HashBytes((CasePath / "ConfiguredCase.json").read_bytes()).hexdigest()
+        _ = (RecipePath / "first.json").write_text(
+            EncodeJson({"configuration_sha256": ConfigHash}),
+            encoding="ascii",
+        )
+    else:
+        for NameValue in (
+            f"{Recipe}-solidworks-baseline-b.SLDPRT",
+            f"{Recipe}-solidworks-edit-depth-2.SLDPRT",
+            f"{Recipe}-solidworks-units-inch.SLDPRT",
+            "measurements.json",
+            "receipt.json",
+        ):
+            with (RecipePath / NameValue).open("x", encoding="ascii") as Output:
+                _ = Output.write(Marker)
+        if Outcome == "changed":
+            _ = Baseline.write_text("damaged source", encoding="ascii")
+    with (CasePath / f"{PhaseName}-timings.json").open("x", encoding="ascii") as Timing:
+        _ = Timing.write(Marker)
+    return {
+        "path": str(Baseline),
+        "sha256": HashBytes(Baseline.read_bytes()).hexdigest(),
+    }
+
+
+# a fresh operating system process must leave the partial files behind when it fails
+def RunPhase() -> int:
+    FolderName, PhaseName, Outcome, *Inputs = Arguments[1:]
+    FolderPath = FilePath(FolderName)
+    Marker = FolderPath.name
+    Roster = [
+        WritePhase(FilePath(CaseName), Recipe, PhaseName, Outcome, Marker)
+        for CaseName, Recipe in zip(Inputs[::2], Inputs[1::2], strict=True)
+    ]
+    print(EncodeJson({"pid": GetPid(), "retained_documents": Roster}))
+    return int(Outcome != "success")
+
+
+if __name__ == "__main__":
+    raise SystemExit(RunPhase())
