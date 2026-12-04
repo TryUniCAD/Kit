@@ -67,7 +67,7 @@ class CatalogueDesktop:
         life={"phase":phase,"operation":operation,"manifest_sha256":pin,"nonce":nonce,"planned_retained_documents":count}
         failure=None
         result=None
-        with self.capacity.admit(self.launch,operation=operation,file_count=count) as (started,cad):
+        with self.capacity.admit_phase(manifest,phase,self.launch,file_count=count) as (started,cad):
             life.update(pid=cad.pid,started=started)
             worker=None
             try:
@@ -123,6 +123,7 @@ class CatalogueDesktop:
                 finally:
                     stop_owned(cad,folder,life,self.capacity,representative=result is not None,
                         on_unconfirmed=self.capacity.block_launches)
+            self.capacity.phase_finished(manifest,phase,failure is None and result is not None)
         if failure is not None:
             if isinstance(failure,(KeyboardInterrupt,SystemExit,ValueError)):
                 raise failure
@@ -193,7 +194,7 @@ def PlanDesktopGroups(root,manifest,size):
 
 def RunDesktopPhases(prepared,host):
     from ApplicationWorkers.SolidWorksAvailability import HoldMutex,IsSolidWorksRunning,OracleMutex
-    from EncoderRoundTrip.DesktopCapacity import DesktopCapacity
+    from CaptureTools.Catalogue.SolidWorks.CatalogueCapacity import CatalogueCapacity
     workers,size,schedule=DesktopOptions(host)
     root=prepared["manifest"].parent
     began=time()
@@ -206,12 +207,15 @@ def RunDesktopPhases(prepared,host):
         with HoldMutex(OracleMutex) as held:
             if not held or IsSolidWorksRunning():
                 raise ValueError("preserve the existing SOLIDWORKS owner and use an idle native host")
-            with DesktopCapacity(root,workers) as capacity:
+            with CatalogueCapacity(root,workers,enabled=schedule=="staggered") as capacity:
                 session=CatalogueDesktop(root,host,capacity)
                 recoveries=[DesktopGroup(session,group,RetainedCount) for group in groups]
                 def chain(group):
-                    group.run("first")
-                    return group.run("second")
+                    try:
+                        group.run("first")
+                        return group.run("second")
+                    finally:
+                        capacity.phase_cancel(group.path)
                 def collect(futures):
                     errors=[]
                     for future,group in futures:

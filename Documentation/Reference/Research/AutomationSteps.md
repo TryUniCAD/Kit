@@ -1669,3 +1669,8 @@ Use `--record-recovery` on the original campaign to retain the evidence needed f
 
 Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
 Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
+
+
+## A08-CATALOGUE-PHASE-COORDINATION
+
+Status: active. Owner: Codex catalogue phase-coordination agent on `codex/catalogue-phase-coordination`. Scope: bounded ready-phase handoff inside staggered catalogue capture, without changing resource or native acceptance guards. Dependencies: PR 474 and PR 475, with the parent retaining exclusive licensed oracle ownership. Delivery: separate scoped stacked PR, pending publication. Exit: meaningful owned-process ordering checks, current-head CI and configured review, then complete matched-case native timing. Four real controlled-process checks passed without CAD; native qualification and any throughput benefit remain unverified. Shared resource profiles and parked prewarming are deferred.
