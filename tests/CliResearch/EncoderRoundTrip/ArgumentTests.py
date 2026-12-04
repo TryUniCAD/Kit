@@ -19,7 +19,7 @@ def CheckBadDepth(TmpPath: FilePath, DepthValue: str) -> None:
 
 
 # rejecting invalid pool sizes before admission must leave the native desktop and output untouched
-def CheckDesktopWorkerLimit(TmpPath: FilePath) -> None:
+def CheckPoolLimit(TmpPath: FilePath) -> None:
     OutputPath = TmpPath / "RejectedBatch"
     Result = ResearchCli(
         TmpPath,

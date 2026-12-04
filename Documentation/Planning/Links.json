@@ -2411,7 +2411,8 @@
       "Exit": "Ten matched trial timings, measured verification verdicts, fresh saved-edit readback and owned process exit evidence",
       "ExternalResource": "Licensed desktop SOLIDWORKS oracle",
       "Verification": "Concurrent PID-bound control opens measured; ten paired trial campaign in progress",
-      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE"
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"
     }
   ],
   "Dependencies": {
