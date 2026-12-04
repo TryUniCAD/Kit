@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import math
@@ -154,6 +155,32 @@ def complete_trial(trial, report, evidence, indexes, points, original):
             )
         attach_desktop_receipts(directory)
     return passed
+
+
+def finalize_trials(trials, report, evidence, points, original, *, began, verify_seconds, batch, complete, workers):
+    def finalize(item):
+        index, trial = item
+        outcome = {"status": "incomplete"}
+        if complete:
+            try:
+                indexes = range(index, len(report["cases"]), len(trials))
+                passed = complete_trial(trial, report, evidence, indexes, points, original)
+                outcome["status"] = "passed" if passed else "failed"
+            except ReceiptReplayError as error:
+                outcome = {"status": "failed", "receipt_failure": str(error)}
+            except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+                outcome = {"status": "failed", "finalization_failure": f"{type(error).__name__}: {error}"}
+        return {
+            "trial": trial["trial"], "depth_mm": trial["depth_mm"], "verification_seconds": verify_seconds,
+            "total_seconds": time.monotonic() - began, "completed_at_epoch_seconds": time.time(),
+            "batch": batch, **outcome,
+        }
+
+    indexed = sorted(enumerate(trials), key=lambda item: item[1]["trial"])
+    if not complete or workers == 1:
+        return list(map(finalize, indexed))
+    with ThreadPoolExecutor(max_workers=min(workers, len(indexed))) as pool:
+        return list(pool.map(finalize, indexed))
 
 
 def campaign_timings(summary):
@@ -346,38 +373,17 @@ def run_batch(
                         and len(report["cases"]) == len(samples)
                         and all("evidence" in case for case in report["cases"])
                     )
-                    for i, row in enumerate(trials):
-                        verdict = "incomplete"
-                        receipt_failure = {}
-                        if complete:
-                            try:
-                                passed = complete_trial(
-                                    row,
-                                    report,
-                                    wave / report["evidence_directory"],
-                                    range(i, len(samples), len(trials)),
-                                    points,
-                                    original,
-                                )
-                                verdict = "passed" if passed else "failed"
-                            except ReceiptReplayError as error:
-                                verdict = "failed"
-                                receipt_failure = {"receipt_failure": str(error)}
-                        summary["trials"].append(
-                            {
-                                "trial": row["trial"],
-                                "depth_mm": row["depth_mm"],
-                                "verification_seconds": verify_s,
-                                "total_seconds": time.monotonic() - began,
-                                "batch": wave.name,
-                                "status": verdict,
-                                **receipt_failure,
-                            }
-                        )
+                    finalization_workers = capacity.offline_width(len(trials), comparison_workers) if complete else 1
+                    summary["trials"].extend(finalize_trials(
+                        trials, report, wave / report["evidence_directory"] if complete else None,
+                        points, original, began=began, verify_seconds=verify_s, batch=wave.name,
+                        complete=complete, workers=finalization_workers,
+                    ))
                     summary["waves"].append(
                         {
                             "trials": len(trials),
                             "verification_complete": complete,
+                            "finalization_workers": finalization_workers,
                             **timings,
                             "checks_and_receipts_seconds": time.monotonic() - verify_start - verify_s,
                             "verification_seconds": verify_s,

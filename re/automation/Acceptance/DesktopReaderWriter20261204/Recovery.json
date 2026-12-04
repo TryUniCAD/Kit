@@ -1,0 +1,788 @@
+{
+  "audit_runtime_revision": "ed53477cdcc08113f14a463c6f22b90306f8a6e0",
+  "audit_script_sha256": "a7beb729658d646c7186e567efde8e9b3c9e6126fc5d286f52ff891e50ec7e36",
+  "author_evidence_sha256": "e3445d4dea54e19ea538dd18f09c8cc95cb3d2b47f3381209043523535cd35fd",
+  "full_audit_sha256": "e7a196cb8c00606fa4b7fdaa78579ee0e8afd1e64b8e9447025e422172047b7d",
+  "historical_batch_result_sha256": "6d993c2494f13a92f6ebebba22ace588c39ddf3561d89c3ec60fbc1d64c55c72",
+  "historical_control_hashes": [
+    {
+      "lifetime": "d862db473c97fddbe82459e4ab023b9253d8b7250fb9a4b68d6a98b43e3486aa",
+      "receipt": "7912d3d80fd27c5a915c9463b60d045cc1aff0099f38767709789c772130944d",
+      "request": "20befe7131fc05be63175aeb533fa38a92e0b9db783f400b82444c1329a595c7",
+      "worker": "41df8ca8e552b437dbfad94e73ea2ff622cde8f27c417efdd57e67f5c52e4488"
+    },
+    {
+      "lifetime": "168f7b8c18bb6eb300796a1ea4cb119fd0839db484983affa1238271880c8410",
+      "receipt": "00fca245d9eb43691b6a66b6320afcf48034a9261f9520268dc06a31636c514f",
+      "request": "d80a0eff0f3aa22aafbb8d3bd34bb245ff09c0561f2893846b7ac30f56520251",
+      "worker": "c8821ab12e391947e8b8b5a0db225036714e3465755545a3acb2118a147c43c1"
+    }
+  ],
+  "historical_corpus_sha256": "76962ffdffd9e3f2826bd4b7a1b91dab41cf699d1ddb30297d3854e6b2a41597",
+  "historical_native_report_sha256": "8d1291ac9e55ae5773e69be010bb674c16118deae23263392da81f981fda7a14",
+  "historical_revision": "51e724b6ce8c33a9614b5dbeb3532a530959c6ac",
+  "historical_run_status": "failed",
+  "historical_timed_pass": false,
+  "original_author_files": 96,
+  "original_native_cases": 192,
+  "original_saved_edits": 192,
+  "prior_exact_reopens": 132,
+  "repair_manifest_sha256": "e72771feb39c326aaf48b4881c4c7255984502185acaafa59188cd541f2a4299",
+  "residual_reopens": 60,
+  "schema": "kit.sw2026.interrupted-campaign-audit.v1",
+  "selector_script_sha256": "fcd73be5442eed1dcf01962ef56a5bc7a63dcb1cc8a8feb91445b7c11976bf0f",
+  "status": "audited_complete",
+  "supplemental_control_hashes": [
+    {
+      "lifetime": "7f204751565a72daa23b7e1bf875d31549ff0694cfb050c5c7b7b4274e64170e",
+      "receipt": "f30f581331b0441742168c798c1c67cd008891b7a6a67af05b7b5c8d4be8f92f",
+      "request": "e703532889e2e851155323648aae96249a84b0f7f733a25137833b7d9ba90b80",
+      "worker": "03f525d5de79671481873c31a66b0c302933ee7781bb364c613987684c1b8a34"
+    },
+    {
+      "lifetime": "d143bb2b4d13380acefa22e461f914f804db617f474f27898680eb863cb02312",
+      "receipt": "3dd94ed29f7014b773a80b8277b430fb4c5ed0491eafc4645cd6825c71b7ce93",
+      "request": "8ba1f7df1b5240f264d28575d9863f3a9b9a74379b5cc86b658c46cae70aa871",
+      "worker": "24dbf1da74538ca2bcc0dca3c54ea4d5e58e24fa4d78a7e0d269649a992c8285"
+    }
+  ],
+  "supplemental_elapsed_seconds": 270.48579889995744,
+  "supplemental_exact_reopens": 60,
+  "supplemental_failed_groups": 0,
+  "supplemental_files_per_group": 4,
+  "supplemental_groups": 15,
+  "supplemental_native_report_sha256": "1ca39099b4c22c5a83e6e6317fa26320d1ad6179c442eb41941b5b19d0885926",
+  "supplemental_native_verified": 60,
+  "supplemental_retries": 0,
+  "supplemental_script_sha256": "f69f5a4747aaada5ab70d95b10273897b9469df18f54ee388601b8b99e08cd74",
+  "supplemental_sdk_verified": 60,
+  "supplemental_source_revision": "ed53477cdcc08113f14a463c6f22b90306f8a6e0",
+  "supplemental_workers": 2,
+  "trial_outcomes": {
+    "passed": 48
+  },
+  "trial_target": 48,
+  "trials": [
+    {
+      "case_records_sha256": "cd37284f0217466518463c3c2a2bbf1840646cd24e77559b9d98ace8a2327879",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 2.37,
+      "status": "passed",
+      "trial": 1,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "5c9288809485338f602f714c522a90916d1ebc16926891d3513f2646ef57de3e"
+    },
+    {
+      "case_records_sha256": "7bde1b69c9ff1a5f314a8322ea8792e87b3d3b2c326d45ddb089ab56ff4b8530",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 3.83,
+      "status": "passed",
+      "trial": 2,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "1f05eeee626bbfa464bd1dbf60267013d9fd9b887c8fe1676584a1a209792ca0"
+    },
+    {
+      "case_records_sha256": "38f1be0cc0d2e69cbba3010b6001433b41b9c91e7740e9f75d4400140aec940b",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 5.29,
+      "status": "passed",
+      "trial": 3,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "3ac127ceb6351600c2243ddd0befb954a4fcefe82c6e3aae9ee70f9e0236bb7f"
+    },
+    {
+      "case_records_sha256": "e458977ad38a796ad7028bb6822ff6cc1a71bda0e37da344934ac427ba3f0ac7",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 7.61,
+      "status": "passed",
+      "trial": 4,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "fee0775eff68d52061f763078dc10956ca5787996776bb4ae700f8248a679d98"
+    },
+    {
+      "case_records_sha256": "e4d3d0d65a78c32ad3886c7494ce035f06a45296ccc03f6174d667e2e29dedb2",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 11.47,
+      "status": "passed",
+      "trial": 5,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "ba751224fac6bd37c46201087f884f5380f8fb573f091a6f718e4ecbb2cf154c"
+    },
+    {
+      "case_records_sha256": "dd350de8e67fd5fb6aca3ae5ae936aa7ed489475998fc9be4a67f04658df87d2",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 13.93,
+      "status": "passed",
+      "trial": 6,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "7945b0a9c6af6a476c15b8dad3e5cf6c6d3e17ebec34fd878cd3c9db69d097b5"
+    },
+    {
+      "case_records_sha256": "3bbf8402b7e9bf2d79bb1d79515281f1444ac4c98d1e2b9e6c9cd6e2c0b4a678",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 17.89,
+      "status": "passed",
+      "trial": 7,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "040b8bf5c7f7aab17c97bbf20222cc1859a5d3d3c3d66055d9c1471e21b0b4f3"
+    },
+    {
+      "case_records_sha256": "a317ebb6e2c76f3d849e194161324a911bf4846e90715ca1d1d71d686bd80b7f",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 23.41,
+      "status": "passed",
+      "trial": 8,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "89ead02379f6c3db8e45e330939089a2b65a6b5d7dfdd7ff3620cd1e7a6b0284"
+    },
+    {
+      "case_records_sha256": "7849df8b5154cc18efbe6866c29b0ec86b899784d375b8a93242ca278a26591f",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 31.67,
+      "status": "passed",
+      "trial": 9,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "146d94d4779f72f0ca6469636a0c9cb54a250752191871a7ff1d1897368b53db"
+    },
+    {
+      "case_records_sha256": "c7bc70616598d7abfc9f9cd92f4da94e4f4da154ee61c4a2a629253a2333a1c2",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 43.19,
+      "status": "passed",
+      "trial": 10,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "49ef404adc18e6dcd60c77fba4b972eb548efd01d087fe5c511de9ed84dd6e6c"
+    },
+    {
+      "case_records_sha256": "b39b20e3d429a52574b655b59658b92479e514a749b8d75c7497174754e44236",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 2.37,
+      "status": "passed",
+      "trial": 11,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "8b10cfcf613c11bf4e203f3b32fe0e9f7451ecb5897dcbad9fac9258869e604d"
+    },
+    {
+      "case_records_sha256": "0c00bb9851868fbb7192b11c2ebbcf8006592430306c72c9e888e717b36d50f1",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 3.83,
+      "status": "passed",
+      "trial": 12,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "47d4df29f658c31bafc5063d6733e2548142900121b7b6bf93fd0ab6f9f464f9"
+    },
+    {
+      "case_records_sha256": "98441bf0102364febde6a62db87858ca5b188f41242a4375e0bf8d1efd0480c7",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 5.29,
+      "status": "passed",
+      "trial": 13,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "842d5a10ae3f38fb51fe11f8546c52d38961a07ef33454fe291bd9d250041432"
+    },
+    {
+      "case_records_sha256": "93c06e8c2b31e5230046cd59e88b8748a8e3af172c4447c484b22c63702a316f",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 7.61,
+      "status": "passed",
+      "trial": 14,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "6d9cfaf8ad2b7e859597862d6d966560124032b47837f97f20a8d925aedae61c"
+    },
+    {
+      "case_records_sha256": "0b1fe23e010d91450bc6bd23a9182fcb3e711eb1d728ce50853d11cc657b048d",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 11.47,
+      "status": "passed",
+      "trial": 15,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "ab8d105454e19068a47ac6e49a92af39507d44c7e9213f9b505beb6b7f5a0a28"
+    },
+    {
+      "case_records_sha256": "732a600d69bfcad70d25111cb7b60ba4275efaa88375c21154d66f33d2488f9b",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 13.93,
+      "status": "passed",
+      "trial": 16,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "bf880e3de93c89ac969ce13687495de0152bef652364b7eb7060035a7f87e48d"
+    },
+    {
+      "case_records_sha256": "2a5cab9b32f96fbbe262e6ba69d07631fa9de11f1efb3d58baa19b863fcc78a0",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 17.89,
+      "status": "passed",
+      "trial": 17,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "02531acacee1d1f02a0fb2b8694911c958d33829513369156c42cd3a9611b724"
+    },
+    {
+      "case_records_sha256": "955f00e53a766936aa3fff4b4d489968933f03df911f73745eb4bd3251cf415d",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 23.41,
+      "status": "passed",
+      "trial": 18,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "9eef8083cf4671d51a8b3b9ce8f0ec37a5af198efb21fc7fad4e3a16a2618ba3"
+    },
+    {
+      "case_records_sha256": "acd329efa7905eb218fcde2363445765c4661e6beb266fda8dcfa94e779a07ef",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 31.67,
+      "status": "passed",
+      "trial": 19,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "a9ed7d273ac344b68a461b9344708a25ac23fd5a94a65a8d07302922a8b09854"
+    },
+    {
+      "case_records_sha256": "f1996b275b8f9b64ec4f0e17cb579e842bd9d74b2540bde98874be0ab1d695eb",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 43.19,
+      "status": "passed",
+      "trial": 20,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "4ce1fd2e1ece665edb673345016e2f3155b35c37440b8768bf980a63200f1004"
+    },
+    {
+      "case_records_sha256": "28ddcef5060b68c39fb1ec6debdde1921d4a453cb59e6c9f75f2029a88218e9d",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 2.37,
+      "status": "passed",
+      "trial": 21,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "9bca01285f8076144d05d0969e17e8b483e7a3490dae14efeb723d9b98b19df3"
+    },
+    {
+      "case_records_sha256": "fbed494bfff04279058864d2a978186827441d3d433e65ef0ee9454f350eea03",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 3.83,
+      "status": "passed",
+      "trial": 22,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "4a1d2b6940a5bd85e0e6647160b591b4d86bd99553ee8a8e8a92f943f43012b3"
+    },
+    {
+      "case_records_sha256": "ec061f806230b5eb17385c66784a3740b07432fca3b329885e262a4311d1d315",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 5.29,
+      "status": "passed",
+      "trial": 23,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "d2d65e4312f1636ab90ecbc3cb857d4ec1243dbf9f517c177718a890f861281d"
+    },
+    {
+      "case_records_sha256": "13f92a56b8224323dfad40c6fdda9634ff87644d3a11f27337f15a61b82bd6e9",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 7.61,
+      "status": "passed",
+      "trial": 24,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "305dadd62870a74f678ccc48266c95047b7c33a7f1e7816f8b8af15971928d07"
+    },
+    {
+      "case_records_sha256": "ed78136b65185317f329dfa8c0cbf851cf32632551f265283171bc1634d06e13",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 11.47,
+      "status": "passed",
+      "trial": 25,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "0c8b47df1ed4eeb65623588413e74f321617b51a66b1a903f45ac98dbb8ef821"
+    },
+    {
+      "case_records_sha256": "b5539cc0c639b99b534ebe27347f21cbf2d6b7a0e70e581cd2acc1a4982810e0",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 13.93,
+      "status": "passed",
+      "trial": 26,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "52bd95d09acac4c98ac88a67322397a7d1f317bc4792342d8f995e22f5826ff1"
+    },
+    {
+      "case_records_sha256": "5cb222b12c07eab01484c31a81a7d00c3cb2d81b6ccdfef0367a1c9838654c5a",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 17.89,
+      "status": "passed",
+      "trial": 27,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "5ae30971d1fe4eea2bf95205130bd71b081be3b21d348cc4bbcc67ddbcce4d4e"
+    },
+    {
+      "case_records_sha256": "f10275614c2fa9651d6ae6cc3e606c4cf6c07cb440dfa7fc4fe3ef1927fd6527",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 23.41,
+      "status": "passed",
+      "trial": 28,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "48fbdb182a19cdf412e2d3d3c59bf59d1930264abcb3af045b92de22749b558e"
+    },
+    {
+      "case_records_sha256": "5955c83a2f535ee0fdbdec6df24089486caf259e8b2aa3e02c5b8cf00cd40c0f",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 31.67,
+      "status": "passed",
+      "trial": 29,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "e3b486dd85ab7de1c1398b33e3f9a93a17bcf69afe78328bb29d7bb063463bbe"
+    },
+    {
+      "case_records_sha256": "4650dc1371d9a0283f95b0df7e3e81fa6c5c82a36c87ccb666ec937997355346",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 43.19,
+      "status": "passed",
+      "trial": 30,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "c0bdbca49202a5290332d5d1658cf1f738f74877bd8bee095d8393534c694abf"
+    },
+    {
+      "case_records_sha256": "625a580a5cdba9a2e87a5c48066d4b3bd588dbf3ce5efb8d6d051a3e2a880c6b",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 2.37,
+      "status": "passed",
+      "trial": 31,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "40a215677970343727fe5624196ed4bdc18a1880bb7a252b34ac60b0abdd2343"
+    },
+    {
+      "case_records_sha256": "a8e62ac00ae6d3007bcc1e3892d04f272961ea125984fe6cedaac9b492e1a7b7",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 3.83,
+      "status": "passed",
+      "trial": 32,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "568fa8d6e44e115d64f80f7b70a085fba06e3f574bd41466c016390eb137d257"
+    },
+    {
+      "case_records_sha256": "9551ec1edf0e6049c68c424379f476b9b1875abb674686b9562bff64efed91e0",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 5.29,
+      "status": "passed",
+      "trial": 33,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "a92b9d1ab195e8555b7c1d8814562ee156ab9a0678da2859ecc4a327fa9eaef1"
+    },
+    {
+      "case_records_sha256": "a5b5492dbd18035afd8a9d9b9c7b43e57842998b4943d80360c2a1dcaa0eff9a",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 7.61,
+      "status": "passed",
+      "trial": 34,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "9a2dfad83a83c945314858ed5708f3dadb8a76ddb7bacf2b2be801d25cc25eb4"
+    },
+    {
+      "case_records_sha256": "bc57fbeee4c12ccfcab9a92923c6f09dc2d3790605b3d9e9cfec5de2be8d4a96",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 11.47,
+      "status": "passed",
+      "trial": 35,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "3c729338830afab302611736219ef03045140d2c58db70363fc263e8fdfd782e"
+    },
+    {
+      "case_records_sha256": "591e609c74feb24a810f61f37b4e3344871cc376afe244b3d2356189615d9b82",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 13.93,
+      "status": "passed",
+      "trial": 36,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "8d719f832b7f50752c35c13ce714c93da74e7ae5129776376ea0f83430123d15"
+    },
+    {
+      "case_records_sha256": "f8487824f9ab379f2862b95e563824cd699221dfb609191ff4e61b2ef6b8e9eb",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 17.89,
+      "status": "passed",
+      "trial": 37,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "c777b022e2fc9ad2f75f8d52594e9b2d330150aeb7caa1395bc4f4a0fbb76bd3"
+    },
+    {
+      "case_records_sha256": "8a5e9dd658078026618ae3ae4764acce469e5c01f7fdf2817f83b4e284ff52e3",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 23.41,
+      "status": "passed",
+      "trial": 38,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "4d7f00f60e8031ff436cc88fcc9b6601fcb53c0ce8ebeec95efbf5f370977014"
+    },
+    {
+      "case_records_sha256": "2400b858c2d282c41beb22db1223619fba76036c7e445c8eeb307058b7694e51",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 31.67,
+      "status": "passed",
+      "trial": 39,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "1f25517e25051ce30d8245872b1164d6236ddfedbccff6c501c29cdfbb61696f"
+    },
+    {
+      "case_records_sha256": "9423ce79f258260bcc0e76433d258dbbbadd3aa28312176fa6d3b7d86ba44150",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 43.19,
+      "status": "passed",
+      "trial": 40,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "7b09458a3e5445c80fe8cf5fb2d2fe97fea2fbc5884ba2a20cbfe7e60be92a20"
+    },
+    {
+      "case_records_sha256": "2cae1def01da5bfd5995b6184002ef0e6217a95154b9436d342d34ee6210428c",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 2.37,
+      "status": "passed",
+      "trial": 41,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "f732e139cdd7dd258df68184792051b6855be9bbde55d9412eadf9cd7d041cb4"
+    },
+    {
+      "case_records_sha256": "3e46876eacae5261f7232ccd3193be4ed7bad548b39215715a56bbbc60238b8c",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 3.83,
+      "status": "passed",
+      "trial": 42,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "121cd2a783bb4b78c03cb8da1dc72b3769fe94c658dea4dffde375ecfe3b67b3"
+    },
+    {
+      "case_records_sha256": "0279f8412bbee1c410d3aa93e9c5712908f1b66ab776ae3654fb0db6ca95034c",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 5.29,
+      "status": "passed",
+      "trial": 43,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "fb19f4708716a16672dc7fe0ab8f5fb2873faab7a46b571703c1e9864f83530c"
+    },
+    {
+      "case_records_sha256": "3a98245b43194687b27933da0905b80a0a531e7f61687c1b2660513eb675212c",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 7.61,
+      "status": "passed",
+      "trial": 44,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "b32a439b754ba176eb5cc516d000ff2a87f089b6e363e797c6a91e031ce2411f"
+    },
+    {
+      "case_records_sha256": "c08408ecf0ba28361de774e8ba135a1a884f5b9239556cfde9fa71096bac9590",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 11.47,
+      "status": "passed",
+      "trial": 45,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "f439dc4eb3dc1e7cc77aebef1256a6f0cd2c018527c668c7770a1a0a1eab3682"
+    },
+    {
+      "case_records_sha256": "b4b1a45bd4fb369b1ce4ba36b66e3c486a0383834980bb8831add9c191b720b0",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 13.93,
+      "status": "passed",
+      "trial": 46,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "97a477a90a4aacd6ed1a37ee6e695fb88e3822e0bdfdb38a9f3aa3bcd8917924"
+    },
+    {
+      "case_records_sha256": "609126f99063ad61f3169b3372be37e4751e872c951c12f1532b687a410f58a2",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 17.89,
+      "status": "passed",
+      "trial": 47,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "74e779c1254960cd762eba7780228d2ca86ca5de2a048e8101f3f6b34070ea07"
+    },
+    {
+      "case_records_sha256": "09b414630d33c6cab59dea20036e0db367d238236c9836d2ecacbb2672758951",
+      "case_verdicts": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "cases": 4,
+      "depth_mm": 23.41,
+      "status": "passed",
+      "trial": 48,
+      "writer_byte_replay": "passed",
+      "writer_manifest_sha256": "59a80886bf50ad2ca7e551afaa68ce6c148709af56b9cfb3e95e21fa7376bb22"
+    }
+  ],
+  "unresolved_fresh_observations": []
+}
