@@ -41,3 +41,6 @@ Thirteen controlled process checks passed for admission, independent verificatio
 Two restart checks passed for exact failure evidence, healthy sibling salvage and witness tamper refusal.
 The offline process check passed for worker reuse, exact regenerated candidates, corruption refusal, malformed replies and worker exit.
 These checks used disposable processes without SOLIDWORKS. Matched licensed timing remains pending.
+
+The stacked branch restores the accepted main-branch PR CodeQL workflow and registers its existing checks.
+This preserves the current hosted security gate on this integration base.

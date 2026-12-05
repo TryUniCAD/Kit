@@ -1680,7 +1680,7 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 
 Codex owns native trial failure prevention on `codex/trial-pipeline-redesign`.
 This scope depends on the [programme integration revision](https://github.com/TryUniCAD/Kit/commit/28c81c8b55f8a66097140d5c39d83d046505ddeb), owned-process verification and the licensed desktop.
-Delivery is a separate stacked PR.
+Delivery is [PR #523](https://github.com/TryUniCAD/Kit/pull/523), stacked on the programme integration prerequisite.
 Exit requires process-boundary failure and recovery evidence, hosted CI and configured review, and a matched native comparison with owned exits.
 The [reliability change](../../Changes/Research/Encoder/Desktop/DesktopTrialFailurePrevention.md) records the current boundaries and evidence.
 
