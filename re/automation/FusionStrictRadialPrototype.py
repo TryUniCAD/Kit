@@ -18,6 +18,7 @@ from FusionCircularDimensionEvidence import (
     ROOT,
 )
 from FusionRadialMutation import mutation_archive
+from LegacyEvidence.Vocabulary import legacy_vocabulary
 from PairedCaptureIntake import GitSnapshot, require, sha256
 from convert.Formats.Fusion.DocumentCodec.ReadDocument import ReadDocument
 from convert.Formats.Fusion.EntityCodec.Model.ValueSeries import ValueSeries
@@ -309,6 +310,7 @@ def stock_reads(inputs):
             "Previously accepted strict circle lost its unconstrained sketch",
         )
         legacy = json.loads(doc.to_json(indent=None))
+        legacy["metadata"]["fusion.native_state"]["model"] = legacy_vocabulary(legacy["metadata"]["fusion.native_state"]["model"])
         for feature in legacy["feature_timeline"]["$tuple"]:
             require(feature.pop("output_body_ids") == {"$tuple": []}, "Legacy feature gained output body ownership")
         digest = sha256(json.dumps(legacy, sort_keys=True, ensure_ascii=False).encode("utf-8"))

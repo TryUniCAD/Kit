@@ -37,6 +37,21 @@ function ReadWorkflows(IsQueue, NativeCount) {
       }
       if (IsQueue && Name === ShardMatrix)
         return [1, 2, 3].map((Index) => `Test suite / Shard (${Index})`);
+      if (
+        Name.includes("${{ matrix.language }}") &&
+        File === "CodeqlPullRequest.yml"
+      ) {
+        const Languages =
+          Block.match(/^\s+language: \[([^\]]+)\]/m)?.[1]
+            ?.split(",")
+            .map((Value) => Value.trim()) ??
+          [...Block.matchAll(/^\s+- language: ([\w-]+)$/gm)].map(
+            ([, Value]) => Value,
+          );
+        return Languages.map((Language) =>
+          Name.replace("${{ matrix.language }}", Language),
+        );
+      }
       if (!IsQueue || Name !== Matrix) return [Name];
       return [...Block.matchAll(/^\s+- language: ([\w-]+)$/gm)].map(
         ([, Language]) => `Analyze ${Language}`,

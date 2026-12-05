@@ -1,0 +1,351 @@
+{
+  "reader_change_revision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "observed_revision": "7afadc36603e037e29af6fd5a5bd5e1e18fa4f8a",
+  "baseline_revision": "9af5672130f74d1c507e0e1d1a76455fff4624f0",
+  "baseline_manifest_sha256": "4cc8fb707641ecde29a04b5dafa1ecbf7e706a839550a4af3b8807d19b64d4e2",
+  "observed_manifest_sha256": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "transitions": [
+    {
+      "actual": {
+        "git_blob": "168abcca18388bb9724380afda0c852affae60cf",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-d696a14d5f0b/scale_holdout.f3d",
+        "reader_mode": "partial",
+        "sha256": "30863518ee8fc889e1f08a57c5b2a50d04806f45a0841713249af155c9ec6735",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "168abcca18388bb9724380afda0c852affae60cf",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-d696a14d5f0b/scale_holdout.f3d",
+        "reader_mode": "partial",
+        "sha256": "30863518ee8fc889e1f08a57c5b2a50d04806f45a0841713249af155c9ec6735",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 282"
+      },
+      "path": "re/Fusion/Study/bodymodes-d696a14d5f0b/scale_holdout.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "d871ebc66b730bbe684a14d7bd50296a8960b6a5",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/scale_nonuniform.f3d",
+        "reader_mode": "partial",
+        "sha256": "31974211d9b6ff0ec899c208f04ba57a1a84ca405b04b58eac7d969164ea74cb",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "d871ebc66b730bbe684a14d7bd50296a8960b6a5",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/scale_nonuniform.f3d",
+        "reader_mode": "partial",
+        "sha256": "31974211d9b6ff0ec899c208f04ba57a1a84ca405b04b58eac7d969164ea74cb",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 282"
+      },
+      "path": "re/Fusion/Study/bodymodes-df9b7113539f/scale_nonuniform.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "8f574c2b94e5218cff75c2b1bfecd6a13733ce65",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/scale_uniform.f3d",
+        "reader_mode": "partial",
+        "sha256": "98a75221dd3b44c233f2e7feb142d25042340863030152e5a4b87b23d233ad04",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "8f574c2b94e5218cff75c2b1bfecd6a13733ce65",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/scale_uniform.f3d",
+        "reader_mode": "partial",
+        "sha256": "98a75221dd3b44c233f2e7feb142d25042340863030152e5a4b87b23d233ad04",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 282"
+      },
+      "path": "re/Fusion/Study/bodymodes-df9b7113539f/scale_uniform.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "2685bd1df5e9a48d19bbf85c7fae75c55b559671",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodyselections-62e42366c722/scale_two_bodies_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "102cd32ea5fd1322f8cd404928d91004bbfed0169ec315c6c460c8a9cc42c30d",
+        "strict_rejection": "Native Scale requires exactly sketch extrusion scale history"
+      },
+      "expected": {
+        "git_blob": "2685bd1df5e9a48d19bbf85c7fae75c55b559671",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodyselections-62e42366c722/scale_two_bodies_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "102cd32ea5fd1322f8cd404928d91004bbfed0169ec315c6c460c8a9cc42c30d",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 389"
+      },
+      "path": "re/Fusion/Study/bodyselections-62e42366c722/scale_two_bodies_point.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "cc97c31d2b44916f0091018bd2ba45d608ae3ea4",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/moretools-88a2cd6cad0b/MoveRotate.f3d",
+        "reader_mode": "partial",
+        "sha256": "659682467fe1a10a6f5047f659e9bee05957f31147f47767de65b1e06ea75472",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "cc97c31d2b44916f0091018bd2ba45d608ae3ea4",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/moretools-88a2cd6cad0b/MoveRotate.f3d",
+        "reader_mode": "partial",
+        "sha256": "659682467fe1a10a6f5047f659e9bee05957f31147f47767de65b1e06ea75472",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/moretools-88a2cd6cad0b/MoveRotate.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "1400cc0b0a7a7e5246c8e37a084eb0ffcb224446",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/moretools-88a2cd6cad0b/MoveTranslate.f3d",
+        "reader_mode": "partial",
+        "sha256": "234c894fefe189a544ac60e09a01cafc7ff9e6d13db12a68eaafc4b60a7ae9c0",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "1400cc0b0a7a7e5246c8e37a084eb0ffcb224446",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/moretools-88a2cd6cad0b/MoveTranslate.f3d",
+        "reader_mode": "partial",
+        "sha256": "234c894fefe189a544ac60e09a01cafc7ff9e6d13db12a68eaafc4b60a7ae9c0",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/moretools-88a2cd6cad0b/MoveTranslate.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "8f3ac4f39bde3de019b9843ef0f1ed7be703bce8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-0dd2f72dd9a7/point_to_position_component.f3d",
+        "reader_mode": "partial",
+        "sha256": "f899e389a68d20496dfce5bb2a291880518b0199cc659b38244720ca4ceff648",
+        "strict_rejection": "Native Move requires exactly sketch extrusion move history"
+      },
+      "expected": {
+        "git_blob": "8f3ac4f39bde3de019b9843ef0f1ed7be703bce8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-0dd2f72dd9a7/point_to_position_component.f3d",
+        "reader_mode": "partial",
+        "sha256": "f899e389a68d20496dfce5bb2a291880518b0199cc659b38244720ca4ceff648",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/movemodes-0dd2f72dd9a7/point_to_position_component.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "058f74adca52b780e81140fcdae27ba31879e6eb",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/along_axis.f3d",
+        "reader_mode": "partial",
+        "sha256": "1d37b40e5640e6ddf489e25b54f95bc78d663b8e7c8d1bf5079259dace50f921",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "058f74adca52b780e81140fcdae27ba31879e6eb",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/along_axis.f3d",
+        "reader_mode": "partial",
+        "sha256": "1d37b40e5640e6ddf489e25b54f95bc78d663b8e7c8d1bf5079259dace50f921",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/movemodes-34cba3ced135/along_axis.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "a2cbe8ff413a5dc4d424ee7a47b8782f1c8074a8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/along_sketch_line.f3d",
+        "reader_mode": "partial",
+        "sha256": "75c87fefb4a59c6e39536a23a62725d507f9a3b124e95de373e7bbe57ce6b8e1",
+        "strict_rejection": "Native Move requires exactly sketch extrusion move history"
+      },
+      "expected": {
+        "git_blob": "a2cbe8ff413a5dc4d424ee7a47b8782f1c8074a8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/along_sketch_line.f3d",
+        "reader_mode": "partial",
+        "sha256": "75c87fefb4a59c6e39536a23a62725d507f9a3b124e95de373e7bbe57ce6b8e1",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/movemodes-34cba3ced135/along_sketch_line.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "0f583d1afb2cdbdb42b6602268f2a11b884ae398",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/free.f3d",
+        "reader_mode": "partial",
+        "sha256": "c5c7a86e3488631aa659a7e402484648818c375fd510998f1dc151a8c3767f1d",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "0f583d1afb2cdbdb42b6602268f2a11b884ae398",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/free.f3d",
+        "reader_mode": "partial",
+        "sha256": "c5c7a86e3488631aa659a7e402484648818c375fd510998f1dc151a8c3767f1d",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/movemodes-34cba3ced135/free.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "73eca190b808b5162349b40f9b441f1df35330be",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/rotate_axis.f3d",
+        "reader_mode": "partial",
+        "sha256": "ca387dc61794fe8ed0b04427aae2696b7b708539bf75190a1f2fa646ee1a6d0f",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "73eca190b808b5162349b40f9b441f1df35330be",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/rotate_axis.f3d",
+        "reader_mode": "partial",
+        "sha256": "ca387dc61794fe8ed0b04427aae2696b7b708539bf75190a1f2fa646ee1a6d0f",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/movemodes-34cba3ced135/rotate_axis.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "58b147ce1ef4e53e0a36604b65e1f714e350049f",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/xyz_design.f3d",
+        "reader_mode": "partial",
+        "sha256": "5f1982aedf593c21d92371316b6ed025a8f722e6f04174811ffd540e3557a6a0",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "58b147ce1ef4e53e0a36604b65e1f714e350049f",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/xyz_design.f3d",
+        "reader_mode": "partial",
+        "sha256": "5f1982aedf593c21d92371316b6ed025a8f722e6f04174811ffd540e3557a6a0",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/movemodes-34cba3ced135/xyz_design.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "f05db125b3ab3a9a4cc4352f15f53b0bc8b65fa8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/namedvertexprobe-8d81619f74e6/scale_rational_vertex2.f3d",
+        "reader_mode": "partial",
+        "sha256": "0e190763e2f2d78e4453f8409d08c2afbb1648905620cb2d81503f470fc8c1ff",
+        "strict_rejection": "Native Scale requires exactly sketch extrusion scale history"
+      },
+      "expected": {
+        "git_blob": "f05db125b3ab3a9a4cc4352f15f53b0bc8b65fa8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/namedvertexprobe-8d81619f74e6/scale_rational_vertex2.f3d",
+        "reader_mode": "partial",
+        "sha256": "0e190763e2f2d78e4453f8409d08c2afbb1648905620cb2d81503f470fc8c1ff",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 405"
+      },
+      "path": "re/Fusion/Study/namedvertexprobe-8d81619f74e6/scale_rational_vertex2.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "15f6141f398e34dba22c33b4e6923a6060a1fb84",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/remainingbodyinputs-7b3357274e85/scale_two_sketches.f3d",
+        "reader_mode": "partial",
+        "sha256": "6be48a43ffb8f056fb1c1b288b0c96094397d8cad3eb012277d131c50c6dcc8f",
+        "strict_rejection": "Native Scale requires exactly sketch extrusion scale history"
+      },
+      "expected": {
+        "git_blob": "15f6141f398e34dba22c33b4e6923a6060a1fb84",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/remainingbodyinputs-7b3357274e85/scale_two_sketches.f3d",
+        "reader_mode": "partial",
+        "sha256": "6be48a43ffb8f056fb1c1b288b0c96094397d8cad3eb012277d131c50c6dcc8f",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 301"
+      },
+      "path": "re/Fusion/Study/remainingbodyinputs-7b3357274e85/scale_two_sketches.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "12ce22f173ad8074860a0c9e93b835ff73de160e",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_construction_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "df4dd93a0da0fa957d92e9c2fe90fd0eab1ac9b3bc8d23272da3fd9d098a0957",
+        "strict_rejection": "Native Scale requires exactly sketch extrusion scale history"
+      },
+      "expected": {
+        "git_blob": "12ce22f173ad8074860a0c9e93b835ff73de160e",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_construction_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "df4dd93a0da0fa957d92e9c2fe90fd0eab1ac9b3bc8d23272da3fd9d098a0957",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 340"
+      },
+      "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_construction_point.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "9c189e967078a588f9630e2e8b794b2784a65a4c",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_sketch.f3d",
+        "reader_mode": "partial",
+        "sha256": "4358cdf17df0801ee70c9ea23b83143c45be2c85ff3b355231c5c1f4d3929232",
+        "strict_rejection": "Native Scale requires exactly sketch extrusion scale history"
+      },
+      "expected": {
+        "git_blob": "9c189e967078a588f9630e2e8b794b2784a65a4c",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_sketch.f3d",
+        "reader_mode": "partial",
+        "sha256": "4358cdf17df0801ee70c9ea23b83143c45be2c85ff3b355231c5c1f4d3929232",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 255"
+      },
+      "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_sketch.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "53469f1fa9699f8a1b5cd91ab6406010610a0ece",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_vertex.f3d",
+        "reader_mode": "partial",
+        "sha256": "8df1c9bb14b658b445ef3e69d73403046a061d63aef7fc90b54fa163861d3c22",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "53469f1fa9699f8a1b5cd91ab6406010610a0ece",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_vertex.f3d",
+        "reader_mode": "partial",
+        "sha256": "8df1c9bb14b658b445ef3e69d73403046a061d63aef7fc90b54fa163861d3c22",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 294"
+      },
+      "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_vertex.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "4a52baeb7f261c81c6f3f44e4ac7af5652fea514",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/tools-fda3948848f4/Scale.f3d",
+        "reader_mode": "partial",
+        "sha256": "49a726d8dfa9590ba350ac13fe823bf1368d1dc31b4a5a5653de47aeb1b35646",
+        "strict_rejection": "Native Move seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "4a52baeb7f261c81c6f3f44e4ac7af5652fea514",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/tools-fda3948848f4/Scale.f3d",
+        "reader_mode": "partial",
+        "sha256": "49a726d8dfa9590ba350ac13fe823bf1368d1dc31b4a5a5653de47aeb1b35646",
+        "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 282"
+      },
+      "path": "re/Fusion/Study/tools-fda3948848f4/Scale.f3d"
+    }
+  ]
+}

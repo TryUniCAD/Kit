@@ -24,3 +24,7 @@ Integration with main `67b81dd9fd19eef4486f3d67e381efb38a5b3d75` retains
 the newer native-operation fields and their defaults while using the selected
 primary dimension for both depth and depth-copy ownership. Current-head CI,
 configured review and queue acceptance must verify the combined revision.
+
+## Merge follow-up
+
+The 5 December 2026 conflict repair preserves this task's planning claim and the independent desktop batch and CodeQL records from main. All planning views were regenerated from the reconciled sources. The reader implementation is identical to the existing PR head. Fresh hosted CI, configured review and native queue acceptance remain required.

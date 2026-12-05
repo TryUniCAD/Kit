@@ -1655,3 +1655,11 @@ claimed. [Evidence](../../../re/solidworks/DepthPrimary/Findings.md).
 Source `d46d3a1f89e4ef9be16467a118e569d6fd96f292` passed all applicable PR checks and configured approval [6195673795](https://github.com/TryUniCAD/Kit/pull/472#pullrequestreview-6195673795).
 The replay matches all 96 measured depths while retaining unproven general ownership and conversion requirements.
 The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
+
+## SOLIDWORKS desktop batch trials
+
+Use the [desktop batch command](../../Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md) to time native control builds, generation, independent edit-and-reopen checks, and handle-scoped force stops on the local Windows oracle.
+
+Use `--source-cache on` when trials decode identical input bytes in the same campaign. Use `--preparation-schedule streamed` to release each trial after both controls and both writer files are ready. The separate `--native-schedule` option controls editor and fresh-verifier overlap. [Cache measurements](../../Changes/Research/Encoder/Desktop/CampaignSourceDecodeReuse.md) · [Streamed preparation](../../Changes/Research/Encoder/Desktop/StreamedDesktopPreparation.md) · [Native scheduling results](../../Changes/Research/Encoder/Desktop/StaggeredDesktopVerification.md)
+
+Use `--record-recovery` on the original campaign to retain the evidence needed for a selective retry. A closed partial campaign can retry eligible transient failures in a fresh output directory. Each retried trial earns new native observations and both writer receipts. [Retained groups](../../Changes/Research/Encoder/Desktop/RetainedDesktopVerificationGroups.md) · [Retry command](../../Changes/Research/Encoder/Desktop/TargetedDesktopVerificationRetries.md)
