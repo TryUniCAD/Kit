@@ -1315,9 +1315,7 @@
       "TaskId": "CadMirrorStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking",
-          "Revision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
-          "Evidence": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json"
+          "Status": "checking"
         }
       }
     }

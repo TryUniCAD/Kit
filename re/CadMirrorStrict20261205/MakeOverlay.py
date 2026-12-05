@@ -1,5 +1,5 @@
 from pathlib import Path
-import shutil, difflib, json, lzma
+import shutil, difflib, lzma
 root=Path(__file__).resolve().parents[2]
 overlay=Path('/private/tmp/KitMirrorOverlay20261205')
 if not overlay.exists(): shutil.copytree(root/'src',overlay/'src',ignore=shutil.ignore_patterns('__pycache__'))

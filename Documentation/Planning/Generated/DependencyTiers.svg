@@ -366,7 +366,7 @@
 <text x="16" y="4204">CadHoleStrict20261205 · Strict bounded Fusion blind-hole reader</text>
 <text x="16" y="4218" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="1030.0" y="4193" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadHoleStrict20261205: Complete checked source intent/current-body/auxiliary projection; unused native holdouts tracked separately</title></rect>
-<text x="16" y="4240">CadMirrorStrict20261205 · Fusion body mirror reader</text>
+<text x="16" y="4240">CadMirrorStrict20261205 · Fusion mirror</text>
 <text x="16" y="4254" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="1100.0" y="4229" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadMirrorStrict20261205: All gates in source register</title></rect>
+<rect x="1100.0" y="4229" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadMirrorStrict20261205: See source</title></rect>
 </g></svg>

@@ -1,0 +1,35 @@
+{
+  "Task": "CadMirrorStrict20261205",
+  "FailedRevision": "a29ed9d4f92890166d0573637972d5fa71ef7f24",
+  "FailedRun": 47527600972,
+  "ReviewerJob": 145697508995,
+  "ConversionJob": 145697509192,
+  "FailedTests": [
+    "tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py::CheckPlanBudget",
+    "tests/Interchange/Document/DocumentTests.py::CheckRegistry",
+    "tests/Interchange/Compatibility/PythonCompatibilityTests.py::CheckRegistry"
+  ],
+  "Cause": {
+    "Planning": "159176 formatted bytes expanded to160312 with indent2 before fixture additions, exceeding unchanged160000 source cap",
+    "Registry": "Exact expected sets omitted the newly registered BoundMirror class"
+  },
+  "Repair": "Only mirror Links details moved losslessly into owning Register.LinksDetails; exact BoundMirror types added to both contract inventories; unused research overlay json import removed",
+  "CapsUnchanged": true,
+  "GeneratorUnchanged": true,
+  "OtherLinksRecordsUnchanged": true,
+  "OtherDependenciesUnchanged": true,
+  "FrozenImplementationRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+  "FrozenSourcePinsVerified": 4986,
+  "RegistryChecks": {
+    "passed": 2,
+    "seconds": 0.16,
+    "receipt": "RegistryResults.xml"
+  },
+  "CommittedBaselineProcess": "pending exact repair commit",
+  "PrecommitDiagnostic": "input_complete passed after compaction; synthetic padding failed because uncommitted task-label changes also changed diagrams relative to HEAD; rerun against committed corrected baseline required",
+  "FormattedLinksBytes": 158764,
+  "ExpandedLinksBytes": 159900,
+  "FixtureExpandedLinksBytes": 159973,
+  "NativeCalls": 0,
+  "ModelCalls": 0
+}

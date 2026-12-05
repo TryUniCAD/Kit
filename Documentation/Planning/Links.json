@@ -1184,9 +1184,7 @@
       "TaskId": "CadMirrorStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking",
-          "Revision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
-          "Evidence": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json"
+          "Status": "checking"
         }
       }
     }
@@ -2814,16 +2812,13 @@
     },
     {
       "Id": "CadMirrorStrict20261205",
-      "Name": "Fusion body mirror reader",
+      "Name": "Fusion mirror",
       "Status": "active",
       "Owner": "jdharcourt",
       "Area": "Research",
       "Source": "re/CadMirrorStrict20261205/Register.json",
       "Dependencies": ["CadHoleStrict20261205"],
-      "Exit": "All gates in source register",
-      "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
-      "Runner": "OpenAI",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515"
+      "Exit": "See source"
     }
   ],
   "Dependencies": {
