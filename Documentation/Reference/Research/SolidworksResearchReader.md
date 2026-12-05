@@ -171,4 +171,4 @@ It retains raw null termination metadata, required termination gaps in other fam
 The [bounded repair](../../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records real SDK/archive controls.
 This removes a manufactured diagnostic and establishes no new chamfer semantics, native writing or conversion acceptance.
 
-The [simple-hole diagnostic](../../Changes/Research/Readers/SimpleHoleDecoderCensus.md) records unchanged twenty-archive evidence. Duplicate D1 inch dimensions, through-all fields and high-precision metric circle binding remain unresolved; the diagnostic changes no production rule.
+The [simple-hole diagnostic](../../Changes/Research/Readers/Holes/SimpleHoleDecoderCensus.md) records unchanged twenty-archive evidence. Duplicate D1 inch dimensions, through-all fields and high-precision metric circle binding remain unresolved; the diagnostic changes no production rule.

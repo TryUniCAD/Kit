@@ -27,3 +27,7 @@ Partial: the physical grouping explains the current ambiguity, but the native st
 The existing capture/artifact, deterministic SDK and reader comparison pipeline supports this census and reproduction. REA MCP is absent in this chat; pinned rea-agents6.7.0 doctor reports missing Codex registration and missing Hopper/Ghidra analysis engines. No registration repair, engine install, vendor launch or configuration mutation was performed. Loader ownership proof is unavailable in this run; it must not be replaced by correlations. Full source inventory and portable semantics remain unfinished.
 
 [Published process proof](../../acceptance/SimpleHoleDecoder/ProcessProof.json) retains each source/neutral hash, source pin, exact current binder rosters, projection inventory and raw receipt hash. Original data remain in the read-only catalogue store.
+
+## Related pending circle receipts
+
+One separately verified pending circle case has five archives and275unresolved occurrences. Its immutable receipt census shares the broad inventory, native-only, property and acceptance groups, but contains no unresolved inch dimension marker. These receipts are a contrast control for the simple-hole name collision, not proof of repaired circle semantics. No additional SDK replay or native capture is claimed.

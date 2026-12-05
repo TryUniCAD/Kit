@@ -1817,4 +1817,5 @@ Dependencies: approved PR497 `fef053f7d7ff3f09fb457c9d734ae4b937fe6042`, immutab
 Delivery: [PR505](https://github.com/TryUniCAD/Kit/pull/505).
 Exit: revision-bound grouped census and deterministic reproduction, explicit missing loader capability, unchanged original receipts and unresolved status, current-head CI and configured approval. Decoder ownership and portable semantics remain unfinished.
 Evidence: 20 authenticated archives reproduce original neutral hashes and complete comparisons in 27.897s; 1,266 unresolved occurrences retained, no native jobs.
-[Diagnostic entry](../../Changes/Research/Readers/SimpleHoleDecoderCensus.md).
+[Diagnostic entry](../../Changes/Research/Readers/Holes/SimpleHoleDecoderCensus.md).
+Related pending-circle receipt census: one verified case/five archives retains 275 unresolved occurrences, with no inch ambiguity marker and no new SDK replay or native recapture.
