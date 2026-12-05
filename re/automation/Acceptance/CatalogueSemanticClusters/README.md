@@ -1,7 +1,7 @@
 # Catalogue unresolved clusters and reserved recipe modes
 
 Task `A08c-RecipeModeStatus` is active, owned by Codex on
-`codex/catalogue-semantic-clusters`. Its delivery is a separate normal PR.
+`codex/catalogue-semantic-clusters`. Its delivery is [PR #491](https://github.com/TryUniCAD/Kit/pull/491).
 Scope is exact classification of existing receipts and reporting reserved capture
 modes separately from unavailable builders. Dependencies are the existing recipe
 specifications, builder registry, mode guards and immutable catalogue receipts.

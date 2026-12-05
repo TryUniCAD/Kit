@@ -859,7 +859,7 @@ Full decoded-feature writing remains active implementation work, with native acc
 ## Catalogue recipe mode classification
 
 Task `A08c-RecipeModeStatus` is active under the [automation register](../Reference/Research/AutomationSteps.md).
-Codex owns `codex/catalogue-semantic-clusters`; delivery is a separate normal PR.
+Codex owns `codex/catalogue-semantic-clusters`; delivery is [PR #491](https://github.com/TryUniCAD/Kit/pull/491).
 Dependencies are the existing recipe specifications, builder registry, mode guards and sealed catalogue evidence.
 The bounded reporting repair preserves all 62 sample identities and canonical cases.
 It distinguishes seven reserved entries using six existing recipe families from 568 entries without an executable route.
