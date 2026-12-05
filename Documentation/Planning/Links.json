@@ -545,6 +545,11 @@
       "Stages": {}
     },
     {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A08-Retry",
+      "Stages": {}
+    },
+    {
       "ScopeId": "sw:family:sketchlines:corner-rectangle",
       "TaskId": "CadCampaign20261204",
       "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
@@ -2583,14 +2588,11 @@
       "Agent": "Codex 01a24063-11bb-7021-b254-8062238759c5",
       "Runner": "OpenAI",
       "Area": "SOLIDWORKS",
-      "Dependencies": [
-        "SolidWorksResidentReader"
-      ],
+      "Dependencies": ["SolidWorksResidentReader"],
       "Source": "Documentation/Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md",
       "Branch": "codex/solidworks-reader-writer-batching",
       "Exit": "Matched timings, edit receipts and owned exits",
       "ExternalResource": "Licensed Windows desktop",
-      "Verification": "147.7/h (24/24), 48/64 retained, 4/4 retry; re/automation/Acceptance/DesktopReaderWriter20261204",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
       "ConflictRepair": "T3 Code Codex /root fix/pr466-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head e0d1a11e880719fd5e2ff31a67ea29ba6570032a; planning sources reconciled and views regenerated; native project sync unavailable without read:project; no CAD acceptance rerun; queue repair owner T3 Code Codex /root, failed candidate 60bbae7520fa6e11a4d1cb89dc31f92fad9cc6cc; archive seals, fixed origin compatibility, codeql imports and enum binding, and exact receipt diagnostic repaired; candidate f045d3207cde3d7d4983ea8207f25b16b71597a6 exposed further historical vocabulary seals and construction readback; exact original report seals reproduced after traced normalization; assert mutations removed; current-head CI and review and native queue acceptance pending",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"

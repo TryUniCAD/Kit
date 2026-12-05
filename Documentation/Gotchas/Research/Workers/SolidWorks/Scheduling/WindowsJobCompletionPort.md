@@ -6,4 +6,4 @@ Observed: the installed locked binding raises `NotImplementedError: Job informat
 
 Workaround: use the documented Windows `SetInformationJobObject` API with a correctly sized independent completion-port structure, and read completion messages through the raw API. The completion message's final pointer represents a process ID, not an actual `OVERLAPPED` structure. Do not dereference it as an overlapped operation. The owned allocation probe now receives message 9 with the exact held process PID after a 512 MiB allocation is denied by a 128 MiB process limit.
 
-See [job objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) and the [experimental catalogue policy](../../../../../Changes/Research/Supervisor/Catalogue/CatalogueLearnedCommitExperiment.md). Normal nonexperimental jobs keep their existing behavior.
+See [job objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) and the [experimental catalogue policy](../../../../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md). Normal nonexperimental jobs keep their existing behavior.
