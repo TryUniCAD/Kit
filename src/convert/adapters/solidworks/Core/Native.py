@@ -23,6 +23,7 @@ from convert.adapters.solidworks.Core.NativeOperand import (
 from convert.adapters.solidworks.Core.Dimensions.BindCounts import BindCounts
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
+from convert.adapters.solidworks.Core.Dimensions.Move.ReadMoveDims import ReadMoveDims
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar as NativeScalar
 from convert.adapters.solidworks.Core.NativeDimension import (
     NativeDimension as NativeDimension,
@@ -1500,6 +1501,12 @@ def BuildNativeList(
                 for ItemValue in Semantic(Feature.kind, tuple(Feature.dimensions))
             )
         )
+        if (
+            Feature.kind.casefold() in KMoveBodyFeatureTypes
+            and Record
+            and Record.name == Feature.name
+        ):
+            Dimensions = ReadMoveDims(Dimensions, Owned, Display, ResolvedStream)
         if (
             Feature.kind == "Sketch"
             and Record

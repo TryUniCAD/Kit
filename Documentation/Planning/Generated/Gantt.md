@@ -222,6 +222,7 @@ flowchart LR
   A08-FinalProgrammeCandidate --> A08-DecoderRootCauses
   A08-SimpleHoleDecoder["A08-SimpleHoleDecoder: Investigate preserved simple-hole decoder findings"]
   A08-DecoderRootCauses --> A08-SimpleHoleDecoder
+  A08c-MoveBodyDecode["A08c-MoveBodyDecode: Recover exact rounded metric move coordinate binding"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

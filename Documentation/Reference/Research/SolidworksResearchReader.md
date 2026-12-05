@@ -172,3 +172,11 @@ The [bounded repair](../../Changes/Conversion/Solidworks/Readers/Metadata/Absent
 This removes a manufactured diagnostic and establishes no new chamfer semantics, native writing or conversion acceptance.
 
 The [simple-hole diagnostic](../../Changes/Research/Readers/Holes/SimpleHoleDecoderCensus.md) records unchanged twenty-archive evidence. Duplicate D1 inch dimensions, through-all fields and high-precision metric circle binding remain unresolved; the diagnostic changes no production rule.
+
+## Rounded metric move dimensions
+
+The reader preserves an exact move coordinate when its unique owned native scalar agrees with the saved metric display precision.
+For example, the archived 13.125 mm coordinate retains its exact value while its displayed `13.13` text remains separate evidence.
+Ambiguous owners or scalars and unknown or inconsistent formatting remain unresolved.
+See [the bounded scalar-binding evidence](../../Changes/Research/Readers/Dimensions/MoveMetricScalarBinding.md).
+This mapping does not resolve other native records or establish complete portable semantics.
