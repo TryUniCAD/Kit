@@ -1,0 +1,106 @@
+[
+  {
+    "file": "00-empty.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "01-ascii.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "02-unicode.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "03-empty-value.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "04-two-names.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "05-two-groups.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "06-delete.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "07-component.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "08-body.f3d",
+    "tracked_ns": [
+      {
+        "object": 344,
+        "groups": [
+          {
+            "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+            "opaque_length": 22,
+            "fields": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "09-feature.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "10-mixed-owners.f3d",
+    "tracked_ns": [
+      {
+        "object": 341,
+        "groups": [
+          {
+            "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+            "opaque_length": 22,
+            "fields": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "11-mixed-delete-all.f3d",
+    "tracked_ns": []
+  },
+  {
+    "file": "12-independent-unicode.f3d",
+    "tracked_ns": [
+      {
+        "object": 302,
+        "groups": [
+          {
+            "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+            "opaque_length": 22,
+            "fields": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "13-independent-repeated-key.f3d",
+    "tracked_ns": [
+      {
+        "object": 302,
+        "groups": [
+          {
+            "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+            "opaque_length": 22,
+            "fields": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "14-component-two-groups.f3d",
+    "tracked_ns": []
+  }
+]

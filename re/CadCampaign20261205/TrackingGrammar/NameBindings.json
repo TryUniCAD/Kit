@@ -1,0 +1,64 @@
+{
+  "build": "2706.1.17",
+  "added": {
+    "96CBEA21-17E0-4BCB-BA77-04EA87B47934": {
+      "identity": [
+        "OccurrenceRecipe",
+        4,
+        "70F5E801-1E8E-436E-8A09-36487F8A2859",
+        "EntityTracking"
+      ],
+      "parsed_members": [
+        "instanceIdentifiers",
+        "passiveLeafComponent",
+        "scope",
+        "srcRestructurePaths"
+      ],
+      "first_source": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "owner": 346,
+      "opaque": false
+    },
+    "FF415D89-A1DB-44AC-B824-E9A772B86ED4": {
+      "identity": [
+        "XAssetOccurrenceRecipe",
+        1,
+        "70F5E801-1E8E-436E-8A09-36487F8A2859",
+        "EntityTracking"
+      ],
+      "parsed_members": [
+        "isRelativePath",
+        "m_assetOccRecipe"
+      ],
+      "first_source": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "owner": 347,
+      "opaque": false
+    }
+  },
+  "rows": [
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "input_sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17",
+      "graph_nodes": 335
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/10-mixed-owners.f3d",
+      "input_sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f",
+      "graph_nodes": 348
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/12-independent-unicode.f3d",
+      "input_sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+      "graph_nodes": 325
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/13-independent-repeated-key.f3d",
+      "input_sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3",
+      "graph_nodes": 325
+    }
+  ],
+  "before_sha256": "d740e2464a2cf5253f9f847d24b36a7697e19bf1068c8adbb0e10b69dadf0f02",
+  "after_sha256": "7d49f8142150b99a1ec138f2d8221eb9cf20c07bdcbcf8dfd68be8376dc6c213",
+  "native_calls": 0,
+  "model_calls": 0,
+  "whole_file_qualified": false
+}

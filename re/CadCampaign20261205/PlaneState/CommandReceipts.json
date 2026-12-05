@@ -1,0 +1,575 @@
+[
+  {
+    "label": "PlaneFirst-baseline-inspect",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "/private/tmp/KitCadScopeCompletion20261205/src"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-baseline-inspect.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-baseline-inspect.stderr",
+    "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneFirst-baseline-strict",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "--from",
+      "fusion.f3d",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-baseline-strict.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 1,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-baseline-strict.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-baseline-strict.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "549ae23ba94907137b2cc63fa7443add531b7c6e66817a47f0fb57dbef9d128d"
+  },
+  {
+    "label": "PlaneFirst-baseline-native",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "--from",
+      "fusion.f3d",
+      "--layer",
+      "native",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-baseline-native.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 1,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-baseline-native.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-baseline-native.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "1cdbb9265181ed75f665922854813750544ba3949917f63fcfffadb038b5d3fc"
+  },
+  {
+    "label": "PlaneFirst-candidate-probe-1",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/Probe.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-1.json",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/ExpectedTypes.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-probe-1.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-probe-1.stderr",
+    "stdout_sha256": "d58bb1590645356ec80f55112a37a98a49734770473b7ac7aa0c068efa71f322",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneFirst-candidate-inspect-1",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-inspect-1.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-inspect-1.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneFirst-candidate-native-1",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "--from",
+      "fusion.f3d",
+      "--layer",
+      "native",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-native-1.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-native-1.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-native-1.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneFirst-candidate-probe-2",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/Probe.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-2.json",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/ExpectedTypes.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-probe-2.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-probe-2.stderr",
+    "stdout_sha256": "64a263a9eb2e88ad52901bf27de57b756a2fc4e26ba1e41e455d60f572fbb4d8",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneFirst-candidate-inspect-2",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-inspect-2.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-inspect-2.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneFirst-candidate-native-2",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "--from",
+      "fusion.f3d",
+      "--layer",
+      "native",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-native-2.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-native-2.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-native-2.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneFirst-candidate-strict",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "--from",
+      "fusion.f3d",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-strict.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 1,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-strict.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneFirst-candidate-strict.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "549ae23ba94907137b2cc63fa7443add531b7c6e66817a47f0fb57dbef9d128d"
+  },
+  {
+    "label": "PlaneSecond-baseline-inspect",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "/private/tmp/KitCadScopeCompletion20261205/src"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-baseline-inspect.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-baseline-inspect.stderr",
+    "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneSecond-baseline-strict",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "--from",
+      "fusion.f3d",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-baseline-strict.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 1,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-baseline-strict.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-baseline-strict.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "549ae23ba94907137b2cc63fa7443add531b7c6e66817a47f0fb57dbef9d128d"
+  },
+  {
+    "label": "PlaneSecond-baseline-native",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "--from",
+      "fusion.f3d",
+      "--layer",
+      "native",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-baseline-native.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 1,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-baseline-native.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-baseline-native.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "1cdbb9265181ed75f665922854813750544ba3949917f63fcfffadb038b5d3fc"
+  },
+  {
+    "label": "PlaneSecond-candidate-probe-1",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/Probe.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-1.json",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/ExpectedTypes.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-probe-1.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-probe-1.stderr",
+    "stdout_sha256": "d3edfe29edf66c17c0bac096c531155e227a150ddd3e6d6fa6a8c7f8c28422db",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneSecond-candidate-inspect-1",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-inspect-1.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-inspect-1.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneSecond-candidate-native-1",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "--from",
+      "fusion.f3d",
+      "--layer",
+      "native",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-native-1.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-native-1.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-native-1.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneSecond-candidate-probe-2",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/Probe.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-2.json",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/ExpectedTypes.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-probe-2.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-probe-2.stderr",
+    "stdout_sha256": "6699841e8b33697357c3949f1ed39347a49c1d7fb8dd291de4505054f3b88c1e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneSecond-candidate-inspect-2",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-inspect-2.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-inspect-2.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneSecond-candidate-native-2",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "--from",
+      "fusion.f3d",
+      "--layer",
+      "native",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-native-2.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-native-2.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-native-2.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneSecond-candidate-strict",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "--from",
+      "fusion.f3d",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-strict.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 1,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-strict.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneSecond-candidate-strict.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "549ae23ba94907137b2cc63fa7443add531b7c6e66817a47f0fb57dbef9d128d"
+  },
+  {
+    "label": "PlaneReopened-baseline-inspect",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "/private/tmp/KitCadScopeCompletion20261205/src"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-baseline-inspect.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-baseline-inspect.stderr",
+    "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneReopened-baseline-strict",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "--from",
+      "fusion.f3d",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-baseline-strict.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 1,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-baseline-strict.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-baseline-strict.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "549ae23ba94907137b2cc63fa7443add531b7c6e66817a47f0fb57dbef9d128d"
+  },
+  {
+    "label": "PlaneReopened-baseline-native",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "--from",
+      "fusion.f3d",
+      "--layer",
+      "native",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-baseline-native.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 1,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-baseline-native.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-baseline-native.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "1cdbb9265181ed75f665922854813750544ba3949917f63fcfffadb038b5d3fc"
+  },
+  {
+    "label": "PlaneReopened-candidate-probe-1",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/Probe.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-1.json",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/ExpectedTypes.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-probe-1.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-probe-1.stderr",
+    "stdout_sha256": "a2cdc927ccc36ea3c9a1364ba89f51b6a79b7b90f1b224395b4621973935784d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneReopened-candidate-inspect-1",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-inspect-1.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-inspect-1.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneReopened-candidate-native-1",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "--from",
+      "fusion.f3d",
+      "--layer",
+      "native",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-native-1.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-native-1.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-native-1.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneReopened-candidate-probe-2",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/Probe.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-2.json",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/ExpectedTypes.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-probe-2.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-probe-2.stderr",
+    "stdout_sha256": "8f67db0dcda3133a7cae843ad0f0f82e20207d014be995d6888f10ec4a813141",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneReopened-candidate-inspect-2",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/InspectState.py",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-inspect-2.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-inspect-2.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneReopened-candidate-native-2",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "--from",
+      "fusion.f3d",
+      "--layer",
+      "native",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-native-2.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 0,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-native-2.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-native-2.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "PlaneReopened-candidate-strict",
+    "argv": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "KitCli",
+      "decode",
+      "/private/tmp/KitCadScopeCompletion20261205/re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "--from",
+      "fusion.f3d",
+      "-o",
+      "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-strict.json"
+    ],
+    "cwd": "/private/tmp/KitPlaneStateDiagnosis20261205",
+    "pythonpath": "/private/tmp/KitPlaneStateDiagnosis20261205/candidate/src:/private/tmp/KitCadScopeCompletion20261205/Cli:/private/tmp/KitCadScopeCompletion20261205/re/automation",
+    "exit": 1,
+    "stdout": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-strict.stdout",
+    "stderr": "/private/tmp/KitPlaneStateDiagnosis20261205/PlaneReopened-candidate-strict.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "549ae23ba94907137b2cc63fa7443add531b7c6e66817a47f0fb57dbef9d128d"
+  }
+]

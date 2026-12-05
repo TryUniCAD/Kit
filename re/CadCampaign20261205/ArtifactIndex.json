@@ -1,0 +1,101 @@
+{
+  "artifacts": [
+    {
+      "file": "Ownership.json",
+      "sha256": "a04fce71f60511226228d38626a8c5a9dbbef3a89d57f03d0e822e9819ce5366",
+      "bytes": 38770
+    },
+    {
+      "file": "PlaneState/CommandReceipts.json",
+      "sha256": "4c7915fbf67ef36d3fbf621a38048bb080abb61640f6b74493b2d108661204ac",
+      "bytes": 31547
+    },
+    {
+      "file": "PlaneState/Diagnosis.json",
+      "sha256": "921d16540d895d9c2486f832dfe452bf387f05bc5d8adc3b14d7ea34cf22f858",
+      "bytes": 86252
+    },
+    {
+      "file": "PlaneState/RepairStateRefusal.json",
+      "sha256": "8b2d52e585d275a5a77cd12cfcfcb739eb6e29d385da28f923f9d4dfb9545782",
+      "bytes": 245
+    },
+    {
+      "file": "PlaneState/SourceManifest.json.xz",
+      "sha256": "bb184ac5e57b7db04511168d342843d61254a3cd96be1d7171926afe55e9053b",
+      "bytes": 332704
+    },
+    {
+      "file": "PlaneState/VerifyTails.py",
+      "sha256": "f2934d3177e861e11157928a21279b7521372d2bdeb20887b44b3352a3ac434c",
+      "bytes": 1317
+    },
+    {
+      "file": "ProjectReadback.json",
+      "sha256": "596f17c6236db26b3595339fd3dac54537af6a8529a83aa95cab94142e4da3cd",
+      "bytes": 3331
+    },
+    {
+      "file": "README.md",
+      "sha256": "ffeb233068beb4ae0d81a0bc886bca154127eb2dfaf56194b15683b61a1fbf78",
+      "bytes": 3127
+    },
+    {
+      "file": "Register.json",
+      "sha256": "5d66df8a15d0f2fce0e627cb56210da3b7b8c68d8cba148a2ccf82c2b39c0d1c",
+      "bytes": 5818
+    },
+    {
+      "file": "TrackingGrammar/DecodeTracking.py",
+      "sha256": "ab6dad522b39ce797a84937f8039b2924c5146d76e8ff7e5600fee24832d9406",
+      "bytes": 3446
+    },
+    {
+      "file": "TrackingGrammar/DecodedOwners.json",
+      "sha256": "b9a7e564ff2ab89edf96b59be54f18a7281c0de58b8c322bf741b2c2050bdc4a",
+      "bytes": 4229
+    },
+    {
+      "file": "TrackingGrammar/FourControlReplay.json",
+      "sha256": "f229782a168fb08804af8dcc19d57cd5b5096b56104d6a69e92b0099539bbadd",
+      "bytes": 5094
+    },
+    {
+      "file": "TrackingGrammar/FourSchemaReplay.json",
+      "sha256": "e9896a6944603a250a50eb912046fca837aaaa4c17c5977063be2672a893c805",
+      "bytes": 5094
+    },
+    {
+      "file": "TrackingGrammar/NameBindings.json",
+      "sha256": "5f06f0ef9a2f073f70ba7e5834eec78553acb137e4d4a27868a56bd738943cad",
+      "bytes": 2045
+    },
+    {
+      "file": "TrackingGrammar/SourcePins.json.xz",
+      "sha256": "3673ce8eddabe34b0d90a33028b1645457254a9d9cfb4b21b9b0c986c00d9cca",
+      "bytes": 196928
+    },
+    {
+      "file": "TrackingGrammar/StaticSchemaFacts.json",
+      "sha256": "a6c6ec7fea6db663f633a1d0307e0370c7a968f9f050263822c5476580b40584",
+      "bytes": 1912
+    },
+    {
+      "file": "TrackingGrammar/StrictRefusals.json",
+      "sha256": "f52c19992c793e2c802128e31326e371a6db398e780290293960302c0b183117",
+      "bytes": 1426
+    },
+    {
+      "file": "TrackingGrammar/TrackingBounds.json",
+      "sha256": "8b38941cda23dc9cf64c589fe2ee82629b84e51ee26296e32b877bc09e80adec",
+      "bytes": 1826
+    },
+    {
+      "file": "TrackingGrammar/WithheldNaming.json",
+      "sha256": "9cd1a64fb432c633a328882c2d183973681e4c207b715a9c92ebf8c093d8bae9",
+      "bytes": 562
+    }
+  ],
+  "features_completed": 0,
+  "raw_vendor_software": false
+}
