@@ -37,4 +37,10 @@ hashes preserved. In the staggered pass the first two trials reported
 provisional completion while the remaining two were still waiting for inputs.
 With a three-file cap, four oversized trials used six verifier processes. A
 contaminated reopen warning withheld the affected trial's provisional marker.
-This process replay does not establish licensed application throughput.
+A second replay passed all four cases through the canonical verification
+report with two healthy controls. The trial's provisional marker was
+present before the closing control ran. Injecting a closing-control
+load warning made the final report `invalid_batch`. These process replays
+do not establish licensed application throughput.
+
+The compatibility suite passed both file-cap scenarios in 8.96 seconds.

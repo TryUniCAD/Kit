@@ -1650,16 +1650,6 @@ Use `--source-cache on` when trials decode identical input bytes in the same cam
 
 Use `--record-recovery` on the original campaign to retain the evidence needed for a selective retry. A closed partial campaign can retry eligible transient failures in a fresh output directory. Each retried trial earns new native observations and both writer receipts. [Retained groups](../../Changes/Research/Encoder/Desktop/RetainedDesktopVerificationGroups.md) · [Retry command](../../Changes/Research/Encoder/Desktop/TargetedDesktopVerificationRetries.md)
 
-### A08h-TrialGroupedFreshReopens
-
-Codex owns grouping saved edits by desktop trial and reporting provisional
-native reopen latency. This depends on [PR #466](https://github.com/TryUniCAD/Kit/pull/466)
-for paired writer receipts, streamed readiness and fresh verification worker
-ownership. Delivery is [PR #481](https://github.com/TryUniCAD/Kit/pull/481).
-Exit requires real process validation of grouping, index preservation, no
-early receipts and a matched native timing run. See
-[trial-grouped verification](../../Changes/Research/Encoder/Desktop/TrialGroupedFreshReopens.md).
-
 ### A08h-DesktopMeasurementReuse
 
 Codex owns snapshot-scoped native edge geometry and campaign-scoped writer
