@@ -1,9 +1,9 @@
 {
   "Id": "CadOffsetFaceStrict20261205",
   "Owner": "jdharcourt",
-  "Agent": "Codex /root, handoff from /root/offset_face_strict",
+  "Agent": "Codex /root/chamfer_strict under /root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
   "Runner": "OpenAI",
-  "Status": "In Progress; root public integration",
+  "Status": "In Progress; bounded retained sheet repair; independent root review pending",
   "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
   "Branch": "feat/fusion-offset-face-strict-20261205",
   "DependencyRevision": "67dafcfefb76b37bbc2201fd451922f6860e40be",
@@ -19,10 +19,8 @@
   "StrictExposedControls": 1,
   "UnusedQualifiedHoldouts": 0,
   "PriorAgent": "/root/offset_face_strict",
-  "Dependencies": [
-    "CadCampaignCompletion20261205"
-  ],
-  "DeliveryPR": null,
+  "Dependencies": ["CadCampaignCompletion20261205"],
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510",
   "IntegrationEvidence": "re/CadOffsetFaceStrict20261205/IntegratedVerification.json",
   "IntegratedSourceRevision": "64a3455d62841f08983d77ab561d9fac90ea5f12",
   "IntegratedVerification": "IntegratedVerification.json",
@@ -50,5 +48,23 @@
     "repair": "exact-one tuple cardinality produces ValueError",
     "public_archive_checks": 27,
     "native_calls": 0
+  },
+  "PriorAgentHistory": [
+    "Codex /root, handoff from /root/offset_face_strict",
+    "/root/offset_face_strict"
+  ],
+  "RetainedSheetRepair": {
+    "BaseRevision": "6f871eefae9369e812f939cf2d9f4d1a8ec5380f",
+    "Scope": "Four active roles plus one unconsumed fully equivalent current sketch sheet; complete disjoint closure and unchanged ACT geometry mass inertia guards",
+    "AgentReadback": "RetainedSheet/ProjectHandoff.json",
+    "Diagnostic": "RetainedSheet/OriginalDiagnostic.json",
+    "ArchiveProcessCases": 42,
+    "ArchiveProcessSeconds": 34.76,
+    "Receipt": "RetainedSheet/IntegrationResults.xml",
+    "TestedImplementationRevision": "pending source commit",
+    "NativeCalls": 0,
+    "CompletedFeatures": 0,
+    "Qualification": "Exposed controls and framed counterexamples only; ACT storage rule unproven; unused independent same-family qualification remains pending",
+    "Publish": "No push until root independent re-review"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "working_tree_base": "6f871eefae9369e812f939cf2d9f4d1a8ec5380f",
+  "checked_files": {
+    "src/convert/adapters/Fusion/Native/Offsets/CheckOffsetSnap.py": "124931627199dd397232b18d55e7c2d47de80e993f933ced279ab47da4489887",
+    "src/convert/adapters/Fusion/Native/Offsets/ReadOffsetClone.py": "f5b84cfcf9ddf855342814a556b6f97e4ec09db686a795de309f6f7b1f9f29a9",
+    "tests/Convert/Integration/Fusion/Offset/OffsetCloneTests.py": "c031c57345f72d45b472cbeb3f866f4657fcc9bec6a92a7ed3c37d736f874bf2",
+    "tests/Convert/Integration/Fusion/Offset/OffsetCloneFault.py": "778baf5a1945e1bae4edc201e32270f5f5bbe9b04279bad55250c1bd3c330342",
+    "tests/Convert/Integration/Fusion/Offset/OffsetCloneArchive.py": "2271f3a263c2bef2c8a53d3f60f27f0ed259cde619daa95a254e133661f4ba03",
+    "tests/Convert/Integration/Fusion/Offset/OffsetCloneCliTests.py": "c1c36ca5db52c4ab55161ed34516340cf64b5ad74f5d36c9605ec6035c4de936"
+  },
+  "archive_process": {
+    "passed": 42,
+    "seconds": 34.76,
+    "receipt": "IntegrationResults.xml",
+    "sha256": "afbca8072ba0ea5c03f07d70013dddd804d4a035d96aeede6f2a814ba79228c3"
+  },
+  "mypy": "6filespassed",
+  "pyright": "0errors0warnings6files",
+  "steering": "6filespassed",
+  "Black": "6filespassed",
+  "production_tail_guard_unchanged": true,
+  "shared_modules_unchanged": true,
+  "native_calls": 0,
+  "completed_features": 0,
+  "binding": "Precommit process result retained; diagnostic wording was subsequently clarified; exact committed verification follows before handoff"
+}

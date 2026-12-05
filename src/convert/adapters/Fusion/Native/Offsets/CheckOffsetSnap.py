@@ -21,6 +21,7 @@ from convert.adapters.Fusion.Native.Graph.NativeNode import NativeNode
 from convert.adapters.Fusion.Native.Moves.CheckMoveAux import ReadMoveSnap
 from convert.adapters.Fusion.Native.Offsets.OffsetProof import OffsetProof
 from convert.adapters.Fusion.Native.Offsets.OffsetSnapSlots import OffsetSnapSlots
+from convert.adapters.Fusion.Native.Offsets.ReadOffsetClone import ReadOffsetClone
 from convert.adapters.Fusion.Native.Rectangle.RectGeometry import RectGeometry
 from convert.adapters.Fusion.Native.SignedPrism.CheckSignedTags import (
     CheckEdgeTags,
@@ -48,25 +49,38 @@ def CheckOffsetSnap(
     Model: DocumentModel, Graph: NativeGraph, Proof: OffsetProof, Shape: RectGeometry
 ) -> None:
     Snapshot = ReadMoveSnap(Model)
-    if Snapshot.Header != BrepHeader(
-        23200, 5, 2, 10, 1e-6, 1e-10, Snapshot.Header.IntWidth
-    ) or Snapshot.Header.IntWidth not in (4, 8):
+    if (
+        Snapshot.Header.RootCount not in (5, 6)
+        or Snapshot.Header
+        != BrepHeader(
+            23200,
+            Snapshot.Header.RootCount,
+            2,
+            10,
+            1e-6,
+            1e-10,
+            Snapshot.Header.IntWidth,
+        )
+        or Snapshot.Header.IntWidth not in (4, 8)
+    ):
         raise ValueError(
-            "Offset snapshot framing is outside the qualified four role profile"
+            "Offset snapshot framing is outside the checked active and retained root profile"
         )
     Slots = tuple(range(len(Snapshot.Entities)))
     Table = LiveTable(Proof.Table.StateId, Snapshot.Entities, Slots, Slots, Slots)
-    Roles = ReadOffsetRoots(Model, Graph, Proof, Table)
+    Roles = ReadOffsetRoots(Model, Graph, Proof, Table, Snapshot.Header.RootCount)
     Depth = NumberValue(Proof.Context.Along.Fields["value"]) * 10
     Rings = PrismRings(tuple(LineValue.start for LineValue in Shape.Lines), 0.0, Depth)
     CheckCutSolid(Table, Roles[1], Rings)
     CheckOffsetTags(Table, Proof, Roles[1])
     Occupied = {0}
+    Retained = frozenset[int]()
     for Index, BodySlot in enumerate(Roles):
         Owned = OffsetSnapSlots(Table, BodySlot)
         if Occupied.intersection(Owned):
             raise ValueError("Offset snapshot roles share physical ownership")
         Occupied.update(Owned)
+        Retained = frozenset(Owned) if Index == 4 else Retained
         Faces = ReadCacheFaces(Table, BodySlot)
         if Index != 1:
             CheckOffsetRing(Table, Proof, BodySlot, Index, Rings)
@@ -74,8 +88,14 @@ def CheckOffsetSnap(
             for UseValue in FaceValue.BoundaryUses:
                 CheckLineEdge(Table, UseValue.EdgeRef)
     if Occupied != set(Slots):
-        raise ValueError("Offset snapshot retains records outside its four owned roles")
-    CheckEdgeTags(Table, SelectedCurves(Shape), Depth / 10, 6)
+        raise ValueError(
+            "Offset snapshot retains records outside its active and retained owned roles"
+        )
+    if Retained and ReadOffsetClone(Snapshot, 4) != ReadOffsetClone(Snapshot, 5):
+        raise ValueError(
+            "Offset retained root is not the complete selected sketch duplicate"
+        )
+    CheckEdgeTags(Table, SelectedCurves(Shape), Depth / 10, 6, SectionIds=Retained)
 
 
 # each cached selected face remains the original historical cap while source sheets retain their own sidedness and station
@@ -102,10 +122,14 @@ def CheckOffsetRing(
         raise ValueError("Offset selected face cache names another predecessor face")
 
 
-# each passive identity is consumed by exactly its declared cache role and source component scope
+# every active cache must retain its exact component scope while an unused allocation remains explicit for complete retained sheet proof
 def ReadOffsetRoots(
-    Model: DocumentModel, Graph: NativeGraph, Proof: OffsetProof, Table: LiveTable
-) -> tuple[int, int, int, int]:
+    Model: DocumentModel,
+    Graph: NativeGraph,
+    Proof: OffsetProof,
+    Table: LiveTable,
+    RootCount: int,
+) -> tuple[int, ...]:
     Serializer = Graph.OneClass("BRepSerializer")
     CheckOffsetOwn(Graph, Proof, Serializer)
     if Model.Snapshots[0].Name != "Breps.BlobParts/" + TextValue(
@@ -119,14 +143,14 @@ def ReadOffsetRoots(
         IntegerValue(Value) for Value in SeriesItems(Generator.Fields["scanOrderIndex"])
     )
     if (
-        len(Identities) != 4
-        or len(set(Identities)) != 4
+        len(Identities) != RootCount - 1
+        or len(set(Identities)) != len(Identities)
         or min(Identities) <= 0
         or IntegerValue(Generator.Fields["nextId"]) <= max(Identities)
-        or len(SeriesItems(Generator.Fields["addressOfTopEntities"])) != 4
+        or len(SeriesItems(Generator.Fields["addressOfTopEntities"])) != len(Identities)
     ):
         raise ValueError(
-            "Offset snapshot passive identities do not exhaust its four roots"
+            "Offset snapshot passive identities do not exhaust its declared roots"
         )
     Context = Proof.Context
     ToolValue = ResolveField(
@@ -139,6 +163,8 @@ def ReadOffsetRoots(
         for Value in LinkedNodes(Graph, Graph.OneClass("SketchRegionRef"), "caches")
         if Value.ClassName == "ETCachedTopology"
     )
+    if len(RegionCaches) != 1:
+        raise ValueError("Offset snapshot requires one topology cache per active role")
     SameNodes((FaceCache, ToolCache, *RegionCaches), Graph.ByClass("ETCachedTopology"))
     Scope = ObjectFields(Proof.Backend.Fields["rScope"])
     for Index, Cache in enumerate((FaceCache, ToolCache, *RegionCaches)):
@@ -156,7 +182,7 @@ def ReadOffsetRoots(
     FaceValue = RequireLive(Table, 1, FaceNode)
     Shell = RequireLive(Table, FaceValue.OwnerShell, ShellNode)
     LumpValue = RequireLive(Table, Shell.OwnerLump, LumpNode)
-    return LumpValue.OwnerBody, 2, 3, 4
+    return LumpValue.OwnerBody, *range(2, RootCount)
 
 
 # every extrusion tool face naming tag must retain the exact historical predecessor boundary rather than a coincident body shape

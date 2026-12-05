@@ -17,3 +17,7 @@ python re/CadOffsetFaceStrict20261205/VerifyOffset.py --root /absolute/task/chec
 ```
 
 This child does not complete the full feature family. The baseline was already exposed to research. Unused same-family native qualification remains absent, the edited ACT tail remains unexplained, other face/distance/history branches remain refused, and no writer or native output acceptance is claimed. Native CAD calls made by this child: zero.
+
+## Retained sheet repair
+
+The current repair is owned by `/root/chamfer_strict` under root, on the same task and draft PR510. Four active snapshot roles remain checked; one additional passive allocation is accepted only as a complete disjoint typed graph duplicate of the independently checked sketch. See [the source and process packet](RetainedSheet/Rules.json) and [change entry](../../Documentation/Changes/Fusion/History/FusionOffsetRetainedSheetClosure.md). The genuine edited archive remains ACT-tail refused. No push is authorized before root independent re-review.
