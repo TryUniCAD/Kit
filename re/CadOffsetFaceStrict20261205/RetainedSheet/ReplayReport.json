@@ -1,0 +1,97 @@
+{
+  "source_revision": "025b52c24603be9544045dbbc5471d398163e7c2",
+  "tool_sha256": "e9b06fee4399c76783f3ce4840717abed140c485f202f8698674e3db7f78e10d",
+  "source_pins": 4916,
+  "source_pins_sha256": "b536e4db1a2b19f0fb4151e76748d3242308bfc477cae866cc54a77ebe8529d4",
+  "source_control_sha256": "c2adc8db664923703019ea2bdaa7fc927607d6f18c80071fd00c00f7c2394a86",
+  "edited_sha256": "fa14408aa3ba1279ca2b5730e5b470f4b51cc17f41d2326316c00bcaee9d0ace",
+  "repeat_exact": true,
+  "framed_duplicate": {
+    "volume_mm3": 9600.0,
+    "features": 3,
+    "bodies": 1,
+    "decoded_sha256": "3576d0b36e61d1d54a1a24ec8d6b299beb41fdef3bd75bff7d7ee454e35c75fd",
+    "writer_refusal": "Fusion writing requires a qualified authoring or native-state contract"
+  },
+  "actual_edited_source": {
+    "production_admission": false,
+    "reason": "Native Offset strict projection retains unqualified bulk stream slack",
+    "act_slack_lengths": [0, 2, 0]
+  },
+  "research_only_isolation": {
+    "unproven_assumption": "Discarded ACT2-byte slack IN MEMORY ONLY to isolate downstream semantics; no accepted or emitted edited document",
+    "all_downstream_projection_checks_pass": true,
+    "provisional_volume_mm3": 10400.0,
+    "complete_feature_families": 0
+  },
+  "commands": [
+    {
+      "case": "none",
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "KitCli",
+        "decode",
+        "/private/tmp/KitOffsetRetainedReplay20261205/none.f3d",
+        "--output",
+        "/private/tmp/KitOffsetRetainedReplay20261205/none.Decoded.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "output_exists": true
+    },
+    {
+      "case": "attribute",
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "KitCli",
+        "decode",
+        "/private/tmp/KitOffsetRetainedReplay20261205/attribute.f3d",
+        "--output",
+        "/private/tmp/KitOffsetRetainedReplay20261205/attribute.Decoded.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Offset retained root is not the complete selected sketch duplicate\"}\n",
+      "output_exists": false
+    },
+    {
+      "case": "geometry",
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "KitCli",
+        "decode",
+        "/private/tmp/KitOffsetRetainedReplay20261205/geometry.f3d",
+        "--output",
+        "/private/tmp/KitOffsetRetainedReplay20261205/geometry.Decoded.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Native planar face boundary leaves its declared plane\"}\n",
+      "output_exists": false
+    },
+    {
+      "case": "edited",
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "KitCli",
+        "decode",
+        "/private/tmp/KitOffsetRetainedReplay20261205/edited.f3d",
+        "--output",
+        "/private/tmp/KitOffsetRetainedReplay20261205/edited.Decoded.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Native Offset strict projection retains unqualified bulk stream slack\"}\n",
+      "output_exists": false
+    }
+  ],
+  "native_calls": 0,
+  "model_calls": 0,
+  "completed_features": 0,
+  "unused_same_family_holdouts": 0
+}

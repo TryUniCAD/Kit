@@ -225,6 +225,8 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   ReviewerSourceCompleteness20261205["ReviewerSourceCompleteness20261205: Complete-source review"]
+  CadOffsetFaceStrict20261205["CadOffsetFaceStrict20261205: Fusion offset"]
+  CadCampaignCompletion20261205 --> CadOffsetFaceStrict20261205
 ```
 
 Source gates and detailed child prerequisites remain binding.

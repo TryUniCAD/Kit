@@ -1,0 +1,143 @@
+{
+  "Id": "CadOffsetFaceStrict20261205",
+  "Owner": "jdharcourt",
+  "Agent": "Codex /root/chamfer_strict under /root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+  "Runner": "OpenAI",
+  "Status": "In Progress; stacked draft PR510 published after accepted parent261; current-head review and CI remain separate",
+  "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+  "Branch": "feat/fusion-offset-face-strict-20261205",
+  "DependencyRevision": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
+  "NativeResource": "none; root owns oracle",
+  "Exit": "checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending",
+  "CompletedFeatures": 0,
+  "TestedImplementationRevision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+  "CentralBinding": "Integrated public ProjectVendor OffsetFaces dispatch before generic extrusion/prism dispatch",
+  "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json",
+  "DecodedData": "re/CadOffsetFaceStrict20261205/DecodedOffset.json.xz",
+  "NativeCalls": 0,
+  "ArchiveChecksPassed": 25,
+  "StrictExposedControls": 1,
+  "UnusedQualifiedHoldouts": 0,
+  "PriorAgent": "/root/offset_face_strict",
+  "Dependencies": ["CadCampaignCompletion20261205"],
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510",
+  "IntegrationEvidence": "re/CadOffsetFaceStrict20261205/IntegratedVerification.json",
+  "IntegratedSourceRevision": "64a3455d62841f08983d77ab561d9fac90ea5f12",
+  "IntegratedVerification": "IntegratedVerification.json",
+  "PinnedResearchSummary": "PinnedOfflineSummary.json",
+  "CorpusVerification": {
+    "strict": 3,
+    "partial": 15,
+    "reader_errors": 0,
+    "exposed_controls": 18,
+    "summary": "FullPinnedCorpusSummary.json",
+    "complete_feature_families": 0
+  },
+  "PR": "https://github.com/TryUniCAD/Kit/pull/510",
+  "Publication": {
+    "Number": 510,
+    "Status": "draft",
+    "InitiallyPublishedHead": "99c4f6a35a9f3184636de084518d75b182e04c11",
+    "Base": "feat/cad-scope-completion-20261205",
+    "BaseRevision": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
+    "DependencyPR": 508,
+    "ReadyToMerge": false,
+    "IntendedBase": "feat/cad-scope-completion-20261205",
+    "ParentAcceptedHead": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
+    "PostMergeChecks": "Publication/StackChecks.json",
+    "OriginalBase": {
+      "Name": "main",
+      "Revision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75"
+    },
+    "StackPublishedHeadObserved": "55589d22392fccf772b7763d65225aba834bc755",
+    "Readback": "Publication/AcceptedStackReadback.json",
+    "Author": "jdharcourt",
+    "SoleAssignee": "jdharcourt",
+    "Upstream": "origin/feat/fusion-offset-face-strict-20261205"
+  },
+  "ReviewRepair": {
+    "finding": "P3: selected face empty cache raised IndexError",
+    "repair": "exact-one tuple cardinality produces ValueError",
+    "public_archive_checks": 27,
+    "native_calls": 0
+  },
+  "PriorAgentHistory": [
+    "Codex /root, handoff from /root/offset_face_strict",
+    "/root/offset_face_strict"
+  ],
+  "RetainedSheetRepair": {
+    "BaseRevision": "6f871eefae9369e812f939cf2d9f4d1a8ec5380f",
+    "Scope": "Four active roles plus one unconsumed fully equivalent current sketch sheet; complete disjoint closure and unchanged ACT geometry mass inertia guards",
+    "AgentReadback": "RetainedSheet/ProjectHandoff.json",
+    "Diagnostic": "RetainedSheet/OriginalDiagnostic.json",
+    "ArchiveProcessCases": 42,
+    "ArchiveProcessSeconds": 34.76,
+    "Receipt": "RetainedSheet/IntegrationResults.xml",
+    "TestedImplementationRevision": "025b52c24603be9544045dbbc5471d398163e7c2",
+    "NativeCalls": 0,
+    "CompletedFeatures": 0,
+    "Qualification": "Exposed controls and framed counterexamples only; ACT storage rule unproven; unused independent same-family qualification remains pending",
+    "Publish": "Root authorized publication after accepted final PR508 head is supplied and merged; configured review awaits final stack base confirmation",
+    "CommittedArchiveProcessSeconds": 26.24,
+    "SourcePinsVerified": 4916,
+    "Evidence": "RetainedSheet/CommittedChecks.json"
+  },
+  "PublicationPreparation": {
+    "Agent": "Codex /root/chamfer_strict under /root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+    "ParentPR": 508,
+    "ParentAcceptedHead": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
+    "ParentGate": "Exact accepted parent261 integrated and published; actual base retarget observed",
+    "IntendedBaseBranch": "feat/cad-scope-completion-20261205",
+    "SourceRepairRevision": "025b52c24603be9544045dbbc5471d398163e7c2",
+    "FrozenEvidenceHead": "d7d442423c87771b4064616f4c028b8192e698af",
+    "IndependentVerifier": "Codex /root/hole_strict",
+    "IndependentFindingCount": {
+      "P1": 0,
+      "P2": 0
+    },
+    "IndependentNewProcessCases": 15,
+    "IndependentProcessSeconds": 15.37,
+    "IndependentReceipt": "Publication/IndependentReview.json",
+    "PrivateProjectSync": "Root owned",
+    "ConfiguredReview": "No request sent; root coordinates after final stack policy confirmation",
+    "ReadyToMerge": false,
+    "NativeCalls": 0,
+    "CompletedFeatures": 0,
+    "IndependentReceiptSha256": "c4875bcc1a809dbcbbf9f44d29ca8a29ac4694ab382b883ef2c76f0c9202158b",
+    "PostMergeSourceRevision": "c15688837bd2a3fa16210a9faf51d99bcb66b91a",
+    "PostMergeChecks": "Publication/StackChecks.json"
+  },
+  "PlanningLinkDetails": {
+    "Task": {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Name": "Strict bounded Fusion top-face offset reader",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root; implementation /root/offset_face_strict",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadOffsetFaceStrict20261205/Register.json",
+      "Dependencies": ["CadCampaignCompletion20261205"],
+      "Scope": "Strict positive top-face offset projection; existing claimed family remains open",
+      "Exit": "Complete checked source intent/body/auxiliary projection; unused native holdouts tracked separately",
+      "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+    },
+    "Scope": {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+        }
+      }
+    }
+  }
+}

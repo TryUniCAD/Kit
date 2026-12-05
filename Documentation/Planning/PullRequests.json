@@ -1,7 +1,7 @@
 {
   "ObservedOn": "2026-12-05",
   "Repository": "TryUniCAD/Kit",
-  "Purpose": "Fresh open-delivery readback for ReviewerSourceCompleteness20261205; retained historical closures preserve their earlier observations",
+  "Purpose": "Complete live72openPR readback plus7verifiedmergedupdates; all prior records retained; no scope ownership or acceptance inferred",
   "PullRequests": [
     {
       "number": 94,
@@ -2800,13 +2800,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/466",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-reader-writer-batching",
-      "headSha": "3b5fa5158197a55ab907f67c7968dfa1d276cd55",
+      "headSha": "a6e9512d8e07d36dab9872e18e4fbce79d741b43",
       "baseBranch": "main",
-      "baseSha": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+      "baseSha": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:34:45Z"
+      "updatedAt": "2026-12-05T16:00:58Z"
     },
     {
       "number": 467,
@@ -2814,13 +2814,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/467",
       "author": "jdharcourt",
       "headBranch": "feat/decoding-research-ci-20261204",
-      "headSha": "1ce8f3188b2383878b2d81a9793050dfb5207971",
+      "headSha": "cc348f891dd32a2c0477f47694830eef4e15c833",
       "baseBranch": "main",
       "baseSha": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:46:05Z"
+      "updatedAt": "2026-12-05T15:22:05Z",
+      "closedAt": "2026-12-05T15:21:02Z",
+      "mergedAt": "2026-12-05T15:21:02Z"
     },
     {
       "number": 468,
@@ -2828,13 +2830,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/468",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-run-batch",
-      "headSha": "b4db804320135afde8c1922e73078017f53d6eb5",
+      "headSha": "272f949748d8d6047d9b97eff764e470b8eef960",
       "baseBranch": "codex/solidworks-reader-writer-batching",
-      "baseSha": "3b5fa5158197a55ab907f67c7968dfa1d276cd55",
+      "baseSha": "a6e9512d8e07d36dab9872e18e4fbce79d741b43",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:47:10Z"
+      "updatedAt": "2026-12-05T15:59:03Z"
     },
     {
       "number": 469,
@@ -2842,13 +2844,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/469",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-catalogue-gap-repair",
-      "headSha": "503ff42bad248bc6e36aa024461f4b349b2e1b62",
+      "headSha": "4510edacd80513dae01d0a7e2e6f06a8e8ea1a03",
       "baseBranch": "main",
       "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-04T23:56:29Z"
+      "updatedAt": "2026-12-05T15:08:31Z"
     },
     {
       "number": 470,
@@ -2884,13 +2886,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/472",
       "author": "Stephen316",
       "headBranch": "codex/native-depth-mismatch",
-      "headSha": "b8ea0f1f0137daef49a9963f7d4abdfccc1c01f4",
+      "headSha": "df0aad28520cf0bbbac1c794baead2ef66f0b9b3",
       "baseBranch": "main",
       "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-04T23:57:16Z"
+      "updatedAt": "2026-12-05T15:20:47Z"
     },
     {
       "number": 473,
@@ -2912,13 +2914,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/474",
       "author": "Stephen316",
       "headBranch": "codex/catalogue-native-batching",
-      "headSha": "ed059fe2afce95242ff92e2662dcd18e40116f22",
+      "headSha": "a0ef2058a5809d74804e7b5fd24fcbd8a61623c4",
       "baseBranch": "codex/solidworks-run-batch",
-      "baseSha": "46867ff7326263f7bbfef22c8bb295dc64c7ac61",
+      "baseSha": "272f949748d8d6047d9b97eff764e470b8eef960",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:08:55Z"
+      "updatedAt": "2026-12-05T15:59:07Z"
     },
     {
       "number": 475,
@@ -2943,10 +2945,12 @@
       "headSha": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
       "baseBranch": "main",
       "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T22:27:21Z"
+      "observedOn": "2026-12-05",
+      "updatedAt": "2026-12-05T11:12:16Z",
+      "closedAt": "2026-12-05T11:12:13Z",
+      "mergedAt": "2026-12-05T11:12:13Z"
     },
     {
       "number": 477,
@@ -2954,13 +2958,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/477",
       "author": "jdharcourt",
       "headBranch": "feat/cad-capture-controller-20261204",
-      "headSha": "e2b8aabffaaea1502e187408da8370f407a90ddd",
+      "headSha": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
       "baseBranch": "main",
       "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-04",
-      "updatedAt": "2026-12-04T22:25:25Z"
+      "observedOn": "2026-12-05",
+      "updatedAt": "2026-12-05T09:14:20Z",
+      "closedAt": "2026-12-05T09:14:17Z",
+      "mergedAt": "2026-12-05T09:14:17Z"
     },
     {
       "number": 478,
@@ -3010,13 +3016,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/481",
       "author": "Stephen316",
       "headBranch": "codex/trial-first-reopens",
-      "headSha": "0fd2b9980f48486e23f1ebd8b9b55b8ff9bdd473",
+      "headSha": "99bfcf94e5596d23882f9c2fb14a80f1176ae93b",
       "baseBranch": "codex/solidworks-reader-writer-batching",
-      "baseSha": "38d3309545d38c81cf2d090b6beb1293f8474972",
+      "baseSha": "3b5fa5158197a55ab907f67c7968dfa1d276cd55",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:10:39Z"
+      "updatedAt": "2026-12-05T13:53:03Z"
     },
     {
       "number": 482,
@@ -3058,7 +3064,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:46:48Z"
+      "updatedAt": "2026-12-05T13:50:29Z"
     },
     {
       "number": 485,
@@ -3094,13 +3100,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/487",
       "author": "Stephen316",
       "headBranch": "codex/catalogue-oracle-wait",
-      "headSha": "f5868b455e92b0765d7da0b6acc8edfe6338e8d6",
+      "headSha": "948c0b6b2aef7ded8e8702d84cd3f7acca6eb7e5",
       "baseBranch": "codex/catalogue-commit-margin",
-      "baseSha": "fe5662deafc937885bb03ab5dbbb69ca7e29e50a",
+      "baseSha": "bcf2fbf4946fd7f22d6b5d47dd9ad90f4a104cf5",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:26:12Z"
+      "updatedAt": "2026-12-05T13:57:36Z"
     },
     {
       "number": 488,
@@ -3114,7 +3120,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:47:24Z"
+      "updatedAt": "2026-12-05T13:58:05Z"
     },
     {
       "number": 489,
@@ -3136,13 +3142,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/490",
       "author": "Stephen316",
       "headBranch": "codex/catalogue-open-telemetry",
-      "headSha": "f2cd6feb140083feb0ae6a60c8fb023a080063a5",
+      "headSha": "dcbdd19e79ba6539a6ebc98e5578a1d6d1267a0d",
       "baseBranch": "codex/catalogue-retry-backoff",
-      "baseSha": "bf7e4fe0f39c3e8f3abf0bddb4361760219902d4",
+      "baseSha": "e00d50bd2d53696ba7fe702b2a5464b68e4176de",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:28:42Z"
+      "updatedAt": "2026-12-05T13:58:43Z"
     },
     {
       "number": 491,
@@ -3150,13 +3156,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/491",
       "author": "Stephen316",
       "headBranch": "codex/catalogue-semantic-clusters",
-      "headSha": "d6ff475e69ce40e82c82d4dafaf6a6208da764b0",
+      "headSha": "e1c50835f7b645ecfaa61c127abc0516676f9c83",
       "baseBranch": "main",
-      "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+      "baseSha": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T03:01:20Z"
+      "updatedAt": "2026-12-05T15:37:23Z"
     },
     {
       "number": 492,
@@ -3181,10 +3187,12 @@
       "headSha": "c54f59fb1284ace8f0d90cd2e286c69a15a09be8",
       "baseBranch": "codex/programme-cache-integration-base",
       "baseSha": "bdc44435bbad1bbf73b096e3feddaf335d8ad0a6",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T03:43:56Z"
+      "updatedAt": "2026-12-05T15:28:25Z",
+      "closedAt": "2026-12-05T15:28:20Z",
+      "mergedAt": "2026-12-05T15:28:19Z"
     },
     {
       "number": 494,
@@ -3195,10 +3203,12 @@
       "headSha": "6008e242c0d3276163e62414de4a8e6eaccc76e0",
       "baseBranch": "codex/programme-cache-delivery",
       "baseSha": "c54f59fb1284ace8f0d90cd2e286c69a15a09be8",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T04:22:14Z"
+      "updatedAt": "2026-12-05T15:28:26Z",
+      "closedAt": "2026-12-05T15:28:21Z",
+      "mergedAt": "2026-12-05T15:28:21Z"
     },
     {
       "number": 495,
@@ -3223,10 +3233,12 @@
       "headSha": "024a053702ec3cbeb8a2f10a6baa28fef8f81148",
       "baseBranch": "codex/programme-fillet-qualification",
       "baseSha": "6008e242c0d3276163e62414de4a8e6eaccc76e0",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T04:59:59Z"
+      "updatedAt": "2026-12-05T15:28:28Z",
+      "closedAt": "2026-12-05T15:28:23Z",
+      "mergedAt": "2026-12-05T15:28:22Z"
     },
     {
       "number": 497,
@@ -3235,12 +3247,12 @@
       "author": "Stephen316",
       "headBranch": "codex/catalogue-decoder-root-causes",
       "headSha": "fef053f7d7ff3f09fb457c9d734ae4b937fe6042",
-      "baseBranch": "codex/programme-final-runtime",
-      "baseSha": "024a053702ec3cbeb8a2f10a6baa28fef8f81148",
+      "baseBranch": "codex/programme-cache-integration-base",
+      "baseSha": "28c81c8b55f8a66097140d5c39d83d046505ddeb",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T07:05:31Z"
+      "updatedAt": "2026-12-05T15:28:27Z"
     },
     {
       "number": 498,
@@ -3262,13 +3274,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/499",
       "author": "Stephen316",
       "headBranch": "codex/programme-chamfer-qualification",
-      "headSha": "6d556775500b4266064a1cc0b8e7806f25388d94",
-      "baseBranch": "codex/programme-final-runtime",
-      "baseSha": "024a053702ec3cbeb8a2f10a6baa28fef8f81148",
+      "headSha": "86cd3f0a6749fb8b2a50b2f3f09856aaa34e56cb",
+      "baseBranch": "codex/programme-cache-integration-base",
+      "baseSha": "28c81c8b55f8a66097140d5c39d83d046505ddeb",
       "state": "open",
-      "isDraft": true,
+      "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T07:29:09Z"
+      "updatedAt": "2026-12-05T15:58:21Z"
     },
     {
       "number": 500,
@@ -3346,13 +3358,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/508",
       "author": "jdharcourt",
       "headBranch": "feat/cad-scope-completion-20261205",
-      "headSha": "67dafcfefb76b37bbc2201fd451922f6860e40be",
-      "baseBranch": "main",
-      "baseSha": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+      "headSha": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
+      "baseBranch": "fix/reviewer-source-completeness-20261205",
+      "baseSha": "45da424ecc3288925193415f15cde35368ba9e6b",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T11:47:31Z"
+      "updatedAt": "2026-12-05T15:57:11Z"
     },
     {
       "number": 509,
@@ -3374,13 +3386,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/510",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-offset-face-strict-20261205",
-      "headSha": "6f871eefae9369e812f939cf2d9f4d1a8ec5380f",
-      "baseBranch": "main",
-      "baseSha": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+      "headSha": "55589d22392fccf772b7763d65225aba834bc755",
+      "baseBranch": "feat/cad-scope-completion-20261205",
+      "baseSha": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
       "state": "open",
       "isDraft": true,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:20:37Z"
+      "updatedAt": "2026-12-05T13:20:37Z",
+      "taskId": "CadOffsetFaceStrict20261205"
     },
     {
       "number": 511,
@@ -3412,17 +3425,17 @@
     },
     {
       "number": 513,
-      "title": "Decode checked simple blind-hole semantics",
+      "title": "Decode checked blind-hole semantics and retained sketch snapshots",
       "url": "https://github.com/TryUniCAD/Kit/pull/513",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-hole-strict-20261205",
-      "headSha": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
+      "headSha": "c4c72c8c9a44de1b73e30901def39f217fbb9388",
       "baseBranch": "main",
-      "baseSha": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+      "baseSha": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
       "state": "open",
-      "isDraft": true,
+      "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:19:04Z"
+      "updatedAt": "2026-12-05T15:32:32Z"
     },
     {
       "number": 514,
@@ -3430,13 +3443,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/514",
       "author": "jdharcourt",
       "headBranch": "feat/decoding-pr-codeql-20261205",
-      "headSha": "19eb3ff0c76e6ed5d60facb7536f811dbae92fce",
+      "headSha": "595dc1b0c49a339aefcf0a94d6c38118989d8bad",
       "baseBranch": "feat/decoding-research-ci-20261204",
-      "baseSha": "2c26ca7a7758c960dc00a49b8ad06f44c4a40f73",
-      "state": "open",
+      "baseSha": "7f4005b342c38d574787dc2c7d8bf2ce98eccbdf",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:46:46Z"
+      "updatedAt": "2026-12-05T14:25:10Z",
+      "closedAt": "2026-12-05T14:06:23Z",
+      "mergedAt": "2026-12-05T14:06:23Z"
+    },
+    {
+      "number": 515,
+      "url": "https://github.com/TryUniCAD/Kit/pull/515",
+      "headBranch": "feat/fusion-mirror-strict-20261205",
+      "headSha": "a4b749a4aea3e0b42640510d6c0ddb1c9e2dd97a",
+      "baseBranch": "main",
+      "baseSha": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+      "state": "open",
+      "observedOn": "2026-12-05",
+      "updatedAt": "2026-12-05T15:37:28Z",
+      "title": "Decode checked Fusion body mirror semantics",
+      "author": "jdharcourt",
+      "isDraft": false
     },
     {
       "number": 516,
@@ -3444,20 +3473,52 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/516",
       "author": "jdharcourt",
       "headBranch": "fix/reviewer-source-completeness-20261205",
-      "headSha": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
+      "headSha": "45da424ecc3288925193415f15cde35368ba9e6b",
       "baseBranch": "main",
-      "baseSha": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+      "baseSha": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
       "state": "open",
-      "isDraft": true,
+      "isDraft": false,
       "observedOn": "2026-12-05",
-      "updatedAt": "2026-12-05T13:54:49Z"
+      "updatedAt": "2026-12-05T15:37:17Z"
+    },
+    {
+      "number": 517,
+      "url": "https://github.com/TryUniCAD/Kit/pull/517",
+      "headBranch": "codex/catalogue-neutral-draft-delivery",
+      "headSha": "cb9fbb1f0187613dedd60ed4a569aa5dec497854",
+      "baseBranch": "codex/catalogue-scale-body-delivery",
+      "baseSha": "aab594b3aaf135b79b228274825258ad155e77f9",
+      "state": "open",
+      "observedOn": "2026-12-05",
+      "updatedAt": "2026-12-05T14:24:21Z",
+      "title": "feat(research): add bounded inward neutral draft controls",
+      "author": "Stephen316",
+      "isDraft": true
+    },
+    {
+      "number": 518,
+      "url": "https://github.com/TryUniCAD/Kit/pull/518",
+      "headBranch": "codex/catalogue-sketch-g2-decoder",
+      "headSha": "99b6ceab704050590b8754207d85307c05732a6d",
+      "baseBranch": "codex/catalogue-decoder-root-causes",
+      "baseSha": "fef053f7d7ff3f09fb457c9d734ae4b937fe6042",
+      "state": "open",
+      "observedOn": "2026-12-05",
+      "updatedAt": "2026-12-05T15:42:57Z",
+      "title": "fix(solidworks): read saved point-distance records and handles",
+      "author": "Stephen316",
+      "isDraft": true
     }
   ],
-  "ObservedAt": "2026-12-03T21:35:43.903131+00:00",
+  "ObservedAt": "2026-12-05T16:01:18+00:00",
   "CurrentOpenNumbers": [
     120, 121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 465
+    247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 260, 261, 262, 466,
+    468, 469, 470, 471, 472, 473, 474, 475, 478, 479, 480, 481, 482, 483, 484,
+    485, 486, 487, 488, 489, 490, 491, 492, 495, 497, 498, 499, 500, 504, 505,
+    506, 507, 508, 509, 510, 511, 512, 513, 515, 516, 517, 518
   ],
-  "CurrentMainRevision": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
-  "IntegrationBase": "2fa6359ee45503036edca9e45bc1b53b56ed593f"
+  "CurrentMainRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+  "IntegrationBase": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+  "StackPublicationReadback": "re/CadOffsetFaceStrict20261205/Publication/AcceptedStackReadback.json"
 }

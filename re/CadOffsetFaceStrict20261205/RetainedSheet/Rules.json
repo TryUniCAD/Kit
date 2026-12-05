@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "Task": "CadOffsetFaceStrict20261205",
+  "SourceBase": "6f871eefae9369e812f939cf2d9f4d1a8ec5380f",
+  "Rules": [
+    {
+      "status": "checked bounded condition",
+      "rule": "RootCount five or six including ASM header; passive scan/address cardinality must exhaust physical roots; each passive identity unique and below nextId",
+      "evidence": [
+        "OriginalDiagnostic.json",
+        "src/convert/Formats/Fusion/BrepCodec/Journal/Snapshot/CheckGeometry.py"
+      ]
+    },
+    {
+      "status": "checked bounded condition",
+      "rule": "Exactly three ETCachedTopology consumers plus current MSketch.bodyId exhaust the four active slots; additional root has no active consumer",
+      "evidence": [
+        "OriginalDiagnostic.json",
+        "src/convert/adapters/Fusion/Native/Offsets/CheckOffsetSnap.py"
+      ]
+    },
+    {
+      "status": "checked bounded condition",
+      "rule": "Typed rooted graph traversal compares every record name and token; only token tag12 references are rebased through bijective discovery indices",
+      "evidence": [
+        "src/convert/Formats/Fusion/BrepCodec/Journal/Writing/WireWords.py",
+        "src/convert/Formats/Fusion/BrepCodec/Journal/Writing/MakeEntityNode.py",
+        "src/convert/Formats/Fusion/BrepCodec/Journal/Permutation/RemapEntity.py",
+        "src/convert/adapters/Fusion/Native/Offsets/ReadOffsetClone.py"
+      ]
+    },
+    {
+      "status": "checked bounded condition",
+      "rule": "Each role owns its entire topology geometry and reciprocal attributes; closures pairwise disjoint and exhaust every snapshot record including ASM header",
+      "evidence": [
+        "OriginalDiagnostic.json",
+        "src/convert/adapters/Fusion/Native/Offsets/OffsetSnapSlots.py"
+      ]
+    },
+    {
+      "status": "unproven",
+      "rule": "Two ACT bytes in genuine edited source are not qualified; no production admission or tail guard change",
+      "evidence": [
+        "OriginalDiagnostic.json",
+        "src/convert/adapters/Fusion/Native/Offsets/CheckOffsetType.py"
+      ]
+    }
+  ],
+  "NoFittedGeometry": true,
+  "NoCaptureConstantsInProduction": true,
+  "NativeCalls": 0,
+  "CompletedFeatures": 0
+}

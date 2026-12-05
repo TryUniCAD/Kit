@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-12-05T11:32:41.419956+00:00",
+  "project": "PVT_kwDOFJcHKs4BtfoK",
+  "task": "CadOffsetFaceStrict20261205",
+  "feature": "fusion:api:adsk.fusion.OffsetFacesFeature",
+  "feature_done_updates": 0,
+  "stephen_item_updates": 0,
+  "native_calls": 0,
+  "items": [
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhOrciU",
+      "scope": {
+        "text": "CadOffsetFaceStrict20261205"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "Codex /root, handoff from /root/offset_face_strict"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL_sRI",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    },
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhMcihM",
+      "scope": {
+        "text": "fusion:api:adsk.fusion.OffsetFacesFeature"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL40Z4",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    }
+  ]
+}

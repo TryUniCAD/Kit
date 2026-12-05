@@ -88,7 +88,6 @@
     261,
     262,
     466,
-    467,
     468,
     469,
     470,
@@ -97,8 +96,6 @@
     473,
     474,
     475,
-    476,
-    477,
     478,
     479,
     480,
@@ -114,10 +111,7 @@
     490,
     491,
     492,
-    493,
-    494,
     495,
-    496,
     497,
     498,
     499,
@@ -132,8 +126,10 @@
     511,
     512,
     513,
-    514,
-    516
+    515,
+    516,
+    517,
+    518
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -1268,6 +1264,18 @@
       "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
       "TaskId": "CadCircularPatternStrict20261205",
       "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        },
+        "semantics": {
+          "Status": "checking"
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

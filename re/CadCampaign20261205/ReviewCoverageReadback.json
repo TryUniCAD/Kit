@@ -1,0 +1,24 @@
+{
+  "head": "67dafcfefb76b37bbc2201fd451922f6860e40be",
+  "base": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "ci_passed": 76,
+  "ci_pending": 0,
+  "unresolved_threads": 0,
+  "review": {
+    "native_review_id": 6202659659,
+    "state": "APPROVED",
+    "score": 5,
+    "selected_files": 18,
+    "changed_files": 75,
+    "input_complete": false,
+    "truncated_paths": [
+      "re/CadCampaign20261205/PlaneGraph/CommandReceipts.json",
+      "re/CadCampaign20261205/PlaneGraph/Verification.json"
+    ],
+    "coverage_artifact_sha256": "cc439fd32a329739266674e49035ba991c432cba38d9e19430679ad4bb3fd095"
+  },
+  "ready_to_merge": false,
+  "blocker": "Full applicable review coverage required by current repository instructions; scoped verdict does not establish it",
+  "queue_acceptance_executed": false,
+  "native_cad_executed": false
+}
