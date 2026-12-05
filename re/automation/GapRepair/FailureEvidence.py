@@ -120,7 +120,7 @@ def provider_failures(cases, field):
                 else:
                     summary = {"kind": actual["kind"]}
                     if actual["kind"] == "reader_value" and isinstance(actual["value"], str) and re.fullmatch(
-                        r"native:-?\d{1,8}", actual["value"]
+                        r"native:(?:-?\d{1,8}|None)", actual["value"]
                     ):
                         summary["value"] = actual["value"]
                     if actual["kind"] == "name_presence":
@@ -130,6 +130,8 @@ def provider_failures(cases, field):
                         "ExtrusionFeature", "RevolutionFeature", "Parameter", "ParameterValue", "Sketch",
                     ):
                         summary["value"] = actual["value"]
+                    if actual["kind"] == "record_type" and actual.get("diagnostic", {}).get("code") == "solidworks.part_text_properties_unavailable":
+                        summary["diagnostic_code"] = actual["diagnostic"]["code"]
                     example = {"expected": expected, "actual": summary, "comparison": comparison}
                 example["field"] = field
                 key = json_bytes(example)
