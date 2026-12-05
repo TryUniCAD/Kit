@@ -938,7 +938,7 @@ jobs:
 
   analyze:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: github.event_name == 'workflow_dispatch'
     name: Analyze ${{ matrix.language }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -1675,9 +1675,12 @@ jobs:
             echo "$JOB_RESULTS" | jq --exit-status '.admission.result == "success" and .["decoding-research"].result == "success" and (del(.admission, .["decoding-research"]) | all(.[]; .result == "skipped"))'
             echo "Decoding-only research checks passed; product acceptance and deep scans do not apply" >> "$GITHUB_STEP_SUMMARY"
           elif [ "$EVENT_NAME" = merge_group ]; then
-            echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and (del(.["decoding-research"]) | length > 0 and all(.[]; .result == "success"))'
+            echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and .analyze.result == "skipped" and (del(.["decoding-research"], .analyze) | length > 0 and all(.[]; .result == "success"))'
             echo "Every acceptance and heavy security job passed on this merge-group candidate" >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$EVENT_NAME" = push ] || [ "$EVENT_NAME" = workflow_dispatch ]; then
+          elif [ "$EVENT_NAME" = push ]; then
+            echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and .analyze.result == "skipped" and (del(.["decoding-research"], .analyze) | length > 0 and all(.[]; .result == "success"))'
+            echo "Acceptance passed; CodeQL was required before queue enrollment" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT_NAME" = workflow_dispatch ]; then
             echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and (del(.["decoding-research"]) | length > 0 and all(.[]; .result == "success"))'
             echo "Every acceptance and heavy security job passed for source revision ${AuditSha}" >> "$GITHUB_STEP_SUMMARY"
           else

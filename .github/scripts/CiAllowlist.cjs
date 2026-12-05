@@ -19,10 +19,6 @@ const QueueJobs = [
   "Test suite / Platform (macos-26) / shard-3",
   "Test suite / Platform (macos-26) / shard-4",
   "Linux kernel OOM witness",
-  "Analyze actions",
-  "Analyze python",
-  "Analyze javascript-typescript",
-  "Analyze java-kotlin",
   "Bandit",
   "Semgrep",
   "pip-audit",
@@ -98,6 +94,11 @@ function CiWorkflows(
       required: [QueueGate, ...QueueJobs],
       matching: [ShardJobs],
       optional: [
+        "Analyze actions",
+        "Analyze python",
+        "Analyze javascript-typescript",
+        "Analyze java-kotlin",
+        "Analyze ${{ matrix.language }}",
         "CAD feature decoding session",
         "Test suite / Platform (windows-2025) / shard-5",
         "Test suite / Platform (windows-2025) / shard-6",
@@ -109,6 +110,11 @@ function CiWorkflows(
         "Test suite / Platform (macos-26) / shard-8",
       ],
       skip: [
+        "Analyze actions",
+        "Analyze python",
+        "Analyze javascript-typescript",
+        "Analyze java-kotlin",
+        "Analyze ${{ matrix.language }}",
         "CAD feature decoding session",
         "Test suite / Platform (windows-2025) / shard-5",
         "Test suite / Platform (windows-2025) / shard-6",
@@ -155,6 +161,27 @@ function CiWorkflows(
     }
     return Workflows;
   }
+
+  Workflows.set(WorkflowRoot + "CodeqlPullRequest.yml", {
+    event: Event,
+    required: ["Select PR CodeQL scope", "PR CodeQL result"],
+    optional: [
+      "PR CodeQL analysis (actions)",
+      "PR CodeQL analysis (csharp)",
+      "PR CodeQL analysis (java-kotlin)",
+      "PR CodeQL analysis (javascript-typescript)",
+      "PR CodeQL analysis (python)",
+      "PR CodeQL analysis (${{ matrix.language }})",
+    ],
+    skip: [
+      "PR CodeQL analysis (actions)",
+      "PR CodeQL analysis (csharp)",
+      "PR CodeQL analysis (java-kotlin)",
+      "PR CodeQL analysis (javascript-typescript)",
+      "PR CodeQL analysis (python)",
+      "PR CodeQL analysis (${{ matrix.language }})",
+    ],
+  });
 
   const QueueDeferred = [
     ...QueueJobs,

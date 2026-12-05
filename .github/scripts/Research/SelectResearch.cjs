@@ -24,7 +24,8 @@ async function IsResearch(Github, Context) {
     Comparison.status !== "ahead" ||
     Comparison.merge_base_commit?.sha !== Group.base_sha ||
     !Comparison.files?.length ||
-    Comparison.files.length >= 300
+    Comparison.files.length >= 300 ||
+    !Comparison.files.every((FileInfo) => typeof FileInfo.patch === "string")
   )
     return false;
   return IsDecodeScope(Comparison.files, Policy);

@@ -1,6 +1,4 @@
 function IsDecodeScope(ChangedFiles, Policy) {
-  if (!ChangedFiles.every((FileInfo) => typeof FileInfo.patch === "string"))
-    return false;
   const Paths = ChangedFiles.flatMap((FileInfo) => [
     FileInfo.filename,
     ...(FileInfo.previous_filename ? [FileInfo.previous_filename] : []),

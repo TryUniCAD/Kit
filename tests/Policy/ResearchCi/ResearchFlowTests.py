@@ -87,3 +87,48 @@ def CheckQueueFlow(
         timeout=20,
     )
     assert Result.returncode == ExitCode, Result.stdout + Result.stderr
+
+
+# the pr command boundary verifies trusted classification independently from binary queue acceptance
+@TestMark.parametrize(
+    "CaseMode",
+    (
+        "research",
+        "companions",
+        "binary",
+        "missing-patch",
+        "binary-rename",
+        "mixed",
+        "rename",
+        "writer",
+        "nested-writer",
+        "planning-only",
+        "large",
+        "empty",
+        "missing",
+        "invalid",
+        "denied",
+        "diverged",
+    ),
+)
+def CheckPrScope(CaseMode: str) -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    Result = RunProcess(
+        [
+            "node",
+            str(RootPath / "tests/Policy/ResearchCi/RunResearch.cjs"),
+            "pr-" + CaseMode,
+        ],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert Result.returncode == (
+        1 if CaseMode in {"denied", "invalid"} else 0
+    ), Result.stderr
+    if Result.returncode == 0:
+        assert (
+            f"research={str(CaseMode in {'research', 'companions', 'binary', 'missing-patch', 'binary-rename'}).lower()}"
+            in Result.stdout
+        )
+        assert "phase=pull_request" in Result.stdout

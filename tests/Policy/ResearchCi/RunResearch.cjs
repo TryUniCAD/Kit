@@ -5,7 +5,11 @@ const {
 } = require("../../../.github/scripts/Research/SelectResearch.cjs");
 const { SetPhase } = require("../../../.github/scripts/CiPhase.cjs");
 const { CiWorkflows } = require("../../../.github/scripts/CiAllowlist.cjs");
-const CaseMode = process.argv[2];
+const PrMode = process.argv[2].startsWith("pr-");
+const CaseMode = process.argv[2].replace(/^pr-/, "");
+const {
+  IsResearchPr,
+} = require("../../../.github/scripts/Research/SelectPrResearch.cjs");
 const BaseSha = "b".repeat(40);
 const HeadSha = "a".repeat(40);
 const Policy = JSON.parse(
@@ -55,12 +59,12 @@ if (CaseMode === "binary-rename")
 if (CaseMode === "large") while (Files.length < 300) Files.push(Files[0]);
 if (CaseMode === "empty") Files.length = 0;
 const Context = {
-  eventName: CaseMode === "pull" ? "pull_request" : "merge_group",
+  eventName: PrMode || CaseMode === "pull" ? "pull_request" : "merge_group",
   sha: HeadSha,
   repo: { owner: "TryUniCAD", repo: "Kit" },
   payload: {
     merge_group: { base_sha: BaseSha, head_sha: HeadSha },
-    pull_request: { base: { sha: BaseSha } },
+    pull_request: { base: { sha: BaseSha }, head: { sha: HeadSha } },
   },
 };
 const Github = {
@@ -102,7 +106,7 @@ const Github = {
   },
 };
 (async () => {
-  const Research = await IsResearch(Github, Context);
+  const Research = await (PrMode ? IsResearchPr : IsResearch)(Github, Context);
   process.stdout.write(`research=${Research}\n`);
   await SetPhase({
     github: Github,
@@ -116,6 +120,17 @@ const Github = {
   });
   const Workflows = CiWorkflows(false, false, false, Research);
   const Queue = Workflows.get(".github/workflows/MergeQueue.yml");
+  const PullWorkflows = CiWorkflows(true);
+  const PullCodeql = PullWorkflows.get(
+    ".github/workflows/CodeqlPullRequest.yml",
+  );
+  if (
+    !PullCodeql.required.includes("PR CodeQL result") ||
+    !PullCodeql.required.includes("Select PR CodeQL scope") ||
+    Queue.required.some((CheckName) => CheckName.startsWith("Analyze ")) ||
+    !Queue.skip.includes("Analyze ${{ matrix.language }}")
+  )
+    throw new Error("CodeQL must gate PRs and skip duplicate queue analysis");
   if (
     Research &&
     (!Queue.required.includes("Decoding research checks") ||
