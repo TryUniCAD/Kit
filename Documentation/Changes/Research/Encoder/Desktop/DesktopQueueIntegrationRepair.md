@@ -29,3 +29,10 @@ Candidate `9efa1a851787656e5b6037232d80db1b75ff3e66` passed the earlier failure 
 The full Fusion corpus check also records the 18 exact, hash-bound
 [Move/Scale diagnostic transitions](../../../Ci/Testing/Refusals/CorpusDiagnosticTransitions.md)
 from the newer reader, retaining historical outcomes and partial qualification.
+
+Desktop verification identifies fresh owned processes by distinct session nonces
+and confirmed nonoverlapping lifetimes, allowing Windows to reuse an exited
+process's numeric PID. The ledger, recovery controls and partial desktop batch
+checks use the same rule. Attachments, source hashes, exit proofs, healthy stock
+controls and same-build requirements remain mandatory. Native PID reuse is not
+claimed as locally reproduced; fresh queue and reviewer verification are pending.

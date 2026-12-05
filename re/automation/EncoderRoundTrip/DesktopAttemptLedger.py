@@ -267,7 +267,7 @@ class DesktopAttemptLedger:
         ):
             raise ValueError("native completion lacks the matching original healthy stock control and build")
         if row["phase"] == "reopen" and any(
-            editor["pid"] == life["pid"] or editor["nonce"] == row["nonce"] or editor["ended"] > life["started"]
+            editor["nonce"] == row["nonce"] or editor["ended"] > life["started"]
             for editor in self.editor_outputs(row["request"])
         ):
             raise ValueError("reopen completion lacks an independent verifier process after the editor exit")
