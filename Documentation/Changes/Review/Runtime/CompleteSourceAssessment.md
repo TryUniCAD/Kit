@@ -1,5 +1,7 @@
 # Complete source assessment within existing review limits
 
+The current complete-coverage requirement supersedes the earlier scoped five-point approval exception. Canonical policy and dependent review guidance now require complete actual source, policy and generated-input coverage at every score.
+
 Adaptive review now supplements its initial diff excerpts with the existing immutable source reader. The prompt identifies every required source and mandatory policy, including policy text excluded by the unchanged 200 KB inline limit. Source pages remain limited to 65,536 bytes; the legacy 160,000-byte source limit, 36,000-byte adaptive excerpt allowance and configured 120-cent run limit are unchanged.
 
 The runtime shares the existing two-attempt continuation path across review modes. A continuation retains the session, original execution deadline and verified remaining allowance. It does not retry transport failures or reserve a fresh budget. `ReviewCoverage/Missing.json` records unread ranges bound to the exact manifest and read-ledger digest.

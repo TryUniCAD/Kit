@@ -1,8 +1,8 @@
-# A five-point scope could still publish a neutral review
+# A five-point scope does not prove complete coverage
 
-PRs 405 and 411 received completed 5/5 scoped reviews but no approval because the
-old host decision required full input and delivery evidence. The owner changed
-that policy on 1 December 2026: 5/5 adaptive changed-code reviews without blocking
-findings can approve while keeping exclusions visible. Full-source mode and other
-scores retain their gates. This is limited code approval, not native acceptance
-or proof that omitted code has no bugs.
+PRs 405 and 411 received completed five-point scoped reviews while required input and delivery evidence remained incomplete.
+The 1 December 2026 exception permitted those scoped approvals. The current complete-coverage requirement supersedes that exception.
+
+An excerpt-only five-point verdict cannot establish complete required source, policy or generated-input coverage.
+Use the [complete source assessment](../../../Changes/Review/Runtime/CompleteSourceAssessment.md) and retain a nonapproving result until its proof succeeds.
+Native acceptance and unfinished parent scopes remain separate when explicitly unclaimed.

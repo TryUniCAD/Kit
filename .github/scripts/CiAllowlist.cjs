@@ -19,10 +19,6 @@ const QueueJobs = [
   "Test suite / Platform (macos-26) / shard-3",
   "Test suite / Platform (macos-26) / shard-4",
   "Linux kernel OOM witness",
-  "Analyze actions",
-  "Analyze python",
-  "Analyze javascript-typescript",
-  "Analyze java-kotlin",
   "Bandit",
   "Semgrep",
   "pip-audit",
@@ -61,7 +57,12 @@ const TargetChecks = {
   "PullRequestDiffBreakdown.yml": "Publish diff breakdown",
 };
 
-function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
+function CiWorkflows(
+  IsPull,
+  IncludeAgg = false,
+  Opened = false,
+  Research = false,
+) {
   const Event = IsPull ? "pull_request" : "merge_group";
   const Required = IsPull ? Phases.PullRequest : Phases.MergeQueue;
   const Deferred = IsPull ? Phases.MergeQueue : Phases.PullRequest;
@@ -93,6 +94,11 @@ function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
       required: [QueueGate, ...QueueJobs],
       matching: [ShardJobs],
       optional: [
+        "Analyze actions",
+        "Analyze python",
+        "Analyze javascript-typescript",
+        "Analyze java-kotlin",
+        "Analyze ${{ matrix.language }}",
         "CAD feature decoding session",
         "Test suite / Platform (windows-2025) / shard-5",
         "Test suite / Platform (windows-2025) / shard-6",
@@ -104,6 +110,11 @@ function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
         "Test suite / Platform (macos-26) / shard-8",
       ],
       skip: [
+        "Analyze actions",
+        "Analyze python",
+        "Analyze javascript-typescript",
+        "Analyze java-kotlin",
+        "Analyze ${{ matrix.language }}",
         "CAD feature decoding session",
         "Test suite / Platform (windows-2025) / shard-5",
         "Test suite / Platform (windows-2025) / shard-6",
@@ -115,11 +126,51 @@ function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
         "Test suite / Platform (macos-26) / shard-8",
       ],
     });
+    if (Research)
+      Workflows.get(QueuePath).required.push("Decoding research checks");
+    else {
+      Workflows.get(QueuePath).optional.push("Decoding research checks");
+      Workflows.get(QueuePath).skip.push("Decoding research checks");
+    }
     return Workflows;
   }
 
+  Workflows.set(WorkflowRoot + "CodeqlPullRequest.yml", {
+    event: Event,
+    required: ["Select PR CodeQL scope", "PR CodeQL result"],
+    optional: [
+      "PR CodeQL analysis (actions)",
+      "PR CodeQL analysis (csharp)",
+      "PR CodeQL analysis (java-kotlin)",
+      "PR CodeQL analysis (javascript-typescript)",
+      "PR CodeQL analysis (python)",
+      "PR CodeQL analysis (${{ matrix.language }})",
+      "Publish PR CodeQL (actions)",
+      "Publish PR CodeQL (csharp)",
+      "Publish PR CodeQL (java-kotlin)",
+      "Publish PR CodeQL (javascript-typescript)",
+      "Publish PR CodeQL (python)",
+      "Publish PR CodeQL (${{ matrix.language }})",
+    ],
+    skip: [
+      "PR CodeQL analysis (actions)",
+      "PR CodeQL analysis (csharp)",
+      "PR CodeQL analysis (java-kotlin)",
+      "PR CodeQL analysis (javascript-typescript)",
+      "PR CodeQL analysis (python)",
+      "PR CodeQL analysis (${{ matrix.language }})",
+      "Publish PR CodeQL (actions)",
+      "Publish PR CodeQL (csharp)",
+      "Publish PR CodeQL (java-kotlin)",
+      "Publish PR CodeQL (javascript-typescript)",
+      "Publish PR CodeQL (python)",
+      "Publish PR CodeQL (${{ matrix.language }})",
+    ],
+  });
+
   const QueueDeferred = [
     ...QueueJobs,
+    "Decoding research checks",
     "Test suite / Platform (windows-2025) / shard-5",
     "Test suite / Platform (windows-2025) / shard-6",
     "Test suite / Platform (windows-2025) / shard-7",

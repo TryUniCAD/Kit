@@ -216,6 +216,9 @@ flowchart LR
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
   ReviewerSourceCompleteness20261205["ReviewerSourceCompleteness20261205: Complete immutable review source coverage within existing runtime limits"]
+  DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
+  DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
+  DecodingResearchCi --> DecodingPrCodeql
 ```
 
 Source gates and detailed child prerequisites remain binding.

@@ -11,15 +11,16 @@
   "Dependencies": [],
   "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
   "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
-  "Blocker": "Current-head CI including actual CodeQL path preflight, independent rereview, actual complete configured model review/deployment and queue acceptance remain required",
-  "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "Blocker": "Canonical policy aligned after the prior trusted-policy conflict; current-head process checks, CI, configured complete review/deployment and root-owned queue orchestration remain required",
+  "BaseRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
   "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
   "Scope": [
     "Existing adaptive review source delivery and supported continuation",
     "Mandatory policy access through existing source reader",
     "Approval retains actual complete immutable source coverage requirement",
-    "Real subprocess source/read/turn/report integration checks"
+    "Real subprocess source/read/turn/report integration checks",
+    "Canonical complete-coverage policy and directly dependent guidance match current user instructions"
   ],
   "Limits": {
     "ReviewBudgetCents": 120,
@@ -27,7 +28,7 @@
     "SourceReadBytes": 160000,
     "InlinePolicyBytes": 200000,
     "ConfigurationChanges": false,
-    "NativeOrModelCalls": 0
+    "LocalNativeOrModelCalls": 0
   },
   "Evidence": {
     "OwnershipAudit": {
@@ -54,7 +55,8 @@
     "ContinuationChecks": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/ProcessChecks.json",
     "ContinuationCases": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/Cases.json",
     "PathSourcePins": "re/ReviewerSourceCompleteness20261205/PathSourcePins.json",
-    "PathBoundaryChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PathBoundary/ProcessChecks.json"
+    "PathBoundaryChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PathBoundary/ProcessChecks.json",
+    "PreviousConfiguredReview": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/PreviousReview.json"
   },
   "Unfinished": [
     "Protected runtime deployment and actual complete configured review",
@@ -64,6 +66,7 @@
   "CompletedFeatures": 0,
   "SourceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
   "Verification": "42 process checks passed51.77s in parallel; full9913-test collection passed12.03s; actual CodeQL path scan passed atd61; final rename-head CI pending",
-  "Handoff": "Draft PR516 published and native project association verified In Progress with jdharcourt; root owns actual configured review request, protected deployment and readiness gates",
-  "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe"
+  "Handoff": "PR516 open for review; root owns stack and native project/queue orchestration; this task repairs current-main conflicts and aligns canonical complete-coverage policy",
+  "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
+  "ConfiguredReviewRequests": 1
 }
