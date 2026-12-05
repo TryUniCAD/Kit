@@ -14,6 +14,7 @@ from sys import path, stderr
 
 path[:0] = [str(Path(__file__).resolve().parents[2])]
 
+from CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints import CatalogueCheckpoints
 from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
 from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
 from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery
@@ -60,11 +61,19 @@ def RunBatchJob(SessionPath, HostPath):
         Identities.add(Sample["sample"])
     SourcePins = ReadSolidPins(JobValue["tool_version"])
     WorkPath = SessionPath / "work"
+    HostValue = read_record(HostPath)
+    OutputPath = MakeNativePath(SessionPath, HostPath)
+    Checkpoints = (
+        CatalogueCheckpoints(HostPath.parent, Execution, HostValue, SourcePins)
+        if "desktop_workers" in HostValue
+        else None
+    )
     Reports = RunSolidBatch(
         [Sample["case"] for Sample in Samples],
-        MakeNativePath(SessionPath, HostPath),
-        read_record(HostPath),
+        OutputPath,
+        HostValue,
         Revision=JobValue["tool_version"],
+        Checkpoints=Checkpoints,
     )
     if not isinstance(Reports, list) or len(Reports) != len(Samples):
         raise ValueError("native batch lacks a result for every case")

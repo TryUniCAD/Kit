@@ -3,7 +3,7 @@
 from hashlib import sha256 as HashBytes
 from importlib import import_module as ImportModule
 from json import dumps as EncodeJson, loads as DecodeJson
-from os import environ as ProcessEnv
+from os import _exit as ExitProcess, environ as ProcessEnv
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import argv as Arguments, executable as PythonBinary
@@ -121,9 +121,11 @@ def RunRecovery(RootPath: FilePath, Recipe: str) -> None:
 # recovery limits and uncertain process ownership must fail before another launch
 def InspectRefusal(Session: object, Group: object, Recipe: str) -> None:
     Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
-    Error = {"Unconfirmed": ValueError, "Validation": RuntimeError}.get(
-        Recipe, Recovery.DesktopGroupFailure
-    )
+    Error: type[Exception] = Recovery.DesktopGroupFailure
+    if Recipe == "Unconfirmed":
+        Error = ValueError
+    elif Recipe == "Validation":
+        Error = RuntimeError
     Message = (
         "confirmed owned process exit"
         if Recipe == "Unconfirmed"
@@ -163,10 +165,78 @@ def TestRetryGroup(Recipe: str) -> None:
     assert Process.returncode == 0, Process.stdout + Process.stderr
 
 
+# a catalogue archive crosses an actual terminated worker and replacement process
+def TestResumeSeal() -> None:
+    with TemporaryDirectory(prefix="CatalogueCheckpoint") as Temporary:
+        RunRoot = FilePath(Temporary)
+        _ = (RunRoot / "CheckpointFixture").write_text("private", encoding="ascii")
+        ChildArguments = [PythonBinary, "-B", str(FilePath(__file__).resolve())]
+        for Operation, ExitCode in (("seal", 37), ("resume", 0), ("changed", 0)):
+            Child = RunProcess(
+                [*ChildArguments, Operation],
+                cwd=RunRoot,
+                env={**ProcessEnv, "PYTHONPATH": str(KRepoRoot / "re/automation")},
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=25,
+            )
+            assert Child.returncode == ExitCode, Child.stdout + Child.stderr
+
+
+# use the real sealed group from a previous worker and observe independent replacement state
+def ResumeProbe(Operation: str, RunRoot: FilePath) -> None:
+    Checkpoints = ImportModule(
+        "CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints"
+    ).CatalogueCheckpoints
+    Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
+    Peers = ImportModule("CatalogueCrashSession")
+    Capture = RunRoot / "NativeAttempts" / "first-worker" / "Capture"
+    CaseValue = {"recipe": "Exhaustion"}
+    PendingCase = {"recipe": "Pending"}
+    HostValue = {"executable": PythonBinary, "interop_assembly": PythonBinary}
+    State = Checkpoints(RunRoot, {"fingerprint": "checkpoint-process"}, HostValue, [])
+    if Operation == "seal":
+        Capture.mkdir(parents=True)
+        State.load([CaseValue, PendingCase])
+        Group = Recovery.DesktopGroup(
+            Peers.CrashSession(Capture, ("crash", "crash", "crash")).AsSession(),
+            MakeGroup(Capture, "Exhaustion"),
+            RetainedCount,
+        )
+        with ExpectError(Recovery.DesktopGroupFailure) as Fault:
+            Group.run("first")
+        State.seal(Group, exhausted=str(Fault.value))
+        ExitProcess(37)
+
+    if Operation == "changed":
+        Lifetime = Capture / "Exhaustion-0" / "Lifetime.json"
+        _ = Lifetime.write_bytes(Lifetime.read_bytes() + b"\n")
+        with ExpectError(ValueError, match="confirmed owned exit"):
+            State.load([CaseValue, PendingCase])
+        return
+
+    State.load([CaseValue, PendingCase])
+    (Recovered,) = State.reports.values()
+    assert Recovered["case"] == CaseValue
+    assert Recovered["desktop_checkpoint"]["reused"] is True
+    assert "exhausted three owned attempts" in Recovered["native_rejection"]
+    assert len(State.reused) == 1
+
+
 if __name__ == "__main__":
 
+    if Arguments[1] in {"seal", "resume", "changed"}:
+
+        # the parent process selects the private fixture directory before launching the child
+        KRunRoot = FilePath.cwd()
+        if (KRunRoot / "CheckpointFixture").read_text(encoding="ascii") != "private":
+            raise ValueError("the checkpoint worker requires its private test fixture")
+        ResumeProbe(Arguments[1], KRunRoot)
+        raise SystemExit(0)
+
     # fixed scenario names prevent process arguments from choosing filesystem paths
-    Selected = {
+    KSelected = {
         NameValue: NameValue
         for NameValue in (
             "AuthorCrash",
@@ -179,4 +249,4 @@ if __name__ == "__main__":
         )
     }[Arguments[1]]
     with TemporaryDirectory(prefix="CatalogueRecovery") as Temporary:
-        RunRecovery(FilePath(Temporary), Selected)
+        RunRecovery(FilePath(Temporary), KSelected)

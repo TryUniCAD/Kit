@@ -11,7 +11,7 @@ from time import monotonic, sleep, time
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
 from CaptureTools.Catalogue.SolidWorks.DesktopRecovery import DesktopGroup, DesktopPhaseFailure, DesktopGroupFailure
 from CaptureTools.Catalogue.SolidWorks.DesktopRetryKind import DesktopRetryKind
-from Records import read_record
+from Records import digest, read_record
 from Sessions import write_private
 
 
@@ -226,18 +226,34 @@ def PlanDesktopGroups(root,manifest,size):
     return groups
 
 
-def RunDesktopPhases(prepared,host):
+def RunDesktopPhases(prepared,host,*,checkpoints=None):
     from ApplicationWorkers.SolidWorksAvailability import HoldMutex,IsSolidWorksRunning,OracleMutex
     from CaptureTools.Catalogue.SolidWorks.CatalogueCommitCapacity import CatalogueCommitCapacity
     workers,size,schedule=DesktopOptions(host)
     root=prepared["manifest"].parent
     began=time()
     manifest=read_record(prepared["manifest"])
-    groups=PlanDesktopGroups(root,manifest,size)
+    pending = manifest if checkpoints is None else {
+        **manifest,
+        "cases": [
+            row for row in manifest["cases"]
+            if digest(read_record(row["configuration"])) not in checkpoints.reused
+        ],
+    }
+    groups = PlanDesktopGroups(root, pending, size) if pending["cases"] else []
     capacity=None
     completed=False
-    rejected={}
+    rejected = {}
+    if checkpoints is not None:
+        for row in manifest["cases"]:
+            case = digest(read_record(row["configuration"]))
+            report = checkpoints.reports.get(case, {})
+            if "native_rejection" in report:
+                rejected[row["configuration"]] = report["native_rejection"]
     try:
+        if not groups:
+            completed = True
+            return rejected
         with HoldMutex(OracleMutex) as held:
             if not held or IsSolidWorksRunning():
                 raise ValueError("preserve the existing SOLIDWORKS owner and use an idle native host")
@@ -245,12 +261,23 @@ def RunDesktopPhases(prepared,host):
                 experimental=host.get('desktop_learned_commit_margin')==1.10) as capacity:
                 session=CatalogueDesktop(root,host,capacity)
                 recoveries=[DesktopGroup(session,group,RetainedCount) for group in groups]
+                def run_phase(group, phase):
+                    try:
+                        group.run(phase)
+                    except DesktopGroupFailure as error:
+                        if checkpoints is not None:
+                            checkpoints.seal(group, exhausted=str(error))
+                        raise
+                    if phase == "second" and checkpoints is not None:
+                        checkpoints.seal(group)
+
                 def chain(group):
                     try:
-                        group.run("first")
-                        return group.run("second")
+                        run_phase(group, "first")
+                        run_phase(group, "second")
                     finally:
                         capacity.phase_cancel(group.path)
+
                 def collect(futures):
                     errors=[]
                     for future,group in futures:
@@ -267,8 +294,8 @@ def RunDesktopPhases(prepared,host):
                     if schedule=="staggered":
                         collect([(pool.submit(chain,group),group) for group in recoveries])
                     else:
-                        collect([(pool.submit(group.run,"first"),group) for group in recoveries])
-                        collect([(pool.submit(group.run,"second"),group) for group in recoveries
+                        collect([(pool.submit(run_phase,group,"first"),group) for group in recoveries])
+                        collect([(pool.submit(run_phase,group,"second"),group) for group in recoveries
                             if not any(row['configuration'] in rejected for row in group.rows)])
         completed=True
         return rejected
@@ -277,5 +304,6 @@ def RunDesktopPhases(prepared,host):
         "status":("partial" if rejected else "completed") if completed else "failed","rejected_cases":rejected,
         "walltime_scope":"group preparation, admission, startup, native work and owned cleanup",
             "workers":workers,"group_size":size,"schedule":schedule,"cases":len(manifest["cases"]),
+            "checkpoint_cases_reused": len(checkpoints.reused) if checkpoints is not None else 0,
         "groups":[{"manifest":path.name,"sha256":sha256(path.read_bytes()).hexdigest(),"case_count":len(rows)} for path,rows in groups],
         "utilization":getattr(capacity,"summary",None)})

@@ -4,7 +4,7 @@ from hashlib import sha256 as HashBytes
 from importlib import import_module as ImportModule
 from json import dumps as EncodeJson
 from pathlib import Path as FilePath
-from subprocess import run as RunProcess
+from subprocess import CompletedProcess as ProcessResult, run as RunProcess
 from sys import executable as PythonBinary
 from types import SimpleNamespace
 
@@ -18,7 +18,6 @@ class CrashSession:
         self.RootPath = RootPath
         self.Outcomes = Outcomes
         self.Phases: list[str] = []
-        self.Attempts: list[FilePath] = []
 
     # the runtime expects the capture root on the same interface as a desktop session
     def AsSession(self) -> SimpleNamespace:
@@ -26,12 +25,10 @@ class CrashSession:
 
     # process exit status drives recovery while exclusive writes reveal stale output
     def RunPhase(self, Manifest: FilePath, PhaseName: str, CountValue: int) -> FilePath:
-        Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
         Index = len(self.Phases)
         Folder = self.RootPath / f"{Manifest.stem}-{Index}"
         Folder.mkdir()
         self.Phases.append(PhaseName)
-        self.Attempts.append(Folder)
         Outcome = self.Outcomes[Index]
         Process = RunProcess(
             [
@@ -47,7 +44,7 @@ class CrashSession:
             check=False,
             timeout=15,
         )
-        Lifetime = {
+        Lifetime: dict[str, object] = {
             "phase": PhaseName,
             "exit_observed": Outcome != "unconfirmed",
             "exit_code": Process.returncode,
@@ -62,22 +59,36 @@ class CrashSession:
             "worker_exit_code": Process.returncode,
             "timed_out": False,
         }
-        _ = (Folder / "Lifetime.json").write_text(
-            EncodeJson(Lifetime), encoding="utf-8"
-        )
-        if Process.returncode == 1:
-            Classifier = ImportModule(
-                "CaptureTools.Catalogue.SolidWorks.DesktopRetryKind"
+        return FinishPhase(Folder, PhaseName, Outcome, Process, Lifetime)
+
+
+# each actual peer exit writes the same evidence shape as the native wrapper
+def FinishPhase(
+    Folder: FilePath,
+    PhaseName: str,
+    Outcome: str,
+    Process: ProcessResult[bytes],
+    Lifetime: dict[str, object],
+) -> FilePath:
+    Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
+    _ = (Folder / "Lifetime.json").write_text(EncodeJson(Lifetime), encoding="utf-8")
+    if Process.returncode == 1:
+        Classifier = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRetryKind")
+        RetryKind = Classifier.DesktopRetryKind(Lifetime, Process.stderr.decode())
+        if RetryKind is None and Outcome != "unconfirmed":
+            raise RuntimeError("nonretryable owned worker failure")
+        if Outcome == "registration":
+            assert RetryKind == "owned_registration_timeout"
+        Failure = Lifetime
+        if RetryKind is not None:
+            Failure = {**Lifetime, "retry_kind": RetryKind}
+            _ = (Folder / "Lifetime.json").write_text(
+                EncodeJson(Failure), encoding="utf-8"
             )
-            RetryKind = Classifier.DesktopRetryKind(Lifetime, Process.stderr.decode())
-            if RetryKind is None and Outcome != "unconfirmed":
-                raise RuntimeError("nonretryable owned worker failure")
-            if Outcome == "registration":
-                assert RetryKind == "owned_registration_timeout"
-            raise Recovery.DesktopPhaseFailure(Folder, Lifetime)
-        Process.check_returncode()
-        _ = (Folder / f"{PhaseName}-owner.json").write_text(
-            EncodeJson(Lifetime), encoding="utf-8"
-        )
-        _ = (Folder / f"{PhaseName}-native.json").write_bytes(Process.stdout)
-        return Folder
+        raise Recovery.DesktopPhaseFailure(Folder, Failure)
+    Process.check_returncode()
+    _ = (Folder / f"{PhaseName}-owner.json").write_text(
+        EncodeJson(Lifetime), encoding="utf-8"
+    )
+    _ = (Folder / f"{PhaseName}-native.json").write_bytes(Process.stdout)
+    return Folder
