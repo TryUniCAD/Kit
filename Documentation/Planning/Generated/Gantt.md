@@ -83,6 +83,7 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]

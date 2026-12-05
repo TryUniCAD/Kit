@@ -21,6 +21,7 @@ from tests.Research.Inference.Authoring.Recipes.Chamfer.BadInputs import KChamfe
 from tests.Research.Inference.Authoring.Recipes.Hole.BadInputs import KHoleCases
 from tests.Research.Inference.Authoring.Recipes.Shell.BadInputs import KShellCases
 from tests.Research.Inference.Authoring.Recipes.Move.BadInputs import KMoveCases
+from tests.Research.Inference.Authoring.Recipes.Scale.BadInputs import KScaleCases
 
 
 # real process compilation must produce canonical complete programs and accept only its own unchanged recomputation
@@ -40,7 +41,11 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
     assert Program["operation"]["kind"] == (
         "simple_hole"
         if RecipeKey == "hole-simple"
-        else "move_body" if RecipeKey == "move-body" else RecipeKey.split("-", 1)[0]
+        else (
+            "scale_body"
+            if RecipeKey == "scale-body"
+            else "move_body" if RecipeKey == "move-body" else RecipeKey.split("-", 1)[0]
+        )
     )
     if RecipeKey == "shell":
         assert Program["operation"]["thin"] is None
@@ -61,7 +66,8 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
     + KChamferCases
     + KHoleCases
     + KShellCases
-    + KMoveCases,
+    + KMoveCases
+    + KScaleCases,
 )
 def CheckBadInputs(TmpPath: FilePath, CaseValue: dict[str, object]) -> None:
     Process = RunProbe(TmpPath, "compile", CaseValue)

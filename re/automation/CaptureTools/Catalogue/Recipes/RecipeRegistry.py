@@ -8,6 +8,26 @@
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
 KRecipeBuilders = {
+    "scale-body": {
+        "applications": ("solidworks",),
+        "modes": ("qualification",),
+        "profile": "rectangle",
+        "operation": "scale_body",
+        "extent": "uniform_scale",
+        "effect": "adds",
+        "seed": "block",
+        "defaults": {"factor": 2},
+        "units": {"factor": "ratio"},
+        "domains": {"factor": (1.25, 3)},
+        "native_fields": {"factor": ("RecipeFeature", "operation.factor")},
+        "basis": ("XY",),
+        "direction": (1,),
+        "supported_variants": ("units-inch",),
+        "unsupported_variants": ("nonuniform-2-1-1", "about-centroid", "coordinate-system"),
+        "written_edit": None,
+        "written_recipe_sha256": "8303177223ed48d7fa113c88ebbb9f41d93db95947cde3ec8d3798cbadf425b3",
+    },
+
     "move-body": {
         "applications": ("solidworks",),
         "modes": ("qualification",),
