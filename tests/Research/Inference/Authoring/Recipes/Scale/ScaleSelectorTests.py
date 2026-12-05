@@ -16,7 +16,7 @@ from tests.Research.Inference.Authoring.SolidWorks.SystemShell import SystemShel
 from tests.Research.SupervisorClient import KRepoRoot
 
 
-# a native compiler process proves named single-body ownership and ambiguous refusal before any application can start
+# a native compiler process proves unique source selection and ambiguous body refusal
 def CheckScaleBody(TmpPath: FilePath) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": "scale-body"})
     assert Compiled.returncode == 0, Compiled.stderr

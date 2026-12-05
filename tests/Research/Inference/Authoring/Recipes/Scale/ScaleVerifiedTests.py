@@ -13,9 +13,7 @@ from sys import executable as PythonExe
 
 from tests.Research.SupervisorClient import KRepoRoot
 
-# authentic measured scale records and deliberate identity faults cross the complete native verifier in a fresh process
-
-
+# genuine native scale readings and deliberate identity faults cross the complete verifier process
 def CheckMeasured(TmpPath: FilePath) -> None:
     Evidence = KRepoRoot / "re/automation/Acceptance/CatalogueScaleBody/Scope"
     Receipt = TmpPath / "VerifiedReplay.json"
