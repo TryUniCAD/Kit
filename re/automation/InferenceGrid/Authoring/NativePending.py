@@ -6,11 +6,26 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+import sqlite3
+
 from StoreRead import read_store
 
 
 # application restart waits must not trigger the offline supervisor idle cutoff
 def HasNativeWork(StorePath):
+    try:
+        return ReadNativeWork(StorePath)
+    except sqlite3.OperationalError as Error:
+        if getattr(Error, "sqlite_errorcode", 0) & 255 not in (
+            sqlite3.SQLITE_BUSY,
+            sqlite3.SQLITE_LOCKED,
+        ):
+            raise
+        return True
+
+
+# an acquired read snapshot decides whether native work is still outstanding
+def ReadNativeWork(StorePath):
     with read_store(StorePath / "ledger.sqlite3", None, (4,), timeout=0.1) as Database:
         PairTable = Database.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='fusion_restart_pairs'"
