@@ -1276,6 +1276,18 @@
           "Status": "checking"
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadHoleStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        },
+        "semantics": {
+          "Status": "checking"
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

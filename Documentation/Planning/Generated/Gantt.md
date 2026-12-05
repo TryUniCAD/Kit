@@ -215,9 +215,9 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
-  CadCampaignCompletion20261205["CadCampaignCompletion20261205: Claimed CAD decoding"]
+  CadCampaignCompletion20261205["CadCampaignCompletion20261205: CAD decoding"]
   CadCampaign20261204 --> CadCampaignCompletion20261205
-  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture delivery"]
+  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture"]
   CadCampaign20261204 --> CadCampaignCaptureDelivery
   CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
   CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
@@ -227,6 +227,9 @@ flowchart LR
   ReviewerSourceCompleteness20261205["ReviewerSourceCompleteness20261205: Complete-source review"]
   CadOffsetFaceStrict20261205["CadOffsetFaceStrict20261205: Fusion offset"]
   CadCampaignCompletion20261205 --> CadOffsetFaceStrict20261205
+  CadHoleStrict20261205["CadHoleStrict20261205: Hole"]
+  CadCampaignCompletion20261205 --> CadHoleStrict20261205
+  CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
 ```
 
 Source gates and detailed child prerequisites remain binding.

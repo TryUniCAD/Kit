@@ -1147,6 +1147,18 @@
           "Status": "checking"
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadHoleStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        },
+        "semantics": {
+          "Status": "checking"
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -2706,22 +2718,21 @@
     },
     {
       "Id": "CadCampaignCompletion20261205",
-      "Name": "Claimed CAD decoding",
+      "Name": "CAD decoding",
       "Status": "active",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
       "Runner": "OpenAI",
       "Source": "re/CadCampaign20261205/Register.json",
       "Dependencies": ["CadCampaign20261204"],
-      "Scope": "Existing claimed CAD scopes",
-      "Exit": "All gates in Source",
-      "Evidence": "re/CadCampaign20261205/Ownership.json",
+      "Scope": "Same 35 claims",
+      "Exit": "See source",
       "Area": "Research",
       "Details": "re/CadCampaign20261205/Register.json#LinksDetails/Pr515Merge"
     },
     {
       "Id": "CadCampaignCaptureDelivery",
-      "Name": "Capture delivery",
+      "Name": "Capture",
       "Status": "complete",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
@@ -2809,6 +2820,21 @@
       "Source": "re/CadOffsetFaceStrict20261205/Register.json",
       "Dependencies": ["CadCampaignCompletion20261205"],
       "Exit": "See source"
+    },
+    {
+      "Id": "CadHoleStrict20261205",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadHoleStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "CadOffsetFaceStrict20261205"
+      ],
+      "Name": "Hole",
+      "Exit": "See source",
+      "Agent": "Codex /root/hole_strict",
+      "Scope": "See source"
     }
   ],
   "Dependencies": {

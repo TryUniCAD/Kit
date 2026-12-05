@@ -1,0 +1,28 @@
+{
+  "source_revision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
+  "reader": "copied sdk with explicit root-owned dispatcher and bound-hole result-lineage integration edits",
+  "argv": [
+    "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "pythonpath=/private/tmp/KitHoleSdkOverlay20261205/src /private/tmp/KitHoleSdkOverlay20261205/Cli /private/tmp/KitHoleStrict20261205",
+    "tests/Convert/Integration/Fusion/HoleStrict",
+    "tests/Convert/Api/HoleIntentTests.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 21.86,
+  "stdout": ".......................................................                  [100%]\n55 passed in 21.28s\n",
+  "stderr": "",
+  "native_calls": 0,
+  "configured_review_requested": false,
+  "qualification": "implementation and exposed controls; unused holdouts absent; no completed feature family",
+  "test_sources_readback": {
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleNativeFaultTests.py": "86ca988de3fb4b9db50737e9b4f3683bcd4d306090336f0342ac5fa6b790d291",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleStrictCliTests.py": "1ac413b43f93e69983359a4686f24cf22de50a7037de24770909250fa4287681",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleStrictTests.py": "a1a8a3fc5460ab7742361b963f06f0350e79d0bc3fe0ed9e3ee0a0622cac5753",
+    "tests/Convert/Integration/Fusion/HoleStrict/SnapshotFault.py": "3440bb0827a462c5ca04ec453dd2d83a562de3c5043996ec3b3000dd7feebb1a"
+  },
+  "source_state": "production code committed at source_revision; complete document validation tests pinned by their exact source readback"
+}

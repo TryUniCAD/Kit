@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-12-05T15:20:44.846141+00:00",
+  "reviewer": "Codex /root",
+  "head": "54864610ba4efc8b0deb91a5b569d633c92ef59b",
+  "source_revision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
+  "command": "env PYTHONPATH=src:Cli /private/tmp/KitCadCampaign20261204-1144/.venv/bin/python -m pytest -q tests/Convert/Integration/Fusion/HoleStrict/HoleCloneTests.py tests/Convert/Integration/Fusion/HoleStrict/HoleCloneCliTests.py --basetemp=/private/tmp/KitHoleCloneRootReview20261205",
+  "exit_code": 0,
+  "stdout": "........... [100%]\n11 passed in 12.00s\n",
+  "source_pin_verification": {
+    "pins": 4894,
+    "mismatches": []
+  },
+  "inspection": {
+    "production_files": 3,
+    "whole_graph_scalar_and_typed_reference_equality": true,
+    "complete_disjoint_census": true,
+    "act_and_inertia_guards_unchanged": true,
+    "remaining_proven_defects": 0
+  },
+  "native_calls": 0,
+  "full_feature_completion": false
+}

@@ -9,7 +9,7 @@ import pytest as Pytest
 from tests.Convert.Api.Fusion.HoleIntent.HoleArchive import KHoleCases, KHoleRoot
 
 
-# executable strict refusal and explicit partial publication must remain distinct while preserving actual hole pose support and live controls
+# executable strict baseline and edited partial publication must remain distinct while preserving actual hole pose support and live controls
 @Pytest.mark.parametrize("Sample,Checksum,Diameter,Depth", KHoleCases)
 def CheckHoleCli(
     TmpPath: FilePath, Sample: str, Checksum: str, Diameter: float, Depth: float
@@ -39,7 +39,8 @@ def CheckHoleCli(
         timeout=120,
         check=False,
     )
-    assert Strict.returncode != 0 and not Target.exists()
+    assert Strict.returncode == (0 if Sample == "HoleBaseline.f3d" else 1)
+    assert Target.exists() == (Sample == "HoleBaseline.f3d")
     Corpus = TmpPath / "CurrentCorpus.json"
     Binding = ProcessLayer.run(
         [
@@ -102,8 +103,8 @@ def CheckHoleCli(
     assert Record["counts"] == {
         "assets": 1,
         "decoded": 1,
-        "partial": 1,
-        "strict": 0,
+        "partial": 0 if Sample == "HoleBaseline.f3d" else 1,
+        "strict": 1 if Sample == "HoleBaseline.f3d" else 0,
         "reader_error": 0,
         "rejected": 0,
     }
@@ -119,6 +120,9 @@ def CheckHoleCli(
     assert Document["feature_timeline"]["$tuple"][-1]["definition"]["$type"].endswith(
         "BoundHole"
     )
-    assert not Document["bodies"]["$tuple"] and Document["brep"] is None
+    assert len(Document["bodies"]["$tuple"]) == (
+        1 if Sample == "HoleBaseline.f3d" else 0
+    )
+    assert (Document["brep"] is not None) == (Sample == "HoleBaseline.f3d")
     assert Document["metadata"]["fusion.read_only"] is True
     assert Document["metadata"]["kit.research_read_status"] == "unqualified"

@@ -1,0 +1,14 @@
+{
+  "document.json": {
+    "sha256": "bb0a4f5375901d417b1f178c4c1c3352ffd43c2b5e39e921429ea0ed1dbcbfc0",
+    "bytes": 3806046,
+    "compressed_sha256": "0de1d6df0d2b0835779c14d4e6094fb0a9b1de36dc0ee764e21966e4a6683e9d",
+    "compressed_bytes": 111088
+  },
+  "receipt.json": {
+    "sha256": "cd0770cd4d98b59f3622c7608b45e07e944c908998e797327cf359ff2e253ed4",
+    "bytes": 16515720,
+    "compressed_sha256": "41f24d85321cfa627065aba4b4cdc9bdba678830ff3692b6df6e9fa636a4e6b5",
+    "compressed_bytes": 201832
+  }
+}

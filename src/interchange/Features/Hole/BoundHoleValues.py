@@ -25,10 +25,9 @@ def GetHoleValues(
         or StepValue.operation != BooleanOp.KCutOperation
         or StepValue.suppressed is not False
         or StepValue.sketch_id is not None
-        or StepValue.OutputBodyIds
     ):
         raise ValueError(
-            "bound hole requires the unsuppressed partial cut profile without an invented sketch or current output body"
+            "bound hole requires an unsuppressed cut without an invented sketch"
         )
     Diameter = GetDistParam(
         StepValue, Definition.DiameterParameterId, Parameters, ValueKind.KLength
@@ -44,5 +43,9 @@ def GetHoleValues(
             "bound hole requires positive diameter depth and the qualified flat tip"
         )
     Support, Selected = GetHoleSelect(StepValue, Definition, Selections)
+    if StepValue.OutputBodyIds and StepValue.OutputBodyIds != (
+        Selections[Definition.BodySelectionIds[0]].query.get("result_body_id"),
+    ):
+        raise ValueError("bound hole output lacks its verified selected body identity")
     Position, Direction = GetHolePose(Definition, Support, Selected)
     return Diameter, Depth, TipAngle, Position, Direction
