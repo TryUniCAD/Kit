@@ -598,7 +598,10 @@ Replay uses existing codecs without a CAD runtime. Native measurements remain re
 
 Conversion refusal checks must follow the first applicable strict reader or writer boundary. A reader improvement can expose an existing feature-history, material or manager-context refusal without admitting conversion. Preserve exact diagnostics, input bytes and destination controls; see [native refusal compatibility](../Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md).
 
-
 Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
 
 For explicitly authorized memory experiments only, a desktop host may set `"desktop_learned_commit_margin": 1.10`. This changes mature same-bucket commit estimates, adds held-process allocation limits and owned pressure cleanup, and falls back conservatively for an affected group. The [experiment entry](../Changes/Research/Supervisor/Catalogue/CatalogueLearnedCommitExperiment.md) describes the exact unchanged reserves, sampling prerequisite, receipts and descendant-containment limits. Omit the option for the conservative default.
+
+## Wait for an occupied desktop oracle
+
+For desktop SOLIDWORKS catalogue runs, the host JSON can set `desktop_oracle_wait_seconds` to an integer from zero to 1800. Omission or zero preserves immediate refusal. Waiting requires `desktop_workers` and fresh-process verification. Pause and deadline cancellation preserve controller records; resume a cancelled run with its existing command and `--native-ready` after the oracle owner releases the application. See [oracle admission behavior and evidence limits](../Changes/Research/Supervisor/Catalogue/CatalogueOracleWait.md).

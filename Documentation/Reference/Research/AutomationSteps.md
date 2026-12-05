@@ -1655,6 +1655,10 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 
 ## SOLIDWORKS desktop batch trials
 
+### A08h-CatalogueOracleWait
+
+Status: active implementation. Owner: Codex oracle wait agent on `codex/catalogue-oracle-wait`. Scope: optional bounded cancellable same-attempt admission at the existing desktop oracle mutex, pinned input rechecks and group planning after acquisition. Dependencies: PR 480 at `7a435d6cdc624122a6a791a805a68698c6582e62`, the controller pause and resource recovery contracts, and the parent-owned exclusive native oracle. Delivery: separate PR pending publication, stacked on PR 480. Exit: real Windows mutex and filesystem process evidence, unchanged qualification guards, current-head CI and configured approval. Native timing and broader conversion qualification remain open. See [the change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueOracleWait.md).
+
 ### A08c-CatalogueGroupRecovery
 
 Owner: Codex catalogue recovery agent, branch `codex/catalogue-group-recovery`. Status: complete for this bounded leaf. Scope: bounded per-group/per-phase infrastructure retry, failed-output retention and hash-bound verifier recapture. Dependencies: PR 474 at `367e5f2000cc506ac3871aab7e569337c2f74e9e`, its desktop ownership/admission controls, and the parent-owned exclusive native oracle. Delivery: [PR 475](https://github.com/TryUniCAD/Kit/pull/475), stacked on PR 474. Exit evidence: implementation `6981e73ec2060905b4ee0ec480a4dc477ece97a4`, seven passing real-process scenarios in 8.21 seconds, eleven canonical CD6 native revalidations including the actual RPC-recovered group with all 486 original files unchanged, and twelve CD7 native-verified publications at combined source `afe218a4acfb8d41648e53cae29eb596457fc7af`. Head `650c1bc76882811d55642bcf7a36bb57b6b061ad` passed PR CI and received the configured app's current-head [APPROVED review](https://github.com/TryUniCAD/Kit/pull/475#pullrequestreview-6198105574) with a successful native report and no findings. The [change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueGroupRecovery.md) binds source and receipt hashes. CD6 remains stopped with zero programme-accepted cases; all twelve CD7 decodes remain unresolved. Wider decoding, conversion, optimal-throughput work and merge-queue acceptance remain open; the documentation-only completion record retains current-head delivery gates.
@@ -1669,7 +1673,6 @@ Use `--record-recovery` on the original campaign to retain the evidence needed f
 
 Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
 Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
-
 
 ## A08-CATALOGUE-PHASE-COORDINATION
 

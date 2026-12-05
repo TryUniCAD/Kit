@@ -18,7 +18,7 @@ from Sessions import write_private
 def DesktopOptions(host):
     workers=host.get("desktop_workers")
     if workers is None:
-        if {"desktop_group_size","desktop_schedule","desktop_learned_commit_margin"} & host.keys():
+        if {"desktop_group_size","desktop_schedule","desktop_learned_commit_margin","desktop_oracle_wait_seconds"} & host.keys():
             raise ValueError("desktop catalogue options require desktop_workers")
         return None
     capability=read_record(Path(__file__).resolve().parents[3]/"InferenceGrid/Authoring/CatalogueDesktopCapability.json")
@@ -32,6 +32,8 @@ def DesktopOptions(host):
         raise ValueError("desktop scheduling requires fresh_process and staggered or phased")
     if 'desktop_learned_commit_margin' in host and (type(host['desktop_learned_commit_margin']) is not float or host['desktop_learned_commit_margin']!=1.10):
         raise ValueError('experimental catalogue learned commit margin must be 1.10')
+    from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import WaitSeconds
+    WaitSeconds(host)
     return workers,size,schedule
 
 
@@ -226,21 +228,21 @@ def PlanDesktopGroups(root,manifest,size):
     return groups
 
 
-def RunDesktopPhases(prepared,host):
-    from ApplicationWorkers.SolidWorksAvailability import HoldMutex,IsSolidWorksRunning,OracleMutex
+def RunDesktopPhases(prepared,host,WaitCheck=None):
+    from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import CatalogueOracle
     from CaptureTools.Catalogue.SolidWorks.CatalogueCommitCapacity import CatalogueCommitCapacity
     workers,size,schedule=DesktopOptions(host)
     root=prepared["manifest"].parent
     began=time()
     manifest=read_record(prepared["manifest"])
-    groups=PlanDesktopGroups(root,manifest,size)
+    groups=[]
     capacity=None
     completed=False
     rejected={}
     try:
-        with HoldMutex(OracleMutex) as held:
-            if not held or IsSolidWorksRunning():
-                raise ValueError("preserve the existing SOLIDWORKS owner and use an idle native host")
+        with CatalogueOracle(prepared,host,WaitCheck) as lock_wait:
+            manifest=read_record(prepared["manifest"])
+            groups=PlanDesktopGroups(root,manifest,size)
             with CatalogueCommitCapacity(root,workers,enabled=schedule=="staggered",
                 experimental=host.get('desktop_learned_commit_margin')==1.10) as capacity:
                 session=CatalogueDesktop(root,host,capacity)
@@ -273,9 +275,10 @@ def RunDesktopPhases(prepared,host):
         completed=True
         return rejected
     finally:
-        write_private(root/"DesktopSchedule.json",{"started":began,"ended":time(),"wall_seconds":time()-began,
-        "status":("partial" if rejected else "completed") if completed else "failed","rejected_cases":rejected,
-        "walltime_scope":"group preparation, admission, startup, native work and owned cleanup",
-            "workers":workers,"group_size":size,"schedule":schedule,"cases":len(manifest["cases"]),
-        "groups":[{"manifest":path.name,"sha256":sha256(path.read_bytes()).hexdigest(),"case_count":len(rows)} for path,rows in groups],
-        "utilization":getattr(capacity,"summary",None)})
+        if root.is_dir() and root.resolve(strict=True)==root and not root.is_symlink() and not root.is_junction():
+            write_private(root/"DesktopSchedule.json",{"started":began,"ended":time(),"wall_seconds":time()-began,
+            "status":("partial" if rejected else "completed") if completed else "failed","rejected_cases":rejected,"lock_wait_seconds":locals().get("lock_wait"),
+            "walltime_scope":"group preparation, admission, startup, native work and owned cleanup",
+                "workers":workers,"group_size":size,"schedule":schedule,"cases":len(manifest["cases"]),
+            "groups":[{"manifest":path.name,"sha256":sha256(path.read_bytes()).hexdigest(),"case_count":len(rows)} for path,rows in groups],
+            "utilization":getattr(capacity,"summary",None)})

@@ -18,14 +18,14 @@ from InferenceGrid.Authoring.NativeEnvironment import ValidateNative
 
 
 # startup sharing remains bounded while every case retains independent artifacts and acceptance
-def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None):
+def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, WaitCheck=None):
     if platform != "win32":
         raise ValueError("SOLIDWORKS authoring requires an isolated Windows host")
     if (
         not isinstance(HostConfig, dict)
         or not {"interop_assembly", "executable"} <= HostConfig.keys()
         or HostConfig.keys()
-        - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_queue", "desktop_workers", "desktop_group_size", "desktop_schedule", "desktop_learned_commit_margin"}
+        - {"interop_assembly", "executable", "phase_seconds", "native_environment", "verification_mode", "routine_queue", "desktop_workers", "desktop_group_size", "desktop_schedule", "desktop_learned_commit_margin", "desktop_oracle_wait_seconds"}
     ):
         raise ValueError("SOLIDWORKS host requires executable and interop paths")
     if "native_environment" in HostConfig:
@@ -52,7 +52,7 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None):
 
         RequestRoutine(ManifestPath, HostConfig, Revision)
     if Desktop is not None:
-        DesktopRejected = RunDesktopPhases(Prepared, HostConfig)
+        DesktopRejected = RunDesktopPhases(Prepared, HostConfig, WaitCheck)
         if sha256(ManifestPath.read_bytes()).hexdigest() != ManifestPin:
             raise ValueError("SOLIDWORKS desktop catalogue manifest changed")
     for PhaseName in (() if Routine or Desktop is not None else ("first", "second")):
