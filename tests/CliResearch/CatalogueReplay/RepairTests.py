@@ -39,6 +39,7 @@ def CheckGroup(TmpPath: FilePath) -> None:
                 ],
                 "guidance": "Investigate the unresolved rule from the grouped evidence.",
                 "max_calls": 1,
+                "share_failure_evidence": True,
             }
         ),
         encoding="utf-8",
@@ -55,6 +56,16 @@ def CheckGroup(TmpPath: FilePath) -> None:
     }
     assert all(Entry["target_before"] > 0 for Entry in Offline["archives"])
     assert all(Entry["target_after"] > 0 for Entry in Offline["archives"])
+    assert all(Entry["comparisons"] for Entry in Offline["archives"])
+    assert all(
+        Comparison["path"]
+        == Comparison["before"]["path"]
+        == Comparison["after"]["path"]
+        and Comparison["before"]["expected"] == Comparison["after"]["expected"]
+        and Comparison["before"]["actual"] == Comparison["after"]["actual"]
+        for Entry in Offline["archives"]
+        for Comparison in Entry["comparisons"]
+    )
     assert Offline["portable_complete"] is False
     assert Offline["native_acceptance"] == "not_established"
     CheckSources(Catalogue, Originals, [FilePath(Entry["bundle"]) for Entry in Setup])

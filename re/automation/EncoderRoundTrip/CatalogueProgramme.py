@@ -332,7 +332,8 @@ def repair_saved_chunk(root, directory, plan, record, *, seed=False):
                 write_private(directory / RESULT, record)
             return None
         state = {**record, "status": "blocked", "repair_waiting": True,
-                 "repair_report": str(directory / "CodexRepair" / "Result.json")}
+                 "repair_report": str(directory / "CodexRepair" / "Result.json"),
+                 "failure_report": result["failure_report"], "first_failure": result["first_failure"]}
     write_private(directory / RESULT, state)
     return state
 
@@ -384,7 +385,8 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             raise ValueError("catalogue programme requires its original pinned checkout")
         if resume and repair is not None:
             original = plan.get("codex_repair") or {}
-            if not original or any(original[key] != repair[key] for key in ("image", "guidance", "modules")):
+            if (not original or any(original[key] != repair[key] for key in ("image", "guidance", "modules"))
+                    or original.get("share_failure_evidence", False) != repair.get("share_failure_evidence", False)):
                 raise ValueError("only the call limit may change when resuming an authorized repair programme")
             write_private(directory / "CodexRepairBudget.json", {"plan_sha256": plan_hash, "max_calls": repair["max_calls"]})
         budget_path = directory / "CodexRepairBudget.json"

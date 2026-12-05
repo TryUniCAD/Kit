@@ -418,10 +418,11 @@ See the [offline replay change](../Changes/Research/Readers/Catalogue/CatalogueO
 Enable the optional repair step when running the SOLIDWORKS catalogue research programme.
 Use a trusted checkout, an authenticated Codex CLI and a Linux Docker engine. Use an immutable local qualification image ID or set `image` to `auto`. Automatic preparation uses uv, the checkout's locked Linux wheels and the digest-pinned base image on the first eligible gap. Package downloads need network access. The candidate itself runs offline. See [qualification image requirements](../Gotchas/Ci/Dependencies/CodecQualificationRuntime.md).
 
-Create a JSON profile with four fields.
+Create a JSON profile with four required fields.
 Use `image` for the immutable image ID and `modules` for the tracked SOLIDWORKS adapter files Codex can change.
 Use `guidance` for approved format evidence and `max_calls` for the permitted number of Codex requests.
 Include only guidance and source modules that you can send to the provider.
+To give Codex the expected and actual measurements for the saved failures, add `"share_failure_evidence": true`. The request receives up to eight distinct examples per gap with units, comparison scope, status and tolerance where available. Archive names, design names, raw bytes and local paths stay on the host. Existing profiles keep measurements local.
 To reuse the profile for new catalogue runs, set the SOLIDWORKS preset option
 `--codex-repair` to its absolute path. The programme saves the profile with its run plan.
 
@@ -446,6 +447,9 @@ kit run --root CHECKOUT solidworks --codex-repair PROFILE.json \
 ```
 
 Review the group records, proposed patches, and saved-file replay results.
+The `failure_report` path in the result points to a JSON Lines file with one observation per saved file and field. Each row includes the case, archive, source digest, JSON pointer, reason, expected result and actual reader output. A measured expectation identifies its bound native evidence. A structural criterion and an unmeasured value have separate labels. The blocked programme result includes the first observation.
+
+Each `Request.json` records the finding actually sent and the model choice. Routine groups use Terra with low reasoning. A whole-reader refusal or distinct measured fields failing within the same saved file use Sol with medium reasoning. Repeated examples of one field share a request. Candidate replay records before and after at the original pointer in `Offline-*.json`, together with the control outcome. The programme waits for replay before starting another native chunk.
 For a programme, find these under `CodexRepair` in the output directory.
 For a retained run, find these in the selected output directory.
 Use the replay result to decide whether to pursue a candidate or collect an independent measurement.

@@ -4,6 +4,7 @@ Codex owns [A10-CatalogueGapReplay](../Reference/Research/AutomationSteps.md#a10
 The active scope groups SOLIDWORKS reader gaps, requests opt-in Codex proposals and replays retained files before further native work.
 Delivery is [PR #522](https://github.com/TryUniCAD/Kit/pull/522).
 The [unattended follow-up](../Changes/Research/Readers/Catalogue/UnattendedCatalogueRepairs.md) connects a standing host profile and saved-case intake to the same programme.
+The [saved comparison follow-up](../Changes/Research/Readers/Catalogue/SavedFailureComparisons.md) supplies deterministic expected and actual values to the local report, authorized Codex requests and offline replay.
 It depends on the catalogue programme, sealed replay receipts and the pinned offline codec qualification image.
 Exit requires grouped requests, saved-file comparison and durable resume evidence for the delivered revision.
 

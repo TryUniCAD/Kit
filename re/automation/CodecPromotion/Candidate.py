@@ -15,7 +15,9 @@ from tempfile import TemporaryDirectory
 from InferenceInputs import parse_metadata, read_file
 
 
-def propose(finding, rule, originals, *, environment=None):
+def propose(finding, rule, originals, *, environment=None, model="gpt-6.2-sol", effort="medium"):
+    if (model, effort) not in {("gpt-6.2-sol", "medium"), ("gpt-6.1-terra", "low")}:
+        raise ValueError("unsupported candidate model and effort")
     schema = {
         "type": "object", "additionalProperties": False, "required": list(originals),
         "properties": {name: {"type": "string"} for name in originals},
@@ -40,8 +42,8 @@ def propose(finding, rule, originals, *, environment=None):
              "--disable", "hooks", "--disable", "view_image",
              "-c", "mcp_servers={}", "-c", "project_doc_max_bytes=0",
              "-c", "skills.include_instructions=false", "-c", "features.code_mode.enabled=false",
-             "-c", 'approval_policy="never"', "--model", "gpt-6.2-sol",
-             "-c", 'model_reasoning_effort="medium"', "--output-schema", str(schema_file),
+             "-c", 'approval_policy="never"', "--model", model,
+             "-c", f'model_reasoning_effort="{effort}"', "--output-schema", str(schema_file),
              "--output-last-message", str(output), "-"],
             input=prompt, encoding="utf-8", cwd=work, env=environment, timeout=300, check=True,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,

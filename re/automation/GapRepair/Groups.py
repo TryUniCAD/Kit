@@ -3,10 +3,11 @@ import re
 from collections import Counter, defaultdict
 
 from CatalogueReplay import capture_inputs, choose_cases, json_bytes, sha256
+from GapRepair.FailureEvidence import failure_details, provider_failures
 from InferenceGrid.Authoring.DecodeCapture import DecodeCapture
 from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
 from InferenceInputs import parse_metadata, read_file
-from Sessions import write_private
+from GapRepair.FailureReport import write_evidence
 
 
 CACHE_BYTES = 16 * 1024 * 1024
@@ -94,13 +95,14 @@ def group_case(sources, bounds):
         document = json.loads(neutral) if neutral is not None else {}
         for key, (rule, paths) in findings(result, document).items():
             rows.append({"key": key, "rule": rule, "file": name,
-                         "paths": paths, "sha256": result["source_sha256"]})
+                         "paths": paths, "sha256": result["source_sha256"],
+                         "failures": failure_details(result, document, rule, paths)})
     return rows
 
 
 def cached_groups(case, pins, role, sources, bounds, directory):
     roster = {name: bound["source_sha256"] for name, bound in bounds.items()}
-    binding = {"version": 2, "case": case, "bundle": pins[role],
+    binding = {"version": 3, "case": case, "bundle": pins[role],
                "report": pins["report"], "roster": roster}
     path = directory / (sha256(json_bytes(binding)) + ".json")
     try:
@@ -114,7 +116,7 @@ def cached_groups(case, pins, role, sources, bounds, directory):
                 parse_metadata(encoded)
             except ValueError:
                 return rows
-            write_private(path, value)
+            write_evidence(path, value)
         return rows
     rows = cache["rows"]
     if (
@@ -125,6 +127,7 @@ def cached_groups(case, pins, role, sources, bounds, directory):
             or roster.get(row["file"]) != row["sha256"]
             or not isinstance(row["paths"], list)
             or not all(isinstance(item, str) for item in row["paths"])
+            or [detail["path"] for detail in row["failures"]] != sorted(set(row["paths"]))
             for row in rows
         )
     ):
@@ -152,21 +155,23 @@ def collect(report, store, cache_directory=None):
                 cached_groups(case, pins, role, sources, bounds, cache_directory))
         for row in rows:
             group = groups.setdefault(row["key"], {"rule": row["rule"], "cases": defaultdict(list)})
-            group["cases"][identity].append({name: row[name] for name in ("file", "paths", "sha256")})
+            group["cases"][identity].append({name: row[name] for name in ("file", "paths", "sha256", "failures")})
     return groups, cases
 
 
 def public_finding(rule, cases):
     # Field names may contain design-authored metadata. Only static SDK vocabulary
-    # and counts leave the host; values, archive names and case identities stay local.
+    # and bounded comparison samples leave the host; archive names and case identities stay local.
     safe = {"feature_timeline", "sketches", "entities", "definition", "parameters",
             "metadata", "value", "operation", "length", "kind", "end_condition",
             "geometry", "attributes", "object_data", "record_data", "$tuple", "[]"}
     types = {"CadDocument", "ExtrusionFeature", "RevolutionFeature", "FeatureStep",
              "NativeFeatureDefinition", "NativeGeometry", "Sketch", "Parameter",
              "ParameterValue", "SketchEntity"}
+    field = [token if token in safe else "field" for token in rule["field"]]
     return {"reason": rule["reason"] if re.fullmatch("[a-z_]{1,100}", rule["reason"]) else "reader_gap",
-            "field": [token if token in safe else "field" for token in rule["field"]],
+            "field": field,
             "record_types": [owner for owner in rule["owners"] if owner in types],
             "enum_code": rule["code"] if isinstance(rule["code"], str) and re.fullmatch(r"native:-?\d{1,8}", rule["code"]) else None,
-            "cases": len(cases), "saved_files": sum(map(len, cases.values()))}
+            "cases": len(cases), "saved_files": sum(map(len, cases.values())),
+            "failures": provider_failures(cases, field)}
