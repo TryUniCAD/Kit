@@ -1245,6 +1245,22 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadHoleStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
+          "Evidence": "re/CadHoleStrict20261205/Evidence/Report.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

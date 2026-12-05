@@ -1,14 +1,13 @@
 {
   "Id": "CadHoleStrict20261205",
   "Owner": "jdharcourt",
-  "Agent": "Codex /root/hole_strict",
+  "Agent": "Codex /root, handoff from /root/hole_strict",
   "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
-  "Status": "checking integration and source-bound handoff",
+  "Status": "In Progress; root public integration",
   "Branch": "feat/fusion-hole-strict-20261205",
-  "Parent": "CadCampaign20261205",
+  "Parent": "CadCampaignCompletion20261205",
   "Dependencies": [
-    "e006a986bc",
-    "existing BoundHole and measured support/axial controls"
+    "CadCampaignCompletion20261205"
   ],
   "Resource": "offline only; root owns all CAD/native resources",
   "Exit": "Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification",
@@ -17,9 +16,9 @@
   "PR": null,
   "Checks": {
     "ArchiveSdkCli": {
-      "Passed": 55,
-      "Seconds": 21.28,
-      "Source": "copied SDK with two explicit root-owned integration edits",
+      "Passed": 68,
+      "Seconds": 45.74,
+      "Source": "actual public SDK with root-owned bindings; all three ownership defects repaired",
       "Includes": "25 new strict/contradiction/CLI cases and30 existing partial intent cases",
       "WholeDocumentLineageRefusals": true
     },
@@ -37,7 +36,17 @@
       "Passed": true
     },
     "MarkdownFormatter": "pnpm absent; parent will perform pinned formatter check",
-    "ResearchPipeline": "existing FusionReader.encode_document, typed reconstruction and mandatory unqualified research marker; four pinned pipeline tools"
+    "ResearchPipeline": "existing FusionReader.encode_document, typed reconstruction and mandatory unqualified research marker; four pinned pipeline tools",
+    "ExistingHoleCli": {
+      "Passed": 3,
+      "Seconds": 31.01,
+      "Scope": "strict baseline, edited partial fallback, no body output for partial, unqualified research marker"
+    },
+    "RootBindings": {
+      "Mypy": "3filespassed",
+      "Steering": "3filespassed",
+      "Markdown": "pinned3.6.2 passed five task-owned pages"
+    }
   },
   "Qualification": {
     "StrictExposedBaseline": 1,
@@ -46,7 +55,7 @@
     "NativeWriter": "refused",
     "FullFeatureFamily": "In Progress"
   },
-  "TestedCodeRevision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
+  "TestedCodeRevision": "8f6895d12306f86527d4c4a3dd02de7b09401ed0",
   "Evidence": {
     "Replay": "Evidence/Report.json",
     "Decoded": "Evidence/HoleBaseline.DecodedDocument.json.xz",
@@ -54,11 +63,13 @@
     "Integration": "IntegrationEdits.json",
     "Process": "Evidence/ProcessChecks.json"
   },
-  "CodeFrozen": true,
+  "CodeFrozen": false,
   "Remaining": [
-    "root central binding and result-lineage contract integration",
-    "root existing baseline CLI/research expectation and existing guide updates",
+    "compose independent offset reader and replay committed source",
     "unused same-family source controls and native qualification",
-    "parent PR/review/CI gates"
-  ]
+    "parent PR/full-review/CI gates"
+  ],
+  "PriorAgent": "Codex /root/hole_strict",
+  "Runner": "OpenAI",
+  "DependencyRevision": "67dafcfefb76b37bbc2201fd451922f6860e40be"
 }

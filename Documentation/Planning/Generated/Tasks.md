@@ -117,6 +117,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | CadCampaignReferenceBuilders | Sixteen selected SOLIDWORKS reference and plane capture builders | active | jdharcourt | A14; See source | Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit ([source](../../../re/CadCampaign20261204/Task.json)) |
 | CadCampaignCompletion20261205 | Complete claimed CAD feature decoding scopes | active | jdharcourt | CadCampaign20261204; See source | Qualify every per-scope exit and CAD success criterion with revision-bound evidence ([source](../../../re/CadCampaign20261205/Register.json)) |
 | CadCampaignCaptureDelivery | Bounded capture controller delivery | complete | jdharcourt | CadCampaign20261204; See source | Source/process/compile handoff with current-head approved delivery ([source](../../../re/CadCaptureDelivery20261204/Register.json)) |
+| CadHoleStrict20261205 | Strict bounded Fusion blind-hole reader | active | jdharcourt | CadCampaignCompletion20261205; See source | Complete checked source intent/current-body/auxiliary projection; unused native holdouts tracked separately ([source](../../../re/CadHoleStrict20261205/Register.json)) |
 
 ## Detailed research rows
 
