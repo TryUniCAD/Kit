@@ -881,3 +881,11 @@ uses the licensed Windows desktop. All 24 trials at `4b62d9eed` passed native
 reopen and receipt verification. The [measurement record](../Changes/Research/Encoder/Desktop/DesktopMeasurementReuse.md)
 gives direct writer parity, tamper refusal, exact geometry and campaign timings.
 The bounded task is checking pending current-head CI and configured review.
+
+### A08h-FairDesktopTrialComparison
+
+Codex owns the matched desktop trial report on `codex/fair-trial-comparison`.
+The report depends on [PR #485](https://github.com/TryUniCAD/Kit/pull/485) and uses a separate stacked PR.
+The exit evidence is a four-run before/after series and an audit of every original, fresh reopen and writer receipt.
+The [comparison](../Changes/Research/Encoder/Desktop/FairDesktopTrialComparison.md) records 96 passing research trials and a 5.0% reduction in mean command time.
+The report is in review.
