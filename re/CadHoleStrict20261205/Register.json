@@ -1,0 +1,47 @@
+{
+  "Id": "CadHoleStrict20261205",
+  "Owner": "jdharcourt",
+  "Agent": "Codex /root/hole_strict",
+  "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+  "Status": "checking integration and source-bound handoff",
+  "Branch": "feat/fusion-hole-strict-20261205",
+  "Parent": "CadCampaign20261205",
+  "Dependencies": [
+    "e006a986bc",
+    "existing BoundHole and measured support/axial controls"
+  ],
+  "Resource": "offline only; root owns all CAD/native resources",
+  "Exit": "Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification",
+  "NativeCalls": 0,
+  "CompletedFeatures": 0,
+  "PR": null,
+  "Checks": {
+    "ArchiveSdkCli": {
+      "Passed": 55,
+      "Seconds": 18.16,
+      "Source": "copied SDK with two explicit root-owned integration edits",
+      "Includes": "25 new strict/contradiction/CLI cases and30 existing partial intent cases"
+    },
+    "Mypy": {
+      "Files": 36,
+      "Errors": 0
+    },
+    "Pyright": {
+      "Errors": 0,
+      "Warnings": 0,
+      "Environment": "pinned Python3.14.6; three existing unrecognized config setting notices"
+    },
+    "Steering": {
+      "Files": 36,
+      "Passed": true
+    },
+    "MarkdownFormatter": "pnpm absent; parent will perform pinned formatter check"
+  },
+  "Qualification": {
+    "StrictExposedBaseline": 1,
+    "StrictEditedRefusals": 2,
+    "UnusedHoldouts": 0,
+    "NativeWriter": "refused",
+    "FullFeatureFamily": "In Progress"
+  }
+}

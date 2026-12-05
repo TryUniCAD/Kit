@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "revision": "2f6f5bde32a37ffb1215f0bef49e216f0d71100c",
+  "source_state": "exact overlay source pins; two explicit root-owned integration edits",
+  "reader_source_count": 4896,
+  "reader_source_sha256": "f6214ce9ff485598c3e7f1b967ac8ce3faa66195ce38635bed46f86716fd9baf",
+  "native_manifest_sha256": "743c00227a740226ec052ac9bfdc78aab533dc6fd97b516761862e3675e04097",
+  "cases": [
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "strict": "admitted_exposed_control",
+      "document": "HoleBaseline.DecodedDocument.json.xz",
+      "document_sha256": "3d827c6254bf327531396cb1737cafd54d9c4c2e711f286188dbfbb01b72074a",
+      "compressed_sha256": "02f4dd025cb8ffcf3039e402aa11896aa94a6876d198308262eff22ea48ab0f2",
+      "repeat_exact": true,
+      "native_comparisons": {
+        "body_count": 1,
+        "volume_mm3": 7858.628330588459,
+        "surface_area_mm2": 2894.2477796076937,
+        "center_mm": [
+          20.179893568526808,
+          10.0,
+          4.955026607868299
+        ],
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "vertices": 10,
+        "edges": 14,
+        "faces": 8
+      },
+      "native_expected": {
+        "body_count": 1,
+        "volume_mm3": 7858.628330588,
+        "surface_area_mm2": 2894.2477796076937,
+        "center_mm": [
+          20.179893569,
+          10.0,
+          4.955026608
+        ],
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "vertices": 10,
+        "edges": 14,
+        "faces": 8
+      },
+      "authored_field_predictions": {
+        "rHoleDiameter": {
+          "native_binding": 333,
+          "parameter": 332,
+          "native_value": 0.6000000000000001,
+          "expression": "diameter_mm",
+          "unit": "mm",
+          "exact": true
+        },
+        "rHoleDepth": {
+          "native_binding": 330,
+          "parameter": 329,
+          "native_value": 0.5,
+          "expression": "hole_depth_mm",
+          "unit": "mm",
+          "exact": true
+        },
+        "rTipAngle": {
+          "native_binding": 336,
+          "parameter": 335,
+          "native_value": 3.141592653589793,
+          "expression": "180 deg",
+          "unit": "rad",
+          "exact": true
+        }
+      },
+      "history_features": 3,
+      "sketch_constraints": 3,
+      "parameters": 9,
+      "selections": 3,
+      "snapshot_role_records": [
+        29,
+        27,
+        27,
+        99,
+        34,
+        34
+      ],
+      "completed_feature": false
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "strict": "refused",
+      "reason": "Native Hole strict projection retains unqualified bulk stream slack",
+      "completed_feature": false
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "strict": "refused",
+      "reason": "Native Hole strict projection retains unqualified bulk stream slack",
+      "completed_feature": false
+    }
+  ],
+  "strict_admitted": 1,
+  "strict_refused": 2,
+  "native_calls": 0,
+  "unused_holdouts": 0,
+  "completed_features": 0,
+  "confidence": "bounded implementation on previously exposed controls; generalization and whole-family acceptance remain unqualified",
+  "verification": "working source frozen by reader pins before first implementation commit"
+}

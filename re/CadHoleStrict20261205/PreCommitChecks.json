@@ -1,0 +1,22 @@
+{
+  "ArchiveSdkCli": {
+    "Passed": 55,
+    "Seconds": 18.16,
+    "Source": "copied SDK with two explicit root-owned integration edits",
+    "Includes": "25 new strict/contradiction/CLI cases and30 existing partial intent cases"
+  },
+  "Mypy": {
+    "Files": 36,
+    "Errors": 0
+  },
+  "Pyright": {
+    "Errors": 0,
+    "Warnings": 0,
+    "Environment": "pinned Python3.14.6; three existing unrecognized config setting notices"
+  },
+  "Steering": {
+    "Files": 36,
+    "Passed": true
+  },
+  "MarkdownFormatter": "pnpm absent; parent will perform pinned formatter check"
+}
