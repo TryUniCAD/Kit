@@ -763,5 +763,6 @@
       "source": "c2243b7fa67a52666d9cb493ff65783070f9f66a",
       "sha256": "60daf8bb7de81e70477c0b1e7249931ea43f496f32f1e2e6dfce20aaffb9cf91"
     }
-  ]
+  ],
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/530"
 }

@@ -1766,7 +1766,7 @@ Owner Stephen316 / Codex /root/resume_native; active on codex/catalogue-mirror-b
 
 Owner: Codex `integration_builder`, model `gpt-6.1-sol`, 2026-12-05.
 Scope: consolidate PRs #495, #498, #506, #509, #512, #517, #520 and #521 without closing their original records.
-Delivery: branch `codex/catalogue-builder-integration`, separate draft PR to `main`.
+Delivery: [draft PR #530](https://github.com/TryUniCAD/Kit/pull/530), branch `codex/catalogue-builder-integration`, to `main`.
 Dependencies: main `3dda0a44c5cda9dd731fa678c80cfecea1d98c85`, the eight exact source heads in the [change entry](../../Changes/Research/Builders/CatalogueBuilderIntegration.md), and existing research process tooling.
 Status: checking. Historical source-bound evidence remains immutable; this integration has no native recapture or product acceptance.
 Exit: complete selected-content inclusion, preserved prerequisite fixes, process compatibility, current-head CI and actual configured approval, then native merge-queue acceptance.

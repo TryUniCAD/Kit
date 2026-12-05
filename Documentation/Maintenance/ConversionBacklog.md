@@ -908,7 +908,7 @@ Evidence: native8e verified 4 controls, 15 archives, 38 measurements and 273 pin
 
 ## Catalogue builder integration delivery
 
-Task `A08c-CatalogueIntegration`, owned by Codex on `codex/catalogue-builder-integration`, combines PRs #495, #498, #506, #509, #512, #517, #520 and #521.
+Task `A08c-CatalogueIntegration`, owned by Codex in [draft PR #530](https://github.com/TryUniCAD/Kit/pull/530) on `codex/catalogue-builder-integration`, combines PRs #495, #498, #506, #509, #512, #517, #520 and #521.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) retains scope, dependencies and exit conditions.
 The [change entry](../Changes/Research/Builders/CatalogueBuilderIntegration.md) maps the exact source heads and preserved limitations.
 Status remains checking until current integration CI, actual configured approval and native merge-group acceptance pass.
