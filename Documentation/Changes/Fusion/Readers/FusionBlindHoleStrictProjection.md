@@ -24,7 +24,7 @@ Current face names must derive from the source stock or the actual hole tool.
 
 `ProjectHole` is a new bounded projector under `src/convert/adapters/Fusion/Native/Holes/`.
 The root integration adds its strict dispatcher entry and the shared output-lineage contract repair.
-The child branch leaves those two shared files unchanged.
+The composed delivery includes both root-owned shared bindings and preserves the separate offset dispatcher.
 [The integration record](../../../../re/CadHoleStrict20261205/IntegrationEdits.json) records the exact proposed edits and original source hashes.
 
 A current output requires exactly one identifier matching the historical body's explicit `result_body_id`.
@@ -53,10 +53,11 @@ The feature family remains In Progress.
 The document stays read-only and the native writer continues to refuse it.
 The [CAD success criteria](../../../Reference/Operations/CadSuccessCriteria.md) remain unchanged.
 
-The combined archive, SDK, CLI and existing partial-intent slice passed 55 cases in 18.16 seconds.
-Mypy and Python steering passed for all 36 new Python files.
-Pyright reported zero errors and zero warnings with the pinned Python environment.
-The local `pnpm` executable was unavailable; Markdown formatting remains assigned to root.
+The composed offset, strict-hole, existing partial-intent and CLI slice passed 98 cases in 29.81 seconds at `e92c173601c4e213017ba7adadc5e1712e222d68`.
+The full offline pinned corpus produced four strict and fourteen partial results across eighteen archives, with zero reader errors.
+All research documents remain explicitly unqualified.
+Mypy, Pyright, Python steering and pinned Markdown formatting passed their recorded slices.
+Unused same-family holdouts and native output acceptance remain absent.
 
 ## Ownership review repairs
 
@@ -65,3 +66,9 @@ Each selected face root also requires a reciprocal body, lump and shell chain wi
 The final body must retain the physical handle selected by the serializer and predecessor.
 These checks reject framed contradictions that previously passed because local geometry and aggregate measurements remained consistent.
 [The ownership gotcha](../../../Gotchas/Conversion/Fusion/Geometry/Holes/HoleCacheClosureNeedsReciprocalOwners.md) records the failed assumption and public archive checks.
+
+## Composed-source evidence
+
+[The combined replay](../../../../re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json) records the actual integrated SDK source, deterministic neutral repeats and byte-exact Design, ACT and Browser re-emission.
+[The pinned decoded document](../../../../re/CadHoleStrict20261205/Evidence/Composed/document.json.xz) retains its unqualified research marker; its [separate receipt](../../../../re/CadHoleStrict20261205/Evidence/Composed/receipt.json.xz) remains byte-exact under compression.
+The original child replay and copied-SDK pins remain preserved as historical evidence.

@@ -1,0 +1,19 @@
+{
+  "args": [
+    "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+    "re/CadHoleStrict20261205/ReplayStrict.py",
+    "--root",
+    "/private/tmp/KitHoleStrict20261205",
+    "--reader-root",
+    "/private/tmp/KitHoleStrict20261205",
+    "--output",
+    "/private/tmp/KitHoleComposedReplay20261205"
+  ],
+  "exit_code": 0,
+  "seconds": 4.685,
+  "stdout": "{\"schema\": 1, \"pipeline_tools\": {\"FusionReader.py\": \"3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf\", \"ReaderEvidence.py\": \"c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac\", \"Corpus.py\": \"3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4\", \"Evidence.py\": \"cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29\"}, \"tool_sha256\": \"4ff39e1fda8158b735a691eaa101f5b21252604ead143631c24c85387b63472f\", \"revision\": \"e92c173601c4e213017ba7adadc5e1712e222d68\", \"source_state\": \"exact overlay source pins; two explicit root-owned integration edits\", \"reader_source_count\": 4915, \"reader_source_sha256\": \"12f816b7307481478d0820d7557db634a6569e91191d04d685c1789cb64361c0\", \"native_manifest_sha256\": \"743c00227a740226ec052ac9bfdc78aab533dc6fd97b516761862e3675e04097\", \"strict_admitted\": 1, \"strict_refused\": 2, \"native_calls\": 0, \"unused_holdouts\": 0, \"completed_features\": 0, \"confidence\": \"bounded implementation on previously exposed controls; generalization and whole-family acceptance remain unqualified\"}\n",
+  "stderr": "",
+  "native": false,
+  "mode": "offline direct existing FusionReader.encode_document; no wrapper/native/API invocation",
+  "sdk_revision": "e92c173601c4e213017ba7adadc5e1712e222d68"
+}
