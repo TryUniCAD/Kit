@@ -209,6 +209,7 @@ flowchart LR
   SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
   SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
   A14 --> SavedEditReaderRepair
+  A08-NativePendingContention["A08-NativePendingContention: Retain pending native work during sqlite contention"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

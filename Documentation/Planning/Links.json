@@ -2443,6 +2443,23 @@
       "Verification": "Source bound measurements retained in History; no new native acceptance",
       "Blocker": "Current head CI and review required; queue acceptance remains separate",
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
+    },
+    {
+      "Id": "A08-NativePendingContention",
+      "Name": "Retain pending native work during sqlite contention",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/fix_sqlite_lock",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/supervisor-native-pending-lock",
+      "ExternalResource": "No native oracle; original failed run store and captures remain untouched",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/507",
+      "Exit": "Independent sqlite contention and release process check passes; non-contention errors preserved; current-head PR CI and configured review pass; queue acceptance remains separate",
+      "Verification": "NativePending contention process fixture passed on Windows Python 3.14; CheckNativeBusy 1 passed in 1.69 seconds; source code fe48cc997ada836625445bfef636e36b0a938d14",
+      "Blocker": "Current-head remote CI pending; planning outputs refreshed; live project synchronization coordinated by parent task"
     }
   ],
   "Dependencies": {
