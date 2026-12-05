@@ -22,3 +22,8 @@ It preserves both automation task records and regenerates planning outputs from 
 The catalogue evidence checks remain unchanged.
 The [preceding review](https://github.com/TryUniCAD/Kit/pull/468#pullrequestreview-6205187750) reported no findings and withheld approval because the PR conflicted.
 The repaired head still requires fresh CI, configured approval, and queue acceptance.
+
+The merged planning input also crossed the review reader's unchanged source limit.
+The [CodeQL task history correction](../../../Ci/DecodingPrCodeql.md#planning-history-preservation) retains that historical blocker in its owning source.
+The canonical task keeps its unresolved verification and project-access requirements.
+Reviewer process compatibility remains required on the corrected head.
