@@ -1,0 +1,12 @@
+{
+  "job": "a6faee5fdba3577ab4ec84ce590891a6",
+  "source_sha256": "95b274082e9022da23ed61437a2d552c6f1eb39ecefee2f3d8968b88b413cf10",
+  "transport_status": "completed",
+  "semantic_status": "failed",
+  "stages": 0,
+  "documents_after": 0,
+  "error": "owned desktop actor differs",
+  "cause": "expected session4 stale; active console1 independently observed",
+  "raw_report_sha256": "7d217511207a682d6f332b8d4093283e5ea59c839a108c3a5991d30fefc9e0e6",
+  "completed_features": 0
+}

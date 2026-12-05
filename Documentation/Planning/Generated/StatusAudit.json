@@ -1245,6 +1245,11 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
+      "Stages": {}
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

@@ -1146,6 +1146,11 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
+      "Stages": {}
     }
   ],
   "Schedules": [],
@@ -2822,6 +2827,20 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
       "AcceptedRevision": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
       "Evidence": "re/CadCampaign20261205/PlanningBudget/Pr477Merged.json"
+    },
+    {
+      "Id": "CadCircularPatternStrict20261205",
+      "Name": "Circular reader",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/mirror_strict",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadCircularPatternStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205"
+      ],
+      "Exit": "See owning register"
     }
   ],
   "Dependencies": {

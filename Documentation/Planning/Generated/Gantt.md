@@ -219,6 +219,8 @@ flowchart LR
   CadCampaign20261204 --> CadCampaignCompletion20261205
   CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Bounded capture controller delivery"]
   CadCampaign20261204 --> CadCampaignCaptureDelivery
+  CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Circular reader"]
+  CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
 ```
 
 Source gates and detailed child prerequisites remain binding.

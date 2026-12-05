@@ -1,0 +1,22 @@
+{
+  "Id": "CadCircularPatternStrict20261205",
+  "Owner": "jdharcourt",
+  "Agent": "Codex /root/mirror_strict",
+  "Runner": "OpenAI",
+  "Status": "In Progress; root delegated existing bounded semantic decoding",
+  "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+  "Scope": "Complete checked decoding of exposed circular feature pattern: driven XY cylinder followed by off-axis simple through-all flat-tip hole and full-turn identical feature pattern; one final solid",
+  "Branch": "feat/fusion-circular-pattern-strict-20261205",
+  "Worktree": "/private/tmp/KitCircularPatternStrict20261205",
+  "Dependencies": [
+    "CadCampaignCompletion20261205",
+    "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+    "unused same-family native qualification remains pending"
+  ],
+  "Resource": "offline only; root owns all CAD/native/static-PC access; no model calls",
+  "Exit": "Complete typed source definition, graph census, current and historic geometry, snapshot and auxiliary ownership with source-bound public SDK/CLI process evidence and framed semantic counterexamples; no full-family qualification",
+  "DeliveryPR": null,
+  "NativeAcceptance": "not claimed; writer read-only and research unqualified marker retained",
+  "FreshMainRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "Parent": "CadCampaignCompletion20261205"
+}
