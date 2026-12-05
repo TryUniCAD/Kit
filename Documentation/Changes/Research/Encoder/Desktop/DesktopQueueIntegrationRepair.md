@@ -25,3 +25,7 @@ Independent FreeCAD sketch readback compares construction flags against the orig
 ## Windows memory boundary scheduling
 
 Candidate `9efa1a851787656e5b6037232d80db1b75ff3e66` passed the earlier failure points and failed the Windows memory-boundary case: its three-second fixture lease expired before the observed memory stop. The memory case now requests a thirty-second lease within its existing sixty-second execution timeout. Its one-MiB memory cap, one attempt, exact memory-stop reason, observed peak comparison and owned-process exit assertion are unchanged. This isolates memory enforcement from an unrelated lease-expiry race; fresh Windows candidate acceptance is still required.
+
+The full Fusion corpus check also records the 18 exact, hash-bound
+[Move/Scale diagnostic transitions](../../../Ci/Testing/Refusals/CorpusDiagnosticTransitions.md)
+from the newer reader, retaining historical outcomes and partial qualification.
