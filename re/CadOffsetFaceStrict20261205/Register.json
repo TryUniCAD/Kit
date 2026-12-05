@@ -61,10 +61,13 @@
     "ArchiveProcessCases": 42,
     "ArchiveProcessSeconds": 34.76,
     "Receipt": "RetainedSheet/IntegrationResults.xml",
-    "TestedImplementationRevision": "pending source commit",
+    "TestedImplementationRevision": "025b52c24603be9544045dbbc5471d398163e7c2",
     "NativeCalls": 0,
     "CompletedFeatures": 0,
     "Qualification": "Exposed controls and framed counterexamples only; ACT storage rule unproven; unused independent same-family qualification remains pending",
-    "Publish": "No push until root independent re-review"
+    "Publish": "No push until root independent re-review",
+    "CommittedArchiveProcessSeconds": 26.24,
+    "SourcePinsVerified": 4916,
+    "Evidence": "RetainedSheet/CommittedChecks.json"
   }
 }
