@@ -150,9 +150,8 @@ def TestRecovery(TmpPath: FilePath, KindValue: str) -> None:
                 str(FilePath(__file__).resolve()),
                 Action,
                 KindValue,
-                str(TmpPath),
             ],
-            cwd=KRoot,
+            cwd=TmpPath,
             env={**ProcessEnvironment, "PYTHONPATH": str(KRoot / "re/automation")},
             capture_output=True,
             text=True,
@@ -164,12 +163,10 @@ def TestRecovery(TmpPath: FilePath, KindValue: str) -> None:
 
 if __name__ == "__main__":
     if Arguments[1] == "write":
-        WriteWitness(
-            FilePath(Arguments[3]).resolve(strict=True), Arguments[2] == "canary"
-        )
+        WriteWitness(FilePath.cwd(), Arguments[2] == "canary")
     else:
         ReadWitness(
-            FilePath(Arguments[3]).resolve(strict=True),
+            FilePath.cwd(),
             Arguments[1],
             Arguments[2] == "canary",
         )
