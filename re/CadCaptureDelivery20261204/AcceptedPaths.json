@@ -1,0 +1,1006 @@
+{
+  "schema_version": 1,
+  "base_revision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "accepted_campaign_revision": "ccf371266543a1f7affaac94a381a3b0646a79a3",
+  "partition_path_count": 186,
+  "paths": [
+    {
+      "path": "Documentation/Changes/Research/Campaigns/FusionCircularSymmetryExpectation.md",
+      "sha256": "eb11de7ab6220546ccbd6fc0eb660fceecab13db780acc9ffb7263f61c2a984c",
+      "size_bytes": 1183
+    },
+    {
+      "path": "Documentation/Changes/Research/Campaigns/FusionPatternSeedProfile.md",
+      "sha256": "8954da9a8ea8a4c7cb3e68156365edc6f41d727f927dcb2e3cdcba6db256c3e5",
+      "size_bytes": 2594
+    },
+    {
+      "path": "Documentation/Changes/Research/Campaigns/FusionScaleFactorBinding.md",
+      "sha256": "64f134aa0c8f862dc936d356a7f2646225b9ec0c83abc9e31e47dc73d912a7fd",
+      "size_bytes": 1781
+    },
+    {
+      "path": "Documentation/Changes/Research/Campaigns/LargeFeatureCampaignPreflight.md",
+      "sha256": "76778479297104c1479902738bc161c16177f75731a68d035a379823805ed7a7",
+      "size_bytes": 2025
+    },
+    {
+      "path": "Documentation/Changes/Research/Campaigns/PairedNativeFeatureCapture.md",
+      "sha256": "86562c8c66fd28987425adc67fbf0f4951451f8f576f9b035b77eddf9cb74c2f",
+      "size_bytes": 1283
+    },
+    {
+      "path": "Documentation/Changes/Research/Campaigns/SolidworksOwnedCatalogueSessions.md",
+      "sha256": "477ee6dce3c794412cb87c30d9cbe020e65785cf46af4e0037ea0ffe210e9031",
+      "size_bytes": 996
+    },
+    {
+      "path": "Documentation/Changes/Research/Campaigns/WindowsFusionCatalogueIdentity.md",
+      "sha256": "2b36b5a5f7d48fecd4071ed05eaea560a201d2c05e3457c4a350c0395c1e139f",
+      "size_bytes": 947
+    },
+    {
+      "path": "Documentation/Changes/Research/Capture/CaptureControllerMainIntegration.md",
+      "sha256": "024bc66416a8a3d162bb29133e86e7999e7598394d6bb4fda4cebe378da49b90",
+      "size_bytes": 1460
+    },
+    {
+      "path": "Documentation/Changes/Research/Capture/FusionSameFamilyHoldoutProposal.md",
+      "sha256": "4376e1d217b573c48578253ac317ef968c804bf68452189c7039ee4c5d7fb459",
+      "size_bytes": 1461
+    },
+    {
+      "path": "Documentation/Changes/Research/Capture/SolidworksReferenceFailureFinalization.md",
+      "sha256": "12a6001b3c1a67d68bf41bbcb1465d86fd5597e7b71d4a174c673af71857a8d4",
+      "size_bytes": 1209
+    },
+    {
+      "path": "Documentation/Changes/Research/Capture/SolidworksReferenceGeometryBuilders.md",
+      "sha256": "ae434ee1a5815b4c65b9e2801221820499b208a98b03428ebf2bf88bec7243c9",
+      "size_bytes": 4363
+    },
+    {
+      "path": "Documentation/Changes/Research/Capture/SolidworksReferenceLifetimeDiagnostics.md",
+      "sha256": "685e6defc3f9ddb24750118d44313ed022efc7f8c01a416e1dc0b669cc6f5812",
+      "size_bytes": 2083
+    },
+    {
+      "path": "Documentation/Changes/Research/Capture/SolidworksReferenceLifetimeObservation.md",
+      "sha256": "8d70bcd3600f07adfc9b83ba59f5e612cbd1c5ae31c1fa335ea1c752b3daf6db",
+      "size_bytes": 3346
+    },
+    {
+      "path": "Documentation/Changes/Research/Capture/SolidworksReferenceNativeWindow.md",
+      "sha256": "1cbba25aadc269dfc8a2752f993b806bcf3055f29a39136f8593fcac12762a56",
+      "size_bytes": 2138
+    },
+    {
+      "path": "Documentation/Changes/Research/Fusion/FusionCampaignCaptureBindings.md",
+      "sha256": "d58a56ed4b9fbb2964cdba3f9b38caed9b7add171ae34f7a393f981e4f918b5e",
+      "size_bytes": 1955
+    },
+    {
+      "path": "Documentation/Changes/Research/Supervisor/Catalogue/SolidWorksBusyOracleRecovery.md",
+      "sha256": "b46bc1943e78949585e578e4bbef9ca7a147a51701aad231892e910c8bbd96e0",
+      "size_bytes": 2670
+    },
+    {
+      "path": "Documentation/Changes/Research/Verification/SolidworksReferenceAxisOrientation.md",
+      "sha256": "dba93c91676cb9bccd402803d7705fbcf436522f191f6dd18bb0dbaf786e0b7f",
+      "size_bytes": 1422
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Fusion/ParameterValueTypeIsNotValueInput.md",
+      "sha256": "e88b665cbc4b8334a9d4698f282f1c9303e2750fb358110f00c4b41058820635",
+      "size_bytes": 855
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Records/WindowsMetadataReplaceCanRaceReaders.md",
+      "sha256": "417bb5bec2d91a069af468a095df8709dcff43f5bd8578d8b0430d4f89316441",
+      "size_bytes": 997
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/BusyOracleConsumesCaptureAttempts.md",
+      "sha256": "d143df3dc42efcd80d9a5d0f62c687ebebc008f5e07d455d96011b2b3bc35e27",
+      "size_bytes": 1418
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/FaceSupportedSketchRegionCount.md",
+      "sha256": "c86918a690e817341da54b660fe3a11228232841b720e0acf48fc32c344941d6",
+      "size_bytes": 1771
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/ProfileCaptureMergeRequiresBothReaders.md",
+      "sha256": "fed1db7089e6fa3c4c711a02a6234f8f23ba57a53d6cc3fd1d3f11739bcb32ea",
+      "size_bytes": 826
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/CenterOfMassReferencePointInterface.md",
+      "sha256": "135b67d13c766617bd9dbdd5126a9d3c9b6580d56753a1ddb49503dfd22106e4",
+      "size_bytes": 1595
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/LifetimeWaitDoesNotBoundComCalls.md",
+      "sha256": "ee9455fdacfef8f366f7e5c00217be084299a141385ca970e3a8acca2f2da9b2",
+      "size_bytes": 1248
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/NativeCaptureReceiptDoesNotPinSdk.md",
+      "sha256": "b0e6bed18881501f732fb18abc27b12a259b07e183bd1c6f064066e43be888a8",
+      "size_bytes": 899
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/PowerShellNullStringBecomesEmpty.md",
+      "sha256": "26fce16751f5adb5c95ebd4b8f99a6e09f4d734b03113ce6ac7a5049bccd2639",
+      "size_bytes": 1078
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/ReferenceCaptureUsesOwnedProcessMoniker.md",
+      "sha256": "316bb7e4fdadd2d988282c8772bce3dd7c0a075fad95a784d17d7df49ea15389",
+      "size_bytes": 1336
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/ReferenceExceptionsSkipSuccessOnlyCollection.md",
+      "sha256": "d7968c352b79af0bee2cd31417309c37c32515d5bdb6b960f79ecafc4938cc31",
+      "size_bytes": 1075
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/SurfacePlaneParameterOrder.md",
+      "sha256": "2f2cc477102ca771db68edcbd944320a7ebb11fab71dc1ce535cb685a26a49fb",
+      "size_bytes": 1173
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/CollectorPinsCanOmitImports.md",
+      "sha256": "fdc3aa7ce82c211b709042ff0d5c609d036d5795a86b3a558fca8c3e568f18b3",
+      "size_bytes": 999
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/FusionAnalyticExpectationsCanVaryByLibm.md",
+      "sha256": "7f58ccca93d37710417486c6879aba96541ea5d10bb1bb653b68a24a41536501",
+      "size_bytes": 844
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/FusionEntityPropertyStringsCanBreakJson.md",
+      "sha256": "b955d6885ff480b2c3ddd097d28664f41ade452d945f126088a4ebfd498aa526",
+      "size_bytes": 845
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/FusionFaceSketchProfileOrder.md",
+      "sha256": "f4c0f46e41a9bf018ddcb688b06c39a6c4c25c94d7c2008609f508658df9aec1",
+      "size_bytes": 1009
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/FusionNamedSeedDimensionsAreModelParameters.md",
+      "sha256": "0d9e4d38dcdb91a7c1345685ea25a320ac68bed49f8cf33b18beb6c17bdda402",
+      "size_bytes": 1262
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/FusionPinKeysUsePortableSeparators.md",
+      "sha256": "c862072b148500252ed97a0ccd41ec981c678ee984065e1addbc11662be82f57",
+      "size_bytes": 1007
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/FusionRecipeModesDoNotReserveUnusedCases.md",
+      "sha256": "c22df0a89056e676a3cf108db818485a6321e6602e2fd4141344d8f85df67507",
+      "size_bytes": 1543
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/FusionScaleNamedInputExpression.md",
+      "sha256": "826e1fbe98cbf50ea1da09e42438c8a995fd0c15ac233de3f0f757ed09ee69ba",
+      "size_bytes": 1117
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/GeneratedBytecodeIsNotAuthoredSource.md",
+      "sha256": "7483ad62ca1fbedb2cf48ac31a1867a703519bbc69768347c82befa49fbb5a42",
+      "size_bytes": 1259
+    },
+    {
+      "path": "Documentation/Tasks/SolidWorksCaptureRecovery.md",
+      "sha256": "a306bfbdb38e73d6b92545e98db15753847c6352b99e3972e7ba1ad48b6de134",
+      "size_bytes": 2530
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionRecovery/RecoveryAndSourceVerification.json",
+      "sha256": "fc3a59411be5a3fcf1448787f07e6a943351d63a8eebdb87343c43423bc3fcaa",
+      "size_bytes": 2563
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/AxisOrientation/CommittedProcessChecks.json",
+      "sha256": "ab04f0d42e1c9753a09a3b155421b2eeacbf726b10c7d71b3da61f5b82764329",
+      "size_bytes": 467
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/AxisOrientation/SourceRepair.json",
+      "sha256": "fec08f8802e41ec585d6b279cdccfcbcc8576bfc11388802376a1b62673e9b1d",
+      "size_bytes": 1099
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/ExceptionFinalization/OwnedSourceFiles.json",
+      "sha256": "3eb027231ca00522534463a36f7b9ff2162a55a7f375f70615c44095845522de",
+      "size_bytes": 486
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/ExceptionFinalization/ParserAudit.json",
+      "sha256": "618d50ddecccd153fed9f93f648a571ff59b8d1ba2601c453738ff22811c98c2",
+      "size_bytes": 518
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/ExceptionFinalization/Patch.diff",
+      "sha256": "bb6699ffb5f5768d9995d6eb3db18b8053a92fd20aec3664b431b3c08f1e800e",
+      "size_bytes": 3410
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/ExceptionFinalization/SourcePins.json",
+      "sha256": "0c84eb1256afc992a6a728901985a8277196881670f314b8710b7a2cdced3931",
+      "size_bytes": 672
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Handoff1746.md",
+      "sha256": "99ac4daf7f811d8459853bab20a909db5f0fdff529246e99b4420b9668e4cd91",
+      "size_bytes": 1481
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/A56CompileOnly.json",
+      "sha256": "0a0b4e3966c1a0592aa4d5a3bfba6f8c84839ffdfe0f7db4d6f3817d10113ed6",
+      "size_bytes": 547
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/A56Negative.json",
+      "sha256": "ab18770b54ae83d2ee9ef3622d96d80b88bfefe6840d4428e6b1b1a87ccd332b",
+      "size_bytes": 3478
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/A56Positive.json",
+      "sha256": "d667b424726d01173676c0949e13e12abbd37f2004975f9247cbbb256125f307",
+      "size_bytes": 2806
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/CollectorSourceDiff.json",
+      "sha256": "531b292317825e1f191dc0170a404f6941c8f540fee0bd6447c7f5d5537c2142",
+      "size_bytes": 1848
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/EvidenceIndex.json",
+      "sha256": "3aa06cdd9d7bd3e41cb9009afc4ba6e7b90827ce1de719b188b351b6d9f21db9",
+      "size_bytes": 2018
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/Handoff.md",
+      "sha256": "f427d0964fe6a9ecc4acad87c98895270e4c6f0dfee095078e85c12f13f226a9",
+      "size_bytes": 1122
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/ObservationProposal/AuthoritativeFacts.json",
+      "sha256": "3fadf610fedc8f4fa9484d734bbd46bfa675688cefa382c5f5895f63fd64be84",
+      "size_bytes": 3560
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/ObservationProposal/Hypotheses.json",
+      "sha256": "1c87e1b6935704aea24e1b644a8151a268192ab93ba251bd7cc84f312fe3e0f9",
+      "size_bytes": 1336
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/ObservationProposal/Proposal.json",
+      "sha256": "8bc2ec05a8e3eeb498aaca46a818cc1d5e88aa899532e7ef9d51de04a32b8ecb",
+      "size_bytes": 4307
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/Old0153Positive.json",
+      "sha256": "60df8e71e2ea626d245c496579e4d05c038b9abb114b85fe1d775716d667a5b3",
+      "size_bytes": 3674
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/RawTransferDisposition.json",
+      "sha256": "aee70ad6befb0c1cdb763d336937658c365c30ceba471cfbaa994b9f1f30909b",
+      "size_bytes": 432
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/SourceA56Receipt.json",
+      "sha256": "d383114c4611666b6f28ba43a11bc60a8d56645153b744bcbe39c4cdb97db14b",
+      "size_bytes": 6100
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/Summary.json",
+      "sha256": "928236934a6c1acd3e223c0d87298d1ac2e2f5cc4b07efba25c970dccff1b490",
+      "size_bytes": 505
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/CommittedCustody.json",
+      "sha256": "6b5602dae79cab043bc3c365a27a7469494ce74c6a2ce9894c7db7ca2dfa7564",
+      "size_bytes": 2033
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Contract.json",
+      "sha256": "32b3f2a8cb724f3bb2b8b8c3bf2c519bb738801e3c830cc8ecc81c7bddcca5e9",
+      "size_bytes": 3315
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/BeforeBindingOwner.cs",
+      "sha256": "0e6983daaf38f2f929ac3f4e35c49e090a9d718a0800a82db1ca657dbf0507ae",
+      "size_bytes": 21723
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/BindingGuardException.json",
+      "sha256": "8514f788ca8f6d0b4f81697abd10dcc4162b3df2aff067ffdf13d79cbc9bb6d3",
+      "size_bytes": 377
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/BindingRepairChecks.json",
+      "sha256": "1d10eca858d398f75930bc502d1701eacfdcb9c29284825fa9856562c380459c",
+      "size_bytes": 2280
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/CanonicalSourceGuardRefusal.json",
+      "sha256": "3885666c0cb5821ab4d6b913ada89a86aea436f813e90f8c8bd36ec37d09f470",
+      "size_bytes": 701
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/ExplicitDefaultBindingRefusal.json",
+      "sha256": "f1f3641ac3e6de6491bb5ddba574e06da28d679d74fe5945a04b0b6451db3c8d",
+      "size_bytes": 586
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/InitialInspectLifetime.ps1",
+      "sha256": "1b60ec36a473b41ed47ce212530d8c1c4086ef68c598dff714ddce40c2966a1b",
+      "size_bytes": 8410
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/InitialWindowsProcessChecks.json",
+      "sha256": "838f2d039e0e7ebcb4475d8b9c6021ebe902a35491020901119b153f898fcf56",
+      "size_bytes": 1991
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/SourceStageComparison.json",
+      "sha256": "904ab3271c5b921e32bec53e86ed705ed5124fb7b37c0c117b8e4d2fbb965258",
+      "size_bytes": 587
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Handoff.md",
+      "sha256": "3071e836afab2785636a82cc50ddf0f417af45689ca619ae4a391197339cc496",
+      "size_bytes": 3998
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/InspectLifetime.ps1",
+      "sha256": "21bd4dbfd8507f0ee0a7c342a6e17e5ece496829e1ba2383468afdfc419fdc05",
+      "size_bytes": 11462
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/OwnedFiles.json",
+      "sha256": "04b507af78fe8b7bfc2a978ed36d02b51bc8e7d70bb06b0057c8e601abddbd82",
+      "size_bytes": 4505
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Register.json",
+      "sha256": "1e14a790a2e5ab0b1c5ff16b63e21ef69b4286dbec1d0b1fe9700076623c6d63",
+      "size_bytes": 1674
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/SourcePins.json",
+      "sha256": "8d5c4d59920203c40a7a52e6b4f5f608f2b6578d5264d6673bb1bbfff24756a7",
+      "size_bytes": 9990
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LiveClaims1746.json",
+      "sha256": "72f761b6e84160dd687f847dde1f1c280935cb6780abcd24a52b3bf1712f94a7",
+      "size_bytes": 9122
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Pilot1746.json",
+      "sha256": "ff2df4f185e112f042ff7b36ddb0981dfec656060e8ff2305a950b97225ced96",
+      "size_bytes": 1735
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Pilot1804.json",
+      "sha256": "75cba6a8bf9fd6a0a665353f8871b2668212bb68abce5b71d3fec03d4e2f7d4d",
+      "size_bytes": 536
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/AcceptedSdkOffsetProof.json",
+      "sha256": "20e244779d6973b00e369f50c68474071d6236bdde6f0c3445893e4275ef8fa2",
+      "size_bytes": 13565
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/CaseSummary.json",
+      "sha256": "3c8f5e60e7408ce9e5f189c30cb13698b421a096efa76f7d32ebed95ff4d4498",
+      "size_bytes": 3025
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/CenterOfMassFailure.json",
+      "sha256": "1539f6172ae4b3882a920eea12a2e2e1bbc3326f44a6aa6e730f6d230a89dad3",
+      "size_bytes": 2971
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/CenterOfMassSavedType.json",
+      "sha256": "64806b79725c36361bc3474176f950f129223ee251da0cb6913618c85a709155",
+      "size_bytes": 650
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/Controls.json",
+      "sha256": "0ed4e76270cf2a32215f1e7192cfc31a660d36626e3b32a61756fdc89fd2c021",
+      "size_bytes": 2939
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json",
+      "sha256": "4b65f6107d9a8d4f189f175a9b8f867534eac4456fb98014ffbaf05d5b05c0ea",
+      "size_bytes": 3808
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/EvidenceIndex.json",
+      "sha256": "310cc6a1068c6e557e200df4371991f594510fa044bc088b7796fcb8bbbf8372",
+      "size_bytes": 2561
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/Handoff.md",
+      "sha256": "ca8f8f65717525bd2729578a7f49be3799800f27a007be450ae533f25c7d6ca8",
+      "size_bytes": 3500
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/LiveClaims.json",
+      "sha256": "5fe296a92a65b42d53e945e409b30e7ca4a5d4cbc878bceb86f03fbf6a7b1125",
+      "size_bytes": 9328
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/MatrixVerification.json",
+      "sha256": "480a7fd13c7ac967f02a85a4090aea48598ac9a775783184cd37eb30b6163f67",
+      "size_bytes": 282146
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/NativeEvidenceHashes.json",
+      "sha256": "49f0b39e73fa7771dc63e1330a6a0ab3801323ce8bf8c34233c1adc4a9960e5e",
+      "size_bytes": 1895
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/Pilot.json",
+      "sha256": "5f45a22b7ea2460464bf1e88ac58d12070cfa195f66b9170d4d2d9e320eae20b",
+      "size_bytes": 1834
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/PilotDecode.json",
+      "sha256": "d585a299e7912e667db63b8f57f858f6a182c3ef0c044e52269d3a66f264d302",
+      "size_bytes": 26573
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/ProcessReceipts.json",
+      "sha256": "7b11c99c71f19ac9226732f6164eabfbc03d4f7804b3ad41b45dbfe2e601608e",
+      "size_bytes": 2343
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/SourceReceipt.json",
+      "sha256": "9643eccf72599db9e73dc606fbe8b4335a7bb27d59e7920c7ce0dd62f961d78c",
+      "size_bytes": 5883
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/SourceVerification.json",
+      "sha256": "9ac930e4d791ef328ab2623eef204c849c8c0a8559e2e48303a1ad9ea8eaa12b",
+      "size_bytes": 315
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/Verification.json",
+      "sha256": "2b4b4118696dbee8db3869ced0530ffeac5485838dff5ea76d4437dd3aa26139",
+      "size_bytes": 558
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/WindowOwnedFiles.json",
+      "sha256": "ebe76230a7c6e82c0c0d277eb6b67bdd880ebe53cc12e841e49762cd0df6e7d5",
+      "size_bytes": 7472
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/Batch1DecodeSummary.json",
+      "sha256": "cecb3b61978c7bff670d2aa3ec4cfa55fd8877e186b5b6c8ec4b4ffb7fe939f4",
+      "size_bytes": 8012
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/Batch1Verification.json",
+      "sha256": "2b4f6b84349662f3c2c674cc973fb5afda5d7f96d4fa586c4fbe5b0ae66ff2f3",
+      "size_bytes": 84915
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/Batch2DecodeSummary.json",
+      "sha256": "6a6b00a3c12bcfa7595961be25e485d4c7eb6d86dad7668ce0ec11a9b7690458",
+      "size_bytes": 7977
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/Batch2Verification.json",
+      "sha256": "9ef952eec00f79ada23c352117b6c29587b9a5b92fa9e3dc56a521135a2fb648",
+      "size_bytes": 88693
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/Batch3DecodeSummary.json",
+      "sha256": "e73bee4c10b82d25e27295dbbcadfd3c9db2ad3a54fe524e61ef9903c5173514",
+      "size_bytes": 4652
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/Batch3Verification.json",
+      "sha256": "96e03dbdc2069741f9c72cb32973a4c649fd9e54a1afeb16c10740c38a8d9642",
+      "size_bytes": 45106
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/BusyOracleRepair/ProcessChecks.json",
+      "sha256": "ccb4400a2ca8d5a4fb17eb9d31a0ded3ac55769c1d1d414e26a706fe25c899b0",
+      "size_bytes": 4888
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/EvidenceIndex.json",
+      "sha256": "babd7a5a3ac010c9d8b30869c656702ea486f741628fd9e1001181ce71b4dbaf",
+      "size_bytes": 3145
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/Handoff.md",
+      "sha256": "0443dbd8d7a5f38d14bb22550c73b22f475fe212a6b5fbed3485007332dede37",
+      "size_bytes": 4475
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/HistoricalFailures.json",
+      "sha256": "49784c8d033010463de13de537f34ec873b96654718648636ba37af599399b24",
+      "size_bytes": 1743
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/HistoricalRefusalIndex.json",
+      "sha256": "ed8ab8d40420f3bcdb10e927c91723c44962ae13e6594b165476913474e09102",
+      "size_bytes": 2086
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/NativeAttemptInventory.json",
+      "sha256": "cc7e6d87be0a579e0a38621a9f9555f445f90486ce8cc7aa8bb930d8d0aca91a",
+      "size_bytes": 1572
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/ObserverMemoryRecovery.json",
+      "sha256": "10c652a3201623e7e27f5fc5752068af35084cb8c88136e4a4cf607f34be2c0e",
+      "size_bytes": 1772
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/Progress1622.json",
+      "sha256": "89e9a968e94c9d74b404605f765dd5d3f1f59d9233c2621bab31e6ac2ca41a58",
+      "size_bytes": 1949
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/ReferencePilotBlocked.json",
+      "sha256": "93801beb5b61db31e2fab2faf75409dbcc19716d2a3707e101030fd846685aed",
+      "size_bytes": 430
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/Resume1615.json",
+      "sha256": "102710839c29568cfdf1b35ce910518c44d108bf4871c302165944d6b6d21c1e",
+      "size_bytes": 739
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/ResumeAttempt.json",
+      "sha256": "ee88a42c55e8afc9241f50575704ac41716e9cfaa445bcedb42fd65ed182fb38",
+      "size_bytes": 2505
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/SupportedRpcRetry.json",
+      "sha256": "c4251e534a9ca990edcd7d800c15fc63993c463e450bec573289e85e0f249e1a",
+      "size_bytes": 4642
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/TerminalState.json",
+      "sha256": "0ac5b5e2116d87cec04099d367cddef74751b8ef4fc5fd2f38f486a370164d06",
+      "size_bytes": 22791
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/UpToProfileRefusal.json",
+      "sha256": "871620bfb5f643fd0a3e5c2a86f738e4f1e57806b2eb0e6cca85313ca2e87753",
+      "size_bytes": 1272
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/ApiSources.json",
+      "sha256": "5e126bc3592b9a6c82db02781bdeb5ccb7deb437c7edd7f6cbae57ae1b0ce7ed",
+      "size_bytes": 1757
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Cases/ChangedProgram.json",
+      "sha256": "b231be8598c7d6e45a17ec7adc15b29a8a004873e9536a7d88b3f30457d79c72",
+      "size_bytes": 283
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Cases/Discovery.json",
+      "sha256": "ca743933e1bbc0ee8fbb040b3ec19f25f25cb53a7755e2f0029880b8de1e8a25",
+      "size_bytes": 677
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Cases/FractionalCount.json",
+      "sha256": "c8f4d9e7c572f3614decab0c35381e318f7cc43679a35164cf0cdcfda9aa2059",
+      "size_bytes": 197
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Cases/Holdout.json",
+      "sha256": "c7c04590ea137c72a9db2dd73396bbfbea0d784ab0a9d8ff65fabca9101ebb84",
+      "size_bytes": 136
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Cases/Qualification.json",
+      "sha256": "a36fae3d06baecaa70a36d319bbc535143351c37fbd44e795dc782b5d2618eb1",
+      "size_bytes": 237
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Cases/UnsupportedVariant.json",
+      "sha256": "fbd55f173afb9b48f6255af9c3eb6a4dd40ad34078a8f213f0a00bce97218923",
+      "size_bytes": 195
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Cases/WrongMode.json",
+      "sha256": "7fb8d8dd192fb3dcc6ad36b87cf57aade9c510ba0e8b6be14ec3ad9ccb990b70",
+      "size_bytes": 134
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Evidence/CommittedSmoke.json",
+      "sha256": "e47893925d5c7841dbeacd3149bd1818badd2d508cb7bfa8fa3885fc9acd5dfd",
+      "size_bytes": 4541
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Evidence/InitialSmoke.json",
+      "sha256": "23368a370ec21eccdb2289a0128d6c341b881b182db127e84497b5d006c0340e",
+      "size_bytes": 4017
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Evidence/LegacyPreparation.json",
+      "sha256": "eabb1951ed5880739037fd22a4447b6dd118d276383a3aeefe386cb07bed3e1d",
+      "size_bytes": 463
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Evidence/NativePreparation.json",
+      "sha256": "29fa58cd26af38c3aa968ab493ef881416ec8c34744476f262d099cee47d925a",
+      "size_bytes": 3221
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/NativeCommands.json",
+      "sha256": "991c98f505b58afa8c8443910479336b11051424a4be20c1aa82b6d34aca5894",
+      "size_bytes": 4992
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/ProcessSmoke.py",
+      "sha256": "700abb86a7441bc3be3fdbcdd8ccaa1c9d27b0f9658f007ea27ed1fb89f7e1c2",
+      "size_bytes": 4564
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/README.md",
+      "sha256": "171f75b2ee379ad9a535cdd99aca84b189608393d707626f1d824397a873302e",
+      "size_bytes": 4780
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/Register.json",
+      "sha256": "f56118cb72682d868a561b18c45f0d2bd309e41de64f50b6474fe83fd3f5418a",
+      "size_bytes": 2614
+    },
+    {
+      "path": "re/CadCampaignFusionBuilders/SourcePins.json",
+      "sha256": "73335894138486188e92ef9de8391562dd928a2f5dad4c1817bd63db36df4f37",
+      "size_bytes": 4942
+    },
+    {
+      "path": "re/CadCampaignReferenceBuilders/Evidence/ProcessChecks.json",
+      "sha256": "f75490ece0d4ec9e3ae81e827a7698455d4c0ff8a2fc80cf932f0c407ec3952a",
+      "size_bytes": 408
+    },
+    {
+      "path": "re/CadCampaignReferenceBuilders/Findings.md",
+      "sha256": "d0b0b33140b532e0a2232077e2642b5d3c147dcde4e53b0f351b71844fa1779c",
+      "size_bytes": 8363
+    },
+    {
+      "path": "re/CadCampaignReferenceBuilders/Register.json",
+      "sha256": "8f03baf0403a1790e6a520924a688d5fb2fc68957475b775dc779bd6f8e7d4c8",
+      "size_bytes": 10655
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/CompilePack.json",
+      "sha256": "a2c2882ab1eb9ba603910ec9cb9773c4ac0409f16f0ec4fa9cd40989a7b89074",
+      "size_bytes": 2916
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/CompileSourcePins.json",
+      "sha256": "9fd1c4a7133234a6cc7538d93efe0e1d00dff35486e61df2c0700a48bdcfa76b",
+      "size_bytes": 5377
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ControllerRecovery.json",
+      "sha256": "4a935117e2bea854805efc7acea8bf09001e27680fbed9ef7846a7c28e74488e",
+      "size_bytes": 890
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/FusionCampaignProcess.json",
+      "sha256": "f4a0a1ab396a9daf674dabf16d9d7f3516638493e6a2cc8df3ebbe378652deae",
+      "size_bytes": 4519
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/InitialSmoke.json",
+      "sha256": "61442310584cdb6f0ededb5f4d3281e3281ae8165335a7647665e98d4cc6271c",
+      "size_bytes": 13528
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/UncommittedReferenceGuard.json",
+      "sha256": "cd27fca91821ef983b103d9997e13849824c3cf25ca8224bddd381f2f735fdee",
+      "size_bytes": 1363
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Handoff.md",
+      "sha256": "81cd318cfb133373319bd7497d8a3ff0b600e1550fc9f27125a1167063e60beb",
+      "size_bytes": 2788
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/PartitionApplication.json",
+      "sha256": "21368e245f99342da5aac1bc7d87c79b84230c44398ed7c3ccbf0b874472b1c0",
+      "size_bytes": 60438
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/ProcessChecks.json",
+      "sha256": "9d214d11ee3da9c3723ef03994114b10580d9506260c3826a5fbda813f7f2c19",
+      "size_bytes": 2608
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Register.json",
+      "sha256": "326eb32b97b737b1c111ffa63a10d54237bfe1f88477c5cc945de050d403de24",
+      "size_bytes": 1539
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Tools/CompileOnly.ps1",
+      "sha256": "81bb6cfffcc1051003d87e801d449893ac8e6a96a148f25d8305a525c367c252",
+      "size_bytes": 3152
+    },
+    {
+      "path": "re/automation/ApplicationWorkers/ApplicationProtocol.py",
+      "sha256": "2206e37c81d18140f40faa66a4c852532a1bb5181c74d73718891ac8042429ae",
+      "size_bytes": 40639
+    },
+    {
+      "path": "re/automation/ApplicationWorkers/CatalogueFusion.py",
+      "sha256": "fa48e21e22e7f709e94c1bf874ac20269b2daf5e3a062c5cf1772333ec848e03",
+      "size_bytes": 8105
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/BuildFusion.py",
+      "sha256": "baffa182179c11378c5b27632932fba5f435abacc3b77f43952e135e8b26d8fc",
+      "size_bytes": 2316
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/BuildRecipe.py",
+      "sha256": "9bbea78d499778cc371e98ced96e7010bbda42cfbe33bb5e6ecd0f5b4e4e958c",
+      "size_bytes": 3054
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/CaptureFusion.py",
+      "sha256": "6465dd22908e824c30ec4fc30b381ef1e8422486d5bee5648d306c4edfabb89b",
+      "size_bytes": 11246
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/CheckFusion.py",
+      "sha256": "bb7bbd7207ea35ef72cd5b1c82c6a0abd1b807d9d0187e46d93ef45a5b3a24e8",
+      "size_bytes": 1106
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/CheckReading.py",
+      "sha256": "aaa93e37bfc375b5462ef517105b38e1379f2b566d6201de097b867a1d27f0ad",
+      "size_bytes": 4216
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py",
+      "sha256": "4736e980f3b9d470ef8816882543926a9b13c184d3c57988c171c41d2051ba66",
+      "size_bytes": 10757
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py",
+      "sha256": "814e55f24d42aeaa84c72859b80466e7331660b1a637b68d5f7f24214cb2751e",
+      "size_bytes": 5685
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py",
+      "sha256": "7e777e469015c3d8a21fafc2e6dd8e703e2f51815b75c3a6071f0a0acb8484de",
+      "size_bytes": 3513
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py",
+      "sha256": "5739f1c2076bdcc38aea490ae1be4088beba0d14fc913c7ab8a18d75337c32d4",
+      "size_bytes": 3215
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionCalls.py",
+      "sha256": "ff772278879ab19770b99e6f97314fb080ad12d61fd93fa56ed1bae205e5736e",
+      "size_bytes": 2922
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionChamfer.py",
+      "sha256": "ee6ef1f9151215507ca2db00130b94c0ac45bbe49d8b639d73c3905f8a7c0f9a",
+      "size_bytes": 3507
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionEdits.py",
+      "sha256": "b5d899acd97bd0a52db5b752241b18b09533e51dee2540536d9b6648f90dc24e",
+      "size_bytes": 1935
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionHole.py",
+      "sha256": "c71c32d077f002449a92452ee7716049131f7f2267d81ee064a573ac02fe92f4",
+      "size_bytes": 1538
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionInputs.py",
+      "sha256": "7acb5508ae1b761df87bc31d8d3f8425720ca2af2dd8c343751a8d2428fbe872",
+      "size_bytes": 3418
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionParams.py",
+      "sha256": "0d78c6d4f7ace8a3b22ab49202354a895631d2363a740e95eab3aa35304d7811",
+      "size_bytes": 4121
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionPatterns.py",
+      "sha256": "8d3d94fcf49ff401a7fdc509a24964b37d9d94825ef4793e50c14867e6eae255",
+      "size_bytes": 3190
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionPhase.py",
+      "sha256": "78c4eca68e73ade20a7ebc3ddd4f9d406e41c1c2fb79e3435a269d84e9829e33",
+      "size_bytes": 8046
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionReadback.py",
+      "sha256": "a5fde595d22874e1106853d86925c4d95facaafeda9bd15ab75f58f6ca55e298",
+      "size_bytes": 3813
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py",
+      "sha256": "50d55b9fb8966e3bb8063a1fcb0c3f2f87cec97f93656de93aeff0ec70d3ee5b",
+      "size_bytes": 4242
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionSeed.py",
+      "sha256": "6ec6e7e5312886b870fbd90ecbd5caa57e3abc487e29302f60f69a8366512a9d",
+      "size_bytes": 4614
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/FusionTransforms.py",
+      "sha256": "43553d4aaa0bdbfe929a870a481a67c358f960ae650e18c9428663a48b7573cb",
+      "size_bytes": 2287
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Fusion/ReadRecipe.py",
+      "sha256": "ab179a4fef6a0b75044bef501090133b0173752c9e413b7891fcade3c2bb3024",
+      "size_bytes": 8669
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileRegionRead.cs",
+      "sha256": "eac09eab8d2cbc26c05bae70003399d7efc2e8feef577a81d7ccfaaeb24e7fe9",
+      "size_bytes": 5543
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "ac97ceb806de61da52753d35f092124b364183984a35b6b7fbaa50fd2ca2bf1f",
+      "size_bytes": 5674
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceBuild.cs",
+      "sha256": "88575e3a1daa905c8acd929dc00bf78e6c8e09c750dd47888aea8faa828356d6",
+      "size_bytes": 13986
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceCases.py",
+      "sha256": "3e604d7a2367327f1d432bab329b249458d19915ea7b10e11158b2cbd683a1eb",
+      "size_bytes": 6386
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceExpect.py",
+      "sha256": "3f0b6c018d3056de3cdc4476ff5336d7ffa90369ca047ddee5c99dd5912bad11",
+      "size_bytes": 5623
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs",
+      "sha256": "6feecdfc5c56aabac0b3f4b32a650ad1a66ca473f7273f5a02c37cef0e52c071",
+      "size_bytes": 21740
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferencePhases.cs",
+      "sha256": "9288fcbdfb0659bff0fbac1b06d04ecdd3750882b0c5791bf77145d6db419497",
+      "size_bytes": 13047
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceRead.cs",
+      "sha256": "8119d7577ad17864290f16173b6c8cc9949df9ce50b0ebf5ba3b643e39fb873e",
+      "size_bytes": 10653
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceVerify.py",
+      "sha256": "c15b4a6e87e5b342b7962223357e5cf24a2f07e1e3b40d5b07fa958a64507052",
+      "size_bytes": 19283
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.ps1",
+      "sha256": "ccf73aae3dd6cc2e135c80c16c4c4df7ed98ed9ab66e809d1cf7f993de5f4019",
+      "size_bytes": 14680
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.py",
+      "sha256": "7bbe7f0b2638af14e49fc0d35ad3893747536066718cc5b539ba7b011b556bf0",
+      "size_bytes": 5064
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidPhase.py",
+      "sha256": "8394cec099458bc085b196a4af04327f564099557ccae16a7ed2039aaedb9b16",
+      "size_bytes": 2941
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1",
+      "sha256": "17760e0038039c36a167f05a532f0f611a0c289f72a940dcb3312d9b4a2d4ee9",
+      "size_bytes": 9111
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidAttemptBudget.py",
+      "sha256": "39ec490e8fe4557442df4fd22cc4bbbb9b7683edf08e13c0629204a9eead9378",
+      "size_bytes": 2580
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidOwner.cs",
+      "sha256": "a6e69b189748a7aa52f6bb21e27f1e5b675f053fd212502dea19acce11b44a26",
+      "size_bytes": 12059
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidRecovery.py",
+      "sha256": "9d55436cd14565302d45798d2a8d52059c2132da00c24d4665800d9c2a598bc2",
+      "size_bytes": 808
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/StartOwnedSolid.ps1",
+      "sha256": "5898177a2ef272649e6cf2d014a0d21542c10b3c6d3885734cadc49ade7abda7",
+      "size_bytes": 3311
+    },
+    {
+      "path": "re/automation/FusionArchiveRetryBudget.py",
+      "sha256": "f99b5b0d790cb4d14f7c65e6c1125bc44ca32ef996dac84f817c098baa9f67c8",
+      "size_bytes": 1020
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/GridCandidates.py",
+      "sha256": "a0942275871f26724e53f53e1164fe0a479ca1063bc76eae23529051cff28612",
+      "size_bytes": 1574
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReadCases.py",
+      "sha256": "1323aa3a414d22a77402a8d706df8c02c28ceb82ae799a35a0ed056076c081e5",
+      "size_bytes": 4456
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/RecipeAccess.py",
+      "sha256": "b39500e3908800bbb8312b6a7286a7457d6c18c42f1128096b2758cc3c78c6b5",
+      "size_bytes": 1127
+    },
+    {
+      "path": "re/automation/Sessions.py",
+      "sha256": "f2c17666e4c09c658eaf26046efef33ded5eff3858aa6caa0f24029d16f7a20d",
+      "size_bytes": 15338
+    },
+    {
+      "path": "tests/Research/CaptureResilience/BusyOracleTests.py",
+      "sha256": "ccbe19ae617b67a10f7fa12fcaee12c7eaa189c258a3cfa7c08f55f7d8760c75",
+      "size_bytes": 4212
+    },
+    {
+      "path": "tests/Research/CaptureResilience/CaptureFixture.py",
+      "sha256": "560ea3d555cbef69c204037e6cbc60b0ef46241ffee5ac107afe2c93ab806333",
+      "size_bytes": 4026
+    },
+    {
+      "path": "tests/Research/CaptureResilience/SelectMode.py",
+      "sha256": "1342d28377cbdcd0bb191f076fcfd573863f97484eb132d8236a64f720a6867e",
+      "size_bytes": 746
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Reference/ReferenceEvidenceTests.py",
+      "sha256": "378305d87873ab2b6887cf10167a7d67212897177311e457ca1a8bfabdccc7f9",
+      "size_bytes": 1444
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Reference/ReferenceProcessTests.py",
+      "sha256": "a743fc08e1501ec4c9e3756d1fa16fe87594f9281b5fe3c94c713856fab61a65",
+      "size_bytes": 2445
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Reference/ReferenceRefusalTests.py",
+      "sha256": "3319845b7524de29ce5bdefe4984c5ae66e0a5b5ed8122ff0d9c26d5ad77ca25",
+      "size_bytes": 1587
+    }
+  ],
+  "native_calls": 0,
+  "untracked_user_cad_excluded": true,
+  "commit_state": "uncommitted root review candidate"
+}

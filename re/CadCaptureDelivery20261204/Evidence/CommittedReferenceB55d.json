@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "tested_revision": "b55d6e33d509a5d1f933c0d74632b52c36182629",
+  "native_calls": 0,
+  "raw_xml_private_path": "/private/tmp/KitCaptureDeliveryReferenceB55d20261204.xml",
+  "raw_xml_sha256": "e97cd330e3a338353a6378e050a9b7a09b3eb91ab7f53f9a247025835b0b8158",
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 1.259,
+  "cases": [
+    {
+      "class": "tests.Research.Inference.Authoring.Reference.ReferenceEvidenceTests",
+      "name": "CheckEvidence",
+      "passed": true
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Reference.ReferenceProcessTests",
+      "name": "CheckReference[discovery-48]",
+      "passed": true
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Reference.ReferenceProcessTests",
+      "name": "CheckReference[holdout-16]",
+      "passed": true
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Reference.ReferenceRefusalTests",
+      "name": "CheckRefusals",
+      "passed": true
+    }
+  ],
+  "source_receipts": [
+    {
+      "case_directory": "CheckReference_holdout_16_0",
+      "source_revision": "b55d6e33d509a5d1f933c0d74632b52c36182629",
+      "source_pin_count": 29,
+      "source_receipt_sha256": "b60fb94336b586db1da335cb2865e45225ae932e67ce2e226c08a1ea5d0848cb",
+      "all_current_bytes_match": true,
+      "both_profile_readers_pinned": true
+    },
+    {
+      "case_directory": "CheckEvidence0",
+      "source_revision": "b55d6e33d509a5d1f933c0d74632b52c36182629",
+      "source_pin_count": 29,
+      "source_receipt_sha256": "818bbca7e24b7abf288d3ce987e714e7112d11e27b6a933308972e8c96a6b6fd",
+      "all_current_bytes_match": true,
+      "both_profile_readers_pinned": true
+    },
+    {
+      "case_directory": "CheckReference_discovery_48_0",
+      "source_revision": "b55d6e33d509a5d1f933c0d74632b52c36182629",
+      "source_pin_count": 29,
+      "source_receipt_sha256": "c81e6ffae07a80b707d001efbb253cd03ab34cc7355e2df56c7890f23e45e1c8",
+      "all_current_bytes_match": true,
+      "both_profile_readers_pinned": true
+    }
+  ],
+  "compile_status": "blocked awaiting explicit user approval for source export and PC compile",
+  "native_status": "not authorized; zero calls",
+  "historical_source_guard_refusal_retained": true
+}

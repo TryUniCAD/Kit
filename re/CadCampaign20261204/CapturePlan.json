@@ -1,0 +1,630 @@
+{
+  "source_revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
+  "selected_scope_count": 343,
+  "bindings": [
+    {
+      "mode": "discovery",
+      "scope_ids": [
+        "sw:family:sketchlines:corner-rectangle",
+        "sw:family:extrude:cut-extrude",
+        "sw:family:extrude:thin-extrude",
+        "sw:family:extrude:two-direction-extrude",
+        "sw:family:extrude:midplane-extrude",
+        "sw:family:extrude:offset-start-extrude",
+        "sw:family:extrude:up-to-geometry-extrude"
+      ],
+      "scope_count": 7,
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "/private/tmp/KitCadCampaign20261204-1144/re/automation/InferenceGrid/RunFeatureCatalogue.py",
+        "--directory",
+        "/private/tmp/KitCadCampaignSelectedPrepare-discovery",
+        "--solidworks-catalogue",
+        "/private/tmp/KitCadCampaign20261204-1144/re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "--author-samples",
+        "--authoring-cases",
+        "/private/tmp/KitCadCampaignSelectedCases-discovery.json",
+        "--capture-mode",
+        "discovery",
+        "--authoring-grid",
+        "three-values",
+        "--workers",
+        "4",
+        "--prepare-only"
+      ],
+      "output": "/private/tmp/KitCadCampaignSelectedPrepare-discovery",
+      "exit_code": 0,
+      "stdout": "retained in existing CatalogueResult.json; omitted duplicate full-inventory feature statuses",
+      "stderr": "",
+      "native_calls": 0,
+      "model_calls": 0,
+      "result": {
+        "plan": "/private/tmp/KitCadCampaignSelectedPrepare-discovery/AuthoringPlan.json",
+        "samples": 55,
+        "schema_version": 1,
+        "status": "prepared",
+        "selected_features": {
+          "solidworks": {
+            "family:extrude:cut-extrude": {
+              "samples": [
+                "solidworks:8b271a245bd6fe3a",
+                "solidworks:3bed6098d38e33d2",
+                "solidworks:1b5f361abe29954d",
+                "solidworks:b66546d7d8801411",
+                "solidworks:3fdd594bd6883794",
+                "solidworks:4cfc7712b66cef6a",
+                "solidworks:ac5f237d91117398",
+                "solidworks:1f49f546d9c913f2",
+                "solidworks:c9d456049fe136d5",
+                "solidworks:bfc4828fb358f49c",
+                "solidworks:a2db5b018581a372",
+                "solidworks:4057cc168d35f6af",
+                "solidworks:323392d6cd6c9a06"
+              ],
+              "status": "planned"
+            },
+            "family:extrude:midplane-extrude": {
+              "samples": [
+                "solidworks:71a85157bb787e35",
+                "solidworks:37759177a2d28c00",
+                "solidworks:f5e483af7165a77b",
+                "solidworks:f74aeddc4467d638",
+                "solidworks:5fe270da60a6b544",
+                "solidworks:26691579cdee48dd",
+                "solidworks:d0ec94f529c87723"
+              ],
+              "status": "planned"
+            },
+            "family:extrude:offset-start-extrude": {
+              "samples": [
+                "solidworks:5d0b80ef43ed604f",
+                "solidworks:604fcffa3f9b123d",
+                "solidworks:65d2096fda0bd006",
+                "solidworks:6ffa3bcd35ce772b",
+                "solidworks:0984c28632171204",
+                "solidworks:847132a2b95fc10a",
+                "solidworks:ab6ba4a6aa7dc8ad",
+                "solidworks:668d70211145fa79",
+                "solidworks:a1fe7309977004dd"
+              ],
+              "status": "planned"
+            },
+            "family:extrude:thin-extrude": {
+              "samples": [
+                "solidworks:29c1e59beb3cb368",
+                "solidworks:8347c7e8bd162c85",
+                "solidworks:f1aacb048cf5c2cc",
+                "solidworks:21d19929ee4e80ae",
+                "solidworks:8df10e702040753a",
+                "solidworks:b835365b8e2a841b",
+                "solidworks:4152f586cb425a76"
+              ],
+              "status": "planned"
+            },
+            "family:extrude:two-direction-extrude": {
+              "samples": [
+                "solidworks:eacd375d8c7ce988",
+                "solidworks:4c7a5dab72a91f21",
+                "solidworks:afa11fb56aa25494",
+                "solidworks:10c31abb35e18b46",
+                "solidworks:795545da0bea7649",
+                "solidworks:5254838a6c10fafc",
+                "solidworks:3a3ae50c3dbb082e",
+                "solidworks:31c46a41ba546c5d",
+                "solidworks:56de48ad2967be6c"
+              ],
+              "status": "planned"
+            },
+            "family:extrude:up-to-geometry-extrude": {
+              "samples": [
+                "solidworks:d32dc6a5ef970c6f",
+                "solidworks:92f2009d8c74f342",
+                "solidworks:5401f0cf1aa6fbfc",
+                "solidworks:551d939f6f9014fb",
+                "solidworks:722504e62e09069c"
+              ],
+              "status": "planned"
+            },
+            "family:sketchlines:corner-rectangle": {
+              "samples": [
+                "solidworks:d51c3ea7384f8b5c",
+                "solidworks:84f5d10f616ce1b6",
+                "solidworks:447ce5f82f259f3c",
+                "solidworks:0ab2893ae7bcf8b2",
+                "solidworks:23b0523dde429f45"
+              ],
+              "status": "planned"
+            }
+          }
+        },
+        "not_selected_count": 578
+      },
+      "result_sha256": "042ac910acd2ac256541c4c95f7bf3102cceccda787e8ffcb8feab9c1194a921"
+    },
+    {
+      "mode": "qualification",
+      "scope_ids": [
+        "sw:family:sketchdimensions:diameter-dimension"
+      ],
+      "scope_count": 1,
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "/private/tmp/KitCadCampaign20261204-1144/re/automation/InferenceGrid/RunFeatureCatalogue.py",
+        "--directory",
+        "/private/tmp/KitCadCampaignSelectedPrepare-qualification",
+        "--solidworks-catalogue",
+        "/private/tmp/KitCadCampaign20261204-1144/re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "--author-samples",
+        "--authoring-cases",
+        "/private/tmp/KitCadCampaignSelectedCases-qualification.json",
+        "--capture-mode",
+        "qualification",
+        "--authoring-grid",
+        "three-values",
+        "--workers",
+        "4",
+        "--prepare-only"
+      ],
+      "output": "/private/tmp/KitCadCampaignSelectedPrepare-qualification",
+      "exit_code": 0,
+      "stdout": "retained in existing CatalogueResult.json; omitted duplicate full-inventory feature statuses",
+      "stderr": "",
+      "native_calls": 0,
+      "model_calls": 0,
+      "result": {
+        "plan": "/private/tmp/KitCadCampaignSelectedPrepare-qualification/AuthoringPlan.json",
+        "samples": 3,
+        "schema_version": 1,
+        "status": "prepared",
+        "selected_features": {
+          "solidworks": {
+            "family:sketchdimensions:diameter-dimension": {
+              "samples": [
+                "solidworks:acbd2717cf0b9d1e",
+                "solidworks:02421d5bf1e3a090",
+                "solidworks:0bee86097ced555d"
+              ],
+              "status": "planned"
+            }
+          }
+        },
+        "not_selected_count": 584
+      },
+      "result_sha256": "6e9579ae538a96e25a87bb430d269695b95e29c40a37670f2e98727b1c6645f4"
+    },
+    {
+      "mode": "holdout",
+      "scope_ids": [
+        "sw:family:revolve:cut-revolve",
+        "sw:family:revolve:two-direction-revolve",
+        "sw:family:revolve:midplane-revolve"
+      ],
+      "scope_count": 3,
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "/private/tmp/KitCadCampaign20261204-1144/re/automation/InferenceGrid/RunFeatureCatalogue.py",
+        "--directory",
+        "/private/tmp/KitCadCampaignSelectedPrepare-holdout",
+        "--solidworks-catalogue",
+        "/private/tmp/KitCadCampaign20261204-1144/re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "--author-samples",
+        "--authoring-cases",
+        "/private/tmp/KitCadCampaignSelectedCases-holdout.json",
+        "--capture-mode",
+        "holdout",
+        "--authoring-grid",
+        "three-values",
+        "--workers",
+        "4",
+        "--prepare-only"
+      ],
+      "output": "/private/tmp/KitCadCampaignSelectedPrepare-holdout",
+      "exit_code": 0,
+      "stdout": "retained in existing CatalogueResult.json; omitted duplicate full-inventory feature statuses",
+      "stderr": "",
+      "native_calls": 0,
+      "model_calls": 0,
+      "result": {
+        "plan": "/private/tmp/KitCadCampaignSelectedPrepare-holdout/AuthoringPlan.json",
+        "samples": 29,
+        "schema_version": 1,
+        "status": "prepared",
+        "selected_features": {
+          "solidworks": {
+            "family:revolve:cut-revolve": {
+              "samples": [
+                "solidworks:8659f34b3c07883a",
+                "solidworks:a76831b9eb15075b",
+                "solidworks:0fb4a0980a4049bb",
+                "solidworks:4fa344848695cc23",
+                "solidworks:2cffa6d74d7dfdc5",
+                "solidworks:fc13035ec1e3b386",
+                "solidworks:63df4da0d0420c97",
+                "solidworks:02eec7c3e0884939",
+                "solidworks:11769bca3a80f515"
+              ],
+              "status": "planned"
+            },
+            "family:revolve:midplane-revolve": {
+              "samples": [
+                "solidworks:7d45c0c2e1a4b7c3",
+                "solidworks:465d9ecad74ecea0",
+                "solidworks:2a868014248a0565",
+                "solidworks:13ae1bad1329bceb",
+                "solidworks:a10bcc87d41dce55",
+                "solidworks:3290bdf83be7d832",
+                "solidworks:f8cf66fe6e226c0c",
+                "solidworks:20a666dbab3e5b14",
+                "solidworks:de579b566f589162"
+              ],
+              "status": "planned"
+            },
+            "family:revolve:two-direction-revolve": {
+              "samples": [
+                "solidworks:8af94508a67d907c",
+                "solidworks:a47c6bed0affc07b",
+                "solidworks:f72c4a4dfda5176c",
+                "solidworks:29ebeca34da52a91",
+                "solidworks:2e11d359d731748d",
+                "solidworks:af4b4aabd8cf824c",
+                "solidworks:a4c900e05f9d5d66",
+                "solidworks:c8f87942900d60ec",
+                "solidworks:0d29706917a0eeda",
+                "solidworks:19fa710c9f7d5fd7",
+                "solidworks:9c42aff00d0ac3ee"
+              ],
+              "status": "planned"
+            }
+          }
+        },
+        "not_selected_count": 582
+      },
+      "result_sha256": "bcc68d197d88a759bbd83155a9e165169bd81eec250ebd5eda71c450e0565dcc"
+    }
+  ],
+  "remaining_prerequisites": {
+    "selected_plan": {
+      "path": "/private/tmp/KitCadCampaignSelectedRecipePlan.json",
+      "sha256": "2e1b76e5a3825cb78aca4c9fed91a4f520421b002dbd3a4f13cda62de4010ebf"
+    },
+    "selected_scope_count": 343,
+    "written_recipe_scope_count": 313,
+    "executable_binding_scope_count": 11,
+    "written_recipe_missing_binding_scope_count": 302,
+    "no_written_recipe_scope_count": 30,
+    "counts_by_format": {
+      "solidworks": {
+        "selected_scopes": 280,
+        "written_recipe_scopes": 250,
+        "executable_binding_scopes": 11
+      },
+      "fusion": {
+        "selected_scopes": 63,
+        "written_recipe_scopes": 63,
+        "executable_binding_scopes": 0
+      }
+    },
+    "full_catalogue_prepare_only": {
+      "directory": "/private/tmp/KitCadCampaignRecipePreparation20261204",
+      "command": [
+        "/opt/homebrew/bin/python3.14",
+        "re/automation/InferenceGrid/RunRecipeCampaign.py",
+        "--directory",
+        "/private/tmp/KitCadCampaignRecipePreparation20261204",
+        "--solidworks-catalogue",
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "--fusion-catalogue",
+        "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "--prepare-only"
+      ],
+      "native_calls": 0,
+      "model_calls": 0,
+      "note": "This full-inventory planning run includes outside-scope rows and must not be resumed for capture as the selected campaign"
+    },
+    "auto_builder_development": {
+      "source": "re/automation/InferenceGrid/BuilderDevelopment/JobSpec.py",
+      "supported_feature": "family:planes:offset-plane",
+      "supported_options": {
+        "basis": "XY",
+        "direction": 1,
+        "instances": 1,
+        "units": "mm"
+      },
+      "other_features_result": "verifier_support_missing: only the scoped offset-plane verifier is implemented",
+      "auto_expands_to_hundreds": false
+    },
+    "launch_requirements": [
+      "live bounded claims, recorded register/links, exact branch and source revision",
+      "real configured trusted workers; copied board prompt is not a launch",
+      "on Windows: current reviewed checkout and Python3.14 with locked pywin32, licensed app and interop/executable pins",
+      "existing controller resources and sole shared native oracle ownership",
+      "SOLIDWORKS --solidworks-host; Fusion --native-config --native-kind --native-resource --fusion-lifecycle",
+      "missing binding/verifier implementations before their native dispatch",
+      "explicit model provider authorization/options for auto-develop-builders; generation remains disabled otherwise",
+      "per-member full decoder/semantic qualification, not campaign verified_reader_report alone"
+    ],
+    "scoped_execution_limit": "RunRecipeCampaign accepts complete catalogues without a scope whitelist; do not execute the full-catalogue prepared plan for this selection. Use reviewed selected-catalogue inputs or explicit RunFeatureCatalogue --authoring-cases batches, preserving source and dependencies. ReadOverrides allows1..128 explicit cases; each unsupported recipe refuses before native entry.",
+    "selected_binding_preparations": [
+      {
+        "mode": "discovery",
+        "scope_ids": [
+          "sw:family:sketchlines:corner-rectangle",
+          "sw:family:extrude:cut-extrude",
+          "sw:family:extrude:thin-extrude",
+          "sw:family:extrude:two-direction-extrude",
+          "sw:family:extrude:midplane-extrude",
+          "sw:family:extrude:offset-start-extrude",
+          "sw:family:extrude:up-to-geometry-extrude"
+        ],
+        "scope_count": 7,
+        "command": [
+          "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+          "/private/tmp/KitCadCampaign20261204-1144/re/automation/InferenceGrid/RunFeatureCatalogue.py",
+          "--directory",
+          "/private/tmp/KitCadCampaignSelectedPrepare-discovery",
+          "--solidworks-catalogue",
+          "/private/tmp/KitCadCampaign20261204-1144/re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "--author-samples",
+          "--authoring-cases",
+          "/private/tmp/KitCadCampaignSelectedCases-discovery.json",
+          "--capture-mode",
+          "discovery",
+          "--authoring-grid",
+          "three-values",
+          "--workers",
+          "4",
+          "--prepare-only"
+        ],
+        "output": "/private/tmp/KitCadCampaignSelectedPrepare-discovery",
+        "exit_code": 0,
+        "stdout": "retained in existing CatalogueResult.json; omitted duplicate full-inventory feature statuses",
+        "stderr": "",
+        "native_calls": 0,
+        "model_calls": 0,
+        "result": {
+          "plan": "/private/tmp/KitCadCampaignSelectedPrepare-discovery/AuthoringPlan.json",
+          "samples": 55,
+          "schema_version": 1,
+          "status": "prepared",
+          "selected_features": {
+            "solidworks": {
+              "family:extrude:cut-extrude": {
+                "samples": [
+                  "solidworks:8b271a245bd6fe3a",
+                  "solidworks:3bed6098d38e33d2",
+                  "solidworks:1b5f361abe29954d",
+                  "solidworks:b66546d7d8801411",
+                  "solidworks:3fdd594bd6883794",
+                  "solidworks:4cfc7712b66cef6a",
+                  "solidworks:ac5f237d91117398",
+                  "solidworks:1f49f546d9c913f2",
+                  "solidworks:c9d456049fe136d5",
+                  "solidworks:bfc4828fb358f49c",
+                  "solidworks:a2db5b018581a372",
+                  "solidworks:4057cc168d35f6af",
+                  "solidworks:323392d6cd6c9a06"
+                ],
+                "status": "planned"
+              },
+              "family:extrude:midplane-extrude": {
+                "samples": [
+                  "solidworks:71a85157bb787e35",
+                  "solidworks:37759177a2d28c00",
+                  "solidworks:f5e483af7165a77b",
+                  "solidworks:f74aeddc4467d638",
+                  "solidworks:5fe270da60a6b544",
+                  "solidworks:26691579cdee48dd",
+                  "solidworks:d0ec94f529c87723"
+                ],
+                "status": "planned"
+              },
+              "family:extrude:offset-start-extrude": {
+                "samples": [
+                  "solidworks:5d0b80ef43ed604f",
+                  "solidworks:604fcffa3f9b123d",
+                  "solidworks:65d2096fda0bd006",
+                  "solidworks:6ffa3bcd35ce772b",
+                  "solidworks:0984c28632171204",
+                  "solidworks:847132a2b95fc10a",
+                  "solidworks:ab6ba4a6aa7dc8ad",
+                  "solidworks:668d70211145fa79",
+                  "solidworks:a1fe7309977004dd"
+                ],
+                "status": "planned"
+              },
+              "family:extrude:thin-extrude": {
+                "samples": [
+                  "solidworks:29c1e59beb3cb368",
+                  "solidworks:8347c7e8bd162c85",
+                  "solidworks:f1aacb048cf5c2cc",
+                  "solidworks:21d19929ee4e80ae",
+                  "solidworks:8df10e702040753a",
+                  "solidworks:b835365b8e2a841b",
+                  "solidworks:4152f586cb425a76"
+                ],
+                "status": "planned"
+              },
+              "family:extrude:two-direction-extrude": {
+                "samples": [
+                  "solidworks:eacd375d8c7ce988",
+                  "solidworks:4c7a5dab72a91f21",
+                  "solidworks:afa11fb56aa25494",
+                  "solidworks:10c31abb35e18b46",
+                  "solidworks:795545da0bea7649",
+                  "solidworks:5254838a6c10fafc",
+                  "solidworks:3a3ae50c3dbb082e",
+                  "solidworks:31c46a41ba546c5d",
+                  "solidworks:56de48ad2967be6c"
+                ],
+                "status": "planned"
+              },
+              "family:extrude:up-to-geometry-extrude": {
+                "samples": [
+                  "solidworks:d32dc6a5ef970c6f",
+                  "solidworks:92f2009d8c74f342",
+                  "solidworks:5401f0cf1aa6fbfc",
+                  "solidworks:551d939f6f9014fb",
+                  "solidworks:722504e62e09069c"
+                ],
+                "status": "planned"
+              },
+              "family:sketchlines:corner-rectangle": {
+                "samples": [
+                  "solidworks:d51c3ea7384f8b5c",
+                  "solidworks:84f5d10f616ce1b6",
+                  "solidworks:447ce5f82f259f3c",
+                  "solidworks:0ab2893ae7bcf8b2",
+                  "solidworks:23b0523dde429f45"
+                ],
+                "status": "planned"
+              }
+            }
+          },
+          "not_selected_count": 578
+        },
+        "result_sha256": "042ac910acd2ac256541c4c95f7bf3102cceccda787e8ffcb8feab9c1194a921"
+      },
+      {
+        "mode": "qualification",
+        "scope_ids": [
+          "sw:family:sketchdimensions:diameter-dimension"
+        ],
+        "scope_count": 1,
+        "command": [
+          "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+          "/private/tmp/KitCadCampaign20261204-1144/re/automation/InferenceGrid/RunFeatureCatalogue.py",
+          "--directory",
+          "/private/tmp/KitCadCampaignSelectedPrepare-qualification",
+          "--solidworks-catalogue",
+          "/private/tmp/KitCadCampaign20261204-1144/re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "--author-samples",
+          "--authoring-cases",
+          "/private/tmp/KitCadCampaignSelectedCases-qualification.json",
+          "--capture-mode",
+          "qualification",
+          "--authoring-grid",
+          "three-values",
+          "--workers",
+          "4",
+          "--prepare-only"
+        ],
+        "output": "/private/tmp/KitCadCampaignSelectedPrepare-qualification",
+        "exit_code": 0,
+        "stdout": "retained in existing CatalogueResult.json; omitted duplicate full-inventory feature statuses",
+        "stderr": "",
+        "native_calls": 0,
+        "model_calls": 0,
+        "result": {
+          "plan": "/private/tmp/KitCadCampaignSelectedPrepare-qualification/AuthoringPlan.json",
+          "samples": 3,
+          "schema_version": 1,
+          "status": "prepared",
+          "selected_features": {
+            "solidworks": {
+              "family:sketchdimensions:diameter-dimension": {
+                "samples": [
+                  "solidworks:acbd2717cf0b9d1e",
+                  "solidworks:02421d5bf1e3a090",
+                  "solidworks:0bee86097ced555d"
+                ],
+                "status": "planned"
+              }
+            }
+          },
+          "not_selected_count": 584
+        },
+        "result_sha256": "6e9579ae538a96e25a87bb430d269695b95e29c40a37670f2e98727b1c6645f4"
+      },
+      {
+        "mode": "holdout",
+        "scope_ids": [
+          "sw:family:revolve:cut-revolve",
+          "sw:family:revolve:two-direction-revolve",
+          "sw:family:revolve:midplane-revolve"
+        ],
+        "scope_count": 3,
+        "command": [
+          "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+          "/private/tmp/KitCadCampaign20261204-1144/re/automation/InferenceGrid/RunFeatureCatalogue.py",
+          "--directory",
+          "/private/tmp/KitCadCampaignSelectedPrepare-holdout",
+          "--solidworks-catalogue",
+          "/private/tmp/KitCadCampaign20261204-1144/re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+          "--author-samples",
+          "--authoring-cases",
+          "/private/tmp/KitCadCampaignSelectedCases-holdout.json",
+          "--capture-mode",
+          "holdout",
+          "--authoring-grid",
+          "three-values",
+          "--workers",
+          "4",
+          "--prepare-only"
+        ],
+        "output": "/private/tmp/KitCadCampaignSelectedPrepare-holdout",
+        "exit_code": 0,
+        "stdout": "retained in existing CatalogueResult.json; omitted duplicate full-inventory feature statuses",
+        "stderr": "",
+        "native_calls": 0,
+        "model_calls": 0,
+        "result": {
+          "plan": "/private/tmp/KitCadCampaignSelectedPrepare-holdout/AuthoringPlan.json",
+          "samples": 29,
+          "schema_version": 1,
+          "status": "prepared",
+          "selected_features": {
+            "solidworks": {
+              "family:revolve:cut-revolve": {
+                "samples": [
+                  "solidworks:8659f34b3c07883a",
+                  "solidworks:a76831b9eb15075b",
+                  "solidworks:0fb4a0980a4049bb",
+                  "solidworks:4fa344848695cc23",
+                  "solidworks:2cffa6d74d7dfdc5",
+                  "solidworks:fc13035ec1e3b386",
+                  "solidworks:63df4da0d0420c97",
+                  "solidworks:02eec7c3e0884939",
+                  "solidworks:11769bca3a80f515"
+                ],
+                "status": "planned"
+              },
+              "family:revolve:midplane-revolve": {
+                "samples": [
+                  "solidworks:7d45c0c2e1a4b7c3",
+                  "solidworks:465d9ecad74ecea0",
+                  "solidworks:2a868014248a0565",
+                  "solidworks:13ae1bad1329bceb",
+                  "solidworks:a10bcc87d41dce55",
+                  "solidworks:3290bdf83be7d832",
+                  "solidworks:f8cf66fe6e226c0c",
+                  "solidworks:20a666dbab3e5b14",
+                  "solidworks:de579b566f589162"
+                ],
+                "status": "planned"
+              },
+              "family:revolve:two-direction-revolve": {
+                "samples": [
+                  "solidworks:8af94508a67d907c",
+                  "solidworks:a47c6bed0affc07b",
+                  "solidworks:f72c4a4dfda5176c",
+                  "solidworks:29ebeca34da52a91",
+                  "solidworks:2e11d359d731748d",
+                  "solidworks:af4b4aabd8cf824c",
+                  "solidworks:a4c900e05f9d5d66",
+                  "solidworks:c8f87942900d60ec",
+                  "solidworks:0d29706917a0eeda",
+                  "solidworks:19fa710c9f7d5fd7",
+                  "solidworks:9c42aff00d0ac3ee"
+                ],
+                "status": "planned"
+              }
+            }
+          },
+          "not_selected_count": 582
+        },
+        "result_sha256": "bcc68d197d88a759bbd83155a9e165169bd81eec250ebd5eda71c450e0565dcc"
+      }
+    ]
+  },
+  "cad_or_model_calls": 0
+}
