@@ -2507,6 +2507,24 @@
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
     },
     {
+      "Id": "DecodingResearchCi",
+      "Name": "Research artifact checks with full candidate acceptance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root feat/decoding-research-ci-20261204 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/DecodingResearchQueue.md",
+      "Branch": "feat/decoding-research-ci-20261204",
+      "Exit": "Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review",
+      "Blocker": "Lightweight product/deep-scan skips superseded; full candidate gates restored, with only administrator-authorized CodeQL exemption retained. Current-head CI and configured review pending; native project sync lacks read:project; queue acceptance remains deferred",
+      "Resource": "No native CAD host claimed",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
+      "Verification": "At 09871c003cd6f628e6aa73815d4408c4866d8599 the remote CI policy job passed 633 of 634 cases and reviewer compatibility passed 74 of 75; repair retains all assertions and snapshot limits",
+      "ConflictRepair": "T3 Code Codex /root gpt-6.1-sol medium fix/pr467-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head 53ef47faaf03f8743b466e21c4cb6ac77117a109; dated source snapshots reconciled without claiming current acceptance; native project sync unavailable without read:project"
+    },
+    {
       "Id": "CadCampaign20261204",
       "Name": "Multi-family SOLIDWORKS and Fusion deterministic decoding campaign",
       "Status": "active",
@@ -2589,6 +2607,22 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/491",
       "Exit": "Reconstructed planning and current-head CI and configured review preserve the bounded recipe classification; all native requirements remain separate",
       "Blocker": "Current-head verification pending; original implementation owner retained; native project synchronization unavailable without read:project"
+    },
+    {
+      "Id": "DecodingPrCodeql",
+      "Name": "Selective CodeQL scanning for decoding pull requests",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": ["DecodingResearchCi"],
+      "Source": "Documentation/Changes/Ci/DecodingPrCodeql.md",
+      "Branch": "feat/decoding-research-ci-20261204",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
+      "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
+      "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
+      "Blocker": "Child 514 merged into parent 467; trusted graph enforcement and candidate-history secret repairs await current-head CI and configured review; managed service remains enabled pending accepted default-branch rollout; native project sync unavailable without read:project"
     }
   ],
   "Dependencies": {
