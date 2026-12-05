@@ -58,10 +58,10 @@ def ReadPrimitive(
     Fixed = False
     Construction = False
     Geometry: PointGeometry | LineGeometry | CircleGeometry | ArcGeometry
-    Extras: dict[str, object] = {}
     if KindValue == GeometryKind.KPoint:
         TagValue = Props.get("pt_tag")
         Geometry, Fixed, Extras = ReadPointState(BodyValue, Offset, TagValue)
+        Construction = Extras["fusion.point_is_origin"] is True
     else:
         TagValue = Props.get("crv_primary_id")
         Expected = (171,) if KindValue == GeometryKind.KLine else (162, 182)
@@ -78,6 +78,7 @@ def ReadPrimitive(
             Geometry, Extras = ReadSketchCurve(BodyValue, Offset, Points, KindValue)
         Fixed, Construction = ReadCurveFlags(BodyValue)
         Extras["fusion.geometry_is_projected"] = bool(BodyValue[-53] or BodyValue[-49])
+        Extras["fusion.native_is_fully_constrained"] = bool(BodyValue[-50])
     return SketchEntity(
         id=f"fusion-sketch-entity-{SpanValue.ObjectId}",
         kind=KindValue,
@@ -95,13 +96,18 @@ def ReadPrimitive(
 def ReadPointState(
     BodyValue: bytes, Offset: int, TagValue: object
 ) -> tuple[PointGeometry, bool, dict[str, object]]:
-    if len(BodyValue) - Offset != 99 or not isinstance(TagValue, int):
+    if (
+        len(BodyValue) - Offset != 99
+        or not isinstance(TagValue, int)
+        or BodyValue[Offset + 15] not in (0, 1)
+    ):
         raise ValueError("Unsupported Fusion sketch point layout")
     return (
         PointGeometry(ReadPoint(BodyValue, Offset + 19)),
         bool(BodyValue[Offset + 14]),
         {
             "fusion.point_is_origin": bool(BodyValue[Offset + 16]),
+            "fusion.native_is_fully_constrained": bool(BodyValue[Offset + 15]),
             "fusion.geometry_is_projected": bool(
                 BodyValue[Offset + 11] or BodyValue[Offset + 17]
             ),

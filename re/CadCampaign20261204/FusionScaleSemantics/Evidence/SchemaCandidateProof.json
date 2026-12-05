@@ -1,0 +1,779 @@
+{
+  "all_scale_payloads_exact": true,
+  "all_segment_bytes_exact": true,
+  "candidate_instance_forced_in_verification": true,
+  "candidate_sha256": "5ab85e259dbd9d76476ff536c2dbd2cb7c22d8fe2d54d2ad69165cd4a4976c60",
+  "cases": 8,
+  "own_fields_decoded": 72,
+  "preexisting_native_catalog_equal": true,
+  "results": [
+    {
+      "after": [
+        {
+          "all_inherited_group_opaque_bytes": 0,
+          "exact_record_payload": true,
+          "object_id": 304,
+          "own_field_count": 9,
+          "own_fields": {
+            "cacheScaleFactor": 2.0,
+            "refPoint": {
+              "ObjectId": 319,
+              "type": "LocalRef"
+            },
+            "scaleFactor": {
+              "ObjectId": 306,
+              "type": "LocalRef"
+            },
+            "scaled": true,
+            "sketchTrackingRef": {
+              "Items": [],
+              "type": "ValueSeries"
+            },
+            "uniformScaling": true,
+            "xScaleFactor": null,
+            "yScaleFactor": null,
+            "zScaleFactor": null
+          },
+          "record_payload_sha256": "8dd1779b9b9c5012d4551981390e5720dc0d27fa260b83c9151c71f1408fc5be",
+          "record_payload_size_bytes": 320,
+          "scale_group_opaque_bytes": 0,
+          "schema_version": 3
+        }
+      ],
+      "before": [
+        {
+          "class_guid": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+          "object_id": 304,
+          "opaque": null,
+          "own_field_count": 9
+        }
+      ],
+      "legacy_body_count": 1,
+      "legacy_body_volumes_mm3": [
+        64000.0
+      ],
+      "legacy_bound_scale": {
+        "BodySelectionIds": [
+          "fusion-body-pick-35-304-311"
+        ],
+        "CenterSelectionId": "fusion-scale-center-35-304",
+        "FactorParameterIds": [
+          "fusion-parameter-305"
+        ],
+        "type": "BoundScale"
+      },
+      "legacy_parameter_ids": [
+        "fusion-parameter-305"
+      ],
+      "legacy_selected_bodies": 1,
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+      "segments": [
+        {
+          "bulk_sha256": "398640b51e0b585ec36c03d50076a935948e8e6505a6cde298604c3a1803a5bc",
+          "bulk_size_bytes": 45678,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "0f24a08fd2017a0df4abfa9504862bbfe29c9eb652b21a5bcfe3619c0ab5eb2f",
+          "other_opaque_bytes": 0,
+          "segment_id": 0
+        },
+        {
+          "bulk_sha256": "aff704c201940907530e74c7ba578fca7399746352e0c04320aa1fbecc5c4823",
+          "bulk_size_bytes": 3224,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "7bc8fab40375a28bced826905286523c678b69f6330985c8ab09de4c58f707ca",
+          "other_opaque_bytes": 0,
+          "segment_id": 1
+        },
+        {
+          "bulk_sha256": "ee6d58477a69ee747ba71f0e5aff462545251718e95cd79579d6589ce4379c33",
+          "bulk_size_bytes": 5445,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "4d3342903cab93efe727e47b12114df2a0e17ae706fe7117030c81c742933350",
+          "other_opaque_bytes": 0,
+          "segment_id": 2
+        }
+      ],
+      "sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d"
+    },
+    {
+      "after": [
+        {
+          "all_inherited_group_opaque_bytes": 0,
+          "exact_record_payload": true,
+          "object_id": 304,
+          "own_field_count": 9,
+          "own_fields": {
+            "cacheScaleFactor": 2.1,
+            "refPoint": {
+              "ObjectId": 319,
+              "type": "LocalRef"
+            },
+            "scaleFactor": {
+              "ObjectId": 306,
+              "type": "LocalRef"
+            },
+            "scaled": true,
+            "sketchTrackingRef": {
+              "Items": [],
+              "type": "ValueSeries"
+            },
+            "uniformScaling": true,
+            "xScaleFactor": null,
+            "yScaleFactor": null,
+            "zScaleFactor": null
+          },
+          "record_payload_sha256": "584a4119020adb3d259c45d65d727b3f9e010042f4a06ff1d30e4652a02a074a",
+          "record_payload_size_bytes": 320,
+          "scale_group_opaque_bytes": 0,
+          "schema_version": 3
+        }
+      ],
+      "before": [
+        {
+          "class_guid": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+          "object_id": 304,
+          "opaque": null,
+          "own_field_count": 9
+        }
+      ],
+      "legacy_body_count": 1,
+      "legacy_body_volumes_mm3": [
+        74088.0
+      ],
+      "legacy_bound_scale": {
+        "BodySelectionIds": [
+          "fusion-body-pick-35-304-311"
+        ],
+        "CenterSelectionId": "fusion-scale-center-35-304",
+        "FactorParameterIds": [
+          "fusion-parameter-305"
+        ],
+        "type": "BoundScale"
+      },
+      "legacy_parameter_ids": [
+        "fusion-parameter-305"
+      ],
+      "legacy_selected_bodies": 1,
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+      "segments": [
+        {
+          "bulk_sha256": "18bb2171f339a3f240ee6791fa1e871aedf8858e61fb5fd8fa2fac5f9aee25c5",
+          "bulk_size_bytes": 45858,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "c44c98a9284757d1563c2d3de1d958cefd358452fc80a540b138dead557e2a59",
+          "other_opaque_bytes": 0,
+          "segment_id": 0
+        },
+        {
+          "bulk_sha256": "a73f7a611641280e444a16a7f69a80d4a0d5aadda979168f62d2082d1de61209",
+          "bulk_size_bytes": 3224,
+          "bulk_slack_bytes": 2,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "f7ec747bf73d02e55a79677fcc6b8d0031ae6c7579d94d33f81c21035aae2b63",
+          "other_opaque_bytes": 0,
+          "segment_id": 1
+        },
+        {
+          "bulk_sha256": "e7acbf5aef039631945c1b64bc4c41d6e5623052cc3bf3aa4246fc35f0fbd5fe",
+          "bulk_size_bytes": 5445,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "2b418c0e607a02f2eb5c618f71f0fdc51b3d2dcc52e0952ce213fd2eefa96a78",
+          "other_opaque_bytes": 0,
+          "segment_id": 2
+        }
+      ],
+      "sha256": "c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8"
+    },
+    {
+      "after": [
+        {
+          "all_inherited_group_opaque_bytes": 0,
+          "exact_record_payload": true,
+          "object_id": 282,
+          "own_field_count": 9,
+          "own_fields": {
+            "cacheScaleFactor": 1.25,
+            "refPoint": {
+              "ObjectId": 297,
+              "type": "LocalRef"
+            },
+            "scaleFactor": {
+              "ObjectId": 284,
+              "type": "LocalRef"
+            },
+            "scaled": true,
+            "sketchTrackingRef": {
+              "Items": [],
+              "type": "ValueSeries"
+            },
+            "uniformScaling": true,
+            "xScaleFactor": null,
+            "yScaleFactor": null,
+            "zScaleFactor": null
+          },
+          "record_payload_sha256": "a0ec13b312dccd647f74f50e753b38efc9a7030fbc55bfb90ff4f28530a59191",
+          "record_payload_size_bytes": 314,
+          "scale_group_opaque_bytes": 0,
+          "schema_version": 3
+        }
+      ],
+      "before": [
+        {
+          "class_guid": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+          "object_id": 282,
+          "opaque": null,
+          "own_field_count": 9
+        }
+      ],
+      "legacy_body_count": 1,
+      "legacy_body_volumes_mm3": [
+        46875.0
+      ],
+      "legacy_bound_scale": {
+        "BodySelectionIds": [
+          "fusion-body-pick-35-282-289"
+        ],
+        "CenterSelectionId": "fusion-scale-center-35-282",
+        "FactorParameterIds": [
+          "fusion-parameter-283"
+        ],
+        "type": "BoundScale"
+      },
+      "legacy_parameter_ids": [
+        "fusion-parameter-283"
+      ],
+      "legacy_selected_bodies": 1,
+      "path": "re/Fusion/Study/tools-fda3948848f4/Scale.f3d",
+      "segments": [
+        {
+          "bulk_sha256": "f082e562a18f52e3552202f2ef1a12699b28826594679833beb90476c454d077",
+          "bulk_size_bytes": 37039,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "6e0b8acd076d030facd40bb2bab4484ee0bb6018bd03c1f74a81665d6b688f6e",
+          "other_opaque_bytes": 0,
+          "segment_id": 0
+        },
+        {
+          "bulk_sha256": "3061883971f3e670fe5d7fc6ff30916a9a37920f37a012f17eece4f0c954f26c",
+          "bulk_size_bytes": 3224,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "c68d1ce3a51554720034002a00867285816e34d537e830d9b5424d0549bc053d",
+          "other_opaque_bytes": 0,
+          "segment_id": 1
+        },
+        {
+          "bulk_sha256": "35d97e35fcea74b205ee01a03cef0199e71a4499c833e84ef58342d2612de6bf",
+          "bulk_size_bytes": 5445,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "52288aa6775c6df1e64408e4bf136ea9afe21f9808f86fdb3a068d2651ea38f7",
+          "other_opaque_bytes": 0,
+          "segment_id": 2
+        }
+      ],
+      "sha256": "49a726d8dfa9590ba350ac13fe823bf1368d1dc31b4a5a5653de47aeb1b35646"
+    },
+    {
+      "after": [
+        {
+          "all_inherited_group_opaque_bytes": 0,
+          "exact_record_payload": true,
+          "object_id": 282,
+          "own_field_count": 9,
+          "own_fields": {
+            "cacheScaleFactor": 1.75,
+            "refPoint": {
+              "ObjectId": 297,
+              "type": "LocalRef"
+            },
+            "scaleFactor": {
+              "ObjectId": 284,
+              "type": "LocalRef"
+            },
+            "scaled": true,
+            "sketchTrackingRef": {
+              "Items": [],
+              "type": "ValueSeries"
+            },
+            "uniformScaling": true,
+            "xScaleFactor": null,
+            "yScaleFactor": null,
+            "zScaleFactor": null
+          },
+          "record_payload_sha256": "5d621960e9184ac1657b3fb3ec70b13da8807324aa6ff4e8181e6aead2b8520b",
+          "record_payload_size_bytes": 320,
+          "scale_group_opaque_bytes": 0,
+          "schema_version": 3
+        }
+      ],
+      "before": [
+        {
+          "class_guid": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+          "object_id": 282,
+          "opaque": null,
+          "own_field_count": 9
+        }
+      ],
+      "legacy_body_count": 1,
+      "legacy_body_volumes_mm3": [
+        128625.0
+      ],
+      "legacy_bound_scale": {
+        "BodySelectionIds": [
+          "fusion-body-pick-35-282-289"
+        ],
+        "CenterSelectionId": "fusion-scale-center-35-282",
+        "FactorParameterIds": [
+          "fusion-parameter-283"
+        ],
+        "type": "BoundScale"
+      },
+      "legacy_parameter_ids": [
+        "fusion-parameter-283"
+      ],
+      "legacy_selected_bodies": 1,
+      "path": "re/Fusion/Study/bodymodes-df9b7113539f/scale_uniform.f3d",
+      "segments": [
+        {
+          "bulk_sha256": "88864cbbcf3d8690d5a7cae9a55ba8c8134c1f74110cbdb36b626bd78c8a03d3",
+          "bulk_size_bytes": 37025,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "d748cbd5c3957e87da7d5cc66c16c4160e6eea2863db67d6caa408468fdb15d8",
+          "other_opaque_bytes": 0,
+          "segment_id": 0
+        },
+        {
+          "bulk_sha256": "26eab5df6f20e646f45db0d98d5e6d78f189f52c55661daea147e68404211c38",
+          "bulk_size_bytes": 3224,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "d71f6adc99ac54a3f1bb7e0ccedc41f0601cfa468730b5bbfe3f8035561947f8",
+          "other_opaque_bytes": 0,
+          "segment_id": 1
+        },
+        {
+          "bulk_sha256": "c7d244db27e8e5cc9338c861fe5240f9f530f1dd20858dd7fb3307a0f1c272af",
+          "bulk_size_bytes": 5445,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "4d07bc60060d7c20b284f5b99c909b69a2be819a378a549cc9748f0a6697e813",
+          "other_opaque_bytes": 0,
+          "segment_id": 2
+        }
+      ],
+      "sha256": "98a75221dd3b44c233f2e7feb142d25042340863030152e5a4b87b23d233ad04"
+    },
+    {
+      "after": [
+        {
+          "all_inherited_group_opaque_bytes": 0,
+          "exact_record_payload": true,
+          "object_id": 282,
+          "own_field_count": 9,
+          "own_fields": {
+            "cacheScaleFactor": 0.0,
+            "refPoint": {
+              "ObjectId": 303,
+              "type": "LocalRef"
+            },
+            "scaleFactor": null,
+            "scaled": true,
+            "sketchTrackingRef": {
+              "Items": [],
+              "type": "ValueSeries"
+            },
+            "uniformScaling": false,
+            "xScaleFactor": {
+              "ObjectId": 284,
+              "type": "LocalRef"
+            },
+            "yScaleFactor": {
+              "ObjectId": 287,
+              "type": "LocalRef"
+            },
+            "zScaleFactor": {
+              "ObjectId": 290,
+              "type": "LocalRef"
+            }
+          },
+          "record_payload_sha256": "57658fc8352d47313eec015250ffd59582ff727898e65a840d10734725ca83cd",
+          "record_payload_size_bytes": 362,
+          "scale_group_opaque_bytes": 0,
+          "schema_version": 3
+        }
+      ],
+      "before": [
+        {
+          "class_guid": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+          "object_id": 282,
+          "opaque": null,
+          "own_field_count": 9
+        }
+      ],
+      "legacy_body_count": 1,
+      "legacy_body_volumes_mm3": [
+        36864.0
+      ],
+      "legacy_bound_scale": {
+        "BodySelectionIds": [
+          "fusion-body-pick-35-282-295"
+        ],
+        "CenterSelectionId": "fusion-scale-center-35-282",
+        "FactorParameterIds": [
+          "fusion-parameter-283",
+          "fusion-parameter-286",
+          "fusion-parameter-289"
+        ],
+        "type": "BoundScale"
+      },
+      "legacy_parameter_ids": [
+        "fusion-parameter-283",
+        "fusion-parameter-286",
+        "fusion-parameter-289"
+      ],
+      "legacy_selected_bodies": 1,
+      "path": "re/Fusion/Study/bodymodes-df9b7113539f/scale_nonuniform.f3d",
+      "segments": [
+        {
+          "bulk_sha256": "a8ddd1634e01b32b00b05afbec83dc889c09b32b7511f585943a19faa218f4f4",
+          "bulk_size_bytes": 37945,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "5e27a1604c6d318dd9224195e2148431ac3548b2c8f5ed74fead36d20624a328",
+          "other_opaque_bytes": 0,
+          "segment_id": 0
+        },
+        {
+          "bulk_sha256": "7c9ad0ceb4feb63420e47798cab1b13a26903ff85427309e312cea6473335adf",
+          "bulk_size_bytes": 3224,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "b6dedc28a77088f472558c7827baa918c3b6f5eaefa058f49f955c6f22277e2d",
+          "other_opaque_bytes": 0,
+          "segment_id": 1
+        },
+        {
+          "bulk_sha256": "e9b284e7226bb0a8dc1a59fda6b6f6c6651ce13456d6baf057c2b45f60cf9e7d",
+          "bulk_size_bytes": 5445,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "f47e71e8fb8944c903340a55dcf262a45e8953cb24d9b4b187e47c404abfa48b",
+          "other_opaque_bytes": 0,
+          "segment_id": 2
+        }
+      ],
+      "sha256": "31974211d9b6ff0ec899c208f04ba57a1a84ca405b04b58eac7d969164ea74cb"
+    },
+    {
+      "after": [
+        {
+          "all_inherited_group_opaque_bytes": 0,
+          "exact_record_payload": true,
+          "object_id": 282,
+          "own_field_count": 9,
+          "own_fields": {
+            "cacheScaleFactor": 0.65,
+            "refPoint": {
+              "ObjectId": 297,
+              "type": "LocalRef"
+            },
+            "scaleFactor": {
+              "ObjectId": 284,
+              "type": "LocalRef"
+            },
+            "scaled": true,
+            "sketchTrackingRef": {
+              "Items": [],
+              "type": "ValueSeries"
+            },
+            "uniformScaling": true,
+            "xScaleFactor": null,
+            "yScaleFactor": null,
+            "zScaleFactor": null
+          },
+          "record_payload_sha256": "f02aa29f77f21be26e38680fd3a54d2db3e3a8e72d69f7445969028e62179ec3",
+          "record_payload_size_bytes": 320,
+          "scale_group_opaque_bytes": 0,
+          "schema_version": 3
+        }
+      ],
+      "before": [
+        {
+          "class_guid": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+          "object_id": 282,
+          "opaque": null,
+          "own_field_count": 9
+        }
+      ],
+      "legacy_body_count": 1,
+      "legacy_body_volumes_mm3": [
+        6591.0
+      ],
+      "legacy_bound_scale": {
+        "BodySelectionIds": [
+          "fusion-body-pick-35-282-289"
+        ],
+        "CenterSelectionId": "fusion-scale-center-35-282",
+        "FactorParameterIds": [
+          "fusion-parameter-283"
+        ],
+        "type": "BoundScale"
+      },
+      "legacy_parameter_ids": [
+        "fusion-parameter-283"
+      ],
+      "legacy_selected_bodies": 1,
+      "path": "re/Fusion/Study/bodymodes-d696a14d5f0b/scale_holdout.f3d",
+      "segments": [
+        {
+          "bulk_sha256": "e7fd383e74cf721a08f952935da0ccc881c56bb5c8ab66769c948cee9e39247c",
+          "bulk_size_bytes": 37025,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "5307caa5df6646a526d96bffc6e7c3c4dc3972837d1d911986bd5b135df518e2",
+          "other_opaque_bytes": 0,
+          "segment_id": 0
+        },
+        {
+          "bulk_sha256": "997a5e4fc3dc221d9d6ea7a72d521447af0ce5abe1a7165d60c4f8d3b34556bc",
+          "bulk_size_bytes": 3224,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "5502f869fb2956ef2bbc2b46977cb10eefa5c81eeae6c43125afae6de8bde52a",
+          "other_opaque_bytes": 0,
+          "segment_id": 1
+        },
+        {
+          "bulk_sha256": "2b2b5807a14391dfe85e086c5eb775b3655bd8f062c562e74d689c7df69efc65",
+          "bulk_size_bytes": 5445,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "0f8b490aeda83dacefaec0e0ac9da7680bb523669da27ddf80d2711b1be0bf58",
+          "other_opaque_bytes": 0,
+          "segment_id": 2
+        }
+      ],
+      "sha256": "30863518ee8fc889e1f08a57c5b2a50d04806f45a0841713249af155c9ec6735"
+    },
+    {
+      "after": [
+        {
+          "all_inherited_group_opaque_bytes": 0,
+          "exact_record_payload": true,
+          "object_id": 389,
+          "own_field_count": 9,
+          "own_fields": {
+            "cacheScaleFactor": 1.4,
+            "refPoint": {
+              "ObjectId": 408,
+              "type": "LocalRef"
+            },
+            "scaleFactor": {
+              "ObjectId": 391,
+              "type": "LocalRef"
+            },
+            "scaled": true,
+            "sketchTrackingRef": {
+              "Items": [],
+              "type": "ValueSeries"
+            },
+            "uniformScaling": true,
+            "xScaleFactor": null,
+            "yScaleFactor": null,
+            "zScaleFactor": null
+          },
+          "record_payload_sha256": "10ef5322048c302b23a9bf45cd9835d7ecc5821a8063e8b250b2e9c5e99c0c70",
+          "record_payload_size_bytes": 341,
+          "scale_group_opaque_bytes": 0,
+          "schema_version": 3
+        }
+      ],
+      "before": [
+        {
+          "class_guid": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+          "object_id": 389,
+          "opaque": null,
+          "own_field_count": 9
+        }
+      ],
+      "legacy_body_count": 2,
+      "legacy_body_volumes_mm3": [
+        49392.0,
+        49392.0
+      ],
+      "legacy_bound_scale": {
+        "BodySelectionIds": [
+          "fusion-body-pick-35-389-396",
+          "fusion-body-pick-35-389-400"
+        ],
+        "CenterSelectionId": "fusion-scale-center-35-389",
+        "FactorParameterIds": [
+          "fusion-parameter-390"
+        ],
+        "type": "BoundScale"
+      },
+      "legacy_parameter_ids": [
+        "fusion-parameter-390"
+      ],
+      "legacy_selected_bodies": 2,
+      "path": "re/Fusion/Study/bodyselections-62e42366c722/scale_two_bodies_point.f3d",
+      "segments": [
+        {
+          "bulk_sha256": "bac9743ee5d9fab28309cf9eba8d2bcc120cdbd9d3d6c4bb30754d66b041557b",
+          "bulk_size_bytes": 51706,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "d0ceeba9340a8b93b52ec79f13593cc570dc7c579396ba584369d39544f5e346",
+          "other_opaque_bytes": 0,
+          "segment_id": 0
+        },
+        {
+          "bulk_sha256": "ead9fc37c9e2f3f60dea9304a31c6ae7fe3684d7937761f841f2b7acee96e76c",
+          "bulk_size_bytes": 4316,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "fea5d81fe0fcbaaa2b0a3a49b7dcd1d84b685dc37b2424929597e06a7fc16193",
+          "other_opaque_bytes": 0,
+          "segment_id": 1
+        },
+        {
+          "bulk_sha256": "73ecbde3cc69a6a8bc0903990b93706240761a5aa0cfa7e60283ff1353103482",
+          "bulk_size_bytes": 5445,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "ece017ed8aed46b54f30dab07df9332cbc5ddc257dbbe460b6e964205013a837",
+          "other_opaque_bytes": 0,
+          "segment_id": 2
+        }
+      ],
+      "sha256": "102cd32ea5fd1322f8cd404928d91004bbfed0169ec315c6c460c8a9cc42c30d"
+    },
+    {
+      "after": [
+        {
+          "all_inherited_group_opaque_bytes": 0,
+          "exact_record_payload": true,
+          "object_id": 340,
+          "own_field_count": 9,
+          "own_fields": {
+            "cacheScaleFactor": 1.3,
+            "refPoint": {
+              "ObjectId": 355,
+              "type": "LocalRef"
+            },
+            "scaleFactor": {
+              "ObjectId": 342,
+              "type": "LocalRef"
+            },
+            "scaled": true,
+            "sketchTrackingRef": {
+              "Items": [],
+              "type": "ValueSeries"
+            },
+            "uniformScaling": true,
+            "xScaleFactor": null,
+            "yScaleFactor": null,
+            "zScaleFactor": null
+          },
+          "record_payload_sha256": "758693e5045708397128d772ded6c74fe5c4bde675ab6997abc4ea57fdf2f7c5",
+          "record_payload_size_bytes": 334,
+          "scale_group_opaque_bytes": 0,
+          "schema_version": 3
+        }
+      ],
+      "before": [
+        {
+          "class_guid": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+          "object_id": 340,
+          "opaque": null,
+          "own_field_count": 9
+        }
+      ],
+      "legacy_body_count": 1,
+      "legacy_body_volumes_mm3": [
+        39546.0
+      ],
+      "legacy_bound_scale": {
+        "BodySelectionIds": [
+          "fusion-body-pick-35-340-347"
+        ],
+        "CenterSelectionId": "fusion-scale-center-35-340",
+        "FactorParameterIds": [
+          "fusion-parameter-341"
+        ],
+        "type": "BoundScale"
+      },
+      "legacy_parameter_ids": [
+        "fusion-parameter-341"
+      ],
+      "legacy_selected_bodies": 1,
+      "path": "re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_construction_point.f3d",
+      "segments": [
+        {
+          "bulk_sha256": "ff57c7fce8133e9be9c19b1d813f6ba00a7e389bc508fac2f549b26571d5f304",
+          "bulk_size_bytes": 41861,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "30f96991354983077589b14bb568d035d0d9b7f52cf4f2e4753f370eb26ffafb",
+          "other_opaque_bytes": 0,
+          "segment_id": 0
+        },
+        {
+          "bulk_sha256": "eed58952ba136e96ec38bdfa36e94bcd05605d93f856e5c11626d88c8f26157a",
+          "bulk_size_bytes": 3977,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "9fe5c101d0afde04e60f3625b8f9c9e482693ff854521055545bfc570410bd95",
+          "other_opaque_bytes": 0,
+          "segment_id": 1
+        },
+        {
+          "bulk_sha256": "63e4e708729b558cc1b93a43c6cfa0b652feb5c7703816309c5e99313dd67dc6",
+          "bulk_size_bytes": 5445,
+          "bulk_slack_bytes": 0,
+          "exact_bulk": true,
+          "exact_metadata": true,
+          "metadata_sha256": "8e534673ac881843ea534f4adfcee4b235aed7103c158339f94e4269fa637f01",
+          "other_opaque_bytes": 0,
+          "segment_id": 2
+        }
+      ],
+      "sha256": "df4dd93a0da0fa957d92e9c2fe90fd0eab1ac9b3bc8d23272da3fd9d098a0957"
+    }
+  ],
+  "scale_opaque_bytes": 0,
+  "scale_records": 8,
+  "schema_version": 1,
+  "scope": "typed scale3 and inherited fields; other native classes/slack remain explicit; no writer/native conversion qualification"
+}

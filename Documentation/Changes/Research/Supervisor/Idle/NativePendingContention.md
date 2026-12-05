@@ -23,3 +23,7 @@ It is registered in `CatalogueRuntimeTests.py` for the existing complete merge-q
 The original failed shell run, its native captures, store and receipts were not changed or resumed by this fix.
 This verification does not establish CAD decoding completeness or native conversion acceptance.
 See the [contention gotcha](../../../../Gotchas/Research/Workers/Idle/NativePendingLedgerContention.md).
+
+## Merge follow-up
+
+The 5 December 2026 conflict repair retains the independent desktop batch and CodeQL planning entries alongside this task. Generated views were rebuilt from the combined sources and checked for freshness. Runtime behavior is identical to the existing PR head. Hosted CI, configured review and queue acceptance must complete for the repaired revision.

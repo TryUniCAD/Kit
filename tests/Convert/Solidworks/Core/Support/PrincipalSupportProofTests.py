@@ -164,14 +164,16 @@ def TestForeign() -> None:
 # a contradictory axis on the real local record still fails before any fallback
 def TestBadAxis() -> None:
     Source = (KCorpusPath / "P03-solidworks-baseline-a.SLDPRT").read_bytes()
-    Changed = ChangeSupport(Source, 11587, b"\x03\x00\x00\x00", b"\x01\x00\x00\x00")
-    for IncludeBrep in (True, False):
-        with RaisesError(
-            ArchiveError, match="invalid owned SOLIDWORKS principal sketch reference"
-        ):
-            _ = OpenDocument(
-                Changed,
-                source_format="solidworks.sldprt",
-                strict=True,
-                include_brep=IncludeBrep,
-            )
+    for AxisValue in (b"\x01\x00\x00\x00", b"\x02\x00\x00\x00"):
+        Changed = ChangeSupport(Source, 11587, b"\x03\x00\x00\x00", AxisValue)
+        for IncludeBrep in (True, False):
+            with RaisesError(
+                ArchiveError,
+                match="invalid owned SOLIDWORKS principal sketch reference",
+            ):
+                _ = OpenDocument(
+                    Changed,
+                    source_format="solidworks.sldprt",
+                    strict=True,
+                    include_brep=IncludeBrep,
+                )

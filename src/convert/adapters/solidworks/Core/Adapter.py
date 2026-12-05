@@ -1,4 +1,5 @@
 from __future__ import annotations as Annotations
+from convert.adapters.solidworks.Core.LengthAttrs import LengthAttrs
 from convert.adapters.solidworks.Core.Dimensions.RuleContext import RuleContext
 from convert.adapters.solidworks.Core.Dimensions.CountValue import CountValue
 from convert.adapters.solidworks.Core.Dimensions.BindRuleRefsMut import BindRuleRefsMut
@@ -154,6 +155,8 @@ from convert.adapters.solidworks.Core.AnnularProjection import ProjectAnnular
 from convert.adapters.solidworks.Core.BossProjection import BindBossAxis
 from convert.adapters.solidworks.Core.CircularProjection import ProjectRoundDoc
 from convert.adapters.solidworks.Core.CircleOnly.Projection import ProjectSoloDoc
+from convert.adapters.solidworks.Core.Thin.ProjectThinDoc import ProjectThinDoc
+from convert.adapters.solidworks.Core.Planes.ProjectOffsetPlane import ProjectOffset
 from convert.adapters.solidworks.Core.ParseDisplay import (
     KInformationStream,
     ParseDisplay,
@@ -220,6 +223,7 @@ from convert.adapters.solidworks.Core.OrdinaryRead import (
     ReadRectSupport,
 )
 from convert.adapters.solidworks.Core.RectProjection import ProjectRect
+from convert.adapters.solidworks.Core.RectangleOnly.BodyRoster import ProjectRectBody
 from convert.adapters.solidworks.Core.Scope.ScopeDocument import (
     KScopeUnresolved,
     ReadScopeDoc,
@@ -651,8 +655,18 @@ def ProjectPartDoc(
     DocValue = ProjectScopeDoc(DocValue, Model, Archive, Payloads, Settings)
     DocValue = ProjectPadDoc(DocValue, Archive, Model.active_configuration_id)
     DocValue = ProjectSoloDoc(DocValue, Model, Archive)
+    DocValue = ProjectRectBody(DocValue, Model, Archive)
     DocValue = ProjectAnnular(DocValue, Model, Archive)
-    return ProjectRoundDoc(DocValue, Model, Archive, Settings.include_brep)
+    return ProjectOffset(
+        ProjectThinDoc(
+            ProjectRoundDoc(DocValue, Model, Archive, Settings.include_brep),
+            Archive,
+            Model,
+            Settings.include_brep,
+        ),
+        Model,
+        Archive,
+    )
 
 
 # recognized multibody configurations refine the fallback only after all joins succeed
@@ -3786,7 +3800,7 @@ def FinalBodyId(
 def IsBossReversed(Operation: NativeOperation) -> bool:
     return (
         Operation.kind == "join"
-        and Operation.termination_code == 0
+        and Operation.termination_code in (0, 6)
         and Operation.direction_code == 1
     )
 
@@ -3807,31 +3821,13 @@ def OperationAttrs(Operation: NativeOperation) -> dict[str, object]:
         "selection_kind": Operation.selection_kind,
         "mode": Operation.mode,
     }
-    if Operation.length_mm is not None:
-        Result.update(
-            {
-                "length_mm": Operation.length_mm,
-                "direction_multiplier": (
-                    -1
-                    if Operation.kind in {"cut", "revolve_cut", "hole"}
-                    or IsBossReversed(Operation)
-                    else 1
-                ),
-                "end_condition": (
-                    "blind"
-                    if Operation.termination_code == 0
-                    else f"native:{Operation.termination_code}"
-                ),
-            }
-        )
+    Result.update(LengthAttrs(Operation, IsBossReversed(Operation)))
     if Operation.radius_mm is not None:
         Result["radius_mm"] = Operation.radius_mm
     if Operation.angle_degrees is not None:
         Result["angle_degrees"] = Operation.angle_degrees
     if Operation.diameter_mm is not None:
         Result["diameter_mm"] = Operation.diameter_mm
-    if Operation.second_length_mm is not None:
-        Result["second_length_mm"] = Operation.second_length_mm
     if Operation.axis_marker_offset is not None:
         Result["axis_marker_offset"] = Operation.axis_marker_offset
     if Operation.axis_source_kind is not None:
@@ -3924,13 +3920,32 @@ def BuildExtrude(Operation: NativeOperation | None) -> ExtrusionFeature | None:
         end_condition=(
             ExtrusionEndCondition.BLIND
             if Operation.termination_code == 0
-            else f"native:{Operation.termination_code}"
+            else (
+                ExtrusionEndCondition.MID_PLANE
+                if Operation.termination_code == 6
+                else f"native:{Operation.termination_code}"
+            )
+        ),
+        symmetric=Operation.termination_code == 6,
+        offset=(
+            ParamValue(Operation.start_offset_mm, ValueKind.LENGTH, "mm")
+            if Operation.start_offset_mm is not None
+            else None
         ),
         reversed=Operation.kind == "cut" or IsBossReversed(Operation),
         second_length=(
             ParamValue(Operation.second_length_mm, ValueKind.LENGTH, "mm")
             if Operation.second_length_mm is not None
             else None
+        ),
+        second_end_condition=(
+            ExtrusionEndCondition.BLIND
+            if Operation.second_termination_code == 0
+            else (
+                None
+                if Operation.second_termination_code is None
+                else f"native:{Operation.second_termination_code}"
+            )
         ),
     )
 
@@ -4163,11 +4178,15 @@ def BoundingBoxA(Model: NativeModel) -> BoundingBox | None:
         if Plane is None or Operation.length_mm is None:
             continue
         Length = Operation.length_mm * (-1 if IsBossReversed(Operation) else 1)
-        Direction = (
-            Plane.normal[0] * Length,
-            Plane.normal[1] * Length,
-            Plane.normal[2] * Length,
-        )
+        StartValue = Operation.start_offset_mm or 0.0
+        EndValue = StartValue + Length
+        if Operation.termination_code == 6:
+            StartValue -= Operation.length_mm / 2
+            EndValue = StartValue + Operation.length_mm
+        elif Operation.second_length_mm is not None:
+            StartValue -= Operation.second_length_mm * (
+                -1 if IsBossReversed(Operation) else 1
+            )
         for Profile in Sketch.profiles:
             for Local in ProfileExtrema(Profile):
                 BaseValue = (
@@ -4181,14 +4200,14 @@ def BoundingBoxA(Model: NativeModel) -> BoundingBox | None:
                     + Plane.u_axis[2] * Local[0]
                     + Plane.v_axis[2] * Local[1],
                 )
-                Points.append(BaseValue)
-                Points.append(
-                    (
-                        BaseValue[0] + Direction[0],
-                        BaseValue[1] + Direction[1],
-                        BaseValue[2] + Direction[2],
+                for Distance in (StartValue, EndValue):
+                    Points.append(
+                        (
+                            BaseValue[0] + Plane.normal[0] * Distance,
+                            BaseValue[1] + Plane.normal[1] * Distance,
+                            BaseValue[2] + Plane.normal[2] * Distance,
+                        )
                     )
-                )
     if not Points:
         return None
     return BoundingBox(

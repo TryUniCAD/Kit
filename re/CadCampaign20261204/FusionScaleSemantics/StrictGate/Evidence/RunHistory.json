@@ -1,0 +1,34 @@
+{
+  "final": "91 passed plus all five recorded checks; original failures retained",
+  "history": [
+    {
+      "path": "InitialHarness.txt",
+      "production_relaxation_used_to_repair_harness": false,
+      "result": "44 passed; eight test harness failures",
+      "sha256": "873535e0b0d34361fd930bc9cebadaaae32a228b42b198ade538964353b557a9",
+      "superseded_by": "final 91-case frozen compatibility run"
+    },
+    {
+      "path": "CorrectedSmoke.txt",
+      "production_relaxation_used_to_repair_harness": false,
+      "result": "52 passed",
+      "sha256": "f8fcd08ee98105c8277e90fd89a280e10111a13b796f1ee664c09f25b8cb84ce",
+      "superseded_by": "final 91-case frozen compatibility run"
+    },
+    {
+      "path": "CompleteSmoke.txt",
+      "production_relaxation_used_to_repair_harness": false,
+      "result": "55 passed",
+      "sha256": "f381552a197558109fbc86518876eac33ca6fa3f4ebdc2bf27558359d9aec2bd",
+      "superseded_by": "final 91-case frozen compatibility run"
+    },
+    {
+      "path": "ExtendedPriorExpectation.txt",
+      "production_relaxation_used_to_repair_harness": false,
+      "result": "90 passed; one obsolete strict-refusal assertion",
+      "sha256": "7f627d7eea6f1a69d2bc66f8e33347637ba73d1a5c878635aff4b8037004ae68",
+      "superseded_by": "final 91-case frozen compatibility run"
+    }
+  ],
+  "schema": 1
+}

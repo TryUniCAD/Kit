@@ -187,6 +187,7 @@ def CheckRingGuards() -> None:
             Original,
             Replace(
                 Original,
-                entities=(Replace(First, construction=True),) + Original.entities[1:],
+                entities=(Replace(First, construction=not First.construction),)
+                + Original.entities[1:],
             ),
         )

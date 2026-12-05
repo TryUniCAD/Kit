@@ -1,0 +1,5 @@
+# Waiting for an owned SOLIDWORKS process to exit
+
+A successful Windows termination request can precede the process handle becoming signaled. In the 48-trial workload with a shared memory estimate, an editor published 12 observations and saved edits. The controller's 30-second handle wait expired. The run had no durable exit time for that editor and stopped before the fresh reopen phase. The native before and after controls were healthy. The matching [campaign evidence](../../../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Capacity.json) retains zero verified trials.
+
+The controller keeps the original process handle and waits up to three 30-second intervals after requesting termination. When the first interval expires, it defers new launches until the exact process is observed to exit. If the full deadline expires, it records the unconfirmed exit and blocks further launches in the campaign. A successful worker response and an accepted termination request alone cannot establish that the saved file was reopened after its editor exited.

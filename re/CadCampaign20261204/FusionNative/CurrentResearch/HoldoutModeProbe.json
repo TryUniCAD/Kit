@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "source_revision": "28eefad08d7b0c36e7791fa49651c379169820c0",
+  "capture_tool_sha256": "6465dd22908e824c30ec4fc30b381ef1e8422486d5bee5648d306c4edfabb89b",
+  "fusion_batch_sha256": "5739f1c2076bdcc38aea490ae1be4088beba0d14fc913c7ab8a18d75337c32d4",
+  "driver_sha256": "22bd0cda4ddeef1aa9be4098f3089c31c1ca72f052da6e44fc4f575b5e1fa29b",
+  "parallel_workers": 4,
+  "cases": [
+    {
+      "recipe": "hole-simple",
+      "requested_mode": "holdout",
+      "exit_code": 1,
+      "prepared": false,
+      "refusal": "fusion capture preparation refused: fusion recipe is reserved for another evidence mode",
+      "native_calls": 0
+    },
+    {
+      "recipe": "chamfer-distance-distance",
+      "requested_mode": "holdout",
+      "exit_code": 1,
+      "prepared": false,
+      "refusal": "fusion capture preparation refused: fusion recipe is reserved for another evidence mode",
+      "native_calls": 0
+    },
+    {
+      "recipe": "pattern-linear",
+      "requested_mode": "holdout",
+      "exit_code": 1,
+      "prepared": false,
+      "refusal": "fusion capture preparation refused: fusion recipe is reserved for another evidence mode",
+      "native_calls": 0
+    },
+    {
+      "recipe": "pattern-circular",
+      "requested_mode": "holdout",
+      "exit_code": 1,
+      "prepared": false,
+      "refusal": "fusion capture preparation refused: fusion recipe is reserved for another evidence mode",
+      "native_calls": 0
+    },
+    {
+      "recipe": "mirror-body",
+      "requested_mode": "holdout",
+      "exit_code": 0,
+      "prepared": true,
+      "refusal": "",
+      "native_calls": 0
+    },
+    {
+      "recipe": "move-body",
+      "requested_mode": "holdout",
+      "exit_code": 1,
+      "prepared": false,
+      "refusal": "fusion capture preparation refused: fusion recipe is reserved for another evidence mode",
+      "native_calls": 0
+    },
+    {
+      "recipe": "scale-body",
+      "requested_mode": "holdout",
+      "exit_code": 1,
+      "prepared": false,
+      "refusal": "fusion capture preparation refused: fusion recipe is reserved for another evidence mode",
+      "native_calls": 0
+    },
+    {
+      "recipe": "offset-face",
+      "requested_mode": "holdout",
+      "exit_code": 1,
+      "prepared": false,
+      "refusal": "fusion capture preparation refused: fusion recipe is reserved for another evidence mode",
+      "native_calls": 0
+    }
+  ],
+  "same_family_holdout_capability": "unavailable for seven selected recipes through current reserved-mode dispatcher; mirror holdout mode alone does not establish independent unused lineage",
+  "existing_mirror_controls_used_for_research": true,
+  "holdout_files_decoded": 0,
+  "native_calls": 0,
+  "completed_features": 0
+}
