@@ -13,3 +13,11 @@ Verification: pinned Black formatting and targeted Pyright passed. Existing proc
 Failed jobs: [Linux archive and FreeCAD shards](https://github.com/TryUniCAD/Kit/actions/runs/47519619014), [Windows receipt binding](https://github.com/TryUniCAD/Kit/actions/runs/47519618987/job/145672921939), and [Python CodeQL](https://github.com/TryUniCAD/Kit/actions/runs/47519619014/job/145672828051).
 
 Policy follow-up: the new source, seal comparison, and gotcha use focused subdirectories to retain the 32-file directory limit. The seal comparison identifiers follow the enforced length limits.
+
+## Second candidate
+
+Candidate `f045d3207cde3d7d4983ea8207f25b16b71597a6` exposed additional historical report checks and construction-flag readback. The comparison helper now removes fields outside assertions and explicitly validates their default values and control counts. Both ordinary boss report seals remain exact, including eleven P04 captures.
+
+The research-only vocabulary comparison checks each of the seven API attribute class declarations against the current typed vocabulary before removing them from a copy of the two historical profile catalogues. Complete current typed-state transport, model equality, original native-part bytes, and regenerated archive readback remain enforced. The resulting P03 constrained, P04 cut-state, signed-state, and strict radial reports reproduce their original seals. Production decoding keeps the expanded vocabulary.
+
+Independent FreeCAD sketch readback compares construction flags against the original entity. The ring-guard regression toggles the original flag so it still tests a real metadata change after origins became construction geometry. These archive and guard cases remain in the full merge-queue suite. CodeQL and complete candidate acceptance must run again.

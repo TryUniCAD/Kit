@@ -145,7 +145,10 @@ def CheckArchive(ScriptPath: str, Options: tuple[str, ...], ReportDigest: str) -
     )
     assert ResultInfo.returncode == 0, ResultInfo.stderr.decode(errors="replace")
     ReportBytes = ResultInfo.stdout.replace(b"\r\n", b"\n")
-    if ScriptPath == "re/solidworks/archive/RectangularPlaneEvidence.py":
+    if ScriptPath in (
+        "re/solidworks/archive/RectangularPlaneEvidence.py",
+        "re/solidworks/archive/ResolvedEntry.py",
+    ):
         ReportBytes = NormalizeBoss(ReportBytes)
     if ScriptPath == KPrismEvidence:
         CurrentRefusal = (
