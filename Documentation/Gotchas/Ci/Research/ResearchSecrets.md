@@ -8,3 +8,8 @@ Its separate configuration extends upstream rules without the research-path excl
 Positive and negative controls must pass before the candidate diff is checked, and output is redacted.
 The product history job keeps its existing policy and scope.
 See [the research queue policy](../../../Changes/Ci/DecodingResearchQueue.md) and [the upstream command contract](https://github.com/gitleaks/gitleaks#commands).
+
+The upstream default policy excludes alphabet-sequence token placeholders.
+A positive control made from the alphabet therefore passes without detection.
+Generate a deterministic synthetic token body from a fixed public phrase hash
+instead, and require exit 23 with redacted output. The control is not a credential.
