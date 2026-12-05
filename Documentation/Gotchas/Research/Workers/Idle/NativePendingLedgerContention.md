@@ -19,5 +19,5 @@ Other errors still fail explicitly.
 Do not change source pins, edit leases, recapture completed native cases or overwrite the failed receipt to recover an interrupted run.
 Use separately recorded supported recovery with the original worker and evidence provenance.
 
-The [change entry](../../../Changes/Research/Supervisor/NativePendingContention.md) records real concurrent-process verification.
+The [change entry](../../../../Changes/Research/Supervisor/Idle/NativePendingContention.md) records real concurrent-process verification.
 SQLite documents [primary and extended result codes](https://www.sqlite.org/rescode.html).

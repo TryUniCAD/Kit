@@ -390,5 +390,5 @@ Do not enroll, merge, or close a pull request under this handoff.
 The authoring supervisor retains possible pending native work when its short ledger read encounters SQLite BUSY or LOCKED.
 It retries through the next poll without changing leases or receipts.
 Other read failures remain errors.
-See [native pending contention](../../Changes/Research/Supervisor/NativePendingContention.md).
+See [native pending contention](../../Changes/Research/Supervisor/Idle/NativePendingContention.md).
 Preserve source pins and the failed receipt when arranging recovery of an interrupted run.

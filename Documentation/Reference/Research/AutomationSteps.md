@@ -1650,5 +1650,5 @@ Dependencies: existing controller ledger and authoring supervisor; no native cap
 Delivery: [PR #507](https://github.com/TryUniCAD/Kit/pull/507), branch `codex/supervisor-native-pending-lock`.
 Exit condition: real concurrent-process contention and release checks, preserved non-contention errors, and current-revision remote gates.
 The Windows process fixture passed; remote acceptance remains pending.
-The [change entry](../../Changes/Research/Supervisor/NativePendingContention.md) records the exact verification boundary.
+The [change entry](../../Changes/Research/Supervisor/Idle/NativePendingContention.md) records the exact verification boundary.
 A08, A13 and A15 parent acceptance remain open.

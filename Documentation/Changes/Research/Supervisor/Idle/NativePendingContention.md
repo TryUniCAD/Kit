@@ -22,4 +22,4 @@ It is registered in `CatalogueRuntimeTests.py` for the existing complete merge-q
 
 The original failed shell run, its native captures, store and receipts were not changed or resumed by this fix.
 This verification does not establish CAD decoding completeness or native conversion acceptance.
-See the [contention gotcha](../../../Gotchas/Research/Workers/NativePendingLedgerContention.md).
+See the [contention gotcha](../../../../Gotchas/Research/Workers/Idle/NativePendingLedgerContention.md).
