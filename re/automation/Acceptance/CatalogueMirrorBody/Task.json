@@ -8,7 +8,7 @@
   "WrittenRecipeSHA256": "717a00e18847828fa737ab061aa261ce53f3789d392134e4499369c5f08f52f7",
   "Base": "PR517@cb9fbb1f0187613dedd60ed4a569aa5dec497854",
   "Branch": "codex/catalogue-mirror-body-builder",
-  "DeliveryPR": "pending",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/521",
   "Dependencies": [
     "existing typed block/recipe/capture pipeline",
     "exclusive coordinator-owned licensed oracle"
@@ -47,5 +47,6 @@
     "CI": "pending",
     "ConfiguredApproval": "pending",
     "QueueAcceptance": "not requested"
-  }
+  },
+  "RelatedIndependentFix": "https://github.com/TryUniCAD/Kit/pull/520"
 }
