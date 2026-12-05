@@ -80,7 +80,12 @@ def CheckReplay(
     assert FirstResult["pid"] == LastResult["pid"] != WorkerPid
     assert FirstResult["status"] == LastResult["status"] == "failed"
     Errors = CastValue(list[dict[str, str]], FirstResult["errors"])
-    assert "does not match" in Errors[0]["message"]
+    assert Errors == [
+        {
+            "type": "ValueError",
+            "message": "edited.SLDPRT bytes do not match the round-trip manifest",
+        }
+    ]
     assert not (FirstPath / "edited-receipt.json").exists()
 
 
