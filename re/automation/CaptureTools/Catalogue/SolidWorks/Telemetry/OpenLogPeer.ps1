@@ -6,7 +6,8 @@ param(
  [string]$SourceRoot,
  [int]$Producer=0,
  [int]$Count=80,
- [switch]$PrimaryFailure
+ [switch]$PrimaryFailure,
+ [switch]$CleanupFailure
 )
 $ErrorActionPreference='Stop'
 $Directory=(Resolve-Path -LiteralPath $Directory).Path
@@ -52,7 +53,11 @@ try {
   $Serialize=[Func[string]]{$Line}
   $Primary=$null
   if ($PrimaryFailure) {$Primary=[InvalidOperationException]::new('native fixture primary failure')}
-  $null=$Writer.Invoke($null,@($Directory,$Serialize,$Primary))
+  $Cleanup=[Action]{
+   [IO.File]::AppendAllText((Join-Path $Directory ('Cleanup'+$Producer)), 'closed')
+   if ($CleanupFailure) {throw [InvalidOperationException]::new('owned fixture cleanup failure')}
+  }
+  $null=$Writer.Invoke($null,@($Directory,$Serialize,$Primary,$Cleanup))
  }
 } catch {
  $Failure=$_.Exception

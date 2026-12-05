@@ -12,6 +12,13 @@ from tests.Research.Inference.Scope.CatalogueProofSource import StageSource
 # the complete suite can replay retained captures only when their original evidence is explicitly configured
 KStorePath = ProcessEnv.get("KIT_CATALOGUE_CHECKPOINT_STORE")
 
+# only the explicitly enrolled immutable corpus may be selected by the test environment
+KCorpusStores = {
+    "D:/KitRuns/ContinuousCatalogue20261205/Catalogue/Store": FilePath(
+        "D:/KitRuns/ContinuousCatalogue20261205/Catalogue/Store"
+    )
+}
+
 # the subprocess must import the exact checkout under test rather than another installed research copy
 KRepoRoot = FilePath(__file__).resolve().parents[4]
 
@@ -22,7 +29,9 @@ KRepoRoot = FilePath(__file__).resolve().parents[4]
     reason="original Windows checkpoint corpus is not configured",
 )
 def CheckReplay(TmpPath: FilePath) -> None:
-    assert KStorePath is not None and FilePath(KStorePath).is_dir()
+    assert KStorePath is not None and KStorePath in KCorpusStores
+    StorePath = KCorpusStores[KStorePath]
+    assert StorePath.is_dir()
     Revision = RunProcess(
         ["git", "rev-parse", "HEAD"],
         cwd=KRepoRoot,
@@ -43,7 +52,7 @@ def CheckReplay(TmpPath: FilePath) -> None:
             "-B",
             str(ScriptPath),
             str(SourceRoot),
-            KStorePath,
+            str(StorePath),
             str(OutputPath),
             Revision,
         ],

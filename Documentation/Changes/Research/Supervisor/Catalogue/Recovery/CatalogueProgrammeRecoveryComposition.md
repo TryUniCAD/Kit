@@ -55,3 +55,13 @@ Current-head CI and configured approval remain required, and merge-group accepta
 
 The enrolled corpus process test passed on the preserved programme store in 132.34 seconds.
 Published replay scripts retain the executed script hashes and separately record LF-normalized publication hashes.
+
+## Review repairs
+
+The telemetry emitter now closes a successfully opened owned document before propagating a serialization or append failure.
+Cleanup validates the document identity and preserves both telemetry and cleanup errors if closing also fails.
+An existing native-open failure retains its original cleanup path.
+The real-process telemetry probe covers cleanup invocation, both-error preservation and refusal of partial trailing records without launching CAD.
+The corpus test accepts only the explicitly enrolled retained programme store, rather than an arbitrary environment-provided filesystem path.
+Inherited Windows process fixture typing and diagnostic SPDX/name repairs match the already accepted failure-cache component.
+Planning verification evidence is moved losslessly to a tracked sidecar; strict planning limits remain unchanged.

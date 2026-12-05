@@ -68,6 +68,8 @@ def prove(root):
         assert denied.wait(timeout=10)!=0
         failure=json.loads((root/'Failure99.json').read_text())
         assert failure['type']=='System.IO.IOException'
+        assert (root/'Cleanup99').read_text()=='closed'
+        assert not any(root.glob('Cleanup[0-7]'))
         primary_log=(root/'Primary.log').open('wb')
         logs.append(primary_log)
         primary=DesktopProcess(command('Write',root,'-Producer','100','-Count','1','-PrimaryFailure'),root,stdout=primary_log)
@@ -77,6 +79,17 @@ def prove(root):
         assert aggregate['type']=='System.AggregateException'
         assert aggregate['inner_types']==['System.InvalidOperationException','System.IO.IOException']
         assert aggregate['inner_messages'][0]=='native fixture primary failure'
+        assert not (root/'Cleanup100').exists()
+        cleanup_log=(root/'CleanupFailure.log').open('wb')
+        logs.append(cleanup_log)
+        cleanup=DesktopProcess(command('Write',root,'-Producer','102','-Count','1','-CleanupFailure'),root,stdout=cleanup_log)
+        peers.append(cleanup)
+        assert cleanup.wait(timeout=10)!=0
+        cleanup_failure=json.loads((root/'Failure102.json').read_text())
+        assert cleanup_failure['type']=='System.AggregateException'
+        assert cleanup_failure['inner_types'][0]=='System.IO.IOException'
+        assert (root/'Cleanup102').read_text()=='closed'
+        assert 'owned fixture cleanup failure' in cleanup_failure['inner_messages'][1]
         assert holder.poll() is None
         (root/'Release').write_text('release')
         assert holder.wait(timeout=10)==0
@@ -92,7 +105,8 @@ def prove(root):
         assert failure_partial['type']=='System.IO.IOException'
         assert 'incomplete trailing record' in failure_partial['message']
         assert target.read_bytes()==partial
-        return {'writers':8,'records':640,'existing_record_preserved':True,'per_writer_order':True,'utf8_without_bom':True,'external_lock_failure':failure['type'],'primary_and_log_failure_preserved':True,'incomplete_trailing_record_preserved_and_refused':True,'all_owned_exits_confirmed':True,'native_cad_launched':False}
+        assert (root/'Cleanup101').read_text()=='closed'
+        return {'writers':8,'records':640,'existing_record_preserved':True,'per_writer_order':True,'utf8_without_bom':True,'external_lock_failure':failure['type'],'primary_and_log_failure_preserved':True,'incomplete_trailing_record_preserved_and_refused':True,'success_open_telemetry_failure_closes_owned_document':True,'telemetry_and_cleanup_failures_preserved':True,'all_owned_exits_confirmed':True,'native_cad_launched':False}
     finally:
         for process in peers:
             try:
