@@ -1,0 +1,482 @@
+{
+  "known_research": {
+    "act_slack_rule": "Documentation/Gotchas/Conversion/Fusion/Records/FusionActBulkSlack.md",
+    "prior_case": "Documentation/Gotchas/Conversion/Fusion/Records/FusionIndexedPayloadIncludesStreamSlack.md"
+  },
+  "native_calls": 0,
+  "results": [
+    {
+      "absolute_typed_end": 3224,
+      "conclusion": "declared typed groups exhaust their own frame/count/value grammar; remaining bytes remain uninterpreted stream slack, not an admitted field or discarded padding",
+      "decoded_groups": [
+        {
+          "ClassGuid": "ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+          "Fields": [
+            {
+              "FieldName": "revGuidMap",
+              "Value": {
+                "Entries": [
+                  {
+                    "First": "Appearance",
+                    "Second": "816b2278-1208-45f1-ac95-457a0825d315",
+                    "type": "ValuePair"
+                  },
+                  {
+                    "First": "Geometry",
+                    "Second": "912df95f-d1f9-42f6-aba1-5b824f14ac4a",
+                    "type": "ValuePair"
+                  },
+                  {
+                    "First": "PhysicalMaterial",
+                    "Second": "9eba1357-dd75-4fb5-a1e7-bf0e8cef9ea1",
+                    "type": "ValuePair"
+                  },
+                  {
+                    "First": "Properties",
+                    "Second": "c3971a2d-0d56-4bcb-b7d2-66d9ac9d9623",
+                    "type": "ValuePair"
+                  }
+                ],
+                "type": "ValueMap"
+              },
+              "type": "NamedValue"
+            }
+          ],
+          "Opaque": null,
+          "type": "EntityGroup"
+        },
+        {
+          "ClassGuid": "19E286C3-1C58-4F13-8050-3F00EC2F1562",
+          "Fields": [],
+          "Opaque": null,
+          "type": "EntityGroup"
+        },
+        {
+          "ClassGuid": "4624CDED-E181-493B-BC82-3372738D683C",
+          "Fields": [
+            {
+              "FieldName": "actIdentifier",
+              "Value": "0_296",
+              "type": "NamedValue"
+            }
+          ],
+          "Opaque": null,
+          "type": "EntityGroup"
+        }
+      ],
+      "exact_full_segment_bulk": true,
+      "exact_full_segment_metadata": true,
+      "exact_record_prefix": true,
+      "frame": {
+        "Metadata": null,
+        "RootId": "",
+        "Subjects": null,
+        "type": "EntityFrame"
+      },
+      "frame_cursor_end": 6,
+      "indexed_end_offset": 3224,
+      "indexed_payload_offset": 2836,
+      "indexed_payload_size": 388,
+      "is_primary": true,
+      "last_object_id": 9,
+      "last_type_code": 260,
+      "lineage": [
+        {
+          "base_guid": "19E286C3-1C58-4F13-8050-3F00EC2F1562",
+          "class_guid": "ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+          "saved_members": [
+            {
+              "FieldName": "revGuidMap",
+              "IsSaved": true,
+              "ValueType": {
+                "AllowedInts": [],
+                "Arguments": [
+                  {
+                    "AllowedInts": [],
+                    "Arguments": [],
+                    "ClassGuid": "",
+                    "FixedCount": 0,
+                    "HasMatrixRows": false,
+                    "KindValue": "ascii",
+                    "Members": [],
+                    "type": "WireType"
+                  },
+                  {
+                    "AllowedInts": [],
+                    "Arguments": [],
+                    "ClassGuid": "",
+                    "FixedCount": 0,
+                    "HasMatrixRows": false,
+                    "KindValue": "utf16",
+                    "Members": [],
+                    "type": "WireType"
+                  }
+                ],
+                "ClassGuid": "",
+                "FixedCount": 0,
+                "HasMatrixRows": false,
+                "KindValue": "map",
+                "Members": [],
+                "type": "WireType"
+              },
+              "type": "FieldSpec"
+            }
+          ],
+          "version": 0
+        },
+        {
+          "base_guid": "4624CDED-E181-493B-BC82-3372738D683C",
+          "class_guid": "19E286C3-1C58-4F13-8050-3F00EC2F1562",
+          "saved_members": [],
+          "version": 0
+        },
+        {
+          "base_guid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+          "class_guid": "4624CDED-E181-493B-BC82-3372738D683C",
+          "saved_members": [
+            {
+              "FieldName": "actIdentifier",
+              "IsSaved": true,
+              "ValueType": {
+                "AllowedInts": [],
+                "Arguments": [],
+                "ClassGuid": "",
+                "FixedCount": 0,
+                "HasMatrixRows": false,
+                "KindValue": "utf16",
+                "Members": [],
+                "type": "WireType"
+              },
+              "type": "FieldSpec"
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "original_payload_sha256": "835b60235a8976b47c3b0f83c47447d8d3fe965bff73fe4393338a240e9906f5",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "segment_id": 1,
+      "sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "slack_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "slack_size_bytes": 0,
+      "typed_cursor_end": 388,
+      "typed_prefix_sha256": "835b60235a8976b47c3b0f83c47447d8d3fe965bff73fe4393338a240e9906f5"
+    },
+    {
+      "absolute_typed_end": 3222,
+      "conclusion": "declared typed groups exhaust their own frame/count/value grammar; remaining bytes remain uninterpreted stream slack, not an admitted field or discarded padding",
+      "decoded_groups": [
+        {
+          "ClassGuid": "ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+          "Fields": [
+            {
+              "FieldName": "revGuidMap",
+              "Value": {
+                "Entries": [
+                  {
+                    "First": "Appearance",
+                    "Second": "db1e9f2e-bf9a-443a-887f-cb8726e605c3",
+                    "type": "ValuePair"
+                  },
+                  {
+                    "First": "Geometry",
+                    "Second": "e821bd01-d1b5-49fa-9e2c-c2049d6f9ccb",
+                    "type": "ValuePair"
+                  },
+                  {
+                    "First": "PhysicalMaterial",
+                    "Second": "9eba1357-dd75-4fb5-a1e7-bf0e8cef9ea1",
+                    "type": "ValuePair"
+                  },
+                  {
+                    "First": "Properties",
+                    "Second": "c3971a2d-0d56-4bcb-b7d2-66d9ac9d9623",
+                    "type": "ValuePair"
+                  }
+                ],
+                "type": "ValueMap"
+              },
+              "type": "NamedValue"
+            }
+          ],
+          "Opaque": null,
+          "type": "EntityGroup"
+        },
+        {
+          "ClassGuid": "19E286C3-1C58-4F13-8050-3F00EC2F1562",
+          "Fields": [],
+          "Opaque": null,
+          "type": "EntityGroup"
+        },
+        {
+          "ClassGuid": "4624CDED-E181-493B-BC82-3372738D683C",
+          "Fields": [
+            {
+              "FieldName": "actIdentifier",
+              "Value": "0_296",
+              "type": "NamedValue"
+            }
+          ],
+          "Opaque": null,
+          "type": "EntityGroup"
+        }
+      ],
+      "exact_full_segment_bulk": true,
+      "exact_full_segment_metadata": true,
+      "exact_record_prefix": true,
+      "frame": {
+        "Metadata": null,
+        "RootId": "",
+        "Subjects": null,
+        "type": "EntityFrame"
+      },
+      "frame_cursor_end": 6,
+      "indexed_end_offset": 3224,
+      "indexed_payload_offset": 2834,
+      "indexed_payload_size": 390,
+      "is_primary": true,
+      "last_object_id": 9,
+      "last_type_code": 266,
+      "lineage": [
+        {
+          "base_guid": "19E286C3-1C58-4F13-8050-3F00EC2F1562",
+          "class_guid": "ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+          "saved_members": [
+            {
+              "FieldName": "revGuidMap",
+              "IsSaved": true,
+              "ValueType": {
+                "AllowedInts": [],
+                "Arguments": [
+                  {
+                    "AllowedInts": [],
+                    "Arguments": [],
+                    "ClassGuid": "",
+                    "FixedCount": 0,
+                    "HasMatrixRows": false,
+                    "KindValue": "ascii",
+                    "Members": [],
+                    "type": "WireType"
+                  },
+                  {
+                    "AllowedInts": [],
+                    "Arguments": [],
+                    "ClassGuid": "",
+                    "FixedCount": 0,
+                    "HasMatrixRows": false,
+                    "KindValue": "utf16",
+                    "Members": [],
+                    "type": "WireType"
+                  }
+                ],
+                "ClassGuid": "",
+                "FixedCount": 0,
+                "HasMatrixRows": false,
+                "KindValue": "map",
+                "Members": [],
+                "type": "WireType"
+              },
+              "type": "FieldSpec"
+            }
+          ],
+          "version": 0
+        },
+        {
+          "base_guid": "4624CDED-E181-493B-BC82-3372738D683C",
+          "class_guid": "19E286C3-1C58-4F13-8050-3F00EC2F1562",
+          "saved_members": [],
+          "version": 0
+        },
+        {
+          "base_guid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+          "class_guid": "4624CDED-E181-493B-BC82-3372738D683C",
+          "saved_members": [
+            {
+              "FieldName": "actIdentifier",
+              "IsSaved": true,
+              "ValueType": {
+                "AllowedInts": [],
+                "Arguments": [],
+                "ClassGuid": "",
+                "FixedCount": 0,
+                "HasMatrixRows": false,
+                "KindValue": "utf16",
+                "Members": [],
+                "type": "WireType"
+              },
+              "type": "FieldSpec"
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "original_payload_sha256": "55c562f7b7aa2232ed47930cea24b13bf8ce593c32f5952252f721730a8d5e7e",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "segment_id": 1,
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "slack_sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+      "slack_size_bytes": 2,
+      "typed_cursor_end": 388,
+      "typed_prefix_sha256": "f9193c507a3c7240f94a27cc1e6d65134620c656d46f8e8c61dabd00d2a6807a"
+    },
+    {
+      "absolute_typed_end": 3222,
+      "conclusion": "declared typed groups exhaust their own frame/count/value grammar; remaining bytes remain uninterpreted stream slack, not an admitted field or discarded padding",
+      "decoded_groups": [
+        {
+          "ClassGuid": "ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+          "Fields": [
+            {
+              "FieldName": "revGuidMap",
+              "Value": {
+                "Entries": [
+                  {
+                    "First": "Appearance",
+                    "Second": "bacb6240-bb26-49b9-9aa1-80810549b3a7",
+                    "type": "ValuePair"
+                  },
+                  {
+                    "First": "Geometry",
+                    "Second": "35b68e05-7e20-40d2-a9fc-d19eb8636caf",
+                    "type": "ValuePair"
+                  },
+                  {
+                    "First": "PhysicalMaterial",
+                    "Second": "bd529758-d729-4806-ab92-c5d376e672a7",
+                    "type": "ValuePair"
+                  },
+                  {
+                    "First": "Properties",
+                    "Second": "55590c88-d4c5-48fc-815d-0cc15e309d8c",
+                    "type": "ValuePair"
+                  }
+                ],
+                "type": "ValueMap"
+              },
+              "type": "NamedValue"
+            }
+          ],
+          "Opaque": null,
+          "type": "EntityGroup"
+        },
+        {
+          "ClassGuid": "19E286C3-1C58-4F13-8050-3F00EC2F1562",
+          "Fields": [],
+          "Opaque": null,
+          "type": "EntityGroup"
+        },
+        {
+          "ClassGuid": "4624CDED-E181-493B-BC82-3372738D683C",
+          "Fields": [
+            {
+              "FieldName": "actIdentifier",
+              "Value": "0_296",
+              "type": "NamedValue"
+            }
+          ],
+          "Opaque": null,
+          "type": "EntityGroup"
+        }
+      ],
+      "exact_full_segment_bulk": true,
+      "exact_full_segment_metadata": true,
+      "exact_record_prefix": true,
+      "frame": {
+        "Metadata": null,
+        "RootId": "",
+        "Subjects": null,
+        "type": "EntityFrame"
+      },
+      "frame_cursor_end": 6,
+      "indexed_end_offset": 3224,
+      "indexed_payload_offset": 2834,
+      "indexed_payload_size": 390,
+      "is_primary": true,
+      "last_object_id": 9,
+      "last_type_code": 260,
+      "lineage": [
+        {
+          "base_guid": "19E286C3-1C58-4F13-8050-3F00EC2F1562",
+          "class_guid": "ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+          "saved_members": [
+            {
+              "FieldName": "revGuidMap",
+              "IsSaved": true,
+              "ValueType": {
+                "AllowedInts": [],
+                "Arguments": [
+                  {
+                    "AllowedInts": [],
+                    "Arguments": [],
+                    "ClassGuid": "",
+                    "FixedCount": 0,
+                    "HasMatrixRows": false,
+                    "KindValue": "ascii",
+                    "Members": [],
+                    "type": "WireType"
+                  },
+                  {
+                    "AllowedInts": [],
+                    "Arguments": [],
+                    "ClassGuid": "",
+                    "FixedCount": 0,
+                    "HasMatrixRows": false,
+                    "KindValue": "utf16",
+                    "Members": [],
+                    "type": "WireType"
+                  }
+                ],
+                "ClassGuid": "",
+                "FixedCount": 0,
+                "HasMatrixRows": false,
+                "KindValue": "map",
+                "Members": [],
+                "type": "WireType"
+              },
+              "type": "FieldSpec"
+            }
+          ],
+          "version": 0
+        },
+        {
+          "base_guid": "4624CDED-E181-493B-BC82-3372738D683C",
+          "class_guid": "19E286C3-1C58-4F13-8050-3F00EC2F1562",
+          "saved_members": [],
+          "version": 0
+        },
+        {
+          "base_guid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+          "class_guid": "4624CDED-E181-493B-BC82-3372738D683C",
+          "saved_members": [
+            {
+              "FieldName": "actIdentifier",
+              "IsSaved": true,
+              "ValueType": {
+                "AllowedInts": [],
+                "Arguments": [],
+                "ClassGuid": "",
+                "FixedCount": 0,
+                "HasMatrixRows": false,
+                "KindValue": "utf16",
+                "Members": [],
+                "type": "WireType"
+              },
+              "type": "FieldSpec"
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "original_payload_sha256": "0d2395621e59ed27477921f9b5bb8ac978ac60343085453c4ed904d1f76e57cb",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "segment_id": 1,
+      "sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+      "slack_sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+      "slack_size_bytes": 2,
+      "typed_cursor_end": 388,
+      "typed_prefix_sha256": "964379a9e494f2b80d6c1bfc3eba54c2bde82fa49b32df63b632836e2b33b65d"
+    }
+  ],
+  "schema": 1,
+  "strict_edit_qualified": false
+}

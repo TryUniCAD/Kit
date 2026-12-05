@@ -1,0 +1,35 @@
+{
+  "bounded_gzip_and_typed_roundtrip": "VerifyIntent.py checks all three within64MiB, mtime0, empty filename",
+  "credential_matches": 0,
+  "credential_patterns_scanned": [
+    "private-key headers",
+    "GitHub personal-token prefix",
+    "Bearer-token literal"
+  ],
+  "decoded_documents": "complete partial SDK JSON with original payload equal to those exact allowed inputs; no new native archives",
+  "native_calls": 0,
+  "original_wrappers_or_private_native_directories_published": false,
+  "scanned_text_files": [
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/SourcePins.json",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/FreezeSource.py",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/SemanticSummary.json",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/README.md",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/RunChecks.py",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/VerifyIntent.py",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/steering.log",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/prior_scale_move_compatibility.log",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/RunHistory.json",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/InitialHarness.txt",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/live_offline_research_cli.log",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/black.log",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/pyright.log",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/hole_sdk_and_registry.log",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/ProcessChecks.json",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/mypy_strict_targeted.log"
+  ],
+  "schema": 1,
+  "source_controls": "only three existing committed independently API-saved Hole controls",
+  "source_hashes_only_for_complete_frozen_source": true,
+  "vendor_software_or_private_cad_published": false
+}

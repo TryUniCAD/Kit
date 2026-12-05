@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "base_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "source_state": "working tree hashes authoritative; root owns commit",
+  "source_pins": [
+    {
+      "path": "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/SavedScaleClasses.json",
+      "sha256": "5ab85e259dbd9d76476ff536c2dbd2cb7c22d8fe2d54d2ad69165cd4a4976c60"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Graph/ReadNames.py",
+      "sha256": "aa3fe54107d0ddebf9d5102d93eeb07c19db99aab27e363f82c1b74ae79e4a8a"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Graph/BuildGraph.py",
+      "sha256": "283e53d30eb9d3fdfed055f15c57e9921cd5c54840b3ba29e3705f5751853616"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Graph/CheckSavedScale.py",
+      "sha256": "31cdbc9400f83d3d4b597e0cadcbd9e945596e44fd29f48f784cda24aa3d105d"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/EntityCodec/Vocabulary/NativeClasses.xz",
+      "sha256": "294826c3f59ef31422e7bd94fbecb49db32b39cee6fbbe95eb3ede53898cf490"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/DocumentCodec/Records/ReadDocSchemas.py",
+      "sha256": "4ddcdfdff6312ea735b8734e927714daf22caab7260736357b844ae7fbc1cd03"
+    }
+  ],
+  "native_readback_sha256": "eb31c8022ac682d417a9f5b7c54a254281ed4f71dcbdbafd3022a681424be004",
+  "frozen_candidate_sha256": "5ab85e259dbd9d76476ff536c2dbd2cb7c22d8fe2d54d2ad69165cd4a4976c60",
+  "preexisting_native_scale_grammar": true,
+  "new_typed_byte_count": 0,
+  "class_name": "DcScaleFeature",
+  "known_version": 3,
+  "proved_own_fields": 9,
+  "archive_cases": 8,
+  "own_field_comparisons": 72,
+  "scale_and_inherited_opaque_bytes": 0,
+  "strict": [
+    {
+      "input": "ScaleBodyBaseline.f3d",
+      "exit_code": 1,
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Native Fusion projection requires a sketch followed by one extrusion\"}\n",
+      "stdout": "",
+      "output_created": false,
+      "partial_requested": false
+    },
+    {
+      "input": "ScaleBodyEditScaleFactor.f3d",
+      "exit_code": 1,
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Native Fusion projection requires a sketch followed by one extrusion\"}\n",
+      "stdout": "",
+      "output_created": false,
+      "partial_requested": false
+    }
+  ],
+  "completed_features": 0,
+  "claim": "exact saved scale named graph prerequisite; no whole feature or document acceptance",
+  "exact_graph_profile_guard": "version/base/ClassSpace and no opaque scale/inherited groups; other names return unchanged",
+  "ReadDocSchemas_changed": false
+}

@@ -44,7 +44,7 @@ Exit code `0` means the SDK decoded the file and its JSON survived typed reconst
 The command prints the output path, fingerprint, document hash and evidence counts.
 It always reports `portable_complete: false`.
 Its `document.json` also carries `kit.research_read_status = unqualified` in document metadata. The public reader can open that file for inspection. Public writing and conversion reject it before staging a destination, even when the side receipt is absent. Regenerate older research artifacts to attach the marker.
-Independent semantic qualification and native acceptance remain unavailable.
+Complete semantic qualification and native acceptance remain unavailable. Bounded source-owned meanings can be independently measured without qualifying the complete feature or document.
 
 | File            | Content                                                                                          |
 | --------------- | ------------------------------------------------------------------------------------------------ |
@@ -82,7 +82,7 @@ SOLIDWORKS part equations retain their source text and link quoted references to
 The public write and conversion APIs reject parts that carry these unresolved equation references, including when exporting to interchange JSON. The research reader's evidence files remain available for inspecting those parts.
 
 Unresolved entries include native-only definitions, retained bytes, `native:` codes and reader diagnostics.
-Extrusion and revolution direction, frame and operation remain explicitly unqualified.
+Complete extrusion and revolution direction, frame and operation domains remain explicitly unqualified. The bounded campaign projections below retain their exact measured limits.
 Every receipt retains the missing independent source-inventory and acceptance requirement.
 Fields omitted by the existing reader cannot be discovered solely from its output.
 Consequently, the receipt reports byte accounting as unavailable and never claims a complete unresolved-byte census.
@@ -101,6 +101,16 @@ An existing destination requires a different output path.
 No successful receipt is written for a rejected attempt.
 
 ## Verification boundaries
+
+### Bounded campaign intent
+
+The [campaign semantic register](../../../re/CadCampaign20261204/SemanticDelivery/Register.json) records independently measured reader repairs across the 268 original admitted archives: 120 midplane/offset, 30 two-direction, 66 cuts, 40 thin and 12 standalone rectangle controls. These counts describe control files, not completed feature families. Exact accepted revisions, source hashes and independent root checks remain separate from native capture revisions.
+
+The [thin intent reader](../../Changes/Solidworks/Inspection/Parts/SolidworksBoundThinIntent.md) exposes a dedicated `ThinExtrude` definition with source-owned live depth, both wall controls, selected open line, wall mode and independent axial reversal. It preserves actual saved constraints and binds the output body only after complete source ownership and geometry corroboration. Both public geometry modes retain the intent; an opted-out body measurement is not requested. D6 activity, ancillary meanings, unsupported constructions, heldouts and native converted-output acceptance remain open. The 40 private control files remain outside the repository; sanitized decoded intent and 920 native comparisons are retained with the accepted source.
+
+The [offset-plane source grammar](../../Changes/Solidworks/Inspection/Parts/SolidworksOffsetPlaneSourceGraph.md) retains the measured schema1 MO19000 parent-wrapper and offset-control nodes through their actual linked source map. It admits only the saved-source branch and explicitly refuses unsupported component targets and optional wrappers. The three positive-offset pilot files retain source-owned values of 15, 18 and 15 mm; this grammar stage does not change the public static plane definition or support-plane parameter link. Raw construction flags, negative and alternate-parent domains, a dedicated live model and native output acceptance remain separate work. The original CAD and complete SDK JSON stay on the PC; only filtered source and comparison receipts are published.
+
+The [standalone rectangle repair](../../../re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json) preserves the actual zero-body sketch history. Cut and two-direction repairs retain their source-owned controls and physical frame/direction proofs rather than inferring meaning from a body or parameter name. Unsupported source graphs remain native and unqualified. Writers retain their feature and source-evidence refusals.
 
 ### Discovery census
 
@@ -158,3 +168,5 @@ Rendered usability and full language conformance remain unverified.
 - [Parallel sessions](ParallelSessions.md)
 
 Unresolved equation and inch-dimension markers block public and direct interchange writes even after the source format is relabeled. See [retained semantic markers](../../Changes/Research/Qualification/ReidentifiedWriteMarkers.md).
+
+The bounded positive offset-plane refinement uses a dedicated live definition and the actual source-owned distance rather than a parameter-name heuristic. It reconciles the complete inverse transform in source metres before converting the world frame to millimetres. See [live offset-plane source intent](../../Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md) for the measured domain, native-principal producer limitation and pending qualification. Unsupported source branches retain native custody; writers refuse the dedicated definition.

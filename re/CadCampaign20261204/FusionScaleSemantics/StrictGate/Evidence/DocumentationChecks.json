@@ -1,0 +1,24 @@
+{
+  "command": [
+    "node",
+    "/Users/jdharc/.npm/_npx/75399663b1768a01/node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    "Documentation/Changes/Conversion/Fusion/History/FusionStrictScaleBaseline.md",
+    "Documentation/Gotchas/Conversion/Fusion/History/ScaleOriginCacheDoesNotIdentifySelection.md",
+    "Documentation/Reference/Research/FusionResearchReader.md",
+    "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/README.md",
+    "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/Handoff.md"
+  ],
+  "exit_code": 0,
+  "inputs": {
+    "Documentation/Changes/Conversion/Fusion/History/FusionStrictScaleBaseline.md": "510fa79780e7e841beb42a1eec62e3490f6a57f36543ae39209a8232b2689dbc",
+    "Documentation/Gotchas/Conversion/Fusion/History/ScaleOriginCacheDoesNotIdentifySelection.md": "cb6038599a9d3cb1db57a782f111b4c0be31f1d9f03b4257ead506fcfbf162cd",
+    "Documentation/Reference/Research/FusionResearchReader.md": "56523db9731a4511f9ec06556cf1b350afa37b67f71355d9082f82e98b805132",
+    "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/Handoff.md": "bc4dffc72410b25d52c2cc4c05e368271ed0022bfbab9dd6c4b4bbb29241a0b0",
+    "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/README.md": "1045d035ac2647c1ec7c77e47460953e66742909c027bfca0afaaac384172b29"
+  },
+  "stderr": "",
+  "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+  "tool_sha256": "ac5523cd57e7e9d8eac71caef7e022a8a8489bcdc19ca8a778b7e728ec103b93",
+  "tool_version": "3.8.1"
+}

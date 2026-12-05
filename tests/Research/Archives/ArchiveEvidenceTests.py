@@ -20,6 +20,7 @@ from interchange.geometry.Models.VectorSpace import SpaceVector
 from interchange.Records.RecordParameter import Parameter
 from tests.Research.Archives.SwPlanarLoops import VerifySwExport, VerifySwLoops
 from tests.Research.Archives.SignedPrism.NormalizeSigned import NormalizeSigned
+from tests.Research.Archives.Seals.NormalizeBoss import NormalizeBoss
 
 # the prism call and its report comparison must use the same evidence path
 KPrismEvidence = "re/automation/FusionConstrainedPrismEvidence.py"
@@ -144,6 +145,8 @@ def CheckArchive(ScriptPath: str, Options: tuple[str, ...], ReportDigest: str) -
     )
     assert ResultInfo.returncode == 0, ResultInfo.stderr.decode(errors="replace")
     ReportBytes = ResultInfo.stdout.replace(b"\r\n", b"\n")
+    if ScriptPath == "re/solidworks/archive/RectangularPlaneEvidence.py":
+        ReportBytes = NormalizeBoss(ReportBytes)
     if ScriptPath == KPrismEvidence:
         CurrentRefusal = (
             b'      "solidworks.sldprt": "solidworks.sldprt does not support typed '

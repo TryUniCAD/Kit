@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "status": "proposal_only_no_implementation_reservation_native_or_decoder_execution",
+  "scope": "same-family unseen inputs for the existing eight Fusion bindings, not additional claimed families",
+  "families": [
+    "hole-simple",
+    "chamfer-distance-distance",
+    "pattern-linear",
+    "pattern-circular",
+    "mirror-body",
+    "move-body",
+    "scale-body",
+    "offset-face"
+  ],
+  "native_calls": 0,
+  "raw_cad_egress": false,
+  "features_completed": 0,
+  "preconditions": [
+    "root approves bounded source changes",
+    "full semantic overlap inventory and all lineage connections are sealed",
+    "decoder and its dependency closure are committed/frozen before private reserve values are selected or disclosed",
+    "native resource has supported ownership and lifecycle controls",
+    "strict portable semantics exist for each intended acceptance claim; a reservation or native capture cannot supply that missing decoder implementation"
+  ],
+  "reservation_contract": {
+    "states": [
+      "reserved_private",
+      "frozen",
+      "consumed",
+      "retired_exposed"
+    ],
+    "storage": "new private external directory, create-only canonical JSON and append-only receipts; root stores commitment/reference in owning campaign register",
+    "identity_fields": [
+      "reservation_id",
+      "family_id",
+      "feature_catalogue_ids",
+      "lineage_id",
+      "parent_lineage_ids",
+      "split=holdout",
+      "case_count",
+      "cases_sha256",
+      "baseline_and_all_edit_model_fingerprints",
+      "excluded_inventory_sha256",
+      "capture_source_revision_and_pins",
+      "decoder_source_revision_and_complete_dependency_pins",
+      "decoder_rule_version",
+      "independent_expectation_pins",
+      "reserved_at",
+      "frozen_at",
+      "prior_receipt_sha256"
+    ],
+    "exact_case_identity": "retain current case id = first16 SHA256 of canonical fully normalized model case; seal full SHA256 too, all automatic edit cases and restored baseline; IDs are computed from exact compiler output, never supplied names or native UUIDs",
+    "reservation_identity": "separate full SHA256 of canonical reservation and cases closure; bind it into native plan, both reports/receipts, controller definitions and decoder result",
+    "canonical_semantic_fingerprint": "recipe and concrete operation/seed semantics, normalized units and exact numeric parameter values, basis/direction/variant and complete edit closure; exclude file path, UUID, mode label, timestamps and bookkeeping/source revision. Program/spec hash changes alone cannot make the same model new",
+    "overlap_checks": [
+      "all discovery/qualification/research/native-control inputs and all prior reservations including failed/exposed ones",
+      "both baseline and every individual edited/restored model; reject any semantic fingerprint intersection",
+      "native archive SHA256 overlap and lineage connected components after capture; Corpus.reserve_splits remains required but does not detect semantically equivalent fresh saves",
+      "unknown or missing historical identity is quarantine/block, not assumed free"
+    ],
+    "legacy": "schema1 plans and P01..P05 reservations stay byte/behavior compatible; no change to KFusionModes or legacy mode guards",
+    "consumption": "one frozen decoder candidate may inspect each reserve; any native exposure, result disclosure or decoder repair consumes/retire it permanently for future candidate qualification; no ledger reset/relabeling",
+    "candidate_values": "none selected by this proposal; proposed example values would already be disclosed to the decoder authors. Exact cases/IDs become private reservation data only after candidate freeze"
+  },
+  "bounded_linear_gap": {
+    "existing_domain": [
+      2,
+      3
+    ],
+    "observation": "both legal counts appear in current baseline/edit research; a fresh filename or count relabel has no new model",
+    "proposed_minimum": "expose already implemented rectangle seed_width_mm only to an explicit new bounded linear variant, with width>=40 and <=100mm so unchanged15mm pattern spacing fits; keep current baseline variant exact",
+    "paths": [
+      "re/automation/FeatureRecipeSpecs.json",
+      "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/ReadRecipe.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py",
+      "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py"
+    ],
+    "required_proof": "builder FusionSeed already reads seed_width_mm, but current linear native definition omits that parameter and analytic mass/bounds assume40mm. Add full live width relation and independent width-derived mass/center/bounds for baseline and both edit types; keep exact native seed entity/history/quantity/spacing guards. No builder change unless evidence shows needed",
+    "not_accepted_yet": true
+  },
+  "bounded_circular_gap": {
+    "existing_domain": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "decision": "first inventory baseline/edit closure across all historical native and prepared research; choose unused count pair only if both genuinely unused. If no pair remains, report exhausted bounded domain and request a separately qualified seed-diameter variation rather than reuse a consumed model"
+  },
+  "process_checks": [
+    "actual CaptureFusion prepare subprocess: old schema1 legacy modes unchanged and seven new-family holdout requests still reject without exact frozen reservation",
+    "current valid reservation only admits exact new-family cases; tampered case/edit closure/source/lineage/inventory digest, duplicate semantics with changed ID/path/mode/UUID or changed program hash refuse before native imports/output creation",
+    "real RunFeatureCatalogue prepare and queue processes produce same exact cases and reservation commitment; no grid expansion after freezing",
+    "controller/supervisor capacity-one native dependency A\u2192fresh-processB\u2192decode retains reservation id and every artifact hash; existing unavailable resource parks with no bypass",
+    "repeat preparation/submission is idempotent and preserves raw attempts and consumed reservation history; drift refuses and old exhausted ledgers remain untouched",
+    "actual public SDK strict-read subprocesses for every new archive, repeat byte-identical neutral serialization, model validation and reconstruction; no allow-partial fallback; strict rejection stays unqualified",
+    "mutated real known archive/source/receipt identity contradictions fail at actual process boundary; mark transport fixtures explicitly and never count their synthetic results as native acceptance",
+    "complete suite discovers new process tests under tests/Research/Inference/Authoring/Fusion and runs them through existing tools/TestShards/PlanShards.py and MergeQueue.yml; no new workflow/shard lane/CI exemption"
+  ],
+  "receipts": [
+    "reservation canonical bytes/hash and private source/case commitments",
+    "frozen candidate revision/dependency/rule digest before reserve selection",
+    "overlap inventory with baseline/edit semantic fingerprint checks and lineage graph",
+    "normal CaptureFusion plan/source/control/PID/lifecycle/phaseA+phaseB/report/archive receipts",
+    "strict SDK decode/repeat/neutral-roundtrip/source dependency receipts for every baseline and edit",
+    "independent semantic comparison to native live parameters, selected operands/history, analytic/native geometry and control evidence",
+    "append-only consumed/retired record, including refusal or partial outcomes",
+    "bounded summary separates capture-verified, strict-decoded, semantic-qualified, writer-supported and native-accepted; never infer featureDone from earlier stages"
+  ],
+  "known_pipeline_limitations": [
+    "DecodeCapture currently uses strict=False for Fusion and ReadNativeProof currently recognizes only SolidWorks job kinds; unchanged catalogue success/status cannot be claimed as strict Fusion qualification",
+    "DecodeWorker and AuthorOutcome explicitly retain portable_complete=False; keep that honesty and add bounded qualification evidence separately, never promote completion by relabeling status",
+    "existing QualificationCases reservation code is specific to plane offsets; reuse its reserved/frozen/retired evidence pattern but do not feed Fusion cases to it or generalize an unrelated schema blindly",
+    "the eight current API families and strict decoder capabilities differ; this proposal does not claim eight implemented portable feature decoders or conversion acceptance"
+  ]
+}
