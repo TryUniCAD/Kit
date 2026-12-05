@@ -2480,7 +2480,9 @@
       "Branch": "codex/catalogue-retry-backoff",
       "Exit": "Confirmed process cooldown and counters with current CI and review",
       "ExternalResource": "No native oracle during implementation",
-      "Verification": "Full bounded scope and evidence retained in owning register"
+      "Verification": "Full bounded scope and evidence retained in owning register",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/488",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOmsPE"
     }
   ],
   "Dependencies": {
