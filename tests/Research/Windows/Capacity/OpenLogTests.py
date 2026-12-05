@@ -18,7 +18,8 @@ KRepoRoot = FilePath(__file__).resolve().parents[4]
     HostPlatform != "win32", reason="Windows process and named mutex boundary"
 )
 def CheckOpenLog() -> None:
-    LoadInterop()
+    NativePaths = LoadInterop()
+    assert all(NativePath.is_file() for NativePath in NativePaths)
     Result = RunProcess(
         [
             PythonBinary,

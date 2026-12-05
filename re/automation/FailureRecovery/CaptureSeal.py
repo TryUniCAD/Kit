@@ -6,6 +6,8 @@ from pathlib import Path
 
 from CaptureTools.Catalogue.SolidWorks.VerifySolid import VerifySolid
 from FailureRecovery.Fingerprints import SourceFingerprint
+from FailureRecovery.CheckpointProof import CheckpointProof
+from FailureRecovery.Store import PutBytes
 from Records import digest, read_record
 
 
@@ -75,7 +77,9 @@ def SealCapture(ledger, root, job):
     directory = Path(selected["archives"][0]["path"]).parent.parent
     before = TreePins(directory)
     verified = VerifySolid(selected["case"], directory)
-    if verified != {
+    checkpoint = CheckpointProof(root, records, selected, verified)
+    compared = verified if checkpoint is None else {**verified, "desktop_checkpoint": checkpoint["checkpoint"]}
+    if compared != {
         key: value for key, value in selected.items() if key != "native_batch"
     }:
         raise ValueError(
@@ -102,6 +106,8 @@ def SealCapture(ledger, root, job):
         "validator": validator,
         "capture_validator_pins": dependencies,
         "qualified_report_sha256": digest(verified),
+        "checkpoint_provenance": None if checkpoint is None else ledger.objects.put_record(checkpoint),
+        "checkpoint_record": None if checkpoint is None else PutBytes(ledger.objects, Path(checkpoint["checkpoint_path"]).read_bytes()),
         "case": selected["case"],
         "state": "native_qualified",
         "portable_complete": False,
@@ -181,4 +187,23 @@ def CheckSeal(root, store, pin, packet):
         or TreePins(seal["directory"]) != seal["tree"]
     ):
         raise ValueError("sealed native capture failed canonical qualification")
+    capture = read_record(store.objects.path(seal["capture_result"]))
+    report_bytes = store.objects.path(seal["report_sha256"]).read_bytes()
+    if len(report_bytes) > 16 * 1024 * 1024:
+        raise ValueError("native report exceeds its canonical decoder budget")
+    selected = [value for value in json.loads(report_bytes)["cases"] if value["case"] == seal["case"]]
+    if len(selected) != 1:
+        raise ValueError("sealed checkpoint report case is ambiguous")
+    proof_pin = seal.get("checkpoint_provenance")
+    raw_pin = seal.get("checkpoint_record")
+    if proof_pin is not None:
+        store.objects.verify(proof_pin)
+        store.objects.verify(raw_pin)
+    checkpoint = CheckpointProof(root, capture["result"]["records"], selected[0], verified)
+    if checkpoint is None:
+        if proof_pin is not None or raw_pin is not None:
+            raise ValueError("sealed checkpoint provenance no longer matches its report")
+    elif (proof_pin is None or raw_pin != checkpoint["checkpoint_raw_sha256"]
+          or read_record(store.objects.path(proof_pin)) != checkpoint):
+        raise ValueError("sealed checkpoint provenance changed after validation")
     return seal
