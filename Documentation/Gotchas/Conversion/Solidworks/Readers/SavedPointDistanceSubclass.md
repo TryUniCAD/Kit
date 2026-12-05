@@ -12,4 +12,4 @@ A strict header read of the independently authored generation-19000 fillet contr
 
 Resolve the concrete native class and its inherited serializer before admitting it. Keep the saved-source/version gate, reject unproven subclasses and preserve original wire words. Do not copy a radial body, assume two 32-bit words, flatten object references, or turn the next unknown handle into successful decoding.
 
-The measured scope and unfinished reference chain are recorded in [the change entry](../../../../Changes/Research/Readers/SolidWorks/SolidWorksSavedPointDistances.md).
+The measured scope and unfinished reference chain are recorded in [the change entry](../../../../Changes/Research/Readers/SolidWorks/PointDistances/SolidWorksSavedPointDistances.md).

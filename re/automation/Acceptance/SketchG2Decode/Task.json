@@ -13,17 +13,18 @@
   "exit_condition": "Loader-proven bounded grammar, authentic training and held-out controls, strict unsupported negative controls and full-output preservation through real reader process boundaries; no portable qualification claim",
   "native_oracle_owner": "/root/resume_native",
   "scratch": "D:/KitRuns/Pending14Decoder20261205",
-  "publication": "not requested",
-  "next_blocker": "Delivery PR/current-head gates pending; unrelated feature grammars including Fillet_c and all portable qualification remain unfinished",
+  "publication": "Draft PR518 published; source CI repair in progress",
+  "next_blocker": "Remote current-head CI and actual configured approval remain pending; draft retained; unrelated grammars and portable qualification unfinished",
   "actual_verification": {
-    "training_complete_distance_records": 2,
-    "research_overrides": false,
-    "heldout_complete_distance_records": 2,
-    "circle_controls_parsed": 2,
-    "receipt": "D:/KitRuns/Pending14Decoder20261205/PointDistanceProduction01.Receipt.json",
-    "whole_fillet_graphs": "strictly refused at next unknown reference handle",
+    "receipt": "D:/KitRuns/Pending14Decoder20261205/PointDistanceProduction03.Receipt.json",
     "exit_code": 0,
-    "seconds": 2.6641973,
+    "seconds": 3.3068997,
+    "complete_point_records": 4,
+    "complete_reference_handles": 4,
+    "circle_controls_parsed": 2,
+    "whole_fillet_graphs": "strict refusal at Fillet_c schema 1",
+    "research_overrides": false,
+    "native_executed": false,
     "portable_qualification": false
   },
   "preservation_proof": {
@@ -39,5 +40,14 @@
     "typed_progress": 46
   },
   "implementation_revision": "5886b8f384b2c4e1d92af6c5b0d4a3c904bec51a",
-  "readiness": "Draft; remote CI/current-head configured review and queue acceptance pending; no merge/queue authorization"
+  "readiness": "Draft; remote CI/current-head configured review and queue acceptance pending; no merge/queue authorization",
+  "prior_review": {
+    "head": "610599cc990d61ef24dc27d5c2e55480f03867a4",
+    "state": "COMMENTED",
+    "report": "neutral",
+    "score": "5/5 scoped diff",
+    "findings": 0,
+    "approval_blocker": "PR remains draft",
+    "identity_verified": true
+  }
 }

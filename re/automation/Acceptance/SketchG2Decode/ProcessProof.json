@@ -133,5 +133,52 @@
     "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\BodyFields.py": "f1153064680972f675ac200e1366f9a87a79129dc07a888d383dbe20d4917490",
     "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\Fields.py": "5c8611fd227a13f07dd9d2dd06011cf36689dbb8d52e8c77d7f0a20bbde6d29b",
     "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\PointDistanceRules.py": "b630836f731d0caa2cfe4d1e29050ce1301b92c50c8fbe8cfa45ace648bd01ce"
+  },
+  "original_runtime_revision": "5886b8f384b2c4e1d92af6c5b0d4a3c904bec51a",
+  "ci_naming_repair": {
+    "grammar_changed": false,
+    "declared_rename": "PointDistanceRules to DistanceRules",
+    "ast_equivalence": [
+      {
+        "prior_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/ArrayFields.py",
+        "current_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/ArrayFields.py",
+        "prior_sha256": "4a709fcd3ba2d730af2f705e2fb3f243848cc9140abb67457e21339b9d83c56b",
+        "current_sha256": "ce557b209f6760217e994fb91d873d7b0321e0d6ff12c6771dfbc1a2a6f46a76",
+        "ast_identical_after_declared_rename": true
+      },
+      {
+        "prior_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/Fields.py",
+        "current_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/Fields.py",
+        "prior_sha256": "5c8611fd227a13f07dd9d2dd06011cf36689dbb8d52e8c77d7f0a20bbde6d29b",
+        "current_sha256": "0dd7f1ecb23a692b688d0e5214e3efb05ecb1de97c159311e38c7d58959a1f51",
+        "ast_identical_after_declared_rename": true
+      },
+      {
+        "prior_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/PointDistanceRules.py",
+        "current_path": "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PointDistances/DistanceRules.py",
+        "prior_sha256": "b630836f731d0caa2cfe4d1e29050ce1301b92c50c8fbe8cfa45ace648bd01ce",
+        "current_sha256": "b919f876781699874a392dd743f7b2294675405f22bd5f34442d2fcc4d0bca23",
+        "ast_identical_after_declared_rename": true
+      }
+    ],
+    "real_reader_controls": 4,
+    "complete_point_records": 4,
+    "complete_reference_handles": 4,
+    "circle_controls_parsed": 2,
+    "next_fillet_refusal": "Fillet_c schema 1",
+    "process_exit_code": 0,
+    "process_seconds": 3.3068997,
+    "result_sha256": "774d5a91fdc34a709130157ecfe556662150afb1aa6c1280f04182f66003a980",
+    "source_files": {
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\SketchFields.py": "d7760b115af539f696b1538411420ee66dbfe861014af3204a0a55ae23989ee1",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\SavedLayouts.py": "ac9b2b05436d9865d450e030f8c5592d070050a5e0c1695c4995f086a1b131f2",
+      "src\\convert\\adapters\\solidworks\\Archive\\Resolved\\MakeResolvedCtx.py": "4e0199c8a92ac1c1dc1101617463de74c46d0881fbc0c4848fb2dd3c3270440b",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\ArrayFields.py": "ce557b209f6760217e994fb91d873d7b0321e0d6ff12c6771dfbc1a2a6f46a76",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\BodyFields.py": "f1153064680972f675ac200e1366f9a87a79129dc07a888d383dbe20d4917490",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\DistanceRules.py": "b919f876781699874a392dd743f7b2294675405f22bd5f34442d2fcc4d0bca23",
+      "src\\convert\\adapters\\solidworks\\Archive\\Bodies\\Layouts\\Resolved\\Saved\\PointDistances\\Fields.py": "0dd7f1ecb23a692b688d0e5214e3efb05ecb1de97c159311e38c7d58959a1f51"
+    },
+    "full_64_archive_sdk_repeated": false,
+    "original_64_archive_proof_bound_to": "5886b8f384b2c4e1d92af6c5b0d4a3c904bec51a"
   }
 }

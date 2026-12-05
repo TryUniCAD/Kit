@@ -30,7 +30,7 @@ KRepoRoot = FilePath(__file__).resolve().parents[4]
     HostPlatform != "win32" or not KCorpusChoice,
     reason="preserved Windows catalogue corpus is not configured",
 )
-def CheckPointDistanceArchives(TmpPath: FilePath) -> None:
+def CheckDistances(TmpPath: FilePath) -> None:
     assert KCorpusChoice == "retained-programmes"
     assert all(RunPath.is_dir() for RunPath in KCorpusRoots)
     StageBaseline(KRepoRoot, TmpPath / "BaselineSource", Revision=KBaselineRev)

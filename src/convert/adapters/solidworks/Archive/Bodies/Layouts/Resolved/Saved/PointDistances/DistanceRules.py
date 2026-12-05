@@ -2,7 +2,7 @@ from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 
 # saved distance records need the measured source generation before any new body bytes are read
-def PointDistanceRules(FieldsValue: tuple[NativeField, ...]) -> tuple[NativeField, ...]:
+def DistanceRules(FieldsValue: tuple[NativeField, ...]) -> tuple[NativeField, ...]:
     return (
         NativeField(
             "Branch",

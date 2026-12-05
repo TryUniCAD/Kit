@@ -1,10 +1,10 @@
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PointDistances.PointDistanceRules import (
-    PointDistanceRules,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PointDistances.DistanceRules import (
+    DistanceRules,
 )
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # counted dimension arrays admit only the concrete class exercised by the preserved controls
-KPointDistanceArray = PointDistanceRules(
+KPointDistanceArray = DistanceRules(
     (
         NativeField("Node", "d", "sgValG2Dim"),
         NativeField(

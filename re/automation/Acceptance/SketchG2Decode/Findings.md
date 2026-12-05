@@ -86,3 +86,10 @@ The fresh pinned-baseline/candidate SDK comparison covered 64 authenticated inpu
 Raw final seal: `D:/KitRuns/PointDistancePreservation20261205/FinalPreservationReceipt.json`, SHA-256 `f15967b003f2b57472429c50389f23d8f48db6448e9aae50b88dec919b22446a`. The initial combined command remains exit 1 / 103.3928072 seconds; both SDK stages and all equality checks had completed before the fixture diagnostic assertion failed. Final sealing checked exact SDK source fingerprints and original database/result hashes without redecoding. `ProcessProof.json` contains scrubbed publication evidence and the full failure sequence.
 
 No capture, native API call, store mutation, status normalization or portable qualification occurred. All fourteen source cases remain unresolved. The inherited/common unsupported branches, cold route, other generations/classes and non-null planes still refuse. Static independent review of the seven production paths and the handle alias reported no actionable finding; it was not execution or broad semantic acceptance.
+
+
+## CI metadata repair
+
+The CI naming repair renames only the helper and its module from `PointDistanceRules` to `DistanceRules`; a syntax-tree comparison verifies that declared substitution against runtime `5886b8f384b2c4e1d92af6c5b0d4a3c904bec51a`. A fresh real reader process then repeated all four training and held-out controls: both circles parsed, four point-distance records and four reference handles completed, and both fillets retained the next `Fillet_c` refusal. The 64-archive preservation proof remains bound to the earlier runtime and was not rerun or relabelled.
+
+The unchanged planning generator rebuilt all nineteen views from exact committed LF input blobs with process-local UTF-8 enabled. Its check passed. Only four generated files differed; three inherited/current source hashes were stale. The fixture-formatted Links input is 156951 bytes, below the unchanged 160000-byte limit. The remote generated-budget check remains required and was not executed locally.
