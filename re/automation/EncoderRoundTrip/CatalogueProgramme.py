@@ -233,7 +233,7 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
         if not (pause or stop) and not 1 <= plan["chunk_seconds"] <= 3600:
             raise ValueError("saved chunk target leaves insufficient native drain time")
         plan_hash = sha256(plan_bytes)
-        if plan.get("schema") != 1 or plan.get("source_root") != str(root) or plan.get("source_revision") != revision(root):
+        if plan.get("schema") != 1 or plan.get("source_root") != str(root):
             raise ValueError("catalogue programme requires its original pinned checkout")
         if pause or stop:
             action = "stop" if stop else "pause"
@@ -245,6 +245,8 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                 "status": "stopping" if requested_action(directory) == "stop" else "pausing",
                 "directory": str(directory),
             }
+        if plan.get("source_revision") != revision(root):
+            raise ValueError("catalogue programme requires its original pinned checkout")
         previous = latest_result(directory, plan_hash)
         if previous is not None and previous.get("status") in {"completed", "stopped"}:
             return previous

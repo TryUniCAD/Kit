@@ -44,3 +44,9 @@ It did not launch an empty third native chunk.
 These observations establish the recorded controller and native capture behavior, not portable completeness or conversion acceptance.
 The [source-bound run record](../../../../../re/automation/Acceptance/SolidworksCatalogue20261204/FreshRun.json) retains the original chunk receipts and report digests.
 The full ledger and native observations remain in the recorded local output directory.
+
+## Controls after checkout changes
+
+Pause and stop continue to validate the saved plan schema and source-root identity, then write their drain markers even if that checkout has advanced to another Git revision. They do not execute another chunk or rewrite the saved source pin. Start, resume and automatic chunk continuation retain exact revision enforcement.
+
+Three real-process integration checks passed locally: pause after a real Git commit transition, stop after that transition, and existing exhausted-work settlement. Both control cases verify the unchanged saved plan, the native-catalogue pause marker, refusal to resume at the changed revision and absence of a new chunk log. No CAD application was launched and native acceptance was not repeated. Current-head CI, configured review and merge-queue acceptance remain required. See [the revision-drift gotcha](../../../../Gotchas/Research/Workers/SolidWorks/Verification/ProgrammeControlRevisionDrift.md).
