@@ -142,6 +142,7 @@ from convert.adapters.solidworks.Container.Format import (
     SOLID_BODY_FEATURE_TYPES as SolidBodyFeatureTypes,
     SUFFIX_BY_FORMAT_ID as SuffixByFormatId,
 )
+from convert.adapters.solidworks.Core.Extrusion.ReadEndMode import ReadEndMode
 from convert.adapters.solidworks.Core.FeatureKindByNative import KFeatureKindByNative
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BuildRevolve import BuildRevolve as BuildRevolve
@@ -3915,18 +3916,11 @@ def BuildExtrude(Operation: NativeOperation | None) -> ExtrusionFeature | None:
                 reversed=True,
             )
         return None
+    EndMode = ReadEndMode(Operation.termination_code)
     return ExtrusionFeature(
         length=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm"),
-        end_condition=(
-            ExtrusionEndCondition.BLIND
-            if Operation.termination_code == 0
-            else (
-                ExtrusionEndCondition.MID_PLANE
-                if Operation.termination_code == 6
-                else f"native:{Operation.termination_code}"
-            )
-        ),
-        symmetric=Operation.termination_code == 6,
+        end_condition=EndMode,
+        symmetric=EndMode == ExtrusionEndCondition.MID_PLANE,
         offset=(
             ParamValue(Operation.start_offset_mm, ValueKind.LENGTH, "mm")
             if Operation.start_offset_mm is not None
