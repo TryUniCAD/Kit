@@ -61,11 +61,15 @@ def main(argv=None):
         supplied = {value.partition("=")[0] for value in arguments}
         catalogue_mode = not supplied.intersection({"--source", "--template", "--depth-mm", "--retry-from"})
         repair = None
+        saved = None
         if options.codex_repair:
             from GapRepair.Run import read_profile
             repair = read_profile(options.codex_repair)
             if not catalogue_mode or options.pause or options.stop:
                 raise ValueError("specify the repair profile when starting a catalogue or replaying saved results")
+        elif catalogue_mode and not (options.pause or options.stop) and (options.repair_saved or not options.resume):
+            from GapRepair.Host import standing_profile
+            repair, saved = standing_profile()
         if options.repair_saved:
             if repair is None or options.directory is None or options.pause or options.stop or arguments:
                 raise ValueError("--repair-saved requires --codex-repair and a new --directory")
@@ -108,7 +112,8 @@ def main(argv=None):
             from EncoderRoundTrip.CatalogueProgramme import main as catalogue_programme
             result = catalogue_programme(root, options.directory, options.chunk_seconds, arguments,
                                          options.resume, options.pause, options.stop,
-                                         chunk_cases=options.chunk_cases, native_defaults=not options.offline, repair=repair)
+                                         chunk_cases=options.chunk_cases, native_defaults=not options.offline,
+                                         repair=repair, saved_catalogue=saved)
             print(json.dumps(result, sort_keys=True))
             return 1 if result["status"] == "failed" else 2 if result["status"] == "blocked" else 0
         return invoke(root, arguments)

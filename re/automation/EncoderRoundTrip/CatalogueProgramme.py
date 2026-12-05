@@ -293,16 +293,27 @@ def recover_unsealed_chunk(directory, plan_hash, previous):
     return record
 
 
-def repair_saved_chunk(root, directory, plan, record):
+def repair_directory(directory, plan):
+    if "saved_catalogue" not in plan:
+        return directory / "CodexRepair"
+    from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
+    shared = CheckComponents(directory.parent / "SavedCatalogueRepairs" / plan["saved_catalogue"]["sha256"])
+    shared.mkdir(parents=True, mode=0o700, exist_ok=True)
+    return shared
+
+
+def repair_saved_chunk(root, directory, plan, record, *, seed=False):
     profile = plan.get("codex_repair")
     if not profile or not record or not record.get("catalogue_result_sha256"):
         return None
     from GapRepair.Run import process
+    source = Path(plan["saved_catalogue"]["path"]) if seed else directory / record["catalogue_result"]
+    store = source.parent / "Store" if seed else directory / "Catalogue" / "Store"
+    output = repair_directory(directory, plan)
     try:
         result = process(
-            root, directory / record["catalogue_result"], record["catalogue_result_sha256"],
-            profile, directory / "CodexRepair", plan["source_revision"], lambda: requested_action(directory),
-            store=directory / "Catalogue" / "Store",
+            root, source, record["catalogue_result_sha256"], profile, output,
+            plan["source_revision"], lambda: requested_action(directory), store=store,
         )
     except InterruptedError:
         action = requested_action(directory)
@@ -310,8 +321,15 @@ def repair_saved_chunk(root, directory, plan, record):
             raise
         state = {**record, "status": "stopped" if action == "stop" else "paused"}
     else:
+        local = directory / "CodexRepair"
+        if local != output:
+            local.mkdir(mode=0o700, exist_ok=True)
+            write_private(local / "Result.json", {**result, "evidence_directory": str(output)})
         if result["offline_finished"]:
-            write_private(directory / RESULT, record)
+            if seed:
+                write_private(directory / "SavedCatalogueChecked.json", record)
+            else:
+                write_private(directory / RESULT, record)
             return None
         state = {**record, "status": "blocked", "repair_waiting": True,
                  "repair_report": str(directory / "CodexRepair" / "Result.json")}
@@ -319,7 +337,7 @@ def repair_saved_chunk(root, directory, plan, record):
     return state
 
 
-def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None):
+def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None, saved_catalogue=None):
     root = Path(root).resolve(strict=True)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
@@ -353,6 +371,9 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             }
             if repair is not None:
                 plan["codex_repair"] = repair
+            if saved_catalogue is not None:
+                from GapRepair.Host import pin_saved_catalogue
+                plan["saved_catalogue"] = pin_saved_catalogue(saved_catalogue)
             write_private(plan_path, plan)
         plan_bytes = plan_path.read_bytes()
         plan = json.loads(plan_bytes)
@@ -398,6 +419,19 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                 if previous["status"] in {"completed", "stopped"}:
                     return previous
         request_path.unlink(missing_ok=True)
+        if plan.get("saved_catalogue"):
+            seed_record = {"plan_sha256": plan_hash, "seed_waiting": True,
+                           "catalogue_result_sha256": plan["saved_catalogue"]["sha256"]}
+            checked = directory / "SavedCatalogueChecked.json"
+            if checked.exists():
+                if read(checked) != seed_record:
+                    raise ValueError("prior catalogue repair belongs to a different plan")
+            else:
+                waiting = repair_saved_chunk(root, directory, plan, seed_record, seed=True)
+                if waiting:
+                    return waiting
+            if previous and previous.get("seed_waiting"):
+                previous = None
         if previous and plan.get("codex_repair"):
             waiting = repair_saved_chunk(root, directory, plan, previous)
             if waiting:

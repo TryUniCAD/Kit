@@ -27,8 +27,8 @@ def read_profile(path):
 def validate_profile(profile):
     if set(profile) != {"image", "modules", "guidance", "max_calls"}:
         raise ValueError("repair profile requires image, modules, guidance and max_calls")
-    if not isinstance(profile["image"], str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", profile["image"]):
-        raise ValueError("pin a local qualification image by ID")
+    if not isinstance(profile["image"], str) or not re.fullmatch(r"(?:auto|sha256:[0-9a-f]{64})", profile["image"]):
+        raise ValueError("use auto or a pinned local qualification image ID")
     modules = profile["modules"]
     if (not isinstance(modules, list) or not 1 <= len(modules) <= 12 or
             not all(isinstance(module, str) for module in modules) or len(set(modules)) != len(modules)):
@@ -85,6 +85,24 @@ def process(root, catalogue, report_hash, profile, directory, base, stop, *, sto
         os.close(descriptor)
 
 
+def qualification_image(root, base, setting, scope):
+    from GapRepair.Provision import provision, ProvisionError
+    if setting == "auto":
+        try:
+            return provision(root, base, scope / "Runtime.json"), None
+        except ProvisionError as error:
+            return None, {"status": error.status, "message": str(error)}
+    try:
+        image = subprocess.check_output(
+            ["docker", "image", "inspect", "--format", "{{.Id}}", setting], text=True, timeout=30
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        return None, {"status": "offline_runtime_unavailable", "message": "the pinned Docker image is unavailable"}
+    if image != setting:
+        return None, {"status": "image_mismatch", "message": "the inspected image differs from the profile"}
+    return image, None
+
+
 def run_locked(root, catalogue, report_hash, profile, directory, base, stop, store):
     report = parse_metadata(pinned_file(catalogue, report_hash))
     if report.get("samples"):
@@ -98,6 +116,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
     counts = {}
     originals = approved_sources(root, base, profile) if groups else {}
     runtime = None
+    runtime_error = None
     provider_failed = False
     calls = sum(1 for pattern in ("*/Request.json", "*/Retry-*/Request.json") for _ in scope.glob(pattern))
     priority = {"native_source_comparison_mismatch": 0, "uninterpreted_native_code": 1,
@@ -135,17 +154,10 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             if calls >= profile["max_calls"]:
                 counts[key] = "call_budget_exhausted"
                 continue
-            if runtime is None:
-                try:
-                    image = subprocess.check_output(
-                        ["docker", "image", "inspect", "--format", "{{.Id}}", profile["image"]],
-                        text=True, timeout=30,
-                    ).strip()
-                    runtime = "ready" if image == profile["image"] else "image_mismatch"
-                except (OSError, subprocess.SubprocessError):
-                    runtime = "offline_runtime_unavailable"
-            if runtime != "ready":
-                counts[key] = runtime
+            if runtime is None and runtime_error is None:
+                runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
+            if runtime_error:
+                counts[key] = runtime_error["status"]
                 continue
             write_private(request, {"base": base, "rule": key, "catalogue_sha256": report_hash,
                                     "max_calls": profile["max_calls"]})
@@ -165,19 +177,26 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             provider_failed = True
         if status == "candidate":
             sources = replacements(proposal["sources"], originals)
-            seal = sha256(json_bytes([reader, group, proposal, report_hash]))
+            if runtime is None and runtime_error is None:
+                runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
+            if runtime_error:
+                counts[key] = runtime_error["status"]
+                continue
+            seal = sha256(json_bytes([reader, group, proposal, report_hash, runtime]))
             receipt = CheckComponents(folder / ("Offline-" + seal + ".json"))
             if not receipt.exists():
-                result = verify_group(key, group, cases, store, sources, profile["image"], base, stop)
+                result = verify_group(key, group, cases, store, sources, runtime, base, stop)
+                result["image"] = runtime
                 write_private(receipt, result)
             status = json.loads(receipt.read_bytes())["status"]
             if status not in {"offline_candidate", "needs_evidence", "refuted"}:
                 raise ValueError("unrecognized saved offline replay status")
         counts[key] = status
     result = {"catalogue_sha256": report_hash, "groups": counts, "reserved_calls": calls,
+              "qualification_image": runtime, "runtime_error": runtime_error,
               "native_acceptance": "not_established",
               "offline_finished": not any(status in {"provider_failed", "provider_unavailable", "offline_runtime_unavailable",
-                  "image_mismatch", "call_budget_exhausted",
+                  "offline_runtime_provision_failed", "image_mismatch", "call_budget_exhausted",
                   "interrupted_provider_request"} for status in counts.values())}
     pinned_file(catalogue, report_hash)
     write_private(directory / "Result.json", result)

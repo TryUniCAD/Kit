@@ -416,9 +416,7 @@ See the [offline replay change](../Changes/Research/Readers/Catalogue/CatalogueO
 ## Request Codex repairs for saved SOLIDWORKS cases
 
 Enable the optional repair step when running the SOLIDWORKS catalogue research programme.
-Use a trusted checkout, an authenticated Codex CLI, and Docker with a locally installed qualification image.
-The image needs Python and the SDK runtime dependencies.
-Use the immutable image ID. See [qualification image requirements](../Gotchas/Ci/Dependencies/CodecQualificationRuntime.md).
+Use a trusted checkout, an authenticated Codex CLI and a Linux Docker engine. Use an immutable local qualification image ID or set `image` to `auto`. Automatic preparation uses uv, the checkout's locked Linux wheels and the digest-pinned base image on the first eligible gap. Package downloads need network access. The candidate itself runs offline. See [qualification image requirements](../Gotchas/Ci/Dependencies/CodecQualificationRuntime.md).
 
 Create a JSON profile with four fields.
 Use `image` for the immutable image ID and `modules` for the tracked SOLIDWORKS adapter files Codex can change.
@@ -426,6 +424,10 @@ Use `guidance` for approved format evidence and `max_calls` for the permitted nu
 Include only guidance and source modules that you can send to the provider.
 To reuse the profile for new catalogue runs, set the SOLIDWORKS preset option
 `--codex-repair` to its absolute path. The programme saves the profile with its run plan.
+
+For unattended native runs, save the profile once as `~/.kit/desktop/SolidWorksRepair.json`. A scheduler can instead set `KIT_SOLIDWORKS_REPAIR_PROFILE` to its absolute path. An explicit `--codex-repair` overrides both. An unconfigured host retains the existing catalogue behavior.
+
+To pick up a parked run before allocating another native batch, add `"saved_catalogue": "/absolute/path/to/Catalogue/CatalogueResult.json"` to the standing profile. Keep the report beside its original `Store`. The normal `kit run solidworks` command pins the report at startup and processes the saved cases first. Runs under the same output parent share the saved report's repair evidence and cumulative budget for an identical revision and profile. Each programme has its own `CodexRepair/Result.json` pointing to the shared evidence. A plain `--resume` uses that programme's saved authorization. To increase a parked programme's budget, pass the explicit four-field profile with the increased limit and `--resume`.
 
 Choose a new output directory outside the research checkout.
 Start a catalogue programme with the profile.
