@@ -29,3 +29,9 @@ The shared process compatibility run passed 158 checks in 214.56 seconds. A fina
 See the [interop gotcha](../../../Gotchas/Research/Workers/SolidWorks/Transforms/MoveSelectionDocumentClass.md).
 
 Official API contracts: [InsertMoveCopyBody2](https://help.solidworks.com/2022/English/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.IFeatureManager~InsertMoveCopyBody2.html), [transform type](https://help.solidworks.com/2025/english/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.IMoveCopyBodyFeatureData~TransformType.html), and [transform enumeration](https://help.solidworks.com/2026/English/api/swconst/SolidWorks.Interop.swconst~SolidWorks.Interop.swconst.swMoveCopyBodyFeatureTransformType_e.html).
+
+## Delivery provenance
+
+PR509 applies only the move-body task onto the remote inward-shell builder dependency. Original native qualification remains bound to composed source00e5c6; this different delivery revision has no fresh native acceptance. Current delivery process verification and remote review remain pending. Full delivery ownership metadata is retained in `re/automation/Acceptance/CatalogueMoveBody/DeliveryTask.json`.
+
+The delivery also records [canonical planning source pins](../../../Gotchas/Research/Planning/Provenance/CanonicalPlanningSourcePins.md) and [planning claim source limits](../../../Gotchas/Research/Planning/Provenance/PlanningClaimSourceBudget.md). These repairs retain the existing review limits and strict reconstruction rules.

@@ -1689,3 +1689,5 @@ Status: process-verified candidate awaiting root-owned native qualification. Sha
 Rotation, copying, other translation axes, portable semantics, writing and complete parent acceptance remain unfinished.
 
 Delivery integration: `codex/catalogue-move-body-delivery` applies only this task onto its existing remote dependency. Original measured source and process receipts remain distinct from delivery source. Current delivery checks/publication/review remain pending.
+
+The full delivery task/scope metadata is retained in `re/automation/Acceptance/CatalogueMoveBody/DeliveryTask.json`; the planning cross-link is concise to remain fully reviewable under the unchanged per-source size guard. Delivery is PR509.
