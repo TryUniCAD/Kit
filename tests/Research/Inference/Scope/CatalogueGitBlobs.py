@@ -32,8 +32,7 @@ def ReadSdkBlobs(RepoRoot: FilePath, Revision: str) -> dict[str, bytes]:
             assert ModeValue in {"100644", "100755"} and KindValue == "blob"
             Entries.append((PathBytes.decode("utf-8"), ObjectPin))
     Requests = b"".join(
-        (Revision + ":" + PathText + "\n").encode("utf-8")
-        for PathText, _ in Entries
+        (Revision + ":" + PathText + "\n").encode("utf-8") for PathText, _ in Entries
     )
     BlobBytes = RunProcess(
         ["git", "cat-file", "--batch"],
