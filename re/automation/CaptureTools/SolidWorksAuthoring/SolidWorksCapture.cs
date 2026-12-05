@@ -311,7 +311,8 @@ public sealed partial class SolidWorksCapture
     }
     static void AppendOpenRecord(string directory, string line)
     {
-        string path=Path.Combine(Path.GetFullPath(directory),"open-attempts.jsonl");
+        string root=Path.GetFullPath(directory);
+        string path=root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar+"open-attempts.jsonl";
         string key;
         using(var hash=SHA256.Create())
             key=BitConverter.ToString(hash.ComputeHash(Utf8.GetBytes(path.ToUpperInvariant()))).Replace("-","");
@@ -340,7 +341,7 @@ public sealed partial class SolidWorksCapture
         catch(Exception telemetry) {
             if(primary!=null) throw new AggregateException("Open attempt and telemetry both failed",primary,telemetry);
             try { if(closeOpened!=null) closeOpened(); }
-            catch(Exception cleanup) { throw new AggregateException("Open telemetry and document cleanup both failed",telemetry,cleanup); }
+            catch(Exception cleanup) when (IsDocumentCleanupFailure(cleanup)) { throw new AggregateException("Open telemetry and document cleanup both failed",telemetry,cleanup); }
             throw;
         }
     }

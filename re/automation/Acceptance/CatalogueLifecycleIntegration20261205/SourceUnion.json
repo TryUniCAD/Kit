@@ -459,5 +459,28 @@
   "CurrentHeadCi": "pending",
   "ConfiguredReview": "pending",
   "MergeQueueAcceptance": "required; not run",
-  "NativeAcceptance": "not repeated; historical receipts retain their original source pins"
+  "NativeAcceptance": "not repeated; historical receipts retain their original source pins",
+  "ScopedRepairs": [
+    {
+      "SourceHead": "9cf50c4b3fcb9e9b6ab10e1cf30ed6ea9bf917d0",
+      "FailedJob": 145859297355,
+      "Rules": {
+        "cs/catch-of-all-exceptions": 3,
+        "cs/path-combine": 1
+      },
+      "Changes": [
+        "Limit ordinary native document cleanup recovery to explicit COM, validation and filesystem exception families; unexpected runtime failures propagate",
+        "Limit console diagnostic fallback to IOException and ObjectDisposedException",
+        "Compose the normalized telemetry directory with the fixed relative filename while preserving filesystem roots and mutex identity"
+      ],
+      "Verification": "fresh exact-head remote C# scan and existing compiler/process compatibility required; no local unit tests or native oracle"
+    }
+  ],
+  "RepairSourceSha256": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs": "7e2b9ac889ea02c5ef932f41aa1592559cc68ef1ef550c570216b668f071c665",
+    "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs": "8c0d769d3ad2ad6a6958641963c0b518ff1c36fc2e9bd45976de4938f2b0552b"
+  },
+  "AdditionalRepairPaths": [
+    "Documentation/Gotchas/Ci/Analysis/FixedPathComponentsStillTriggerCombine.md"
+  ]
 }
