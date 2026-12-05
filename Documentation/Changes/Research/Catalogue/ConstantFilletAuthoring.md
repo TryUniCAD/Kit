@@ -1,39 +1,49 @@
 # Bounded constant-radius fillet authoring
 
-The research recipe compiler now generates a typed constant-radius fillet on the
+The research recipe compiler generates a typed constant-radius fillet on the
 unique maximum-width/depth vertical edge of the written block seed. Native
-selection derives endpoints from the semantic seed, requires one straight-edge
-match and refuses missing or ambiguous matches. It does not use document edge IDs.
+selection derives endpoints from semantic seed dimensions, requires exactly one
+straight-edge match, and refuses missing or ambiguous matches. It uses no
+captured edge IDs. The seed retains its written body and driving dimension names.
 
-The candidate is restricted to XY, positive seed direction, circular symmetric
-profile and radius 0.5 through 5 mm. Baseline radius 2 mm has the written 3 mm edit.
+The supported research subset is XY, positive seed direction, circular symmetric
+profile and radius 0.5 through 5 mm. Baseline 2 mm has the written 3 mm edit.
 Inch display and tangent propagation off are explicit variants. Curvature-continuous
-profile and all other domains remain refused. The family remains in qualification
-mode while measured boundary controls are pending; discovery admission is not claimed.
+profile and other domains remain refused. The family stays qualification-only;
+this PR stacks on [reserved-mode reporting #491](https://github.com/TryUniCAD/Kit/pull/491).
 
-The shared owned capture lifecycle saves the baseline, reopens in a fresh process,
-edits and restores the typed radius, saves variants and reopens every archive.
-Readback checks feature health, dependency, selected edge geometry, typed profile
-and propagation options, and radius binding. Independent square-minus-quarter-disc
-moments predict solid volume, centre of mass and bounds.
+Use an explicit fillet case file in qualification mode. The shared owned capture
+lifecycle saves the baseline, reads it in a fresh owner, edits/restores the typed
+radius, and retains variant/archive readback. The strict verifier checks feature
+health, selected semantic edge, native flags, seed/body names, driving values and
+independent square-minus-quarter-disc volume/centroid/bounds predictions.
+See [the scoped contract](../../../../re/automation/Acceptance/CatalogueFillet/README.md).
 
-Use the supported catalogue preparation/capture pipeline with an explicit fillet
-case in qualification mode. Follow [the scoped contract](../../../../re/automation/Acceptance/CatalogueFillet/README.md)
-for source identity, proposed cases, dependencies and pending evidence.
-The compiler/selector and planner/registry/refusal subset passed all 80 checks in
-121.77 seconds without starting an application. Exact source hashes and setup
-error receipts are retained in the scoped contract. No native
-measurement, decoder completeness or production conversion acceptance is claimed.
+The native owner measured exact composed source
+`427d7c5c1578ffb8bf5a9366ef1996fe2d9201f1`: four native-verified cases,
+20 saved archives and 48 witnesses. All eight owned exits were planned force
+stops under the retained desktop protocol; zero were graceful exits. This binds
+the measured composition, not the entire standalone branch runtime or ordinary
+exit protocol. All four decoder outcomes remain unresolved; the programme exited
+2 with coverage incomplete. No discovery admission, portable completeness or
+production conversion acceptance is claimed.
+[Exact measured scope and all hashes](../../../../re/automation/Acceptance/CatalogueFillet/NativeEvidence.md)
+retain the 20 nonmatching reader-name findings and every remaining requirement.
 
-The subsequent compiler-dependency repair removed the initially added constants
-assembly reference. A new full compiler/selector process passed in 2.82 seconds,
-confirmed the four API constants against reflection-only installed enum metadata,
-and retained a compiler reference roster with no `swconst` runtime dependency.
-The original 80-check source receipt and failed metadata-publication attempts
-remain separate. Native measurements remain pending.
+Historical source-specific process evidence includes 80 compiler/planner/registry/
+refusal checks in 121.77 seconds, followed by full compiler/selector passes in
+2.82 and 2.92 seconds after the dependency and seed-contract repairs. Those
+receipts retain setup, serialization and compiler failures separately. The
+constants repair confirms installed public enum metadata while retaining no
+constants assembly runtime reference.
 
-The fillet path also assigns and verifies the written seed body/dimension names,
-with fully defined XY rectangle geometry, driving values and positive-Z height
-readback across all observations. Other recipes retain their shared seed behavior.
-The full compiler/selector process passed in 2.92 seconds after that repair;
-native readback remains pending, so these assertions are not claimed as measured.
+The [compiler dependency gotcha](../../../Gotchas/Research/Authoring/FilletCompilerConstants.md),
+[selection gotcha](../../../Gotchas/Research/Authoring/FilletTopologySelection.md) and
+[programme preparation boundary](../../../Gotchas/Research/Authoring/ProgrammePlanningBoundary.md)
+record the observed limitations and supported workarounds.
+
+
+The explicitly stacked prerequisite graph passed all 22 relevant planner,
+controller, registry and native compiler/selector integration checks in 121.07
+seconds. [The sparse-import gotcha](../../../Gotchas/Research/Authoring/SparseSharedImports.md)
+retains the initial setup failure and durable worktree-only correction.

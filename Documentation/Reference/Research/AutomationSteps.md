@@ -1655,4 +1655,6 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 Task `A08c-FilletConstant` is active, owned by Codex on `codex/catalogue-fillet-builder`.
 Its delivery is [PR #492](https://github.com/TryUniCAD/Kit/pull/492). Scope/dependencies/exit are recorded in
 [the bounded fillet contract](../../../re/automation/Acceptance/CatalogueFillet/README.md).
-Native proof awaits the shared oracle owner; no new supported production boundary is claimed.
+The native owner measured four cases/20 archives/48 witnesses on composed source427
+with eight planned owned force stops and zero graceful exits. All four decodes remain
+unresolved; current-head CI/review remain required. No discovery or production boundary is claimed.

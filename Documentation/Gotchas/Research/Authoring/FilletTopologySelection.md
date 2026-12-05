@@ -13,9 +13,3 @@ Display-unit changes do not change the metre-valued API coordinates. The explici
 
 [The scoped contract](../../../../re/automation/Acceptance/CatalogueFillet/README.md)
 retains pending native proof and the unsupported profile/domain boundaries.
-
-A separate compiler-provenance trap is adding an external constants assembly when
-capture identity pins only executable and primary interop bytes. Even compile-time
-enum values can then change without invalidating the capture cache. The builder
-uses explicit named API constants and the existing primary interop reference;
-it adds no third external runtime/compiler dependency.

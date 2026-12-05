@@ -18,7 +18,7 @@ reversed/order-independent edges, half-tolerance and twice-tolerance offsets,
 zero matches, duplicate matches and two near-coincident eligible edges.
 The proposed bounded radius domain is 0.5 through 5 mm; baseline 2 mm and written
 edit 3 mm are included. This domain is geometrically interior to the 20 mm minimum
-cross-section extent. Native legality and readback remain unverified until measured.
+cross-section extent. The bounded native roster is measured below; broader legality is not inferred.
 Only XY and positive seed extrusion are proposed. Inch display and tangent
 propagation off are explicit variants. Curvature-continuous profile is refused.
 No automatic discovery admission is claimed before revision-bound native proof.
@@ -39,11 +39,13 @@ Exit requires exact-source compiler/process checks, selector ambiguity/missing-e
 refusal, held-out radius controls, native author/save/edit/restore/fresh-reopen
 readback with independent volume and centre-of-mass predictions, complete shared
 capture verification, current-head remote CI and configured review approval.
-No oracle window has been granted. No native evidence, decoder resolution,
-portable qualification, or production conversion acceptance is claimed.
+The native owner measured the bounded four-case roster on composed source427.
+[NativeEvidence.md](NativeEvidence.md) binds that research-only desktop evidence.
+No decoder resolution, discovery admission, portable qualification or production
+conversion acceptance is claimed.
 Original captures and the existing 62-case cohort remain immutable.
 
-## Process evidence and proposed native roster
+## Process evidence and measured native roster
 
 At source `4962516b0b49cef6925412f3172b9631084fa64d`, the full-source native interop compiler and source-independent selector boundary
 passed without starting an application. The complete bounded compiler/registry/
@@ -54,8 +56,8 @@ Git's LF representation before the complete subset; no shared Git setting change
 
 [Cases.json](Cases.json) proposes radius 0.5 and 5 mm boundary controls, the written
 2 mm baseline/3 mm edit, and a 2.75 mm held-out radius. Each requests the shared
-baseline/edit/restore/inch/tangent-off save/reopen lifecycle. These are proposed
-measurements, not passing native evidence. Unsupported finite-domain, orientation
+baseline/edit/restore/inch/tangent-off save/reopen lifecycle. [NativeEvidence.md](NativeEvidence.md) records the exact composed-source
+measurements and planned force-stop attestation. Unsupported finite-domain, orientation
 and curvature-profile controls already refuse through the compiler process.
 
 The native host file is `C:/Users/jdhar/.kit/desktop/SolidWorksTrialProgrammeHost.json`
@@ -79,7 +81,7 @@ selector process passed in 2.82 seconds. [EnumMetadata.json](EnumMetadata.json)
 retains version 34.4.1.1011, the external metadata hash and compiled reference
 roster without swconst. [EnumRepairProof.json](EnumRepairProof.json) retains exact
 sources and the two failed receipt-publication attempts. The previous 80-check receipt remains historical
-and is not relabeled as verification of this repair. Native proof remains pending.
+and is not relabeled as verification of this repair. Native evidence is bound only to the composed-source desktop protocol below.
 
 The named API constants are traceable to these authoritative enum contracts;
 the exact installed public metadata receipt separately establishes numeric values:
@@ -99,4 +101,18 @@ dimensions and exact values, the blind non-thin positive-Z seed extrusion, and
 the named solid body in every baseline/edit/restore/reopen observation.
 [SeedContractProof.json](SeedContractProof.json) retains the full compiler/selector
 pass in 2.92 seconds and the initial compiler shadowing failure. This proves the
-component compiles; native seed/name/property readback still awaits measurement.
+component compiles; the composed-source native seed/name/property audit is recorded below.
+
+
+## Combined prerequisite
+
+PR #492 explicitly stacks on the current accepted source of PR #491. Combined
+planner expectations preserve fillet qualification-only routing and the existing
+qualification/holdout reservations. The bounded combined process proof is recorded
+separately; the measured native composition is not rewritten or relabeled.
+
+[CombinedProof.json](CombinedProof.json) records the exact 22-case integration
+pass in 121.07 seconds, including qualification-only fillet routing, legacy mode
+reservation/refusal, controller status propagation and the actual native interop
+compiler/selector. Its setup and stale-fixture failures are retained explicitly.
+No native or decoder process was launched by this combined check.

@@ -614,5 +614,5 @@ Select it through an explicit `--authoring-cases` file with
 bounded circular symmetric XY block-edge contract; unsupported orientations,
 radii and curvature-continuous profile fail before native scheduling.
 See [the scoped contract](../../re/automation/Acceptance/CatalogueFillet/README.md)
-for the proposed cases and pending native proof. Compiler success does not admit
+for the measured composed-source desktop scope and remaining limits. Compiler success does not admit
 this family into discovery or establish conversion acceptance.
