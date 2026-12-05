@@ -21,7 +21,7 @@ def StageBaseline(RepoRoot: FilePath, TargetRoot: FilePath) -> None:
         TargetPath.parent.mkdir(parents=True, exist_ok=True)
         assert TargetPath.write_bytes(Content) == len(Content)
         SourcePins[Relative] = HashBytes(Content).hexdigest()
-    (TargetRoot / ".SdkBaseline.json").write_text(
+    _ = (TargetRoot / ".SdkBaseline.json").write_text(
         EncodeJson(
             {
                 "revision": KBaselineRev,
