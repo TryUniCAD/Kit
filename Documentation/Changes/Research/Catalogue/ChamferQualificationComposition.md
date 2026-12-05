@@ -23,3 +23,7 @@ All eight owners use planned observed force stops, not graceful native exits. Au
 This separate delivery includes the approved final runtime metadata from PR496 at `024a053702ec3cbeb8a2f10a6baa28fef8f81148`; its 5651 runtime/input hashes equal the executed base4c. Native observations remain bound to source0309. The 16 Exploded Views19 nonmatches and raw uninterpreted metadata remain retained. A separate decoder task investigates projection applicability; this evidence does not discard findings or claim they are resolved.
 
 The installed global default was not changed. Future work must use an explicit approved source and unused directory, preserve historical reader roots and never resume an old source-pinned plan or recapture its settled cases. Discovery promotion, wider unmeasured geometry and portable CAD success remain unfinished.
+
+## Stack conflict repair
+
+The delivery now incorporates programme integration base `28c81c8b55f8a66097140d5c39d83d046505ddeb`. Its squash commits conflicted with the already composed chamfer additions. The resolution retains those additions and the shared fillet/recovery runtime. Runtime and process-proof paths remain byte-identical to the previous delivery head; historical native receipts remain unchanged. Planning views are regenerated from their source register. This repair does not repeat native qualification or extend its acceptance claim. Current-head CI, configured review and native queue acceptance remain required before merging.
