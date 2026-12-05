@@ -53,6 +53,8 @@ def CheckVariants(TmpPath: FilePath, RecipeKey: str) -> None:
     assert Process.returncode == 0, Process.stderr
     Program = DecodeJson(Process.stdout)["options"]["program"]
     Expected = {"units-inch"}
+    if RecipeKey == "hole-simple":
+        Expected.add("through-all")
     if RecipeKey == "fillet-constant":
         Expected.add("tangent-chain-off")
     if RecipeKey.startswith("extrude-"):

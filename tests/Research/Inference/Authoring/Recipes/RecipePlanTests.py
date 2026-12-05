@@ -25,7 +25,12 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
     Samples = [Entry["case"] for Entry in PlanValue["samples"].values()]
     Expected = {
         "discovery": {"P01", "P03", "P04"},
-        "qualification": {"P02", "fillet-constant", "chamfer-angle-distance"},
+        "qualification": {
+            "P02",
+            "fillet-constant",
+            "chamfer-angle-distance",
+            "hole-simple",
+        },
         "holdout": {"P05"},
     }[ModeValue]
     Prefix = {
@@ -46,7 +51,8 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
                 "available_capture_modes": [
                     (
                         "qualification"
-                        if RecipeKey in {"fillet-constant", "chamfer-angle-distance"}
+                        if RecipeKey
+                        in {"fillet-constant", "chamfer-angle-distance", "hole-simple"}
                         else (
                             "discovery"
                             if RecipeKey.startswith("extrude-")

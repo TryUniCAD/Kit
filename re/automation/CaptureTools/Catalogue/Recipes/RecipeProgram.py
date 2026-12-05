@@ -27,6 +27,8 @@ def RecipeProgram(CaseValue, Descriptor):
             outer_radius_mm=Parameters["outer_radius_mm"],
             height_mm=Parameters["height_mm"],
         )
+    elif Descriptor["operation"] == "simple_hole":
+        Profile.update(support="seed_top_face", origin_mm=[10.0, 10.0, 10.0], diameter_mm=Parameters["diameter_mm"])
     elif Profile["kind"] == "circle":
         Profile.update(
             support="seed_top_face",
@@ -92,6 +94,14 @@ def RecipeProgram(CaseValue, Descriptor):
             flipped=False,
             selector={"kind": "seed_max_uv_vertical", "seed_owner": "SeedFeature"},
         )
+    if Descriptor["operation"] == "simple_hole":
+        Operation.update(
+            diameter_mm=Parameters["diameter_mm"],
+            bottom="flat",
+            center_mm=[10.0, 10.0, 10.0],
+            selector={"kind": "seed_top_plane", "seed_owner": "SeedFeature"},
+        )
+        End.update(kind="through_all" if Options["variant"] == "through-all" else "blind", depth1_mm=5.0)
     Bindings = {
         ParamName: {"owner": Owner, "field": Field}
         for ParamName, (Owner, Field) in Descriptor["native_fields"].items()

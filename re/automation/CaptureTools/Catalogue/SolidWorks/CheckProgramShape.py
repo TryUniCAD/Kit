@@ -57,7 +57,7 @@ def CheckProgramShape(CaseValue, Observed):
     if len(Names) != len(set(Names)) or not Required <= set(Names):
         raise ValueError("SOLIDWORKS written recipe lacks native feature owners")
     CheckProfile(CaseValue, Observed)
-    if Program["operation"]["kind"] in ("fillet", "chamfer"):
+    if Program["operation"]["kind"] in ("fillet", "chamfer", "simple_hole"):
         CheckFilletSeed(Program, Observed)
     CheckProgramOps(CaseValue, Observed)
     Bindings = Observed["parameter_bindings"]

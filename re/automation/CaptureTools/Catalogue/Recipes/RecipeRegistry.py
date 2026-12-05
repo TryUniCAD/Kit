@@ -8,6 +8,25 @@
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
 KRecipeBuilders = {
+    "hole-simple": {
+        "applications": ("solidworks",),
+        "modes": ("qualification",),
+        "profile": "circle",
+        "operation": "simple_hole",
+        "extent": "blind",
+        "effect": "removes",
+        "seed": "block",
+        "defaults": {"diameter_mm": 6},
+        "units": {"diameter_mm": "mm"},
+        "domains": {"diameter_mm": (4, 8)},
+        "native_fields": {"diameter_mm": ("RecipeFeature", "operation.diameter_mm")},
+        "basis": ("XY",),
+        "direction": (1,),
+        "supported_variants": ("units-inch", "through-all"),
+        "unsupported_variants": ("drill-point-118",),
+        "written_edit": ("diameter_mm", 8),
+        "written_recipe_sha256": "b3cdc1ad9f938c980e9a3208943e7f289c6db05e0b04d19dffe368d6f9b6abb7",
+    },
     "chamfer-angle-distance": {
         "applications": ("solidworks",),
         "modes": ("qualification",),
