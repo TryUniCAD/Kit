@@ -7,7 +7,7 @@
   "Scope": "ProgramFirst primary exception preservation only, with exact existing helper prerequisite",
   "Base": "PR517@cb9fbb1f0187613dedd60ed4a569aa5dec497854",
   "Branch": "codex/catalogue-first-primary-failure",
-  "DeliveryPR": "pending",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/520",
   "Dependencies": [
     "PR489 exact DocumentFailure.cs helper@f43f11ee1ddd4867e04b01082e27226b92e1f832",
     "existing public PR517 authoring pipeline",
@@ -15,7 +15,7 @@
     "accepted PR467 CI rollout@32d8c3821b75b0e9fafede72fca0f4ab6b4b735e"
   ],
   "Exit": "Standalone public compiler/process verification, source-bound primary/cleanup evidence, current CI and configured review; no merge or native acceptance claim",
-  "Blocker": "Draft publication/current-head CI and actual configured approval remain pending; no merge or queue authorization",
+  "Blocker": "Draft PR520 remote current-head CI and actual configured approval pending; project synchronization pending parent coordination; no merge or queue authorization",
   "NativeOracleOwner": "/root/resume_native",
   "OriginalsPreserved": true,
   "StandaloneCompiler": {
@@ -23,5 +23,6 @@
     "seconds": 2.9730087,
     "receipt_sha256": "8c6b7a40384fa1b140ea3effa2ff0aafa6173a43747641bfb4a9cc497b7d5d32",
     "native_started": false
-  }
+  },
+  "RuntimeRevision": "5d544a3fd48895c7bba311601727a0562bd747ef"
 }

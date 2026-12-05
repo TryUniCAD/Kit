@@ -156,6 +156,9 @@
       "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs": "e74346e47913ce06aff5772ff6d7935bf98f0e6f4b79bc97ab5802b7b6032158"
     },
     "stdout": "Compiled configured SOLIDWORKS authoring without starting an application",
-    "stderr_empty": true
+    "stderr_empty": true,
+    "runtime_revision": "5d544a3fd48895c7bba311601727a0562bd747ef",
+    "commit_binding_sha256": "de7b7a8809ae3d7d33fb0a6e58ed494133ff523c1a08ee64aedc31dcf33c7e63",
+    "compiled_files_lf_equivalent_to_commit": 27
   }
 }
