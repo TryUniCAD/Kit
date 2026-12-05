@@ -1,8 +1,58 @@
 {
-  "source_code_revision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
+  "source_code_revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
   "native_calls": 0,
   "completed_features": 0,
   "artifacts": [
+    {
+      "file": "Evidence/Composed/Compression.json",
+      "bytes": 511,
+      "sha256": "a8e2dad8b55d06cdddf29726b0493f9091b930f5f71fd2ea8be01ddfe0f9a6c6"
+    },
+    {
+      "file": "Evidence/Composed/CorpusCommand.json",
+      "bytes": 2458,
+      "sha256": "76b21e793ec1408c5ae7aa06a627100d379a545977842ff5682c999d203f7d89"
+    },
+    {
+      "file": "Evidence/Composed/CorpusSummary.json",
+      "bytes": 8933,
+      "sha256": "ddd468d438349a492283935cb40bf4165d9a967c2df47acdb8c61a9fb2ea047d"
+    },
+    {
+      "file": "Evidence/Composed/HoleBaseline.ReplayedDocument.json.xz",
+      "bytes": 111152,
+      "sha256": "37a66afd4618645f25d7c16cb7251bcf5582089a183336fb978b4c853621144d"
+    },
+    {
+      "file": "Evidence/Composed/ProcessChecks.json",
+      "bytes": 893,
+      "sha256": "42581eda64e88b240e475dc12876ffef6df777fb3378bc3683cd0a78acd41eef"
+    },
+    {
+      "file": "Evidence/Composed/ReaderPins.json.xz",
+      "bytes": 198876,
+      "sha256": "ee29a347204d9c4a56d42d868fa98556607060d7d7aba48c2bed30900c985ee2"
+    },
+    {
+      "file": "Evidence/Composed/ReplayCommand.json",
+      "bytes": 1684,
+      "sha256": "87735ee74314a561f173b915270de770655a100cd0353fd979522028d8f24818"
+    },
+    {
+      "file": "Evidence/Composed/ReplayReport.json",
+      "bytes": 4259,
+      "sha256": "c79c2e3985a668fa5e0d4df73b3fc1fe5b908602c85183d98aa87f848809ed88"
+    },
+    {
+      "file": "Evidence/Composed/document.json.xz",
+      "bytes": 111088,
+      "sha256": "0de1d6df0d2b0835779c14d4e6094fb0a9b1de36dc0ee764e21966e4a6683e9d"
+    },
+    {
+      "file": "Evidence/Composed/receipt.json.xz",
+      "bytes": 201832,
+      "sha256": "41f24d85321cfa627065aba4b4cdc9bdba678830ff3692b6df6e9fa636a4e6b5"
+    },
     {
       "file": "Evidence/HoleBaseline.DecodedDocument.json.xz",
       "bytes": 111152,
@@ -29,9 +79,14 @@
       "sha256": "65470866c345af73eeea213ca9a82fa7079ef18bf4b77510ee6c095de08979fe"
     },
     {
+      "file": "ProjectReadback.json",
+      "bytes": 1404,
+      "sha256": "a81ee4542b3bc3f2638e26e86904b1e93800701853c7bfd78f831f7eb22eb684"
+    },
+    {
       "file": "README.md",
-      "bytes": 4718,
-      "sha256": "2d33b308339a94d47b856084c9d22d13e2488a8a4e181c9c5f81cb16757f5bf4"
+      "bytes": 5542,
+      "sha256": "054ee70a5ba1d069e1473bbe8b2c5db8268af1f1ce75e7dcad591b4a896296e3"
     },
     {
       "file": "ReaderPins.json.xz",
@@ -40,8 +95,8 @@
     },
     {
       "file": "Register.json",
-      "bytes": 2315,
-      "sha256": "071cb58108a44fbc6ecaaa5838bdf82df80d5186fb9474fbe7e58dbcb7d3f97b"
+      "bytes": 4288,
+      "sha256": "a8ef5b2b6f9e0016964aeeb93381e6663aede10ff0656ef8b7c355ad8f9c17cd"
     },
     {
       "file": "ReplayStrict.py",

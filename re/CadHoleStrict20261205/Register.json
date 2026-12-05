@@ -1,9 +1,9 @@
 {
   "Id": "CadHoleStrict20261205",
   "Owner": "jdharcourt",
-  "Agent": "Codex /root, handoff from /root/hole_strict",
+  "Agent": "Codex /root publication delegated to /root/offset_face_strict",
   "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
-  "Status": "In Progress; root public integration",
+  "Status": "In Progress; bounded decoding draft publication",
   "Branch": "feat/fusion-hole-strict-20261205",
   "Parent": "CadCampaignCompletion20261205",
   "Dependencies": [
@@ -36,7 +36,7 @@
       "Files": 36,
       "Passed": true
     },
-    "MarkdownFormatter": "pnpm absent; parent will perform pinned formatter check",
+    "MarkdownFormatter": "pinned Prettier3.6.2 passed five task-owned pages; publication proof updated separately",
     "ResearchPipeline": "existing FusionReader.encode_document, typed reconstruction and mandatory unqualified research marker; four pinned pipeline tools",
     "ExistingHoleCli": {
       "Passed": 3,
@@ -47,6 +47,21 @@
       "Mypy": "3filespassed",
       "Steering": "3filespassed",
       "Markdown": "pinned3.6.2 passed five task-owned pages"
+    },
+    "ComposedArchiveSdkCli": {
+      "Passed": 98,
+      "Seconds": 29.81,
+      "Evidence": "Evidence/Composed/ProcessChecks.json",
+      "SourceRevision": "e92c173601c4e213017ba7adadc5e1712e222d68"
+    },
+    "ComposedResearchCorpus": {
+      "Strict": 4,
+      "Partial": 14,
+      "Errors": 0,
+      "Assets": 18,
+      "Offline": true,
+      "Evidence": "Evidence/Composed/CorpusSummary.json",
+      "SourceRevision": "e92c173601c4e213017ba7adadc5e1712e222d68"
     }
   },
   "Qualification": {
@@ -56,19 +71,24 @@
     "NativeWriter": "refused",
     "FullFeatureFamily": "In Progress"
   },
-  "TestedCodeRevision": "8f6895d12306f86527d4c4a3dd02de7b09401ed0",
+  "TestedCodeRevision": "e92c173601c4e213017ba7adadc5e1712e222d68",
   "Evidence": {
     "Replay": "Evidence/Report.json",
     "Decoded": "Evidence/HoleBaseline.DecodedDocument.json.xz",
     "Pins": "ReaderPins.json.xz",
     "Integration": "IntegrationEdits.json",
-    "Process": "Evidence/ProcessChecks.json"
+    "Process": "Evidence/ProcessChecks.json",
+    "Composed": "Evidence/Composed/ReplayReport.json",
+    "ComposedDecoded": "Evidence/Composed/document.json.xz",
+    "ComposedReceipt": "Evidence/Composed/receipt.json.xz",
+    "ComposedPins": "Evidence/Composed/ReaderPins.json.xz"
   },
-  "CodeFrozen": false,
+  "CodeFrozen": true,
   "Remaining": [
-    "compose independent offset reader and replay committed source",
-    "unused same-family source controls and native qualification",
-    "parent PR/full-review/CI gates"
+    "draft publication, current-head CI and complete configured review evidence",
+    "dependency PR510 and PR508; scoped approval does not establish full review coverage",
+    "unused same-family source controls; edited ACT tail qualification",
+    "broader parent feature/native output acceptance remains open"
   ],
   "PriorAgent": "Codex /root/hole_strict",
   "Runner": "OpenAI",
@@ -82,5 +102,15 @@
     "explicit_identity_transform_accepted": true,
     "remaining_evidenced_defects": 0,
     "native_calls": 0
+  },
+  "PriorTestedCodeRevision": "8f6895d12306f86527d4c4a3dd02de7b09401ed0",
+  "Publication": {
+    "Status": "preparing draft",
+    "DependsOn": [
+      510,
+      508
+    ],
+    "ReadyToMerge": false,
+    "NativeProjectSync": "root will associate actual PR URL after creation"
   }
 }

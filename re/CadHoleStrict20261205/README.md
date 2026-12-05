@@ -14,9 +14,9 @@ The branch starts from freshly fetched and remote-verified main `67b81dd9fd19eef
 It merges explicit parent dependency `e006a986bc` through `2f6f5bde32a37ffb1215f0bef49e216f0d71100c`.
 
 The child owns new projector, geometry and snapshot modules, dedicated real-archive tests and this evidence register.
-It leaves `ProjectVendor.py` and `BoundHoleValues.py` unchanged.
+Root integrated `ProjectVendor.py` and the narrow `BoundHoleValues.py` result-lineage contract; the offset dispatcher remains present.
 `IntegrationEdits.json` records the two exact proposed root-owned edits.
-Root must preserve its separate offset-face dispatcher entry when applying them.
+The exact combined implementation is revision `e92c173601c4e213017ba7adadc5e1712e222d68`.
 
 The process checks use a copied SDK with those two explicit edits and exact source hashes.
 There is no monkey-patched successful result, fallback or CAD runtime.
@@ -65,12 +65,19 @@ The child does not claim native writer output, fresh target open/rebuild/edit/re
 The parent feature remains In Progress.
 The native writer refuses this read-only projection.
 
-The combined archive, SDK, CLI and existing partial-intent slice passed 55 cases in 18.16 seconds.
-Mypy and Python steering passed for all 36 new Python files.
-Pyright reported zero errors and zero warnings with the pinned Python environment.
-The local `pnpm` executable was unavailable; Markdown formatting remains assigned to root.
+The composed offset, strict-hole, existing partial-intent and CLI slice passed 98 cases in 29.81 seconds at `e92c173601c4e213017ba7adadc5e1712e222d68`.
+The full offline pinned corpus produced four strict and fourteen partial results across eighteen archives, with zero reader errors.
+All research documents remain explicitly unqualified.
+Mypy, Pyright, Python steering and pinned Markdown formatting passed their recorded slices.
+Unused same-family holdouts and native output acceptance remain absent.
 
 The committed-source replay uses the existing research `FusionReader.encode_document` boundary.
 Its decoded artifact retains `kit.research_read_status: unqualified`.
 `Evidence/Report.json` pins that pipeline and the complete copied SDK.
 `Evidence/ProcessChecks.json` records the real process invocation against implementation revision `f7ad35c09805c4908e4469f24efebef9a83d87ff`.
+
+## Actual integrated replay
+
+`Evidence/Composed/` preserves the full source pins, exact decoded document and separate pipeline receipt, replay report, 98-case process receipt and eighteen-file corpus summary for implementation `e92c173601c4e213017ba7adadc5e1712e222d68`.
+The replay tool historical `source_state` text mentions an overlay; `ReplayCommand.json` records that both root and reader-root were the actual integrated checkout. No overlay or source edit was applied during this replay.
+The older f7ad implementation receipts and `ReaderPins.json.xz` remain unchanged.

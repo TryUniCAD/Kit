@@ -162,6 +162,40 @@
       "Resource": "offline only; root owns all CAD/native/static-PC access",
       "Exit": "Strict public SDK/CLI projection with full historical intent, live parameters, current curved body and auxiliary/source verification; deterministic counterexample checks; edited ACT-tail refusal retained until explained",
       "DeliveryPR": null
+    },
+    {
+      "Id": "CadMirrorStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/mirror_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
+      "Branch": "feat/fusion-mirror-strict-20261205",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "source-bound composed readers e92c173601",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC resources",
+      "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
+      "DeliveryPR": null
+    },
+    {
+      "Id": "CadChamferStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/chamfer_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
+      "Branch": "feat/fusion-chamfer-strict-20261205",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "source-bound composed readers e92c173601",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC resources",
+      "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
+      "DeliveryPR": null
     }
   ]
 }
