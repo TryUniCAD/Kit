@@ -5,8 +5,9 @@ const crypto = require("node:crypto");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { CheckPlanPacket } = require("./CheckPlanPacket.cjs");
+const { ReadPlanDecision } = require("./ReadPlanDecision.cjs");
 
-function CheckPlanning(scripts, rows = 81000) {
+function CheckPlanning(scripts, rows = 81000, isRename = false) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "KitPlanningPacket-"));
   const python = process.platform === "win32" ? "python.exe" : "python3";
   try {
@@ -22,6 +23,11 @@ function CheckPlanning(scripts, rows = 81000) {
       cwd: root,
       stdio: "pipe",
     });
+    if (isRename)
+      fs.renameSync(
+        path.join(root, inputPath),
+        path.join(root, "Documentation/Planning/ArchivedLinks.json"),
+      );
     for (const args of [
       ["add", "."],
       ["commit", "-qm", "updated planning input"],
@@ -62,7 +68,13 @@ function CheckPlanning(scripts, rows = 81000) {
               changed_files: 2,
             },
             FileList: [
-              { filename: inputPath, status: "modified" },
+              isRename
+                ? {
+                    filename: "Documentation/Planning/ArchivedLinks.json",
+                    status: "renamed",
+                    previous_filename: inputPath,
+                  }
+                : { filename: inputPath, status: "modified" },
               {
                 filename: "Documentation/Planning/Generated/Tasks.md",
                 status: "modified",
@@ -82,6 +94,24 @@ function CheckPlanning(scripts, rows = 81000) {
     );
     const context = result.context;
     assert.equal(result.eligible, false);
+    if (isRename) {
+      assert.equal(context.generated_verification, undefined);
+      assert.ok(context.bundle.generated_unverified.length);
+      fs.writeFileSync(
+        path.join(root, "ReviewInput/Context.json"),
+        JSON.stringify(context),
+      );
+      execFileSync(
+        "node",
+        [path.join(scripts, "Scoped/BuildScoped.cjs"), context.bundle.sha256],
+        { cwd: root, stdio: "pipe" },
+      );
+      assert.equal(
+        ReadPlanDecision(root, scripts, "adaptive-diff", 5).eligible,
+        false,
+      );
+      return;
+    }
     assert.equal(
       context.review_scope.generated_inputs_complete,
       rows === 81000,

@@ -294,6 +294,7 @@ try {
   }
   require("./PlanningInputProcess.cjs").CheckPlanning(scripts);
   require("./PlanningInputProcess.cjs").CheckPlanning(scripts, 265000);
+  require("./PlanningInputProcess.cjs").CheckPlanning(scripts, 81000, true);
   process.stdout.write(
     "scoped collector prompt delivery and tamper process checks passed\n",
   );

@@ -106,7 +106,13 @@ if (!expected.length && !outputs.length) {
     inline?.complete && inline.files.length === expected.length,
   );
   for (const name of expected) {
-    const file = context.files.find((item) => item.path === name);
+    const file = context.files.find(
+      (item) => item.path === name || item.previous_path === name,
+    );
+    if (!file || file.path !== name)
+      throw Error(
+        "Renamed planning input lacks qualified trusted reconstruction",
+      );
     const supplied = inline?.files.find((item) => item.path === name);
     for (const [role, revision] of [
       ["before", manifest.evidence.merge_base_sha],
