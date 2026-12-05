@@ -1,3 +1,5 @@
+from convert.Formats.Fusion.BrepCodec.Journal.Planar.MakeLiveTable import MakeLiveTable
+from convert.adapters.Fusion.Native.Graph.IntegerValue import IntegerValue
 from convert.adapters.Fusion.Native.Mirrors.Geometry.CheckMirrPast import CheckMirrPast
 from convert.adapters.Fusion.Native.Rectangle.RectGeometry import RectGeometry
 from convert.adapters.Fusion.Native.Graph.NativeNode import NativeNode
@@ -42,6 +44,9 @@ def CheckMirrorAux(
     CheckMirrPast(Graph, Context, Feature, Proof, Shape, History)
     Table = CheckMirrStates(Context, Feature, Shape, History, Handles)
     Operations = CheckMirrIds(Graph, Context, Feature, Proof)
+    Finish = MakeLiveTable(History, IntegerValue(Feature.Fields["endModelHS"]))
+    CheckMirrTags(Graph, Context, Proof, Shape, Finish, Handles, Operations)
+    CheckMirrLinks(Finish, Shape, NumberValue(Context.Along.Fields["value"]), Handles)
     CheckMirrTags(Graph, Context, Proof, Shape, Table, Handles, Operations)
     CheckMirrLinks(Table, Shape, NumberValue(Context.Along.Fields["value"]), Handles)
     CheckMirrProg(Graph, Context, Feature, Proof, Shape, Operations)

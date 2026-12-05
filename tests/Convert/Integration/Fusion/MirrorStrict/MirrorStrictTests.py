@@ -1,3 +1,6 @@
+from tests.Convert.Integration.Fusion.MirrorStrict.MirrorPastFault import (
+    MirrorPastFault,
+)
 from io import BytesIO as ByteStream
 from tests.Convert.Integration.Fusion.MirrorStrict.MirrorGeomFault import (
     MirrorGeomFault,
@@ -90,7 +93,7 @@ def CheckMirrorSnap(RootRef: int) -> None:
 
 
 # serialized mirror intent cannot lose its exact body producer output identity or live selection links
-@Pytest.mark.parametrize("Fault", ("producer", "output", "selection"))
+@Pytest.mark.parametrize("Fault", ("producer", "output", "selection", "operation"))
 def CheckMirrGraph(Fault: str) -> None:
     Document = OpenDocument(KMirrorRoot / KMirrorCases[0][0])
     Feature = Document.feature_timeline[-1]
@@ -98,6 +101,8 @@ def CheckMirrGraph(Fault: str) -> None:
         Feature = Replace(Feature, input_feature_ids=())
     elif Fault == "output":
         Feature = Replace(Feature, OutputBodyIds=Feature.OutputBodyIds[:1])
+    elif Fault == "operation":
+        Feature = Replace(Feature, operation="cut")
     else:
         Feature = Replace(Feature, selection_ids=())
     Changed = Replace(
@@ -105,11 +110,21 @@ def CheckMirrGraph(Fault: str) -> None:
     )
     with Pytest.raises(ValueError, match="mirror"):
         Changed.AssertValid()
+    with Pytest.raises(ValueError, match="mirror"):
+        CadDocument.from_json(Changed.to_json()).AssertValid()
 
 
 # equal volume alone cannot authorize a displaced body that violates the selected mirror plane
 def CheckMirrPlace() -> None:
     Payload = MirrorGeomFault((KMirrorRoot / KMirrorCases[0][0]).read_bytes())
+    _ = ReadDocument(Payload)
+    with Pytest.raises(ValueError):
+        _ = OpenDocument(ByteStream(Payload), source_format="fusion.f3d")
+
+
+# valid current geometry cannot conceal an attribute reassigned to another body in the retained mirror end state
+def CheckMirrPast() -> None:
+    Payload = MirrorPastFault((KMirrorRoot / KMirrorCases[0][0]).read_bytes())
     _ = ReadDocument(Payload)
     with Pytest.raises(ValueError):
         _ = OpenDocument(ByteStream(Payload), source_format="fusion.f3d")

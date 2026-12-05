@@ -1,3 +1,4 @@
+from interchange.Features.Mirrors.Topology.CheckMirrorTopo import CheckMirrorTopo
 from interchange.geometry.Models.Selection import Selection
 from interchange.Records.RecordParameter import Parameter
 from interchange.Features.FeatureStep import FeatureStep
@@ -56,6 +57,7 @@ def MirrorGraphErrs(
             and Document.metadata.get("kit.omitted_brep") is not True
         ):
             raise ValueError("mirror requires fully resolved dual body topology")
+        CheckMirrorTopo(Document, Definition)
     except (ValueError, KeyError) as Error:
         return (f"mirror {Feature.id} is invalid: {Error}",)
     return ()

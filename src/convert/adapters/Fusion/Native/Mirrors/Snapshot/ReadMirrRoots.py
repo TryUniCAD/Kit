@@ -1,3 +1,6 @@
+from convert.adapters.Fusion.Native.Mirrors.Snapshot.CheckMirrOwner import (
+    CheckMirrOwner,
+)
 from convert.adapters.Fusion.Native.Mirrors.ReadMirrCache import ReadMirrCache
 from convert.adapters.Fusion.Native.Graph.NativeGraph import NativeGraph
 from convert.adapters.Fusion.Native.Mirrors.MirrorProof import MirrorProof
@@ -29,6 +32,7 @@ def ReadMirrRoots(
     Snapshot: GeometryState,
 ) -> None:
     Serializer = Graph.OneClass("BRepSerializer")
+    CheckMirrOwner(Graph, Context, Serializer)
     if len(Model.Snapshots) != 1 or Model.Snapshots[
         0
     ].Name != "Breps.BlobParts/" + TextValue(Serializer.Fields["partName"]):

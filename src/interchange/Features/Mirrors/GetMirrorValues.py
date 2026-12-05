@@ -16,8 +16,10 @@ def GetMirrorValues(
     Parameters: TypeMap[str, Parameter],
     Selections: TypeMap[str, Selection],
 ) -> None:
-    if Feature.kind != FeatureKind.KMirror:
-        raise ValueError("bound mirror requires mirror feature kind")
+    if Feature.kind != FeatureKind.KMirror or Feature.operation is not None:
+        raise ValueError(
+            "bound mirror requires mirror kind without a boolean operation"
+        )
     for Identity in (Definition.BodySelectionId, Definition.PlaneSelectionId):
         if Identity not in Feature.selection_ids or Identity not in Selections:
             raise ValueError("mirror selection is missing or unlinked")

@@ -37,3 +37,5 @@ The [research register](../../../../re/CadMirrorStrict20261205/Register.json) id
 The [replay report](../../../../re/CadMirrorStrict20261205/Evidence/Report.json) records exact source pins, controls, public SDK, CLI, and refusal evidence.
 The integration suite uses genuine archives and framed semantic contradictions.
 No vendor application, native job, model provider, or donor writer runs in this implementation.
+
+The [ownership repair](FusionMirrorOwnershipClosure.md) closes later identified snapshot, historical-state, and neutral geometry validation gaps.
