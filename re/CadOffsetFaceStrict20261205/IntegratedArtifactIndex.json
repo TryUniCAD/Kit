@@ -21,6 +21,8 @@
     "PublicationReadback.json": "df3f70b7ea4ee0533ab6174e46726f4d783ee838268be05885fc5191ec19d2ab",
     "README.md": "b0bbd7323df85ef6098f14d4c8f32e137f7ee0975046bc6acc236c171da139b3",
     "Register.json": "aca32177aed174f8f56bd533f4375889d671e19e17c034002692dda121e5c1cb",
+    "ReviewedSourcePins.json.xz": "41651ec1cbf1273eda7abf8937c3118e0642578a4bd75455d0f0b3d13fe11604",
+    "ReviewedVerification.json": "7541e47a6982c919c056cfae42f9ff18b63c6682ad674ec33d09c7ff0d571607",
     "SourcePins.json.xz": "8397c04c402661d495f62b7e6e91c536e12700489d641da840404e98e8090d8a",
     "Verification.json": "9b921968a3ec5fdd34ee072a8eff9f21aa42d899c02702426d4eaef4a01a08e9",
     "VerifyOffset.py": "9f26f7ff8a278782cafc74bcdc944c288820ef54194b0e19c3653b32026224dd"
@@ -28,5 +30,6 @@
   "native_calls": 0,
   "completed_families": 0,
   "pinned_receipt_count": 18,
-  "pinned_receipts_uncompressed_sha256": "641c405a4398fe7f098e464c6afd9d36b7e428d2e9ab8fc2d9d158c4955fe86c"
+  "pinned_receipts_uncompressed_sha256": "641c405a4398fe7f098e464c6afd9d36b7e428d2e9ab8fc2d9d158c4955fe86c",
+  "reviewed_code_revision": "223f7379ad224b2432f9d5c54eda7f21a6c1ff0b"
 }
