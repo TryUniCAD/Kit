@@ -15,4 +15,4 @@ Immutable cached documents show sixteen affected chamfer archives. Their typed s
 Omit only the inapplicable end-condition metadata when a nonextrusion has no code.
 Preserve raw absence, required extrusion unknowns and every actual unsupported code.
 Keep all other unresolved findings and the original source evidence.
-The [change entry](../../../../../../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records real archive verification.
+The [change entry](../../../../../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records real archive verification.

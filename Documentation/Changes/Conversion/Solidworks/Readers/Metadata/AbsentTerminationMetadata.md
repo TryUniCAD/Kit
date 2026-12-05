@@ -18,7 +18,11 @@ All broader inventory, geometry, feature ownership, property and native acceptan
 This repair adds no writer, donor data, CAD runtime or conversion qualification.
 
 The complete suite discovers `tests/Research/Inference/Scope/CatalogueDecodeTests.py`.
-Its baseline SDK comes from accepted Git revision `024a053702ec3cbeb8a2f10a6baa28fef8f81148`, with archive and file hashes retained.
+Its baseline SDK comes from accepted Git revision `024a053702ec3cbeb8a2f10a6baa28fef8f81148`, with verified tree/blob identities and file hashes retained.
 Set the test-only `KIT_CATALOGUE_DECODER_CORPUS=retained-programmes` on the Windows host containing the three preserved programme stores.
 An arbitrary path cannot be selected through that environment value. Hosted workers without the corpus report an explicit capability skip.
 No new workflow or runner is added.
+
+The first shared-boundary source transport used `git archive`, which omitted research modules under repository export attributes.
+The corrected transport reads the pinned Git tree and verifies each returned blob identity, without changing export attributes.
+See the [existing research-copy gotcha](../../../../../Gotchas/Research/Offline/GitArchiveResearchCopies.md).
