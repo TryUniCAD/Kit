@@ -1,0 +1,83 @@
+{
+  "Id": "ReviewerSourceCompleteness20261205",
+  "Name": "Scoped adaptive code approval with complete trusted planning proof",
+  "Status": "checking",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
+  "Runner": "OpenAI",
+  "Branch": "fix/reviewer-source-completeness-20261205",
+  "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
+  "Area": "Infrastructure",
+  "Dependencies": [],
+  "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
+  "Exit": "Qualified completed adaptive five-point code approval with disclosed source limits, mandatory exact trusted planning reconstruction and fully supplied/reviewed changed planning inputs in every mode; full-source mode retains full source/policy proof; unchanged budgets and real process evidence",
+  "Blocker": "Explicit owner clarification linked; minimal rename refusal and fresh-main integration await source-bound checks, current-head CI and configured review; root owns queue orchestration",
+  "BaseRevision": "179d35c4111fa27165e63144b8d0612d97cccef6",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
+  "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
+  "Scope": [
+    "Preserved qualified adaptive scoped code approval",
+    "Independent complete planning proof in every mode",
+    "Existing immutable source reader for omitted planning inputs and relevant context",
+    "Same-session bounded continuation and atomic validated finding retention",
+    "Fixed-path security and unchanged reviewer, budget, native and CI/queue gates"
+  ],
+  "Limits": {
+    "ReviewBudgetCents": 120,
+    "AdaptiveDiffBytes": 36000,
+    "SourceReadBytes": 160000,
+    "InlinePolicyBytes": 200000,
+    "ConfigurationChanges": false,
+    "LocalNativeOrModelCalls": 0
+  },
+  "Evidence": {
+    "OwnershipAudit": {
+      "Path": "/private/tmp/KitReviewRuntimeOwnershipAudit20261205.json",
+      "Sha256": "be39bb04a7651813c9c0ed2bfa91b0166e6c93a40b2587384f356df075d5cd5d",
+      "Items": 5009,
+      "ExactCollisions": 0
+    },
+    "OpenPullRequests": {
+      "Count": 72,
+      "ExactRuntimeOrScopedSourceChanges": 0,
+      "AllLargeFileListsPaginated": true
+    },
+    "ProjectReadback": "re/ReviewerSourceCompleteness20261205/ProjectReadback.json",
+    "SourcePins": "re/ReviewerSourceCompleteness20261205/SourcePins.json",
+    "PreparationChecks": "re/ReviewerSourceCompleteness20261205/PreparationChecks.json",
+    "ProcessChecks": "re/ReviewerSourceCompleteness20261205/Evidence/ProcessChecks.json",
+    "SourceCases": "re/ReviewerSourceCompleteness20261205/Evidence/SourceCases.json",
+    "UnchangedLimits": "re/ReviewerSourceCompleteness20261205/UnchangedLimits.json",
+    "PublicationReadback": "re/ReviewerSourceCompleteness20261205/PublicationReadback.json",
+    "ProjectPublicationReadback": "re/ReviewerSourceCompleteness20261205/ProjectPublicationReadback.json",
+    "ContinuationRecheck": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/IndependentRecheck.json",
+    "ContinuationSourcePins": "re/ReviewerSourceCompleteness20261205/ContinuationSourcePins.json",
+    "ContinuationChecks": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/ProcessChecks.json",
+    "ContinuationCases": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/Cases.json",
+    "PathSourcePins": "re/ReviewerSourceCompleteness20261205/PathSourcePins.json",
+    "PathBoundaryChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PathBoundary/ProcessChecks.json",
+    "PreviousConfiguredReview": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/PreviousReview.json",
+    "PolicySourcePins": "re/ReviewerSourceCompleteness20261205/PolicySourcePins.json",
+    "PolicyAlignmentChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/ProcessChecks.json",
+    "ScopedSourcePins": "re/ReviewerSourceCompleteness20261205/ScopedSourcePins.json",
+    "ScopedPlanningChecks": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/ProcessChecks.json",
+    "ScopedPreservedLimits": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/PreservedLimits.json",
+    "CodeqlFollowup": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/CodeqlRepair.json",
+    "CodeqlSourcePins": "re/ReviewerSourceCompleteness20261205/CodeqlSourcePins.json",
+    "FinalDelivery": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/Checks.json",
+    "FinalSourcePins": "re/ReviewerSourceCompleteness20261205/FinalSourcePins.json",
+    "BudgetFix": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/BudgetFixChecks.json",
+    "BudgetFixSourcePins": "re/ReviewerSourceCompleteness20261205/BudgetFixSourcePins.json"
+  },
+  "Unfinished": [
+    "Protected runtime deployment and configured review of selected scoped-code/complete-planning contract",
+    "Current-head remote CI and root-owned merge-group acceptance",
+    "Actual semantic/native qualification of decoding deliveries remains separate"
+  ],
+  "CompletedFeatures": 0,
+  "SourceRevision": "b39b6181ed7c9a9ebfc0f42b1381e1465a12e571",
+  "Verification": "Actual blocking generated-budget process passes31.50s after exact full-custody summary compaction;160000/900000 limits and every assertion unchanged; previous source/reconstruction/static proofs retain original revisions",
+  "Handoff": "Root owns private board synchronization, stack and queue orchestration; this task repairs only PR516 under the latest scoped code and complete planning contract",
+  "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
+  "ConfiguredReviewRequests": 3
+}

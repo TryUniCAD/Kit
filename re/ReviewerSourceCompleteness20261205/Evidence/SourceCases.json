@@ -1,0 +1,1727 @@
+{
+  "success": {
+    "ReviewOutput/Report.json": {
+      "head": "d2e39952a390620736fb00385cb9ba28716ba5b6",
+      "base": "c91b279e2aa649e18c2f49eafd2ac0f989881f4c",
+      "complete": true,
+      "scope_matches": true,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": []
+    },
+    "ReviewOutput/Diagnostics.json": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 1,
+        "turn.started": 0,
+        "turn.completed": 1,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 102,
+        "error": 0,
+        "input_tokens": 100,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 102,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 79,
+        "read_calls": 102
+      },
+      "report_available": true
+    },
+    "ReviewUsage/Usage.json": {
+      "run_id": "1",
+      "run_attempt": "1",
+      "policy_prefix_sha256": "648451c370d6e3a470076fd7e98c0e21a20eab15d8c466e35cd14dbbd29cb7d8",
+      "inline_policy_bytes": 0,
+      "source_omissions_added": 0,
+      "review_budget_cents": 120,
+      "review_target_cents": 20,
+      "status": "completed",
+      "attempts": [
+        {
+          "outcome": "success",
+          "elapsed_seconds": 0.804,
+          "usage_complete": true,
+          "turns": [
+            {
+              "input_tokens": 100,
+              "cached_input_tokens": 0,
+              "output_tokens": 100
+            }
+          ]
+        }
+      ],
+      "budget_plan": {
+        "prompt_limit_bytes": 830000,
+        "reserved_output_units": 300000,
+        "overhead_units": 32768,
+        "run_units": 1167232,
+        "can_run": true
+      },
+      "review_scope": {
+        "mode": "adaptive-diff",
+        "selected_files": 73,
+        "outside_scope_files": 0,
+        "prompt_bytes": 254304
+      },
+      "reported_input_tokens": 100,
+      "reported_output_tokens": 100,
+      "reported_cached_input_tokens": 0,
+      "usage_complete": true,
+      "usage_source": "cli_turn_completed",
+      "base_api_equivalent_nano_usd": 600000,
+      "base_api_equivalent_usd": "0.000600000",
+      "execution_status": "success",
+      "completion_reason": "model_returned"
+    },
+    "ReviewCoverage/Missing.json": {
+      "manifest": "a4543b20a3cccc8ab1d0f0443288a32527a6122c205db40e4bf11ee592c87ced",
+      "required": 79,
+      "complete": true,
+      "missing": [],
+      "receipt_sha256": "be89390ca87da7b73ef80442fc6b1617e813b09c234e339841554bc00c9a9f65"
+    },
+    "read_ledger": {
+      "sha256": "be89390ca87da7b73ef80442fc6b1617e813b09c234e339841554bc00c9a9f65",
+      "bytes": 17630
+    },
+    "source_revision": "88c7e2af04d1d154db51a9430d4e7367902165bc"
+  },
+  "progress": {
+    "ReviewOutput/Report.json": {
+      "head": "cab8765aed58077805c05a549f04a34350860cfa",
+      "base": "aa2b00446aa129326c0207e6c0efb9f1abd10178",
+      "complete": true,
+      "scope_matches": true,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": []
+    },
+    "ReviewOutput/Diagnostics.json": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 2,
+        "turn.started": 0,
+        "turn.completed": 2,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 141,
+        "error": 0,
+        "input_tokens": 200,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 200,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 141,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 79,
+        "read_calls": 141
+      },
+      "report_available": true
+    },
+    "ReviewUsage/Usage.json": {
+      "run_id": "1",
+      "run_attempt": "1",
+      "policy_prefix_sha256": "648451c370d6e3a470076fd7e98c0e21a20eab15d8c466e35cd14dbbd29cb7d8",
+      "inline_policy_bytes": 0,
+      "source_omissions_added": 0,
+      "review_budget_cents": 120,
+      "review_target_cents": 20,
+      "status": "completed",
+      "attempts": [
+        {
+          "outcome": "success",
+          "elapsed_seconds": 0.496,
+          "usage_complete": true,
+          "turns": [
+            {
+              "input_tokens": 100,
+              "cached_input_tokens": 0,
+              "output_tokens": 100
+            }
+          ]
+        },
+        {
+          "outcome": "success",
+          "elapsed_seconds": 0.632,
+          "usage_complete": true,
+          "turns": [
+            {
+              "input_tokens": 100,
+              "cached_input_tokens": 0,
+              "output_tokens": 100
+            }
+          ]
+        }
+      ],
+      "budget_plan": {
+        "prompt_limit_bytes": 830000,
+        "reserved_output_units": 300000,
+        "overhead_units": 32768,
+        "run_units": 1167232,
+        "can_run": true
+      },
+      "review_scope": {
+        "mode": "adaptive-diff",
+        "selected_files": 73,
+        "outside_scope_files": 0,
+        "prompt_bytes": 254304
+      },
+      "reported_input_tokens": 200,
+      "reported_output_tokens": 200,
+      "reported_cached_input_tokens": 0,
+      "usage_complete": true,
+      "usage_source": "cli_turn_completed",
+      "base_api_equivalent_nano_usd": 1200000,
+      "base_api_equivalent_usd": "0.001200000",
+      "execution_status": "success",
+      "completion_reason": "model_returned"
+    },
+    "ReviewCoverage/Missing.json": {
+      "manifest": "1a90993d826f10ec2d044ee32bba2bea35097e2014f21170238d892a754f7a42",
+      "required": 79,
+      "complete": true,
+      "missing": [],
+      "receipt_sha256": "c2d886e731f41ecd06258728daab8f68b4db4b23dc5d1c745b3cdc9e540927ea"
+    },
+    "read_ledger": {
+      "sha256": "c2d886e731f41ecd06258728daab8f68b4db4b23dc5d1c745b3cdc9e540927ea",
+      "bytes": 24260
+    },
+    "source_revision": "88c7e2af04d1d154db51a9430d4e7367902165bc"
+  },
+  "missing": {
+    "ReviewOutput/Report.json": {
+      "head": "fbadd97d6c515e86b80a0b3160848cf0ae0f743f",
+      "base": "afc6ba96a91c15b5786457817e03a711b0d0c8e7",
+      "complete": false,
+      "scope_matches": false,
+      "score": 5,
+      "summary": "Incomplete immutable source coverage; Fixture assessed declared diff excerpts only",
+      "findings": []
+    },
+    "ReviewOutput/Diagnostics.json": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 2,
+        "turn.started": 0,
+        "turn.completed": 2,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 78,
+        "error": 0,
+        "input_tokens": 200,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 200,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 78,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 39,
+        "read_calls": 78
+      },
+      "report_available": true
+    },
+    "ReviewUsage/Usage.json": {
+      "run_id": "1",
+      "run_attempt": "1",
+      "policy_prefix_sha256": "648451c370d6e3a470076fd7e98c0e21a20eab15d8c466e35cd14dbbd29cb7d8",
+      "inline_policy_bytes": 0,
+      "source_omissions_added": 0,
+      "review_budget_cents": 120,
+      "review_target_cents": 20,
+      "status": "completed",
+      "attempts": [
+        {
+          "outcome": "success",
+          "elapsed_seconds": 0.514,
+          "usage_complete": true,
+          "turns": [
+            {
+              "input_tokens": 100,
+              "cached_input_tokens": 0,
+              "output_tokens": 100
+            }
+          ]
+        },
+        {
+          "outcome": "success",
+          "elapsed_seconds": 0.52,
+          "usage_complete": true,
+          "turns": [
+            {
+              "input_tokens": 100,
+              "cached_input_tokens": 0,
+              "output_tokens": 100
+            }
+          ]
+        }
+      ],
+      "budget_plan": {
+        "prompt_limit_bytes": 830000,
+        "reserved_output_units": 300000,
+        "overhead_units": 32768,
+        "run_units": 1167232,
+        "can_run": true
+      },
+      "review_scope": {
+        "mode": "adaptive-diff",
+        "selected_files": 73,
+        "outside_scope_files": 0,
+        "prompt_bytes": 254304
+      },
+      "reported_input_tokens": 200,
+      "reported_output_tokens": 200,
+      "reported_cached_input_tokens": 0,
+      "usage_complete": true,
+      "usage_source": "cli_turn_completed",
+      "base_api_equivalent_nano_usd": 1200000,
+      "base_api_equivalent_usd": "0.001200000",
+      "execution_status": "success",
+      "completion_reason": "model_returned"
+    },
+    "ReviewCoverage/Missing.json": {
+      "manifest": "a8337514715694ad89d66944fc83cb40b8b2fcd729a13b91058686667fe3cf93",
+      "required": 79,
+      "complete": false,
+      "missing": [
+        {
+          "id": "47b2f567b61901b6729aa921d046669480f6873ad9ffb43ac2c05a041cf4254c",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "91c74af34d752e9f78f80f0afd47c681c8823efd2260759e59e25f85f4abdd86",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "c389976b4ff6c1b7dc3dc364b0d53f50cc255ae0885d0d06f0dbfa0d8417921e",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "9fe0687ee94d5332b2a4d2e90ce30adbd12259310736d7bf0ed4ed1556605c18",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "4677e1f9b6cdfcf29774af44eea7dcc0e74a0aedd8477334bf63b6e19defd787",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "71ca686e24da4d4c1df49f3d73fadec002b0055e357ec849b436de3ced307ec6",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "9656ca6409cb6da269837232cf16ccbe78657e11f0a86d34466cf90b5d2e2619",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "9faecee79993bc87d4df37634e11b2cd79764157b466517018e72b4ca77b4638",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "97c320bd24678635f82e919c32daf56d3359bd05482250194fcac42ba12412bb",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "f791378c20421d6629aae85656868f6353bde7a837fc08479b0616f5a3d53397",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "62ce738b94a0f3feb937f1828bb22067795c7b7fc85ac2e020f272cb047e17ee",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "f15d12d6abdfb1af20ae0569d2f68a3e6d3a517b35b6c26a8e4279a619b3a082",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "473636b0888ecf7638fcc7d83d56d23d3a49255fb688ef73369254c090e9b8d3",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "142e0b9ecd3e98ff24ae322b3268b4d3506fb2f02444a7fe6dad6956d23c04ad",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "e19c3e324e74809329291a925ccab19c2cab890f8997f85cb0599bae8ef945e7",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "002852a7be748506e0e9643c9a8f5672f091b38978e1b1ee9e0c73d444f80f17",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "7d9f2e21d4229da5148f73211300bd65a8ea399a4037fba5342e5b8e8ae03c5c",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "408fa2958ed751af82ecbe0be3da5bdeafb5fd752b217ea584b48896d6af9158",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ca105d1f640679032064949f8dcefba6ab6586b539d827276dcbb00497ad6655",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "7c5dd569e21e459faef711557ddcedc2c2d8bb077cdbdff10245fb43df29753f",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "737b0fc4893e33ce9c8a5277b2dff060b2f00ada684869e6189235ee8b211350",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "313a6a0c341d444f23d2f56beb00657c77b93511d523ec38ede35480600b8c8c",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "822f8a2b58bc306cc56da8448b5b535bd44c170710e71eae479d8396886a9273",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "c7563be2582f17df94ea50be9b19eab493801ecb0335b84f13b011e8bc8dd0ce",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "46363428563d731f303291ee49ed31be86b7d2fea51794ba4d3d323ef985e98f",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "5551558195eb3a030a56db7ad99f75ee0afadd601d1d8d3bb12a8447c8733b8b",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "f15031a74c9f33d677a8a6608181e12c37217e180d84b12bd0f7ce44d67755b9",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ca2601fad54bb565ee7ba3a96d20228ec5ebd1b8773643a5013c886ca01c7b4a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "bac8ffa453390fe50fac7cecdf9e8721a801fa03da48dec274c2914e0b73befe",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "3e36e25aa096fef46e4a8b8ee477665da3ad1b371a41365f5672b552e5afdf0d",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "78099bfba90ce1d5bc45dfbb3c97fbf73036f363acf57659076557a4467d5c3a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "f0961cf6e189307b485daff14de548162c2261e617f71d887255e7845a4d5ba8",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "90d15b72c39ba20644fbd6296070d5b69161a7c2a9bf493d05fca359b605ee4a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "17aed3b07ccb5c184c9bbf15f079e014094186449ecd05240275840c9b0fa1f4",
+          "start": 0,
+          "end": 1500000
+        },
+        {
+          "id": "61fccc60a984f329064c4e65e4374d4135855234b24360f83889a14ad639015e",
+          "start": 0,
+          "end": 24100
+        },
+        {
+          "id": "9a2ee3d0d43e57ff069d699ac6dd2db6a23db7b925287da8ccc1878916f76b1a",
+          "start": 0,
+          "end": 12598
+        },
+        {
+          "id": "bbc7db5cb9dcba7c1e49ef366b757e03f5442289789ec28e73421bb59742fe09",
+          "start": 0,
+          "end": 53690
+        },
+        {
+          "id": "39e8639b6ddfce91e5801a73a4598cf8051415d76bfc1cb147745c644e5239c7",
+          "start": 0,
+          "end": 79648
+        },
+        {
+          "id": "c47e1a78b6446fabef588892650f26f531bc4ec866a85cd7bcfff756a4b04866",
+          "start": 0,
+          "end": 28149
+        },
+        {
+          "id": "976dd49b84f6acad599ce736b9ceb57293cf9726cde9a39e9ef273ca03197dc0",
+          "start": 0,
+          "end": 10778
+        }
+      ],
+      "receipt_sha256": "30f33cafc7ac54f9d3bd6f93930d5c9a2324682b0523704f320094b89727ab5c"
+    },
+    "read_ledger": {
+      "sha256": "30f33cafc7ac54f9d3bd6f93930d5c9a2324682b0523704f320094b89727ab5c",
+      "bytes": 13340
+    },
+    "source_revision": "88c7e2af04d1d154db51a9430d4e7367902165bc"
+  },
+  "binary": {
+    "ReviewOutput/Report.json": {
+      "head": "d0f16da76f72f658a0b1d00d837327b0eef4b412",
+      "base": "14d83a378a54d765b2d1e980a015113a9e10398e",
+      "complete": false,
+      "scope_matches": false,
+      "score": 5,
+      "summary": "Incomplete immutable source coverage; Fixture assessed declared diff excerpts only",
+      "findings": []
+    },
+    "ReviewOutput/Diagnostics.json": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 1,
+        "turn.started": 0,
+        "turn.completed": 1,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 80,
+        "error": 0,
+        "input_tokens": 100,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 80,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 79,
+        "read_calls": 80
+      },
+      "report_available": true
+    },
+    "ReviewUsage/Usage.json": {
+      "run_id": "1",
+      "run_attempt": "1",
+      "policy_prefix_sha256": "648451c370d6e3a470076fd7e98c0e21a20eab15d8c466e35cd14dbbd29cb7d8",
+      "inline_policy_bytes": 0,
+      "source_omissions_added": 0,
+      "review_budget_cents": 120,
+      "review_target_cents": 20,
+      "status": "completed",
+      "attempts": [
+        {
+          "outcome": "success",
+          "elapsed_seconds": 0.643,
+          "usage_complete": true,
+          "turns": [
+            {
+              "input_tokens": 100,
+              "cached_input_tokens": 0,
+              "output_tokens": 100
+            }
+          ]
+        }
+      ],
+      "budget_plan": {
+        "prompt_limit_bytes": 830000,
+        "reserved_output_units": 300000,
+        "overhead_units": 32768,
+        "run_units": 1167232,
+        "can_run": true
+      },
+      "review_scope": {
+        "mode": "adaptive-diff",
+        "selected_files": 72,
+        "outside_scope_files": 1,
+        "prompt_bytes": 253341
+      },
+      "reported_input_tokens": 100,
+      "reported_output_tokens": 100,
+      "reported_cached_input_tokens": 0,
+      "usage_complete": true,
+      "usage_source": "cli_turn_completed",
+      "base_api_equivalent_nano_usd": 600000,
+      "base_api_equivalent_usd": "0.000600000",
+      "execution_status": "success",
+      "completion_reason": "model_returned"
+    },
+    "ReviewCoverage/Missing.json": {
+      "manifest": "a79ddc7c4a8c547b9a935a3ea6e6398a98e83a3e5a8bf037ea292f619455f1ad",
+      "required": 79,
+      "complete": true,
+      "missing": [],
+      "receipt_sha256": "0fcf9b8908ecea09ae3e9d4be025ca354a79a2056135edc3c7453c2f94e3d1d2"
+    },
+    "read_ledger": {
+      "sha256": "0fcf9b8908ecea09ae3e9d4be025ca354a79a2056135edc3c7453c2f94e3d1d2",
+      "bytes": 13698
+    },
+    "source_revision": "88c7e2af04d1d154db51a9430d4e7367902165bc"
+  },
+  "budget": {
+    "ReviewOutput/Report.json": {
+      "head": "f37dc68e927d5f46c38ce0a5c229a451a32936a5",
+      "base": "7558b41ad9bd7eaad3d2601ba1b24fe3aca4b563",
+      "complete": false,
+      "scope_matches": false,
+      "score": 3,
+      "summary": "Automation finished without a complete verified source assessment. No reliable semantic verdict or code approval is claimed; scope usage and completion receipts retain the exact outcome.",
+      "findings": []
+    },
+    "ReviewOutput/Diagnostics.json": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 1,
+        "turn.started": 0,
+        "turn.completed": 0,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 0,
+        "error": 0,
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 0,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 0,
+        "read_calls": 0
+      },
+      "report_available": true
+    },
+    "ReviewUsage/Usage.json": {
+      "run_id": "1",
+      "run_attempt": "1",
+      "policy_prefix_sha256": "648451c370d6e3a470076fd7e98c0e21a20eab15d8c466e35cd14dbbd29cb7d8",
+      "inline_policy_bytes": 0,
+      "source_omissions_added": 0,
+      "review_budget_cents": 120,
+      "review_target_cents": 20,
+      "status": "completed",
+      "attempts": [
+        {
+          "outcome": "budget_exhausted",
+          "elapsed_seconds": 0.288,
+          "usage_complete": false,
+          "turns": []
+        }
+      ],
+      "budget_plan": {
+        "prompt_limit_bytes": 830000,
+        "reserved_output_units": 300000,
+        "overhead_units": 32768,
+        "run_units": 1167232,
+        "can_run": true
+      },
+      "review_scope": {
+        "mode": "adaptive-diff",
+        "selected_files": 73,
+        "outside_scope_files": 0,
+        "prompt_bytes": 254304
+      },
+      "reported_input_tokens": 0,
+      "reported_output_tokens": 0,
+      "reported_cached_input_tokens": 0,
+      "usage_complete": false,
+      "usage_source": "cli_turn_completed",
+      "base_api_equivalent_nano_usd": 0,
+      "base_api_equivalent_usd": "0.000000000",
+      "execution_status": "budget_exhausted",
+      "completion_reason": "RuntimeError"
+    },
+    "ReviewCoverage/Missing.json": {
+      "manifest": "6b681b79dd2a66346d44d9f7f65de65536061cee4f1e2a317f265266194c7001",
+      "required": 79,
+      "complete": false,
+      "missing": [
+        {
+          "id": "ee7ecafb35a4e1e7a61be999188650be61d8f0fad1c912db6e87d36c6c04eb0c",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "75a1ae12ea1bac974419dd691e134c87b1bce66d42a399ae87d6ad47e82031a6",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "8fb685dc3ffe0cffafd870650086f3da011d5ebaf3d5d380646612bfc927e5d5",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "77d2247ad8c77c3d95485ff85ff8cca185838696393c622256a27880f8f1a9fb",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "c1f2a6ea97b22bd4d69d27f324ff0808172926d35a410c2a854b7f030e2074ea",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "b78f85d675fcd596cc9d9d14132fe1c0514a439f09999824c07e2d491847aaaa",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "d3a2200726414baffe6758ec2af0afbf71b993c87bf8eed81d7d8e1511424004",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "4086ff9c1524abbd6c2d4d53019b947c12964da4655a82770f5fcc10acde4177",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "455fbc5c071c565f84fa8f7fa275064853709843bcd131ace1024644366b8509",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "a285bd2bf58ca14e52cee67a8a9ed2d4a13015995de7838765810b59035d5fee",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "785a4985d3f12a6ec96492c85079090dc739bdce9595bc5c54cbfc7f8ddb7561",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ce26b39b857c0cee9c22d66a6f96065dcfa4f006f33f2598e7a2ff87fa6c38b4",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "59421a902b684cbebfc3f089f2311697b8bd7264f6d44cfc140b26aa90fd625b",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "342da587d3aadf59d504ecb9632dd833a4aca15c4ad52125344bc4d35f360759",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "0711ffee8228ba65ecec7577044398aaea007c1c9d6b1b136b134fa1a23efedd",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "3a342578309fc04b9add53aa55f1e9c962ccb1ca708bbd499e7be9d351d462ed",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "cfa4dca7aecac1bd95cb0b1731f7941b950c7500e6e40c9f3e6d611493b4f042",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "e6ed32e0544087cad9fc16e463a59af68587869653b9a94ae9491b14c3d5ba68",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "c8e90745a61049d3a042c271fada94ac6f49898bde3bbde12a6b4f0dd0672ae1",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "8a51c393e86896f4a2c9b5689c715f6d10b85abf915fd0aa25f4ba49fc730105",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "09971c5c6207b59d46bc68b9d6b7de5a1b01cb7d8fe7a7933b665022a341a69e",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "febe1c1d6aac13d031b0ac63cd65e293dc8d0656de9c0e7dc6bcf1358c735988",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "317296080fa84a034275c36b2fd422c7d96c6dd26eb3d742151f8fea7b0062d8",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ce96424ce750a5f0ff1ca867c6e46f0a86c025d57bcbe3a2270b14be19d7b240",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "cd8ff431ab3444ae629a0b2a9dd5d6aca89781a67db2f245aa04da6e6cb10335",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "9e01760d21a7a3425a573be212e204a41530c9fab3963f27572981e464edcd02",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "3a5e63251ae7345ebb1694f1b595eb73cc9d588a0589fb95be78f9f79eef3856",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "27aae6c47977e692c3b505926f6eeae0a9ba5c02d24ed7aa92ca9cf89f226a39",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ad064cd2bf0c6e1bf95f7da1c631772a32893966e91f97f2fcb828421b5f74e2",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "abf9d8ffe1eed0728f0f39456931ce68b272622918f046df2edeb55d17d0184e",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "bd0f151cf75abf8d3939658488618eb25ffacfcf7c0c84e997aa12e01b48a0cc",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "691323e8a7a851ae7ad81132a9bde3681bf1eb572c195fab1bf32cf2a1a2684a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "616f84615fda2d129da2dc2f6480837032af2c46522bf0be7505b61b17959cca",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "50b0587849c318e3a887d4edb9ecd05466cd8a3bf0587509289d8737d4a19829",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "85c95ba0ff9312dae6bf74156948a575593c89684913d66d1de37bed490d8a91",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ae33283c5fc677b5e857fa1680c19e39a691c84f8fa4ba7699f63a68c34be20f",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "4bb691996d62293dbfcae4cbec8c1cb5bf19a32c266a4da1c4e1ac2168af5ea9",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ed4c35eda77a6608db42efa741e325cb16feb75782de96d7722cf616627f4ddb",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "7a03c797f3768f36fbb22981c8856418a79a31e73816fe12ef06d86bc83f9d45",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "c56dd4881e81428891d9641db709535a4cc23b3a32af2c1cba82b051120dc0d5",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "13cd53239458cd6c20d6732af6d697dd8650b2d2c94ff933cec10cedb873c281",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "af08faa0cefce4f51c33bcb0669d672db44f4b0df01ec507c1d7bb5fc4e53b59",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ff6f866763cd58488a67bd24c08a8bed9d5b43253446ec675b7debdba4db8470",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "db44c83dad18c7c7d011b502dd8f3f243ce56865793fb73bbe1b022cc7feea24",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "db00db7b69ace22e7207ce8f4ee94979207d56b8a8b215047d32d91eac9200e5",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "49a16c8a14ec39938bc01f913e1e60ad51f32a5e9ec032fe18320dc5c3544440",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "6c1f637e629d3b49e841f74a7f578bac5d60a64d62b1e434b495bd938af54954",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "762372ced002cfbc13665ef8e89961f7f11be408db28a90e06fd641bff552e83",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "608b2e20328df74f401179a5deb092854b16a622377e5b5e11213387f6f18dbd",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "0068c13c5f201c0c4e1c34073f4aa44461dc4b6e60efcb6a91225399ed5f0e9c",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "d657a8f3da66daf0e1fd023022941db8e554fe72be6b3a302d4ead44c26b7df8",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "35b463c7cbaa1a0b49ae04dc7fc7fc2bd5089211f12a2fc6764bb7923094433e",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ec494d81206b256e011cbcaef1dcfc24485fa02b0d2d0c722fb53993975257ed",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "df262251075a71da792b966c4433260ef4742c85e968f0e80e4bab000194580c",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "92899a7ec0c5fd29cb09e8279b45ac3a4904bc6e72212268de200309b0908e31",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "45b4fa3497d17e3a33b9b0ed271d6904dbf131116a0ec6428b250cbea2f1065e",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "6fa233cad4449ec4eb8ca726007a35a1fd1caf5330e643541e29620a0957443f",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "644d86c86ee52d93d2d2d40a80ed2c4f8f1caa5105f2d9ac4b6dc6d7abbe9fbd",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "4671644c130b75676a4ae9b4a398902bb7e06e4662ccd633e8427555b6e91e6b",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "7b01f1bd6df73aa7ff6ea9c761d3766c1d35e7d4f2f7de0f8a8161d6d2b7a8d2",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "9eb2cecaea19dc381c56b1457152fbb71cff52bedbd8f4744f81db71b341093e",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "b7d972cf272b00c7625fbedf28bc9fa7288d918ef6f27148b12841d0b45cea48",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "68163d530f9265f5c5a3cdf59ce3aef9174f4f43b98be9ba8377093b10cba470",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "8066eb39331d63b9617e05ebca1c88e8430ee76ea6edd29047069e093e335d82",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "71f154f464e80334889044e3f21c2aede2e0856d56ca39d77215042ff7297b0c",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "7a5538bd7a18605ae4074afd17f233bf4db583acf9636a4a73c5d7eed55a2894",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "918353f58d4bacc1ab9e4fbd4651098485edc0e339c3ef6922549dfc0371ecb5",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "e11c6d1fd33ceabaebed9b5187010c32169d5b50979d28d73d19d2f1b33b8b62",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "aa84c4055cef8d08d4dfcff1656d8301fc4e9c29c18585a927815b7ceb9e9d26",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "5e5e5ab4939b90b6fa21a020b349d273d6e094e68a82ac91e9b7db8a76e26c22",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "563b4b3056906d4c8292954e67c6f7022afb99f1aa26c0706ba57f35b3adbcd7",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "b0ec28175fd19fd9ff105d99e26af126f86e160261890540a0e58ce3482fe858",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "6b480c7d67644d0f65163b1f43bc09f77d01011cef052ba83c4f8759ac99aec8",
+          "start": 0,
+          "end": 1500000
+        },
+        {
+          "id": "37b45b7619624e2460c2010b8135bd8ef588ea9421a254455520bd056093336c",
+          "start": 0,
+          "end": 24100
+        },
+        {
+          "id": "3daaf5526ededcad197a97865ac2d7e681ffca9f94fc9fccad0f3583dd0de807",
+          "start": 0,
+          "end": 12598
+        },
+        {
+          "id": "32d17265187f80254d55613bf2225b788ad78c25b8c382c3bd5c2b7bcc84d36d",
+          "start": 0,
+          "end": 53690
+        },
+        {
+          "id": "7bba3e262d4ae481a6c99d41769ae48e6c6e1d58c3a359217a0c7fdea9cf0bc1",
+          "start": 0,
+          "end": 79648
+        },
+        {
+          "id": "39805073eb02d9e76b9e3e04bb46defa7c0b76150737d932c0ea713e974d569d",
+          "start": 0,
+          "end": 28149
+        },
+        {
+          "id": "aa1c3412f51643681b3171dc4cf6b7b3bf165016b72a24a3663c9a547e0bcd21",
+          "start": 0,
+          "end": 10778
+        }
+      ],
+      "receipt_sha256": "4e4671e2e28f11f37eaa3f4dcb650d9a31dc42b86b89ea062e171de03c6af5f9"
+    },
+    "read_ledger": {
+      "sha256": "4e4671e2e28f11f37eaa3f4dcb650d9a31dc42b86b89ea062e171de03c6af5f9",
+      "bytes": 80
+    },
+    "source_revision": "88c7e2af04d1d154db51a9430d4e7367902165bc"
+  },
+  "exhausted": {
+    "ReviewOutput/Report.json": {
+      "head": "f4e9c20069e2b57b6bbe8c2f0d713c3abb25d518",
+      "base": "f0a8fb4b6626c8f2b117dac6fc2aeca9f17625d5",
+      "complete": false,
+      "scope_matches": false,
+      "score": 3,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": []
+    },
+    "ReviewOutput/Diagnostics.json": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 1,
+        "turn.started": 0,
+        "turn.completed": 1,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 0,
+        "error": 0,
+        "input_tokens": 1300000,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 0,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 0,
+        "read_calls": 0
+      },
+      "report_available": true
+    },
+    "ReviewUsage/Usage.json": {
+      "run_id": "1",
+      "run_attempt": "1",
+      "policy_prefix_sha256": "648451c370d6e3a470076fd7e98c0e21a20eab15d8c466e35cd14dbbd29cb7d8",
+      "inline_policy_bytes": 0,
+      "source_omissions_added": 0,
+      "review_budget_cents": 120,
+      "review_target_cents": 20,
+      "status": "completed",
+      "attempts": [
+        {
+          "outcome": "success",
+          "elapsed_seconds": 0.203,
+          "usage_complete": true,
+          "turns": [
+            {
+              "input_tokens": 1300000,
+              "cached_input_tokens": 0,
+              "output_tokens": 100
+            }
+          ]
+        }
+      ],
+      "budget_plan": {
+        "prompt_limit_bytes": 830000,
+        "reserved_output_units": 300000,
+        "overhead_units": 32768,
+        "run_units": 1167232,
+        "can_run": true
+      },
+      "review_scope": {
+        "mode": "adaptive-diff",
+        "selected_files": 73,
+        "outside_scope_files": 0,
+        "prompt_bytes": 254304
+      },
+      "reported_input_tokens": 1300000,
+      "reported_output_tokens": 100,
+      "reported_cached_input_tokens": 0,
+      "usage_complete": true,
+      "usage_source": "cli_turn_completed",
+      "base_api_equivalent_nano_usd": 1300500000,
+      "base_api_equivalent_usd": "1.300500000",
+      "execution_status": "budget_exhausted",
+      "completion_reason": "RuntimeError"
+    },
+    "ReviewCoverage/Missing.json": {
+      "manifest": "5c13ee17aaa40f20fcae1312cc086dcc3e5aa1959ffc28b26b6879263252d1f2",
+      "required": 79,
+      "complete": false,
+      "missing": [
+        {
+          "id": "9a45fe2bb4c4d59128a8ccf33a88f76ef6102e929aab0c2d2eb55ef8c1787ac5",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "33de7a645293073d500fc32d9f2f769b9c6032e4a1c393e58a1874fdd914e301",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "2ed01a726d464ac0ccd8df0fad7a0174c63c31e7cba19adf8134e7a65cc382ec",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "65632e92d98918d300b819c87b61cd3a507124d69f53776ed87d3228bc672a25",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "9f6b62f5ad56ed587b85b92fce2ed24e5fa22c0259fa9c8022c0369571a181de",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "6ceaec3a65937a693b9b6c80f4057a03ed39284038ac677bab506466dda85f61",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "42bf682b0379ec8a98c06ce42e9e985d4f924b1ecdf9d9419f19d6cf6ef57477",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "e7283ed9b315354801280863a5269d44b7aee2d0faea98ce29ebe692d833f52d",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "0ac3f168b3396a122f31b3316a1613a25088df79d8fa037c1c9970b2393cc11a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "c5890fb81e590b5d8f8b7b052bbf0d2a6810d313ae5057cfa02b5e1aa6bd8b5a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "12d5321fc2d70dcd146378a7552b431617fb0a89c863396972d4b96d95d44088",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "28a81f999469a4caa5f52010d7db120c4648c8894dc173c496aceeda0fed07f3",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "6a7d06adf1c5a2e615e337b0754e2c122d3ca5bce6bf773723fb86d655d30b8d",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "dc023a5aff5bb958e4e9f4ca0a1f564a0aa243c52bb960417d563d710fdfec9a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "32dc8d3afb35d28db7a4af85e54d6ee1fb04c30264900bcfeff9d93022ff984f",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "7f66cc6710a4c95a55011f4ccc781b6702ad375551b6235a1b812c3d6feae79a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "7f6e4efab80f5707e1ea85c33b42e766a1159b8f2bbf8b4a7558eaa89cbc4c32",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "19e8e673139cb0e6745556162bd0d330907059d1da5b48d1302385e328b29637",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "a402c8103983325dc53bc98e336bffc135c58466e01625099da8545a5be005e8",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "5d6634b763757d3c49203d39a5ea4dcb19cc4a6088e5842a2253b48755550829",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "c18daa386755ce2b92fc62009b15393a84580466cb3d999ef4d832aa90ee5869",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "5420734a80da070ccc98b6faa00f0c711812ca389e552ed6638c27bc24e820c3",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "98a1afb02852b96e9e3069a0b56726f544a044e11611bb530b3f088da3ec7a29",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "5b761aa982af22356bceb9494d2d73d34f75a4f14082ac8a0ee8c6be850ef2fb",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "a83fde6eacd9d9cca423b067e987e635659496992fa6e37aa958931ffd4d0c17",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "b16c343e98eef2e4cc95f94d68527497761619ad1647763fba39ada679b97696",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "1e574bc3d6e9e6647b6646199e07c2b5f24b04459e6ee872a61fe820fb00019b",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "5e4bfe7b5ca49ecbd28e0ba78e764271439da4989f89cf57ea0a2332465137c8",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "d91d1228089786cd2570d8cfb4d5d5eb203377d502ea341a523a66ced47d1471",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "f061d0d4ea9c654c2e99d997096a643913a9a8a0ea22cb10649e4351f094f415",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "f29314f6360a6e9f0187aa2424855c964424aa7823bdd5104a2a3c2f5d04f45b",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "18c7bfc542e17059981ce5df6053019ceeebba9b8162da0da25743d23b545d26",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "1eef3af9f287b099ad2c919bd2f9c4dd378ef8da8f5096ceb378aa643966d1f7",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "aaa7051c2ff6a828c1647fbeb35df7fa406db442cf0be9f83ad0ae118f56babb",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "eefedd86050aad93c3cd05559dd2417e3614574194bbf75c8d79d2d807eba338",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "3712cac353382f3fc028079ea1c8e9b18d8b10f8a5b046c44c3bd6cab67d27e7",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ca87186661edf819ba09b2a9faa66463b44e12e20a2c059b34612949e15cca79",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "1583dc6f7f2f828233390c9a553f3eb6f5ae3e180c0e98751417acdd272eb293",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "a48cfa61d78a412b8b68480d01d367d06707bf22f6a21b0c19fc8dce3458f46b",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "1a58af5ac31e6213222287f8b01e5264fd55293433b58a31fa899a8ee12e589a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "d616acb133e270fd98dd4a5f64493ca1f36fddaeb2d28c4e860085e98ec1c4c5",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "6d355284a0c283c8bfc5f2853c6664993adafa1c33c425d5a258be0d4efd5ed9",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "f08420acdce1747e649945f8f6639cfcd778c9f24b3ec4fff203e3a1fbea6a60",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "dd87cd6f23c3fe02d9d7205dccc5f9e5658df6b9fdaa130f81cb097abd596d85",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "a83d8fe21cec8affac81c6aa3b1ad6a942a0ca538038f537348caa8ffec5050a",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "9811ef94453aa17ea649c7324565ee4f3b7cc083388b38a064ab7f2fd63ebb4b",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "d0604e0608780d31d1cc25ebe55dcbe9b910e923bb0db0e117093388171552d7",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "9360085184b969c4ac5cd712db915129f685ceeef701f0e51718c47eb36ae730",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "65de03c2b1b1318afb7e9471565941b9bd4eb0c99859cac2bcb3adaff4d89fd1",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "fb3dcb92e81e090d4430a2a1d84b7bbc8a052789922326b222bd34799102549d",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "a5b85cd06d0438f7e94356d7323eea37f1c6ae7f276a056fff3cd1a29d793749",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "b541385beefe2c740dd54c2d3337cec2e1a961a88c1524066dce6a457c826ef7",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "34754e8ef91519e5d3f31ee0667c45875c5bf8041436b7ac118872f1650e1c4f",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "fe3bfbefd2f764c78abe678822e646c14e0859aeebec8d32b9fdf2800cb89182",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "f7e9a4c50464683532024278662297712bd1cab1ee6f8239139003c7d45957d6",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "58ae26017c0567e6463175c39577d5c1577bbf9c5a561e2acad2ef6a391744f4",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "c17c82fcff96d1034d49e865b6a1da50796849fff3e722955c2c8f2cebe5f888",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "4b146241a441a54335024a7f9131535898c5aadbb2be9a8cd89a2d82f202568f",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "86095bfad43e62f2e52b1917ba17820f476369a2e4014d624e3ba9729b6c4815",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "99b1da2c993c0a9627e0c953d769cb7557f65e3f521ade0bee4bdd40d9f93b14",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "8ef79c7d17ea878d8014d7181f29777dc1748949b83677a380b9bfc44f8915fb",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "072fcd364e87dc29d0f8f9106a0d11892c639b9217eda18aa7dbef520ce4ef2e",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "ae45165a8b858d05e8b7fc2325cae288aa3bd000bb703eeb3b463b99273183ba",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "c91e540cda9031b1da4fca0d4595c7f63855fc090d38bc8374853fb33fabb533",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "3926e7e3e7eb2d9eb56ded87b695e51ecc81bb9944d4d8f5c35515cd2bb525d0",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "e7e8dbcd1e5ccd72ab944e042d09c14d047b6ac726f14e4324c0b3b3b85c2c64",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "32e5461067829aedfd8a7bba20204e21200d053d93b3fa773fefdd4d57856ce4",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "0aea7bb12842b9910872f8e35238543611c375cab2e266203fbe4d7efdf275a5",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "2f387c3931049b2fb2a11ee37daf7d244ff65fbc8838877522e96ea2887dcd66",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "44e4d1fa55e0efb52b277e295b6224e5ecb2a68cee9cbbbb58f9753c55411145",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "e948c6800d6b00fa775305ba3ee662260b1aa4454f27822ee8b25c86da7bed59",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "d023a851df9d697d790901ff23b34778d8fc8021e35d837967d0b2e98e6f4dfb",
+          "start": 0,
+          "end": 200
+        },
+        {
+          "id": "8df5e8c9d246fd4839193dc71f9986a9197d5d666242728fba6ed1f7c755d019",
+          "start": 0,
+          "end": 1500000
+        },
+        {
+          "id": "f53b99f02174775ebf2e7fd388bfcaff32f005a3fa57e770a1edbc3f60717764",
+          "start": 0,
+          "end": 24100
+        },
+        {
+          "id": "851bb446e56334fad5e5776ea23fa697f4c3d27b884321a94a25b2c8e7ec404d",
+          "start": 0,
+          "end": 12598
+        },
+        {
+          "id": "cd90c60799aa3a0e5b0129f1a2ca94c672a2fa3addb0810a6245518be0060a8b",
+          "start": 0,
+          "end": 53690
+        },
+        {
+          "id": "12db9624bac700633c978af814db1bd57d46b8f4b46b8ca5ceee8a1750d494de",
+          "start": 0,
+          "end": 79648
+        },
+        {
+          "id": "b1df0c8453baf6e91d935e88333279f09c48f0c459946048a3c825cd142b1eeb",
+          "start": 0,
+          "end": 28149
+        },
+        {
+          "id": "86f91f876bae55a0f59454ac791369e112f98f91b72b0ae56ba99a1dea9a7d4b",
+          "start": 0,
+          "end": 10778
+        }
+      ],
+      "receipt_sha256": "f5dfcfb7776bb8b6091d998c0eee8a4109372b7604567c3433ad912dd733f28c"
+    },
+    "read_ledger": {
+      "sha256": "f5dfcfb7776bb8b6091d998c0eee8a4109372b7604567c3433ad912dd733f28c",
+      "bytes": 80
+    },
+    "source_revision": "88c7e2af04d1d154db51a9430d4e7367902165bc"
+  },
+  "overrun": {
+    "ReviewOutput/Report.json": {
+      "head": "d653292df7f6c94885efd83ddeb0de391200df22",
+      "base": "3b37b686ece547e53db72a35889d13886e19b84e",
+      "complete": false,
+      "scope_matches": false,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": []
+    },
+    "ReviewOutput/Diagnostics.json": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 1,
+        "turn.started": 0,
+        "turn.completed": 1,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 102,
+        "error": 0,
+        "input_tokens": 1300000,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 102,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 79,
+        "read_calls": 102
+      },
+      "report_available": true
+    },
+    "ReviewUsage/Usage.json": {
+      "run_id": "1",
+      "run_attempt": "1",
+      "policy_prefix_sha256": "648451c370d6e3a470076fd7e98c0e21a20eab15d8c466e35cd14dbbd29cb7d8",
+      "inline_policy_bytes": 0,
+      "source_omissions_added": 0,
+      "review_budget_cents": 120,
+      "review_target_cents": 20,
+      "status": "completed",
+      "attempts": [
+        {
+          "outcome": "success",
+          "elapsed_seconds": 0.868,
+          "usage_complete": true,
+          "turns": [
+            {
+              "input_tokens": 1300000,
+              "cached_input_tokens": 0,
+              "output_tokens": 100
+            }
+          ]
+        }
+      ],
+      "budget_plan": {
+        "prompt_limit_bytes": 830000,
+        "reserved_output_units": 300000,
+        "overhead_units": 32768,
+        "run_units": 1167232,
+        "can_run": true
+      },
+      "review_scope": {
+        "mode": "adaptive-diff",
+        "selected_files": 73,
+        "outside_scope_files": 0,
+        "prompt_bytes": 254304
+      },
+      "reported_input_tokens": 1300000,
+      "reported_output_tokens": 100,
+      "reported_cached_input_tokens": 0,
+      "usage_complete": true,
+      "usage_source": "cli_turn_completed",
+      "base_api_equivalent_nano_usd": 1300500000,
+      "base_api_equivalent_usd": "1.300500000",
+      "execution_status": "budget_exhausted",
+      "completion_reason": "RuntimeError"
+    },
+    "ReviewCoverage/Missing.json": {
+      "manifest": "140f0741bd90a711bc855dd5aa0b6982930fc38c2b29ed5ab33773aceaa098c6",
+      "required": 79,
+      "complete": true,
+      "missing": [],
+      "receipt_sha256": "10cf057b8980c79504b21f7dc3aa9b6bf3e7ca8bff4f86f8489cd97482f07454"
+    },
+    "read_ledger": {
+      "sha256": "10cf057b8980c79504b21f7dc3aa9b6bf3e7ca8bff4f86f8489cd97482f07454",
+      "bytes": 17630
+    },
+    "source_revision": "88c7e2af04d1d154db51a9430d4e7367902165bc"
+  }
+}
