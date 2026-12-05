@@ -63,10 +63,10 @@ shutil.copytree(root / 'src', sdk / 'src', ignore=shutil.ignore_patterns('__pyca
 shutil.copytree(root / 'Cli', sdk / 'Cli', ignore=shutil.ignore_patterns('__pycache__'))
 dispatch = sdk / 'src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py'
 before = dispatch.read_text()
-after = 'from convert.adapters.Fusion.Native.Offsets.ProjectOffset import ProjectOffset\n' + before
-after = after.replace('    Extrusions = Graph.ByClass("DcExtrudeFeature")', '    if Graph.ByClass("DcOffsetFacesFeature"):\n        return ProjectOffset(Model, Source, Graph)\n    Extrusions = Graph.ByClass("DcExtrudeFeature")')
-assert after != before
-dispatch.write_text(after)
+binding = '    if Graph.ByClass("DcOffsetFacesFeature"):\n        return ProjectOffset(Model, Source, Graph)'
+assert binding in before and 'from convert.adapters.Fusion.Native.Offsets.ProjectOffset import ProjectOffset' in before
+after = before
+assert dispatch.read_bytes() == (root / 'src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py').read_bytes()
 environment = dict(os.environ)
 environment['PYTHONPATH'] = os.pathsep.join((str(sdk / 'src'), str(sdk / 'Cli')))
 commands = []
@@ -86,6 +86,6 @@ environment['PYTHONPATH'] = os.pathsep.join((str(root / 'src'),str(root / 'Cli')
 tests = subprocess.run([sys.executable,'-m','pytest','tests/Convert/Integration/Fusion/Offset','-q'],cwd=root,env=environment,capture_output=True,text=True,timeout=180)
 assert tests.returncode == 0, tests.stdout + tests.stderr
 assert sources == {path.relative_to(root).as_posix(): sha256(path.read_bytes()).hexdigest() for path in (root / 'src').rglob('*') if path.is_file() and path.suffix in ('.py', '.json', '.xz')}
-report = {'source_revision':revision,'source_manifest_sha256':sha256(source_blob).hexdigest(),'tool_sha256':sha256(Path(__file__).read_bytes()).hexdigest(),'source_sha256':sha256(raw).hexdigest(),'native_truth_sha256':sha256(truth_path.read_bytes()).hexdigest(),'native_calls':0,'strict_control_projections':1,'unused_same_family_holdouts':0,'full_feature_scopes_completed':0,'repeat_identical':True,'segments':segments,'decoded':{'features':3,'bodies':1,'volume_mm3':first.bodies[0].topology.volume,'center_of_mass_mm':center,'area_mm2':first.bodies[0].topology.surface_area,'bounds_mm':[[getattr(bounds.minimum,axis) for axis in ('x','y','z')],[getattr(bounds.maximum,axis) for axis in ('x','y','z')]]},'dispatcher_overlay':{'root_unchanged':True,'before_sha256':sha256(before.encode()).hexdigest(),'after_sha256':sha256(after.encode()).hexdigest(),'scope':'copied SDK only; central binding remains root-owned'},'commands':commands,'archive_integration':{'exit_code':tests.returncode,'stdout':tests.stdout,'stderr':tests.stderr},'limits':['one research-exposed positive top-face control','edited ACT tail remains refused','unused same-family native qualification pending','writer remains read-only','no native output acceptance claim']}
+report = {'source_revision':revision,'source_manifest_sha256':sha256(source_blob).hexdigest(),'tool_sha256':sha256(Path(__file__).read_bytes()).hexdigest(),'source_sha256':sha256(raw).hexdigest(),'native_truth_sha256':sha256(truth_path.read_bytes()).hexdigest(),'native_calls':0,'strict_control_projections':1,'unused_same_family_holdouts':0,'full_feature_scopes_completed':0,'repeat_identical':True,'segments':segments,'decoded':{'features':3,'bodies':1,'volume_mm3':first.bodies[0].topology.volume,'center_of_mass_mm':center,'area_mm2':first.bodies[0].topology.surface_area,'bounds_mm':[[getattr(bounds.minimum,axis) for axis in ('x','y','z')],[getattr(bounds.maximum,axis) for axis in ('x','y','z')]]},'dispatcher_overlay':{'root_unchanged':True,'before_sha256':sha256(before.encode()).hexdigest(),'after_sha256':sha256(after.encode()).hexdigest(),'scope':'byte-identical copied SDK with committed production dispatch; no overlay' },'commands':commands,'archive_integration':{'exit_code':tests.returncode,'stdout':tests.stdout,'stderr':tests.stderr},'limits':['one research-exposed positive top-face control','edited ACT tail remains refused','unused same-family native qualification pending','writer remains read-only','no native output acceptance claim']}
 (output / 'Verification.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({key:report[key] for key in ['source_revision','strict_control_projections','repeat_identical','full_feature_scopes_completed','native_calls']}))

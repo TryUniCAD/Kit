@@ -97,9 +97,34 @@
     473,
     474,
     475,
-    476,
-    477,
-    478
+    478,
+    508,
+    507,
+    506,
+    505,
+    504,
+    500,
+    499,
+    498,
+    497,
+    496,
+    495,
+    494,
+    493,
+    492,
+    491,
+    490,
+    489,
+    488,
+    487,
+    486,
+    485,
+    484,
+    483,
+    482,
+    481,
+    480,
+    479
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -1243,6 +1268,22 @@
           "Status": "active",
           "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
           "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
         }
       }
     }

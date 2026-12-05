@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-05",
-  "MainRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+  "MainRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -1144,6 +1144,22 @@
           "Status": "active",
           "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
           "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
         }
       }
     }
@@ -2822,6 +2838,22 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
       "AcceptedRevision": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
       "Evidence": "re/CadCampaign20261205/PlanningBudget/Pr477Merged.json"
+    },
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Name": "Strict bounded Fusion top-face offset reader",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root; implementation /root/offset_face_strict",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadOffsetFaceStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205"
+      ],
+      "Scope": "Strict positive top-face offset projection; existing claimed family remains open",
+      "Exit": "Complete checked source intent/body/auxiliary projection; unused native holdouts tracked separately",
+      "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
     }
   ],
   "Dependencies": {

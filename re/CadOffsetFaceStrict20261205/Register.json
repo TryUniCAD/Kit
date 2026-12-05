@@ -1,21 +1,27 @@
 {
   "Id": "CadOffsetFaceStrict20261205",
   "Owner": "jdharcourt",
-  "Agent": "/root/offset_face_strict",
+  "Agent": "Codex /root, handoff from /root/offset_face_strict",
   "Runner": "OpenAI",
-  "Status": "checking integration and unused native holdouts",
+  "Status": "In Progress; root public integration",
   "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
   "Branch": "feat/fusion-offset-face-strict-20261205",
-  "DependencyRevision": "f633b135976ba220dd8f152baa2979617458a132",
+  "DependencyRevision": "67dafcfefb76b37bbc2201fd451922f6860e40be",
   "NativeResource": "none; root owns oracle",
   "Exit": "checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending",
   "CompletedFeatures": 0,
   "TestedImplementationRevision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
-  "CentralBinding": "root-owned: ProjectVendor before ProjectPrism; if Graph.ByClass(\"DcOffsetFacesFeature\"): return ProjectOffset(Model, Source, Graph)",
+  "CentralBinding": "Integrated public ProjectVendor OffsetFaces dispatch before generic extrusion/prism dispatch",
   "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json",
   "DecodedData": "re/CadOffsetFaceStrict20261205/DecodedOffset.json.xz",
   "NativeCalls": 0,
   "ArchiveChecksPassed": 25,
   "StrictExposedControls": 1,
-  "UnusedQualifiedHoldouts": 0
+  "UnusedQualifiedHoldouts": 0,
+  "PriorAgent": "/root/offset_face_strict",
+  "Dependencies": [
+    "CadCampaignCompletion20261205"
+  ],
+  "DeliveryPR": null,
+  "IntegrationEvidence": "re/CadOffsetFaceStrict20261205/IntegratedVerification.json"
 }

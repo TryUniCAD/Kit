@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-12-05T11:18:16.638329+00:00",
+  "board_items": 5004,
+  "stephen_active": 50,
+  "existing_root_claims": 35,
+  "exact_collisions": [],
+  "audit_sha256": "df048b1eb5777db9bf369f822fdeb261a751dab6bcdae845875d9b6e530ba01a",
+  "forge_snapshot": "Documentation/Planning/PullRequests.json",
+  "open_prs": 67,
+  "native_dispatch": false,
+  "scope_id": "fusion:api:adsk.fusion.OffsetFacesFeature",
+  "scope_owner": "jdharcourt",
+  "dependency_pr": 508,
+  "shared_dispatch_owner": "root; separate hole binding will preserve this offset branch"
+}

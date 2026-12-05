@@ -219,6 +219,8 @@ flowchart LR
   CadCampaign20261204 --> CadCampaignCompletion20261205
   CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Bounded capture controller delivery"]
   CadCampaign20261204 --> CadCampaignCaptureDelivery
+  CadOffsetFaceStrict20261205["CadOffsetFaceStrict20261205: Strict bounded Fusion top-face offset reader"]
+  CadCampaignCompletion20261205 --> CadOffsetFaceStrict20261205
 ```
 
 Source gates and detailed child prerequisites remain binding.
