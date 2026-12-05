@@ -51,3 +51,7 @@ Reviewer compatibility passed 74 of 75 cases; compact fixture JSON repairs the e
 See [planning snapshot formatting](../../Gotchas/Ci/Testing/PlanningSnapshotFormatting.md).
 Current-head PR CI, configured approval and native merge-group acceptance remain pending.
 No live speed measurement or successful research-only queue candidate is claimed.
+
+Historical manual audits load secret-scanner controls from the exact executing
+workflow revision, independently of the older audited checkout. Both positive
+and negative controls still run before the full history scan.
