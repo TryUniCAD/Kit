@@ -1,5 +1,6 @@
 from ObjectMap import ObjectMap
 from Approval.HasSourceProof import HasSourceProof
+from Approval.HasPlanProof import HasPlanProof
 from Publication.SafeText import SafeText
 
 
@@ -13,7 +14,11 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
             (
                 "Complete"
                 if Report["complete"] and HasSourceProof(Context)
-                else "Incomplete; approval blocked"
+                else (
+                    "Scoped excerpts; excluded source unreviewed"
+                    if "review_scope" in Context
+                    else "Incomplete; approval blocked"
+                )
             ),
         ),
         (
@@ -39,9 +44,7 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
         )
     if "review_scope" in Context:
         Scope = ObjectMap(Context["review_scope"])
-        EvidenceRows.append(
-            ("Review mode", "Adaptive initial diff with required source reads")
-        )
+        EvidenceRows.append(("Review mode", "Scoped adaptive code assessment"))
         EvidenceRows.append(
             ("Selected files", f"{Scope['selected_files']} of {Scope['changed_files']}")
         )
@@ -51,9 +54,15 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
         EvidenceRows.append(
             (
                 "Approval scope",
-                "Complete required source and policy assessment; native acceptance and reconstruction remain independent",
+                "Declared changed-code scope with complete planning proof; excluded source and native acceptance remain unverified",
             )
         )
+    EvidenceRows.append(
+        (
+            "Planning proof",
+            "Complete" if HasPlanProof(Context) else "Incomplete; approval blocked",
+        )
+    )
     Content = [
         "<details>",
         "<summary>Verification and approval checks</summary>",

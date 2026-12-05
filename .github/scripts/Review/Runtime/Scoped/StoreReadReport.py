@@ -8,15 +8,13 @@ from Validate import ValidateReport
 
 
 # malformed or interrupted continuations must never replace validated reports or erase findings from earlier attempts
-def StoreReadReport(ReportPath: Path, IsSuccess: bool) -> None:
+def StoreReadReport(ReportPath: Path) -> None:
     Context = ObjectMap(JsonTools.loads(Path("ReviewInput/Context.json").read_text()))
-    Candidate = ReadScopeReport(
-        Context, "model_returned" if IsSuccess else "interrupted", ReportPath
-    )
+    Candidate = ReadScopeReport(Context, ReportPath)
     if Candidate is None:
         return
     TargetPath = Path("ReviewOutput/Report.json")
-    Previous = ReadScopeReport(Context, "retained", TargetPath)
+    Previous = ReadScopeReport(Context, TargetPath)
     if Previous is not None:
         Findings = cast(list[object], Candidate["findings"])
         Candidate["findings"] = cast(list[object], Previous["findings"]) + [

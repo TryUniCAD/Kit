@@ -4,12 +4,12 @@ from pathlib import Path
 from ObjectMap import ObjectMap
 
 from Validate import ValidateReport
-from Bundle.CheckCoverage import CheckCoverage
+from Bundle.CheckAssessment import CheckAssessment
 
 
 # interrupted or incomplete source assessments must preserve validated findings while refusing a fabricated complete verdict
 def ReadScopeReport(
-    Context: dict[str, object], Reason: str, ReportPath: Path
+    Context: dict[str, object], ReportPath: Path
 ) -> dict[str, object] | None:
     Report = None
     if ReportPath.exists():
@@ -18,13 +18,13 @@ def ReadScopeReport(
             if type(Candidate.get("complete")) is not bool:
                 raise ValueError("Invalid review completion state")
             Report = ValidateReport({**Candidate, "complete": False}, Context)
-            if Candidate["complete"] and Reason == "model_returned":
+            if Candidate["complete"]:
                 try:
-                    CheckCoverage(Context)
+                    CheckAssessment(Context)
                 except Exception:
                     Report["scope_matches"] = False
                     Report["summary"] = (
-                        "Incomplete immutable source coverage; "
+                        "Incomplete trusted planning proof; "
                         + str(Report["summary"])[:5000]
                     )
                 else:

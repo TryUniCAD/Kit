@@ -13,18 +13,23 @@ def PlanBundle(
     Settings: dict[str, object],
     FileList: list[dict[str, object]],
 ) -> dict[str, object] | None:
-    if not any(Entry["filename"] in KViewOutputs for Entry in FileList):
-        return None
-    SourceNames = ObjectMap(
-        ObjectMap(
-            JsonTools.loads(
-                ReadBlob(
-                    str(Settings["PolicyRevision"]),
-                    "Documentation/Planning/Generated/Manifest.json",
+    try:
+        SourceNames = ObjectMap(
+            ObjectMap(
+                JsonTools.loads(
+                    ReadBlob(
+                        str(Settings["PolicyRevision"]),
+                        "Documentation/Planning/Generated/Manifest.json",
+                    )
                 )
-            )
-        )["SourceHashes"]
-    )
+            )["SourceHashes"]
+        )
+    except (ValueError, UnicodeError, OSError, ProcessTools.SubprocessError):
+        return None
+    if not any(
+        Entry["filename"] in (*KViewOutputs, *SourceNames) for Entry in FileList
+    ):
+        return None
     Sources = []
     for Entry in FileList:
         FileName = str(Entry["filename"])
@@ -43,4 +48,17 @@ def PlanBundle(
                     "Planning verification unavailable while full immutable source remains accessible through the bundle"
                 )
         Sources.append(Source)
+    if not any(Source["path"] in KViewOutputs for Source in Sources):
+        for FileName in KViewOutputs:
+            try:
+                _ = ReadBlob(str(Settings["PolicyRevision"]), FileName)
+            except (ValueError, OSError, ProcessTools.SubprocessError):
+                continue
+            Sources.append(
+                {
+                    "path": FileName,
+                    "status": "modified",
+                    "omitted": "Trusted reconstruction of unchanged planning output",
+                }
+            )
     return PlanCoverage(Evidence, Settings, Sources)

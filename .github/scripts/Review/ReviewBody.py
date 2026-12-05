@@ -21,7 +21,7 @@ def ReviewBody(
         Coverage = (
             "complete immutable source assessment"
             if Report["complete"] and HasSourceProof(Context)
-            else "incomplete source assessment"
+            else "scoped diff assessment"
         )
     Sections = [
         f"## {VerdictText}",
@@ -29,7 +29,7 @@ def ReviewBody(
         SafeText(Report["summary"]),
         *(
             [
-                "The initial adaptive diff packet prioritizes changed code; mandatory policy and full required sources use the immutable reader. "
+                "Adaptive code approval covers the declared excerpt assessment; complete planning proof remains mandatory. "
                 + f"Selected files: {ObjectMap(Context['review_scope'])['selected_files']} of {ObjectMap(Context['review_scope'])['changed_files']}. "
                 + f"Complete planning inputs: {ObjectMap(Context['review_scope'])['planning_input_files']}. "
                 + "Excerpt limits remain visible; only gap-free source receipts and a completed assessment establish full review coverage."

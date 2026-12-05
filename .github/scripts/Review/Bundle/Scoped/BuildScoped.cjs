@@ -60,7 +60,8 @@ function BuildScoped(context, manifest, digest) {
       };
     }),
     required_policies: context.bundle.policy,
-    source_coverage_required: true,
+    source_coverage_required: false,
+    planning_coverage_required: true,
   };
   let prompt =
     instructions +

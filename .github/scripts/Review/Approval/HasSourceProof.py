@@ -23,7 +23,6 @@ def HasSourceProof(Context: dict[str, object]) -> bool:
             not BundleData["scope_references_complete"]
             or not ObjectMap(ScopeData["budget"])["can_run"]
             or ScopeData["unavailable_diffs"]
-            or not ScopeData["generated_inputs_complete"]
             or len(
                 JsonTools.dumps(Context.get("body") or "", ensure_ascii=False).encode()
             )

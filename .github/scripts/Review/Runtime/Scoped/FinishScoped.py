@@ -8,7 +8,7 @@ from Runtime.Scoped.ReadScopeReport import ReadScopeReport
 # completion preserves valid verdicts and findings without inventing approval after a transport failure
 def FinishScoped(Context: dict[str, object], Reason: str) -> None:
     ReportPath = Path("ReviewOutput/Report.json")
-    Report = ReadScopeReport(Context, Reason, ReportPath)
+    Report = ReadScopeReport(Context, ReportPath)
     if Report is None:
         Evidence = ObjectMap(Context["evidence"])
         Report = {
@@ -17,7 +17,7 @@ def FinishScoped(Context: dict[str, object], Reason: str) -> None:
             "complete": False,
             "scope_matches": False,
             "score": 3,
-            "summary": "Automation finished without a complete verified source assessment. No reliable semantic verdict or code approval is claimed; scope usage and completion receipts retain the exact outcome.",
+            "summary": "Automation finished without a complete qualified assessment. No reliable semantic verdict or code approval is claimed; scope usage and completion receipts retain the exact outcome.",
             "findings": [],
         }
     if not Report["complete"]:

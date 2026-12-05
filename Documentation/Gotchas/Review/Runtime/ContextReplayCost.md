@@ -8,7 +8,7 @@ replayed through successive model requests. It reached its allowance even though
 source delivery was complete.
 
 Fit one immutable assessment packet before execution, reserve output and client
-overhead, and remove lower-ranked excerpts until it fits. Finish required source and policy reads through the restricted immutable reader.
+overhead, and remove lower-ranked excerpts until it fits. Finish mandatory planning reads in both modes. Full-source mode also requires complete source and policy reads through the immutable reader.
 Permit at most one continuation within the original deadline and verified remaining allowance.
 Keep automatic transport retries disabled. Low reasoning effort
 and the default service tier reduce unnecessary work. Preserve semantic approval

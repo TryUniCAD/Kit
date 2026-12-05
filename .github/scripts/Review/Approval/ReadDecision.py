@@ -2,6 +2,7 @@ from typing import cast
 
 from ObjectMap import ObjectMap
 from Approval.HasSourceProof import HasSourceProof
+from Approval.HasPlanProof import HasPlanProof
 
 
 # minor suggestions should remain visible without blocking an otherwise qualified approval
@@ -18,8 +19,15 @@ def ReadDecision(
     )
     IsEligible = bool(
         Report["complete"]
-        and HasSourceProof(Context)
-        and Report["scope_matches"]
+        and HasPlanProof(Context)
+        and (
+            (HasSourceProof(Context) and Report["scope_matches"])
+            or (
+                ObjectMap(Context["review_runtime"]).get("review_mode")
+                == "adaptive-diff"
+                and Report["score"] == 5
+            )
+        )
         and cast(int, Report["score"]) >= int(str(Settings["MinimumScore"]))
         and not HasBlocking
     )

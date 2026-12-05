@@ -141,11 +141,13 @@ Registration, installation, configuration, activation, and implementation public
 
 ## Approval policy
 
-Approval requires complete source coverage, a complete scope-matching review, a score of at least four, and no unresolved P1 or P2 findings.
+Full-source approval requires complete source and policy coverage, a complete scope-matching review, a score of at least four, and no unresolved P1/P2 findings.
+A completed qualified five-point adaptive code assessment can approve with disclosed source exclusions or scope mismatch.
+Complete planning proof remains mandatory in both modes and cannot be waived by that exception.
 P3 suggestions remain advisory and can accompany approval.
 Blocking findings need concrete evidence of a defect, regression, security exposure, or unsupported claim.
 Optional polish and unrelated unfinished parent work do not block a sound bounded delivery.
-Incomplete coverage or a score below four leaves a neutral review without approval; actual P1 or P2 defects request changes.
+Incomplete planning proof, incomplete full-source coverage or a score below four leaves a nonapproving review; actual P1/P2 defects request changes.
 Findings on valid diff lines appear as [native code conversations](../Changes/Review/InlineReviewFindings.md), with GitHub code context and conversation resolution.
 Other findings remain in the summary with source links.
 It also requires a non-draft mergeable PR and matching current head and live target revisions.
@@ -160,11 +162,11 @@ The merge workflow still requires every applicable CI check and native queue acc
 An old `base.sha` in PR metadata does not establish the current target branch revision.
 Production input uses a [complete immutable source bundle](../Changes/Review/Context/CompleteReviewInputs.md), with every changed path and complete before, after and target identities.
 The restricted source reader provides full paged text/binary reads, literal searches and dependency discovery without shell, network or arbitrary host-file access. The pinned client discovers and calls these tools directly; code mode is disabled.
-The host verifies required read coverage before accepting a complete verdict. Verified immutable blob caches avoid repeated collection; they never reuse approvals or model conclusions.
+The host verifies full required reads in full-source mode and complete changed planning input delivery in every mode. Verified immutable blob caches avoid repeated collection; they never reuse approvals or model conclusions.
 Generated planning views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md). All nineteen explicit generator outputs are eligible when the unchanged trusted generator reproduces both revisions from fully supplied changed inputs; a generated filename or cached hash alone never establishes coverage.
 This requires an unchanged trusted generator, unchanged other dependencies, fully supplied supported input changes, matching before and after bytes, and a current trusted base.
 Failed or unsupported reconstruction retains partial coverage and never authorizes approval.
-The available source can still receive a partial review, but the trusted publisher refuses approval whenever source coverage is incomplete.
+The available source can receive scoped adaptive code approval; incomplete planning proof always blocks approval.
 The model must report incomplete review when surrounding context is insufficient.
 Before-content comes from the merge base; target-content shows concurrent changes on the live target.
 Project policy comes from the trusted workflow revision, so older stacked branches do not need to contain newer policy files.
@@ -183,7 +185,7 @@ The registry's 300-second target starts at the live mention timestamp and measur
 Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
 Preparation and model execution share one protected runner job to avoid an additional runner allocation.
 The model uses the trusted `AccountReview.ExecutionSeconds` safety limit, currently ten minutes, independently of queue time. Both modes permit at most one continuation in the same session and remaining allowance. Adaptive mode retains its pre-sized, low-effort initial packet at the default service tier and supplements it through the existing immutable source reader. Transport failures are not retried. The 120-cent hard spending limit remains separate. The combined job retains its fifty-minute platform limit.
-The [context and usage limits](../Changes/Review/Runtime/BoundedReviewContext.md) retain immutable source evidence and the shared daily ledger. Current hard allowances are $1.20 per run and $100 per UTC day; the $0.20 target remains a goal. Adaptive execution fits its scope before spending, reserves final-answer capacity and publishes a completed outcome. A valid complete source assessment can approve; a spending interruption never invents one. Only the daily pool blocks admission for spending, with its existing deduplicated notification. [Current behavior](../Changes/Review/Runtime/BudgetSizedReview.md).
+The [context and usage limits](../Changes/Review/Runtime/BoundedReviewContext.md) retain immutable source evidence and the shared daily ledger. Current hard allowances are $1.20 per run and $100 per UTC day; the $0.20 target remains a goal. Adaptive execution fits its scope before spending, reserves final-answer capacity and publishes a completed outcome. A valid qualified assessment can approve with complete planning proof; a spending interruption never invents one. Only the daily pool blocks admission for spending, with its existing deduplicated notification. [Current behavior](../Changes/Review/Runtime/BudgetSizedReview.md).
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.
@@ -227,8 +229,8 @@ Project synchronization is pending because this session's token lacks project sc
 The reviewer requires a supported failure path and practical impact for blocking findings.
 Minor discrepancies and speculative concerns remain advisory.
 Optional context and exhaustive edge-case proof do not alone make coverage incomplete.
-Missing changed source, material contract evidence and mandatory acceptance obligations still prevent approval.
-The minimum score remains four; complete coverage, scope, revisions and security gates remain enforced. CI remains an independent merge gate.
+Missing planning proof and mandatory acceptance obligations still prevent approval. Full-source mode also requires complete source and material contract evidence.
+The minimum score remains four; the scoped five-point exception, immutable revisions and security gates retain their stated limits. CI remains an independent merge gate.
 
 ## Legacy bounded context CLI
 
@@ -257,11 +259,12 @@ Unfinished source assessment resumes in the exact session using [trusted unread 
 
 The trusted registry retains `ReviewMode: adaptive-diff`, its $1.20 per-run allowance and its $100 shared daily pool. The initial risk-prioritized diff packet remains bounded to 36,000 bytes. It prioritizes assessment and does not establish full source coverage by itself.
 
-The prompt identifies every required immutable source and mandatory policy. Read all required byte ranges through the existing restricted reader, including policies excluded by the unchanged 200 KB inline prefix. A continuation uses the same session, original execution deadline and verified remaining allowance. No transport retry or fresh budget reservation is introduced.
+The prompt identifies immutable source and mandatory policy. Full-source mode requires all required byte ranges, including policies outside the 200 KB prefix.
+Adaptive mode reviews its declared changed-code scope and every complete changed planning input. Read omitted planning snapshots through the restricted reader. A continuation uses the same session, original execution deadline and verified remaining allowance. No transport retry or fresh budget reservation is introduced.
 
-A complete assessment and native approval require independent gap-free source receipts, matching scope and all existing input and approval prerequisites. The initial `input_complete` flag continues to describe the inline packet; completing the source reader cannot rewrite its recorded limitations. Unread sources remain incomplete regardless of score. Automation finalization preserves validated findings and explicit incomplete verdicts.
+A completed qualified five-point scoped assessment can approve with disclosed source omissions, once complete planning proof and independent approval gates pass. Full-source mode retains independent gap-free source receipts and scope matching. The initial `input_complete` flag continues to describe the inline packet. Reader completion does not rewrite recorded limitations. Automation finalization preserves validated verdicts and findings through later interruption.
 
-Raw binary or compressed receipts prove byte custody only. Opaque artifacts remain unqualified without trusted semantic reconstruction or interpretable validation. This repair provides neither an artifact decoder nor a qualification waiver. If the unchanged cost or context limits prevent complete assessment, publish a neutral review and retain unread ranges in `ReviewCoverage/Missing.json`, bound to the manifest and read-ledger digest.
+Raw binary or compressed receipts prove byte custody only. Opaque artifacts remain unqualified without trusted semantic reconstruction or interpretable validation. This repair provides neither an artifact decoder nor a qualification waiver. If the unchanged limits prevent qualified scoped assessment or complete planning proof, publish a nonapproving review and retain unread ranges in `ReviewCoverage/Missing.json`, bound to the manifest and read-ledger digest.
 
 Complete planning snapshots retain their 512,000-byte allocation, references their 64,000-byte allocation, and the complete prompt its 830,000-byte ceiling. The 160,000-byte legacy inline source limit and 65,536-byte reader page limit remain unchanged. Actual provider completion remains separate from process verification and requires protected deployment. [Behavior and evidence](../Changes/Review/Runtime/CompleteSourceAssessment.md).
 

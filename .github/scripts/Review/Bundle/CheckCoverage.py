@@ -4,10 +4,13 @@ from pathlib import Path
 from typing import cast
 
 from ObjectMap import ObjectMap
+from Approval.HasPlanProof import HasPlanProof
 
 
-# scoped delivery integrity and complete source access must both pass before any report can claim completion
+# full source qualification requires immutable delivery complete source access and the independent planning proof
 def CheckCoverage(Context: dict[str, object]) -> None:
+    if not HasPlanProof(Context):
+        raise ValueError("Complete trusted planning proof is required")
     BundleData = ObjectMap(Context["bundle"])
     if "review_scope" in Context:
         ProcessTools.run(

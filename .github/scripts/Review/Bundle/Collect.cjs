@@ -153,6 +153,11 @@ const files = request.FileList.map((file) => {
 });
 if (files.length !== request.FileList.length)
   throw Error("Changed source inventory mismatch");
+manifest.changed_files = files.map(({ path, status, previous_path }) => ({
+  path,
+  status,
+  ...(previous_path ? { previous_path } : {}),
+}));
 const policies = [
   "AGENTS.md",
   "Roadmap.md",

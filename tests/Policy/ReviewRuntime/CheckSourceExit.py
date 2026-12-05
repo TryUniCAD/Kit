@@ -12,7 +12,7 @@ from tests.Policy.ReviewRuntime.SourceRecords import (
 )
 
 
-# native verdicts and real usage counters must preserve incomplete source refusal after transport execution
+# native verdicts and real usage counters must preserve the selected scoped code and complete planning contract after transport execution
 def CheckSourceExit(
     TmpPath: Path, CaseName: str, RootPath: Path, Environment: dict[str, str]
 ) -> None:
@@ -20,7 +20,19 @@ def CheckSourceExit(
         dict[str, object],
         JsonTools.loads((TmpPath / "ReviewOutput/Report.json").read_text()),
     )
-    assert Report["complete"] is (CaseName in ("success", "progress", "retained"))
+    assert Report["complete"] is (
+        CaseName
+        in (
+            "success",
+            "progress",
+            "missing",
+            "binary",
+            "overrun",
+            "exhausted",
+            "interrupted",
+            "retained",
+        )
+    )
     Preview = ProcessTools.run(
         [
             SysTools.executable,
@@ -38,11 +50,17 @@ def CheckSourceExit(
     )
     assert Preview.returncode == 0, Preview.stderr
     Payload = cast(SourcePreview, JsonTools.loads(Preview.stdout))
-    assert Payload["eligible"] is (CaseName in ("success", "progress"))
+    assert Payload["eligible"] is (
+        CaseName in ("success", "progress", "missing", "binary", "overrun")
+    )
     assert Payload["review"]["event"] == (
         "REQUEST_CHANGES"
         if CaseName in ("malformed", "invalid", "interrupted", "writefail", "retained")
-        else "APPROVE" if CaseName in ("success", "progress") else "COMMENT"
+        else (
+            "APPROVE"
+            if CaseName in ("success", "progress", "missing", "binary", "overrun")
+            else "COMMENT"
+        )
     )
     Calls = [
         cast(SourceCall, JsonTools.loads(LineText))
@@ -53,7 +71,6 @@ def CheckSourceExit(
         if CaseName
         in (
             "progress",
-            "missing",
             "malformed",
             "invalid",
             "interrupted",

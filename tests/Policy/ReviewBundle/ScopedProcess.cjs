@@ -137,6 +137,7 @@ try {
   assert.ok(scope.material_excluded.includes("Notes.md"));
   const context = {
     evidence,
+    policy_sha: before,
     title: "bounded change",
     body: "fixture\n".repeat(400) + "required acceptance at the end",
     review_scope: scope,
@@ -263,7 +264,10 @@ try {
       const report = JSON.parse(
         fs.readFileSync(path.join(root, "ReviewOutput/Report.json")),
       );
-      assert.equal(report.complete, scenario === "success");
+      assert.equal(
+        report.complete,
+        ["success", "approved", "blocking"].includes(scenario),
+      );
       const usage = JSON.parse(
         fs.readFileSync(path.join(root, "ReviewUsage/Usage.json")),
       );
@@ -289,6 +293,7 @@ try {
     }
   }
   require("./PlanningInputProcess.cjs").CheckPlanning(scripts);
+  require("./PlanningInputProcess.cjs").CheckPlanning(scripts, 265000);
   process.stdout.write(
     "scoped collector prompt delivery and tamper process checks passed\n",
   );
