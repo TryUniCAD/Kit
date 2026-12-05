@@ -5,6 +5,7 @@ from pytest import mark as MarkTests, raises as RaisesError
 
 from convert import open_document as OpenDocument
 from tests.Research.Archives.FusionState.TrackingProfile import CheckTracking
+from tests.Research.Archives.FusionState.TrackingNames import CheckNameGuards
 from convert.Formats.Fusion.ContainerCodec.ReadIndexed import ReadIndexed
 from convert.Formats.Fusion.DocumentCodec.ReadDocument import ReadDocument
 from convert.Formats.Fusion.DocumentCodec.Records.EmitDocSegment import EmitDocSegment
@@ -78,3 +79,4 @@ def TestBodyTracks(CaseName: str) -> None:
     with RaisesError(ValueError, match="Unmodeled native Fusion semantic entity class"):
         _ = OpenDocument(Source)
     CheckTracking(Model)
+    CheckNameGuards(Model)

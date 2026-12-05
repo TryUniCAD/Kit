@@ -75,7 +75,7 @@
     "MainBase": "734bdc6c3236733cab1feb4538a53979e1f9902f"
   },
   "Evidence": "re/CadCampaign20261205/Ownership.json",
-  "CurrentQuestion": "Four controlled body archives now have fully typed tracking graphs with exact segment re-emission and body attribute ownership checks. Public strict semantic translation remains refused. Three form archives now roundtrip the exact native JSON model after explicit registration of nineteen existing records; form translation and ACT tail semantics remain open.",
+  "CurrentQuestion": "All44bounded ACT logical owners are accounted for:37historical,4production tracking controls,3research-only Form controls. This does not resolve unread tail meanings, portable full feature semantics or unused holdout qualification. Existing production aliases now require nonopaque/nonvalue typed profiles;14new Form/browser labels remain unpromoted.",
   "Publication": null,
   "ProjectEvidence": "re/CadCampaign20261205/ProjectReadback.json",
   "PipelineEvidence": {
@@ -101,11 +101,20 @@
     "src/convert/adapters/Fusion/State/Types/FormTypes.py",
     "src/convert/adapters/Fusion/State/StateTypes.py",
     "src/convert/adapters/Fusion/Native/Graph/BuildGraph.py",
-    "src/convert/adapters/Fusion/Native/Graph/ReadSavedClass.py"
+    "src/convert/adapters/Fusion/Native/Graph/ReadSavedClass.py",
+    "src/convert/adapters/Fusion/Native/Graph/DesignNames.py"
   ],
   "DeliveryStatus": {
     "PR477": "merged at6a5e4a973b594823b7d55b70c79b07d69ebfa77f; repaired head20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
     "PR476": "open at8459afb9b1fa97f587efb5392ebbd47a97a4fbbb; green conflict-free",
     "continuation": "source and evidence in progress; no ready PR or completed feature claim"
+  },
+  "EvidenceByStage": {
+    "typed_tracking": "TrackingGrammar/DecodedOwners.json",
+    "act_owner": "TrackingGrammar/ActOwnerClosure.json",
+    "form_reporting": "PlaneState/Diagnosis.json",
+    "research_form_graph": "PlaneGraph/Report.json",
+    "source_checks": "Verification.json",
+    "project": "FinalProjectReadback.json"
   }
 }

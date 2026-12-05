@@ -1,0 +1,10 @@
+{
+  "applied": "typed-schema guard for existing root Design label aliases only",
+  "not_applied": [
+    "thirteen additional Form design names",
+    "browser label vocabulary and browser resolution extension"
+  ],
+  "reason": "keep production changes within existing claimed decoding scope; frozen Form controls provide research ACT ownership closure only",
+  "guard_changes_public_feature_support": false,
+  "completed_features": 0
+}

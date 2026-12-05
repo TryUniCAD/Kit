@@ -1,0 +1,14 @@
+[
+  {
+    "original": "SourcePins.json",
+    "stored": "SourcePins.json.xz",
+    "uncompressed_sha256": "60be3c8de94400a8b43971741caeb1ec541e1b5ad01ca9c42292607c21179200",
+    "compressed_sha256": "f22a751528e448690419b62290f665506f8d34604095b7105f743347e475d77f"
+  },
+  {
+    "original": "ClassBoundaries.json",
+    "stored": "ClassBoundaries.json.xz",
+    "uncompressed_sha256": "2a87443cf01d8e83cbe493fd359ff51737e69b0a0ac1be14343d80f7164cd0be",
+    "compressed_sha256": "39ba5347bcfe544ac011e2723509049c703ff85e9f9b43e3387d64d615077246"
+  }
+]

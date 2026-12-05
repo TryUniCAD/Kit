@@ -11,6 +11,61 @@
       "bytes": 39117
     },
     {
+      "file": "PlaneGraph/BrowserDiscovery.json",
+      "sha256": "47eb8165b69357a591d15f5dc9387187d315472c3b2ba47dd32705dfcb2d2082",
+      "bytes": 1213
+    },
+    {
+      "file": "PlaneGraph/ClassBoundaries.json.xz",
+      "sha256": "39ba5347bcfe544ac011e2723509049c703ff85e9f9b43e3387d64d615077246",
+      "bytes": 14108
+    },
+    {
+      "file": "PlaneGraph/CommandReceipts.json",
+      "sha256": "f40e6398c7288b180914dfdf24f7a6ae323e801b540a47f68178779ede95845c",
+      "bytes": 5803
+    },
+    {
+      "file": "PlaneGraph/Compression.json",
+      "sha256": "1e37c73658924f076ffde618ce8ada9df9c39de56b9688b914a8188a7225bec6",
+      "bytes": 547
+    },
+    {
+      "file": "PlaneGraph/Disposition.json",
+      "sha256": "0cc3616a8fe228e251ebbc385efb3534e6170fed6062778544aacae4395c44e8",
+      "bytes": 435
+    },
+    {
+      "file": "PlaneGraph/GuardRefusals.json",
+      "sha256": "d47df70d2c312cc76ab261aada3ab592657de2b2e650001f1b69370cb007e0cb",
+      "bytes": 54154
+    },
+    {
+      "file": "PlaneGraph/Proposed.patch",
+      "sha256": "b595addf6022fc4b4329ef5922971bcc7cba8229214601962915b392fea1058c",
+      "bytes": 5370
+    },
+    {
+      "file": "PlaneGraph/Receipt.json",
+      "sha256": "a4504ae727c68837f7f8fec9ad5087bc7c9465b9c8c4f0c590b5997bb1f50a6c",
+      "bytes": 456
+    },
+    {
+      "file": "PlaneGraph/Report.json",
+      "sha256": "3117b6a7710a6647e56629abe4ceb61a92537b7f988224e5ab3fce09cc782cf1",
+      "bytes": 350668
+    },
+    {
+      "file": "PlaneGraph/SourcePins.json.xz",
+      "sha256": "f22a751528e448690419b62290f665506f8d34604095b7105f743347e475d77f",
+      "bytes": 199360
+    },
+    {
+      "file": "PlaneGraph/Verification.json",
+      "sha256": "f9475ae1dac802d03f4ef4f5f7bab60969a199d7cb3668599517ddde235af526",
+      "bytes": 13312
+    },
+    {
       "file": "PlaneState/CommandReceipts.json",
       "sha256": "4c7915fbf67ef36d3fbf621a38048bb080abb61640f6b74493b2d108661204ac",
       "bytes": 31547
@@ -57,13 +112,18 @@
     },
     {
       "file": "README.md",
-      "sha256": "b5bf2de2728f03a91e74816d6a329a272935211bcbbcfdee5245d8a9593a8b09",
-      "bytes": 3786
+      "sha256": "9e143e1c3f44055ecfea8f7c34acfecea70bf923a06ebe527850574706af51c0",
+      "bytes": 4283
     },
     {
       "file": "Register.json",
-      "sha256": "5d66df8a15d0f2fce0e627cb56210da3b7b8c68d8cba148a2ccf82c2b39c0d1c",
-      "bytes": 5818
+      "sha256": "c931ba2534eb7c7f4560e0966d61e761e2bdb85ef6266a32313d882128300443",
+      "bytes": 6206
+    },
+    {
+      "file": "TrackingGrammar/ActOwnerClosure.json",
+      "sha256": "606c5e5994c7d4eb9251141320a3e46fd219d2a9bca9539a5e3145008ff03e39",
+      "bytes": 9281
     },
     {
       "file": "TrackingGrammar/DecodeTracking.py",
@@ -106,6 +166,11 @@
       "bytes": 1426
     },
     {
+      "file": "TrackingGrammar/TraceActOwners.py",
+      "sha256": "22d8d789a714637dc8b34d5723b2cefbd35c595d9fe23caed36adbeeaa8f991d",
+      "bytes": 1682
+    },
+    {
       "file": "TrackingGrammar/TrackingBounds.json",
       "sha256": "8b38941cda23dc9cf64c589fe2ee82629b84e51ee26296e32b877bc09e80adec",
       "bytes": 1826
@@ -114,6 +179,11 @@
       "file": "TrackingGrammar/WithheldNaming.json",
       "sha256": "9cd1a64fb432c633a328882c2d183973681e4c207b715a9c92ebf8c093d8bae9",
       "bytes": 562
+    },
+    {
+      "file": "Verification.json",
+      "sha256": "e90c6f2e4cfef678453e716a069f7b7eb4240826a95d3d28e1c26eaa65fe2116",
+      "bytes": 1579
     }
   ],
   "features_completed": 0,
