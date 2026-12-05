@@ -11,6 +11,9 @@ from convert.adapters.Fusion.Native.Graph.BuildGraph import BuildGraph
 from convert.adapters.Fusion.Native.Graph.GraphChecks import ResolveField
 from convert.adapters.Fusion.Native.Graph.GraphValues import SeriesItems
 from convert.adapters.Fusion.Native.Holes.Snapshot.ReadCacheGraph import ReadCacheGraph
+from convert.adapters.Fusion.Native.Holes.Snapshot.ReadHoleCache import ReadHoleCache
+from convert.adapters.Fusion.Native.Holes.ReadHoleGraph import ReadHoleGraph
+from convert.adapters.Fusion.Native.Moves.CheckMoveSketch import ReadMoveSketch
 from convert.adapters.Fusion.Native.Holes.Snapshot.ReadCacheSlots import ReadCacheSlots
 from convert.adapters.Fusion.Native.Moves.CheckMoveAux import ReadMoveSnap
 from convert.adapters.Fusion.Native.Projection.ProjectVendor import ProjectVendor
@@ -61,6 +64,10 @@ for name in ("HoleBaseline.f3d", "HoleSimpleEditDiameterMm.f3d", "HoleSimpleEdit
             "original_source_and_tail_modified": False,
         }
         try:
+            rectangle, stock = ReadMoveSketch(graph, proof.Context)
+            strict_proof = ReadHoleGraph(isolated, graph, rectangle, stock)
+            roles = ReadHoleCache(isolated, graph, strict_proof, snapshot)
+            row["research_isolation"]["complete_passive_owner_and_disjoint_record_proof"] = [len(role) for role in roles]
             document = ProjectVendor(isolated, CadSource("fusion.f3d", str(path), row["sha256"]))
             document.AssertValid()
             row["research_isolation"].update(result="all subsequent semantic checks pass", bodies=len(document.bodies), features=len(document.feature_timeline), volume_mm3=document.bodies[0].topology.volume)
@@ -74,6 +81,7 @@ packed = lzma.compress((json.dumps(pins, sort_keys=True, indent=2) + "\n").encod
 (output / "ReaderPins.json.xz").write_bytes(packed)
 report = {
     "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
+    "probe_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     "purpose": "Retained derived sketch equality and semantic failure isolation; ACT storage remains unqualified",
     "reader_pins": {"file": "ReaderPins.json.xz", "files": len(pins), "sha256": hashlib.sha256(packed).hexdigest()},
     "results": rows,

@@ -1,0 +1,164 @@
+{
+  "source_revision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
+  "probe_sha256": "df85f549989ace6eec7421313b6ed0aad2cb28167af15f7a4239a29c6247189f",
+  "purpose": "Retained derived sketch equality and semantic failure isolation; ACT storage remains unqualified",
+  "reader_pins": {
+    "file": "ReaderPins.json.xz",
+    "files": 4894,
+    "sha256": "6fdd4c09fffe767c8d93de9ac42fa553e73425d994b20bab0840e3190911534c"
+  },
+  "results": [
+    {
+      "asset": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "native_calls": 0,
+      "snapshot_root_count": 7,
+      "snapshot_entity_count": 251,
+      "role_records": [
+        29,
+        27,
+        27,
+        99,
+        34,
+        34
+      ],
+      "passive_scan": [
+        29,
+        28,
+        27,
+        26,
+        25,
+        24
+      ],
+      "current_sketch_passive_id": 24,
+      "retained_root_equivalent_to_checked_sketch": false,
+      "predecessor_state": 9,
+      "current_state": 10,
+      "slack": [],
+      "public_status": "strict_exposed_baseline"
+    },
+    {
+      "asset": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "native_calls": 0,
+      "snapshot_root_count": 8,
+      "snapshot_entity_count": 285,
+      "role_records": [
+        29,
+        27,
+        27,
+        99,
+        34,
+        34,
+        34
+      ],
+      "passive_scan": [
+        72,
+        71,
+        70,
+        69,
+        68,
+        67,
+        24
+      ],
+      "current_sketch_passive_id": 67,
+      "retained_root_equivalent_to_checked_sketch": true,
+      "predecessor_state": 24,
+      "current_state": 25,
+      "slack": [
+        {
+          "segment": 1,
+          "bytes": 2,
+          "sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac"
+        }
+      ],
+      "public_status": "refused",
+      "public_refusal": "Native Hole strict projection retains unqualified bulk stream slack",
+      "research_isolation": {
+        "unproven_assumption": "ACT BulkSlack excluded in memory solely to locate the next semantic failure",
+        "production_admission": false,
+        "emitted_document": false,
+        "original_source_and_tail_modified": false,
+        "complete_passive_owner_and_disjoint_record_proof": [
+          29,
+          27,
+          27,
+          99,
+          34,
+          34,
+          34
+        ],
+        "result": "refused",
+        "next_error": "Native Fusion saved geometry or parameter values disagree",
+        "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/KitHoleStrict20261205/re/CadHoleStrict20261205/EditedSnapshots/ProbeEdited.py\", line 71, in <module>\n    document = ProjectVendor(isolated, CadSource(\"fusion.f3d\", str(path), row[\"sha256\"]))\n  File \"/private/tmp/KitHoleStrict20261205/src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py\", line 28, in ProjectVendor\n    return ProjectHole(Model, Source, Graph)\n  File \"/private/tmp/KitHoleStrict20261205/src/convert/adapters/Fusion/Native/Holes/ProjectHole.py\", line 47, in ProjectHole\n    CheckHoleMass(Proof)\n    ~~~~~~~~~~~~~^^^^^^^\n  File \"/private/tmp/KitHoleStrict20261205/src/convert/adapters/Fusion/Native/Holes/CheckHoleMass.py\", line 65, in CheckHoleMass\n    SameNumbers(PointCoords(Cache[\"moi\"]), Inertia)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/KitHoleStrict20261205/src/convert/adapters/Fusion/Native/Graph/GraphChecks.py\", line 63, in SameNumbers\n    raise ValueError(\"Native Fusion saved geometry or parameter values disagree\")\nValueError: Native Fusion saved geometry or parameter values disagree\n"
+      }
+    },
+    {
+      "asset": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "native_calls": 0,
+      "snapshot_root_count": 8,
+      "snapshot_entity_count": 285,
+      "role_records": [
+        29,
+        27,
+        27,
+        99,
+        34,
+        34,
+        34
+      ],
+      "passive_scan": [
+        98,
+        97,
+        96,
+        95,
+        94,
+        93,
+        24
+      ],
+      "current_sketch_passive_id": 93,
+      "retained_root_equivalent_to_checked_sketch": true,
+      "predecessor_state": 34,
+      "current_state": 35,
+      "slack": [
+        {
+          "segment": 1,
+          "bytes": 2,
+          "sha256": "08f52087a8cba4b63f8ae140f1aabea04455a86ba2425916ec7cd7af1ffc92ea"
+        }
+      ],
+      "public_status": "refused",
+      "public_refusal": "Native Hole strict projection retains unqualified bulk stream slack",
+      "research_isolation": {
+        "unproven_assumption": "ACT BulkSlack excluded in memory solely to locate the next semantic failure",
+        "production_admission": false,
+        "emitted_document": false,
+        "original_source_and_tail_modified": false,
+        "complete_passive_owner_and_disjoint_record_proof": [
+          29,
+          27,
+          27,
+          99,
+          34,
+          34,
+          34
+        ],
+        "result": "all subsequent semantic checks pass",
+        "bodies": 1,
+        "features": 3,
+        "volume_mm3": 7851.559747117883
+      }
+    }
+  ],
+  "native_calls": 0,
+  "unused_holdouts": 0,
+  "completed_features": 0,
+  "native_writer": "refused",
+  "production_act_guard": "unchanged",
+  "remaining": [
+    "diameter origin inertia disagreement retains its existing tolerance refusal",
+    "both edited archives retain two unqualified ACT tail bytes",
+    "unused same-family controls and full feature/native acceptance remain open"
+  ]
+}

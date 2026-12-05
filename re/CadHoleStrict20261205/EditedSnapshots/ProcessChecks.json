@@ -1,0 +1,96 @@
+{
+  "source_revision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
+  "execution": "actual public SDK, whole framed archive, CLI and existing partial compatibility boundaries; original source/tail bytes preserved",
+  "checks": {
+    "pytest": {
+      "command": "python -m pytest -q tests/Convert/Integration/Fusion/HoleStrict tests/Convert/Api/HoleIntentTests.py tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py",
+      "passed": 82,
+      "seconds": 31.78,
+      "new_cases": 11,
+      "native_calls": 0,
+      "unit_tests": 0,
+      "original_act_refusals": 2
+    },
+    "mypy": {
+      "files": 45,
+      "errors": 0
+    },
+    "pyright": {
+      "errors": 0,
+      "warnings": 0,
+      "existing_unrecognized_configuration_notices": 3
+    },
+    "steering": {
+      "files": 45,
+      "passed": true
+    },
+    "black": {
+      "changed_python_files": 7,
+      "passed": true
+    },
+    "markdown": {
+      "version": "3.6.2",
+      "changed_pages": 3,
+      "passed": true,
+      "offline_cache": true
+    },
+    "directory_density": {
+      "limit": 32,
+      "passed": true
+    }
+  },
+  "source_and_test_pins": {
+    "src/convert/adapters/Fusion/Native/Holes/CheckHoleAux.py": "4e036268bd6b90d7bf96b021de541fd93f257c1226db3ab8c27356122ed03171",
+    "src/convert/adapters/Fusion/Native/Holes/CheckHoleDeps.py": "de28e80ac408440e06072bbeac0202abe7183168c2a262efc2160a8ea112a396",
+    "src/convert/adapters/Fusion/Native/Holes/CheckHoleMass.py": "f5f5bf9cee07a070b5b06c65c878a0ca0f0db54ef3c5896f2ca0ad30e39353f8",
+    "src/convert/adapters/Fusion/Native/Holes/CheckHoleNodes.py": "530c6bd887f89e00f186a71b2c0ae99694f342e62ce500e1332a0df6e1a43d0d",
+    "src/convert/adapters/Fusion/Native/Holes/CheckHoleSource.py": "c12abb3a487d2d3e31b8bec9cf6c629765353b154c44e349e15b70419c75d6ce",
+    "src/convert/adapters/Fusion/Native/Holes/CheckHoleTags.py": "df7d8f4ce39fcfa80a2004fdbfaf67e610d23a58487e673eb662c01fea7a9e6f",
+    "src/convert/adapters/Fusion/Native/Holes/CheckHoleTypes.py": "0a4af1cbfe986632c8b16330d58a72e36baf4f216aaa33ff66d04565499e7cf4",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/CheckHoleCensus.py": "6a0770adcd2a664ae630c3bfecbcea72e68b703eb093c325ef0326a6fcb9527a",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/CheckHoleCurve.py": "93881e681581e558aff0b13757079226ba119bad9aa625f893436a28f3784486",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/CheckHoleCylinder.py": "189b2a7221e9ccabeb87fe12e599707701e7b477117f07fa727d5d4c619d4ca3",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/CheckHoleLinks.py": "ccace22cff0f1af3b26a9ba1a110e81c048a4d0faaef8be29727f6d2af3982ee",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/CheckHolePlace.py": "4c42d0becc5330e8d5d37da0308b3e1821234ebad3a4d9940ce9c45ee2264c80",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/CheckHolePlanes.py": "019b389976dbedeb4757790862aa511780820ce144821fe665ebe0c49f332f0c",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/CheckHoleRings.py": "96096367d41cfa49cc741d0674ab3b842ecc759f44dd1eeacfbe15fcdcc5ff6d",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/CheckHoleShape.py": "680ab9478311ef678b02bae063d4cdb0c98e1af54c01e87b52af262672ea9961",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/HoleBodyState.py": "57e58a5d6c8f40c9604c74023ee70d20e237da3b669e5eb66656aa1b51dfc222",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/HoleMeasures.py": "e4201f1aa25ad4c0c0d6fdd7063a42e0d427bc677e4f6915695a58d176d29b89",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/HoleShape.py": "7ac9014096c5bb9bb13facdc3f49933c277b96add73c17520e7dc6d4bc23523d",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/MapHoleBody.py": "85cd7bbc5965362baf0f41e5c09f609ed85fe97cbb1da47d40cd072259b9ab00",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/MapHoleCurve.py": "4d8783c3201c656ad8eeafd71a85e96dca76a663c5e15abd9dcd660767010082",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/MapHoleSurface.py": "98d382176a7acce03415774340553c3a8b663f5cb75888205cfe919ceac42959",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/ReadHoleState.py": "de4150fc6f0f2758d45211a318c33e00553b92e1d487d2e08ea348b33e9f443b",
+    "src/convert/adapters/Fusion/Native/Holes/Geometry/ReadHoleWalk.py": "c3744c201196a14d8bff99a43349026a9b7a324b313967ad52be4d3c97cee1b8",
+    "src/convert/adapters/Fusion/Native/Holes/HoleGraphProof.py": "a3c9cf544aa1efdb788e20b3719b5143f9ac27a6735c312eed747e904a158b8f",
+    "src/convert/adapters/Fusion/Native/Holes/ProjectHole.py": "fb388f5ff7f2bd772f34354ea9df0e7355bf7739ff3756cdf71dfddd1d54cf1c",
+    "src/convert/adapters/Fusion/Native/Holes/ReadHoleBody.py": "455ebd995c9879bb4cc5e62c15b27ab72ecc0ef4dd80d9883d6da0cdd3262c35",
+    "src/convert/adapters/Fusion/Native/Holes/ReadHoleGraph.py": "53ae5c81da303ef883759110ab69654ca8876c97bc6aedc87f7fb2823f4115f2",
+    "src/convert/adapters/Fusion/Native/Holes/ReadHolePicks.py": "962dd166cff088a5be6c808e399e7efdaf694a1091bb9e9d4e52ba3c4feb45f8",
+    "src/convert/adapters/Fusion/Native/Holes/Snapshot/CheckCacheOwner.py": "a4d330dab00936b740eea2aaa0bb3ec6479c739848b5554da37b7be68c437f26",
+    "src/convert/adapters/Fusion/Native/Holes/Snapshot/CheckHoleSheet.py": "34d8e049fb47e5b447ced3cd567cd74ae81928b3115ca5a31dabbe09684294e1",
+    "src/convert/adapters/Fusion/Native/Holes/Snapshot/CheckHoleTool.py": "c7d1fb712b42a8d15e64a6eff065c455c41f0be9e89ce2ee768233e8e773d546",
+    "src/convert/adapters/Fusion/Native/Holes/Snapshot/CheckSheetRoot.py": "bed4bb0ad4778fdc3432c3ac1812fc4645d4b3523940b6b54692831793ad3b2c",
+    "src/convert/adapters/Fusion/Native/Holes/Snapshot/ReadCacheGraph.py": "92797e1387986e229c14a3c0caac0fa2f6e20b7ac6607c97c63e1b56b81419c0",
+    "src/convert/adapters/Fusion/Native/Holes/Snapshot/ReadCacheSlots.py": "3f215661c94890b97edb669531f5c20918330d434480ffddf70001aaf62bf468",
+    "src/convert/adapters/Fusion/Native/Holes/Snapshot/ReadHoleCache.py": "f836b362c5f79985a3c8a3dcc0e0daf5487dd6e1976ea287408a6ed37da01596",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleCloneArchive.py": "c0228ccb281560d77a29f4022359fdbd9619dc9b5771e250993df9405c9d7319",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleCloneCliTests.py": "5b0a5d7f074f210a0677056ddb2a8034beab8e6d1566bbb8aed7a547f4cdb6a3",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleCloneFault.py": "c8b37d173ac867faf4a58394fbc75a714584b76894cf5e93027a77cc12a287f5",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleCloneTests.py": "86492932a758ba05c0c8e5842550d2b48d99118136e691d935db9086b98c425b",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleNativeFaultTests.py": "86ca988de3fb4b9db50737e9b4f3683bcd4d306090336f0342ac5fa6b790d291",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleOwnershipFault.py": "b1742c8d361f1fa4408def15d9e9aa7e8d4c9aec5ed77d2f9622ed062c80e6bc",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleOwnershipTests.py": "6aa1b96ffab76d4d20674c4e02843e4be62a7eea72d0894f4d1d2dd3669d0fb7",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleStrictCliTests.py": "1ac413b43f93e69983359a4686f24cf22de50a7037de24770909250fa4287681",
+    "tests/Convert/Integration/Fusion/HoleStrict/HoleStrictTests.py": "a1a8a3fc5460ab7742361b963f06f0350e79d0bc3fe0ed9e3ee0a0622cac5753",
+    "tests/Convert/Integration/Fusion/HoleStrict/SnapshotFault.py": "3440bb0827a462c5ca04ec453dd2d83a562de3c5043996ec3b3000dd7feebb1a"
+  },
+  "unchanged_guards": [
+    "CheckHoleTypes.py",
+    "CheckHoleMass.py"
+  ],
+  "native_acceptance": "not established",
+  "completed_features": 0,
+  "unused_holdouts": 0
+}
