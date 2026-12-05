@@ -211,8 +211,6 @@ flowchart LR
   A14 --> SavedEditReaderRepair
   SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
-  A08h-TrialGroupedFreshReopens["A08h-TrialGroupedFreshReopens: Group saved desktop edits by trial"]
-  SolidWorksDesktopReaderWriterBatch --> A08h-TrialGroupedFreshReopens
 ```
 
 Source gates and detailed child prerequisites remain binding.

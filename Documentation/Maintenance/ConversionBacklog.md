@@ -855,3 +855,15 @@ The principal XZ extension reads all 68 committed draft sources through pinned S
 The measured cold-part CLI parity child reaches the existing SDK writer contract without changing its complete regenerated-document comparison or exact native receipt gate.
 The rim-fillet reader child adds bounded strict SDK/CLI projection of all 22 measured circular sources, with selected rim, parameter/mode bindings and full prior/current/snapshot validation. Its source output remains read-only; current production/native acceptance and full decoded-feature writing remain unfinished.
 Full decoded-feature writing remains active implementation work, with native acceptance unavailable while the API is down.
+
+### A08h-TrialGroupedFreshReopens
+
+Task `A08h-TrialGroupedFreshReopens` is checking. Codex owns the
+`codex/trial-first-reopens` branch and groups saved edits by desktop trial.
+It depends on [PR #466](https://github.com/TryUniCAD/Kit/pull/466) for paired
+writer receipts, streamed readiness and fresh verification worker ownership.
+Delivery is [PR #481](https://github.com/TryUniCAD/Kit/pull/481), tracked through
+the [organization project](https://github.com/orgs/TryUniCAD/projects/1?pane=item&itemId=PVTI_lADOFJcHKs4BtfoKzhOmEZw).
+The parent agent owns the licensed Windows desktop. Exit requires real process
+validation of grouping, index preservation, no early receipts and a matched
+native timing run. See [trial-grouped verification](../Changes/Research/Encoder/Desktop/TrialGroupedFreshReopens.md).
