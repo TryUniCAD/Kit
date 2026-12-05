@@ -16,7 +16,10 @@ KStorePath = ProcessEnv.get("KIT_CATALOGUE_CHECKPOINT_STORE")
 KCorpusStores = {
     "D:/KitRuns/ContinuousCatalogue20261205/Catalogue/Store": FilePath(
         "D:/KitRuns/ContinuousCatalogue20261205/Catalogue/Store"
-    )
+    ),
+    "D:/KitRuns/FilletQualification20261205/Catalogue/Store": FilePath(
+        "D:/KitRuns/FilletQualification20261205/Catalogue/Store"
+    ),
 }
 
 # the subprocess must import the exact checkout under test rather than another installed research copy

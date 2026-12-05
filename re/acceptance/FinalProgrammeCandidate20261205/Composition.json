@@ -11,5 +11,13 @@
   "native_launched": false,
   "old_plan_resume": false,
   "duplicate_62_cases": false,
-  "proof_state": "pending"
+  "proof_state": "passed",
+  "raw_receipt_sha256": "b437b24074b6aa33e61cc82cb2586f11313023530c4fd0c28e1f2119a5da5815",
+  "installed_cli_exit": 0,
+  "planning_checks_passed": 12,
+  "reader_seconds": 178.1992793999998,
+  "archives": 5,
+  "unresolved_issues": 290,
+  "originals_unchanged": true,
+  "native_jobs_enqueued": 0
 }

@@ -8,6 +8,18 @@ The builder must prove typed chamfer identity, distance side, angle, per-entity 
 
 ## Verification
 
-The builder-only process selection passed 94 checks without CAD. The final composed compiler, refusal, planner and fillet compatibility selection passed all 94 process checks in 132.86 seconds (whole command 133.4185876 seconds), without CAD. Native application acceptance and semantic decoding remain unfinished. A source-pinned planning-only directory must prove four new cases with zero overlap before a separate unused directory can start the licensed oracle. Old sources and captures are reader-only and are never resumed or rewritten.
+The builder-only process selection passed 94 checks without CAD. The final composed compiler, refusal, planner and fillet compatibility selection passed all 94 process checks in 132.86 seconds (whole command 133.4185876 seconds), without CAD. The bounded native research controls passed at source0309; semantic decoding and wider application acceptance remain unfinished. A source-pinned planning-only directory must prove four new cases with zero overlap before a separate unused directory can start the licensed oracle. Old sources and captures are reader-only and are never resumed or rewritten.
 
 This addition does not promote discovery, claim portable conversion, alter a production milestone or authorize a merge. [The builder entry](AngleDistanceChamferAuthoring.md) and [per-entity flip gotcha](../../../Gotchas/Research/Authoring/ChamferFlipIsPerEntity.md) retain the underlying contract and limitations.
+
+## Native research qualification
+
+The installed public programme completed at source `0309cd59bfc7a7a24cfe0137b944b196c1b764c5` in 244.3779455 seconds. Its 238.924-second programme chunk is a different interval. Exit 2 records four native-verified samples whose four decoder outcomes remain unresolved; portable_complete remains false.
+
+The independent audit binds four cases, 16 saved archives, 40 typed measurement witnesses, 255 source pins and 52 checkpoint file bindings. Native type1, side0 distance, fixed45-degree angle, per-entity flipfalse, semantic edge, driving seed/body, edit/restore/fresh-reopen and analytic triangular moments match. Maximum volume error is 3.638e-12 cubic millimetres and centroid error 7.11e-15 millimetres. [The complete raw audit](../../../../re/automation/Acceptance/ChamferQualificationComposition/NativeAudit.json) retains every archive hash, unresolved decoder record and exact source/guard comparison.
+
+All eight owners use planned observed force stops, not graceful native exits. Authors retained two declared documents and second owners five. This is the explicitly pinned desktop-group research acceptance contract, with healthy controls and fresh owner guards; it does not establish standalone ordinary-exit or production conversion acceptance. The old 62 and four fillet results remain unchanged, and the fresh plan proves zero overlap with their IDs.
+
+This separate delivery includes the approved final runtime metadata from PR496 at `024a053702ec3cbeb8a2f10a6baa28fef8f81148`; its 5651 runtime/input hashes equal the executed base4c. Native observations remain bound to source0309. The 16 Exploded Views19 nonmatches and raw uninterpreted metadata remain retained. A separate decoder task investigates projection applicability; this evidence does not discard findings or claim they are resolved.
+
+The installed global default was not changed. Future work must use an explicit approved source and unused directory, preserve historical reader roots and never resume an old source-pinned plan or recapture its settled cases. Discovery promotion, wider unmeasured geometry and portable CAD success remain unfinished.

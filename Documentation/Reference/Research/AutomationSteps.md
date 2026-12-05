@@ -1786,10 +1786,22 @@ Delivery: [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493, 
 Exit: clean source-bound composition, unchanged shared recovery behavior, compiler/selector boundary proof, exact four-case input and host pins, controlled edit/fresh reopen/readback evidence and current-revision CI/configured review. Discovery promotion and broader CAD acceptance remain unfinished.
 [Composition entry](../../Changes/Research/Catalogue/FilletQualificationComposition.md).
 
+## A08-FinalProgrammeCandidate
+
+Owner: Stephen316; Codex /root/resume_cache on `codex/programme-final-runtime`.
+Status: bounded process proof complete; current-head publication gates active.
+Scope: approved PR494 integration plus approved PR491/492 reserved-mode classifier, retaining shared capture, SDK and CLI bytes.
+Dependencies: PR490 `00d5266314fc23f8184f90aae3d8639aab7395ba`, PR491 `d6ff475e69ce40e82c82d4dafaf6a6208da764b0`, PR492 `f91ee72f2e2eb3576ee28957d1f320ac93016c0b`, PR493 `c54f59fb1284ace8f0d90cd2e286c69a15a09be8`, PR494 `6008e242c0d3276163e62414de4a8e6eaccc76e0`.
+Delivery: [PR496](https://github.com/TryUniCAD/Kit/pull/496).
+Exit: clean explicitly rooted installed CLI source, planning/holdout safety, strict old-source refusal, immutable retained-fillet reader replay and current-head CI/configured approval before native-owner handoff for future new cases.
+Evidence: executed source `4c227cb0796aa022902766aead8187e03cbe72da`; installed CLI28.3657s; twelve planning checks53.14s; full controller proof178.1993s retains five archives/290 unresolved issues and original hashes/nondecode counts.
+Historical45/427, D trial source and old plans remain immutable. No settled62 cases repeat, promotion or native/conversion acceptance is claimed.
+[Change entry](../../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md).
+
 ### A08c-ChamferQualification
 
 Owner: Codex `/root/resume_native`, branch `codex/programme-chamfer-qualification`.
-Status: active isolated composition, process verification in progress; native qualification pending.
+Status: checking; source0309 passed four bounded research-native controls, all four decoder outcomes remain unresolved.
 Scope: process-proven recovery/fillet runtime plus PR495's bounded angle-distance chamfer, with four fresh qualification cases only.
 Dependencies: PR495 builder, PR496 final programme runtime, PR492 fillet, written block/chamfer recipes and exclusive licensed oracle coordination.
 Delivery: separate normal PR pending the source-bound process/native evidence; no merge authorization.
