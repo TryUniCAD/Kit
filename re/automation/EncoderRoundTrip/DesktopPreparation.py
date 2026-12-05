@@ -1,4 +1,5 @@
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import nullcontext
 from multiprocessing import get_context
 from pathlib import Path
 from queue import SimpleQueue
@@ -14,9 +15,11 @@ class WriterTrialRejected(ValueError):
     pass
 
 
-def generate_candidate(root, source, output, depth, writer_snapshot=None):
-    result = run_round_trip(root, source, output, "solidworks", {"dimension": "depth", "value_mm": depth},
-                            writer_snapshot=writer_snapshot)
+def generate_candidate(root, source, output, depth, writer_snapshot=None, *, campaign_source=None):
+    result = run_round_trip(
+        root, source, output, "solidworks", {"dimension": "depth", "value_mm": depth},
+        writer_snapshot=writer_snapshot, _campaign_source=campaign_source,
+    )
     if result["status"] != "awaiting_native":
         message = f"writer did not generate both candidates for {output.parent.name}"
         edited = result["edited"]
@@ -62,9 +65,21 @@ def writer_request(root, source, row):
     return root, source, Path(row["output"]) / "Writer", row["depth_mm"]
 
 
+def writer_pool(width, offline_pool):
+    if offline_pool is not None:
+        return nullcontext(offline_pool)
+    return ProcessPoolExecutor(max_workers=width, mp_context=get_context("spawn"))
+
+
+def submit_writer(pool, request, writer_snapshot, offline_pool):
+    if offline_pool is not None:
+        return offline_pool.submit_writer(*request)
+    return pool.submit(generate_candidate, *request, writer_snapshot)
+
+
 def prepare_wave(
     root, source, rel, reader, trials, items, template, session, workers, author_group_size, writer_workers, wave,
-    *, source_cache=None, writer_snapshot=None,
+    *, source_cache=None, writer_snapshot=None, offline_pool=None,
 ):
     if not trials or not 1 <= writer_workers <= 32:
         raise ValueError("expected a nonempty preparation batch and 1–32 writer workers")
@@ -79,9 +94,14 @@ def prepare_wave(
         started = monotonic()
         requests = [writer_request(root, source, row) for row in trials]
         width = min(writer_workers, len(requests))
-        with ProcessPoolExecutor(max_workers=width, mp_context=get_context("spawn")) as pool:
-            jobs = [pool.submit(generate_candidate, *request, writer_snapshot) for request in requests]
-            generated = [job.result() for job in jobs]
+        generated = {}
+        with writer_pool(width, offline_pool) as pool:
+            def submit(executor, item):
+                return submit_writer(executor, item[1], writer_snapshot, offline_pool)
+
+            for (index, _), future in completed_jobs(pool, submit, enumerate(requests), width, None):
+                generated[index] = future.result()
+        generated = [generated[index] for index in range(len(requests))]
         return generated, monotonic() - started
 
     started = monotonic()
@@ -108,7 +128,7 @@ def prepare_wave(
 
 def prepare_streamed(
     root, source, rel, reader, trials, items, template, session, workers, author_group_size, writer_workers, wave,
-    *, source_cache=None, on_trial, expected_source_sha256=None, writer_snapshot=None,
+    *, source_cache=None, on_trial, expected_source_sha256=None, writer_snapshot=None, offline_pool=None,
 ):
     if not trials or not 1 <= writer_workers <= 32:
         raise ValueError("expected a nonempty preparation batch and 1–32 writer workers")
@@ -138,9 +158,9 @@ def prepare_streamed(
         width = min(writer_workers, len(trials))
 
         def submit(pool, request):
-            return pool.submit(generate_candidate, *writer_request(root, source, request[1]), writer_snapshot)
+            return submit_writer(pool, writer_request(root, source, request[1]), writer_snapshot, offline_pool)
 
-        with ProcessPoolExecutor(max_workers=width, mp_context=get_context("spawn")) as pool:
+        with writer_pool(width, offline_pool) as pool:
             for (index, _), job in completed_jobs(pool, submit, enumerate(trials), width, stopped):
                 events.put(("generated", index, job))
         return monotonic() - started
