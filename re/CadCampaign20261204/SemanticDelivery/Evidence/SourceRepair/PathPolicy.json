@@ -1,0 +1,14 @@
+{
+  "boundary": "unchanged CheckPathPolicy API over full staged Git path roster plus exact12 pending source renames and untracked additions; actual-index CI remains required after root staging",
+  "candidate_paths": 23246,
+  "findings": [],
+  "native_calls": 0,
+  "new_policy_exemptions": false,
+  "schema": 1,
+  "source_directory_counts": {
+    "src/convert/adapters/solidworks/Core": 32,
+    "src/convert/adapters/solidworks/Core/Dimensions": 14,
+    "src/interchange/Features": 31
+  },
+  "tracked_paths": 23239
+}

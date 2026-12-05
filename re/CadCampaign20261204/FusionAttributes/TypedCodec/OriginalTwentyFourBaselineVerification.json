@@ -1,0 +1,988 @@
+{
+  "schema": 1,
+  "stage": "typed attribute reader verification; not complete native semantic acceptance",
+  "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+  "cases": [
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/00-empty.f3d",
+      "sha256": "ffca5d42506e8fbcb2c566c045ac92cebf0cac3e102af1f8b8649d80466c54dd",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/01-ascii.f3d",
+      "sha256": "06976a54eddac3346a3478b959df64c7f990f46443aadfbaea370367488105f7",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 66
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 330",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/02-unicode.f3d",
+      "sha256": "cbec1f7bec415b0fa21e8257e6561493f497b258e6ab725adcd047540a2f3a68",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 75
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 330",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/03-empty-value.f3d",
+      "sha256": "1bd1dbb18b9be42fbcbca3d144531fe0db9bfdaae8b6bc5fbd930cc7ea396b90",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 58
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 330",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/04-two-names.f3d",
+      "sha256": "def77cc6a54bbe1c5a9131cace07a5991a3a2c266e35e7cf00e92a53d53efda3",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 60
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 66
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 79
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 330",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/05-two-groups.f3d",
+      "sha256": "ddc3e7420fc4203cc79e22e24b00cb7e12ef864c85adcb918c80ddfd83540e8d",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 60
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 66
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 61
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 330",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/06-delete.f3d",
+      "sha256": "9c9c1e7398953122c97ff6ee44554a488a977e10c9ea2a23c917c2f9999e4b11",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 79
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 330",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/07-component.f3d",
+      "sha256": "3ee6908f9a99dc02bd03cac9ddaa89fbf955b10131b65455a67b1d856047bad4",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 54
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 66
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 61
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class D77FB9D4-4981-418D-B38D-42D1EB0A804A in segment 0, object 330",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "bytes": 15
+        },
+        {
+          "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "bytes": 22
+        },
+        {
+          "guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "bytes": 100
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 63
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 66
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 61
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class D77FB9D4-4981-418D-B38D-42D1EB0A804A in segment 0, object 342",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/09-feature.f3d",
+      "sha256": "7d76fbaaa5d07bb587a9036016f36ade6ff02785d7079051870cc239c61b834d",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 59
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 66
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 61
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class D77FB9D4-4981-418D-B38D-42D1EB0A804A in segment 0, object 342",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/10-mixed-owners.f3d",
+      "sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 60
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 69
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 196
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 69
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 37
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 65
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 70
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 70
+        },
+        {
+          "guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "bytes": 15
+        },
+        {
+          "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "bytes": 22
+        },
+        {
+          "guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "bytes": 100
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 74
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 65
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 65
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 70
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 68
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 68
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 330",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/11-mixed-delete-all.f3d",
+      "sha256": "7343f47fe17ae05cdbd8352f802523811ecf623783da18fe401b41c3e0268c72",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 330",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/12-independent-unicode.f3d",
+      "sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 60
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 82
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 196
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 331
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 37
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 65
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 70
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 70
+        },
+        {
+          "guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "bytes": 15
+        },
+        {
+          "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "bytes": 22
+        },
+        {
+          "guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "bytes": 100
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 74
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 65
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 65
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 70
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 68
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 68
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 291",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/13-independent-repeated-key.f3d",
+      "sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 60
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 81
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 196
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 85
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 37
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 65
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 70
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 70
+        },
+        {
+          "guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "bytes": 15
+        },
+        {
+          "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "bytes": 22
+        },
+        {
+          "guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "bytes": 100
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 74
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 65
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 65
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+          "bytes": 70
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 68
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 68
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 291",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 6366
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 369",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 6366
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 369",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 6366
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 369",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 6779
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 370",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 6779
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 370",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 6779
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 370",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 5921
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 343",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 5921
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 343",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 9297
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 517",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_records_exact_reemit": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved": [
+        {
+          "guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+          "bytes": 0
+        },
+        {
+          "guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 26
+        },
+        {
+          "guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+          "bytes": 49
+        },
+        {
+          "guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 9297
+        },
+        {
+          "guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+          "bytes": 4
+        }
+      ],
+      "graph_status": "still refused: Unknown native Fusion entity class 8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E in segment 0, object 517",
+      "strict_decode_qualified": false
+    }
+  ],
+  "totals": {
+    "files": 24,
+    "api_records": 0,
+    "attributes": 0,
+    "native_semantic_equalities": 0,
+    "remaining_opaque_bytes": 76491,
+    "all_segments_metadata_and_bulk_exact": true,
+    "all_record_payloads_with_preserved_stream_slack_exact": true,
+    "strict_qualified_features": 0
+  }
+}

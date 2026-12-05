@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "scope": "negative bounded writer refusal for all30actual native bidirectional SDK documents",
+  "archives": 30,
+  "passed": true,
+  "native_calls": 0,
+  "writer_acceptance": "not_established",
+  "rows": [
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-baseline-b.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-edit-width_mm-42.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-edit-height_mm-21.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-edit-depth1_mm-10.5.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-edit-depth2_mm-6.825.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-basis-xz.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-direction-negative.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-baseline-b.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-edit-width_mm-42.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-edit-height_mm-21.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-edit-depth1_mm-13.65.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-edit-depth2_mm-8.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-basis-xz.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-direction-negative.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-baseline-b.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-edit-width_mm-42.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-edit-height_mm-21.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-edit-depth1_mm-10.5.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-edit-depth2_mm-8.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-basis-xz.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-direction-negative.SLDPRT",
+      "supports": false,
+      "target_preserved": true,
+      "refusal": "SOLIDWORKS part publication requires an offline native measurement receipt"
+    }
+  ]
+}

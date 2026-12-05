@@ -1,0 +1,45 @@
+{
+  "Id": "CadCampaign20261204SolidWorksThinLoader",
+  "Parent": "CadCampaign20261204SolidWorksThinSemantics",
+  "Status": "InProgress",
+  "Owner": "jdharcourt",
+  "Agent": "OpenAI Codex /root/sw_profile_region",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-decoding-campaign-20261204-1144",
+  "Scope": [
+    "sw:family:extrude:extrude-thin"
+  ],
+  "Stage": "research grammar and intent geometry verified; production promotion proposed",
+  "Dependencies": [
+    "CadCampaign20261204SolidWorksThinSemantics",
+    "accepted de83 source plus frozen line-roster repair"
+  ],
+  "NativeResource": "none; original40 private captures only",
+  "DeliveryPR": null,
+  "ReaderBaseRevision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "OverlayFiles": {
+    "src/convert/adapters/solidworks/Sketch/Geometry.py": "f4add6fd839fc7893489e1f6bfec25413b7cf7aed0e867a456ee7182bccf6e37"
+  },
+  "BinarySha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+  "CompleteResearchGraphs": 40,
+  "NativeAgreements": 760,
+  "Mismatches": 0,
+  "SourceAtomBodyOwnerProofs": 40,
+  "FullyDecodedFeatures": 0,
+  "ProductionQualification": false,
+  "NativeOutputAcceptance": "not_established",
+  "Evidence": [
+    "Evidence/Closure.json",
+    "Evidence/Summary.json",
+    "Evidence/BinaryInventory.json",
+    "FieldGrammar.md",
+    "ProductionContract.md"
+  ],
+  "Unfinished": [
+    "production typed schema and faithful neutral thin/open-profile projection",
+    "second-control independent edit and activity behavior",
+    "unknown ThinSpec f38/f40/f54 meaning and untested ancillary modes",
+    "same-family holdouts and all CAD success criteria"
+  ],
+  "Handoff": "root owns central project/status sync, production file claims and delivery; no production edits in this packet"
+}

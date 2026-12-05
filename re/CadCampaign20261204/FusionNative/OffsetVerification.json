@@ -1,0 +1,93 @@
+{
+  "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7",
+  "plan_sha256": "fd7b129b26039d94902ecfffe2092bdde18b6eaa53a0a95e3b015da5d9cc8206",
+  "phases": [
+    {
+      "phase": "a",
+      "report_sha256": "90104e980265898991327c03e0f4a4d33edda622a27353bbd4440047b0dea07f",
+      "process": {
+        "pid": 36640,
+        "start_unix_seconds": 1796397231,
+        "started": "windows:134408708319341287"
+      },
+      "status": "complete"
+    },
+    {
+      "phase": "b",
+      "report_sha256": "c62853fbd6d4990882225841bbaa86c2a2e171d78b4014179b678505565a22bf",
+      "process": {
+        "pid": 16044,
+        "start_unix_seconds": 1796397260,
+        "started": "windows:134408708606848336"
+      },
+      "status": "complete"
+    }
+  ],
+  "strict_decode_qualified": false,
+  "completed_features": 0,
+  "cases": [
+    {
+      "id": "15b298028b9037b3",
+      "recipe": "offset-face",
+      "files": [
+        {
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceBaseline.f3d",
+          "sha256": "c2adc8db664923703019ea2bdaa7fc927607d6f18c80071fd00c00f7c2394a86",
+          "size_bytes": 72623
+        },
+        {
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+          "sha256": "fa14408aa3ba1279ca2b5730e5b470f4b51cc17f41d2326316c00bcaee9d0ace",
+          "size_bytes": 73305
+        }
+      ],
+      "edits": [
+        {
+          "parameter": "distance_mm",
+          "value": 3.0,
+          "changed": "verified",
+          "reopened": "verified",
+          "restored": "verified",
+          "expected": {
+            "bodies": [
+              {
+                "bounds_mm": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    40.0,
+                    20.0,
+                    13.0
+                  ]
+                ],
+                "volume_mm3": 10400.0
+              }
+            ],
+            "body_count": 1,
+            "bounds_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                13.0
+              ]
+            ],
+            "center_of_mass_mm": [
+              20.0,
+              10.0,
+              6.5
+            ],
+            "volume_mm3": 10400.0
+          }
+        }
+      ]
+    }
+  ]
+}

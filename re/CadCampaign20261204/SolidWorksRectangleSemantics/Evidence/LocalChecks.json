@@ -1,0 +1,49 @@
+{
+  "black": {
+    "changed_source_and_test_files": 6,
+    "research_files": 4,
+    "status": "passed"
+  },
+  "fully_decoded_features": 0,
+  "mypy": {
+    "checked_files": 6,
+    "follow_imports": "silent",
+    "limitation": "imported dependency diagnostics excluded; all changed source/test declarations checked",
+    "status": "passed",
+    "strict": true
+  },
+  "native_calls": 0,
+  "public_pytest": {
+    "command": ".venv/bin/python -m pytest -q tests/Convert/Integration/Solidworks/RectangleHistory tests/Research/Archives/SolidWorksBoundaryTests.py::TestBodyCounts tests/Research/Archives/SolidWorksBoundaryTests.py::TestPartGuard tests/Convert/Solidworks/Core/CircleOnly",
+    "errors": 0,
+    "failures": 0,
+    "junit_sha256": "380add6d6ec9b9189f51aaf124f4d346e324841758afc514ae5226def9814c8b",
+    "skipped": 0,
+    "tests": 72,
+    "time_seconds": "14.049"
+  },
+  "pyright": {
+    "checked_files": 6,
+    "configuration_note": "three existing upstream unknown settings printed separately; zero diagnostics",
+    "errors": 0,
+    "explicit_pythonpath": "task .venv/bin/python",
+    "status": "passed"
+  },
+  "python": "3.12.5",
+  "schema": 1,
+  "source_and_test_hashes": {
+    "src/convert/adapters/solidworks/Core/Adapter.py": "99f9603a1c7ec1851de19a2b24690df1d078fdc050e35632a6709598dcb7b906",
+    "src/convert/adapters/solidworks/Core/RectangleOnly/BodyRoster.py": "78c1a2e5d9d663d0211fd6bf10d56ee5179fb10aecf9b48230b04de2b8c9b314",
+    "tests/Convert/Integration/Solidworks/RectangleHistory/RectangleDamage.py": "506605a9fc29eaaefaa27bb867e9f240ddaba8c9245cecb27ee98900bb7afe6e",
+    "tests/Convert/Integration/Solidworks/RectangleHistory/RectangleGuardTests.py": "5f83197e684561e5520280ab406e5ee75d639215d70813dcc5480f645628718d",
+    "tests/Convert/Integration/Solidworks/RectangleHistory/RectangleReadTests.py": "1db00a5e98d43c10f567e7780393ebba6f60ea31d3d092e745324659804423c9",
+    "tests/Research/Archives/SolidWorksBoundaryTests.py": "93fc52704889e0f21b208f415893b2a6ff15a2e2de5f4df67ec30969c14a3587"
+  },
+  "steering": {
+    "accepted_baseline_adapter_checked_separately": "passed",
+    "adapter_checked_separately": true,
+    "checked_files": 6,
+    "new_steering_violations": 0,
+    "status": "passed"
+  }
+}

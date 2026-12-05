@@ -1,0 +1,19 @@
+{
+  "accepted_source_revision": "a7cf9be554b10c9ceb6d42e7b9f44c0308c6671d",
+  "production_pins": {
+    "src/convert/adapters/solidworks/Core/Adapter.py": "9d5128d9a0531975b211645aa46b8a7477f93ee7e6208938196cffdaf6a7265c",
+    "src/convert/adapters/solidworks/Core/BindBossDims.py": "ca105b1877774d68ffe7d9e7ddf4ddf685bbbebd9e4503ebfdad782a78d137e2",
+    "src/convert/adapters/solidworks/Core/BossProjection.py": "b8f83c9ba9637b442a5400615e8e6f09fcdbfeebfc08b2ade3d944e5470a740a",
+    "src/convert/adapters/solidworks/Core/LengthAttrs.py": "6c5eef500fd9b2dfc79f016ab046842e66861c88bd8f795b5ccb31306e46dd97",
+    "src/convert/adapters/solidworks/Core/Native.py": "291d59408b95cdaa0ff794f35d98c571b00f5fa72020373edf8cae718f9ee846",
+    "src/convert/adapters/solidworks/Resolved/BossChooser.py": "1f99dc7ac2d33882c3cba0ca60fdf6a9e967b4d9a9e25d2be05020886542be53",
+    "src/convert/adapters/solidworks/Resolved/BossEnd.py": "a1d147bd5e695a652308883ac9b3094cd12e88c72755293fa7932c478e332131",
+    "src/convert/adapters/solidworks/Resolved/BossEntry.py": "a55545585197cdb8e1d430126a09b69a41c183bf76c567ec5e3bb44a343b31a7",
+    "src/convert/adapters/solidworks/Resolved/ReadBossStart.py": "485cdf1bf164bd114eebe89dd8ab767263a783731c13bc884f87de4401ad4e66"
+  },
+  "independent_root_report_sha256": "3a1f59137a034ad3fea520840e5e0e658edbdd880b02402c9a9955525222902f",
+  "verified_native_archives": 30,
+  "strict_scalar_owner_comparisons": 60,
+  "full_native_geometry_comparisons": 180,
+  "completed_features": 0
+}

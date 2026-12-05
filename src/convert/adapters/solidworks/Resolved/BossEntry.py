@@ -124,7 +124,12 @@ def ReadBodyReturn(Cursor: ArchiveCursor) -> None:
 
 # the chooser and transfer fields must precede the blind end of the same extrusion
 def ReadBossHead(
-    Cursor: ArchiveCursor, BossValue: OpNode, Directions: tuple[int, ...]
+    Cursor: ArchiveCursor,
+    BossValue: OpNode,
+    Directions: tuple[int, ...],
+    Terminations: tuple[int, ...] = (0,),
+    SingleEnds: tuple[int, ...] = (1,),
+    AllowTwoEnds: bool = False,
 ) -> BossHead:
     ReadFeatBase(Cursor.ReadValue, Cursor.ReadPoint, Cursor.ReadNull, Cursor.ReadText)
     RequireArch(
@@ -140,7 +145,7 @@ def ReadBossHead(
         (1, 101, 3, 0, 1),
         "guarded boss atom arrays and mode",
     )
-    Choices = ReadBossChoices(Cursor, BossValue)
+    Choices = ReadBossChoices(Cursor, BossValue, AllowTwoEnds=AllowTwoEnds)
     RequireArch(
         Cursor.ReadInts("<H3i"), (0, 0, 0, 1), "guarded boss partition selection"
     )
@@ -151,7 +156,7 @@ def ReadBossHead(
     ReadAtomMaps(Cursor)
     AtomEnd = Cursor.Offset
     ReadBodyReturn(Cursor)
-    SpecValue = ReadBlindEnd(Cursor, Directions)
+    SpecValue = ReadBlindEnd(Cursor, Directions, Terminations, SingleEnds)
     return {
         **BossValue,
         "transfer_object": Transfer,
@@ -171,11 +176,30 @@ def ReadRectBoss(
     NodeValue = ReadOpNode(
         Cursor, "moExtrusion_c", (0x40000140, 0xC0000140), ProfileObject, FileObject
     )
-    HeadValue = ReadBossHead(Cursor, NodeValue, (0, 1))
+    HeadValue = ReadBossHead(
+        Cursor, NodeValue, (0, 1), (0, 6), (0, 1), AllowTwoEnds=True
+    )
     RequireArch(
         HeadValue["transfer_object"], TransferObject, "boss uses the configuration atom"
     )
-    Close = ReadBossClose(Cursor)
+    RequireArch(
+        tuple(
+            CapValue["primary"]["occurrence"]
+            for CapValue in HeadValue["choosers"]["caps"]
+        ),
+        (1, 0) if HeadValue["end_specification"]["single_end"] == 0 else (0, 1),
+        "chooser cap order agrees with actual extrusion end mode",
+    )
+    Close = ReadBossClose(
+        Cursor,
+        AllowOffset=True,
+        SecondDepth=HeadValue["end_specification"]["single_end"] == 0,
+    )
+    RequireArch(
+        HeadValue["end_specification"]["single_end"] == 1 or Close["start_mode"] == 0,
+        True,
+        "witnessed two direction boss starts on its sketch plane",
+    )
     RequireArch(
         Close["depth_display"]["dimension"]["metres"] > 0, True, "positive boss depth"
     )

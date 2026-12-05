@@ -1,0 +1,15 @@
+{
+  "Id": "CadCampaignDeliveryPlanning",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root/sw_profile_region on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "Runner": "OpenAI",
+  "Status": "active",
+  "Scope": "Selective fresh-main campaign planning merge and exact trusted before/after reconstruction; source/audit/live project sync only",
+  "Dependencies": [
+    "CadCampaign20261204"
+  ],
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
+  "Branch": "feat/cad-capture-controller-20261204",
+  "Exit": "Fresh-main records preserved, all source/evidence links classified, exact trusted22-output reconstruction and live35scope/root readback; root owns commit/push/reviews",
+  "Evidence": "re/CadCampaign20261204/DeliveryPlanning"
+}

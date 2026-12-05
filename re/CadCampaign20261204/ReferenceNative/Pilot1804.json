@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+  "started_utc": "2026-12-04T18:03:33.656779+00:00",
+  "pid": 23644,
+  "phases": [],
+  "preflight_mutex_free": false,
+  "error": "ValueError('shared oracle busy; no native launch')",
+  "finished_utc": "2026-12-04T18:03:33.722495+00:00",
+  "raw_report_sha256": "ccabc2339ecc03fd07e4165f02ffd8caca739c0efb248cafe699d2b7768077e5",
+  "native_calls": 0,
+  "task_name": "KitCadCampaign-ReferencePilot1804",
+  "historical_attempt_budgets_reset": false
+}

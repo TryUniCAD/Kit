@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "expected": "accepted pinned reader and native data",
+      "name": "PinnedRepeat",
+      "output_created": true,
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": [],
+      "stdout": "{\"report_sha256\": \"b272db0121e90244fd4eb64c0a612bf4902831111f7e60520fd8d32bdfdb3a38\", \"source_pins_sha256\": \"4136260fc01305a47b805b8a5ec5747720e60922507011bd0c9db766a822ab63\", \"strict_qualified\": false, \"completed_features\": 0, \"files\": 3, \"repeat_identical\": 3, \"native_comparison_groups\": 96, \"exact_live_parameter_value_checks\": 24, \"current_tool_predecessor_links\": 15, \"parsed_archive_refusals\": 63, \"retained_opaque_span_count\": 0, \"native_calls\": 0, \"fully_decoded_features\": 0}"
+    },
+    {
+      "expected": "reader source hashes differ from accepted pins",
+      "name": "WrongSourcePin",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: reader source hashes differ from accepted pins"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "native ground truth hashes differ from accepted pins",
+      "name": "ChangedNativeTruth",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: native ground truth hashes differ from accepted pins"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "native input hash differs",
+      "name": "ChangedNativeInput",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: native input hash differs"
+      ],
+      "stdout": ""
+    }
+  ],
+  "kind": "real archive CLI process integration and integrity refusals",
+  "native_calls": 0,
+  "passed": 4,
+  "private_tamper_inputs": "external temporary inputs only; no mutated archive is accepted or published",
+  "schema": 1,
+  "source_pins_sha256": "4136260fc01305a47b805b8a5ec5747720e60922507011bd0c9db766a822ab63",
+  "tool_sha256": "42098136bff0c90db4df77a975a2fee0df3f2446bac74009185f5bd1b3fbb9c8",
+  "total": 4
+}

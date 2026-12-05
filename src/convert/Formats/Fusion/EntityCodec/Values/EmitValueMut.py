@@ -14,6 +14,7 @@ from convert.Formats.Fusion.EntityCodec.Wire.AtomKinds import KAtomKinds
 from convert.Formats.Fusion.EntityCodec.Wire.EmitAtom import EmitAtom
 from convert.Formats.Fusion.EntityCodec.Wire.FlagByte import EmitFlag
 from convert.Formats.Fusion.EntityCodec.Wire.EmitReference import EmitReference
+from convert.Formats.Fusion.EntityCodec.Wire.EmitUtfText import EmitUtfText
 from convert.Formats.Fusion.SegmentCodec.Features.Binary.EmitText import EmitText
 
 
@@ -28,6 +29,8 @@ def EmitValueMut(
         return EmitFlag(Value)
     if Shape.KindValue in KAtomKinds:
         return EmitAtom(Value, Shape)
+    if Shape.KindValue == "utf8" and isinstance(Value, str):
+        return EmitUtfText(Value)
     if Shape.KindValue in ("ascii", "utf16") and isinstance(Value, str):
         return EmitText(Value, Shape.KindValue == "utf16")
     if Shape.KindValue == "ref":

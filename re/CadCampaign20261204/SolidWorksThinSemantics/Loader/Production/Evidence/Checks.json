@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source_report_sha256": "35ccc668ace02a6e65bea726d0492f8b7327fb1d2ff2b37f677aa12207cfb246",
+  "source_pins_sha256": "ce7c8e019bae59d2e43b2b5cbe54417e5a94ba2c203a7fb6fef4b5999dcaa307",
+  "frozen_files_checked": 4765,
+  "changed_source_sha256": {
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedLayouts.py": "d01e0914357689da9c330306b5a25e961593c92ed816da0eab37d79d819272d3",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedDimFields.py": "6c081213c3132d097d067d5c3126ac39f5a96c0f96399c25cf8f31f5d93fe0fe",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py": "c898e298b178e18531c00d81bf0f6f625e4aab5c6867a202eb713302adca25cc",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py": "1660c5b4e50fb34481cd754c9d4d1ada799890ea33b3f928a8823a2c3486a186",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/DimensionFields.py": "7b14476cc86bc448290481b032899f94f29c200d0f9c88536bb43a4b3180e4d6",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/ResolvedVirtuals.py": "62c0cf6ba37d8dfadae111116fc7c50666f2b7afcace4168616c6dcd896d710c",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/ThinSchemas.py": "64c948dd9fd31c07409186d0cbd28806dfc29f02ad6afa278bac6a24d9b1604c"
+  },
+  "source_hashes_unchanged_after_all_checks": true,
+  "source_grammar_process": {
+    "archives": 40,
+    "repeated_exact_graphs": 40,
+    "native_comparisons_retained": 760,
+    "cold_refusals": 40,
+    "ordinary_semantic_refusals": 40,
+    "public_document_roundtrips": 40,
+    "source_owners_and_intent_geometry_unchanged": 40
+  },
+  "legacy_integration": {
+    "command": ".venv/bin/python -m pytest -q tests/Convert/Solidworks/Core tests/Convert/Solidworks/SketchDimensionRecords tests/Convert/Integration/Solidworks tests/Convert/Geometry/BrepCarriers/SolidworksCarrierTests.py",
+    "workspace": "shared campaign checkout; seven owned source hashes checked after run",
+    "passed": 370,
+    "skipped_existing_optional_corpus": 54,
+    "duration_seconds": 56.21,
+    "log_sha256": "9fca7d3e9c32c4c059d6e27cabb8504d43ebed61a5202119680178dab2569ca6",
+    "coverage": [
+      "real rectangle and line source reads",
+      "revolve axis",
+      "extent and reversal",
+      "source and configured body owner refusals",
+      "flagged and out of range line selectors",
+      "public CAD reading and carrier compatibility"
+    ]
+  },
+  "black": {
+    "result": "passed",
+    "source_files": 7
+  },
+  "steering": {
+    "result": "passed",
+    "source_files": 7
+  },
+  "mypy": {
+    "result": "Success: no issues found in 7 source files",
+    "source_files": 7
+  },
+  "pyright": {
+    "result": "0 errors 0 warnings 0 informations",
+    "source_files": 7,
+    "existing_config_notices": [
+      "Config contains unrecognized setting \"reportImplicitAbstractClass\".",
+      "Config contains unrecognized setting \"reportIncompleteStubValue\".",
+      "Config contains unrecognized setting \"reportUnsafeMultipleInheritance\"."
+    ]
+  },
+  "private_fixture_publication": false,
+  "remote_private_corpus_coverage": "unavailable; not claimed",
+  "native_calls": 0,
+  "fully_decoded_features": 0
+}

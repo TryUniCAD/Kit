@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "result": "passed",
+  "frozen_sdk_files_rechecked": 4764,
+  "sealed_research_sources_rechecked": 7,
+  "closure_report_sha256": "72a848eecba308db204af9bc2a89393f1c82fa0bcec6fcff13e61900230ba272",
+  "archives": 40,
+  "native_comparisons": 760,
+  "mismatches": 0,
+  "actual_atom_body_owner_proofs": 40,
+  "all_directed_face_matches": 40,
+  "relative_document_links_checked": 15,
+  "research_json_python_parse": "passed",
+  "published_artifact_extension_and_json_privacy_check": "passed",
+  "previous_geometry_source_hash_preserved": true,
+  "native_calls": 0,
+  "production_edits": 0,
+  "fully_decoded_features": 0
+}

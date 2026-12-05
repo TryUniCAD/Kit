@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "8e22f606e144e3080d89c8b58946cf3eb101363d",
+  "root_independent_report_sha256": "fd8f66b425301e5367c95b55c003885ea3fdee02f75f9bdab9c95e36d21707f6",
+  "matches_recorded_report": true,
+  "owned_files_index_sha256": "847d1cb2278f835f42dc108abe6674dd53d51168e1777fac7a3450608d6498c2",
+  "strict_archives_admitted": 1,
+  "strict_native_comparisons": 53,
+  "legacy_native_comparisons": 114,
+  "integration_checks_passed": 91,
+  "edited_archive_refused": true,
+  "complete_json_and_native_state_roundtrip": true,
+  "json_sha256": "b2ec4ecd5b32123448b8ed8cf802c63f8c5cb16ed0cd67da2c1054d444af58c5",
+  "gzip_sha256": "fbdd49150ecccbaf0f6d522a7631337b3df1b34fab41a6a2f094a7d0642e44b6",
+  "integrated_sdk_cli_exit_code": 0,
+  "fully_decoded_features": 0
+}

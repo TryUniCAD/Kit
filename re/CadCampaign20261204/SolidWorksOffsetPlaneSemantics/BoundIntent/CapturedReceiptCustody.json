@@ -1,0 +1,50 @@
+{
+  "all_private_full_documents_and_raw_logs_remain_on_pc": true,
+  "full_document_json_egress": false,
+  "raw_cad_egress": false,
+  "receipts": [
+    {
+      "artifact": "Source4PositiveReport.json",
+      "canonical_published_sha256": "bba24f8d4e3495a5db30ff08d58d37372aae621515871eaefd58670a48848160",
+      "captured_filtered_sha256": "e4eec9cbc4f0ddd4fa92bf933211d79e6049e52b86ee405dcd71f4bc4fa5c42b",
+      "json_values_identical": true,
+      "private_pc_report_sha256": "f15c76ab63036ac7f981d11e94f69513ec861c76ec598406ba6fb1312724866d"
+    },
+    {
+      "artifact": "Source4ContradictionsReport.json",
+      "canonical_published_sha256": "e7620fe08f0eee619785636604c90f846841517ce186613fd3d6c30ef289738b",
+      "captured_filtered_sha256": "8751b7c274e25e3f1b2292f0060938ae55dabbfaa43c046bbcc9fa27e2baea85",
+      "json_values_identical": true,
+      "private_pc_report_sha256": "47c5c1a5e05508bb9f763a61d5093803ab9385328004b38283eb4bd5c819c763"
+    },
+    {
+      "artifact": "Source4CompleteDocsReport.json",
+      "canonical_published_sha256": "ea7a5df444fcae45ee0f5a25d601831e5d565b23a07ad1680346e3f42057a0b8",
+      "captured_filtered_sha256": "71873f2a900154994704709b568fb45c4c887c887868763848cb8093a8eee2ed",
+      "json_values_identical": true,
+      "private_pc_report_sha256": "a453e34e26114289399f7cfe85c6b97f46032be1952f96e92de82e79393036a8"
+    },
+    {
+      "artifact": "Source3MetadataDelta.json",
+      "canonical_published_sha256": "1b740f8b330495029d7939578e35830dab98c3f9c40d4f75acef8f584cdd85ea",
+      "captured_filtered_sha256": "0ed42f526e3c904cd02b8511cc3818f56e7c832ef1012e4c3a908c28b87c4857",
+      "json_values_identical": true,
+      "private_pc_report_sha256": null
+    },
+    {
+      "artifact": "Source2ZeroBindingDiagnostic.json",
+      "canonical_published_sha256": "483777e439f9101d261a93c8d02a01ece47880808d9c444954ed04485d4fa926",
+      "captured_filtered_sha256": "23f00a2381429948e348ce165df8b6ae80073fada2c39755e7c3b915aec1e316",
+      "json_values_identical": true,
+      "private_pc_report_sha256": "4f0091d1f0c195cf81af82dabe8a96d44870344a0edaf9f095c750bda03993ca"
+    },
+    {
+      "artifact": "Source3PositiveReport.json",
+      "canonical_published_sha256": "d6f685088d248e5d0ff868d3517d7f3f96fa45c656890c733538dbc774c69eea",
+      "captured_filtered_sha256": "83f2dc41f4f9cd28ed238a1ad2739d172b52ec0c86993d1592511ac9ce09dc53",
+      "json_values_identical": true,
+      "private_pc_report_sha256": "7dbf19aad94969d87e755d7d5dd74c3c70851415884e3fc0d21fa7f33d99c51a"
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,1207 @@
+{
+  "schema_version": 1,
+  "sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+  "bytes": 46521432,
+  "image_base": "0x4b140000",
+  "export_count": 45848,
+  "classes": [
+    {
+      "class": "moFaceRefPlnData_c",
+      "exports": [
+        {
+          "name": "?Expand@moFaceRefPlnData_c@@MEBAHXZ",
+          "rva": "0x1199420",
+          "va": "0x4c2d9420"
+        },
+        {
+          "name": "?GetRuntimeClass@moFaceRefPlnData_c@@UEBAPEAUCRuntimeClass@@XZ",
+          "rva": "0x1129ea0",
+          "va": "0x4c269ea0"
+        },
+        {
+          "name": "?GetThisClass@moFaceRefPlnData_c@@SAPEAUCRuntimeClass@@XZ",
+          "rva": "0x1129ea0",
+          "va": "0x4c269ea0"
+        },
+        {
+          "name": "?Serialize@moFaceRefPlnData_c@@MEAAXAEAVsu_CArchive@@@Z",
+          "rva": "0x112e7c0",
+          "va": "0x4c26e7c0"
+        },
+        {
+          "name": "?calculateNewBorders@moFaceRefPlnData_c@@MEAAXQEAN@Z",
+          "rva": "0x119c8c0",
+          "va": "0x4c2dc8c0"
+        },
+        {
+          "name": "?classmoFaceRefPlnData_c@moFaceRefPlnData_c@@2UCRuntimeClass@@A",
+          "rva": "0x29aeee0",
+          "va": "0x4daeeee0"
+        },
+        {
+          "name": "?clone@moFaceRefPlnData_c@@UEAAPEAVmoRefPlnData_c@@H@Z",
+          "rva": "0x119f300",
+          "va": "0x4c2df300"
+        },
+        {
+          "name": "?getAnchorInfo@moFaceRefPlnData_c@@UEAAHAEAPEAVmoModelFeature_c@@AEAPEAVmoCompRef_c@@AEBVsuPtrArray@@@Z",
+          "rva": "0x11a07d0",
+          "va": "0x4c2e07d0"
+        },
+        {
+          "name": "?getBoundaryPts@moFaceRefPlnData_c@@UEAAHAEAV?$suTypedPtrArray@VmgPoint_c@@@@@Z",
+          "rva": "0x11a1330",
+          "va": "0x4c2e1330"
+        },
+        {
+          "name": "?getCompRefs@moFaceRefPlnData_c@@UEBAXPEAVsuObList@@@Z",
+          "rva": "0x11a2160",
+          "va": "0x4c2e2160"
+        },
+        {
+          "name": "?getComponentXform@moFaceRefPlnData_c@@EEBA?AVmgXform_c@@XZ",
+          "rva": "0x11a22f0",
+          "va": "0x4c2e22f0"
+        },
+        {
+          "name": "?getConstrTypeAtIndex@moFaceRefPlnData_c@@UEAAHHAEAW4ThreeGeomsType_e@@@Z",
+          "rva": "0x11a2460",
+          "va": "0x4c2e2460"
+        },
+        {
+          "name": "?getDDims@moFaceRefPlnData_c@@UEBAXPEAVsuObList@@PEAVmgXform_c@@@Z",
+          "rva": "0x11a2980",
+          "va": "0x4c2e2980"
+        },
+        {
+          "name": "?getDimFlip@moFaceRefPlnData_c@@QEBAHXZ",
+          "rva": "0x143b50",
+          "va": "0x4b283b50"
+        },
+        {
+          "name": "?getHardParents@moFaceRefPlnData_c@@UEBAXAEAVsuObList@@@Z",
+          "rva": "0x11a2fd0",
+          "va": "0x4c2e2fd0"
+        },
+        {
+          "name": "?getOffsetDim@moFaceRefPlnData_c@@QEBAPEAVmoDisplayDim_c@@XZ",
+          "rva": "0x143b70",
+          "va": "0x4b283b70"
+        },
+        {
+          "name": "?getPlaneDataRef@moFaceRefPlnData_c@@QEBAPEAVmoPlaneDataRef_w@@XZ",
+          "rva": "0x145b50",
+          "va": "0x4b285b50"
+        },
+        {
+          "name": "?getPlaneRef@moFaceRefPlnData_c@@QEBAPEAVmoPlaneRef_w@@XZ",
+          "rva": "0x145160",
+          "va": "0x4b285160"
+        },
+        {
+          "name": "?getPlaneRefIndex@moFaceRefPlnData_c@@QEAAHXZ",
+          "rva": "0x159700",
+          "va": "0x4b299700"
+        },
+        {
+          "name": "?getRefWrapperAtIndex@moFaceRefPlnData_c@@UEAAPEAVmoRefWrapper_c@@H@Z",
+          "rva": "0x11a4230",
+          "va": "0x4c2e4230"
+        },
+        {
+          "name": "?getRefWrappers@moFaceRefPlnData_c@@UEBAHPEAVsuObArray@@H@Z",
+          "rva": "0x11a4540",
+          "va": "0x4c2e4540"
+        },
+        {
+          "name": "?getSoftParentAtoms@moFaceRefPlnData_c@@UEAAXAEAVsuObList@@W4updateAtomId_e@moFeature_c@@@Z",
+          "rva": "0x11a5210",
+          "va": "0x4c2e5210"
+        },
+        {
+          "name": "?getSoftParents@moFaceRefPlnData_c@@UEBAXAEAVsuObList@@@Z",
+          "rva": "0x11a5a50",
+          "va": "0x4c2e5a50"
+        },
+        {
+          "name": "?iAlignHorizontalAndVertical@moFaceRefPlnData_c@@UEAAXAEBVmgPlane_c@@PEAVmgXform_c@@@Z",
+          "rva": "0x11a69e0",
+          "va": "0x4c2e69e0"
+        },
+        {
+          "name": "?iGetBBox@moFaceRefPlnData_c@@EEBAHPEAVmgBBox_c@@@Z",
+          "rva": "0x11aa380",
+          "va": "0x4c2ea380"
+        },
+        {
+          "name": "?iGetNew3dPlane@moFaceRefPlnData_c@@EEBA?AVutStatus_c@@PEAVmgPlane_c@@@Z",
+          "rva": "0x11ac0a0",
+          "va": "0x4c2ec0a0"
+        },
+        {
+          "name": "?iGetNewBorders@moFaceRefPlnData_c@@EEBAXPEAN0@Z",
+          "rva": "0x11ae480",
+          "va": "0x4c2ee480"
+        },
+        {
+          "name": "?iInit@moFaceRefPlnData_c@@UEAAXHPEAVmoUpdateEngine_c@@@Z",
+          "rva": "0x11aea90",
+          "va": "0x4c2eea90"
+        },
+        {
+          "name": "?iReplaceRef@moFaceRefPlnData_c@@QEAAXPEAVmoPlaneRef_w@@@Z",
+          "rva": "0x11aef90",
+          "va": "0x4c2eef90"
+        },
+        {
+          "name": "?iSetPlaneRef@moFaceRefPlnData_c@@QEAAXPEAVmoPlaneRef_w@@@Z",
+          "rva": "0x157aa0",
+          "va": "0x4b297aa0"
+        },
+        {
+          "name": "?iUpdateAdornments@moFaceRefPlnData_c@@EEAAXXZ",
+          "rva": "0x7ae3c0",
+          "va": "0x4b8ee3c0"
+        },
+        {
+          "name": "?isAutoSizable@moFaceRefPlnData_c@@UEBAHXZ",
+          "rva": "0x11aff10",
+          "va": "0x4c2eff10"
+        },
+        {
+          "name": "?listExtRefs@moFaceRefPlnData_c@@UEBAHPEAVsuObArray@@PEAV?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@H@Z",
+          "rva": "0x11b0ba0",
+          "va": "0x4c2f0ba0"
+        },
+        {
+          "name": "?regenDimRefs@moFaceRefPlnData_c@@UEAA?AVutStatus_c@@H@Z",
+          "rva": "0x11b1b80",
+          "va": "0x4c2f1b80"
+        },
+        {
+          "name": "?sameUnderlyingEntities@moFaceRefPlnData_c@@UEAAHPEAVmoRefPlnData_c@@@Z",
+          "rva": "0x13cc10",
+          "va": "0x4b27cc10"
+        },
+        {
+          "name": "?setDimFlip@moFaceRefPlnData_c@@QEAAXH@Z",
+          "rva": "0x151360",
+          "va": "0x4b291360"
+        },
+        {
+          "name": "?setNewBorders@moFaceRefPlnData_c@@MEAAXXZ",
+          "rva": "0x11b3e40",
+          "va": "0x4c2f3e40"
+        },
+        {
+          "name": "?setPlaneDataRef@moFaceRefPlnData_c@@QEAAXPEAVmoPlaneDataRef_w@@@Z",
+          "rva": "0x11b4070",
+          "va": "0x4c2f4070"
+        },
+        {
+          "name": "?setPlaneRefIndex@moFaceRefPlnData_c@@QEAAXH@Z",
+          "rva": "0x15dba0",
+          "va": "0x4b29dba0"
+        },
+        {
+          "name": "?setUseGlobalOrigin@moFaceRefPlnData_c@@QEAAXH@Z",
+          "rva": "0x152280",
+          "va": "0x4b292280"
+        },
+        {
+          "name": "?swapDimForDimPattern@moFaceRefPlnData_c@@UEAAPEAVmoDisplayDim_c@@PEAV2@0@Z",
+          "rva": "0x11b4450",
+          "va": "0x4c2f4450"
+        }
+      ],
+      "rtti": [
+        {
+          "type_descriptor_rva": "0x29cba60",
+          "locators": [
+            {
+              "locator_rva": "0x2212ce0",
+              "receiver_offset": 0,
+              "tables": [
+                {
+                  "vtable_rva": "0x1ff4ce0",
+                  "serializer_slot5_rva": "0x112e7c0",
+                  "plane_data_slot42_rva": "0x1138930",
+                  "slot_rvas": [
+                    "0x1129ea0",
+                    "0x1128bd0",
+                    "0x1a5c2a5",
+                    "0x13e150",
+                    "0x13e150",
+                    "0x112e7c0"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "moRefPlnData_c",
+      "exports": [
+        {
+          "name": "?GetRuntimeClass@moRefPlnData_c@@UEBAPEAUCRuntimeClass@@XZ",
+          "rva": "0x111ef60",
+          "va": "0x4c25ef60"
+        },
+        {
+          "name": "?GetThisClass@moRefPlnData_c@@SAPEAUCRuntimeClass@@XZ",
+          "rva": "0x111ef60",
+          "va": "0x4c25ef60"
+        },
+        {
+          "name": "?SerializePass2@moRefPlnData_c@@MEAAXAEAVsu_CArchive@@@Z",
+          "rva": "0x1138080",
+          "va": "0x4c278080"
+        },
+        {
+          "name": "?UpdateBorders@moRefPlnData_c@@QEAAXXZ",
+          "rva": "0x11994f0",
+          "va": "0x4c2d94f0"
+        },
+        {
+          "name": "?align@moRefPlnData_c@@QEAAXPEAVmoRefPlane_c@@@Z",
+          "rva": "0x1199510",
+          "va": "0x4c2d9510"
+        },
+        {
+          "name": "?applyMirrorXform@moRefPlnData_c@@QEAAXAEBVmgXform_c@@@Z",
+          "rva": "0x11999a0",
+          "va": "0x4c2d99a0"
+        },
+        {
+          "name": "?areLineAndPlaneParallel@moRefPlnData_c@@SA_NPEAVmoLineRef_w@@PEAVmoPlaneRef_w@@@Z",
+          "rva": "0x1199e70",
+          "va": "0x4c2d9e70"
+        },
+        {
+          "name": "?areLineAndPlanePerpendicular@moRefPlnData_c@@SA_NPEAVmoLineRef_w@@PEAVmoPlaneRef_w@@@Z",
+          "rva": "0x119a010",
+          "va": "0x4c2da010"
+        },
+        {
+          "name": "?areLineOf2PntsAndPlaneParallel@moRefPlnData_c@@SAHPEAVmoPointRef_w@@0PEAVmoPlaneRef_w@@@Z",
+          "rva": "0x119a160",
+          "va": "0x4c2da160"
+        },
+        {
+          "name": "?areLineOf2PntsAndPlanePerpendicular@moRefPlnData_c@@SAHPEAVmoPointRef_w@@0PEAVmoPlaneRef_w@@@Z",
+          "rva": "0x119a310",
+          "va": "0x4c2da310"
+        },
+        {
+          "name": "?areTwoLinesCoplanar@moRefPlnData_c@@SA_NPEAVmoLineRef_w@@0AEAVmgUnitVector_c@@@Z",
+          "rva": "0x119a4b0",
+          "va": "0x4c2da4b0"
+        },
+        {
+          "name": "?areTwoLinesPerpendicular@moRefPlnData_c@@SA_NPEAVmoLineRef_w@@0@Z",
+          "rva": "0x119a730",
+          "va": "0x4c2da730"
+        },
+        {
+          "name": "?areTwoPlanesCoincident@moRefPlnData_c@@SA_NPEAVmoPlaneRef_w@@0@Z",
+          "rva": "0x119a880",
+          "va": "0x4c2da880"
+        },
+        {
+          "name": "?areTwoPlanesParallel@moRefPlnData_c@@SA_NPEAVmoPlaneRef_w@@0@Z",
+          "rva": "0x119aa00",
+          "va": "0x4c2daa00"
+        },
+        {
+          "name": "?beingCreatedByPre2012Api@moRefPlnData_c@@2HA",
+          "rva": "0x2a45ec4",
+          "va": "0x4db85ec4"
+        },
+        {
+          "name": "?calculateHV_ForInputNormal@moRefPlnData_c@@SAXVmgUnitVector_c@@PEAV2@1@Z",
+          "rva": "0x119c4b0",
+          "va": "0x4c2dc4b0"
+        },
+        {
+          "name": "?checkWorldToRefPlane@moRefPlnData_c@@SAHAEAVmgXform_c@@0AEBVmgUnitVector_c@@AEAV3@AEAH@Z",
+          "rva": "0x119e660",
+          "va": "0x4c2de660"
+        },
+        {
+          "name": "?classmoRefPlnData_c@moRefPlnData_c@@2UCRuntimeClass@@A",
+          "rva": "0x29aedf0",
+          "va": "0x4daeedf0"
+        },
+        {
+          "name": "?copy@moRefPlnData_c@@QEAAPEAV1@XZ",
+          "rva": "0x11a0290",
+          "va": "0x4c2e0290"
+        },
+        {
+          "name": "?copy@moRefPlnData_c@@UEAAXPEAV1@@Z",
+          "rva": "0x11a0460",
+          "va": "0x4c2e0460"
+        },
+        {
+          "name": "?defaultHeight@moRefPlnData_c@@2NA",
+          "rva": "0x2a45eb0",
+          "va": "0x4db85eb0"
+        },
+        {
+          "name": "?defaultWidth@moRefPlnData_c@@2NA",
+          "rva": "0x2a45eb8",
+          "va": "0x4db85eb8"
+        },
+        {
+          "name": "?forceSetXformAndNormal@moRefPlnData_c@@QEAAXAEAVmgXform_c@@@Z",
+          "rva": "0x11a05d0",
+          "va": "0x4c2e05d0"
+        },
+        {
+          "name": "?getAPIOptionsAtIndex@moRefPlnData_c@@QEAAHHAEAJAEAN@Z",
+          "rva": "0x7a5ea0",
+          "va": "0x4b8e5ea0"
+        },
+        {
+          "name": "?getAlignedLineEndPoints@moRefPlnData_c@@QEBAXPEAVmgPoint_c@@0@Z",
+          "rva": "0x11a05f0",
+          "va": "0x4c2e05f0"
+        },
+        {
+          "name": "?getBorder@moRefPlnData_c@@QEBAAEBVmoRefPlaneBorder_c@@XZ",
+          "rva": "0x1487d0",
+          "va": "0x4b2887d0"
+        },
+        {
+          "name": "?getCenterPoint@moRefPlnData_c@@QEAAHAEAVmgPoint_c@@@Z",
+          "rva": "0x11a1c90",
+          "va": "0x4c2e1c90"
+        },
+        {
+          "name": "?getCenterPointForFlipManip@moRefPlnData_c@@QEAAHAEAVmgPoint_c@@@Z",
+          "rva": "0x11a1e50",
+          "va": "0x4c2e1e50"
+        },
+        {
+          "name": "?getFiniteSheetBody@moRefPlnData_c@@QEBAPEAVgcBody_w@@XZ",
+          "rva": "0x11a2cf0",
+          "va": "0x4c2e2cf0"
+        },
+        {
+          "name": "?getFourCorners@moRefPlnData_c@@QEBAHQEAVmgPoint_c@@@Z",
+          "rva": "0x11a2e50",
+          "va": "0x4c2e2e50"
+        },
+        {
+          "name": "?getFourCornersNew@moRefPlnData_c@@QEAAHQEAVmgPoint_c@@@Z",
+          "rva": "0x11a2f20",
+          "va": "0x4c2e2f20"
+        },
+        {
+          "name": "?getHits@moRefPlnData_c@@UEBAHAEBVmgPoint_c@@HHAEBVmgXform_c@@AEAHPEAHPEAV2@PEA_N@Z",
+          "rva": "0x11a31b0",
+          "va": "0x4c2e31b0"
+        },
+        {
+          "name": "?getNormal@moRefPlnData_c@@QEBAAEBVmgUnitVector_c@@XZ",
+          "rva": "0x11a3b60",
+          "va": "0x4c2e3b60"
+        },
+        {
+          "name": "?getPoint@moRefPlnData_c@@QEBAAEBVmgPoint_c@@XZ",
+          "rva": "0x11a3ed0",
+          "va": "0x4c2e3ed0"
+        },
+        {
+          "name": "?getRefPlaneType@moRefPlnData_c@@QEBA?AW4moRefPlaneType_e@1@XZ",
+          "rva": "0x159740",
+          "va": "0x4b299740"
+        },
+        {
+          "name": "?getRefPlaneType@moRefPlnData_c@@SA?AW4moRefPlaneType_e@1@PEAVmoRefPlane_c@@@Z",
+          "rva": "0x11a4050",
+          "va": "0x4c2e4050"
+        },
+        {
+          "name": "?getSheetBody@moRefPlnData_c@@QEBAPEAVgcBody_w@@H@Z",
+          "rva": "0x11a46c0",
+          "va": "0x4c2e46c0"
+        },
+        {
+          "name": "?getSolvingState@moRefPlnData_c@@QEAA?AW4moRefPlaneSolvingState_e@@XZ",
+          "rva": "0x143bd0",
+          "va": "0x4b283bd0"
+        },
+        {
+          "name": "?getTempSheetBody@moRefPlnData_c@@QEAAPEAVgcBody_w@@XZ",
+          "rva": "0x11a5e50",
+          "va": "0x4c2e5e50"
+        },
+        {
+          "name": "?getWorldToRefPlane@moRefPlnData_c@@QEBAPEAVmgXform_c@@XZ",
+          "rva": "0x1463c0",
+          "va": "0x4b2863c0"
+        },
+        {
+          "name": "?getXform@moRefPlnData_c@@QEBAXAEAVmgXform_c@@@Z",
+          "rva": "0x11a60b0",
+          "va": "0x4c2e60b0"
+        },
+        {
+          "name": "?iCheckBorders@moRefPlnData_c@@IEBAXPEAN0@Z",
+          "rva": "0x11a8af0",
+          "va": "0x4c2e8af0"
+        },
+        {
+          "name": "?iCheckBorders@moRefPlnData_c@@MEBAXPEAN@Z",
+          "rva": "0x11a8bb0",
+          "va": "0x4c2e8bb0"
+        },
+        {
+          "name": "?iCheckHV@moRefPlnData_c@@MEAAXAEBVmgUnitVector_c@@00PEAV2@1@Z",
+          "rva": "0x11a8ed0",
+          "va": "0x4c2e8ed0"
+        },
+        {
+          "name": "?iConvertOldRefPlane@moRefPlnData_c@@UEAAXXZ",
+          "rva": "0x13e150",
+          "va": "0x4b27e150"
+        },
+        {
+          "name": "?iSetXform@moRefPlnData_c@@IEAAXAEBVmgXform_c@@@Z",
+          "rva": "0x11af1c0",
+          "va": "0x4c2ef1c0"
+        },
+        {
+          "name": "?init@moRefPlnData_c@@QEAAHH@Z",
+          "rva": "0x11afc50",
+          "va": "0x4c2efc50"
+        },
+        {
+          "name": "?isCreatedByOldAPI_0@moRefPlnData_c@@QEAAHXZ",
+          "rva": "0x11aff80",
+          "va": "0x4c2eff80"
+        },
+        {
+          "name": "?isLinear@moRefPlnData_c@@SA_NPEAVmoLineRef_w@@@Z",
+          "rva": "0x11b0260",
+          "va": "0x4c2f0260"
+        },
+        {
+          "name": "?isNormalToCurve@moRefPlnData_c@@MEAAHXZ",
+          "rva": "0x13cc10",
+          "va": "0x4b27cc10"
+        },
+        {
+          "name": "?isPlanarCurve@moRefPlnData_c@@SA_NPEAVmoCurveRef_w@@@Z",
+          "rva": "0x11b04a0",
+          "va": "0x4c2f04a0"
+        },
+        {
+          "name": "?isPointCoincidentWithCirleCentre@moRefPlnData_c@@SA_NPEAVmoPointRef_w@@PEAVmoCurveRef_w@@@Z",
+          "rva": "0x11b0510",
+          "va": "0x4c2f0510"
+        },
+        {
+          "name": "?isPointOnLin@moRefPlnData_c@@SA_NPEAVmoLineRef_w@@PEAVmoPointRef_w@@@Z",
+          "rva": "0x11b0680",
+          "va": "0x4c2f0680"
+        },
+        {
+          "name": "?isPointOnPln@moRefPlnData_c@@SA_NPEAVmoPlaneRef_w@@PEAVmoPointRef_w@@@Z",
+          "rva": "0x11b07b0",
+          "va": "0x4c2f07b0"
+        },
+        {
+          "name": "?isPointOnSurf@moRefPlnData_c@@SA_NPEAVmoSurfaceRef_w@@PEAVmoPointRef_w@@@Z",
+          "rva": "0x11b08f0",
+          "va": "0x4c2f08f0"
+        },
+        {
+          "name": "?serializePlaneData@moRefPlnData_c@@MEAAXAEAVsu_CArchive@@@Z",
+          "rva": "0x1138930",
+          "va": "0x4c278930"
+        },
+        {
+          "name": "?setBorder@moRefPlnData_c@@QEAAXQEBN@Z",
+          "rva": "0x11b3920",
+          "va": "0x4c2f3920"
+        },
+        {
+          "name": "?setBorderInEditLDRMode@moRefPlnData_c@@QEAAXAEAVmgBBox_c@@@Z",
+          "rva": "0x11b3940",
+          "va": "0x4c2f3940"
+        },
+        {
+          "name": "?setNormal@moRefPlnData_c@@QEAAXAEBVmgUnitVector_c@@@Z",
+          "rva": "0x11b3f60",
+          "va": "0x4c2f3f60"
+        },
+        {
+          "name": "?setPlaneDataAbsoluteFlag@moRefPlnData_c@@QEAAXH@Z",
+          "rva": "0x11b4050",
+          "va": "0x4c2f4050"
+        },
+        {
+          "name": "?setRefPlaneType@moRefPlnData_c@@SAXPEAVmoRefPlane_c@@AEBW4moRefPlaneType_e@1@@Z",
+          "rva": "0x11b40e0",
+          "va": "0x4c2f40e0"
+        },
+        {
+          "name": "?setRootPoint@moRefPlnData_c@@QEAAXAEBVmgVector_c@@@Z",
+          "rva": "0x11b41e0",
+          "va": "0x4c2f41e0"
+        },
+        {
+          "name": "?update@moRefPlnData_c@@QEAAXAEAVmgPlane_c@@@Z",
+          "rva": "0x11b4880",
+          "va": "0x4c2f4880"
+        },
+        {
+          "name": "?update@moRefPlnData_c@@UEAAXPEAVmoUpdateEngine_c@@@Z",
+          "rva": "0x11b4900",
+          "va": "0x4c2f4900"
+        },
+        {
+          "name": "?updateNameLocation@moRefPlnData_c@@QEAAXXZ",
+          "rva": "0x11b4940",
+          "va": "0x4c2f4940"
+        }
+      ],
+      "rtti": [
+        {
+          "type_descriptor_rva": "0x29cdea0",
+          "locators": [
+            {
+              "locator_rva": "0x2217ad0",
+              "receiver_offset": 0,
+              "tables": [
+                {
+                  "vtable_rva": "0x2030fa0",
+                  "serializer_slot5_rva": "0x11345b0",
+                  "plane_data_slot42_rva": "0x1138930",
+                  "slot_rvas": [
+                    "0x111ef60",
+                    "0x11992d0",
+                    "0x1a5c2a5",
+                    "0x13e150",
+                    "0x13e150",
+                    "0x11345b0"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "moRefPlane_c",
+      "exports": [
+        {
+          "name": "?GetRuntimeClass@moRefPlane_c@@UEBAPEAUCRuntimeClass@@XZ",
+          "rva": "0x111e8c0",
+          "va": "0x4c25e8c0"
+        },
+        {
+          "name": "?GetThisClass@moRefPlane_c@@SAPEAUCRuntimeClass@@XZ",
+          "rva": "0x111e8c0",
+          "va": "0x4c25e8c0"
+        },
+        {
+          "name": "?UpdateBorders@moRefPlane_c@@QEAAXXZ",
+          "rva": "0x11906b0",
+          "va": "0x4c2d06b0"
+        },
+        {
+          "name": "?addDeltaToBorder@moRefPlane_c@@QEAAXHN@Z",
+          "rva": "0x1190840",
+          "va": "0x4c2d0840"
+        },
+        {
+          "name": "?applyDragXform@moRefPlane_c@@QEAAHPEAVmoProfileFeature_c@@AEBVmgXform_c@@H@Z",
+          "rva": "0x1190890",
+          "va": "0x4c2d0890"
+        },
+        {
+          "name": "?classmoRefPlane_c@moRefPlane_c@@2UCRuntimeClass@@A",
+          "rva": "0x29aea90",
+          "va": "0x4daeea90"
+        },
+        {
+          "name": "?clone@moRefPlane_c@@QEAAPEAV1@XZ",
+          "rva": "0x1190f10",
+          "va": "0x4c2d0f10"
+        },
+        {
+          "name": "?copy@moRefPlane_c@@QEAAPEAV1@XZ",
+          "rva": "0x11914f0",
+          "va": "0x4c2d14f0"
+        },
+        {
+          "name": "?copyRefGeom@moRefPlane_c@@UEAAPEAVmoRefGeom_c@@XZ",
+          "rva": "0x142cf0",
+          "va": "0x4b282cf0"
+        },
+        {
+          "name": "?createAuxRefPlaneYZ@moRefPlane_c@@QEAAPEAV1@AEBVmoComponent_c@@PEAVmoConcept_c@@@Z",
+          "rva": "0x1191530",
+          "va": "0x4c2d1530"
+        },
+        {
+          "name": "?createAuxRefPlaneZX@moRefPlane_c@@QEAAPEAV1@AEBVmoComponent_c@@PEAVmoConcept_c@@@Z",
+          "rva": "0x11915d0",
+          "va": "0x4c2d15d0"
+        },
+        {
+          "name": "?createDefaultSketchRefPlane@moRefPlane_c@@SAPEAV1@PEAVmoConcept_c@@@Z",
+          "rva": "0x1191670",
+          "va": "0x4c2d1670"
+        },
+        {
+          "name": "?createFaceRefPlane@moRefPlane_c@@SAPEAV1@PEAVmoPlaneRef_w@@PEAVmoConcept_c@@HH@Z",
+          "rva": "0x1191860",
+          "va": "0x4c2d1860"
+        },
+        {
+          "name": "?createPlaneDataRefPlane@moRefPlane_c@@SAPEAV1@PEAVmoPlaneDataRef_w@@PEAVmoPlaneRef_w@@PEAVmoConcept_c@@@Z",
+          "rva": "0x1191930",
+          "va": "0x4c2d1930"
+        },
+        {
+          "name": "?createRefPlaneFromRefWrapper@moRefPlane_c@@SAPEAV1@PEAVmoPlaneRef_w@@PEAVmoModel_c@@@Z",
+          "rva": "0x1191c90",
+          "va": "0x4c2d1c90"
+        },
+        {
+          "name": "?from_msgpack@moRefPlane_c@@UEAAXAEAVMsgPack@msgpack11@@@Z",
+          "rva": "0x1191eb0",
+          "va": "0x4c2d1eb0"
+        },
+        {
+          "name": "?getAlignedEdge@moRefPlane_c@@QEAAPEAVmoCompEdge_c@@XZ",
+          "rva": "0x11924a0",
+          "va": "0x4c2d24a0"
+        },
+        {
+          "name": "?getAlignedEnd@moRefPlane_c@@QEAAHXZ",
+          "rva": "0x11924c0",
+          "va": "0x4c2d24c0"
+        },
+        {
+          "name": "?getDefaultXYPlane@moRefPlane_c@@SAPEAV1@PEAVmoModel_c@@AEA_N@Z",
+          "rva": "0x11925e0",
+          "va": "0x4c2d25e0"
+        },
+        {
+          "name": "?getEWire@moRefPlane_c@@QEAAPEAVgcBody_w@@PEAVmgXform_c@@@Z",
+          "rva": "0x1192710",
+          "va": "0x4c2d2710"
+        },
+        {
+          "name": "?getFiniteSheetBody@moRefPlane_c@@QEBAPEAVgcBody_w@@XZ",
+          "rva": "0x1192730",
+          "va": "0x4c2d2730"
+        },
+        {
+          "name": "?getFourCorners@moRefPlane_c@@QEBAHQEAVmgPoint_c@@@Z",
+          "rva": "0x1192750",
+          "va": "0x4c2d2750"
+        },
+        {
+          "name": "?getManipulatorPointForPattern@moRefPlane_c@@UEBA?AVmgPoint_c@@PEBVmgLine_c@@@Z",
+          "rva": "0x1192970",
+          "va": "0x4c2d2970"
+        },
+        {
+          "name": "?getNormal@moRefPlane_c@@QEBAAEBVmgUnitVector_c@@XZ",
+          "rva": "0x1192ad0",
+          "va": "0x4c2d2ad0"
+        },
+        {
+          "name": "?getOrientation@moRefPlane_c@@UEBAHAEAVmgUnitVector_c@@0@Z",
+          "rva": "0x1192af0",
+          "va": "0x4c2d2af0"
+        },
+        {
+          "name": "?getPlane@moRefPlane_c@@QEBAAEBVmgPlane_c@@XZ",
+          "rva": "0x1192c20",
+          "va": "0x4c2d2c20"
+        },
+        {
+          "name": "?getPoint@moRefPlane_c@@QEBAAEBVmgPoint_c@@XZ",
+          "rva": "0x1192d20",
+          "va": "0x4c2d2d20"
+        },
+        {
+          "name": "?getRefPlnData@moRefPlane_c@@QEBAPEAVmoRefPlnData_c@@XZ",
+          "rva": "0x1457f0",
+          "va": "0x4b2857f0"
+        },
+        {
+          "name": "?getSheetBody@moRefPlane_c@@QEBAPEAVgcBody_w@@H@Z",
+          "rva": "0x1192d60",
+          "va": "0x4c2d2d60"
+        },
+        {
+          "name": "?getSheetBody@moRefPlane_c@@QEBAPEAVgcBody_w@@XZ",
+          "rva": "0x1192d80",
+          "va": "0x4c2d2d80"
+        },
+        {
+          "name": "?getXform@moRefPlane_c@@QEBAXAEAVmgXform_c@@@Z",
+          "rva": "0x1192eb0",
+          "va": "0x4c2d2eb0"
+        },
+        {
+          "name": "?isALineIn2D@moRefPlane_c@@QEBAHPEAVmgXform_c@@PEAVmgPoint_c@@1NPEAVmgUnitVector_c@@@Z",
+          "rva": "0x1192f00",
+          "va": "0x4c2d2f00"
+        },
+        {
+          "name": "?isAbsolute@moRefPlane_c@@QEBAHXZ",
+          "rva": "0x1192f20",
+          "va": "0x4c2d2f20"
+        },
+        {
+          "name": "?isAssyRefplane@moRefPlane_c@@QEBAHXZ",
+          "rva": "0x1192f60",
+          "va": "0x4c2d2f60"
+        },
+        {
+          "name": "?isConstructed@moRefPlane_c@@QEBAHXZ",
+          "rva": "0x1192fa0",
+          "va": "0x4c2d2fa0"
+        },
+        {
+          "name": "?isUserPlane@moRefPlane_c@@QEBAHXZ",
+          "rva": "0x1193240",
+          "va": "0x4c2d3240"
+        },
+        {
+          "name": "?refPlaneIntLineInPlane@moRefPlane_c@@QEBAHAEBVmgLine_c@@QEAVmgPoint_c@@@Z",
+          "rva": "0x11933f0",
+          "va": "0x4c2d33f0"
+        },
+        {
+          "name": "?replaceDefinition@moRefPlane_c@@QEAAXPEAV1@@Z",
+          "rva": "0x1193550",
+          "va": "0x4c2d3550"
+        },
+        {
+          "name": "?replaceRefPlaneData@moRefPlane_c@@QEAAXPEAVmoRefPlnData_c@@@Z",
+          "rva": "0x1193760",
+          "va": "0x4c2d3760"
+        },
+        {
+          "name": "?setAlignedEdge@moRefPlane_c@@QEAAXPEAVmoCompEdge_c@@@Z",
+          "rva": "0x1193820",
+          "va": "0x4c2d3820"
+        },
+        {
+          "name": "?setAlignedEnd@moRefPlane_c@@QEAAXH@Z",
+          "rva": "0x1193840",
+          "va": "0x4c2d3840"
+        },
+        {
+          "name": "?setRefPlnData@moRefPlane_c@@QEAAXPEAVmoRefPlnData_c@@@Z",
+          "rva": "0x153d70",
+          "va": "0x4b293d70"
+        },
+        {
+          "name": "?to_msgpack@moRefPlane_c@@UEAA?AVMsgPack@msgpack11@@XZ",
+          "rva": "0x1193910",
+          "va": "0x4c2d3910"
+        },
+        {
+          "name": "?transform@moRefPlane_c@@UEAA_NAEBVmgXform_c@@@Z",
+          "rva": "0x1194210",
+          "va": "0x4c2d4210"
+        },
+        {
+          "name": "?update@moRefPlane_c@@UEAAXPEAVmoUpdateEngine_c@@@Z",
+          "rva": "0x1194240",
+          "va": "0x4c2d4240"
+        },
+        {
+          "name": "?updateDependentRefPlanes@moRefPlane_c@@QEAAXXZ",
+          "rva": "0x1194820",
+          "va": "0x4c2d4820"
+        }
+      ],
+      "rtti": [
+        {
+          "type_descriptor_rva": "0x29caa88",
+          "locators": [
+            {
+              "locator_rva": "0x22173c8",
+              "receiver_offset": 0,
+              "tables": [
+                {
+                  "vtable_rva": "0x202c1f8",
+                  "serializer_slot5_rva": "0x11344e0",
+                  "plane_data_slot42_rva": "0xa07df0",
+                  "slot_rvas": [
+                    "0x111e8c0",
+                    "0x11904d0",
+                    "0x1a5c2a5",
+                    "0x13e150",
+                    "0x13e150",
+                    "0x11344e0"
+                  ]
+                }
+              ]
+            },
+            {
+              "locator_rva": "0x22173f0",
+              "receiver_offset": 144,
+              "tables": [
+                {
+                  "vtable_rva": "0x202e340",
+                  "serializer_slot5_rva": "0xd608c0",
+                  "plane_data_slot42_rva": "0xefb7a0",
+                  "slot_rvas": [
+                    "0x11905bc",
+                    "0x145e00",
+                    "0x145e90",
+                    "0x13cc10",
+                    "0xd5eea0",
+                    "0xd608c0"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "moFeatureRefWrapper_c",
+      "exports": [
+        {
+          "name": "?GetRuntimeClass@moFeatureRefWrapper_c@@UEBAPEAUCRuntimeClass@@XZ",
+          "rva": "0x9c8e80",
+          "va": "0x4bb08e80"
+        },
+        {
+          "name": "?GetThisClass@moFeatureRefWrapper_c@@SAPEAUCRuntimeClass@@XZ",
+          "rva": "0x9c8e80",
+          "va": "0x4bb08e80"
+        },
+        {
+          "name": "?classmoFeatureRefWrapper_c@moFeatureRefWrapper_c@@2UCRuntimeClass@@A",
+          "rva": "0x29954e0",
+          "va": "0x4dad54e0"
+        },
+        {
+          "name": "?getBackupUpdateStamp@moFeatureRefWrapper_c@@QEBAKXZ",
+          "rva": "0x144d70",
+          "va": "0x4b284d70"
+        },
+        {
+          "name": "?isFeatureRef@moFeatureRefWrapper_c@@UEAA_NXZ",
+          "rva": "0x140aa0",
+          "va": "0x4b280aa0"
+        }
+      ],
+      "rtti": [
+        {
+          "type_descriptor_rva": "0x29cae28",
+          "locators": [
+            {
+              "locator_rva": "0x21d2710",
+              "receiver_offset": 0,
+              "tables": [
+                {
+                  "vtable_rva": "0x1d46f08",
+                  "serializer_slot5_rva": "0x9d0b80",
+                  "plane_data_slot42_rva": "0x13cc10",
+                  "slot_rvas": [
+                    "0x9c8e80",
+                    "0x652a50",
+                    "0x1a5c2a5",
+                    "0x13e150",
+                    "0x13e150",
+                    "0x9d0b80"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "moCompFace_c",
+      "exports": [
+        {
+          "name": "?GetRuntimeClass@moCompFace_c@@UEBAPEAUCRuntimeClass@@XZ",
+          "rva": "0xa53390",
+          "va": "0x4bb93390"
+        },
+        {
+          "name": "?GetThisClass@moCompFace_c@@SAPEAUCRuntimeClass@@XZ",
+          "rva": "0xa53390",
+          "va": "0x4bb93390"
+        },
+        {
+          "name": "?changeFeatureReferences@moCompFace_c@@UEAAHPEAVmoFeature_c@@0@Z",
+          "rva": "0x6ace60",
+          "va": "0x4b7ece60"
+        },
+        {
+          "name": "?classmoCompFace_c@moCompFace_c@@2UCRuntimeClass@@A",
+          "rva": "0x299a0b0",
+          "va": "0x4dada0b0"
+        },
+        {
+          "name": "?collectConnectorRef@moCompFace_c@@UEAAXAEAVShrinkWrapConnectRefCollector_c@@@Z",
+          "rva": "0x6ad850",
+          "va": "0x4b7ed850"
+        },
+        {
+          "name": "?copy@moCompFace_c@@UEBAPEAVmoCompRef_c@@XZ",
+          "rva": "0x6ae730",
+          "va": "0x4b7ee730"
+        },
+        {
+          "name": "?copyAsDisplayedEntity@moCompFace_c@@UEAAPEAVutDisplayedEntity_c@@XZ",
+          "rva": "0x6aedb0",
+          "va": "0x4b7eedb0"
+        },
+        {
+          "name": "?createEwire@moCompFace_c@@UEBAPEAVgcBody_w@@XZ",
+          "rva": "0x6af1a0",
+          "va": "0x4b7ef1a0"
+        },
+        {
+          "name": "?createRefWrapper@moCompFace_c@@UEBAPEAVmoRefWrapper_c@@PEAVmoComponent_c@@@Z",
+          "rva": "0x3bdd00",
+          "va": "0x4b4fdd00"
+        },
+        {
+          "name": "?from_msgpack@moCompFace_c@@MEAAXAEAVMsgPack@msgpack11@@@Z",
+          "rva": "0x13e150",
+          "va": "0x4b27e150"
+        },
+        {
+          "name": "?get@moCompFace_c@@SAPEAV1@HPEAVmoEntityId_c@@AEBVmoComponent_c@@@Z",
+          "rva": "0x6b1f30",
+          "va": "0x4b7f1f30"
+        },
+        {
+          "name": "?get@moCompFace_c@@SAPEAV1@PEAVgcFace_w@@AEBVmoComponent_c@@@Z",
+          "rva": "0x6b2030",
+          "va": "0x4b7f2030"
+        },
+        {
+          "name": "?getBaseName@moCompFace_c@@UEBAXAEAV?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@@Z",
+          "rva": "0x6b2da0",
+          "va": "0x4b7f2da0"
+        },
+        {
+          "name": "?getBaseNameID@moCompFace_c@@UEAAHXZ",
+          "rva": "0x6b2f20",
+          "va": "0x4b7f2f20"
+        },
+        {
+          "name": "?getBody@moCompFace_c@@UEBAPEAVgcBody_w@@XZ",
+          "rva": "0x6b3cc0",
+          "va": "0x4b7f3cc0"
+        },
+        {
+          "name": "?getCheapVersionCompRef@moCompFace_c@@SAPEAV1@PEAVmoFaceRef_c@@AEBVmoComponent_c@@PEBVgcFace_w@@@Z",
+          "rva": "0x6b4eb0",
+          "va": "0x4b7f4eb0"
+        },
+        {
+          "name": "?getCurrentGhostData@moCompFace_c@@UEAAHPEAVmoGhostData_c@@@Z",
+          "rva": "0x6b5680",
+          "va": "0x4b7f5680"
+        },
+        {
+          "name": "?getDefaultGhostPartition@moCompFace_c@@UEAAPEAVgcPartition_w@@XZ",
+          "rva": "0x6b65e0",
+          "va": "0x4b7f65e0"
+        },
+        {
+          "name": "?getDerivedCompFaceForInstConnElmnt@moCompFace_c@@QEBAPEAV1@PEAVmoModelFeature_c@@0@Z",
+          "rva": "0x6b6610",
+          "va": "0x4b7f6610"
+        },
+        {
+          "name": "?getDerivedFaceForConnectionElmnt@moCompFace_c@@QEBAPEAVgcFace_w@@PEAVmoModelFeature_c@@PEAPEAV1@@Z",
+          "rva": "0x6b67f0",
+          "va": "0x4b7f67f0"
+        },
+        {
+          "name": "?getDispatch@moCompFace_c@@UEAAPEAUIDispatch@@PEAVmoComponent_c@@@Z",
+          "rva": "0x6b6c20",
+          "va": "0x4b7f6c20"
+        },
+        {
+          "name": "?getDisplayedEntityComp@moCompFace_c@@UEBAPEBVmoComponent_c@@XZ",
+          "rva": "0x145d60",
+          "va": "0x4b285d60"
+        },
+        {
+          "name": "?getDisplayedEntityImpl@moCompFace_c@@UEBA?AW4utDisplayedEntityImpl_e@@XZ",
+          "rva": "0x145e10",
+          "va": "0x4b285e10"
+        },
+        {
+          "name": "?getDisplayedEntityRef@moCompFace_c@@UEAAPEAVutDisplayedEntityRef_c@@_N0@Z",
+          "rva": "0x6b7280",
+          "va": "0x4b7f7280"
+        },
+        {
+          "name": "?getDisplayedEntityType@moCompFace_c@@UEBA?AW4utDisplayedEntityType_e@@XZ",
+          "rva": "0x1459e0",
+          "va": "0x4b2859e0"
+        },
+        {
+          "name": "?getEntityTag@moCompFace_c@@UEAAPEAVgcTopEnt_w@@XZ",
+          "rva": "0x6b7d60",
+          "va": "0x4b7f7d60"
+        },
+        {
+          "name": "?getFace@moCompFace_c@@QEBAPEAVgcFace_w@@AEBVsuPtrArray@@HHPEAV3@@Z",
+          "rva": "0x6b7e70",
+          "va": "0x4b7f7e70"
+        },
+        {
+          "name": "?getFace@moCompFace_c@@QEBAPEAVgcFace_w@@HHPEAVsuPtrArray@@0@Z",
+          "rva": "0x6cfcf0",
+          "va": "0x4b80fcf0"
+        },
+        {
+          "name": "?getForViewer@moCompFace_c@@SAPEAV1@PEAVgcFace_w@@AEBVmoComponent_c@@@Z",
+          "rva": "0x6b8b80",
+          "va": "0x4b7f8b80"
+        },
+        {
+          "name": "?getGhost@moCompFace_c@@QEBAPEAV1@XZ",
+          "rva": "0x13cc10",
+          "va": "0x4b27cc10"
+        },
+        {
+          "name": "?getGhostFace@moCompFace_c@@QEAAPEAVgcFace_w@@XZ",
+          "rva": "0x6b9460",
+          "va": "0x4b7f9460"
+        },
+        {
+          "name": "?getNormal@moCompFace_c@@UEAAXAEAVmgUnitVector_c@@@Z",
+          "rva": "0x6badb0",
+          "va": "0x4b7fadb0"
+        },
+        {
+          "name": "?getPoint@moCompFace_c@@UEBAHPEAVmgPoint_c@@@Z",
+          "rva": "0x6bb050",
+          "va": "0x4b7fb050"
+        },
+        {
+          "name": "?getProfileFeature@moCompFace_c@@QEAAPEAVmoProfileFeature_c@@_N@Z",
+          "rva": "0x6bba70",
+          "va": "0x4b7fba70"
+        },
+        {
+          "name": "?getRefFromAlias@moCompFace_c@@MEAAPEAVCObject@@XZ",
+          "rva": "0x6bd3d0",
+          "va": "0x4b7fd3d0"
+        },
+        {
+          "name": "?getViewOnlyRefWrap@moCompFace_c@@UEAAPEAVmoRefWrapper_c@@PEAV2@PEAVmoAssembly_c@@PEAH22AEAV?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@PEAVmoComponentViewOnly_c@@PEAVtsFaceTessellationHandle_c@@2@Z",
+          "rva": "0x6c0140",
+          "va": "0x4b800140"
+        },
+        {
+          "name": "?isALineIn2D@moCompFace_c@@QEAAHPEAVmoProfileFeature_c@@PEAVmgXform_c@@PEAVmgPoint_c@@2PEAVmgUnitVector_c@@@Z",
+          "rva": "0x6c2680",
+          "va": "0x4b802680"
+        },
+        {
+          "name": "?isSameGCFace@moCompFace_c@@UEAAHPEBV1@@Z",
+          "rva": "0x6c32e0",
+          "va": "0x4b8032e0"
+        },
+        {
+          "name": "?isTypeFace@moCompFace_c@@UEBAHXZ",
+          "rva": "0x13e180",
+          "va": "0x4b27e180"
+        },
+        {
+          "name": "?isValid@moCompFace_c@@UEBAHXZ",
+          "rva": "0x6c36f0",
+          "va": "0x4b8036f0"
+        },
+        {
+          "name": "?processVisPropUpdate@moCompFace_c@@UEAAXPEAVmoVisualProperties_c@@@Z",
+          "rva": "0x6c4580",
+          "va": "0x4b804580"
+        },
+        {
+          "name": "?setUpGhostBody@moCompFace_c@@UEAAXH@Z",
+          "rva": "0x6c6b90",
+          "va": "0x4b806b90"
+        },
+        {
+          "name": "?to_msgpack@moCompFace_c@@MEAA?AVMsgPack@msgpack11@@XZ",
+          "rva": "0x6c8c20",
+          "va": "0x4b808c20"
+        }
+      ],
+      "rtti": [
+        {
+          "type_descriptor_rva": "0x29d9658",
+          "locators": [
+            {
+              "locator_rva": "0x21bb9e0",
+              "receiver_offset": 0,
+              "tables": [
+                {
+                  "vtable_rva": "0x1cc2770",
+                  "serializer_slot5_rva": "0xa63950",
+                  "plane_data_slot42_rva": "0x6b1630",
+                  "slot_rvas": [
+                    "0xa53390",
+                    "0x352740",
+                    "0x1a5c2a5",
+                    "0x13e150",
+                    "0x13e150",
+                    "0xa63950"
+                  ]
+                }
+              ]
+            },
+            {
+              "locator_rva": "0x21bbb10",
+              "receiver_offset": 312,
+              "tables": [
+                {
+                  "vtable_rva": "0x1cc2bd0",
+                  "serializer_slot5_rva": "0x3590e8",
+                  "plane_data_slot42_rva": "0x13cc10",
+                  "slot_rvas": [
+                    "0x3526d8",
+                    "0x355b04",
+                    "0x355a8c",
+                    "0x355a50",
+                    "0x355ac8",
+                    "0x3590e8"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "capstone_installed": false,
+  "reader_sources": {
+    "Exports.py": "bb47a5dac3da3ed3c5446ecd3c22f2d96fca16126e015ad1ff1f69b41741f1f8",
+    "Pemap.py": "1f7a9c0a7c4fd5e2b236aadfa845c0a4ab983eeff71322a96d2240dcfcd2c7d1"
+  }
+}

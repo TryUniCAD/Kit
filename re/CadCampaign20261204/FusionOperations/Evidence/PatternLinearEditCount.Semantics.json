@@ -1,0 +1,399 @@
+{
+  "confidence": "partial; independent field agreement without same-family heldouts or complete conversion",
+  "definition": {
+    "compute_option": 2,
+    "direction": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "distance_type": 1,
+    "input_entities": [
+      {
+        "name": "PatternSeed",
+        "type": "ExtrudeFeature"
+      }
+    ],
+    "parameters": {
+      "count": {
+        "dependencies": [
+          "count"
+        ],
+        "expression": "count",
+        "name": "d9",
+        "unit": "",
+        "value_internal": 3
+      }
+    },
+    "parametric": true,
+    "quantity_two": {
+      "dependencies": [],
+      "expression": "1",
+      "name": "d10",
+      "unit": "",
+      "value_internal": 1
+    },
+    "spacing": {
+      "dependencies": [],
+      "expression": "15 mm",
+      "name": "d11",
+      "unit": "mm",
+      "value_internal": 1.5
+    },
+    "suppressed_ids": [],
+    "symmetric_one": false,
+    "symmetric_two": false,
+    "type": "RectangularPatternFeature"
+  },
+  "feature_id": 405,
+  "native_class": "DcRectangularPattern",
+  "native_comparisons": [
+    {
+      "decoded": "d9",
+      "field": "parameters/count/name",
+      "native": "d9"
+    },
+    {
+      "decoded": "count",
+      "field": "parameters/count/expression",
+      "native": "count"
+    },
+    {
+      "decoded": 3,
+      "field": "parameters/count/value_internal",
+      "native": 3.0
+    },
+    {
+      "decoded": "",
+      "field": "parameters/count/unit",
+      "native": ""
+    },
+    {
+      "decoded": "count",
+      "field": "parameters/count/dependencies/0",
+      "native": "count"
+    },
+    {
+      "decoded": true,
+      "field": "parametric",
+      "native": true
+    },
+    {
+      "decoded": 2,
+      "field": "compute_option",
+      "native": 2
+    },
+    {
+      "decoded": "ExtrudeFeature",
+      "field": "input_entities/0/type",
+      "native": "ExtrudeFeature"
+    },
+    {
+      "decoded": "PatternSeed",
+      "field": "input_entities/0/name",
+      "native": "PatternSeed"
+    },
+    {
+      "decoded": "RectangularPatternFeature",
+      "field": "type",
+      "native": "RectangularPatternFeature"
+    },
+    {
+      "decoded": 1.0,
+      "field": "direction/0",
+      "native": 1.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "direction/1",
+      "native": 0.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "direction/2",
+      "native": 0.0
+    },
+    {
+      "decoded": "d11",
+      "field": "spacing/name",
+      "native": "d11"
+    },
+    {
+      "decoded": "15 mm",
+      "field": "spacing/expression",
+      "native": "15 mm"
+    },
+    {
+      "decoded": 1.5,
+      "field": "spacing/value_internal",
+      "native": 1.5
+    },
+    {
+      "decoded": "mm",
+      "field": "spacing/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": "d10",
+      "field": "quantity_two/name",
+      "native": "d10"
+    },
+    {
+      "decoded": "1",
+      "field": "quantity_two/expression",
+      "native": "1"
+    },
+    {
+      "decoded": 1,
+      "field": "quantity_two/value_internal",
+      "native": 1.0
+    },
+    {
+      "decoded": "",
+      "field": "quantity_two/unit",
+      "native": ""
+    },
+    {
+      "decoded": 1,
+      "field": "distance_type",
+      "native": 1
+    },
+    {
+      "decoded": false,
+      "field": "symmetric_one",
+      "native": false
+    },
+    {
+      "decoded": false,
+      "field": "symmetric_two",
+      "native": false
+    }
+  ],
+  "native_definition_fields_unprojected": [],
+  "native_report": "PatternMove",
+  "parameter_bindings": [
+    {
+      "binding_class": "DcIntParameter",
+      "binding_id": 421,
+      "live_dependencies": [
+        {
+          "expression": "3",
+          "id": 303,
+          "name": "count",
+          "unit": "",
+          "value_internal": 3.0
+        }
+      ],
+      "model_parameter_id": 420,
+      "owner_feature_id": 405,
+      "quantity": {
+        "dependencies": [
+          "count"
+        ],
+        "expression": "count",
+        "name": "d9",
+        "unit": "",
+        "value_internal": 3
+      },
+      "semantic_field": "rCountUParam"
+    },
+    {
+      "binding_class": "DcDoubleParameter",
+      "binding_id": 427,
+      "live_dependencies": [],
+      "model_parameter_id": 426,
+      "owner_feature_id": 405,
+      "quantity": {
+        "dependencies": [],
+        "expression": "15 mm",
+        "name": "d11",
+        "unit": "mm",
+        "value_internal": 1.5
+      },
+      "semantic_field": "dirU"
+    },
+    {
+      "binding_class": "DcIntParameter",
+      "binding_id": 424,
+      "live_dependencies": [],
+      "model_parameter_id": 423,
+      "owner_feature_id": 405,
+      "quantity": {
+        "dependencies": [],
+        "expression": "1",
+        "name": "d10",
+        "unit": "",
+        "value_internal": 1
+      },
+      "semantic_field": "rCountVParam"
+    }
+  ],
+  "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+  "recipe": "pattern-linear",
+  "reference_provenance": [
+    {
+      "class": "DcRectangularPatternData",
+      "field": "rPatternBaseData",
+      "owner": 405,
+      "target": 412
+    },
+    {
+      "class": "DcRectangularPattern",
+      "field": "rDcFeature",
+      "owner": 412,
+      "target": 405
+    },
+    {
+      "class": "DcIntParameter",
+      "field": "rCountUParam",
+      "owner": 412,
+      "target": 421
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 421,
+      "target": 420
+    },
+    {
+      "class": "DcRectangularPattern",
+      "field": "rrOwnerFeature",
+      "owner": 421,
+      "target": 405
+    },
+    {
+      "class": "DcIntParameter",
+      "field": "dcParameter",
+      "owner": 420,
+      "target": 421
+    },
+    {
+      "class": "DcRectangularPatternData",
+      "field": "rPatternData",
+      "owner": 446,
+      "target": 412
+    },
+    {
+      "class": "DcRectangularPatternData",
+      "field": "rPatternData",
+      "owner": 447,
+      "target": 412
+    },
+    {
+      "class": "DcRectangularPatternData",
+      "field": "rPatternData",
+      "owner": 910,
+      "target": 412
+    },
+    {
+      "class": "ModelDataRef",
+      "field": "rSourceRef",
+      "owner": 412,
+      "target": 413
+    },
+    {
+      "class": "EntityDataRef",
+      "field": "dataRefs[0]",
+      "owner": 413,
+      "target": 416
+    },
+    {
+      "class": "EntityRecipe",
+      "field": "rRecipe",
+      "owner": 416,
+      "target": 419
+    },
+    {
+      "class": "DcExtrudeFeature",
+      "field": "m_entityId",
+      "owner": 419,
+      "target": 370
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "dirU",
+      "owner": 412,
+      "target": 427
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 427,
+      "target": 426
+    },
+    {
+      "class": "DcRectangularPattern",
+      "field": "rrOwnerFeature",
+      "owner": 427,
+      "target": 405
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "dcParameter",
+      "owner": 426,
+      "target": 427
+    },
+    {
+      "class": "DcIntParameter",
+      "field": "rCountVParam",
+      "owner": 412,
+      "target": 424
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 424,
+      "target": 423
+    },
+    {
+      "class": "DcRectangularPattern",
+      "field": "rrOwnerFeature",
+      "owner": 424,
+      "target": 405
+    },
+    {
+      "class": "DcIntParameter",
+      "field": "dcParameter",
+      "owner": 423,
+      "target": 424
+    },
+    {
+      "class": "DRVector",
+      "field": "rUDirMR",
+      "owner": 412,
+      "target": 432
+    }
+  ],
+  "repeat_decode_identical": true,
+  "semantics": {
+    "direction": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "instance_count": 3,
+    "occurrence_tags": [
+      1,
+      3,
+      6
+    ],
+    "operation": "rectangular_pattern",
+    "secondary_count": 1,
+    "source_feature": {
+      "id": 370,
+      "name": "PatternSeed",
+      "native_class": "DcExtrudeFeature"
+    },
+    "spacing_mm": 15.0,
+    "suppressed_occurrence_tags": [],
+    "symmetric_one": false,
+    "symmetric_two": false
+  },
+  "sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+  "unresolved": [
+    "complete source field ownership and legal variant domain",
+    "final JournalModel and snapshot topology projection",
+    "same-family held-out qualification",
+    "native acceptance of a generated conversion"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "proposal_only_no_implementation_native_or_reservation",
+  "files": {
+    "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/InspectedSourcePins.json": {
+      "sha256": "00b212dc275398fb22fc784c22c4e4fcabd3e40407d87a4c0f48a55ccdc0799b",
+      "size_bytes": 4524
+    },
+    "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/KnownResearchCases.json": {
+      "sha256": "c5c5fe02120d7bdd779bae1ddae4c808e10659f60ad3ea74e2dcc831e5c283dd",
+      "size_bytes": 3455
+    },
+    "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/Proposal.json": {
+      "sha256": "aab7f33847584b3dc0ea5d66d19a4ab29019f048a2a9870397ab197839d3e670",
+      "size_bytes": 8719
+    },
+    "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/Proposal.md": {
+      "sha256": "1d8159c1842d40861226a5c4c446d36be7d15233ee24998b5c3ce58280aca5f7",
+      "size_bytes": 4709
+    },
+    "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/ProposedPaths.json": {
+      "sha256": "b4d36369ee78140904232356519d318090ed3cf799dcb2859ddc4f22f304c4f5",
+      "size_bytes": 5682
+    },
+    "Documentation/Changes/Research/Capture/FusionSameFamilyHoldoutProposal.md": {
+      "sha256": "4376e1d217b573c48578253ac317ef968c804bf68452189c7039ee4c5d7fb459",
+      "size_bytes": 1461
+    },
+    "Documentation/Gotchas/Research/Workers/Verification/FusionRecipeModesDoNotReserveUnusedCases.md": {
+      "sha256": "c22df0a89056e676a3cf108db818485a6321e6602e2fd4141344d8f85df67507",
+      "size_bytes": 1543
+    }
+  },
+  "verification": {
+    "json_parse": true,
+    "relative_markdown_links": true,
+    "existing_proposed_paths_present": true,
+    "inspected_source_hashes_unchanged": true,
+    "native_calls": 0,
+    "raw_cad_egress": false
+  }
+}

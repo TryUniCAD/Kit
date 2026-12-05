@@ -1,0 +1,21 @@
+{
+  "actual_reader_source_sha256": "af477a98a1603e86099100cf57646d86fe7634d287b543881f724d117fb09f34",
+  "command": [
+    "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py"
+  ],
+  "completed_features": 0,
+  "cwd": "/private/tmp/KitCadSemanticDelivery20261204",
+  "evidence_origin": "unified exec transcript: three passed in18.23s",
+  "exit_code": 0,
+  "input_commit": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+  "native_calls": 0,
+  "passed": 3,
+  "portable_complete": false,
+  "schema": 1,
+  "seconds": 18.23,
+  "source_layout_patch_pending_root_commit": true
+}

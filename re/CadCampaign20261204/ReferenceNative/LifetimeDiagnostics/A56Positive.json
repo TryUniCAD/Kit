@@ -1,0 +1,85 @@
+{
+  "source_revision": "a56f004f6bc805760d1886fa34819861062dfddc",
+  "observed_utc": "2026-12-04T20:08:15.980240+00:00",
+  "all28_source_pins_unchanged": true,
+  "solidworks_processes": [],
+  "files": {
+    "first-owner.json": {
+      "sha256": "a899337b8357e6f6881571ce6404fbc43f1469c587567a5b414553f29fcba58e",
+      "size_bytes": 518,
+      "value": {
+        "phase": "first",
+        "pid": 14584,
+        "created": 134408883120246383,
+        "owned_process_exit_observed": false,
+        "forced_owned_cleanup": true,
+        "finalizer_wait_completed": true,
+        "finalizer_failure": null,
+        "source_revision": "a56f004f6bc805760d1886fa34819861062dfddc",
+        "source_receipt_sha256": "d383114c4611666b6f28ba43a11bc60a8d56645153b744bcbe39c4cdb97db14b",
+        "manifest_sha256": "4caca00b434b987d8060cb15334a14583d621a83647d0bfeb290dcaef3bab964",
+        "unrelated_processes_before": [],
+        "unrelated_processes_after": [],
+        "unrelated_processes_unchanged": true
+      }
+    },
+    "first-native.json": {
+      "sha256": "de847b910782c047581fbcb01c03ab577a672b67c5ea8c9d4a03ad5291b07a9c",
+      "size_bytes": 127,
+      "value": {
+        "pid": 14584,
+        "phase": "first",
+        "initial_documents": 0,
+        "background_control": true,
+        "normal_exit_requested": true,
+        "cleanup_errors": []
+      }
+    },
+    "first-controls.json": {
+      "sha256": "e30739e9e7cd5726f8ae2e3578cb807dbae312cb49938e8475f21ee658f3cb30",
+      "size_bytes": 684,
+      "value": {
+        "before": {
+          "label": "before",
+          "units_code": 5,
+          "configuration": "Default",
+          "body_count": 1,
+          "volume_mm3": 881814.3482038013,
+          "center_of_mass_mm": [
+            0.03422585755621111,
+            -0.017878227577792696,
+            9.88216068003808
+          ],
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          }
+        },
+        "after": {
+          "label": "after",
+          "units_code": 5,
+          "configuration": "Default",
+          "body_count": 1,
+          "volume_mm3": 881814.3482038013,
+          "center_of_mass_mm": [
+            0.03422585755620913,
+            -0.01787822757779312,
+            9.882160680038078
+          ],
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          }
+        },
+        "application_build": "34.4.1",
+        "pid": 14584
+      }
+    }
+  },
+  "phase_exit_code": 1,
+  "failure": "The owned candidate application did not exit normally",
+  "native_capture_verified": false,
+  "fully_decoded_features": 0
+}

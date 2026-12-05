@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "uncommitted_source_repair": true,
+  "paths": [
+    {
+      "path": "Documentation/Changes/Research/Readers/SolidWorksSymmetricAndOffsetIntent.md",
+      "sha256": "bbe29f761556ee454c15389d70f5f092b25b4503731abec1d1948123f1e4b2b3",
+      "size_bytes": 2661
+    },
+    {
+      "path": "Documentation/Gotchas/Conversion/Solidworks/Readers/DimensionEnumerationDoesNotOwnForwardDepth.md",
+      "sha256": "3363625c2696dee58ef9a862fad3cfbac583d7dcc6323355327331a38b36bb06",
+      "size_bytes": 1342
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/Correlate.py",
+      "sha256": "b68ca4e09ab692e9887da0917f123f69effdbcdb245c153546e378423ed6e857",
+      "size_bytes": 18896
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/Evidence/BaselineSummary.json",
+      "sha256": "d6b1ee2cdc8fd79df7ef81f341ffe2f80fe623249fe266e26752f45fa1fb9633",
+      "size_bytes": 3037
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/Evidence/LocalChecks.json",
+      "sha256": "8f717a6a0473cabce0cacd4df79fd6796411f62f7c1ab136ff7e233889d31f02",
+      "size_bytes": 4038
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/Evidence/ProcessChecks.json",
+      "sha256": "a076c0657889399de54e564d712606dd89584820fab316f0c80e495672bab810",
+      "size_bytes": 1361
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/Evidence/RepairedIntent.json",
+      "sha256": "48495fc2ac686ced9697d7e161441a1ed7d9c1f5e608a0d697ae03236a3ebdfa",
+      "size_bytes": 1496121
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/Evidence/RepairedSummary.json",
+      "sha256": "2ddee5a916cbca942d0eec0dffa8b0a73438367b74434923d067d1a45aa71f65",
+      "size_bytes": 3681
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/Findings.json",
+      "sha256": "ad21634b83903038a37e03588f5644b4b3285a3dda662bd7e0be60b28bc1a9ee",
+      "size_bytes": 4231
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/Handoff.md",
+      "sha256": "c626da392f4ed3dc036f554c19118d8dc487234671c424ef9a470e3f67fa766c",
+      "size_bytes": 5659
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/InputScope.json",
+      "sha256": "a461b4b93ec6e5c46fa4452b66c1d1e7f6fe1016dee283cb641b18febeb42971",
+      "size_bytes": 16391
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/NativeTruth.json",
+      "sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde",
+      "size_bytes": 4332929
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/README.md",
+      "sha256": "8261d1e32bc40354698eb37d402b807cbc9d63f060076b290ac32f1639191a42",
+      "size_bytes": 5407
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/Register.json",
+      "sha256": "ea2c5bf599c3f422dfac9add0294bc4fcf3b07adf697f2431b2e855232c20da4",
+      "size_bytes": 2246
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/SourcePins.json",
+      "sha256": "26cc930a89bb4ffc496604186c51f1c7dfe510ba219286a15f1cd2de50fdf737",
+      "size_bytes": 665314
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/Adapter.py",
+      "sha256": "994a633141b23bfb2e4bb9ce6a3348566f208dc3b4d605be00bf0f952e201a1f",
+      "size_bytes": 173811
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/BindBossDims.py",
+      "sha256": "a23d07a12203cd50aa069cf3a61dd6f7351eb997183dd5b8c5aa98743ad0a0e2",
+      "size_bytes": 1447
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/BossProjection.py",
+      "sha256": "a9c260ef9c906adc944895fa788a2e377f93dd7561376b637cba3c8aab15a8d5",
+      "size_bytes": 4228
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Core/Native.py",
+      "sha256": "cea7a3eb8d7333b6cafbeaeaa9313329ac4c57f7c7285a49c7b6f06bc5275b53",
+      "size_bytes": 179517
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+      "sha256": "2d2e291c5cbb6ce16ef66e32b37d8268c631e7198f637f126c1a42ead066e1f6",
+      "size_bytes": 4466
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+      "sha256": "540ffb6533e9784cf1ef1e9bbc9ef2da53d5780da5f931d3ba7109169c5bfe85",
+      "size_bytes": 6550
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+      "sha256": "fc3d55f601df2ee205a606fc72bfd784243ca3d894139092c65d679b62fae3bb",
+      "size_bytes": 2319
+    },
+    {
+      "path": "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+      "sha256": "edb23764a9c05ee2742dd4dd165f009a61db8178de207083de73f952a0d17935",
+      "size_bytes": 1161
+    },
+    {
+      "path": "tests/Convert/Solidworks/Core/Support/PrincipalSupportProofTests.py",
+      "sha256": "99cbffce3b6147bf66940eacd3c3d20992b77517ac2d4fe5e395a323d93a4374",
+      "size_bytes": 7406
+    }
+  ]
+}

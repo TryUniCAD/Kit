@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "re/CadCampaign20261204/FusionCurvedSemantics/DecodeAxial.py",
+      "bytes": 19306,
+      "sha256": "14fd8e2f9eb33a7f869adf14d536659648861d02969cb7f17fede2a793b47cb6"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionCurvedSemantics/Evidence/AxialReport.json",
+      "bytes": 519984,
+      "sha256": "9f8d7f5d6ce1e425860b4d0b8035a7a8f5c8e1228eb88e00c72a1c07cc5e61c7"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionCurvedSemantics/Evidence/ProcessChecks.json",
+      "bytes": 1132,
+      "sha256": "e6984a463a584342e14e245af69507cb346c6032c6ada9ce15095d1ce77b83ee"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionCurvedSemantics/InputScope.json",
+      "bytes": 10446,
+      "sha256": "743c00227a740226ec052ac9bfdc78aab533dc6fd97b516761862e3675e04097"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionCurvedSemantics/README.md",
+      "bytes": 4550,
+      "sha256": "dd3eaa4b810c466e53028b1b087fdbea6a8adb3c1e5d395a5a7a787f2e92bd96"
+    },
+    {
+      "path": "Documentation/Changes/Research/Campaigns/FusionAxialTrimmedBodySemantics.md",
+      "bytes": 1531,
+      "sha256": "1692b80082d6a816170fb022efb97d01172ac7f63b7a9326d94b54263d6d9311"
+    },
+    {
+      "path": "Documentation/Gotchas/Conversion/Fusion/Records/FusionClosedCircleVertexOwnerIndices.md",
+      "bytes": 1439,
+      "sha256": "1566234395ba96a24d2fdbe76df5964e8c1f09b4f28697356e5b1d7665ada253"
+    }
+  ],
+  "native_calls": 0,
+  "fully_decoded_features": 0,
+  "scope": "seven recorded axial planar/cylindrical bodies; research decoder; unknown periodic owner index2 retained"
+}

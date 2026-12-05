@@ -1,0 +1,333 @@
+{
+  "confidence": "partial; independent field agreement without same-family heldouts or complete conversion",
+  "definition": {
+    "definition_type": "MoveFeatureTranslateXYZDefinition",
+    "design_space": true,
+    "input_entities": [
+      {
+        "name": "SeedBody",
+        "type": "BRepBody"
+      }
+    ],
+    "parameters": {
+      "dx_mm": {
+        "dependencies": [
+          "dx_mm"
+        ],
+        "expression": "dx_mm",
+        "name": "d6",
+        "unit": "mm",
+        "value_internal": 1.5
+      }
+    },
+    "parametric": true,
+    "type": "MoveFeature",
+    "y_distance": {
+      "dependencies": [],
+      "expression": "0 mm",
+      "name": "d7",
+      "unit": "mm",
+      "value_internal": 0.0
+    },
+    "z_distance": {
+      "dependencies": [],
+      "expression": "0 mm",
+      "name": "d8",
+      "unit": "mm",
+      "value_internal": 0.0
+    }
+  },
+  "feature_id": 304,
+  "native_class": "DcMoveFeature",
+  "native_comparisons": [
+    {
+      "decoded": "d6",
+      "field": "parameters/dx_mm/name",
+      "native": "d6"
+    },
+    {
+      "decoded": "dx_mm",
+      "field": "parameters/dx_mm/expression",
+      "native": "dx_mm"
+    },
+    {
+      "decoded": 1.5,
+      "field": "parameters/dx_mm/value_internal",
+      "native": 1.5
+    },
+    {
+      "decoded": "mm",
+      "field": "parameters/dx_mm/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": "dx_mm",
+      "field": "parameters/dx_mm/dependencies/0",
+      "native": "dx_mm"
+    },
+    {
+      "decoded": "MoveFeature",
+      "field": "type",
+      "native": "MoveFeature"
+    },
+    {
+      "decoded": true,
+      "field": "parametric",
+      "native": true
+    },
+    {
+      "decoded": "MoveFeatureTranslateXYZDefinition",
+      "field": "definition_type",
+      "native": "MoveFeatureTranslateXYZDefinition"
+    },
+    {
+      "decoded": true,
+      "field": "design_space",
+      "native": true
+    },
+    {
+      "decoded": "d7",
+      "field": "y_distance/name",
+      "native": "d7"
+    },
+    {
+      "decoded": "0 mm",
+      "field": "y_distance/expression",
+      "native": "0 mm"
+    },
+    {
+      "decoded": 0.0,
+      "field": "y_distance/value_internal",
+      "native": 0.0
+    },
+    {
+      "decoded": "mm",
+      "field": "y_distance/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": "d8",
+      "field": "z_distance/name",
+      "native": "d8"
+    },
+    {
+      "decoded": "0 mm",
+      "field": "z_distance/expression",
+      "native": "0 mm"
+    },
+    {
+      "decoded": 0.0,
+      "field": "z_distance/value_internal",
+      "native": 0.0
+    },
+    {
+      "decoded": "mm",
+      "field": "z_distance/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": "BRepBody",
+      "field": "input_entities/0/type",
+      "native": "BRepBody"
+    },
+    {
+      "decoded": "SeedBody",
+      "field": "input_entities/0/name",
+      "native": "SeedBody"
+    }
+  ],
+  "native_definition_fields_unprojected": [],
+  "native_report": "PatternMove",
+  "parameter_bindings": [
+    {
+      "binding_class": "DcDoubleParameter",
+      "binding_id": 319,
+      "live_dependencies": [
+        {
+          "expression": "15 mm",
+          "id": 303,
+          "name": "dx_mm",
+          "unit": "mm",
+          "value_internal": 1.5
+        }
+      ],
+      "model_parameter_id": 318,
+      "owner_feature_id": 304,
+      "quantity": {
+        "dependencies": [
+          "dx_mm"
+        ],
+        "expression": "dx_mm",
+        "name": "d6",
+        "unit": "mm",
+        "value_internal": 1.5
+      },
+      "semantic_field": "translateX"
+    },
+    {
+      "binding_class": "DcDoubleParameter",
+      "binding_id": 322,
+      "live_dependencies": [],
+      "model_parameter_id": 321,
+      "owner_feature_id": 304,
+      "quantity": {
+        "dependencies": [],
+        "expression": "0 mm",
+        "name": "d7",
+        "unit": "mm",
+        "value_internal": 0.0
+      },
+      "semantic_field": "translateY"
+    },
+    {
+      "binding_class": "DcDoubleParameter",
+      "binding_id": 325,
+      "live_dependencies": [],
+      "model_parameter_id": 324,
+      "owner_feature_id": 304,
+      "quantity": {
+        "dependencies": [],
+        "expression": "0 mm",
+        "name": "d8",
+        "unit": "mm",
+        "value_internal": 0.0
+      },
+      "semantic_field": "translateZ"
+    }
+  ],
+  "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+  "recipe": "move-body",
+  "reference_provenance": [
+    {
+      "class": "DcMoveMatrix",
+      "field": "dcMoveMatrix",
+      "owner": 304,
+      "target": 312
+    },
+    {
+      "class": "DcMoveFeature",
+      "field": "rFeature",
+      "owner": 312,
+      "target": 304
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "translateX",
+      "owner": 312,
+      "target": 319
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 319,
+      "target": 318
+    },
+    {
+      "class": "DcMoveFeature",
+      "field": "rrOwnerFeature",
+      "owner": 319,
+      "target": 304
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "dcParameter",
+      "owner": 318,
+      "target": 319
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "translateY",
+      "owner": 312,
+      "target": 322
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 322,
+      "target": 321
+    },
+    {
+      "class": "DcMoveFeature",
+      "field": "rrOwnerFeature",
+      "owner": 322,
+      "target": 304
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "dcParameter",
+      "owner": 321,
+      "target": 322
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "translateZ",
+      "owner": 312,
+      "target": 325
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 325,
+      "target": 324
+    },
+    {
+      "class": "DcMoveFeature",
+      "field": "rrOwnerFeature",
+      "owner": 325,
+      "target": 304
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "dcParameter",
+      "owner": 324,
+      "target": 325
+    },
+    {
+      "class": "DRBody",
+      "field": "dataRefs[0]",
+      "owner": 305,
+      "target": 308
+    },
+    {
+      "class": "Body",
+      "field": "rBody",
+      "owner": 302,
+      "target": 296
+    }
+  ],
+  "repeat_decode_identical": true,
+  "semantics": {
+    "coordinate_space": "design",
+    "operation": "translate_body",
+    "transform_row_major_internal_cm": [
+      1.0,
+      0.0,
+      0.0,
+      1.5,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "translation_mm": [
+      15.0,
+      0.0,
+      0.0
+    ]
+  },
+  "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+  "unresolved": [
+    "complete source field ownership and legal variant domain",
+    "final JournalModel and snapshot topology projection",
+    "same-family held-out qualification",
+    "native acceptance of a generated conversion"
+  ]
+}

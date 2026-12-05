@@ -1,0 +1,15 @@
+{
+  "authorized": false,
+  "decision": "root withdrew all native experiments and two proposed offset discovery runs",
+  "recorded_at": "2026-12-04T22:22:40.210138+00:00",
+  "last_external_mutex_observation": {
+    "observed_utc": "2026-12-04T21:42:49Z",
+    "owned_by_other_batch": true,
+    "solidworks_pid": 30904,
+    "creation_time_filetime": 134408941375258736,
+    "session_id": 4
+  },
+  "new_experiments_started": 0,
+  "resource_owner": "root; prior sole SolidWorks workflow owner /root/sw_busy_repair",
+  "current_state_claim": "last observation only; no new native/preflight calls performed for planning"
+}

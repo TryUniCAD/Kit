@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-04T22:25:26.822771+00:00",
+  "item_id": "PVTI_lADOFJcHKs4BtfoKzhOa644",
+  "fields": {
+    "Title": "CadCampaign20261204 \u00b7 multi-family decoding and native qualification",
+    "Status": "In Progress",
+    "Scope ID": "CadCampaign20261204",
+    "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+    "Runner": "OpenAI",
+    "Recorded status": "In Progress;343 candidates;35 bindings;16 bounded reader changes;268 SW controls;2 strict Fusion baselines;16 strict refusals;3 partial Hole intents;3 live OffsetPlane documents;0 complete families;semantic PR476;capture PR477",
+    "Source": "re/CadCampaign20261204/README.md",
+    "Dependencies": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
+    "Area": "SOLIDWORKS / Fusion",
+    "Scope type": "Multi-family decoding campaign",
+    "Dispatch": "All native experiments withdrawn by root; other-batch mutex observed21:42:49UTC. No offset discovery or other runs authorized. Source/evidence delivery https://github.com/TryUniCAD/Kit/pull/476 and capture/controller https://github.com/TryUniCAD/Kit/pull/477; CI/configured reviews pending; no full family/native output acceptance"
+  },
+  "assignees": [
+    {
+      "login": "jdharcourt"
+    }
+  ],
+  "completed_features": 0
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "binary_sha256": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+  "named_exports": [
+    {
+      "name": "?getDriveState@Dimension_c@@UEBAGXZ",
+      "rva": "0x146230"
+    },
+    {
+      "name": "?getDriveState@sgDim@@EEBAGXZ",
+      "rva": "0x146230"
+    },
+    {
+      "name": "?getReadOnlySetBy@moParameter_c@@QEAAPEAV?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@XZ",
+      "rva": "0x105a350"
+    },
+    {
+      "name": "?getReadOnlyState@moParameter_c@@QEAAHXZ",
+      "rva": "0x17d320"
+    },
+    {
+      "name": "?iReleaseConstraintReference@sgDim@@IEAAXPEAVsgEntHandle@@@Z",
+      "rva": "0x12e70e0"
+    },
+    {
+      "name": "?isAlwaysDriven@sgDim@@UEBAHXZ",
+      "rva": "0x13cc10"
+    },
+    {
+      "name": "?isDriven@Dimension_c@@UEBAHXZ",
+      "rva": "0x14d780"
+    },
+    {
+      "name": "?isDriven@sgDim@@UEBAHXZ",
+      "rva": "0x14d780"
+    },
+    {
+      "name": "?setDriven@Dimension_c@@UEAAXXZ",
+      "rva": "0x16df7d0"
+    },
+    {
+      "name": "?setDriven@sgDim@@EEAAXXZ",
+      "rva": "0x12eda30"
+    },
+    {
+      "name": "?setDriving@Dimension_c@@UEAAXXZ",
+      "rva": "0x16df800"
+    },
+    {
+      "name": "?setDriving@sgDim@@EEAAXXZ",
+      "rva": "0x12edd10"
+    },
+    {
+      "name": "?setReadOnlyState@moParameter_c@@QEAAXHAEAV?$CStringT@_WV?$StrTraitMFC_DLL@_WV?$ChTraitsCRT@_W@ATL@@@@@ATL@@@Z",
+      "rva": "0x105a610"
+    }
+  ],
+  "method_receipts": [
+    {
+      "name": "Dimension.getDriveState",
+      "entry_rva": "0x146230",
+      "end_rva": "0x146235",
+      "function_sha256": "3844d46a324233940322b82b9378051ffd5272c90081cbb582f2eb4e29d79b9d",
+      "private_listing_sha256": "97312b73f1787fc06b4cfd6e766a18ff7025edd9107e3f70a507fab28a190740"
+    },
+    {
+      "name": "Dimension.isDriven",
+      "entry_rva": "0x14d780",
+      "end_rva": "0x14d78a",
+      "function_sha256": "597c39e2c960e931aa4445655b38e571791c8d76b2e7cb7fa8066a1fe23f00f3",
+      "private_listing_sha256": "fe1ea0dd10f0849a5dc7e4ceb73d6ec9c919c805c7d1fe31822ee70ebc2f1ca7"
+    },
+    {
+      "name": "Dimension.setDriven",
+      "entry_rva": "0x16df7d0",
+      "end_rva": "0x16df7fe",
+      "function_sha256": "b387d22b1e841905b6466d2450eece51b4d5565a59c10043eb56798da51b6e03",
+      "private_listing_sha256": "c5ad92a1534de1f0bef51ffe91b399d2a188c8e2e50b9f042982193eb850948a"
+    },
+    {
+      "name": "Dimension.setDriving",
+      "entry_rva": "0x16df800",
+      "end_rva": "0x16df82e",
+      "function_sha256": "ebaa7393fc6e5755eb3018f7202d60ff9f24aed27e620c11f9b9a5502ac9c5ac",
+      "private_listing_sha256": "b58b8de0c71d382d6af3674e45db5daead989a647a0294943490acb4dae51115"
+    },
+    {
+      "name": "Parameter.getReadOnlyState",
+      "entry_rva": "0x17d320",
+      "end_rva": "0x17d32a",
+      "function_sha256": "e1a6bc24f6c9bc21e774db6faf7b0fedc69a2e0d49672444b564419b4aaefe1b",
+      "private_listing_sha256": "dfafc2b41b8b9aa51746e5bd90dae0c56478e57dbfe9536b50fe1da5f83577be"
+    }
+  ],
+  "bounded_member_facts": [
+    {
+      "method": "setDriven",
+      "entry_rva": "0x16df7d0",
+      "field_facts": [
+        {
+          "site_rva": "0x16df7d7",
+          "member": "f68",
+          "width": 2,
+          "role": "assignment",
+          "constant": 1
+        }
+      ]
+    },
+    {
+      "method": "setDriving",
+      "entry_rva": "0x16df800",
+      "field_facts": [
+        {
+          "site_rva": "0x16df806",
+          "member": "f68",
+          "width": 2,
+          "role": "assignment",
+          "constant": 0
+        }
+      ]
+    },
+    {
+      "method": "isDriven",
+      "entry_rva": "0x14d780",
+      "field_facts": [
+        {
+          "site_rva": "0x14d782",
+          "member": "f68",
+          "width": 2,
+          "role": "comparison",
+          "constant": 0
+        }
+      ]
+    }
+  ],
+  "get_drive_state_member": {
+    "method_rva": "0x146230",
+    "member": "f68",
+    "width_bytes": 2
+  },
+  "private_fact_report_sha256": "78c2b683f7d9e2ef649f199fb373521def0215c346717c88ff47813880f787f3",
+  "role_constant_inspector_sha256": "d8d6517b16a79406260480ab75d581b7d2b8722633d60ec44d5dfdba7f84cfa8",
+  "vendor_software_distributed": false,
+  "vendor_listing_distributed": false,
+  "native_calls": 0
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "stage": "deterministic corpus correlation only",
+  "source_revision": "d45353428b8e2558e5e297fba4fcde0e5381b171",
+  "tool_sha256": "34bf586b39d2f2dedabb52fb0ffe3f0b0f49fb1bf448b825980a2228f84fea16",
+  "ground_truth_sha256": "de82628e656394eb98d536095c7339af05b6f20511dce29959b4bd41a01ec8d5",
+  "report_sha256": "2de14043d32b19c44e2969dc96d52a09bd48dad3a27c22c74c3ad1a3e8fa1916",
+  "totals": {
+    "files": 6,
+    "checks": 138,
+    "all_equal": true,
+    "opaque_payload_bytes": 39909,
+    "strict_decoded_features": 0,
+    "native_calls": 0,
+    "heldout_feature_generalization": false
+  },
+  "source_pinned_module_count": 2614,
+  "source_pinned_data_count": 17,
+  "process_refusals": [
+    {
+      "scenario": "HashMismatch",
+      "exit_code": 1,
+      "output_created": false,
+      "diagnostic": "ValueError: native correlation input changed",
+      "stderr_sha256": "dc9890399c96b91dfec2b1ee40a4e044db7c739d0490ced2dd18c8a5705b05f1",
+      "passed": true
+    },
+    {
+      "scenario": "NativeValueMismatch",
+      "exit_code": 1,
+      "output_created": false,
+      "diagnostic": "ValueError: native field correlation differs: distance_x_mm/binding_value",
+      "stderr_sha256": "acd4964d401302d0e83fb5a17930755d6f8b6eea556e34017c88bcfbe8a8e7d4",
+      "passed": true
+    }
+  ],
+  "strict_decode_qualified": false,
+  "feature_completion": false
+}

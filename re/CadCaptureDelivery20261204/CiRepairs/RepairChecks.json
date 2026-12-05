@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "failed_pr_revision": "2286dbe784134f455e1b0d2cd05ef032d06e1d44",
+  "remote_failures": {
+    "Mypy": "run47436649187/job145403412814 object receipt index at BusyOracleTests55,90",
+    "Pyright": "run47436649187/job145403412341 same2receiptindex errors;15existing warnings",
+    "Python steering": "run47436649172/job145403412404 NAM001 Key variable ReferenceProcessTests46",
+    "Verify path policies": "run47436649378/job145403416090 PTH002 SolidWorks36>32,Verification33>32"
+  },
+  "local_checks": {
+    "Black": "passed2changed test files",
+    "Mypy": "passed2changed source files",
+    "Pyright": "0errors0warnings with explicit pinned test interpreter; first local run lacked pytest search path and is not claimed passing",
+    "Steering": "passed2changed Python files with unchanged baseline",
+    "PathPolicy": "unchanged CheckPathPolicy on complete proposed tracked roster passed; root must stage/commit before canonical Git-index CLI proof",
+    "ProcessChecks": {
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "seconds": 17.802,
+      "private_xml_sha256": "520adcc91e88419f8feb50d2e4b14686168e65a5a0257eb7d34097506a2e8a18",
+      "cases": [
+        {
+          "class": "tests.Research.CaptureResilience.BusyOracleTests",
+          "name": "CheckBusyBudget",
+          "passed": true
+        },
+        {
+          "class": "tests.Research.CaptureResilience.BusyOracleTests",
+          "name": "CheckOtherKind",
+          "passed": true
+        },
+        {
+          "class": "tests.Research.Inference.Authoring.Reference.ReferenceEvidenceTests",
+          "name": "CheckEvidence",
+          "passed": true
+        },
+        {
+          "class": "tests.Research.Inference.Authoring.Reference.ReferenceProcessTests",
+          "name": "CheckReference[discovery-48]",
+          "passed": true
+        },
+        {
+          "class": "tests.Research.Inference.Authoring.Reference.ReferenceProcessTests",
+          "name": "CheckReference[holdout-16]",
+          "passed": true
+        },
+        {
+          "class": "tests.Research.Inference.Authoring.Reference.ReferenceRefusalTests",
+          "name": "CheckRefusals",
+          "passed": true
+        }
+      ]
+    },
+    "git_diff_check": "passed"
+  },
+  "native_calls": 0,
+  "native_compile_repeated": false,
+  "historical_sealed_indices_edited": false,
+  "planning_edited": false,
+  "commit_or_push": false,
+  "all22capture_csharp_hashes_preserved": true
+}

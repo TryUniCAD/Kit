@@ -1,0 +1,527 @@
+{
+  "schema": 1,
+  "source_revision": "017d714975000a2602dd724942d94bc57c4489c2",
+  "manifest_sha256": "e2c0c26980acccd160067ad2a82a5eb0c5eee512a36adef3d9cf5c76a60a63ae",
+  "driver_sha256": "1fae5c24e974bdcacfaa7f0487846031cca5cfc7b91a6779483c2b5443d4ee38",
+  "parallel_workers": 4,
+  "jobs": [
+    {
+      "mode": "strict",
+      "shard": 0,
+      "exit_code": 3,
+      "counts": {
+        "assets": 5,
+        "decoded": 1,
+        "partial": 0,
+        "reader_error": 0,
+        "rejected": 4,
+        "strict": 1
+      },
+      "summary_sha256": "0afc9606fd52e1f089f35db810325fb0bb4f5a7bc7a2909492beee60f0fb6274",
+      "assets": [
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "counts": {
+            "fields": 73665,
+            "records": 227,
+            "unresolved": 1
+          },
+          "directory": "5327c93dcc261adb477b0958496ff77905266c249e90014ec78121e43ef6ddfd",
+          "fingerprint": "8704bbc591f1b74a3430c3a24d03c0af56972b288f45b494ca166bb17f1afb52",
+          "neutral_sha256": "1b53fec42bbf1e10775b3f6f9e6834b2f7938b1d1cad8ebdbc2676be97768227",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+          "reader_mode": "strict"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularBaseline.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ],
+      "sdk_sources_sha256": "3add3175188876a90e930280ac82d0897cb42cb3f4cb53bf22b7d53e1c35a475",
+      "tool_sources": {
+        "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+        "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+        "FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+        "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac"
+      }
+    },
+    {
+      "mode": "strict",
+      "shard": 1,
+      "exit_code": 3,
+      "counts": {
+        "assets": 5,
+        "decoded": 0,
+        "partial": 0,
+        "reader_error": 0,
+        "rejected": 5,
+        "strict": 0
+      },
+      "summary_sha256": "b1228d3e3eed4e8a216080171ebd0c2c507999dc48c3ee2722275ccb416c3566",
+      "assets": [
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+          "reason": "Native Move strict projection retains unqualified bulk stream slack"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularEditCount.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ],
+      "sdk_sources_sha256": "3add3175188876a90e930280ac82d0897cb42cb3f4cb53bf22b7d53e1c35a475",
+      "tool_sources": {
+        "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+        "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+        "FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+        "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac"
+      }
+    },
+    {
+      "mode": "strict",
+      "shard": 2,
+      "exit_code": 3,
+      "counts": {
+        "assets": 4,
+        "decoded": 0,
+        "partial": 0,
+        "reader_error": 0,
+        "rejected": 4,
+        "strict": 0
+      },
+      "summary_sha256": "97fe043cb57bab18c24246e47c3a05f174b79d364ebced2980b3a59c2176dafe",
+      "assets": [
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceBaseline.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ],
+      "sdk_sources_sha256": "3add3175188876a90e930280ac82d0897cb42cb3f4cb53bf22b7d53e1c35a475",
+      "tool_sources": {
+        "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+        "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+        "FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+        "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac"
+      }
+    },
+    {
+      "mode": "strict",
+      "shard": 3,
+      "exit_code": 3,
+      "counts": {
+        "assets": 4,
+        "decoded": 0,
+        "partial": 0,
+        "reader_error": 0,
+        "rejected": 4,
+        "strict": 0
+      },
+      "summary_sha256": "671c647c01ac8036955d6c1008801d7df93c661037c51ae0f9f1b38bbbd43ad2",
+      "assets": [
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyEditSeedWidthMm.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        },
+        {
+          "outcome": "rejected",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+          "reason": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ],
+      "sdk_sources_sha256": "3add3175188876a90e930280ac82d0897cb42cb3f4cb53bf22b7d53e1c35a475",
+      "tool_sources": {
+        "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+        "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+        "FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+        "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac"
+      }
+    },
+    {
+      "mode": "strict_then_partial",
+      "shard": 0,
+      "exit_code": 0,
+      "counts": {
+        "assets": 5,
+        "decoded": 5,
+        "partial": 4,
+        "reader_error": 0,
+        "rejected": 0,
+        "strict": 1
+      },
+      "summary_sha256": "1b1649f1318aa725ad6779f7c13bb303a18d0635a19c81c8a90ca16d225396a3",
+      "assets": [
+        {
+          "counts": {
+            "fields": 591,
+            "records": 83,
+            "unresolved": 7
+          },
+          "directory": "4191ef8c53a1a21549f0184d3ebfeeff0903533eda5c44658c8bd2c3e397d112",
+          "fingerprint": "416bf7c831adb75ade4d4949719a4edf315e10ac2ddafccb05d42a26b891dd6a",
+          "neutral_sha256": "3b8059860f14cde9fb4578892004cd771cf0bd47b12145d0a23e7bfbb246e239",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 615,
+            "records": 86,
+            "unresolved": 7
+          },
+          "directory": "d819f0f676172821c4e2d3340f9c72bb0b9abfdf0b7b07f67e013cf3dc38d186",
+          "fingerprint": "75dbc67738a468292af4a8e5c47f8877bc10c3ef69337deb759b706c7be20723",
+          "neutral_sha256": "01bbea7a33abd211695080f806be797f925ab4d727611e3a163942a07c5d368d",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 73665,
+            "records": 227,
+            "unresolved": 1
+          },
+          "directory": "5327c93dcc261adb477b0958496ff77905266c249e90014ec78121e43ef6ddfd",
+          "fingerprint": "120582ac1b6b700edf4e208c3187174232be2c7a8efa990012bfceab54b65b92",
+          "neutral_sha256": "1b53fec42bbf1e10775b3f6f9e6834b2f7938b1d1cad8ebdbc2676be97768227",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+          "reader_mode": "strict"
+        },
+        {
+          "counts": {
+            "fields": 438,
+            "records": 55,
+            "unresolved": 8
+          },
+          "directory": "d81c9f77e7391fa9caf6dee6bb9e6a6b6e51ac4cfaf3ecc682da871356282dc6",
+          "fingerprint": "2b9a108ffd31f82c8f4d907a7da3309869606cb81c234f82cb8b55612395ec67",
+          "neutral_sha256": "a0675cdefa029dbdd40505860d8a2998a999084112af4ffbd11cf1fb6491a999",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularBaseline.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 1242,
+            "records": 225,
+            "unresolved": 5
+          },
+          "directory": "95cbed9d46a5ba7daf290fa2b9366cf884cb793d849aa639e898e96bc4b3b94b",
+          "fingerprint": "4e676ca2a3231be2dd7efe7dc8c79b3ecb1658a6ab1fe41e9bbcf98f0c4fddff",
+          "neutral_sha256": "b76b72f3236d14b36508d94317e7d4f3266733bc2a8fcb55eef2832b27975e02",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+          "reader_mode": "partial"
+        }
+      ],
+      "sdk_sources_sha256": "3add3175188876a90e930280ac82d0897cb42cb3f4cb53bf22b7d53e1c35a475",
+      "tool_sources": {
+        "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+        "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+        "FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+        "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac"
+      }
+    },
+    {
+      "mode": "strict_then_partial",
+      "shard": 1,
+      "exit_code": 0,
+      "counts": {
+        "assets": 5,
+        "decoded": 5,
+        "partial": 5,
+        "reader_error": 0,
+        "rejected": 0,
+        "strict": 0
+      },
+      "summary_sha256": "2a488411bf603381a64f9da13a70031535c9e256d1b10171754a68074d6551ba",
+      "assets": [
+        {
+          "counts": {
+            "fields": 591,
+            "records": 83,
+            "unresolved": 7
+          },
+          "directory": "72ed7f1e53453a2e9a57cd3b567115ac4f30b8f6604e01fb01c3a3dda290e4ba",
+          "fingerprint": "521b5234c932a52df0e0ab3e1b2867fddb33592457490f99ba8b8d2e434b98f0",
+          "neutral_sha256": "dcd7a83d9d088d712008a83bbca576bd84e0f3d6f4e5cab4942bd1e121da31ec",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 615,
+            "records": 86,
+            "unresolved": 7
+          },
+          "directory": "376fc7a321599e0d2594538cd0918971b6482064886969903e8077106cc2f373",
+          "fingerprint": "3a55a2b9ce62c2b97334c808177b2df45c117922bffab510d81e4776cc82aad8",
+          "neutral_sha256": "bc5406dcd3180ba979d5f8052c9c90114a43feeb52bf1932b9dcc4c521355389",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 1502,
+            "records": 229,
+            "unresolved": 5
+          },
+          "directory": "b085db7bf6349864f5a41a495b595d17ddb045fdfb62ab882d8490fa7e1e538b",
+          "fingerprint": "ef19c76b15214c7546ea2ba12df7089366598ed3058fd6ab928b3837b0ce9e73",
+          "neutral_sha256": "8bac2e5b011ba7c5318e1cc787e6cd296ff853485663564f51a74635197f4e71",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 438,
+            "records": 55,
+            "unresolved": 8
+          },
+          "directory": "381855773e7e9918d7911e211bc39c9184ca8a1dfca461fcde87e56394a264ee",
+          "fingerprint": "3ffb3f39b72424c47c8f846e7d347a8cfe5deee227fabe12c610bdb6798ce88c",
+          "neutral_sha256": "d65f9b1f4421a499e01a1c49bee06dece3abb89641f56460d162b19804b04dd3",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularEditCount.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 1242,
+            "records": 225,
+            "unresolved": 5
+          },
+          "directory": "2122bb33238b9e4e87c655723cad4b18c72bf871544e261a7b13565841398305",
+          "fingerprint": "25a3d0f59c57686ec21073c8c472871b2912a26869ffbd01917eb9b76f59df39",
+          "neutral_sha256": "2d94bc4c494047d8d15556f791b2aacd88bcd21265488b94d9aa7b3d6bbb7336",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+          "reader_mode": "partial"
+        }
+      ],
+      "sdk_sources_sha256": "3add3175188876a90e930280ac82d0897cb42cb3f4cb53bf22b7d53e1c35a475",
+      "tool_sources": {
+        "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+        "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+        "FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+        "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac"
+      }
+    },
+    {
+      "mode": "strict_then_partial",
+      "shard": 2,
+      "exit_code": 0,
+      "counts": {
+        "assets": 4,
+        "decoded": 4,
+        "partial": 4,
+        "reader_error": 0,
+        "rejected": 0,
+        "strict": 0
+      },
+      "summary_sha256": "05bb04342319bb296f9202915e6505114f3712856ac32bd09d2d1b5024e9d7e8",
+      "assets": [
+        {
+          "counts": {
+            "fields": 591,
+            "records": 83,
+            "unresolved": 7
+          },
+          "directory": "8bc3be057fa91bd523eaf3a3b78dec45409f44294b2c0fae2627a88725e3d043",
+          "fingerprint": "737a851cebd35252aa142522132a0e44175ddcbb34e6b22eccdeb7c30a981852",
+          "neutral_sha256": "775670ea07afcef188aa4c2f9f04c7067ef573f68ce8ec14973ef7e89a0c2cb4",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 558,
+            "records": 78,
+            "unresolved": 8
+          },
+          "directory": "98a2cb50f466f10611427090e9011179bf31f7db85726c607f613b563b84ee3a",
+          "fingerprint": "7a4355346ebf0d92d8be9120f0f40ad4fe905550ee980ee4f87e9b4b2fc9fe69",
+          "neutral_sha256": "da51b4ab182f1f6f41e7f0518d495972e883c798f71d51f3090c6682266888c8",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 545,
+            "records": 77,
+            "unresolved": 7
+          },
+          "directory": "f84f19a93c5c29f26cff3dcf50e3b83a66ff9b316598640f8e50d4db538c997a",
+          "fingerprint": "44aeaaf27846f99b77e77b985f0b807f399b63e624db22da66c3cbc2876b59c8",
+          "neutral_sha256": "ccd138e055eb12df14108e56607500794bb5d96e59a12f883213051c9a443231",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceBaseline.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 913,
+            "records": 132,
+            "unresolved": 14
+          },
+          "directory": "d2ea8c708e462b91ea784b2c0a989d46495f5d7854c9a61a11baa79fd48a069a",
+          "fingerprint": "7a56c77a68836f3fddf4469fd88c72f234d4e755ac7406150b379306e341dccb",
+          "neutral_sha256": "36d4e01f3f741e316d16ea8e26429082e3b52eb38393b48ae3db7b0887476c9c",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+          "reader_mode": "partial"
+        }
+      ],
+      "sdk_sources_sha256": "3add3175188876a90e930280ac82d0897cb42cb3f4cb53bf22b7d53e1c35a475",
+      "tool_sources": {
+        "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+        "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+        "FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+        "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac"
+      }
+    },
+    {
+      "mode": "strict_then_partial",
+      "shard": 3,
+      "exit_code": 0,
+      "counts": {
+        "assets": 4,
+        "decoded": 4,
+        "partial": 4,
+        "reader_error": 0,
+        "rejected": 0,
+        "strict": 0
+      },
+      "summary_sha256": "e07abef6757703fecffeee0dd2ee23a3555fb3f15bb3f90640c1bd142b482611",
+      "assets": [
+        {
+          "counts": {
+            "fields": 615,
+            "records": 86,
+            "unresolved": 7
+          },
+          "directory": "0c9d00a649191e875565c39463dc4557566ce550b203d7ee803406640f983d0e",
+          "fingerprint": "a7d62e82ae92b4845ceeb54919e23de90b4637447579a4f9e0916252c098d7b4",
+          "neutral_sha256": "859d5d9b943f425f4532f8c3c851217a96bdfef1b76896acae9d37173f1f3d99",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 558,
+            "records": 78,
+            "unresolved": 8
+          },
+          "directory": "3320351ea344bb589aa7c58c2de8a77211a227f91431e3a3d5e5ed476701f007",
+          "fingerprint": "a06f0e3e04eea5975cb2c0df1df361207ab9dc713b5c3e1c6c917fe72d74cc4c",
+          "neutral_sha256": "45b031ec3e56cd1001bea7b0abaed586a9825804be668ee975514e6de0b9eb7c",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyEditSeedWidthMm.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 545,
+            "records": 77,
+            "unresolved": 7
+          },
+          "directory": "c6d469be596b87d3f7a6f4096631417069132002f66d3151f98af0ba0477a72b",
+          "fingerprint": "a9b54fd8fb9a5d6caefe48c264be6bb4496f7f55f8fc915731cc1ba5a75d7fd7",
+          "neutral_sha256": "241b60fecc5636fa755edd31e102ba6550d407f05a951af913bb2ea4cda02ae3",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+          "reader_mode": "partial"
+        },
+        {
+          "counts": {
+            "fields": 913,
+            "records": 132,
+            "unresolved": 14
+          },
+          "directory": "8bc2612f53d7572737c5204ff4bb92bdfb17876291b9d3bed910a70231ad3028",
+          "fingerprint": "e481dcb8721b97997fb5c1f643fab4df8931e96ab342780b8b7c96469ccf611e",
+          "neutral_sha256": "5a64273050e62c83dd5dba70c2517c17bf855c2dcb868f8a349608ee1cfbc9d1",
+          "outcome": "decoded",
+          "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+          "reader_mode": "partial"
+        }
+      ],
+      "sdk_sources_sha256": "3add3175188876a90e930280ac82d0897cb42cb3f4cb53bf22b7d53e1c35a475",
+      "tool_sources": {
+        "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+        "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29",
+        "FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+        "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac"
+      }
+    }
+  ],
+  "completed_features": 0,
+  "native_acceptance": "not_established"
+}
