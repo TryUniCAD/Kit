@@ -13,7 +13,7 @@ def AlterOutcomeMut(
         AssetEntryMut = next(
             Entry for Entry in AssetsMut if Entry["outcome"] == "rejected"
         )
-        AssetEntryMut.pop("reason")
+        _ = AssetEntryMut.pop("reason")
         AssetEntryMut.update(
             outcome="decoded", reader_mode="strict", strict_rejection=None
         )
