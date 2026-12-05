@@ -1676,6 +1676,15 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 
 ## SOLIDWORKS desktop batch trials
 
+### A08h-DesktopTrialFailurePrevention
+
+Codex owns native trial failure prevention on `codex/trial-pipeline-redesign`.
+This scope depends on the [programme integration revision](https://github.com/TryUniCAD/Kit/commit/28c81c8b55f8a66097140d5c39d83d046505ddeb), owned-process verification and the licensed desktop.
+Delivery is [PR #523](https://github.com/TryUniCAD/Kit/pull/523), stacked on the programme integration prerequisite.
+Exit requires process-boundary failure and recovery evidence, hosted CI and configured review, and a matched native comparison with owned exits.
+The [reliability change](../../Changes/Research/Encoder/Desktop/DesktopTrialFailurePrevention.md) records the current boundaries and evidence.
+
+
 ### A08c-CatalogueGroupRecovery
 
 Owner: Codex catalogue recovery agent, branch `codex/catalogue-group-recovery`. Status: complete for this bounded leaf. Scope: bounded per-group/per-phase infrastructure retry, failed-output retention and hash-bound verifier recapture. Dependencies: PR 474 at `367e5f2000cc506ac3871aab7e569337c2f74e9e`, its desktop ownership/admission controls, and the parent-owned exclusive native oracle. Delivery: [PR 475](https://github.com/TryUniCAD/Kit/pull/475), stacked on PR 474. Exit evidence: implementation `6981e73ec2060905b4ee0ec480a4dc477ece97a4`, seven passing real-process scenarios in 8.21 seconds, eleven canonical CD6 native revalidations including the actual RPC-recovered group with all 486 original files unchanged, and twelve CD7 native-verified publications at combined source `afe218a4acfb8d41648e53cae29eb596457fc7af`. Head `650c1bc76882811d55642bcf7a36bb57b6b061ad` passed PR CI and received the configured app's current-head [APPROVED review](https://github.com/TryUniCAD/Kit/pull/475#pullrequestreview-6198105574) with a successful native report and no findings. The [change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueGroupRecovery.md) binds source and receipt hashes. CD6 remains stopped with zero programme-accepted cases; all twelve CD7 decodes remain unresolved. Wider decoding, conversion, optimal-throughput work and merge-queue acceptance remain open; the documentation-only completion record retains current-head delivery gates.

@@ -9,6 +9,8 @@
 # Reserved launcher/worker exit statuses; other runner kinds keep their own exit semantics.
 RPC_LOST = 71
 SHUTDOWN_TIMEOUT = 72
+UNSAFE_NATIVE_EXIT = 73
+CAPTURE_CONTRACT_FAILURE = 74
 
 
 class SolidRecovery(Exception):
