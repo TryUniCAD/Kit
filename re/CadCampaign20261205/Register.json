@@ -166,7 +166,7 @@
       "Id": "CadMirrorStrict20261205",
       "Owner": "jdharcourt",
       "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
-      "Status": "In Progress; integrated public SDK verified; draft publication",
+      "Status": "In Progress; integrated public SDK verified; draft PR515 published; qualification and review remain open",
       "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
       "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
       "Branch": "feat/fusion-mirror-strict-20261205",
@@ -177,10 +177,11 @@
       ],
       "Resource": "offline only; root owns all CAD/native/static-PC resources",
       "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
-      "DeliveryPR": null,
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
       "TestedRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
       "DependencyRevision": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
-      "Evidence": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json"
+      "Evidence": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json",
+      "ProjectReadback": "re/CadMirrorStrict20261205/PublicationProjectReadback.json"
     },
     {
       "Id": "CadChamferStrict20261205",

@@ -11,11 +11,20 @@
   "ForgeSnapshotRawSha256": "069a6ccf8756a8cc91be4736396fc6278c04dbfcf8a22656a8535bcc2df3971e",
   "SelectedParentClaimsPreserved": 35,
   "OtherDelegatedChildrenUnchanged": true,
-  "LinksBytes": 159111,
+  "LinksBytes": 159176,
   "FullScopeRecords": "re/CadMirrorStrict20261205/Register.json",
   "Qualification": "Existing exposed sources only; zero completed families; no review queue or native acceptance inferred",
-  "RootProjectSyncPending": true,
+  "RootProjectSyncPending": false,
   "FrozenSourcePinsVerified": 4986,
   "FrozenSourcePinMismatches": 0,
-  "IntegratedProcessChecksVerified": true
+  "IntegratedProcessChecksVerified": true,
+  "PublicationProjectReadback": "PublicationProjectReadback.json",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
+  "VerifiedPublishedHead": "9eb8c491139db91347248a82f7e16973d5797f0b",
+  "PublicationForgeSnapshot": "Evidence/Integrated/PublicationForgeSnapshot.json.xz",
+  "PublicationForgeSnapshotRawSha256": "1864c1c64fd93912a1d9664efe38e48eec717cc7733295d7e2cc18067c48823b",
+  "PublicationForgeOpenPRs": 74,
+  "PublicationForgeObservedAt": "2026-12-05T13:54:14+00:00",
+  "Draft": true,
+  "Remaining": "Qualification, current-head CI and configured reviews remain open; no Ready queue or merge requested"
 }

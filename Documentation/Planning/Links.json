@@ -2822,7 +2822,8 @@
       "Dependencies": ["CadHoleStrict20261205"],
       "Exit": "All gates in source register",
       "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
-      "Runner": "OpenAI"
+      "Runner": "OpenAI",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515"
     }
   ],
   "Dependencies": {
