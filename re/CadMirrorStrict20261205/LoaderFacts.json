@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "provenance": "root session message from sole static-PC owner; not a new binary inspection by this child",
+  "module": "NaFusion10.dll",
+  "sha256": "04608718a9b56d6eb771448cded6e1021c1d97483401f6eeb35a2675104725c3",
+  "reflection_facts": {
+    "DcPatternBaseData.computeType": "Pattern::ComputeType",
+    "DcPatternBaseData.computeOption": "Pattern::ComputeOption",
+    "DcPatternBaseData.extengType": "bool",
+    "DcPatternBaseData.occOperationIdsMap": "map<uint64,uint64>",
+    "DcPatternSource.own_members": [
+      "caches",
+      "adjacentFaceCaches",
+      "patternFeature"
+    ]
+  },
+  "refuted": [
+    "There is no sourceType member in DcPatternSource; the initial query confused this with DcPatternBaseData.computeType",
+    "The public API PatternComputeOptions enum alone does not establish a mapping to distinct internal Pattern::ComputeType and Pattern::ComputeOption members"
+  ],
+  "remaining": "root traces Mirror.prepareComputeContext and PatternSource.compute; the exact admitted constants remain profile constraints pending complete legal-domain and unused-family evidence"
+}

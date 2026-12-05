@@ -5,7 +5,7 @@
   "Owner": "jdharcourt",
   "Agent": "Codex /root/mirror_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
   "Runner": "OpenAI",
-  "Status": "In Progress; exposed-control implementation checking",
+  "Status": "In Progress; exposed-control implementation verified; root integration pending",
   "Branch": "feat/fusion-mirror-strict-20261205",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "DependencyRevision": "e92c173601c4e213017ba7adadc5e1712e222d68",
@@ -24,7 +24,7 @@
   "ModelCalls": 0,
   "Qualification": {
     "capture": "existing exposed baseline and edited control only",
-    "decode": "implementation checking with exact overlay source pins",
+    "decode": "exposed baseline strict public SDK and CLI verified with exact seven-file central overlay; 32 integration/process checks passed",
     "semantics": "unqualified pending loader domains and unused same-family holdouts",
     "write": "read-only refusal retained",
     "native": "no generated output acceptance claimed"
@@ -37,5 +37,7 @@
     "full feature-family domains",
     "current-head PR checks and configured review",
     "merge-group acceptance when separately authorized"
-  ]
+  ],
+  "TestedRevision": "85986b8982fa2c3ea8989ffa2f33988c9a2d2caf",
+  "Handoff": "root owns central integration, project sync, loader-domain analysis and unused same-family qualification; no publication requested from child"
 }

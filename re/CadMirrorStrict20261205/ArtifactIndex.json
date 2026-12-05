@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "tested_revision": "85986b8982fa2c3ea8989ffa2f33988c9a2d2caf",
+  "entries": {
+    "CentralBindings.patch.xz": {
+      "bytes": 1420,
+      "sha256": "03a2b7d9582310a970f4cf1fe80486a755155d292df557f5a6ca4d5bd8b744d0"
+    },
+    "Evidence/FieldCensus.json.xz": {
+      "bytes": 7480,
+      "sha256": "fbc55ef8c36116ac027f2555f0512a8d8d2ec9c954fe02bc4133e93d64fcb728"
+    },
+    "Evidence/MirrorBodyBaseline.DecodedDocument.json.xz": {
+      "bytes": 100340,
+      "sha256": "73a000dbcff5eaccb609c3142482a2e46310b413a8eb4256c3ee479a14b90c47"
+    },
+    "Evidence/ProcessChecks.json": {
+      "bytes": 3819,
+      "sha256": "60d9b314759b5dcaf51ae315e0b785687a6ac81429cfe74e6012dd81756c059c"
+    },
+    "Evidence/Report.json": {
+      "bytes": 3105,
+      "sha256": "631f196b5c1427c17821520be5824ccb662e18b6598d659d147a178107c321fb"
+    },
+    "Evidence/SourcePins.json.xz": {
+      "bytes": 201380,
+      "sha256": "8479358162a18992cea7fc39a5d5e4b5b299c3a0384debc859ef087410788c7a"
+    },
+    "LoaderFacts.json": {
+      "bytes": 1115,
+      "sha256": "6f482c0d9f344423a654416b59c68e1a355da2ed0d32e9198d1e6418d8468ca3"
+    },
+    "MakeOverlay.py": {
+      "bytes": 4311,
+      "sha256": "ef7a5df2780da55ec8c79e56931ec43859ec9c4a659b9c6a18c0ea997cd14ab7"
+    },
+    "README.md": {
+      "bytes": 3267,
+      "sha256": "3d0bbbd755038d928f57dcd3710e406afe5d60f3eddf40060407e74a0dc961e7"
+    },
+    "Register.json": {
+      "bytes": 2351,
+      "sha256": "a82e87bde9c98d5552d62ec95cdfe176f0748828184b03a1403e171d1ab9c136"
+    },
+    "ReplayStrict.py": {
+      "bytes": 6344,
+      "sha256": "286f0b359c51e1f9a1e3a4caa55d137601a98eadab18c6dbfb670498c40b1353"
+    }
+  }
+}
