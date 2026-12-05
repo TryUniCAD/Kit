@@ -72,21 +72,16 @@ public static class SolidOwner
         long created=process.StartTime.ToUniversalTime().ToFileTimeUtc();
         int session;
         using(var caller=Process.GetCurrentProcess()) session=caller.SessionId;
-        int missingGlobal=0,missingOwned=0,rejected=0;
+        int missingOwned=0,rejected=0;
         var elapsed=Stopwatch.StartNew();
         while(elapsed.Elapsed.TotalSeconds<timeoutSeconds) {
             Verify(process,executable,created,session);
             object found=null;
             try {
-                try { found=Marshal.GetActiveObject("SldWorks.Application"); }
+                try { found=FindOwned(process.Id); }
                 catch(COMException error) {
                     if(error.ErrorCode!=MissingObject) throw;
-                    missingGlobal++;
-                    try { found=FindOwned(process.Id); }
-                    catch(COMException owned) {
-                        if(owned.ErrorCode!=MissingObject) throw;
-                        missingOwned++;
-                    }
+                    missingOwned++;
                 }
                 if(found!=null) {
                     var application=found as ISldWorks;
@@ -104,8 +99,8 @@ public static class SolidOwner
             }
             Thread.Sleep(200);
         }
-        throw new InvalidOperationException("Owned SOLIDWORKS automation unavailable global_rot="+missingGlobal+
-            " owned_rot="+missingOwned+" rejected_calls="+rejected+" process_exited="+process.HasExited);
+        throw new InvalidOperationException("Owned SOLIDWORKS automation unavailable owned_rot="+missingOwned+
+            " rejected_calls="+rejected+" process_exited="+process.HasExited);
     }
 
     public static void RunOwned(Process process, string executable, string repository,

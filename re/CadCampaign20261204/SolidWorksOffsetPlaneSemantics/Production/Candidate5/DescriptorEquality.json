@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "original_failed_steering_candidate": "/private/tmp/KitOffsetGrammarSource20261204",
+  "split_candidate": "/private/tmp/KitOffsetGrammarSource5_20261204",
+  "descriptor_bytes": 10914,
+  "descriptor_sha256": "1b0825002b2bb661fff44e32dad59a56db46fc5238151e3ef078c10b554e9f2a",
+  "byte_identical": true,
+  "native_calls": 0
+}

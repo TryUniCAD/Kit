@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "fusion",
+      "feature": "api:adsk.fusion.CircularPatternFeature"
+    },
+    {
+      "application": "fusion",
+      "feature": "api:adsk.fusion.ScaleFeature"
+    }
+  ]
+}

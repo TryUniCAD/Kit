@@ -1,0 +1,36 @@
+{
+  "all_source_pins_unchanged": true,
+  "fully_decoded_features": 0,
+  "native_calls": 0,
+  "normal_suite": {
+    "existing_optional_corpus_skips": 54,
+    "failed_before_registry_expectation_repair": {
+      "failed": 1,
+      "missing_explicit_expected_types": [
+        "ThinExtrude",
+        "BoundMove",
+        "OffsetPlane"
+      ],
+      "passed": 487,
+      "report_sha256": "7c99d27296580ef174056c28bff8c4ca38ad7452e08036a88e8cc90c4bf04322",
+      "skipped": 54
+    },
+    "passed": 488,
+    "report_sha256": "683509d48c63e2b1b98a0eb10ac3f95d5d79b579776362bc9fb15fc6efa07766",
+    "seconds": 62.66
+  },
+  "schema_version": 1,
+  "snapshot": "/private/tmp/KitOffsetBoundIntentSource2_20261204",
+  "source_files": 4842,
+  "source_import_path_asserted": true,
+  "source_pins_sha256": "6ecd17f6d89bf586a382dadc58745fe8e7a31675df056d0c1b9f1048aa17e267",
+  "stage_registry_test": {
+    "path": "StageRegistryTest.py",
+    "sha256": "f5cc6cf2e00232080fa038469b5095d1dce923803df0399e91a9135a8b9d7554",
+    "source_path": "tests/Interchange/Document/DocumentTests.py"
+  },
+  "type_checks": {
+    "mypy": "22files passed",
+    "pyright": "0errors0warnings0info;3existing config notices"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "scope": "task-owned Fusion recovery and immutable capture source deployment only",
+  "failed_job": "18bdeb660d79cce18d899457e9b29cff",
+  "owned_process": {
+    "pid": 19208,
+    "creation_ticks": 134408695867209532,
+    "creation_verified": true,
+    "executable_verified": true,
+    "session_verified": true,
+    "zero_visible_windows": true,
+    "pinned_document_cleanup_verified": true
+  },
+  "recovery": {
+    "graceful_attempts": 2,
+    "graceful_exit": false,
+    "authorized_exact_owned_orphan_termination": true,
+    "owned_process_exited": true,
+    "owned_process_exit_code": 1,
+    "supported_api_recovery": "recovered",
+    "original_failure_preserved": true,
+    "final_fusion_available": true,
+    "final_fusion_running": false,
+    "final_recovery_required": false
+  },
+  "source": {
+    "revision": "e55a5ad2482bc63e939c25a89ef5d609b4eb4f6a",
+    "checkout": "%USERPROFILE%/.kit/campaigns/CadCampaign20261204/IntegratedSource-e55a5ad2",
+    "pin_count": 33,
+    "all_pins_match_independent_mac_git": true,
+    "desktop_owner_verified": true,
+    "control": {
+      "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+      "sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+      "size_bytes": 67084
+    },
+    "prior_sources_modified": false
+  },
+  "native_capture_calls": 0,
+  "decoded_features": 0,
+  "qualification": "pending canonical native execution; recovery is not acceptance",
+  "raw_receipts": [
+    {
+      "file": "Inspection.json",
+      "sha256": "ef4ac99f59fa37e130ea30a6dc78cd3374f356643fa0bdfd21a29d1467223b6c"
+    },
+    {
+      "file": "GracefulClose.json",
+      "sha256": "7b904305694d6eb8db01f5c4093048a379fa936afda8fb57f595c77834c9d9d9"
+    },
+    {
+      "file": "HiddenClose.json",
+      "sha256": "6581110c3d95770618fac0b040f7aa59f775515dcaaed9fb984dfbad2a2e181d"
+    },
+    {
+      "file": "OwnedTermination.json",
+      "sha256": "ad97c3e3865af4f947f6d6ec7bc07f2bec6448d9e94b5d15360b4d5904e9f34f"
+    },
+    {
+      "file": "SourcePreparation.json",
+      "sha256": "a958a6298504a922982e262514fc9c94954f291b280d9f57ddd95d2473905cb3"
+    },
+    {
+      "file": "SourceVerification.json",
+      "sha256": "65a335dfb19faa667b1f2b2089de7185dcc4dad4229b11629d3561ab844f00e8"
+    },
+    {
+      "file": "Recovery.json",
+      "sha256": "aed23e4cad4e2127b3dccbe60da2061c0786e8ca2ed4dba1f3be731ad5977c96"
+    },
+    {
+      "file": "FinalStatus.json",
+      "sha256": "a13ce85a8e8a955cffc0045841b4af7859b98ffccd17cbe466139cbf063899f1"
+    }
+  ]
+}

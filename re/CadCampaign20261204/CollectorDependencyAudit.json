@@ -1,0 +1,47 @@
+{
+  "status": "blocked_import_closure",
+  "source_revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
+  "registered_collector_revision": "197dcac1b34c8bd5ca9d979b22d3dfe6d3dcde6bb3175f72ca4fb69979da84ee",
+  "registered_pin_count": 10,
+  "imports": {
+    "ApplicationWorkers/SolidWorksAvailability.py": [],
+    "NativeAcceptance/FusionBrep.py": [],
+    "NativeAcceptance/FusionMeasure.py": [
+      "NativeAcceptance.FusionBrep",
+      "NativeAcceptance.FusionSemantics"
+    ],
+    "NativeAcceptance/FusionSemantics.py": [],
+    "NativeAcceptance/ProcessState.py": [],
+    "NativeAcceptance/Records.py": [
+      "NativeAcceptance.WindowsSnapshot"
+    ],
+    "NativeAcceptance/SolidWorksBrep.py": [
+      "NativeAcceptance.SolidWorksCom"
+    ],
+    "NativeAcceptance/SolidWorksMeasure.py": [
+      "NativeAcceptance.Records",
+      "NativeAcceptance.SolidWorksBrep",
+      "NativeAcceptance.SolidWorksCom",
+      "NativeAcceptance.SolidWorksSemantics"
+    ],
+    "NativeAcceptance/SolidWorksSemantics.py": [
+      "NativeAcceptance.SolidWorksCom"
+    ],
+    "NativeAcceptance/WindowsSnapshot.py": []
+  },
+  "missing_source_pins": {
+    "NativeAcceptance/SolidWorksCom.py": "b7741212589a1f9f5816445ad0acf1be7c1b6e6d38804097f15f2503a554780a"
+  },
+  "pc_default_contains_missing_module": false,
+  "server_admission": "requested pin keys must exactly equal default collector inventory; additional module refused",
+  "required_fix": "extend private client collector inventory and server versioned admission to validate complete trusted dependency closure; register exact eleven-file source set without replacing defaults; verify imports before native jobs",
+  "native_jobs_started": false,
+  "default_collectors_changed": false,
+  "server_transport_changed": false,
+  "evidence": [
+    "PC server.py lines 149-160 validates fixed pin key set",
+    "PC worker.py sets PERSONAL_CAD_COLLECTORS to selected version",
+    "PC native-solidworks.py imports MainMeasure from selected package",
+    "PC default NativeAcceptance directory listing lacks SolidWorksCom.py"
+  ]
+}

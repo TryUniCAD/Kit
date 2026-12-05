@@ -8,11 +8,15 @@
 
 from CaptureTools.Catalogue.Fusion.FusionBatch import ModelCase
 from CaptureTools.Catalogue.Fusion.FusionParams import ValidateFusion
+from CaptureTools.Catalogue.Fusion.CompileFusion import FusionEdits
+from CaptureTools.Catalogue.Fusion.FusionRecipes import KFusionRecipes
 
 
 # every editable driving parameter needs a distinct legal native geometry challenge
 def EditCases(Case):
     Normal = ValidateFusion(ModelCase(Case))
+    if Normal["recipe"] in KFusionRecipes:
+        return FusionEdits(Normal)
     Original = Normal["parameters"]
     Edits = []
     for ParamName, ParamValue in Original.items():
