@@ -15,10 +15,15 @@ Both final solids have complete independently checked planar manifold geometry a
 The origin-based inertia tensors include reflection-dependent signs in the cross terms.
 The snapshot contains pattern source, extrusion tool, profile sheet and sketch sheet; its roles close disjointly over every record.
 
-`CentralBindings.patch.xz` is intentionally separate from the owned implementation.
-`MakeOverlay.py` copies the SDK to an external directory and applies those exact seven integration changes for public SDK/CLI replay.
-Shared registry, policy, planning, and kernel files remain unchanged.
-The owning root agent integrates the patch after handoff.
+The public SDK now registers the mirror projection and neutral definition through the seven shared integration points.
+`CentralBindings.patch.xz` retains the historical handoff patch, and `MakeOverlay.py` belongs to the pre-integration evidence.
+Use the actual integrated SDK for new replays:
+
+```sh
+python re/CadMirrorStrict20261205/ReplayStrict.py --root /absolute/task/root --reader-root /absolute/task/root --output /unused/external/output
+```
+
+The replay asserts that the public dispatcher contains the mirror binding and verifies every SDK and CLI source pin before and after execution.
 
 ## Confidence and remaining work
 

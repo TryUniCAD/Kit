@@ -31,6 +31,9 @@ truthpath = root/'re/CadCampaign20261204/FusionSeedSemantics/InputScope.json'
 truth = json.loads(truthpath.read_bytes())
 cases = [case for case in truth['inputs'] if '/Mirror' in case['path']]
 assert len(cases) == 2
+if reader == root:
+    binding = (root/'src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py').read_text()
+    assert 'return ProjectMirror(Model, Source, Graph)' in binding
 output.mkdir()
 results = []
 def near(actual, expected):
@@ -79,7 +82,7 @@ for case in cases:
     (output/artifact).write_bytes(lzma.compress(encoded))
     results.append({'path': case['path'], 'sha256': case['sha256'], 'strict': 'admitted_exposed_control', 'document': artifact, 'document_sha256': sha256(encoded).hexdigest(), 'repeat_exact': True, 'research_marker': wire['metadata']['kit.research_read_status'], 'writer_refusal': refusal, 'native_body_comparisons': measured, 'native_source_report_sha256': native['source_report_sha256'], 'parameters': len(document.parameters), 'selections': len(document.selections), 'feature_count': len(document.feature_timeline), 'dynamic_records': len(graph.ByClass('DynamicUpdateData')), 'status_records': len(graph.ByClass('DcStatus')), 'retained_history_states': [value.StateId for value in model.Bodies[0].History.States], 'snapshot_role_records': document.bodies[0].attributes['fusion.mirror.snapshot_role_sizes']})
 assert all(sha256((reader/path).read_bytes()).hexdigest() == digest for path,digest in pins.items())
-report = {'schema': 1, 'source_revision': revision, 'tool_sha256': sha256(Path(__file__).read_bytes()).hexdigest(), 'truth_path': truthpath.relative_to(root).as_posix(), 'truth_sha256': sha256(truthpath.read_bytes()).hexdigest(), 'reader_source_count': len(pins), 'reader_source_sha256': sha256(json.dumps(pins, sort_keys=True).encode()).hexdigest(), 'central_patch_sha256': sha256((root/'re/CadMirrorStrict20261205/CentralBindings.patch.xz').read_bytes()).hexdigest(), 'source_state': 'exact external SDK overlay with seven explicit central binding edits', 'cases': results, 'strict_admitted': 1, 'strict_refused': 1, 'unused_holdouts': 0, 'completed_features': 0, 'native_calls': 0, 'model_calls': 0, 'confidence': 'exposed-control bounded implementation only; loader domains and independent unused same-family qualification remain unverified'}
+report = {'schema': 1, 'source_revision': revision, 'tool_sha256': sha256(Path(__file__).read_bytes()).hexdigest(), 'truth_path': truthpath.relative_to(root).as_posix(), 'truth_sha256': sha256(truthpath.read_bytes()).hexdigest(), 'reader_source_count': len(pins), 'reader_source_sha256': sha256(json.dumps(pins, sort_keys=True).encode()).hexdigest(), 'central_patch_sha256': sha256((root/'re/CadMirrorStrict20261205/CentralBindings.patch.xz').read_bytes()).hexdigest(), 'source_state': 'actual integrated public SDK and CLI' if reader == root else 'exact external SDK overlay with seven explicit central binding edits', 'cases': results, 'strict_admitted': 1, 'strict_refused': 1, 'unused_holdouts': 0, 'completed_features': 0, 'native_calls': 0, 'model_calls': 0, 'confidence': 'exposed-control bounded implementation only; loader domains and independent unused same-family qualification remain unverified'}
 (output/'Report.json').write_text(json.dumps(report,indent=2)+'\n')
 (output/'SourcePins.json.xz').write_bytes(lzma.compress((json.dumps(pins,sort_keys=True,indent=2)+'\n').encode()))
 print(json.dumps({key:value for key,value in report.items() if key != 'cases'}))

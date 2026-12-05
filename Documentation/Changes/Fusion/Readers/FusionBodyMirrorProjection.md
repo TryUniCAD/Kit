@@ -39,3 +39,12 @@ The integration suite uses genuine archives and framed semantic contradictions.
 No vendor application, native job, model provider, or donor writer runs in this implementation.
 
 The [ownership repair](FusionMirrorOwnershipClosure.md) closes later identified snapshot, historical-state, and neutral geometry validation gaps.
+
+## Public integration
+
+The public SDK now registers this bounded mirror decoder and its neutral definition.
+The combined mirror, offset and hole archive, SDK and CLI checks pass all 136 cases.
+The independent ownership and neutral geometry repairs remain required by this integrated path.
+The source-bound replay uses the actual task checkout as both root and reader root.
+The historical overlay receipts remain separate.
+No unused holdout or native output acceptance is established by this integration.

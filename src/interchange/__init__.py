@@ -102,6 +102,7 @@ from interchange.Features.FeatureBody import DesignBody
 from interchange.Features.FeatureContract import FeatureDef
 from interchange.Features.FeatureBoundPlane import BoundConstructionPlane
 from interchange.Features.Axes.BoundPlaneAxis import BoundPlaneAxis
+from interchange.Features.Mirrors.BoundMirror import BoundMirror
 from interchange.Features.FeatureBoundScale import BoundScale
 from interchange.Features.Move.FeatureBoundMove import BoundMove
 from interchange.Features.Hole.FeatureBoundHole import BoundHole
@@ -478,6 +479,7 @@ RegisterTypes(
     RadiusFillet,
     BoundConstructionPlane,
     BoundScale,
+    BoundMirror,
     BoundMove,
     BoundHole,
     OffsetPlane,

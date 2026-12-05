@@ -5,6 +5,8 @@ from interchange.Features.BoundScaleValues import GetScaleValues
 from interchange.Features.Hole.BoundHoleValues import GetHoleValues
 from interchange.Features.Hole.FeatureBoundHole import BoundHole
 from interchange.Features.FeatureBoundPlane import BoundDatum
+from interchange.Features.Mirrors.BoundMirror import BoundMirror
+from interchange.Features.Mirrors.GetMirrorValues import GetMirrorValues
 from interchange.Features.FeatureBoundScale import BoundScale
 from interchange.Features.FeaturePlaneExt import PlaneExtrude
 from interchange.Features.FeatureStep import FeatureStep
@@ -36,6 +38,8 @@ def GetBoundErrors(
     try:
         if isinstance(Definition, BoundDatum):
             CheckBoundPlane(StepValue, Definition, Parameters, Frames)
+        elif isinstance(Definition, BoundMirror):
+            GetMirrorValues(StepValue, Definition, Parameters, Selections)
         elif isinstance(Definition, BoundScale):
             _ = GetScaleValues(StepValue, Definition, Parameters, Selections)
         elif isinstance(Definition, BoundHole):
