@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-12-05T13:35:18.870164+00:00",
+  "project": "PVT_kwDOFJcHKs4BtfoK",
+  "task": "ReviewerSourceCompleteness20261205",
+  "feature": null,
+  "feature_done_updates": 0,
+  "stephen_item_updates": 0,
+  "native_calls": 0,
+  "items": [
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhOsmZY",
+      "scope": {
+        "text": "ReviewerSourceCompleteness20261205"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "Codex /root/offset_face_strict under /root"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL_vfE",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    }
+  ]
+}

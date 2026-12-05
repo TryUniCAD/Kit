@@ -79,14 +79,15 @@
   "Publication": {
     "PR": 508,
     "URL": "https://github.com/TryUniCAD/Kit/pull/508",
-    "Status": "open; complete review coverage blocked",
-    "Head": "67dafcfefb76b37bbc2201fd451922f6860e40be",
-    "Base": "main",
-    "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "Status": "stack integration; no merge readiness",
+    "Base": "fix/reviewer-source-completeness-20261205",
+    "BaseRevision": "45da424ecc3288925193415f15cde35368ba9e6b",
     "DependencyPR": 476,
     "ReadyToMerge": false,
     "Remaining": "complete current-head configured review and CI; edited semantics and unused holdout qualification remain separate unfinished feature exits",
-    "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75"
+    "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "HeadBeforeStack": "67dafcfefb76b37bbc2201fd451922f6860e40be",
+    "StackPrerequisite": 516
   },
   "ProjectEvidence": "re/CadCampaign20261205/ProjectReadback.json",
   "PipelineEvidence": {
@@ -357,5 +358,6 @@
       "PreservedFromHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
       "Reason": "Semantically preserve supplemental crosslink metadata under the unchanged review source limit after merging main32d8c3821"
     }
-  }
+  },
+  "StackEvidence": "re/CadCampaign20261205/Stack.json"
 }

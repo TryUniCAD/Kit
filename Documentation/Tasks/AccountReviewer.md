@@ -182,8 +182,8 @@ The requested default is `gpt-6.1-terra` with `medium` reasoning and Standard (`
 The registry's 300-second target starts at the live mention timestamp and measures desired response time; exceeding it does not block execution or approval.
 Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
 Preparation and model execution share one protected runner job to avoid an additional runner allocation.
-The model uses the trusted `AccountReview.ExecutionSeconds` safety limit, currently ten minutes, independently of queue time. Full-source mode permits at most one continuation. Adaptive mode uses one pre-sized, low-effort pass at the default service tier, with no source-browsing history or transport retries. The 120-cent hard spending limit remains separate. The combined job retains its fifty-minute platform limit.
-The [context and usage limits](../Changes/Review/Runtime/BoundedReviewContext.md) retain immutable source evidence and the shared daily ledger. Current hard allowances are $1.20 per run and $100 per UTC day; the $0.20 target remains a goal. Adaptive execution fits its scope before spending, reserves final-answer capacity and publishes a completed outcome. A valid semantic verdict can approve; a spending interruption never invents one. Only the daily pool blocks admission for spending, with its existing deduplicated notification. [Current behavior](../Changes/Review/Runtime/BudgetSizedReview.md).
+The model uses the trusted `AccountReview.ExecutionSeconds` safety limit, currently ten minutes, independently of queue time. Both modes permit at most one continuation in the same session and remaining allowance. Adaptive mode retains its pre-sized, low-effort initial packet at the default service tier and supplements it through the existing immutable source reader. Transport failures are not retried. The 120-cent hard spending limit remains separate. The combined job retains its fifty-minute platform limit.
+The [context and usage limits](../Changes/Review/Runtime/BoundedReviewContext.md) retain immutable source evidence and the shared daily ledger. Current hard allowances are $1.20 per run and $100 per UTC day; the $0.20 target remains a goal. Adaptive execution fits its scope before spending, reserves final-answer capacity and publishes a completed outcome. A valid complete source assessment can approve; a spending interruption never invents one. Only the daily pool blocks admission for spending, with its existing deduplicated notification. [Current behavior](../Changes/Review/Runtime/BudgetSizedReview.md).
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.
@@ -255,19 +255,15 @@ Unfinished source assessment resumes in the exact session using [trusted unread 
 
 ## Adaptive diff review
 
-The trusted registry selects `ReviewMode: adaptive-diff` with a $1.20 per-run allowance and a $100 shared daily pool. Reviews vary depth within a risk-prioritized, budget-sized immutable diff packet. They can approve a sound completed scoped assessment without reading every whole file. Published coverage states selected-file counts and excerpt limitations; it does not certify excluded code or replace CI and native acceptance.
+The trusted registry retains `ReviewMode: adaptive-diff`, its $1.20 per-run allowance and its $100 shared daily pool. The initial risk-prioritized diff packet remains bounded to 36,000 bytes. It prioritizes assessment and does not establish full source coverage by itself.
 
-The scoped path uses one model assessment with source exploration disabled. Budget interruptions preserve a valid report and blocking findings. If no reliable semantic verdict exists, a completed nonapproving outcome is published instead of inventing approval. Authentication, provider, timeout and integrity errors remain explicit. [Behavior and verification](../Changes/Review/Runtime/BudgetSizedReview.md).
+The prompt identifies every required immutable source and mandatory policy. Read all required byte ranges through the existing restricted reader, including policies excluded by the unchanged 200 KB inline prefix. A continuation uses the same session, original execution deadline and verified remaining allowance. No transport retry or fresh budget reservation is introduced.
 
-Adaptive review reserves separate spaces for diff excerpts, complete reconstructed planning inputs and referenced evidence. The $1.20 allowance includes a 30-cent final-answer reserve and client overhead. The complete prompt fits the remaining allowance and at most 830,000 encoded bytes; low-priority excerpts are removed first. Full planning snapshots retain their 512,000-byte allocation and references their 64,000-byte allocation, subject to the combined fit. Missing mandatory evidence is disclosed; it does not alone block a completed 5/5 changed-code approval. Context that cannot support an affordable semantic assessment finishes without a paid request. External links alone do not establish acceptance.
+A complete assessment and native approval require independent gap-free source receipts, matching scope and all existing input and approval prerequisites. The initial `input_complete` flag continues to describe the inline packet; completing the source reader cannot rewrite its recorded limitations. Unread sources remain incomplete regardless of score. Automation finalization preserves validated findings and explicit incomplete verdicts.
 
-## Five-point changed-code approval
+Raw binary or compressed receipts prove byte custody only. Opaque artifacts remain unqualified without trusted semantic reconstruction or interpretable validation. This repair provides neither an artifact decoder nor a qualification waiver. If the unchanged cost or context limits prevent complete assessment, publish a neutral review and retain unread ranges in `ReviewCoverage/Missing.json`, bound to the manifest and read-ledger digest.
 
-A completed 5/5 adaptive review without blocking findings approves its declared
-changed-code scope even when context or evidence is omitted. Published limitations
-remain explicit; code approval does not certify reconstruction, excluded source or
-native acceptance. Integrity, live revision, identity, CI and queue gates remain.
-See [changed-code approval](../Changes/Review/Runtime/ChangedCodeApproval.md).
+Complete planning snapshots retain their 512,000-byte allocation, references their 64,000-byte allocation, and the complete prompt its 830,000-byte ceiling. The 160,000-byte legacy inline source limit and 65,536-byte reader page limit remain unchanged. Actual provider completion remains separate from process verification and requires protected deployment. [Behavior and evidence](../Changes/Review/Runtime/CompleteSourceAssessment.md).
 
 ## Review scope priority
 

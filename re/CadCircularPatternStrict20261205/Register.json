@@ -18,5 +18,22 @@
   "DeliveryPR": null,
   "NativeAcceptance": "not claimed; writer read-only and research unqualified marker retained",
   "FreshMainRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
-  "Parent": "CadCampaignCompletion20261205"
+  "Parent": "CadCampaignCompletion20261205",
+  "LinksDetails": {
+    "OriginalTask": {
+      "Id": "CadCircularPatternStrict20261205",
+      "Name": "Circular reader",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/mirror_strict",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadCircularPatternStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205"
+      ],
+      "Exit": "See owning register"
+    },
+    "Reason": "Losslessly retain supplemental text outside the unchanged160000-byte planning input cap"
+  }
 }

@@ -1,0 +1,28 @@
+{
+  "order": [
+    516,
+    508,
+    510,
+    513,
+    515
+  ],
+  "merge_policy": "one PR at a time; current-head configured approval, applicable CI, conflict-free state and successful native merge-queue candidate required before each merge",
+  "authorization": {
+    "request": "fix all conflicts and tell me when ti merge, add them to a stack and merge one by one",
+    "account": "jdharcourt",
+    "account_id": 73539072,
+    "verified_repository_permission": "admin",
+    "repository": "TryUniCAD/Kit"
+  },
+  "head_branches": {
+    "516": "fix/reviewer-source-completeness-20261205",
+    "508": "feat/cad-scope-completion-20261205",
+    "510": "feat/fusion-offset-face-strict-20261205",
+    "513": "feat/fusion-hole-strict-20261205",
+    "515": "feat/fusion-mirror-strict-20261205"
+  },
+  "merge_authorization_preserved_through_repairs": true,
+  "bypass_pending_or_failed_queue_acceptance": false,
+  "current_first_blocker": "PR516 configured review requests superseded scoped approval waiver; unresolved and no merge authorized while gates fail",
+  "completed_full_scopes": 0
+}

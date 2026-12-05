@@ -219,11 +219,12 @@ flowchart LR
   CadCampaign20261204 --> CadCampaignCompletion20261205
   CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture delivery"]
   CadCampaign20261204 --> CadCampaignCaptureDelivery
-  CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Circular reader"]
+  CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
   CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
   DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
+  ReviewerSourceCompleteness20261205["ReviewerSourceCompleteness20261205: Complete-source review"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

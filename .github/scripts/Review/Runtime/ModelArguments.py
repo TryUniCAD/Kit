@@ -39,7 +39,7 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
     BundleHash = str(Runtime.get("bundle_sha256", ""))
     if not RegexTools.fullmatch(r"[a-f0-9]{64}", BundleHash):
         raise ValueError("Review requires an immutable source bundle")
-    return [
+    Arguments = [
         *DockerFlags(
             Path("ReviewAuth").resolve(),
             Path("ReviewOutput").resolve(),
@@ -133,3 +133,21 @@ def ModelArguments(Runtime: dict[str, object]) -> list[str]:
         "/output/Report.json",
         "-",
     ]
+    if Runtime.get("review_mode") == "adaptive-diff":
+        Arguments[-1:-1] = [
+            "-c",
+            'model_provider="scoped"',
+            "-c",
+            (
+                'model_providers.scoped={name="OpenAI",requires_openai_auth=true,'
+                + 'wire_api="responses",request_max_retries=0,stream_max_retries=0,'
+                + "supports_websockets=true}"
+            ),
+            "-c",
+            "model_context_window=872000",
+            "--disable",
+            "context_management",
+            "--disable",
+            "token_budget",
+        ]
+    return Arguments

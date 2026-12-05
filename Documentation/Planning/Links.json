@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-05",
-  "MainRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+  "MainRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2812,7 +2812,7 @@
     },
     {
       "Id": "CadCircularPatternStrict20261205",
-      "Name": "Circular reader",
+      "Name": "Fusion circular pattern",
       "Status": "active",
       "Owner": "jdharcourt",
       "Agent": "Codex /root/mirror_strict",
@@ -2822,7 +2822,8 @@
       "Dependencies": [
         "CadCampaignCompletion20261205"
       ],
-      "Exit": "See owning register"
+      "Exit": "Checked source/SDK/CLI; qualification remains open",
+      "Details": "re/CadCircularPatternStrict20261205/Register.json#LinksDetails"
     },
     {
       "Id": "DecodingResearchCi",
@@ -2859,6 +2860,24 @@
       "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
       "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
       "Blocker": "Child 514 merged into parent 467; trusted graph enforcement and candidate-history secret repairs await current-head CI and configured review; managed service remains enabled pending accepted default-branch rollout; native project sync unavailable without read:project"
+    },
+    {
+      "Id": "ReviewerSourceCompleteness20261205",
+      "Name": "Complete-source review",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
+      "Runner": "OpenAI",
+      "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "ExternalResource": "Configured reviewer",
+      "Exit": "Complete source coverage; unchanged budgets and gates",
+      "Blocker": "See Source",
+      "Verification": "See Source",
+      "EvidenceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
+      "Details": "re/ReviewerSourceCompleteness20261205/Register.json#LinksDetails/Pr508StackMetadata"
     }
   ],
   "Dependencies": {

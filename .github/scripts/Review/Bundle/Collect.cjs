@@ -211,6 +211,7 @@ if (request.Settings.ReviewMode === "adaptive-diff") {
       .filter((entry) => !entry.truncated)
       .map((entry) => entry.path),
   );
+  manifest.review_scope.material_unqualified = material.unconditional;
   const unconditional = new Set(material.unconditional);
   manifest.review_scope.material_excluded = material.required.filter(
     (name) => unconditional.has(name) || !selected.has(name),
