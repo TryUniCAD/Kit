@@ -116,7 +116,11 @@ class DecodeCache:
             "research_evidence",
             self.evidence,
             pin,
-            {"document": digest(document), "native_evidence": digest(evidence)},
+            {
+                "document": digest(document),
+                "document_revision": self.document["source_sha256"],
+                "native_evidence": digest(evidence),
+            },
             compare,
         )
         report = {"file": name, **compared["report"]}
