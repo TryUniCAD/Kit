@@ -1,0 +1,30 @@
+{
+  "source_revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+  "mypy": {
+    "files": 19,
+    "result": "passed"
+  },
+  "pyright": {
+    "files": 19,
+    "errors": 0,
+    "warnings": 0,
+    "preexisting_config_notices": [
+      "reportImplicitAbstractClass",
+      "reportIncompleteStubValue",
+      "reportUnsafeMultipleInheritance"
+    ]
+  },
+  "steering": {
+    "files": 19,
+    "result": "passed"
+  },
+  "black": {
+    "files": 19,
+    "result": "passed"
+  },
+  "prettier": {
+    "files": 2,
+    "result": "passed"
+  },
+  "native_calls": 0
+}

@@ -1,0 +1,9 @@
+{
+  "DecodedOffset.json.xz": {
+    "uncompressed_sha256": "919d7cdf79ef22cfb9f4d10a62b68ca7796d83656c57541bc939ed9523b19597",
+    "uncompressed_bytes": 12513879,
+    "compressed_sha256": "aeab49e8279a9e5743958c6f59c2230bceb0b2480432bedc21465f24effd0a8b",
+    "compressed_bytes": 117592,
+    "byte_exact": true
+  }
+}
