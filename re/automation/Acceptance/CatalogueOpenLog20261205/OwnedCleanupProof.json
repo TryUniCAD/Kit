@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "branch_base": "8daf3402bea9114462607b34aaff22d3ad3e4ae3",
+  "repair_source": "85d42c12d14238cc84fb94bf72f5ebf8df45a6e1",
+  "exit_status": 0,
+  "whole_process_seconds": 20.7751229,
+  "result": {
+    "all_owned_exits_confirmed": true,
+    "existing_record_preserved": true,
+    "external_lock_failure": "System.IO.IOException",
+    "incomplete_trailing_record_preserved_and_refused": true,
+    "native_cad_launched": false,
+    "per_writer_order": true,
+    "primary_and_log_failure_preserved": true,
+    "records": 640,
+    "success_open_telemetry_failure_closes_owned_document": true,
+    "telemetry_and_cleanup_failures_preserved": true,
+    "utf8_without_bom": true,
+    "wall_seconds": 20.55181520000042,
+    "writers": 8
+  },
+  "complete_compiler_input_hashes": {
+    "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs": "dcb4dfa302d7819327b6b962eda6dde7656cf6a2402ba6b8b2d14dd987002150",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs": "c9e1b530b7c93c33b3f3d5fdef2ffdff44c0dff164b454c643448333eee72495",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/SolidOwner.cs": "501bea45b1bfe2cf4d2428d50f138b9c87febf56249e3e7c17d5547b926953b8",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/AnnularLifecycle.cs": "1fea1e97db6288a70ba17651a894e122f02e1cc414bd2c8ad321094a9ebe8b90",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs": "80bec27f2c811493175a8cfa858dd6813e254d5173f7181b92a4aa904b54c745",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DesktopRetained.cs": "6094a618411334a51006b0bb0350c571a918d166714dfd86105fe57c984c45d7",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/OpenSketchRead.cs": "52b6d8b49d74238caeab52a89d6fa8089a44ecd6f9eb60e9bede1fc9dcc23951",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/PhaseTiming.cs": "00ad82882e96f2d74376ea6e1513fa8a8070f0d533df59529ae88ac3ff7b8463",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileContours.cs": "53a33ff503e0f37cd31f09c9af14483999d71b5c020ae704f05fe7d98d81edcc",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramBatch.cs": "2f113b3023c12e2a911271fa3c4d0ed2af0e8dda71c3d08a165eaa1a44782bef",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs": "56e17b502a7c7c2ee2afbbed1c7caa73990a920b107d51b4a5cedc245634b9d9",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs": "b59574ac4b13e0fa91534e2b87a044e53f7a02a98212d793df2c7433e9db83ea",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramFrame.cs": "ad593d7514b58c6d2dd63cf86afc85570db72ee670934141accac3c8736b8f4d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs": "c7734e40f45a6776e4c173b4db5b9c9228af91328f25883dfc241549973abc57",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs": "33bfcdf0dc7d63fb6324be0c825246b0192ec3e89e2ec84b6c2da06b2b3ff94d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramProfile.cs": "847566dd62f10a56c917d7db973f238d0b53dbd2128685b7b726844a6c756c1d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RevolveProgram.cs": "9251645bb71d9c42403746a2f979b823b015e40ff37176d34da41f4c8445e72a",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RoutineServer.cs": "ce41d1227ccdc6b5404ca5487a89b6d8bda4efcb13670f631f9b34c171d01aad"
+  },
+  "proof_source_hashes": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogPeer.ps1": "c9a051b0c485ab1c99669f97d72cf62142d9d1b2d58a5867460f73a9da504623",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogProbe.py": "2cbc65526967b9a56ef9fd8a98c5ea63175786f94d1b70ba0c747da1601a6227"
+  },
+  "stdout_sha256": "d0b40217392f12d9b5c65123dde029b102426ab7322383124527d626369cb5e6",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "limitations": "process-boundary ownership callbacks proven without CAD; native cleanup failure remains unqualified"
+}

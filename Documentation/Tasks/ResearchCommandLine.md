@@ -607,3 +607,7 @@ For explicitly authorized memory experiments only, a desktop host may set `"desk
 Read failed phase `Lifetime.json` together with each `DesktopGroup*.Recovery.json` before interpreting resource summaries.
 The [catalogue retry repair](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueRetryBackoff.md) records cooldown decisions and separates author and reopen failure counters.
 A completed retry does not remove the failed attempt or qualify unresolved decoding.
+
+Parallel native workers share `open-attempts.jsonl` within their capture.
+The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
+Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
