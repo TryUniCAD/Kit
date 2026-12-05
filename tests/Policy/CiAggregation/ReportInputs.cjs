@@ -9,10 +9,28 @@ function BuildReports(CaseMode, Verdict, CheckName, NativeCount = 4) {
   const Checks = Built.Checks;
   const Expected = Checks.map(({ name, html_url }) => ({ name, html_url }));
   const Files = CaseMode.startsWith("queue-research")
-    ? [{ filename: "re/Decoding/Example.py", status: "modified" }]
+    ? [
+        {
+          filename: "re/Decoding/Example.py",
+          status: "modified",
+          patch: "@@ -1 +1 @@\n-old\n+new",
+        },
+      ]
     : CaseMode === "quality-docs"
-      ? [{ filename: "Documentation/Index.md", status: "modified" }]
-      : [{ filename: "src/Example.py", status: "modified" }];
+      ? [
+          {
+            filename: "Documentation/Index.md",
+            status: "modified",
+            patch: "@@ -1 +1 @@\n-old\n+new",
+          },
+        ]
+      : [
+          {
+            filename: "src/Example.py",
+            status: "modified",
+            patch: "@@ -1 +1 @@\n-old\n+new",
+          },
+        ];
   const Reviews = BuildReviews(Verdict);
   const Statuses = Reviews.Statuses;
 

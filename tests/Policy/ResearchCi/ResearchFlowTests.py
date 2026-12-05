@@ -9,6 +9,9 @@ from pytest import mark as TestMark
     "CaseMode",
     (
         "research",
+        "binary",
+        "missing-patch",
+        "binary-rename",
         "nested-writer",
         "encoder",
         "writer-rename",

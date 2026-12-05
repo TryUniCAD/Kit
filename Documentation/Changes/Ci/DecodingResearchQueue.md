@@ -10,7 +10,7 @@ Production sources, CLI code, dependencies, tests, workflows, writer studies and
 
 The classifier reads the policy from the exact merge-group base commit.
 It compares that base with the complete candidate, including other queued changes.
-Every current and previous rename path must be allowed.
+Every current and previous rename path must be allowed. Every compared file must include a textual patch; binary artifacts and omitted patches select full acceptance so their contents retain full secret scanning.
 Paths containing write, encode or generation markers retain full acceptance, including beneath an otherwise allowed prefix.
 Path classification is conservative routing rather than proof of a program’s semantics; unlisted work remains on full acceptance.
 An absent policy, empty comparison, nonancestor base, mismatched candidate or comparison with 300 or more files selects full acceptance.

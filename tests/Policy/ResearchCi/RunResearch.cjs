@@ -14,9 +14,19 @@ const Policy = JSON.parse(
     "utf8",
   ),
 );
-const Files = [{ filename: "re/Decoding/Example.py", status: "modified" }];
+const Files = [
+  {
+    filename: "re/Decoding/Example.py",
+    status: "modified",
+    patch: "@@ -1 +1 @@\n-old\n+new",
+  },
+];
 if (CaseMode === "mixed")
-  Files.push({ filename: "src/Example.py", status: "modified" });
+  Files.push({
+    filename: "src/Example.py",
+    status: "modified",
+    patch: "@@ -1 +1 @@\n-old\n+new",
+  });
 if (CaseMode === "rename") Files[0].previous_filename = "src/Example.py";
 if (CaseMode === "ci") Files[0].filename = ".github/workflows/MergeQueue.yml";
 if (CaseMode === "writer")
@@ -35,7 +45,13 @@ if (CaseMode === "companions")
   Files.push({
     filename: "Documentation/Planning/Links.json",
     status: "modified",
+    patch: "@@ -1 +1 @@\n-old\n+new",
   });
+if (["binary", "missing-patch", "binary-rename"].includes(CaseMode))
+  delete Files[0].patch;
+if (CaseMode === "binary") Files[0].filename = "re/Decoding/Example.f3d";
+if (CaseMode === "binary-rename")
+  Files[0].previous_filename = "re/Decoding/Example.f3d";
 if (CaseMode === "large") while (Files.length < 300) Files.push(Files[0]);
 if (CaseMode === "empty") Files.length = 0;
 const Context = {
