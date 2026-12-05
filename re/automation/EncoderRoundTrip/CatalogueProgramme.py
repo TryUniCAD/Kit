@@ -198,7 +198,7 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached
     return record
 
 
-def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60):
+def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False):
     root = Path(root).resolve(strict=True)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
@@ -221,6 +221,9 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
         descriptor = lock(directory / "ProgrammeCatalogue.lock")
     try:
         if not (resume or pause or stop):
+            if native_defaults:
+                from EncoderRoundTrip.ProgrammeNative import native_arguments
+                arguments = native_arguments(directory, arguments)
             plan = {
                 "schema": 1, "source_revision": revision(root), "source_root": str(root),
                 "work_kind": "catalogue", "chunk_seconds": seconds, "chunk_cases": chunk_cases,
