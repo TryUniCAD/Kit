@@ -507,7 +507,8 @@ public sealed partial class SolidWorksCapture
         var path=Path.Combine(repo,"re","solidworks","examples",".SLDPRT","example.SLDPRT");
         object status;
         string pin=Hash(path);
-        var doc=DesktopRetain ? app.GetOpenDocumentByName(path) as IModelDoc2 : null;
+        object retained=DesktopRetain ? app.GetOpenDocumentByName(path) : null;
+        var doc=retained as IModelDoc2;
         if(doc!=null) {
             Check(DesktopRetained.Contains(Path.GetFullPath(path)) && doc.IsOpenedReadOnly()
                 && String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
