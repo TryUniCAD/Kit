@@ -15,7 +15,8 @@ public sealed partial class SolidWorksCapture
                 failure.Data["document_cleanup_failures"]=failures;
             }
             failures.Add(cleanup.ToString());
-            Console.Error.WriteLine("Document cleanup failure: "+cleanup);
+            try { Console.Error.WriteLine("Document cleanup failure: "+cleanup); }
+            catch(Exception diagnostic) { failures.Add("Document cleanup log failure: "+diagnostic); }
         }
     }
 }

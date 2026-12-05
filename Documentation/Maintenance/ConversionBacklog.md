@@ -863,7 +863,7 @@ Full decoded-feature writing remains active implementation work, with native acc
 ## Native build failure diagnostics
 
 Task `A08c-SolidWorksPrimaryFailure` is active under the [automation register](../Reference/Research/AutomationSteps.md).
-Codex owns the separate `codex/catalogue-primary-failure` delivery, depending on PR #478's configured failure recorder.
+Codex owns [PR #489](https://github.com/TryUniCAD/Kit/pull/489) on `codex/catalogue-primary-failure`, depending on PR #478's configured failure recorder.
 Scope is original build/units exceptions and separate document-cleanup diagnostics.
 Exit requires compiler/process evidence, receipt inspection, current-head CI and configured review.
 Owner-controlled native reproduction remains pending while the separate continuous programme owns the oracle.

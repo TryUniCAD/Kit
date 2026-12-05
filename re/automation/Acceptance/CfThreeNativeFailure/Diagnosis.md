@@ -1,7 +1,7 @@
 # CF3 native failure diagnosis
 
 Task `A08c-SolidWorksPrimaryFailure` is active, owned by Codex on
-`codex/catalogue-primary-failure`. Delivery is a separate PR based on PR #478
+`codex/catalogue-primary-failure`. Delivery is [PR #489](https://github.com/TryUniCAD/Kit/pull/489), based on PR #478
 head `7348c47b6b4d5e359f9dda5ed78a5c4e94723a8c`.
 The scope is original build/units exceptions and separate document-cleanup diagnostics.
 Dependencies are the existing configured capture and failure-aware timing recorder.
