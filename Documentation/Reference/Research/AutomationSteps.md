@@ -2,6 +2,15 @@
 
 ## Status and ownership
 
+Task `A08c-SolidWorksPrimaryFailure` is active, owned by Codex on `codex/catalogue-primary-failure`.
+Scope: preserve build and units failures through document cleanup, with separate cleanup diagnostics.
+It depends on the configured capture and diagnostic recorder in PR #478 at `7348c47b6b4d5e359f9dda5ed78a5c4e94723a8c`.
+Delivery is a separate PR on that diagnostic branch.
+Exit requires compiler/process evidence, receipt inspection, current-head CI and configured review.
+The parent native owner retains the active oracle. Native reproduction remains pending until its workload drains.
+The [change entry](../../Changes/Research/Encoder/Desktop/SolidWorksBuildFailurePreservation.md) links the hashed CF3 diagnosis.
+Native crash prevention and conversion acceptance remain open.
+
 Task `A08c-SolidWorksFailureDiagnostics` is complete at its bounded diagnostic scope, owned by Codex on `codex/catalogue-failure-diagnostics`.
 Scope: failed-phase receipt publication and preservation of original exceptions through native preference cleanup.
 It depends on the desktop batching delivery in PR #474.

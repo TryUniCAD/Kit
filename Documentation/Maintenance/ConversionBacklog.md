@@ -859,3 +859,13 @@ The principal XZ extension reads all 68 committed draft sources through pinned S
 The measured cold-part CLI parity child reaches the existing SDK writer contract without changing its complete regenerated-document comparison or exact native receipt gate.
 The rim-fillet reader child adds bounded strict SDK/CLI projection of all 22 measured circular sources, with selected rim, parameter/mode bindings and full prior/current/snapshot validation. Its source output remains read-only; current production/native acceptance and full decoded-feature writing remain unfinished.
 Full decoded-feature writing remains active implementation work, with native acceptance unavailable while the API is down.
+
+## Native build failure diagnostics
+
+Task `A08c-SolidWorksPrimaryFailure` is active under the [automation register](../Reference/Research/AutomationSteps.md).
+Codex owns the separate `codex/catalogue-primary-failure` delivery, depending on PR #478's configured failure recorder.
+Scope is original build/units exceptions and separate document-cleanup diagnostics.
+Exit requires compiler/process evidence, receipt inspection, current-head CI and configured review.
+Owner-controlled native reproduction remains pending while the separate continuous programme owns the oracle.
+The [change entry](../Changes/Research/Encoder/Desktop/SolidWorksBuildFailurePreservation.md) preserves the evidence and limits.
+B02, B03, B05 and the production support boundary remain unchanged.

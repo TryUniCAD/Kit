@@ -18,7 +18,7 @@ public sealed partial class SolidWorksCapture
     {
         var Document=BuildProgram(Program,TextValue(Options,"basis"),Convert.ToInt32(Options["direction"])==-1);
         try { Units(Document,TextValue(Options,"variant")=="units-inch"?3:5); return Document; }
-        catch { Close(Document); throw; }
+        catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
     }
 
     void ProgramFirst()
