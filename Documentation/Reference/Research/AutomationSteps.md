@@ -1649,13 +1649,3 @@ Use the [desktop batch command](../../Changes/Research/Encoder/SolidworksDesktop
 Use `--source-cache on` when trials decode identical input bytes in the same campaign. Use `--preparation-schedule streamed` to release each trial after both controls and both writer files are ready. The separate `--native-schedule` option controls editor and fresh-verifier overlap. [Cache measurements](../../Changes/Research/Encoder/Desktop/CampaignSourceDecodeReuse.md) · [Streamed preparation](../../Changes/Research/Encoder/Desktop/StreamedDesktopPreparation.md) · [Native scheduling results](../../Changes/Research/Encoder/Desktop/StaggeredDesktopVerification.md)
 
 Use `--record-recovery` on the original campaign to retain the evidence needed for a selective retry. A closed partial campaign can retry eligible transient failures in a fresh output directory. Each retried trial earns new native observations and both writer receipts. [Retained groups](../../Changes/Research/Encoder/Desktop/RetainedDesktopVerificationGroups.md) · [Retry command](../../Changes/Research/Encoder/Desktop/TargetedDesktopVerificationRetries.md)
-
-### A08h-DesktopMeasurementReuse
-
-Codex owns snapshot-scoped native edge geometry and campaign-scoped writer
-source reuse on `codex/trial-measurement-reuse`. It depends on the desktop
-trial runner and trial-level timing from [PR #481](https://github.com/TryUniCAD/Kit/pull/481).
-Exit requires independently identical writer bytes, changed-input refusal,
-matched native geometry and a timed trial campaign. The [measurement
-record](../../Changes/Research/Encoder/Desktop/DesktopMeasurementReuse.md)
-gives usage, scope and observed results.
