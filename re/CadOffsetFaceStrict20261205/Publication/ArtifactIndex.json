@@ -6,8 +6,13 @@
   },
   {
     "path": "Documentation/Planning/PullRequests.json",
-    "bytes": 154256,
-    "sha256": "610ffb8d681d96c73339b885f449aa5efb9aad0b19caef0b5c6131993dc0c5cd"
+    "bytes": 154389,
+    "sha256": "3c5b5dbb9e62779e6dbf48775b0af01cf2e3946cddcfb1a4d09372b79829ca0d"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/Publication/AcceptedStackReadback.json",
+    "bytes": 799,
+    "sha256": "9b4ab2cd5fa53e6506d177d224d40b5324320647184351dfd6ad9b65de3a5822"
   },
   {
     "path": "re/CadOffsetFaceStrict20261205/Publication/ClosedForgeReadback.json",
@@ -61,7 +66,7 @@
   },
   {
     "path": "re/CadOffsetFaceStrict20261205/Register.json",
-    "bytes": 6321,
-    "sha256": "063b3b8d2cd5f8955fe8d63fd7a006b508dc86d7fc2856dabe93abddfd46bf02"
+    "bytes": 6732,
+    "sha256": "5830d7c4a3b6b946260eaa6dce6d365c73bc0e3e40a438f6557cd4f7c4fb7412"
   }
 ]
