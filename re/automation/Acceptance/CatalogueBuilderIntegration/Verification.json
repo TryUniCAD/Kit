@@ -29,9 +29,34 @@
       "tests": 17,
       "failures": 0,
       "seconds": 114.819
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueBuilderIntegration/FinalBudgetReport.xml",
+      "published_sha256": "e0998ee85ada1fe740f1af9e88876af20f2918ae05e497e32ce94429a53b23f7",
+      "tests": 1,
+      "failures": 0,
+      "seconds": 80.341
     }
   ],
-  "source_hashes": {
+  "process_cases_with_passing_evidence": 227,
+  "first_run_passed": 210,
+  "first_run_failed": 17,
+  "affected_rerun_passed": 17,
+  "planning_process_passed": 4,
+  "generated_budget_pending_committed_snapshot": false,
+  "native_started": false,
+  "unit_tests_run": false,
+  "planning_views_generated_and_checked": 19,
+  "unchanged_historical_evidence_files": 61,
+  "unchanged_key_implementation_files": 10,
+  "remaining": [
+    "fresh PR CI",
+    "configured current-head actual approval",
+    "native merge-group acceptance",
+    "new composition native qualification not claimed"
+  ],
+  "generated_budget_committed_snapshot_passed": "7dd1f3105",
+  "execution_input_source_hashes": {
     "re/automation/CaptureTools/Catalogue/Fusion/BuildFusion.py": "baffa182179c11378c5b27632932fba5f435abacc3b77f43952e135e8b26d8fc",
     "re/automation/CaptureTools/Catalogue/Fusion/BuildRecipe.py": "9bbea78d499778cc371e98ced96e7010bbda42cfbe33bb5e6ecd0f5b4e4e958c",
     "re/automation/CaptureTools/Catalogue/Fusion/CaptureFusion.py": "6465dd22908e824c30ec4fc30b381ef1e8422486d5bee5648d306c4edfabb89b",
@@ -146,21 +171,5 @@
     "re/automation/CaptureTools/Catalogue/SolidWorks/VerifyRoutine.py": "f34a8e279b3654d00ed63125afbc5450fa968c2f3a6ebbd4375a49342e2c54d6",
     "re/automation/CaptureTools/Catalogue/SolidWorks/VerifySolid.py": "833131d59c45267dff49e4bddeb500da17797b0b1dd1d7486a2f770e45c39c64"
   },
-  "process_cases_with_passing_evidence": 227,
-  "first_run_passed": 210,
-  "first_run_failed": 17,
-  "affected_rerun_passed": 17,
-  "planning_process_passed": 4,
-  "generated_budget_pending_committed_snapshot": true,
-  "native_started": false,
-  "unit_tests_run": false,
-  "planning_views_generated_and_checked": 19,
-  "unchanged_historical_evidence_files": 61,
-  "unchanged_key_implementation_files": 10,
-  "remaining": [
-    "fresh PR CI",
-    "configured current-head actual approval",
-    "native merge-group acceptance",
-    "new composition native qualification not claimed"
-  ]
+  "committed_planning_source_hashes_verified": 17
 }

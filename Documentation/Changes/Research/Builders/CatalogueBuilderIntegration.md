@@ -70,3 +70,6 @@ The first generated-budget check used the earlier committed oversized source sna
 Its final committed-snapshot rerun is recorded separately in the [verification receipt](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/Verification.json).
 All 31 changed Python test files passed Black checking.
 Integration-owned prose and planning links passed Prettier checking; 19 planning views regenerated and matched recorded sources.
+
+The final committed-snapshot generated-budget process passed in 80.52 seconds with all completeness assertions unchanged.
+All 17 planning source hashes match their committed Git blobs.
