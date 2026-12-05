@@ -32,3 +32,6 @@ The subsequent integration of accepted main preserves catalogue-selected job mem
 The unrestricted restart-pair behavior and selected-chunk draining rules remain intact.
 The combined source retains non-contention error propagation and both owning register sections.
 Planning generation, syntax checks, current-head CI and configured review are recorded separately from queue acceptance.
+
+All 17 planning source digests were checked against staged Git blob bytes after regeneration.
+The [text normalization gotcha](../../../../Gotchas/Research/Workers/Verification/GitTextNormalizationChangesReceiptHashes.md) explains the working-tree byte distinction.
