@@ -9,3 +9,7 @@ Fusion's encoded state gained seven API attribute class vocabulary records in ea
 Do not refresh a seal from unexplained output. Trace the structural difference and require the new state exactly. These checks cover offline compatibility, not native output acceptance.
 
 [Failed candidate execution](https://github.com/TryUniCAD/Kit/actions/runs/47519619014)
+
+The same vocabulary expansion affects historical P03 neutral documents, P04 typed cut state, and signed journal state. `re/automation/LegacyEvidence/Vocabulary.py` compares each added schema with the current encoded vocabulary, then removes only those declarations from a copy used for historical fingerprints. It preserves current contract and native readback checks. P04 ordinary boss reports have eleven captures; P01/P03 reports have eight. Both preserve their original whole-report hashes after checking exact default fields.
+
+Keep mutations outside assertions. Python optimization removes assertion expressions; explicit checks must preserve the normalization invariants in both execution modes.
