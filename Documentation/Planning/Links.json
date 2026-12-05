@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-04",
-  "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "ObservedOn": "2026-12-05",
+  "MainRevision": "3dda0a44c5cda9dd731fa678c80cfecea1d98c85",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2642,6 +2642,16 @@
       "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
       "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
       "Blocker": "Activation and PR466 merge history are preserved in Source. PR499 whole-workflow query-repair verification and native project sync remain pending; project access lacks read:project"
+    },
+    {
+      "Id": "NormalPrHandoffs",
+      "Name": "Normal PR handoffs",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Area": "Project",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Policy/NormalPullRequestHandoffs.md",
+      "Exit": "See source; CI and approval pending"
     }
   ],
   "Dependencies": {
