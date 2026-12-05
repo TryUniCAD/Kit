@@ -86,7 +86,7 @@ def prove(root):
         peers.append(cleanup)
         assert cleanup.wait(timeout=10)!=0
         cleanup_failure=json.loads((root/'Failure102.json').read_text())
-        assert cleanup_failure['type']=='System.AggregateException'
+        assert cleanup_failure['type']=='System.AggregateException',cleanup_failure
         assert cleanup_failure['inner_types'][0]=='System.IO.IOException'
         assert (root/'Cleanup102').read_text()=='closed'
         assert 'owned fixture cleanup failure' in cleanup_failure['inner_messages'][1]

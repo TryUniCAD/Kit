@@ -61,6 +61,12 @@ try {
  }
 } catch {
  $Failure=$_.Exception
+ $ExceptionChain=@()
+ $Cursor=$Failure
+ while ($null -ne $Cursor) {
+  $ExceptionChain+=@{type=$Cursor.GetType().FullName;message=$Cursor.Message}
+  $Cursor=$Cursor.InnerException
+ }
  while ($null -ne $Failure.InnerException -and -not ($Failure -is [AggregateException])) {$Failure=$Failure.InnerException}
  $InnerTypes=@()
  $InnerMessages=@()
@@ -68,6 +74,6 @@ try {
   $InnerTypes=@($Failure.InnerExceptions|ForEach-Object {$_.GetType().FullName})
   $InnerMessages=@($Failure.InnerExceptions|ForEach-Object {$_.Message})
  }
- [IO.File]::WriteAllText((Join-Path $Directory ('Failure'+$Producer+'.json')),(@{type=$Failure.GetType().FullName;message=$Failure.Message;inner_types=$InnerTypes;inner_messages=$InnerMessages}|ConvertTo-Json -Compress))
+ [IO.File]::WriteAllText((Join-Path $Directory ('Failure'+$Producer+'.json')),(@{type=$Failure.GetType().FullName;message=$Failure.Message;inner_types=$InnerTypes;inner_messages=$InnerMessages;exception_chain=$ExceptionChain}|ConvertTo-Json -Compress))
  throw
 }

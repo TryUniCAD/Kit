@@ -474,13 +474,60 @@
         "Compose the normalized telemetry directory with the fixed relative filename while preserving filesystem roots and mutex identity"
       ],
       "Verification": "fresh exact-head remote C# scan and existing compiler/process compatibility required; no local unit tests or native oracle"
+    },
+    {
+      "SourceHead": "9cf50c4b3fcb9e9b6ab10e1cf30ed6ea9bf917d0",
+      "ConfiguredReview": 6206673723,
+      "Priority": "P2",
+      "Changes": [
+        "Failure-only Open cleanup validates exact document identity and closes directly on the owned application, bypassing successful-work retention",
+        "Confirm path absence and initial document count before removing the closed path from retained roster",
+        "Preserve primary and known secondary cleanup failures in an aggregate"
+      ],
+      "Verification": "fresh exact-head CI/review required; native cleanup measurement unavailable; earlier callback fixture does not establish retained-native acceptance"
+    },
+    {
+      "Cause": "PowerShell 5.1 CodeDOM rejects C# exception filters; callback RuntimeException wraps known operational cause",
+      "Changes": [
+        "Use explicit C#5-compatible typed cleanup catches",
+        "Permit exact observed PowerShell RuntimeException only with a known operational inner cause; rethrow unexpected wrappers",
+        "Retain full peer exception chain and print failure record on existing strict process assertion"
+      ],
+      "Verification": "final actual complete-source compilation and telemetry process proof passed; no native launch"
     }
   ],
   "RepairSourceSha256": {
-    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs": "7e2b9ac889ea02c5ef932f41aa1592559cc68ef1ef550c570216b668f071c665",
-    "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs": "8c0d769d3ad2ad6a6958641963c0b518ff1c36fc2e9bd45976de4938f2b0552b"
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs": "e83a4432f8e9effb8bd1910d144aa40dff69ddbec9f8edffaf1c4698a601f862",
+    "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs": "5a48f9c878af335780354a258629d0246454da2146e9c76e73111c5ab2974f76",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogPeer.ps1": "2f2e1476f78486790525d2181ae1d8a878b4fdbc9672c7fe19b20f38912f11ec",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogProbe.py": "87f2e13b024e859587e17093a786893d434ca1a447c0d64a75c8d9fbeb6afa45"
   },
   "AdditionalRepairPaths": [
-    "Documentation/Gotchas/Ci/Analysis/FixedPathComponentsStillTriggerCombine.md"
+    "Documentation/Gotchas/Ci/Analysis/FixedPathComponentsStillTriggerCombine.md",
+    "Documentation/Gotchas/Research/Workers/SolidWorks/Diagnostics/RetentionCanDefeatFailedOpenCleanup.md",
+    "Documentation/Gotchas/Research/Workers/SolidWorks/Interop/PowerShellCleanupCompilerBoundary.md"
+  ],
+  "LocalProcessVerification": [
+    {
+      "Boundary": "Windows PowerShell 5.1 complete C# compilation and failure receipt/cleanup process",
+      "Result": "1 passed in 1.54 seconds",
+      "NativeCadLaunched": false
+    },
+    {
+      "Boundary": "Real concurrent Windows telemetry writers and error cleanup",
+      "Result": "passed",
+      "Writers": 8,
+      "Records": 640,
+      "WallSeconds": 14.23055,
+      "ExistingRecordPreserved": true,
+      "PerWriterOrder": true,
+      "ExternalLockFailure": "System.IO.IOException",
+      "PrimaryAndLogFailurePreserved": true,
+      "CleanupAggregatePreserved": true,
+      "TruncatedTailPreservedAndRefused": true,
+      "AllOwnedExitsConfirmed": true,
+      "NativeCadLaunched": false,
+      "Limitation": "callback process proof does not establish retained-native document lifecycle"
+    }
   ]
 }

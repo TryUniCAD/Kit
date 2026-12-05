@@ -309,6 +309,16 @@ public sealed partial class SolidWorksCapture
                 "Routine document close retained the saved model in memory");
         }
     }
+    void CloseFailedOpen(IModelDoc2 document,string expected,int initialDocuments)
+    {
+        string path=Path.GetFullPath(document.GetPathName());
+        Check(String.Equals(path,Path.GetFullPath(expected),StringComparison.OrdinalIgnoreCase),
+            "Refuse failed-open cleanup of a different document "+expected);
+        app.CloseDoc(document.GetTitle());
+        Check(app.GetOpenDocumentByName(expected)==null && app.GetDocumentCount()==initialDocuments,
+            "Failed-open cleanup retained a native document "+expected);
+        DesktopRetained.Remove(path);
+    }
     static void AppendOpenRecord(string directory, string line)
     {
         string root=Path.GetFullPath(directory);
@@ -340,8 +350,8 @@ public sealed partial class SolidWorksCapture
         try { AppendOpenRecord(directory,serialize()); }
         catch(Exception telemetry) {
             if(primary!=null) throw new AggregateException("Open attempt and telemetry both failed",primary,telemetry);
-            try { if(closeOpened!=null) closeOpened(); }
-            catch(Exception cleanup) when (IsDocumentCleanupFailure(cleanup)) { throw new AggregateException("Open telemetry and document cleanup both failed",telemetry,cleanup); }
+            RunDocumentCleanup(()=> { if(closeOpened!=null) closeOpened(); },
+                cleanup=> { throw new AggregateException("Open telemetry and document cleanup both failed",telemetry,cleanup); });
             throw;
         }
     }
@@ -372,9 +382,8 @@ public sealed partial class SolidWorksCapture
                 record["opened"]=false;
                 record["failure"]=failure.ToString();
                 if(doc!=null) {
-                    Check(String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
-                        "Refuse cleanup of a different document "+path);
-                    Close(doc);
+                    RunDocumentCleanup(()=>CloseFailedOpen(doc,path,initialDocuments),
+                        cleanup=> { throw new AggregateException("Open attempt and document cleanup both failed",failure,cleanup); });
                 }
                 Check(Hash(path)==pin && app.GetDocumentCount()==initialDocuments,
                     "Cannot safely retry open after document or saved bytes changed "+path);
@@ -386,11 +395,7 @@ public sealed partial class SolidWorksCapture
                 record["total_seconds"]=elapsed.Elapsed.TotalSeconds;
                 EmitOpenRecord(output,
                     ()=>Json.Serialize(Row("file",Path.GetFullPath(path),"pid",app.GetProcessID(),"attempt",record))+"\n",operationFailure,()=>{
-                        if(doc!=null) {
-                            Check(String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
-                                "Refuse telemetry cleanup of a different document "+path);
-                            Close(doc);
-                        }
+                        if(doc!=null) CloseFailedOpen(doc,path,initialDocuments);
                     });
             }
             System.Threading.Thread.Sleep(1000);
