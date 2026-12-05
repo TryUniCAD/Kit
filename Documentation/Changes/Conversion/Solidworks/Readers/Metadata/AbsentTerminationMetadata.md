@@ -28,3 +28,10 @@ The corrected transport reads the pinned Git tree and verifies each returned blo
 See the [existing research-copy gotcha](../../../../../Gotchas/Research/Offline/GitArchiveResearchCopies.md).
 
 The omission is limited to the proven chamfer context. Missing termination in every other operation family remains visible.
+
+## Unfinished semantics
+
+The receipt census covers 70 native-verified samples and 606 archives, with 35,128 original unresolved occurrences.
+[Root-cause groups](../../../../../../re/acceptance/CatalogueDecoderRootCauses/RootCauses.json) distinguish the bounded defect from native ownership, properties, references and acceptance gaps.
+The captured chamfer mode and angle also disagree with the existing SDK projection. That larger semantic issue remains unresolved.
+This change does not qualify a chamfer family or reduce the existing portable acceptance boundary.

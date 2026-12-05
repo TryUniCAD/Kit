@@ -18,3 +18,11 @@ Only the intended metadata path and solidworks_source_semantic_sha256 differed. 
 No fingerprint is stripped or ignored. Original failed-run outputs remain at the recorded private proof location.
 
 The final guard is narrowed to chamfer only, because other operation families may have required but unread termination semantics. All absent termination contexts outside chamfer retain their prior evidence.
+
+## Remaining native semantic disagreement
+
+Confidence: confirmed disagreement; stored format rule not found.
+
+The sixteen preserved chamfer API witnesses report type 1, equal_distance false and measured angle_rad, while the existing SDK produces equal_distance mode with no angle.
+The captured measurements and SDK documents remain unchanged by this bounded metadata repair. Removing a manufactured diagnostic does not establish chamfer intent or geometry correctness.
+Next: trace chamfer serializer type/mode and angle-distance field ownership against the recorded binary build and controlled source spans, without fitting values from these four cases.

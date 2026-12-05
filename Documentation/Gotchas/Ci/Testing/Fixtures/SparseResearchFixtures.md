@@ -15,4 +15,4 @@ The attempted `sparse-checkout add --no-cone` recovery was also rejected by the 
 Include the unchanged root fixtures and their Python dependencies in the private sparse checkout.
 The additive sparse command inherits its configured mode.
 Keep setup failures separate from completed archive validation.
-The [decoder metadata change](../../../../../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records the affected integration boundary.
+The [decoder metadata change](../../../../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records the affected integration boundary.

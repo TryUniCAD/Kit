@@ -1803,8 +1803,8 @@ Historical45/427, D trial source and old plans remain immutable. No settled62 ca
 ## A08-DecoderRootCauses
 
 Owner: Stephen316; Codex /root/resume_cache on `codex/catalogue-decoder-root-causes`.
-Status: active receipt classification and bounded metadata repair.
-Scope: preserved catalogue root-cause census and removal of manufactured absent termination metadata for nonextrusion operations.
+Status: receipt census and standalone archive proof passed; final conservative shared-boundary verification and publication gates active.
+Scope: preserved catalogue root-cause census and removal of manufactured absent termination metadata for chamfer operations only.
 Dependencies: approved PR496 `024a053702ec3cbeb8a2f10a6baa28fef8f81148`, existing research pipeline, immutable accepted native source evidence and coordination with active PR476.
 Delivery: separate scoped PR pending.
 Exit: actual SDK/archive before-after controls, genuine unknown-code and required extrusion evidence preserved, all other unresolved findings retained, complete-suite process coverage, current-head CI/configured approval.
