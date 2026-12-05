@@ -21,18 +21,26 @@ def CheckDraftPlan(TmpPath: FilePath) -> None:
         TmpPath, "--capture-mode", "qualification", "--authoring-cases", str(CasePath)
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
-    Plan = DecodeJson((TmpPath / "Run/AuthoringPlan.json").read_bytes())
-    Cases = [Entry["case"] for Entry in Plan["samples"].values()]
+    PlanValue = DecodeJson((TmpPath / "Run/AuthoringPlan.json").read_bytes())
+    Cases = [Entry["case"] for Entry in PlanValue["samples"].values()]
     assert len(Cases) == 4
-    assert {Case["recipe"] for Case in Cases} == {"draft-neutral"}
-    assert {Case["parameters"]["angle_deg"] for Case in Cases} == {1, 5, 7.25, 10}
+    assert {CaseValue["recipe"] for CaseValue in Cases} == {"draft-neutral"}
+    assert {CaseValue["parameters"]["angle_deg"] for CaseValue in Cases} == {
+        1,
+        5,
+        7.25,
+        10,
+    }
     assert (
-        next(Case for Case in Cases if Case["parameters"]["angle_deg"] == 7.25)[
-            "options"
-        ]["variant"]
+        next(
+            CaseValue
+            for CaseValue in Cases
+            if CaseValue["parameters"]["angle_deg"] == 7.25
+        )["options"]["variant"]
         == "units-inch"
     )
     assert all(
-        Case["options"]["program"]["operation"]["inward"] is True for Case in Cases
+        CaseValue["options"]["program"]["operation"]["inward"] is True
+        for CaseValue in Cases
     )
     assert not (TmpPath / "Run/Store").exists()
