@@ -9,8 +9,14 @@
   "Dependencies": [
     "DecodingPrCodeql"
   ],
-  "DeliveryPR": "pending",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/528",
   "Exit": "Exact live base/head parent verification, configured review and current-head CI; deployment on main required to unblock PR516",
   "ProjectSync": "Unavailable: read:project scope missing",
-  "Evidence": "Real GitHub metadata smoke and node --check; remote gates pending"
+  "Evidence": "Real GitHub metadata smoke and node --check; remote gates pending",
+  "MainIntegration": {
+    "Base": "6640bfcaf8c7f70333c3d3a7a0a31a376d1baf89",
+    "Head": "8541b7fb863bd05469a46a9ae18689346ebfe356",
+    "Resolution": "Retain main updated blocker and own followup pointer; regenerate views",
+    "Pending": "Current-head CI and configured review; native project sync lacks read:project"
+  }
 }
