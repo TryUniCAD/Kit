@@ -2592,6 +2592,20 @@
       "Handoff": "Offline implementation handed to root for native measurement, decoder qualification and delivery; previous implementation agent retained separately",
       "Blocker": "10native cases/30archives verified at0153; csys3basisrefusals and centre-of-mass interface failure preserved. Later a56 and old0153 controlled launches forcedownedcleanup; native stopped, offline semantic model work continues",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477"
+    },
+    {
+      "Id": "DecodingPrCodeql",
+      "Name": "Selective CodeQL scanning for decoding pull requests",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": ["DecodingResearchCi"],
+      "Source": "Documentation/Changes/Ci/DecodingPrCodeql.md",
+      "Branch": "feat/decoding-pr-codeql-20261205",
+      "Exit": "Trusted decoding classification skips PR CodeQL only for eligible paths; other PRs retain four language analyses; managed replacement activated only after merged workflow verification; queue scanners retain their independent policy",
+      "Blocker": "Implementation and current-head CI and configured review pending; managed service remains enabled until replacement is verified; native project sync unavailable without read:project"
     }
   ],
   "Dependencies": {

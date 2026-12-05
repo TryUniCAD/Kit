@@ -156,6 +156,25 @@ function CiWorkflows(
     return Workflows;
   }
 
+  Workflows.set(WorkflowRoot + "CodeqlPullRequest.yml", {
+    event: Event,
+    required: ["Select PR CodeQL scope", "PR CodeQL result"],
+    optional: [
+      "PR CodeQL analysis (csharp)",
+      "PR CodeQL analysis (java-kotlin)",
+      "PR CodeQL analysis (javascript-typescript)",
+      "PR CodeQL analysis (python)",
+      "PR CodeQL analysis (${{ matrix.language }})",
+    ],
+    skip: [
+      "PR CodeQL analysis (csharp)",
+      "PR CodeQL analysis (java-kotlin)",
+      "PR CodeQL analysis (javascript-typescript)",
+      "PR CodeQL analysis (python)",
+      "PR CodeQL analysis (${{ matrix.language }})",
+    ],
+  });
+
   const QueueDeferred = [
     ...QueueJobs,
     "Decoding research checks",

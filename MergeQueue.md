@@ -304,3 +304,11 @@ The same active-head, missing-ref, repository, event, and PR-entry checks protec
 Independent scanners and test planning share workload admission, then execute concurrently. CI policy and pytest compatibility run on PRs, main cache warming, and candidates to expose workflow regressions before enrollment. This intentional duplicate validation follows the CI-speed request; see [concurrent queue scans](Documentation/Changes/Ci/Scheduling/ConcurrentQueueScans.md).
 
 Trusted Enterprise candidates use eight native process shards per platform; older resource markers and manual audits retain their prior counts. See [native shard expansion](Documentation/Changes/Ci/Scheduling/NativeShardExpansion.md) for reporting guarantees, timing evidence and runner cost.
+
+## Conditional PR CodeQL rollout
+
+[Conditional pull request CodeQL](Documentation/Changes/Ci/DecodingPrCodeql.md)
+replaces GitHub-managed PR Code Quality after verified rollout. The trusted-base
+selector skips only eligible decoding scope. Other PRs retain four language
+analyses and an aggregate result. Queue security follows its independent policy.
+Managed scanning remains enabled until the replacement has merged and passed.
