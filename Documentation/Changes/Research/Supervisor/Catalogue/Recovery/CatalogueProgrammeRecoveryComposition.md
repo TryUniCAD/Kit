@@ -65,3 +65,8 @@ The real-process telemetry probe covers cleanup invocation, both-error preservat
 The corpus test accepts only the explicitly enrolled retained programme store, rather than an arbitrary environment-provided filesystem path.
 Inherited Windows process fixture typing and diagnostic SPDX/name repairs match the already accepted failure-cache component.
 Planning verification evidence is moved losslessly to a tracked sidecar; strict planning limits remain unchanged.
+
+The expanded telemetry process proof passed in 21.3203 seconds on committed repair `85d42c12d14238cc84fb94bf72f5ebf8df45a6e1`.
+It invokes the compiled production emitter with an owned cleanup callback; it does not exercise a native COM document.
+All eight writers and 640 records, success-failure cleanup, primary-failure no-repeat cleanup and both-error retention passed.
+See the [revision-bound cleanup receipt](../../../../../../re/acceptance/ProgrammeRecovery20261205/TelemetryCleanupProof.json).
