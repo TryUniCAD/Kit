@@ -25,6 +25,10 @@ The programme stopped as `blocked` without an empty third native chunk.
 The [run record](../../../re/automation/Acceptance/SolidworksCatalogue20261204/FreshRun.json) preserves revision-bound receipt and report digests.
 The [change entry](../../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) states the remaining acceptance limits.
 The observation does not close A04c or native conversion acceptance.
+Conflict maintenance: T3 Code Codex /root on `fix/pr468-conflicts-20261205` integrates base
+`43175c80b7f2fe2c846f7b23a253607ecaaea519` into head `ca46f2a938fa9f62cb747be87ba2b544798dcebb`.
+Only generated planning outputs conflicted; source behavior and existing ownership are preserved.
+Native project synchronization remains unavailable without `read:project`; no native acceptance was rerun.
 
 Task `A08c-SolidWorksVerifyDispatch` is active and owned by the reader
 verification swarm on `codex/solidworks-native-com-accessors`.

@@ -1,0 +1,183 @@
+{
+  "all_before_bytes_equal": true,
+  "generator_dependencies_equal_current": true,
+  "generator_dependency_files": {
+    "re/automation/Planning/Assignments.py": "366f9b2abf3244cbdb1ca429bf787a4d20d94d46c6e39163c0b5e933bf097525",
+    "re/automation/Planning/Audit.py": "9beb66274e42389b1d7f6e0b121e99e1aa5b9bce859d5da8f18871540694c3a3",
+    "re/automation/Planning/Batch.py": "6c1e829a80d73a5e390560b3814bde65f11d867b5c38c6c200ae3744f731e904",
+    "re/automation/Planning/BatchFields.py": "cb638c0670c1b5fdfd57d65b81f97301519d838b4e6ebeff33556d20903f118d",
+    "re/automation/Planning/Board/Board.css": "e131a719522da71d588b5a8750bffed948264e81d6b6b2cb8f727d775a8e2e76",
+    "re/automation/Planning/Board/Board.jsx": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e",
+    "re/automation/Planning/Board/Build.mjs": "e26fa856454e5233c4ea09839a34e76423face26cc057d3950af08e3a43b1a0e",
+    "re/automation/Planning/Board/package-lock.json": "0bcdaebbd8c59f432c8d35c05f5aeeb1d4a866a48844ed0e824252bb26bb8e0a",
+    "re/automation/Planning/Board/package.json": "2092945748c03a30a1e0b2d82a3846a04a5090c83dacff8897d2499e9d9b4cb7",
+    "re/automation/Planning/Build.py": "fa0f7bb0f7de441669476cadaf51af8e9bb37df44d874fa85c8d16b7d0ef0ffd",
+    "re/automation/Planning/Calendar.py": "2c80d1916b29f3a8393aa8923b0130d52ee2a8baf55e14dff9af227d8112d3bf",
+    "re/automation/Planning/Claims.py": "311ba541009dd2878100960a7b7bd437c23aac2e65014400a293cab7ff18ee73",
+    "re/automation/Planning/ClearForecasts.py": "ea00af9adbaaf36185772b7c2f00bebcc5900e6b603d0f7a16876a08e9290c8c",
+    "re/automation/Planning/Duplicates.py": "9186bc91bd84c67fe454a6a9fcfb191a38ca28263d68a32a7b92edf081f0e4b8",
+    "re/automation/Planning/Lease.py": "1a2f5a72f0594522e9f5fd43b0e22fca25f7240c27d6018b46ac6bb329c05f29",
+    "re/automation/Planning/Project.py": "7610c79cce25874998cc335849f6687c5238a8e30562b8907fde7b5a40470569",
+    "re/automation/Planning/Prompt.py": "87e7b719fbeaeaa9450f706a6e608da1b2253c275ac34553932108f1f3eae74d",
+    "re/automation/Planning/Schedule.py": "30afda7e45b4e40ae62d8401997aba868c6cbad553df035aeb96cc6b1353a271"
+  },
+  "reconstructed_outputs": [
+    {
+      "bytes": 4450,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Board.css",
+      "sha256": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
+    },
+    {
+      "bytes": 482,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Board.html",
+      "sha256": "7157ab63a60d9c5d66d56a1b1deb5f871cd3cafb6fbacbf417d1138e21e7aa54"
+    },
+    {
+      "bytes": 719079,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Board.js",
+      "sha256": "0f63470e4c1645a6c3bff9333383078ddb7103e45e0a889fb34d6e23ac1f600f"
+    },
+    {
+      "bytes": 8063703,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/BoardData.js",
+      "sha256": "082d73ca3bfa7f3de8a89a7d12fd00d4bd8c790e9c10a73ccd6c384ca925fe28"
+    },
+    {
+      "bytes": 8063681,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/BoardData.json",
+      "sha256": "560224b15345207bb7f7c58179635f5f87240e529feedfa63dcc114749e17cfc"
+    },
+    {
+      "bytes": 341177,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/BoardSourceMap.json",
+      "sha256": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1"
+    },
+    {
+      "bytes": 134,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Calendar.md",
+      "sha256": "edb926d608edc55ddf4ee8c435a607bdb9a836150acb78318c4ce3e12fbaeed6"
+    },
+    {
+      "bytes": 217368,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Claims.jsonl",
+      "sha256": "18c90a920d1f6d09cf8472801277ecfcdd6121330c480cc5434a813233ffa1cd"
+    },
+    {
+      "bytes": 367,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Coverage.json",
+      "sha256": "a0ff0fb2877fb3d66e511e0a17e30b6fb3014834cefa3dd9cf4024174a51e771"
+    },
+    {
+      "bytes": 25803,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Deliveries.md",
+      "sha256": "4dea9924b9ef0d5ac4eb45fe78e70e67051a6b900d9d826091298d5a8bf2a4e2"
+    },
+    {
+      "bytes": 12349,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Dependencies.mmd",
+      "sha256": "0c4ed4846f23de4b016af9d96a2f7d426086262593d0b2d2a9da29951f92e27a"
+    },
+    {
+      "bytes": 51275,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/DependencyTiers.svg",
+      "sha256": "a926525e83c35005b9007e2cdfbe505b13ed4f03936e605b00762746cd76076a"
+    },
+    {
+      "bytes": 711112,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Features.md",
+      "sha256": "325b2644c32b05e0ddcbb398fe724e379f048bddc9f146131185bff6f658edab"
+    },
+    {
+      "bytes": 19015,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Gantt.html",
+      "sha256": "3e312a8a8427780cacf2c9e037c286fee57eaeee0a37c8e283d860f3b61d5a14"
+    },
+    {
+      "bytes": 12707,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Gantt.md",
+      "sha256": "3249be74294c300732bf67eab010b284f03e778f2200ba91be5a6ad3a255f782"
+    },
+    {
+      "bytes": 18885,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Gantt.svg",
+      "sha256": "401cca0575c3eeca4cdf1dd3b0fce3134d8ec677600ba33ec7d8e9516dd9e06c"
+    },
+    {
+      "bytes": 2270,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Manifest.json",
+      "sha256": "72a0aaf1930b86443a08ffa34f7abe8fbdfb737b122368a9d55291578c8d3002"
+    },
+    {
+      "bytes": 6191468,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/NativeInventory.jsonl",
+      "sha256": "307b7ec243d59c62809af290b340876a32e48ab4e29128268c37b675ae6af119"
+    },
+    {
+      "bytes": 6285129,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Scopes.jsonl",
+      "sha256": "900626f77fd089e547e2e61d69fd6ce015ee2a99a2eeec4924ee6a4823e843b9"
+    },
+    {
+      "bytes": 19255,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/StatusAudit.json",
+      "sha256": "1c3351193b4634fb362511a0972d2521ad10520737980c99e463bbeefaa7008b"
+    },
+    {
+      "bytes": 50447,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Tasks.jsonl",
+      "sha256": "175fd02f2a19d457f2bf7cfe3e501ff17ddb13065f193f1e49ad8c6d935695ac"
+    },
+    {
+      "bytes": 78503,
+      "current_capture_generated_equal": true,
+      "git_base_bytes_equal": true,
+      "path": "Documentation/Planning/Generated/Tasks.md",
+      "sha256": "6d48a0f59024dd842f43796d999991e7bb7815959746c024a3f3c731f8c78d4e"
+    }
+  ],
+  "schema_version": 1,
+  "trusted_main": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "trusted_source_root": "/private/tmp/KitCadPlanningTrustedMain734"
+}

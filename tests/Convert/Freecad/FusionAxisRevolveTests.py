@@ -61,7 +61,7 @@ def TestAxisRev(TmpPath: FilePath, SampleName: str) -> None:
             for NodeValue in AxisProps.findall(
                 "./Property[@name='Geometry']/GeometryList/Geometry/Construction"
             )
-        ] == ["0", "0", "0", "1", "0"]
+        ] == ["1", "0", "0", "1", "0"]
         assert sorted(
             RowValue.get("Type", "")
             for RowValue in AxisProps.findall(

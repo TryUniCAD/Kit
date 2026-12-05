@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "native_truth_sha256": "2b4387e82e212d11af30666b10d6c0b3da9e8f759f041188428cdbcc5d22261c",
+  "batches": [
+    {
+      "batch": 2,
+      "report": "NativeReport-Batch2.json",
+      "report_sha256": "bbb3059224d988e79d5530c6482e1f70c1f7d6de51b45a41ce93cca87a9e150f",
+      "verification": "re/CadCampaign20261204/SolidWorksResume/Batch2Verification.json",
+      "verification_sha256": "9ef952eec00f79ada23c352117b6c29587b9a5b92fa9e3dc56a521135a2fb648",
+      "bundles": [
+        {
+          "sha256": "0cd9f4d4b4c5e1e101f03926b03f67a809c84dd3205d3533b13fe2011c70436b",
+          "size_bytes": 722382,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "6d35e423d8e3b05d494e11987613e6608fd3fe6ade89851ff858e8ceb252689e"
+        },
+        {
+          "sha256": "49c44152041c3723dd5cc32a5903dd1e87eb82729abe03a11a5a2ed95d27c520",
+          "size_bytes": 708623,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "9a17f20c4a6d8afe602184ce894bbd55bc556f5815bf9bbea60de0c9e2e7fd02"
+        },
+        {
+          "sha256": "5054662c1801f0496aa3ee3ec45494406aac7d5b65e571b71a05dc053b3444d9",
+          "size_bytes": 709837,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "24b418e8c2d0709b718c319d55954f7d3db3e2a69e5ba53a8f41e50a70bb3300"
+        },
+        {
+          "sha256": "573dd462486e2b53e03a338c4c2691d7d0dc2bbe859f15a1613d8d22c1f6eda2",
+          "size_bytes": 705783,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "35924f5aeb102e4908865c477124a20e4e67c21d809464feec3e357992ec2c93"
+        },
+        {
+          "sha256": "8de34aac9fa1dd883fff1449667a4733124ab3e2a7671b66774bfc653e6ef9cb",
+          "size_bytes": 715330,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "aff7b78c3e8e5f2901d0c657de09c48f56d8c5796924c43a0f2e71c2d5dfea4d"
+        },
+        {
+          "sha256": "9179da872801dd2f6a8ed511f6b6050b9c0a7f7deff961c67486daac68c6e90e",
+          "size_bytes": 710369,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "a6cc779b24b4f1ca500c6058f83fcf83d284fff8c8b6fbe311df9e566cb64ef0"
+        }
+      ],
+      "decode_results": []
+    }
+  ],
+  "expected_cases": 6,
+  "expected_archives": 66,
+  "production_acceptance": "not_established",
+  "parent_native_truth_sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde"
+}

@@ -12,6 +12,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.FileRefFields import (
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedAnchor import (
     KSavedAnchor,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PlaneSourceFields import (
+    KSavedPlaneFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PlaneSourceSchemas import (
+    KSavedPlaneSchemas,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedAuxFields import (
     KSavedAuxFields,
 )
@@ -27,6 +33,10 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedPick
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedRefFields import (
     KSavedRefFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ThinSchemas import (
+    KThinSchemas,
+)
+from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # saved archives admit the linked records required for their feature graph
 KSavedLayouts = MappingProxyType(
@@ -36,9 +46,37 @@ KSavedLayouts = MappingProxyType(
         **KSavedCurves,
         **KSavedDimFields,
         **KSavedPickFields,
+        **KSavedPlaneFields,
         **KSavedRefFields,
         **KFileRefFields,
+        "moExtruThin_c": (
+            NativeField("Base", "moExtrusion_c"),
+            NativeField("Node", "f868", "moThinSpec_c"),
+            NativeField(
+                "Array",
+                "f860",
+                "u16",
+                BodyValue=(
+                    NativeField("Scalar", "f00", "u32"),
+                    NativeField("Scalar", "f04", "u32"),
+                    NativeField("Scalar", "f08", "u32"),
+                ),
+                CountValue="n860",
+            ),
+        ),
         "moPMarkRecord_c": KPartLayouts["moPMarkRecord_c"],
+        "moThinSpec_c": (
+            NativeField("Node", "f08"),
+            NativeField("Node", "f10"),
+            NativeField("Scalar", "f2c", "i32"),
+            NativeField("Scalar", "f30", "f64"),
+            NativeField("Scalar", "f38", "f64"),
+            NativeField("Scalar", "f28", "i32"),
+            NativeField("Scalar", "f40", "i32"),
+            NativeField("Node", "f48"),
+            NativeField("Scalar", "f50", "i32"),
+            NativeField("Scalar", "f54", "i32"),
+        ),
         "su_CDWordArray": KContainerFields["su_CDWordArray"],
     }
 )
@@ -46,6 +84,8 @@ KSavedLayouts = MappingProxyType(
 # only schema versions measured on this saved source path are admitted
 KSavedSchemas = MappingProxyType(
     {
+        **KThinSchemas,
+        **KSavedPlaneSchemas,
         "moBBoxCenterData_c": (1,),
         "moCStringHandle_c": (1,),
         "moCompFeature_c": (1,),

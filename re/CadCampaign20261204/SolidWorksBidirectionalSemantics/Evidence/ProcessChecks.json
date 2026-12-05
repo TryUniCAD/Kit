@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "real_process_negative_intake_checks",
+  "source_pins_sha256": "feda921b304b8d3394cec2dced08ba3547987e0e38b804740de63308a7addb02",
+  "checks": [
+    {
+      "scenario": "altered_native_bundle",
+      "exit_status": 1,
+      "output_created": false,
+      "error": "ValueError: native bundle differs from its accepted bytes",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8fab7f7d21f1bb9bac883e327292482b1d25de3ae3a1b0e61c94a0e9e57e5d17"
+    },
+    {
+      "scenario": "altered_native_measurement",
+      "exit_status": 1,
+      "output_created": false,
+      "error": "ValueError: native truth differs from frozen input scope",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4797de530b04b9bdbc9742704bd4494c5099a3e3f1969b3295417f1cdde881fd"
+    },
+    {
+      "scenario": "altered_reader_source",
+      "exit_status": 1,
+      "output_created": false,
+      "error": "ValueError: reader/correlator source pin differs: src/convert/adapters/solidworks/Core/LengthAttrs.py",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0334860a6349c0a7eb4ce43338b95c31a1b44f2f90179a40119560674dc208fe"
+    }
+  ],
+  "passed": true
+}
