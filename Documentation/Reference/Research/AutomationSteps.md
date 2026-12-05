@@ -1694,3 +1694,20 @@ The desktop batch parent retains this historical verification summary, moved fro
 `147.7/h (24/24), 48/64 retained, 4/4 retry; re/automation/Acceptance/DesktopReaderWriter20261204`
 
 These generated-part figures are separate from catalogue timings.
+
+## A08-CATALOGUE-OPEN-LOG
+
+Status: checking. Owner: Codex `/root/resume_native`, account `Stephen316`, branch `codex/catalogue-open-telemetry`.
+Scope: serialize complete shared native open-attempt telemetry records across owned processes with a bounded path-specific mutex.
+Dependency: PR 488 and existing native capture ownership. Delivery: separate PR pending publication.
+Exit: real concurrent-process line conservation, per-writer order and surfaced external-lock failures, current-head CI and configured review.
+Live capture stays pinned to its original source. No native crash prevention or conversion qualification is claimed.
+This repairs telemetry within the existing part-document research scope linked to `A08-Retry`; it adds no CAD feature scope.
+
+| Child ID    | Deliverable                                | Status | Owner                                   | Exit condition                                                                         |
+| ----------- | ------------------------------------------ | ------ | --------------------------------------- | -------------------------------------------------------------------------------------- |
+| A08-OpenLog | Shared open-attempt append synchronization | active | Stephen316; Codex `/root/resume_native` | Concurrent process line conservation, explicit failure evidence, current CI and review |
+
+The whole-source compiled Windows process proof passed in 22.39 seconds without CAD.
+Eight concurrent writers conserved 640 records and their per-writer order. External locks and combined operation/logging failures remained explicit.
+The proof refused an unchanged incomplete trailing record. [Exact source hashes and checked boundaries](../../../re/automation/Acceptance/CatalogueOpenLog20261205/ProcessProof.json) are retained.

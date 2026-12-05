@@ -56,7 +56,8 @@
     "A08c",
     "A08e",
     "A14b",
-    "A08-Retry"
+    "A08-Retry",
+    "A08-OpenLog"
   ],
   "OpenDeliveryPRs": [
     120,
