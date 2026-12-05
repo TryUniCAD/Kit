@@ -412,7 +412,8 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
     finally:
         try:
             after = MeasureClosingControl() if closing_measurement is None else closing_measurement.result()
-            report["closing_control_overlapped"] = closing_measurement is not None
+            if overlap_closing_control:
+                report["closing_control_overlapped"] = closing_measurement is not None
             report["controls"]["after"] = Persist("control-after", after)
             healthy = before_healthy and HealthyControl(after) and after["pid"] not in process_ids and after["build"] == build
             if partial_desktop_cases:

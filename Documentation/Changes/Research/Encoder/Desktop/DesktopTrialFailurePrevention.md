@@ -7,7 +7,9 @@ A failed canary leaves the other cohorts eligible.
 The report identifies siblings held by the circuit as unattempted and records the exact failed case and evidence fingerprint.
 
 Only recognized infrastructure failures can retry a native phase after confirmed owned cleanup.
-The phase lifetime retains the primary case failure and separate cleanup failures.
+The phase lifetime retains the primary case failure when the native worker provides it.
+Process cleanup failures have separate fields.
+The [native program cleanup repair](https://github.com/TryUniCAD/Kit/pull/520) tracks authoring paths that previously masked the primary exception.
 An unconfirmed owned exit blocks launches and requires operator recovery.
 An immutable capture contract failure stops automatic replay.
 Keep the native attempt folders with the checkpoint directory when resuming.

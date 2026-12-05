@@ -274,6 +274,10 @@ class Session:
                         if status == UNSAFE_NATIVE_EXIT else
                         "SOLIDWORKS capture contract failed; inspect retained primary and cleanup diagnostics"
                     )
+                elif self.spec["kind"] == "capture.catalogue.solidworks.batch":
+                    outcome, reason = "rejected", (
+                        f"unclassified SOLIDWORKS capture worker exit {status}; inspect retained diagnostics"
+                    )
         else:
             try:
                 result = read_bounded(self.directory / "result.json")
@@ -285,7 +289,8 @@ class Session:
             if error is None:
                 outcome, reason = result["outcome"], result["reason"]
             else:
-                outcome, reason, result = "retry", f"invalid result: {error}"[:2048], None
+                outcome = "rejected" if self.spec["kind"] == "capture.catalogue.solidworks.batch" else "retry"
+                reason, result = f"invalid result: {error}"[:2048], None
         return outcome, reason, {"session_version": 1, "receipt": receipt, "result": result, "error": error, "stderr_tail": tail}
 
     def complete(self, exit_info):
@@ -294,7 +299,8 @@ class Session:
             return self.supervisor.settle(self, outcome, reason, payload)
         except InvalidOutput as problem:
             error = f"invalid output artifacts: {problem}"[:2048]
-            return self.supervisor.settle(self, "retry", error, {**payload, "result": None, "error": error})
+            outcome = "rejected" if self.spec["kind"] == "capture.catalogue.solidworks.batch" else "retry"
+            return self.supervisor.settle(self, outcome, error, {**payload, "result": None, "error": error})
 
     def remove(self):
         if sys.platform == "win32" and self.process is not None:
