@@ -34,7 +34,7 @@ def CheckProfile(CaseValue, Observed):
     Profile = Program["profile"]
     Basis = CaseValue["options"]["basis"]
     Sketches = Observed["sketches"]
-    Applied = Program["operation"]["kind"] in ("fillet", "chamfer")
+    Applied = Program["operation"]["kind"] in ("fillet", "chamfer", "shell", "move_body", "scale_body", "draft_neutral", "mirror_body")
     if len(Sketches) != (1 if Applied else 2 if Program["seed"] is not None else 1) or any(
         Sketch["fully_defined"] is not True or Sketch["constraint_status"] != 3
         for Sketch in Sketches
@@ -117,8 +117,10 @@ def CheckProfile(CaseValue, Observed):
             Remaining.remove(Matches[0])
     RegionCount = 0 if Area is None else 1
     if Profile["support"] == "seed_top_face":
-        RegionCount = CheckFaceLoop(Profile, Sketch, Entities)
-    if Sketch["region_count"] != RegionCount or (
+        RegionCount = CheckFaceLoop(
+            Profile, Sketch, Entities, OperationKind=Program["operation"]["kind"]
+        )
+    if type(Sketch["region_count"]) is not int or Sketch["region_count"] != RegionCount or (
         Area is not None
         and not isclose(Sketch["section_area_mm2"], Area, rel_tol=1e-9, abs_tol=1e-6)
     ):

@@ -12,6 +12,12 @@ from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
 from CaptureTools.Catalogue.Recipes.ExpectedExtrude import ExpectedExtrude
 from CaptureTools.Catalogue.Recipes.ExpectedFillet import ExpectedFillet
 from CaptureTools.Catalogue.Recipes.ExpectedChamfer import ExpectedChamfer
+from CaptureTools.Catalogue.Recipes.ExpectedHole import ExpectedHole
+from CaptureTools.Catalogue.Recipes.ExpectedShell import ExpectedShell
+from CaptureTools.Catalogue.Recipes.ExpectedMove import ExpectedMove
+from CaptureTools.Catalogue.Recipes.ExpectedScale import ExpectedScale
+from CaptureTools.Catalogue.Recipes.ExpectedDraft import ExpectedDraft
+from CaptureTools.Catalogue.Recipes.ExpectedMirror import ExpectedMirror
 from CaptureTools.Catalogue.Recipes.ExpectedRevolve import ExpectedRevolve
 
 # an explicit right handed basis separates source sketch coordinates from vendor plane names
@@ -28,7 +34,19 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
-    if Operation["kind"] == "chamfer":
+    if Operation["kind"] == "mirror_body":
+        Expected = ExpectedMirror(Program)
+    elif Operation["kind"] == "draft_neutral":
+        Expected = ExpectedDraft(Program)
+    elif Operation["kind"] == "scale_body":
+        Expected = ExpectedScale(Program)
+    elif Operation["kind"] == "move_body":
+        Expected = ExpectedMove(Program)
+    elif Operation["kind"] == "shell":
+        Expected = ExpectedShell(Program)
+    elif Operation["kind"] == "simple_hole":
+        Expected = ExpectedHole(Program)
+    elif Operation["kind"] == "chamfer":
         Expected = ExpectedChamfer(Program)
     elif Operation["kind"] == "fillet":
         Expected = ExpectedFillet(Program)

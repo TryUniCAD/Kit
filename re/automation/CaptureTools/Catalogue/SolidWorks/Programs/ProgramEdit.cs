@@ -20,6 +20,14 @@ public sealed partial class SolidWorksCapture
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         var Fillet=Definition as ISimpleFilletFeatureData2;
+        if(FieldName=="angle_deg" && Definition is IDraftFeatureData2) return ((IDraftFeatureData2)Definition).Angle*180/Math.PI;
+        if(FieldName=="factor" && Definition is IScaleFeatureData) return ((IScaleFeatureData)Definition).ScaleUniform;
+        if(FieldName=="dx_mm" && Definition is IMoveCopyBodyFeatureData) {
+            var Move=(IMoveCopyBodyFeatureData)Definition;
+            Check(Move.TransformType==MoveTranslation,"Read translation binding before its axes");
+            return Move.TransformX*1000;
+        }
+        if(FieldName=="diameter_mm" && Definition is ISimpleHoleFeatureData2) return ((ISimpleHoleFeatureData2)Definition).Diameter*1000;
         if(FieldName=="distance_mm" && Definition is IChamferFeatureData2) return ((IChamferFeatureData2)Definition).GetEdgeChamferDistance(0)*1000;
         if(FieldName=="radius_mm" && Fillet!=null) return Fillet.DefaultRadius*1000;
         if(FieldName=="offset_mm" && Extrude!=null) return Extrude.FromOffsetDistance*1000*((Extrude.FromOffsetReverse^FrameFlip)?-1:1);
@@ -27,6 +35,7 @@ public sealed partial class SolidWorksCapture
         if(FieldName=="depth2_mm" && Extrude!=null) return Extrude.GetDepth(false)*1000;
         if(FieldName=="angle1_deg" && Revolve!=null) return Revolve.GetRevolutionAngle(true)*180/Math.PI;
         if(FieldName=="angle2_deg" && Revolve!=null) return Revolve.GetRevolutionAngle(false)*180/Math.PI;
+        if(FieldName=="thickness_mm" && Definition is IShellFeatureData) return ((IShellFeatureData)Definition).Thickness*1000;
         if(FieldName=="thickness_mm") {
             if(Extrude!=null) return Extrude.GetWallThickness(true)*1000;
             if(Revolve!=null) return Revolve.GetWallThickness(true)*1000;
@@ -39,7 +48,7 @@ public sealed partial class SolidWorksCapture
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
         var Binding=MapValue(MapValue(Program["bindings"])[Parameter]);
-        bool FrameFlip=!IsEdgeProgram(Program) && IsFrameFlip(Document);
+        bool FrameFlip=!IsEdgeProgram(Program) && !new[]{"simple_hole","shell","move_body","scale_body","draft_neutral","mirror_body"}.Contains(TextValue(MapValue(Program["operation"]),"kind")) && IsFrameFlip(Document);
         string OwnerName=TextValue(Binding,"owner"), FieldName=TextValue(Binding,"field").Split('.').Last();
         var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
         object Definition=Feature.GetDefinition();
@@ -69,6 +78,60 @@ public sealed partial class SolidWorksCapture
                 Access=false;
                 Check(Modified,"Modify typed revolution owner");
             } finally { if(Access) Revolve.ReleaseSelectionAccess(); }
+        } else if(Definition is IDraftFeatureData2 && Feature.GetTypeName2()=="Draft") {
+            Check(FieldName=="angle_deg" && !double.IsNaN(Value) && !double.IsInfinity(Value) && Value>=1 && Value<=10,"Draft edit is outside the bounded angle domain");
+            var Draft=(IDraftFeatureData2)Definition;Check(Draft.AccessSelections(Document,null),"Access editable neutral draft owner");bool Access=true;
+            try {
+                Check(Draft.Type==0 && Draft.ReverseDirection && Draft.FacePropagation==0 && !Draft.AllowReducedAngle,"Edit only the authored neutral draft owner");
+                Draft.Angle=Value*Math.PI/180;bool Modified=Feature.ModifyDefinition(Draft,Document,null);Access=false;Check(Modified,"Modify typed neutral draft angle");
+            } finally { if(Access) Draft.ReleaseSelectionAccess(); }
+        } else if(Definition is IScaleFeatureData && Feature.GetTypeName2()=="Scale") {
+            Check(FieldName=="factor" && !double.IsNaN(Value) && !double.IsInfinity(Value) && Value>=1.25 && Value<=3,"Scale edit is outside the bounded factor domain");
+            var Scale=(IScaleFeatureData)Definition;
+            Check(Scale.AccessSelections((ModelDoc2)Document,null),"Access editable native body scale");
+            bool Access=true;
+            try {
+                Check(Scale.Type==ScaleAboutOrigin && Scale.IsUniform,"Edit only the authored uniform origin scale owner");
+                Scale.ScaleUniform=Value;
+                bool Modified=Feature.ModifyDefinition(Definition,Document,null);
+                Access=false;
+                Check(Modified,"Modify typed uniform origin body scale");
+            } finally { if(Access) Scale.ReleaseSelectionAccess(); }
+        } else if(Definition is IMoveCopyBodyFeatureData && Feature.GetTypeName2()=="MoveCopyBody") {
+            Check(FieldName=="dx_mm" && Value>=5 && Value<=20,"Move edit is outside the bounded positive-X domain");
+            var Move=(IMoveCopyBodyFeatureData)Definition;
+            Check(Move.AccessSelections((ModelDoc2)Document,null),"Access editable native body movement");
+            bool Access=true;
+            try {
+                Check(Move.TransformType==MoveTranslation && !Move.Copy,"Edit only the authored translation owner");
+                Move.TransformType=MoveTranslation;
+                Move.TransformX=Value*.001;
+                bool Modified=Feature.ModifyDefinition(Definition,Document,null);
+                Access=false;
+                Check(Modified,"Modify typed positive-X body movement");
+            } finally { if(Access) Move.ReleaseSelectionAccess(); }
+        } else if(Definition is IShellFeatureData && Feature.GetTypeName2()=="Shell") {
+            Check(FieldName=="thickness_mm" && Value>=.5 && Value<=3,"Shell edit is outside the bounded thickness domain");
+            var Shell=(IShellFeatureData)Definition;
+            Check(Shell.AccessSelections(Document,null),"Access editable inward shell owner");
+            bool Access=true;
+            try {
+                Shell.Thickness=Value*.001;
+                bool Modified=Feature.ModifyDefinition(Definition,Document,null);
+                Access=false;
+                Check(Modified,"Modify typed inward shell owner");
+            } finally { if(Access) Shell.ReleaseSelectionAccess(); }
+        } else if(Definition is ISimpleHoleFeatureData2) {
+            Check(FieldName=="diameter_mm" && Value>=4 && Value<=8,"Hole edit is outside the bounded diameter domain");
+            var Hole=(ISimpleHoleFeatureData2)Definition;
+            Check(Hole.AccessSelections(Document,null),"Access editable simple hole owner");
+            bool Access=true;
+            try {
+                Hole.Diameter=Value*.001;
+                bool Modified=Feature.ModifyDefinition(Definition,Document,null);
+                Access=false;
+                Check(Modified,"Modify typed simple hole owner");
+            } finally { if(Access) Hole.ReleaseSelectionAccess(); }
         } else if(Definition is IChamferFeatureData2 && Feature.GetTypeName2()=="Chamfer") {
             Check(FieldName=="distance_mm" && Value>=.5 && Value<=5,"Chamfer edit is outside the bounded distance domain");
             var Chamfer=(IChamferFeatureData2)Definition;

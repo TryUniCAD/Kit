@@ -186,7 +186,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:face-face-chamfer | Face face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:rib | Rib | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | PR255 |
-| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:neutral-plane-draft | Neutral plane draft | Unmapped — check current claims |
+| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:neutral-plane-draft | Neutral plane draft | A08c-NeutralDraft |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:parting-line-draft | Parting line draft | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:step-draft | Step draft | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:draftxpert | DraftXpert | Unmapped — check current claims |
@@ -199,9 +199,9 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:keep-body | Keep body | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:save-bodies | Save bodies | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:join | Join | Unmapped — check current claims |
-| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | Unmapped — check current claims |
+| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | A08c-MoveBody |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:copy-bodies | Copy bodies | Unmapped — check current claims |
-| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:scale | Scale | Unmapped — check current claims |
+| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:scale | Scale | A08c-ScaleBody |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:mirror-body | Mirror body | Unmapped — check current claims |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:mirror-part | Mirror part | Unmapped — check current claims |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:insert-part | Insert part | Unmapped — check current claims |
