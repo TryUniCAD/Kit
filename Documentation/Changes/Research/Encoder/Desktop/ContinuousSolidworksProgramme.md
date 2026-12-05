@@ -30,6 +30,8 @@ The desktop batch starts with six native slots, one builder, up to 24 trials in 
 
 The catalogue uses its existing native evidence and verification paths. The encoder round-trip batch independently supports pinned writer-generated SOLIDWORKS parts within its measured extrusion cohort. Its benchmark receipts cover that cohort. See the [desktop batch command](../SolidworksDesktopReaderWriterBatch.md) and [catalogue setup](../../../../Tasks/ResearchCommandLine.md#run-a-cad-catalogue-with-optional-advice).
 
+The [installed reader-session probe](CatalogueReaderProgrammeEvidence.md) validates the programme envelope and final snapshot before reading its nested catalogue evidence.
+
 ## Measured catalogue execution
 
 The licensed desktop run used source revision `0f151e86505684667b610f03a4f25ca50dbb7fd9` and explicit `fresh_process` verification on 2026-12-04.

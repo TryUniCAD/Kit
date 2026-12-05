@@ -18,6 +18,11 @@ Only generated planning outputs conflicted; source behavior and existing ownersh
 Native project synchronization remains unavailable without `read:project`; no native acceptance was rerun.
 Control-path repair: jdharcourt, T3 Code Codex `/root` on `fix/pr468-conflicts-20261205`, permits pause/stop draining after checkout revision drift while retaining plan-root/schema checks and strict resume/new-chunk pins. Three real Git/process integration checks passed locally without CAD; current-head CI, configured review and queue acceptance remain pending.
 
+Reader-evidence repair: Codex on `codex/pr468-catalogue-repair-20261205` retains task `A08c-SolidworksContinuousProgramme` and delivery PR #468.
+The installed reader-session probe validates programme evidence and reads the controller and resident reader artifacts below `Catalogue`.
+The [repair entry](../../Changes/Research/Encoder/Desktop/CatalogueReaderProgrammeEvidence.md) records failed candidate `865d4448c3d71a41e6aee15eb2cf619bb9c606eb` and the source contract.
+Exit still requires current-head CI, configured approval, and fresh merge-queue acceptance; native acceptance was not repeated.
+
 Task `A08c-SolidWorksVerifyDispatch` is active and owned by the reader
 verification swarm on `codex/solidworks-native-com-accessors`.
 Delivery is [PR #405](https://github.com/TryUniCAD/Kit/pull/405).
