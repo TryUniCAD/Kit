@@ -1711,14 +1711,31 @@ The separate reader child is [in progress](https://github.com/orgs/TryUniCAD/pro
 ## A04-CatalogueNativeEvidence — bound catalogue source observations
 
 Codex `/root/fix_native_evidence_binding` owns the bounded research transport repair on `codex/native-capture-evidence-binding`.
-Status is active; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
+Status is complete at the bounded evidence-transport scope; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
 Dependencies are the accepted native capture receipt, published report, selected bundle and source hashes.
 The root task owns the desktop oracle; this child performs offline replay only.
-Project item `PVTI_lADOFJcHKs4BtfoKzhOh_zs` is In Progress with the assigned agent and OpenAI runner.
+Project item `PVTI_lADOFJcHKs4BtfoKzhOh_zs` records this bounded child with the assigned agent and OpenAI runner.
 Scope: stage the report, bind case and archive identities, expose bounded name/depth comparisons and retain every unproven acceptance requirement.
 The exit requires revision-bound real worker process coverage, fresh capture artifact replay, current PR CI and configured review.
 The [change entry](../../Changes/Research/Readers/Catalogue/CatalogueNativeEvidenceBinding.md) and [evidence record](../../../re/solidworks/CatalogueEvidence/Findings.md) retain the limits.
 B02–B05 and all unsupported native semantics remain open; no production support boundary changes.
+
+The source-fingerprinted replay covers 24 bundles and 223 archives, preserving all discrepancies and qualification gaps.
+Source `e87ffc717d1a39bd720fd67977883f240fa8e178` passed all applicable PR checks and configured approval [6195371472](https://github.com/TryUniCAD/Kit/pull/471#pullrequestreview-6195371472).
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
+
+### A08h-CatalogueOfflineReplay
+
+Codex `/root/replay` owns the offline SOLIDWORKS catalogue replay on `codex/catalogue-offline-replay`.
+Status is active in project item `PVTI_lADOFJcHKs4BtfoKzhOmFSc`.
+Replay runs offline through the existing public reader and needs no vendor oracle.
+It depends on [catalogue native evidence binding](https://github.com/TryUniCAD/Kit/pull/471).
+The scope is replay of independently verified archives and their pinned native reports through the public decoder.
+The exit requires a retained-corpus replay, CLI refusals for changed or non-independent evidence, and current PR checks and review.
+Candidate `e88b967500c88d7352facb1a8bb6c5a4767d025f` replayed all 62 cases and 570 archives in 97.676 seconds at the CLI boundary.
+Every replay retained its previously unresolved status, original document digest and bound independent native observation.
+Delivery is [PR #484](https://github.com/TryUniCAD/Kit/pull/484).
+See the [offline replay change](../../Changes/Research/Readers/Catalogue/CatalogueOfflineReplay.md).
 
 ### A04-ExtrusionPrimaryConsumption
 

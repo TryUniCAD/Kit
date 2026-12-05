@@ -5,7 +5,8 @@ Owner: Codex `/root/fix_native_evidence_binding`; branch `codex/native-capture-e
 Dependencies: accepted native capture artifacts, source hashes and the deterministic public reader.
 No native resource is claimed; the root task owns the desktop oracle.
 Delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471), initially published at `a64530e129f37a1141eb36cb2ccefa9e5ecbf740`.
-Current PR CI and configured review remain pending.
+The bounded exit is complete at `e87ffc717d1a39bd720fd67977883f240fa8e178`, with applicable PR CI and configured approval 6195371472.
+The PR remains open. Final documentation-head verification precedes project closure; queue acceptance remains deferred.
 Exit: revision-bound worker transport and real capture replay, preserved semantic gaps, current PR CI and configured review.
 
 ## Recorded observation
