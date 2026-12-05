@@ -112,7 +112,10 @@ class CatalogueCheckpoints:
                         raise ValueError("catalogue checkpoint stock control hash differs")
                     paths.extend(owned_path(capture, path.relative_to(capture)) for path in roster)
                 recipe = owned_path(output, case["recipe"])
-                paths.extend(owned_path(recipe, path.name) for path in recipe.iterdir() if path.is_file())
+                paths.extend(
+                    owned_path(recipe, name)
+                    for name in ("first.json", "measurements.json", "receipt.json")
+                )
                 for path in paths:
                     if path not in pins:
                         pins[path] = file_pin(path)

@@ -168,11 +168,13 @@ def TestRetryGroup(Recipe: str) -> None:
 # a catalogue archive crosses an actual terminated worker and replacement process
 def TestResumeSeal() -> None:
     with TemporaryDirectory(prefix="CatalogueCheckpoint") as Temporary:
+        RunRoot = FilePath(Temporary)
+        _ = (RunRoot / "CheckpointFixture").write_text("private", encoding="ascii")
         ChildArguments = [PythonBinary, "-B", str(FilePath(__file__).resolve())]
         for Operation, ExitCode in (("seal", 37), ("resume", 0), ("changed", 0)):
             Child = RunProcess(
-                [*ChildArguments, Operation, Temporary],
-                cwd=KRepoRoot,
+                [*ChildArguments, Operation],
+                cwd=RunRoot,
                 env={**ProcessEnv, "PYTHONPATH": str(KRepoRoot / "re/automation")},
                 capture_output=True,
                 text=True,
@@ -225,7 +227,12 @@ def ResumeProbe(Operation: str, RunRoot: FilePath) -> None:
 if __name__ == "__main__":
 
     if Arguments[1] in {"seal", "resume", "changed"}:
-        ResumeProbe(Arguments[1], FilePath(Arguments[2]))
+
+        # the parent process selects the private fixture directory before launching the child
+        KRunRoot = FilePath.cwd()
+        if (KRunRoot / "CheckpointFixture").read_text(encoding="ascii") != "private":
+            raise ValueError("the checkpoint worker requires its private test fixture")
+        ResumeProbe(Arguments[1], KRunRoot)
         raise SystemExit(0)
 
     # fixed scenario names prevent process arguments from choosing filesystem paths

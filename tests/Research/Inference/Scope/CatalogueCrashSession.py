@@ -44,7 +44,7 @@ class CrashSession:
             check=False,
             timeout=15,
         )
-        Lifetime = {
+        Lifetime: dict[str, object] = {
             "phase": PhaseName,
             "exit_observed": Outcome != "unconfirmed",
             "exit_code": Process.returncode,
