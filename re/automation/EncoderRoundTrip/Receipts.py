@@ -110,15 +110,17 @@ def _verify_prepared_candidate(emit, prepared, manifest, role, suffix, candidate
         regenerated = emit(prepared, native_locator=locator, written_at=written_at)
     except Exception as error:
         raise ValueError(mismatch) from error
-    if type(regenerated) is not bytes or regenerated != candidate:
+    if type(regenerated) is not bytes:
+        raise ValueError(mismatch)
+    if regenerated != candidate:
         raise ValueError(mismatch)
 
 
-def _check_writer_inputs(output, manifest, hashes, application, selected_role):
+def _check_writer_inputs(output, manifest, hashes, application, selected_roles):
     format_id, suffix, module_name = application
     prepared_run = manifest["schema"] == 2
     emit = _prepared_emitter(module_name) if prepared_run else None
-    selected_candidate = None
+    candidates = {}
     for role in ROLES:
         outcome = manifest[role]
         status = outcome["status"] if prepared_run else None
@@ -150,12 +152,12 @@ def _check_writer_inputs(output, manifest, hashes, application, selected_role):
             raise ValueError(f"round-trip role {role} has a writer input with an invalid status")
         candidate = _check_candidate(output, manifest, role, suffix)
         _verify_prepared_candidate(emit, prepared, manifest, role, suffix, candidate)
-        if role == selected_role:
-            selected_candidate = candidate
-    return selected_candidate
+        if role in selected_roles:
+            candidates[role] = candidate
+    return candidates
 
 
-def _load_run(output, role):
+def _load_run_roles(output, roles):
     try:
         manifest = read_record(ReadBytes(output / "manifest.json", RECORD_LIMIT))
         if type(manifest["schema"]) is not int or manifest["schema"] not in (1, 2):
@@ -166,18 +168,20 @@ def _load_run(output, role):
             identity[WRITER_INPUT_HASHES] = writer_hashes
         if manifest["run_fingerprint"] != digest(canonical_json(identity)):
             raise ValueError("round-trip manifest fingerprint mismatch")
-        if manifest["source"]["status"] != "decoded" or manifest[role]["status"] != "awaiting_native":
-            raise ValueError(f"round-trip role {role} has no generated candidate")
+        for role in roles:
+            if manifest["source"]["status"] != "decoded" or manifest[role]["status"] != "awaiting_native":
+                raise ValueError(f"round-trip role {role} has no generated candidate")
         if not _sha(manifest["source_sha256"]) or manifest["source"]["sha256"] != manifest["source_sha256"]:
             raise ValueError("round-trip source hash is invalid")
         application = APPLICATIONS[manifest["application"]]
         format_id, suffix, _ = application
         neutral = _check_artifact(output, "document.json", manifest["source"]["neutral"], manifest["neutral_sha256"], DOCUMENT_LIMIT)
         _check_neutral_source(neutral, format_id, manifest["source_sha256"])
-        candidate = _check_writer_inputs(output, manifest, writer_hashes, application, role)
-        if candidate is None:
-            candidate = _check_candidate(output, manifest, role, suffix)
-        return manifest, candidate
+        candidates = _check_writer_inputs(output, manifest, writer_hashes, application, roles)
+        for role in roles:
+            if role not in candidates:
+                candidates[role] = _check_candidate(output, manifest, role, suffix)
+        return manifest, candidates
     except (AttributeError, KeyError, TypeError) as error:
         raise ValueError("round-trip manifest has invalid records") from error
 
@@ -328,12 +332,7 @@ def _validate_solidworks_exact(envelope, manifest, role, candidate):
     }
 
 
-def attach_receipt(output, role, receipt):
-    if role not in ROLES:
-        raise ValueError("unknown round-trip candidate role")
-    output = absolute(output)
-    require_directory(output)
-    manifest, candidate = _load_run(output, role)
+def _validate_attachment(output, manifest, role, candidate, receipt):
     content = ReadBytes(absolute(receipt), RECORD_LIMIT)
     record = read_record(content)
     if "schema" not in record and {"written_at", "receipt"} & record.keys():
@@ -341,12 +340,7 @@ def attach_receipt(output, role, receipt):
     else:
         evidence = _validate(record, manifest, role)
     destination = output / (role + "-receipt.json")
-    try:
-        write_new(destination, content)
-    except FileExistsError:
-        if ReadBytes(destination, RECORD_LIMIT) != content:
-            raise ValueError(f"{role} already has a different immutable receipt") from None
-    return {
+    return destination, content, {
         **evidence,
         "receipt": {"path": destination.name, "sha256": digest(content), "bytes": len(content)},
         "status": "receipt_attached",
@@ -354,3 +348,43 @@ def attach_receipt(output, role, receipt):
         "vendor_loadable": False,
         "application_usable": False,
     }
+
+
+class ReceiptBindingError(ValueError):
+    def __init__(self, role, error):
+        super().__init__(str(error))
+        self.role = role
+
+
+def validate_attachment(output, role, receipt):
+    if role not in ROLES:
+        raise ValueError("unknown round-trip candidate role")
+    output = absolute(output)
+    require_directory(output)
+    manifest, candidates = _load_run_roles(output, (role,))
+    return _validate_attachment(output, manifest, role, candidates[role], receipt)
+
+
+def validate_attachment_pair(output, receipts):
+    if set(receipts) != set(ROLES):
+        raise ValueError("paired round-trip verification requires both candidate receipts")
+    output = absolute(output)
+    require_directory(output)
+    manifest, candidates = _load_run_roles(output, ROLES)
+    validated = {}
+    for role in ROLES:
+        try:
+            validated[role] = _validate_attachment(output, manifest, role, candidates[role], receipts[role])
+        except Exception as error:
+            raise ReceiptBindingError(role, error) from error
+    return validated
+
+
+def attach_receipt(output, role, receipt):
+    destination, content, evidence = validate_attachment(output, role, receipt)
+    try:
+        write_new(destination, content)
+    except FileExistsError:
+        if ReadBytes(destination, RECORD_LIMIT) != content:
+            raise ValueError(f"{role} already has a different immutable receipt") from None
+    return evidence

@@ -38,13 +38,25 @@ jobs:
             const { CheckPullBase } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/CheckPullBase.cjs`);
             await CheckPullBase(github, context);
 
+      - name: Verify trusted PR CodeQL enforcement and scope
+        if: github.event_name == 'pull_request_target'
+        id: codeql
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { PullMergeRef } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/CiReports.cjs`);
+            const { CheckPrCodeql } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/Research/CheckPrCodeql.cjs`);
+            core.setOutput("research", String(await CheckPrCodeql(github, context, await PullMergeRef(github, context))));
+
       - name: Aggregate all applicable CI
+        env:
+          CODEQL_RESEARCH: ${{ steps.codeql.outputs.research }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           retries: 3
           script: |
             const Reports = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/CiReports.cjs`);
-            await Reports.Aggregate({ github, context, core });
+            await Reports.Aggregate({ github, context, core, codeqlResearch: process.env.CODEQL_RESEARCH || null });
 
       - name: Publish immutable PR CI evidence
         id: evidence

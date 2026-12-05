@@ -34,5 +34,5 @@ class FeatAliases:
 
 # feature compatibility attributes must refer to the real canonical members without changing the existing pruned member map
 def BindFeatMut(KindType: type[WireEnum]) -> None:
-    for Value in KindType:
+    for Value in KindType.__members__.values():
         setattr(KindType, "K" + Value.name.capitalize(), Value)
