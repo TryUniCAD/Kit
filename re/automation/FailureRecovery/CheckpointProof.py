@@ -62,6 +62,7 @@ def CheckpointProof(root, records, selected, canonical):
         or record["stock_control_sha256"] != control_pin or file_pin(next(iter(controls))) != control_pin):
         raise ValueError("native checkpoint stock control provenance differs")
     reader = object.__new__(CatalogueCheckpoints)
+    reader.run = run
     reader.binding = binding
     reader.stock = next(iter(controls))
     allowed = {digest(item["case"]) for item in records["cases"].values()}
