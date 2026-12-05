@@ -1688,7 +1688,7 @@ The matched ceiling-one reference completes the same 12 cases and 106 archives i
 Its source `e5f8533b83800f9ffaef38648a9c275c27f0fe58` adds diagnostic cleanup only; case grouping and reader semantics are unchanged.
 Both commands retain unresolved decodes, blocked outcomes, confirmed owned exits and zero supervisor failures.
 One observation per configuration establishes neither an isolated priority speedup nor a median, optimum or automatic default.
-The [change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueReadyPhaseCoordination.md) records exact receipts and limitations.
+The [change entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueReadyPhaseCoordination.md) records exact receipts and limitations.
 Source `626a0c0cedec2c41d7f438d37cec6fb937d9d1f8` passed applicable PR checks and configured approval [6198338779](https://github.com/TryUniCAD/Kit/pull/479#pullrequestreview-6198338779).
 The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
 Broad PR #474 optimization, default integration, portable semantics and native conversion acceptance remain open.
