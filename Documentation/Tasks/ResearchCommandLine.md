@@ -18,6 +18,14 @@ Fusion candidate preparation uses the public SDKâ€™s unqualified generation
 See [unqualified candidate generation](../Changes/Research/Encoder/Generation/FusionUnqualifiedCandidates.md); strict SDK and CLI publication still require exact native measurement evidence.
 Receipt attachment writes a separate bound receipt; the format's measured SDK publication gate remains a separate step.
 
+## Reverify preserved native captures
+
+Use [captured native reverification](../Changes/Research/Workers/CapturedNativeReverification.md)
+when a qualified verifier correction can recover a preserved SOLIDWORKS desktop
+checkpoint. The workflow publishes a separate receipt and queues decoding in a
+fresh controller store. It keeps original failed records unchanged and performs
+no native recapture.
+
 ## Before you start
 
 Install a CLI revision from its source checkout with `uv tool install .`.
@@ -318,6 +326,7 @@ The status does not authorize a mode change or start native work.
 Qualification and holdout cases retain their execution guards.
 These entries keep full catalogue coverage incomplete.
 See [reserved recipe modes](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) for the measured boundary.
+
 ## Keep the interfaces distinct
 
 ### Author new catalogue samples

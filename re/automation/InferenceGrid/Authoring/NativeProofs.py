@@ -19,6 +19,7 @@ def ReadNativeProof(StateValue, PlanValue, Submissions):
                 if JobValue["state"] != "completed" or JobValue["kind"] not in {
                     "capture.catalogue.solidworks",
                     "capture.catalogue.solidworks.batch",
+                    "capture.catalogue.solidworks.reverified",
                 }:
                     Accepted[JobId] = None
                 else:

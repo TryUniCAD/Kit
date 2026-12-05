@@ -1,5 +1,16 @@
 # Research automation implementation steps
 
+Task `A08c-CaptureReverification` is active, owned by Codex on
+`codex/capture-reverification-import`. Scope: source-bound supplemental intake
+for preserved, rejected SOLIDWORKS desktop checkpoints and decoder dependencies.
+Dependencies: the desktop checkpoint implementation from PR #512 and independently
+qualified verifier corrections. Delivery: its separate recovery-import PR.
+Exit: revision-bound controller publication, positive and tamper process evidence,
+queued decoder acceptance and unchanged original receipts. Initial local evidence
+is four cases and fifteen archives in `NeutralDraftControllerImport02`; final
+revision-bound acceptance remains pending. See
+[captured native reverification](../../Changes/Research/Workers/CapturedNativeReverification.md).
+
 ## Status and ownership
 
 Task `A08c-RecipeModeStatus` is active, owned by Codex on `codex/catalogue-semantic-clusters`.
@@ -1674,7 +1685,6 @@ Task claim: `A08c-SimpleHole`, owned by Codex on `codex/catalogue-simple-hole-bu
 
 Repair update: `A08c-SimpleHole`/PR #498 remains active. Original source823 stays native_verified0/all4 rejected. The strict profile/type/explicit-body-scope repair has113 passing process checks plus a separate integer-count refusal proof. Fresh composed ed830 qualifies four bounded native cases/20 archives/48 witnesses; independent audit has zero findings and259 source pins. All20 decoder outcomes remain unresolved, eight accepted owners used planned forced exits (zero graceful), and two failed readback attempts are retained. Current-head CI/configured approval, discovery, unsupported hole variants and portable/product acceptance remain open. [Source-bound evidence](../../../re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md).
 
-
 Task claim: `A08c-InwardShell`, owner Codex on `codex/catalogue-inward-shell-builder`, adds a separate qualification-only written shell catalogue builder based on PR #498 `4ce3123081e39790a0d4ac098aeb236d9d4b3d4f`. Delivery is [draft PR #506](https://github.com/TryUniCAD/Kit/pull/506). Dependencies: generated SeedBody40×20×10, unique semantic top face, typed inward IShellFeatureData, licensed pinned interop, shared research pipeline and exclusive native owner. Proposed thickness0.5–3mm remains provisional; outward and multiple-thickness variants are explicitly unsupported. Exit requires real compiler/selector/refusal/planner compatibility and controlled author/save/edit/restore/fresh-reopen readback plus current CI/configured approval. PR #250/#255/#262 retain separate source/SDK ownership and undisclosed sealed cases are untouched. Discovery, broad shell domains, portable/product and queue acceptance remain open.
 
 ## A08c-MoveBody
@@ -1702,8 +1712,8 @@ Delivery: branch `codex/catalogue-scale-body-delivery`, [draft PR512](https://gi
 Exit: revision-bound native creation/scope/factor edits/restoration/fresh saved reopen with healthy controls, process refusal/compatibility evidence, current delivery CI and configured actual approval. Merge-group acceptance and portable conversion remain separate.
 Evidence: native8e verified 4 controls, 15 archives, 38 measurements and 273 pins; 8 planned forced owners, 0 graceful, 9 total exited. Raw selection0/[] remains intact, with independent actual rollback identity. Original967 still has 0 native verifications. Narrow delivery process selection passed 11 checks in 63.80 seconds; no new native qualification of that delivery revision is claimed.
 
-| ID | Deliverable | Status | Owner | Depends on | Exit criterion |
-| --- | --- | --- | --- | --- | --- |
+| ID             | Deliverable                        | Status   | Owner      | Depends on                                                            | Exit criterion                                                                                    |
+| -------------- | ---------------------------------- | -------- | ---------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | A08c-ScaleBody | Uniform origin scale qualification | checking | Stephen316 | PR509 delivery ancestry; typed pipeline available; parent owns oracle | Native8e evidence plus current delivery process/CI/review gates; portable acceptance remains open |
 
 [Native evidence](../../../re/automation/Acceptance/CatalogueScaleBody/NativeEvidence.md) and [full task/dependency metadata](../../../re/automation/Acceptance/CatalogueScaleBody/DeliveryTask.json).
