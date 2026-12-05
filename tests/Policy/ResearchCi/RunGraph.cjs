@@ -9,7 +9,7 @@ const BaseSha = "b".repeat(40);
 const HeadSha = "a".repeat(40);
 const Policy = JSON.parse(
   FileStore.readFileSync(
-    `${__dirname}/../../../.github/DecodingResearch.json`,
+    `${__dirname}/../../../.github/CodeqlDecoding.json`,
     "utf8",
   ),
 );

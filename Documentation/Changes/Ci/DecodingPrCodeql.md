@@ -64,3 +64,23 @@ trusted default-branch rollout and all current-head gates.
 The dependency-ownership rebuild also uses the accepted builder and its locked
 compiler, while reading the proposed board sources as data. Package lifecycle
 scripts are disabled. Proposed build scripts never execute in the analysis job.
+
+Accepted-policy checkout outputs use a descriptive `accepted_policy` name and
+validate the exact commit digest. This distinguishes their default-branch
+provenance from CodeQL's heuristic PR-head output names without changing any
+query, suppression, permission or analyzed source.
+
+## Production decoding
+
+The administrator confirmed that the exemption includes production decoding,
+not only research/evidence. CodeQL scope uses its own `CodeqlDecoding.json` policy,
+separate from lightweight queue acceptance in `DecodingResearch.json`. Production
+readers/codecs and decoding commands can qualify, with related model, validation,
+test and documentation companions. Every changed and renamed path must qualify;
+writer, encoder, emission, packing, authoring and unrelated runtime paths retain
+CodeQL. Companion-only PRs do not qualify. Production decoding keeps full queue
+acceptance and all other applicable checks.
+
+Process coverage checks production decoders alone, related models/tests, mixed
+writer changes, renames from writers, emit/pack/author code and ordinary runtime
+changes. The accepted default-branch policy controls these exemptions.

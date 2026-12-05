@@ -11,7 +11,12 @@ async function IsResearchPr(Github, Context, PolicySha) {
     !/^[0-9a-f]{40}$/.test(HeadSha ?? "")
   )
     return false;
-  const Policy = await ReadPolicy(Github, Context, PolicySha ?? BaseSha);
+  const Policy = await ReadPolicy(
+    Github,
+    Context,
+    PolicySha ?? BaseSha,
+    ".github/CodeqlDecoding.json",
+  );
   if (!Policy) return false;
   const Comparison = (
     await Github.rest.repos.compareCommits({

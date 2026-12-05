@@ -1,9 +1,14 @@
-async function ReadPolicy(Github, Context, BaseSha) {
+async function ReadPolicy(
+  Github,
+  Context,
+  BaseSha,
+  FileName = ".github/DecodingResearch.json",
+) {
   let Policy;
   try {
     const Response = await Github.rest.repos.getContent({
       ...Context.repo,
-      path: ".github/DecodingResearch.json",
+      path: FileName,
       ref: BaseSha,
     });
     Policy = JSON.parse(
@@ -18,6 +23,13 @@ async function ReadPolicy(Github, Context, BaseSha) {
     !Array.isArray(Policy.Prefixes) ||
     !Array.isArray(Policy.Files) ||
     !Array.isArray(Policy.CompanionFiles) ||
+    ![Policy.CompanionPrefixes ?? [], Policy.DeniedPrefixes ?? []].every(
+      (Prefixes) =>
+        Array.isArray(Prefixes) &&
+        Prefixes.every(
+          (PathName) => typeof PathName === "string" && PathName.endsWith("/"),
+        ),
+    ) ||
     !Policy.Prefixes.every(
       (PathName) => typeof PathName === "string" && PathName.endsWith("/"),
     ) ||

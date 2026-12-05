@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       research: ${{ steps.scope.outputs.research }}
-      policy_sha: ${{ steps.trusted.outputs.sha }}
+      accepted_policy: ${{ steps.trusted.outputs.accepted_policy }}
     steps:
       - name: Pin accepted default-branch policy
         id: trusted
@@ -25,12 +25,13 @@ jobs:
         with:
           script: |
             const Commit = await github.rest.repos.getCommit({ ...context.repo, ref: context.payload.repository.default_branch });
-            core.setOutput("sha", Commit.data.sha);
+            if (!/^[0-9a-f]{40}$/.test(Commit.data.sha)) throw new Error("Invalid accepted policy revision");
+            core.setOutput("accepted_policy", Commit.data.sha);
       - name: Checkout trusted base selector
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ steps.trusted.outputs.sha }}
+          ref: ${{ steps.trusted.outputs.accepted_policy }}
       - name: Classify complete pull request comparison
         id: scope
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -78,7 +79,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ needs.select.outputs.policy_sha }}
+          ref: ${{ needs.select.outputs.accepted_policy }}
           path: TrustedCodeql
           sparse-checkout: |
             .github/CodeQL

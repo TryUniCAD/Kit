@@ -7,6 +7,10 @@ function IsDecodeScope(ChangedFiles, Policy) {
     !Paths.every(
       (PathName) =>
         typeof PathName === "string" &&
+        !(Policy.DeniedPrefixes ?? []).some((Prefix) =>
+          PathName.startsWith(Prefix),
+        ) &&
+        !/(^|\/)(Emit|Pack(?!age)|Author)[^/]*\.[^/]+$/i.test(PathName) &&
         !PathName.split("/").some((Segment) =>
           ["", ".", ".."].includes(Segment),
         ) &&
@@ -15,6 +19,9 @@ function IsDecodeScope(ChangedFiles, Policy) {
         ) &&
         (Policy.Files.includes(PathName) ||
           Policy.CompanionFiles.includes(PathName) ||
+          (Policy.CompanionPrefixes ?? []).some((Prefix) =>
+            PathName.startsWith(Prefix),
+          ) ||
           Policy.Prefixes.some((Prefix) => PathName.startsWith(Prefix))),
     )
   )

@@ -2606,7 +2606,7 @@
       "Branch": "feat/decoding-research-ci-20261204",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
       "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
-      "Exit": "Trusted decoding classification skips PR CodeQL only for eligible paths; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
+      "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
       "Blocker": "Child 514 merged into parent 467; trusted graph enforcement and candidate-history secret repairs await current-head CI and configured review; managed service remains enabled pending accepted default-branch rollout; native project sync unavailable without read:project"
     }
   ],

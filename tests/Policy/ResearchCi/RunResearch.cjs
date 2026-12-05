@@ -14,7 +14,12 @@ const BaseSha = "b".repeat(40);
 const HeadSha = "a".repeat(40);
 const Policy = JSON.parse(
   FileStore.readFileSync(
-    FilePaths.resolve(__dirname, "../../../.github/DecodingResearch.json"),
+    FilePaths.resolve(
+      __dirname,
+      PrMode
+        ? "../../../.github/CodeqlDecoding.json"
+        : "../../../.github/DecodingResearch.json",
+    ),
     "utf8",
   ),
 );
@@ -25,6 +30,35 @@ const Files = [
     patch: "@@ -1 +1 @@\n-old\n+new",
   },
 ];
+if (CaseMode.startsWith("production"))
+  Files[0].filename = "src/convert/formats/Fusion/EntityCodec/DecodeEntity.py";
+if (CaseMode === "production-models")
+  Files.push({
+    filename: "src/interchange/Features/Move/MoveValues.py",
+    status: "modified",
+    patch: "@@ -1 +1 @@\n-old\n+new",
+  });
+if (CaseMode === "production-tests")
+  Files.push({
+    filename: "tests/Convert/Api/MoveNativeTests.py",
+    status: "modified",
+    patch: "@@ -1 +1 @@\n-old\n+new",
+  });
+if (CaseMode === "production-mixed")
+  Files.push({
+    filename: "src/convert/engine/EngineWriter.py",
+    status: "modified",
+    patch: "@@ -1 +1 @@\n-old\n+new",
+  });
+if (CaseMode === "production-rename")
+  Files[0].previous_filename = "src/convert/engine/EngineWriter.py";
+if (CaseMode === "production-emit")
+  Files[0].filename = "src/convert/Formats/Fusion/DrawingCodec/EmitDrawing.py";
+if (CaseMode === "production-pack")
+  Files[0].filename =
+    "src/convert/Formats/Fusion/DrawingCodec/Package/PackPayload.py";
+if (CaseMode === "production-author")
+  Files[0].filename = "src/convert/formats/Fusion/LinkAuthor/LinkRecords.py";
 if (CaseMode === "mixed")
   Files.push({
     filename: "src/Example.py",

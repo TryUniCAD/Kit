@@ -94,6 +94,14 @@ def CheckQueueFlow(
     "CaseMode",
     (
         "research",
+        "production",
+        "production-models",
+        "production-tests",
+        "production-mixed",
+        "production-rename",
+        "production-emit",
+        "production-pack",
+        "production-author",
         "companions",
         "binary",
         "missing-patch",
@@ -128,7 +136,7 @@ def CheckPrScope(CaseMode: str) -> None:
     ), Result.stderr
     if Result.returncode == 0:
         assert (
-            f"research={str(CaseMode in {'research', 'companions', 'binary', 'missing-patch', 'binary-rename'}).lower()}"
+            f"research={str(CaseMode in {'research', 'companions', 'binary', 'missing-patch', 'binary-rename', 'production', 'production-models', 'production-tests'}).lower()}"
             in Result.stdout
         )
         assert "phase=pull_request" in Result.stdout
