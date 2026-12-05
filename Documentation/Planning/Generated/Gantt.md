@@ -215,6 +215,8 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
+  PR472ConflictRepair["PR472ConflictRepair: Integrate selected extrusion dimension with current main"]
+  A04 --> PR472ConflictRepair
 ```
 
 Source gates and detailed child prerequisites remain binding.
