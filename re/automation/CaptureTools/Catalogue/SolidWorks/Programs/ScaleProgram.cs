@@ -78,14 +78,15 @@ public sealed partial class SolidWorksCapture
         Rebuild(Document);
     }
 
-    static object ScaleReading(IModelDoc2 Document,IScaleFeatureData Scale)
+    object ScaleReading(IModelDoc2 Document,IScaleFeatureData Scale)
     {
         Check(Scale.AccessSelections((ModelDoc2)Document,null),"Access native scale source body references");
         try {
             var Bodies=Array(Scale.Bodies).Cast<IBody2>().ToArray();
             return Row("kind","scale_body","scale_type",Scale.Type,"uniform",Scale.IsUniform,
                 "factor",Scale.ScaleUniform,"body_count",Scale.GetBodiesCount(),
-                "body_names",Bodies.Select(Body=>Body.Name).ToArray(),"has_coordinate_system",Scale.CoordinateSystem!=null);
+                "body_names",Bodies.Select(Body=>Body.Name).ToArray(),"has_coordinate_system",Scale.CoordinateSystem!=null,
+                "source_body",ScaleSource(Document,Bodies));
         } finally { Scale.ReleaseSelectionAccess(); }
     }
 }

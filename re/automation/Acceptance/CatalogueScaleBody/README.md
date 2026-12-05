@@ -16,3 +16,7 @@ The builder agent never launches CAD. Native creation, scope, edit, restore, fre
 Nonuniform scaling, alternate scale origins, shrinking, arbitrary seeds, portable semantics and product acceptance are not claimed.
 
 Compiler-only proof: 3 passed in 10.17 seconds. Shared compatibility: 210 passed and 2 environment failures in 323.23 seconds, followed by those 2 passing in 13.01 seconds with aligned process-local D TEMP/TMP/TMPDIR. Initial failures and exact source/artifact hashes remain in ProcessProof.json. No native application or SDK decoder was run.
+
+## First native rejection and strict scope repair
+
+Producer967081b saved15archives/38witnesses but all4native verdicts rejected the empty source-selection roster. Original CLI1 and all rejected artifacts remain immutable. The new Scope/ProcessProof.json binds the repair: preserve raw0/[], add actual rollback source geometry and six-face body/feature identity, require that witness before acceptance. Four real compiler/whole-verifier integration checks passed10.91s; all38old observations remain refused. No new native source witness is claimed until fresh qualification.
