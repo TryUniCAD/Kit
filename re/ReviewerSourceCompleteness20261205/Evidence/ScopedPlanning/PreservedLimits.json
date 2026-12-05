@@ -1,0 +1,27 @@
+{
+  "SourceRevision": "2833bc3f4650bdb9a8f0a7a8ae681414e6db6c93",
+  "BaseRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+  "ReviewBudgetCents": 120,
+  "DailyBudgetCents": 10000,
+  "ReasoningEffort": "low",
+  "ServiceTier": "default",
+  "ExecutionSeconds": 600,
+  "MaxTotalAttempts": 2,
+  "AdaptiveExcerptBytes": 36000,
+  "InlinePlanningBytes": 512000,
+  "InlinePolicyBytes": 200000,
+  "LegacySourceBytes": 160000,
+  "ReaderPageBytes": 65536,
+  "PromptBytes": 830000,
+  "AutomaticTransportRetry": false,
+  "PreservedFiles": {
+    ".agents/skills/standard-pr-practice/ReviewBot.json": "fb97e649b51020e5566e6de45f76e88d0c7e34cfe45f2e064f1e4c8139e77749",
+    ".github/workflows/AccountReview.yml": "a987a3e38f05f74dedd396d8dce7f0a8e4b471840bdfcbe783ba63a7c98f94cd",
+    ".github/scripts/Review/Bundle/Reader.cjs": "6c9b26dd62ac731eb545403d4b24ef99d359d67739145d5c7bda567d43a8d491",
+    ".github/scripts/Review/Bundle/Scoped/ScopeDiff.cjs": "cd334e82b8983a3a09c239c38159b14467e87450f4d99a920f74e8e73fd821e6",
+    ".github/scripts/Review/Bundle/Scoped/ScopePolicy.cjs": "7ca43192199e60270f326ce6ce146197ac35adce4b0defacfd6498472b9efc23",
+    ".github/scripts/Review/Input/ReadSource.py": "b3c987cbd385d56346a64164ae7bce8ac3191b1d5f297f6c7a970fcd94a25179",
+    ".github/scripts/Review/Runtime/DockerFlags.py": "eafa378f65a71d527eea97a3e0ae0699a9b8af05bfc7dc112d4c82e595ebd414"
+  },
+  "AdmissionChange": "A packet with trusted reconstruction and omitted planning inputs may start the existing immutable reader within unchanged prompt/spending limits; approval still requires complete planning input delivery."
+}

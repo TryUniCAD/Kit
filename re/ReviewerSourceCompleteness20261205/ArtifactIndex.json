@@ -1,5 +1,5 @@
 {
-  "source_revision": "950eccd3ac7cbe9be6d227a7ea5d8cc6ca0c8b3e",
+  "source_revision": "2833bc3f4650bdb9a8f0a7a8ae681414e6db6c93",
   "files": {
     "ContinuationSourcePins.json": {
       "sha256": "4b29b02b70b59115e52c1a57a94f19b9590cea1de74d836c422fe7590f14754c",
@@ -53,6 +53,14 @@
       "sha256": "592d4eb6c4f9185cf4ca1a6bbe9e8530b3370d5738de11c8032197367912a576",
       "bytes": 7136
     },
+    "Evidence/ScopedPlanning/PreservedLimits.json": {
+      "sha256": "3b76de375b21918880b1536a0da0c1150163f2b171f57432c90538a165210ae5",
+      "bytes": 1611
+    },
+    "Evidence/ScopedPlanning/ProcessChecks.json": {
+      "sha256": "669c59d8ca44b1009b8d971f6125f6d87a0971751738a28b4eeb8c94884a012a",
+      "bytes": 14095
+    },
     "Evidence/SourceCases.json": {
       "sha256": "616c7d2f9e68e365b10a076a3d161f62375654969125e58eae534d70013f38d3",
       "bytes": 51819
@@ -90,12 +98,16 @@
       "bytes": 822
     },
     "README.md": {
-      "sha256": "63410c155740791c45c698fff5d12f36e9633995a8061d12b7699e31e32b6dc0",
-      "bytes": 2728
+      "sha256": "7a02aba111e92a00a59d6b7e475d92149e35fa5a8eb8dda103a7171086a6d8e5",
+      "bytes": 3174
     },
     "Register.json": {
-      "sha256": "060fcdb6895a0692829a5c44d0a9567bcb0f277015ac222cc72071a322ba7ab6",
-      "bytes": 4668
+      "sha256": "0016ac9259cfe1e05e64cd8906906581c469344ef9197050e8e16779ca7a25a7",
+      "bytes": 5117
+    },
+    "ScopedSourcePins.json": {
+      "sha256": "6c81d4c0f56eba7a489763206c27c9eab18c46e95228b7f528f9cc2cbe1c50cd",
+      "bytes": 32945
     },
     "SourcePins.json": {
       "sha256": "bfb0502a1a38d4837ef608395ce8c9b85047b8bc80a369b5154616e4fadb2d55",
