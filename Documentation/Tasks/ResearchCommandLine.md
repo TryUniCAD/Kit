@@ -316,6 +316,7 @@ To retry a parked native job after its owner restores the application, add `--na
 New SOLIDWORKS runs keep an owned application session open across batches.
 Document close and reopen checks release completed bundles to the separate decoder pool.
 Set `verification_mode` to `fresh_process` in the private host configuration for independent-process evidence.
+For optional CPU/RAM-admitted catalogue groups and overlapping fresh verification, see [catalogue desktop batching](../Changes/Research/Supervisor/Catalogue/CatalogueDesktopBatching.md).
 See [continuous SOLIDWORKS capture](../Changes/Research/Supervisor/Catalogue/ContinuousSolidWorksSession.md) for lifecycle and evidence limits.
 Startup and part opens retry up to three times.
 Inspect the startup receipts, open-attempt log and separate [capture stage timings](../Changes/Research/Supervisor/Catalogue/SolidWorksOpenRetriesAndTiming.md) when a run is slow or cannot open.

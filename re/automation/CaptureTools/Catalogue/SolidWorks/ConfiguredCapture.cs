@@ -115,7 +115,7 @@ public sealed partial class SolidWorksCapture
         Check(phase=="first" || phase=="second", "Configured authoring requires first or second phase");
         var configured=Configuration(configuration);
         var owned=application as ISldWorks;
-        Check(owned!=null && owned.GetDocumentCount()==0, "Configured authoring requires an empty owned application");
+        Check(owned!=null && (DesktopRetain ? owned.GetDocumentCount()==DesktopRetained.Count : owned.GetDocumentCount()==0), "Configured authoring requires an empty owned application");
         var run=new SolidWorksCapture(owned,repo,output);
         run.configuredCase=configured;
         run.configuredParams=(Dictionary<string,object>)configured["parameters"];

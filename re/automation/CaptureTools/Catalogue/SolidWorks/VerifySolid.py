@@ -63,7 +63,11 @@ def VerifySolid(CaseValue, OutputDirectory, *, Routine=False):
         loads((OutputPath / (PhaseName + "-native.json")).read_bytes())
         for PhaseName in ("first", "second")
     ]
-    if not Routine and (
+    Desktop = not Routine and any(Owner.get("exit_method") == "owned_force_stop" for Owner in Owners)
+    if Desktop:
+        from CaptureTools.Catalogue.SolidWorks.VerifyDesktopCatalogue import VerifyDesktopCatalogue
+        VerifyDesktopCatalogue(OutputPath, Report, Owners, Lifetimes)
+    elif not Routine and (
         any(Owner["owned_process_exit_observed"] is not True for Owner in Owners)
         or Owners[0]["pid"] == Owners[1]["pid"]
         or Owners[0]["created"] >= Owners[1]["created"]

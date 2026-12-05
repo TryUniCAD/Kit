@@ -297,6 +297,11 @@ public sealed partial class SolidWorksCapture
     static void Rebuild(IModelDoc2 doc) { Check(doc.ForceRebuild3(false),"Rebuild " + doc.GetTitle()); }
     void Close(IModelDoc2 doc) {
         string path=doc.GetPathName();
+        if(DesktopRetain && (DesktopAuthorPhase || doc.IsOpenedReadOnly() || StageName=="saved_file_verification")) {
+            Check(!String.IsNullOrEmpty(path),"Retained native document must have a saved identity");
+            DesktopRetained.Add(Path.GetFullPath(path));
+            return;
+        }
         app.CloseDoc(doc.GetTitle());
         if(RoutineReadback) {
             Check(app.GetDocumentCount()==0,"Routine document close retained an open document");
@@ -350,6 +355,23 @@ public sealed partial class SolidWorksCapture
         throw new InvalidOperationException("Open attempts exhausted "+path);
     }
     Dictionary<string,object> Save(IModelDoc2 doc, string path, bool copy)
+    {
+        if(!DesktopRetain) return SaveUnlocked(doc,path,copy);
+        var elapsed=System.Diagnostics.Stopwatch.StartNew();
+        using(var mutex=new System.Threading.Mutex(false,"Local\\KitDesktopAuthorSave-"+DesktopSaveCampaign)) {
+            bool held=false;
+            try {
+                try { held=mutex.WaitOne(45000); }
+                catch(System.Threading.AbandonedMutexException) { held=true; }
+                Check(held,"Desktop catalogue save mutex timed out");
+                double seconds=elapsed.Elapsed.TotalSeconds;
+                var saved=SaveUnlocked(doc,path,copy);
+                saved["save_mutex_wait_seconds"]=seconds;
+                return saved;
+            } finally { if(held) mutex.ReleaseMutex(); }
+        }
+    }
+    Dictionary<string,object> SaveUnlocked(IModelDoc2 doc, string path, bool copy)
     {
         Check(!File.Exists(path),"Capture file already exists " + path);
         int errors=0,warnings=0;
@@ -484,13 +506,21 @@ public sealed partial class SolidWorksCapture
     {
         var path=Path.Combine(repo,"re","solidworks","examples",".SLDPRT","example.SLDPRT");
         object status;
-        var doc=Open(path,out status,true);
+        string pin=Hash(path);
+        var doc=DesktopRetain ? app.GetOpenDocumentByName(path) as IModelDoc2 : null;
+        if(doc!=null) {
+            Check(DesktopRetained.Contains(Path.GetFullPath(path)) && doc.IsOpenedReadOnly()
+                && String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
+                "Retained control identity differs");
+            status=Row("basis","retained_readonly_control","open_call_performed",false);
+        } else doc=Open(path,out status,true);
         try
         {
             Rebuild(doc);
             var row=Measure(doc,label,false);
             Check((int)row["body_count"]>0 && (double)row["volume_mm3"]>0,"Healthy control " + label);
             row["native_sha256"]=Hash(path);
+            Check((string)row["native_sha256"]==pin,"Control bytes changed during measurement");
             row["open_status"]=status;
             Console.WriteLine("Control " + label + " volume " + row["volume_mm3"]);
             return row;
@@ -498,7 +528,7 @@ public sealed partial class SolidWorksCapture
         finally
         {
             // the sole read-only stock control can close without entering the save path
-            if (discard && doc.IsOpenedReadOnly() && app.GetDocumentCount() == 1
+            if (!DesktopRetain && discard && doc.IsOpenedReadOnly() && app.GetDocumentCount() == 1
                 && string.Equals(doc.GetPathName(), path, StringComparison.OrdinalIgnoreCase))
             {
                 app.QuitDoc(doc.GetTitle());

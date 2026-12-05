@@ -12,7 +12,7 @@ from WindowsApi import KERNEL, create_suspended
 
 
 class DesktopProcess:
-    def __init__(self, argv, cwd, *, stdout=None, hold_stdin=False, allow_descendants=False):
+    def __init__(self, argv, cwd, *, stdout=None, hold_stdin=False, allow_descendants=False, environment=None):
         self.job = win32job.CreateJobObject(None, f"Local\\KitDesktop-{secrets.token_hex(24)}")
         if win32api.GetLastError() == 183:
             self.job.Close()
@@ -37,7 +37,7 @@ class DesktopProcess:
             with open(os.devnull, "wb") as sink:
                 output = (stdout if stdout is not None else sink).fileno()
                 info = create_suspended(
-                    argv, cwd, os.environ, output, output, int(self.job), stdin=source, hidden=True
+                    argv, cwd, os.environ if environment is None else environment, output, output, int(self.job), stdin=source, hidden=True
                 )
                 self.handle = info.process
                 self.pid = int(info.pid)

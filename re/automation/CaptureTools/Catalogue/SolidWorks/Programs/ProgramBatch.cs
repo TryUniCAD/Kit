@@ -37,11 +37,11 @@ public sealed partial class SolidWorksCapture
         string Pin=Hash(Manifest);
         var Root=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Manifest));
         var Owned=Application as ISldWorks;
-        Check(Owned!=null && Owned.GetDocumentCount()==0,"Native batch requires an empty owned application");
+        Check(Owned!=null && (DesktopRetain ? Owned.GetDocumentCount()==DesktopRetained.Count : Owned.GetDocumentCount()==0),"Native batch requires an empty owned application");
         foreach(var Case in Array(Root["cases"]).Cast<Dictionary<string,object>>()) {
-            Check(Owned.GetDocumentCount()==0,"Native batch retained a previous case document");
+            Check((DesktopRetain ? Owned.GetDocumentCount()==DesktopRetained.Count : Owned.GetDocumentCount()==0),"Native batch retained a previous case document");
             RunConfigured(Application,Repository,TextValue(Case,"output"),TextValue(Case,"configuration"),Phase);
-            Check(Owned.GetDocumentCount()==0 && Hash(Manifest)==Pin,"Native batch changed ownership or manifest");
+            Check((DesktopRetain ? Owned.GetDocumentCount()==DesktopRetained.Count : Owned.GetDocumentCount()==0) && Hash(Manifest)==Pin,"Native batch changed ownership or manifest");
             SolidOwner.CollectNativeReferences();
         }
     }

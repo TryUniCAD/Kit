@@ -110,9 +110,9 @@ class NativeProfile:
 def workload_key(operation, file_count):
     if operation == "standby" and file_count == 0:
         return operation, 0
-    if operation not in {"author", "edit", "reopen", "measure", "control"} or not 1 <= file_count <= 32:
+    if operation not in {"author", "edit", "reopen", "measure", "control"} or not 1 <= file_count <= 512:
         raise ValueError("invalid native resource workload")
-    return operation, next(size for size in (1, 4, 8, 16, 32) if file_count <= size)
+    return operation, next(size for size in (1, 4, 8, 16, 32, 64, 128, 256, 512) if file_count <= size)
 
 
 def startup_estimates(workload):
