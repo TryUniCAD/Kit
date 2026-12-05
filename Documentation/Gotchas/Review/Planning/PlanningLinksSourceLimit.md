@@ -13,4 +13,4 @@ planning change to reorganize a large source if new structured scope links
 require more room.
 
 See the [review compatibility failure](https://github.com/TryUniCAD/Kit/actions/runs/47452737223/job/145458398240)
-and the [trial grouping claim](../../Maintenance/ConversionBacklog.md#a08h-trialgroupedfreshreopens).
+and the [trial grouping claim](../../../Maintenance/ConversionBacklog.md#a08h-trialgroupedfreshreopens).
