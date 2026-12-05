@@ -6,6 +6,8 @@ from sys import executable as PythonBinary, platform as HostPlatform
 
 from pytest import mark as MarkTests
 
+from tests.Research.Inference.Authoring.SolidWorks.NativeInterop import LoadInterop
+
 # subprocess imports bind the process proof to the exact checkout under verification
 KRepoRoot = FilePath(__file__).resolve().parents[4]
 
@@ -15,6 +17,7 @@ KRepoRoot = FilePath(__file__).resolve().parents[4]
     HostPlatform != "win32", reason="Windows process and named mutex boundary"
 )
 def CheckOpenLog() -> None:
+    LoadInterop()
     Result = RunProcess(
         [
             PythonBinary,

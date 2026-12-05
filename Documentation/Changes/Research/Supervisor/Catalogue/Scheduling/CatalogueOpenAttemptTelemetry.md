@@ -17,6 +17,8 @@ Eight writers preserved 640 Unicode JSON records, the original sentinel, every w
 Separate real-process checks surfaced an external lock error, retained both simultaneous exceptions and refused an unchanged partial record.
 All owned peer exits were confirmed. [Exact compiler and proof source hashes](../../../../../../re/automation/Acceptance/CatalogueOpenLog20261205/ProcessProof.json) are retained.
 The new integration module runs through the existing shared Windows test selection.
+Whole-source compilation requires the registered interop assembly and uses the existing `LoadInterop` capability check.
+A host without that assembly reports the compiler boundary unavailable; it does not establish native acceptance.
 Native reproduction and complete CAD conversion acceptance remain separate.
 
 The mutex ownership and abandoned-owner handling follow the [Microsoft mutex contract](https://learn.microsoft.com/en-us/dotnet/standard/threading/mutexes).
