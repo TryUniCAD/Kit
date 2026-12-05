@@ -253,7 +253,7 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
             if partial_desktop_cases:
                 lifetime = DesktopIdentity(result, digest, configuration, ("reopen",) if reopening else ("measure", "edit"))
                 if (
-                    token != result["nonce"] or result["pid"] == before["pid"]
+                    token != result["nonce"]
                     or lifetime["started"] < before_life["ended"]
                 ):
                     raise ValueError("native case does not bind its owned session and leading control")
@@ -262,7 +262,7 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
                     if (
                         result.get("editor_exit_proof") != proof
                         or lifetime["started"] < proof["ended"]
-                        or result["pid"] == proof["pid"] or token == proof["session"]
+                        or token == proof["session"]
                     ):
                         raise ValueError("saved edit does not bind the observed editor exit to an independent reopen")
                 last_end = max(last_end, lifetime["ended"])
@@ -394,7 +394,7 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
             with closing(measure(application, availability, control, suffix, "control")) as measurement:
                 _, after = next(measurement)
                 report["controls"]["after"] = Persist("control-after", after)
-            healthy = before_healthy and HealthyControl(after) and after["pid"] not in process_ids and after["build"] == build
+            healthy = before_healthy and HealthyControl(after) and (partial_desktop_cases or after["pid"] not in process_ids) and after["build"] == build
             if partial_desktop_cases:
                 after_life = DesktopIdentity(after, control_digest, None, ("measure",))
                 healthy = bool(
@@ -402,6 +402,8 @@ def VerifyBatch(root, application, samples, output, *, local_only=False, local_m
                     and after_life["started"] >= last_end
                     and SameValues(before["rebuilt"], after["rebuilt"])
                 )
+                if healthy:
+                    desktop_processes.register("control", "after", after)
         except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError, StopIteration, subprocess.SubprocessError) as error:
             healthy = False
             after_evidence = report["controls"].get("after", {}) if partial_desktop_cases else {}

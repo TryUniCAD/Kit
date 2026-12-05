@@ -45,3 +45,12 @@ Static checks and revision-specific CI are reported on [PR #432](https://github.
 See the gotchas for [budget stops](../../../Gotchas/Review/Runtime/BudgetStopIsNotVerdict.md), [referenced acceptance evidence](../../../Gotchas/Review/Runtime/ReferencedAcceptanceEvidence.md), [omitted data](../../../Gotchas/Review/Runtime/OmittedAcceptanceData.md), [planning inputs](../../../Gotchas/Review/Runtime/PlanningPacketInputs.md), [legacy encoding](../../../Gotchas/Review/Runtime/LegacyDiffEncoding.md), [large diffs](../../../Gotchas/Review/Runtime/LargeDiffBuffer.md), [description duplication](../../../Gotchas/Review/Runtime/ScopedEvidenceBody.md), and [cancelled outputs](../../../Gotchas/Review/Runtime/CancelledReviewOutputs.md).
 
 [Context replay cost and pinned runtime controls](../../../Gotchas/Review/Runtime/ContextReplayCost.md) records the current budget-stop evidence and one-pass transport configuration.
+
+## Merge sweep confirmation
+
+On 2026-12-05, the verified repository administrator confirmed the existing
+budgeted scoped 5/5 approval policy for the authorized PR 466–510 merge sweep and
+its repair deliveries. Current-head native approval and successful reports from
+every configured reviewer, resolution of all blocking findings, all CI and native
+queue acceptance remain required. This confirms scoped code approval and does not
+claim that excluded source, native CAD acceptance or unmeasured stages were verified.
