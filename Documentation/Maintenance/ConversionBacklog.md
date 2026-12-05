@@ -871,3 +871,13 @@ native timing run. See [trial-grouped verification](../Changes/Research/Encoder/
 The combined source completed 24 native trials in 742.026 seconds. Provisional
 results appeared 139.365 seconds apart, with final results gated by the healthy
 closing control and exact receipts. Current-revision CI and review are pending.
+
+### A08h-DesktopMeasurementReuse
+
+Codex owns campaign-scoped writer input and body-scoped native edge reuse on
+`codex/trial-measurement-reuse`. Delivery is [PR #485](https://github.com/TryUniCAD/Kit/pull/485),
+dependent on [PR #481](https://github.com/TryUniCAD/Kit/pull/481). Verification
+uses the licensed Windows desktop. All 24 trials at `4b62d9eed` passed native
+reopen and receipt verification. The [measurement record](../Changes/Research/Encoder/Desktop/DesktopMeasurementReuse.md)
+gives direct writer parity, tamper refusal, exact geometry and campaign timings.
+The bounded task is checking pending current-head CI and configured review.
