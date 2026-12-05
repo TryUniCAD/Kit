@@ -311,7 +311,7 @@ public sealed partial class SolidWorksCapture
     }
     static void AppendOpenRecord(string directory, string line)
     {
-        string path=Path.GetFullPath(Path.Combine(directory,"open-attempts.jsonl"));
+        string path=Path.Combine(Path.GetFullPath(directory),"open-attempts.jsonl");
         string key;
         using(var hash=SHA256.Create())
             key=BitConverter.ToString(hash.ComputeHash(Utf8.GetBytes(path.ToUpperInvariant()))).Replace("-","");

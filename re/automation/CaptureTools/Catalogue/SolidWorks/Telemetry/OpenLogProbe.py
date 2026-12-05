@@ -3,7 +3,6 @@ import json
 from os import environ
 from pathlib import Path
 from subprocess import run
-from sys import executable
 from tempfile import TemporaryDirectory
 from time import monotonic,sleep
 
@@ -47,7 +46,8 @@ def prove(root):
         data=target.read_bytes()
         assert not data.startswith(b'\xef\xbb\xbf')
         records=[json.loads(line) for line in data.decode('utf-8').splitlines()]
-        assert records.pop(0)=={'sentinel':True}
+        first_record=records.pop(0)
+        assert first_record=={'sentinel':True}
         assert len(records)==640
         assert {(row['producer'],row['ordinal']) for row in records}=={(producer,ordinal) for producer in range(8) for ordinal in range(80)}
         for producer in range(8):

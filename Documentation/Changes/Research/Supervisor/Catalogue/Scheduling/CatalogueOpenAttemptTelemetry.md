@@ -25,3 +25,7 @@ The mutex ownership and abandoned-owner handling follow the [Microsoft mutex con
 The path key covers workers in one Windows session using the same normalized path. External aliases and nonparticipating writers remain outside that contract.
 
 A successful open can lose its pending return when the final telemetry append throws. The emitter now cleans up the identity-checked successful document before propagating that error, preserves cleanup and logging failures together, and avoids repeating failed-open cleanup. The [ownership gotcha](../../../../../Gotchas/Research/Workers/SolidWorks/Scheduling/TelemetryFailureCancelsDocumentReturn.md) records the exact failure path. The current source-PR process proof and configured review must pass again before readiness.
+
+## Stack maintenance
+
+The parent integration preserves full owned cleanup, existing failure aggregation and original telemetry evidence. The log path normalizes its base directory before combining the constant filename. The process probe removes its sentinel outside assertions and drops an unused import. Windows process and native acceptance remain required on the updated revision.
