@@ -1,0 +1,354 @@
+{
+  "files": 12,
+  "kind": "private native archive saved-state comparison; no source payload publication",
+  "native_calls": 0,
+  "reader_modules": {
+    "src/convert/Geometry/Parasolid.py": "13ff22cc11b38faecafdd96bd26b3e00bc6b042898207337e55a3fbbcc7e7c49",
+    "src/convert/Geometry/ReadParaSection.py": "49cceff0dcba01db0a5a48ff2f108e7569f82f7bc722c67648c3d3a76fa5e5a0",
+    "src/convert/adapters/solidworks/Container/Container.py": "dc5603f0ff3c6064edcda09e0ea2bf61ea73e64f4a8c6f8e5becf67f398f0e81"
+  },
+  "rows": [
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "15d201796285169974047c830b48396332ce8ca9acd84051886d52bc1c964ce7",
+      "delta_body_sha256": "1bbcba59074a5c951cab40ee899744c99202a2d0f6ea1d577a4ee067d4e23dc4",
+      "delta_byte_45": 2,
+      "delta_diff_offsets": [],
+      "file": "P01-solidworks-baseline-a.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "412de70888c1b386e0954996ee9377197f00f020942f2b3b3dcab6e7e71167c5"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "15d201796285169974047c830b48396332ce8ca9acd84051886d52bc1c964ce7",
+      "delta_body_sha256": "ffc011274e584aec687e067cad503aeafa06653b2c51800ef9a3dfe8affcd5d9",
+      "delta_byte_45": 3,
+      "delta_diff_offsets": [
+        45
+      ],
+      "file": "P01-solidworks-baseline-b.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "21632dd7414d1e84f24ca3084e8e0fdd36ff9e92ab374add120d8e3d168d75a9"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "15d201796285169974047c830b48396332ce8ca9acd84051886d52bc1c964ce7",
+      "delta_body_sha256": "ffc011274e584aec687e067cad503aeafa06653b2c51800ef9a3dfe8affcd5d9",
+      "delta_byte_45": 3,
+      "delta_diff_offsets": [
+        45
+      ],
+      "file": "P01-solidworks-edit-height_mm-15.4.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "efacb8fc791820c0d0bd9362cb53997061856ef1bf0ef3d6231a99ff3bb8eb22"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "15d201796285169974047c830b48396332ce8ca9acd84051886d52bc1c964ce7",
+      "delta_body_sha256": "ffc011274e584aec687e067cad503aeafa06653b2c51800ef9a3dfe8affcd5d9",
+      "delta_byte_45": 3,
+      "delta_diff_offsets": [
+        45
+      ],
+      "file": "P01-solidworks-edit-width_mm-44.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "a5a257f7f4a9e86b0b13622780e140f0a3560aa2c7835e363a521dae3705adae"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "15d201796285169974047c830b48396332ce8ca9acd84051886d52bc1c964ce7",
+      "delta_body_sha256": "ffc011274e584aec687e067cad503aeafa06653b2c51800ef9a3dfe8affcd5d9",
+      "delta_byte_45": 3,
+      "delta_diff_offsets": [
+        45
+      ],
+      "file": "P01-solidworks-units-inch.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "7f97a5bcdce037f1b459700162159fadff2df66b96f5254033dfdf7ca175973d"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "15d201796285169974047c830b48396332ce8ca9acd84051886d52bc1c964ce7",
+      "delta_body_sha256": "1bbcba59074a5c951cab40ee899744c99202a2d0f6ea1d577a4ee067d4e23dc4",
+      "delta_byte_45": 2,
+      "delta_diff_offsets": [],
+      "file": "P01-solidworks-plane-yz.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "b3569de61a1a5ae933f63f2f97ed0b83e29542616194a59a31528167ee2f1eff"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+      "delta_body_sha256": "1bbcba59074a5c951cab40ee899744c99202a2d0f6ea1d577a4ee067d4e23dc4",
+      "delta_byte_45": 2,
+      "delta_diff_offsets": [],
+      "file": "P01-solidworks-baseline-a.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "56f7a506e845c635b3349c06d581934f1395ac97eb81acea7f886429f8d231cf"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+      "delta_body_sha256": "ffc011274e584aec687e067cad503aeafa06653b2c51800ef9a3dfe8affcd5d9",
+      "delta_byte_45": 3,
+      "delta_diff_offsets": [
+        45
+      ],
+      "file": "P01-solidworks-baseline-b.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "dcb2207886518e06151f707928d52e9471f8b459427659c35ff3fb7f684f0bad"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+      "delta_body_sha256": "ffc011274e584aec687e067cad503aeafa06653b2c51800ef9a3dfe8affcd5d9",
+      "delta_byte_45": 3,
+      "delta_diff_offsets": [
+        45
+      ],
+      "file": "P01-solidworks-edit-height_mm-22.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "a89117cb98c944a1970872f7a120dc3b492dde7195dc3437e6f0952fae92b9da"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+      "delta_body_sha256": "ffc011274e584aec687e067cad503aeafa06653b2c51800ef9a3dfe8affcd5d9",
+      "delta_byte_45": 3,
+      "delta_diff_offsets": [
+        45
+      ],
+      "file": "P01-solidworks-edit-width_mm-44.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "d53633a1d845f9012dd51564ac6190837c2d111167f5c85fefd49180e821f8d8"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+      "delta_body_sha256": "ffc011274e584aec687e067cad503aeafa06653b2c51800ef9a3dfe8affcd5d9",
+      "delta_byte_45": 3,
+      "delta_diff_offsets": [
+        45
+      ],
+      "file": "P01-solidworks-units-inch.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "760f7642adc5eb69bc515f4c228938a3d927eba688645c3d8d8904bc6e0d927b"
+    },
+    {
+      "byte_45_semantics": "unresolved; not used or relaxed by production repair",
+      "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+      "delta_body_sha256": "1bbcba59074a5c951cab40ee899744c99202a2d0f6ea1d577a4ee067d4e23dc4",
+      "delta_byte_45": 2,
+      "delta_diff_offsets": [],
+      "file": "P01-solidworks-plane-yz.SLDPRT",
+      "frames": [
+        {
+          "description": ": TRANSMIT FILE (partition) created by modeller version 3701250",
+          "end": 273,
+          "payload_bytes": 307,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 0
+        },
+        {
+          "description": ": TRANSMIT FILE (deltas) created by modeller version 3701250",
+          "end": 578,
+          "payload_bytes": 411,
+          "schema": "SCH_3701250_37102_13006",
+          "start": 273
+        }
+      ],
+      "part_body_sha256": "ebbb2966e35eb5ed5721182a6540e12644241311e835d63b9e13c13c77477d37",
+      "part_diff_offsets": [],
+      "source_sha256": "21762348d738eac62e7b675d7d7a6ab7dc765f8f18c506c3fe1a634e4b679ca6"
+    }
+  ],
+  "schema": 1,
+  "tool_sha256": "8fd406da2066e327139581d5b39d7a47758b6607493a5d27d4c87fdccff61cef"
+}

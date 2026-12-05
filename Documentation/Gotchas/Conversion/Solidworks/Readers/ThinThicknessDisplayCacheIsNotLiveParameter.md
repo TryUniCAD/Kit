@@ -1,0 +1,7 @@
+# Thin thickness display cache is not the live parameter
+
+A saved thickness display cache can differ from its source-owned live parameter. Eight of the campaign's 40 native thin extrusion archives have D6 live value 0.001 m and display cache zero. The independent `GetWallThickness(false)` result agrees with live D6 in all 40 archives. The affected files are depth/thickness edits. Treating the cache as the parameter would discard real source intent.
+
+Resolve ThinSpec's display through its local feature-dimension handle, dimension and live length parameter. Preserve the parameter identity and saved cache separately. Do not turn a cache mismatch into a guessed zero or infer that the control is inactive. D6 is also absent from the feature's enumerated display dimensions; that absence does not establish its driven state or activity. Isolated D6 edits remain untested.
+
+The [source-bound closure report](../../../../../re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Evidence/Closure.json) records every owner chain and comparison. [The official API](https://help.solidworks.com/2026/english/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.IExtrudeFeatureData2~GetWallThickness.html) distinguishes forward and reverse thickness; it does not require unused controls to return zero. Cap thickness also varies while CapEnds is off and must remain a saved source value.

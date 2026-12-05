@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "tool_sha256": "14fd8e2f9eb33a7f869adf14d536659648861d02969cb7f17fede2a793b47cb6",
+  "manifest_sha256": "743c00227a740226ec052ac9bfdc78aab533dc6fd97b516761862e3675e04097",
+  "checks": [
+    {
+      "mode": "baseline",
+      "exit_code": 0,
+      "output_created": true,
+      "passed": true,
+      "stdout_sha256": "ea166501286fdad23bac4400aeba8cedd9f80ab417a41e5d4f6258a9f9445c07",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "wrong_native_area",
+      "exit_code": 1,
+      "output_created": false,
+      "passed": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "48b95f244d99dc9af4b897b827fd20c70d77536752784f7be1f484483b159d3e"
+    },
+    {
+      "mode": "wrong_input_hash",
+      "exit_code": 1,
+      "output_created": false,
+      "passed": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e02b9c976e89df2b983e2729465e63671b37c99c89403ad174fbd337fe9654a9"
+    }
+  ],
+  "native_calls": 0
+}

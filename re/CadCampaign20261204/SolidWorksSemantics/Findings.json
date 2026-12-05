@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "capture_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "reader_base_revision": "32797e732f19658ae9aeb2e5c13068b8864ed8e6",
+  "reader_source_pending_commit": true,
+  "native_inputs": 268,
+  "native_cases": 28,
+  "repaired_archives": 120,
+  "heldout_qualification": "not_established",
+  "fully_decoded_features": 0,
+  "fields": [
+    {
+      "subject": "extrusion.primary_end",
+      "location": "moEndSpec_c.getType(0); signed i32 field f0c",
+      "encoding": "i32 little endian native end code6",
+      "meaning": "full-depth midplane extrusion",
+      "authored_or_derived": "authored",
+      "label": "confirmed",
+      "evidence": [
+        "re/solidworks/records/Serialize.md#1-moendspec_c--confirmed",
+        "re/solidworks/records/Answers.md#q4--the-moendspec_c-swendconditions_e-handling",
+        "Evidence/RepairedIntent.json"
+      ],
+      "native_archive_checks": 40,
+      "broader_qualification": "same-family heldout and native emitted-file acceptance open"
+    },
+    {
+      "subject": "extrusion.start_offset",
+      "location": "moEndSpec_c.f140 points to moFromEndSpec_c; raw t5 then owned display and directioni32",
+      "encoding": "class-owned display length parameter binary64 little endian metres; raw t5 normalizes to API3",
+      "meaning": "signed start offset independent of forward direction",
+      "authored_or_derived": "authored",
+      "label": "confirmed",
+      "evidence": [
+        "re/solidworks/records/Serialize.md#2-mofromendspec_c--confirmed",
+        "src/convert/adapters/solidworks/Resolved/Scope/BossExtent.py",
+        "Evidence/RepairedIntent.json"
+      ],
+      "native_archive_checks": 80,
+      "broader_qualification": "only rawt5 exercised; rawt3, rawt4 and other start branches remain unqualified"
+    },
+    {
+      "subject": "extrusion.length_owner",
+      "location": "moEndSpec_c depth display versus moFromEndSpec_c offset display; actual ParallelPlaneDistanceDim_c length parameter owner",
+      "encoding": "binary64 little endian metres, decoded millimetres",
+      "meaning": "forwardD1 and startD19 remain separately driving",
+      "authored_or_derived": "authored",
+      "label": "confirmed",
+      "evidence": [
+        "Evidence/RepairedIntent.json",
+        "NativeTruth.json"
+      ],
+      "native_archive_checks": 80,
+      "refuted_alternative": "first enumerated length is forward depth; offset-start saved rebuilds and edits contradict this"
+    },
+    {
+      "subject": "extrusion.base_operation",
+      "location": "existing complete rectangle terminal first-boss cursor and exact profile/document/atom ownership proof",
+      "encoding": "neutral create projected from closed body context; raw operationcode0 retained",
+      "meaning": "first-body construction",
+      "authored_or_derived": "authored interpretation from feature/body context",
+      "label": "confirmed",
+      "evidence": [
+        "src/convert/adapters/solidworks/Core/BossProjection.py",
+        "Evidence/RepairedIntent.json"
+      ],
+      "native_archive_checks": 120,
+      "refuted_alternative": "raw operationcode0 always means join"
+    }
+  ],
+  "unresolved": [
+    {
+      "domain": "thin extrusion",
+      "archives": 40,
+      "next": "decode the owned thin-wall and forward-depth dimensions without keyword-order selection"
+    },
+    {
+      "domain": "two-direction extrusion",
+      "archives": 30,
+      "next": "decode both-direction end flag, both actual depth displays and each direction code; preserve exact6.825mm instead of rounded keyword6.83"
+    },
+    {
+      "domain": "sketch-only body count",
+      "mismatching_archives": 8,
+      "next": "qualify empty active partition and sketch-only body inference for admittedP01 control shape"
+    },
+    {
+      "domain": "body volume",
+      "unavailable_or_mismatching_archives": 256,
+      "next": "source-owned body topology and independent analytic/kernel measurement; do not infer acceptance from correctly projected intent"
+    },
+    {
+      "domain": "all source records",
+      "archives": 268,
+      "next": "interpret native-only retained records and complete independent source inventory; current$bytes count is not total grammar coverage"
+    }
+  ]
+}

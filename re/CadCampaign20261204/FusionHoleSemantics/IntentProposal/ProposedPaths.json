@@ -1,0 +1,161 @@
+{
+  "actual_composition_notes": [
+    "Current partial hole step is empty native kind with definition None; do not broaden raw FeatureLabels byte-search mapping",
+    "Match actual typed Hole ObjectId through existing FeatureStep.provenance.native_id and claimed HistoryPart before replacing only that step",
+    "Current parameter units are cm/rad and owner IDs already correct; reuse them rather than renormalize every document parameter",
+    "The existing source archive payload can feed unchanged ReadDocument/BuildGraph read-only grammar if needed; verify source SHA, and do not treat successful whole parsing as whole-model qualification",
+    "Do not attach an uncut predecessor as the current result or manufacture OutputBodyIds when current geometry is unsupported",
+    "Existing source-body ownership/selection proofs may use pre-feature planar geometry only; no production re/ imports, no current-cavity fallback or periodic-opcode waiver",
+    "Additional substantive declaration splits require exact extra-path review before edits"
+  ],
+  "existing_source_edits": 3,
+  "forbidden_shared_changes": [
+    "src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py",
+    "src/interchange/Features/FeatureKinds.py",
+    "generic periodic vertex or BRep projection",
+    "global parameter or schema relaxation",
+    "writers",
+    "CAD SDK/runtime dependency"
+  ],
+  "new_source_files": 20,
+  "production_paths": [
+    {
+      "change": "new",
+      "path": "src/interchange/Features/FeatureBoundHole.py",
+      "responsibility": "Explicit bound simple-blind hole definition; mandatory three control IDs, body/support/point selections, physical direction, explicit placement and termination; old HoleFeature unchanged"
+    },
+    {
+      "change": "new",
+      "path": "src/interchange/Features/BoundHoleValues.py",
+      "responsibility": "Resolve linked/owned typed controls using unchanged GetDistParam; validate pose/selection linkage and measured placement/termination branch"
+    },
+    {
+      "change": "modify narrowly",
+      "path": "src/interchange/__init__.py",
+      "responsibility": "Exact BoundHole import and RegisterTypes entry following existing BoundScale/BoundMove serialization registration"
+    },
+    {
+      "change": "modify narrowly",
+      "path": "src/interchange/document/Validation/BoundDefErrors.py",
+      "responsibility": "Explicit BoundHole validation dispatch and label, without relaxing any existing definition"
+    },
+    {
+      "change": "modify narrowly",
+      "path": "src/convert/Formats/Fusion/DocumentRead.py",
+      "responsibility": "One partial-intent composition call in FinishFusionDoc; no strict ProjectVendor edit"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleProject.py",
+      "responsibility": "Terminal exact-owned-hole eligibility and partial diagnostic boundary; retain original document on unsupported intent; keep verified intent independent of unrelated body failure"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/ReadHoleIntent.py",
+      "responsibility": "Compose only fully checked intent into owner-matched existing FeatureStep: name, KHole, KCut, explicit BoundHole and selections"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleIntentProof.py",
+      "responsibility": "Shared immutable source-derived proof of parameter, pose and historical selection identities; not a fixture table"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/ReadHoleParams.py",
+      "responsibility": "Complete reciprocal diameter/depth/tip model-user bindings and live tool input stamps; retain exact native units and values"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/ReadHolePlace.py",
+      "responsibility": "Strict observed origin/vector/support frame and flag combination, actual point and physical drilling direction; actual association proof required"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/ReadHoleSupport.py",
+      "responsibility": "Resolve selected source support from complete exact body and face recipe ownership, not a coordinate or cached-ID lookup"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleSourceOwner.py",
+      "responsibility": "Component/fragment/history/serializer/DCBody/Body/seed/state closure in actual source archive"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleSourceTags.py",
+      "responsibility": "Complete selected body/face tag attribute-chain ownership and reciprocal operation naming"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleFaceRecipe.py",
+      "responsibility": "Consume complete typed BodyRecipe/BoundFaceRecipe operand tables and nested edge-face adjacency without unconsumed tags"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleSourceFace.py",
+      "responsibility": "Resolve actual predecessor journal aliases and directed planar face/perimeter/frame through unchanged typed geometry readers"
+    },
+    {
+      "change": "new",
+      "path": "src/interchange/Features/HoleSelectionValues.py",
+      "responsibility": "Substantive historical body/support/point role, shared source state and lineage validation"
+    },
+    {
+      "change": "new",
+      "path": "src/interchange/Features/HolePoseValues.py",
+      "responsibility": "Substantive typed source support frame, selected point and physical drilling direction validation"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/SelectHole.py",
+      "responsibility": "Exact three active owned source history nodes and graph selection"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleOwnerTags.py",
+      "responsibility": "Reciprocal predecessor attribute-chain source owner and tag consumption"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleRecipeFace.py",
+      "responsibility": "Complete face recipe operand table consumption and provenance"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleEdgeRecipe.py",
+      "responsibility": "Complete edge adjacency and endpoint recipe identity"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/HoleVertexRecipe.py",
+      "responsibility": "Complete vertex recipe incidence and identity"
+    },
+    {
+      "change": "new",
+      "path": "src/convert/Formats/Fusion/Holes/CheckHoleInputs.py",
+      "responsibility": "Exact ten child inputs and five reciprocal current predecessor health stamps"
+    }
+  ],
+  "schema": 1,
+  "source_path_count": 23,
+  "stage": "partial native Hole intent; no current body or strict auxiliary admission",
+  "status": "AUTHORIZED IMPLEMENTATION; focused later path approvals retained",
+  "test_paths": [
+    {
+      "path": "tests/Convert/Api/HoleIntentTests.py",
+      "responsibility": "Three genuine archives at public partial SDK boundary: bound controls, exact IDs/dependencies/units, selected source/support/point, pose, typed JSON roundtrip, retained diagnostics/body absence and writer refusal"
+    },
+    {
+      "path": "tests/Convert/Api/Fusion/HoleIntent/HoleArchive.py",
+      "responsibility": "Typed real-archive contradictory variants with matching regenerated design bulk/metadata and unchanged unrelated members/input hashes"
+    },
+    {
+      "path": "tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py",
+      "responsibility": "Actual strict CLI refusal and explicit research-partial receipt/marker boundary; malformed intent refuses or stays diagnostic, no apparently qualified output"
+    },
+    {
+      "path": "tests/Interchange/Document/DocumentTests.py",
+      "responsibility": "Exact exhaustive registry expectation for BoundHole, preserving approved ThinExtrude BoundMove OffsetPlane peer additions in live checkout; explicit isolated stage bytes omit only OffsetPlane"
+    }
+  ],
+  "tests_use_existing_complete_suite_and_merge_queue": true
+}
