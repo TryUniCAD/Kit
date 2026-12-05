@@ -6,14 +6,24 @@ from importlib import import_module as ImportModule
 from pathlib import Path as FilePath
 from threading import Event as PeerEvent
 from types import SimpleNamespace
-from typing import cast as CastValue
+from typing import Protocol, cast as CastValue
 
 from pytest import MonkeyPatch, mark as MarkTests
 
 
+# the imported fixture returns owned process evidence for the requested native group
+class PeerFixture(Protocol):
+
+    # the fixture receives saved input paths and returns the group observation
+    def __call__(
+        self, Request: dict[str, object], **Options: Sequence[FilePath]
+    ) -> tuple[FilePath, dict[str, object]]:
+        raise TypeError("disposable fixture must provide an owned process observation")
+
+
 # disposable editor groups preserve distinct trial source identities
 def PrepareTrials(RootPath: FilePath) -> list[dict[str, object]]:
-    Samples = []
+    Samples: list[dict[str, object]] = []
     for Index in range(4):
         Source = RootPath / f"Input{Index}.SLDPRT"
         Archive = Source.name.encode("ascii")
@@ -36,9 +46,7 @@ def GatedPeers(
 ) -> SimpleNamespace:
     Fixture = ImportModule("Acceptance.DesktopReaderWriter20261205.TrialCohortProcess")
     Session = Fixture.FixtureSession(RootPath)
-    RunFixture = CastValue(
-        Callable[..., tuple[FilePath, dict[str, object]]], Session.run
-    )
+    RunFixture = CastValue(PeerFixture, Session.run)
 
     # the fixture starts and joins its own real disposable process for each group
     def RunGroup(
@@ -80,7 +88,10 @@ def CheckHandoff(TmpPath: FilePath, RejectLate: bool) -> None:
         ClosedAt.append(tuple(Milestones))
 
     with MonkeyPatch.context() as Patcher:
-        Patcher.syspath_prepend(str(RepoRoot / "re/automation"))
+        AddSourcePath = CastValue(
+            Callable[[str], None], getattr(Patcher, "syspath_prepend")
+        )
+        AddSourcePath(str(RepoRoot / "re/automation"))
         Desktop = ImportModule("EncoderRoundTrip.DesktopReopens")
         _ = Desktop.prepare_reopens(
             GatedPeers(TmpPath, PeerEvent(), RejectLate),
