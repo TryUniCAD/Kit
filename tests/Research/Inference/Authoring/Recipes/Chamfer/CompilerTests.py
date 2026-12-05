@@ -12,7 +12,7 @@ from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
-# the actual interop compiler validates the angle-distance program without starting any native application
+# the actual interop compiler validates the angle distance program without starting any native application
 def CheckChamfer(TmpPath: FilePath) -> None:
     Compiled = RunProbe(
         TmpPath,
