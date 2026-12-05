@@ -31,7 +31,7 @@ feature tree, typed circular symmetric fillet, unique semantic edge endpoints,
 radius owner, and actual unit/propagation flags. Inch display and tangent-off
 variants are included. Independent square-minus-quarter-disc moments agree with
 all measured volumes/centroids/bounds: maximum volume error was
-`2.7284841053187847e-12` mm³ and centroid error `7.105427357601002e-15` mm.
+`2.7284841053187847e-12` mmÂ³ and centroid error `7.105427357601002e-15` mm.
 These are numerical comparison observations, not accuracy or performance claims.
 
 The audit hashes all 20 original archives, all five published artifacts, all
