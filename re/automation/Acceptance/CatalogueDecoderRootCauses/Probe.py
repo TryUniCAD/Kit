@@ -5,6 +5,10 @@ from Census import ROOT,read_corpus,record,summarize
 from Artifacts import Artifacts
 from InferenceGrid.Authoring.ReadNative import ReadBundle
 from InferenceGrid.Authoring.ReadNativeEvidence import BindNativeEvidence
+sys.path.insert(0,str(ROOT/'src'))
+from convert.adapters.solidworks.Core.Adapter import SemanticShaTwo
+from interchange import CadDocument
+
 
 def build_inputs(corpora,output):
     inputs=[];rawdir=output/'Archives';rawdir.mkdir();seen=set()
@@ -32,7 +36,14 @@ def check_outputs(inputs,before,after):
             attrs=feature.get('attributes',{})
             if attrs.get('end_condition')=='native:None' and attrs.get('termination_code') is None and feature.get('definition',{}).get('$type')=='ChamferFeature':
                 del attrs['end_condition'];paths.append(f'/feature_timeline/$tuple/{index}/attributes/end_condition')
-        assert expected==second,source['key'];oldissues={json.dumps(x,sort_keys=True) for x in old['unresolved']};newissues={json.dumps(x,sort_keys=True) for x in new['unresolved']};drops={json.dumps({'path':p,'reason':'uninterpreted_native_code','value':'native:None'},sort_keys=True) for p in paths};assert oldissues-newissues==drops,(source['key'],oldissues-newissues,drops);assert not newissues-oldissues;assert new['report']['portable_complete'] is False and new['report']['status']=='unresolved';assert new['report']['native_source_evidence']==old['report']['native_source_evidence'];row={'key':source['key'],'source_sha256':source['source_sha256'],'before_neutral_sha256':old['neutral_sha256'],'after_neutral_sha256':new['neutral_sha256'],'removed_only_manufactured_metadata_paths':paths,'unresolved_before':len(old['unresolved']),'unresolved_after':len(new['unresolved']),'all_other_document_fields_identical':True,'native_comparisons_identical':True}
+        hashkey='solidworks_source_semantic_sha256'
+        oldhash=SemanticShaTwo(CadDocument.from_json(json.dumps(first)))
+        newhash=SemanticShaTwo(CadDocument.from_json(json.dumps(second)))
+        expectedhash=SemanticShaTwo(CadDocument.from_json(json.dumps(expected)))
+        assert first['metadata'][hashkey]==oldhash,('baseline semantic fingerprint',source['key'])
+        assert second['metadata'][hashkey]==newhash==expectedhash,('candidate semantic fingerprint',source['key'])
+        expected['metadata'][hashkey]=expectedhash
+        assert expected==second,source['key'];oldissues={json.dumps(x,sort_keys=True) for x in old['unresolved']};newissues={json.dumps(x,sort_keys=True) for x in new['unresolved']};drops={json.dumps({'path':p,'reason':'uninterpreted_native_code','value':'native:None'},sort_keys=True) for p in paths};assert oldissues-newissues==drops,(source['key'],oldissues-newissues,drops);assert not newissues-oldissues;assert new['report']['portable_complete'] is False and new['report']['status']=='unresolved';assert new['report']['native_source_evidence']==old['report']['native_source_evidence'];row={'key':source['key'],'source_sha256':source['source_sha256'],'before_neutral_sha256':old['neutral_sha256'],'after_neutral_sha256':new['neutral_sha256'],'removed_only_manufactured_metadata_paths':paths,'unresolved_before':len(old['unresolved']),'unresolved_after':len(new['unresolved']),'all_other_document_fields_identical':True,'native_comparisons_identical':True,'canonical_semantic_fingerprint':{'before':oldhash,'after':newhash,'expected_from_only_metadata_repair':expectedhash}}
         if paths:fixed.append(row)
         else:unchanged.append(row)
         if source['run']=='ContinuousCatalogue20261205':
