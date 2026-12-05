@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: MIT
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import executable as PythonBinary, platform as PlatformName
