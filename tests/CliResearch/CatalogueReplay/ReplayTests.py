@@ -18,14 +18,14 @@ def CheckReplay(TmpPath: FilePath, Fault: str) -> None:
     CapturePath = TmpPath / "Capture"
     ReplayPath = TmpPath / "Replay"
     InputPath = CapturePath / "CatalogueResult.json"
-    Mode = {"routine": "document_reopen", "missing_mode": "missing_mode"}.get(
+    FixtureMode = {"routine": "document_reopen", "missing_mode": "missing_mode"}.get(
         Fault, "fresh_process"
     )
     Setup = ReadJson(
         RunPipeline(
             RootPath / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py",
             CapturePath,
-            Mode,
+            FixtureMode,
         )
     )
     Original = InputPath.read_bytes()
