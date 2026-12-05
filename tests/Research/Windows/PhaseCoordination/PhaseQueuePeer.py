@@ -8,9 +8,11 @@ from time import monotonic as ClockTime, sleep as PausePeer
 
 # a disposable acknowledged peer supplies real process readiness and exit
 def RunPeer() -> int:
-    ReadyPath = FilePath(Arguments[1])
-    _ = ReadyPath.write_text(str(GetPid()), encoding="ascii")
-    GatePath = FilePath(Arguments[2]) if Arguments[2] else None
+    ReadyPath = FilePath.cwd() / FilePath(Arguments[1]).name
+    MarkerPath = ReadyPath.with_suffix(".tmp")
+    _ = MarkerPath.write_text(str(GetPid()), encoding="ascii")
+    _ = MarkerPath.replace(ReadyPath)
+    GatePath = FilePath.cwd() / FilePath(Arguments[2]).name if Arguments[2] else None
     Deadline = ClockTime() + 20
     while GatePath is not None and not GatePath.exists():
         if ClockTime() >= Deadline:

@@ -39,6 +39,19 @@ def SealCapture(ledger, root, job):
         ledger.objects.verify(pin)
     accepted = read_record(ledger.objects.path(row["result"]))
     records = accepted["result"]["records"]
+    validator = SourceFingerprint(root, "native_validator")
+    capture_pins = {item["path"]: item["sha256"] for item in records["source_pins"]}
+    dependencies = [
+        item
+        for item in validator["files"]
+        if item["path"] != "re/automation/FailureRecovery/Fingerprints.py"
+    ]
+    if len(capture_pins) != len(records["source_pins"]) or any(
+        capture_pins.get(item["path"]) != item["sha256"] for item in dependencies
+    ):
+        raise ValueError(
+            "canonical native validator, specification or control differs from captured source pins"
+        )
     cases = [
         value
         for value in records["cases"].values()
@@ -75,7 +88,7 @@ def SealCapture(ledger, root, job):
         if ledger.objects.verify(item["sha256"]) != item["size_bytes"]:
             raise ValueError("native capture artifact size differs")
     seal = {
-        "schema": 1,
+        "schema": 2,
         "capture_job": dependency,
         "capture_result": row["result"],
         "capture_receipt": row["receipt"],
@@ -86,7 +99,8 @@ def SealCapture(ledger, root, job):
         "bundle_sha256": accepted["output_artifacts"][bundle["artifact"]]["sha256"],
         "directory": str(directory),
         "tree": before,
-        "validator": SourceFingerprint(root, "native_validator"),
+        "validator": validator,
+        "capture_validator_pins": dependencies,
         "qualified_report_sha256": digest(verified),
         "case": selected["case"],
         "state": "native_qualified",
@@ -110,6 +124,10 @@ def SealCapture(ledger, root, job):
 def CheckSeal(root, store, pin, packet):
     store.objects.verify(pin)
     seal = read_record(store.objects.path(pin))
+    if seal.get("schema") != 2:
+        raise ValueError(
+            "native capture seal predates captured validator-source binding"
+        )
     inputs = packet["inputs"]
     expected = {
         "native.accepted": seal["capture_result"],

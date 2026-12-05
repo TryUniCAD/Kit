@@ -5,36 +5,29 @@ from json import dumps as EncodeJson, loads as DecodeJson
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import argv as Arguments, executable as PythonBinary, path as ModulePaths
-from typing import Any as AnyValue
 
-# the process imports the actual checkout SDK rather than an installed reader
+# the process imports the actual checkout sdk rather than an installed reader
 KRepoRoot = FilePath(__file__).resolve().parents[4]
 
 
 # corrupted immutable cache objects must fail before any cached decode can be reused
-def InspectCorrupt(
-    Recovery: AnyValue, Cache: AnyValue, Content: bytes, NameValue: str
-) -> bool:
-    Saved = Recovery.db.execute(
-        "SELECT artifact FROM failure_cache WHERE stage='public_decode_document'"
-    ).fetchone()[0]
-    _ = Recovery.objects.path(Saved).write_bytes(b"corrupt cached metadata")
-    try:
-        Cache.decode(
-            Content,
-            "solidworks",
-            NameValue,
-            None,
-            {"probe": "corrupt"},
-        )
-    except ValueError:
-        Rejected = True
-    else:
-        Rejected = False
-    return Rejected
+def IsCacheBroken(StorePath: FilePath, Content: bytes, NameValue: str) -> bool:
+    RecoveryType = ImportModule("FailureRecovery.Store").RecoveryStore
+    CacheType = ImportModule("FailureRecovery.DecodeCache").DecodeCache
+    with RecoveryType(StorePath) as Recovery:
+        Cache = CacheType(KRepoRoot, Recovery)
+        Saved = Recovery.db.execute(
+            "SELECT artifact FROM failure_cache WHERE stage='public_decode_document'"
+        ).fetchone()[0]
+        _ = Recovery.objects.path(Saved).write_bytes(b"corrupt cached metadata")
+        try:
+            Cache.decode(Content, "solidworks", NameValue, None, {"probe": "corrupt"})
+        except ValueError:
+            return True
+    return False
 
 
-# a fresh process exercises the public reader, immutable artifact store and durable ledger
+# a fresh process exercises the public reader and immutable artifact store with durable ledger
 def RunCacheProbe(StorePath: FilePath) -> None:
     ModulePaths[:0] = [str(KRepoRoot / "re/automation"), str(KRepoRoot / "src")]
     LedgerType = ImportModule("Ledger").Ledger
@@ -44,24 +37,24 @@ def RunCacheProbe(StorePath: FilePath) -> None:
     with LedgerType(StorePath, create=True):
         pass
     with RecoveryType(StorePath) as Recovery:
-        Cold = CacheType(KRepoRoot, Recovery)
-        First, Neutral = Cold.decode(
+        ColdCache = CacheType(KRepoRoot, Recovery)
+        First, Neutral = ColdCache.decode(
             Source.read_bytes(), "solidworks", Source.name, None, {"probe": "first"}
         )
-        Warm = CacheType(KRepoRoot, Recovery)
-        Second, Repeated = Warm.decode(
+        WarmCache = CacheType(KRepoRoot, Recovery)
+        Second, Repeated = WarmCache.decode(
             Source.read_bytes(), "solidworks", Source.name, None, {"probe": "second"}
         )
         assert Neutral == Repeated and First["status"] == Second["status"]
-        assert Warm.stats["public_decode_document"]["hits"] == 1
-        assert Warm.stats["research_evidence"]["hits"] == 1
-        Rejected = InspectCorrupt(Recovery, Warm, Source.read_bytes(), Source.name)
+        assert WarmCache.stats["public_decode_document"]["hits"] == 1
+        assert WarmCache.stats["research_evidence"]["hits"] == 1
+        Rejected = IsCacheBroken(StorePath, Source.read_bytes(), Source.name)
         assert Rejected
         print(
             EncodeJson(
                 {
-                    "cold": Cold.stats,
-                    "warm": Warm.stats,
+                    "cold": ColdCache.stats,
+                    "warm": WarmCache.stats,
                     "status": Second["status"],
                     "corrupt_rejected": Rejected,
                 }
@@ -70,10 +63,10 @@ def RunCacheProbe(StorePath: FilePath) -> None:
         )
 
 
-# the integration runner keeps decoder execution behind a real Python process boundary
-def test_cache_retains_unqualified_documents(tmp_path: FilePath) -> None:
+# the integration runner keeps decoder execution behind a real python process boundary
+def CheckCacheReuse(TmpPath: FilePath) -> None:
     Result = RunProcess(
-        [PythonBinary, "-B", str(FilePath(__file__)), str(tmp_path / "Store")],
+        [PythonBinary, "-B", str(FilePath(__file__)), str(TmpPath / "Store")],
         capture_output=True,
         text=True,
         timeout=120,
@@ -86,13 +79,13 @@ def test_cache_retains_unqualified_documents(tmp_path: FilePath) -> None:
 
 
 # the ordinary controller entry point owns initialization and exposes the cluster queue
-def test_controller_exposes_failure_queue(tmp_path: FilePath) -> None:
+def CheckQueueView(TmpPath: FilePath) -> None:
     Command = [
         PythonBinary,
         "-B",
         str(KRepoRoot / "re/automation/Controller.py"),
         "--store",
-        str(tmp_path / "Store"),
+        str(TmpPath / "Store"),
     ]
     Initialized = RunProcess(
         [*Command, "init"], capture_output=True, text=True, timeout=30, check=False
