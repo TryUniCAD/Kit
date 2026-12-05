@@ -631,6 +631,142 @@
       "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
       "TaskId": "Replay20261204",
       "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Boundary": "Continuation of the existing root claim only; no Stephen316 scope transfer or completion inferred",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Boundary": "Continuation of the existing root claim only; no Stephen316 scope transfer or completion inferred",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Boundary": "Continuation of the existing root claim only; no Stephen316 scope transfer or completion inferred",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Boundary": "Continuation of the existing root claim only; no Stephen316 scope transfer or completion inferred",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Boundary": "Continuation of the existing root claim only; no Stephen316 scope transfer or completion inferred",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Boundary": "Continuation of the existing root claim only; no Stephen316 scope transfer or completion inferred",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Boundary": "Continuation of the existing root claim only; no Stephen316 scope transfer or completion inferred",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Boundary": "Continuation of the existing root claim only; no Stephen316 scope transfer or completion inferred",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active",
+          "Revision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

@@ -1605,14 +1605,14 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferCornerTypes | ChamferCornerTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferEdgeSet | ChamferEdgeSet | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferEdgeSets | ChamferEdgeSets | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferFeature | ChamferFeature | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferFeature | ChamferFeature | CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferFeatureInput | ChamferFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferFeatures | ChamferFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChordLengthFilletEdgeSet | ChordLengthFilletEdgeSet | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChordLengthFilletEdgeSetInput | ChordLengthFilletEdgeSetInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternConstraint | CircularPatternConstraint | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternConstraintInput | CircularPatternConstraintInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeature | CircularPatternFeature | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeature | CircularPatternFeature | CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeatureInput | CircularPatternFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeatures | CircularPatternFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ClearanceHoleDataQuery | ClearanceHoleDataQuery | Unmapped — check current claims |
@@ -1945,7 +1945,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HemFeatureInput | HemFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HemFeatures | HemFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleEdgePositions | HoleEdgePositions | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeature | HoleFeature | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeature | HoleFeature | CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeatureInput | HoleFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeatures | HoleFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HolePositionDefinition | HolePositionDefinition | Unmapped — check current claims |
@@ -2086,7 +2086,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MinimumRadiusAnalyses | MinimumRadiusAnalyses | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MinimumRadiusAnalysis | MinimumRadiusAnalysis | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MinimumRadiusAnalysisInput | MinimumRadiusAnalysisInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeature | MirrorFeature | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeature | MirrorFeature | CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeatureInput | MirrorFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeatures | MirrorFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ModelParameter | ModelParameter | Unmapped — check current claims |
@@ -2094,7 +2094,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MotionLink | MotionLink | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MotionLinkInput | MotionLinkInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MotionLinks | MotionLinks | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeature | MoveFeature | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeature | MoveFeature | CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeatureDefinition | MoveFeatureDefinition | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeatureFreeMoveDefinition | MoveFeatureFreeMoveDefinition | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeatureInput | MoveFeatureInput | Unmapped — check current claims |
@@ -2115,7 +2115,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetConstraint | OffsetConstraint | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetConstraintInput | OffsetConstraintInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetCornerTypes | OffsetCornerTypes | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeature | OffsetFacesFeature | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeature | OffsetFacesFeature | CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeatureInput | OffsetFacesFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeatures | OffsetFacesFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFeature | OffsetFeature | Unmapped — check current claims |
@@ -2228,7 +2228,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangleLightShape | RectangleLightShape | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternConstraint | RectangularPatternConstraint | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternConstraintInput | RectangularPatternConstraintInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternFeature | RectangularPatternFeature | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternFeature | RectangularPatternFeature | CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternFeatureInput | RectangularPatternFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternFeatures | RectangularPatternFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RefoldFeature | RefoldFeature | Unmapped — check current claims |
@@ -2285,7 +2285,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.STEPExportOptions | STEPExportOptions | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.STEPFlatPatternExportOptions | STEPFlatPatternExportOptions | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.STLExportOptions | STLExportOptions | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ScaleFeature | ScaleFeature | Unmapped — check current claims |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ScaleFeature | ScaleFeature | CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ScaleFeatureInput | ScaleFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ScaleFeatures | ScaleFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.SceneSettings | SceneSettings | Unmapped — check current claims |
