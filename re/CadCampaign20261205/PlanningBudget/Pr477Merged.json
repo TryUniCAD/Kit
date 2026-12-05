@@ -1,0 +1,36 @@
+{
+  "repository": "TryUniCAD/Kit",
+  "pr": 477,
+  "state": "merged",
+  "head": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
+  "merge_revision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+  "base": "main",
+  "checks": {
+    "passed": 76,
+    "pending": 0,
+    "failed": []
+  },
+  "unresolved_threads": 0,
+  "review": {
+    "id": 6201866511,
+    "user": "unifiedcad[bot]",
+    "user_id": 362345322,
+    "state": "APPROVED",
+    "sha": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
+    "score": 5,
+    "coverage": "scoped excerpts:18of270; one truncated; no broader native or whole-file qualification"
+  },
+  "review_check": {
+    "id": 145617030862,
+    "app_id": 5966452,
+    "conclusion": "success",
+    "head": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805"
+  },
+  "local_process_evidence": "re/CadCaptureDelivery20261204/PlanningBudget/RepairChecks.json",
+  "compile_evidence": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt2/FilteredCompile.json",
+  "exit": "bounded source/process/compile handoff complete",
+  "native_cad_qualification": false,
+  "completed_feature_families": 0,
+  "agent_performed_merge": false,
+  "queue_acceptance_independently_verified": false
+}

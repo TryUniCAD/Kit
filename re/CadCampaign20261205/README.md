@@ -23,3 +23,7 @@ The initial local form test invocation loaded the older aggregate checkout throu
 Local binary tooling cannot currently use REA deep analysis: Hopper is absent and Ghidra provider initialization requires missing developer compiler tools. Static metadata inspection instead ran on THY-PC against a hash-pinned installed library using Capstone 5.0.7 in a task-owned temporary directory. No CAD process, native document or licensed binary was copied or changed.
 
 PR #477 merged at `6a5e4a973b594823b7d55b70c79b07d69ebfa77f`; PR #476 remains a separate reader/data dependency. All feature and parent acceptance obligations remain open.
+
+The final live audit read 5,003 project items, with 50 Stephen316 active items and no exact overlap among the same 35 root claims. `FinalProjectReadback.json` verifies the bounded capture handoff as Done and the parent/continuation/eight Fusion cards as In Progress. No Stephen item or feature Done status changed.
+
+`PlanningBudget/TaskDetails.json` preserves the repeated root narrative removed from canonical planning links. Stable scope keys, stage references, existing dependencies and schedules remain intact. The source-size and complete-input assertions are unchanged; `PlanningBudget/BeforeContextSummary.json` retains the actual pre-repair failure.

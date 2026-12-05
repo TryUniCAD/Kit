@@ -10,9 +10,9 @@
     "A14"
   ],
   "Source": "re/CadCampaign20261204/README.md",
-  "Branch": "feat/cad-capture-controller-20261204",
+  "Branch": "feat/cad-scope-completion-20261205",
   "Exit": "Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR",
-  "Blocker": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
+  "Blocker": "Complete feature domains, unused holdouts, ACT tail meanings, writers and native output acceptance remain open",
   "ExternalResource": "No native experiments authorized. Root withdrew all native dispatch; another batch held the shared oracle mutex at21:42:49UTC. Native history is retained; no additional native experiment is implied by these PRs.",
   "SelectedFeatureScopes": [
     "sw:family:sketchlines:corner-rectangle",
@@ -161,7 +161,7 @@
   },
   "StrictSourceFilesDecoded": 2,
   "NativeControlOutcomes": "Two historical control/source files decoded strictly; both API control pairs healthy but complete candidate qualification failed. These files count as zero completed board features.",
-  "ExecutionState": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
+  "ExecutionState": "35 existing claims remain In Progress;0completefamilies. PR477 merged; PR476 open and approved. Four controlled body tracking graphs decoded; nineteen existing form-state types registered; seven archive integration and111compatibility checks passed; native dispatch fenced.",
   "IntegratedBuilderSourceRevision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
   "FusionPilot": {
     "scopes": [
@@ -424,6 +424,11 @@
           }
         }
       }
+    },
+    {
+      "SourceRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+      "ExecutionState": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
+      "Branch": "feat/cad-capture-controller-20261204"
     }
   ],
   "FusionRecovery": {
@@ -1023,7 +1028,9 @@
       "base": "734bdc6c3236733cab1feb4538a53979e1f9902f",
       "qualification": "owned capture/controller and compile evidence only; no new native qualification",
       "current_known_local_head": "e2b8aabffaaea1502e187408da8370f407a90ddd",
-      "current_verified_head": "e2b8aabffaaea1502e187408da8370f407a90ddd"
+      "current_verified_head": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
+      "state": "merged",
+      "merge_revision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f"
     }
   },
   "InitialCampaignBaseRevision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
@@ -1056,5 +1063,13 @@
       }
     }
   ],
-  "OriginalCampaignBranch": "feat/cad-decoding-campaign-20261204-1144"
+  "OriginalCampaignBranch": "feat/cad-decoding-campaign-20261204-1144",
+  "ActiveContinuation": {
+    "Task": "CadCampaignCompletion20261205",
+    "Source": "re/CadCampaign20261205/Register.json",
+    "Branch": "feat/cad-scope-completion-20261205",
+    "CodeRevision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+    "Evidence": "re/CadCampaign20261205/TrackingGrammar/DecodedOwners.json",
+    "FeaturesCompleted": 0
+  }
 }

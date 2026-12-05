@@ -1,9 +1,9 @@
 {
   "Id": "CadCampaignCaptureDelivery",
   "Name": "Bounded capture/controller companion PR integration",
-  "Status": "checking",
+  "Status": "complete",
   "Owner": "jdharcourt",
-  "Agent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
   "Runner": "OpenAI",
   "Source": "re/CadCampaign20261204/DeliveryPreparation/ProposalManifest.json",
   "Branch": "feat/cad-capture-controller-20261204",
@@ -12,7 +12,7 @@
   ],
   "Scope": "Exact capture_controller partition only, fresh-main integration; root retains orchestration/planning and all publication",
   "ExternalResource": "None; no CAD/native dispatch authorized",
-  "DeliveryPR": null,
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
   "Exit": "Coherent capture-tool source closure on freshly verified main, preserved main contour instrumentation, relevant process/compile checks, concrete root handoff; no broader native qualification",
   "Worktree": "/private/tmp/KitCadCaptureDelivery20261204",
   "BaseRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
@@ -20,10 +20,6 @@
   "ProjectSynchronization": "root-owned",
   "TestedSource": "AcceptedPaths.json",
   "Evidence": "ProcessChecks.json",
-  "Blockers": [
-    "root candidate commit required before canonical reference committed-source checks",
-    "automatic approval rejected PC source transfer and compile; pack untransferred and unexecuted"
-  ],
   "CompletedFeatures": 0,
   "NativeCalls": 0,
   "SourceGuard": "unchanged",
@@ -32,15 +28,15 @@
     "Owner": "jdharcourt",
     "Agent": "T3 Code Codex PR477 implementation sub-agent for root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
     "Runner": "OpenAI",
-    "Status": "checking",
+    "Status": "complete",
     "Scope": "PR477 planning input and evidence-only thread disposition; no CAD actions or new decoding claim",
     "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
-    "ObservedHead": "7f90db6a8a2b1c518efc3319dae826159f13ca44",
+    "ObservedHead": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
     "BaseRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
     "Evidence": "re/CadCaptureDelivery20261204/PlanningBudget",
     "CompletedFeatures": 0,
     "Exit": "actual process compatibility passes without relaxed gates, current-head CI and configured approval, addressed native threads; merge-group acceptance deferred",
-    "Remaining": "current-head remote checks and review; live project synchronization remains root-owned and pending for this bounded handoff",
+    "Remaining": "None for this bounded source/process/compile handoff; complete feature/native acceptance remains with root",
     "PriorBlockersDisposition": "previous root-commit and compile restrictions describe historical preparation; committed reference checks and approved compile attempt2 now retain passing bounded evidence",
     "ProductionContext": {
       "Revision": "e3002004a26a7f18302f285f0cf81eade7b4c140",
@@ -49,12 +45,23 @@
       "VerifiedGeneratedReceipts": 2,
       "Evidence": "PlanningBudget/AfterContext.json"
     },
-    "ProjectSynchronization": "live project read through the authenticated repository account returned NOT_FOUND for the recorded project node; private credential remains root-owned; no remote change claimed",
+    "ProjectSynchronization": "verified 11 item readback; bounded capture task Done, parent and eight Fusion claims In Progress; no Stephen item changed",
     "ProcessChecks": {
       "Evidence": "PlanningBudget/RepairChecks.json",
       "Revision": "e3002004a26a7f18302f285f0cf81eade7b4c140",
       "Passed": 75,
       "Failed": 0
     }
-  }
+  },
+  "HistoricalBlockers": [
+    "root candidate commit required before canonical reference committed-source checks",
+    "automatic approval rejected PC source transfer and compile; pack untransferred and unexecuted"
+  ],
+  "Blockers": [],
+  "AcceptedRevision": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
+  "MergeRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+  "CompletionEvidence": "re/CadCampaign20261205/PlanningBudget/Pr477Merged.json",
+  "HistoricalAgent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "ProjectCompletionEvidence": "re/CadCampaign20261205/FinalProjectReadback.json",
+  "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOqv0I"
 }

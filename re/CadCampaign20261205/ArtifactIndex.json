@@ -1,9 +1,14 @@
 {
   "artifacts": [
     {
+      "file": "FinalProjectReadback.json",
+      "sha256": "4cbc1cc7a527ec69a9a2f23c3a9cb6969fd484ce2c2c8a11f395f876b0cda493",
+      "bytes": 3342
+    },
+    {
       "file": "Ownership.json",
-      "sha256": "a04fce71f60511226228d38626a8c5a9dbbef3a89d57f03d0e822e9819ce5366",
-      "bytes": 38770
+      "sha256": "58884c18e17412fec4698c569c4b02a8b3da9994a97dc17ab3e7b26fd787f508",
+      "bytes": 39117
     },
     {
       "file": "PlaneState/CommandReceipts.json",
@@ -31,14 +36,29 @@
       "bytes": 1317
     },
     {
+      "file": "PlanningBudget/BeforeContextSummary.json",
+      "sha256": "35fb75d089b84824007d2d93343b647acd18622559229561e47a3293f9f70dc3",
+      "bytes": 1066
+    },
+    {
+      "file": "PlanningBudget/Pr477Merged.json",
+      "sha256": "29e486ea12048792ec5a9a21d573a217d1131b1c72794906501044187356e54c",
+      "bytes": 1181
+    },
+    {
+      "file": "PlanningBudget/TaskDetails.json",
+      "sha256": "c65544b988fd593c56c98567975ccf1ccb1644cd776d65827445fd76a21db746",
+      "bytes": 30939
+    },
+    {
       "file": "ProjectReadback.json",
       "sha256": "596f17c6236db26b3595339fd3dac54537af6a8529a83aa95cab94142e4da3cd",
       "bytes": 3331
     },
     {
       "file": "README.md",
-      "sha256": "ffeb233068beb4ae0d81a0bc886bca154127eb2dfaf56194b15683b61a1fbf78",
-      "bytes": 3127
+      "sha256": "b5bf2de2728f03a91e74816d6a329a272935211bcbbcfdee5245d8a9593a8b09",
+      "bytes": 3786
     },
     {
       "file": "Register.json",

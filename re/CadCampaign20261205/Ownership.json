@@ -1026,5 +1026,14 @@
     ],
     "three_dot_changed_paths": [],
     "shared_solidworks_scheduler_reserved": true
+  },
+  "FinalAudit": {
+    "observed_at": "2026-12-05T10:07:57.359448+00:00",
+    "read_items": 5003,
+    "stephen_active_items": 50,
+    "our_claims": 35,
+    "exact_collisions": [],
+    "audit_sha256": "344f34f102ac762a63f86d00697c418a401a9b11e72ae117af71a148ce98e95c",
+    "project_readback": "re/CadCampaign20261205/FinalProjectReadback.json"
   }
 }
