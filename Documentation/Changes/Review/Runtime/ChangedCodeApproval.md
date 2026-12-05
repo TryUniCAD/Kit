@@ -1,10 +1,11 @@
 # Five-point changed-code approval
 
-The 1 December 2026 scoped approval exception is superseded by the current complete-coverage requirement.
-A five-point adaptive verdict cannot approve while required source, policy or generated-input coverage remains incomplete.
-A complete scope-matching assessment and every identity, revision and blocking-finding gate remain required.
-Native acceptance, CI and merge-queue acceptance remain independent.
+The current owner choice preserves qualified five-point adaptive code approval and requires complete planning proof in every mode.
+Source omissions and scope limitations must be disclosed. They do not alone block a completed clean adaptive assessment.
+Exact trusted before-and-after reconstruction and fully supplied, reviewed changed planning inputs remain unconditional requirements.
+Incomplete or stale planning proof blocks approval at every score. Full-source mode retains complete source and policy coverage.
+Immutable identity, revision, blocking findings, native acceptance, CI and merge-queue gates remain unchanged.
 The $1.20 run and $100 daily caps are unchanged.
 
-The [complete source assessment](CompleteSourceAssessment.md) implements this boundary through the existing immutable reader and bounded continuation.
-Historical scoped-approval process results do not establish acceptance of the current rule.
+The [scoped code and planning contract](CompleteSourceAssessment.md) supersedes this PR's earlier whole-source adaptive proposal.
+Historical results retain their original revision meaning; current-head configured review and deployment remain separate.

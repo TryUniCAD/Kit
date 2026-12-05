@@ -224,7 +224,7 @@ flowchart LR
   DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
-  ReviewerSourceCompleteness20261205["ReviewerSourceCompleteness20261205: Complete-source review"]
+  ReviewerSourceCompleteness20261205["ReviewerSourceCompleteness20261205: Scoped review; planning proof"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

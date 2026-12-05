@@ -264,27 +264,26 @@ otherwise block a fully green, conflict-free PR. It never authorizes bypassing
 pending or failed queue acceptance, changing protection settings, or bypassing
 enforced tool approvals. Follow the skill's administrator-requested merge rules.
 
-The owner authorized budget-sized, diff-focused automated reviews on 2026-11-30.
-When trusted `ReviewBot.json` selects `ReviewMode: adaptive-diff`, a completed
-assessment of its declared immutable excerpts is eligible for approval without
-exhaustive whole-file coverage. Publish its scope and limitations explicitly.
-Never represent excluded source as reviewed or claim approval proves bug-free
-code. Preserve actual findings, minimum score, reviewer identity, exact revisions,
-CI, native acceptance and merge-queue gates. Full-source review mode retains its
-existing coverage requirements. The run cap is $1.20; the shared daily cap is $100.
-Fit the scope before execution and reserve final-answer capacity. Adaptive runs
-use low reasoning effort, the default service tier and one pass without source
-browsing or transport retries. Finalize scoped runs with a completed outcome;
-retain valid verdicts and findings and never fabricate approval after an error.
-The daily pool may still refuse admission. On 2026-12-01 the owner further
-specified that a completed 5/5 scoped assessment must approve when it has no
-blocking findings. Review new and changed code; missing or truncated context,
-planning input, references and acceptance evidence remain disclosed limitations
-and do not alone block that scoped code approval. This explicitly supersedes
-complete-source and material-evidence prerequisites for 5/5 adaptive approval
-only. Never certify excluded source, generated reconstruction or native CAD
-acceptance from that approval. Integrity, exact identity and revision validation,
-blocking findings, CI, native acceptance and merge-queue gates remain required.
+The current owner choice preserves qualified scoped adaptive code approval and
+requires complete planning proof in every mode. A completed five-point adaptive
+changed-code assessment without blocking findings may approve with disclosed
+source, excerpt and scope limitations. It does not certify excluded source or
+native acceptance. This supersedes the earlier whole-source adaptive proposal.
+
+Planning proof requires exact trusted before-and-after reconstruction with an
+unchanged generator, current matching base and merge base, unchanged remaining
+dependencies, and fully supplied and reviewed changed planning inputs. Partial,
+stale, unsupported or failed planning proof blocks approval at every score.
+Full-source mode retains complete source and mandatory policy proof.
+
+Use the existing restricted immutable reader for omitted planning snapshots and
+relevant context. At most two attempts share the session, original deadline and
+verified remaining allowance. Do not retry transport failures or read excluded
+code solely to qualify an already completed scoped assessment. Preserve valid
+completed verdicts and findings through later interruption without inventing
+completion or a new allowance. Retain low effort, default service tier, the $1.20
+run cap and $100 shared daily cap, immutable identity and revisions, native
+findings, CI, native acceptance and every merge-queue gate.
 
 ## Deterministic decoding through the CLI
 

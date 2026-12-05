@@ -1,6 +1,6 @@
 {
   "Id": "ReviewerSourceCompleteness20261205",
-  "Name": "Complete immutable review source coverage within existing runtime limits",
+  "Name": "Scoped adaptive code approval with complete trusted planning proof",
   "Status": "checking",
   "Owner": "jdharcourt",
   "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
@@ -10,17 +10,17 @@
   "Area": "Infrastructure",
   "Dependencies": [],
   "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
-  "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
-  "Blocker": "Canonical policy aligned after the prior trusted-policy conflict; current-head process checks, CI, configured complete review/deployment and root-owned queue orchestration remain required",
+  "Exit": "Qualified completed adaptive five-point code approval with disclosed source limits, mandatory exact trusted planning reconstruction and fully supplied/reviewed changed planning inputs in every mode; full-source mode retains full source/policy proof; unchanged budgets and real process evidence",
+  "Blocker": "Latest explicit owner contract implemented; committed-source verification, current-head CI and configured review, protected deployment and root-owned stack/queue acceptance remain required",
   "BaseRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
   "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
   "Scope": [
-    "Existing adaptive review source delivery and supported continuation",
-    "Mandatory policy access through existing source reader",
-    "Approval retains actual complete immutable source coverage requirement",
-    "Real subprocess source/read/turn/report integration checks",
-    "Canonical complete-coverage policy and directly dependent guidance match current user instructions"
+    "Preserved qualified adaptive scoped code approval",
+    "Independent complete planning proof in every mode",
+    "Existing immutable source reader for omitted planning inputs and relevant context",
+    "Same-session bounded continuation and atomic validated finding retention",
+    "Fixed-path security and unchanged reviewer, budget, native and CI/queue gates"
   ],
   "Limits": {
     "ReviewBudgetCents": 120,
@@ -58,19 +58,22 @@
     "PathBoundaryChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PathBoundary/ProcessChecks.json",
     "PreviousConfiguredReview": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/PreviousReview.json",
     "PolicySourcePins": "re/ReviewerSourceCompleteness20261205/PolicySourcePins.json",
-    "PolicyAlignmentChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/ProcessChecks.json"
+    "PolicyAlignmentChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/ProcessChecks.json",
+    "ScopedSourcePins": "re/ReviewerSourceCompleteness20261205/ScopedSourcePins.json",
+    "ScopedPlanningChecks": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/ProcessChecks.json",
+    "ScopedPreservedLimits": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/PreservedLimits.json"
   },
   "Unfinished": [
-    "Protected runtime deployment and actual complete configured review",
-    "Current-head remote CI and native queue acceptance",
-    "PR508 opaque artifact semantic review coverage"
+    "Protected runtime deployment and configured review of selected scoped-code/complete-planning contract",
+    "Current-head remote CI and root-owned merge-group acceptance",
+    "Actual semantic/native qualification of decoding deliveries remains separate"
   ],
   "CompletedFeatures": 0,
-  "SourceRevision": "950eccd3ac7cbe9be6d227a7ea5d8cc6ca0c8b3e",
-  "Verification": "42 process checks passed73.88s with4workers; full10020-test collection passed7.26s; sole-skill smoke, pinned Prettier and planning freshness pass; current-head configured review and CI pending",
-  "Handoff": "PR516 open for review; root owns stack and native project/queue orchestration; this task repairs current-main conflicts and aligns canonical complete-coverage policy",
+  "SourceRevision": "2833bc3f4650bdb9a8f0a7a8ae681414e6db6c93",
+  "Verification": "All63 requested process cases pass at2833 across retained54+1+8 source-bound outcomes; initial sandbox/concurrent failures retained;10021-test collection passes14.30s; Mypy/Pyright/steering17files pass",
+  "Handoff": "Root owns private board synchronization, stack and queue orchestration; this task repairs only PR516 under the latest scoped code and complete planning contract",
   "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
-  "ConfiguredReviewRequests": 1,
+  "ConfiguredReviewRequests": 2,
   "LinksDetails": {
     "Pr508StackMetadata": {
       "OriginalTask": {
@@ -92,6 +95,27 @@
         "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516"
       },
       "Reason": "Preserve complete task metadata under unchanged160000-byte crosslink input cap"
+    },
+    "Pr508ScopedPlanningContract": {
+      "OriginalTask": {
+        "Id": "ReviewerSourceCompleteness20261205",
+        "Name": "Scoped adaptive code approval with complete trusted planning proof",
+        "Status": "checking",
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
+        "Runner": "OpenAI",
+        "Branch": "fix/reviewer-source-completeness-20261205",
+        "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
+        "Area": "Infrastructure",
+        "Dependencies": [],
+        "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
+        "Exit": "Qualified adaptive code approval with explicit source limits and mandatory complete trusted planning reconstruction/input review; full-source mode retains full source/policy proof; unchanged budgets and process evidence",
+        "Blocker": "Latest scoped-code/complete-planning contract implemented; source verification, current-head CI/configured review, deployment and root-owned queue acceptance pending",
+        "Verification": "42 process checks and9913-test collection passed at 79b07b99b651f7ddec0373f016977230a0d2405a",
+        "EvidenceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516"
+      },
+      "Reason": "Retain complete selected-contract metadata under the unchanged planning input cap"
     }
   }
 }

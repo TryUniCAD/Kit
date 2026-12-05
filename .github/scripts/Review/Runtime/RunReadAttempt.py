@@ -23,15 +23,17 @@ def RunReadAttempt(
     Current[Current.index("--name") + 1] += f"-{Attempt}"
     if Session is not None:
         Current[-1:] = ["resume", Session, "-"]
-    IsSuccess = False
     try:
         Session = RunAttempt(Current, Prompt, Timeout, Session, Counts)
-        IsSuccess = True
     finally:
         if Runtime.get("review_mode") == "adaptive-diff" and ReportPath.exists():
-            StoreReadReport(ReportPath, IsSuccess)
+            StoreReadReport(ReportPath)
     Report = JsonTools.loads(ReportPath.read_text())
     IsComplete = Report.get("complete")
+    if Runtime.get("review_mode") == "adaptive-diff":
+        IsComplete = JsonTools.loads(Path("ReviewOutput/Report.json").read_text()).get(
+            "complete"
+        )
     if type(IsComplete) is not bool:
         raise ValueError("Invalid review completion state")
     return Session, ReportPath, IsComplete

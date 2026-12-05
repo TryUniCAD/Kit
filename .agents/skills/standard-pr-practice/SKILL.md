@@ -35,28 +35,38 @@ Attach applicable findings to native diff conversations with code context and re
 P1 and P2 findings block approval; P3 suggestions are advisory and may accompany approval.
 Require concrete evidence for blocking defects rather than optional polish or speculative concerns.
 Coverage, scope, minimum score, identity and revision checks still qualify approval. CI is an independent merge gate and does not block code approval.
-The current complete-coverage requirement supersedes the earlier scoped five-point
-approval exception. In every review mode, approval requires complete actual required
-source and mandatory policy coverage, verified generated inputs, a scope-matching
-semantic assessment and every existing identity, revision and finding gate.
-A score of five, an excerpt, a filename or a hash cannot replace those obligations.
-Missing or truncated required material retains partial coverage and blocks approval.
-Explicitly unclaimed native acceptance and unfinished parent work remain separate.
+The current owner choice preserves scoped adaptive code approval while requiring
+complete planning proof. This supersedes the earlier whole-source adaptive proposal.
+A completed qualified five-point adaptive changed-code assessment without P1/P2
+findings may approve despite excluded source, partial context or scope mismatch.
+Disclose selected-file counts, truncated excerpts and excluded material.
+Do not claim that scoped code approval verifies excluded source or native acceptance.
 
-When `ReviewMode: adaptive-diff` is selected, the bounded initial diff packet
-prioritizes changed code. Use the existing restricted immutable source reader to
-finish required source and policy reads. Permit at most two attempts in the same
-session, original execution deadline and verified remaining allowance.
+Planning proof remains mandatory in every mode and at every score.
+Require exact before-and-after reconstruction with the unchanged trusted generator,
+a current matching trusted base and merge base, unchanged remaining dependencies,
+and fully supplied and reviewed changed planning inputs. Omitted or unread planning
+inputs, stale revisions, unsupported reconstruction and byte mismatches block approval.
+A filename, a hash or a scoped five-point verdict cannot replace that proof.
+Full-source mode retains complete required source and mandatory policy coverage,
+scope matching and its existing score and finding gates.
+
+Use the existing restricted immutable reader for missing planning inputs and relevant
+source context. Permit at most two attempts in the same session, original execution
+deadline and verified remaining allowance. Do not spend a second attempt solely to
+read excluded code after a qualified scoped assessment and complete planning proof.
 Do not retry transport failures, reserve a fresh allowance or execute PR code.
 Use low reasoning effort and the default service tier. The per-run allowance
 remains 120 cents and the shared daily allowance remains 10000 cents, with parallel
 live reservations retained. Keep every configured excerpt, policy and source cap.
 Reserve final-answer and client overhead capacity before execution.
 
-Finalize automation with the actual outcome and preserve validated findings.
-Interrupted execution must not manufacture a complete semantic verdict or approval.
-The daily pool may still refuse admission. Integrity, semantic evidence, native
-acceptance, CI and merge-queue requirements remain independent gates.
+Finalize automation with its actual outcome and preserve validated findings.
+A valid completed qualified verdict survives later budget or transport interruption;
+record that interruption and actual usage without inventing a verdict or new allowance.
+Incomplete or malformed output never manufactures completion or approval.
+The daily pool may still refuse admission. Immutable identity, live revision, native
+findings, native acceptance, CI and merge-queue requirements remain independent gates.
 
 ## Complete coding and quality standards
 

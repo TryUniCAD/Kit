@@ -2,15 +2,15 @@
 
 ## Behavior and configuration
 
-Adaptive diff excerpts prioritize changed code before complete required source and policy assessment. The trusted registry selects `ReviewMode: adaptive-diff`, low reasoning effort and the default service tier. The hard allowance remains 120 cents per run and 10000 cents per UTC day across parallel workers. Live shared reservations remain serialized; the 20-cent target is a goal, not an additional stopping threshold.
+Adaptive diff excerpts define the scoped code assessment; complete planning proof remains mandatory. The trusted registry selects `ReviewMode: adaptive-diff`, low reasoning effort and the default service tier. The hard allowance remains 120 cents per run and 10000 cents per UTC day across parallel workers. Live shared reservations remain serialized; the 20-cent target is a goal, not an additional stopping threshold.
 
-Each review starts with a bounded immutable packet. The existing restricted reader supplies required source and mandatory policy beyond those excerpts. At most one continuation retains the session, original deadline and verified remaining allowance. Transport failures are not retried. Incomplete required coverage cannot approve at any score.
+Each review starts with a bounded immutable packet. The existing restricted reader supplies required source and mandatory policy beyond those excerpts. At most one continuation retains the session, original deadline and verified remaining allowance. Transport failures are not retried. Incomplete planning proof cannot approve at any score; full-source mode also requires complete source and policy coverage.
 
 Before execution the host prices supplied text conservatively by encoded bytes using the retained standard-rate accounting. It reserves one quarter of the allowance for final output and another 32768 weighted units for client overhead. At 120 cents the final-answer reserve is 300000 weighted units, equivalent to 30 cents under that accounting. The prompt is limited to the remaining allocation and at most 830000 encoded bytes. Lowest-ranked diff entries are removed until the packet fits; selected-byte and file counts are recalculated before material-evidence classification. The pinned model's 872000-token context ceiling avoids source-history compaction. These bounds are admission controls, not measured provider billing guarantees.
 
 Authentication, permission, security, workflow and migration paths receive priority. The initial diff selection is at most 36000 encoded bytes at the current allowance. Trusted policies have a separate 200000-byte allowance; complete reconstructed planning inputs have 512000 bytes; referenced evidence has 64000 bytes; the complete description has 20000 JSON-encoded bytes. The final budget fit also applies across those allocations.
 
-A capacity-only selection with no affordable semantic packet finishes without starting the model and records zero model usage. It does not invent an approval. A completed model verdict remains eligible for approval when complete source proof, findings, score, scope, revision and identity checks pass. CI, security checks, native CAD acceptance and merge-group acceptance remain independent gates.
+A capacity-only selection with no affordable semantic packet finishes without starting the model and records zero model usage. It does not invent an approval. A completed model verdict remains eligible for approval when complete planning proof and the applicable source, findings, score, scope, revision and identity checks pass. CI, security checks, native CAD acceptance and merge-group acceptance remain independent gates.
 
 ## Completion and approval
 
@@ -18,11 +18,11 @@ Scoped execution always finalizes a revision-bound outcome. A valid returned ver
 
 A returned report that does not establish completion cannot become an approval merely by changing its completion label. Its findings remain visible and its scope verdict is nonapproving. No missing evidence, low score, blocking defect, integrity failure or stale revision is waived. The spending guard remains as a final safety control; normal execution is sized before it starts. The daily pool may still refuse admission and posts its existing notification.
 
-The published review states selected-file counts and excerpt limitations. It does not claim excluded code was assessed, that the PR is bug-free, or that a native CAD result was qualified. Manifest, scope and prompt hashes bind the delivered packet. Tampered evidence is rejected. Both review modes require the gap-free source receipt validator and every mandatory policy read.
+The published review states selected-file counts and excerpt limitations. It does not claim excluded code was assessed, that the PR is bug-free, or that a native CAD result was qualified. Manifest, scope and prompt hashes bind the delivered packet. Tampered evidence is rejected. Full-source mode requires gap-free required source and policy reads. Adaptive mode requires complete changed planning snapshots, including paged delivery when inline limits omit them.
 
 ## Evidence boundaries
 
-All six trusted policy snapshots are verified before delivery. Missing policy, an advanced target, unavailable required source, or unverified generated views prevent approval. Exact trusted reconstruction must reproduce before and after generated bytes with an unchanged default-branch generator and unchanged remaining dependencies. Its changed inputs must be supplied as complete before-and-after snapshots.
+All six trusted policy snapshots are verified before delivery. An advanced target or unverified planning proof prevents approval in both modes. Missing required source or policy also prevents full-source approval. Exact trusted reconstruction must reproduce before and after generated bytes with an unchanged default-branch generator and unchanged remaining dependencies. Its changed inputs must be supplied as complete before-and-after snapshots.
 
 Omitted or truncated non-source data, configuration and documentation are material regardless of filename keywords. Exact verified generated views and complete supplied planning inputs retain their independent proof paths. Binary source and native CAD evidence cannot qualify through an unrelated text excerpt. Both paths of a rename retain their classification. Header-only patches are outside the assessed scope.
 

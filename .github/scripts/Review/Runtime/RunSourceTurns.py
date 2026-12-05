@@ -26,6 +26,8 @@ def RunSourceTurns(
             Attempt,
         )
         Missing = ReadMissing(Runtime, Deadline)
+        if Runtime.get("review_mode") == "adaptive-diff" and IsComplete:
+            Missing = []
         CurrentRuntime["budget_units"] = ResumeBudget(Runtime, Missing, IsComplete)
         CanContinue = int(str(CurrentRuntime["budget_units"])) > 0
         if (
