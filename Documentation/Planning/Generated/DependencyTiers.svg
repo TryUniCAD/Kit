@@ -366,7 +366,7 @@
 <text x="16" y="4204">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
 <text x="16" y="4218" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="680.0" y="4193" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingPrCodeql: Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification</title></rect>
-<text x="16" y="4240">NormalPrHandoffs · Normal pull request handoffs</text>
+<text x="16" y="4240">NormalPrHandoffs · Normal PR handoffs</text>
 <text x="16" y="4254" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="610.0" y="4229" width="62.0" height="22" rx="2" fill="#9b773f"><title>NormalPrHandoffs: Nine identified PRs read back non-draft; canonical guidance and exact-head CI and configured approval pass; queue acceptance remains deferred without explicit merge authorization</title></rect>
+<rect x="610.0" y="4229" width="62.0" height="22" rx="2" fill="#9b773f"><title>NormalPrHandoffs: See source; CI and approval pending</title></rect>
 </g></svg>

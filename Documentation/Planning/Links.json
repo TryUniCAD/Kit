@@ -2645,21 +2645,13 @@
     },
     {
       "Id": "NormalPrHandoffs",
-      "Name": "Normal pull request handoffs",
+      "Name": "Normal PR handoffs",
       "Status": "checking",
       "Owner": "Stephen316",
-      "Agent": "Codex /root · NormalPrHandoffs",
-      "Runner": "Local Codex",
       "Area": "Project",
       "Dependencies": [],
       "Source": "Documentation/Changes/Policy/NormalPullRequestHandoffs.md",
-      "Branch": "codex/normal-pr-handoffs",
-      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOygMI",
-      "ExternalResource": "No native oracle",
-      "Exit": "Nine identified PRs read back non-draft; canonical guidance and exact-head CI and configured approval pass; queue acceptance remains deferred without explicit merge authorization",
-      "Evidence": "Nine successful authenticated gh pr ready transitions on 2026-12-05; formatting and whitespace checks passed",
-      "Blocker": "Current-head CI and configured approval pending; queue acceptance remains deferred",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/531"
+      "Exit": "See source; CI and approval pending"
     }
   ],
   "Dependencies": {

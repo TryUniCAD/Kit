@@ -39,4 +39,7 @@ All nine states were read back as non-draft.
 The three descriptions that retained draft wording were corrected without removing outstanding gates.
 Prettier 3.6.2 and whitespace checks passed.
 The existing planning generator rebuilt 19 views and its freshness check passed with Python 3.14.6 in UTF-8 mode.
+The initial hosted generated-budget check failed because the new claim exceeded the reviewer input limit.
+Its summary now links this complete record; the formatted planning source is 159950 bytes.
+The [input-budget gotcha](../../Gotchas/Ci/Testing/PlanningClaimInputBudget.md) retains the original failure and correction.
 Remote CI, configured approval, and merge-group acceptance remain separate gates.

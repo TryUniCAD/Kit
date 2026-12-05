@@ -222,7 +222,7 @@ flowchart LR
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
-  NormalPrHandoffs["NormalPrHandoffs: Normal pull request handoffs"]
+  NormalPrHandoffs["NormalPrHandoffs: Normal PR handoffs"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

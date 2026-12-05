@@ -234,6 +234,6 @@
 <text x="610" y="3946" fill="#615c54">active · no date asserted</text>
 <text x="16" y="3980">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
 <text x="610" y="3980" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4014">NormalPrHandoffs · Normal pull request handoffs</text>
+<text x="16" y="4014">NormalPrHandoffs · Normal PR handoffs</text>
 <text x="610" y="4014" fill="#615c54">checking · no date asserted</text>
 </g></svg>
