@@ -3,7 +3,7 @@
 Task `A08c-ChamferAngleDistance` is active, owned by Codex on
 `codex/catalogue-chamfer-builder`, based on ready fillet source
 `f91ee72f2e2eb3576ee28957d1f320ac93016c0b` (PR #492).
-Delivery is a separate normal PR. Dependencies are PR #492's validated semantic
+Delivery is [draft PR #495](https://github.com/TryUniCAD/Kit/pull/495), stacked on PR #492. Dependencies are PR #492's validated semantic
 block-edge selector and written seed, the written `chamfer-angle-distance` recipe,
 the typed chamfer API, shared owned capture lifecycle and an exclusive native window.
 No native action is authorized by this record.

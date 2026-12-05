@@ -1665,3 +1665,5 @@ The [scope, dependencies and exit](../../../re/automation/Acceptance/CatalogueCh
 record the written fixed-45-degree distance-only contract and held native window.
 PR #240's SDK distance modes retain separate ownership. No native, decoder,
 discovery or production acceptance is claimed by this new builder scope.
+
+Delivery update: `A08c-ChamferAngleDistance` is owned by Codex in [draft PR #495](https://github.com/TryUniCAD/Kit/pull/495), stacked on PR #492. The actual compiler/refusal/planner/selector boundary passed 94 checks; exclusive native author/save/edit/restore/reopen/readback remains pending, so qualification-only routing and the provisional domain remain unchanged.

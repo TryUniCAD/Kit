@@ -883,3 +883,5 @@ The [scope, dependencies and evidence](../../re/automation/Acceptance/CatalogueC
 record the written 45-degree distance-only contract and 94-check process pass.
 Native measurement, discovery admission and all product CAD acceptance remain open.
 PR #240's cold SDK equal-/two-distance modes retain separate ownership.
+
+Delivery update: `A08c-ChamferAngleDistance` is owned by Codex in [draft PR #495](https://github.com/TryUniCAD/Kit/pull/495), stacked on PR #492. The actual compiler/refusal/planner/selector boundary passed 94 checks; exclusive native author/save/edit/restore/reopen/readback remains pending, so qualification-only routing and the provisional domain remain unchanged.
