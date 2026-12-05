@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 from InferenceInputs import parse_metadata, read_file
 
 
-def propose(finding, rule, originals):
+def propose(finding, rule, originals, *, environment=None):
     schema = {
         "type": "object", "additionalProperties": False, "required": list(originals),
         "properties": {name: {"type": "string"} for name in originals},
@@ -37,10 +37,13 @@ def propose(finding, rule, originals):
              "--skip-git-repo-check", "--sandbox", "read-only",
              "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
              "--disable", "plugins", "--disable", "multi_agent", "-c", 'web_search="disabled"',
+             "--disable", "hooks", "--disable", "view_image",
+             "-c", "mcp_servers={}", "-c", "project_doc_max_bytes=0",
+             "-c", "skills.include_instructions=false", "-c", "features.code_mode.enabled=false",
              "-c", 'approval_policy="never"', "--model", "gpt-6.2-sol",
              "-c", 'model_reasoning_effort="medium"', "--output-schema", str(schema_file),
              "--output-last-message", str(output), "-"],
-            input=prompt, text=True, cwd=work, timeout=300, check=True,
+            input=prompt, encoding="utf-8", cwd=work, env=environment, timeout=300, check=True,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         return parse_metadata(read_file(output, 512 * 1024))

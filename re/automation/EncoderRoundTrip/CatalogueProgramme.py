@@ -138,6 +138,8 @@ def latest_result(directory, plan_hash):
         result.get(key) != value for key, value in receipt.items() if key != "status"
     ):
         raise ValueError("catalogue programme result differs from its latest sealed receipt")
+    if result.get("repair_waiting") and result["status"] == "blocked":
+        return receipt
     if result["status"] != receipt["status"] and result["status"] not in {"paused", "stopped"}:
         raise ValueError("catalogue programme result has an inconsistent status")
     return result
@@ -198,7 +200,33 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached
     return record
 
 
-def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False):
+def repair_saved_chunk(root, directory, plan, record):
+    profile = plan.get("codex_repair")
+    if not profile or not record or not record.get("catalogue_result_sha256"):
+        return None
+    from GapRepair.Run import process
+    try:
+        result = process(
+            root, directory / record["catalogue_result"], record["catalogue_result_sha256"],
+            profile, directory / "CodexRepair", plan["source_revision"], lambda: requested_action(directory),
+            store=directory / "Catalogue" / "Store",
+        )
+    except InterruptedError:
+        action = requested_action(directory)
+        if action is None:
+            raise
+        state = {**record, "status": "stopped" if action == "stop" else "paused"}
+    else:
+        if result["offline_finished"]:
+            write_private(directory / RESULT, record)
+            return None
+        state = {**record, "status": "blocked", "repair_waiting": True,
+                 "repair_report": str(directory / "CodexRepair" / "Result.json")}
+    write_private(directory / RESULT, state)
+    return state
+
+
+def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None):
     root = Path(root).resolve(strict=True)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
@@ -230,6 +258,8 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                 "arguments": arguments,
                 "invocation_directory": str(Path.cwd()),
             }
+            if repair is not None:
+                plan["codex_repair"] = repair
             write_private(plan_path, plan)
         plan_bytes = plan_path.read_bytes()
         plan = json.loads(plan_bytes)
@@ -238,6 +268,17 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
         plan_hash = sha256(plan_bytes)
         if plan.get("schema") != 1 or plan.get("source_root") != str(root) or plan.get("source_revision") != revision(root):
             raise ValueError("catalogue programme requires its original pinned checkout")
+        if resume and repair is not None:
+            original = plan.get("codex_repair") or {}
+            if not original or any(original[key] != repair[key] for key in ("image", "guidance", "modules")):
+                raise ValueError("only the call limit may change when resuming an authorized repair programme")
+            write_private(directory / "CodexRepairBudget.json", {"plan_sha256": plan_hash, "max_calls": repair["max_calls"]})
+        budget_path = directory / "CodexRepairBudget.json"
+        if plan.get("codex_repair") and budget_path.exists():
+            budget = read(budget_path)
+            if budget["plan_sha256"] != plan_hash:
+                raise ValueError("repair budget belongs to a different plan")
+            plan["codex_repair"]["max_calls"] = budget["max_calls"]
         if pause or stop:
             action = "stop" if stop else "pause"
             request(directory, action)
@@ -256,6 +297,12 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             write_private(result_path, result)
             return result
         request_path.unlink(missing_ok=True)
+        if previous and plan.get("codex_repair"):
+            waiting = repair_saved_chunk(root, directory, plan, previous)
+            if waiting:
+                return waiting
+            if previous["status"] == "blocked":
+                return previous
         catalogue = directory / "Catalogue"
         saved = any((catalogue / name).is_file() for name in ("CatalogueRun.json", "AuthoringRun.json"))
         if catalogue.exists() and not saved:
@@ -287,6 +334,10 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             write_new(directory / f"CatalogueChunk{chunk:06}Receipt.json", (json.dumps(record, sort_keys=True) + "\n").encode())
             write_private(result_path, record)
             print(f"solidworks catalogue chunk {chunk} {record['status']}", file=sys.stderr, flush=True)
+            if record["status"] in {"coverage_incomplete", "blocked"} and not requested_action(directory):
+                waiting = repair_saved_chunk(root, directory, plan, record)
+                if waiting:
+                    return waiting
             if record["status"] != "coverage_incomplete":
                 return record
             previous = record

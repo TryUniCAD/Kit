@@ -83,6 +83,9 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  A10-CatalogueGapReplay["A10-CatalogueGapReplay: Group SOLIDWORKS reader gaps for Codex and offline replay"]
+  A10 --> A10-CatalogueGapReplay
+  A08-FinalProgrammeCandidate --> A10-CatalogueGapReplay
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]

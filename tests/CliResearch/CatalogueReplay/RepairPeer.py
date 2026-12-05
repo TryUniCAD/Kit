@@ -1,0 +1,73 @@
+from json import dumps as DumpJson, loads as LoadJson
+from os import environ as ProcessEnvironment, pathsep as PathSeparator
+from pathlib import Path as FilePath
+from subprocess import run as RunProcess
+from sys import argv as Arguments, executable as PythonExe, stdin as InputStream
+
+
+# the provider protocol needs a reproducible candidate that cannot cure the gap
+def Answer() -> None:
+    Prompt = InputStream.read()
+    Packet = LoadJson(Prompt.split("\n", 1)[1])
+    assert "P03-solidworks-" not in Prompt
+    Record("codex")
+    if ProcessEnvironment.get("KIT_GAP_REPAIR_FAIL_PROVIDER"):
+        raise SystemExit(4)
+    assert Packet["finding"]["cases"] == 2
+    PathValue = FilePath(Arguments[Arguments.index("--output-last-message") + 1])
+    _ = PathValue.write_text(
+        DumpJson(
+            {
+                ModuleName: Source + "\n"
+                for ModuleName, Source in Packet["sources"].items()
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
+# the process order must survive separate invocations and the resume boundary
+def Record(Event: str) -> None:
+    with FilePath(ProcessEnvironment["KIT_GAP_REPAIR_TRACE"]).open(
+        "a", encoding="utf-8"
+    ) as Trace:
+        _ = Trace.write(Event + "\n")
+
+
+# the fixture exercises the saved file decoder even when an oci runtime is unavailable
+def Probe() -> None:
+    if Arguments[1:3] == ["image", "inspect"]:
+        print(Arguments[-1])
+        return
+    if Arguments[1] == "rm":
+        return
+    assert Arguments[1] == "run"
+    assert {"--network=none", "--read-only", "--cap-drop=ALL"} <= set(Arguments)
+    Mounts = {
+        Inside: Outside
+        for Index, Value in enumerate(Arguments)
+        if Value == "--volume"
+        for Outside, Inside, MountMode in (Arguments[Index + 1].rsplit(":", 2),)
+        if MountMode == "ro"
+    }
+    Tree = FilePath(Mounts["/kit"])
+    Entry = Arguments.index("/probe.py")
+    ProbeArgs = [Mounts[Arguments[Entry]], Mounts[Arguments[Entry + 1]]]
+    Record("saved-file-probe")
+    _ = RunProcess(
+        [PythonExe, "-B", *ProbeArgs, *Arguments[Entry + 2 :]],
+        cwd=Tree,
+        env={
+            **ProcessEnvironment,
+            "PYTHONPATH": PathSeparator.join((str(Tree / "src"), str(Tree / "Cli"))),
+        },
+        check=True,
+        timeout=120,
+    )
+
+
+if __name__ == "__main__":
+    if FilePath(Arguments[0]).name == "codex":
+        Answer()
+    else:
+        Probe()
