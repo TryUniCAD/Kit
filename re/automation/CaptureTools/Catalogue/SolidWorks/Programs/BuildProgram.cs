@@ -27,7 +27,7 @@ public sealed partial class SolidWorksCapture
             else ExtrudeProgram(Document,Profile,Operation,BasisName,Reverse);
             Rebuild(Document);
             return Document;
-        } catch { Close(Document); throw; }
+        } catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
     }
 
     void ProgramSeed(IModelDoc2 Document,Dictionary<string,object> Seed,string BasisName)

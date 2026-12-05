@@ -3,12 +3,17 @@
 from concurrent.futures import ThreadPoolExecutor
 from importlib import import_module as ImportModule
 from json import loads as DecodeJson
-from os import environ as ProcessEnv
+from os import environ as ProcessEnv, pathsep as PathSep
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import argv as Arguments, executable as PythonBinary, platform as HostPlatform
 from tempfile import TemporaryDirectory
-from typing import Any
+from typing import cast as CastValue
+
+from tests.Research.Windows.PhaseCoordination.PhaseQueueTypes import (
+    PhaseBudget,
+    SessionPort,
+)
 
 from pytest import mark as MarkTests
 
@@ -17,7 +22,7 @@ KRepoRoot = FilePath(__file__).resolve().parents[4]
 
 
 # a queued author must not win the gap before its predecessor publishes fresh work
-def RunAtomic(Session: Any, RootPath: FilePath, ModeValue: str) -> None:
+def RunAtomic(Session: SessionPort, RootPath: FilePath, ModeValue: str) -> None:
     GatePath = RootPath / "Release"
     with ThreadPoolExecutor(max_workers=2) as Workers:
         FirstJob = Workers.submit(Session.RunPhase, "Alpha", "first", GatePath)
@@ -36,7 +41,7 @@ def RunAtomic(Session: Any, RootPath: FilePath, ModeValue: str) -> None:
 
 
 # bounded verifier bursts must leave an opportunity for an already queued author
-def RunFair(Session: Any, RootPath: FilePath) -> None:
+def RunFair(Session: SessionPort, RootPath: FilePath) -> None:
     for GroupName in ("Alpha", "Bravo", "Charlie"):
         Session.RunPhase(GroupName, "first")
     GatePath = RootPath / "Release"
@@ -117,7 +122,12 @@ def CheckPhaseOrder(ModeValue: str) -> None:
     Process = RunProcess(
         [PythonBinary, "-B", str(FilePath(__file__).resolve()), ModeValue],
         cwd=KRepoRoot,
-        env={**ProcessEnv, "PYTHONPATH": str(KRepoRoot / "re/automation")},
+        env={
+            **ProcessEnv,
+            "PYTHONPATH": PathSep.join(
+                (str(KRepoRoot), str(KRepoRoot / "re/automation"))
+            ),
+        },
         capture_output=True,
         text=True,
         check=False,
@@ -127,7 +137,7 @@ def CheckPhaseOrder(ModeValue: str) -> None:
 
 
 # failed verifier peers retain or replace their baseline through actual fresh processes
-def RunRetry(Session: Any, RootPath: FilePath, ModeValue: str) -> None:
+def RunRetry(Session: SessionPort, RootPath: FilePath, ModeValue: str) -> None:
     Session.RunPhase("Alpha", "first")
     Baseline = RootPath / "Alpha.baseline"
     Original = Baseline.read_bytes()
@@ -152,7 +162,10 @@ def RunProbe(ModeValue: str) -> None:
     with TemporaryDirectory(prefix="CataloguePhases") as Temporary:
         RootPath = FilePath(Temporary)
         with Capacity.CatalogueCapacity(RootPath, 1) as Monitor:
-            Session = Peers.QueueSession(RootPath, Monitor)
+            Session = CastValue(
+                SessionPort,
+                Peers.QueueSession(RootPath, CastValue(PhaseBudget, Monitor)),
+            )
             if ModeValue == "Fair":
                 RunFair(Session, RootPath)
             elif ModeValue in {"Retry", "Recapture"}:

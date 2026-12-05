@@ -8,6 +8,7 @@ from EventHistory import event_window
 from GroupClaims import claim_group, read_group, renew_group, write_group
 from GroupFinish import finish_group
 from Ledger import Ledger
+from FailureRecovery.Commands import AddCommands as AddFailureCommands, Dispatch as DispatchFailure
 from OutputManifest import InvalidOutput
 from PrioritySchedule import schedule
 from Records import StaleLease, canonical, read_record
@@ -23,6 +24,7 @@ def main():
     parser.add_argument("--owner")
     commands = parser.add_subparsers(dest="command", required=True)
     add_shared_commands(commands)
+    AddFailureCommands(commands)
     initialize = commands.add_parser("init")
     initialize.add_argument("--max-running", type=int, default=4)
     ownership = commands.add_parser("rotate-owner")
@@ -93,6 +95,8 @@ def main():
                 response = {"store_version": 4, "max_running": ledger.db.execute("SELECT value FROM settings WHERE key='max_running'").fetchone()[0]}
             elif args.command in {"enqueue", "cancel-request", "queue-status", "queue-config"}:
                 response = shared_dispatch(ledger, args)
+            elif args.command in {"failure-status", "failure-replay", "failure-handled"}:
+                response = DispatchFailure(ledger, args)
             elif args.command == "bind":
                 response = ledger.bind(args.name, args.file)
             elif args.command == "bind-batch":

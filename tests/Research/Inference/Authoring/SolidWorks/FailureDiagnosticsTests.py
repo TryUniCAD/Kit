@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 from json import dumps
 from pathlib import Path
 from subprocess import run
@@ -10,7 +11,7 @@ from tests.Research.SupervisorClient import KRepoRoot
 
 
 # actual compiled capture receipts must survive unavailable native interfaces and secondary cleanup failures
-def CheckFailureDiagnostics(TmpPath: Path) -> None:
+def CheckFailureLog(TmpPath: Path) -> None:
     ExePath, Interop = LoadInterop()
     ShellPath = SystemShell()
     CasePath = TmpPath / "ConfiguredCase.json"

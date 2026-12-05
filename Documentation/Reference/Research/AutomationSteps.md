@@ -1752,11 +1752,25 @@ claimed. [Evidence](../../../re/solidworks/DepthPrimary/Findings.md).
 Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
 Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
 
-
 ## A08-CATALOGUE-PHASE-COORDINATION
 
 Status: active. Owner: Codex catalogue phase-coordination agent on `codex/catalogue-phase-coordination`. Scope: bounded ready-phase handoff inside staggered catalogue capture, without changing resource or native acceptance guards. Dependencies: PR 474 and PR 475, with the parent retaining exclusive licensed oracle ownership. Delivery: separate scoped stacked PR, pending publication. Exit: meaningful owned-process ordering checks, current-head CI and configured review, then complete matched-case native timing. Six real controlled-process checks passed without CAD, including verifier retry and recapture; native qualification and any throughput benefit remain unverified. Shared resource profiles and parked prewarming are deferred.
 
 ## A08-CATALOGUE-COMMIT-EXPERIMENT
 
-Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/CatalogueLearnedCommitExperiment.md).
+Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md).
+
+### A08-ProgrammeRecoveryComposition
+
+Owner: Codex failure-cache integration worker on `codex/programme-cache-delivery`.
+Status: bounded runtime/process evidence complete; integration publication active.
+Scope: compose the frozen `bdc44435` programme with the bounded PR 482, 488, 489 and 490 runtime repairs.
+Dependencies: those exact source deliveries, the existing SDK/shared fixes and the single native-oracle owner.
+Delivery: [PR 493](https://github.com/TryUniCAD/Kit/pull/493) from `codex/programme-cache-delivery`, with each implementation retained in its own source PR.
+Exit: unchanged SDK/CLI and checkpoint behavior, canonical sealed-reader replay, source invalidation and real process proof on the composed revision.
+A fresh native plan and independent native acceptance remain required before broader qualification.
+[Composition entry](../../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md).
+
+The frozen runtime `45c43f58d` passed current, recovered and legacy controller replay without changing original evidence.
+The integration retains all unresolved flags and adds corpus-gated process coverage to the complete suite.
+Current-head CI and configured approval remain required.

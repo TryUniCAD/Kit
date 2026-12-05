@@ -79,6 +79,7 @@ def BindNativeEvidence(Accepted, CaptureDigest, Report, Pin, BundleRole, Sources
         if SourcePin != Roster[Name] or not isinstance(Observed[Name], dict):
             raise ValueError("native observation source identity differs")
         Bound[Name] = {
+            "feature_family": Selected["case"].get("options", {}).get("program", {}).get("operation", {}).get("kind", Selected["case"]["recipe"]),
             "source_sha256": SourcePin["sha256"],
             "capture_result_sha256": CaptureDigest,
             "report_sha256": Pin["sha256"],

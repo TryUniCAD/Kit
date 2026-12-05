@@ -12,6 +12,7 @@ from FusionArchiveRetryBudget import attempts_exhausted
 from FusionRestartPairs import accepted_hold
 from Artifacts import Artifacts
 from OutputIntake import OutputIntake
+from FailureRecovery.Store import InitializeRecovery
 from OutputManifest import InvalidOutput, output_manifest
 from PriorityBacklog import fill_backlog
 from PriorityClaims import record_turn, runnable_jobs
@@ -75,6 +76,7 @@ class Ledger:
                 self.db.execute("PRAGMA user_version=3")
             if version in (0, 1, 2, 3):
                 self.upgrade_pools()
+            InitializeRecovery(self.db)
             self.db.execute("COMMIT")
             os.chmod(database, 0o600)
         except BaseException:
