@@ -215,6 +215,8 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
+  PR491ConflictRepair["PR491ConflictRepair: Integrate reserved recipe status planning with main"]
+  A08 --> PR491ConflictRepair
 ```
 
 Source gates and detailed child prerequisites remain binding.
