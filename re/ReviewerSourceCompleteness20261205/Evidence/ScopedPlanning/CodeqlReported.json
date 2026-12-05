@@ -1,0 +1,292 @@
+[
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "js/user-controlled-bypass",
+      "rule": {
+        "id": "js/user-controlled-bypass",
+        "index": 99,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This condition guards a sensitive [action](1), but a [user-provided value](2) controls it."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": ".github/scripts/Review/Planning/CheckPlanning.cjs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+            },
+            "region": {
+              "startLine": 60,
+              "startColumn": 45,
+              "endColumn": 63
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "9e278547e9b2d486:1",
+        "primaryLocationStartColumnFingerprint": "44"
+      },
+      "codeFlows": [
+        {
+          "threadFlows": [
+            {
+              "locations": [
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Bundle/BundlePath.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 1
+                      },
+                      "region": {
+                        "startLine": 72,
+                        "startColumn": 19,
+                        "endColumn": 46
+                      }
+                    },
+                    "message": {
+                      "text": "fs.read ... riptor)"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Bundle/BundlePath.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 1
+                      },
+                      "region": {
+                        "startLine": 72,
+                        "startColumn": 11,
+                        "endColumn": 16
+                      }
+                    },
+                    "message": {
+                      "text": "bytes"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Bundle/BundlePath.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 1
+                      },
+                      "region": {
+                        "startLine": 74,
+                        "startColumn": 12,
+                        "endColumn": 17
+                      }
+                    },
+                    "message": {
+                      "text": "bytes"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Planning/CheckPlanning.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 7,
+                        "startColumn": 13,
+                        "endLine": 9,
+                        "endColumn": 2
+                      }
+                    },
+                    "message": {
+                      "text": "ReadFil ... rue),\\n)"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Planning/CheckPlanning.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 7,
+                        "startColumn": 7,
+                        "endColumn": 10
+                      }
+                    },
+                    "message": {
+                      "text": "raw"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Planning/CheckPlanning.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 12,
+                        "startColumn": 29,
+                        "endColumn": 32
+                      }
+                    },
+                    "message": {
+                      "text": "raw"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Planning/CheckPlanning.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 12,
+                        "startColumn": 18,
+                        "endColumn": 33
+                      }
+                    },
+                    "message": {
+                      "text": "JSON.parse(raw)"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Planning/CheckPlanning.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 12,
+                        "startColumn": 7,
+                        "endColumn": 15
+                      }
+                    },
+                    "message": {
+                      "text": "manifest"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Planning/CheckPlanning.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 60,
+                        "startColumn": 45,
+                        "endColumn": 53
+                      }
+                    },
+                    "message": {
+                      "text": "manifest"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": ".github/scripts/Review/Planning/CheckPlanning.cjs",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 60,
+                        "startColumn": 45,
+                        "endColumn": 63
+                      }
+                    },
+                    "message": {
+                      "text": "manifest.generated"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedLocations": [
+        {
+          "id": 1,
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": ".github/scripts/Review/Planning/CheckPlanning.cjs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+            },
+            "region": {
+              "startLine": 60,
+              "startColumn": 65,
+              "endColumn": 80
+            }
+          },
+          "message": {
+            "text": "action"
+          }
+        },
+        {
+          "id": 2,
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": ".github/scripts/Review/Bundle/BundlePath.cjs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+            },
+            "region": {
+              "startLine": 72,
+              "startColumn": 19,
+              "endColumn": 46
+            }
+          },
+          "message": {
+            "text": "user-provided value"
+          }
+        },
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": ".github/scripts/Review/Bundle/BundlePath.cjs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+            },
+            "region": {
+              "startLine": 72,
+              "startColumn": 19,
+              "endColumn": 46
+            }
+          }
+        }
+      ]
+    }
+  }
+]

@@ -37,8 +37,11 @@ function ScopeBudget(manifest, request, unavailable, required) {
     overhead_units: 32768,
     run_units: Math.max(1, units - 32768),
     can_run:
-      Boolean(scope.files.length || manifest.scoped_inputs.files.length) &&
-      fixed + Buffer.byteLength(JSON.stringify(scope)) <= limit,
+      Boolean(
+        scope.files.length ||
+          manifest.scoped_inputs.files.length ||
+          manifest.generated?.reviewed_inputs.length,
+      ) && fixed + Buffer.byteLength(JSON.stringify(scope)) <= limit,
   };
 }
 

@@ -153,6 +153,11 @@ const files = request.FileList.map((file) => {
 });
 if (files.length !== request.FileList.length)
   throw Error("Changed source inventory mismatch");
+manifest.changed_files = files.map(({ path, status, previous_path }) => ({
+  path,
+  status,
+  ...(previous_path ? { previous_path } : {}),
+}));
 const policies = [
   "AGENTS.md",
   "Roadmap.md",
@@ -211,6 +216,7 @@ if (request.Settings.ReviewMode === "adaptive-diff") {
       .filter((entry) => !entry.truncated)
       .map((entry) => entry.path),
   );
+  manifest.review_scope.material_unqualified = material.unconditional;
   const unconditional = new Set(material.unconditional);
   manifest.review_scope.material_excluded = material.required.filter(
     (name) => unconditional.has(name) || !selected.has(name),

@@ -1,0 +1,47 @@
+{
+  "PullRequest": "https://github.com/TryUniCAD/Kit/pull/516",
+  "Head": "e75a75d56395460e4e81f277ba9ae130b91b3042",
+  "Base": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "WorkflowRun": 47535277269,
+  "MentionComment": 7440277873,
+  "NativeReview": 6203873000,
+  "NativeReviewState": "CHANGES_REQUESTED",
+  "ConfiguredAccount": {
+    "Login": "unifiedcad[bot]",
+    "UserId": 362345322,
+    "AppId": 5966452
+  },
+  "NativeThread": "PRRT_kwDOTqO1f87AHnN7",
+  "Score": 2,
+  "InputComplete": false,
+  "PolicyRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "Coverage": {
+    "Changed": 74,
+    "Selected": 18,
+    "Truncated": 1,
+    "GeneratedInputsComplete": false
+  },
+  "Finding": {
+    "priority": "P1",
+    "path": ".github/scripts/Review/Approval/ReadDecision.py",
+    "line": 21,
+    "title": "Preserve approval for completed five-point adaptive reviews",
+    "body": "This removes the adaptive five-point exception and requires both full source proof and scope matching. Trusted repository policy explicitly requires a completed 5/5 adaptive changed-code assessment without blocking findings to qualify for approval despite missing context, material evidence or scope mismatch. Consequently, qualifying scoped reviews will become neutral whenever those gaps remain, blocking the configured approval required for PR readiness; retain the exception while independently enforcing integrity, revision and blocking-finding gates."
+  },
+  "Disposition": "Unresolved trusted-policy conflict; current user requires complete actual source and policy coverage. Restoring the scoped five-point exception would reverse the authorized repair. No waiver, duplicate mention or review dismissal applied.",
+  "Implementation": "No evidenced remaining implementation counterexample from independent inspection. All 43 successful PR checks and 32 conditional skipped states settled before configured review; native review is separately failed.",
+  "Inputs": {
+    "ReviewOutput/Report.json": {
+      "Bytes": 1278,
+      "Sha256": "30a15f0f9b1cf77b8803c8ac1d796ee8e6735b4a4172c9151d77f3a043cc71cb"
+    },
+    "ReviewUsage/Usage.json": {
+      "Bytes": 1247,
+      "Sha256": "fbf0442d45cbdc8e312c139f31543d1620ff76ee6024e4176d3485867fd19de3"
+    },
+    "ReviewInput/Context.json": {
+      "Bytes": 79804,
+      "Sha256": "7375dedb1cd65fcc15acfc295ee2368139f3acb4637fbd78eddd946680e4dfbe"
+    }
+  }
+}

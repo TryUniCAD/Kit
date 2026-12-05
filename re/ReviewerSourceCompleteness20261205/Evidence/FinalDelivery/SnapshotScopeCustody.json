@@ -1,0 +1,11 @@
+{
+  "SourceRevision": "41417bb019dbfdaffeac957c3e140d7f678ea69e",
+  "TrustedBase": "179d35c4111fa27165e63144b8d0612d97cccef6",
+  "Archive": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/CampaignPullRequestsSnapshot.json",
+  "ArchiveSha256": "bb0604df7b0cbcc125b0c906813a6fac0f8991b8079afc537e50802832b14eb5",
+  "ArchiveBytes": 151675,
+  "CampaignDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
+  "RuntimeDelivery": "https://github.com/TryUniCAD/Kit/pull/516",
+  "RestoredGlobalSourceSha256": "ebefb35be44436c94d9815356c56bec3a582c48d01e420efc4665ceeae6d9aa6",
+  "Meaning": "Global campaign forge collision snapshot belongs to existing508; full exact bytes preserved here.516 retains current own forge/project readbacks and complete unchanged Links registration. No source/cap/assertion/generator change."
+}

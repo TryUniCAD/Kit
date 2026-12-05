@@ -2,27 +2,27 @@
 
 ## Behavior and configuration
 
-The owner authorized explicitly scoped, diff-focused approval. The trusted registry selects `ReviewMode: adaptive-diff`, low reasoning effort and the default service tier. The hard allowance remains 120 cents per run and 4000 cents per UTC day across parallel workers. Live shared reservations remain serialized; the 20-cent target is a goal, not an additional stopping threshold.
+Adaptive diff excerpts define the scoped code assessment; complete planning proof remains mandatory. The trusted registry selects `ReviewMode: adaptive-diff`, low reasoning effort and the default service tier. The hard allowance remains 120 cents per run and 10000 cents per UTC day across parallel workers. Live shared reservations remain serialized; the 20-cent target is a goal, not an additional stopping threshold.
 
-Each review receives one immutable packet. Source-exploration tools, history-note and context-compaction extensions, session continuations and transport retries are disabled. The model reviews the supplied excerpts and returns a short verdict. It does not reload entire source files or accumulate browsing history. A smaller declared scope does not itself block an otherwise sound approval.
+Each review starts with a bounded immutable packet. The existing restricted reader supplies required source and mandatory policy beyond those excerpts. At most one continuation retains the session, original deadline and verified remaining allowance. Transport failures are not retried. Incomplete planning proof cannot approve at any score; full-source mode also requires complete source and policy coverage.
 
 Before execution the host prices supplied text conservatively by encoded bytes using the retained standard-rate accounting. It reserves one quarter of the allowance for final output and another 32768 weighted units for client overhead. At 120 cents the final-answer reserve is 300000 weighted units, equivalent to 30 cents under that accounting. The prompt is limited to the remaining allocation and at most 830000 encoded bytes. Lowest-ranked diff entries are removed until the packet fits; selected-byte and file counts are recalculated before material-evidence classification. The pinned model's 872000-token context ceiling avoids source-history compaction. These bounds are admission controls, not measured provider billing guarantees.
 
 Authentication, permission, security, workflow and migration paths receive priority. The initial diff selection is at most 36000 encoded bytes at the current allowance. Trusted policies have a separate 200000-byte allowance; complete reconstructed planning inputs have 512000 bytes; referenced evidence has 64000 bytes; the complete description has 20000 JSON-encoded bytes. The final budget fit also applies across those allocations.
 
-A capacity-only selection with no affordable semantic packet finishes without starting the model and records zero model usage. It does not invent an approval. A completed model verdict remains eligible for approval when findings, score, scope, revision and identity checks pass. CI, security checks, native CAD acceptance and merge-group acceptance remain independent gates.
+A capacity-only selection with no affordable semantic packet finishes without starting the model and records zero model usage. It does not invent an approval. A completed model verdict remains eligible for approval when complete planning proof and the applicable source, findings, score, scope, revision and identity checks pass. CI, security checks, native CAD acceptance and merge-group acceptance remain independent gates.
 
 ## Completion and approval
 
-Scoped execution always finalizes a revision-bound outcome. A valid returned verdict and every validated finding are retained even if transport subsequently stops. Timeout, provider, malformed-report and emergency spending interruptions are converted into completed automation outcomes, without presenting the review as unfinished. A reliable semantic verdict is still necessary for code approval; no reliable verdict produces an explicit completed, nonapproving assessment. Usage retains the actual execution status and completion reason separately.
+Scoped execution always finalizes a revision-bound outcome. A valid returned verdict and every validated finding are retained even if transport subsequently stops. Timeout, provider, malformed-report and spending interruptions finish automation while retaining the actual incomplete semantic assessment. A reliable semantic verdict is still necessary for code approval; no reliable verdict produces an explicit completed, nonapproving assessment. Usage retains the actual execution status and completion reason separately.
 
 A returned report that does not establish completion cannot become an approval merely by changing its completion label. Its findings remain visible and its scope verdict is nonapproving. No missing evidence, low score, blocking defect, integrity failure or stale revision is waived. The spending guard remains as a final safety control; normal execution is sized before it starts. The daily pool may still refuse admission and posts its existing notification.
 
-The published review states selected-file counts and excerpt limitations. It does not claim excluded code was assessed, that the PR is bug-free, or that a native CAD result was qualified. Manifest, scope and prompt hashes bind the delivered packet. Tampered evidence is rejected. The complete-source path and its gap-free receipt validator remain available when the registry explicitly selects that mode.
+The published review states selected-file counts and excerpt limitations. It does not claim excluded code was assessed, that the PR is bug-free, or that a native CAD result was qualified. Manifest, scope and prompt hashes bind the delivered packet. Tampered evidence is rejected. Full-source mode requires gap-free required source and policy reads. Adaptive mode requires complete changed planning snapshots, including paged delivery when inline limits omit them.
 
 ## Evidence boundaries
 
-All six trusted policy snapshots are verified before delivery. Missing policy, an advanced target, unavailable required source, or unverified generated views prevent approval. Exact trusted reconstruction must reproduce before and after generated bytes with an unchanged default-branch generator and unchanged remaining dependencies. Its changed inputs must be supplied as complete before-and-after snapshots.
+All six trusted policy snapshots are verified before delivery. An advanced target or unverified planning proof prevents approval in both modes. Missing required source or policy also prevents full-source approval. Exact trusted reconstruction must reproduce before and after generated bytes with an unchanged default-branch generator and unchanged remaining dependencies. Its changed inputs must be supplied as complete before-and-after snapshots.
 
 Omitted or truncated non-source data, configuration and documentation are material regardless of filename keywords. Exact verified generated views and complete supplied planning inputs retain their independent proof paths. Binary source and native CAD evidence cannot qualify through an unrelated text excerpt. Both paths of a rename retain their classification. Header-only patches are outside the assessed scope.
 
@@ -32,7 +32,7 @@ Legacy-encoded patches and Git diffs exceeding the 128 MiB capture buffer are re
 
 ## Verification
 
-The latest old-runtime stop, [run 46639152730](https://github.com/TryUniCAD/Kit/actions/runs/46639152730), recorded 126 tool calls, 67 reads, all 59 required sources read, 19197134 input tokens and $1.206387800 API-equivalent usage before a verdict existed. This is the repeated-context path that adaptive execution removes. Hosted cost and semantic quality under the new path remain unmeasured until trusted deployment.
+The latest old-runtime stop, [run 46639152730](https://github.com/TryUniCAD/Kit/actions/runs/46639152730), recorded 126 tool calls, 67 reads, all 59 required sources read, 19197134 input tokens and $1.206387800 API-equivalent usage before a verdict existed. This historical run demonstrates that complete byte delivery alone does not guarantee an affordable semantic verdict. Hosted cost and semantic quality under the new path remain unmeasured until trusted deployment.
 
 Process fixtures use real temporary Git repositories and production collection, prompt, proof, runtime and report-validation boundaries. They cover material data, references, full planning inputs, source encodings, oversized diffs, tampering, reserved prompt sizing, successful approval-capable output, preserved approval-capable and blocking reports after interruption, transport and timeout outcomes, and no-model preflight with zero usage. These are integration fixtures, not live model or native CAD acceptance. Execution remains assigned to the existing complete native merge-queue suite and is pending.
 
@@ -44,7 +44,7 @@ Static checks and revision-specific CI are reported on [PR #432](https://github.
 
 See the gotchas for [budget stops](../../../Gotchas/Review/Runtime/BudgetStopIsNotVerdict.md), [referenced acceptance evidence](../../../Gotchas/Review/Runtime/ReferencedAcceptanceEvidence.md), [omitted data](../../../Gotchas/Review/Runtime/OmittedAcceptanceData.md), [planning inputs](../../../Gotchas/Review/Runtime/PlanningPacketInputs.md), [legacy encoding](../../../Gotchas/Review/Runtime/LegacyDiffEncoding.md), [large diffs](../../../Gotchas/Review/Runtime/LargeDiffBuffer.md), [description duplication](../../../Gotchas/Review/Runtime/ScopedEvidenceBody.md), and [cancelled outputs](../../../Gotchas/Review/Runtime/CancelledReviewOutputs.md).
 
-[Context replay cost and pinned runtime controls](../../../Gotchas/Review/Runtime/ContextReplayCost.md) records the current budget-stop evidence and one-pass transport configuration.
+[Context replay cost and pinned runtime controls](../../../Gotchas/Review/Runtime/ContextReplayCost.md) records historical budget-stop evidence and the current bounded continuation requirements.
 
 ## Merge sweep confirmation
 
@@ -54,3 +54,5 @@ its repair deliveries. Current-head native approval and successful reports from
 every configured reviewer, resolution of all blocking findings, all CI and native
 queue acceptance remain required. This confirms scoped code approval and does not
 claim that excluded source, native CAD acceptance or unmeasured stages were verified.
+
+The later explicit owner choice retains complete planning proof as an unconditional gate in both modes. See the [selected contract](CompleteSourceAssessment.md).

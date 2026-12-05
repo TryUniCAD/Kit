@@ -1,4 +1,6 @@
 from ObjectMap import ObjectMap
+from Approval.HasSourceProof import HasSourceProof
+from Approval.HasPlanProof import HasPlanProof
 from Publication.SafeText import SafeText
 
 
@@ -11,8 +13,12 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
             "Coverage",
             (
                 "Complete"
-                if Report["complete"] and Context["input_complete"]
-                else "Incomplete; approval blocked"
+                if Report["complete"] and HasSourceProof(Context)
+                else (
+                    "Scoped excerpts; excluded source unreviewed"
+                    if "review_scope" in Context
+                    else "Incomplete; approval blocked"
+                )
             ),
         ),
         (
@@ -38,21 +44,25 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
         )
     if "review_scope" in Context:
         Scope = ObjectMap(Context["review_scope"])
-        EvidenceRows.append(("Review mode", "Budget sized diff assessment"))
+        EvidenceRows.append(("Review mode", "Scoped adaptive code assessment"))
         EvidenceRows.append(
             ("Selected files", f"{Scope['selected_files']} of {Scope['changed_files']}")
         )
-        EvidenceRows.append(("Outside scope files", Scope["outside_scope_files"]))
+        EvidenceRows.append(
+            ("Outside initial excerpt files", Scope["outside_scope_files"])
+        )
         EvidenceRows.append(
             (
                 "Approval scope",
-                "Assessed changed-code excerpts only; no native acceptance or reconstruction certification",
+                "Declared changed-code scope with complete planning proof; excluded source and native acceptance remain unverified",
             )
         )
-        EvidenceRows[0] = (
-            "Coverage",
-            "Declared excerpts only; no exhaustive coverage claimed",
+    EvidenceRows.append(
+        (
+            "Planning proof",
+            "Complete" if HasPlanProof(Context) else "Incomplete; approval blocked",
         )
+    )
     Content = [
         "<details>",
         "<summary>Verification and approval checks</summary>",

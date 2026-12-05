@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-04",
-  "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "ObservedOn": "2026-12-05",
+  "MainRevision": "179d35c4111fa27165e63144b8d0612d97cccef6",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2507,24 +2507,6 @@
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
     },
     {
-      "Id": "DecodingResearchCi",
-      "Name": "Research artifact checks with full candidate acceptance",
-      "Status": "active",
-      "Owner": "jdharcourt",
-      "Agent": "T3 Code Codex /root feat/decoding-research-ci-20261204 gpt-6.1-sol high",
-      "Runner": "OpenAI",
-      "Area": "Infrastructure",
-      "Dependencies": [],
-      "Source": "Documentation/Changes/Ci/DecodingResearchQueue.md",
-      "Branch": "feat/decoding-research-ci-20261204",
-      "Exit": "Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review",
-      "Blocker": "Lightweight product/deep-scan skips superseded; full candidate gates restored, with only administrator-authorized CodeQL exemption retained. Current-head CI and configured review pending; native project sync lacks read:project; queue acceptance remains deferred",
-      "Resource": "No native CAD host claimed",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
-      "Verification": "At 09871c003cd6f628e6aa73815d4408c4866d8599 the remote CI policy job passed 633 of 634 cases and reviewer compatibility passed 74 of 75; repair retains all assertions and snapshot limits",
-      "ConflictRepair": "T3 Code Codex /root gpt-6.1-sol medium fix/pr467-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head 53ef47faaf03f8743b466e21c4cb6ac77117a109; dated source snapshots reconciled without claiming current acceptance; native project sync unavailable without read:project"
-    },
-    {
       "Id": "CadCampaign20261204",
       "Name": "Multi-family SOLIDWORKS and Fusion deterministic decoding campaign",
       "Status": "active",
@@ -2551,7 +2533,6 @@
       "Id": "CadCampaignFusionBuilders",
       "Name": "Eight selected Fusion capture builders and verifiers",
       "Branch": "feat/cad-capture-controller-20261204",
-      "Thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449",
       "Scope": "hole-simple, chamfer-distance-distance, pattern-linear, pattern-circular, mirror-body, move-body, scale-body, offset-face; excludes generic FilletFeature",
       "OwnRegister": "re/CadCampaignFusionBuilders",
       "Status": "active",
@@ -2566,15 +2547,15 @@
       "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449 gpt-6.1-sol high",
       "NativeQualificationOwner": "jdharcourt",
       "ImplementationStatus": "bounded offline builder/verifier implementation complete; child exit remains unfinished",
-      "Handoff": "Offline implementation handed to root for native measurement, decoder qualification and delivery; previous implementation agent retained separately",
-      "Blocker": "all8 native baseline A+B controls/reopen/edits passed; complete strict semantics, same-family holdouts and native output acceptance unfinished",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477"
+      "Handoff": "See Source",
+      "Blocker": "Native verification pending; see Source",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
+      "Details": "re/CadCampaign20261204/Task.json#LinksDetails/StackBuilderRows/CadCampaignFusionBuilders"
     },
     {
       "Id": "CadCampaignReferenceBuilders",
       "Name": "Sixteen selected SOLIDWORKS reference and plane capture builders",
       "Branch": "feat/cad-capture-controller-20261204",
-      "Thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0",
       "Scope": "16 reference and plane scopes from343 candidate matrix; existing parent owners retained",
       "OwnRegister": "re/CadCampaignReferenceBuilders",
       "Status": "active",
@@ -2589,9 +2570,62 @@
       "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0 gpt-6.1-sol high",
       "NativeQualificationOwner": "jdharcourt",
       "ImplementationStatus": "bounded offline builder/verifier implementation complete; child exit remains unfinished",
-      "Handoff": "Offline implementation handed to root for native measurement, decoder qualification and delivery; previous implementation agent retained separately",
-      "Blocker": "10native cases/30archives verified at0153; csys3basisrefusals and centre-of-mass interface failure preserved. Later a56 and old0153 controlled launches forcedownedcleanup; native stopped, offline semantic model work continues",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477"
+      "Handoff": "See Source",
+      "Blocker": "Native verification pending; see Source",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
+      "Details": "re/CadCampaign20261204/Task.json#LinksDetails/StackBuilderRows/CadCampaignReferenceBuilders"
+    },
+    {
+      "Id": "ReviewerSourceCompleteness20261205",
+      "Name": "Scoped adaptive code approval with complete trusted planning proof",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
+      "Runner": "OpenAI",
+      "Branch": "fix/reviewer-source-completeness-20261205",
+      "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
+      "Exit": "Qualified adaptive code approval with explicit source limits and mandatory complete trusted planning reconstruction/input review; full-source mode retains full source/policy proof; unchanged budgets and process evidence",
+      "Blocker": "Latest scoped-code/complete-planning contract implemented; source verification, current-head CI/configured review, deployment and root-owned queue acceptance pending",
+      "Verification": "42 process checks and9913-test collection passed at 79b07b99b651f7ddec0373f016977230a0d2405a",
+      "EvidenceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516"
+    },
+    {
+      "Id": "DecodingResearchCi",
+      "Name": "Research artifact checks with full candidate acceptance",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root feat/decoding-research-ci-20261204 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/DecodingResearchQueue.md",
+      "Branch": "feat/decoding-research-ci-20261204",
+      "Exit": "Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review",
+      "Blocker": "Lightweight product/deep-scan skips superseded; full candidate gates restored, with only administrator-authorized CodeQL exemption retained. Current-head CI and configured review pending; native project sync lacks read:project; queue acceptance remains deferred",
+      "Resource": "No native CAD host claimed",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
+      "Verification": "At 09871c003cd6f628e6aa73815d4408c4866d8599 the remote CI policy job passed 633 of 634 cases and reviewer compatibility passed 74 of 75; repair retains all assertions and snapshot limits",
+      "ConflictRepair": "T3 Code Codex /root gpt-6.1-sol medium fix/pr467-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head 53ef47faaf03f8743b466e21c4cb6ac77117a109; dated source snapshots reconciled without claiming current acceptance; native project sync unavailable without read:project"
+    },
+    {
+      "Id": "DecodingPrCodeql",
+      "Name": "Selective CodeQL scanning for decoding pull requests",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": ["DecodingResearchCi"],
+      "Source": "Documentation/Changes/Ci/DecodingPrCodeql.md",
+      "Branch": "feat/decoding-research-ci-20261204",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
+      "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
+      "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
+      "Blocker": "PR467 and child514 are merged; accepted main32d8c3821b75b0e9fafede72fca0f4ab6b4b735e contains replacement enforcement. All five analyses and five native uploads, PR CodeQL result and CI Agg passed for0f3038749f914fb4d9d446c1e364abf505513b73; managed setup readback is not-configured after authorized activation. PR466 records activation and the in-flight legacy upload configuration failure; refreshed current-head CI/review and queue acceptance remain pending. Native project sync unavailable without read:project"
     },
     {
       "Id": "PR491ConflictRepair",
@@ -2625,22 +2659,6 @@
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
       "ConflictRepair": "T3 Code Codex /root fix/pr466-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head e0d1a11e880719fd5e2ff31a67ea29ba6570032a; planning sources reconciled and views regenerated; native project sync unavailable without read:project; no CAD acceptance rerun; queue repair owner T3 Code Codex /root, failed candidate 60bbae7520fa6e11a4d1cb89dc31f92fad9cc6cc; archive seals, fixed origin compatibility, codeql imports and enum binding, and exact receipt diagnostic repaired; candidate f045d3207cde3d7d4983ea8207f25b16b71597a6 exposed further historical vocabulary seals and construction readback; exact original report seals reproduced after traced normalization; assert mutations removed; current-head CI and review and native queue acceptance pending",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"
-    },
-    {
-      "Id": "DecodingPrCodeql",
-      "Name": "Selective CodeQL scanning for decoding pull requests",
-      "Status": "active",
-      "Owner": "jdharcourt",
-      "Agent": "T3 Code Codex /root gpt-6.1-sol medium",
-      "Runner": "OpenAI",
-      "Area": "Infrastructure",
-      "Dependencies": ["DecodingResearchCi"],
-      "Source": "Documentation/Changes/Ci/DecodingPrCodeql.md",
-      "Branch": "feat/decoding-research-ci-20261204",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
-      "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
-      "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
-      "Blocker": "PR467 and child514 are merged; accepted main32d8c3821b75b0e9fafede72fca0f4ab6b4b735e contains replacement enforcement. All five analyses and five native uploads, PR CodeQL result and CI Agg passed for0f3038749f914fb4d9d446c1e364abf505513b73; managed setup readback is not-configured after authorized activation. PR466 records activation and the in-flight legacy upload configuration failure; refreshed current-head CI/review and queue acceptance remain pending. Native project sync unavailable without read:project"
     }
   ],
   "Dependencies": {

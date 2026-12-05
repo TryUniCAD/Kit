@@ -1,0 +1,48 @@
+{
+  "SourceRevision": "b39b6181ed7c9a9ebfc0f42b1381e1465a12e571",
+  "BaseRevision": "179d35c4111fa27165e63144b8d0612d97cccef6",
+  "Failure": {
+    "Head": "4b3e52b1936873ad98b14206e561cd75276e7390",
+    "Workflow": 47544937906,
+    "Job": 145751347932,
+    "Passed": 74,
+    "Failed": 1,
+    "Case": "GeneratedBudgetTests.py::CheckPlanBudget initial input_complete=True",
+    "Cause": "Links160342-byte input exceeds unchanged160000-byte legacy source limit; baseline retained895604 bytes but omitted Links and two board views; no reconstruction proof",
+    "Diagnosis": "/private/tmp/KitPr516GeneratedBudgetDiagnosis20261205/BaselineContext.json"
+  },
+  "Repair": "Exact previously reviewed builder display rows, full original rows archived in owning Task.json LinksDetails.StackBuilderRows; no removed information or changed identity/authorization/limits/tests",
+  "Custody": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/PlanningSummaryCustody.json",
+  "LinksBytesBefore": 160342,
+  "LinksBytesAfter": 159702,
+  "Process": {
+    "Passed": 1,
+    "Seconds": 31.5,
+    "ExitCode": 0,
+    "Cases": [
+      {
+        "Node": "tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py::CheckPlanBudget",
+        "Outcome": "passed"
+      }
+    ],
+    "Command": "PYTHONPATH=/private/tmp/KitReviewerSourceCompleteness20261205/src:/private/tmp/KitReviewerSourceCompleteness20261205/Cli /private/tmp/KitCadCampaign20261204-1144/.venv/bin/python -m pytest -q tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py",
+    "Log": "/private/tmp/KitPr516CommittedBudgetFixChecks20261205.jsonl",
+    "Sha256": "b6c7568f378e356456c559b96d16cb12bbea779ae8c028a9976e1db79b3cb592",
+    "AssertionsRetained": [
+      "Initial input_complete true",
+      "Positive actual data-driven body pressure",
+      "Final encoded context <=900000",
+      "Final complete source coverage",
+      "Exact full body preserved",
+      "Target/before sharing",
+      "No omitted sources",
+      "Two exact trusted reconstructed board views"
+    ]
+  },
+  "SourcePins": "re/ReviewerSourceCompleteness20261205/BudgetFixSourcePins.json",
+  "PinnedFiles": 211,
+  "NativeCalls": 0,
+  "LocalModelCalls": 0,
+  "ProductionReaderOrTestChange": false,
+  "Remaining": "Actual current-head CI and configured approval; all inherited findings remain blocking; root owns queue"
+}

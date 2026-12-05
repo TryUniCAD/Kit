@@ -1,0 +1,35 @@
+{
+  "SourceRevision": "0e43b04d5697c870b97d2b95a1d4edf00d10d43d",
+  "BaseRevision": "179d35c4111fa27165e63144b8d0612d97cccef6",
+  "Process": {
+    "Command": "PYTHONPATH=/private/tmp/KitReviewerSourceCompleteness20261205/src:/private/tmp/KitReviewerSourceCompleteness20261205/Cli /private/tmp/KitCadCampaign20261204-1144/.venv/bin/python -m pytest -q tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py",
+    "Passed": 1,
+    "Seconds": 29.74,
+    "ExitCode": 0,
+    "Log": "/private/tmp/KitPr516SnapshotScopeProcess20261205.jsonl",
+    "Sha256": "98d7991e5dee950cbcc7bf8273b8809c19e054ae380ca8d8cf2268431851cadd"
+  },
+  "Reconstruction": {
+    "Inputs": [
+      "Documentation/Planning/Links.json"
+    ],
+    "Outputs": 9,
+    "ByteExactComparisons": 18,
+    "TrustedGeneratorUnchanged": true,
+    "GlobalSnapshotExactTrustedBase": true,
+    "SoleChangedPlanningInput": "Documentation/Planning/Links.json",
+    "EncodedBeforeAfterBytes": 340262,
+    "UnchangedPlanningCap": 512000
+  },
+  "SnapshotCustody": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/SnapshotScopeCustody.json",
+  "PreservedNativeApproval": {
+    "Head": "41417bb019dbfdaffeac957c3e140d7f678ea69e",
+    "Review": 6204556715,
+    "Verdict": "APPROVED",
+    "Score": 5,
+    "Readiness": false,
+    "Reason": "Changed PullRequests input omitted with zero source reads; historical approval does not establish current planning proof"
+  },
+  "RuntimeOrTestChanges": false,
+  "Remaining": "Fresh current-head native assessment with complete supplied Links input, CI and root-owned queue acceptance"
+}

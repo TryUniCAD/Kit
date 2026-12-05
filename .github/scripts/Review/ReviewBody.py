@@ -1,4 +1,5 @@
 from ObjectMap import ObjectMap
+from Approval.HasSourceProof import HasSourceProof
 from Publication.FormatEvidence import FormatEvidence
 from Publication.FormatFindings import FormatFindings
 from Publication.SafeText import SafeText
@@ -17,17 +18,21 @@ def ReviewBody(
         "complete" if Report["complete"] and Context["input_complete"] else "incomplete"
     )
     if "review_scope" in Context:
-        Coverage = "scoped diff assessment"
+        Coverage = (
+            "complete immutable source assessment"
+            if Report["complete"] and HasSourceProof(Context)
+            else "scoped diff assessment"
+        )
     Sections = [
         f"## {VerdictText}",
         f"**Soundness: {Report['score']}/5** · Coverage: **{Coverage}**",
         SafeText(Report["summary"]),
         *(
             [
-                "This is a budget-sized diff review, not exhaustive whole-file or repository verification. "
+                "Adaptive code approval covers the declared excerpt assessment; complete planning proof remains mandatory. "
                 + f"Selected files: {ObjectMap(Context['review_scope'])['selected_files']} of {ObjectMap(Context['review_scope'])['changed_files']}. "
                 + f"Complete planning inputs: {ObjectMap(Context['review_scope'])['planning_input_files']}. "
-                + "Excerpts may be partial; unselected source is outside this review."
+                + "Excerpt limits remain visible; only gap-free source receipts and a completed assessment establish full review coverage."
             ]
             if "review_scope" in Context
             else []
