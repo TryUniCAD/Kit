@@ -1,0 +1,204 @@
+{
+  "scopes": [
+    {
+      "scope_id": "fusion:api:adsk.fusion.ChamferFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMchms",
+      "fields": {
+        "null": null,
+        "Title": "fusion:api:adsk.fusion.ChamferFeature \u00b7 API feature declarations / ChamferFeature",
+        "Scope ID": "fusion:api:adsk.fusion.ChamferFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Status": "In Progress",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMchoc",
+      "fields": {
+        "null": null,
+        "Title": "fusion:api:adsk.fusion.CircularPatternFeature \u00b7 API feature declarations / CircularPatternFeature",
+        "Scope ID": "fusion:api:adsk.fusion.CircularPatternFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Status": "In Progress",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.HoleFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMciHs",
+      "fields": {
+        "null": null,
+        "Title": "fusion:api:adsk.fusion.HoleFeature \u00b7 API type declarations / HoleFeature",
+        "Scope ID": "fusion:api:adsk.fusion.HoleFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.MirrorFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcidw",
+      "fields": {
+        "null": null,
+        "Title": "fusion:api:adsk.fusion.MirrorFeature \u00b7 API type declarations / MirrorFeature",
+        "Status": "In Progress",
+        "Scope ID": "fusion:api:adsk.fusion.MirrorFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.MoveFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcif8",
+      "fields": {
+        "null": null,
+        "Title": "fusion:api:adsk.fusion.MoveFeature \u00b7 API type declarations / MoveFeature",
+        "Scope ID": "fusion:api:adsk.fusion.MoveFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcihM",
+      "fields": {
+        "null": null,
+        "Title": "fusion:api:adsk.fusion.OffsetFacesFeature \u00b7 API type declarations / OffsetFacesFeature",
+        "Scope ID": "fusion:api:adsk.fusion.OffsetFacesFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Status": "In Progress",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcimE",
+      "fields": {
+        "null": null,
+        "Title": "fusion:api:adsk.fusion.RectangularPatternFeature \u00b7 API type declarations / RectangularPatternFeature",
+        "Scope ID": "fusion:api:adsk.fusion.RectangularPatternFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.ScaleFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMci20",
+      "fields": {
+        "null": null,
+        "Title": "fusion:api:adsk.fusion.ScaleFeature \u00b7 API type declarations / ScaleFeature",
+        "Scope ID": "fusion:api:adsk.fusion.ScaleFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Recorded status": "active: native capture, deterministic decode and qualification; no completion claim",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "id": "MDQ6VXNlcjczNTM5MDcy",
+          "login": "jdharcourt"
+        }
+      ]
+    }
+  ],
+  "delivery_handoff": {
+    "observed_at": "2026-12-04T22:22:40.210138+00:00",
+    "semantic_pr": "https://github.com/TryUniCAD/Kit/pull/476",
+    "capture_pr": "https://github.com/TryUniCAD/Kit/pull/477",
+    "native_authorization": "withdrawn; no experiments authorized",
+    "historical_rows_preserved": true,
+    "completed_feature_families": 0
+  }
+}

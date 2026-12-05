@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "6b34384f5fca73e571fd0381d47686fc9f9676fe",
+  "candidate_source_pins_sha256": "cc05c1ea1f0c910304f3a635804428804d8a615a113a89e9f9e6ce552325338f",
+  "root_independent_report_sha256": "b9cf2e449eb62fb5c92395e6715f67b2db9f27824ca91b49cf79da9e67c8dcca",
+  "original_archives": 3,
+  "fresh_processes": 18,
+  "public_mode_comparisons": 6,
+  "public_json_byte_identical": true,
+  "native_scalar_agreements": 3,
+  "specific_parent_class_contradictions_refused": 3,
+  "source_files": 5,
+  "production_hashes_match_accepted_commit": true,
+  "native_calls": 0,
+  "raw_cad_egress": false,
+  "full_document_json_egress": false,
+  "neutral_live_binding": false,
+  "semantic_opaque_counter_available": false,
+  "fully_decoded_features": 0,
+  "committed_custody": "CommittedCustody.json"
+}

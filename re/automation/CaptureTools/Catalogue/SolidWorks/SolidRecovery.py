@@ -9,6 +9,8 @@
 # Reserved launcher/worker exit statuses; other runner kinds keep their own exit semantics.
 RPC_LOST = 71
 SHUTDOWN_TIMEOUT = 72
+ORACLE_BUSY = 73
+ORACLE_BUSY_REASON = "SOLIDWORKS shared oracle is busy; explicit resource availability verification required"
 
 
 class SolidRecovery(Exception):

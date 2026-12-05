@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "base_revision": "32797e732f19658ae9aeb2e5c13068b8864ed8e6",
+  "checks": [
+    {
+      "argv": [
+        ".venv/bin/black",
+        "--check",
+        "src/convert/adapters/solidworks/Core/Adapter.py",
+        "src/convert/adapters/solidworks/Core/BossProjection.py",
+        "src/convert/adapters/solidworks/Core/Native.py",
+        "src/convert/adapters/solidworks/Core/BindBossDims.py",
+        "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+        "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+        "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+        "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+        "tests/Convert/Solidworks/Core/Support/PrincipalSupportProofTests.py"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "All done! \u2728 \ud83c\udf70 \u2728\n9 files would be left unchanged.\n"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/Steering/SteeringCompliance.py",
+        "src/convert/adapters/solidworks/Core/Adapter.py",
+        "src/convert/adapters/solidworks/Core/BossProjection.py",
+        "src/convert/adapters/solidworks/Core/BindBossDims.py",
+        "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+        "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+        "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+        "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+        "tests/Convert/Solidworks/Core/Support/PrincipalSupportProofTests.py"
+      ],
+      "exit_status": 0,
+      "stdout": "steering compliance passed for 8 python files\n",
+      "stderr": ""
+    }
+  ],
+  "public_archive_compatibility": {
+    "command": ".venv/bin/python -m pytest tests/Convert/Integration/Solidworks/Reverse/ReverseReadTests.py tests/Convert/Solidworks/Core/FirstBossOperation/FirstBossOperationTests.py tests/Convert/Solidworks/Core/Support/PrincipalSupportProofTests.py tests/Convert/Solidworks/Core/ConstrainedBossBrep/ConstrainedBossBrepTests.py -q",
+    "passed": 15,
+    "duration_seconds": 9.18,
+    "scope": "existing public actual archive compatibility and contradictory axis 1 plus 2 rejection; no new native archive fixture published"
+  },
+  "pyright": {
+    "version": "1.1.414",
+    "pythonpath": ".venv/bin/python",
+    "errors": 0,
+    "warnings": 0,
+    "informations": 0,
+    "files": [
+      "src/convert/adapters/solidworks/Core/Adapter.py",
+      "src/convert/adapters/solidworks/Core/BossProjection.py",
+      "src/convert/adapters/solidworks/Core/Native.py",
+      "src/convert/adapters/solidworks/Core/BindBossDims.py",
+      "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+      "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+      "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+      "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+      "tests/Convert/Solidworks/Core/Support/PrincipalSupportProofTests.py"
+    ]
+  },
+  "steering_baseline_debt": {
+    "rule": "SPL001",
+    "file": "src/convert/adapters/solidworks/Core/Native.py",
+    "observed_at_base": "32797e732f19658ae9aeb2e5c13068b8864ed8e6",
+    "declarations": [
+      {
+        "declaration": "ReadHeaderObjs",
+        "unchanged_ast_sha256": "e52ec604e84794cd323ef36c449b03ae2a338f71b317c38556e9273432738dff"
+      },
+      {
+        "declaration": "DecodeNative",
+        "unchanged_ast_sha256": "846acad2026fc8c2af7060a8e288b27d5ed7cf8937df732a5ef20fe9e3daac52"
+      }
+    ],
+    "status": "two existing unchanged oversized declarations; no new steering diagnostics"
+  },
+  "native_fixture_publication": "pending independently saved clean controls; private captures were not published or byte patched",
+  "prettier": {
+    "version": "3.8.1",
+    "files": [
+      "Documentation/Changes/Research/Readers/SolidWorksSymmetricAndOffsetIntent.md",
+      "Documentation/Gotchas/Conversion/Solidworks/Readers/DimensionEnumerationDoesNotOwnForwardDepth.md"
+    ],
+    "write_exit_status": 0,
+    "check_exit_status": 0
+  }
+}
