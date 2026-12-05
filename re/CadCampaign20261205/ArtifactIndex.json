@@ -76,6 +76,11 @@
       "bytes": 16105
     },
     {
+      "file": "Finalization/ArtifactGuard.json",
+      "sha256": "0ac14829cb65572224c2e1693b41576988b1607c73494094b547e86228e877b1",
+      "bytes": 12462
+    },
+    {
       "file": "Finalization/BeforeReviewerArtifactIndex.json.xz",
       "sha256": "dcdf638885e0f57d02612ef508193b581b87e586c04bce0fcc0b707f8338333a",
       "bytes": 2016
@@ -89,6 +94,16 @@
       "file": "Finalization/DecodedOwners.json.xz",
       "sha256": "28fbad204eeb451d376062632c86c24e54cd98503dab060246ee5be2206fe323",
       "bytes": 197936
+    },
+    {
+      "file": "Finalization/FinalChecks.json",
+      "sha256": "42917b4e1d80db0961c76b5374ad157d7f978feee88397960904e6aad6322256",
+      "bytes": 656
+    },
+    {
+      "file": "Finalization/InitialSparseArtifactGuard.json",
+      "sha256": "c83bb9d7a30ec048e09f491c5a0bca9b4a3f44ac96d4e6c034f5373f9db684de",
+      "bytes": 8234
     },
     {
       "file": "Finalization/NativePreservationPins.json",
@@ -107,8 +122,8 @@
     },
     {
       "file": "Finalization/Report.json",
-      "sha256": "47f8ececd708c6587380f59642104ad1eb038e1ed727a2631e3f2a8247c2d7c7",
-      "bytes": 2148
+      "sha256": "b373c34e9eaa982ff582eca4418ea23f13b31df9431feeda74f927758fd21c80",
+      "bytes": 2479
     },
     {
       "file": "Finalization/RunBoundaries.py",
