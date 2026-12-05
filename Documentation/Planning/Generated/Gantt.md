@@ -217,6 +217,8 @@ flowchart LR
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
   A08-NativePendingContention["A08-NativePendingContention: Retain pending native work during sqlite contention"]
+  PR491ConflictRepair["PR491ConflictRepair: Integrate reserved recipe status planning with main"]
+  A08 --> PR491ConflictRepair
   SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
