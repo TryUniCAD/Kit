@@ -1,0 +1,758 @@
+{
+  "trusted_main": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "pre_repair_head": "7f90db6a8a2b1c518efc3319dae826159f13ca44",
+  "merge_base": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "generator_dependencies": {
+    "re/automation/Planning/Assignments.py": "366f9b2abf3244cbdb1ca429bf787a4d20d94d46c6e39163c0b5e933bf097525",
+    "re/automation/Planning/Audit.py": "9beb66274e42389b1d7f6e0b121e99e1aa5b9bce859d5da8f18871540694c3a3",
+    "re/automation/Planning/Batch.py": "6c1e829a80d73a5e390560b3814bde65f11d867b5c38c6c200ae3744f731e904",
+    "re/automation/Planning/BatchFields.py": "cb638c0670c1b5fdfd57d65b81f97301519d838b4e6ebeff33556d20903f118d",
+    "re/automation/Planning/Board/Board.css": "e131a719522da71d588b5a8750bffed948264e81d6b6b2cb8f727d775a8e2e76",
+    "re/automation/Planning/Board/Board.jsx": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e",
+    "re/automation/Planning/Board/Build.mjs": "e26fa856454e5233c4ea09839a34e76423face26cc057d3950af08e3a43b1a0e",
+    "re/automation/Planning/Board/package-lock.json": "0bcdaebbd8c59f432c8d35c05f5aeeb1d4a866a48844ed0e824252bb26bb8e0a",
+    "re/automation/Planning/Board/package.json": "2092945748c03a30a1e0b2d82a3846a04a5090c83dacff8897d2499e9d9b4cb7",
+    "re/automation/Planning/Build.py": "fa0f7bb0f7de441669476cadaf51af8e9bb37df44d874fa85c8d16b7d0ef0ffd",
+    "re/automation/Planning/Calendar.py": "2c80d1916b29f3a8393aa8923b0130d52ee2a8baf55e14dff9af227d8112d3bf",
+    "re/automation/Planning/Claims.py": "311ba541009dd2878100960a7b7bd437c23aac2e65014400a293cab7ff18ee73",
+    "re/automation/Planning/ClearForecasts.py": "ea00af9adbaaf36185772b7c2f00bebcc5900e6b603d0f7a16876a08e9290c8c",
+    "re/automation/Planning/Duplicates.py": "9186bc91bd84c67fe454a6a9fcfb191a38ca28263d68a32a7b92edf081f0e4b8",
+    "re/automation/Planning/Lease.py": "1a2f5a72f0594522e9f5fd43b0e22fca25f7240c27d6018b46ac6bb329c05f29",
+    "re/automation/Planning/Project.py": "7610c79cce25874998cc335849f6687c5238a8e30562b8907fde7b5a40470569",
+    "re/automation/Planning/Prompt.py": "87e7b719fbeaeaa9450f706a6e608da1b2253c275ac34553932108f1f3eae74d",
+    "re/automation/Planning/Schedule.py": "30afda7e45b4e40ae62d8401997aba868c6cbad553df035aeb96cc6b1353a271"
+  },
+  "phases": {
+    "main": {
+      "revision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+      "inputs": {
+        "Documentation/Maintenance/ConversionBacklog.md": {
+          "bytes": 69760,
+          "sha256": "828619809fece9ab615704fa5f96f084692c5f94e68e899de16e9fc5b6c26d1f"
+        },
+        "Documentation/Planning/BundleManifest.json": {
+          "bytes": 931,
+          "sha256": "af01cae7864f1f296b7dd65342b2bedf1c6aa6e8b19a00e0f186d1231fffaa45"
+        },
+        "Documentation/Planning/Generated/Board.css": {
+          "bytes": 4450,
+          "sha256": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
+        },
+        "Documentation/Planning/Generated/Board.js": {
+          "bytes": 719079,
+          "sha256": "0f63470e4c1645a6c3bff9333383078ddb7103e45e0a889fb34d6e23ac1f600f"
+        },
+        "Documentation/Planning/Generated/BoardSourceMap.json": {
+          "bytes": 341177,
+          "sha256": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1"
+        },
+        "Documentation/Planning/Links.json": {
+          "bytes": 157792,
+          "sha256": "3e453d6cac6d9b357f271c9513006a976fbfa5a9006cad10df3da0a05a6284fd"
+        },
+        "Documentation/Planning/PullRequests.json": {
+          "bytes": 144241,
+          "sha256": "8c9274cb834ab240e8b9ac985ed5ce05a4eba771d2225762cca25fbc3632501f"
+        },
+        "Documentation/Planning/SdkScopes.json": {
+          "bytes": 97596,
+          "sha256": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f"
+        },
+        "Documentation/Planning/TaskIdentities.json": {
+          "bytes": 7111,
+          "sha256": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2"
+        },
+        "Documentation/Reference/Research/AutomationSteps.md": {
+          "bytes": 292849,
+          "sha256": "a11ee2a0e185ddb3f654e13482cf773228785a7d5e70761c0b8b6ea2ced09fa7"
+        },
+        "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": {
+          "bytes": 21983232,
+          "sha256": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718"
+        },
+        "re/automation/Planning/Assignments.py": {
+          "bytes": 6170,
+          "sha256": "366f9b2abf3244cbdb1ca429bf787a4d20d94d46c6e39163c0b5e933bf097525"
+        },
+        "re/automation/Planning/Audit.py": {
+          "bytes": 4041,
+          "sha256": "9beb66274e42389b1d7f6e0b121e99e1aa5b9bce859d5da8f18871540694c3a3"
+        },
+        "re/automation/Planning/Batch.py": {
+          "bytes": 10338,
+          "sha256": "6c1e829a80d73a5e390560b3814bde65f11d867b5c38c6c200ae3744f731e904"
+        },
+        "re/automation/Planning/BatchFields.py": {
+          "bytes": 789,
+          "sha256": "cb638c0670c1b5fdfd57d65b81f97301519d838b4e6ebeff33556d20903f118d"
+        },
+        "re/automation/Planning/Board/Board.css": {
+          "bytes": 3490,
+          "sha256": "e131a719522da71d588b5a8750bffed948264e81d6b6b2cb8f727d775a8e2e76"
+        },
+        "re/automation/Planning/Board/Board.jsx": {
+          "bytes": 12514,
+          "sha256": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e"
+        },
+        "re/automation/Planning/Board/Build.mjs": {
+          "bytes": 1258,
+          "sha256": "e26fa856454e5233c4ea09839a34e76423face26cc057d3950af08e3a43b1a0e"
+        },
+        "re/automation/Planning/Board/package-lock.json": {
+          "bytes": 15509,
+          "sha256": "0bcdaebbd8c59f432c8d35c05f5aeeb1d4a866a48844ed0e824252bb26bb8e0a"
+        },
+        "re/automation/Planning/Board/package.json": {
+          "bytes": 218,
+          "sha256": "2092945748c03a30a1e0b2d82a3846a04a5090c83dacff8897d2499e9d9b4cb7"
+        },
+        "re/automation/Planning/Build.py": {
+          "bytes": 20495,
+          "sha256": "fa0f7bb0f7de441669476cadaf51af8e9bb37df44d874fa85c8d16b7d0ef0ffd"
+        },
+        "re/automation/Planning/Calendar.py": {
+          "bytes": 2662,
+          "sha256": "2c80d1916b29f3a8393aa8923b0130d52ee2a8baf55e14dff9af227d8112d3bf"
+        },
+        "re/automation/Planning/Claims.py": {
+          "bytes": 1030,
+          "sha256": "311ba541009dd2878100960a7b7bd437c23aac2e65014400a293cab7ff18ee73"
+        },
+        "re/automation/Planning/ClearForecasts.py": {
+          "bytes": 7981,
+          "sha256": "ea00af9adbaaf36185772b7c2f00bebcc5900e6b603d0f7a16876a08e9290c8c"
+        },
+        "re/automation/Planning/Duplicates.py": {
+          "bytes": 9475,
+          "sha256": "9186bc91bd84c67fe454a6a9fcfb191a38ca28263d68a32a7b92edf081f0e4b8"
+        },
+        "re/automation/Planning/Lease.py": {
+          "bytes": 651,
+          "sha256": "1a2f5a72f0594522e9f5fd43b0e22fca25f7240c27d6018b46ac6bb329c05f29"
+        },
+        "re/automation/Planning/Project.py": {
+          "bytes": 12566,
+          "sha256": "7610c79cce25874998cc335849f6687c5238a8e30562b8907fde7b5a40470569"
+        },
+        "re/automation/Planning/Prompt.py": {
+          "bytes": 1924,
+          "sha256": "87e7b719fbeaeaa9450f706a6e608da1b2253c275ac34553932108f1f3eae74d"
+        },
+        "re/automation/Planning/Schedule.py": {
+          "bytes": 7154,
+          "sha256": "30afda7e45b4e40ae62d8401997aba868c6cbad553df035aeb96cc6b1353a271"
+        },
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": {
+          "bytes": 957272,
+          "sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1"
+        }
+      },
+      "outputs": {
+        "Documentation/Planning/Generated/Board.css": {
+          "bytes": 4450,
+          "sha256": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Board.html": {
+          "bytes": 482,
+          "sha256": "7157ab63a60d9c5d66d56a1b1deb5f871cd3cafb6fbacbf417d1138e21e7aa54",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Board.js": {
+          "bytes": 719079,
+          "sha256": "0f63470e4c1645a6c3bff9333383078ddb7103e45e0a889fb34d6e23ac1f600f",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/BoardData.js": {
+          "bytes": 8063703,
+          "sha256": "082d73ca3bfa7f3de8a89a7d12fd00d4bd8c790e9c10a73ccd6c384ca925fe28",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/BoardData.json": {
+          "bytes": 8063681,
+          "sha256": "560224b15345207bb7f7c58179635f5f87240e529feedfa63dcc114749e17cfc",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/BoardSourceMap.json": {
+          "bytes": 341177,
+          "sha256": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Calendar.md": {
+          "bytes": 134,
+          "sha256": "edb926d608edc55ddf4ee8c435a607bdb9a836150acb78318c4ce3e12fbaeed6",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Claims.jsonl": {
+          "bytes": 217368,
+          "sha256": "18c90a920d1f6d09cf8472801277ecfcdd6121330c480cc5434a813233ffa1cd",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Coverage.json": {
+          "bytes": 367,
+          "sha256": "a0ff0fb2877fb3d66e511e0a17e30b6fb3014834cefa3dd9cf4024174a51e771",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Deliveries.md": {
+          "bytes": 25803,
+          "sha256": "4dea9924b9ef0d5ac4eb45fe78e70e67051a6b900d9d826091298d5a8bf2a4e2",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Dependencies.mmd": {
+          "bytes": 12349,
+          "sha256": "0c4ed4846f23de4b016af9d96a2f7d426086262593d0b2d2a9da29951f92e27a",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/DependencyTiers.svg": {
+          "bytes": 51275,
+          "sha256": "a926525e83c35005b9007e2cdfbe505b13ed4f03936e605b00762746cd76076a",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Features.md": {
+          "bytes": 711112,
+          "sha256": "325b2644c32b05e0ddcbb398fe724e379f048bddc9f146131185bff6f658edab",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Gantt.html": {
+          "bytes": 19015,
+          "sha256": "3e312a8a8427780cacf2c9e037c286fee57eaeee0a37c8e283d860f3b61d5a14",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Gantt.md": {
+          "bytes": 12707,
+          "sha256": "3249be74294c300732bf67eab010b284f03e778f2200ba91be5a6ad3a255f782",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Gantt.svg": {
+          "bytes": 18885,
+          "sha256": "401cca0575c3eeca4cdf1dd3b0fce3134d8ec677600ba33ec7d8e9516dd9e06c",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Manifest.json": {
+          "bytes": 2270,
+          "sha256": "72a0aaf1930b86443a08ffa34f7abe8fbdfb737b122368a9d55291578c8d3002",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/NativeInventory.jsonl": {
+          "bytes": 6191468,
+          "sha256": "307b7ec243d59c62809af290b340876a32e48ab4e29128268c37b675ae6af119",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Scopes.jsonl": {
+          "bytes": 6285129,
+          "sha256": "900626f77fd089e547e2e61d69fd6ce015ee2a99a2eeec4924ee6a4823e843b9",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/StatusAudit.json": {
+          "bytes": 19255,
+          "sha256": "1c3351193b4634fb362511a0972d2521ad10520737980c99e463bbeefaa7008b",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Tasks.jsonl": {
+          "bytes": 50447,
+          "sha256": "175fd02f2a19d457f2bf7cfe3e501ff17ddb13065f193f1e49ad8c6d935695ac",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Tasks.md": {
+          "bytes": 78503,
+          "sha256": "6d48a0f59024dd842f43796d999991e7bb7815959746c024a3f3c731f8c78d4e",
+          "exact_bytes_equal": true
+        }
+      },
+      "output_count": 22,
+      "generated_outputs": 19,
+      "unchanged_bundled_assets": 3,
+      "stdout": "Generated 19 planning views in /private/tmp/KitCadBudgetFinalRebuild20261205/main/Documentation/Planning/Generated",
+      "freshness_passed": true,
+      "exact_reconstruction": true
+    },
+    "before": {
+      "revision": "7f90db6a8a2b1c518efc3319dae826159f13ca44",
+      "inputs": {
+        "Documentation/Maintenance/ConversionBacklog.md": {
+          "bytes": 69760,
+          "sha256": "828619809fece9ab615704fa5f96f084692c5f94e68e899de16e9fc5b6c26d1f"
+        },
+        "Documentation/Planning/BundleManifest.json": {
+          "bytes": 931,
+          "sha256": "af01cae7864f1f296b7dd65342b2bedf1c6aa6e8b19a00e0f186d1231fffaa45"
+        },
+        "Documentation/Planning/Generated/Board.css": {
+          "bytes": 4450,
+          "sha256": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
+        },
+        "Documentation/Planning/Generated/Board.js": {
+          "bytes": 719079,
+          "sha256": "0f63470e4c1645a6c3bff9333383078ddb7103e45e0a889fb34d6e23ac1f600f"
+        },
+        "Documentation/Planning/Generated/BoardSourceMap.json": {
+          "bytes": 341177,
+          "sha256": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1"
+        },
+        "Documentation/Planning/Links.json": {
+          "bytes": 255338,
+          "sha256": "91ca32d1168dcd5933e4a10832af51ff524ba9be0244ed8be1e8399b9e5ab025"
+        },
+        "Documentation/Planning/PullRequests.json": {
+          "bytes": 151634,
+          "sha256": "446f2c6cf90cdf4fae63b55f28b6ba0c3beeded01014da5b1a49677bfc2a5658"
+        },
+        "Documentation/Planning/SdkScopes.json": {
+          "bytes": 97596,
+          "sha256": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f"
+        },
+        "Documentation/Planning/TaskIdentities.json": {
+          "bytes": 7111,
+          "sha256": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2"
+        },
+        "Documentation/Reference/Research/AutomationSteps.md": {
+          "bytes": 292849,
+          "sha256": "a11ee2a0e185ddb3f654e13482cf773228785a7d5e70761c0b8b6ea2ced09fa7"
+        },
+        "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": {
+          "bytes": 21983232,
+          "sha256": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718"
+        },
+        "re/automation/Planning/Assignments.py": {
+          "bytes": 6170,
+          "sha256": "366f9b2abf3244cbdb1ca429bf787a4d20d94d46c6e39163c0b5e933bf097525"
+        },
+        "re/automation/Planning/Audit.py": {
+          "bytes": 4041,
+          "sha256": "9beb66274e42389b1d7f6e0b121e99e1aa5b9bce859d5da8f18871540694c3a3"
+        },
+        "re/automation/Planning/Batch.py": {
+          "bytes": 10338,
+          "sha256": "6c1e829a80d73a5e390560b3814bde65f11d867b5c38c6c200ae3744f731e904"
+        },
+        "re/automation/Planning/BatchFields.py": {
+          "bytes": 789,
+          "sha256": "cb638c0670c1b5fdfd57d65b81f97301519d838b4e6ebeff33556d20903f118d"
+        },
+        "re/automation/Planning/Board/Board.css": {
+          "bytes": 3490,
+          "sha256": "e131a719522da71d588b5a8750bffed948264e81d6b6b2cb8f727d775a8e2e76"
+        },
+        "re/automation/Planning/Board/Board.jsx": {
+          "bytes": 12514,
+          "sha256": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e"
+        },
+        "re/automation/Planning/Board/Build.mjs": {
+          "bytes": 1258,
+          "sha256": "e26fa856454e5233c4ea09839a34e76423face26cc057d3950af08e3a43b1a0e"
+        },
+        "re/automation/Planning/Board/package-lock.json": {
+          "bytes": 15509,
+          "sha256": "0bcdaebbd8c59f432c8d35c05f5aeeb1d4a866a48844ed0e824252bb26bb8e0a"
+        },
+        "re/automation/Planning/Board/package.json": {
+          "bytes": 218,
+          "sha256": "2092945748c03a30a1e0b2d82a3846a04a5090c83dacff8897d2499e9d9b4cb7"
+        },
+        "re/automation/Planning/Build.py": {
+          "bytes": 20495,
+          "sha256": "fa0f7bb0f7de441669476cadaf51af8e9bb37df44d874fa85c8d16b7d0ef0ffd"
+        },
+        "re/automation/Planning/Calendar.py": {
+          "bytes": 2662,
+          "sha256": "2c80d1916b29f3a8393aa8923b0130d52ee2a8baf55e14dff9af227d8112d3bf"
+        },
+        "re/automation/Planning/Claims.py": {
+          "bytes": 1030,
+          "sha256": "311ba541009dd2878100960a7b7bd437c23aac2e65014400a293cab7ff18ee73"
+        },
+        "re/automation/Planning/ClearForecasts.py": {
+          "bytes": 7981,
+          "sha256": "ea00af9adbaaf36185772b7c2f00bebcc5900e6b603d0f7a16876a08e9290c8c"
+        },
+        "re/automation/Planning/Duplicates.py": {
+          "bytes": 9475,
+          "sha256": "9186bc91bd84c67fe454a6a9fcfb191a38ca28263d68a32a7b92edf081f0e4b8"
+        },
+        "re/automation/Planning/Lease.py": {
+          "bytes": 651,
+          "sha256": "1a2f5a72f0594522e9f5fd43b0e22fca25f7240c27d6018b46ac6bb329c05f29"
+        },
+        "re/automation/Planning/Project.py": {
+          "bytes": 12566,
+          "sha256": "7610c79cce25874998cc335849f6687c5238a8e30562b8907fde7b5a40470569"
+        },
+        "re/automation/Planning/Prompt.py": {
+          "bytes": 1924,
+          "sha256": "87e7b719fbeaeaa9450f706a6e608da1b2253c275ac34553932108f1f3eae74d"
+        },
+        "re/automation/Planning/Schedule.py": {
+          "bytes": 7154,
+          "sha256": "30afda7e45b4e40ae62d8401997aba868c6cbad553df035aeb96cc6b1353a271"
+        },
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": {
+          "bytes": 957272,
+          "sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1"
+        }
+      },
+      "outputs": {
+        "Documentation/Planning/Generated/Board.css": {
+          "bytes": 4450,
+          "sha256": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Board.html": {
+          "bytes": 482,
+          "sha256": "7157ab63a60d9c5d66d56a1b1deb5f871cd3cafb6fbacbf417d1138e21e7aa54",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Board.js": {
+          "bytes": 719079,
+          "sha256": "0f63470e4c1645a6c3bff9333383078ddb7103e45e0a889fb34d6e23ac1f600f",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/BoardData.js": {
+          "bytes": 8237541,
+          "sha256": "669a7337c9faa8af80d1481339f975263044692ef8cbb9f7a763d7f9b6a92f3a",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/BoardData.json": {
+          "bytes": 8237519,
+          "sha256": "176ece7bf61de182fde552ab0edb973d7bc61c031d765a6a132c3860ce299ec9",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/BoardSourceMap.json": {
+          "bytes": 341177,
+          "sha256": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Calendar.md": {
+          "bytes": 134,
+          "sha256": "edb926d608edc55ddf4ee8c435a607bdb9a836150acb78318c4ce3e12fbaeed6",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Claims.jsonl": {
+          "bytes": 217368,
+          "sha256": "18c90a920d1f6d09cf8472801277ecfcdd6121330c480cc5434a813233ffa1cd",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Coverage.json": {
+          "bytes": 367,
+          "sha256": "a0ff0fb2877fb3d66e511e0a17e30b6fb3014834cefa3dd9cf4024174a51e771",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Deliveries.md": {
+          "bytes": 28149,
+          "sha256": "56dd23b9645020ac42a62597ed09bef08447f2e5bc32a6386d5da69660654aed",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Dependencies.mmd": {
+          "bytes": 12807,
+          "sha256": "571caaca0703dd132064ee446557de6036d1044fadebe66be7db5b4ba8d798ad",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/DependencyTiers.svg": {
+          "bytes": 52781,
+          "sha256": "1636782986f211a857896ef41b5c8d1c7728cb3269f456e7699ed94176c03e15",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Features.md": {
+          "bytes": 710622,
+          "sha256": "76b244482f7973d8534c25c395013d7fe50c9bd2f49504c709220ec4eff4c321",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Gantt.html": {
+          "bytes": 19561,
+          "sha256": "19da028bbf9e4d27d49894ca42071e1d98f427b09701a7a237e35c0d5607066b",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Gantt.md": {
+          "bytes": 13165,
+          "sha256": "bd88dcb0f6a3ec95edce7f4ade8ee4e01f757ead2a535b87ccaad041edd20cd2",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Gantt.svg": {
+          "bytes": 19431,
+          "sha256": "ea247298795bad6fcfb3b2e449076b28fcb1c611bb469f10c2e3e6060ee92ad8",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Manifest.json": {
+          "bytes": 2270,
+          "sha256": "5906ab409f58abcb700588a20fe8494f15b93d390bc38dbfe734c2b0c2bae7e5",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/NativeInventory.jsonl": {
+          "bytes": 6191468,
+          "sha256": "307b7ec243d59c62809af290b340876a32e48ab4e29128268c37b675ae6af119",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Scopes.jsonl": {
+          "bytes": 6304111,
+          "sha256": "8566cd2d9349721c9ba2ff1d072cf5f6463609d7849577ce65d4c146128e3182",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/StatusAudit.json": {
+          "bytes": 42084,
+          "sha256": "b45b7b209eb960ff50a27ec8e1c898d8c805909cbcc0eab9e760c1796122fa2c",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Tasks.jsonl": {
+          "bytes": 50447,
+          "sha256": "175fd02f2a19d457f2bf7cfe3e501ff17ddb13065f193f1e49ad8c6d935695ac",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Tasks.md": {
+          "bytes": 79648,
+          "sha256": "707a01c7ddd514ed2cb341d288e5658d544cf68bc0abf2919bdcda9dccddb201",
+          "exact_bytes_equal": true
+        }
+      },
+      "output_count": 22,
+      "generated_outputs": 19,
+      "unchanged_bundled_assets": 3,
+      "stdout": "Generated 19 planning views in /private/tmp/KitCadBudgetFinalRebuild20261205/before/Documentation/Planning/Generated",
+      "freshness_passed": true,
+      "exact_reconstruction": true
+    },
+    "after": {
+      "revision": null,
+      "inputs": {
+        "Documentation/Maintenance/ConversionBacklog.md": {
+          "bytes": 69760,
+          "sha256": "828619809fece9ab615704fa5f96f084692c5f94e68e899de16e9fc5b6c26d1f"
+        },
+        "Documentation/Planning/BundleManifest.json": {
+          "bytes": 931,
+          "sha256": "af01cae7864f1f296b7dd65342b2bedf1c6aa6e8b19a00e0f186d1231fffaa45"
+        },
+        "Documentation/Planning/Generated/Board.css": {
+          "bytes": 4450,
+          "sha256": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
+        },
+        "Documentation/Planning/Generated/Board.js": {
+          "bytes": 719079,
+          "sha256": "0f63470e4c1645a6c3bff9333383078ddb7103e45e0a889fb34d6e23ac1f600f"
+        },
+        "Documentation/Planning/Generated/BoardSourceMap.json": {
+          "bytes": 341177,
+          "sha256": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1"
+        },
+        "Documentation/Planning/Links.json": {
+          "bytes": 154132,
+          "sha256": "2400f6f080b25780e8667912ff497c261b531a4cffb3ba000b16286c9ebd0718"
+        },
+        "Documentation/Planning/PullRequests.json": {
+          "bytes": 151634,
+          "sha256": "446f2c6cf90cdf4fae63b55f28b6ba0c3beeded01014da5b1a49677bfc2a5658"
+        },
+        "Documentation/Planning/SdkScopes.json": {
+          "bytes": 97596,
+          "sha256": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f"
+        },
+        "Documentation/Planning/TaskIdentities.json": {
+          "bytes": 7111,
+          "sha256": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2"
+        },
+        "Documentation/Reference/Research/AutomationSteps.md": {
+          "bytes": 292849,
+          "sha256": "a11ee2a0e185ddb3f654e13482cf773228785a7d5e70761c0b8b6ea2ced09fa7"
+        },
+        "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": {
+          "bytes": 21983232,
+          "sha256": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718"
+        },
+        "re/automation/Planning/Assignments.py": {
+          "bytes": 6170,
+          "sha256": "366f9b2abf3244cbdb1ca429bf787a4d20d94d46c6e39163c0b5e933bf097525"
+        },
+        "re/automation/Planning/Audit.py": {
+          "bytes": 4041,
+          "sha256": "9beb66274e42389b1d7f6e0b121e99e1aa5b9bce859d5da8f18871540694c3a3"
+        },
+        "re/automation/Planning/Batch.py": {
+          "bytes": 10338,
+          "sha256": "6c1e829a80d73a5e390560b3814bde65f11d867b5c38c6c200ae3744f731e904"
+        },
+        "re/automation/Planning/BatchFields.py": {
+          "bytes": 789,
+          "sha256": "cb638c0670c1b5fdfd57d65b81f97301519d838b4e6ebeff33556d20903f118d"
+        },
+        "re/automation/Planning/Board/Board.css": {
+          "bytes": 3490,
+          "sha256": "e131a719522da71d588b5a8750bffed948264e81d6b6b2cb8f727d775a8e2e76"
+        },
+        "re/automation/Planning/Board/Board.jsx": {
+          "bytes": 12514,
+          "sha256": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e"
+        },
+        "re/automation/Planning/Board/Build.mjs": {
+          "bytes": 1258,
+          "sha256": "e26fa856454e5233c4ea09839a34e76423face26cc057d3950af08e3a43b1a0e"
+        },
+        "re/automation/Planning/Board/package-lock.json": {
+          "bytes": 15509,
+          "sha256": "0bcdaebbd8c59f432c8d35c05f5aeeb1d4a866a48844ed0e824252bb26bb8e0a"
+        },
+        "re/automation/Planning/Board/package.json": {
+          "bytes": 218,
+          "sha256": "2092945748c03a30a1e0b2d82a3846a04a5090c83dacff8897d2499e9d9b4cb7"
+        },
+        "re/automation/Planning/Build.py": {
+          "bytes": 20495,
+          "sha256": "fa0f7bb0f7de441669476cadaf51af8e9bb37df44d874fa85c8d16b7d0ef0ffd"
+        },
+        "re/automation/Planning/Calendar.py": {
+          "bytes": 2662,
+          "sha256": "2c80d1916b29f3a8393aa8923b0130d52ee2a8baf55e14dff9af227d8112d3bf"
+        },
+        "re/automation/Planning/Claims.py": {
+          "bytes": 1030,
+          "sha256": "311ba541009dd2878100960a7b7bd437c23aac2e65014400a293cab7ff18ee73"
+        },
+        "re/automation/Planning/ClearForecasts.py": {
+          "bytes": 7981,
+          "sha256": "ea00af9adbaaf36185772b7c2f00bebcc5900e6b603d0f7a16876a08e9290c8c"
+        },
+        "re/automation/Planning/Duplicates.py": {
+          "bytes": 9475,
+          "sha256": "9186bc91bd84c67fe454a6a9fcfb191a38ca28263d68a32a7b92edf081f0e4b8"
+        },
+        "re/automation/Planning/Lease.py": {
+          "bytes": 651,
+          "sha256": "1a2f5a72f0594522e9f5fd43b0e22fca25f7240c27d6018b46ac6bb329c05f29"
+        },
+        "re/automation/Planning/Project.py": {
+          "bytes": 12566,
+          "sha256": "7610c79cce25874998cc335849f6687c5238a8e30562b8907fde7b5a40470569"
+        },
+        "re/automation/Planning/Prompt.py": {
+          "bytes": 1924,
+          "sha256": "87e7b719fbeaeaa9450f706a6e608da1b2253c275ac34553932108f1f3eae74d"
+        },
+        "re/automation/Planning/Schedule.py": {
+          "bytes": 7154,
+          "sha256": "30afda7e45b4e40ae62d8401997aba868c6cbad553df035aeb96cc6b1353a271"
+        },
+        "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": {
+          "bytes": 957272,
+          "sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1"
+        }
+      },
+      "outputs": {
+        "Documentation/Planning/Generated/Board.css": {
+          "bytes": 4450,
+          "sha256": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Board.html": {
+          "bytes": 482,
+          "sha256": "7157ab63a60d9c5d66d56a1b1deb5f871cd3cafb6fbacbf417d1138e21e7aa54",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Board.js": {
+          "bytes": 719079,
+          "sha256": "0f63470e4c1645a6c3bff9333383078ddb7103e45e0a889fb34d6e23ac1f600f",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/BoardData.js": {
+          "bytes": 8069163,
+          "sha256": "7e91711fda926e51a954385c9bb2be042a5d2cfa4d1e599e9eaeb2fc7902521b",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/BoardData.json": {
+          "bytes": 8069141,
+          "sha256": "5922806237684312a4a5eeb6aa0122e947a862f98adce6d32d11f15505535fae",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/BoardSourceMap.json": {
+          "bytes": 341177,
+          "sha256": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Calendar.md": {
+          "bytes": 134,
+          "sha256": "edb926d608edc55ddf4ee8c435a607bdb9a836150acb78318c4ce3e12fbaeed6",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Claims.jsonl": {
+          "bytes": 217368,
+          "sha256": "18c90a920d1f6d09cf8472801277ecfcdd6121330c480cc5434a813233ffa1cd",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Coverage.json": {
+          "bytes": 367,
+          "sha256": "a0ff0fb2877fb3d66e511e0a17e30b6fb3014834cefa3dd9cf4024174a51e771",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Deliveries.md": {
+          "bytes": 28149,
+          "sha256": "56dd23b9645020ac42a62597ed09bef08447f2e5bc32a6386d5da69660654aed",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Dependencies.mmd": {
+          "bytes": 12807,
+          "sha256": "571caaca0703dd132064ee446557de6036d1044fadebe66be7db5b4ba8d798ad",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/DependencyTiers.svg": {
+          "bytes": 52781,
+          "sha256": "1636782986f211a857896ef41b5c8d1c7728cb3269f456e7699ed94176c03e15",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Features.md": {
+          "bytes": 710622,
+          "sha256": "76b244482f7973d8534c25c395013d7fe50c9bd2f49504c709220ec4eff4c321",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Gantt.html": {
+          "bytes": 19561,
+          "sha256": "19da028bbf9e4d27d49894ca42071e1d98f427b09701a7a237e35c0d5607066b",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Gantt.md": {
+          "bytes": 13165,
+          "sha256": "bd88dcb0f6a3ec95edce7f4ade8ee4e01f757ead2a535b87ccaad041edd20cd2",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Gantt.svg": {
+          "bytes": 19431,
+          "sha256": "ea247298795bad6fcfb3b2e449076b28fcb1c611bb469f10c2e3e6060ee92ad8",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Manifest.json": {
+          "bytes": 2270,
+          "sha256": "5bdea6946d977cdaa4257984376ef617f16d168d340aa283591265a1dc3c7510",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/NativeInventory.jsonl": {
+          "bytes": 6191468,
+          "sha256": "307b7ec243d59c62809af290b340876a32e48ab4e29128268c37b675ae6af119",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Scopes.jsonl": {
+          "bytes": 6304111,
+          "sha256": "8566cd2d9349721c9ba2ff1d072cf5f6463609d7849577ce65d4c146128e3182",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/StatusAudit.json": {
+          "bytes": 42084,
+          "sha256": "b45b7b209eb960ff50a27ec8e1c898d8c805909cbcc0eab9e760c1796122fa2c",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Tasks.jsonl": {
+          "bytes": 50447,
+          "sha256": "175fd02f2a19d457f2bf7cfe3e501ff17ddb13065f193f1e49ad8c6d935695ac",
+          "exact_bytes_equal": true
+        },
+        "Documentation/Planning/Generated/Tasks.md": {
+          "bytes": 79648,
+          "sha256": "5edce52eac9be884efd95a1a678eaef848f093e83aa0803500382de9e3125c44",
+          "exact_bytes_equal": true
+        }
+      },
+      "output_count": 22,
+      "generated_outputs": 19,
+      "unchanged_bundled_assets": 3,
+      "stdout": "Generated 19 planning views in /private/tmp/KitCadBudgetFinalRebuild20261205/after/Documentation/Planning/Generated",
+      "freshness_passed": true,
+      "exact_reconstruction": true
+    }
+  },
+  "all_generator_dependencies_unchanged": true,
+  "all_before_and_after_outputs_reconstructed_byte_for_byte": true
+}

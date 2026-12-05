@@ -12,6 +12,7 @@ from convert.Formats.Fusion.EntityCodec.Wire.AtomKinds import KAtomKinds
 from convert.Formats.Fusion.EntityCodec.Wire.FlagByte import ReadFlagMut
 from convert.Formats.Fusion.EntityCodec.Wire.ReadAtomMut import ReadAtomMut
 from convert.Formats.Fusion.EntityCodec.Wire.ReadRefMut import ReadRefMut
+from convert.Formats.Fusion.EntityCodec.Wire.ReadUtfTextMut import ReadUtfTextMut
 from convert.Formats.Fusion.MetaCursor import MetaCursor
 from convert.Formats.Fusion.SegmentCodec.Features.FeatureLimits import KMaxFeatureText
 
@@ -27,6 +28,8 @@ def ReadValueMut(
         return ReadFlagMut(Cursor)
     if Shape.KindValue in KAtomKinds:
         return ReadAtomMut(Cursor, Shape)
+    if Shape.KindValue == "utf8":
+        return ReadUtfTextMut(Cursor)
     if Shape.KindValue in ("ascii", "utf16"):
         IsWide = Shape.KindValue == "utf16"
         return Cursor.ReadText(IsWide, Maximum=KMaxFeatureText, AllowControls=IsWide)

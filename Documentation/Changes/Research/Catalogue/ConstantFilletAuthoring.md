@@ -10,7 +10,7 @@ The supported research subset is XY, positive seed direction, circular symmetric
 profile and radius 0.5 through 5 mm. Baseline 2 mm has the written 3 mm edit.
 Inch display and tangent propagation off are explicit variants. Curvature-continuous
 profile and other domains remain refused. The family stays qualification-only;
-this PR stacks on [reserved-mode reporting #491](https://github.com/TryUniCAD/Kit/pull/491).
+this PR builds on [merged reserved-mode reporting #491](https://github.com/TryUniCAD/Kit/pull/491).
 
 Use an explicit fillet case file in qualification mode. The shared owned capture
 lifecycle saves the baseline, reads it in a fresh owner, edits/restores the typed
@@ -47,3 +47,13 @@ The explicitly stacked prerequisite graph passed all 22 relevant planner,
 controller, registry and native compiler/selector integration checks in 121.07
 seconds. [The sparse-import gotcha](../../../Gotchas/Research/Authoring/SparseSharedImports.md)
 retains the initial setup failure and durable worktree-only correction.
+
+## Main integration after prerequisite delivery
+
+Conflict repair integrates main `e5da87f8278de6ef42816b4a0abce9c71fdc6137` into original head `cd1c07c5a0c2be26c0d5810121d44cf8f371a5bd`.
+It preserves the merged reserved-mode reporting and the qualification-only fillet builder.
+Planner expectations retain exactly P02 and the constant fillet in qualification, and keep the fillet unavailable to discovery execution.
+Both owning task records and the independent desktop guidance remain present.
+Planning outputs are regenerated from the combined sources.
+No native application was run for this conflict repair.
+Current-head CI, configured approval, and merge-queue acceptance remain required.

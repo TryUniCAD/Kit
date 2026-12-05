@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "native_report": {
+    "sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+    "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+    "application_build": "2706.1.17",
+    "status": "complete",
+    "plan_sha256": "37161cb17e66b601439f8ef3e708c0958f9d253988fabd4845a438943f34e3de"
+  },
+  "cases": [
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+      "sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+      "size_bytes": 77704,
+      "native_readback": {
+        "recipe_definition": {
+          "input_entities": [
+            {
+              "name": "SeedBody",
+              "type": "BRepBody"
+            }
+          ],
+          "parameters": {
+            "scale_factor": {
+              "dependencies": [
+                "scale_factor"
+              ],
+              "expression": "scale_factor",
+              "name": "d6",
+              "unit": "",
+              "value_internal": 2.0
+            }
+          },
+          "parametric": true,
+          "point_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "ScaleFeature",
+          "uniform": true
+        },
+        "parameters": [
+          {
+            "dependencies": [],
+            "dependents": [
+              "d6"
+            ],
+            "expression": "2",
+            "kind": "UserParameter",
+            "name": "scale_factor",
+            "role": null,
+            "unit": "",
+            "value_internal": 2.0
+          },
+          {
+            "dependencies": [],
+            "dependents": [],
+            "expression": "40 mm",
+            "kind": "ModelParameter",
+            "name": "seed_width_mm",
+            "role": "Linear Dimension-2",
+            "unit": "mm",
+            "value_internal": 4.0
+          },
+          {
+            "dependencies": [],
+            "dependents": [],
+            "expression": "20 mm",
+            "kind": "ModelParameter",
+            "name": "seed_depth_mm",
+            "role": "Linear Dimension-3",
+            "unit": "mm",
+            "value_internal": 2.0
+          },
+          {
+            "dependencies": [],
+            "dependents": [],
+            "expression": "10 mm",
+            "kind": "ModelParameter",
+            "name": "seed_height_mm",
+            "role": "AlongDistance",
+            "unit": "mm",
+            "value_internal": 1.0
+          },
+          {
+            "dependencies": [],
+            "dependents": [],
+            "expression": "0.0 deg",
+            "kind": "ModelParameter",
+            "name": "d4",
+            "role": "TaperAngle",
+            "unit": "deg",
+            "value_internal": 0.0
+          },
+          {
+            "dependencies": [
+              "scale_factor"
+            ],
+            "dependents": [],
+            "expression": "scale_factor",
+            "kind": "ModelParameter",
+            "name": "d6",
+            "role": "ScaleFactor",
+            "unit": "",
+            "value_internal": 2.0
+          }
+        ],
+        "bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                80.0,
+                40.0,
+                20.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 64000.0
+          }
+        ],
+        "body_count": 1,
+        "volume_mm3": 64000.0,
+        "surface_area_mm2": 11200.0,
+        "center_of_mass_mm": [
+          40.0,
+          20.0,
+          10.0
+        ],
+        "feature_tree": [
+          {
+            "health": {
+              "message": "",
+              "state": "healthy"
+            },
+            "index": 0,
+            "name": "SeedProfile",
+            "rolled_back": false,
+            "suppressed": false,
+            "type": "Sketch"
+          },
+          {
+            "health": {
+              "message": "",
+              "state": "healthy"
+            },
+            "index": 1,
+            "name": "SeedExtrusion",
+            "rolled_back": false,
+            "suppressed": false,
+            "type": "ExtrudeFeature"
+          },
+          {
+            "health": {
+              "message": "",
+              "state": "healthy"
+            },
+            "index": 2,
+            "name": "RecipeFeature",
+            "rolled_back": false,
+            "suppressed": false,
+            "type": "ScaleFeature"
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+      "sha256": "c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8",
+      "size_bytes": 79054,
+      "native_readback": {
+        "recipe_definition": {
+          "input_entities": [
+            {
+              "name": "SeedBody",
+              "type": "BRepBody"
+            }
+          ],
+          "parameters": {
+            "scale_factor": {
+              "dependencies": [
+                "scale_factor"
+              ],
+              "expression": "scale_factor",
+              "name": "d6",
+              "unit": "",
+              "value_internal": 2.1
+            }
+          },
+          "parametric": true,
+          "point_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": "ScaleFeature",
+          "uniform": true
+        },
+        "parameters": [
+          {
+            "dependencies": [],
+            "dependents": [
+              "d6"
+            ],
+            "expression": "2.1000000000000001",
+            "kind": "UserParameter",
+            "name": "scale_factor",
+            "role": null,
+            "unit": "",
+            "value_internal": 2.1
+          },
+          {
+            "dependencies": [],
+            "dependents": [],
+            "expression": "40 mm",
+            "kind": "ModelParameter",
+            "name": "seed_width_mm",
+            "role": "Linear Dimension-2",
+            "unit": "mm",
+            "value_internal": 4.0
+          },
+          {
+            "dependencies": [],
+            "dependents": [],
+            "expression": "20 mm",
+            "kind": "ModelParameter",
+            "name": "seed_depth_mm",
+            "role": "Linear Dimension-3",
+            "unit": "mm",
+            "value_internal": 2.0
+          },
+          {
+            "dependencies": [],
+            "dependents": [],
+            "expression": "10 mm",
+            "kind": "ModelParameter",
+            "name": "seed_height_mm",
+            "role": "AlongDistance",
+            "unit": "mm",
+            "value_internal": 1.0
+          },
+          {
+            "dependencies": [],
+            "dependents": [],
+            "expression": "0.0 deg",
+            "kind": "ModelParameter",
+            "name": "d4",
+            "role": "TaperAngle",
+            "unit": "deg",
+            "value_internal": 0.0
+          },
+          {
+            "dependencies": [
+              "scale_factor"
+            ],
+            "dependents": [],
+            "expression": "scale_factor",
+            "kind": "ModelParameter",
+            "name": "d6",
+            "role": "ScaleFactor",
+            "unit": "",
+            "value_internal": 2.1
+          }
+        ],
+        "bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                84.0,
+                42.0,
+                21.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 74088.0
+          }
+        ],
+        "body_count": 1,
+        "volume_mm3": 74088.0,
+        "surface_area_mm2": 12348.0,
+        "center_of_mass_mm": [
+          42.0,
+          21.0,
+          10.5
+        ],
+        "feature_tree": [
+          {
+            "health": {
+              "message": "",
+              "state": "healthy"
+            },
+            "index": 0,
+            "name": "SeedProfile",
+            "rolled_back": false,
+            "suppressed": false,
+            "type": "Sketch"
+          },
+          {
+            "health": {
+              "message": "",
+              "state": "healthy"
+            },
+            "index": 1,
+            "name": "SeedExtrusion",
+            "rolled_back": false,
+            "suppressed": false,
+            "type": "ExtrudeFeature"
+          },
+          {
+            "health": {
+              "message": "",
+              "state": "healthy"
+            },
+            "index": 2,
+            "name": "RecipeFeature",
+            "rolled_back": false,
+            "suppressed": false,
+            "type": "ScaleFeature"
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "terminal body scale semantics only; no complete feature or strict conversion qualification"
+}

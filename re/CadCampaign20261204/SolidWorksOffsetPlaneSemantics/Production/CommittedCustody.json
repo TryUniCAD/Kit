@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "revision": "6b34384f5fca73e571fd0381d47686fc9f9676fe",
+  "recorded_artifact_index_sha256": "0a5ab2daae63042d6d46b691b1e93496e11db57e342670e1d183d429806c082f",
+  "boundary": "Git text normalization changed CRLF to LF in eleven JSON receipts; parsed JSON and all five production source bytes remain identical. Original captured hashes remain in the frozen index; committed hashes below bind published bytes. No CAD or vendor bytes were altered.",
+  "line_ending_normalization": [
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Evidence/ClosedOwners.json",
+      "recorded_sha256": "7d7c32a925b2e210f5da59eebddb4e135d4a2d0b43e5e2839443108355c2b633",
+      "git_sha256": "2b9e75dcbabad58a90f187f3ec87bb084a953601eac9ab1a74eb4b8cbd35e915",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Evidence/ClosureReports.json",
+      "recorded_sha256": "7eda43eed1f6355cc19c8b1a3b41f78e62b852fa0989d75d015792de362d0369",
+      "git_sha256": "e38bc7e6753510759726dfc55b6c8fc8cb59cc2f942070df8c1c2a09fdca3444",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Evidence/OwnerChainRefusal.json",
+      "recorded_sha256": "4e463b5045f1cc37604424d71be041ff05ecdfbd6413ea9787e2c48e09ae2848",
+      "git_sha256": "efbca210900842261d999800752a7b3a37522fc0fc98c33073708747bb3db620",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Evidence/Pilot.json",
+      "recorded_sha256": "389eb0fb6778019dd4041c5fd42d9f12ecf80bbef90daabbb8febb03245bff20",
+      "git_sha256": "be00c6c57fc8d781cdffa3feb33e49114171aeb08fe0d3750fe13b0b9ec455ae",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Evidence/PlaneFieldFacts.json",
+      "recorded_sha256": "2a41f6e394a1b23a31f59b4923ad88f77aee7d3bf8bb518780e281ae5eda9256",
+      "git_sha256": "6c534d02b947b3af6b7dbf9c452afe80244ac1113c6b5a65fcbb584b25f08620",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Evidence/WrapperBaseFacts.json",
+      "recorded_sha256": "7e29ea1a1d8a97ba1e747e571828c981b24935a1f75694c0721654bd367d8362",
+      "git_sha256": "a0ce6682939b7f17a0704b396ea14165ebd2d3b071da1b9b06341586e52e29fe",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Evidence/WrapperFieldFacts.json",
+      "recorded_sha256": "ad06c019b8ae6de19ba01978c74adc7cf4752b7f09a1e3772636e70b17d56e73",
+      "git_sha256": "d029ebe3f70cccae097e43e9857d349cf2d1d7e15fcffcbf6093d09ba4afcbb2",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Evidence/WrapperInventory.json",
+      "recorded_sha256": "35d6157633b9aa36fdbb0d6a53b1aa382f0128d613916e6486ca19a761eb5fb7",
+      "git_sha256": "ffbabcfbedbfd4eae013a374511d68253c30570d826dcea3c6dba54e1b2d18a9",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/Candidate5/ProcessReport.json",
+      "recorded_sha256": "2ce12b7928274b80f5df9c009096f01b0d5e1e84005f249afd55d4437155b3e3",
+      "git_sha256": "a1572c24ac0c286f3e5c187a0d9066d906e1bb5bee889384a056778cf5ca48f7",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/FailedCandidate5/ChildStatuses.json",
+      "recorded_sha256": "c3b300b4791053d50082e697ad2f823b7b040a43e1ff2787a12b087fe5041005",
+      "git_sha256": "b542f92fa0fa936c591df3b52b9396c884764049bf78b191c32153bce2e289ca",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/FailedCandidate5/NegativeDebug.json",
+      "recorded_sha256": "8d8705609171630dadc415c44d3e447dd006c527e6228bfff8393f74195e728e",
+      "git_sha256": "01606197143f4593d899554aaf5a8dde22fee1e293880cdb4f1ce7e1c60cc704",
+      "crlf_to_lf_only": true,
+      "semantic_json_equal": true
+    }
+  ]
+}

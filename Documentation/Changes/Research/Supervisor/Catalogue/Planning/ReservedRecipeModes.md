@@ -24,3 +24,7 @@ All 16 checks passed in 118.33 seconds. Current-head CI and configured review re
 
 All 62 native captures and 570 archive decodes remain semantically unresolved.
 Native acceptance, new builders and portable conversion are outside this reporting repair.
+
+Integration repair preserves the research runtime and original unresolved counts
+while rebuilding planning views against current main. Current-head CI, configured
+review and native queue acceptance remain pending; no new native run is claimed.

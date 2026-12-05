@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "tool": "rea-agents",
+  "version": "6.7.0",
+  "doctor": {
+    "command": [
+      "npx",
+      "--yes",
+      "rea-agents@6.7.0",
+      "doctor",
+      "--client",
+      "codex",
+      "--json"
+    ],
+    "execution": "timeout after45seconds; valid JSON received, process success not established",
+    "stdout_bytes": 6761,
+    "stdout_sha256": "58aefe341d845a8e6946ee339160ae8d67a344436afe714945c352f0ad1e0b68",
+    "stderr_bytes": 361,
+    "stderr_sha256": "a38131522f1d5316174a82851c890f27be2299139bcc247a3412fb7e599c2036",
+    "healthy": false,
+    "environment_healthy": false,
+    "healthy_checks": [
+      "node",
+      "host"
+    ],
+    "missing_analysis_engine": [
+      "hopper",
+      "ghidra",
+      "ida-registration",
+      "jadx",
+      "kuna-installation"
+    ],
+    "config_drift": [
+      "skill:identity"
+    ],
+    "available_providers": []
+  },
+  "capabilities": {
+    "command": [
+      "npx",
+      "--yes",
+      "rea-agents@6.7.0",
+      "capabilities"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 47311,
+    "stdout_sha256": "c717c4bf49a6a496820d3bcfdfcf0734c666cc78345538984fffeef9ddaf9e49",
+    "stderr_bytes": 0,
+    "standalone_json": false
+  },
+  "known_documented_jdk_path_exists": false,
+  "raw_diagnostics": "retained privately outside checkout; configuration paths and environment values not published",
+  "models_executed": false,
+  "provider_setup_or_install_executed": false,
+  "native_cad_jobs_executed": false,
+  "vendor_binary_copied": false,
+  "legacy_loader_binary_sha256": "6085754634f46ad2be29829548103eec2e38f8e789c7039468c5f7eaa96e28ca",
+  "installed_loader_binary_sha256_from_parent": "2201734ebe0106efde5a93e306067b4b5e2fdb0ba70bf38ce9a59242b283cb99",
+  "legacy_addresses_reused": false
+}

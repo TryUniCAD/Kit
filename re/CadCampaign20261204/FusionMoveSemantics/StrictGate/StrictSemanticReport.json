@@ -1,0 +1,342 @@
+{
+  "baseline_input_sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+  "comparisons": [
+    {
+      "decoded": 1,
+      "field": "/body_count",
+      "native": 1
+    },
+    {
+      "decoded": 8000.0,
+      "field": "/volume_mm3",
+      "native": 8000.0
+    },
+    {
+      "decoded": 2800.0,
+      "field": "/surface_area_mm2",
+      "native": 2800.0
+    },
+    {
+      "decoded": "MoveFeatureTranslateXYZDefinition",
+      "field": "/recipe_definition/definition_type",
+      "native": "MoveFeatureTranslateXYZDefinition"
+    },
+    {
+      "decoded": true,
+      "field": "/recipe_definition/design_space",
+      "native": true
+    },
+    {
+      "decoded": "SeedBody",
+      "field": "/recipe_definition/input_entities/0/name",
+      "native": "SeedBody"
+    },
+    {
+      "decoded": "BRepBody",
+      "field": "/recipe_definition/input_entities/0/type",
+      "native": "BRepBody"
+    },
+    {
+      "decoded": "dx_mm",
+      "field": "/recipe_definition/parameters/dx_mm/dependencies/0",
+      "native": "dx_mm"
+    },
+    {
+      "decoded": "dx_mm",
+      "field": "/recipe_definition/parameters/dx_mm/expression",
+      "native": "dx_mm"
+    },
+    {
+      "decoded": "d6",
+      "field": "/recipe_definition/parameters/dx_mm/name",
+      "native": "d6"
+    },
+    {
+      "decoded": "mm",
+      "field": "/recipe_definition/parameters/dx_mm/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": 1.0,
+      "field": "/recipe_definition/parameters/dx_mm/value_internal",
+      "native": 1.0
+    },
+    {
+      "decoded": true,
+      "field": "/recipe_definition/parametric",
+      "native": true
+    },
+    {
+      "decoded": "MoveFeature",
+      "field": "/recipe_definition/type",
+      "native": "MoveFeature"
+    },
+    {
+      "decoded": "0 mm",
+      "field": "/recipe_definition/y_distance/expression",
+      "native": "0 mm"
+    },
+    {
+      "decoded": "d7",
+      "field": "/recipe_definition/y_distance/name",
+      "native": "d7"
+    },
+    {
+      "decoded": "mm",
+      "field": "/recipe_definition/y_distance/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": 0.0,
+      "field": "/recipe_definition/y_distance/value_internal",
+      "native": 0.0
+    },
+    {
+      "decoded": "0 mm",
+      "field": "/recipe_definition/z_distance/expression",
+      "native": "0 mm"
+    },
+    {
+      "decoded": "d8",
+      "field": "/recipe_definition/z_distance/name",
+      "native": "d8"
+    },
+    {
+      "decoded": "mm",
+      "field": "/recipe_definition/z_distance/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": 0.0,
+      "field": "/recipe_definition/z_distance/value_internal",
+      "native": 0.0
+    },
+    {
+      "decoded": "SeedBody",
+      "field": "/body/name",
+      "native": "SeedBody"
+    },
+    {
+      "decoded": 10.0,
+      "field": "/body/bounding_box_mm/0/0",
+      "native": 10.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "/body/bounding_box_mm/0/1",
+      "native": 0.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "/body/bounding_box_mm/0/2",
+      "native": 0.0
+    },
+    {
+      "decoded": 50.0,
+      "field": "/body/bounding_box_mm/1/0",
+      "native": 50.0
+    },
+    {
+      "decoded": 20.0,
+      "field": "/body/bounding_box_mm/1/1",
+      "native": 20.0
+    },
+    {
+      "decoded": 10.0,
+      "field": "/body/bounding_box_mm/1/2",
+      "native": 10.0
+    },
+    {
+      "decoded": 6,
+      "field": "/body/faces",
+      "native": 6
+    },
+    {
+      "decoded": 12,
+      "field": "/body/edges",
+      "native": 12
+    },
+    {
+      "decoded": 8,
+      "field": "/body/vertices",
+      "native": 8
+    },
+    {
+      "decoded": 1,
+      "field": "/body_count",
+      "native": 1
+    },
+    {
+      "decoded": 8000.0,
+      "field": "/volume_mm3",
+      "native": 8000.0
+    },
+    {
+      "decoded": 2800.0,
+      "field": "/surface_area_mm2",
+      "native": 2800.0
+    },
+    {
+      "decoded": "MoveFeatureTranslateXYZDefinition",
+      "field": "/recipe_definition/definition_type",
+      "native": "MoveFeatureTranslateXYZDefinition"
+    },
+    {
+      "decoded": true,
+      "field": "/recipe_definition/design_space",
+      "native": true
+    },
+    {
+      "decoded": "SeedBody",
+      "field": "/recipe_definition/input_entities/0/name",
+      "native": "SeedBody"
+    },
+    {
+      "decoded": "BRepBody",
+      "field": "/recipe_definition/input_entities/0/type",
+      "native": "BRepBody"
+    },
+    {
+      "decoded": "dx_mm",
+      "field": "/recipe_definition/parameters/dx_mm/dependencies/0",
+      "native": "dx_mm"
+    },
+    {
+      "decoded": "dx_mm",
+      "field": "/recipe_definition/parameters/dx_mm/expression",
+      "native": "dx_mm"
+    },
+    {
+      "decoded": "d6",
+      "field": "/recipe_definition/parameters/dx_mm/name",
+      "native": "d6"
+    },
+    {
+      "decoded": "mm",
+      "field": "/recipe_definition/parameters/dx_mm/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": 1.0,
+      "field": "/recipe_definition/parameters/dx_mm/value_internal",
+      "native": 1.0
+    },
+    {
+      "decoded": true,
+      "field": "/recipe_definition/parametric",
+      "native": true
+    },
+    {
+      "decoded": "MoveFeature",
+      "field": "/recipe_definition/type",
+      "native": "MoveFeature"
+    },
+    {
+      "decoded": "0 mm",
+      "field": "/recipe_definition/y_distance/expression",
+      "native": "0 mm"
+    },
+    {
+      "decoded": "d7",
+      "field": "/recipe_definition/y_distance/name",
+      "native": "d7"
+    },
+    {
+      "decoded": "mm",
+      "field": "/recipe_definition/y_distance/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": 0.0,
+      "field": "/recipe_definition/y_distance/value_internal",
+      "native": 0.0
+    },
+    {
+      "decoded": "0 mm",
+      "field": "/recipe_definition/z_distance/expression",
+      "native": "0 mm"
+    },
+    {
+      "decoded": "d8",
+      "field": "/recipe_definition/z_distance/name",
+      "native": "d8"
+    },
+    {
+      "decoded": "mm",
+      "field": "/recipe_definition/z_distance/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": 0.0,
+      "field": "/recipe_definition/z_distance/value_internal",
+      "native": 0.0
+    },
+    {
+      "decoded": "SeedBody",
+      "field": "/body/name",
+      "native": "SeedBody"
+    },
+    {
+      "decoded": 10.0,
+      "field": "/body/bounding_box_mm/0/0",
+      "native": 10.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "/body/bounding_box_mm/0/1",
+      "native": 0.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "/body/bounding_box_mm/0/2",
+      "native": 0.0
+    },
+    {
+      "decoded": 50.0,
+      "field": "/body/bounding_box_mm/1/0",
+      "native": 50.0
+    },
+    {
+      "decoded": 20.0,
+      "field": "/body/bounding_box_mm/1/1",
+      "native": 20.0
+    },
+    {
+      "decoded": 10.0,
+      "field": "/body/bounding_box_mm/1/2",
+      "native": 10.0
+    },
+    {
+      "decoded": 6,
+      "field": "/body/faces",
+      "native": 6
+    },
+    {
+      "decoded": 12,
+      "field": "/body/edges",
+      "native": 12
+    },
+    {
+      "decoded": 8,
+      "field": "/body/vertices",
+      "native": 8
+    }
+  ],
+  "complete_json_roundtrip": true,
+  "complete_native_state_roundtrip": true,
+  "completed_features": 0,
+  "edit_refusal": "Native Move strict projection retains unqualified bulk stream slack",
+  "edited_archive_refused": true,
+  "live_translation_mm": [
+    10.0,
+    0.0,
+    0.0
+  ],
+  "native_calls": 0,
+  "native_comparisons": 64,
+  "native_truth_sha256": "682c1f8d074f2451e5aaceb0376582d5ef8f5bbbc904963d37600f3fe5f27778",
+  "read_only": true,
+  "schema": 1,
+  "source_relations": 3,
+  "strict_archives_admitted": 1
+}
