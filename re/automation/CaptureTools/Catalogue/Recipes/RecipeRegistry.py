@@ -8,6 +8,26 @@
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
 KRecipeBuilders = {
+    "shell": {
+        "applications": ("solidworks",),
+        "modes": ("qualification",),
+        "profile": "rectangle",
+        "operation": "shell",
+        "extent": "removed_face",
+        "effect": "removes",
+        "seed": "block",
+        "defaults": {"thickness_mm": 1},
+        "units": {"thickness_mm": "mm"},
+        "domains": {"thickness_mm": (0.5, 3)},
+        "native_fields": {"thickness_mm": ("RecipeFeature", "operation.thickness_mm")},
+        "basis": ("XY",),
+        "direction": (1,),
+        "supported_variants": ("units-inch",),
+        "unsupported_variants": ("outward", "multiple-thickness"),
+        "written_edit": ("thickness_mm", 2),
+        "written_recipe_sha256": "e881911cf9cdc5e763f894dd70a60958d3c29f317e9a4522f4f3bb888c129d77",
+    },
+
     "hole-simple": {
         "applications": ("solidworks",),
         "modes": ("qualification",),

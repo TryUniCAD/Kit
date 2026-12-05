@@ -8,6 +8,7 @@
 
 # independent catalogue identities prevent registry expansion from silently broadening executable coverage
 KRecipeTargets = {
+    "shell": "family:prismatic:shell",
     "hole-simple": "family:holes:simple-hole",
     "chamfer-angle-distance": "family:chamfer:angle-distance-chamfer",
     "fillet-constant": "family:fillet:constant-radius-fillet",

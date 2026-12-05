@@ -15,7 +15,7 @@ def RecipeProgram(CaseValue, Descriptor):
         "support": "plane",
         "origin_mm": [0.0, 0.0, 0.0],
     }
-    if Descriptor["operation"] in ("fillet", "chamfer"):
+    if Descriptor["operation"] in ("fillet", "chamfer", "shell"):
         Profile.update(width_mm=40.0, height_mm=20.0)
     elif Profile["kind"] == "rectangle":
         Profile.update(
@@ -62,7 +62,7 @@ def RecipeProgram(CaseValue, Descriptor):
         "target_z_mm": Parameters.get("plane_z_mm", 0.0),
     }
     Thin = None
-    if "thickness_mm" in Parameters:
+    if "thickness_mm" in Parameters and Descriptor["operation"] in ("extrude", "revolve"):
         Side = (
             "outward"
             if Descriptor["operation"] == "revolve"
@@ -93,6 +93,12 @@ def RecipeProgram(CaseValue, Descriptor):
             tangent_propagation=False,
             flipped=False,
             selector={"kind": "seed_max_uv_vertical", "seed_owner": "SeedFeature"},
+        )
+    if Descriptor["operation"] == "shell":
+        Operation.update(
+            thickness_mm=Parameters["thickness_mm"],
+            outward=False,
+            selector={"kind": "seed_top_plane", "seed_owner": "SeedFeature"},
         )
     if Descriptor["operation"] == "simple_hole":
         Operation.update(
