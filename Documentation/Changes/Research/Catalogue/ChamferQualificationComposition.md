@@ -31,3 +31,9 @@ The delivery now incorporates programme integration base `28c81c8b55f8a66097140d
 The first repaired-head CI aggregate rejected the older stack because it lacked the accepted PR CodeQL workflow. The delivery therefore also carries the exact workflow and change entry from accepted main `32d8c3821b75b0e9fafede72fca0f4ab6b4b735e`. The default-branch aggregate continues to verify its blob identity, classification and native analysis reports. This CI rollout leaves the pinned native runtime and historical qualification receipts unchanged.
 
 The rollout also registers the workflow jobs in this older stack’s local CI allowlist, preserving its existing queue requirements. Remote aggregate compatibility reported the missing registration after the initial workflow-only repair; its process checks must pass on the revised head.
+
+## C# quality repair
+
+PR CI reported seven actionable lookup, Boolean-expression and exact-comparison findings, plus seven unknown-vendor-type cast diagnostics from CodeQL query pack 1.9.1. The source repair uses a C#5-compatible `TryGetValue` binding, equivalent short-circuit conjunction and `Double.Equals` after the existing finite-number guard. Exact seed values, angle, parameter identity and rejection bounds remain unchanged. Required COM casts remain intact; their scanner false positives require the accepted upstream query-pack repair.
+
+Three of the 255 historical native source pins and three process-proof paths differ in this candidate. [The separate repair receipt](../../../../re/automation/Acceptance/ChamferQualificationComposition/CodeqlRepair.json) records exact before/after hashes. Original native audits and delivery receipts remain historical evidence for source0309. The repaired candidate is not byte-identical to that source, native qualification was not repeated, and no new native acceptance is claimed. Current-head C#5 compile/process compatibility, CodeQL, configured review and queue acceptance remain pending.

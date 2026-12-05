@@ -21,9 +21,9 @@ public sealed partial class SolidWorksCapture
         var Operation=MapValue(Program["operation"]);
         var Selector=MapValue(Operation["selector"]);
         double Distance=NumberValue(Operation,"distance_mm");
-        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm")==40
-            && NumberValue(Seed,"depth_mm")==20 && NumberValue(Seed,"height_mm")==10,"Chamfer requires the written semantic seed");
-        Check(TextValue(Operation,"effect")=="removes" && NumberValue(Operation,"angle_deg")==45
+        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm").Equals(40d)
+            && NumberValue(Seed,"depth_mm").Equals(20d) && NumberValue(Seed,"height_mm").Equals(10d),"Chamfer requires the written semantic seed");
+        Check(TextValue(Operation,"effect")=="removes" && NumberValue(Operation,"angle_deg").Equals(45d)
             && Distance>=.5 && Distance<=5,"Unsupported bounded chamfer geometry");
         Check(Operation["tangent_propagation"] is bool && !(bool)Operation["tangent_propagation"]
             && Operation["flipped"] is bool && !(bool)Operation["flipped"],"Unsupported chamfer flags");
