@@ -55,7 +55,10 @@
     "A16g",
     "A08c",
     "A08e",
-    "A14b"
+    "A14b",
+    "A08c-ScaleBody",
+    "A08c-NeutralDraft",
+    "A08c-CatalogueIntegration"
   ],
   "OpenDeliveryPRs": [
     120,
@@ -1117,6 +1120,26 @@
           "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:bodytransform:move-bodies",
+      "TaskId": "A08c-MoveBody",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:bodytransform:scale",
+      "TaskId": "A08c-ScaleBody",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:prismatic:neutral-plane-draft",
+      "TaskId": "A08c-NeutralDraft",
+      "Stages": {}
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

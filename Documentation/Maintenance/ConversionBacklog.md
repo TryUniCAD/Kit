@@ -892,7 +892,6 @@ Task claim: `A08c-SimpleHole`, owned by Codex on `codex/catalogue-simple-hole-bu
 
 Repair update: `A08c-SimpleHole`/PR #498 remains active. Original source823 stays native_verified0/all4 rejected. The strict profile/type/explicit-body-scope repair has113 passing process checks plus a separate integer-count refusal proof. Fresh composed ed830 qualifies four bounded native cases/20 archives/48 witnesses; independent audit has zero findings and259 source pins. All20 decoder outcomes remain unresolved, eight accepted owners used planned forced exits (zero graceful), and two failed readback attempts are retained. Current-head CI/configured approval, discovery, unsupported hole variants and portable/product acceptance remain open. [Source-bound evidence](../../re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md).
 
-
 Task claim: `A08c-InwardShell`, owner Codex on `codex/catalogue-inward-shell-builder`, adds a separate qualification-only written shell catalogue builder based on PR #498 `4ce3123081e39790a0d4ac098aeb236d9d4b3d4f`. Delivery is [draft PR #506](https://github.com/TryUniCAD/Kit/pull/506). Dependencies: generated SeedBody40×20×10, unique semantic top face, typed inward IShellFeatureData, licensed pinned interop, shared research pipeline and exclusive native owner. Proposed thickness0.5–3mm remains provisional; outward and multiple-thickness variants are explicitly unsupported. Exit requires real compiler/selector/refusal/planner compatibility and controlled author/save/edit/restore/fresh-reopen readback plus current CI/configured approval. PR #250/#255/#262 retain separate source/SDK ownership and undisclosed sealed cases are untouched. Discovery, broad shell domains, portable/product and queue acceptance remain open.
 
 ## A08c-ScaleBody
@@ -906,3 +905,12 @@ Exit: revision-bound native creation/scope/factor edits/restoration/fresh saved 
 Evidence: native8e verified 4 controls, 15 archives, 38 measurements and 273 pins; 8 planned forced owners, 0 graceful, 9 total exited. Raw selection0/[] remains intact, with independent actual rollback identity. Original967 still has 0 native verifications. Narrow delivery process selection passed 11 checks in 63.80 seconds; no new native qualification of that delivery revision is claimed.
 
 [Owning register](../Reference/Research/AutomationSteps.md#a08c-scalebody) and [native evidence](../../re/automation/Acceptance/CatalogueScaleBody/NativeEvidence.md).
+
+## Catalogue builder integration delivery
+
+Task `A08c-CatalogueIntegration`, owned by Codex on `codex/catalogue-builder-integration`, combines PRs #495, #498, #506, #509, #512, #517, #520 and #521.
+The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) retains scope, dependencies and exit conditions.
+The [change entry](../Changes/Research/Builders/CatalogueBuilderIntegration.md) maps the exact source heads and preserved limitations.
+Status remains checking until current integration CI, actual configured approval and native merge-group acceptance pass.
+Original PR records remain open; historical native receipts do not qualify the integrated revision.
+The production support snapshot and roadmap milestones remain unchanged.

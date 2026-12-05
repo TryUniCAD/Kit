@@ -1,0 +1,767 @@
+{
+  "schema": 1,
+  "task": "A08c-CatalogueIntegration",
+  "owner": "Codex integration_builder",
+  "model": "gpt-6.1-sol",
+  "base": "3dda0a44c5cda9dd731fa678c80cfecea1d98c85",
+  "branch": "codex/catalogue-builder-integration",
+  "sources": [
+    {
+      "pr": 495,
+      "branch": "codex/catalogue-chamfer-builder",
+      "head": "136c501dfd2010efb4b5350cbc1332d9697e466f",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/495"
+    },
+    {
+      "pr": 498,
+      "branch": "codex/catalogue-simple-hole-builder",
+      "head": "4ce3123081e39790a0d4ac098aeb236d9d4b3d4f",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/498"
+    },
+    {
+      "pr": 506,
+      "branch": "codex/catalogue-inward-shell-builder",
+      "head": "6b6e7846ab43bd292b1dd2c08743522ebd1f0f92",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/506"
+    },
+    {
+      "pr": 509,
+      "branch": "codex/catalogue-move-body-delivery",
+      "head": "4acbf49b88947667327976f9784ec179d3464f54",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/509"
+    },
+    {
+      "pr": 512,
+      "branch": "codex/catalogue-scale-body-delivery",
+      "head": "aab594b3aaf135b79b228274825258ad155e77f9",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/512"
+    },
+    {
+      "pr": 517,
+      "branch": "codex/catalogue-neutral-draft-delivery",
+      "head": "cb9fbb1f0187613dedd60ed4a569aa5dec497854",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/517"
+    },
+    {
+      "pr": 520,
+      "branch": "codex/catalogue-first-primary-failure",
+      "head": "c2243b7fa67a52666d9cb493ff65783070f9f66a",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/520"
+    },
+    {
+      "pr": 521,
+      "branch": "codex/catalogue-mirror-body-builder",
+      "head": "ed85a267df84e1f9fbe773b00a2c8e229a0fa135",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/521"
+    }
+  ],
+  "excluded_selected_prs": [],
+  "native_oracle_run": false,
+  "original_prs_closed": false,
+  "portable_complete": false,
+  "acceptance": "current integration process CI review and queue evidence required; historical native results do not qualify this integration",
+  "unchanged_historical_evidence": [
+    {
+      "path": "re/automation/Acceptance/CatalogueChamfer/Cases.json",
+      "sha256": "7d8f07b5c7911d0ca164c440263eaff5da2517a08bf91adf048205c8adb4bf0d",
+      "identical_source_prs": [
+        495,
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueChamfer/CompilerProof.json",
+      "sha256": "732dfc63ee38648f91071a2a45fc37e8c6657fb27511ab3d7d59c46b271a4998",
+      "identical_source_prs": [
+        495,
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueChamfer/IntegrationProof.json",
+      "sha256": "bf74ea65926e50cdbf71ca1e4954d87f933e25bd6bb38597ed562365b3ecdb13",
+      "identical_source_prs": [
+        495,
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueChamfer/MethodSignatures.json",
+      "sha256": "1504700c20c50ecd78d5d6347fdb6ac27de076c3a511f5a2dbd6fa2c9039f2e3",
+      "identical_source_prs": [
+        495,
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueChamfer/NativeAudit.json",
+      "sha256": "0a51c0b7f4b22241f22e6e4c069fcecdea86f199851c32acacc6e2f3e3a4ec33",
+      "identical_source_prs": [
+        495,
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md",
+      "sha256": "33f5276bc60f191e8cc3cd74b424f687eb88d66823c912d920b356ef227ac954",
+      "identical_source_prs": [
+        495,
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueChamfer/README.md",
+      "sha256": "77c051fa3b98401388435deb9ada00ac1c658bfd3873c23825e6a881c68fa63e",
+      "identical_source_prs": [
+        495,
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueFirstFailure/Evidence.json",
+      "sha256": "e749f096e61529942652be44642c39e875cab70f4f55ef663f4089ddce3cb04b",
+      "identical_source_prs": [
+        520
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueFirstFailure/Task.json",
+      "sha256": "7710b3e45cca83c99bc8cd407ec82b69cff485dea17e39a0b161e49ec8d201cf",
+      "identical_source_prs": [
+        520
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueInwardShell/Cases.json",
+      "sha256": "2abe43ee9d54f1f8038067e28c0a5fbab92f346d88a5560790cebb5bb7bd02a8",
+      "identical_source_prs": [
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueInwardShell/ProcessProof.json",
+      "sha256": "3781603606f400ad452d0a538ee4af72b22a55e87d35ab1707f9844a47b6d56a",
+      "identical_source_prs": [
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueInwardShell/README.md",
+      "sha256": "0f1d7b059620254c12223e6ce71335e6c58b472909f5af2c26beabe961cef4d0",
+      "identical_source_prs": [
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMirrorBody/Cases.json",
+      "sha256": "74896b2fb21ef1a7a794a81a2e9373646424a0f0d5398223cec0585b56a89312",
+      "identical_source_prs": [
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMirrorBody/CompatibilityProof.json",
+      "sha256": "c23dda676368a790bd3ac2a5f45990cb0f7995eeb8c322a0b1b64e3d80933afb",
+      "identical_source_prs": [
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMirrorBody/DeliveryInteropProof.json",
+      "sha256": "3ae4d2c148b2e38e3af1f571d93841a4500ed3954339bb4e84b4f7dabb8ddd54",
+      "identical_source_prs": [
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMirrorBody/DeliveryPlanProof.json",
+      "sha256": "20c7763a104f9418a8a2489b4a1b365347706b3a2e28b65ac66f8ff167b4e8f6",
+      "identical_source_prs": [
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMirrorBody/DeliverySourceMap.json",
+      "sha256": "54a82b1a0a45f5b887b0d2ab6551c0b57e2d3fff27240b607914e6d743c4f51d",
+      "identical_source_prs": [
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMirrorBody/MeasuredCaseAudit.json",
+      "sha256": "22b2a47354c29ec3f494fd8247fceffc8218bbad801141cba386d03f55b27eda",
+      "identical_source_prs": [
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMirrorBody/RemainingCaseAudit.json",
+      "sha256": "78d6fc6efdf899ce5a8ce1520f18a2c70711a27906ec25953f075c8f45867ebf",
+      "identical_source_prs": [
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMirrorBody/Task.json",
+      "sha256": "187676bbe878eeaffbf544d2378aeae3f0bff9e7be195425059b73e1cefd3f6d",
+      "identical_source_prs": [
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMoveBody/Cases.json",
+      "sha256": "a509829611394f8c1518a3598998bcbba8dc5800264dc192cd7790863cad7212",
+      "identical_source_prs": [
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMoveBody/DeliveryTask.json",
+      "sha256": "d6f5553ff103f2af338f6cd318c810da6aa28a93f4206ced38354316bbed966d",
+      "identical_source_prs": [
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMoveBody/ProcessProof.json",
+      "sha256": "4137ebc540bc9f1c0bba54909c387314305f0483dd92ccafc50a5a48a411b402",
+      "identical_source_prs": [
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueMoveBody/README.md",
+      "sha256": "2efa55faa4246c19db671c8a6c99239688cddda22bc15738fa996bc0c1b5875a",
+      "identical_source_prs": [
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/Cases.json",
+      "sha256": "c9ee5495d42b4c86aef9fc591332d6220c3dd03748455382e74eb3925b301920",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/DeliveryProof.json",
+      "sha256": "5a5a0d5d0be50795642e9285381afc55ab275daad15fceb53a981619e6f11414",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/DeliveryTask.json",
+      "sha256": "9200df329a1a3352a584b49c0093a9d52dae456984c7e6aa297cc8c294adf05f",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/GetterAuthority.json",
+      "sha256": "052239fc29df4b1318fd0cd03849a96e1a703294e2f77159129d0aec58fe88b1",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/InitialProcessProof.json",
+      "sha256": "661cb31e7612faf9cf5d08068cede1cd5a9520cbbd329789fc1c456b9109d99c",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/NativeEvidence.md",
+      "sha256": "9187f921d61ed85acf2b9d4068d7a894d38821e198c6880e20b2d09c398769fa",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/PlanningCompatibility.json",
+      "sha256": "481c143fc15cfd457907e3e49559dbd0b604bb5d235a0d6146a9a850ef6d60b8",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/Provenance.json",
+      "sha256": "77a42f25240e86f5c0c41994784d43e4306bee75a2dcfc67a12d5b7e954b06cc",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/QualificationLineage.json",
+      "sha256": "c28051c39aa02aa569fba5dc9f45b9c418c6fb906e96f395422ecb8c7921f09f",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/Recovery.json",
+      "sha256": "aef307eb718cc27fa6dc02d2ec703de23d9df9bc51a91848736d5ae07304d487",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/Recovery/BindProvenance.py",
+      "sha256": "baaab1d4b3bf6d86c88a917c70e22b08f3fdf707037514ae8b3b8b950d7ac66c",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueNeutralDraft/Recovery/RunProof.py",
+      "sha256": "02a0373e6111b4d3c1291b93bb6c42c9c4e2dd8a57fac3a99b1f53fafd8bbee3",
+      "identical_source_prs": [
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/Cases.json",
+      "sha256": "eca78d54172bd4c66de53bc697e78e4b28919f41e4b8d3e1ad4d1844eb276d45",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/DeliveryProof.json",
+      "sha256": "250932d1e06eaccf60049a2bb433563f66289a92817be6c72fe0ee8a3bdaa9a3",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/DeliveryRuntimeComparison.json",
+      "sha256": "98e1b8b03ab055a2fbb3c8399827969936ae8cc6f0bedba3b2eeb85ca3aab871",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/DeliveryTask.json",
+      "sha256": "95a5b7a3c0731b3910eb5cbb7894ab6bca38f6a44e4f96c5195c53a773080ad2",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/NativeAudit.json",
+      "sha256": "e848204d80fc76c305f4fc5a7d575b8f568b991def2e43740d48e3dc49953680",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/NativeEvidence.md",
+      "sha256": "efe55a4d5890c3fc414ad9b8954771bc22c84b3a33da380cbc7c9cc85b8453dd",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/ProcessProof.json",
+      "sha256": "8b7af2551ad58ed5ada4da43f2bee9d76fd493d9b48e1431c4e44c93690b8ab5",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/README.md",
+      "sha256": "c19b61ddabffb107ca1462f76c21759a6012c2d61f8bb43b4079b81a75bafebb",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/Scope/Inputs.json",
+      "sha256": "449b929f80bcddeeac0dc0584c13f7d438295656d59a2e8976e7d85d81be2623",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/Scope/NativeInputs.json",
+      "sha256": "222442a91229b65c7f8ff6085c66bbce977fe801f2ee3e2d936cce74ba7c82dd",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/Scope/ProcessProof.json",
+      "sha256": "c87497347964e15b48473f16fb11505389f535240f2e0f8a73baebf22f91b2e3",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/Scope/Replay.py",
+      "sha256": "eebba82f77e6e4367904b26947e7523068c3578478e59292ff865d382119a5d8",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueScaleBody/Scope/ReplayVerified.py",
+      "sha256": "ea26565609a7213ef0e0efdf0c62f6c2f1e89ed9f7d3ea876f331637488081f3",
+      "identical_source_prs": [
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/Cases.json",
+      "sha256": "3bd5e4a9512c6395ba70b99182f4d94420a36d9c9324b2076816014dfd020885",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/CompilerSelectorProof.json",
+      "sha256": "54e02b98ed12527b2a6dd6bf1f5b53289fc337f4a606edf3ab8ac650c023bec2",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/IntegrationProof.json",
+      "sha256": "b8140238787b64d93bb6f128dd5fa657e96f3bc5d79eaca55f5bb26574db6a74",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/NativeAudit.json",
+      "sha256": "df55b436de976c39893bdee869674a743bd8f625ca49500da3dd0e4ef974e508",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md",
+      "sha256": "647b7bd764aabc0b0c3b64ba440a424de2e7de5316ab258aff71ef0d8b730082",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/NativeFailureAudit.json",
+      "sha256": "9361c7151b77380b05d4436e180bdb9d61db4ec22466244d3ba9734e62530097",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/ProfileInputs.json",
+      "sha256": "a2e0fc5e0e41d507c36bc8221f6446db9c23621006b9acda6f97d42844b60750",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/ProfileReplayProof.json",
+      "sha256": "f1ddbd0c205e693bc8cd3f9c15ddc8f86adfd0b93fad03dffbd76310fb1f91a9",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/README.md",
+      "sha256": "6fa75ee1167487fc27d613511a548ecdf31f3029e5f0cc5ecc76a4acfa98c060",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/RegionTypeProof.json",
+      "sha256": "26db930fda5e26dfe6f16c15b015b4ccefe0d871457c57c6322ff9ed4d7b7564",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/RepairProof.json",
+      "sha256": "7dddb288de736f5b918cadb433c907002ebe6dea8a0d70b1e1198df9f9a46643",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueSimpleHole/ReplayProfiles.py",
+      "sha256": "ea892e4500770a4d3091fe336bd22d3fe7f58a11a7a2b41f70a585dc44e709a1",
+      "identical_source_prs": [
+        498,
+        506,
+        509,
+        512,
+        517,
+        520,
+        521
+      ]
+    }
+  ],
+  "unchanged_key_implementations": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs",
+      "source": "136c501dfd2010efb4b5350cbc1332d9697e466f",
+      "sha256": "7e435a19dea8d1518be40050ce476a997c05142bb8d0939c38ddcb76c55bc65b"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs",
+      "source": "3dda0a44c5cda9dd731fa678c80cfecea1d98c85",
+      "sha256": "667ecb3d4ffdd16808fe3d2712118fe24114e65ce89131fdb0e7cc2a32a560c9"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+      "source": "4ce3123081e39790a0d4ac098aeb236d9d4b3d4f",
+      "sha256": "931a8f762448c9b1507e4fc3c982840117a348c4906d5d3c5f4f43595ca1104f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+      "source": "6b6e7846ab43bd292b1dd2c08743522ebd1f0f92",
+      "sha256": "756d34b5ab2813d2493f581f8ca288556868fb589647bfcedf405c3818f40f2e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+      "source": "4acbf49b88947667327976f9784ec179d3464f54",
+      "sha256": "e74346e47913ce06aff5772ff6d7935bf98f0e6f4b79bc97ab5802b7b6032158"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+      "source": "aab594b3aaf135b79b228274825258ad155e77f9",
+      "sha256": "09cd4c9dee255ad3a56643be6b2e342f6130331fc8baa08c82403543057bcba9"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+      "source": "cb9fbb1f0187613dedd60ed4a569aa5dec497854",
+      "sha256": "fff192ec745253f0472d6380b4083d5f01316a282bf460c41c652e6162c8cfb2"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+      "source": "ed85a267df84e1f9fbe773b00a2c8e229a0fa135",
+      "sha256": "29083af06481345cfbb42257be30130268628db5a56c907bc450233936715539"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs",
+      "source": "c2243b7fa67a52666d9cb493ff65783070f9f66a",
+      "sha256": "ceefb6aaa96198255293b865d2f96375dc0eb8f867f4f3ca3b37b5894639abb8"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs",
+      "source": "c2243b7fa67a52666d9cb493ff65783070f9f66a",
+      "sha256": "60daf8bb7de81e70477c0b1e7249931ea43f496f32f1e2e6dfce20aaffb9cf91"
+    }
+  ]
+}

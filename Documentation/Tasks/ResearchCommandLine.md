@@ -320,6 +320,7 @@ The status does not authorize a mode change or start native work.
 Qualification and holdout cases retain their execution guards.
 These entries keep full catalogue coverage incomplete.
 See [reserved recipe modes](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) for the measured boundary.
+
 ## Keep the interfaces distinct
 
 ### Author new catalogue samples
@@ -636,3 +637,10 @@ Select family:holes:simple-hole through an explicit authoring case with diameter
 ## Qualification-only inward shell
 
 The bounded shell builder uses feature `family:prismatic:shell`, `thickness_mm`, `--capture-mode qualification` and `--authoring-grid baseline`. Pass the selected checkout's `re/automation/Acceptance/CatalogueInwardShell/Cases.json` through `--authoring-cases` to the existing `kit run --root CHECKOUT solidworks` programme, with an unused output directory and exclusively owned configured native host. The generated top face is removed inward; outward and alternate-thickness requests remain unsupported. The .5/1/1.75/3 mm cases remain research qualification inputs, without discovery or portable acceptance. [Contract and measured process evidence](../Changes/Research/Catalogue/InwardShellAuthoring.md) distinguishes compiler/planner proof from the pending native creation/edit/fresh-reopen boundary.
+
+## Combined catalogue builder delivery
+
+The [catalogue builder integration](../Changes/Research/Builders/CatalogueBuilderIntegration.md) combines the bounded chamfer, hole, shell, move, scale, draft and mirror research builders.
+Use the existing qualification mode, written recipe names and explicit case files.
+Existing unsupported-mode refusals remain required.
+Historical native evidence stays bound to its original source; the combined delivery does not establish portable or product CAD acceptance.

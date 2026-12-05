@@ -1,0 +1,63 @@
+# Integrate the bounded catalogue builder stack
+
+## Behavior and scope
+
+This delivery combines eight existing SOLIDWORKS research PRs on `main`.
+The catalogue gains qualification-only chamfer, simple-hole, inward-shell, move, scale, neutral-draft and unmerged mirror builders.
+It also preserves primary first-phase failures when cleanup fails.
+The repaired fillet and chamfer validation from accepted prerequisite integration remains present.
+
+This integration does not close the original PRs.
+Merging this integration delivers their content; it does not merge or close their original PR records.
+No selected change is excluded.
+Original PR disposition remains a separate authorized operation.
+No production adapter, native format writer or supported conversion boundary changes.
+
+## Provenance
+
+| Original PR                                       | Included source head                       | Scope                                                    |
+| ------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------- |
+| [#495](https://github.com/TryUniCAD/Kit/pull/495) | `136c501dfd2010efb4b5350cbc1332d9697e466f` | Repaired bounded angle-distance chamfer                  |
+| [#498](https://github.com/TryUniCAD/Kit/pull/498) | `4ce3123081e39790a0d4ac098aeb236d9d4b3d4f` | Typed simple hole and strict profile/body scope          |
+| [#506](https://github.com/TryUniCAD/Kit/pull/506) | `6b6e7846ab43bd292b1dd2c08743522ebd1f0f92` | Inward shell                                             |
+| [#509](https://github.com/TryUniCAD/Kit/pull/509) | `4acbf49b88947667327976f9784ec179d3464f54` | Positive-X body move                                     |
+| [#512](https://github.com/TryUniCAD/Kit/pull/512) | `aab594b3aaf135b79b228274825258ad155e77f9` | Uniform origin scale and rollback identity               |
+| [#517](https://github.com/TryUniCAD/Kit/pull/517) | `cb9fbb1f0187613dedd60ed4a569aa5dec497854` | Inward neutral draft and corrected source-bound verifier |
+| [#520](https://github.com/TryUniCAD/Kit/pull/520) | `c2243b7fa67a52666d9cb493ff65783070f9f66a` | First-phase primary failure preservation                 |
+| [#521](https://github.com/TryUniCAD/Kit/pull/521) | `ed85a267df84e1f9fbe773b00a2c8e229a0fa135` | Bounded mirror and independent measured-body mass        |
+
+The integration starts at main `3dda0a44c5cda9dd731fa678c80cfecea1d98c85`.
+All eight source heads are retained as ancestors.
+The final two branches are siblings of the neutral-draft delivery.
+The [integration proof](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/IntegrationProof.json) records ancestry and unchanged historical evidence hashes.
+The narrow cleanup helper copied by PR #520 remains the only dependency on PR #489.
+No other unmerged PR #489 content is imported.
+
+## Use and configuration
+
+Use the existing research catalogue commands and qualification capture mode.
+The [research CLI guide](../../../Tasks/ResearchCommandLine.md) describes the commands and prerequisites.
+Existing recipe names, explicit case files and unsupported-mode refusals remain unchanged.
+This integration introduces no command or configuration option.
+
+## Planning source correction
+
+The combined planning links exceed the existing per-source review budget when the long foundation verification history is duplicated.
+The complete foundation task record is retained in [PreservedPlanningClaim.json](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/PreservedPlanningClaim.json).
+`Links.json` keeps its ownership, dependencies, blockers and exit condition, with a direct history link.
+The collector limit and completeness assertions remain unchanged.
+The [existing source-budget gotcha](../../../Gotchas/Research/Planning/Provenance/PlanningClaimSourceBudget.md) explains this boundary.
+
+## Verification and limitations
+
+The integration retains the original source-bound native receipts without rewriting their verdicts.
+No native application, decoder or CAD oracle runs for this integration.
+Historical compiler, native and recovery measurements apply to their recorded producers and verifiers.
+They do not establish native qualification of this new composition.
+
+The [process report](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/ProcessReport.xml) records the current process and compile-only checks.
+Fresh PR CI, configured current-head approval and merge-group acceptance remain separate delivery requirements.
+Discovery admission, unsupported feature modes, unresolved decoding, portable conversion and full CAD acceptance remain unfinished.
+This delivery does not change the roadmap milestone or production support boundary.
+
+The [sparse planner import gotcha](../../../Gotchas/Git/SparseResearchPlannerImports.md) records the initial missing-import failures and tracked-script hydration.
