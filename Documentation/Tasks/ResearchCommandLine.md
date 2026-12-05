@@ -395,7 +395,8 @@ Add `--sample solidworks:SAMPLE_ID` to replay a specific recorded sample.
 Repeat `--sample` to replay multiple samples.
 
 Read `Replay.json` for summary counts and `Decoder.json` for the decoder identity and options.
-The summary links to case reports with current and previous findings and decoded documents.
+The summary links to case reports with current and previous findings.
+Each research evidence file contains the exact neutral JSON in its `document_json` field.
 Exit code `2` means the output records unresolved or unsupported archives.
 Exit code `1` means an input or replay error prevented publication.
 Check the recorded report digest and restore missing or changed store objects before retrying.

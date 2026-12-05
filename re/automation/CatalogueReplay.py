@@ -162,8 +162,17 @@ def replay_case(case, store_directory, output):
             }
         if neutral is not None:
             filename = f"Document{index + 1:02}.json"
-            write_new(folder / filename, neutral.encode("utf-8"))
-            row["document"] = filename
+            evidence = json_bytes({
+                "schema": 1,
+                "kind": "catalogue-replay-document",
+                "research_read_status": "unqualified",
+                "portable_complete": False,
+                "native_acceptance": "not_established",
+                "neutral_sha256": result["neutral_sha256"],
+                "document_json": neutral,
+            })
+            write_new(folder / filename, evidence)
+            row["document"] = {"path": filename, "sha256": sha256(evidence)}
         outcomes.append(row)
     report_bytes = json_bytes({
         "sample": identity,

@@ -63,7 +63,16 @@ def AssertReceipt(ReplayPath: FilePath, Digest: str, SourceHash: str) -> None:
     CaseValue = ReadJson(CasePath.read_bytes())["archives"][0]
     assert CaseValue["replay"]["source_sha256"] == SourceHash
     assert CaseValue["replay"]["native_source_evidence"]["independent"] is True
+    Evidence = (CasePath.parent / CaseValue["document"]["path"]).read_bytes()
+    assert HashBytes(Evidence).hexdigest() == CaseValue["document"]["sha256"]
+    Document = ReadJson(Evidence)
+    assert Document["kind"] == "catalogue-replay-document"
+    assert Document["research_read_status"] == "unqualified"
+    assert Document["portable_complete"] is False
+    assert Document["native_acceptance"] == "not_established"
+    assert "$type" not in Document
     assert (
-        Case["replay"]["neutral_sha256"]
-        == HashBytes((CasePath.parent / CaseValue["document"]).read_bytes()).hexdigest()
+        CaseValue["replay"]["neutral_sha256"]
+        == Document["neutral_sha256"]
+        == HashBytes(Document["document_json"].encode("utf-8")).hexdigest()
     )

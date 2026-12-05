@@ -18,7 +18,7 @@ def fixture(directory, mode):
     evidence = json.loads((source / "receipt.json").read_bytes())
     original = next(row for row in evidence["native_files"] if row["file"] == name)
     member = {key: original[key] for key in ("sha256", "size_bytes")}
-    case = {"fixture": "P03 native capture"}
+    case = {"recipe": "P03", "fixture": "P03 native capture"}
     identity = "solidworks:" + digest(case)[:16]
     application = "solidworks"
     store = Artifacts(directory / "Store")

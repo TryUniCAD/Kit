@@ -14,7 +14,10 @@ It checks each byte count and hash.
 It checks that the capture, report, and archived observations describe the same case.
 It runs the public reader twice with the catalogue decoder options and compares the two outputs.
 When an earlier decoder result exists, the command verifies its input bindings and retains the prior findings beside the new findings.
-The output includes each decoded document, case results, and the current decoder revision and source digests.
+The output includes case results and the current decoder revision and source digests.
+Each decoded document is stored inside an unqualified research evidence envelope.
+Its `document_json` field preserves the exact neutral wire and its original SHA-256.
+The case report also records the envelope SHA-256.
 It identifies any unresolved or unsupported archives.
 The original report and store stay read-only.
 The command uses the recorded native measurements and never starts a CAD process.
