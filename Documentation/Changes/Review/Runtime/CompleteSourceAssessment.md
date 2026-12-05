@@ -15,3 +15,5 @@ See the [operator guide](../../../Tasks/AccountReviewer.md) and [coverage gotcha
 The [malformed continuation gotcha](../../../Gotchas/Review/Runtime/Assessment/MalformedContinuationLosesFindings.md) records the independent P2 reproduction and process regression.
 
 The transport entry also refuses any output destination that does not match the fixed attempt path, including under optimized Python. The malformed-report fixture uses a literal second-attempt destination rather than deriving a path from a repeated command-line read. See the [output-argument gotcha](../../../Gotchas/Review/Runtime/Assessment/RepeatedOutputArgumentNeedsGuard.md).
+
+The shared execution deadline also covers source-validator startup. The synthetic timeout check preserves that deadline and distinguishes a controlled preflight timeout with zero model attempts from a launched child timeout. [Observed behavior](../../../Gotchas/Review/Runtime/Assessment/SourceStartupCanExhaustDeadline.md).

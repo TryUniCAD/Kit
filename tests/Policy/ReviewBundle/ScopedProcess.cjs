@@ -268,7 +268,12 @@ try {
         fs.readFileSync(path.join(root, "ReviewUsage/Usage.json")),
       );
       assert.equal(usage.status, "completed");
-      assert.equal(usage.attempts.length, scenario === "partial" ? 2 : 1);
+      if (scenario === "timeout" && usage.attempts.length === 0) {
+        assert.equal(usage.completion_reason, "TimeoutExpired");
+        assert.equal(usage.execution_status, "ready");
+      } else {
+        assert.equal(usage.attempts.length, scenario === "partial" ? 2 : 1);
+      }
       if (scenario === "success") {
         assert.equal(report.score, 5);
         assert.equal(report.scope_matches, true);

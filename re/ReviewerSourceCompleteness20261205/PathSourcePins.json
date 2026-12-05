@@ -624,8 +624,8 @@
     "bytes": 9550
   },
   "tests/Policy/ReviewBundle/ScopedProcess.cjs": {
-    "sha256": "1a4ddf1b6a0fdf93bcd3454266c4e1f123aaff793d60db7e63cefdbac45a6ff3",
-    "bytes": 10385
+    "sha256": "99e94ebd3bf4d245cf79a45302c549818117b4f0698c71db81a930dcc52e8cfe",
+    "bytes": 10597
   },
   "tests/Policy/ReviewBundle/SubmoduleCase.cjs": {
     "sha256": "8a4b7f37561da9ad75e72fe7466a2d4d25ea60bb4b42e4081c54bbb2529acd37",
