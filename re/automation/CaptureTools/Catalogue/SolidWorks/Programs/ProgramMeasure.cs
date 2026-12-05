@@ -27,6 +27,7 @@ public sealed partial class SolidWorksCapture
             Bounds[Index]=new[]{First,Second,Third}[Index%3]*1000;
         }
         Reading["bounds_mm"]=Bounds;
+        if(TextValue(MapValue(Program["operation"]),"kind")=="fillet") Reading["solid_body_names"]=Bodies.Select(Body=>Body.Name).ToArray();
         var Tree=new List<object>();
         var Sketches=new List<object>();
         foreach(var Feature in Features(Document)) {

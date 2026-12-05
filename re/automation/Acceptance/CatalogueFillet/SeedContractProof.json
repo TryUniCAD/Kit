@@ -1,0 +1,33 @@
+{
+  "exit_code": 0,
+  "passed": 1,
+  "elapsed_seconds": 2.92,
+  "exec_wall_seconds": 3.6920949,
+  "command": "uv run --locked --no-sync --project C:/Users/jdhar/Desktop/Kit-main python -m pytest tests/Research/Inference/Authoring/Recipes/Fillet/SelectorTests.py -q --basetemp C:/Users/jdhar/Desktop/Kit-main/.rescratch/CatalogueFillet20261205/SeedContractRetry",
+  "native_launched": false,
+  "native_seed_readback_verified": false,
+  "sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs",
+      "sha256": "80ce8b57a8ada2a11a2fdc94be22c65278ea07697649a8ba2164fc317b4897b7"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "449d4053fea69bcaac2f63fb17478bcf2be7a473bc94a914b13b6d3251353207"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "a1a19a11190ba4fa9a7f87c53a97270d600e0bf70689cdf4baacca605fb77175"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFillet.py",
+      "sha256": "c059f0ad14e7a6b516321a3d3d81cc52a94ef34d6d165e16f0d3dccf6c279814"
+    }
+  ],
+  "failed_compile_attempt": {
+    "exit_code": 1,
+    "elapsed_seconds": 2.11,
+    "directory": "SeedContract",
+    "cause": "C# lambda variable Feature shadowed a later local under the native compiler; renamed lambda to Found before retry"
+  }
+}

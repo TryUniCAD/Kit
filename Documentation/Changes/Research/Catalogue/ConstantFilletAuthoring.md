@@ -31,3 +31,9 @@ confirmed the four API constants against reflection-only installed enum metadata
 and retained a compiler reference roster with no `swconst` runtime dependency.
 The original 80-check source receipt and failed metadata-publication attempts
 remain separate. Native measurements remain pending.
+
+The fillet path also assigns and verifies the written seed body/dimension names,
+with fully defined XY rectangle geometry, driving values and positive-Z height
+readback across all observations. Other recipes retain their shared seed behavior.
+The full compiler/selector process passed in 2.92 seconds after that repair;
+native readback remains pending, so these assertions are not claimed as measured.

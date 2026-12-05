@@ -88,3 +88,15 @@ the exact installed public metadata receipt separately establishes numeric value
 - [Constant-radius fillet type](https://help.solidworks.com/2025/english/api/swconst/SolidWorks.Interop.swconst~SolidWorks.Interop.swconst.swSimpleFilletType_e.html)
 - [Circular cross section](https://help.solidworks.com/2025/english/api/swconst/SolidWorks.Interop.swconst~SolidWorks.Interop.swconst.swFeatureFilletProfileType_e.html)
 - [Default overflow](https://help.solidworks.com/2023/English/api/swconst/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFilletOverFlowType_e.html)
+
+## Written seed readback
+
+The shared seed helper uses generic dimension labels and a default native body
+name. This fillet path now assigns the written `SeedBody`, `seed_width_mm`,
+`seed_depth_mm` and `seed_height_mm` names without changing other recipes.
+The strict verifier requires one fully defined XY rectangle, all three driving
+dimensions and exact values, the blind non-thin positive-Z seed extrusion, and
+the named solid body in every baseline/edit/restore/reopen observation.
+[SeedContractProof.json](SeedContractProof.json) retains the full compiler/selector
+pass in 2.92 seconds and the initial compiler shadowing failure. This proves the
+component compiles; native seed/name/property readback still awaits measurement.

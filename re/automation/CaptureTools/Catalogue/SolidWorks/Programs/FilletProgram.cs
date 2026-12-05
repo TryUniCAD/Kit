@@ -76,6 +76,12 @@ public sealed partial class SolidWorksCapture
         CheckFilletProgram(Program);
         var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         Check(Bodies.Length==1,"Fillet seed must have exactly one solid body");
+        Bodies[0].Name="SeedBody";
+        var SeedProfile=Features(Document).Single(Found=>Found.Name=="SeedProfile");
+        var SeedFeature=Features(Document).Single(Found=>Found.Name=="SeedFeature");
+        Dimensions(SeedProfile).Single(Dimension=>Dimension.Name=="width_mm").Name="seed_width_mm";
+        Dimensions(SeedProfile).Single(Dimension=>Dimension.Name=="height_mm").Name="seed_depth_mm";
+        Dimensions(SeedFeature).Single(Dimension=>Dimension.Name=="depth_mm").Name="seed_height_mm";
         var Edge=FilletSelection(Array(Bodies[0].GetEdges()).Cast<IEdge>(),MapValue(Program["seed"]));
         var Operation=MapValue(Program["operation"]);
         Document.ClearSelection2(true);

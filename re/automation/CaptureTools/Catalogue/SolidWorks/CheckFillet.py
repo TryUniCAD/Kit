@@ -40,3 +40,30 @@ def CheckFillet(Program, Feature):
         or (IsSamePoint(Edges[0][1], First) and IsSamePoint(Edges[0][0], Last))
     ):
         raise ValueError("SOLIDWORKS fillet selected edge does not match the unique semantic corner")
+
+
+# the written seed requires editable named dimensions on a measured XY rectangle and positive height owner
+def CheckFilletSeed(Program, Observed):
+    if Observed["solid_body_names"] != ["SeedBody"]:
+        raise ValueError("SOLIDWORKS fillet seed body identity differs")
+    Seed = Program["seed"]
+    Owners = {Feature["name"]: Feature for Feature in Observed["feature_tree"]}
+    for Owner, Name, Value in (
+        ("SeedProfile", "seed_width_mm", Seed["width_mm"]),
+        ("SeedProfile", "seed_depth_mm", Seed["depth_mm"]),
+        ("SeedFeature", "seed_height_mm", Seed["height_mm"]),
+    ):
+        Dimensions = [Dimension for Dimension in Owners[Owner]["dimensions"] if Dimension["name"] == Name]
+        if len(Dimensions) != 1 or Dimensions[0]["driven_state"] != 2 or not isclose(
+            Dimensions[0]["system_value"], Value / 1000, rel_tol=1e-9, abs_tol=1e-9
+        ):
+            raise ValueError("SOLIDWORKS fillet seed lacks its written driving dimension")
+    Sketch = next(Sketch for Sketch in Observed["sketches"] if Sketch["name"] == "SeedProfile")
+    Normal = Sketch["normal_world"]
+    Reading = Owners["SeedFeature"]["operation"]
+    if len(Normal) != 3 or any(abs(Value) > 1e-9 for Value in Normal[:2]) or not isclose(abs(Normal[2]), 1, abs_tol=1e-9):
+        raise ValueError("SOLIDWORKS fillet seed lost its XY normal")
+    if not isinstance(Reading, dict) or Reading["kind"] != "extrude" or Reading["end1"] != 0 or Reading["both_directions"] is not False or Reading["thin"] is not False or Reading["reverse_direction"] != (Normal[2] < 0) or not isclose(
+        Reading["depth1_m"], Seed["height_mm"] / 1000, rel_tol=1e-9, abs_tol=1e-9
+    ):
+        raise ValueError("SOLIDWORKS fillet seed lacks its positive-Z extrusion contract")
