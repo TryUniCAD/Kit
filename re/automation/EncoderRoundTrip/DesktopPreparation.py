@@ -2,7 +2,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from contextlib import nullcontext
 from multiprocessing import get_context
 from pathlib import Path
-from queue import SimpleQueue
+from queue import Empty, SimpleQueue
 from threading import Event
 from time import monotonic
 
@@ -129,6 +129,7 @@ def prepare_wave(
 def prepare_streamed(
     root, source, rel, reader, trials, items, template, session, workers, author_group_size, writer_workers, wave,
     *, source_cache=None, on_trial, expected_source_sha256=None, writer_snapshot=None, offline_pool=None,
+    stop_event=None,
 ):
     if not trials or not 1 <= writer_workers <= 32:
         raise ValueError("expected a nonempty preparation batch and 1–32 writer workers")
@@ -139,7 +140,18 @@ def prepare_streamed(
     if expected_source_sha256 is not None and source_sha256 != expected_source_sha256:
         raise ValueError("writer source bytes differ from the pinned campaign input")
     events = SimpleQueue()
-    stopped = Event()
+    stopped = Event() if stop_event is None else stop_event
+    capacity = getattr(session, "capacity", None)
+    if stopped.is_set():
+        raise RuntimeError("streamed desktop preparation was cancelled")
+
+    class ScopedAuthor:
+        def run(self, request):
+            if stopped.is_set():
+                raise RuntimeError("streamed desktop authoring was cancelled")
+            guard = nullcontext() if capacity is None else capacity.cancel_on(stopped)
+            with guard:
+                return session.run(request)
 
     def author():
         started = monotonic()
@@ -147,7 +159,7 @@ def prepare_streamed(
             events.put(("authored", paths, record))
 
         _, records = build_controls(
-            session, items, template, workers, author_group_size, on_group=on_group, stopped=stopped
+            ScopedAuthor(), items, template, workers, author_group_size, on_group=on_group, stopped=stopped
         )
         if not stopped.is_set():
             WriteJson(wave / "Author.json", records[0] if len(records) == 1 else {"sessions": records})
@@ -201,7 +213,12 @@ def prepare_streamed(
             submit_phase(pool, "decoded", decode_inputs, reader, source, rel, trials, source_cache)
             completed = {}
             while len(completed) < 3:
-                kind, *args = events.get()
+                if stopped.is_set():
+                    raise RuntimeError("streamed desktop preparation was cancelled")
+                try:
+                    kind, *args = events.get(timeout=0.1)
+                except Empty:
+                    continue
                 if kind == "authored":
                     authored, record = args
                     native_paths.update(authored)
@@ -219,8 +236,14 @@ def prepare_streamed(
                             finish(index)
                 else:
                     completed[kind] = args[0].result()
-        finally:
-            stopped.set()
+        except BaseException:
+            if capacity is None:
+                stopped.set()
+            else:
+                capacity.cancel_admissions(stopped)
+            if offline_pool is not None:
+                offline_pool.cancel_generation()
+            raise
 
     if len(resolved) != len(trials):
         raise RuntimeError("preparation did not resolve every trial")

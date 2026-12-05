@@ -61,6 +61,7 @@ def CheckProcess(RootPath: FilePath, SourcePath: FilePath, OutPath: FilePath) ->
         CheckCrash(
             Pool.submit_writer, Pool.check_epoch, RootPath, SourcePath, OutPath, WorkerPid
         )
+    CheckWire(PoolModule, RootPath, SourcePath, OutPath, Snapshot)
     CheckEpoch(PoolModule, RootPath, SourcePath, NeutralPath, Snapshot)
 
 
@@ -105,6 +106,42 @@ def CheckCrash(
         assert "invalid" in str(Problem)
     else:
         raise AssertionError("failed writer allowed campaign publication")
+
+
+# the real child transport must carry an invalid writer frame without hanging its caller
+def BadReply(*Ignored: object) -> dict[str, object]:
+    return {"status": "awaiting_native"}
+
+
+# an invalid frame from a normally exited task invalidates the campaign without publishing
+def CheckWire(
+    PoolModule: LoadedModule,
+    RootPath: FilePath,
+    SourcePath: FilePath,
+    OutPath: FilePath,
+    Snapshot: dict[str, object],
+) -> None:
+    WriterTask = PoolModule._write_trial
+    PoolModule._write_trial = BadReply
+    try:
+        with PoolModule.CampaignOfflinePool(
+            RootPath, SourcePath, Snapshot, writer_workers=1, replay_workers=1
+        ) as Pool:
+            try:
+                Pool.submit_writer(
+                    RootPath, SourcePath, OutPath / "Malformed", 14.19
+                ).result(20)
+            except ValueError as Problem:
+                assert "process identity" in str(Problem)
+            else:
+                raise AssertionError("malformed writer reply reached the caller")
+            try:
+                with Pool.publication_guard():
+                    raise AssertionError("malformed writer reply allowed publication")
+            except RuntimeError as Problem:
+                assert "invalid" in str(Problem)
+    finally:
+        PoolModule._write_trial = WriterTask
 
 
 # the actual publication guard must refuse mutation of the checked source snapshot
