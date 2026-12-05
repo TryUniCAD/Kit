@@ -57,106 +57,112 @@ const expected = changed.filter((name) => Object.hasOwn(inputs, name));
 const outputs = changed.filter((name) =>
   name.startsWith("Documentation/Planning/Generated/"),
 );
-if (!expected.length && !outputs.length && !manifest.generated) process.exit(0);
 const proof = manifest.generated;
-if (
-  !proof ||
-  JSON.stringify(context.generated_verification) !== JSON.stringify(proof) ||
-  manifest.policy !== manifest.evidence.base_sha ||
-  manifest.policy !== manifest.evidence.merge_base_sha ||
-  context.evidence.base_sha !== manifest.evidence.base_sha ||
-  context.evidence.head_sha !== manifest.evidence.head_sha ||
-  context.evidence.merge_base_sha !== manifest.evidence.merge_base_sha ||
-  context.policy_sha !== manifest.policy ||
-  proof.generator_revision !== manifest.policy ||
-  JSON.stringify([...proof.reviewed_inputs].sort()) !==
-    JSON.stringify([...expected].sort()) ||
-  outputs.some((name) => !Object.hasOwn(proof.files, name))
-)
-  throw Error("Trusted planning proof identity or inputs mismatch");
-const entries = manifest.entries;
-for (const [name, phases] of Object.entries(proof.files)) {
-  for (const [role, revision] of [
-    ["before", manifest.evidence.merge_base_sha],
-    ["after", manifest.evidence.head_sha],
-  ]) {
-    const entry = entries.find(
-      (item) => item.path === name && item.revision === revision,
-    );
-    const blob = entry && manifest.blobs[entry.oid];
-    if (
-      !blob ||
-      entry.unavailable ||
-      blob.unavailable ||
-      phases[role].sha256 !== blob.sha256 ||
-      phases[role].bytes !== blob.bytes
-    )
-      throw Error(
-        "Planning reconstructed output differs from immutable source",
-      );
-  }
-}
-const required = new Set();
-const inline = manifest.scoped_inputs;
-let delivered = Boolean(
-  inline?.complete && inline.files.length === expected.length,
-);
-for (const name of expected) {
-  const file = context.files.find((item) => item.path === name);
-  const supplied = inline?.files.find((item) => item.path === name);
-  for (const [role, revision] of [
-    ["before", manifest.evidence.merge_base_sha],
-    ["after", manifest.evidence.head_sha],
-  ]) {
-    if (
-      (role === "before" && file.status === "added") ||
-      (role === "after" && file.status === "removed")
-    ) {
-      if (supplied?.[role] !== null) delivered = false;
-      continue;
-    }
-    const entry = entries.find(
-      (item) => item.path === name && item.revision === revision,
-    );
-    const blob = entry && manifest.blobs[entry.oid];
-    if (
-      !entry ||
-      !blob ||
-      entry.unavailable ||
-      blob.unavailable ||
-      !manifest.required.includes(entry.id)
-    )
-      throw Error("Required planning input is unavailable");
-    required.add(entry.oid);
-    const content = supplied?.[role];
-    if (
-      typeof content !== "string" ||
-      Buffer.byteLength(content) !== blob.bytes ||
-      crypto.createHash("sha256").update(content).digest("hex") !== blob.sha256
-    )
-      delivered = false;
-  }
-}
-if (!delivered) {
-  const result = JSON.parse(
-    execFileSync(
-      "node",
-      [
-        path.join(__dirname, "../Bundle/Validate.cjs"),
-        "ReviewInput/Bundle/Manifest.json",
-        "ReviewCoverage/Reads.jsonl",
-        digest,
-        "--missing",
-      ],
-      { encoding: "utf8", timeout: 60000 },
-    ),
-  );
+let delivered = false;
+if (!expected.length && !outputs.length) {
+  if (proof !== null)
+    throw Error("Planning proof is outside the changed inventory");
+} else {
   if (
-    result.missing.some((gap) =>
-      required.has(entries.find((entry) => entry.id === gap.id).oid),
-    )
+    !proof ||
+    JSON.stringify(context.generated_verification) !== JSON.stringify(proof) ||
+    manifest.policy !== manifest.evidence.base_sha ||
+    manifest.policy !== manifest.evidence.merge_base_sha ||
+    context.evidence.base_sha !== manifest.evidence.base_sha ||
+    context.evidence.head_sha !== manifest.evidence.head_sha ||
+    context.evidence.merge_base_sha !== manifest.evidence.merge_base_sha ||
+    context.policy_sha !== manifest.policy ||
+    proof.generator_revision !== manifest.policy ||
+    JSON.stringify([...proof.reviewed_inputs].sort()) !==
+      JSON.stringify([...expected].sort()) ||
+    outputs.some((name) => !Object.hasOwn(proof.files, name))
   )
-    throw Error("Changed planning inputs lack complete review delivery");
+    throw Error("Trusted planning proof identity or inputs mismatch");
+  const entries = manifest.entries;
+  for (const [name, phases] of Object.entries(proof.files)) {
+    for (const [role, revision] of [
+      ["before", manifest.evidence.merge_base_sha],
+      ["after", manifest.evidence.head_sha],
+    ]) {
+      const entry = entries.find(
+        (item) => item.path === name && item.revision === revision,
+      );
+      const blob = entry && manifest.blobs[entry.oid];
+      if (
+        !blob ||
+        entry.unavailable ||
+        blob.unavailable ||
+        phases[role].sha256 !== blob.sha256 ||
+        phases[role].bytes !== blob.bytes
+      )
+        throw Error(
+          "Planning reconstructed output differs from immutable source",
+        );
+    }
+  }
+  const required = new Set();
+  const inline = manifest.scoped_inputs;
+  delivered = Boolean(
+    inline?.complete && inline.files.length === expected.length,
+  );
+  for (const name of expected) {
+    const file = context.files.find((item) => item.path === name);
+    const supplied = inline?.files.find((item) => item.path === name);
+    for (const [role, revision] of [
+      ["before", manifest.evidence.merge_base_sha],
+      ["after", manifest.evidence.head_sha],
+    ]) {
+      if (
+        (role === "before" && file.status === "added") ||
+        (role === "after" && file.status === "removed")
+      ) {
+        if (supplied?.[role] !== null) delivered = false;
+        continue;
+      }
+      const entry = entries.find(
+        (item) => item.path === name && item.revision === revision,
+      );
+      const blob = entry && manifest.blobs[entry.oid];
+      if (
+        !entry ||
+        !blob ||
+        entry.unavailable ||
+        blob.unavailable ||
+        !manifest.required.includes(entry.id)
+      )
+        throw Error("Required planning input is unavailable");
+      required.add(entry.oid);
+      const content = supplied?.[role];
+      if (
+        typeof content !== "string" ||
+        Buffer.byteLength(content) !== blob.bytes ||
+        crypto.createHash("sha256").update(content).digest("hex") !==
+          blob.sha256
+      )
+        delivered = false;
+    }
+  }
+  if (!delivered) {
+    const result = JSON.parse(
+      execFileSync(
+        "node",
+        [
+          path.join(__dirname, "../Bundle/Validate.cjs"),
+          "ReviewInput/Bundle/Manifest.json",
+          "ReviewCoverage/Reads.jsonl",
+          digest,
+          "--missing",
+        ],
+        { encoding: "utf8", timeout: 60000 },
+      ),
+    );
+    if (
+      result.missing.some((gap) =>
+        required.has(entries.find((entry) => entry.id === gap.id).oid),
+      )
+    )
+      throw Error("Changed planning inputs lack complete review delivery");
+  }
 }
 process.stdout.write(
   JSON.stringify({

@@ -23,3 +23,5 @@ The [owning register](../../../../re/ReviewerSourceCompleteness20261205/Register
 Real component/process checks cover scoped approval with source omissions, mandatory planning refusal, complete packet and paged planning delivery, full-source refusal, retained findings and path boundaries.
 Protected deployment, current-head configured approval and native merge-group acceptance remain separate gates.
 See the [operator guide](../../../Tasks/AccountReviewer.md) and [coverage gotcha](../../../Gotchas/Review/Runtime/Assessment/ScopedPacketsDoNotProveSourceCoverage.md).
+
+The JavaScript security follow-up removes a manifest-controlled success exit. Empty planning inventory completes normally after validation; unexpected proof refuses. Existing planning checks and all security gates remain active. See the [sensitive-exit gotcha](../../../Gotchas/Review/Runtime/Assessment/SuccessExitTriggersSensitiveGuard.md).
