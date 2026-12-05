@@ -358,6 +358,10 @@ def DecodeExtrude(
     EndData = EndSpec(
         StateData.Resolved, OperationStart, OperationEnd, StateData.Classes
     )
+    Dimensions = tuple(
+        Dimension for Dimension in Feature.dimensions if Dimension.kind == "length"
+    )
+    DepthValue = Dimensions[Primary(Dimensions)] if Dimensions else None
     Operation = NativeOperation(
         object_id=Feature.object_id,
         name=Feature.name,
@@ -369,7 +373,7 @@ def DecodeExtrude(
         native_offset=OperationStart,
         native_end=ClassRecordEnd(StateData.Resolved, StateData.Classes, OperationStart)
         or OperationEnd,
-        length_mm=DimensionValue(Feature.dimensions, "length"),
+        length_mm=DepthValue.value_mm if DepthValue is not None else None,
         radius_mm=None,
         family_code=Family,
         operation_code=OperationCode,
@@ -380,7 +384,8 @@ def DecodeExtrude(
         selected_local_ids=(),
         native_stream=StateData.StreamName,
         depth_copies=DepthCopies(
-            StateData.Resolved, OperationOffset(Feature.dimensions, "length")
+            StateData.Resolved,
+            DepthValue.native_offset if DepthValue is not None else None,
         ),
         mirrored_direction_offset=(
             EndData.mirrored_direction_offset if EndData else None

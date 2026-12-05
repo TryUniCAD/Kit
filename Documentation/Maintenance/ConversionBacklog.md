@@ -865,3 +865,15 @@ The bounded reporting repair preserves all 62 sample identities and canonical ca
 It distinguishes seven reserved entries using six existing recipe families from 568 entries without an executable route.
 The [change entry](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) retains classification and process evidence.
 Exit requires planner/controller process checks and current-head CI and review. Native builders and full semantic qualification remain unfinished.
+
+### B02-SW-EXTRUSION-PRIMARY-CONSUMPTION
+
+Task `A04-ExtrusionPrimaryConsumption` is checking, owned by Codex on
+`codex/native-depth-mismatch`. It depends on accepted native catalogue evidence
+and PR #471's binding transport. Scope: consume the existing selected primary
+length and its native-copy offset together. Delivery is [PR #472](https://github.com/TryUniCAD/Kit/pull/472).
+Exit: revision-bound worker replay, public-reader regressions, current PR CI and
+configured review. The 223-source replay changed 24 primary-depth mismatches to
+matches while retaining all qualification gaps. The existing native-offset
+selection policy remains unproven as a general ownership rule.
+[Evidence and remaining requirements](../../re/solidworks/DepthPrimary/Findings.md).
