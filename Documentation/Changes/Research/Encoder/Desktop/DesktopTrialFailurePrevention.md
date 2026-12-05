@@ -34,3 +34,10 @@ These changes do not qualify a new feature or establish conversion acceptance.
 One prior four-case mirror campaign ended after 410.916 seconds and three capture attempts with zero verified cases.
 The prior 62-case catalogue measured 95.2% of its wall time inside native author sessions.
 Those observations motivate failure prevention and remain evidence from earlier revisions.
+
+## Process verification
+
+Thirteen controlled process checks passed for admission, independent verification handoff and supervisor retry routing.
+Two restart checks passed for exact failure evidence, healthy sibling salvage and witness tamper refusal.
+The offline process check passed for worker reuse, exact regenerated candidates, corruption refusal, malformed replies and worker exit.
+These checks used disposable processes without SOLIDWORKS. Matched licensed timing remains pending.
