@@ -16,3 +16,9 @@ The research pipeline groups the preserved catalogue receipts and compares real 
 Real archive before-after controls and unknown-code preservation are required before readiness.
 All broader inventory, geometry, feature ownership, property and native acceptance gaps remain unresolved.
 This repair adds no writer, donor data, CAD runtime or conversion qualification.
+
+The complete suite discovers `tests/Research/Inference/Scope/CatalogueDecodeTests.py`.
+Its baseline SDK comes from accepted Git revision `024a053702ec3cbeb8a2f10a6baa28fef8f81148`, with archive and file hashes retained.
+Set the test-only `KIT_CATALOGUE_DECODER_CORPUS=retained-programmes` on the Windows host containing the three preserved programme stores.
+An arbitrary path cannot be selected through that environment value. Hosted workers without the corpus report an explicit capability skip.
+No new workflow or runner is added.
