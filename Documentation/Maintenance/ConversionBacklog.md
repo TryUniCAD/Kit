@@ -119,6 +119,17 @@ The exit requires identical canonical JSON, preserved validation and compatibili
 The [change entry](../Changes/Research/Readers/Performance/RecordLayoutCache.md) records the paired measurements and verification.
 This task does not change the supported format boundary or close B14 release qualification.
 
+## A08-CATALOGUE-FAILURE-CACHE
+
+Codex owns immutable research decode caching and selective retained-capture replay on `codex/batched-failure-recovery`.
+Delivery is [PR 482](https://github.com/TryUniCAD/Kit/pull/482), based on the validated controller and retry integration.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-catalogue-failure-cache) retains its dependencies and exit condition.
+Source-bound schema-2 checks passed on eight retained archives, including actual PR 476 SDK invalidation and refusal guards.
+All 448 issues remain unresolved, and the original evidence hashes stayed unchanged.
+Current-head CI and configured approval remain required.
+Model repair is not configured, and general native failure classification remains open.
+This delivery does not change the production snapshot or complete B13.
+
 ## Important gap boundaries
 
 ### B08-SW-ASSEMBLY-TESSELLATION

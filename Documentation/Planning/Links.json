@@ -2588,7 +2588,7 @@
       "Branch": "codex/batched-failure-recovery",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/482",
       "Exit": "Canonical retained-capture/controller process cache invalidation and refusal; current CI and configured approval",
-      "Blocker": "Current-head CI and configured review pending; general native failure taxonomy and model repair remain open"
+      "Blocker": "Bounded schema2 process evidence complete; current-head CI and configured approval pending; general native failure taxonomy and model repair remain open"
     }
   ],
   "Dependencies": {

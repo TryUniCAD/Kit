@@ -538,6 +538,18 @@ Paused runs do not start a native batch.
 Later scopes remain dependent on every predecessor job; a memory reserve can therefore leave the first scope queued and later scopes waiting for evidence.
 See [native verification queue repairs](../Changes/Research/Automation/NativeVerificationQueueRepairs.md) for file-boundary behavior and verification evidence.
 
+## Replay clustered catalogue failures
+
+Use the existing research controller store to inspect unresolved groups with `failure-status`.
+After a decoder or comparison change, use `failure-replay --cluster CLUSTER_SHA256` to schedule affected retained bundles.
+Run the existing supervisor to execute those reader jobs.
+Unchanged requests deduplicate, and replay does not request another native capture.
+
+The original canonical capture, source pins and saved-file evidence must remain available and unchanged.
+Partial neutral exports remain research envelopes with unresolved qualification flags.
+No model repair provider is configured.
+See [cache usage and verified limits](../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueFailureCache.md) for commands, layout requirements and process evidence.
+
 ## Related information
 
 - [Queue Fusion diagnostic repairs](../Changes/Research/Inference/Validation/QueueFusionDiagnosticRepairs.md)
@@ -602,6 +614,5 @@ The [rim-fillet pack](../../re/Fusion/RimFilletPack/README.md) separates source-
 Replay uses existing codecs without a CAD runtime. Native measurements remain revision-bound research evidence.
 
 Conversion refusal checks must follow the first applicable strict reader or writer boundary. A reader improvement can expose an existing feature-history, material or manager-context refusal without admitting conversion. Preserve exact diagnostics, input bytes and destination controls; see [native refusal compatibility](../Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md).
-
 
 Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
