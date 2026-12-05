@@ -44,3 +44,27 @@ load warning made the final report `invalid_batch`. These process replays
 do not establish licensed application throughput.
 
 The compatibility suite passed both file-cap scenarios in 8.96 seconds.
+
+## Combined native measurement
+
+The combined reader, writer and trial grouping runtime at
+`4b62d9eedbe657cbc385e4d1317eb2f040c35ade` completed all 24 trials.
+Its four verifier processes each handled all four saved files for six
+trials. SOLIDWORKS independently measured 96 originals and reopened 96
+saved edits. The command published 48 writer receipts and both controls
+passed.
+
+The first provisional marker appeared at 549.900 seconds. The last appeared
+at 689.265 seconds, a gap of 139.365 seconds within that run. The first final
+pass arrived at 728.144 seconds, and the last arrived at 740.477 seconds.
+The command took 742.026 seconds. The matched historical command took
+555.034 seconds. This single combined run shows that the grouped processes
+can expose provisional results early in the verifier phase and that overall
+time increased in this sample. Its preparation took 306.969 seconds
+compared with 191.069 seconds in the historical run. The timings do not
+isolate the effect of any one change.
+
+The complete `BatchResult.json` SHA-256 is
+`733725a56780ce19f25e4bf0975ca0e03e7fa69c1307685f2fbcb9a7e5b3b96c`.
+The native verification report SHA-256 is
+`85df51ff73a1907c8c80f4a9813b268ffcb31276d761e18834832277fda67e37`.
