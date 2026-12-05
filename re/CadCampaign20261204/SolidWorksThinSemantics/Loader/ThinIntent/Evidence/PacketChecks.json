@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "result": "passed",
+  "source_role_archives": 40,
+  "source_role_records": 160,
+  "independent_native_role_observations": 120,
+  "role_report_and_loader_hashes_checked": true,
+  "exact_internal_driving_and_driven_constants_checked": true,
+  "previous23research_and24production_artifacts_unchanged": true,
+  "document_links_checked": 15,
+  "python_json_parse_and_metadata_privacy_check": "passed",
+  "production_source_edits_in_newstage": 0,
+  "cad_calls": 0,
+  "fully_decoded_features": 0
+}

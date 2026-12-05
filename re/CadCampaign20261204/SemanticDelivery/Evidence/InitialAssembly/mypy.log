@@ -1,0 +1,11 @@
+src/convert/adapters/solidworks/Core/BindBossDims.py:13: error: Incompatible
+types in assignment (expression has type "tuple[DepthDisplay, DepthDisplay]",
+variable has type "tuple[DepthDisplay]")  [assignment]
+            Displays += (BossValue["second_depth_display"],)
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/convert/adapters/solidworks/Core/BindBossDims.py:15: error: Incompatible
+types in assignment (expression has type "tuple[DepthDisplay, DepthDisplay]",
+variable has type "tuple[DepthDisplay]")  [assignment]
+            Displays += (BossValue["start_display"],)
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Found 2 errors in 1 file (checked 152 source files)

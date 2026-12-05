@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "expected": "complete66 accepted with frozen source and native data",
+      "name": "PinnedComplete66",
+      "output_created": true,
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": [],
+      "stdout_tail": [
+        "{\"report_sha256\": \"dd8b322263d86aa989c7c980022437ffd0a51a6f903966abb7aaf4b3dcd90b74\", \"files\": 66, \"cases\": 6, \"checks\": {\"agreement\": 2616}, \"mismatch_fields\": {}, \"fully_decoded_features\": 0, \"native_calls\": 0}"
+      ]
+    },
+    {
+      "expected": "reader source pins differ",
+      "name": "WrongSourcePin",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: reader source pins differ"
+      ],
+      "stdout_tail": []
+    },
+    {
+      "expected": "native truth differs from input scope",
+      "name": "ChangedNativeTruth",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: native truth differs from input scope"
+      ],
+      "stdout_tail": []
+    },
+    {
+      "expected": "native bundle differs",
+      "name": "ChangedNativeBundle",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: native bundle differs"
+      ],
+      "stdout_tail": []
+    }
+  ],
+  "fully_decoded_features": 0,
+  "kind": "complete66 real archive CLI processes and strict integrity refusal",
+  "native_calls": 0,
+  "passed": 4,
+  "process_tool_sha256": "4feab175b90c90dc7276922f3ef2cfe0963189d818c71e91d2b207402093e5df",
+  "raw_or_mutated_cad_published": false,
+  "schema": 1,
+  "source_pins_sha256": "c2d773c5ef71e6e33300231e693ecb3d0f8826a42d5c4dfe253c64c7e3815741",
+  "total": 4
+}

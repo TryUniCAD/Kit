@@ -1,0 +1,760 @@
+{
+  "completed_features": 0,
+  "inputs": 2,
+  "native_calls_performed": 0,
+  "native_comparisons": 96,
+  "results": [
+    {
+      "asm": {
+        "final_records": 110,
+        "int_width": 4,
+        "member": "FusionAssetName[Active]/Breps.BlobParts/BREP.3a0ec703-545c-4a77-8639-c13146c5533a.smbh",
+        "nested_component_domain": "transform-stage generic-name component, not a feature object identity",
+        "nested_components": [
+          303
+        ],
+        "nested_name_records": 6,
+        "prior_records": 102,
+        "same_six_source_names": true,
+        "sha256": "64ad45bd0f4b2af22cbf7551e88ffa8e9d1c7db9a470b9f9f639032d9deb0076",
+        "source_face_names": [
+          [
+            [
+              "6",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "5",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "4",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "3",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "2",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              0,
+              [
+                301
+              ]
+            ]
+          ]
+        ]
+      },
+      "axis_parameters": [
+        {
+          "dependencies": [
+            "dx_mm"
+          ],
+          "expression": "dx_mm",
+          "name": "d6",
+          "unit": "mm",
+          "value_internal": 1.0
+        },
+        {
+          "dependencies": [],
+          "expression": "0 mm",
+          "name": "d7",
+          "unit": "mm",
+          "value_internal": 0.0
+        },
+        {
+          "dependencies": [],
+          "expression": "0 mm",
+          "name": "d8",
+          "unit": "mm",
+          "value_internal": 0.0
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "fusion.assembly.unsupported",
+          "message": "Fusion MetaStream count exceeds limit"
+        },
+        {
+          "code": "fusion.history.partial",
+          "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding."
+        }
+      ],
+      "document_json_sha256": "f2c980ba7360527174a3183e7d871c3953ba1fa6e231332310e0651c47cd3a88",
+      "document_roundtrip": true,
+      "live_translation_mm": [
+        10.0,
+        0.0,
+        0.0
+      ],
+      "native_comparison_count": 64,
+      "native_comparisons": [
+        {
+          "decoded": 1,
+          "field": "/body_count",
+          "native": 1
+        },
+        {
+          "decoded": 8000.0,
+          "field": "/volume_mm3",
+          "native": 8000.0
+        },
+        {
+          "decoded": 2800.0,
+          "field": "/surface_area_mm2",
+          "native": 2800.0
+        },
+        {
+          "decoded": "MoveFeatureTranslateXYZDefinition",
+          "field": "/recipe_definition/definition_type",
+          "native": "MoveFeatureTranslateXYZDefinition"
+        },
+        {
+          "decoded": true,
+          "field": "/recipe_definition/design_space",
+          "native": true
+        },
+        {
+          "decoded": "SeedBody",
+          "field": "/recipe_definition/input_entities/0/name",
+          "native": "SeedBody"
+        },
+        {
+          "decoded": "BRepBody",
+          "field": "/recipe_definition/input_entities/0/type",
+          "native": "BRepBody"
+        },
+        {
+          "decoded": "dx_mm",
+          "field": "/recipe_definition/parameters/dx_mm/dependencies/0",
+          "native": "dx_mm"
+        },
+        {
+          "decoded": "dx_mm",
+          "field": "/recipe_definition/parameters/dx_mm/expression",
+          "native": "dx_mm"
+        },
+        {
+          "decoded": "d6",
+          "field": "/recipe_definition/parameters/dx_mm/name",
+          "native": "d6"
+        },
+        {
+          "decoded": "mm",
+          "field": "/recipe_definition/parameters/dx_mm/unit",
+          "native": "mm"
+        },
+        {
+          "decoded": 1.0,
+          "field": "/recipe_definition/parameters/dx_mm/value_internal",
+          "native": 1.0
+        },
+        {
+          "decoded": true,
+          "field": "/recipe_definition/parametric",
+          "native": true
+        },
+        {
+          "decoded": "MoveFeature",
+          "field": "/recipe_definition/type",
+          "native": "MoveFeature"
+        },
+        {
+          "decoded": "0 mm",
+          "field": "/recipe_definition/y_distance/expression",
+          "native": "0 mm"
+        },
+        {
+          "decoded": "d7",
+          "field": "/recipe_definition/y_distance/name",
+          "native": "d7"
+        },
+        {
+          "decoded": "mm",
+          "field": "/recipe_definition/y_distance/unit",
+          "native": "mm"
+        },
+        {
+          "decoded": 0.0,
+          "field": "/recipe_definition/y_distance/value_internal",
+          "native": 0.0
+        },
+        {
+          "decoded": "0 mm",
+          "field": "/recipe_definition/z_distance/expression",
+          "native": "0 mm"
+        },
+        {
+          "decoded": "d8",
+          "field": "/recipe_definition/z_distance/name",
+          "native": "d8"
+        },
+        {
+          "decoded": "mm",
+          "field": "/recipe_definition/z_distance/unit",
+          "native": "mm"
+        },
+        {
+          "decoded": 0.0,
+          "field": "/recipe_definition/z_distance/value_internal",
+          "native": 0.0
+        },
+        {
+          "decoded": "SeedBody",
+          "field": "/body/name",
+          "native": "SeedBody"
+        },
+        {
+          "decoded": 10.0,
+          "field": "/body/bounding_box_mm/0/0",
+          "native": 10.0
+        },
+        {
+          "decoded": 0.0,
+          "field": "/body/bounding_box_mm/0/1",
+          "native": 0.0
+        },
+        {
+          "decoded": 0.0,
+          "field": "/body/bounding_box_mm/0/2",
+          "native": 0.0
+        },
+        {
+          "decoded": 50.0,
+          "field": "/body/bounding_box_mm/1/0",
+          "native": 50.0
+        },
+        {
+          "decoded": 20.0,
+          "field": "/body/bounding_box_mm/1/1",
+          "native": 20.0
+        },
+        {
+          "decoded": 10.0,
+          "field": "/body/bounding_box_mm/1/2",
+          "native": 10.0
+        },
+        {
+          "decoded": 6,
+          "field": "/body/faces",
+          "native": 6
+        },
+        {
+          "decoded": 12,
+          "field": "/body/edges",
+          "native": 12
+        },
+        {
+          "decoded": 8,
+          "field": "/body/vertices",
+          "native": 8
+        },
+        {
+          "decoded": 1,
+          "field": "/body_count",
+          "native": 1
+        },
+        {
+          "decoded": 8000.0,
+          "field": "/volume_mm3",
+          "native": 8000.0
+        },
+        {
+          "decoded": 2800.0,
+          "field": "/surface_area_mm2",
+          "native": 2800.0
+        },
+        {
+          "decoded": "MoveFeatureTranslateXYZDefinition",
+          "field": "/recipe_definition/definition_type",
+          "native": "MoveFeatureTranslateXYZDefinition"
+        },
+        {
+          "decoded": true,
+          "field": "/recipe_definition/design_space",
+          "native": true
+        },
+        {
+          "decoded": "SeedBody",
+          "field": "/recipe_definition/input_entities/0/name",
+          "native": "SeedBody"
+        },
+        {
+          "decoded": "BRepBody",
+          "field": "/recipe_definition/input_entities/0/type",
+          "native": "BRepBody"
+        },
+        {
+          "decoded": "dx_mm",
+          "field": "/recipe_definition/parameters/dx_mm/dependencies/0",
+          "native": "dx_mm"
+        },
+        {
+          "decoded": "dx_mm",
+          "field": "/recipe_definition/parameters/dx_mm/expression",
+          "native": "dx_mm"
+        },
+        {
+          "decoded": "d6",
+          "field": "/recipe_definition/parameters/dx_mm/name",
+          "native": "d6"
+        },
+        {
+          "decoded": "mm",
+          "field": "/recipe_definition/parameters/dx_mm/unit",
+          "native": "mm"
+        },
+        {
+          "decoded": 1.0,
+          "field": "/recipe_definition/parameters/dx_mm/value_internal",
+          "native": 1.0
+        },
+        {
+          "decoded": true,
+          "field": "/recipe_definition/parametric",
+          "native": true
+        },
+        {
+          "decoded": "MoveFeature",
+          "field": "/recipe_definition/type",
+          "native": "MoveFeature"
+        },
+        {
+          "decoded": "0 mm",
+          "field": "/recipe_definition/y_distance/expression",
+          "native": "0 mm"
+        },
+        {
+          "decoded": "d7",
+          "field": "/recipe_definition/y_distance/name",
+          "native": "d7"
+        },
+        {
+          "decoded": "mm",
+          "field": "/recipe_definition/y_distance/unit",
+          "native": "mm"
+        },
+        {
+          "decoded": 0.0,
+          "field": "/recipe_definition/y_distance/value_internal",
+          "native": 0.0
+        },
+        {
+          "decoded": "0 mm",
+          "field": "/recipe_definition/z_distance/expression",
+          "native": "0 mm"
+        },
+        {
+          "decoded": "d8",
+          "field": "/recipe_definition/z_distance/name",
+          "native": "d8"
+        },
+        {
+          "decoded": "mm",
+          "field": "/recipe_definition/z_distance/unit",
+          "native": "mm"
+        },
+        {
+          "decoded": 0.0,
+          "field": "/recipe_definition/z_distance/value_internal",
+          "native": 0.0
+        },
+        {
+          "decoded": "SeedBody",
+          "field": "/body/name",
+          "native": "SeedBody"
+        },
+        {
+          "decoded": 10.0,
+          "field": "/body/bounding_box_mm/0/0",
+          "native": 10.0
+        },
+        {
+          "decoded": 0.0,
+          "field": "/body/bounding_box_mm/0/1",
+          "native": 0.0
+        },
+        {
+          "decoded": 0.0,
+          "field": "/body/bounding_box_mm/0/2",
+          "native": 0.0
+        },
+        {
+          "decoded": 50.0,
+          "field": "/body/bounding_box_mm/1/0",
+          "native": 50.0
+        },
+        {
+          "decoded": 20.0,
+          "field": "/body/bounding_box_mm/1/1",
+          "native": 20.0
+        },
+        {
+          "decoded": 10.0,
+          "field": "/body/bounding_box_mm/1/2",
+          "native": 10.0
+        },
+        {
+          "decoded": 6,
+          "field": "/body/faces",
+          "native": 6
+        },
+        {
+          "decoded": 12,
+          "field": "/body/edges",
+          "native": 12
+        },
+        {
+          "decoded": 8,
+          "field": "/body/vertices",
+          "native": 8
+        }
+      ],
+      "native_feature_id": 304,
+      "native_start_end": [
+        9,
+        10
+      ],
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "qualification": "unqualified; no writer, strict native projection, broader move modes or held-out generalization acceptance",
+      "selected_source": {
+        "kind": "historical_body",
+        "native_anchor_id": 302,
+        "native_body_id": 296,
+        "native_component_id": 3,
+        "native_history_id": 35,
+        "native_scope_id": 33,
+        "native_source_id": 264,
+        "role": "input",
+        "source_feature_id": "fusion-feature-35-264"
+      },
+      "sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd"
+    },
+    {
+      "asm": {
+        "final_records": 110,
+        "int_width": 4,
+        "member": "FusionAssetName[Active]/Breps.BlobParts/BREP.9dbd4c0a-9b9a-4c2a-b8ff-ab60e65ad6c2.smbh",
+        "nested_component_domain": "transform-stage generic-name component, not a feature object identity",
+        "nested_components": [
+          303
+        ],
+        "nested_name_records": 6,
+        "prior_records": 102,
+        "same_six_source_names": true,
+        "sha256": "fce66e46a15bb894bbe3be1f60edb630cd051a03fbb336f854c773864e7a3830",
+        "source_face_names": [
+          [
+            [
+              "6",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "5",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "4",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "3",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "2",
+              0,
+              [
+                301
+              ]
+            ]
+          ],
+          [
+            [
+              "1",
+              0,
+              [
+                301
+              ]
+            ]
+          ]
+        ]
+      },
+      "axis_parameters": [
+        {
+          "dependencies": [
+            "dx_mm"
+          ],
+          "expression": "dx_mm",
+          "name": "d6",
+          "unit": "mm",
+          "value_internal": 1.5
+        },
+        {
+          "dependencies": [],
+          "expression": "0 mm",
+          "name": "d7",
+          "unit": "mm",
+          "value_internal": 0.0
+        },
+        {
+          "dependencies": [],
+          "expression": "0 mm",
+          "name": "d8",
+          "unit": "mm",
+          "value_internal": 0.0
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "fusion.assembly.unsupported",
+          "message": "Fusion MetaStream count exceeds limit"
+        },
+        {
+          "code": "fusion.history.partial",
+          "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding."
+        }
+      ],
+      "document_json_sha256": "7594a739e4b6c682cbb4ac9c0e082d19a6ef5fb634778c6445bc53b25c1e9177",
+      "document_roundtrip": true,
+      "live_translation_mm": [
+        15.0,
+        0.0,
+        0.0
+      ],
+      "native_comparison_count": 32,
+      "native_comparisons": [
+        {
+          "decoded": 1,
+          "field": "/body_count",
+          "native": 1
+        },
+        {
+          "decoded": 8000.0,
+          "field": "/volume_mm3",
+          "native": 8000.0
+        },
+        {
+          "decoded": 2800.0,
+          "field": "/surface_area_mm2",
+          "native": 2800.0
+        },
+        {
+          "decoded": "MoveFeatureTranslateXYZDefinition",
+          "field": "/recipe_definition/definition_type",
+          "native": "MoveFeatureTranslateXYZDefinition"
+        },
+        {
+          "decoded": true,
+          "field": "/recipe_definition/design_space",
+          "native": true
+        },
+        {
+          "decoded": "SeedBody",
+          "field": "/recipe_definition/input_entities/0/name",
+          "native": "SeedBody"
+        },
+        {
+          "decoded": "BRepBody",
+          "field": "/recipe_definition/input_entities/0/type",
+          "native": "BRepBody"
+        },
+        {
+          "decoded": "dx_mm",
+          "field": "/recipe_definition/parameters/dx_mm/dependencies/0",
+          "native": "dx_mm"
+        },
+        {
+          "decoded": "dx_mm",
+          "field": "/recipe_definition/parameters/dx_mm/expression",
+          "native": "dx_mm"
+        },
+        {
+          "decoded": "d6",
+          "field": "/recipe_definition/parameters/dx_mm/name",
+          "native": "d6"
+        },
+        {
+          "decoded": "mm",
+          "field": "/recipe_definition/parameters/dx_mm/unit",
+          "native": "mm"
+        },
+        {
+          "decoded": 1.5,
+          "field": "/recipe_definition/parameters/dx_mm/value_internal",
+          "native": 1.5
+        },
+        {
+          "decoded": true,
+          "field": "/recipe_definition/parametric",
+          "native": true
+        },
+        {
+          "decoded": "MoveFeature",
+          "field": "/recipe_definition/type",
+          "native": "MoveFeature"
+        },
+        {
+          "decoded": "0 mm",
+          "field": "/recipe_definition/y_distance/expression",
+          "native": "0 mm"
+        },
+        {
+          "decoded": "d7",
+          "field": "/recipe_definition/y_distance/name",
+          "native": "d7"
+        },
+        {
+          "decoded": "mm",
+          "field": "/recipe_definition/y_distance/unit",
+          "native": "mm"
+        },
+        {
+          "decoded": 0.0,
+          "field": "/recipe_definition/y_distance/value_internal",
+          "native": 0.0
+        },
+        {
+          "decoded": "0 mm",
+          "field": "/recipe_definition/z_distance/expression",
+          "native": "0 mm"
+        },
+        {
+          "decoded": "d8",
+          "field": "/recipe_definition/z_distance/name",
+          "native": "d8"
+        },
+        {
+          "decoded": "mm",
+          "field": "/recipe_definition/z_distance/unit",
+          "native": "mm"
+        },
+        {
+          "decoded": 0.0,
+          "field": "/recipe_definition/z_distance/value_internal",
+          "native": 0.0
+        },
+        {
+          "decoded": "SeedBody",
+          "field": "/body/name",
+          "native": "SeedBody"
+        },
+        {
+          "decoded": 15.0,
+          "field": "/body/bounding_box_mm/0/0",
+          "native": 15.0
+        },
+        {
+          "decoded": 0.0,
+          "field": "/body/bounding_box_mm/0/1",
+          "native": 0.0
+        },
+        {
+          "decoded": 0.0,
+          "field": "/body/bounding_box_mm/0/2",
+          "native": 0.0
+        },
+        {
+          "decoded": 55.0,
+          "field": "/body/bounding_box_mm/1/0",
+          "native": 55.0
+        },
+        {
+          "decoded": 20.0,
+          "field": "/body/bounding_box_mm/1/1",
+          "native": 20.0
+        },
+        {
+          "decoded": 10.0,
+          "field": "/body/bounding_box_mm/1/2",
+          "native": 10.0
+        },
+        {
+          "decoded": 6,
+          "field": "/body/faces",
+          "native": 6
+        },
+        {
+          "decoded": 12,
+          "field": "/body/edges",
+          "native": 12
+        },
+        {
+          "decoded": 8,
+          "field": "/body/vertices",
+          "native": 8
+        }
+      ],
+      "native_feature_id": 304,
+      "native_start_end": [
+        24,
+        25
+      ],
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "qualification": "unqualified; no writer, strict native projection, broader move modes or held-out generalization acceptance",
+      "selected_source": {
+        "kind": "historical_body",
+        "native_anchor_id": 302,
+        "native_body_id": 296,
+        "native_component_id": 3,
+        "native_history_id": 35,
+        "native_scope_id": 33,
+        "native_source_id": 264,
+        "role": "input",
+        "source_feature_id": "fusion-feature-35-264"
+      },
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8"
+    }
+  ],
+  "schema": 1,
+  "unchanged_generic_prism_checks": true
+}

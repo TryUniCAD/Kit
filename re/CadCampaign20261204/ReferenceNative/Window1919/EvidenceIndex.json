@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "files": {
+    "AcceptedSdkOffsetProof.json": {
+      "sha256": "20e244779d6973b00e369f50c68474071d6236bdde6f0c3445893e4275ef8fa2",
+      "size_bytes": 13565
+    },
+    "CaseSummary.json": {
+      "sha256": "3c8f5e60e7408ce9e5f189c30cb13698b421a096efa76f7d32ebed95ff4d4498",
+      "size_bytes": 3025
+    },
+    "CenterOfMassFailure.json": {
+      "sha256": "1539f6172ae4b3882a920eea12a2e2e1bbc3326f44a6aa6e730f6d230a89dad3",
+      "size_bytes": 2971
+    },
+    "CenterOfMassSavedType.json": {
+      "sha256": "64806b79725c36361bc3474176f950f129223ee251da0cb6913618c85a709155",
+      "size_bytes": 650
+    },
+    "Controls.json": {
+      "sha256": "0ed4e76270cf2a32215f1e7192cfc31a660d36626e3b32a61756fdc89fd2c021",
+      "size_bytes": 2939
+    },
+    "CoordinateSystemRefusal.json": {
+      "sha256": "4b65f6107d9a8d4f189f175a9b8f867534eac4456fb98014ffbaf05d5b05c0ea",
+      "size_bytes": 3808
+    },
+    "Handoff.md": {
+      "sha256": "ca8f8f65717525bd2729578a7f49be3799800f27a007be450ae533f25c7d6ca8",
+      "size_bytes": 3500
+    },
+    "LiveClaims.json": {
+      "sha256": "5fe296a92a65b42d53e945e409b30e7ca4a5d4cbc878bceb86f03fbf6a7b1125",
+      "size_bytes": 9328
+    },
+    "MatrixVerification.json": {
+      "sha256": "480a7fd13c7ac967f02a85a4090aea48598ac9a775783184cd37eb30b6163f67",
+      "size_bytes": 282146
+    },
+    "NativeEvidenceHashes.json": {
+      "sha256": "49f0b39e73fa7771dc63e1330a6a0ab3801323ce8bf8c34233c1adc4a9960e5e",
+      "size_bytes": 1895
+    },
+    "Pilot.json": {
+      "sha256": "5f45a22b7ea2460464bf1e88ac58d12070cfa195f66b9170d4d2d9e320eae20b",
+      "size_bytes": 1834
+    },
+    "PilotDecode.json": {
+      "sha256": "d585a299e7912e667db63b8f57f858f6a182c3ef0c044e52269d3a66f264d302",
+      "size_bytes": 26573
+    },
+    "ProcessReceipts.json": {
+      "sha256": "7b11c99c71f19ac9226732f6164eabfbc03d4f7804b3ad41b45dbfe2e601608e",
+      "size_bytes": 2343
+    },
+    "SourceReceipt.json": {
+      "sha256": "9643eccf72599db9e73dc606fbe8b4335a7bb27d59e7920c7ce0dd62f961d78c",
+      "size_bytes": 5883
+    },
+    "SourceVerification.json": {
+      "sha256": "9ac930e4d791ef328ab2623eef204c849c8c0a8559e2e48303a1ad9ea8eaa12b",
+      "size_bytes": 315
+    },
+    "Verification.json": {
+      "sha256": "2b4b4118696dbee8db3869ced0530ffeac5485838dff5ea76d4437dd3aa26139",
+      "size_bytes": 558
+    }
+  },
+  "raw_cad_published": false,
+  "full_document_json_published": false,
+  "fully_decoded_features": 0,
+  "native_dispatch_status": "stopped_pending_evidenced_environment_or_lifetime_repair"
+}

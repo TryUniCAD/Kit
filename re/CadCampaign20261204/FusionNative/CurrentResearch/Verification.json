@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source_revision": "017d714975000a2602dd724942d94bc57c4489c2",
+  "sdk_source_roster_digest": "3add3175188876a90e930280ac82d0897cb42cb3f4cb53bf22b7d53e1c35a475",
+  "report_sha256": "5424b439ed47da933e4065e09246ce8a06ffe84c46e9c01cfec8ded033bbdc6f",
+  "parallel_workers": 4,
+  "strict": {
+    "admitted": 1,
+    "rejected": 17,
+    "reader_errors": 0,
+    "admitted_input": "MoveBodyBaseline.f3d",
+    "exit_code_each_shard": 3
+  },
+  "strict_first_fallback": {
+    "strict": 1,
+    "partial": 17,
+    "rejected": 0,
+    "reader_errors": 0,
+    "decoded_documents_with_receipts": 18
+  },
+  "original_inputs_preserved": true,
+  "native_calls": 0,
+  "portable_complete": false,
+  "completed_features": 0,
+  "decoded_output_custody": "external /private/tmp/KitFusionCurrentResearch20261204; every receipt retains unqualified metadata; strict baseline and sanitized thin data attached in dedicated stages"
+}

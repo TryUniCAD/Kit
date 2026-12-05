@@ -1,0 +1,115 @@
+{
+  "model_calls": 0,
+  "native_calls": 0,
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "runs": [
+    {
+      "case": "Discovery",
+      "expected_returncode": 0,
+      "grid": "baseline",
+      "mode": "discovery",
+      "passed": true,
+      "plan_sha256": "3090d69dc755b5831eec64812427496bce4b2a54a945ba774360a19a8803a1bc",
+      "returncode": 0,
+      "samples": 6,
+      "scope_ids": [
+        "api:adsk.fusion.ChamferFeature",
+        "api:adsk.fusion.HoleFeature",
+        "api:adsk.fusion.MoveFeature",
+        "api:adsk.fusion.OffsetFacesFeature",
+        "api:adsk.fusion.RectangularPatternFeature"
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "bb94a7cec2a3ad212da8c4af99266eafde4c3d98f68e451a37f50532d57542ab"
+    },
+    {
+      "case": "Qualification",
+      "expected_returncode": 0,
+      "grid": "three-values",
+      "mode": "qualification",
+      "passed": true,
+      "plan_sha256": "ef9420da73c82103bb6a381dfafd46cdc3dfad4bfbfc3f26c094cca333867185",
+      "returncode": 0,
+      "samples": 6,
+      "scope_ids": [
+        "api:adsk.fusion.CircularPatternFeature",
+        "api:adsk.fusion.ScaleFeature"
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "dd07cd398ed3e95e2417ad24711ce232b1d5fc9fcea972bfac61c2cf143a2a63"
+    },
+    {
+      "case": "Holdout",
+      "expected_returncode": 0,
+      "grid": "three-values",
+      "mode": "holdout",
+      "passed": true,
+      "plan_sha256": "62dd10ce49e3f5e84f5c3dda7d823fedbaec57a3d2bfeb234cbaead269b104d1",
+      "returncode": 0,
+      "samples": 3,
+      "scope_ids": [
+        "api:adsk.fusion.MirrorFeature"
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "96f0bf72e228b2eb8c0ea704f14fe06d7ae77e9b1ab52b49d3a2f6b2f9c2e986"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "UnsupportedVariant",
+      "expected_returncode": 2,
+      "grid": "baseline",
+      "mode": "discovery",
+      "passed": false,
+      "returncode": 1,
+      "stderr_sha256": "92a15a744ee778ddc60afe3b238e10c7adf2982d17ccc5fb33fec96e0109cb59",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "WrongMode",
+      "expected_returncode": 2,
+      "grid": "baseline",
+      "mode": "holdout",
+      "passed": false,
+      "returncode": 1,
+      "stderr_sha256": "ac2369269bb8c0a6d815c52ff314680f2c841e72dcac2a222b684a23c02dd477",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "FractionalCount",
+      "expected_returncode": 2,
+      "grid": "baseline",
+      "mode": "qualification",
+      "passed": false,
+      "returncode": 1,
+      "stderr_sha256": "1054a6f13a0afebf1b796a57241778929f4d54058f154a21278c93a93414ac79",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "ChangedProgram",
+      "expected_returncode": 2,
+      "grid": "baseline",
+      "mode": "discovery",
+      "passed": false,
+      "returncode": 1,
+      "stderr_sha256": "aefbc1c6a7919d7ac7424db4a0059dc297435946084d5b7efa0ee367ef0084d6",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "Discovery",
+      "expected_returncode": 2,
+      "grid": "three-values",
+      "mode": "discovery",
+      "passed": false,
+      "returncode": 1,
+      "stderr_sha256": "014b6fc8166761219d8681cec518c8e5573c68bbaf2fa4e1305f392f39b7cc18",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema": 1,
+  "source_revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
+  "status": "failed"
+}

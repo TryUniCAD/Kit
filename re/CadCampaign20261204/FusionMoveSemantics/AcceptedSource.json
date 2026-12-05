@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "448a1ee69fabe65381ed06aceba7dd6535948db0",
+  "owned_source_manifest": "re/CadCampaign20261204/FusionMoveSemantics/AcceptedOwnedFiles.json",
+  "owned_manifest_sha256": "b8ca86090a4732fe9009190ff98f19f6c7d09e3ac34b766a403e383cfd48f89d",
+  "root_semantic_report_sha256": "0fab282467420ab9e5d6a2e6fb08814d8409068a296b8a802a95322266347991",
+  "matches_recorded_report": true,
+  "native_files": 2,
+  "native_comparisons": 96,
+  "archive_compatibility_checks": 47,
+  "strict_qualified": false,
+  "fully_decoded_features": 0
+}

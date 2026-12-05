@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "native_calls": 0,
+  "read_only_existing_log": true,
+  "stderr_sha256": "b1127e634748eec705efc101a4ea4474782e508969c487bfc715ba63c5acd81a",
+  "known_guard_identifiers": [],
+  "script_line_numbers": [
+    28
+  ],
+  "compiler_error_codes": [],
+  "guard_before_add_type": false,
+  "private_error_text_returned": false
+}
