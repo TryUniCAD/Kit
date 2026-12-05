@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from statistics import median
+from threading import Event
 from pathlib import Path, PureWindowsPath
 import subprocess
 import sys
@@ -307,6 +308,7 @@ def ready_sample(output, path, digest):
 
 def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, schedule, *, required_build=None):
     preparation = {}
+    stop_event = Event()
 
     def measure_stock(*args, **kwargs):
         with closing(session.measure(*args, **kwargs)) as measured:
@@ -381,7 +383,7 @@ def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, sch
                 for index, trial_paths in enumerate(paths):
                     publish(index, trial_paths, None)
             else:
-                _, timings = prepare(prepare_streamed, on_trial=publish)
+                _, timings = prepare(prepare_streamed, on_trial=publish, stop_event=stop_event)
             if any(not futures[0].done() for futures in readiness):
                 raise error
             preparation["timings"] = timings
@@ -399,11 +401,18 @@ def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, sch
         # VerifyBatch starts this callback only after its healthy before control.
         with ThreadPoolExecutor(max_workers=1, thread_name_prefix="desktop-preparation") as pool:
             job = pool.submit(producer)
-            if schedule == "wave":
+            try:
+                if schedule == "wave":
+                    job.result()
+                case_measures = prepare_cases(inputs, on_native_complete=on_native_complete)
                 job.result()
-            case_measures = prepare_cases(inputs, on_native_complete=on_native_complete)
-            job.result()
-            return case_measures
+                return case_measures
+            except BaseException:
+                if session.capacity is not None:
+                    session.capacity.cancel_admissions(stop_event)
+                else:
+                    stop_event.set()
+                raise
 
     report, started, ended = run_verification(samples, streamed_cases)
     overlap = max(
@@ -702,6 +711,9 @@ def run_batch(
             summary["status"] = (
                 "passed" if all(t["status"] == "passed" for t in summary["trials"]) else "failed"
             )
+        except KeyboardInterrupt:
+            summary.update(status="failed", error="desktop campaign interrupted before completion")
+            raise
         except Exception as error:
             summary.update(status="failed", error=str(error))
             raise
