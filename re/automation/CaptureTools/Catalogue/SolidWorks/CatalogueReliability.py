@@ -8,11 +8,13 @@ from Sessions import read_bounded
 
 def cohort(row):
     case = read_record(Path(row["configuration"]))
-    operation = case.get("options", {}).get("program", {}).get("operation", {})
+    program = case.get("options", {}).get("program") or {}
+    operation = program.get("operation", {})
     return digest([case["recipe"], case.get("mode"), operation.get("kind")])
 
 
 def split_canaries(rows, known):
+    known = set(known)
     keys = [cohort(row) for row in rows]
     repeated = Counter(keys)
     canaries, pending = [], []
@@ -35,7 +37,9 @@ def phase_failure(manifest, phase, pid):
         if folder.is_symlink() or folder.is_junction() or path.is_symlink() or path.is_junction():
             raise ValueError("catalogue failure timing receipt is linked")
         value = read_bounded(path)
-        if value.get("completed") is not False:
+        if not isinstance(value, dict) or type(value.get("completed")) is not bool:
+            raise ValueError("catalogue failure timing is malformed")
+        if value["completed"]:
             continue
         if (value.get("phase") != phase or value.get("pid") != pid
             or not isinstance(value.get("failure"), str) or not value["failure"]):
@@ -97,6 +101,10 @@ def retained_canaries(checkpoints, rows, rejected):
     for path in sorted(directory.glob("*.json")):
         path = owned_path(checkpoints.run, path.relative_to(checkpoints.run))
         record = read_bounded(path)
+        if (not isinstance(record, dict)
+            or set(record) != {"schema", "case_sha256", "lifetime", "lifetime_sha256"}
+            or type(record["schema"]) is not int or record["schema"] != 1):
+            raise ValueError("catalogue canary record schema differs")
         case_pin = record["case_sha256"]
         if path.stem != case_pin or case_pin not in allowed:
             raise ValueError("catalogue canary record is outside its retained batch")
@@ -133,6 +141,7 @@ def retain_canary(checkpoints, error):
     receipt = owned_path(checkpoints.run, relative)
     case_pin = error.primary["case_pin"]
     write_record(directory / (case_pin + ".json"), {
+        "schema": 1,
         "case_sha256": case_pin,
         "lifetime": relative.as_posix(),
         "lifetime_sha256": file_pin(receipt),
