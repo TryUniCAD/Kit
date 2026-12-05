@@ -27,8 +27,8 @@
     },
     {
       "file": "PlaneGraph/Compression.json",
-      "sha256": "1e37c73658924f076ffde618ce8ada9df9c39de56b9688b914a8188a7225bec6",
-      "bytes": 547
+      "sha256": "36419e4f3dd177eb2f4146487863cb7446b44c6e1e60ebd07a197a3fbfded6d0",
+      "bytes": 899
     },
     {
       "file": "PlaneGraph/Disposition.json",
@@ -41,9 +41,9 @@
       "bytes": 54154
     },
     {
-      "file": "PlaneGraph/Proposed.patch",
-      "sha256": "b595addf6022fc4b4329ef5922971bcc7cba8229214601962915b392fea1058c",
-      "bytes": 5370
+      "file": "PlaneGraph/Proposed.patch.xz",
+      "sha256": "facf63e643478717133d4f50c24798e40188971870115a114413aedd29c29d57",
+      "bytes": 2176
     },
     {
       "file": "PlaneGraph/Receipt.json",

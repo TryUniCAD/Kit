@@ -10,5 +10,12 @@
     "stored": "ClassBoundaries.json.xz",
     "uncompressed_sha256": "2a87443cf01d8e83cbe493fd359ff51737e69b0a0ac1be14343d80f7164cd0be",
     "compressed_sha256": "39ba5347bcfe544ac011e2723509049c703ff85e9f9b43e3387d64d615077246"
+  },
+  {
+    "original": "Proposed.patch",
+    "stored": "Proposed.patch.xz",
+    "uncompressed_sha256": "b595addf6022fc4b4329ef5922971bcc7cba8229214601962915b392fea1058c",
+    "compressed_sha256": "facf63e643478717133d4f50c24798e40188971870115a114413aedd29c29d57",
+    "reason": "byte-exact unified diff context includes structural blank-line spaces"
   }
 ]
