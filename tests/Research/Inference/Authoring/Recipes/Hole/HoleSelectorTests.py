@@ -17,7 +17,7 @@ from tests.Research.SupervisorClient import KRepoRoot
 
 
 # a native compiler process proves hole face ownership and ambiguous refusal before any application can start
-def CheckHoleSelector(TmpPath: FilePath) -> None:
+def CheckHoleFace(TmpPath: FilePath) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": "hole-simple"})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"
