@@ -23,8 +23,8 @@ public sealed partial class SolidWorksCapture
         var Operation=MapValue(Program["operation"]);
         var Selector=MapValue(Operation["selector"]);
         double Radius=NumberValue(Operation,"radius_mm");
-        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm")==40
-            && NumberValue(Seed,"depth_mm")==20 && NumberValue(Seed,"height_mm")==10,"Fillet requires the written semantic seed");
+        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm").Equals(40.0)
+            && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Fillet requires the written semantic seed");
         Check(TextValue(Operation,"effect")=="removes" && TextValue(Operation,"profile")=="circular"
             && Radius>=.5 && Radius<=5 && Operation["tangent_propagation"] is bool,"Unsupported bounded fillet geometry");
         Check(TextValue(Selector,"kind")=="seed_max_uv_vertical" && TextValue(Selector,"seed_owner")=="SeedFeature"
@@ -33,9 +33,10 @@ public sealed partial class SolidWorksCapture
 
     static double[][] FilletEndpoints(IEdge Edge)
     {
-        var First=Edge.GetStartVertex() as IVertex;
-        var Last=Edge.GetEndVertex() as IVertex;
-        var Curve=Edge.GetCurve() as ICurve;
+        object FirstObject=Edge.GetStartVertex(), LastObject=Edge.GetEndVertex(), CurveObject=Edge.GetCurve();
+        var First=FirstObject as IVertex;
+        var Last=LastObject as IVertex;
+        var Curve=CurveObject as ICurve;
         if(First==null || Last==null || Curve==null || !Curve.IsLine()) return null;
         return new[]{(double[])First.GetPoint(),(double[])Last.GetPoint()};
     }
@@ -74,7 +75,8 @@ public sealed partial class SolidWorksCapture
     void FilletProgram(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         CheckFilletProgram(Program);
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        object PartObject=Document;
+        var Bodies=Array(((IPartDoc)PartObject).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         Check(Bodies.Length==1,"Fillet seed must have exactly one solid body");
         Bodies[0].Name="SeedBody";
         var SeedProfile=Features(Document).Single(Found=>Found.Name=="SeedProfile");
@@ -85,10 +87,13 @@ public sealed partial class SolidWorksCapture
         var Edge=FilletSelection(Array(Bodies[0].GetEdges()).Cast<IEdge>(),MapValue(Program["seed"]));
         var Operation=MapValue(Program["operation"]);
         Document.ClearSelection2(true);
-        var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
+        object SelectionObject=Document.SelectionManager;
+        var Selection=((ISelectionMgr)SelectionObject).CreateSelectData();
         Selection.Mark=1;
-        Check(((IEntity)Edge).Select4(false,Selection),"Select unique semantic seed edge");
-        var Definition=Document.FeatureManager.CreateDefinition(FilletDefinitionId) as ISimpleFilletFeatureData2;
+        object EdgeObject=Edge;
+        Check(((IEntity)EdgeObject).Select4(false,Selection),"Select unique semantic seed edge");
+        object DefinitionObject=Document.FeatureManager.CreateDefinition(FilletDefinitionId);
+        var Definition=DefinitionObject as ISimpleFilletFeatureData2;
         Check(Definition!=null && Definition.Initialize(ConstantRadiusFilletType),"Initialize typed constant-radius fillet");
         Definition.ConicTypeForCrossSectionProfile=CircularFilletProfile;
         Definition.AsymmetricFillet=false;
@@ -99,7 +104,8 @@ public sealed partial class SolidWorksCapture
         Definition.PropagateToTangentFaces=Convert.ToBoolean(Operation["tangent_propagation"]);
         Definition.OverflowType=DefaultFilletOverflow;
         Definition.DefaultRadius=Millimetres(Operation,"radius_mm");
-        var Feature=Document.FeatureManager.CreateFeature(Definition) as IFeature;
+        object FeatureObject=Document.FeatureManager.CreateFeature(Definition);
+        var Feature=FeatureObject as IFeature;
         Check(Feature!=null,"Create typed semantic-edge fillet");
         Feature.Name=TextValue(Operation,"feature_name");
         Document.ClearSelection2(true);

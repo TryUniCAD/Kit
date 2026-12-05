@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "boundary": "CaptureFusion CLI legacy P01/P03 native preparation",
+  "native_calls": 0,
+  "returncode": 0,
+  "stderr": "",
+  "stdout_sha256": "42f8df6438b53c509282341c49dd06c51c8a8d1a2b4dab23b50346982a020837",
+  "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+  "plan_sha256": "00f41eeaf1fb2cf1935e26604257bd4a6d06f7e03fd715a2a68febed162e0411",
+  "scope": "catalogue-parametric-fusion",
+  "recipes": [
+    "P01",
+    "P03"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "Id": "CadCampaign20261204SolidWorksBossGeometry",
+  "Parent": "CadCampaign20261204",
+  "Status": "checking",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root/sw_profile_region on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-decoding-campaign-20261204-1144",
+  "Scope": [
+    "sw:family:extrude:midplane-extrude",
+    "sw:family:extrude:offset-start-extrude"
+  ],
+  "Exit": "Independently verify all120 admitted native archives through full public geometry reading and intent-derived planar solids, retaining incomplete format and native output acceptance requirements",
+  "Dependencies": [
+    "CadCampaign20261204",
+    "accepted intent source de83a5cbcc75cc50dd616277f75a8352d0ae7c5b"
+  ],
+  "AcceptedReaderRevision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "NativeResource": "none; offline-only existing private native corpus",
+  "DeliveryPR": null,
+  "FullyDecodedFeatures": 0,
+  "GeometryVerifiedArchives": 120,
+  "GeometryComparisons": 1200,
+  "NativeOutputAcceptance": "not_established",
+  "Evidence": "re/CadCampaign20261204/SolidWorksBossGeometry/Evidence/Report.json",
+  "Handoff": "root owns central planning/project synchronization and delivery; no production body code changed",
+  "Remaining": [
+    "same-family held-out qualification",
+    "complete native-only record projection",
+    "retained source bytes and source inventory obligations",
+    "target writing and native output acceptance"
+  ],
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+}

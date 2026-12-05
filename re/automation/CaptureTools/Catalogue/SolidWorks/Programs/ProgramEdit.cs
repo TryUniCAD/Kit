@@ -16,7 +16,7 @@ public sealed partial class SolidWorksCapture
     static double BindingValue(IFeature Feature,string FieldPath,bool FrameFlip=false)
     {
         string FieldName=FieldPath.Split('.').Last();
-        var Definition=Feature.GetDefinition();
+        object Definition=Feature.GetDefinition();
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         var Fillet=Definition as ISimpleFilletFeatureData2;
@@ -42,7 +42,7 @@ public sealed partial class SolidWorksCapture
         bool FrameFlip=!IsEdgeProgram(Program) && IsFrameFlip(Document);
         string OwnerName=TextValue(Binding,"owner"), FieldName=TextValue(Binding,"field").Split('.').Last();
         var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
-        var Definition=Feature.GetDefinition();
+        object Definition=Feature.GetDefinition();
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         bool Edited=false;

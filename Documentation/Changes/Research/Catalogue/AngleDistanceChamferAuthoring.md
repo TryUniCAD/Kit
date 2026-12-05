@@ -20,3 +20,17 @@ review remain pending. No native, decoder, discovery or production conversion
 acceptance is claimed.
 
 Actual composed source0309 research desktop verification now covers four cases, 16 saved archives and 40 typed witnesses, including side0 distance, fixed45 angle, flip false, semantic edge, seed, independent triangle moments, edit/restore and fresh-owner reopen. Eight planned owned force stops and zero graceful exits are explicit. All four decodes remain unresolved and qualification-only routing remains. See [the complete native evidence](../../../../re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md).
+
+## Accepted prerequisite integration
+
+PR #495 now builds on merged PR #492 at main `772135f9e9e0a6d6eea59b3b7bd8a6bd536f12c2`.
+The repair preserves original chamfer head `f2c3fd207380d74aaa493b1a40e7531af94c172f` and main as separate merge parents.
+The original chamfer-only delta contains 34 paths; accepted prerequisite code and documentation remain supplied by main.
+The shared configuration keeps the explicit parameter-map guard, reused program lookup and exact finite numeric identity from the [fillet validation repair](FilletValidationContracts.md).
+Chamfer uses those same checks without adding numeric tolerance or restoring redundant null conditions.
+Frame-flip checks remain short-circuited for both written edge programs, and accepted fillet interface conversions remain intact.
+Planning outputs are regenerated from both owning task records.
+
+The historical 94 process checks and source0309 native observations remain bound to their recorded revisions.
+This integration runs no native application or unit test and claims no new native acceptance.
+Fresh current-head CI, configured approval and merge-queue acceptance remain required.

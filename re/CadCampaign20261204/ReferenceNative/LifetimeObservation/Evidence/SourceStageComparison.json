@@ -1,0 +1,11 @@
+{
+  "initial_candidate_owner_sha256": "0e6983daaf38f2f929ac3f4e35c49e090a9d718a0800a82db1ca657dbf0507ae",
+  "final_owner_sha256": "6feecdfc5c56aabac0b3f4b32a650ad1a66ca473f7273f5a02c37cef0e52c071",
+  "sole_source_change": "Disabled-mode settings guard accepts null or empty string; enabled-mode mandatory exacthash/settings grammar unchanged",
+  "entire_source_except_guard_byte_identical": true,
+  "wait_launcher_byte_identical": true,
+  "window_and_api_observer_bodies_byte_identical": true,
+  "initial_ordinary_children": 2,
+  "additional_ordinary_children": 0,
+  "native_calls": 0
+}

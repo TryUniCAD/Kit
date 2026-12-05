@@ -14,6 +14,7 @@ from FusionColdStartAdmission import (
     installed as cold_reservations,
 )
 from SolidWorksBatchAdmission import ClaimExclusion, IsAdmissionInstalled
+from SolidworksCatalogueChunk import claim_jobs
 from SharedQueue.Ranking import rank_order
 from SharedQueue.Dispatch import dispatch_query, install_dispatch
 from SharedQueue.State import installed as shared_installed
@@ -62,6 +63,11 @@ def runnable_jobs(ledger, pool, *, grouped=False):
         f" AND NOT {predicate('grid')} " for predicate in reservations
     )
     params = {"now": time.time(), "pool": pool, "scope": pool or ""}
+    allowed = claim_jobs(ledger.objects.root)
+    if allowed is not None:
+        where += " AND j.id IN (SELECT value FROM json_each(:catalogue_chunk_jobs)) "
+        grid_reservation += " AND grid.id IN (SELECT value FROM json_each(:catalogue_chunk_jobs)) "
+        params["catalogue_chunk_jobs"] = allowed
     limit = "" if grouped else " LIMIT 1"
     if not enabled(ledger):
         source, extra, order = "jobs j ", membership, "j.created,j.id"

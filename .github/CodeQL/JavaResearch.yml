@@ -1,9 +1,13 @@
-name: Java research security and quality
+name: Csharp and Java research security and quality
 
 disable-default-queries: true
 
 threat-models: local
 
-queries:
-  - uses: security-and-quality
-  - uses: security-experimental
+packs:
+  csharp:
+    - codeql/csharp-queries@1.9.2:codeql-suites/csharp-security-and-quality.qls
+    - codeql/csharp-queries@1.9.2:codeql-suites/csharp-security-experimental.qls
+  java:
+    - codeql/java-queries@1.11.8:codeql-suites/java-security-and-quality.qls
+    - codeql/java-queries@1.11.8:codeql-suites/java-security-experimental.qls

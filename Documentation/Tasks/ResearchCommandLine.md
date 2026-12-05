@@ -43,6 +43,8 @@ Preserve the original CAD files.
 
 ## Short workflow commands
 
+The SOLIDWORKS `kit run --root CHECKOUT solidworks` entry point selects continuous catalogue execution when the checkout supplies the programme controller. Use `--directory OUTPUT` to select its saved run directory. The programme advances pending catalogue cases in hour-sized chunks and retains the catalogue ledger across pause and resume. See [continuous SOLIDWORKS programme controls](../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) for automatic continuation, native setup and the separate source/depth batch form.
+
 From a trusted research checkout, run `kit run solidworks` or `kit run fusion`.
 Saved presets retain precedence; an unconfigured command uses the selected checkout catalogue.
 Results go to fresh directories below `~/.kit/Runs`.
@@ -609,6 +611,7 @@ Conversion refusal checks must follow the first applicable strict reader or writ
 ## Bounded fillet recipe qualification
 
 The research `fillet-constant` builder is reserved for qualification mode.
+Its [validation contract](../Changes/Research/Catalogue/FilletValidationContracts.md) requires an object parameter map and exact finite seed and radius identity.
 Select it through an explicit `--authoring-cases` file with
 `--capture-mode qualification --authoring-grid baseline`. It accepts only the
 bounded circular symmetric XY block-edge contract; unsupported orientations,
