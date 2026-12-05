@@ -21,3 +21,18 @@ Candidate `f045d3207cde3d7d4983ea8207f25b16b71597a6` exposed additional historic
 The research-only vocabulary comparison checks each of the seven API attribute class declarations against the current typed vocabulary before removing them from a copy of the two historical profile catalogues. Complete current typed-state transport, model equality, original native-part bytes, and regenerated archive readback remain enforced. The resulting P03 constrained, P04 cut-state, signed-state, and strict radial reports reproduce their original seals. Production decoding keeps the expanded vocabulary.
 
 Independent FreeCAD sketch readback compares construction flags against the original entity. The ring-guard regression toggles the original flag so it still tests a real metadata change after origins became construction geometry. These archive and guard cases remain in the full merge-queue suite. CodeQL and complete candidate acceptance must run again.
+
+## Windows memory boundary scheduling
+
+Candidate `9efa1a851787656e5b6037232d80db1b75ff3e66` passed the earlier failure points and failed the Windows memory-boundary case: its three-second fixture lease expired before the observed memory stop. The memory case now requests a thirty-second lease within its existing sixty-second execution timeout. Its one-MiB memory cap, one attempt, exact memory-stop reason, observed peak comparison and owned-process exit assertion are unchanged. This isolates memory enforcement from an unrelated lease-expiry race; fresh Windows candidate acceptance is still required.
+
+The full Fusion corpus check also records the 18 exact, hash-bound
+[Move/Scale diagnostic transitions](../../../Ci/Testing/Refusals/CorpusDiagnosticTransitions.md)
+from the newer reader, retaining historical outcomes and partial qualification.
+
+Desktop verification identifies fresh owned processes by distinct session nonces
+and confirmed nonoverlapping lifetimes, allowing Windows to reuse an exited
+process's numeric PID. The ledger, recovery controls and partial desktop batch
+checks use the same rule. Attachments, source hashes, exit proofs, healthy stock
+controls and same-build requirements remain mandatory. Native PID reuse is not
+claimed as locally reproduced; fresh queue and reviewer verification are pending.

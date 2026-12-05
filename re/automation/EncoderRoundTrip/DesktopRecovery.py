@@ -106,7 +106,7 @@ def control_build(wave, report, binding, authenticated):
         measured != [before, after]
         or not all(HealthyControl(control) for control in (before, after))
         or not SameValues(before["rebuilt"], after["rebuilt"]) or before["build"] != after["build"]
-        or before["pid"] == after["pid"] or before["nonce"] == after["nonce"]
+        or before["nonce"] == after["nonce"]
         or after_life["started"] < before_life["ended"]
     ):
         raise ValueError("desktop recovery requires healthy stock controls on the same SolidWorks build")

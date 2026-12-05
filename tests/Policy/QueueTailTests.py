@@ -12,7 +12,7 @@ from tests.Policy.Shards.FindTestShell import FindTestShell
 
 # the real gate command must retain its direct completeness dependencies without serializing an identical compatibility verdict
 @TestMark.parametrize(
-    "CheckName", ("admission", "test-plan", "test-shard", "test-report")
+    "CheckName", ("admission", "test-plan", "test-shard", "test-report", "analyze")
 )
 @TestMark.parametrize(
     "Verdict", ("success", "failure", "cancelled", "skipped", "timed_out", "pending")
@@ -31,10 +31,17 @@ def CheckTailGate(TmpPath: FilePath, CheckName: str, Verdict: str) -> None:
     assert "verify-end-to-end" not in Needs
     assert {"admission", "test-plan", "test-shard", "test-report"}.issubset(Needs)
     Outcomes = {InputName: {"result": "success"} for InputName in Needs}
+    Outcomes["decoding-research"]["result"] = "skipped"
+    Outcomes["analyze"]["result"] = "skipped"
     Outcomes[CheckName]["result"] = Verdict
     ScriptPath = TmpPath / "Gate.sh"
     _ = ScriptPath.write_text(DedentText(ScriptMatch[1]), encoding="utf-8")
-    ExecuteGate(ScriptPath, Outcomes, TmpPath, Verdict == "success")
+    ExecuteGate(
+        ScriptPath,
+        Outcomes,
+        TmpPath,
+        Verdict == ("skipped" if CheckName == "analyze" else "success"),
+    )
 
 
 # executing the workflow command exposes accidental success masking at the actual shell and json validation boundary
@@ -43,12 +50,14 @@ def ExecuteGate(
     Outcomes: dict[str, dict[str, str]],
     TempRoot: FilePath,
     IsPassing: bool,
+    ResearchOnly: bool = False,
 ) -> None:
     Outcome = RunProcess(
         [FindTestShell(), ScriptPath.as_posix()],
         env={
             **KEnvironment,
             "EVENT_NAME": "merge_group",
+            "RESEARCH_ONLY": str(ResearchOnly).lower(),
             "JOB_RESULTS": DumpJson(Outcomes),
             "GITHUB_STEP_SUMMARY": (TempRoot / "Summary.md").as_posix(),
         },
