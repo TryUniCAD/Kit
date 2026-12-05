@@ -34,6 +34,11 @@ public sealed partial class SolidWorksCapture
     }
     static double Millimetres(Dictionary<string,object> Value,string Name) { return NumberValue(Value,Name)*.001; }
     static double Radians(Dictionary<string,object> Value,string Name) { return NumberValue(Value,Name)*Math.PI/180; }
+    static bool IsEdgeProgram(Dictionary<string,object> Program)
+    {
+        string Kind=TextValue(MapValue(Program["operation"]),"kind");
+        return Kind=="fillet" || Kind=="chamfer";
+    }
     static void CheckProgram(Dictionary<string,object> Program)
     {
         Check(Convert.ToInt32(Program["schema"])==1,"Unsupported recipe program schema");
@@ -46,13 +51,14 @@ public sealed partial class SolidWorksCapture
         Check(Array(Profile["origin_mm"]).Length==3,"Invalid native profile origin");
         var Operation=MapValue(Program["operation"]);
         string Method=TextValue(Operation,"kind"), Effect=TextValue(Operation,"effect");
-        Check(Method=="extrude" || Method=="revolve" || Method=="fillet","Unsupported native operation");
+        Check(Method=="extrude" || Method=="revolve" || Method=="fillet" || Method=="chamfer","Unsupported native operation");
         Check(new[]{"new_body","join","cut","removes"}.Contains(Effect),"Unsupported native effect");
-        Check((Method=="fillet")== (Effect=="removes"),"Fillet material removal requires its own typed operation");
+        Check((Method=="fillet" || Method=="chamfer")== (Effect=="removes"),"Fillet material removal requires its own typed operation");
         Check(Method!="extrude" || Effect!="cut","Typed extrusion cut is outside the supported program contract");
         Check(Effect=="new_body"?Program["seed"]==null:Program["seed"]!=null,"Native effect differs from its seed ownership");
         Check(TextValue(Operation,"feature_name")=="RecipeFeature","Unsupported native feature owner");
         if(Method=="fillet") CheckFilletProgram(Program);
+        if(Method=="chamfer") CheckChamferProgram(Program);
         if(Method=="extrude") {
             var Start=MapValue(Operation["start"]);
             var End=MapValue(Operation["end"]);

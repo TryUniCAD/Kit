@@ -10,6 +10,7 @@ from math import isclose, radians
 
 from CaptureTools.Catalogue.SolidWorks.CheckProfile import ProfileWorld
 from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFillet
+from CaptureTools.Catalogue.SolidWorks.CheckChamfer import CheckChamfer
 
 
 # operation identity must survive native saving rather than merely produce equivalent geometry
@@ -22,6 +23,9 @@ def CheckProgramOps(CaseValue, Observed):
         if Feature["name"] == "RecipeFeature"
     )
     Reading = Feature["operation"]
+    if Operation["kind"] == "chamfer":
+        CheckChamfer(Program, Feature)
+        return
     if Operation["kind"] == "fillet":
         CheckFillet(Program, Feature)
         return

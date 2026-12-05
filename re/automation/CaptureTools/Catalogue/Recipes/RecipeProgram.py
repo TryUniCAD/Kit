@@ -15,7 +15,7 @@ def RecipeProgram(CaseValue, Descriptor):
         "support": "plane",
         "origin_mm": [0.0, 0.0, 0.0],
     }
-    if Descriptor["operation"] == "fillet":
+    if Descriptor["operation"] in ("fillet", "chamfer"):
         Profile.update(width_mm=40.0, height_mm=20.0)
     elif Profile["kind"] == "rectangle":
         Profile.update(
@@ -82,6 +82,14 @@ def RecipeProgram(CaseValue, Descriptor):
             radius_mm=Parameters["radius_mm"],
             profile="circular",
             tangent_propagation=Options["variant"] != "tangent-chain-off",
+            selector={"kind": "seed_max_uv_vertical", "seed_owner": "SeedFeature"},
+        )
+    if Descriptor["operation"] == "chamfer":
+        Operation.update(
+            distance_mm=Parameters["distance_mm"],
+            angle_deg=45.0,
+            tangent_propagation=False,
+            flipped=False,
             selector={"kind": "seed_max_uv_vertical", "seed_owner": "SeedFeature"},
         )
     Bindings = {

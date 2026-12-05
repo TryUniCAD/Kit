@@ -1785,3 +1785,13 @@ Dependencies: PR482, PR488, PR489, PR490, PR492, the proven recovery candidate, 
 Delivery: [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493, with immutable source427 audit and independently repaired delivery source; no merge authorization.
 Exit: clean source-bound composition, unchanged shared recovery behavior, compiler/selector boundary proof, exact four-case input and host pins, controlled edit/fresh reopen/readback evidence and current-revision CI/configured review. Discovery promotion and broader CAD acceptance remain unfinished.
 [Composition entry](../../Changes/Research/Catalogue/FilletQualificationComposition.md).
+
+### A08c-ChamferQualification
+
+Owner: Codex `/root/resume_native`, branch `codex/programme-chamfer-qualification`.
+Status: active isolated composition, process verification in progress; native qualification pending.
+Scope: process-proven recovery/fillet runtime plus PR495's bounded angle-distance chamfer, with four fresh qualification cases only.
+Dependencies: PR495 builder, PR496 final programme runtime, PR492 fillet, written block/chamfer recipes and exclusive licensed oracle coordination.
+Delivery: separate normal PR pending the source-bound process/native evidence; no merge authorization.
+Exit: clean exact source and four-case/host pins, meaningful composed process checks, zero old-case overlap, controlled typed edit/restore/fresh-reopen and independent moments, honest unresolved flags, current-revision CI and configured review. Discovery and portable conversion remain unfinished.
+[Composition entry](../../Changes/Research/Catalogue/ChamferQualificationComposition.md).
