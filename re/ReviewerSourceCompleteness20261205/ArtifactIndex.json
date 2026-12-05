@@ -1,5 +1,5 @@
 {
-  "source_revision": "79b07b99b651f7ddec0373f016977230a0d2405a",
+  "source_revision": "950eccd3ac7cbe9be6d227a7ea5d8cc6ca0c8b3e",
   "files": {
     "ContinuationSourcePins.json": {
       "sha256": "4b29b02b70b59115e52c1a57a94f19b9590cea1de74d836c422fe7590f14754c",
@@ -41,6 +41,14 @@
       "sha256": "385f655dfff74efce260cf4458f6bba14deea761b8009508221cceb1ef7003ff",
       "bytes": 650
     },
+    "Evidence/PolicyAlignment/PreviousReview.json": {
+      "sha256": "514879a5c0bb6582784b30346b709b37d1bf9c9d7e0f9d3406e098281af455ee",
+      "bytes": 2397
+    },
+    "Evidence/PolicyAlignment/ProcessChecks.json": {
+      "sha256": "9c82b4f252e83ba6207d4dfb20d1531dd5a66b30e89bf07fd10dc867465efa5a",
+      "bytes": 7820
+    },
     "Evidence/ProcessChecks.json": {
       "sha256": "592d4eb6c4f9185cf4ca1a6bbe9e8530b3370d5738de11c8032197367912a576",
       "bytes": 7136
@@ -56,6 +64,10 @@
     "PathSourcePins.json": {
       "sha256": "10277df5ead4df24edd5436c98ab099899f5212aac2197901884c1766ea09eef",
       "bytes": 30160
+    },
+    "PolicySourcePins.json": {
+      "sha256": "dc45912677503341340733dcdfdc6b7bc0976ef3fb499a72458dea22e8efb3d3",
+      "bytes": 31945
     },
     "PreparationChecks.json": {
       "sha256": "e4cda9f824fe7261f01feb2f6b6f353f0ce5795fd91cb506adc069dd09492502",
@@ -78,12 +90,12 @@
       "bytes": 822
     },
     "README.md": {
-      "sha256": "2414730cd1d52b6304108642caf9f5c2ea293acb5dfbff8ac6c93010a9fe4200",
-      "bytes": 2332
+      "sha256": "63410c155740791c45c698fff5d12f36e9633995a8061d12b7699e31e32b6dc0",
+      "bytes": 2728
     },
     "Register.json": {
-      "sha256": "0f4e1bdfc16d7e14ceff48519de0ffd07d78fe7f750462ce3a7aa849dc3e7ec7",
-      "bytes": 4150
+      "sha256": "060fcdb6895a0692829a5c44d0a9567bcb0f277015ac222cc72071a322ba7ab6",
+      "bytes": 4668
     },
     "SourcePins.json": {
       "sha256": "bfb0502a1a38d4837ef608395ce8c9b85047b8bc80a369b5154616e4fadb2d55",

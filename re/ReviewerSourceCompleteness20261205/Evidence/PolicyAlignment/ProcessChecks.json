@@ -1,0 +1,206 @@
+{
+  "SourceRevision": "950eccd3ac7cbe9be6d227a7ea5d8cc6ca0c8b3e",
+  "MainRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+  "SourcePins": "re/ReviewerSourceCompleteness20261205/PolicySourcePins.json",
+  "PinnedFiles": 202,
+  "Scope": "Canonical complete-coverage policy alignment and safe current-main integration; no production runtime source changes since prior tested repair",
+  "Process": {
+    "Passed": 42,
+    "Seconds": 73.88,
+    "ExitCode": 0,
+    "Workers": 4,
+    "Command": "PYTHONPATH=/private/tmp/KitReviewerSourceCompleteness20261205/src:/private/tmp/KitReviewerSourceCompleteness20261205/Cli /private/tmp/KitCadCampaign20261204-1144/.venv/bin/python -m pytest -q -n 4 --dist worksteal tests/Policy/ReviewBundle/BundleTests.py tests/Policy/ReviewRuntime/DiagnosticsTests.py tests/Policy/ReviewRuntime/SourceCoverageTests.py tests/Policy/ReviewRuntime/TransportOutputTests.py tests/Policy/ReviewPublication/ReviewPublicationTests.py",
+    "Log": "/private/tmp/KitReviewerPolicyAlignmentChecks20261205.jsonl",
+    "LogSha256": "586881af012f46920a08ff51c050aa87cd6e29fdf16a939e0e6d30fcc423f561",
+    "Cases": [
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[scope]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[score]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[pending]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[late]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[late-blocking]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[added]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[removed]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[renamed]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[outside]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[missing]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[truncated]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[clean]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[P1]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[P2]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[P3]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[partial]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[timeout]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[malformed]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[oversized]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[mismatch]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[progress]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[retained]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewBundle/BundleTests.py::CheckBundle",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/TransportOutputTests.py::CheckPaths[traversal]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[success]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[missing]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/TransportOutputTests.py::CheckPaths[absolute]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[overrun]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[binary]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/TransportOutputTests.py::CheckPaths[wrongfirst]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/TransportOutputTests.py::CheckPaths[wrongresume]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[budget]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[malformed]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/TransportOutputTests.py::CheckPaths[optimized]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[progress]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[exhausted]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[failure]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[invalid]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[interrupted]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[writefail]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewBundle/BundleTests.py::CheckScoped",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[success]",
+        "Outcome": "passed"
+      }
+    ]
+  },
+  "Collection": {
+    "Tests": 10020,
+    "ExitCode": 0,
+    "PytestSeconds": 7.26,
+    "WallSeconds": 9.86,
+    "Log": "/private/tmp/KitReviewerPolicyFullCollection20261205.log",
+    "Sha256": "9982eb7253c7521741d715729e3cd1004e25e49888464f8ba402885eaf4418cd"
+  },
+  "PolicySmoke": "Actual VerifySkills.sh exited0; sole canonical skill and guidance links retained",
+  "Planning": "Build.py regenerated merged inputs; --check passed",
+  "Formatting": "Pinned Prettier3.6.2 passed all8 changed maintained policy/doc/Links paths",
+  "LocalNativeCalls": 0,
+  "LocalModelCalls": 0,
+  "SettingsChanged": false,
+  "Remaining": [
+    "Current-head configured approval under complete-coverage requirements",
+    "Protected runtime deployment",
+    "Current-head CI",
+    "Root-owned stack and merge-group acceptance"
+  ]
+}

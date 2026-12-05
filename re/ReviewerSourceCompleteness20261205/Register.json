@@ -56,7 +56,9 @@
     "ContinuationCases": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/Cases.json",
     "PathSourcePins": "re/ReviewerSourceCompleteness20261205/PathSourcePins.json",
     "PathBoundaryChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PathBoundary/ProcessChecks.json",
-    "PreviousConfiguredReview": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/PreviousReview.json"
+    "PreviousConfiguredReview": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/PreviousReview.json",
+    "PolicySourcePins": "re/ReviewerSourceCompleteness20261205/PolicySourcePins.json",
+    "PolicyAlignmentChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/ProcessChecks.json"
   },
   "Unfinished": [
     "Protected runtime deployment and actual complete configured review",
@@ -64,8 +66,8 @@
     "PR508 opaque artifact semantic review coverage"
   ],
   "CompletedFeatures": 0,
-  "SourceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
-  "Verification": "42 process checks passed51.77s in parallel; full9913-test collection passed12.03s; actual CodeQL path scan passed atd61; final rename-head CI pending",
+  "SourceRevision": "950eccd3ac7cbe9be6d227a7ea5d8cc6ca0c8b3e",
+  "Verification": "42 process checks passed73.88s with4workers; full10020-test collection passed7.26s; sole-skill smoke, pinned Prettier and planning freshness pass; current-head configured review and CI pending",
   "Handoff": "PR516 open for review; root owns stack and native project/queue orchestration; this task repairs current-main conflicts and aligns canonical complete-coverage policy",
   "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
   "ConfiguredReviewRequests": 1
