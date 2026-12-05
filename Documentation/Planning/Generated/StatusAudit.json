@@ -94,7 +94,7 @@
     {
       "ScopeId": "sw:family:bodytransform:move-bodies",
       "TaskId": "A08c-MoveBody",
-      "Boundary": "Translation-only 5..20 mm +X on the written 40x20x10 mm seed; baseline10/edit15; no copying or rotation; no portable semantics or product acceptance",
+      "Boundary": "Qualification +X only; rotation/copy/portable acceptance unsupported",
       "Stages": {
         "capture": {
           "Status": "active",

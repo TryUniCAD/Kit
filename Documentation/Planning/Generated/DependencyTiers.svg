@@ -345,7 +345,7 @@
 <text x="16" y="3952">SavedEditReaderRepair · Repair native saved blind prism reader</text>
 <text x="16" y="3966" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="820.0" y="3941" width="62.0" height="22" rx="2" fill="#9b773f"><title>SavedEditReaderRepair: Full contract and unresolved scope retained in History</title></rect>
-<text x="16" y="3988">A08c-MoveBody · Author bounded positive-X body movement controls</text>
+<text x="16" y="3988">A08c-MoveBody · Bounded move controls</text>
 <text x="16" y="4002" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="610.0" y="3977" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: Qualification-only source-bound positive-X creation, driving edit, restoration and fresh reopen, with healthy controls and preserved seed history; rotation remains unsupported</title></rect>
+<rect x="610.0" y="3977" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: Pinned edits/reopens and CI/review; see source</title></rect>
 </g></svg>

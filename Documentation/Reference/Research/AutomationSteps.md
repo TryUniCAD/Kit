@@ -1690,6 +1690,8 @@ Rotation, copying, other translation axes, portable semantics, writing and compl
 
 Delivery integration: `codex/catalogue-move-body-delivery` applies only this task onto its existing remote dependency. Original measured source and process receipts remain distinct from delivery source. Current delivery checks/publication/review remain pending.
 
+The full delivery task/scope metadata is retained in `re/automation/Acceptance/CatalogueMoveBody/DeliveryTask.json`; the planning cross-link is concise to remain fully reviewable under the unchanged per-source size guard. Delivery is PR509.
+
 ## A08c-ScaleBody
 
 Owner: Codex `/root/resume_native/diagnose_cf3_native`, runner OpenAI, 2026-12-05.
