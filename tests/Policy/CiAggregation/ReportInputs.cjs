@@ -35,21 +35,8 @@ function BuildReports(CaseMode, Verdict, CheckName, NativeCount = 4) {
   const Statuses = Reviews.Statuses;
 
   if (CaseMode.startsWith("queue-research")) {
-    for (const Check of Checks) {
-      if (
-        ![
-          "Merge queue acceptance",
-          "Queue workload admission",
-          "Decoding research checks",
-          "Pyright",
-          "Mypy",
-          "Python steering",
-        ].includes(Check.name) &&
-        !Check.name.startsWith("PR CI reuse") &&
-        !Check.name.startsWith("Validation phase")
-      )
-        Check.conclusion = "skipped";
-    }
+    for (const Check of Checks)
+      if (Check.name.startsWith("Analyze ")) Check.conclusion = "skipped";
     if (CheckName)
       Checks.find((Check) => Check.name === CheckName).conclusion = Verdict;
   }

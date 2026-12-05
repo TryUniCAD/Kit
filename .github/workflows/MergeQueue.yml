@@ -166,7 +166,7 @@ jobs:
 
   test-plan:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Test suite / Plan
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 75 || 15 }}
@@ -1029,7 +1029,7 @@ jobs:
 
   bandit:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Bandit
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1057,7 +1057,7 @@ jobs:
 
   semgrep:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Semgrep
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1088,7 +1088,7 @@ jobs:
 
   pip-audit:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: pip-audit
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1118,7 +1118,7 @@ jobs:
 
   safety:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Safety
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1148,7 +1148,7 @@ jobs:
 
   checkov:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Checkov
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1176,7 +1176,7 @@ jobs:
 
   detect-secrets:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: detect-secrets
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1204,7 +1204,7 @@ jobs:
 
   syft:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Syft
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1241,7 +1241,7 @@ jobs:
 
   cyclonedx-sbom:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: CycloneDX SBOM
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1268,7 +1268,7 @@ jobs:
 
   dlint:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: dlint
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1299,7 +1299,7 @@ jobs:
 
   gitleaks:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Gitleaks
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1419,7 +1419,7 @@ jobs:
 
   grype:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Grype
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1465,7 +1465,7 @@ jobs:
 
   osv-scanner:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: OSV-Scanner
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1495,7 +1495,7 @@ jobs:
 
   scorecard:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Scorecard
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1550,7 +1550,7 @@ jobs:
 
   trivy:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Trivy
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1586,7 +1586,7 @@ jobs:
 
   trufflehog:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.admission.outputs.research != 'true'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: TruffleHog
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1679,8 +1679,8 @@ jobs:
             echo "$JOB_RESULTS" | jq --exit-status 'length > 0 and all(.[]; .result == "skipped")'
             echo "Acceptance and heavy security scans are deferred to the merge queue" >> "$GITHUB_STEP_SUMMARY"
           elif [ "$EVENT_NAME" = merge_group ] && [ "$RESEARCH_ONLY" = true ]; then
-            echo "$JOB_RESULTS" | jq --exit-status '.admission.result == "success" and .["decoding-research"].result == "success" and (del(.admission, .["decoding-research"]) | all(.[]; .result == "skipped"))'
-            echo "Decoding-only research checks passed; product acceptance and deep scans do not apply" >> "$GITHUB_STEP_SUMMARY"
+            echo "$JOB_RESULTS" | jq --exit-status '.admission.result == "success" and .["decoding-research"].result == "success" and .analyze.result == "skipped" and (del(.admission, .["decoding-research"], .analyze) | all(.[]; .result == "success"))'
+            echo "Research artifact checks and full candidate gates passed; applicable CodeQL ran before enrollment" >> "$GITHUB_STEP_SUMMARY"
           elif [ "$EVENT_NAME" = merge_group ]; then
             echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and .analyze.result == "skipped" and (del(.["decoding-research"], .analyze) | length > 0 and all(.[]; .result == "success"))'
             echo "Every acceptance and heavy security job passed on this merge-group candidate" >> "$GITHUB_STEP_SUMMARY"

@@ -49,7 +49,7 @@ def CheckScopeFlow(CaseMode: str) -> None:
             in Result.stdout
         )
         assert (
-            f"phase={ 'research' if CaseMode in {'research', 'companions'} else 'pull_request' if CaseMode == 'pull' else 'merge_group'}"
+            f"phase={'pull_request' if CaseMode == 'pull' else 'merge_group'}"
             in Result.stdout
         )
 
@@ -64,6 +64,8 @@ def CheckScopeFlow(CaseMode: str) -> None:
         ("Queue workload admission", "failure", 1),
         ("Merge queue acceptance", "skipped", 1),
         ("Bandit", "failure", 1),
+        ("Bandit", "skipped", 1),
+        ("Run the complete test suite", "skipped", 1),
         ("Pyright", "skipped", 1),
         ("Mypy", "skipped", 1),
         ("Python steering", "skipped", 1),

@@ -169,7 +169,8 @@ const Github = {
     Research &&
     (!Queue.required.includes("Decoding research checks") ||
       Queue.skip.includes("Merge queue acceptance") ||
-      !Queue.skip.includes("Bandit") ||
+      !Queue.required.includes("Bandit") ||
+      !Queue.required.includes("Run the complete test suite") ||
       !Workflows.get(".github/workflows/PythonQuality.yml").required.includes(
         "Pyright",
       ) ||

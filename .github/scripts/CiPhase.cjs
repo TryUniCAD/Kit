@@ -1,5 +1,3 @@
-const { IsResearch } = require("./Research/SelectResearch.cjs");
-
 async function SetPhase({ github: Github, context: Context, core: Core }) {
   const BaseSha =
     Context.payload.pull_request?.base.sha ??
@@ -17,9 +15,7 @@ async function SetPhase({ github: Github, context: Context, core: Core }) {
     );
     if (Config.Version !== 1)
       throw new Error("Unsupported CI phase configuration");
-    Phase = (await IsResearch(Github, Context))
-      ? "research"
-      : Context.eventName;
+    Phase = Context.eventName;
   } catch (ErrorInfo) {
     if (ErrorInfo.status !== 404) throw ErrorInfo;
   }

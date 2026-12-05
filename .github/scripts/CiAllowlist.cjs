@@ -126,36 +126,9 @@ function CiWorkflows(
         "Test suite / Platform (macos-26) / shard-8",
       ],
     });
-    if (Research) {
-      for (const [PathName, Spec] of Workflows) {
-        const Deferred = [...Spec.required, ...(Spec.optional ?? [])];
-        Spec.required =
-          PathName === QueuePath
-            ? [
-                QueueGate,
-                "Queue workload admission",
-                "Decoding research checks",
-              ]
-            : ["PythonQuality.yml", "PythonSteering.yml"].some(
-                  (FileName) => PathName === WorkflowRoot + FileName,
-                )
-              ? Spec.required
-              : [];
-        Spec.optional = Deferred;
-        Spec.skip = Deferred.filter(
-          (CheckName) => !Spec.required.includes(CheckName),
-        );
-      }
-      Workflows.get(QueuePath).skipMatching = [ShardJobs];
-      const MatrixSkips = [
-        "Analyze ${{ matrix.language }}",
-        "Test suite / Shard (${{ matrix.shard }})",
-        "Test suite / Platform (windows-2025) / ${{ matrix.group }}",
-        "Test suite / Platform (macos-26) / ${{ matrix.group }}",
-      ];
-      Workflows.get(QueuePath).skip.push(...MatrixSkips);
-      Workflows.get(QueuePath).optional.push(...MatrixSkips);
-    } else {
+    if (Research)
+      Workflows.get(QueuePath).required.push("Decoding research checks");
+    else {
       Workflows.get(QueuePath).optional.push("Decoding research checks");
       Workflows.get(QueuePath).skip.push("Decoding research checks");
     }

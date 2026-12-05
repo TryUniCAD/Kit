@@ -7,7 +7,7 @@ from pytest import mark as TestMark
 from tests.Policy.QueueTailTests import ExecuteGate
 
 
-# real shell execution ensures the small gate refuses every missing failed cancelled or unexpectedly executed prerequisite
+# real shell execution retains full candidate prerequisites alongside research artifact checks
 @TestMark.parametrize(
     "CheckName,Verdict,IsPassing",
     (
@@ -16,9 +16,12 @@ from tests.Policy.QueueTailTests import ExecuteGate
         ("decoding-research", "skipped", False),
         ("admission", "failure", False),
         ("admission", "skipped", False),
-        ("test-plan", "success", False),
+        ("test-plan", "success", True),
         ("test-plan", "failure", False),
         ("test-plan", "cancelled", False),
+        ("test-plan", "skipped", False),
+        ("analyze", "skipped", True),
+        ("analyze", "success", False),
     ),
 )
 def CheckScopeGate(
@@ -32,10 +35,11 @@ def CheckScopeGate(
     ScriptMatch = SearchText(r"        run: \|\n([\s\S]+)", GateText)
     assert NeedsMatch is not None and ScriptMatch is not None
     Outcomes = {
-        CheckNameValue.strip(): {"result": "skipped"}
+        CheckNameValue.strip(): {"result": "success"}
         for CheckNameValue in NeedsMatch[1].split(",")
         if CheckNameValue.strip()
     }
+    Outcomes["analyze"]["result"] = "skipped"
     Outcomes["admission"]["result"] = "success"
     Outcomes["decoding-research"]["result"] = "success"
     Outcomes[CheckName]["result"] = Verdict

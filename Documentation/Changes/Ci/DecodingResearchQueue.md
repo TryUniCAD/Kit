@@ -1,66 +1,51 @@
-# Decoding research queue
+# Decoding research candidate checks
 
-Decoding research and evidence chores can use a small merge-queue check set.
-The policy is the explicit path allowlist in `.github/DecodingResearch.json`.
-New experiments can use `re/Decoding/`; existing listed decoder studies and research documentation also qualify.
-Planning records and generated views can accompany a primary research path; planning-only changes retain full acceptance.
-Production sources, CLI code, dependencies, tests, workflows, writer studies and unlisted paths retain full acceptance.
+Eligible research candidates run additional artifact, syntax and secret checks
+alongside full queue acceptance. The full product suite, platform compatibility,
+type/steering validation, other security scanners and SBOM jobs remain required.
+The sole scan exemption is [conditional PR CodeQL](DecodingPrCodeql.md), explicitly
+authorized for decoding-only PRs and duplicate queue analysis. Production decoding
+uses that separate CodeQL policy and retains full candidate acceptance.
 
-## Selection
+## Research classification
 
-The classifier reads the policy from the exact merge-group base commit.
-It compares that base with the complete candidate, including other queued changes.
-Every current and previous rename path must be allowed. Every compared file must include a textual patch; binary artifacts and omitted patches select full acceptance so their contents retain full secret scanning.
-Paths containing write, encode or generation markers retain full acceptance, including beneath an otherwise allowed prefix.
-Path classification is conservative routing rather than proof of a program’s semantics; unlisted work remains on full acceptance.
-An absent policy, empty comparison, nonancestor base, mismatched candidate or comparison with 300 or more files selects full acceptance.
-API failures and malformed policies fail validation.
-GitHub exposes at most 300 files in a [comparison response](https://docs.github.com/en/rest/commits/commits#compare-two-commits).
+The exact candidate comparison and trusted-base `.github/DecodingResearch.json`
+select the additional research checks. Every path and rename source must qualify,
+and a primary research path is required. Binary or omitted patches, writer/encoder
+paths, mixed or unverified scope and large comparisons do not select the additional
+artifact job. They still run the normal complete candidate gate. API errors and
+malformed policies fail validation. No label or PR title bypasses a gate.
 
-No title or label enables the path.
-Changes to the classifier or allowlist require normal CI themselves.
-The rollout PR runs full acceptance because its trusted base has no research policy.
-Manual source audits also retain full acceptance.
+## Required checks
 
-## Queue checks
+The artifact job checks diffs, Python 3.14 syntax, JSON/JSONL, symbolic links and
+executable files without executing proposed research programs. Checksum-pinned
+Gitleaks scans both the net diff and every candidate-range commit with upstream
+rules and redacted output. Positive and negative controls run before scans.
+Historical audits retrieve controls through the repository API at the immutable
+executing workflow revision, independently of shallow source checkouts.
 
-Eligible candidates run trusted classification, `git diff --check`, Python syntax checks using Python 3.14, JSON and JSONL parsing, and a check for symbolic links and executable artifacts.
-Pyright, Mypy and Python steering remain required on both phases.
-The research job uses the checksum-pinned Gitleaks CLI and upstream rules to scan only the candidate diff, including research paths; its positive and negative scanner controls must pass.
-This fast secret scan has no research-path exclusion and redacts scanner output.
-Changed research programs are inspected without execution.
-`Merge queue acceptance` requires classification and research checks to pass and the product jobs to be explicitly skipped.
-`CI Agg` independently classifies the exact candidate and accepts only the corresponding skips; reported failures remain blocking.
-
-Full test planning and execution, platform compatibility, codec qualification, deep security analysis and SBOM jobs do not run on eligible candidates.
-PR checks and configured current-head review remain unchanged.
-The owner-authorized exception is also recorded explicitly in `AGENTS.md`; deep product scanners and full-suite planning are intentionally inapplicable only to eligible research.
-The path removes those queue workloads; hosted scheduling and native queue batching can still add latency.
-It does not change repository protections, authorize queue enrollment, or claim decoding correctness, conversion support or native CAD acceptance.
-The owning research task must retain its deterministic decode receipts and unresolved evidence.
-The executable check does not inspect compressed archives for vendor software; the research artifact policy remains applicable.
+Research classification does not defer other checks or select a smaller CI phase.
+Both CI aggregation and the queue shell gate require the full applicable inventory
+and the additional research job when selected. Missing, skipped or failed required
+jobs block acceptance. CodeQL runs before enrollment for non-decoding PRs; explicit
+manual audits retain CodeQL. Repository protections and merge authorization remain.
 
 ## Verification
 
-Process checks cover the real phase selector and aggregate, eligible and mixed changes, renamed production sources, writer and planning-code exclusions, large and empty comparisons, missing and malformed policies, denied API access, ancestor mismatch, research gate failures, skipped required gates and reported scanner failures.
-They execute through the existing CI policy preflight and complete queue suite.
-At implementation, planning generation and freshness checks passed locally.
-At `09871c003cd6f628e6aa73815d4408c4866d8599`, the remote policy job passed 633 of 634 process checks, including all eight artifact inspection cases and all eight research gate shell cases.
-The remaining aggregate case exposed missing permission for skipped dynamic shard names; the repair limits pattern-based skips to independently classified research candidates.
-Reviewer compatibility passed 74 of 75 cases; compact fixture JSON repairs the existing generated-context boundary without changing snapshot limits or assertions.
-See [planning snapshot formatting](../../Gotchas/Ci/Testing/PlanningSnapshotFormatting.md).
-Current-head PR CI, configured approval and native merge-group acceptance remain pending.
-No live speed measurement or successful research-only queue candidate is claimed.
+Checksum-verified Gitleaks 8.30.1 passed ordinary-text exit 0 and synthetic-token
+exit 23 controls. An added-then-removed synthetic secret was detected in the Git
+range despite an empty final diff. Static workflow security, formatting and path
+checks passed before publication. Updated real selector, aggregator and shell
+process coverage runs through remote CI; local execution was rejected by automatic
+approval review as policy unit tests. Current-head CI, configured review and native
+queue acceptance remain required. No decoding correctness or native CAD acceptance
+is claimed by these infrastructure checks.
 
-Historical manual audits load secret-scanner controls from the exact executing
-workflow revision, independently of the older audited checkout. Both positive
-and negative controls still run before the full history scan.
+## Superseded proposal
 
-The secret scanner's positive control uses a deterministic synthetic token body
-rather than an alphabet sequence that upstream rules intentionally allowlist.
-The control still requires detection exit 23 and never prints unredacted data.
-
-The research secret check scans both the net diff and every candidate-range
-commit, so adding and later removing a secret cannot bypass it. Historical
-manual audits fetch control configuration from the executing workflow's immutable
-revision through the repository API instead of relying on local Git objects.
+The original PR proposed a lightweight research queue with product/deep-scan skips.
+That proposal is superseded: only CodeQL has the current explicit exemption.
+Historical verification at `09871c003cd6f628e6aa73815d4408c4866d8599` concerned
+the former proposal and does not establish current acceptance. Original source
+receipts and unfinished research requirements remain unchanged.
