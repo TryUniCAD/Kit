@@ -12,7 +12,9 @@ import time
 from ApplicationWorkers.SolidWorksAvailability import HoldMutex, IsSolidWorksRunning, OracleMutex
 from EncoderRoundTrip.DesktopSession import DesktopSession
 from EncoderRoundTrip.DesktopReopens import prepare_reopens
-from EncoderRoundTrip.Pipeline import ROLES
+from EncoderRoundTrip.Artifacts import write_artifact
+from EncoderRoundTrip.Pipeline import ROLES, _checkout_identity
+from EncoderRoundTrip.Source import decode_document
 from EncoderRoundTrip.DesktopPreparation import prepare_streamed, prepare_wave
 from EncoderRoundTrip.DesktopSourceCache import SourceDecodeCache
 from EncoderRoundTrip.DesktopReceipts import ReceiptReplayError, attach_desktop_receipts
@@ -39,7 +41,7 @@ def pinned_blob(root, revision, path, data):
     return blob
 
 
-def source_plan(root, source, out):
+def source_plan(root, source, out, *, cache_writer=False):
     rel = source.relative_to(root).as_posix()
     data = ReadBytes(source)
     digest = hashlib.sha256(data).hexdigest()
@@ -78,14 +80,26 @@ def source_plan(root, source, out):
             ],
         },
     )
-    doc = reconstruct(
-        open_document(data, source_format="solidworks.sldprt", strict=True), str(out / "Source.SLDPRT")
-    )
+    snapshot = None
+    if cache_writer:
+        module = "EncoderRoundTrip.Solidworks"
+        checkout = _checkout_identity(root, module)
+        decoded, neutral, comparison = decode_document(data, "solidworks.sldprt")
+        if _checkout_identity(root, module) != checkout or checkout["sdk_revision"] != rev:
+            raise ValueError("checkout changed during the campaign writer decode")
+        saved = write_artifact(out, "WriterSource.json", neutral)
+        snapshot = {
+            "path": out / saved["path"], "neutral_sha256": saved["sha256"],
+            "source_sha256": digest, "comparison_only_archive": comparison, "checkout": checkout,
+        }
+    else:
+        decoded = open_document(data, source_format="solidworks.sldprt", strict=True)
+    doc = reconstruct(decoded, str(out / "Source.SLDPRT"))
     (sketch,) = doc.sketches
     (loop,) = sketch.closed_profile_entity_ids
     entities = {e.id: e for e in sketch.entities}
     points = [[entities[k].geometry.start.x / 1000, entities[k].geometry.start.y / 1000] for k in loop]
-    return rel, points, doc.feature_timeline[0].definition.length.value, digest
+    return rel, points, doc.feature_timeline[0].definition.length.value, digest, snapshot
 
 
 def measurement_record(wave, reference, expected_name):
@@ -501,7 +515,9 @@ def run_batch(
         if not held or IsSolidWorksRunning():
             raise ValueError("desktop already has a SOLIDWORKS owner")
         output.mkdir(parents=True, exist_ok=False)
-        rel, points, original, source_sha256 = source_plan(root, source, output)
+        rel, points, original, source_sha256, writer_snapshot = source_plan(
+            root, source, output, cache_writer=source_cache_mode == "on",
+        )
         corpus_sha256 = FileHash(output / "Corpus.json")
         if retry_plan is not None and (
             source_sha256 != retry_plan["source_sha256"]
@@ -574,7 +590,7 @@ def run_batch(
                         return run_preparation(
                             root, source, rel, reader, trials, items, template, session, builder_width,
                             author_group_size, capacity.offline_width(len(trials), writer_workers), wave,
-                            source_cache=cached_source, **kwargs,
+                            source_cache=cached_source, writer_snapshot=writer_snapshot, **kwargs,
                         )
 
                     def prepare_cases(inputs):

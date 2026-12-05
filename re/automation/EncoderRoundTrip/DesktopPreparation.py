@@ -14,8 +14,9 @@ class WriterTrialRejected(ValueError):
     pass
 
 
-def generate_candidate(root, source, output, depth):
-    result = run_round_trip(root, source, output, "solidworks", {"dimension": "depth", "value_mm": depth})
+def generate_candidate(root, source, output, depth, writer_snapshot=None):
+    result = run_round_trip(root, source, output, "solidworks", {"dimension": "depth", "value_mm": depth},
+                            writer_snapshot=writer_snapshot)
     if result["status"] != "awaiting_native":
         message = f"writer did not generate both candidates for {output.parent.name}"
         edited = result["edited"]
@@ -63,7 +64,7 @@ def writer_request(root, source, row):
 
 def prepare_wave(
     root, source, rel, reader, trials, items, template, session, workers, author_group_size, writer_workers, wave,
-    *, source_cache=None,
+    *, source_cache=None, writer_snapshot=None,
 ):
     if not trials or not 1 <= writer_workers <= 32:
         raise ValueError("expected a nonempty preparation batch and 1–32 writer workers")
@@ -79,7 +80,7 @@ def prepare_wave(
         requests = [writer_request(root, source, row) for row in trials]
         width = min(writer_workers, len(requests))
         with ProcessPoolExecutor(max_workers=width, mp_context=get_context("spawn")) as pool:
-            jobs = [pool.submit(generate_candidate, *request) for request in requests]
+            jobs = [pool.submit(generate_candidate, *request, writer_snapshot) for request in requests]
             generated = [job.result() for job in jobs]
         return generated, monotonic() - started
 
@@ -107,7 +108,7 @@ def prepare_wave(
 
 def prepare_streamed(
     root, source, rel, reader, trials, items, template, session, workers, author_group_size, writer_workers, wave,
-    *, source_cache=None, on_trial, expected_source_sha256=None,
+    *, source_cache=None, on_trial, expected_source_sha256=None, writer_snapshot=None,
 ):
     if not trials or not 1 <= writer_workers <= 32:
         raise ValueError("expected a nonempty preparation batch and 1–32 writer workers")
@@ -137,7 +138,7 @@ def prepare_streamed(
         width = min(writer_workers, len(trials))
 
         def submit(pool, request):
-            return pool.submit(generate_candidate, *writer_request(root, source, request[1]))
+            return pool.submit(generate_candidate, *writer_request(root, source, request[1]), writer_snapshot)
 
         with ProcessPoolExecutor(max_workers=width, mp_context=get_context("spawn")) as pool:
             for (index, _), job in completed_jobs(pool, submit, enumerate(trials), width, stopped):
