@@ -32,7 +32,8 @@ With matching process-local D temporary roots, those two cases passed in 13.01 s
 All 212 selected shared cases therefore have passing evidence, while the initial failed receipts remain retained.
 An earlier missing output-parent setup failure also remains recorded.
 No runtime code changed between these executions.
-Native qualification remains pending.
+Native source8e subsequently verified four controls; all four decodes remain unresolved.
+The [source-bound native evidence](../../../../re/automation/Acceptance/CatalogueScaleBody/NativeEvidence.md) retains the original rejection, repair, owned force stops and narrow-delivery limits.
 See [process evidence](../../../../re/automation/Acceptance/CatalogueScaleBody/ProcessProof.json) and the [temporary-root rule](../../../Gotchas/Ci/Commands/SessionScratchRoot.md).
 Tests use the existing shared merge-queue suite, without a new runner or workflow.
 Native acceptance requires parent-owned creation, edit, restoration, fresh reopen and healthy bracketing controls.

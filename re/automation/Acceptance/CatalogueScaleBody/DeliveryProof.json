@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "scope": "A08c-ScaleBody",
+  "base": "4acbf49b88947667327976f9784ec179d3464f54",
+  "executed_base": "e7fa1568659a6905ed14fb1b2fce909f48e597cd",
+  "later_base_delta": "Inherited509metadata/source-budget repair only; all17task-runtime bytes remain identical to execution inputs.",
+  "command_receipt_sha256": "a798144a3e8ccfc0933ca3e3ab81ea1424fad3054aa19d8595471a1bf521e8ff",
+  "process": {
+    "schema": 1,
+    "scope": "A08c-ScaleBody",
+    "base": "e7fa1568659a6905ed14fb1b2fce909f48e597cd",
+    "command": [
+      "<user-home>/Desktop/Kit-main/.venv/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/Research/Inference/Authoring/Recipes/Scale",
+      "tests/Research/Inference/Authoring/Recipes/NativeCompileTests.py::CheckInterop[fillet-constant-Params17]",
+      "tests/Research/Inference/Authoring/Recipes/NativeCompileTests.py::CheckInterop[chamfer-angle-distance-Params14]",
+      "tests/Research/Inference/Authoring/Recipes/NativeCompileTests.py::CheckInterop[hole-simple-Params11]",
+      "tests/Research/Inference/Authoring/Recipes/NativeCompileTests.py::CheckInterop[shell-Params8]",
+      "tests/Research/Inference/Authoring/Recipes/NativeCompileTests.py::CheckInterop[move-body-Params4]",
+      "--basetemp",
+      "D:\\KitRuns\\ScaleBodyDeliveryProof20261205\\Work\\Pytest",
+      "--junitxml",
+      "D:\\KitRuns\\ScaleBodyDeliveryProof20261205\\Proof.xml"
+    ],
+    "started_utc": "2026-12-05T12:11:57.915829+00:00",
+    "finished_utc": "2026-12-05T12:13:02.516763+00:00",
+    "wall_seconds": 64.6011609000052,
+    "exit_code": 0,
+    "temp_root": "D:\\KitRuns\\ScaleBodyDeliveryProof20261205\\Work",
+    "native_launched": false,
+    "sdk_decoder_executed": false,
+    "artifacts": [
+      {
+        "name": "stdout.txt",
+        "sha256": "5d4b1dcc6feb431cc3a3cd3ba73e28ea73e07e3f7247e56a0913316bfd77a5db"
+      },
+      {
+        "name": "stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "Proof.xml",
+        "sha256": "3e3f9f5a9b49469065f8def09ab3ad48165b237f4e36f51eb76508cc4674f83c"
+      }
+    ]
+  },
+  "passed": 11,
+  "pytest_seconds": 63.8,
+  "native_source_revision": "8e23248054d1d44ee20342bcd3a95982fde51061",
+  "native_audit_sha256": "ee0ab8762f9cf7a513438cb4c676d0cd402eee91a3be788aa6c90609294f7357",
+  "public_native_audit_sha256": "e848204d80fc76c305f4fc5a7d575b8f568b991def2e43740d48e3dc49953680",
+  "authentic_native_verifier_replay": {
+    "schema": 1,
+    "native_source_revision": "8e23248054d1d44ee20342bcd3a95982fde51061",
+    "native_audit_sha256": "ee0ab8762f9cf7a513438cb4c676d0cd402eee91a3be788aa6c90609294f7357",
+    "input_sha256": "222442a91229b65c7f8ff6085c66bbce977fe801f2ee3e2d936cce74ba7c82dd",
+    "authentic_verified_readings": [
+      {
+        "label": "baseline",
+        "factor": 2.0,
+        "variant": "baseline",
+        "measurement_sha256": "844c44d879c4231d8cbaa2b40677e503047b7556ab02abcd3c8f2fda52903565"
+      },
+      {
+        "label": "edited",
+        "factor": 2.1,
+        "variant": "baseline",
+        "measurement_sha256": "844c44d879c4231d8cbaa2b40677e503047b7556ab02abcd3c8f2fda52903565"
+      },
+      {
+        "label": "baseline",
+        "factor": 1.25,
+        "variant": "baseline",
+        "measurement_sha256": "0355514adf7fea03a14c0c35322dbd73f6b8e235d4710479d3d1400cb61bbdaf"
+      },
+      {
+        "label": "edited",
+        "factor": 1.3125,
+        "variant": "baseline",
+        "measurement_sha256": "0355514adf7fea03a14c0c35322dbd73f6b8e235d4710479d3d1400cb61bbdaf"
+      },
+      {
+        "label": "baseline",
+        "factor": 2.375,
+        "variant": "units-inch",
+        "measurement_sha256": "01e3c3d85898d4ce00234158f2e77d0647f9479035aafd0f63306460a0d96622"
+      },
+      {
+        "label": "edited",
+        "factor": 2.49375,
+        "variant": "units-inch",
+        "measurement_sha256": "01e3c3d85898d4ce00234158f2e77d0647f9479035aafd0f63306460a0d96622"
+      },
+      {
+        "label": "baseline",
+        "factor": 3.0,
+        "variant": "baseline",
+        "measurement_sha256": "8ad7e4c156edb5667049a618b45c7e08e5fe5f0407df554878ab26254a0ab146"
+      },
+      {
+        "label": "edited",
+        "factor": 2.85,
+        "variant": "baseline",
+        "measurement_sha256": "8ad7e4c156edb5667049a618b45c7e08e5fe5f0407df554878ab26254a0ab146"
+      }
+    ],
+    "tamper_refusals": [
+      {
+        "fault": "missing_witness",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "fault": "null_witness",
+        "reason": "SOLIDWORKS scale rollback source body differs"
+      },
+      {
+        "fault": "second_body",
+        "reason": "SOLIDWORKS scale rollback source body differs"
+      },
+      {
+        "fault": "boolean_body_count",
+        "reason": "SOLIDWORKS scale rollback source body differs"
+      },
+      {
+        "fault": "surface_body",
+        "reason": "SOLIDWORKS scale rollback source body differs"
+      },
+      {
+        "fault": "wrong_name",
+        "reason": "SOLIDWORKS scale rollback source body differs"
+      },
+      {
+        "fault": "shifted_bound",
+        "reason": "SOLIDWORKS scale rollback source bounds differ"
+      },
+      {
+        "fault": "duplicate_corner",
+        "reason": "SOLIDWORKS scale rollback source vertices differ"
+      },
+      {
+        "fault": "nonplanar_face",
+        "reason": "SOLIDWORKS scale rollback source faces differ"
+      },
+      {
+        "fault": "wrong_face_owner",
+        "reason": "SOLIDWORKS scale rollback source identity differs"
+      },
+      {
+        "fault": "float_equality",
+        "reason": "SOLIDWORKS scale rollback source identity differs"
+      },
+      {
+        "fault": "different_seed_body",
+        "reason": "SOLIDWORKS scale rollback source identity differs"
+      },
+      {
+        "fault": "duplicate_membership",
+        "reason": "SOLIDWORKS scale rollback source identity differs"
+      },
+      {
+        "fault": "selected_body_mismatch",
+        "reason": "SOLIDWORKS scale selected body differs from its measured source"
+      }
+    ],
+    "native_oracle_used": false,
+    "decoder_executed": false,
+    "original_artifacts_changed": false,
+    "new_delivery_native_qualification_claimed": false
+  },
+  "old_scope_refusal_replay": {
+    "schema": 1,
+    "old_source_revision": "967081b68d1bb5b12f9165bca4f96ca70b81ec16",
+    "input_sha256": "449b929f80bcddeeac0dc0584c13f7d438295656d59a2e8976e7d85d81be2623",
+    "old_whole_native_admitted": 0,
+    "missing_source_witness_refusals": [
+      {
+        "factor": 2.0,
+        "label": "baseline",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.0,
+        "label": "fresh",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.0,
+        "label": "unchanged",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.1,
+        "label": "edited",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.0,
+        "label": "restored",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.0,
+        "label": "variant:units-inch",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.0,
+        "label": "saved:scale-body-solidworks-baseline-a.SLDPRT",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.0,
+        "label": "saved:scale-body-solidworks-baseline-b.SLDPRT",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.1,
+        "label": "saved:scale-body-solidworks-edit-factor-2.1.SLDPRT",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.0,
+        "label": "saved:scale-body-solidworks-units-inch.SLDPRT",
+        "measurement_sha256": "e1ce0995cc2dd94eacd0da7a97f0cf8820a192d73db598e5d79af2f421f1c916",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.25,
+        "label": "baseline",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.25,
+        "label": "fresh",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.25,
+        "label": "unchanged",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.3125,
+        "label": "edited",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.25,
+        "label": "restored",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.25,
+        "label": "variant:units-inch",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.25,
+        "label": "saved:scale-body-solidworks-baseline-a.SLDPRT",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.25,
+        "label": "saved:scale-body-solidworks-baseline-b.SLDPRT",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.3125,
+        "label": "saved:scale-body-solidworks-edit-factor-1.3125.SLDPRT",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 1.25,
+        "label": "saved:scale-body-solidworks-units-inch.SLDPRT",
+        "measurement_sha256": "70bc552e2984c1a54d902f92946c5e94ba937446934dca5ca137e42c0acec5a9",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.375,
+        "label": "baseline",
+        "measurement_sha256": "a5abaa0616d3088fc0f1b83d92ec1525c0bc6ca6c007d476f2e52f60d1a717a4",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.375,
+        "label": "fresh",
+        "measurement_sha256": "a5abaa0616d3088fc0f1b83d92ec1525c0bc6ca6c007d476f2e52f60d1a717a4",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.375,
+        "label": "unchanged",
+        "measurement_sha256": "a5abaa0616d3088fc0f1b83d92ec1525c0bc6ca6c007d476f2e52f60d1a717a4",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.49375,
+        "label": "edited",
+        "measurement_sha256": "a5abaa0616d3088fc0f1b83d92ec1525c0bc6ca6c007d476f2e52f60d1a717a4",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.375,
+        "label": "restored",
+        "measurement_sha256": "a5abaa0616d3088fc0f1b83d92ec1525c0bc6ca6c007d476f2e52f60d1a717a4",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.375,
+        "label": "saved:scale-body-solidworks-baseline-a.SLDPRT",
+        "measurement_sha256": "a5abaa0616d3088fc0f1b83d92ec1525c0bc6ca6c007d476f2e52f60d1a717a4",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.375,
+        "label": "saved:scale-body-solidworks-baseline-b.SLDPRT",
+        "measurement_sha256": "a5abaa0616d3088fc0f1b83d92ec1525c0bc6ca6c007d476f2e52f60d1a717a4",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.49375,
+        "label": "saved:scale-body-solidworks-edit-factor-2.49375.SLDPRT",
+        "measurement_sha256": "a5abaa0616d3088fc0f1b83d92ec1525c0bc6ca6c007d476f2e52f60d1a717a4",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 3.0,
+        "label": "baseline",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 3.0,
+        "label": "fresh",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 3.0,
+        "label": "unchanged",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.85,
+        "label": "edited",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 3.0,
+        "label": "restored",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 3.0,
+        "label": "variant:units-inch",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 3.0,
+        "label": "saved:scale-body-solidworks-baseline-a.SLDPRT",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 3.0,
+        "label": "saved:scale-body-solidworks-baseline-b.SLDPRT",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 2.85,
+        "label": "saved:scale-body-solidworks-edit-factor-2.85.SLDPRT",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      },
+      {
+        "factor": 3.0,
+        "label": "saved:scale-body-solidworks-units-inch.SLDPRT",
+        "measurement_sha256": "d1953f61360358e9004df8fd88b7b3778f1954bc7de904d5cee7f4bc2afd0da3",
+        "reason": "SOLIDWORKS scale lacks an independent rollback source witness"
+      }
+    ],
+    "native_oracle_used": false,
+    "decoder_executed": false,
+    "original_verdicts_changed": false,
+    "new_source_witness_native_verified": false
+  },
+  "native_delivery_qualification_claimed": false,
+  "vendor_software_copied": false,
+  "planning_source_generation": {
+    "receipt_sha256": "d4f9cbdd26a0af0e160e6c481e0eaa159660225bcc370313b138e003efeec716",
+    "receipt": {
+      "schema": 1,
+      "scope": "A08c-ScaleBody",
+      "commands": [
+        {
+          "command": [
+            "<user-home>/Desktop/Kit-main/.venv/Scripts/python.exe",
+            "-B",
+            "<user-home>\\.codex\\worktrees\\catalogue-scale-body-delivery\\Kit-main\\re\\automation\\Planning\\Build.py"
+          ],
+          "exit_code": 0,
+          "stdout": "Generated 19 planning views in <user-home>\\.codex\\worktrees\\catalogue-scale-body-delivery\\Kit-main\\Documentation\\Planning\\Generated\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "<user-home>/Desktop/Kit-main/.venv/Scripts/python.exe",
+            "-B",
+            "<user-home>\\.codex\\worktrees\\catalogue-scale-body-delivery\\Kit-main\\re\\automation\\Planning\\Build.py",
+            "--check"
+          ],
+          "exit_code": 0,
+          "stdout": "Planning views match all recorded sources\n",
+          "stderr": ""
+        }
+      ],
+      "wall_seconds": 4.670958700000483,
+      "links_indent2_bytes": 159919,
+      "generated_budget_tests_executed": false,
+      "native_or_sdk_reader_executed": false,
+      "generated_manifest_sha256": "901eeaf5507211b57831689adab30c0fb88a4d16799543c6aae805d245d2a0c1"
+    },
+    "blocked_local_generated_budget_tests_executed": false
+  }
+}

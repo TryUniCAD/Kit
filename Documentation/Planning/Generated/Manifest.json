@@ -2,12 +2,12 @@
   "MainRevision": "3f01994a50d643e08ce4ff7d1cc607d265cfbd7a",
   "ObservedOn": "2026-12-04",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "566f330d24f56638e07240ceb2f5884edae1a39392c2f8ac8d96f6bb832ab3d9",
+    "Documentation/Planning/Links.json": "abb6b897020e6d483a42aa324e521f71c82200cd241a4e171f81d4ab6f51161f",
     "Documentation/Planning/PullRequests.json": "8c9274cb834ab240e8b9ac985ed5ce05a4eba771d2225762cca25fbc3632501f",
     "Documentation/Planning/SdkScopes.json": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "6c03fbfbe94e1e9cea739dd686391876a6a40829093b1e4e09d10b59ac46b6e1",
-    "Documentation/Reference/Research/AutomationSteps.md": "eea486b793453dfc153357902420d5a5663c1859432d47c7d4488c7ce0086ac9",
+    "Documentation/Maintenance/ConversionBacklog.md": "491510e6fd056da8bf14cd95fac149fcb6f785eb4d8786abc106147df79634cb",
+    "Documentation/Reference/Research/AutomationSteps.md": "76a3671602dde117854a502a5cd23afb1a2c44b1f30bb89f7b153b4c1fed8d9a",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
     "re/automation/Planning/Board/Board.jsx": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e",
@@ -20,10 +20,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 109,
-  "RegisterRows": 85,
+  "ParentTasks": 110,
+  "RegisterRows": 86,
   "Scopes": 4580,
   "OpenPullRequests": 31,
   "DeliveryRecords": 134,
-  "ProseClaims": 97
+  "ProseClaims": 99
 }

@@ -15,7 +15,9 @@ No missing-witness record can qualify through an empty roster.
 The actual installed-interop compiler, selector and whole-verifier process selection passed four checks in 10.91 seconds.
 The whole verifier rejected all 38 original observations for their missing independent witness.
 No replacement native witness was fabricated.
-New source-bound native measurements and portable acceptance remain pending.
+Native source8e subsequently verified four controls, 15 archives and 38 measurements with the new identity witness.
+All four decodes remain unresolved. The separate narrow delivery retains its own CI/review gates.
+See [native attribution and limits](../../../../re/automation/Acceptance/CatalogueScaleBody/NativeEvidence.md).
 The new integration check uses the existing shared merge-queue suite.
 
 See the [specific API gotcha](../../../Gotchas/Research/Workers/SolidWorks/Transforms/ScaleSelectionRoster.md) and [process evidence](../../../../re/automation/Acceptance/CatalogueScaleBody/Scope/ProcessProof.json).
