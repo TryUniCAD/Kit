@@ -65,7 +65,7 @@
   "CompletedFeatures": 0,
   "ModelsEnabled": false,
   "NativeOwner": "root only; no subagent CAD access",
-  "NativeDispatch": "fenced; existing API read-only availability checked, no new CAD job launched",
+  "NativeDispatch": "narrow root-owned Fusion ACT field pilot completed; two process starts including failed session preflight, one measured field candidate; no further native dispatch active",
   "AcceptedSemanticDependency": {
     "PR": 476,
     "OriginalHead": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
@@ -77,14 +77,15 @@
   "Publication": {
     "PR": 508,
     "URL": "https://github.com/TryUniCAD/Kit/pull/508",
-    "Status": "open; complete review coverage blocked",
-    "Head": "67dafcfefb76b37bbc2201fd451922f6860e40be",
-    "Base": "main",
-    "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "Status": "stack integration; no merge readiness",
+    "Base": "fix/reviewer-source-completeness-20261205",
+    "BaseRevision": "45da424ecc3288925193415f15cde35368ba9e6b",
     "DependencyPR": 476,
     "ReadyToMerge": false,
-    "Remaining": "CI76passed and scoped5/5native approval;18of75files assessed,twoexcerpts truncated,input_complete false;current complete-coverage rule blocks readiness",
-    "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75"
+    "Remaining": "complete current-head configured review and CI; edited semantics and unused holdout qualification remain separate unfinished feature exits",
+    "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "HeadBeforeStack": "67dafcfefb76b37bbc2201fd451922f6860e40be",
+    "StackPrerequisite": 516
   },
   "ProjectEvidence": "re/CadCampaign20261205/ProjectReadback.json",
   "PipelineEvidence": {
@@ -115,7 +116,7 @@
   ],
   "DeliveryStatus": {
     "PR477": "merged at6a5e4a973b594823b7d55b70c79b07d69ebfa77f; repaired head20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
-    "PR476": "open at8459afb9b1fa97f587efb5392ebbd47a97a4fbbb; green conflict-free",
+    "PR476": "merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "continuation": "source and evidence in progress; no ready PR or completed feature claim"
   },
   "EvidenceByStage": {
@@ -130,10 +131,10 @@
     {
       "Id": "CadOffsetFaceStrict20261205",
       "Owner": "jdharcourt",
-      "Agent": "Codex /root; implementation handed off by /root/offset_face_strict",
-      "Status": "In Progress; public binding and actual CLI verified; own PR preparation",
+      "Agent": "Codex /root/chamfer_strict under /root",
+      "Status": "In Progress; advancing edited snapshot ownership with ACT refusal preserved",
       "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
-      "Scope": "Strict checked projection of the existing positive planar top-face offset profile; baseline first; preserve edited ACT-tail refusal until explained",
+      "Scope": "Existing positive planar top-face offset plus complete unconsumed disjoint duplicate current-sketch snapshot ownership in edited source; ACT and metric guards unchanged",
       "Branch": "feat/fusion-offset-face-strict-20261205",
       "Dependencies": [
         "CadCampaign20261205",
@@ -142,15 +143,15 @@
       ],
       "Resource": "offline only; root owns all CAD/native/static-PC access",
       "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+      "DeliveryPR": 510
     },
     {
       "Id": "CadHoleStrict20261205",
       "Owner": "jdharcourt",
       "Agent": "Codex /root/hole_strict",
-      "Status": "In Progress; bounded decoding draft PR513",
+      "Status": "In Progress; advancing edited source history with ACT refusal preserved",
       "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
-      "Scope": "Strict checked projection of the existing simple blind flat-tip hole, owned historical support face and nonassociative point, negative-Z drilling; baseline first",
+      "Scope": "Existing blind-hole baseline plus complete retained duplicate-sheet ownership in edited sources; diameter inertia uncertainty remains unqualified",
       "Branch": "feat/fusion-hole-strict-20261205",
       "Dependencies": [
         "CadCampaign20261205",
@@ -159,48 +160,48 @@
       ],
       "Resource": "offline only; root owns all CAD/native/static-PC access",
       "Exit": "Strict public SDK/CLI projection with full historical intent, live parameters, current curved body and auxiliary/source verification; deterministic counterexample checks; edited ACT-tail refusal retained until explained",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513",
-      "TestedRevision": "e92c173601c4e213017ba7adadc5e1712e222d68"
+      "DeliveryPR": 513
     },
     {
-      "Id": "CadMirrorStrict20261205",
+      "Id": "CadCircularPatternStrict20261205",
       "Owner": "jdharcourt",
-      "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
-      "Status": "In Progress; integrated public SDK verified; draft PR515 published; qualification and review remain open",
-      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
-      "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
-      "Branch": "feat/fusion-mirror-strict-20261205",
+      "Agent": "Codex /root/mirror_strict",
+      "Runner": "OpenAI",
+      "Status": "In Progress; root delegated existing bounded semantic decoding",
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "Scope": "Complete checked decoding of exposed circular feature pattern: driven XY cylinder followed by off-axis simple through-all flat-tip hole and full-turn identical feature pattern; one final solid",
+      "Branch": "feat/fusion-circular-pattern-strict-20261205",
+      "Worktree": "/private/tmp/KitCircularPatternStrict20261205",
       "Dependencies": [
         "CadCampaignCompletion20261205",
-        "CadHoleStrict20261205",
-        "unused same-family holdouts before qualification"
+        "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+        "unused same-family native qualification remains pending"
       ],
-      "Resource": "offline only; root owns all CAD/native/static-PC resources",
-      "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
-      "TestedRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
-      "DependencyRevision": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
-      "Evidence": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json",
-      "ProjectReadback": "re/CadMirrorStrict20261205/PublicationProjectReadback.json"
-    },
-    {
-      "Id": "CadChamferStrict20261205",
-      "Owner": "jdharcourt",
-      "Agent": "Codex /root/chamfer_strict",
-      "Status": "In Progress",
-      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
-      "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
-      "Branch": "feat/fusion-chamfer-strict-20261205",
-      "Dependencies": [
-        "CadCampaignCompletion20261205",
-        "source-bound composed readers e92c173601",
-        "unused same-family holdouts before qualification"
-      ],
-      "Resource": "offline only; root owns all CAD/native/static-PC resources",
-      "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
-      "DeliveryPR": null
+      "Resource": "offline only; root owns all CAD/native/static-PC access; no model calls",
+      "Exit": "Complete typed source definition, graph census, current and historic geometry, snapshot and auxiliary ownership with source-bound public SDK/CLI process evidence and framed semantic counterexamples; no full-family qualification",
+      "DeliveryPR": null,
+      "NativeAcceptance": "not claimed; writer read-only and research unqualified marker retained",
+      "FreshMainRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+      "Parent": "CadCampaignCompletion20261205"
     }
   ],
+  "ActStorageEvidence": "re/CadCampaign20261205/ActStorage/LoaderFacts.json",
+  "CurrentNativeWindow": {
+    "Owner": "root only",
+    "Application": "Fusion",
+    "Resource": "thy-pc Fusion CAD API",
+    "Scope": "one prepared ACT tail-removal pilot with healthy original before/after and one driving edit/restore",
+    "Plan": "re/CadCampaign20261205/ActStorage/NativePlan.json",
+    "ScriptSha256": "f957bda53f7f006b2ab7b29b0236484df974ef5913fe979c0ecff19c33e6b1c7",
+    "MaxJobs": 1,
+    "Status": "completed narrow field counterexample; native application idle; no broader acceptance",
+    "StopOnBusyOrFailure": true,
+    "BroaderCaptureAuthorizedByThisWindow": false,
+    "ProjectEvidence": "re/CadCampaign20261205/ActStorage/ProjectReadback.json",
+    "NativeJob": "a90e7f679b6e399089bbdc26edb0ee5e",
+    "Evidence": "re/CadCampaign20261205/ActStorage/NativeOutcome.json",
+    "FailedPriorAttempt": "re/CadCampaign20261205/ActStorage/Attempt1Outcome.json"
+  },
   "LinksDetails": {
     "Pr515Merge": {
       "Task": {
@@ -353,5 +354,81 @@
       "PreservedFromHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
       "Reason": "Semantically preserve supplemental crosslink metadata under the unchanged review source limit after merging main32d8c3821"
     }
+  },
+  "StackEvidence": "re/CadCampaign20261205/Stack.json",
+  "StackPreservedDelegationHistory": {
+    "SourceRevision": "c4c72c8c9a44de1b73e30901def39f217fbb9388",
+    "Disposition": "Earlier dispatch records retained as history; current delegation and ownership follow the accepted parent",
+    "Records": [
+      {
+        "Id": "CadOffsetFaceStrict20261205",
+        "Owner": "jdharcourt",
+        "Agent": "Codex /root; implementation handed off by /root/offset_face_strict",
+        "Status": "In Progress; public binding and actual CLI verified; own PR preparation",
+        "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+        "Scope": "Strict checked projection of the existing positive planar top-face offset profile; baseline first; preserve edited ACT-tail refusal until explained",
+        "Branch": "feat/fusion-offset-face-strict-20261205",
+        "Dependencies": [
+          "CadCampaign20261205",
+          "existing measured selection proof",
+          "unused same-family holdouts before qualification"
+        ],
+        "Resource": "offline only; root owns all CAD/native/static-PC access",
+        "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+      },
+      {
+        "Id": "CadHoleStrict20261205",
+        "Owner": "jdharcourt",
+        "Agent": "Codex /root/hole_strict",
+        "Status": "In Progress; bounded decoding draft PR513",
+        "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+        "Scope": "Strict checked projection of the existing simple blind flat-tip hole, owned historical support face and nonassociative point, negative-Z drilling; baseline first",
+        "Branch": "feat/fusion-hole-strict-20261205",
+        "Dependencies": [
+          "CadCampaign20261205",
+          "existing BoundHole and axial geometry evidence",
+          "unused same-family holdouts before qualification"
+        ],
+        "Resource": "offline only; root owns all CAD/native/static-PC access",
+        "Exit": "Strict public SDK/CLI projection with full historical intent, live parameters, current curved body and auxiliary/source verification; deterministic counterexample checks; edited ACT-tail refusal retained until explained",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513",
+        "TestedRevision": "e92c173601c4e213017ba7adadc5e1712e222d68"
+      },
+      {
+        "Id": "CadMirrorStrict20261205",
+        "Owner": "jdharcourt",
+        "Agent": "Codex /root/mirror_strict",
+        "Status": "In Progress",
+        "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+        "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
+        "Branch": "feat/fusion-mirror-strict-20261205",
+        "Dependencies": [
+          "CadCampaignCompletion20261205",
+          "source-bound composed readers e92c173601",
+          "unused same-family holdouts before qualification"
+        ],
+        "Resource": "offline only; root owns all CAD/native/static-PC resources",
+        "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
+        "DeliveryPR": null
+      },
+      {
+        "Id": "CadChamferStrict20261205",
+        "Owner": "jdharcourt",
+        "Agent": "Codex /root/chamfer_strict",
+        "Status": "In Progress",
+        "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+        "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
+        "Branch": "feat/fusion-chamfer-strict-20261205",
+        "Dependencies": [
+          "CadCampaignCompletion20261205",
+          "source-bound composed readers e92c173601",
+          "unused same-family holdouts before qualification"
+        ],
+        "Resource": "offline only; root owns all CAD/native/static-PC resources",
+        "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
+        "DeliveryPR": null
+      }
+    ]
   }
 }

@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-12-05T13:58:10.078548+00:00",
+  "failed_revision": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
+  "job": "https://github.com/TryUniCAD/Kit/actions/runs/47527550451/job/145697355008",
+  "finding": "Documentation/Gotchas/Review/Runtime contains33trackedfiles; limit32",
+  "repair": "Move only new gotcha to Runtime/Assessment and update links",
+  "verification": {
+    "command": "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python -m tools.Policy.CheckPaths",
+    "exit_code": 0,
+    "tracked_paths": 23505
+  },
+  "runtime_sources_changed": false,
+  "source_pins_changed": false,
+  "gate_configuration_changed": false
+}

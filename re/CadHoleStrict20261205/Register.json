@@ -1,9 +1,9 @@
 {
   "Id": "CadHoleStrict20261205",
   "Owner": "jdharcourt",
-  "Agent": "Codex /root publication delegated to /root/offset_face_strict",
+  "Agent": "Codex /root/hole_strict under /root",
   "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
-  "Status": "In Progress; bounded decoding draft publication",
+  "Status": "In Progress; composed offset-parent stack verified; final policy propagation pending",
   "Branch": "feat/fusion-hole-strict-20261205",
   "Parent": "CadCampaignCompletion20261205",
   "Dependencies": [
@@ -62,6 +62,45 @@
       "Offline": true,
       "Evidence": "Evidence/Composed/CorpusSummary.json",
       "SourceRevision": "e92c173601c4e213017ba7adadc5e1712e222d68"
+    },
+    "EditedSnapshotArchiveSdkCli": {
+      "Passed": 82,
+      "Seconds": 31.78,
+      "SourceRevision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
+      "Evidence": "EditedSnapshots/ProcessChecks.json",
+      "Includes": "existing strict baseline, 2 original ACT refusals, partial intent and executable compatibility plus 11 new retained duplicate archive/CLI checks"
+    },
+    "EditedSnapshotTypesAndPolicy": {
+      "SourceRevision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
+      "MypyFiles": 45,
+      "MypyErrors": 0,
+      "PyrightErrors": 0,
+      "PyrightWarnings": 0,
+      "SteeringFiles": 45,
+      "BlackFiles": 7,
+      "MarkdownPages": 3,
+      "MarkdownVersion": "3.6.2",
+      "Evidence": "EditedSnapshots/ProcessChecks.json"
+    },
+    "RootIndependentRetainedSnapshotReview": {
+      "SourceRevision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
+      "Head": "54864610ba4efc8b0deb91a5b569d633c92ef59b",
+      "Passed": 11,
+      "Seconds": 12.0,
+      "ReaderPins": 4894,
+      "PinMismatches": 0,
+      "ProductionFilesReviewed": 3,
+      "RemainingEvidencedDefects": 0,
+      "Evidence": "EditedSnapshots/RootReview.json"
+    },
+    "StackedOffsetArchiveSdkCli": {
+      "SourceRevision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+      "ParentRevision": "4c43eaad7fc2a0b95c4b19d195939d7d8e4a85d7",
+      "Passed": 82,
+      "Seconds": 29.66,
+      "Evidence": "Evidence/StackedOffset/ProcessChecks.json",
+      "PythonSourcePins": 4923,
+      "PathPolicyFiles": 23782
     }
   },
   "Qualification": {
@@ -69,9 +108,16 @@
     "StrictEditedRefusals": 2,
     "UnusedHoldouts": 0,
     "NativeWriter": "refused",
-    "FullFeatureFamily": "In Progress"
+    "FullFeatureFamily": "In Progress",
+    "RetainedSnapshotDuplicate": "six active roles plus optional fully checked duplicate; original public edited saves retain their ACT refusal",
+    "ResearchIsolationOnly": {
+      "DepthEdit": "all later semantic checks pass after an explicitly unproven in-memory ACT exclusion",
+      "DiameterEdit": "existing inertia comparison refusal retained; no tolerance changed",
+      "ProductionAdmission": false,
+      "Evidence": "EditedSnapshots/Report.json"
+    }
   },
-  "TestedCodeRevision": "e92c173601c4e213017ba7adadc5e1712e222d68",
+  "TestedCodeRevision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
   "Evidence": {
     "Replay": "Evidence/Report.json",
     "Decoded": "Evidence/HoleBaseline.DecodedDocument.json.xz",
@@ -82,13 +128,23 @@
     "ComposedDecoded": "Evidence/Composed/document.json.xz",
     "ComposedReceipt": "Evidence/Composed/receipt.json.xz",
     "ComposedPins": "Evidence/Composed/ReaderPins.json.xz",
-    "PublicationReadback": "PublicationReadback.json"
+    "PublicationReadback": "PublicationReadback.json",
+    "EditedSnapshots": "EditedSnapshots/Report.json",
+    "EditedSnapshotPins": "EditedSnapshots/ReaderPins.json.xz",
+    "EditedSnapshotProcess": "EditedSnapshots/ProcessChecks.json",
+    "RootEditedSnapshotReview": "EditedSnapshots/RootReview.json",
+    "EditedTaskHandoff": "EditedSnapshots/HandoffReadback.json",
+    "StackedOffsetReplay": "Evidence/StackedOffset/Report.json",
+    "StackedOffsetDecoded": "Evidence/StackedOffset/HoleBaseline.DecodedDocument.json.xz",
+    "StackedOffsetPins": "Evidence/StackedOffset/ReaderPins.json.xz",
+    "StackedOffsetProcess": "Evidence/StackedOffset/ProcessChecks.json",
+    "StackedOffsetPlanning": "Evidence/StackedOffset/PlanningChecks.json"
   },
   "CodeFrozen": true,
   "Remaining": [
-    "draft publication, current-head CI and complete configured review evidence",
-    "dependency PR510 and PR508; scoped approval does not establish full review coverage",
-    "unused same-family source controls; edited ACT tail qualification",
+    "current-head CI, complete configured review evidence and dependency readiness",
+    "unused same-family source controls; both edited ACT tails remain unqualified",
+    "diameter origin inertia discrepancy requires independent precision or loader evidence; existing guard unchanged",
     "broader parent feature/native output acceptance remains open"
   ],
   "PriorAgent": "Codex /root/hole_strict",
@@ -104,19 +160,61 @@
     "remaining_evidenced_defects": 0,
     "native_calls": 0
   },
-  "PriorTestedCodeRevision": "8f6895d12306f86527d4c4a3dd02de7b09401ed0",
+  "PriorTestedCodeRevision": "e92c173601c4e213017ba7adadc5e1712e222d68",
   "Publication": {
     "URL": "https://github.com/TryUniCAD/Kit/pull/513",
-    "Status": "draft",
+    "Status": "offset-parent stack verified; awaiting final policy propagation and current-head review",
     "HeadAtCreation": "6049aba2b8d892665ef63056214fe50981ecc923",
-    "Base": "main",
+    "Base": "feat/fusion-offset-face-strict-20261205",
     "BaseRevisionAtCreation": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "DependsOn": [510, 508],
     "ReadyToMerge": false,
-    "NativeProjectSync": "verified; PublicationReadback.json; bounded task and parent feature remain In Progress",
-    "Remaining": "current-head CI, complete configured review evidence and dependency readiness; unused same-family/native qualification remains open"
+    "NativeProjectSync": "root will synchronize accepted publication head; EditedSnapshots/HandoffReadback.json confirms existing task and feature In Progress",
+    "Remaining": "current-head CI, configured approval and dependency readiness; original ACT and inertia refusals, unused same-family/native qualification remain open",
+    "PreparedSourceRevision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+    "PriorRemoteHead": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
+    "AcceptedParentRevision": "4c43eaad7fc2a0b95c4b19d195939d7d8e4a85d7"
   },
+  "HistoricalTestedCodeRevisions": [
+    "8f6895d12306f86527d4c4a3dd02de7b09401ed0",
+    "e92c173601c4e213017ba7adadc5e1712e222d68",
+    "679974d4ada8bed9d6b0bcde0a427c53871e3762"
+  ],
   "LinksDetails": {
+    "TaskBeforeStackCompaction": {
+      "Id": "CadHoleStrict20261205",
+      "Name": "Strict bounded Fusion blind-hole reader",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/hole_strict under /root",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadHoleStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "CadOffsetFaceStrict20261205"
+      ],
+      "Scope": "Strict blind flat-tip hole projection with complete optional duplicate sketch proof; existing claimed family remains open",
+      "Exit": "Complete checked source intent/current-body/auxiliary projection; unused native holdouts tracked separately",
+      "Evidence": "re/CadHoleStrict20261205/EditedSnapshots/Report.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513"
+    },
+    "ScopeBeforeStackCompaction": {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadHoleStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
+          "Evidence": "re/CadHoleStrict20261205/EditedSnapshots/Report.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
+        }
+      }
+    },
     "Pr515Merge": {
       "Task": {
         "Id": "CadHoleStrict20261205",

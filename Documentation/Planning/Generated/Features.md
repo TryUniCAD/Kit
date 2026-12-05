@@ -1612,7 +1612,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChordLengthFilletEdgeSetInput | ChordLengthFilletEdgeSetInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternConstraint | CircularPatternConstraint | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternConstraintInput | CircularPatternConstraintInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeature | CircularPatternFeature | CadCampaign20261204, CadCampaignCompletion20261205 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeature | CircularPatternFeature | CadCampaign20261204, CadCampaignCompletion20261205, CadCircularPatternStrict20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeatureInput | CircularPatternFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeatures | CircularPatternFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ClearanceHoleDataQuery | ClearanceHoleDataQuery | Unmapped — check current claims |

@@ -1,0 +1,57 @@
+{
+  "Schema": 1,
+  "Confidence": "partial; loader allocation chain confirmed, ignored-tail semantics pending native counterexample",
+  "Modules": {
+    "NsDataModel10.dll": "f3af5ba74815a21ff15d67969664a9bd704e9e2ab8f534fc5235b06298785d7e",
+    "NsBaseCore10.dll": "28c55678b2ca6590b22d19b5ae2e10e831b52b05e9f007d9a0bcea64c4e9c663"
+  },
+  "Build": "2706.1.17",
+  "Confirmed": [
+    {
+      "Rva": "0x309470",
+      "Fact": "Leaf setter writes the second ABI argument to receiver+0x100; it is absent from the unwind table"
+    },
+    {
+      "Rva": "0x309480",
+      "Fact": "Adjacent leaf getter reads receiver+0x100"
+    },
+    {
+      "Rva": "0x33e064",
+      "Fact": "BinaryBulkLoadVisitor.load is the only validated direct caller of that setter; it passes the return from a virtual stream call at0x33e05b slot0x10 after successful loading"
+    },
+    {
+      "Rva": "0x33e042",
+      "Fact": "The load-side stream receiver comes from visitor+0x160; its common virtual stream base is resolved through the virtual-base table before the slot0x10 call"
+    },
+    {
+      "Rva": "0x345c60",
+      "Fact": "ZipPart RTTI identifies a virtual stream base at object displacement64; slot0x10 targets thunk0x2a1eac, which tail-calls exported ZipPart.size at0x2a1ec0; cursor is distinct at slot0x0 through0x2a17e8->0x2a1800"
+    },
+    {
+      "Rva": "0x33ff67",
+      "Fact": "BinaryBulkSaveVisitor constructor calls the getter on Segment.impl and passes the result as ZipFolder.createPart initial-size argument at0x33ff7f, with flags0x20000"
+    }
+  ],
+  "RefutedOrExcluded": [
+    {
+      "Hypothesis": "Metadata load address0x2f7eb5 proves a SegmentImpl field+0x100 producer",
+      "Reason": "It forms a32-bit address/arithmetic result from RSI; no object-base or consuming field-store proof was established"
+    },
+    {
+      "Hypothesis": "Store0x307536 in the close routine updates the segment size field",
+      "Reason": "It uses stack/frame baseRBP and accompanies a local string capacity7; field-offset equality is not object identity"
+    },
+    {
+      "Hypothesis": "Straight-line symbolic execution across branch alternatives proves concrete argument values",
+      "Reason": "It produced clobbered/zero values from incompatible paths; those values are excluded"
+    }
+  ],
+  "Remaining": [
+    "Prove final package emission preserves allocated physical extent instead of truncating to current cursor",
+    "Run the frozen native tail-removal counterexample with healthy controls and a driving edit/restore",
+    "No ACT tail guard may change based on correlation or these partial facts alone"
+  ],
+  "NativeJobsStarted": 0,
+  "RulePromotions": 0,
+  "CompletedFeatures": 0
+}

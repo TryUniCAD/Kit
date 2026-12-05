@@ -1,0 +1,243 @@
+[
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "py/path-injection",
+      "rule": {
+        "id": "py/path-injection",
+        "index": 0,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This path depends on a [user-provided value](1).\nThis path depends on a [user-provided value](1)."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+            },
+            "region": {
+              "startLine": 78,
+              "startColumn": 14,
+              "endColumn": 59
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "5680b5854f11d4d4:1",
+        "primaryLocationStartColumnFingerprint": "5"
+      },
+      "codeFlows": [
+        {
+          "threadFlows": [
+            {
+              "locations": [
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 75,
+                        "startColumn": 23,
+                        "endColumn": 36
+                      }
+                    },
+                    "message": {
+                      "text": "ControlFlowNode for Attribute"
+                    }
+                  },
+                  "taxa": [
+                    {
+                      "index": 0,
+                      "toolComponent": {
+                        "index": 3
+                      },
+                      "properties": {
+                        "CodeQL/DataflowRole": "source"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 75,
+                        "startColumn": 9,
+                        "endColumn": 20
+                      }
+                    },
+                    "message": {
+                      "text": "ControlFlowNode for Destination"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 78,
+                        "startColumn": 14,
+                        "endColumn": 59
+                      }
+                    },
+                    "message": {
+                      "text": "ControlFlowNode for BinaryExpr"
+                    }
+                  },
+                  "taxa": [
+                    {
+                      "id": "AdditionalTaintStep",
+                      "properties": {
+                        "CodeQL/DataflowRole": "step"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "threadFlows": [
+            {
+              "locations": [
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 75,
+                        "startColumn": 23,
+                        "endColumn": 36
+                      }
+                    },
+                    "message": {
+                      "text": "ControlFlowNode for Attribute"
+                    }
+                  },
+                  "taxa": [
+                    {
+                      "index": 0,
+                      "toolComponent": {
+                        "index": 3
+                      },
+                      "properties": {
+                        "CodeQL/DataflowRole": "source"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 75,
+                        "startColumn": 9,
+                        "endColumn": 20
+                      }
+                    },
+                    "message": {
+                      "text": "ControlFlowNode for Destination"
+                    }
+                  }
+                },
+                {
+                  "location": {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+                        "uriBaseId": "%SRCROOT%",
+                        "index": 0
+                      },
+                      "region": {
+                        "startLine": 78,
+                        "startColumn": 14,
+                        "endColumn": 59
+                      }
+                    },
+                    "message": {
+                      "text": "ControlFlowNode for BinaryExpr"
+                    }
+                  },
+                  "taxa": [
+                    {
+                      "id": "AdditionalTaintStep",
+                      "properties": {
+                        "CodeQL/DataflowRole": "step"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedLocations": [
+        {
+          "id": 1,
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+            },
+            "region": {
+              "startLine": 75,
+              "startColumn": 23,
+              "endColumn": 36
+            }
+          },
+          "message": {
+            "text": "user-provided value"
+          }
+        },
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+            },
+            "region": {
+              "startLine": 75,
+              "startColumn": 23,
+              "endColumn": 36
+            }
+          }
+        }
+      ]
+    }
+  }
+]

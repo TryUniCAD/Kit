@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-05",
-  "MainRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "MainRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -1132,13 +1132,16 @@
       }
     },
     {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
+      "Stages": {}
+    },
+    {
       "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
       "TaskId": "CadOffsetFaceStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking",
-          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
-          "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
+          "Status": "checking"
         },
         "semantics": {
           "Status": "checking"
@@ -1150,9 +1153,7 @@
       "TaskId": "CadHoleStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking",
-          "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
-          "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json"
+          "Status": "checking"
         },
         "semantics": {
           "Status": "checking"
@@ -2656,24 +2657,6 @@
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
     },
     {
-      "Id": "DecodingResearchCi",
-      "Name": "Research artifact checks with full candidate acceptance",
-      "Status": "active",
-      "Owner": "jdharcourt",
-      "Agent": "T3 Code Codex /root feat/decoding-research-ci-20261204 gpt-6.1-sol high",
-      "Runner": "OpenAI",
-      "Area": "Infrastructure",
-      "Dependencies": [],
-      "Source": "Documentation/Changes/Ci/DecodingResearchQueue.md",
-      "Branch": "feat/decoding-research-ci-20261204",
-      "Exit": "Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review",
-      "Blocker": "Lightweight product/deep-scan skips superseded; full candidate gates restored, with only administrator-authorized CodeQL exemption retained. Current-head CI and configured review pending; native project sync lacks read:project; queue acceptance remains deferred",
-      "Resource": "No native CAD host claimed",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
-      "Verification": "At 09871c003cd6f628e6aa73815d4408c4866d8599 the remote CI policy job passed 633 of 634 cases and reviewer compatibility passed 74 of 75; repair retains all assertions and snapshot limits",
-      "ConflictRepair": "T3 Code Codex /root gpt-6.1-sol medium fix/pr467-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head 53ef47faaf03f8743b466e21c4cb6ac77117a109; dated source snapshots reconciled without claiming current acceptance; native project sync unavailable without read:project"
-    },
-    {
       "Id": "CadCampaign20261204",
       "Name": "Multi-family SOLIDWORKS and Fusion deterministic decoding campaign",
       "Status": "active",
@@ -2700,7 +2683,6 @@
       "Id": "CadCampaignFusionBuilders",
       "Name": "Eight selected Fusion capture builders and verifiers",
       "Branch": "feat/cad-capture-controller-20261204",
-      "Thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449",
       "Scope": "hole-simple, chamfer-distance-distance, pattern-linear, pattern-circular, mirror-body, move-body, scale-body, offset-face; excludes generic FilletFeature",
       "OwnRegister": "re/CadCampaignFusionBuilders",
       "Status": "active",
@@ -2715,15 +2697,15 @@
       "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449 gpt-6.1-sol high",
       "NativeQualificationOwner": "jdharcourt",
       "ImplementationStatus": "bounded offline builder/verifier implementation complete; child exit remains unfinished",
-      "Handoff": "Offline implementation handed to root for native measurement, decoder qualification and delivery; previous implementation agent retained separately",
-      "Blocker": "all8 native baseline A+B controls/reopen/edits passed; complete strict semantics, same-family holdouts and native output acceptance unfinished",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477"
+      "Handoff": "See Source",
+      "Blocker": "Native verification pending; see Source",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
+      "Details": "re/CadCampaign20261204/Task.json#LinksDetails/StackBuilderRows/CadCampaignFusionBuilders"
     },
     {
       "Id": "CadCampaignReferenceBuilders",
       "Name": "Sixteen selected SOLIDWORKS reference and plane capture builders",
       "Branch": "feat/cad-capture-controller-20261204",
-      "Thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0",
       "Scope": "16 reference and plane scopes from343 candidate matrix; existing parent owners retained",
       "OwnRegister": "re/CadCampaignReferenceBuilders",
       "Status": "active",
@@ -2738,28 +2720,28 @@
       "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0 gpt-6.1-sol high",
       "NativeQualificationOwner": "jdharcourt",
       "ImplementationStatus": "bounded offline builder/verifier implementation complete; child exit remains unfinished",
-      "Handoff": "Offline implementation handed to root for native measurement, decoder qualification and delivery; previous implementation agent retained separately",
-      "Blocker": "10native cases/30archives verified at0153; csys3basisrefusals and centre-of-mass interface failure preserved. Later a56 and old0153 controlled launches forcedownedcleanup; native stopped, offline semantic model work continues",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477"
+      "Handoff": "See Source",
+      "Blocker": "Native verification pending; see Source",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
+      "Details": "re/CadCampaign20261204/Task.json#LinksDetails/StackBuilderRows/CadCampaignReferenceBuilders"
     },
     {
       "Id": "CadCampaignCompletion20261205",
-      "Name": "Claimed CAD decoding",
+      "Name": "CAD decoding",
       "Status": "active",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
       "Runner": "OpenAI",
       "Source": "re/CadCampaign20261205/Register.json",
       "Dependencies": ["CadCampaign20261204"],
-      "Scope": "Existing claimed CAD scopes",
-      "Exit": "All gates in Source",
-      "Evidence": "re/CadCampaign20261205/Ownership.json",
+      "Scope": "Same 35 claims",
+      "Exit": "See source",
       "Area": "Research",
       "Details": "re/CadCampaign20261205/Register.json#LinksDetails/Pr515Merge"
     },
     {
       "Id": "CadCampaignCaptureDelivery",
-      "Name": "Capture delivery",
+      "Name": "Capture",
       "Status": "complete",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
@@ -2774,47 +2756,35 @@
       "AcceptedRevision": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805"
     },
     {
-      "Id": "CadOffsetFaceStrict20261205",
-      "Name": "Fusion face offset",
+      "Id": "CadCircularPatternStrict20261205",
+      "Name": "Fusion circular pattern",
       "Status": "active",
       "Owner": "jdharcourt",
-      "Agent": "Codex /root; implementation /root/offset_face_strict",
+      "Agent": "Codex /root/mirror_strict",
       "Runner": "OpenAI",
       "Area": "Research",
-      "Source": "re/CadOffsetFaceStrict20261205/Register.json",
+      "Source": "re/CadCircularPatternStrict20261205/Register.json",
       "Dependencies": ["CadCampaignCompletion20261205"],
-      "Scope": "Top-face offset read only",
-      "Exit": "All gates in Source",
-      "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json",
-      "Details": "re/CadOffsetFaceStrict20261205/Register.json#LinksDetails/Pr515Merge"
+      "Exit": "Checked source/SDK/CLI; qualification remains open",
+      "Details": "re/CadCircularPatternStrict20261205/Register.json#LinksDetails"
     },
     {
-      "Id": "CadHoleStrict20261205",
-      "Name": "Fusion blind hole",
+      "Id": "DecodingResearchCi",
+      "Name": "Research artifact checks with full candidate acceptance",
       "Status": "active",
       "Owner": "jdharcourt",
-      "Agent": "Codex /root; implementation /root/hole_strict",
+      "Agent": "T3 Code Codex /root feat/decoding-research-ci-20261204 gpt-6.1-sol high",
       "Runner": "OpenAI",
-      "Area": "Research",
-      "Source": "re/CadHoleStrict20261205/Register.json",
-      "Dependencies": [
-        "CadCampaignCompletion20261205",
-        "CadOffsetFaceStrict20261205"
-      ],
-      "Scope": "Blind flat-tip hole",
-      "Exit": "All gates in Source",
-      "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json",
-      "Details": "re/CadHoleStrict20261205/Register.json#LinksDetails/Pr515Merge"
-    },
-    {
-      "Id": "CadMirrorStrict20261205",
-      "Name": "Fusion mirror",
-      "Status": "active",
-      "Owner": "jdharcourt",
-      "Area": "Research",
-      "Source": "re/CadMirrorStrict20261205/Register.json",
-      "Dependencies": ["CadHoleStrict20261205"],
-      "Exit": "See source"
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Ci/DecodingResearchQueue.md",
+      "Branch": "feat/decoding-research-ci-20261204",
+      "Exit": "Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review",
+      "Blocker": "Lightweight product/deep-scan skips superseded; full candidate gates restored, with only administrator-authorized CodeQL exemption retained. Current-head CI and configured review pending; native project sync lacks read:project; queue acceptance remains deferred",
+      "Resource": "No native CAD host claimed",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
+      "Verification": "At 09871c003cd6f628e6aa73815d4408c4866d8599 the remote CI policy job passed 633 of 634 cases and reviewer compatibility passed 74 of 75; repair retains all assertions and snapshot limits",
+      "ConflictRepair": "T3 Code Codex /root gpt-6.1-sol medium fix/pr467-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head 53ef47faaf03f8743b466e21c4cb6ac77117a109; dated source snapshots reconciled without claiming current acceptance; native project sync unavailable without read:project"
     },
     {
       "Id": "DecodingPrCodeql",
@@ -2831,6 +2801,59 @@
       "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
       "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
       "Blocker": "Child 514 merged into parent 467; trusted graph enforcement and candidate-history secret repairs await current-head CI and configured review; managed service remains enabled pending accepted default-branch rollout; native project sync unavailable without read:project"
+    },
+    {
+      "Id": "ReviewerSourceCompleteness20261205",
+      "Name": "Complete-source review",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
+      "Runner": "OpenAI",
+      "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "ExternalResource": "Configured reviewer",
+      "Exit": "Complete source coverage; unchanged budgets and gates",
+      "Blocker": "See Source",
+      "Verification": "See Source",
+      "EvidenceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
+      "Details": "re/ReviewerSourceCompleteness20261205/Register.json#LinksDetails/Pr508StackMetadata"
+    },
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Name": "Fusion offset",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadOffsetFaceStrict20261205/Register.json",
+      "Dependencies": ["CadCampaignCompletion20261205"],
+      "Exit": "See source"
+    },
+    {
+      "Id": "CadHoleStrict20261205",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadHoleStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "CadOffsetFaceStrict20261205"
+      ],
+      "Name": "Hole",
+      "Exit": "See source",
+      "Agent": "Codex /root/hole_strict",
+      "Scope": "See source"
+    },
+    {
+      "Id": "CadMirrorStrict20261205",
+      "Name": "Fusion mirror",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadMirrorStrict20261205/Register.json",
+      "Dependencies": ["CadHoleStrict20261205"],
+      "Exit": "See source"
     }
   ],
   "Dependencies": {

@@ -5,10 +5,10 @@
   "Owner": "jdharcourt",
   "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
   "Runner": "OpenAI",
-  "Status": "In Progress; current main conflicts resolved with source-bound process evidence; current-head remote CI and configured review pending; qualification remains open",
+  "Status": "In Progress; final Hole parent composition verified locally; fresh composed pins and publication pending; configured review held for final policy propagation",
   "Branch": "feat/fusion-mirror-strict-20261205",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
-  "DependencyRevision": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
+  "DependencyRevision": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
   "Resource": "offline only; root owns all CAD native and static-PC access",
   "Dependencies": [
@@ -54,7 +54,7 @@
   "Publication": {
     "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
     "AuthenticatedPublisher": "jdharcourt",
-    "Base": "main",
+    "Base": "feat/fusion-hole-strict-20261205",
     "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "HeadBranch": "feat/fusion-mirror-strict-20261205",
     "RequestedState": "open",
@@ -81,7 +81,10 @@
       "Acceptance": "136 archive/process and3policy/registry cases passed; all19planning outputs reconstructed exactly before/after; current-head remote CI/review pending",
       "TestedRevision": "8ca8834efd7e3ae7059ff384af86a3ed02168393",
       "Evidence": "Evidence/MergeRepair/Report.json"
-    }
+    },
+    "StackedParentRevision": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
+    "ConfiguredReview": "Held by root until final PR516 security propagation",
+    "StackedEvidence": "Evidence/StackedHole/Report.json"
   },
   "LinksDetails": {
     "Task": {
@@ -109,5 +112,6 @@
       }
     }
   },
-  "CompatibilityEvidence": "Evidence/CompatibilityRepair/Report.json"
+  "CompatibilityEvidence": "Evidence/CompatibilityRepair/Report.json",
+  "MirrorImplementationRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8"
 }

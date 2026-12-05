@@ -88,7 +88,6 @@
     261,
     262,
     466,
-    467,
     468,
     469,
     470,
@@ -112,10 +111,7 @@
     490,
     491,
     492,
-    493,
-    494,
     495,
-    496,
     497,
     498,
     499,
@@ -130,8 +126,10 @@
     511,
     512,
     513,
-    514,
-    515
+    515,
+    516,
+    517,
+    518
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -1263,13 +1261,16 @@
       }
     },
     {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
+      "Stages": {}
+    },
+    {
       "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
       "TaskId": "CadOffsetFaceStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking",
-          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
-          "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
+          "Status": "checking"
         },
         "semantics": {
           "Status": "checking"
@@ -1281,9 +1282,7 @@
       "TaskId": "CadHoleStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking",
-          "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
-          "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json"
+          "Status": "checking"
         },
         "semantics": {
           "Status": "checking"

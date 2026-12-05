@@ -81,3 +81,19 @@ Its decoded artifact retains `kit.research_read_status: unqualified`.
 `Evidence/Composed/` preserves the full source pins, exact decoded document and separate pipeline receipt, replay report, 98-case process receipt and eighteen-file corpus summary for implementation `e92c173601c4e213017ba7adadc5e1712e222d68`.
 The replay tool historical `source_state` text mentions an overlay; `ReplayCommand.json` records that both root and reader-root were the actual integrated checkout. No overlay or source edit was applied during this replay.
 The older f7ad implementation receipts and `ReaderPins.json.xz` remain unchanged.
+
+## Retained duplicate repair
+
+The later source revision `679974d4ada8bed9d6b0bcde0a427c53871e3762` adds complete typed graph equality for one optional unconsumed duplicate sketch root.
+The six active source roles, all reciprocal ownership and disjoint record census remain mandatory.
+No age is inferred from numeric passive labels.
+`EditedSnapshots/Report.json` and `EditedSnapshots/ReaderPins.json.xz` preserve the 4894 Python source pins and original exposed source outcomes.
+`EditedSnapshots/ProcessChecks.json` records 82 real archive, SDK, CLI and partial compatibility cases passing in 31.78 seconds.
+`EditedSnapshots/RootReview.json` records the independent root inspection and eleven new public SDK/CLI checks passing in 12.00 seconds, with zero source-pin mismatches.
+
+These later receipts do not replace the earlier composed replay at `e92c173601c4e213017ba7adadc5e1712e222d68`.
+The original decoded baseline and its separate pipeline receipt remain pinned to that earlier source.
+Both original edits retain the exact two-byte ACT refusal.
+The research-only depth isolation passes later semantic checks; the diameter isolation still refuses its inertia discrepancy with the existing tolerance unchanged.
+There are zero newly completed features, no unused holdouts and no native calls.
+Root retains project synchronization and broader feature ownership.

@@ -1,0 +1,45 @@
+{
+  "source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+  "integration_revisions": [
+    "c4c72c8c9a44de1b73e30901def39f217fbb9388",
+    "4c43eaad7fc2a0b95c4b19d195939d7d8e4a85d7"
+  ],
+  "inventories": {
+    "tasks": 89,
+    "scope_task_links": 88,
+    "exact_union": true,
+    "existing_root_claims": 35
+  },
+  "planning_sources": {
+    "Documentation/Planning/Links.json": {
+      "bytes": 159990,
+      "sha256": "dd1d8ea97d1f597817b1ae9611725edd5e2cf177f76fa057f1d82f5408833da4",
+      "limit": 160000,
+      "within_limit": true
+    },
+    "Documentation/Planning/PullRequests.json": {
+      "bytes": 154389,
+      "sha256": "3c5b5dbb9e62779e6dbf48775b0af01cf2e3946cddcfb1a4d09372b79829ca0d",
+      "limit": 160000,
+      "within_limit": true
+    }
+  },
+  "lossless_metadata": {
+    "hole": "Complete original task and both checking-stage revision/evidence fields in Register.LinksDetails; stable scope/task/actor/dependencies retained in Links",
+    "root_authorized_changes": {
+      "CadCampaignCompletion20261205": {
+        "Name": "CAD decoding",
+        "Scope": "Same 35 claims",
+        "Exit": "See source",
+        "removed_supplemental_field": "Evidence; same actual evidence in Root Register and archived LinksDetails.Pr515Merge.Task, explicit Details link retained"
+      },
+      "CadCampaignCaptureDelivery": {
+        "Name": "Capture"
+      }
+    },
+    "omitted_records": 0,
+    "changed_caps_or_generators": false
+  },
+  "native_calls": 0,
+  "completed_features": 0
+}
