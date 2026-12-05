@@ -80,7 +80,7 @@ class Session:
             "generation": self.claim["generation"], "attempt": self.claim["attempt"],
             "fingerprint": self.claim["fingerprint"], "inputs": inputs,
             "dependencies": self.claim["snapshot"].get("dependencies", {}),
-            **({"failure_store": str(self.supervisor.adapter.store)} if self.spec["kind"] == "catalogue.decode" and hasattr(self.supervisor.adapter, "store") else {}),
+            **({"failure_store": str(self.supervisor.adapter.store)} if self.spec["kind"] == "catalogue.decode" and hasattr(self.supervisor.adapter, "store") and self.supervisor.adapter.store == self.directory.parents[2] / "Store" else {}),
             "stop_at": self.stop_at, "result": "result.json", "work": "work",
         })
 

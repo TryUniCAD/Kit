@@ -8,6 +8,7 @@
 
 from argparse import ArgumentParser
 from hashlib import sha256
+from json import dumps
 from pathlib import Path
 from sys import path
 
@@ -37,6 +38,10 @@ def RunDecode(SessionPath, ResultPath=None):
     ):
         raise ValueError("invalid catalogue sample decoding job")
     Recovery = SessionRecovery(SessionPath, PacketValue)
+    if JobValue["id"].startswith("failure-replay:") and Recovery is None:
+        raise ValueError(
+            "sealed replay requires its authenticated co-located controller cache store"
+        )
     try:
         if Recovery is not None:
             Sealed = Recovery.db.execute(
@@ -44,7 +49,10 @@ def RunDecode(SessionPath, ResultPath=None):
             ).fetchone()
             if Sealed is not None:
                 Seal = CheckSeal(
-                    Path(__file__).resolve().parents[4], Recovery, Sealed["seal"], PacketValue
+                    Path(__file__).resolve().parents[4],
+                    Recovery,
+                    Sealed["seal"],
+                    PacketValue,
                 )
                 if JobValue["inputs"]["bundle"] != {
                     "dependency": Seal["capture_job"],
@@ -73,12 +81,30 @@ def RunDecode(SessionPath, ResultPath=None):
             if Neutral is not None:
                 Relative = f"Neutral{IndexValue}.json"
                 RawValue = Neutral.encode("utf-8")
-                (SessionPath / "work" / Relative).write_bytes(RawValue)
                 Role = (
                     "neutral"
                     if ReportValue.get("portable_complete") is True
                     else "research.partial-neutral"
                 )
+                if Role == "research.partial-neutral":
+                    Relative = f"PartialNeutral{IndexValue}.json"
+                    RawValue = dumps(
+                        {
+                            "schema": 1,
+                            "artifact_kind": "research.partial-neutral",
+                            "status": ReportValue["status"],
+                            "source_sha256": ReportValue["source_sha256"],
+                            "neutral_sha256": sha256(
+                                Neutral.encode("utf-8")
+                            ).hexdigest(),
+                            "portable_complete": False,
+                            "native_acceptance": "not_established",
+                            "neutral_json": Neutral,
+                        },
+                        sort_keys=True,
+                        ensure_ascii=False,
+                    ).encode("utf-8")
+                (SessionPath / "work" / Relative).write_bytes(RawValue)
                 Artifacts[f"{Role}.{IndexValue}"] = {
                     "path": Relative,
                     "sha256": sha256(RawValue).hexdigest(),

@@ -20,6 +20,12 @@ class DecodeCache:
         self.document = SourceFingerprint(self.root, "public_decode_document")
         self.evidence = SourceFingerprint(self.root, "research_evidence")
         self.stats = {
+            "available": store is not None,
+            "unavailable_reason": (
+                None
+                if store is not None
+                else "supervisor did not supply a co-located authenticated cache store"
+            ),
             "public_decode_document": {"hits": 0, "misses": 0},
             "research_evidence": {"hits": 0, "misses": 0},
             "seconds": 0.0,
