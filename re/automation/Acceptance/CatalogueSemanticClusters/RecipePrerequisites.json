@@ -1,0 +1,1680 @@
+[
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:advancedmate",
+    "domain": "assembly",
+    "wave": "assembly",
+    "count": 7,
+    "features": [
+      "family:advancedmate:profile-center-mate",
+      "family:advancedmate:symmetric-mate",
+      "family:advancedmate:width-mate",
+      "family:advancedmate:limit-distance-mate",
+      "family:advancedmate:limit-angle-mate",
+      "family:advancedmate:path-mate",
+      "family:advancedmate:linear-coupler-mate"
+    ],
+    "family_dependencies": [
+      "family:standardmate"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:annotation",
+    "domain": "drawing",
+    "wave": "drawing",
+    "count": 12,
+    "features": [
+      "family:annotation:model-items",
+      "family:annotation:linear-drawing-dimension",
+      "family:annotation:angular-drawing-dimension",
+      "family:annotation:ordinate-dimension",
+      "family:annotation:chamfer-dimension",
+      "family:annotation:hole-callout",
+      "family:annotation:note",
+      "family:annotation:balloon",
+      "family:annotation:stacked-balloon",
+      "family:annotation:center-mark",
+      "family:annotation:centerline",
+      "family:annotation:virtual-sharp"
+    ],
+    "family_dependencies": [
+      "family:drawing",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:appearance",
+    "domain": "presentation",
+    "wave": "strict",
+    "count": 10,
+    "features": [
+      "family:appearance:appearance",
+      "family:appearance:decal",
+      "family:appearance:texture",
+      "family:appearance:scene",
+      "family:appearance:light",
+      "family:appearance:camera",
+      "family:appearance:display-mode",
+      "family:appearance:color",
+      "family:appearance:transparency",
+      "family:appearance:named-view"
+    ],
+    "family_dependencies": [
+      "family:document",
+      "family:configuration"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:assembly",
+    "domain": "assembly",
+    "wave": "assembly",
+    "count": 9,
+    "features": [
+      "family:assembly:component-instance",
+      "family:assembly:subassembly",
+      "family:assembly:virtual-component",
+      "family:assembly:flexible-subassembly",
+      "family:assembly:fixed-component",
+      "family:assembly:floating-component",
+      "family:assembly:referenced-configuration",
+      "family:assembly:component-transform",
+      "family:assembly:envelope-component"
+    ],
+    "family_dependencies": [
+      "family:document",
+      "family:reference",
+      "family:state"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:assemblyfeatures",
+    "domain": "assembly",
+    "wave": "assembly",
+    "count": 10,
+    "features": [
+      "family:assemblyfeatures:assembly-cut",
+      "family:assemblyfeatures:assembly-hole",
+      "family:assemblyfeatures:assembly-hole-series",
+      "family:assemblyfeatures:assembly-fillet",
+      "family:assemblyfeatures:assembly-chamfer",
+      "family:assemblyfeatures:assembly-weld-bead",
+      "family:assemblyfeatures:exploded-view",
+      "family:assemblyfeatures:explode-line-sketch",
+      "family:assemblyfeatures:interference-detection",
+      "family:assemblyfeatures:clearance-verification"
+    ],
+    "family_dependencies": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:assemblypattern",
+    "domain": "assembly",
+    "wave": "assembly",
+    "count": 7,
+    "features": [
+      "family:assemblypattern:linear-component-pattern",
+      "family:assemblypattern:circular-component-pattern",
+      "family:assemblypattern:curve-component-pattern",
+      "family:assemblypattern:sketch-component-pattern",
+      "family:assemblypattern:pattern-driven-component-pattern",
+      "family:assemblypattern:chain-component-pattern",
+      "family:assemblypattern:mirror-components"
+    ],
+    "family_dependencies": [
+      "family:assembly",
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:assemblyrefs",
+    "domain": "assembly",
+    "wave": "assembly",
+    "count": 7,
+    "features": [
+      "family:assemblyrefs:in-context-feature",
+      "family:assemblyrefs:external-reference",
+      "family:assemblyrefs:assembly-layout",
+      "family:assemblyrefs:layout-sketch",
+      "family:assemblyrefs:smart-component",
+      "family:assemblyrefs:mate-reference",
+      "family:assemblyrefs:derived-assembly"
+    ],
+    "family_dependencies": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:assemblyrepresentation",
+    "domain": "assembly",
+    "wave": "assembly",
+    "count": 7,
+    "features": [
+      "family:assemblyrepresentation:resolved-component",
+      "family:assemblyrepresentation:lightweight-component",
+      "family:assemblyrepresentation:speedpak",
+      "family:assemblyrepresentation:large-design-review",
+      "family:assemblyrepresentation:simplified-configuration",
+      "family:assemblyrepresentation:display-state",
+      "family:assemblyrepresentation:alternate-position"
+    ],
+    "family_dependencies": [
+      "family:assembly",
+      "family:configuration"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:baseview",
+    "domain": "drawing",
+    "wave": "drawing",
+    "count": 7,
+    "features": [
+      "family:baseview:model-view",
+      "family:baseview:standard-three-view",
+      "family:baseview:relative-view",
+      "family:baseview:predefined-view",
+      "family:baseview:empty-view",
+      "family:baseview:flat-pattern-view",
+      "family:baseview:named-orientation-view"
+    ],
+    "family_dependencies": [
+      "family:drawing",
+      "family:assembly"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:configuration",
+    "domain": "document",
+    "wave": "foundation",
+    "count": 10,
+    "features": [
+      "family:configuration:configuration",
+      "family:configuration:derived-configuration",
+      "family:configuration:design-table",
+      "family:configuration:configuration-table",
+      "family:configuration:global-variable",
+      "family:configuration:equation",
+      "family:configuration:dimension-link",
+      "family:configuration:configuration-specific-parameter",
+      "family:configuration:configuration-specific-suppression",
+      "family:configuration:design-study"
+    ],
+    "family_dependencies": [
+      "family:document",
+      "family:state"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:custom",
+    "domain": "extended",
+    "wave": "strict",
+    "count": 8,
+    "features": [
+      "family:custom:library-feature",
+      "family:custom:macro-feature",
+      "family:custom:third-party-feature",
+      "family:custom:custom-property-page",
+      "family:custom:add-in-command",
+      "family:custom:custom-attribute",
+      "family:custom:embedded-object",
+      "family:custom:third-party-storage"
+    ],
+    "family_dependencies": [
+      "family:state",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:cutlist",
+    "domain": "weldment",
+    "wave": "manufacturing",
+    "count": 6,
+    "features": [
+      "family:cutlist:cut-list-folder",
+      "family:cutlist:cut-list-item",
+      "family:cutlist:cut-list-sorting",
+      "family:cutlist:bounding-box-properties",
+      "family:cutlist:as-welded-configuration",
+      "family:cutlist:as-machined-configuration"
+    ],
+    "family_dependencies": [
+      "family:weldment",
+      "family:configuration"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:document",
+    "domain": "document",
+    "wave": "foundation",
+    "count": 8,
+    "features": [
+      "family:document:part-document",
+      "family:document:assembly-document",
+      "family:document:drawing-document",
+      "family:document:document-units",
+      "family:document:origin-and-primary-planes",
+      "family:document:document-tolerances",
+      "family:document:persistent-identity",
+      "family:document:document-properties"
+    ],
+    "family_dependencies": [],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:drawing",
+    "domain": "drawing",
+    "wave": "drawing",
+    "count": 10,
+    "features": [
+      "family:drawing:drawing-sheet",
+      "family:drawing:sheet-format",
+      "family:drawing:sheet-size",
+      "family:drawing:sheet-scale",
+      "family:drawing:projection-convention",
+      "family:drawing:sheet-properties",
+      "family:drawing:layers",
+      "family:drawing:drawing-blocks",
+      "family:drawing:detached-drawing",
+      "family:drawing:detailing-mode"
+    ],
+    "family_dependencies": [
+      "family:document",
+      "family:configuration"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:extended",
+    "domain": "extended",
+    "wave": "extended",
+    "count": 11,
+    "features": [
+      "family:extended:flow-simulation",
+      "family:extended:plastics",
+      "family:extended:circuitworks",
+      "family:extended:toolbox",
+      "family:extended:inspection",
+      "family:extended:design-checker",
+      "family:extended:utilities",
+      "family:extended:costing",
+      "family:extended:sustainability",
+      "family:extended:pdm-integration",
+      "family:extended:render-tooling"
+    ],
+    "family_dependencies": [
+      "family:document"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:interchange",
+    "domain": "interchange",
+    "wave": "extended",
+    "count": 16,
+    "features": [
+      "family:interchange:step-import-export",
+      "family:interchange:iges-import-export",
+      "family:interchange:parasolid-import-export",
+      "family:interchange:acis-import-export",
+      "family:interchange:three-dimensional-interconnect",
+      "family:interchange:dxf-dwg-import-export",
+      "family:interchange:stl-import-export",
+      "family:interchange:obj-import",
+      "family:interchange:ply-import-export",
+      "family:interchange:three-mf-import-export",
+      "family:interchange:ifc-export",
+      "family:interchange:pdf-export",
+      "family:interchange:edrawings-publication",
+      "family:interchange:foreign-cad-import",
+      "family:interchange:imported-feature",
+      "family:interchange:external-import-link"
+    ],
+    "family_dependencies": [
+      "family:document",
+      "family:assembly",
+      "family:properties"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:mbd",
+    "domain": "mbd",
+    "wave": "extended",
+    "count": 10,
+    "features": [
+      "family:mbd:annotation-view",
+      "family:mbd:three-dimensional-view",
+      "family:mbd:dimxpert-feature",
+      "family:mbd:dimxpert-size-dimension",
+      "family:mbd:dimxpert-location-dimension",
+      "family:mbd:datum-system",
+      "family:mbd:geometric-tolerance",
+      "family:mbd:tolerance-pattern",
+      "family:mbd:three-dimensional-pdf-publication",
+      "family:mbd:tolanalyst"
+    ],
+    "family_dependencies": [
+      "family:annotation",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:mechanicalmate",
+    "domain": "assembly",
+    "wave": "assembly",
+    "count": 8,
+    "features": [
+      "family:mechanicalmate:cam-mate",
+      "family:mechanicalmate:slot-mate",
+      "family:mechanicalmate:gear-mate",
+      "family:mechanicalmate:rack-and-pinion-mate",
+      "family:mechanicalmate:screw-mate",
+      "family:mechanicalmate:universal-joint-mate",
+      "family:mechanicalmate:hinge-mate",
+      "family:mechanicalmate:belt-chain-feature"
+    ],
+    "family_dependencies": [
+      "family:standardmate"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:mesh",
+    "domain": "mesh",
+    "wave": "extended",
+    "count": 10,
+    "features": [
+      "family:mesh:imported-mesh-body",
+      "family:mesh:graphics-body",
+      "family:mesh:mesh-brep-body",
+      "family:mesh:hybrid-body",
+      "family:mesh:convert-to-mesh-body",
+      "family:mesh:segment-mesh",
+      "family:mesh:decimate-mesh",
+      "family:mesh:convert-mesh-to-standard-brep",
+      "family:mesh:surface-from-mesh",
+      "family:mesh:three-dimensional-texture"
+    ],
+    "family_dependencies": [
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:mold",
+    "domain": "mold",
+    "wave": "manufacturing",
+    "count": 8,
+    "features": [
+      "family:mold:parting-line",
+      "family:mold:shut-off-surface",
+      "family:mold:parting-surface",
+      "family:mold:tooling-split",
+      "family:mold:core",
+      "family:mold:cavity",
+      "family:mold:interlock-surface",
+      "family:mold:mold-folders"
+    ],
+    "family_dependencies": [
+      "family:surfaces",
+      "family:bodyboolean",
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:motion",
+    "domain": "motion",
+    "wave": "extended",
+    "count": 12,
+    "features": [
+      "family:motion:animation",
+      "family:motion:basic-motion",
+      "family:motion:motion-analysis",
+      "family:motion:mate-controller",
+      "family:motion:motor",
+      "family:motion:spring",
+      "family:motion:damper",
+      "family:motion:force",
+      "family:motion:torque",
+      "family:motion:gravity",
+      "family:motion:contact",
+      "family:motion:motion-plot"
+    ],
+    "family_dependencies": [
+      "family:assembly",
+      "family:mechanicalmate"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:properties",
+    "domain": "document",
+    "wave": "foundation",
+    "count": 9,
+    "features": [
+      "family:properties:part-material",
+      "family:properties:body-material",
+      "family:properties:density",
+      "family:properties:mass-override",
+      "family:properties:custom-property",
+      "family:properties:configuration-property",
+      "family:properties:linked-property",
+      "family:properties:attribute",
+      "family:properties:sensor"
+    ],
+    "family_dependencies": [
+      "family:document"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:routing",
+    "domain": "routing",
+    "wave": "extended",
+    "count": 15,
+    "features": [
+      "family:routing:piping-route",
+      "family:routing:flexible-tubing-route",
+      "family:routing:electrical-wire-route",
+      "family:routing:cable-route",
+      "family:routing:cable-tray-route",
+      "family:routing:ducting-route",
+      "family:routing:trunking-route",
+      "family:routing:conduit-route",
+      "family:routing:ribbon-cable-route",
+      "family:routing:flex-cable-route",
+      "family:routing:user-defined-route",
+      "family:routing:connection-point",
+      "family:routing:route-point",
+      "family:routing:route-fitting",
+      "family:routing:route-flattening"
+    ],
+    "family_dependencies": [
+      "family:assembly",
+      "family:sketch",
+      "family:configuration"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:scantothree",
+    "domain": "mesh",
+    "wave": "extended",
+    "count": 5,
+    "features": [
+      "family:scantothree:scanto3d-mesh-preparation",
+      "family:scantothree:scanto3d-curve-generation",
+      "family:scantothree:scanto3d-surface-generation",
+      "family:scantothree:featureworks-recognition",
+      "family:scantothree:recognition-diagnostics"
+    ],
+    "family_dependencies": [
+      "family:mesh",
+      "family:surfaces"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:selection",
+    "domain": "document",
+    "wave": "foundation",
+    "count": 8,
+    "features": [
+      "family:selection:vertex-references",
+      "family:selection:edge-references",
+      "family:selection:face-references",
+      "family:selection:loop-and-coedge-orientation",
+      "family:selection:body-identity",
+      "family:selection:selection-marks",
+      "family:selection:persistent-reference-rebinding",
+      "family:selection:selection-sets"
+    ],
+    "family_dependencies": [
+      "family:document"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:simulation",
+    "domain": "simulation",
+    "wave": "extended",
+    "count": 16,
+    "features": [
+      "family:simulation:static-study",
+      "family:simulation:frequency-study",
+      "family:simulation:buckling-study",
+      "family:simulation:thermal-study",
+      "family:simulation:nonlinear-study",
+      "family:simulation:dynamic-study",
+      "family:simulation:fatigue-study",
+      "family:simulation:drop-test-study",
+      "family:simulation:design-study",
+      "family:simulation:topology-study",
+      "family:simulation:mesh-definition",
+      "family:simulation:fixture",
+      "family:simulation:load",
+      "family:simulation:contact-set",
+      "family:simulation:connector",
+      "family:simulation:result-plot"
+    ],
+    "family_dependencies": [
+      "family:assembly",
+      "family:properties",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:standardmate",
+    "domain": "assembly",
+    "wave": "assembly",
+    "count": 8,
+    "features": [
+      "family:standardmate:coincident-mate",
+      "family:standardmate:parallel-mate",
+      "family:standardmate:perpendicular-mate",
+      "family:standardmate:tangent-mate",
+      "family:standardmate:concentric-mate",
+      "family:standardmate:distance-mate",
+      "family:standardmate:angle-mate",
+      "family:standardmate:lock-mate"
+    ],
+    "family_dependencies": [
+      "family:assembly",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:state",
+    "domain": "document",
+    "wave": "foundation",
+    "count": 8,
+    "features": [
+      "family:state:feature-order",
+      "family:state:suppression",
+      "family:state:rollback",
+      "family:state:frozen-features",
+      "family:state:rebuild-state",
+      "family:state:feature-errors-and-warnings",
+      "family:state:parent-child-dependencies",
+      "family:state:feature-folders"
+    ],
+    "family_dependencies": [
+      "family:document"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:strictdata",
+    "domain": "document",
+    "wave": "strict",
+    "count": 10,
+    "features": [
+      "family:strictdata:native-metadata",
+      "family:strictdata:alternate-configuration-cache",
+      "family:strictdata:display-tessellation",
+      "family:strictdata:thumbnail",
+      "family:strictdata:annotation-layout",
+      "family:strictdata:font-and-arrow-settings",
+      "family:strictdata:precision-and-formatting",
+      "family:strictdata:save-history",
+      "family:strictdata:unknown-record-retention",
+      "family:strictdata:external-embedded-data"
+    ],
+    "family_dependencies": [
+      "family:state",
+      "family:appearance",
+      "family:drawing"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:structure",
+    "domain": "weldment",
+    "wave": "manufacturing",
+    "count": 7,
+    "features": [
+      "family:structure:primary-member",
+      "family:structure:secondary-member",
+      "family:structure:corner-management",
+      "family:structure:member-split",
+      "family:structure:member-pattern",
+      "family:structure:connection-element",
+      "family:structure:structure-system-folder"
+    ],
+    "family_dependencies": [
+      "family:weldment"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:symbols",
+    "domain": "drawing",
+    "wave": "drawing",
+    "count": 9,
+    "features": [
+      "family:symbols:geometric-tolerance",
+      "family:symbols:datum-feature-symbol",
+      "family:symbols:datum-target",
+      "family:symbols:surface-finish",
+      "family:symbols:weld-symbol",
+      "family:symbols:area-hatch",
+      "family:symbols:revision-cloud",
+      "family:symbols:dowel-symbol",
+      "family:symbols:location-label"
+    ],
+    "family_dependencies": [
+      "family:annotation"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:tables",
+    "domain": "drawing",
+    "wave": "drawing",
+    "count": 10,
+    "features": [
+      "family:tables:bill-of-materials",
+      "family:tables:hole-table",
+      "family:tables:revision-table",
+      "family:tables:general-table",
+      "family:tables:weldment-cut-list-table",
+      "family:tables:bend-table",
+      "family:tables:punch-table",
+      "family:tables:weld-table",
+      "family:tables:title-block-table",
+      "family:tables:design-table-display"
+    ],
+    "family_dependencies": [
+      "family:drawing",
+      "family:properties"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:viewderived",
+    "domain": "drawing",
+    "wave": "drawing",
+    "count": 9,
+    "features": [
+      "family:viewderived:projected-view",
+      "family:viewderived:auxiliary-view",
+      "family:viewderived:detail-view",
+      "family:viewderived:crop-view",
+      "family:viewderived:section-view",
+      "family:viewderived:aligned-section-view",
+      "family:viewderived:broken-out-section",
+      "family:viewderived:break-view",
+      "family:viewderived:alternate-position-view"
+    ],
+    "family_dependencies": [
+      "family:baseview"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:viewdisplay",
+    "domain": "drawing",
+    "wave": "drawing",
+    "count": 9,
+    "features": [
+      "family:viewdisplay:hidden-lines-removed-view",
+      "family:viewdisplay:hidden-lines-visible-view",
+      "family:viewdisplay:shaded-view",
+      "family:viewdisplay:tangent-edges",
+      "family:viewdisplay:view-alignment",
+      "family:viewdisplay:view-focus",
+      "family:viewdisplay:view-lock",
+      "family:viewdisplay:view-labels",
+      "family:viewdisplay:model-break-view"
+    ],
+    "family_dependencies": [
+      "family:baseview"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "outside_written_recipe_scope",
+    "family": "family:weldment",
+    "domain": "weldment",
+    "wave": "manufacturing",
+    "count": 9,
+    "features": [
+      "family:weldment:weldment-feature",
+      "family:weldment:structural-member",
+      "family:weldment:structural-member-group",
+      "family:weldment:trim-extend",
+      "family:weldment:gusset",
+      "family:weldment:end-cap",
+      "family:weldment:fillet-bead",
+      "family:weldment:weld-bead",
+      "family:weldment:groove-bead"
+    ],
+    "family_dependencies": [
+      "family:sketch",
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "reserved_for_other_capture_mode",
+    "family": "family:revolve",
+    "domain": "part",
+    "wave": "solid",
+    "count": 5,
+    "features": [
+      "family:revolve:boss-base-revolve",
+      "family:revolve:cut-revolve",
+      "family:revolve:thin-revolve",
+      "family:revolve:two-direction-revolve",
+      "family:revolve:midplane-revolve"
+    ],
+    "family_dependencies": [
+      "family:sketch",
+      "family:reference"
+    ],
+    "registered_modes": [
+      {
+        "feature": "family:revolve:boss-base-revolve",
+        "written_recipe": "pair-revolution",
+        "allowed_modes": [
+          "holdout"
+        ]
+      },
+      {
+        "feature": "family:revolve:cut-revolve",
+        "written_recipe": "revolve-cut",
+        "allowed_modes": [
+          "holdout"
+        ]
+      },
+      {
+        "feature": "family:revolve:thin-revolve",
+        "written_recipe": "revolve-thin",
+        "allowed_modes": [
+          "holdout"
+        ]
+      },
+      {
+        "feature": "family:revolve:two-direction-revolve",
+        "written_recipe": "revolve-two-direction",
+        "allowed_modes": [
+          "holdout"
+        ]
+      },
+      {
+        "feature": "family:revolve:midplane-revolve",
+        "written_recipe": "revolve-midplane",
+        "allowed_modes": [
+          "holdout"
+        ]
+      }
+    ],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "reserved_for_other_capture_mode",
+    "family": "family:sketchconics",
+    "domain": "part",
+    "wave": "alpha",
+    "count": 1,
+    "features": [
+      "family:sketchconics:circle"
+    ],
+    "family_dependencies": [
+      "family:sketch"
+    ],
+    "registered_modes": [
+      {
+        "feature": "family:sketchconics:circle",
+        "written_recipe": "pair-circle",
+        "allowed_modes": [
+          "qualification"
+        ]
+      }
+    ],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "reserved_for_other_capture_mode",
+    "family": "family:sketchdimensions",
+    "domain": "part",
+    "wave": "alpha",
+    "count": 1,
+    "features": [
+      "family:sketchdimensions:diameter-dimension"
+    ],
+    "family_dependencies": [
+      "family:sketchrelations"
+    ],
+    "registered_modes": [
+      {
+        "feature": "family:sketchdimensions:diameter-dimension",
+        "written_recipe": "pair-circle",
+        "allowed_modes": [
+          "qualification"
+        ]
+      }
+    ],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:bodyboolean",
+    "domain": "part",
+    "wave": "solid",
+    "count": 9,
+    "features": [
+      "family:bodyboolean:combine-add",
+      "family:bodyboolean:combine-subtract",
+      "family:bodyboolean:combine-common",
+      "family:bodyboolean:intersect",
+      "family:bodyboolean:split",
+      "family:bodyboolean:delete-body",
+      "family:bodyboolean:keep-body",
+      "family:bodyboolean:save-bodies",
+      "family:bodyboolean:join"
+    ],
+    "family_dependencies": [
+      "family:extrude",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:bodytransform",
+    "domain": "part",
+    "wave": "solid",
+    "count": 8,
+    "features": [
+      "family:bodytransform:move-bodies",
+      "family:bodytransform:copy-bodies",
+      "family:bodytransform:scale",
+      "family:bodytransform:mirror-body",
+      "family:bodytransform:mirror-part",
+      "family:bodytransform:insert-part",
+      "family:bodytransform:derived-part",
+      "family:bodytransform:create-derived-parts"
+    ],
+    "family_dependencies": [
+      "family:bodyboolean",
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:boundary",
+    "domain": "part",
+    "wave": "surface",
+    "count": 3,
+    "features": [
+      "family:boundary:boundary-boss-base",
+      "family:boundary:boundary-cut",
+      "family:boundary:boundary-surface"
+    ],
+    "family_dependencies": [
+      "family:sketchsplines",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:chamfer",
+    "domain": "part",
+    "wave": "solid",
+    "count": 5,
+    "features": [
+      "family:chamfer:angle-distance-chamfer",
+      "family:chamfer:distance-distance-chamfer",
+      "family:chamfer:vertex-chamfer",
+      "family:chamfer:offset-face-chamfer",
+      "family:chamfer:face-face-chamfer"
+    ],
+    "family_dependencies": [
+      "family:extrude",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:curves",
+    "domain": "part",
+    "wave": "surface",
+    "count": 8,
+    "features": [
+      "family:curves:helix",
+      "family:curves:spiral",
+      "family:curves:projected-curve",
+      "family:curves:composite-curve",
+      "family:curves:curve-through-xyz-points",
+      "family:curves:curve-through-reference-points",
+      "family:curves:split-line",
+      "family:curves:intersection-curve"
+    ],
+    "family_dependencies": [
+      "family:reference",
+      "family:sketchsplines"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:extrude",
+    "domain": "part",
+    "wave": "alpha",
+    "count": 1,
+    "features": [
+      "family:extrude:surface-extrude"
+    ],
+    "family_dependencies": [
+      "family:sketch",
+      "family:sketchdimensions",
+      "family:state"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:faceedit",
+    "domain": "part",
+    "wave": "solid",
+    "count": 9,
+    "features": [
+      "family:faceedit:move-face",
+      "family:faceedit:offset-face",
+      "family:faceedit:rotate-face",
+      "family:faceedit:delete-face",
+      "family:faceedit:delete-and-patch-face",
+      "family:faceedit:delete-and-fill-face",
+      "family:faceedit:replace-face",
+      "family:faceedit:heal-edges",
+      "family:faceedit:delete-hole"
+    ],
+    "family_dependencies": [
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:fillet",
+    "domain": "part",
+    "wave": "alpha",
+    "count": 8,
+    "features": [
+      "family:fillet:constant-radius-fillet",
+      "family:fillet:variable-radius-fillet",
+      "family:fillet:face-fillet",
+      "family:fillet:full-round-fillet",
+      "family:fillet:asymmetric-fillet",
+      "family:fillet:partial-edge-fillet",
+      "family:fillet:setback-corner",
+      "family:fillet:filletxpert"
+    ],
+    "family_dependencies": [
+      "family:extrude",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:holes",
+    "domain": "part",
+    "wave": "solid",
+    "count": 7,
+    "features": [
+      "family:holes:simple-hole",
+      "family:holes:hole-wizard",
+      "family:holes:advanced-hole",
+      "family:holes:hole-series",
+      "family:holes:thread",
+      "family:holes:cosmetic-thread",
+      "family:holes:stud-wizard"
+    ],
+    "family_dependencies": [
+      "family:selection",
+      "family:reference",
+      "family:sketchdimensions"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:loft",
+    "domain": "part",
+    "wave": "surface",
+    "count": 6,
+    "features": [
+      "family:loft:boss-base-loft",
+      "family:loft:cut-loft",
+      "family:loft:surface-loft",
+      "family:loft:thin-loft",
+      "family:loft:centerline-loft",
+      "family:loft:loft-to-point"
+    ],
+    "family_dependencies": [
+      "family:sketchsplines",
+      "family:sketch",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:pattern",
+    "domain": "part",
+    "wave": "solid",
+    "count": 8,
+    "features": [
+      "family:pattern:linear-pattern",
+      "family:pattern:circular-pattern",
+      "family:pattern:curve-driven-pattern",
+      "family:pattern:sketch-driven-pattern",
+      "family:pattern:table-driven-pattern",
+      "family:pattern:fill-pattern",
+      "family:pattern:variable-pattern",
+      "family:pattern:mirror-feature"
+    ],
+    "family_dependencies": [
+      "family:state",
+      "family:selection",
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:planes",
+    "domain": "part",
+    "wave": "foundation",
+    "count": 9,
+    "features": [
+      "family:planes:coincident-plane",
+      "family:planes:offset-plane",
+      "family:planes:mid-plane",
+      "family:planes:angled-plane",
+      "family:planes:parallel-plane",
+      "family:planes:perpendicular-plane",
+      "family:planes:tangent-plane",
+      "family:planes:projected-plane",
+      "family:planes:view-parallel-plane"
+    ],
+    "family_dependencies": [
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:prismatic",
+    "domain": "part",
+    "wave": "solid",
+    "count": 6,
+    "features": [
+      "family:prismatic:rib",
+      "family:prismatic:shell",
+      "family:prismatic:neutral-plane-draft",
+      "family:prismatic:parting-line-draft",
+      "family:prismatic:step-draft",
+      "family:prismatic:draftxpert"
+    ],
+    "family_dependencies": [
+      "family:extrude",
+      "family:selection",
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:reference",
+    "domain": "part",
+    "wave": "foundation",
+    "count": 7,
+    "features": [
+      "family:reference:reference-plane",
+      "family:reference:reference-axis",
+      "family:reference:reference-point",
+      "family:reference:coordinate-system",
+      "family:reference:center-of-mass-reference",
+      "family:reference:bounding-box",
+      "family:reference:mate-reference"
+    ],
+    "family_dependencies": [
+      "family:document",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:revolve",
+    "domain": "part",
+    "wave": "solid",
+    "count": 1,
+    "features": [
+      "family:revolve:surface-revolve"
+    ],
+    "family_dependencies": [
+      "family:sketch",
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:shapedeform",
+    "domain": "part",
+    "wave": "surface",
+    "count": 6,
+    "features": [
+      "family:shapedeform:dome",
+      "family:shapedeform:freeform",
+      "family:shapedeform:deform",
+      "family:shapedeform:indent",
+      "family:shapedeform:flex",
+      "family:shapedeform:wrap"
+    ],
+    "family_dependencies": [
+      "family:selection",
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sheetbase",
+    "domain": "sheetmetal",
+    "wave": "manufacturing",
+    "count": 6,
+    "features": [
+      "family:sheetbase:base-flange",
+      "family:sheetbase:tab",
+      "family:sheetbase:convert-to-sheet-metal",
+      "family:sheetbase:insert-bends",
+      "family:sheetbase:rip",
+      "family:sheetbase:sheet-metal-parameters"
+    ],
+    "family_dependencies": [
+      "family:sketch",
+      "family:selection",
+      "family:sketchdimensions"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sheetcorner",
+    "domain": "sheetmetal",
+    "wave": "manufacturing",
+    "count": 11,
+    "features": [
+      "family:sheetcorner:closed-corner",
+      "family:sheetcorner:welded-corner",
+      "family:sheetcorner:break-corner",
+      "family:sheetcorner:corner-trim",
+      "family:sheetcorner:corner-relief",
+      "family:sheetcorner:bend-notch",
+      "family:sheetcorner:sheet-metal-gusset",
+      "family:sheetcorner:forming-tool",
+      "family:sheetcorner:tab-and-slot",
+      "family:sheetcorner:normal-cut",
+      "family:sheetcorner:stamp"
+    ],
+    "family_dependencies": [
+      "family:sheetbase"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sheetflange",
+    "domain": "sheetmetal",
+    "wave": "manufacturing",
+    "count": 8,
+    "features": [
+      "family:sheetflange:edge-flange",
+      "family:sheetflange:miter-flange",
+      "family:sheetflange:swept-flange",
+      "family:sheetflange:lofted-bend",
+      "family:sheetflange:sketched-bend",
+      "family:sheetflange:hem",
+      "family:sheetflange:jog",
+      "family:sheetflange:cross-break"
+    ],
+    "family_dependencies": [
+      "family:sheetbase"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sheetflatten",
+    "domain": "sheetmetal",
+    "wave": "manufacturing",
+    "count": 8,
+    "features": [
+      "family:sheetflatten:unfold",
+      "family:sheetflatten:fold",
+      "family:sheetflatten:flat-pattern",
+      "family:sheetflatten:flatten",
+      "family:sheetflatten:no-bends",
+      "family:sheetflatten:bend-lines",
+      "family:sheetflatten:bend-notes",
+      "family:sheetflatten:flat-pattern-configuration"
+    ],
+    "family_dependencies": [
+      "family:sheetbase",
+      "family:sheetflange"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sketch",
+    "domain": "part",
+    "wave": "alpha",
+    "count": 9,
+    "features": [
+      "family:sketch:planar-sketch",
+      "family:sketch:three-dimensional-sketch",
+      "family:sketch:three-dimensional-sketch-on-plane",
+      "family:sketch:sketch-support",
+      "family:sketch:sketch-transform",
+      "family:sketch:closed-contour",
+      "family:sketch:open-contour",
+      "family:sketch:multiple-contours",
+      "family:sketch:construction-geometry"
+    ],
+    "family_dependencies": [
+      "family:reference",
+      "family:state"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sketchconics",
+    "domain": "part",
+    "wave": "alpha",
+    "count": 8,
+    "features": [
+      "family:sketchconics:perimeter-circle",
+      "family:sketchconics:centerpoint-arc",
+      "family:sketchconics:tangent-arc",
+      "family:sketchconics:three-point-arc",
+      "family:sketchconics:ellipse",
+      "family:sketchconics:partial-ellipse",
+      "family:sketchconics:parabola",
+      "family:sketchconics:conic"
+    ],
+    "family_dependencies": [
+      "family:sketch"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sketchdimensions",
+    "domain": "part",
+    "wave": "alpha",
+    "count": 7,
+    "features": [
+      "family:sketchdimensions:angular-dimension",
+      "family:sketchdimensions:radius-dimension",
+      "family:sketchdimensions:arc-length-dimension",
+      "family:sketchdimensions:ordinate-dimension",
+      "family:sketchdimensions:driven-reference-dimension",
+      "family:sketchdimensions:dimension-tolerance",
+      "family:sketchdimensions:linked-dimension"
+    ],
+    "family_dependencies": [
+      "family:sketchrelations"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sketchedit",
+    "domain": "part",
+    "wave": "solid",
+    "count": 19,
+    "features": [
+      "family:sketchedit:trim-entities",
+      "family:sketchedit:extend-entities",
+      "family:sketchedit:split-entities",
+      "family:sketchedit:sketch-fillet",
+      "family:sketchedit:sketch-chamfer",
+      "family:sketchedit:offset-entities",
+      "family:sketchedit:offset-on-surface",
+      "family:sketchedit:convert-entities",
+      "family:sketchedit:silhouette-entities",
+      "family:sketchedit:intersection-curve",
+      "family:sketchedit:face-curves",
+      "family:sketchedit:move-entities",
+      "family:sketchedit:copy-entities",
+      "family:sketchedit:rotate-entities",
+      "family:sketchedit:scale-entities",
+      "family:sketchedit:stretch-entities",
+      "family:sketchedit:replace-entity",
+      "family:sketchedit:segment-entities",
+      "family:sketchedit:make-path"
+    ],
+    "family_dependencies": [
+      "family:sketch"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sketchlines",
+    "domain": "part",
+    "wave": "alpha",
+    "count": 9,
+    "features": [
+      "family:sketchlines:line",
+      "family:sketchlines:centerline",
+      "family:sketchlines:midpoint-line",
+      "family:sketchlines:point",
+      "family:sketchlines:center-rectangle",
+      "family:sketchlines:three-point-corner-rectangle",
+      "family:sketchlines:three-point-center-rectangle",
+      "family:sketchlines:parallelogram",
+      "family:sketchlines:polygon"
+    ],
+    "family_dependencies": [
+      "family:sketch"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sketchpattern",
+    "domain": "part",
+    "wave": "solid",
+    "count": 8,
+    "features": [
+      "family:sketchpattern:linear-sketch-pattern",
+      "family:sketchpattern:circular-sketch-pattern",
+      "family:sketchpattern:mirror-entities",
+      "family:sketchpattern:dynamic-mirror",
+      "family:sketchpattern:sketch-block-definition",
+      "family:sketchpattern:sketch-block-instance",
+      "family:sketchpattern:sketch-text",
+      "family:sketchpattern:sketch-picture"
+    ],
+    "family_dependencies": [
+      "family:sketch"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sketchrelations",
+    "domain": "part",
+    "wave": "alpha",
+    "count": 16,
+    "features": [
+      "family:sketchrelations:coincident-relation",
+      "family:sketchrelations:horizontal-relation",
+      "family:sketchrelations:vertical-relation",
+      "family:sketchrelations:parallel-relation",
+      "family:sketchrelations:perpendicular-relation",
+      "family:sketchrelations:tangent-relation",
+      "family:sketchrelations:concentric-relation",
+      "family:sketchrelations:equal-relation",
+      "family:sketchrelations:collinear-relation",
+      "family:sketchrelations:midpoint-relation",
+      "family:sketchrelations:symmetric-relation",
+      "family:sketchrelations:fixed-relation",
+      "family:sketchrelations:pierce-relation",
+      "family:sketchrelations:normal-relation",
+      "family:sketchrelations:equal-curvature-relation",
+      "family:sketchrelations:along-axis-relation"
+    ],
+    "family_dependencies": [
+      "family:sketch",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sketchslots",
+    "domain": "part",
+    "wave": "solid",
+    "count": 4,
+    "features": [
+      "family:sketchslots:straight-slot",
+      "family:sketchslots:centerpoint-straight-slot",
+      "family:sketchslots:three-point-arc-slot",
+      "family:sketchslots:centerpoint-arc-slot"
+    ],
+    "family_dependencies": [
+      "family:sketch"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sketchsplines",
+    "domain": "part",
+    "wave": "surface",
+    "count": 6,
+    "features": [
+      "family:sketchsplines:spline",
+      "family:sketchsplines:style-spline",
+      "family:sketchsplines:spline-on-surface",
+      "family:sketchsplines:equation-driven-sketch-curve",
+      "family:sketchsplines:spline-handles",
+      "family:sketchsplines:spline-curvature-control"
+    ],
+    "family_dependencies": [
+      "family:sketch"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:surfaceedit",
+    "domain": "part",
+    "wave": "surface",
+    "count": 7,
+    "features": [
+      "family:surfaceedit:knit-surface",
+      "family:surfaceedit:extend-surface",
+      "family:surfaceedit:trim-surface",
+      "family:surfaceedit:mutual-trim",
+      "family:surfaceedit:untrim-surface",
+      "family:surfaceedit:surface-flatten",
+      "family:surfaceedit:parting-surface"
+    ],
+    "family_dependencies": [
+      "family:surfaces",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:surfaces",
+    "domain": "part",
+    "wave": "surface",
+    "count": 7,
+    "features": [
+      "family:surfaces:planar-surface",
+      "family:surfaces:offset-surface",
+      "family:surfaces:radiate-surface",
+      "family:surfaces:ruled-surface",
+      "family:surfaces:filled-surface",
+      "family:surfaces:mid-surface",
+      "family:surfaces:surface-from-mesh"
+    ],
+    "family_dependencies": [
+      "family:sketch",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:sweep",
+    "domain": "part",
+    "wave": "solid",
+    "count": 6,
+    "features": [
+      "family:sweep:boss-base-sweep",
+      "family:sweep:cut-sweep",
+      "family:sweep:surface-sweep",
+      "family:sweep:solid-profile-sweep",
+      "family:sweep:circular-profile-sweep",
+      "family:sweep:thin-sweep"
+    ],
+    "family_dependencies": [
+      "family:sketchsplines",
+      "family:sketch",
+      "family:reference"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  },
+  {
+    "bucket": "written_recipe_without_native_builder",
+    "family": "family:thicken",
+    "domain": "part",
+    "wave": "surface",
+    "count": 3,
+    "features": [
+      "family:thicken:thicken",
+      "family:thicken:thickened-cut",
+      "family:thicken:cut-with-surface"
+    ],
+    "family_dependencies": [
+      "family:surfaces",
+      "family:selection"
+    ],
+    "registered_modes": [],
+    "feature_dependency_overrides": {}
+  }
+]

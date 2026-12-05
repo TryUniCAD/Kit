@@ -216,6 +216,8 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
+  PR491ConflictRepair["PR491ConflictRepair: Integrate reserved recipe status planning with main"]
+  A08 --> PR491ConflictRepair
   PR472ConflictRepair["PR472ConflictRepair: Integrate selected extrusion dimension with current main"]
   A04 --> PR472ConflictRepair
   SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
