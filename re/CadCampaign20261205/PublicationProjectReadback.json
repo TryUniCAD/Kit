@@ -1,5 +1,5 @@
 {
-  "observed_at": "2026-12-05T11:08:37.633897+00:00",
+  "observed_at": "2026-12-05T11:12:14.103370+00:00",
   "project": "PVT_kwDOFJcHKs4BtfoK",
   "publication": {
     "PR": 508,
@@ -12,27 +12,73 @@
     "ReadyToMerge": false,
     "Remaining": "current-head CI/review and prerequisite PR476; full feature scope exits remain open"
   },
-  "delegated_child": {
-    "Id": "CadOffsetFaceStrict20261205",
-    "Owner": "jdharcourt",
-    "Agent": "Codex /root/offset_face_strict",
-    "Status": "In Progress",
-    "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
-    "Scope": "Strict checked projection of the existing positive planar top-face offset profile; baseline first; preserve edited ACT-tail refusal until explained",
-    "Branch": "feat/fusion-offset-face-strict-20261205",
-    "Dependencies": [
-      "CadCampaign20261205",
-      "existing measured selection proof",
-      "unused same-family holdouts before qualification"
-    ],
-    "Resource": "offline only; root owns all CAD/native/static-PC access",
-    "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
-    "DeliveryPR": null
-  },
+  "delegated_children": [
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/offset_face_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "Scope": "Strict checked projection of the existing positive planar top-face offset profile; baseline first; preserve edited ACT-tail refusal until explained",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "Dependencies": [
+        "CadCampaign20261205",
+        "existing measured selection proof",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access",
+      "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
+      "DeliveryPR": null
+    },
+    {
+      "Id": "CadHoleStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/hole_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "Scope": "Strict checked projection of the existing simple blind flat-tip hole, owned historical support face and nonassociative point, negative-Z drilling; baseline first",
+      "Branch": "feat/fusion-hole-strict-20261205",
+      "Dependencies": [
+        "CadCampaign20261205",
+        "existing BoundHole and axial geometry evidence",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access",
+      "Exit": "Strict public SDK/CLI projection with full historical intent, live parameters, current curved body and auxiliary/source verification; deterministic counterexample checks; edited ACT-tail refusal retained until explained",
+      "DeliveryPR": null
+    }
+  ],
   "feature_done_updates": 0,
   "stephen_item_updates": 0,
   "native_calls": 0,
   "items": [
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhMciHs",
+      "scope": {
+        "text": "fusion:api:adsk.fusion.HoleFeature"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "dispatch": {
+        "text": "PR508 draft https://github.com/TryUniCAD/Kit/pull/508 head f633b135; dependency PR476; root sole native resource owner; native dispatch fenced; zero full scopes complete; offline strict blind flat-tip hole projection delegated to Codex /root/hole_strict, CadHoleStrict20261205; existing BoundHole and axial evidence; no ACT-tail waiver; unused holdouts required"
+      },
+      "recorded": {
+        "text": "In Progress; PR508 draft with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
+      },
+      "content": {
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    },
     {
       "id": "PVTI_lADOFJcHKs4BtfoKzhMcihM",
       "scope": {

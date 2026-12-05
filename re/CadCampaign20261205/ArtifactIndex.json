@@ -112,8 +112,8 @@
     },
     {
       "file": "PublicationProjectReadback.json",
-      "sha256": "861e58d523ca2ee42c9b3c48e1cc1a6da02d22fe06d6ce6125f84667e9d7ae41",
-      "bytes": 4223
+      "sha256": "8ae8245815b3c148a9dcccd2e89abfbf4fd4e5cd5a64e38fe9a8cb3cd80988a4",
+      "bytes": 6263
     },
     {
       "file": "README.md",
@@ -122,8 +122,8 @@
     },
     {
       "file": "Register.json",
-      "sha256": "d3f53c40894c0a6ea5e9c426d16a8ab678f49a96e36954980ad31d2b7ff33613",
-      "bytes": 7549
+      "sha256": "c715059af5733be4dbad50ca484bdd0d5348ae89eca1995fd33a685a2d0476c0",
+      "bytes": 8508
     },
     {
       "file": "SemanticExitAudit.json",

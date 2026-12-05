@@ -144,6 +144,23 @@
       "Resource": "offline only; root owns all CAD/native/static-PC access",
       "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
       "DeliveryPR": null
+    },
+    {
+      "Id": "CadHoleStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/hole_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "Scope": "Strict checked projection of the existing simple blind flat-tip hole, owned historical support face and nonassociative point, negative-Z drilling; baseline first",
+      "Branch": "feat/fusion-hole-strict-20261205",
+      "Dependencies": [
+        "CadCampaign20261205",
+        "existing BoundHole and axial geometry evidence",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access",
+      "Exit": "Strict public SDK/CLI projection with full historical intent, live parameters, current curved body and auxiliary/source verification; deterministic counterexample checks; edited ACT-tail refusal retained until explained",
+      "DeliveryPR": null
     }
   ]
 }
