@@ -11,6 +11,39 @@ from NativeAcceptance.SolidWorksSemantics import MeasureSemantics
 from SolidWorksAvailability import HoldMutex, IsSolidWorksRunning, OracleMutex
 
 
+# swFileLoadWarning_e identifies document sharing contention in OpenDoc6.
+SharingViolationWarning = 4
+RepairRequiredError = 2097152
+
+
+class NativeSharingViolation(ValueError):
+    def __init__(self, source, load_errors, load_warnings):
+        super().__init__(
+            f"SOLIDWORKS OpenDoc6 sharing violation for {source} (load errors={load_errors}, warnings={load_warnings})"
+        )
+        self.source = source
+        self.load_errors = load_errors
+        self.load_warnings = load_warnings
+
+
+class NativeDesktopLoadFailure(ValueError):
+    def __init__(self, request, load_errors, load_warnings):
+        self.request = {
+            "source": request["source"], "source_sha256": request["source_sha256"],
+            "configuration": request.get("configuration"), "load_errors": load_errors,
+            "load_warnings": load_warnings,
+        }
+        super().__init__(f"SOLIDWORKS OpenDoc6 rejected the desktop verification input: {self.request}")
+
+
+class NativeDesktopReopenFailure(NativeDesktopLoadFailure):
+    pass
+
+
+class NativeCleanReopenFailure(NativeDesktopReopenFailure):
+    pass
+
+
 def MeasurePart(document, app):
     import pythoncom
     from win32com.client import VARIANT
@@ -53,20 +86,35 @@ def MeasurePart(document, app):
     return {"bodies": bodies, "features": features, "parameters": parameters, "sketches": sketches, "semantics": semantics, "configuration": str(document.ConfigurationManager.ActiveConfiguration.Name)}
 
 
-def MeasureSource(app, work, request):
+def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edit-", save_campaign=None, fresh_reopen=False):
     import pythoncom
     from win32com.client import VARIANT
 
     errors = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
     warnings = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
     document = app.OpenDoc6(str(work / request["source"]), 1, 3, request.get("configuration") or "", errors, warnings)
+    sharing_violation = retain_document and int(warnings.value) & SharingViolationWarning
     result = {"application": "solidworks", "build": str(Member(app, "RevisionNumber")), "load_errors": [int(errors.value)] if errors.value else [], "load_warnings": [int(warnings.value)] if warnings.value else [], "edits": []}
+    if retain_document and int(errors.value) & RepairRequiredError:
+        failure = NativeDesktopReopenFailure if fresh_reopen else NativeDesktopLoadFailure
+        raise failure(request, int(errors.value), int(warnings.value))
     if document is None:
+        if sharing_violation:
+            raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
+        if retain_document and fresh_reopen and request["role"] == "control":
+            failure = NativeCleanReopenFailure if errors.value == warnings.value == 0 else NativeDesktopReopenFailure
+            raise failure(request, int(errors.value), int(warnings.value))
+        if retain_document and request["role"] == "candidate" and (errors.value or warnings.value):
+            raise NativeDesktopLoadFailure(request, int(errors.value), int(warnings.value))
         raise ValueError(f"SOLIDWORKS could not open the candidate: {errors.value}")
     try:
+        if retain_document and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
+            raise ValueError("owned batch opened a different document")
+        if sharing_violation:
+            raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
         result["opened"] = MeasurePart(document, app)
         if errors.value or warnings.value & ~2 or not document.ForceRebuild3(False):
-            raise ValueError("SOLIDWORKS reported a load or rebuild problem")
+            raise ValueError(f"SOLIDWORKS load or rebuild failed (load errors={int(errors.value)}, warnings={int(warnings.value)})")
         result["rebuilt"] = MeasurePart(document, app)
         if any(item["health"] for item in result["rebuilt"]["features"]):
             raise ValueError("SOLIDWORKS feature tree contains a rebuild error or warning")
@@ -81,25 +129,46 @@ def MeasureSource(app, work, request):
                 handle = document.Parameter(parameter["name"])
                 original = float(handle.SystemValue)
                 value = original * 1.1 if abs(original) > 1e-12 else (0.1 if parameter["unit"] == "rad" else 0.001)
+                edit_failure = None
                 try:
                     handle.SystemValue = value
                     if not document.ForceRebuild3(False) or not math.isclose(float(handle.SystemValue), value, rel_tol=1e-9, abs_tol=1e-12):
                         raise ValueError("SOLIDWORKS driving edit was not applied or did not rebuild")
                     measured = MeasurePart(document, app)
-                    saved = work / f"edit-{index}.SLDPRT"
-                    if not document.Extension.SaveAs(str(saved), 0, 1, export_data, errors, warnings) or errors.value or warnings.value:
+                    saved = work / f"{edit_prefix}{index}.SLDPRT"
+                    save_status = None
+                    if save_campaign is not None:
+                        from EncoderRoundTrip.DesktopAuthorLock import save_desktop_edit
+
+                        save_status = save_desktop_edit(document, saved, save_campaign)
+                    elif not document.Extension.SaveAs(str(saved), 0, 1, export_data, errors, warnings) or errors.value or warnings.value:
                         raise ValueError("SOLIDWORKS could not save the edited candidate without warnings")
-                    if sum(path.stat().st_size for path in work.glob("edit-*.SLDPRT")) > 256 * 1024 * 1024:
+                    if sum(path.stat().st_size for path in work.glob(f"{edit_prefix}*.SLDPRT")) > 256 * 1024 * 1024:
                         raise ValueError("edited native output exceeds 256 MiB")
                     result["edits"].append({"parameter": parameter["name"], "original_value": original, "edited_value": value, "unit": parameter["unit"], "measured": measured, "saved": saved.name})
+                    if save_status is not None:
+                        result["edits"][-1]["save_status"] = save_status
+                except Exception as error:
+                    edit_failure = error
+                    raise
                 finally:
-                    handle.SystemValue = original
-                    if not document.ForceRebuild3(False):
-                        raise ValueError("SOLIDWORKS driving parameter restore did not rebuild")
+                    try:
+                        handle.SystemValue = original
+                        if not document.ForceRebuild3(False):
+                            raise ValueError("SOLIDWORKS driving parameter restore did not rebuild")
+                    except Exception as restore_error:
+                        if save_campaign is None or edit_failure is None:
+                            raise
+                        edit_failure.restore_failure = {
+                            "type": type(restore_error).__name__,
+                            "error": str(restore_error), "hresult": getattr(restore_error, "hresult", None),
+                        }
+                        edit_failure.add_note(f"Parameter restore also failed: {restore_error}")
                 result["edits"][-1]["restored"] = MeasurePart(document, app)
         return {**result, "status": "measured"}
     finally:
-        app.QuitDoc(str(Member(document, "GetTitle")))
+        if not retain_document:
+            app.QuitDoc(str(Member(document, "GetTitle")))
 
 
 def MainMeasure():

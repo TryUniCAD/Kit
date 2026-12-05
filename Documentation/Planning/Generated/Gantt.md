@@ -209,12 +209,17 @@ flowchart LR
   SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
   SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
   A14 --> SavedEditReaderRepair
+  DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
   CadCampaign20261204["CadCampaign20261204: Multi-family SOLIDWORKS and Fusion deterministic decoding campaign"]
   A14 --> CadCampaign20261204
   CadCampaignFusionBuilders["CadCampaignFusionBuilders: Eight selected Fusion capture builders and verifiers"]
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
+  SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
+  SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
+  DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
+  DecodingResearchCi --> DecodingPrCodeql
 ```
 
 Source gates and detailed child prerequisites remain binding.

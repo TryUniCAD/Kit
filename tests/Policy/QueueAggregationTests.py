@@ -64,7 +64,9 @@ def TestQueueGate(CheckName: str, Verdict: str, CaseMode: str) -> None:
         tuple(f" / shard-{Index}" for Index in (5, 6, 7, 8))
     )
     Passed = Verdict == "success" or (
-        OptionalShard and CaseMode == "queue" and Verdict == "skipped"
+        (OptionalShard or CheckName.startswith("Analyze "))
+        and CaseMode == "queue"
+        and Verdict == "skipped"
     )
     with Tempfile.TemporaryDirectory() as TempPath:
         ResultInfo = Subprocess.run(
