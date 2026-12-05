@@ -16,6 +16,7 @@ Conflict maintenance: T3 Code Codex /root on `fix/pr468-conflicts-20261205` inte
 `43175c80b7f2fe2c846f7b23a253607ecaaea519` into head `ca46f2a938fa9f62cb747be87ba2b544798dcebb`.
 Only generated planning outputs conflicted; source behavior and existing ownership are preserved.
 Native project synchronization remains unavailable without `read:project`; no native acceptance was rerun.
+Control-path repair: jdharcourt, T3 Code Codex `/root` on `fix/pr468-conflicts-20261205`, permits pause/stop draining after checkout revision drift while retaining plan-root/schema checks and strict resume/new-chunk pins. Three real Git/process integration checks passed locally without CAD; current-head CI, configured review and queue acceptance remain pending.
 
 Task `A08c-SolidWorksVerifyDispatch` is active and owned by the reader
 verification swarm on `codex/solidworks-native-com-accessors`.
