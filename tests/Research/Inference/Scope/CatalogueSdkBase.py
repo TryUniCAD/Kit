@@ -11,8 +11,10 @@ KBaselineRev = "024a053702ec3cbeb8a2f10a6baa28fef8f81148"
 
 
 # source transport and sdk comparison must agree on every baseline byte before claiming a repair
-def StageBaseline(RepoRoot: FilePath, TargetRoot: FilePath) -> None:
-    SourceFiles = ReadSdkBlobs(RepoRoot, KBaselineRev)
+def StageBaseline(
+    RepoRoot: FilePath, TargetRoot: FilePath, *, Revision: str = KBaselineRev
+) -> None:
+    SourceFiles = ReadSdkBlobs(RepoRoot, Revision)
     TargetRoot.mkdir()
     SourcePins: dict[str, str] = {}
     for Relative, Content in SourceFiles.items():
@@ -24,7 +26,7 @@ def StageBaseline(RepoRoot: FilePath, TargetRoot: FilePath) -> None:
     _ = (TargetRoot / ".SdkBaseline.json").write_text(
         EncodeJson(
             {
-                "revision": KBaselineRev,
+                "revision": Revision,
                 "transport": "git tree and verified blobs",
                 "files": SourcePins,
             }

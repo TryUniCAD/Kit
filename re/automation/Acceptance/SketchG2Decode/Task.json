@@ -1,0 +1,41 @@
+{
+  "scope": "A08c-SketchG2",
+  "owner": "/root/resume_native/diagnose_cf3_native",
+  "status": "checking",
+  "baseline_revision": "fef053f7d7ff3f09fb457c9d734ae4b937fe6042",
+  "scope_description": "Prove the shared positive sgSketch val_g2 field grammar against pinned non-scale controls and exact-host loader authority without relaxing strict unsupported guards",
+  "dependencies": [
+    "PR497 reader baseline",
+    "native producer 3ccf169f7d94b8e9d2556c1e855678ab46a86d8f",
+    "A08c-ScaleBodyDecode separately owns moScale suffix"
+  ],
+  "delivery_pr": null,
+  "exit_condition": "Loader-proven bounded grammar, authentic training and held-out controls, strict unsupported negative controls and full-output preservation through real reader process boundaries; no portable qualification claim",
+  "native_oracle_owner": "/root/resume_native",
+  "scratch": "D:/KitRuns/Pending14Decoder20261205",
+  "publication": "not requested",
+  "next_blocker": "Delivery PR/current-head gates pending; unrelated feature grammars including Fillet_c and all portable qualification remain unfinished",
+  "actual_verification": {
+    "training_complete_distance_records": 2,
+    "research_overrides": false,
+    "heldout_complete_distance_records": 2,
+    "circle_controls_parsed": 2,
+    "receipt": "D:/KitRuns/Pending14Decoder20261205/PointDistanceProduction01.Receipt.json",
+    "whole_fillet_graphs": "strictly refused at next unknown reference handle",
+    "exit_code": 0,
+    "seconds": 2.6641973,
+    "portable_qualification": false
+  },
+  "preservation_proof": {
+    "point_records": 92,
+    "genuine_unknown_controls": 2,
+    "archives": 64,
+    "receipt_sha256": "f15967b003f2b57472429c50389f23d8f48db6448e9aae50b88dec919b22446a",
+    "native_executed": false,
+    "strict_refusals": 6,
+    "public_documents_byte_identical": 64,
+    "originals_unchanged": true,
+    "reference_handles": 92,
+    "typed_progress": 46
+  }
+}
