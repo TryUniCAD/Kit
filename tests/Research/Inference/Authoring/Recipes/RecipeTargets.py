@@ -8,6 +8,7 @@
 
 # independent catalogue identities prevent registry expansion from silently broadening executable coverage
 KRecipeTargets = {
+    "chamfer-angle-distance": "family:chamfer:angle-distance-chamfer",
     "fillet-constant": "family:fillet:constant-radius-fillet",
     "extrude-two-direction": "family:extrude:two-direction-extrude",
     "extrude-midplane": "family:extrude:midplane-extrude",

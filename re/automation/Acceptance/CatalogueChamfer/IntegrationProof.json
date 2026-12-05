@@ -1,0 +1,68 @@
+{
+  "exit_code": 0,
+  "passed": 94,
+  "elapsed_seconds": 135.69,
+  "base_revision": "f91ee72f2e2eb3576ee28957d1f320ac93016c0b",
+  "command": "uv run --locked --no-sync --project C:/Users/jdhar/Desktop/Kit-main python -m pytest tests/Research/Inference/Authoring/Recipes/CompileProcessTests.py tests/Research/Inference/Authoring/Recipes/RegistryProcessTests.py tests/Research/Inference/Authoring/Recipes/ProgramRosterTests.py tests/Research/Inference/Authoring/Recipes/RecipePlanTests.py tests/Research/Inference/Authoring/Recipes/Chamfer/CompilerTests.py tests/Research/Inference/Authoring/Recipes/Fillet/SelectorTests.py -q --basetemp C:/Users/jdhar/Desktop/Kit-main/.rescratch/CatalogueChamfer20261205/Integration",
+  "native_launched": false,
+  "decoder_executed": false,
+  "sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "ca434c2002d703991dca3fa21c91dc391a27786b295c46a2734b7c43e0291937"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "366c389773cca6b473919c3ecaf646a2628ac68c928485b60dde540e70e81c2e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "1644fb1f1be0c79670f324e28f7b7bea39bab24b3376626fbb545e7c35143baf"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedChamfer.py",
+      "sha256": "7f23fcb496ecfc1f4c59d2afd12eb290c254e42211d62ee9853d2b1df4267773"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "4e020e4115f832848ce4b582577dc2af94ab9120d992f01ec6fce09aea074046"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckChamfer.py",
+      "sha256": "a433c15f7ad36de1b3733bd780a3af9a5621ef93f2866f245b807c969b6e7a1d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "sha256": "16ffdd1c8605d9e4c39a1041bf7e4bc29dbb5ccb2072228e29ae740c6666a539"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "596eb689504506346f21e6079ed441ea9c6facad190b907f34f3c714440ecca5"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "sha256": "7be3512015839bdb5723da29253bb11cbd7169e8fe87b0d026eb77943af49963"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "8682df25103f71783d56e1f8f83cb9f26e9d022f78fbad8d77a9f9637c0b2fb2"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs",
+      "sha256": "a32f1f59b61b6e2ee0fb4e0c33d1594550bc421a239bec700a0f87f0484d9212"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "bf419bb123ff8ad1ea3a8a30bab357a8e6930281878d3393a4047e6c3a1f2945"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "1bc4ba6306507fe2aa351d5ed41b4077899e3e687d8c996156ecfe7ec9989aeb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "a45839ad73e98b9bbb0e4b2969c5df153d2295246e00daa3b7ac80a1a5b46ce9"
+    }
+  ],
+  "compatibility_scope": "existing fillet/legacy compiler, edit/variant, mode routing and semantic selector contracts; not new native chamfer or whole-runtime qualification"
+}

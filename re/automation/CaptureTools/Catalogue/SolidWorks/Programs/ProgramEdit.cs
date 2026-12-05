@@ -20,6 +20,7 @@ public sealed partial class SolidWorksCapture
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         var Fillet=Definition as ISimpleFilletFeatureData2;
+        if(FieldName=="distance_mm" && Definition is IChamferFeatureData2) return ((IChamferFeatureData2)Definition).GetEdgeChamferDistance(0)*1000;
         if(FieldName=="radius_mm" && Fillet!=null) return Fillet.DefaultRadius*1000;
         if(FieldName=="offset_mm" && Extrude!=null) return Extrude.FromOffsetDistance*1000*((Extrude.FromOffsetReverse^FrameFlip)?-1:1);
         if(FieldName=="depth1_mm" && Extrude!=null) return Extrude.GetDepth(true)*1000;
@@ -38,7 +39,7 @@ public sealed partial class SolidWorksCapture
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
         var Binding=MapValue(MapValue(Program["bindings"])[Parameter]);
-        bool FrameFlip=TextValue(MapValue(Program["operation"]),"kind")!="fillet" && IsFrameFlip(Document);
+        bool FrameFlip=!IsEdgeProgram(Program) && IsFrameFlip(Document);
         string OwnerName=TextValue(Binding,"owner"), FieldName=TextValue(Binding,"field").Split('.').Last();
         var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
         var Definition=Feature.GetDefinition();
@@ -68,6 +69,17 @@ public sealed partial class SolidWorksCapture
                 Access=false;
                 Check(Modified,"Modify typed revolution owner");
             } finally { if(Access) Revolve.ReleaseSelectionAccess(); }
+        } else if(Definition is IChamferFeatureData2 && Feature.GetTypeName2()=="Chamfer") {
+            Check(FieldName=="distance_mm" && Value>=.5 && Value<=5,"Chamfer edit is outside the bounded distance domain");
+            var Chamfer=(IChamferFeatureData2)Definition;
+            Check(Chamfer.AccessSelections(Document,null),"Access editable angle-distance chamfer owner");
+            bool Access=true;
+            try {
+                Chamfer.SetEdgeChamferDistance(0,Value*.001);
+                bool Modified=Feature.ModifyDefinition(Definition,Document,null);
+                Access=false;
+                Check(Modified,"Modify typed angle-distance chamfer owner");
+            } finally { if(Access) Chamfer.ReleaseSelectionAccess(); }
         } else if(Definition is ISimpleFilletFeatureData2) {
             Check(FieldName=="radius_mm" && Value>=.5 && Value<=5,"Fillet edit is outside the bounded radius domain");
             var Fillet=(ISimpleFilletFeatureData2)Definition;

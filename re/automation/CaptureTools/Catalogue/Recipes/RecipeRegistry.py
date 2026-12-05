@@ -8,6 +8,25 @@
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
 KRecipeBuilders = {
+    "chamfer-angle-distance": {
+        "applications": ("solidworks",),
+        "modes": ("qualification",),
+        "profile": "rectangle",
+        "operation": "chamfer",
+        "extent": "edge",
+        "effect": "removes",
+        "seed": "block",
+        "defaults": {"distance_mm": 2},
+        "units": {"distance_mm": "mm"},
+        "domains": {"distance_mm": (0.5, 5)},
+        "native_fields": {"distance_mm": ("RecipeFeature", "operation.distance_mm")},
+        "basis": ("XY",),
+        "direction": (1,),
+        "supported_variants": ("units-inch",),
+        "unsupported_variants": (),
+        "written_edit": ("distance_mm", 3),
+        "written_recipe_sha256": "174c43354f35cc2f876f9c3ec14a522b1df7f491552b31c2b54d6c118a2b57a2",
+    },
     "fillet-constant": {
         "applications": ("solidworks",),
         "modes": ("qualification",),
