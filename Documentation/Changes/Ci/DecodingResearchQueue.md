@@ -55,3 +55,7 @@ No live speed measurement or successful research-only queue candidate is claimed
 Historical manual audits load secret-scanner controls from the exact executing
 workflow revision, independently of the older audited checkout. Both positive
 and negative controls still run before the full history scan.
+
+The secret scanner's positive control uses a deterministic synthetic token body
+rather than an alphabet sequence that upstream rules intentionally allowlist.
+The control still requires detection exit 23 and never prints unredacted data.

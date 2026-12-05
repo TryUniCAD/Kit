@@ -141,7 +141,8 @@ jobs:
           ConfigPath=$(mktemp "${RUNNER_TEMP}/ResearchSecrets.XXXXXX")
           git show "${HarnessSha}:.github/scripts/Research/ResearchSecrets.toml" > "$ConfigPath"
           printf 'ordinary research text\n' | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner
-          if printf 'ghp_%s\n' '0123456789abcdefghijklmnopqrstuvwxyz' | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner --exit-code 23; then
+          ControlValue=$(printf '%s' 'kit research scanner detection control' | sha256sum | cut -c1-36)
+          if printf 'ghp_%s\n' "$ControlValue" | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner --exit-code 23; then
             echo "::error::The research secret scan failed its detection control"
             exit 1
           else
