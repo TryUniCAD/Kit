@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "task_id": "CadCampaign20261204",
+  "status": "in_progress",
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "capture_mode": "discovery",
+  "runtime_exit_status": 1,
+  "runtime_started_utc": "2026-12-04T16:15:56.905676+00:00",
+  "runtime_finished_utc": "2026-12-04T16:47:48.707302+00:00",
+  "terminal_observed_utc": "2026-12-04T16:49:23.809503+00:00",
+  "desktop_readback_sha256": "3e8f5f4f4d642810e9d5a64b00a2fcfe00066911d44defe9d2e60b2daeaffe07",
+  "desktop_session_id": 4,
+  "authorized_desktop_actor": true,
+  "native_calls_by_terminal_probe": 0,
+  "oracle_mutex_free_at_readback": true,
+  "solidworks_processes_at_readback": [],
+  "controller_states": {
+    "failed": 2,
+    "completed": 31,
+    "waiting_evidence": 27
+  },
+  "supervisor_failures": [],
+  "configured_native_capacity": 1,
+  "configured_offline_capacity": 4,
+  "observed_concurrent_workers": 5,
+  "planned_discovery_cases": 55,
+  "physically_captured_discovery_cases": 31,
+  "accepted_native_cases": 28,
+  "native_withheld_cases": 3,
+  "historically_mutex_blocked_cases": 24,
+  "native_saved_archives": 289,
+  "independently_verified_archives": 268,
+  "deterministic_unresolved_decoded_archives": 268,
+  "portable_complete_files": 0,
+  "fully_decoded_features": 0,
+  "new_confirmed_decoder_rules": 0,
+  "accepted_cases_by_recipe": {
+    "extrude-offset-start": 8,
+    "extrude-midplane": 5,
+    "extrude-two-direction": 3,
+    "extrude-thin": 4,
+    "P01": 2,
+    "P04": 6
+  },
+  "native_withheld_samples": [
+    "solidworks:722504e62e09069c",
+    "solidworks:92f2009d8c74f342",
+    "solidworks:d32dc6a5ef970c6f"
+  ],
+  "sample_states": {
+    "failed": 27,
+    "decode_unresolved": 28
+  },
+  "samples": {
+    "solidworks:0984c28632171204": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:f717fcd9cd46aeb309e779203c0e8a9b8340d4ceb4f42834a8af5deead0b2a79"
+    },
+    "solidworks:0ab2893ae7bcf8b2": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:56064a7e0000472f863db7c69f54a1c6282f8ce25cada696d459a989d6ec760a"
+    },
+    "solidworks:10c31abb35e18b46": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:05d39ba1e3231cfdff446f22a5af02ce545410775a2dc20801f4e332d883829a"
+    },
+    "solidworks:1b5f361abe29954d": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:70c4e727667fec3acea0fef4dee96a1cc3cbe00031969e9bfd537c789ce515ae"
+    },
+    "solidworks:1f49f546d9c913f2": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:e2d6103d383c3f824dbb8405eb7e0d2cee3993c5878fcc70712ad6de485a7557"
+    },
+    "solidworks:21d19929ee4e80ae": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:04db587c41ba5061665aeecbad727f47703ad432300eae4a2014fbfb77e00408"
+    },
+    "solidworks:23b0523dde429f45": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:cf7309b4b012a6cce4767e34484db6b8a931a152675f8015adaa3b18c82b6d61"
+    },
+    "solidworks:26691579cdee48dd": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:9c064d95f90cb33c70c7e0d7be1d155ca7ebd9da6a0c2a5d3017bc8fa9cdef83"
+    },
+    "solidworks:29c1e59beb3cb368": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:9f65c826b6da49877dfe7178ca9ebbd8e5ba731006e75ee19a03cbe2aeca1e9c"
+    },
+    "solidworks:31c46a41ba546c5d": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:bc8f09219b83fbcb9396cd34c7627d2ea00dfe36af9eb0faf90cb3c0913cde98"
+    },
+    "solidworks:323392d6cd6c9a06": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:46ebc57e8cb5df35fd845df913c1a444b6b9723e3b3284ebba908e5684728190"
+    },
+    "solidworks:37759177a2d28c00": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "decode_job": "catalogue-decode:f5ddc39fb66597cafc2408481085b137e2a52c81c70c0816d2b81e7d6b574cd2"
+    },
+    "solidworks:3a3ae50c3dbb082e": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:483ca36861ba808253646fd8bb38d93423115ee6a7f950a819231c17f44970ea"
+    },
+    "solidworks:3bed6098d38e33d2": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:ccb318d616cb304dda6da8352e9416fe78521450186d611ecd61158a3590bbc7"
+    },
+    "solidworks:3fdd594bd6883794": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:70dc4f8e4cda3bdd948dcba03970088bf53cecc2fa24c2fe5677e3f3297edd0c"
+    },
+    "solidworks:4057cc168d35f6af": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:f5efbdfd4748f0164d263fe72518211d9163eba4536f5e2205f55b89cdcdc231"
+    },
+    "solidworks:4152f586cb425a76": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:c37975c7b8c61838c50c104cc786a3e92f50fe8bc8534154522ada89551b69f7"
+    },
+    "solidworks:447ce5f82f259f3c": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:5f0c70e5f2fa91663dad1c3fc76cd7a5a78413ed657e5073b719dd95b1e8e4e6"
+    },
+    "solidworks:4c7a5dab72a91f21": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:baab9707aa3a60f87941fecba730ddd3378e7345603633ffd9ec0a83283f73f7"
+    },
+    "solidworks:4cfc7712b66cef6a": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:b8a5dbbf624fc7d8934cb38aba68a35fceefec2e6339f34463247169d8ea6697"
+    },
+    "solidworks:5254838a6c10fafc": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:dcf72428ee11bc2a9a9b85046b8174ddb08bea1c504878428d6625479afc5335"
+    },
+    "solidworks:5401f0cf1aa6fbfc": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:9c06f97660c95c7ed35d56b042daa6205acf71e55a23c85c2064ab15ab41406c"
+    },
+    "solidworks:551d939f6f9014fb": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:87841f32a661ae3177886393999fcc3645159d059246a27f5459b9a7fd5bd6f9"
+    },
+    "solidworks:56de48ad2967be6c": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "decode_job": "catalogue-decode:c4c34fbbf057db84f4aea9287b848b0e28fc46bb535480d84a3f3f7f92e35605"
+    },
+    "solidworks:5d0b80ef43ed604f": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:f33a60244c1d7864f3f7bd7b377bcaf7eb5476a9111e7b068ac720862f2dc374"
+    },
+    "solidworks:5fe270da60a6b544": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:ff9fd91b4e100f79994d5d66138daa9cd9362851c1de49c1717b61779c746c91"
+    },
+    "solidworks:604fcffa3f9b123d": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:1c6035fe70508f8f647d6add70aa730a416ac83ff0cc728bbac948145cab389e"
+    },
+    "solidworks:65d2096fda0bd006": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:327945ab7ad1c5472ef8c42dab2603e6d0341dc19c0247b462502f0dce9f051d"
+    },
+    "solidworks:668d70211145fa79": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:025d2c960eafcdd3c0c9abea57d135fd5ea45d26acedf8de771416d750268c96"
+    },
+    "solidworks:6ffa3bcd35ce772b": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:4dc2df7b70eebaacb3f4251dcf78105baa926d24cd7e2f261183061808061bce"
+    },
+    "solidworks:71a85157bb787e35": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:f514b6a9e23f89a624e7f9d1b08d41ecbd6f3eabc3979ccc92d66e7b2aa559ee"
+    },
+    "solidworks:722504e62e09069c": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": "SOLIDWORKS native profile region or area differs",
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:628caa6b639b4288a8f2013cc7984caa00c923df3e12468a4413575911449f4b"
+    },
+    "solidworks:795545da0bea7649": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:f5fec037683b4bf6328bef3c0b7b7704252f39b8a76094deb711ec4a75ccc85a"
+    },
+    "solidworks:8347c7e8bd162c85": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:e08e1a1143c1df8ea2c4022a0ef011a3fbfd2159aa8aaaec6a6d62c5513df0d6"
+    },
+    "solidworks:847132a2b95fc10a": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:8bceb3858737ec2763bf2dcd6d6119a3777c28e7e4ccfe1a4de7e5120dbc5bc2"
+    },
+    "solidworks:84f5d10f616ce1b6": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "decode_job": "catalogue-decode:bd4b8f9e1f6e918723d070d29498f65de963715b81ef39085118c6ca614c6fe3"
+    },
+    "solidworks:8b271a245bd6fe3a": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:2d454623747770c59e7853672e31628f413d44416ff1b82cdcc9dba59c06738c"
+    },
+    "solidworks:8df10e702040753a": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:06e7e0d8f8b8ca1809f514141740617f1895f2cb40747fbdcc63f2101e039fb6"
+    },
+    "solidworks:92f2009d8c74f342": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": "SOLIDWORKS native profile region or area differs",
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:6a985476f72225fcd5247d923128bffe76c97aaa9f4c59da979c7f2f1b0224df"
+    },
+    "solidworks:a1fe7309977004dd": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:a537daa9a2d196362aef1bf7bc65a7139345dd74732c0e58bf0da1e419235512"
+    },
+    "solidworks:a2db5b018581a372": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:047faa21e4adf272ebb45995c4541adb1d167c2d2d84e42299af35b7edb3e155"
+    },
+    "solidworks:ab6ba4a6aa7dc8ad": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:3b3e6d474857d53764b4c79c4600bbbea27f21f49ee8f490428ab2d757be222e"
+    },
+    "solidworks:ac5f237d91117398": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:3f728be80593e7fb13c1e4bf613152f3768c92265a3dc1bc51649c3854c5e471"
+    },
+    "solidworks:afa11fb56aa25494": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:934fc8ccb97ca2095c3abd85905002fa3ae75e024e6f5c84beda39d991e80b6f"
+    },
+    "solidworks:b66546d7d8801411": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:54af818fea6acf359aa0b5a207d5c5329b176c7921eb549975e8992b9588e987"
+    },
+    "solidworks:b835365b8e2a841b": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:5876e6d3ebfd4941fac57aa7399df9d1ce7471fd8ac69ced2b32480baf800b2c"
+    },
+    "solidworks:bfc4828fb358f49c": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:c2314f3a54e95c96683243dfa55b4d601bb096bb4d89f28db3484c3580f7800d"
+    },
+    "solidworks:c9d456049fe136d5": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "decode_job": "catalogue-decode:c70e35d4ceea5d49f1130307ed6cc5ba6317855776eed08ff91d636c56547b46"
+    },
+    "solidworks:d0ec94f529c87723": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103",
+      "decode_job": "catalogue-decode:09da354bf5d1356ed5885e80ca2d29902afb5915e6a8227c117671c74d2c7fd1"
+    },
+    "solidworks:d32dc6a5ef970c6f": {
+      "status": "failed",
+      "native_verified": false,
+      "native_rejection": "SOLIDWORKS native profile region or area differs",
+      "capture_job": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103",
+      "decode_job": "catalogue-decode:817f7451f1264a317e960f48ad215835425c7a0aca733b3363903cdff5738226"
+    },
+    "solidworks:d51c3ea7384f8b5c": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103",
+      "decode_job": "catalogue-decode:f18183d677463c27275c66e7b4ba1f7f2d77bb4d0454321d1d5ead45efad30aa"
+    },
+    "solidworks:eacd375d8c7ce988": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103",
+      "decode_job": "catalogue-decode:696ed884cc35bfc77f451d731169b43947f98f61e4012cd060f77c622e5ffaf2"
+    },
+    "solidworks:f1aacb048cf5c2cc": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103",
+      "decode_job": "catalogue-decode:1a64608fa426e2da4cd885fb57de88629ff7f53a74f82ff2a23fdd69ca85419e"
+    },
+    "solidworks:f5e483af7165a77b": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103",
+      "decode_job": "catalogue-decode:c85d14027a69043cac09d44f3ba6d17f94712e16cc8b0b74987520bcbb1e8541"
+    },
+    "solidworks:f74aeddc4467d638": {
+      "status": "decode_unresolved",
+      "native_verified": true,
+      "native_rejection": null,
+      "capture_job": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103",
+      "decode_job": "catalogue-decode:cbce9333a64adbdc781294329de2f175349a1426ad607c5982dddca616cbb1ed"
+    }
+  },
+  "open_prs": [],
+  "native_resource_handoff": "returned to root after this observed terminal readback; mutex availability is point-in-time evidence",
+  "remaining": [
+    "Preserve exhausted jobs and all six original mutex-refusal attempts; repair busy-oracle outcome classification and use a supported source-bound recovery intake for the 24 unmeasured cases",
+    "Investigate face-supported profile region geometry; all three up-to cases remain withheld by the one-region verifier assumption until qualified repair",
+    "Resolve native-only records, retained bytes, direction/frame/operation evidence and uninterpreted native codes; deterministic parsing is not portable semantic completion",
+    "Keep qualification, reserved holdouts, writing and native conversion acceptance open; do not mark parent or features Done",
+    "Root owns native project/register synchronization and source repairs; no qualification/holdout jobs or PR were opened by this worker"
+  ],
+  "evidence": [
+    "Batch1Verification.json",
+    "Batch2Verification.json",
+    "Batch3Verification.json",
+    "Batch1DecodeSummary.json",
+    "Batch2DecodeSummary.json",
+    "Batch3DecodeSummary.json",
+    "HistoricalFailures.json",
+    "HistoricalRefusalIndex.json",
+    "UpToProfileRefusal.json",
+    "SupportedRpcRetry.json",
+    "ObserverMemoryRecovery.json"
+  ]
+}

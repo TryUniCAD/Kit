@@ -1,0 +1,11 @@
+{
+  "status": "all_native_stopped_pending_evidenced_environment_or_lifetime_repair",
+  "native_capture_verified_by_diagnostics": false,
+  "fully_decoded_features": 0,
+  "conclusion": "Both accepted a56 and immutable old0153 measured healthy before/after controls but required forced owned cleanup; cause is unresolved",
+  "source_specific_cause_proven": false,
+  "no_more_native_authorized": true,
+  "holdout_native_cases": 0,
+  "unrelated_processes_changed": false,
+  "historical_ledgers_reset": false
+}

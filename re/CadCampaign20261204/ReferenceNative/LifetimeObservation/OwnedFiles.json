@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "stage": "two_source_observation_implementation_pending_root_commit_canonical_replay_and_native_qualification",
+  "supersedes_for_source_only": "a56f004f6bc805760d1886fa34819861062dfddc; historical evidence unchanged",
+  "files": {
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Contract.json": {
+      "sha256": "32b3f2a8cb724f3bb2b8b8c3bf2c519bb738801e3c830cc8ecc81c7bddcca5e9",
+      "size_bytes": 3315
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/BeforeBindingOwner.cs": {
+      "sha256": "0e6983daaf38f2f929ac3f4e35c49e090a9d718a0800a82db1ca657dbf0507ae",
+      "size_bytes": 21723
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/BindingGuardException.json": {
+      "sha256": "41cb6658155e9eb9e7b8e757f45fde4b5298646a54fb43201c724d4e5a52bedb",
+      "size_bytes": 378
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/BindingRepairChecks.json": {
+      "sha256": "8f145585898563b2652e6efcc6ee0f55adda9298af259ba7459c4ef0b57ddb09",
+      "size_bytes": 2281
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/CanonicalSourceGuardRefusal.json": {
+      "sha256": "3885666c0cb5821ab4d6b913ada89a86aea436f813e90f8c8bd36ec37d09f470",
+      "size_bytes": 701
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/ExplicitDefaultBindingRefusal.json": {
+      "sha256": "71718766b1fcb96f569236f580efdc147f36744f2a0b3e3cb40a8ae28b924d7d",
+      "size_bytes": 587
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/InitialInspectLifetime.ps1": {
+      "sha256": "1b60ec36a473b41ed47ce212530d8c1c4086ef68c598dff714ddce40c2966a1b",
+      "size_bytes": 8410
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/InitialWindowsProcessChecks.json": {
+      "sha256": "433e42f4ac040389e97e29200b5e7b0611d36c45465ee6fcc5474b37cbab4f61",
+      "size_bytes": 1992
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/SourceStageComparison.json": {
+      "sha256": "904ab3271c5b921e32bec53e86ed705ed5124fb7b37c0c117b8e4d2fbb965258",
+      "size_bytes": 587
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Handoff.md": {
+      "sha256": "3071e836afab2785636a82cc50ddf0f417af45689ca619ae4a391197339cc496",
+      "size_bytes": 3998
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/InspectLifetime.ps1": {
+      "sha256": "21bd4dbfd8507f0ee0a7c342a6e17e5ece496829e1ba2383468afdfc419fdc05",
+      "size_bytes": 11462
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Register.json": {
+      "sha256": "1e14a790a2e5ab0b1c5ff16b63e21ef69b4286dbec1d0b1fe9700076623c6d63",
+      "size_bytes": 1674
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/SourcePins.json": {
+      "sha256": "8d5c4d59920203c40a7a52e6b4f5f608f2b6578d5264d6673bb1bbfff24756a7",
+      "size_bytes": 9990
+    },
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs": {
+      "sha256": "6feecdfc5c56aabac0b3f4b32a650ad1a66ca473f7273f5a02c37cef0e52c071",
+      "size_bytes": 21740
+    },
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.ps1": {
+      "sha256": "ccf73aae3dd6cc2e135c80c16c4c4df7ed98ed9ab66e809d1cf7f993de5f4019",
+      "size_bytes": 14680
+    },
+    "Documentation/Changes/Research/Capture/SolidworksReferenceLifetimeObservation.md": {
+      "sha256": "8d70bcd3600f07adfc9b83ba59f5e612cbd1c5ae31c1fa335ea1c752b3daf6db",
+      "size_bytes": 3346
+    },
+    "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/LifetimeWaitDoesNotBoundComCalls.md": {
+      "sha256": "ee9455fdacfef8f366f7e5c00217be084299a141385ca970e3a8acca2f2da9b2",
+      "size_bytes": 1248
+    },
+    "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/PowerShellNullStringBecomesEmpty.md": {
+      "sha256": "26fce16751f5adb5c95ebd4b8f99a6e09f4d734b03113ce6ac7a5049bccd2639",
+      "size_bytes": 1078
+    }
+  },
+  "verification": {
+    "json_and_relative_links": true,
+    "all28_source_pins_match": true,
+    "windows_parser_and_compile": true,
+    "explicit_public_entry_binding": true,
+    "actual_ordinary_children": 2,
+    "additional_children_after_repair": 0,
+    "cad_api_calls": 0,
+    "cad_processes_launched": 0,
+    "native_lifecycle_qualified": false,
+    "canonical_source_guard": "requires root committed candidate"
+  }
+}

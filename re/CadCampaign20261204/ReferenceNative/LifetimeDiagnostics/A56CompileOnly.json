@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_revision": "a56f004f6bc805760d1886fa34819861062dfddc",
+  "started_utc": "2026-12-04T19:56:19.942087+00:00",
+  "finished_utc": "2026-12-04T19:56:23.422594+00:00",
+  "exit_code": 0,
+  "stdout": "Compiled trusted reference collector without starting a CAD application\n",
+  "stderr": "",
+  "actor_user": "jdhar",
+  "actor_session": 4,
+  "native_calls": 0,
+  "source_pin_count": 28,
+  "all28_pins_match_local_git": true,
+  "source_receipt_sha256": "d383114c4611666b6f28ba43a11bc60a8d56645153b744bcbe39c4cdb97db14b"
+}

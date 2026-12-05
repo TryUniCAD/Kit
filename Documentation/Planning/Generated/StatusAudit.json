@@ -87,8 +87,19 @@
     260,
     261,
     262,
-    464,
-    466
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -631,6 +642,481 @@
       "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
       "TaskId": "Replay20261204",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:sketchlines:corner-rectangle",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "365ba3be9b9420572fad9895c472ecdbf9f74a50",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:diameter-dimension",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "501af185c4a3a3d8ab0086caa4307baf06a88760",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:thin-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "9e8d2368d8419ac645847c5758e5870c33c091d6",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:two-direction-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "a7cf9be554b10c9ceb6d42e7b9f44c0308c6671d",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:midplane-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:offset-start-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:revolve:cut-revolve",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:revolve:two-direction-revolve",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:revolve:midplane-revolve",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "448a1ee69fabe65381ed06aceba7dd6535948db0",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "8e22f606e144e3080d89c8b58946cf3eb101363d",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:reference-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:reference-point",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:coordinate-system",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:center-of-mass-reference",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:bounding-box",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:mate-reference",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:coincident-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:offset-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json"
+        },
+        "decode": {
+          "Status": "checking",
+          "Revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:mid-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:angled-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:parallel-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:perpendicular-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:tangent-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:projected-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:view-parallel-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

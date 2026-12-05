@@ -1,0 +1,29 @@
+{
+  "status": "unproven; no root cause selected",
+  "hypotheses": [
+    {
+      "name": "startup_or_addin_work_not_finished",
+      "needed": "Read StartupProcessCompleted from existing owned application at attachment, before first control and before exit"
+    },
+    {
+      "name": "owned_ui_or_command_state_blocks_shutdown",
+      "needed": "Read primitive application state and bounded owned-window class/style/visibility/enabled metadata around exit; a dialog class alone is not proof of modality"
+    },
+    {
+      "name": "outstanding_client_or_native_references",
+      "needed": "Correlate owned process shutdown observations with campaign-owned client/RCW lifetime; current receipts do not identify a holder"
+    },
+    {
+      "name": "normal_shutdown_takes_longer_than_current30s_window",
+      "needed": "Separately authorized diagnostic wait bounded180s with elapsed times, exact-owned identity and window observations; actual exit required and forced fallback retained"
+    }
+  ],
+  "not_established": [
+    "ProfileRegionRead is the cause",
+    "moving garbage collection caused or repaired the failure",
+    "a particular interface replacement is correct",
+    "changing application flags or restarting the desktop is required",
+    "a longer wait repairs or explains the shutdown failure"
+  ],
+  "native_calls": 0
+}

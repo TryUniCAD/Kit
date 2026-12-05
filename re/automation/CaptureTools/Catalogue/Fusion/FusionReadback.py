@@ -9,6 +9,8 @@
 from CaptureTools.Catalogue.Fusion.CheckFusion import CheckFusion
 from CaptureTools.Catalogue.Fusion.FusionBatch import ModelCase
 from CaptureTools.Catalogue.Fusion.FusionEdits import EditCases
+from CaptureTools.Catalogue.Fusion.CompileFusion import RecipeUnit
+from CaptureTools.Catalogue.Fusion.FusionRecipes import KFusionRecipes
 
 
 # edited archives must independently reopen before a successful parameter witness is recorded
@@ -21,7 +23,11 @@ def CaptureEdits(Helper, Fresh, Application, Document, Case, Output, Owned):
         if Parameter is None:
             raise RuntimeError(f"fusion lost editable driving parameter {ParamName}")
         Original = Parameter.expression
-        UnitName = "deg" if ParamName == "angle_deg" else "mm"
+        UnitName = (
+            RecipeUnit(Case, ParamName)
+            if Case["recipe"] in KFusionRecipes
+            else "deg" if ParamName == "angle_deg" else "mm"
+        )
         Result = {"parameter": ParamName, "value": Edit["value"], "case": Edit["case"]}
         try:
             Parameter.expression = f"{Edit['value']:.17g} {UnitName}"

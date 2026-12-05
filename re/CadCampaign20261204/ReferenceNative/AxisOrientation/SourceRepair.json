@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "sw:family:reference:coordinate-system",
+  "status": "source_repair_pending_committed_process_and_native_verification",
+  "source_pins": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceBuild.cs": "88575e3a1daa905c8acd929dc00bf78e6c8e09c750dd47888aea8faa828356d6",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceExpect.py": "3f0b6c018d3056de3cdc4476ff5336d7ffa90369ca047ddee5c99dd5912bad11",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceVerify.py": "c15b4a6e87e5b342b7962223357e5cf24a2f07e1e3b40d5b07fa958a64507052"
+  },
+  "original_refusal": "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json",
+  "independent_requested_basis_changed": false,
+  "original_native_failures_preserved": true,
+  "precommit_process_checks": {
+    "passed": 1,
+    "refused_uncommitted_source": 3,
+    "message": "source differs from committed revision: ReferenceBuild.cs"
+  },
+  "native_execution": "stopped after separate ref-com forced owned cleanup",
+  "fully_decoded_features": 0
+}

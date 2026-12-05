@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-04 16:50:30 UTC",
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "attempt": "18ee1a89c3120200-9986885a",
+  "decode_jobs": 6,
+  "source_archives": 50,
+  "all_repeat_decodes_deterministic": true,
+  "portable_complete_files": 0,
+  "fully_decoded_features": 0,
+  "status": "decode_unresolved",
+  "jobs": [
+    {
+      "job": "catalogue-decode:09da354bf5d1356ed5885e80ca2d29902afb5915e6a8227c117671c74d2c7fd1",
+      "result_sha256": "843abb538ebd3def4863e55d8d03b4baf998677ea0b58414c20772a57be469f2",
+      "status": "decode_unresolved",
+      "files": 8,
+      "statuses": {
+        "unresolved": 8
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics",
+        "uninterpreted_native_code"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:1a64608fa426e2da4cd885fb57de88629ff7f53a74f82ff2a23fdd69ca85419e",
+      "result_sha256": "6f9220e96378611a14ac3582020d7bef2f50b68b4ad8bf00c5e4dc66d5844fba",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:696ed884cc35bfc77f451d731169b43947f98f61e4012cd060f77c622e5ffaf2",
+      "result_sha256": "9b7e79be920ec63b830c9fd74567736dbb602a1d7344df17376da0e4e487e3b1",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics",
+        "uninterpreted_native_code"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:c85d14027a69043cac09d44f3ba6d17f94712e16cc8b0b74987520bcbb1e8541",
+      "result_sha256": "b2acaa14f9b55e2570768e13deb200ea98a1326aebde5dfc49c74deb5c1afd5f",
+      "status": "decode_unresolved",
+      "files": 8,
+      "statuses": {
+        "unresolved": 8
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics",
+        "uninterpreted_native_code"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:cbce9333a64adbdc781294329de2f175349a1426ad607c5982dddca616cbb1ed",
+      "result_sha256": "1b8d51e04ede62badcb07617ddc6d433e4323885f2e264c714654d17ab8745cc",
+      "status": "decode_unresolved",
+      "files": 8,
+      "statuses": {
+        "unresolved": 8
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics",
+        "uninterpreted_native_code"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:f18183d677463c27275c66e7b4ba1f7f2d77bb4d0454321d1d5ead45efad30aa",
+      "result_sha256": "5992ebcb7456662f5441a9e647aa22235dd1dfdb55531e01df6614762b5a679a",
+      "status": "decode_unresolved",
+      "files": 6,
+      "statuses": {
+        "unresolved": 6
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    }
+  ],
+  "remaining": "Resolve recorded portable semantics and independent acceptance evidence before promotion; raw native records and uninterpreted codes remain explicit"
+}

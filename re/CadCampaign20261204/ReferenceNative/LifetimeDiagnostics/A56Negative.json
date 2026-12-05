@@ -1,0 +1,82 @@
+{
+  "source_revision": "a56f004f6bc805760d1886fa34819861062dfddc",
+  "source_pin_count": 28,
+  "observed_utc": "2026-12-04T20:02:24.362989+00:00",
+  "status": "failed_stop_all_native",
+  "phase_started_utc": "2026-12-04T19:59:26.595695+00:00",
+  "phase_finished_utc": "2026-12-04T20:00:30.781500+00:00",
+  "phase_exit_code": 1,
+  "owner": {
+    "phase": "first",
+    "pid": 16528,
+    "created": 134408879683729226,
+    "owned_process_exit_observed": false,
+    "forced_owned_cleanup": true,
+    "finalizer_wait_completed": true,
+    "finalizer_failure": null,
+    "source_revision": "a56f004f6bc805760d1886fa34819861062dfddc",
+    "source_receipt_sha256": "acf8533867a61934ecac6817dd6693c1813b92df9f4808e86e47b88e1d99d42e",
+    "manifest_sha256": "b3b78f039c740e27fdd73310ba931700ff58e6a42b2946aed80bcbdaa8be5c2e",
+    "unrelated_processes_before": [],
+    "unrelated_processes_after": [],
+    "unrelated_processes_unchanged": true
+  },
+  "native": {
+    "pid": 16528,
+    "phase": "first",
+    "initial_documents": 0,
+    "background_control": true,
+    "normal_exit_requested": true,
+    "cleanup_errors": [],
+    "failure": "System.InvalidOperationException: Point specific interface unavailable\r\n   at SolidWorksCapture.ReadReference(IModelDoc2 Document, String Recipe)\r\n   at SolidWorksCapture.MeasureReference(IModelDoc2 Document, String Recipe, String Label)\r\n   at SolidWorksCapture.ReferenceFirst(Dictionary`2 Case, String ManifestPin)\r\n   at SolidWorksCapture.RunReference(Object Application, String Repository, String Output, String Manifest, String Phase)\r\n   at ReferenceOwner.Run(Process Process, String Executable, String Repository, String Output, String Manifest, String Phase)"
+  },
+  "resource_checks": [
+    {
+      "stage": "before_prepare",
+      "observed_utc": "2026-12-04T19:59:24.208967+00:00",
+      "mutex_free": true,
+      "solidworks_processes": []
+    },
+    {
+      "stage": "before_native_first",
+      "observed_utc": "2026-12-04T19:59:26.338170+00:00",
+      "mutex_free": true,
+      "solidworks_processes": []
+    }
+  ],
+  "all28_source_pins_unchanged_after_failure": true,
+  "terminal_solidworks_processes": [],
+  "control_before_stdout_volume_mm3": 881814.348203801,
+  "control_after_receipt_present": false,
+  "hashes": {
+    "first-owner.json": {
+      "sha256": "1d5eaa9ca71838caea1caad547a9dc71e86480c6821785865345afaf9555f56e",
+      "size_bytes": 518
+    },
+    "first-native.json": {
+      "sha256": "b23b36217f067b4ac6dc9e95c676644301994992f7bca1dcd2d87f8f6a0faa29",
+      "size_bytes": 716
+    },
+    "first-failure.json": {
+      "sha256": "8a53216d6136e64a00d122551874062419a06915dc5d1c1d792d0ce5e00d0475",
+      "size_bytes": 589
+    },
+    "SourceReceipt.json": {
+      "sha256": "acf8533867a61934ecac6817dd6693c1813b92df9f4808e86e47b88e1d99d42e",
+      "size_bytes": 6100
+    },
+    "ReferenceManifest.json": {
+      "sha256": "b3b78f039c740e27fdd73310ba931700ff58e6a42b2946aed80bcbdaa8be5c2e",
+      "size_bytes": 348
+    },
+    "FrozenExpectations.json": {
+      "sha256": "72548391228dcfa5ab3ff7fbe1718113ec7d157808b2d9afa9417e0cf5cd315f",
+      "size_bytes": 8252
+    }
+  },
+  "stdout_sha256": "b02beda2213015a70ff2a4ab963683b864a8f76a1518b9c3eb2a1eae21da2909",
+  "stderr_sha256": "c82f83759da388cbda56d1a3fc0c52e643b0c7ae064c1c98873f2f52674f51b8",
+  "native_capture_verified": false,
+  "fully_decoded_features": 0,
+  "diagnostic": "expected interface failure; finalization executed but normal exit failed"
+}

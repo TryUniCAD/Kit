@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "observed_utc": "2026-12-04 16:33:40 UTC",
+  "attempt_budgets_unchanged": true,
+  "attempts": [
+    {
+      "attempt": "18ee0d4c2609a8b8-fa2b4334",
+      "first_stderr_sha256": "2f0e77170ebd6a74721381bedd534a9b6fd56a94f9bbf980b66033ea94ca8b35",
+      "first_stderr_size_bytes": 585,
+      "archives": 0,
+      "mutex_refused": true,
+      "first_native_exists": false
+    },
+    {
+      "attempt": "18ee0d4d9b5620a0-191c44d9",
+      "first_stderr_sha256": "2f0e77170ebd6a74721381bedd534a9b6fd56a94f9bbf980b66033ea94ca8b35",
+      "first_stderr_size_bytes": 585,
+      "archives": 0,
+      "mutex_refused": true,
+      "first_native_exists": false
+    },
+    {
+      "attempt": "18ee0d4f762205f4-bac9af73",
+      "first_stderr_sha256": "2f0e77170ebd6a74721381bedd534a9b6fd56a94f9bbf980b66033ea94ca8b35",
+      "first_stderr_size_bytes": 585,
+      "archives": 0,
+      "mutex_refused": true,
+      "first_native_exists": false
+    },
+    {
+      "attempt": "18ee0d512542f7f4-68405f3b",
+      "first_stderr_sha256": "2f0e77170ebd6a74721381bedd534a9b6fd56a94f9bbf980b66033ea94ca8b35",
+      "first_stderr_size_bytes": 585,
+      "archives": 0,
+      "mutex_refused": true,
+      "first_native_exists": false
+    },
+    {
+      "attempt": "18ee0d52ca4bd10c-4c102120",
+      "first_stderr_sha256": "2f0e77170ebd6a74721381bedd534a9b6fd56a94f9bbf980b66033ea94ca8b35",
+      "first_stderr_size_bytes": 585,
+      "archives": 0,
+      "mutex_refused": true,
+      "first_native_exists": false
+    },
+    {
+      "attempt": "18ee0d5e2bee6a68-3d51e2f7",
+      "first_stderr_sha256": "2f0e77170ebd6a74721381bedd534a9b6fd56a94f9bbf980b66033ea94ca8b35",
+      "first_stderr_size_bytes": 585,
+      "archives": 0,
+      "mutex_refused": true,
+      "first_native_exists": false
+    }
+  ],
+  "finding": "All six historical native attempts refused the shared oracle mutex before any native save; source intake remains exhausted and requires supported evidence-bound recovery",
+  "native_calls_by_observer": 0
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "capture_source_candidate_revision": "b55d6e33d509a5d1f933c0d74632b52c36182629",
+  "capture_source_files_unchanged": 24,
+  "compiled_csharp_sources": 22,
+  "parsed_powershell_scripts": 2,
+  "parser_errors": 0,
+  "exit_status": 0,
+  "native_calls": 0,
+  "cad_activation": false,
+  "process_inventory_actions": 0,
+  "mutex_actions": 0,
+  "observability_only": true,
+  "user_approval": "approve compile-only verification; root retained authorization through evidenced audit-only repair",
+  "prior_automatic_rejection_and_failed_first_audit": "../ApprovedCompileAttempt1/Receipt.json",
+  "repair": {
+    "path": "re/CadCaptureDelivery20261204/Tools/CompileOnly.ps1",
+    "sha256": "a1024e7a755172d1cab13b28d3be7a6b944d255070aecbb761193096b0af0ad7",
+    "diff": "insert Add-Type -Path $InteropAssembly before Add-Type sources",
+    "canonical_reference": "RunReference.ps1 and RunSolidWorks.ps1 preload the same assembly"
+  },
+  "transport_history": {
+    "failed_generated_stdin": "SyntaxError locally reproduced at line11; no remote statements executed, no compile invocation",
+    "failed_helper_sha256": "c3bc6d872f8146601f565fba0b5a89cc94064652ad0cbb7ff868a5f6eb99d6b1",
+    "failed_stderr_sha256": "5a787d5d2aaca4581275428fcb36466d8872e15d738d96eb420fb3b26a49db94",
+    "corrected_preflight_helper_sha256": "ccf0268669d1e904558ab4aa00444b3007b0262958332450f8db8aabb9498536",
+    "corrected_generated_stdin_compile_preflight": true,
+    "repaired_actual_audit_invocations": 1,
+    "local_result_collision": "existing empty local failed-transport output retained; successful private PC filtered result retrieved read-only, no audit retry"
+  },
+  "private_report_sha256": "36727727d9390d3e4549a11435497390657d1b5afeac73877766a4ca3db177be",
+  "filtered_compile_sha256": "80913f3ef0d0445a3d2dc256adc527220a1fede2d634ae59297a226f0efc99a2",
+  "original_pack_unchanged_sha256": "fc14647a83af38bc8dde0117d5db593b7a3982ec1905421061631508aa01b453",
+  "remaining_native_acceptance": "not executed or authorized; no qualification claim",
+  "root_owns_publication": true
+}
