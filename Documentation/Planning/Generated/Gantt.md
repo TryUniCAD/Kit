@@ -215,6 +215,8 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
+  A04-MidplaneTermination["A04-MidplaneTermination: Preserve midplane reader intent"]
+  A04 --> A04-MidplaneTermination
 ```
 
 Source gates and detailed child prerequisites remain binding.

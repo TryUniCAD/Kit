@@ -115,6 +115,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | CadCampaign20261204 | Multi-family SOLIDWORKS and Fusion deterministic decoding campaign | active | jdharcourt | A14; See source | Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR ([source](../../../re/CadCampaign20261204/Task.json)) |
 | CadCampaignFusionBuilders | Eight selected Fusion capture builders and verifiers | active | jdharcourt | A14; See source | Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit ([source](../../../re/CadCampaign20261204/Task.json)) |
 | CadCampaignReferenceBuilders | Sixteen selected SOLIDWORKS reference and plane capture builders | active | jdharcourt | A14; See source | Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit ([source](../../../re/CadCampaign20261204/Task.json)) |
+| A04-MidplaneTermination | Preserve midplane reader intent | checking | Stephen316; bounded merge repair jdharcourt | A04; See source | Source comparisons, SDK replay, CI and review ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 
 ## Detailed research rows
 

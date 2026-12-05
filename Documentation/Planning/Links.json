@@ -4,6 +4,18 @@
   "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
   "ScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:midplane-extrude",
+      "TaskId": "A04-MidplaneTermination",
+      "Boundary": "Code 6 and symmetry only; broader ownership unchanged",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a04-midplanetermination-established-midplane-projection",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
@@ -2574,6 +2586,21 @@
       "Handoff": "Offline implementation handed to root for native measurement, decoder qualification and delivery; previous implementation agent retained separately",
       "Blocker": "10native cases/30archives verified at0153; csys3basisrefusals and centre-of-mass interface failure preserved. Later a56 and old0153 controlled launches forcedownedcleanup; native stopped, offline semantic model work continues",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477"
+    },
+    {
+      "Id": "A04-MidplaneTermination",
+      "Name": "Preserve midplane reader intent",
+      "Status": "checking",
+      "Owner": "Stephen316; bounded merge repair jdharcourt",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A04"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Exit": "Source comparisons, SDK replay, CI and review",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/469",
+      "Branch": "codex/solidworks-catalogue-gap-repair",
+      "Agent": "T3 Code Codex /root fix/pr469-merge-conflicts-20261205",
+      "Runner": "OpenAI",
+      "Blocker": "Current main integration preserves offset and both-direction reader semantics; current-head CI and configured review pending; native project sync unavailable without read:project"
     }
   ],
   "Dependencies": {
