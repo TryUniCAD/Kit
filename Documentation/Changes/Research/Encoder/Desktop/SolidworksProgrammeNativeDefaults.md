@@ -24,6 +24,8 @@ kit run --root $checkout solidworks --offline
 It rejects native authoring and native host options.
 It cannot run a source/depth desktop batch.
 Pause, resume and stop retain their saved plan and do not discover another host.
+The programme rejects `--offline --resume` before dispatch.
+Use `--resume` for a programme you already started offline, or start a new programme with `--offline`.
 Source/depth batches retain their existing defaults.
 Older checkouts retain their existing catalogue route.
 Explicit-root commands still bypass `RunDefaults.json`, including malformed presets.
