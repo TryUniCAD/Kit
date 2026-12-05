@@ -916,3 +916,6 @@ This integration does not change the production support boundary or complete B13
 ### Bounded fillet research qualification
 
 Task `A08c-FilletQualification`, owned by Codex `/root/resume_native`, delivers [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493 and depending on PR492's builder. Four source427 qualification cases passed the declared desktop-group native contract; all eight owners used planned observed force stops and all four decodes remain unresolved. The [composition entry](../Changes/Research/Catalogue/FilletQualificationComposition.md) links the immutable 20-archive/48-witness audit and acceptance limits. Current delivery CI/configured review remain pending. Discovery promotion, portable conversion and production format support remain unfinished.
+
+
+The bounded [final programme candidate](../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md) is delivered in [PR496](https://github.com/TryUniCAD/Kit/pull/496), owned by Stephen316/Codex. It composes approved reserved-mode planning onto PR494 and retains existing native sources. Its planning, strict source refusal and immutable reader replay evidence do not qualify portable semantics or new native outputs; future source-pinned cases remain native-owner work.
