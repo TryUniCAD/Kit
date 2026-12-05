@@ -18,3 +18,5 @@ method signature. All 94 scoped compiler/refusal/planner/compatibility process
 checks passed in 135.69 seconds. Native controls, current-head CI and configured
 review remain pending. No native, decoder, discovery or production conversion
 acceptance is claimed.
+
+Actual composed source0309 research desktop verification now covers four cases, 16 saved archives and 40 typed witnesses, including side0 distance, fixed45 angle, flip false, semantic edge, seed, independent triangle moments, edit/restore and fresh-owner reopen. Eight planned owned force stops and zero graceful exits are explicit. All four decodes remain unresolved and qualification-only routing remains. See [the complete native evidence](../../../../re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md).

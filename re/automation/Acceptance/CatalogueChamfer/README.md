@@ -13,8 +13,8 @@ No native action is authorized by this record.
 The unique vertical edge at maximum width/depth of the generated 40 by 20 by 10 mm
 block is selected from semantic endpoints, not captured topology IDs. Distance is
 the only written driving parameter; angle is fixed to 45 degrees. The proposed
-distance domain 0.5 through 5 mm remains provisional until controlled boundary
-and held-out cases are measured. Baseline 2 mm has the written 3 mm edit.
+qualification domain 0.5 through 5 mm has measured boundary and held-out
+cases in the exact composed-source desktop evidence below; broader generality remains open. Baseline 2 mm has the written 3 mm edit.
 Independent triangular removal predicts 7980 and 7955 mm³, with the removed
 triangle centroid at (40-d/3,20-d/3,5). Other angles/modes/selections remain refused.
 Qualification-only routing preserves discovery/holdout reservations and fillet behavior.
@@ -54,12 +54,12 @@ The static documentation writer's initial locale-encoding failure is a tooling
 setup error; explicit UTF-8 writing restored the task-owned document before delivery.
 
 [Cases.json](Cases.json) proposes the .5/5 mm boundaries, written 2-to-3 mm edit
-and held-out 2.75 mm distance. No actual chamfer capture has run. Distance-side
-semantics, angle/type/flip flags, restore and saved-part readback remain native
-oracle boundaries. The parent owns all native execution in a fresh pinned run.
+and held-out 2.75 mm distance. [NativeEvidence.md](NativeEvidence.md) records the completed composed-source
+research desktop proof: four native-verified cases, 16 saved archives, 40 typed
+witnesses and eight planned forced exits. All four decodes remain unresolved.
+The parent owned all native execution in a fresh pinned run.
 
-Exit requires exact-source process/refusal/compatibility evidence, controlled
-native author/save/edit/restore/reopen/readback receipts, current-head CI and
-configured review approval. Product CAD acceptance, portable semantics and
+The bounded process and composed native research stages have retained receipts.
+Delivery still requires current-head CI and configured review approval. Product CAD acceptance, portable semantics and
 full family coverage remain unfinished. Original 62-case and fillet source427
 captures/stores remain immutable.
