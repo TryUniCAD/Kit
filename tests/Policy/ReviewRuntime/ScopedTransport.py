@@ -72,16 +72,21 @@ def ScopedReplay() -> None:
     if IsResume and CaseName == "writefail":
         Path("ReviewOutput/ValidatedReport.json").mkdir()
     if IsResume and CaseName in ("malformed", "invalid"):
-        Destination = SysTools.argv[SysTools.argv.index("--output-last-message") + 1]
         if CaseName == "invalid":
             Report["head"] = "0" * 40
-        _ = (Path("ReviewOutput") / Path(Destination).name).write_text(
+        _ = Path("ReviewOutput/Report-1.json").write_text(
             '{"complete":' if CaseName == "malformed" else JsonTools.dumps(Report)
         )
 
 
 # the fake provider verifies the real child process disables expensive transports and context extensions
 def CheckTransport() -> None:
+    if SysTools.argv[SysTools.argv.index("--output-last-message") + 1] != (
+        "/output/Report-1.json"
+        if "resume" in SysTools.argv
+        else "/output/Report-0.json"
+    ):
+        raise ValueError("Transport output must match its fixed attempt destination")
     assert "mcp_servers.review_source.enabled=false" not in SysTools.argv
     assert "mcp_servers.review_source.required=true" in SysTools.argv
     if "resume" in SysTools.argv:
