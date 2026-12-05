@@ -27,6 +27,11 @@ public sealed partial class SolidWorksCapture
                 Rebuild(Document);
                 return Document;
             }
+            if(TextValue(Operation,"kind")=="mirror_body") {
+                MirrorProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
             if(TextValue(Operation,"kind")=="draft_neutral") {
                 DraftProgram(Document,Program);
                 Rebuild(Document);

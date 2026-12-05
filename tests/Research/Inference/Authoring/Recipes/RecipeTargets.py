@@ -8,6 +8,7 @@
 
 # independent catalogue identities prevent registry expansion from silently broadening executable coverage
 KRecipeTargets = {
+    "mirror-body": "family:bodytransform:mirror-body",
     "draft-neutral": "family:prismatic:neutral-plane-draft",
     "scale-body": "family:bodytransform:scale",
     "move-body": "family:bodytransform:move-bodies",

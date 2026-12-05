@@ -17,17 +17,28 @@ public sealed partial class SolidWorksCapture
     {
         var Reading=Measure(Document,Label,false);
         var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
-        Check(Bodies.Length==1,"Written solid recipe requires one solid body");
+        bool Mirroring=TextValue(MapValue(Program["operation"]),"kind")=="mirror_body";
+        Check(Bodies.Length==(Mirroring?2:1),"Written solid recipe body count differs");
         Reading["surface_body_count"]=Array(((IPartDoc)Document).GetBodies2(1,false)).Length;
+        if(Mirroring) {
+            var Masses=Bodies.Select(MirrorMass).ToArray();double Volume=Masses.Sum(Mass=>Mass[3]);
+            Reading["volume_mm3"]=Volume*1e9;
+            Reading["center_of_mass_mm"]=Enumerable.Range(0,3).Select(Index=>Masses.Sum(Mass=>Mass[3]*Mass[Index])/Volume*1000).ToArray();
+            Reading["mirror_bodies"]=Bodies.Select((Body,Index)=>MirrorBodyWitness(Body,Masses[Index])).ToArray();
+        }
         var Bounds=new double[6];
         for(int Index=0;Index<6;Index++) {
             var Direction=new double[3]; Direction[Index%3]=Index<3?-1:1;
-            double First=0,Second=0,Third=0;
-            Check(Bodies[0].GetExtremePoint(Direction[0],Direction[1],Direction[2],out First,out Second,out Third),"Measure native body extreme");
-            Bounds[Index]=new[]{First,Second,Third}[Index%3]*1000;
+            var Values=new List<double>();
+            foreach(var Body in Bodies) {
+                double First=0,Second=0,Third=0;
+                Check(Body.GetExtremePoint(Direction[0],Direction[1],Direction[2],out First,out Second,out Third),"Measure native body extreme");
+                Values.Add(new[]{First,Second,Third}[Index%3]*1000);
+            }
+            Bounds[Index]=Index<3?Values.Min():Values.Max();
         }
         Reading["bounds_mm"]=Bounds;
-        if(IsEdgeProgram(Program) || new[]{"simple_hole","shell","move_body","scale_body","draft_neutral"}.Contains(TextValue(MapValue(Program["operation"]),"kind"))) Reading["solid_body_names"]=Bodies.Select(Body=>Body.Name).ToArray();
+        if(IsEdgeProgram(Program) || new[]{"simple_hole","shell","move_body","scale_body","draft_neutral","mirror_body"}.Contains(TextValue(MapValue(Program["operation"]),"kind"))) Reading["solid_body_names"]=Bodies.Select(Body=>Body.Name).ToArray();
         var Tree=new List<object>();
         var Sketches=new List<object>();
         foreach(var Feature in Features(Document)) {
@@ -37,6 +48,7 @@ public sealed partial class SolidWorksCapture
             object Operation=null;
             if(Definition is IChamferFeatureData2 && Feature.GetTypeName2()=="Chamfer") Operation=ChamferReading(Document,(IChamferFeatureData2)Definition);
             else if(Definition is ISimpleFilletFeatureData2) Operation=FilletReading(Document,(ISimpleFilletFeatureData2)Definition);
+            if(Definition is IMirrorSolidFeatureData) Operation=MirrorReading(Document,Feature,(IMirrorSolidFeatureData)Definition);
             if(Definition is IDraftFeatureData2) Operation=DraftReading(Document,(IDraftFeatureData2)Definition);
             if(Definition is IScaleFeatureData) Operation=ScaleReading(Document,(IScaleFeatureData)Definition);
             if(Definition is IMoveCopyBodyFeatureData) Operation=MoveReading(Document,(IMoveCopyBodyFeatureData)Definition);
@@ -70,7 +82,7 @@ public sealed partial class SolidWorksCapture
             var Contract=MapValue(Binding.Value);
             string OwnerName=TextValue(Contract,"owner"), FieldName=TextValue(Contract,"field");
             var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
-            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,IsEdgeProgram(Program) || new[]{"simple_hole","shell","move_body","scale_body","draft_neutral"}.Contains(TextValue(MapValue(Program["operation"]),"kind"))?false:IsFrameFlip(Document)));
+            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,IsEdgeProgram(Program) || new[]{"simple_hole","shell","move_body","scale_body","draft_neutral","mirror_body"}.Contains(TextValue(MapValue(Program["operation"]),"kind"))?false:IsFrameFlip(Document)));
         }
         Reading["parameter_bindings"]=Bindings;
         return Reading;

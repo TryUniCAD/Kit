@@ -1,0 +1,42 @@
+{
+  "Id": "A08c-MirrorBody",
+  "Owner": "Stephen316",
+  "Agent": "Codex /root/resume_native",
+  "Runner": "OpenAI",
+  "Status": "active",
+  "Scope": "Qualification-only solid-body mirror of independently generated block about original YZ datum, no merge; written baseline40x20x10mm; driving seed-width edit retained",
+  "WrittenRecipeSHA256": "717a00e18847828fa737ab061aa261ce53f3789d392134e4499369c5f08f52f7",
+  "Base": "PR517@cb9fbb1f0187613dedd60ed4a569aa5dec497854",
+  "Branch": "codex/catalogue-mirror-body-builder",
+  "DeliveryPR": "pending",
+  "Dependencies": [
+    "existing typed block/recipe/capture pipeline",
+    "exclusive coordinator-owned licensed oracle"
+  ],
+  "InputDomain": "Provisional research seed-width32..48mm; measured controls32/40/43.5mm inch-display/48, not an asserted vendor validity limit",
+  "Unsupported": [
+    "merge result",
+    "feature mirror",
+    "other mirror planes",
+    "discovery",
+    "holdout",
+    "portable semantics"
+  ],
+  "Exit": "Actual typed creation/source-body and original-plane identity, seed driving edit/restore, two separately measured bodies, independent reflection/volume/COM/bounds, healthy controls, every saved archive fresh-process readback, source-bound process evidence and current delivery CI/configured actual approval",
+  "Blocker": "Four source-bound controls native verified; all four decode_unresolved and portable_complete false. Public delivery source integration/CI/configured approval pending; no discovery or production promotion",
+  "NativeEvidence": {
+    "MeasuredSource": "53b2f41042de46662080b7af2e3e580a0ee4ca6e",
+    "RemainingSource": "2f1c525d02faf9866f929c021c88190813274bf5",
+    "RuntimeIdentical": true,
+    "NativeVerified": 4,
+    "DecodeUnresolved": 4,
+    "Archives": 15,
+    "GeometryWitnesses": 38,
+    "ObservedOwnedExits": 8,
+    "FailedAttemptsInAcceptedRuns": 0,
+    "Receipts": [
+      "MeasuredCaseAudit.json",
+      "RemainingCaseAudit.json"
+    ]
+  }
+}

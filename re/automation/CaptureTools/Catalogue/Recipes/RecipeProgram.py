@@ -15,7 +15,9 @@ def RecipeProgram(CaseValue, Descriptor):
         "support": "plane",
         "origin_mm": [0.0, 0.0, 0.0],
     }
-    if Descriptor["operation"] in ("fillet", "chamfer", "shell", "move_body", "scale_body", "draft_neutral"):
+    if Descriptor["operation"] == "mirror_body":
+        Profile.update(width_mm=Parameters["seed_width_mm"], height_mm=20.0)
+    elif Descriptor["operation"] in ("fillet", "chamfer", "shell", "move_body", "scale_body", "draft_neutral"):
         Profile.update(width_mm=40.0, height_mm=20.0)
     elif Profile["kind"] == "rectangle":
         Profile.update(
@@ -49,6 +51,8 @@ def RecipeProgram(CaseValue, Descriptor):
         Seed = {"kind": "block", "width_mm": 40.0, "depth_mm": 20.0, "height_mm": 10.0}
     elif Descriptor["seed"] == "cylinder":
         Seed = {"kind": "cylinder", "diameter_mm": 20.0, "height_mm": 10.0}
+    if Descriptor["operation"] == "mirror_body":
+        Seed["width_mm"] = Parameters["seed_width_mm"]
     Offset = Parameters.get("offset_mm", 0.0)
     Start = {
         "kind": "offset" if "offset_mm" in Parameters else "sketch_plane",
@@ -79,6 +83,9 @@ def RecipeProgram(CaseValue, Descriptor):
         "angle2_deg": Parameters.get("angle2_deg", 0.0),
         "thin": Thin,
     }
+    if Descriptor["operation"] == "mirror_body":
+        Operation.update(plane="YZ", merge=False, knit=False, mirror_features=False, scope_options=0,
+            selector={"kind":"single_seed_body", "seed_owner":"SeedFeature", "body_name":"SeedBody", "plane_owner":"Right Plane"})
     if Descriptor["operation"] == "draft_neutral":
         Operation.update(angle_deg=Parameters["angle_deg"], inward=True,
             tangent_propagation=False, flip_direction=True, allow_reduced_angle=False,
