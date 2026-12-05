@@ -11,7 +11,7 @@
   "Dependencies": [],
   "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
   "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
-  "Blocker": "Independent source rereview, current-head CI, protected runtime deployment, actual complete configured model review and queue acceptance remain pending",
+  "Blocker": "Current-head CI including actual CodeQL path preflight, independent rereview, actual complete configured model review/deployment and queue acceptance remain required",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
   "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
@@ -52,7 +52,9 @@
     "ContinuationRecheck": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/IndependentRecheck.json",
     "ContinuationSourcePins": "re/ReviewerSourceCompleteness20261205/ContinuationSourcePins.json",
     "ContinuationChecks": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/ProcessChecks.json",
-    "ContinuationCases": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/Cases.json"
+    "ContinuationCases": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/Cases.json",
+    "PathSourcePins": "re/ReviewerSourceCompleteness20261205/PathSourcePins.json",
+    "PathBoundaryChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PathBoundary/ProcessChecks.json"
   },
   "Unfinished": [
     "Protected runtime deployment and actual complete configured review",
@@ -60,8 +62,8 @@
     "PR508 opaque artifact semantic review coverage"
   ],
   "CompletedFeatures": 0,
-  "SourceRevision": "9ab1ddd893ae413eaffba8297a3f5c38aef8a12a",
-  "Verification": "37 committed-source process cases passed56.34s;190 source pins verified; five continuation failure/retention cases keep P2 and REQUEST_CHANGES",
+  "SourceRevision": "82beebc66697a88933b42493943165b189331c56",
+  "Verification": "42 committed-source process checks passed93.89s;191 pins verified; five transport path refusals preserve all sentinel files",
   "Handoff": "Draft PR516 published and native project association verified In Progress with jdharcourt; root owns actual configured review request, protected deployment and readiness gates",
   "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe"
 }
