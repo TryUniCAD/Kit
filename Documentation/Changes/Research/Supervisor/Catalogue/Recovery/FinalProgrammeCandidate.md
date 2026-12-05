@@ -22,3 +22,11 @@ No automatic repair model/provider is configured.
 Source-bound planning, installed CLI routing and strict retained-capture reader proofs are recorded with the candidate before adoption.
 No native application is launched by this integration worker; future fresh native work remains owned by the coordinated native owner.
 Current-head CI, configured approval and merge-group acceptance are separate gates.
+
+The [real-process receipt](../../../../../../re/acceptance/FinalProgrammeCandidate20261205/ProcessProof.json) binds executed source `4c227cb0796aa022902766aead8187e03cbe72da`.
+Installed explicit-root CLI passed in 28.3657 seconds, and all 12 planning subprocess checks passed in 53.14 seconds.
+Strict original bdc seal refusal passed through read-only SQLite access.
+The full retained-fillet controller proof passed in 178.1993 seconds with five archives and all 290 unresolved issues.
+Warm reuse hit both cache stages; SDK/comparison invalidation, deduplication, specification, envelope/layout, old seal, capture, checkpoint and staged identity refusals passed.
+Original store/capture hashes and nondecode job counts were unchanged, with zero native jobs submitted.
+The [runtime manifest](../../../../../../re/acceptance/FinalProgrammeCandidate20261205/RuntimeManifest.json) permits exact byte readback after evidence-only publication changes.

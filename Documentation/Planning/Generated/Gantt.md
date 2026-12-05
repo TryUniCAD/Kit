@@ -215,6 +215,9 @@ flowchart LR
   A04 --> A04-MidplaneTermination
   A08-ProgrammeRecoveryComposition["A08-ProgrammeRecoveryComposition: Integrate checkpoint-safe programme recovery"]
   A03 --> A08-ProgrammeRecoveryComposition
+  A08-FinalProgrammeCandidate["A08-FinalProgrammeCandidate: Compose final explicitly rooted programme runtime"]
+  A03 --> A08-FinalProgrammeCandidate
+  A08-ProgrammeRecoveryComposition --> A08-FinalProgrammeCandidate
 ```
 
 Source gates and detailed child prerequisites remain binding.

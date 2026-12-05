@@ -2589,6 +2589,26 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/493",
       "Exit": "Exact scoped source composition, strict controller/corpus process proof, unchanged qualification flags, current-head CI and configured approval",
       "Blocker": "Bounded runtime and shared-suite corpus proof passed; current-head CI and configured approval pending; fresh native acceptance remains separate"
+    },
+    {
+      "Id": "A08-FinalProgrammeCandidate",
+      "Name": "Compose final explicitly rooted programme runtime",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/resume_cache",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A03",
+        "A08-ProgrammeRecoveryComposition"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/programme-final-runtime",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/496",
+      "Exit": "Exact clean committed runtime, installed explicit-root CLI, planning/holdout safety, strict source refusal, immutable retained-fillet replay, current-head CI and actual configured approval; future native work separately owned",
+      "Blocker": "Current-head CI/configured approval remain required; native/portable semantics and merge-group acceptance remain open",
+      "Verification": "12 planning checks; installed CLI28.3657s; strict old-source refusal; controller178.1993s preserves5archives/290issues and original hashes/nondecode counts, no native jobs",
+      "Evidence": "re/acceptance/FinalProgrammeCandidate20261205/ProcessProof.json"
     }
   ],
   "Dependencies": {
