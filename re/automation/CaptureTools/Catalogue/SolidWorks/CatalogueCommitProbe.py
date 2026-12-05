@@ -154,10 +154,13 @@ def pressure(root):
 
 
 def main():
-    mode={'Learn':'Learn','Default':'Default','Pressure':'Pressure'}[sys.argv[1]]
+    mode={'Learn':'Learn','Default':'Default','Pressure':'Pressure','Retry':'Retry'}[sys.argv[1]]
     with TemporaryDirectory(prefix='CommitProbe') as temporary:
         root=Path(temporary)
-        if mode=='Pressure':
+        if mode=='Retry':
+            from CaptureTools.Catalogue.SolidWorks.CatalogueBackoffProbe import prove
+            prove(root)
+        elif mode=='Pressure':
             pressure(root)
         else:
             learning(root,mode=='Learn')

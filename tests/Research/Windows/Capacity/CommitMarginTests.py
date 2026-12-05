@@ -8,12 +8,12 @@ from sys import executable as PythonBinary, platform as HostPlatform
 from pytest import mark as MarkTests
 
 # source owned subprocess imports test the actual windows job and capacity boundary
-KRepoRoot = FilePath(__file__).resolve().parents[3]
+KRepoRoot = FilePath(__file__).resolve().parents[4]
 
 
 # real processes prove private commit denial fallback and owned pressure cleanup
 @MarkTests.skipif(HostPlatform != "win32", reason="Windows job memory limits")
-@MarkTests.parametrize("ModeValue", ("Learn", "Default", "Pressure"))
+@MarkTests.parametrize("ModeValue", ("Learn", "Default", "Pressure", "Retry"))
 def CheckCommit(ModeValue: str) -> None:
     Result = RunProcess(
         [

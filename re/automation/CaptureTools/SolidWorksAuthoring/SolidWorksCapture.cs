@@ -286,7 +286,7 @@ public sealed partial class SolidWorksCapture
             Rebuild(doc);
             return doc;
         }
-        catch { Close(doc); throw; }
+        catch(Exception failure) { CloseAfterFailure(doc,failure); throw; }
     }
 
     static void SetEquation(IEquationMgr manager, IDimension dimension, string parent, string width)
@@ -309,6 +309,39 @@ public sealed partial class SolidWorksCapture
                 "Routine document close retained the saved model in memory");
         }
     }
+    static void AppendOpenRecord(string directory, string line)
+    {
+        string path=Path.GetFullPath(Path.Combine(directory,"open-attempts.jsonl"));
+        string key;
+        using(var hash=SHA256.Create())
+            key=BitConverter.ToString(hash.ComputeHash(Utf8.GetBytes(path.ToUpperInvariant()))).Replace("-","");
+        using(var mutex=new System.Threading.Mutex(false,"Local\\KitSolidOpenLog-"+key)) {
+            bool held=false;
+            try {
+                try { held=mutex.WaitOne(45000); }
+                catch(System.Threading.AbandonedMutexException) { held=true; }
+                if(!held) throw new TimeoutException("Open-attempt telemetry mutex timed out");
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                if(File.Exists(path)) using(var previous=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read)) {
+                    if(previous.Length>0) {
+                        previous.Seek(-1,SeekOrigin.End);
+                        if(previous.ReadByte()!=10) throw new IOException("Open-attempt telemetry has an incomplete trailing record");
+                    }
+                }
+                File.AppendAllText(path,line,Utf8);
+            } finally {
+                if(held) mutex.ReleaseMutex();
+            }
+        }
+    }
+    static void EmitOpenRecord(string directory, Func<string> serialize, Exception primary)
+    {
+        try { AppendOpenRecord(directory,serialize()); }
+        catch(Exception telemetry) {
+            if(primary!=null) throw new AggregateException("Open attempt and telemetry both failed",primary,telemetry);
+            throw;
+        }
+    }
     IModelDoc2 Open(string path, out object status, bool readOnly = false)
     {
         string pin=Hash(path);
@@ -320,6 +353,7 @@ public sealed partial class SolidWorksCapture
             IModelDoc2 doc=null;
             var record=Row("attempt",attempt);
             var clock=System.Diagnostics.Stopwatch.StartNew();
+            Exception operationFailure=null;
             try {
                 doc=app.OpenDoc6(path,1,readOnly ? 3 : 1,"",ref errors,ref warnings);
                 Check(doc!=null && errors==0 && (warnings==0 || (readOnly && warnings==2)),
@@ -331,6 +365,7 @@ public sealed partial class SolidWorksCapture
                 record["opened"]=true;
                 return doc;
             } catch(Exception failure) {
+                operationFailure=failure;
                 record["opened"]=false;
                 record["failure"]=failure.ToString();
                 if(doc!=null) {
@@ -346,9 +381,8 @@ public sealed partial class SolidWorksCapture
                 record["warnings"]=warnings;
                 record["seconds"]=clock.Elapsed.TotalSeconds;
                 record["total_seconds"]=elapsed.Elapsed.TotalSeconds;
-                Directory.CreateDirectory(output);
-                File.AppendAllText(Path.Combine(output,"open-attempts.jsonl"),
-                    Json.Serialize(Row("file",Path.GetFullPath(path),"pid",app.GetProcessID(),"attempt",record))+"\n",Utf8);
+                EmitOpenRecord(output,
+                    ()=>Json.Serialize(Row("file",Path.GetFullPath(path),"pid",app.GetProcessID(),"attempt",record))+"\n",operationFailure);
             }
             System.Threading.Thread.Sleep(1000);
         }

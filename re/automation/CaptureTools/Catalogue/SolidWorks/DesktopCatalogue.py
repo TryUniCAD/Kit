@@ -164,7 +164,9 @@ class CatalogueDesktop:
             kind=(life['resource_stop']['reason'] if life.get('resource_stop') is not None and life.get('exit_observed') is True
                 else DesktopRetryKind(life,log))
             if kind is not None:
+                from CaptureTools.Catalogue.SolidWorks.CatalogueBackoff import record_backoff
                 life['retry_kind']=kind
+                record_backoff(self.capacity,life)
                 write_private(folder/'Lifetime.json',life)
                 raise DesktopPhaseFailure(folder,life) from failure
             raise RuntimeError(str(failure)) from failure

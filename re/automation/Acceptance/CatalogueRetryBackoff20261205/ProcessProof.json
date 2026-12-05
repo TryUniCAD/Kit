@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-05",
+  "boundary": "real Windows owned process exit, recovery classification and capacity admission",
+  "command": "python -B -m CaptureTools.Catalogue.SolidWorks.CatalogueCommitProbe Retry",
+  "exit_code": 0,
+  "observed_tool_wall_seconds": 4.7427863,
+  "native_cad_launched": false,
+  "checks": [
+    "two owned registration failure peers counted",
+    "first registration has no cooldown",
+    "second registration enforces three second cooldown",
+    "real replacement admission waits at least two seconds",
+    "temporary ceiling remains one after repeated registration failures",
+    "author and reopen failure counters remain distinct",
+    "unrelated process survives",
+    "owned peer exit confirmed before retry backoff"
+  ],
+  "source_sha256": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueBackoff.py": "6fb59730b8303123a67b6929c139b40b8601c59231ed4789372f423b15117644",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueBackoffProbe.py": "dab39969d08b78216cdcbfc77773d85788bf4f281c736de77990b50bbe3cd270",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopCatalogue.py": "858994ba9e9c9c8afa320b32d7acdae9f9f2b4df40376e436fa0c3dbe19753c2",
+    "re/automation/EncoderRoundTrip/DesktopCapacity.py": "c801703f9aee8aa75a7610889a6398d6d5bcae553400a4417c04644e0435b183",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueCommitProbe.py": "4e16e6ccd532e8a2d23deb1290be68caece222f710b2d494a3f34d6c4dac7c7d"
+  },
+  "limitations": [
+    "controlled peers do not prove native failure prevention",
+    "whole programme native acceptance and conversion remain unqualified"
+  ],
+  "prior_process_wall_seconds": 4.720112
+}
