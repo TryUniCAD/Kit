@@ -80,6 +80,20 @@ def prove(root):
         assert aggregate['inner_types']==['System.InvalidOperationException','System.IO.IOException']
         assert aggregate['inner_messages'][0]=='native fixture primary failure'
         assert not (root/'Cleanup100').exists()
+        combined_log=(root/'CombinedFailure.log').open('wb')
+        logs.append(combined_log)
+        combined=DesktopProcess(command('Write',root,'-Producer','103','-Count','1','-PrimaryCleanupFailure'),root,stdout=combined_log)
+        peers.append(combined)
+        assert combined.wait(timeout=10)!=0
+        triple=json.loads((root/'Failure103.json').read_text())
+        assert triple['type']=='System.AggregateException',triple
+        assert triple['inner_types']==['System.AggregateException','System.IO.IOException'],triple
+        assert triple['flattened_types'].count('System.InvalidOperationException')==2,triple
+        assert triple['flattened_types'].count('System.IO.IOException')==1,triple
+        assert 'native fixture primary failure' in triple['flattened_messages'],triple
+        assert 'owned fixture cleanup failure' in triple['flattened_messages'],triple
+        assert not (root/'Cleanup103').exists()
+
         cleanup_log=(root/'CleanupFailure.log').open('wb')
         logs.append(cleanup_log)
         cleanup=DesktopProcess(command('Write',root,'-Producer','102','-Count','1','-CleanupFailure'),root,stdout=cleanup_log)
@@ -106,7 +120,7 @@ def prove(root):
         assert 'incomplete trailing record' in failure_partial['message']
         assert target.read_bytes()==partial
         assert (root/'Cleanup101').read_text()=='closed'
-        return {'writers':8,'records':640,'existing_record_preserved':True,'per_writer_order':True,'utf8_without_bom':True,'external_lock_failure':failure['type'],'primary_and_log_failure_preserved':True,'incomplete_trailing_record_preserved_and_refused':True,'success_open_telemetry_failure_closes_owned_document':True,'telemetry_and_cleanup_failures_preserved':True,'all_owned_exits_confirmed':True,'native_cad_launched':False}
+        return {'writers':8,'records':640,'existing_record_preserved':True,'per_writer_order':True,'utf8_without_bom':True,'external_lock_failure':failure['type'],'primary_and_log_failure_preserved':True,'open_cleanup_and_log_failures_preserved':True,'incomplete_trailing_record_preserved_and_refused':True,'success_open_telemetry_failure_closes_owned_document':True,'telemetry_and_cleanup_failures_preserved':True,'all_owned_exits_confirmed':True,'native_cad_launched':False}
     finally:
         for process in peers:
             try:

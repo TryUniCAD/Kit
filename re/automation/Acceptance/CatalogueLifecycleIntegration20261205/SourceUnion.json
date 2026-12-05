@@ -494,18 +494,30 @@
         "Retain full peer exception chain and print failure record on existing strict process assertion"
       ],
       "Verification": "final actual complete-source compilation and telemetry process proof passed; no native launch"
+    },
+    {
+      "SourceHead": "f93145bd3099eeb0b96c18eebc3fe0596347c6db",
+      "ConfiguredReview": 6206839880,
+      "Priority": "P3",
+      "Changes": [
+        "Store the open/cleanup aggregate in operationFailure before throwing so finally telemetry retains both original causes",
+        "Add real locked-file telemetry process case with combined open/cleanup primary and assert all three flattened causes",
+        "Preserve no-double-cleanup guard and all original process assertions"
+      ],
+      "Verification": "complete-source compilation and eight-writer/640-record real process proof passed in 15.2768711 seconds, no native CAD"
     }
   ],
   "RepairSourceSha256": {
     "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs": "e83a4432f8e9effb8bd1910d144aa40dff69ddbec9f8edffaf1c4698a601f862",
-    "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs": "5a48f9c878af335780354a258629d0246454da2146e9c76e73111c5ab2974f76",
-    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogPeer.ps1": "2f2e1476f78486790525d2181ae1d8a878b4fdbc9672c7fe19b20f38912f11ec",
-    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogProbe.py": "87f2e13b024e859587e17093a786893d434ca1a447c0d64a75c8d9fbeb6afa45"
+    "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs": "b120baac019a1dfe5a83fe244307b9e14fbef5841cd8693fb9f2212f0806169b",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogPeer.ps1": "f360397d7a8ec4ac5e3bfb9cda0376acb06be3d4c44045ce9e8619fd759e6143",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogProbe.py": "bfe908f261378e54a84e77715e581b07b47a395d57460f5ed6892d6100ad5587"
   },
   "AdditionalRepairPaths": [
     "Documentation/Gotchas/Ci/Analysis/FixedPathComponentsStillTriggerCombine.md",
     "Documentation/Gotchas/Research/Workers/SolidWorks/Diagnostics/RetentionCanDefeatFailedOpenCleanup.md",
-    "Documentation/Gotchas/Research/Workers/SolidWorks/Interop/PowerShellCleanupCompilerBoundary.md"
+    "Documentation/Gotchas/Research/Workers/SolidWorks/Interop/PowerShellCleanupCompilerBoundary.md",
+    "Documentation/Gotchas/Research/Workers/SolidWorks/Diagnostics/OpenCleanupAggregateMustReachTelemetry.md"
   ],
   "LocalProcessVerification": [
     {
@@ -528,6 +540,19 @@
       "AllOwnedExitsConfirmed": true,
       "NativeCadLaunched": false,
       "Limitation": "callback process proof does not establish retained-native document lifecycle"
+    },
+    {
+      "Boundary": "Real telemetry process with combined open, cleanup and logging failure",
+      "Result": "passed",
+      "Writers": 8,
+      "Records": 640,
+      "WallSeconds": 15.2768711,
+      "OriginalOpenFailurePreserved": true,
+      "OriginalCleanupFailurePreserved": true,
+      "TelemetryIoFailurePreserved": true,
+      "CleanupNotRepeated": true,
+      "AllOwnedExitsConfirmed": true,
+      "NativeCadLaunched": false
     }
   ],
   "SupersededPullRequests": [

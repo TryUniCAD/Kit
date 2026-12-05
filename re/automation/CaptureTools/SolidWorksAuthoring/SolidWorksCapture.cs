@@ -382,8 +382,11 @@ public sealed partial class SolidWorksCapture
                 record["opened"]=false;
                 record["failure"]=failure.ToString();
                 if(doc!=null) {
-                    RunDocumentCleanup(()=>CloseFailedOpen(doc,path,initialDocuments),
-                        cleanup=> { throw new AggregateException("Open attempt and document cleanup both failed",failure,cleanup); });
+                    RunDocumentCleanup(()=>CloseFailedOpen(doc,path,initialDocuments),cleanup=> {
+                        var combined=new AggregateException("Open attempt and document cleanup both failed",failure,cleanup);
+                        operationFailure=combined;
+                        throw combined;
+                    });
                 }
                 Check(Hash(path)==pin && app.GetDocumentCount()==initialDocuments,
                     "Cannot safely retry open after document or saved bytes changed "+path);

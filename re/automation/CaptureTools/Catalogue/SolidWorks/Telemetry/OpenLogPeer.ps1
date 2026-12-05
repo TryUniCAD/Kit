@@ -7,6 +7,7 @@ param(
  [int]$Producer=0,
  [int]$Count=80,
  [switch]$PrimaryFailure,
+ [switch]$PrimaryCleanupFailure,
  [switch]$CleanupFailure
 )
 $ErrorActionPreference='Stop'
@@ -53,6 +54,11 @@ try {
   $Serialize=[Func[string]]{$Line}
   $Primary=$null
   if ($PrimaryFailure) {$Primary=[InvalidOperationException]::new('native fixture primary failure')}
+  if ($PrimaryCleanupFailure) {
+   $PrimaryFault=[InvalidOperationException]::new('native fixture primary failure')
+   $CleanupFault=[InvalidOperationException]::new('owned fixture cleanup failure')
+   $Primary=[AggregateException]::new('Open attempt and document cleanup both failed',[Exception[]]@($PrimaryFault,$CleanupFault))
+  }
   $Cleanup=[Action]{
    [IO.File]::AppendAllText((Join-Path $Directory ('Cleanup'+$Producer)), 'closed')
    if ($CleanupFailure) {throw [InvalidOperationException]::new('owned fixture cleanup failure')}
@@ -70,10 +76,14 @@ try {
  while ($null -ne $Failure.InnerException -and -not ($Failure -is [AggregateException])) {$Failure=$Failure.InnerException}
  $InnerTypes=@()
  $InnerMessages=@()
+ $FlattenedTypes=@()
+ $FlattenedMessages=@()
  if ($Failure -is [AggregateException]) {
   $InnerTypes=@($Failure.InnerExceptions|ForEach-Object {$_.GetType().FullName})
   $InnerMessages=@($Failure.InnerExceptions|ForEach-Object {$_.Message})
+  $FlattenedTypes=@($Failure.Flatten().InnerExceptions|ForEach-Object {$_.GetType().FullName})
+  $FlattenedMessages=@($Failure.Flatten().InnerExceptions|ForEach-Object {$_.Message})
  }
- [IO.File]::WriteAllText((Join-Path $Directory ('Failure'+$Producer+'.json')),(@{type=$Failure.GetType().FullName;message=$Failure.Message;inner_types=$InnerTypes;inner_messages=$InnerMessages;exception_chain=$ExceptionChain}|ConvertTo-Json -Compress))
+ [IO.File]::WriteAllText((Join-Path $Directory ('Failure'+$Producer+'.json')),(@{type=$Failure.GetType().FullName;message=$Failure.Message;inner_types=$InnerTypes;inner_messages=$InnerMessages;flattened_types=$FlattenedTypes;flattened_messages=$FlattenedMessages;exception_chain=$ExceptionChain}|ConvertTo-Json -Compress))
  throw
 }
