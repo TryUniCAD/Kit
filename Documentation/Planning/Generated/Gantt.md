@@ -219,6 +219,8 @@ flowchart LR
   DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
+  SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
+  SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
 ```
 
 Source gates and detailed child prerequisites remain binding.
