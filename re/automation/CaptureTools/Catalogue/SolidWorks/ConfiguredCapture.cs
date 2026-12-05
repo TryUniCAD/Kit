@@ -59,8 +59,9 @@ public sealed partial class SolidWorksCapture
             {"P05",new[]{"inner_radius_mm","outer_radius_mm","height_mm","angle_deg"}}
         };
         string recipe=value["recipe"] as string;
-        Check(recipe != null && names.ContainsKey(recipe)
-            && parameters.Keys.OrderBy(name=>name).SequenceEqual(names[recipe].OrderBy(name=>name)),
+        string[] parameterNames;
+        Check(recipe != null && names.TryGetValue(recipe,out parameterNames)
+            && parameters.Keys.OrderBy(name=>name).SequenceEqual(parameterNames.OrderBy(name=>name)),
             "Configured parameters differ from the reviewed recipe");
         foreach(var parameter in parameters.Values)
         {

@@ -24,3 +24,5 @@ Fresh C# analysis, compiler-process coverage, current-head CI, configured approv
 The [next C# analysis](https://github.com/TryUniCAD/Kit/actions/runs/47557977383/job/145792649938) cleared all eighteen original results.
 It identified two redundant parameter null conditions made always true by the explicit entry guard.
 Those conditions are removed while the guard remains mandatory for every configuration path.
+The [following analysis](https://github.com/TryUniCAD/Kit/actions/runs/47558587047/job/145794697168) exposed one remaining repeated lookup in the ordinary recipe branch.
+That branch now obtains the unchanged reviewed parameter roster with `TryGetValue` before comparing its names.
