@@ -152,14 +152,57 @@
     },
     {
       "file": "Register.json",
-      "bytes": 8272,
-      "sha256": "a8fd77175820e7f00e4284369c8b1ca6a86ebacabc02b8914c8aef67ebd75cee"
+      "bytes": 9493,
+      "sha256": "55ba2d75bfb85a1ca484aecde30d55741ee5368b5606aab71de3ed6b5d061263"
     },
     {
       "file": "ReplayStrict.py",
       "bytes": 6763,
       "sha256": "4ff39e1fda8158b735a691eaa101f5b21252604ead143631c24c85387b63472f"
+    },
+    {
+      "file": "Evidence/StackedOffset/HoleBaseline.DecodedDocument.json.xz",
+      "source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+      "bytes": 111152,
+      "sha256": "37a66afd4618645f25d7c16cb7251bcf5582089a183336fb978b4c853621144d"
+    },
+    {
+      "file": "Evidence/StackedOffset/ProcessChecks.json",
+      "source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+      "bytes": 1180,
+      "sha256": "727ba19956ac9f80943cc0bb901ccc1bd9e9ec5929a1972eeed1a62f710184be"
+    },
+    {
+      "file": "Evidence/StackedOffset/ReaderPins.json.xz",
+      "source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+      "bytes": 199184,
+      "sha256": "8e8efc8c1e12ee9a5aa83371f80744be8559fc531dffc83e3b6b3a16080ed65d"
+    },
+    {
+      "file": "Evidence/StackedOffset/ReplayStack.py",
+      "source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+      "bytes": 6787,
+      "sha256": "90381af322472502e0cf5ea73ee295c8fa3a0bb766c3f5d05b1f68a1bc22126b"
+    },
+    {
+      "file": "Evidence/StackedOffset/Report.json",
+      "source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+      "bytes": 4298,
+      "sha256": "0ffeac9929d2584b8f5decddd690023ec79c15ee3ef87ce698d44acf5208f990"
+    },
+    {
+      "file": "Evidence/StackedOffset/ResearchReaderPins.json.xz",
+      "source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+      "bytes": 198972,
+      "sha256": "0aa41709e13d35d65da33390ca72fad89bf30c46879737cd36a783d9343516de"
+    },
+    {
+      "file": "Evidence/StackedOffset/PlanningChecks.json",
+      "source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
+      "bytes": 1504,
+      "sha256": "7d80c3347046640f0c6b4ece4f0643d25ad2e976e2ba4cc0f1a4dce8e6b33ec7"
     }
   ],
-  "historical_composed_source_revision": "e92c173601c4e213017ba7adadc5e1712e222d68"
+  "historical_composed_source_revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
+  "current_composed_source_revision": "4d9df0a6694965bbedf052354f39852dcafa40bd"
 }

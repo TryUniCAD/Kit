@@ -215,9 +215,9 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
-  CadCampaignCompletion20261205["CadCampaignCompletion20261205: Claimed CAD decoding"]
+  CadCampaignCompletion20261205["CadCampaignCompletion20261205: CAD decoding"]
   CadCampaign20261204 --> CadCampaignCompletion20261205
-  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture delivery"]
+  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture"]
   CadCampaign20261204 --> CadCampaignCaptureDelivery
   CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
   CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
