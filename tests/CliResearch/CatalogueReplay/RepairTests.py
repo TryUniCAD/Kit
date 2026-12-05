@@ -120,9 +120,10 @@ def RepairEnv(TmpPath: FilePath, *, UseDocker: bool) -> dict[str, str]:
     }
 
 
-# an interrupted repair must keep the programme parked even when more native captures are queued
+# the public command must use the authorized desktop profile and resume its saved authorization
 @TestMark.skipif(Platform == "win32", reason="uses a posix executable protocol peer")
-def CheckResume(TmpPath: FilePath) -> None:
+@TestMark.parametrize("AdoptSaved", (False, True))
+def CheckResume(TmpPath: FilePath, AdoptSaved: bool) -> None:
     RootPath = ResearchRoot()
     Capture = TmpPath / "Capture"
     _ = RunPipeline(
@@ -131,44 +132,78 @@ def CheckResume(TmpPath: FilePath) -> None:
         "fresh_process",
         "--grouped",
     )
-    Checkout = BuildCheckout(TmpPath)
+    Checkout = BuildCheckout(TmpPath, RootPath)
     Trace = TmpPath / "Calls.log"
     EnvValue = {
         **RepairEnv(TmpPath, UseDocker=False),
         "KIT_GAP_REPAIR_FAIL_PROVIDER": "1",
+        "HOME": str(TmpPath),
+        "USERPROFILE": str(TmpPath),
+        "PYTHONPATH": str(RootPath / "re/automation"),
     }
+    _ = EnvValue.pop("KIT_SOLIDWORKS_REPAIR_PROFILE", None)
+    Profile = TmpPath / ".kit/desktop/SolidWorksRepair.json"
+    Profile.parent.mkdir(parents=True)
+    _ = Profile.write_text(
+        DumpJson(
+            {
+                "image": "sha256:" + "a" * 64,
+                "modules": [
+                    "src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"
+                ],
+                "guidance": "Investigate the unresolved rule from the grouped evidence.",
+                "max_calls": 1,
+                **(
+                    {"saved_catalogue": str(Capture / "CatalogueResult.json")}
+                    if AdoptSaved
+                    else {}
+                ),
+            }
+        ),
+        encoding="utf-8",
+    )
     RunPath = TmpPath / "Programme"
-    for RunMode in ("start", "resume"):
+    Command = (
+        PythonExe,
+        "-m",
+        "KitCli",
+        "run",
+        "--root",
+        str(Checkout),
+        "solidworks",
+        "--directory",
+        str(RunPath),
+    )
+    for Extra in (
+        ("--catalogue", "fixture", "--solidworks-host", str(TmpPath / "Host.json")),
+        ("--resume",),
+    ):
         Reply = RunProcess(
-            [
-                PythonExe,
-                "-B",
-                str(FilePath(__file__).with_name("RepairProgrammePeer.py")),
-                str(RootPath / "re/automation"),
-                str(Checkout),
-                str(RunPath),
-                RunMode,
-            ],
+            (*Command, *Extra),
+            cwd=TmpPath,
             env=EnvValue,
             check=False,
             capture_output=True,
             encoding="utf-8",
             timeout=300,
         )
-        assert Reply.returncode == 0, Reply.stdout + Reply.stderr
+        assert Reply.returncode == 2, Reply.stdout + Reply.stderr
         assert LoadJson(Reply.stdout)["status"] == "blocked"
-        assert (RunPath / "CatalogueChunk000001Receipt.json").is_file()
+        assert (
+            RunPath / "CatalogueChunk000001Receipt.json"
+        ).is_file() is not AdoptSaved
         assert not (RunPath / "CatalogueChunk000002.log").exists()
-    assert Trace.read_text(encoding="utf-8").splitlines() == [
-        "catalogue-child",
-        "codex",
-    ]
-    assert (RunPath / "CodexRepair" / "Result.json").is_file()
+        Profile.unlink(missing_ok=True)
+    Expected = ["codex"] if AdoptSaved else ["catalogue-child", "codex"]
+    assert Trace.read_text(encoding="utf-8").splitlines() == Expected
 
 
 # a separate pinned checkout lets the real scheduler control a deterministic child process
-def BuildCheckout(TmpPath: FilePath) -> FilePath:
+def BuildCheckout(TmpPath: FilePath, RootPath: FilePath) -> FilePath:
     Checkout = TmpPath / "Checkout"
+    Script = FilePath("re/automation/EncoderRoundTrip/Programme.py")
+    (Checkout / Script.parent).mkdir(parents=True)
+    _ = CopyFile(RootPath / Script, Checkout / Script)
     Child = Checkout / "re/automation/InferenceGrid/RunFeatureCatalogue.py"
     Child.parent.mkdir(parents=True)
     _ = CopyFile(FilePath(__file__).with_name("RepairCataloguePeer.py"), Child)
