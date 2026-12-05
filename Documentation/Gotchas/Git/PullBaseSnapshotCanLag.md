@@ -21,3 +21,5 @@ Bind CI evidence to its actual checkout and candidate parents.
 Invalidate merge-dependent evidence when the target moves.
 Do not infer a current base from the pull response alone.
 Do not treat a successful PR check as merge-group acceptance.
+
+PR 516 reproduced this mismatch on 2026-12-05: the cached base remained `179d35c4111fa27165e63144b8d0612d97cccef6`, while the live ref and synthetic merge parent were `e5da87f8278de6ef42816b4a0abce9c71fdc6137`. Repeated CI attempts rejected the same pair. The [live merge-base repair](../../Changes/Ci/LiveMergeBaseVerification.md) independently verifies the live ref, cached-base ancestry and exact merge parents before binding receipts to that base. A `pull_request_target` reporter repair must first be reviewed and landed on the trusted base.

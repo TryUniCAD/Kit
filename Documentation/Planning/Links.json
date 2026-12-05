@@ -2628,6 +2628,7 @@
     },
     {
       "Id": "DecodingPrCodeql",
+      "Followup": "re/PrMergeBaseRepair20261205/Register.json",
       "Name": "Selective CodeQL scanning for decoding pull requests",
       "Status": "active",
       "Owner": "jdharcourt",
