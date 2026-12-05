@@ -1,3 +1,8 @@
+from convert.Formats.Fusion.BrepCodec.Journal.Spline.NubsSurface import NubsSurface
+from convert.Formats.Fusion.BrepCodec.Journal.Spline.PatchCell import PatchCell
+from convert.Formats.Fusion.BrepCodec.Journal.Spline.SplineKnot import SplineKnot
+from convert.Formats.Fusion.BrepCodec.Journal.Spline.SubtransNode import SubtransNode
+from convert.Formats.Fusion.BrepCodec.Journal.Spline.TsplineSurf import TsplineSurf
 from convert.Formats.Fusion.BrepCodec.Journal.Complex.Typed.CurveRecords import (
     ParIntCur,
 )
@@ -97,6 +102,11 @@ from convert.Formats.Fusion.BrepCodec.Prism.Models.PrismTags import PrismTags
 
 # the boundary representation types order must stay explicit so public document claims remain grounded in native records
 KBrepTypes: tuple[type[object], ...] = (
+    NubsSurface,
+    PatchCell,
+    SplineKnot,
+    SubtransNode,
+    TsplineSurf,
     ParIntCur,
     LawPath,
     PathHead,

@@ -1,0 +1,134 @@
+{
+  "completed_features": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "repeat_equal": true,
+  "rows": [
+    {
+      "body_attribute_owners": [
+        {
+          "attributes": [
+            {
+              "group": "KitAttrProbe",
+              "id": "fusion:0:350",
+              "isCopied": true,
+              "name": "First",
+              "value": "alpha-17"
+            }
+          ],
+          "body": "fusion:0:309",
+          "body_persistent_id": "18e96d9a-7f74-4375-a5ad-e52062b1d22f",
+          "id": "fusion:0:349",
+          "object_type": "adsk::fusion::BRepBody",
+          "recipe": "fusion:0:348",
+          "tracked_element": "fusion:0:344",
+          "tracked_entity": "fusion:0:343"
+        }
+      ],
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "graph_nodes": 335,
+      "input_sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17",
+      "segments_reemit_exactly": true
+    },
+    {
+      "body_attribute_owners": [
+        {
+          "attributes": [
+            {
+              "group": "SharedGroup",
+              "id": "fusion:0:347",
+              "isCopied": true,
+              "name": "Shared",
+              "value": "body-31"
+            },
+            {
+              "group": "SharedGroup",
+              "id": "fusion:0:348",
+              "isCopied": true,
+              "name": "Second",
+              "value": "body-53"
+            }
+          ],
+          "body": "fusion:0:309",
+          "body_persistent_id": "2a086a84-8e07-4fa8-8666-96ca745b06bf",
+          "id": "fusion:0:346",
+          "object_type": "adsk::fusion::BRepBody",
+          "recipe": "fusion:0:345",
+          "tracked_element": "fusion:0:341",
+          "tracked_entity": "fusion:0:340"
+        }
+      ],
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/10-mixed-owners.f3d",
+      "graph_nodes": 348,
+      "input_sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f",
+      "segments_reemit_exactly": true
+    },
+    {
+      "body_attribute_owners": [
+        {
+          "attributes": [
+            {
+              "group": "SharedGroup",
+              "id": "fusion:0:308",
+              "isCopied": true,
+              "name": "Shared",
+              "value": "body-31"
+            },
+            {
+              "group": "SharedGroup",
+              "id": "fusion:0:309",
+              "isCopied": true,
+              "name": "Second",
+              "value": "body-53"
+            }
+          ],
+          "body": "fusion:0:284",
+          "body_persistent_id": "3ce79686-21bc-48f1-96c8-6752adb8e1e5",
+          "id": "fusion:0:307",
+          "object_type": "adsk::fusion::BRepBody",
+          "recipe": "fusion:0:306",
+          "tracked_element": "fusion:0:302",
+          "tracked_entity": "fusion:0:301"
+        }
+      ],
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/12-independent-unicode.f3d",
+      "graph_nodes": 325,
+      "input_sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+      "segments_reemit_exactly": true
+    },
+    {
+      "body_attribute_owners": [
+        {
+          "attributes": [
+            {
+              "group": "SharedGroup",
+              "id": "fusion:0:308",
+              "isCopied": true,
+              "name": "Shared",
+              "value": "body-31"
+            },
+            {
+              "group": "SharedGroup",
+              "id": "fusion:0:309",
+              "isCopied": true,
+              "name": "Second",
+              "value": "body-53"
+            }
+          ],
+          "body": "fusion:0:284",
+          "body_persistent_id": "2bfcb32d-0762-402b-bd18-a565d8cd292d",
+          "id": "fusion:0:307",
+          "object_type": "adsk::fusion::BRepBody",
+          "recipe": "fusion:0:306",
+          "tracked_element": "fusion:0:302",
+          "tracked_entity": "fusion:0:301"
+        }
+      ],
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/13-independent-repeated-key.f3d",
+      "graph_nodes": 325,
+      "input_sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3",
+      "segments_reemit_exactly": true
+    }
+  ],
+  "strict_semantic_translation_qualified": false
+}

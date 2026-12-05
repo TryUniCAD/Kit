@@ -5,7 +5,7 @@ from typing import cast as CastValue
 from convert.Formats.Fusion.DocumentCodec.Model.ParsedSegment import ParsedSegment
 
 
-# design graph labels apply only when the saved class version and base agree with the reflected identity
+# graph labels require typed schemas so matching identities cannot conceal opaque entity data
 def DesignNames(Segment: ParsedSegment) -> dict[str, str]:
     if Segment.Metadata.Header.SegmentId != 0:
         return {}
@@ -22,5 +22,17 @@ def DesignNames(Segment: ParsedSegment) -> dict[str, str]:
             Entry.BaseGuid.upper(),
             Entry.ClassSpace,
         ]:
-            Result[ClassGuid] = str(NameRow[0])
+            Schemas = tuple(
+                Schema
+                for Schema in Segment.Profile.Classes
+                if Schema.ClassGuid.upper() == ClassGuid
+                and Schema.SchemaVersion == Entry.SchemaVersion
+            )
+            if (
+                len(Schemas) == 1
+                and not Schemas[0].IsOpaque
+                and not Schemas[0].IsValue
+                and Schemas[0].BaseGuid.upper() == Entry.BaseGuid.upper()
+            ):
+                Result[ClassGuid] = str(NameRow[0])
     return Result

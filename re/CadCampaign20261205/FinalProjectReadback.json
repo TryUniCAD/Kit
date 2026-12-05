@@ -1,0 +1,90 @@
+{
+  "observed_at": "2026-12-05T10:10:50.756973+00:00",
+  "project": "PVT_kwDOFJcHKs4BtfoK",
+  "audit_items": 5003,
+  "stephen_active": 50,
+  "exact_collisions": [],
+  "bounded_capture_task_done": "PVTI_lADOFJcHKs4BtfoKzhOqv0I",
+  "feature_done_updates": 0,
+  "stephen_item_updates": 0,
+  "native_calls": 0,
+  "items": [
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhOqv0I",
+      "scope": "CadCampaignCaptureDelivery",
+      "status": "Done",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhMchms",
+      "scope": "fusion:api:adsk.fusion.ChamferFeature",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhMchoc",
+      "scope": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhMciHs",
+      "scope": "fusion:api:adsk.fusion.HoleFeature",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhMcidw",
+      "scope": "fusion:api:adsk.fusion.MirrorFeature",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhMcif8",
+      "scope": "fusion:api:adsk.fusion.MoveFeature",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhMcihM",
+      "scope": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhMcimE",
+      "scope": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhMci20",
+      "scope": "fusion:api:adsk.fusion.ScaleFeature",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhOa644",
+      "scope": "CadCampaign20261204",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    },
+    {
+      "item": "PVTI_lADOFJcHKs4BtfoKzhOqNm4",
+      "scope": "CadCampaignCompletion20261205",
+      "status": "In Progress",
+      "assignee": "jdharcourt",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+    }
+  ]
+}

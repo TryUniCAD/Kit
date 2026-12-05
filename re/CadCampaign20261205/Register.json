@@ -1,0 +1,149 @@
+{
+  "Id": "CadCampaignCompletion20261205",
+  "Name": "Complete claimed CAD feature decoding scopes",
+  "Status": "active",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-scope-completion-20261205",
+  "Source": "re/CadCampaign20261205/Register.json",
+  "Dependencies": [
+    "CadCampaign20261204"
+  ],
+  "Scope": "Continue the same 35 claimed board scopes; complete semantic decoding, independent controls/holdouts and all recorded exit obligations without reassigning Stephen316 work",
+  "SelectedFeatureScopes": [
+    "sw:family:sketchlines:corner-rectangle",
+    "sw:family:sketchdimensions:diameter-dimension",
+    "sw:family:extrude:cut-extrude",
+    "sw:family:extrude:thin-extrude",
+    "sw:family:extrude:two-direction-extrude",
+    "sw:family:extrude:midplane-extrude",
+    "sw:family:extrude:offset-start-extrude",
+    "sw:family:extrude:up-to-geometry-extrude",
+    "sw:family:revolve:cut-revolve",
+    "sw:family:revolve:two-direction-revolve",
+    "sw:family:revolve:midplane-revolve",
+    "fusion:api:adsk.fusion.ChamferFeature",
+    "fusion:api:adsk.fusion.CircularPatternFeature",
+    "fusion:api:adsk.fusion.HoleFeature",
+    "fusion:api:adsk.fusion.MirrorFeature",
+    "fusion:api:adsk.fusion.MoveFeature",
+    "fusion:api:adsk.fusion.OffsetFacesFeature",
+    "fusion:api:adsk.fusion.RectangularPatternFeature",
+    "fusion:api:adsk.fusion.ScaleFeature",
+    "sw:family:reference:reference-plane",
+    "sw:family:reference:reference-axis",
+    "sw:family:reference:reference-point",
+    "sw:family:reference:coordinate-system",
+    "sw:family:reference:center-of-mass-reference",
+    "sw:family:reference:bounding-box",
+    "sw:family:reference:mate-reference",
+    "sw:family:planes:coincident-plane",
+    "sw:family:planes:offset-plane",
+    "sw:family:planes:mid-plane",
+    "sw:family:planes:angled-plane",
+    "sw:family:planes:parallel-plane",
+    "sw:family:planes:perpendicular-plane",
+    "sw:family:planes:tangent-plane",
+    "sw:family:planes:projected-plane",
+    "sw:family:planes:view-parallel-plane"
+  ],
+  "CurrentOfflineScopes": [
+    "fusion:api:adsk.fusion.ChamferFeature",
+    "fusion:api:adsk.fusion.CircularPatternFeature",
+    "fusion:api:adsk.fusion.HoleFeature",
+    "fusion:api:adsk.fusion.MirrorFeature",
+    "fusion:api:adsk.fusion.MoveFeature",
+    "fusion:api:adsk.fusion.OffsetFacesFeature",
+    "fusion:api:adsk.fusion.RectangularPatternFeature",
+    "fusion:api:adsk.fusion.ScaleFeature"
+  ],
+  "Exclusions": [
+    "Stephen316 boss-base/extrusion, parameter and appearance scopes retained",
+    "Stephen316 SolidWorks catalogue/native scheduling and active decoder modules reserved",
+    "Root continues only the existing 35 explicit claims; Fusion eight first; no additional feature claims"
+  ],
+  "Exit": "Each selected scope has complete source grammar and feature/parameter/constraint/reference/body meanings, deterministic independent replays, counterexample refusals, unused holdout qualification and all applicable CAD success criteria; no partial output or inferred broader acceptance",
+  "CompletedFeatures": 0,
+  "ModelsEnabled": false,
+  "NativeOwner": "root only; no subagent CAD access",
+  "NativeDispatch": "fenced; existing API read-only availability checked, no new CAD job launched",
+  "AcceptedSemanticDependency": {
+    "PR": 476,
+    "OriginalHead": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+    "LocalDependencyRevision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+    "MainBase": "734bdc6c3236733cab1feb4538a53979e1f9902f"
+  },
+  "Evidence": "re/CadCampaign20261205/Ownership.json",
+  "CurrentQuestion": "All44bounded ACT logical owners are accounted for:37historical,4production tracking controls,3research-only Form controls. This does not resolve unread tail meanings, portable full feature semantics or unused holdout qualification. Existing production aliases now require nonopaque/nonvalue typed profiles;14new Form/browser labels remain unpromoted.",
+  "Publication": {
+    "PR": 508,
+    "URL": "https://github.com/TryUniCAD/Kit/pull/508",
+    "Status": "draft",
+    "Head": "f633b135976ba220dd8f152baa2979617458a132",
+    "Base": "main",
+    "BaseRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+    "DependencyPR": 476,
+    "ReadyToMerge": false,
+    "Remaining": "current-head CI/review and prerequisite PR476; full feature scope exits remain open"
+  },
+  "ProjectEvidence": "re/CadCampaign20261205/ProjectReadback.json",
+  "PipelineEvidence": {
+    "body": "/private/tmp/KitDecodeGraphBody20261205",
+    "plane": "/private/tmp/KitDecodeGraphPlane20261205",
+    "native_jobs": 0,
+    "model_calls": 0,
+    "foreign_P03_queue": "not resumed; no authoring or source changes to Stephen316 extrusion scope",
+    "findings": [
+      "TrackedEntity profile is opaque; automatic class alias proposal correctly refused",
+      "Plane native reporting fails unsupported semantic-state value",
+      "Unrelated counted-text reader proposal withheld as out of current feature semantics scope"
+    ]
+  },
+  "TrackingEvidence": "re/CadCampaign20261205/TrackingGrammar/DecodedOwners.json",
+  "PlaneStateEvidence": "re/CadCampaign20261205/PlaneState/Diagnosis.json",
+  "ProductionPaths": [
+    "src/convert/adapters/Fusion/Native/Graph/DesignNames.json",
+    "src/convert/Formats/Fusion/DocumentCodec/Records/ReadDocSchemas.py",
+    "src/convert/adapters/Fusion/Native/Graph/ReadNames.py",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/TrackedClasses.json",
+    "src/convert/adapters/Fusion/State/Types/BrepTypes.py",
+    "src/convert/adapters/Fusion/State/Types/FormTypes.py",
+    "src/convert/adapters/Fusion/State/StateTypes.py",
+    "src/convert/adapters/Fusion/Native/Graph/BuildGraph.py",
+    "src/convert/adapters/Fusion/Native/Graph/ReadSavedClass.py",
+    "src/convert/adapters/Fusion/Native/Graph/DesignNames.py"
+  ],
+  "DeliveryStatus": {
+    "PR477": "merged at6a5e4a973b594823b7d55b70c79b07d69ebfa77f; repaired head20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
+    "PR476": "open at8459afb9b1fa97f587efb5392ebbd47a97a4fbbb; green conflict-free",
+    "continuation": "source and evidence in progress; no ready PR or completed feature claim"
+  },
+  "EvidenceByStage": {
+    "typed_tracking": "TrackingGrammar/DecodedOwners.json",
+    "act_owner": "TrackingGrammar/ActOwnerClosure.json",
+    "form_reporting": "PlaneState/Diagnosis.json",
+    "research_form_graph": "PlaneGraph/Report.json",
+    "source_checks": "Verification.json",
+    "project": "FinalProjectReadback.json"
+  },
+  "DelegatedWork": [
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/offset_face_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "Scope": "Strict checked projection of the existing positive planar top-face offset profile; baseline first; preserve edited ACT-tail refusal until explained",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "Dependencies": [
+        "CadCampaign20261205",
+        "existing measured selection proof",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access",
+      "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
+      "DeliveryPR": null
+    }
+  ]
+}

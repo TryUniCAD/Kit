@@ -215,6 +215,10 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
+  CadCampaignCompletion20261205["CadCampaignCompletion20261205: Complete claimed CAD feature decoding scopes"]
+  CadCampaign20261204 --> CadCampaignCompletion20261205
+  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Bounded capture controller delivery"]
+  CadCampaign20261204 --> CadCampaignCaptureDelivery
 ```
 
 Source gates and detailed child prerequisites remain binding.

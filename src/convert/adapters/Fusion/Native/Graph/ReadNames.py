@@ -21,6 +21,7 @@ def ReadNames() -> tuple[NativeSchema, ...]:
         RootPath / "DocumentCodec/Vocabulary/DesignClasses.json",
         RootPath / "DocumentCodec/Vocabulary/FaceStyleClasses.json",
         RootPath / "DocumentCodec/Vocabulary/ApiAttributeClasses.json",
+        RootPath / "DocumentCodec/Vocabulary/TrackedClasses.json",
         RootPath / "DocumentCodec/Vocabulary/SavedScaleClasses.json",
         RootPath / "ContainerCodec/Assembly/ActClasses.json",
         RootPath / "ContainerCodec/Browser/BrowserClasses.json",
