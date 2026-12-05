@@ -15,7 +15,14 @@ def CheckPool(TmpPath: FilePath) -> None:
     ScriptPath = FilePath(__file__).with_name("PoolProcess.py")
     SearchPaths = (RootPath / "re/automation", RootPath / "re", RootPath / "src")
     Result = RunProcess(
-        (PythonExec, "-B", str(ScriptPath), str(RootPath), str(SourcePath), str(TmpPath)),
+        (
+            PythonExec,
+            "-B",
+            str(ScriptPath),
+            str(RootPath),
+            str(SourcePath),
+            str(TmpPath),
+        ),
         env={**CurrentEnv, "PYTHONPATH": PathSep.join(map(str, SearchPaths))},
         cwd=TmpPath,
         capture_output=True,

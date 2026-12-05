@@ -21,9 +21,11 @@ def CheckProcess(RootPath: FilePath, SourcePath: FilePath, OutPath: FilePath) ->
     )
     NeutralPath = OutPath / "WriterSource.json"
     _ = NeutralPath.write_bytes(NeutralBytes)
-    Snapshot = {
+    Snapshot: dict[str, object] = {
         "path": NeutralPath,
-        "checkout": Pipeline._checkout_identity(RootPath, "EncoderRoundTrip.Solidworks"),
+        "checkout": Pipeline._checkout_identity(
+            RootPath, "EncoderRoundTrip.Solidworks"
+        ),
         "source_sha256": Pipeline.digest(SourceBytes),
         "neutral_sha256": Pipeline.digest(NeutralBytes),
         "comparison_only_archive": HasArchive,
@@ -32,12 +34,16 @@ def CheckProcess(RootPath: FilePath, SourcePath: FilePath, OutPath: FilePath) ->
     LastPath = OutPath / "TrialTwo" / "Writer"
     with PoolModule.CampaignOfflinePool(
         RootPath, SourcePath, Snapshot, writer_workers=1, replay_workers=1
-    ) as Pool:
-        First = Pool.submit_writer(RootPath, SourcePath, FirstPath, 12.19).result(45)
-        Pool.check_epoch()
-        Last = Pool.submit_writer(RootPath, SourcePath, LastPath, 13.41).result(45)
+    ) as PoolOwner:
+        First = PoolOwner.submit_writer(RootPath, SourcePath, FirstPath, 12.19).result(
+            45
+        )
+        PoolOwner.check_epoch()
+        LastTrial = PoolOwner.submit_writer(
+            RootPath, SourcePath, LastPath, 13.41
+        ).result(45)
         WorkerPid = First["offline_worker"]["pid"]
-        assert WorkerPid == Last["offline_worker"]["pid"]
+        assert WorkerPid == LastTrial["offline_worker"]["pid"]
         DirectPath = OutPath / "Standalone"
         Direct = Pipeline.run_round_trip(
             RootPath,
@@ -50,18 +56,26 @@ def CheckProcess(RootPath: FilePath, SourcePath: FilePath, OutPath: FilePath) ->
             ),
         )
         assert Direct["candidate_sha256"] == First["candidate_sha256"]
-        assert First["candidate_sha256"]["edited"] != Last["candidate_sha256"]["edited"]
+        assert (
+            First["candidate_sha256"]["edited"]
+            != LastTrial["candidate_sha256"]["edited"]
+        )
         for RoleName in Pipeline.ROLES:
             PartName = RoleName + ".SLDPRT"
             assert (DirectPath / PartName).read_bytes() == (
                 FirstPath / PartName
             ).read_bytes()
         if VersionInfo >= (3, 14):
-            CheckReplay(Pool.replay, FirstPath, LastPath, WorkerPid)
+            CheckReplay(PoolOwner.replay, FirstPath, LastPath, WorkerPid)
         CheckCrash(
-            Pool.submit_writer, Pool.check_epoch, RootPath, SourcePath, OutPath, WorkerPid
+            PoolOwner.submit_writer,
+            PoolOwner.check_epoch,
+            RootPath,
+            SourcePath,
+            OutPath,
+            WorkerPid,
         )
-    CheckWire(PoolModule, RootPath, SourcePath, OutPath, Snapshot)
+    CheckWireMut(PoolModule, RootPath, SourcePath, OutPath, Snapshot)
     CheckEpoch(PoolModule, RootPath, SourcePath, NeutralPath, Snapshot)
 
 
@@ -100,7 +114,7 @@ def CheckCrash(
 ) -> None:
     StopProcess(WorkerPid, TermSignal)
     try:
-        SubmitTrial(RootPath, SourcePath, OutPath / "Crash", 14.19).result(20)
+        _ = SubmitTrial(RootPath, SourcePath, OutPath / "Crash", 14.19).result(20)
     except PoolBroken:
         pass
     else:
@@ -119,21 +133,21 @@ def BadReply(*Ignored: object) -> dict[str, object]:
 
 
 # an invalid frame from a normally exited task invalidates the campaign without publishing
-def CheckWire(
-    PoolModule: LoadedModule,
+def CheckWireMut(
+    PoolModuleMut: LoadedModule,
     RootPath: FilePath,
     SourcePath: FilePath,
     OutPath: FilePath,
     Snapshot: dict[str, object],
 ) -> None:
-    WriterTask = PoolModule._write_trial
-    PoolModule._write_trial = BadReply
+    WriterTask = getattr(PoolModuleMut, "_write_trial")
+    setattr(PoolModuleMut, "_write_trial", BadReply)
     try:
-        with PoolModule.CampaignOfflinePool(
+        with PoolModuleMut.CampaignOfflinePool(
             RootPath, SourcePath, Snapshot, writer_workers=1, replay_workers=1
-        ) as Pool:
+        ) as PoolOwner:
             try:
-                Pool.submit_writer(
+                PoolOwner.submit_writer(
                     RootPath, SourcePath, OutPath / "Malformed", 14.19
                 ).result(20)
             except ValueError as Problem:
@@ -141,12 +155,12 @@ def CheckWire(
             else:
                 raise AssertionError("malformed writer reply reached the caller")
             try:
-                with Pool.publication_guard():
+                with PoolOwner.publication_guard():
                     raise AssertionError("malformed writer reply allowed publication")
             except RuntimeError as Problem:
                 assert "invalid" in str(Problem)
     finally:
-        PoolModule._write_trial = WriterTask
+        setattr(PoolModuleMut, "_write_trial", WriterTask)
 
 
 # the actual publication guard must refuse mutation of the checked source snapshot
@@ -159,15 +173,20 @@ def CheckEpoch(
 ) -> None:
     with PoolModule.CampaignOfflinePool(
         RootPath, SourcePath, Snapshot, writer_workers=1, replay_workers=1
-    ) as Pool:
+    ) as PoolOwner:
         _ = NeutralPath.write_bytes(b"changed")
         try:
-            with Pool.publication_guard():
+            with PoolOwner.publication_guard():
                 raise AssertionError("changed neutral snapshot reached publication")
         except ValueError as Problem:
             assert "changed" in str(Problem)
 
 
-if __name__ == "__main__":
+# the process entrypoint passes its three paths without rebinding module state
+def MainProcess() -> None:
     RootArg, SourceArg, OutputArg = (FilePath(Value) for Value in Arguments[1:])
     CheckProcess(RootArg, SourceArg, OutputArg)
+
+
+if __name__ == "__main__":
+    MainProcess()
