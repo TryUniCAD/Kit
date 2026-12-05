@@ -1,0 +1,13 @@
+{
+  "accepted_source_revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+  "completed_features": 0,
+  "files": {
+    "re/CadCampaign20261204/SemanticDelivery/Evidence/PostcommitB6ee/CandidateCorpus.json": "dd7c419731029d68a3b0fda42097067ad5ff684e4fc09b4d5551ed46e012d40a",
+    "re/CadCampaign20261204/SemanticDelivery/Evidence/PostcommitB6ee/Full18Process.json": "ee22a5637858541f7180d810b7c0ad61524a4adfc13f14dc874b969ab8136a19",
+    "re/CadCampaign20261204/SemanticDelivery/Evidence/PostcommitB6ee/Full18Summary.json": "784567449703aefe8310015e91ea1c7c258cbec7c6466c70441b9f23129c9b82",
+    "re/CadCampaign20261204/SemanticDelivery/Evidence/PostcommitB6ee/Verification.json": "904f3549e96ca3f9c8c69b92ca9e28fbda2e96d4a8a9b32f6332d79d218a6da5"
+  },
+  "historical_original_manifests_receipts_modified": false,
+  "native_calls": 0,
+  "schema": 1
+}

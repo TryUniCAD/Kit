@@ -1,0 +1,132 @@
+{
+  "accepted_base_revision": "7d15202c3d7c4f97e26e2f316f86a171c257e098",
+  "comparison_groups": 264,
+  "completed_features": 0,
+  "current_body_projection": "unqualified",
+  "native_calls": 0,
+  "public_mode_reads": 6,
+  "remaining": [
+    "wholegraph/auxiliary schema closure",
+    "periodic vertex opcode2",
+    "ACT tails",
+    "heldouts",
+    "other placement/termination/direction profiles",
+    "current body and donor-free native writer/conversion acceptance"
+  ],
+  "repeat_reads": 6,
+  "source_custody_sha256": "c65fac6924280508c97d852062accbfd3624fa4c562b40b9646b4cfa67be412e",
+  "stage": "partial native Hole bound intent only",
+  "strict_admission": false,
+  "summaries": [
+    {
+      "api_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "compressed_document_bytes": 90532,
+      "compressed_document_sha256": "11fff87176d83479b9b8c38a80c488ba3acf038affce8fff959c2687081f9da0",
+      "current_geometry_qualified": false,
+      "definition": "BoundHole",
+      "depth_mm": 5.0,
+      "diameter_mm": 6.000000000000001,
+      "file": "HoleBaseline.f3d",
+      "name": "RecipeFeature",
+      "neutral_body_count": 0,
+      "physical_drilling_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "point_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "source_name": "SeedExtrusion",
+      "source_sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "stored_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "tip_radians": 3.141592653589793,
+      "uncompressed_document_bytes": 178360,
+      "uncompressed_document_sha256": "7aea42540b056bcfa96892a5b70e971b94527f2850bdf3ab6c53570a87168c28"
+    },
+    {
+      "api_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "compressed_document_bytes": 95757,
+      "compressed_document_sha256": "95e8fcd22db9fa0296024bad0561e8af1dc2fc8e5eab0ef99c69e936143b75c1",
+      "current_geometry_qualified": false,
+      "definition": "BoundHole",
+      "depth_mm": 5.0,
+      "diameter_mm": 8.0,
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "name": "RecipeFeature",
+      "neutral_body_count": 0,
+      "physical_drilling_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "point_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "source_name": "SeedExtrusion",
+      "source_sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "stored_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "tip_radians": 3.141592653589793,
+      "uncompressed_document_bytes": 185254,
+      "uncompressed_document_sha256": "10e361adb9f57156bff429b6cf350e021d01115030195e4f53ec59a0d1ea9f49"
+    },
+    {
+      "api_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "compressed_document_bytes": 91762,
+      "compressed_document_sha256": "329400fd3270e35b5fbc945dd3be0e94e38ca5964cbd5e30ca4f01617a56eb34",
+      "current_geometry_qualified": false,
+      "definition": "BoundHole",
+      "depth_mm": 5.25,
+      "diameter_mm": 6.000000000000001,
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "name": "RecipeFeature",
+      "neutral_body_count": 0,
+      "physical_drilling_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "point_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "source_name": "SeedExtrusion",
+      "source_sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "stored_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "tip_radians": 3.141592653589793,
+      "uncompressed_document_bytes": 179952,
+      "uncompressed_document_sha256": "f34722bc0537251db4d5b7af0d9b581a8e5bb16551191e18d5495d954a5bbf10"
+    }
+  ],
+  "typed_roundtrips": 6,
+  "writer_qualification": false
+}

@@ -107,7 +107,7 @@ class CatalogueDesktop:
                     result=read_record(folder/"Native.json")
                     if result["pid"]!=cad.pid or result["nonce"]!=nonce or "attached" not in life or sha256(manifest.read_bytes()).hexdigest()!=pin or result["documents_at_stop"]>count:
                         raise ValueError("catalogue phase response identity differs")
-            except BaseException as error:
+            except Exception as error:
                 failure=error
                 life["failure"]=str(error)
             finally:
@@ -124,7 +124,7 @@ class CatalogueDesktop:
                     stop_owned(cad,folder,life,self.capacity,representative=result is not None,
                         on_unconfirmed=self.capacity.block_launches)
         if failure is not None:
-            if isinstance(failure,(KeyboardInterrupt,SystemExit,ValueError)):
+            if isinstance(failure,ValueError):
                 raise failure
             log=(folder/'Worker.log').read_text(errors='replace') if (folder/'Worker.log').exists() else ''
             kind=DesktopRetryKind(life,log)

@@ -1,0 +1,219 @@
+{
+  "native_calls": 0,
+  "results": [
+    {
+      "all_snapshot_records_accounted": true,
+      "current_region_count": 2,
+      "current_sketch_passive_id": 13,
+      "current_solid_bounds_cm": [
+        [
+          0.0,
+          4.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "meaning": "snapshot solid belongs to selected source-extrude tool cache; current profile/sketch sheets and optional retired sketch sheet selected by passive generator owner order; not the final modifying-operation body",
+      "operation_class": "DcMoveFeature",
+      "operation_id": 304,
+      "passive_generator_id": 25,
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "region_cache_id": 373,
+      "region_passive_id": 14,
+      "retired_entity_count": 0,
+      "retired_passive_ids": [],
+      "scan_order": [
+        15,
+        14,
+        13
+      ],
+      "sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "snapshot_entities": 168,
+      "snapshot_header": {
+        "AbsoluteTolerance": 1e-06,
+        "FileVersion": 23200,
+        "Flags": 2,
+        "IntWidth": 4,
+        "NormalTolerance": 1e-10,
+        "RootCount": 4,
+        "Scale": 10.0,
+        "type": "BrepHeader"
+      },
+      "snapshot_part": "Breps.BlobParts/BREP.897bd885-4c96-4e1d-86a9-d94188fbeef6.smb",
+      "snapshot_sha256": "93396d6963ad003c44fc7c0d8fe4ea981f9702b4f6594b185dd2ebf40cea14e2",
+      "source_extrude_id": 264,
+      "tool_cache_id": 375,
+      "tool_passive_id": 15
+    },
+    {
+      "all_snapshot_records_accounted": true,
+      "current_region_count": 2,
+      "current_sketch_passive_id": 34,
+      "current_solid_bounds_cm": [
+        [
+          0.0,
+          4.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "meaning": "snapshot solid belongs to selected source-extrude tool cache; current profile/sketch sheets and optional retired sketch sheet selected by passive generator owner order; not the final modifying-operation body",
+      "operation_class": "DcMoveFeature",
+      "operation_id": 304,
+      "passive_generator_id": 25,
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "region_cache_id": 482,
+      "region_passive_id": 35,
+      "retired_entity_count": 33,
+      "retired_passive_ids": [
+        13
+      ],
+      "scan_order": [
+        36,
+        35,
+        34,
+        13
+      ],
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "snapshot_entities": 202,
+      "snapshot_header": {
+        "AbsoluteTolerance": 1e-06,
+        "FileVersion": 23200,
+        "Flags": 2,
+        "IntWidth": 4,
+        "NormalTolerance": 1e-10,
+        "RootCount": 5,
+        "Scale": 10.0,
+        "type": "BrepHeader"
+      },
+      "snapshot_part": "Breps.BlobParts/BREP.33aab02e-42a8-44cb-8d27-572d127728d3.smb",
+      "snapshot_sha256": "614876f6274e87534d0c984b7f6c62258415b96f92e927afc30fbeb71ab8a21c",
+      "source_extrude_id": 264,
+      "tool_cache_id": 484,
+      "tool_passive_id": 36
+    },
+    {
+      "all_snapshot_records_accounted": true,
+      "current_region_count": 2,
+      "current_sketch_passive_id": 13,
+      "current_solid_bounds_cm": [
+        [
+          0.0,
+          4.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "meaning": "snapshot solid belongs to selected source-extrude tool cache; current profile/sketch sheets and optional retired sketch sheet selected by passive generator owner order; not the final modifying-operation body",
+      "operation_class": "DcScaleFeature",
+      "operation_id": 304,
+      "passive_generator_id": 25,
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+      "region_cache_id": 383,
+      "region_passive_id": 14,
+      "retired_entity_count": 0,
+      "retired_passive_ids": [],
+      "scan_order": [
+        15,
+        14,
+        13
+      ],
+      "sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+      "snapshot_entities": 168,
+      "snapshot_header": {
+        "AbsoluteTolerance": 1e-06,
+        "FileVersion": 23200,
+        "Flags": 2,
+        "IntWidth": 4,
+        "NormalTolerance": 1e-10,
+        "RootCount": 4,
+        "Scale": 10.0,
+        "type": "BrepHeader"
+      },
+      "snapshot_part": "Breps.BlobParts/BREP.354d805f-573b-47f6-a3c8-f48ff4210fe7.smb",
+      "snapshot_sha256": "57576b303b2576f6fded7b422440fcaac0e56fc33d74d5320a5baefba4caa493",
+      "source_extrude_id": 264,
+      "tool_cache_id": 385,
+      "tool_passive_id": 15
+    },
+    {
+      "all_snapshot_records_accounted": true,
+      "current_region_count": 2,
+      "current_sketch_passive_id": 34,
+      "current_solid_bounds_cm": [
+        [
+          0.0,
+          4.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "meaning": "snapshot solid belongs to selected source-extrude tool cache; current profile/sketch sheets and optional retired sketch sheet selected by passive generator owner order; not the final modifying-operation body",
+      "operation_class": "DcScaleFeature",
+      "operation_id": 304,
+      "passive_generator_id": 25,
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+      "region_cache_id": 520,
+      "region_passive_id": 35,
+      "retired_entity_count": 33,
+      "retired_passive_ids": [
+        13
+      ],
+      "scan_order": [
+        36,
+        35,
+        34,
+        13
+      ],
+      "sha256": "c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8",
+      "snapshot_entities": 202,
+      "snapshot_header": {
+        "AbsoluteTolerance": 1e-06,
+        "FileVersion": 23200,
+        "Flags": 2,
+        "IntWidth": 4,
+        "NormalTolerance": 1e-10,
+        "RootCount": 5,
+        "Scale": 10.0,
+        "type": "BrepHeader"
+      },
+      "snapshot_part": "Breps.BlobParts/BREP.e70584e5-11ef-4a23-b15b-7f0ed5c687e9.smb",
+      "snapshot_sha256": "60f1422443c9a7d8e3ff81e645b3340a749c128c7c85fee175b957c6ddc27de4",
+      "source_extrude_id": 264,
+      "tool_cache_id": 522,
+      "tool_passive_id": 36
+    }
+  ],
+  "reused_unchanged_checks": [
+    "CheckDraftCache",
+    "ReadDraftSheets",
+    "DraftSheetSlots",
+    "CheckOldSheet"
+  ],
+  "schema": 1,
+  "strict_qualified": false
+}

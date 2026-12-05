@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "status": "bounded_capture_and_failed_lifetime_evidence_only",
+  "historical_source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+  "diagnostic_source_revision": "a56f004f6bc805760d1886fa34819861062dfddc",
+  "accepted_capture_cases": 10,
+  "accepted_capture_archives": 30,
+  "fully_decoded_features": 0,
+  "native_dispatch_stopped": true,
+  "files": {
+    "Documentation/Changes/Research/Capture/SolidworksReferenceLifetimeDiagnostics.md": {
+      "sha256": "685e6defc3f9ddb24750118d44313ed022efc7f8c01a416e1dc0b669cc6f5812",
+      "size_bytes": 2083
+    },
+    "Documentation/Changes/Research/Capture/SolidworksReferenceNativeWindow.md": {
+      "sha256": "1cbba25aadc269dfc8a2752f993b806bcf3055f29a39136f8593fcac12762a56",
+      "size_bytes": 2138
+    },
+    "Documentation/Gotchas/Research/Workers/Records/WindowsMetadataReplaceCanRaceReaders.md": {
+      "sha256": "417bb5bec2d91a069af468a095df8709dcff43f5bd8578d8b0430d4f89316441",
+      "size_bytes": 997
+    },
+    "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/CenterOfMassReferencePointInterface.md": {
+      "sha256": "135b67d13c766617bd9dbdd5126a9d3c9b6580d56753a1ddb49503dfd22106e4",
+      "size_bytes": 1595
+    },
+    "Documentation/Gotchas/Research/Workers/SolidWorks/Reference/NativeCaptureReceiptDoesNotPinSdk.md": {
+      "sha256": "b0e6bed18881501f732fb18abc27b12a259b07e183bd1c6f064066e43be888a8",
+      "size_bytes": 899
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/A56CompileOnly.json": {
+      "sha256": "0a0b4e3966c1a0592aa4d5a3bfba6f8c84839ffdfe0f7db4d6f3817d10113ed6",
+      "size_bytes": 547
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/A56Negative.json": {
+      "sha256": "ab18770b54ae83d2ee9ef3622d96d80b88bfefe6840d4428e6b1b1a87ccd332b",
+      "size_bytes": 3478
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/A56Positive.json": {
+      "sha256": "d667b424726d01173676c0949e13e12abbd37f2004975f9247cbbb256125f307",
+      "size_bytes": 2806
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/CollectorSourceDiff.json": {
+      "sha256": "531b292317825e1f191dc0170a404f6941c8f540fee0bd6447c7f5d5537c2142",
+      "size_bytes": 1848
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/EvidenceIndex.json": {
+      "sha256": "3aa06cdd9d7bd3e41cb9009afc4ba6e7b90827ce1de719b188b351b6d9f21db9",
+      "size_bytes": 2018
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/Handoff.md": {
+      "sha256": "f427d0964fe6a9ecc4acad87c98895270e4c6f0dfee095078e85c12f13f226a9",
+      "size_bytes": 1122
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/ObservationProposal/AuthoritativeFacts.json": {
+      "sha256": "3fadf610fedc8f4fa9484d734bbd46bfa675688cefa382c5f5895f63fd64be84",
+      "size_bytes": 3560
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/ObservationProposal/Hypotheses.json": {
+      "sha256": "1c87e1b6935704aea24e1b644a8151a268192ab93ba251bd7cc84f312fe3e0f9",
+      "size_bytes": 1336
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/ObservationProposal/Proposal.json": {
+      "sha256": "8bc2ec05a8e3eeb498aaca46a818cc1d5e88aa899532e7ef9d51de04a32b8ecb",
+      "size_bytes": 4307
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/Old0153Positive.json": {
+      "sha256": "60df8e71e2ea626d245c496579e4d05c038b9abb114b85fe1d775716d667a5b3",
+      "size_bytes": 3674
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/RawTransferDisposition.json": {
+      "sha256": "aee70ad6befb0c1cdb763d336937658c365c30ceba471cfbaa994b9f1f30909b",
+      "size_bytes": 432
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/SourceA56Receipt.json": {
+      "sha256": "d383114c4611666b6f28ba43a11bc60a8d56645153b744bcbe39c4cdb97db14b",
+      "size_bytes": 6100
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics/Summary.json": {
+      "sha256": "928236934a6c1acd3e223c0d87298d1ac2e2f5cc4b07efba25c970dccff1b490",
+      "size_bytes": 505
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/AcceptedSdkOffsetProof.json": {
+      "sha256": "20e244779d6973b00e369f50c68474071d6236bdde6f0c3445893e4275ef8fa2",
+      "size_bytes": 13565
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/CaseSummary.json": {
+      "sha256": "3c8f5e60e7408ce9e5f189c30cb13698b421a096efa76f7d32ebed95ff4d4498",
+      "size_bytes": 3025
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/CenterOfMassFailure.json": {
+      "sha256": "1539f6172ae4b3882a920eea12a2e2e1bbc3326f44a6aa6e730f6d230a89dad3",
+      "size_bytes": 2971
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/CenterOfMassSavedType.json": {
+      "sha256": "64806b79725c36361bc3474176f950f129223ee251da0cb6913618c85a709155",
+      "size_bytes": 650
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/Controls.json": {
+      "sha256": "0ed4e76270cf2a32215f1e7192cfc31a660d36626e3b32a61756fdc89fd2c021",
+      "size_bytes": 2939
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json": {
+      "sha256": "4b65f6107d9a8d4f189f175a9b8f867534eac4456fb98014ffbaf05d5b05c0ea",
+      "size_bytes": 3808
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/EvidenceIndex.json": {
+      "sha256": "310cc6a1068c6e557e200df4371991f594510fa044bc088b7796fcb8bbbf8372",
+      "size_bytes": 2561
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/Handoff.md": {
+      "sha256": "ca8f8f65717525bd2729578a7f49be3799800f27a007be450ae533f25c7d6ca8",
+      "size_bytes": 3500
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/LiveClaims.json": {
+      "sha256": "5fe296a92a65b42d53e945e409b30e7ca4a5d4cbc878bceb86f03fbf6a7b1125",
+      "size_bytes": 9328
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/MatrixVerification.json": {
+      "sha256": "480a7fd13c7ac967f02a85a4090aea48598ac9a775783184cd37eb30b6163f67",
+      "size_bytes": 282146
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/NativeEvidenceHashes.json": {
+      "sha256": "49f0b39e73fa7771dc63e1330a6a0ab3801323ce8bf8c34233c1adc4a9960e5e",
+      "size_bytes": 1895
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/Pilot.json": {
+      "sha256": "5f45a22b7ea2460464bf1e88ac58d12070cfa195f66b9170d4d2d9e320eae20b",
+      "size_bytes": 1834
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/PilotDecode.json": {
+      "sha256": "d585a299e7912e667db63b8f57f858f6a182c3ef0c044e52269d3a66f264d302",
+      "size_bytes": 26573
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/ProcessReceipts.json": {
+      "sha256": "7b11c99c71f19ac9226732f6164eabfbc03d4f7804b3ad41b45dbfe2e601608e",
+      "size_bytes": 2343
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/SourceReceipt.json": {
+      "sha256": "9643eccf72599db9e73dc606fbe8b4335a7bb27d59e7920c7ce0dd62f961d78c",
+      "size_bytes": 5883
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/SourceVerification.json": {
+      "sha256": "9ac930e4d791ef328ab2623eef204c849c8c0a8559e2e48303a1ad9ea8eaa12b",
+      "size_bytes": 315
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/Verification.json": {
+      "sha256": "2b4b4118696dbee8db3869ced0530ffeac5485838dff5ea76d4437dd3aa26139",
+      "size_bytes": 558
+    }
+  }
+}

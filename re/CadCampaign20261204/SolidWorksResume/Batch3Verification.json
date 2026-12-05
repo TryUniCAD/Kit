@@ -1,0 +1,1607 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-04T16:48:57.704240+00:00",
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "attempt": "18ee1a89c3120200-9986885a",
+  "capture_result_sha256": "4482fd919ded5b962f536c2e999d273f201c0c2f11d524bb9fec3bc584b76b7f",
+  "native_report_sha256": "48115500181fbc9e1b67b4d0cafe36aea217d122fd3b37f19797ab2686a18bf4",
+  "native_report_size_bytes": 971959,
+  "accepted_native_cases": 6,
+  "rejected_native_cases": 1,
+  "independently_verified_archives": 50,
+  "fully_decoded_features": 0,
+  "native_verification": "fresh process; native controls, process lifetimes and all accepted archived bytes independently rechecked",
+  "bundles": [
+    {
+      "sha256": "063ffde6b02976559fe90581c7362e8164448df05206094366d106e9953ee476",
+      "size_bytes": 268501,
+      "archives": 6,
+      "recipe": "P01",
+      "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3"
+    },
+    {
+      "sha256": "8057d771ed44a65a8aca1f24549ab8c114c42583292ad6313424fdc22c82f144",
+      "size_bytes": 432752,
+      "archives": 8,
+      "recipe": "extrude-midplane",
+      "configuration_sha256": "c6eb1d1a4f44f6919a99d03da42ec04a41f194f2d43d96ad890356ec4c26ecf7"
+    },
+    {
+      "sha256": "d19ec013f86aa3cefa6af338dd9caff0fd6f2cc78b8ae912016b142a536b0e71",
+      "size_bytes": 433136,
+      "archives": 8,
+      "recipe": "extrude-midplane",
+      "configuration_sha256": "ae62fefdf12a6429ec893727059c923f3cf662d82ad77773df65f59da84fa764"
+    },
+    {
+      "sha256": "d83b6b22dc9b4ae3bfbe4382f4bfc2e60200e9574ecd68bdd7b2ca4663c47650",
+      "size_bytes": 549099,
+      "archives": 10,
+      "recipe": "extrude-two-direction",
+      "configuration_sha256": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665"
+    },
+    {
+      "sha256": "f2d5842305b261278554e0c8dab0a7ac2806273818972927609d9c8fc72e7b20",
+      "size_bytes": 432750,
+      "archives": 8,
+      "recipe": "extrude-midplane",
+      "configuration_sha256": "8932ddb2e51a117fe77fa573209bce4677a5973a4041fd1987ee4383fc85af41"
+    },
+    {
+      "sha256": "fdfc3da686d69fbe8ad43e0c39bce9e0b2533e1f05d9dc8de745bdce4fb5dec8",
+      "size_bytes": 531082,
+      "archives": 10,
+      "recipe": "extrude-thin",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf"
+    }
+  ],
+  "cases": [
+    {
+      "recipe": "extrude-midplane",
+      "parameters": {
+        "depth_mm": 10.0,
+        "height_mm": 20.0,
+        "width_mm": 52.0
+      },
+      "configuration_sha256": "8932ddb2e51a117fe77fa573209bce4677a5973a4041fd1987ee4383fc85af41",
+      "controls": {
+        "before": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.034225857556209195,
+            -0.017878227577793667,
+            9.882160680038078
+          ],
+          "configuration": "Default",
+          "label": "before",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        },
+        "after": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755620992,
+            -0.017878227577792664,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "after",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        }
+      },
+      "baseline": {
+        "body_count": 1,
+        "volume_mm3": 10400.000000000002,
+        "center_of_mass_mm": [
+          26.000000000000004,
+          10,
+          0
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          -5,
+          52.00000000000001,
+          20,
+          5
+        ]
+      },
+      "feature_tree": [
+        {
+          "name": "Comments",
+          "type": "CommentsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Favorites",
+          "type": "FavoriteFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "History",
+          "type": "HistoryFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Selection Sets",
+          "type": "SelectionSetFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Sensors",
+          "type": "SensorFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Design Binder",
+          "type": "DocsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Annotations",
+          "type": "DetailCabinet",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes1___EndTag___",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Surface Bodies",
+          "type": "SurfaceBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Solid Bodies",
+          "type": "SolidBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Lights and Cameras",
+          "type": "EnvFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Ambient",
+          "type": "AmbientLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional1",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional2",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional3",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Markups",
+          "type": "InkMarkupFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Equations",
+          "type": "EqnFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Material <not specified>",
+          "type": "MaterialFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Front Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Top Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Right Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Origin",
+          "type": "OriginProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeProfile",
+          "type": "ProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeFeature",
+          "type": "Extrusion",
+          "error_code": 0,
+          "suppressed": false
+        }
+      ],
+      "driving_edits": 3,
+      "variants": 3,
+      "reopened_files": 8,
+      "archives": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "sha256": "fabb398684eac264e43f41f65d82404b752525a0b4e1ec43a2f3800ac37a0866",
+          "size_bytes": 53861
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "sha256": "0cdeea6de1cff7a7cf6f1eab935f7268722d315a3a8fda4e364b3e65c0cbd260",
+          "size_bytes": 54863
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-54.6.SLDPRT",
+          "sha256": "2501d224df8f21fa825a954bc35c9861ad2279b1e478ae640c2eaf48d74b506b",
+          "size_bytes": 54830
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "919314a2b8a766ca7ecf9c7c193d5aa4a4e749d83bb1650dc7b4d76236f1cd98",
+          "size_bytes": 54807
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+          "sha256": "db54453c8d3e2698c144c43089f3fb2ac9d920cecd2a5d33a22cde7b705d99e7",
+          "size_bytes": 55610
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "sha256": "4a66f755dbfe612a02f213d101b5b5379f4b0bba69e005072af6c4f92ec3431f",
+          "size_bytes": 54222
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "sha256": "397829625ac6a12231c793d7295459e9a8bf6fc3f2cfa159aafff48a8d4c07f1",
+          "size_bytes": 48220
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "sha256": "f15166aa3d8b5621924f415596dab90829f31787c1f2290ae6fca27980e756ca",
+          "size_bytes": 54953
+        }
+      ]
+    },
+    {
+      "recipe": "P01",
+      "parameters": {
+        "height_mm": 20,
+        "width_mm": 40
+      },
+      "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+      "controls": {
+        "before": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755620691,
+            -0.017878227577793608,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "before",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        },
+        "after": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755620997,
+            -0.017878227577792664,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "after",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        }
+      },
+      "baseline": {
+        "body_count": 0,
+        "volume_mm3": null,
+        "center_of_mass_mm": null
+      },
+      "feature_tree": [
+        {
+          "name": "Comments",
+          "type": "CommentsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Favorites",
+          "type": "FavoriteFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "History",
+          "type": "HistoryFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Selection Sets",
+          "type": "SelectionSetFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Sensors",
+          "type": "SensorFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Design Binder",
+          "type": "DocsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Annotations",
+          "type": "DetailCabinet",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes1___EndTag___",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Surface Bodies",
+          "type": "SurfaceBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Solid Bodies",
+          "type": "SolidBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Lights and Cameras",
+          "type": "EnvFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Ambient",
+          "type": "AmbientLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional1",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional2",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional3",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Markups",
+          "type": "InkMarkupFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Equations",
+          "type": "EqnFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Material <not specified>",
+          "type": "MaterialFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Front Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Top Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Right Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Origin",
+          "type": "OriginProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RectangleSketch",
+          "type": "ProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        }
+      ],
+      "driving_edits": 2,
+      "variants": 2,
+      "reopened_files": 6,
+      "archives": [
+        {
+          "file": "P01-solidworks-baseline-a.SLDPRT",
+          "sha256": "56f7a506e845c635b3349c06d581934f1395ac97eb81acea7f886429f8d231cf",
+          "size_bytes": 44774
+        },
+        {
+          "file": "P01-solidworks-baseline-b.SLDPRT",
+          "sha256": "dcb2207886518e06151f707928d52e9471f8b459427659c35ff3fb7f684f0bad",
+          "size_bytes": 45144
+        },
+        {
+          "file": "P01-solidworks-edit-height_mm-22.SLDPRT",
+          "sha256": "a89117cb98c944a1970872f7a120dc3b492dde7195dc3437e6f0952fae92b9da",
+          "size_bytes": 44822
+        },
+        {
+          "file": "P01-solidworks-edit-width_mm-44.SLDPRT",
+          "sha256": "d53633a1d845f9012dd51564ac6190837c2d111167f5c85fefd49180e821f8d8",
+          "size_bytes": 45734
+        },
+        {
+          "file": "P01-solidworks-units-inch.SLDPRT",
+          "sha256": "760f7642adc5eb69bc515f4c228938a3d927eba688645c3d8d8904bc6e0d927b",
+          "size_bytes": 45963
+        },
+        {
+          "file": "P01-solidworks-plane-yz.SLDPRT",
+          "sha256": "21762348d738eac62e7b675d7d7a6ab7dc765f8f18c506c3fe1a634e4b679ca6",
+          "size_bytes": 41180
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-two-direction",
+      "parameters": {
+        "depth1_mm": 10.0,
+        "depth2_mm": 5.0,
+        "height_mm": 20.0,
+        "width_mm": 40.0
+      },
+      "configuration_sha256": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "controls": {
+        "before": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755621051,
+            -0.017878227577793608,
+            9.882160680038078
+          ],
+          "configuration": "Default",
+          "label": "before",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        },
+        "after": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.034225857556210874,
+            -0.01787822757779213,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "after",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        }
+      },
+      "baseline": {
+        "body_count": 1,
+        "volume_mm3": 11999.999999999998,
+        "center_of_mass_mm": [
+          20,
+          10,
+          2.5
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          -5,
+          40,
+          20,
+          10
+        ]
+      },
+      "feature_tree": [
+        {
+          "name": "Comments",
+          "type": "CommentsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Favorites",
+          "type": "FavoriteFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "History",
+          "type": "HistoryFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Selection Sets",
+          "type": "SelectionSetFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Sensors",
+          "type": "SensorFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Design Binder",
+          "type": "DocsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Annotations",
+          "type": "DetailCabinet",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes1___EndTag___",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Surface Bodies",
+          "type": "SurfaceBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Solid Bodies",
+          "type": "SolidBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Lights and Cameras",
+          "type": "EnvFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Ambient",
+          "type": "AmbientLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional1",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional2",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional3",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Markups",
+          "type": "InkMarkupFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Equations",
+          "type": "EqnFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Material <not specified>",
+          "type": "MaterialFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Front Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Top Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Right Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Origin",
+          "type": "OriginProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeProfile",
+          "type": "ProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeFeature",
+          "type": "Extrusion",
+          "error_code": 0,
+          "suppressed": false
+        }
+      ],
+      "driving_edits": 4,
+      "variants": 4,
+      "reopened_files": 10,
+      "archives": [
+        {
+          "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+          "sha256": "f50c79e0f56bcff420f6ff169ab441121b5b6adf48e35d4ce83be198facb3ec4",
+          "size_bytes": 54645
+        },
+        {
+          "file": "extrude-two-direction-solidworks-baseline-b.SLDPRT",
+          "sha256": "b76b5c771033d7a188c26428d9bd209d6c09ea75174b7645b7050081fec1b94c",
+          "size_bytes": 55543
+        },
+        {
+          "file": "extrude-two-direction-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "55c8f9793c99308d464887140d3665b2c1ec9bf76302b712fbe8dba210284e94",
+          "size_bytes": 55438
+        },
+        {
+          "file": "extrude-two-direction-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "ebb48bba86966ed0c12c03d3da68a0fc557743acb8bade3cc1517e261232c01d",
+          "size_bytes": 55889
+        },
+        {
+          "file": "extrude-two-direction-solidworks-edit-depth1_mm-10.5.SLDPRT",
+          "sha256": "6305e9e1e3a9ffce9ce3474ab5d7fb4fbd72699bfba580d6439b073923d8d175",
+          "size_bytes": 56054
+        },
+        {
+          "file": "extrude-two-direction-solidworks-edit-depth2_mm-8.SLDPRT",
+          "sha256": "359c974bc6ff455596f5e0286a46a9d33383b6074345a6abdd3ef3422532583d",
+          "size_bytes": 56071
+        },
+        {
+          "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+          "sha256": "fd6b9d9aaf7910cfcd35002ad391a1d87b5b22d46731ac468d96874c5ced4683",
+          "size_bytes": 54163
+        },
+        {
+          "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+          "sha256": "e8eafeebc39c587dff18e9ecf917b191280fa20223fbd7e411b9d4d6df7ac722",
+          "size_bytes": 50195
+        },
+        {
+          "file": "extrude-two-direction-solidworks-basis-xz.SLDPRT",
+          "sha256": "2aec4ef2ef5f3d67ea66454af1c58cbe1fc4d138af8d0f74192fb4610a04624a",
+          "size_bytes": 55467
+        },
+        {
+          "file": "extrude-two-direction-solidworks-direction-negative.SLDPRT",
+          "sha256": "ef1b4f5067041f5201c1674c4c0863bff1c53a02423bcb179cd8614a9bee6a49",
+          "size_bytes": 53788
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-thin",
+      "parameters": {
+        "depth_mm": 13.0,
+        "length_mm": 40.0,
+        "thickness_mm": 2.0
+      },
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "controls": {
+        "before": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.034225857556210576,
+            -0.017878227577793615,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "before",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        },
+        "after": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755621063,
+            -0.017878227577793622,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "after",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        }
+      },
+      "baseline": {
+        "body_count": 1,
+        "volume_mm3": 1040.0000000000002,
+        "center_of_mass_mm": [
+          20,
+          1,
+          6.500000000000002
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          0,
+          40,
+          2,
+          13.000000000000002
+        ]
+      },
+      "feature_tree": [
+        {
+          "name": "Comments",
+          "type": "CommentsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Favorites",
+          "type": "FavoriteFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "History",
+          "type": "HistoryFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Selection Sets",
+          "type": "SelectionSetFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Sensors",
+          "type": "SensorFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Design Binder",
+          "type": "DocsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Annotations",
+          "type": "DetailCabinet",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes1___EndTag___",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Surface Bodies",
+          "type": "SurfaceBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Solid Bodies",
+          "type": "SolidBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Lights and Cameras",
+          "type": "EnvFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Ambient",
+          "type": "AmbientLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional1",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional2",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional3",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Markups",
+          "type": "InkMarkupFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Equations",
+          "type": "EqnFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Material <not specified>",
+          "type": "MaterialFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Front Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Top Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Right Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Origin",
+          "type": "OriginProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeProfile",
+          "type": "ProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeFeature",
+          "type": "ExtruThin",
+          "error_code": 0,
+          "suppressed": false
+        }
+      ],
+      "driving_edits": 3,
+      "variants": 5,
+      "reopened_files": 10,
+      "archives": [
+        {
+          "file": "extrude-thin-solidworks-baseline-a.SLDPRT",
+          "sha256": "f5245648bbdf9bc3202fb1288c565c4d02ee7cc6c30f5d5c1d7b667507c50acd",
+          "size_bytes": 52427
+        },
+        {
+          "file": "extrude-thin-solidworks-baseline-b.SLDPRT",
+          "sha256": "8c817377ba868bac601b57a601b5d6d639539f499bcb45f60cac55ea1bfef654",
+          "size_bytes": 53570
+        },
+        {
+          "file": "extrude-thin-solidworks-edit-length_mm-42.SLDPRT",
+          "sha256": "5a930cbefe7bf05184f275e27212ccb4c15091224247eb9e2c392cccec23bcbc",
+          "size_bytes": 53893
+        },
+        {
+          "file": "extrude-thin-solidworks-edit-depth_mm-13.65.SLDPRT",
+          "sha256": "f0fb44824bbb86e194351c52a0171eba5859d928703e63159df0e08463b713f9",
+          "size_bytes": 54473
+        },
+        {
+          "file": "extrude-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+          "sha256": "eefe96d10f5d6ab026f4ee692915f3293441087479868dad124f38c1c9c1e5e2",
+          "size_bytes": 54511
+        },
+        {
+          "file": "extrude-thin-solidworks-units-inch.SLDPRT",
+          "sha256": "caa97eba7f5bfaa9001fcf72a7ec4d072972a39d9d3d7fcb761a683136862c0a",
+          "size_bytes": 53626
+        },
+        {
+          "file": "extrude-thin-solidworks-basis-yz.SLDPRT",
+          "sha256": "acaaf131c860f3c1f220e394c48324c2e5546eab9be5c96c6c1f4c88c0a2c307",
+          "size_bytes": 47747
+        },
+        {
+          "file": "extrude-thin-solidworks-basis-xz.SLDPRT",
+          "sha256": "2b05dd2304a12005f912e1bdcca76240b3d9b562ecd8ee22305d95ac2ce06aa6",
+          "size_bytes": 53889
+        },
+        {
+          "file": "extrude-thin-solidworks-direction-negative.SLDPRT",
+          "sha256": "7f21dd3bb357a2f45edd41d67d2adec33bd2b4b6d56e742a21d615c9b937776c",
+          "size_bytes": 52275
+        },
+        {
+          "file": "extrude-thin-solidworks-midplane-wall.SLDPRT",
+          "sha256": "db9779f85c81d28ff256b78db9dec74f99a3362e41a037a4cbb01f2b6c6fbb14",
+          "size_bytes": 53005
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-midplane",
+      "parameters": {
+        "depth_mm": 13.0,
+        "height_mm": 20.0,
+        "width_mm": 40.0
+      },
+      "configuration_sha256": "ae62fefdf12a6429ec893727059c923f3cf662d82ad77773df65f59da84fa764",
+      "controls": {
+        "before": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755621039,
+            -0.017878227577792675,
+            9.882160680038078
+          ],
+          "configuration": "Default",
+          "label": "before",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        },
+        "after": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755621027,
+            -0.01787822757779265,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "after",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        }
+      },
+      "baseline": {
+        "body_count": 1,
+        "volume_mm3": 10400.000000000002,
+        "center_of_mass_mm": [
+          20,
+          10,
+          0
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          -6.500000000000001,
+          40,
+          20,
+          6.500000000000001
+        ]
+      },
+      "feature_tree": [
+        {
+          "name": "Comments",
+          "type": "CommentsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Favorites",
+          "type": "FavoriteFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "History",
+          "type": "HistoryFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Selection Sets",
+          "type": "SelectionSetFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Sensors",
+          "type": "SensorFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Design Binder",
+          "type": "DocsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Annotations",
+          "type": "DetailCabinet",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes1___EndTag___",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Surface Bodies",
+          "type": "SurfaceBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Solid Bodies",
+          "type": "SolidBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Lights and Cameras",
+          "type": "EnvFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Ambient",
+          "type": "AmbientLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional1",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional2",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional3",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Markups",
+          "type": "InkMarkupFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Equations",
+          "type": "EqnFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Material <not specified>",
+          "type": "MaterialFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Front Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Top Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Right Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Origin",
+          "type": "OriginProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeProfile",
+          "type": "ProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeFeature",
+          "type": "Extrusion",
+          "error_code": 0,
+          "suppressed": false
+        }
+      ],
+      "driving_edits": 3,
+      "variants": 3,
+      "reopened_files": 8,
+      "archives": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "sha256": "c9166fcf4fe6d60d5ceb205573c9ebd77d3e270cbb80b5f7076aa662d9c131f6",
+          "size_bytes": 53102
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "sha256": "d121a94eeaf96b7b3249e9b1ee382a08fa795f6a5c8fcf4165e29145de076d60",
+          "size_bytes": 54997
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "40eb601551ce3ef0687f1a85b52342af43412088fbf8e9760c079e5555e050ec",
+          "size_bytes": 54747
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "6b86914ba6d58be736cbc7a8fdfe1e5f45c20e1a491200a49689cfd2eaf3a94f",
+          "size_bytes": 54996
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-13.65.SLDPRT",
+          "sha256": "6a11d64b0294f5f5d0174b5f0718c2149e8914e9a1f9c4aa4decf4ac5cca774a",
+          "size_bytes": 54674
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "sha256": "c58a9dff29cf737e066f0974bb72470ca0b7a05abd78b141d873c4725519f710",
+          "size_bytes": 53510
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "sha256": "b910cccdc9007c105b8a20442a0ea451cd7fb57e8c7a05a2b431c58f4dfbb857",
+          "size_bytes": 50210
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "sha256": "f867922a90bdf5871397cef20703f6836e01f9ad2f815ad8408ba1de1705ad2a",
+          "size_bytes": 55514
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-midplane",
+      "parameters": {
+        "depth_mm": 10.0,
+        "height_mm": 14.0,
+        "width_mm": 40.0
+      },
+      "configuration_sha256": "c6eb1d1a4f44f6919a99d03da42ec04a41f194f2d43d96ad890356ec4c26ecf7",
+      "controls": {
+        "before": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.034225857556210326,
+            -0.01787822757779265,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "before",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        },
+        "after": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755620913,
+            -0.0178782275777936,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "after",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        }
+      },
+      "baseline": {
+        "body_count": 1,
+        "volume_mm3": 5600.000000000001,
+        "center_of_mass_mm": [
+          20,
+          7,
+          0
+        ],
+        "bounds_mm": [
+          0,
+          0,
+          -5,
+          40,
+          14,
+          5
+        ]
+      },
+      "feature_tree": [
+        {
+          "name": "Comments",
+          "type": "CommentsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Favorites",
+          "type": "FavoriteFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "History",
+          "type": "HistoryFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Selection Sets",
+          "type": "SelectionSetFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Sensors",
+          "type": "SensorFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Design Binder",
+          "type": "DocsFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Annotations",
+          "type": "DetailCabinet",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Notes1___EndTag___",
+          "type": "NotesAreaFtrFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Surface Bodies",
+          "type": "SurfaceBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Solid Bodies",
+          "type": "SolidBodyFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Lights and Cameras",
+          "type": "EnvFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Ambient",
+          "type": "AmbientLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional1",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional2",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Directional3",
+          "type": "DirectionLight",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Markups",
+          "type": "InkMarkupFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Equations",
+          "type": "EqnFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Material <not specified>",
+          "type": "MaterialFolder",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Front Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Top Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Right Plane",
+          "type": "RefPlane",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "Origin",
+          "type": "OriginProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeProfile",
+          "type": "ProfileFeature",
+          "error_code": 0,
+          "suppressed": false
+        },
+        {
+          "name": "RecipeFeature",
+          "type": "Extrusion",
+          "error_code": 0,
+          "suppressed": false
+        }
+      ],
+      "driving_edits": 3,
+      "variants": 3,
+      "reopened_files": 8,
+      "archives": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "sha256": "03d5e5a8f0b2a06290dde2313a6b398440779dbec61cafc5aea9632523920eb5",
+          "size_bytes": 53289
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "sha256": "b4936d3aa8f1a39122a7567ce4508446db0fbfc04af81e531b0afa67c2269969",
+          "size_bytes": 54271
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "bee7e6b01896e7d99371fe60730fa0e1f941169eba1226dd95e2aeee20c51242",
+          "size_bytes": 55411
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-14.7.SLDPRT",
+          "sha256": "9a21096525323f27c554ca3f2754adb57dc486c64e9809adf57de8fa4932be83",
+          "size_bytes": 55242
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+          "sha256": "e29f2b4e47ecace67d037c5ae5525483e2fa17a02e82243f34a5e65b847af363",
+          "size_bytes": 55586
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "sha256": "8fa55bdf6838a65a639cbd465814713d35742aed88810e34b0747c8f36e00d07",
+          "size_bytes": 54232
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "sha256": "670050641af960ea64a0e4698179b6d5d8c360a84c655a4eda6bb522ef006673",
+          "size_bytes": 48648
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "sha256": "0c0ac093dac68dcf5e5934a191035dee5bc5cea38f3b3875a1c912c9b5f9d2ce",
+          "size_bytes": 54689
+        }
+      ]
+    }
+  ],
+  "remaining": "semantic decoding, held-out rule qualification and complete campaign coverage remain unfinished"
+}

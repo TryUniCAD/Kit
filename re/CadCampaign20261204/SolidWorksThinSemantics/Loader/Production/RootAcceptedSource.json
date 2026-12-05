@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "d38d36090b265ea81e23c3f978336241485cecbd",
+  "root_independent_report_sha256": "d9978f31cce84f95c0f032337fbfe291403352b488bdd042921fce26ca464089",
+  "scope": "source grammar only; neutral thin semantics accepted separately",
+  "native_archives": 40,
+  "native_comparisons": 760,
+  "semantic_feature_bindings_in_this_stage": 0,
+  "fully_decoded_features": 0
+}
