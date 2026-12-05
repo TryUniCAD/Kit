@@ -105,3 +105,5 @@ An already-running managed Python scan subsequently failed while uploading to th
 ## Repository identity during aggregation
 
 The aggregate adapter explicitly copies the Actions context repository getter when adapting the event name. A spread-only copy lost owner/repository identity and issued a malformed policy request, conservatively retaining full analysis. The repair preserves complete accepted-policy classification and every workflow-integrity and findings gate. See [the context getter gotcha](../../Gotchas/Ci/Queue/ActionsContextRepositoryGetter.md).
+
+The trusted C#/Java configuration retains both full suites through exact query-pack versions. [The C# unknown-type query repair](CsharpUnknownTypeQueries.md) records the seven scanner false positives found in PR499, required COM casts, immutable trusted rollout and pending revised scan evidence.
