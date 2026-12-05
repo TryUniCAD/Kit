@@ -72,6 +72,11 @@ class CrashSession:
                 raise RuntimeError("nonretryable owned worker failure")
             if Outcome == "registration":
                 assert RetryKind == "owned_registration_timeout"
+            if RetryKind is not None:
+                Lifetime["retry_kind"] = RetryKind
+                _ = (Folder / "Lifetime.json").write_text(
+                    EncodeJson(Lifetime), encoding="utf-8"
+                )
             raise Recovery.DesktopPhaseFailure(Folder, Lifetime)
         Process.check_returncode()
         _ = (Folder / f"{PhaseName}-owner.json").write_text(

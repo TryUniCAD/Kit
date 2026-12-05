@@ -3,7 +3,7 @@
 from hashlib import sha256 as HashBytes
 from importlib import import_module as ImportModule
 from json import dumps as EncodeJson, loads as DecodeJson
-from os import environ as ProcessEnv
+from os import _exit as ExitProcess, environ as ProcessEnv
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import argv as Arguments, executable as PythonBinary
@@ -165,7 +165,68 @@ def TestRetryGroup(Recipe: str) -> None:
     assert Process.returncode == 0, Process.stdout + Process.stderr
 
 
+# a catalogue archive crosses an actual terminated worker and replacement process
+def TestResumeSealedRejection() -> None:
+    with TemporaryDirectory(prefix="CatalogueCheckpoint") as Temporary:
+        ChildArguments = [PythonBinary, "-B", str(FilePath(__file__).resolve())]
+        for Operation, ExitCode in (("seal", 37), ("resume", 0), ("changed", 0)):
+            Child = RunProcess(
+                [*ChildArguments, Operation, Temporary],
+                cwd=KRepoRoot,
+                env={**ProcessEnv, "PYTHONPATH": str(KRepoRoot / "re/automation")},
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=25,
+            )
+            assert Child.returncode == ExitCode, Child.stdout + Child.stderr
+
+
+# use the real sealed group from a previous worker and observe independent replacement state
+def ExerciseCheckpointProcess(Operation: str, RunRoot: FilePath) -> None:
+    Checkpoints = ImportModule(
+        "CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints"
+    ).CatalogueCheckpoints
+    Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
+    Peers = ImportModule("CatalogueCrashSession")
+    Capture = RunRoot / "NativeAttempts" / "first-worker" / "Capture"
+    Case = {"recipe": "Exhaustion"}
+    PendingCase = {"recipe": "Pending"}
+    Host = {"executable": PythonBinary, "interop_assembly": PythonBinary}
+    State = Checkpoints(RunRoot, {"fingerprint": "checkpoint-process"}, Host, [])
+    if Operation == "seal":
+        Capture.mkdir(parents=True)
+        State.load([Case, PendingCase])
+        Group = Recovery.DesktopGroup(
+            Peers.CrashSession(Capture, ("crash", "crash", "crash")).AsSession(),
+            MakeGroup(Capture, "Exhaustion"),
+            RetainedCount,
+        )
+        with ExpectError(Recovery.DesktopGroupFailure) as Fault:
+            Group.run("first")
+        State.seal(Group, exhausted=str(Fault.value))
+        ExitProcess(37)
+
+    if Operation == "changed":
+        Lifetime = Capture / "Exhaustion-0" / "Lifetime.json"
+        _ = Lifetime.write_bytes(Lifetime.read_bytes() + b"\n")
+        with ExpectError(ValueError, match="confirmed owned exit"):
+            State.load([Case, PendingCase])
+        return
+
+    State.load([Case, PendingCase])
+    (Recovered,) = State.reports.values()
+    assert Recovered["case"] == Case
+    assert Recovered["desktop_checkpoint"]["reused"] is True
+    assert "exhausted three owned attempts" in Recovered["native_rejection"]
+    assert len(State.reused) == 1
+
+
 if __name__ == "__main__":
+
+    if Arguments[1] in {"seal", "resume", "changed"}:
+        ExerciseCheckpointProcess(Arguments[1], FilePath(Arguments[2]))
+        raise SystemExit(0)
 
     # fixed scenario names prevent process arguments from choosing filesystem paths
     KSelected = {

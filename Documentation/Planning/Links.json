@@ -548,6 +548,24 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "A08c-CatalogueGroupCheckpoints",
+      "Name": "Resume SOLIDWORKS catalogue captures at verified groups",
+      "Status": "active",
+      "Owner": "Codex checkpoint agent",
+      "Agent": "Codex /root/checkpoint",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/CatalogueGroupCheckpoints.md",
+      "Branch": "codex/trial-group-checkpoints",
+      "Exit": "Process restart, fail-closed evidence validation, current-head CI and configured approval",
+      "Verification": "Offline Windows process restart with 12 cases and 106 original archive streams recovered from copied CD7 evidence",
+      "ScheduleEligible": false,
+    "ExternalResource": "Retained evidence; licensed desktop access coordinated by the parent owner"
+    },
+    {
       "Id": "CliAutomaticWorkflow",
       "Name": "Automatic catalogue workflow and cross platform native verification hosts",
       "Status": "checking",

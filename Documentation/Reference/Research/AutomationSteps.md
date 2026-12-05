@@ -1669,3 +1669,12 @@ Use `--record-recovery` on the original campaign to retain the evidence needed f
 
 Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
 Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
+
+
+### A08c-CatalogueGroupCheckpoints
+
+Owner: Codex checkpoint agent, branch `codex/trial-group-checkpoints`.
+Scope: seal complete native catalogue groups before an enclosing worker exits and revalidate them on its next attempt.
+Dependencies: [PR #475](https://github.com/TryUniCAD/Kit/pull/475), the owned fresh-process verifier and the existing controller resume path.
+Delivery follows the branch pull request. The exit requires process restart and tampering checks, validation against retained measured groups, and current-head CI and configured review.
+The [checkpoint change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueGroupCheckpoints.md) records evidence and its limits.
