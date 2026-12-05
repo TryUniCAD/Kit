@@ -46,7 +46,9 @@ def CheckProgramShape(CaseValue, Observed):
     ):
         raise ValueError("SOLIDWORKS written recipe has an unhealthy native feature")
     Names = [Feature["name"] for Feature in Features]
-    Required = {"Origin", "RecipeProfile", "RecipeFeature"}
+    Required = {"Origin", "RecipeFeature"}
+    if Program["operation"]["kind"] != "fillet":
+        Required.add("RecipeProfile")
     if Program["seed"] is not None:
         Required |= {"SeedProfile", "SeedFeature"}
     if Program["operation"]["end"]["kind"] == "up_to_plane":

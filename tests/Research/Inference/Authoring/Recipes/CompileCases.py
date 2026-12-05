@@ -8,6 +8,9 @@
 
 # distinct overrides exercise every registered primitive without treating defaults as independent acceptance evidence
 KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
+    ("fillet-constant", {"radius_mm": 0.5}),
+    ("fillet-constant", {"radius_mm": 2.5}),
+    ("fillet-constant", {"radius_mm": 5}),
     ("extrude-two-direction", {"depth1_mm": 13, "depth2_mm": 7}),
     ("extrude-midplane", {"depth_mm": 16}),
     ("extrude-offset-start", {"offset_mm": -7, "depth_mm": 12}),
@@ -21,6 +24,17 @@ KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
 
 # malformed inputs must fail at compilation rather than becoming native application requests
 KInvalidCases: tuple[dict[str, object], ...] = (
+    {"recipe": "fillet-constant", "parameters": {"radius_mm": 0.499999}},
+    {"recipe": "fillet-constant", "parameters": {"radius_mm": 5.000001}},
+    {"recipe": "fillet-constant", "parameters": {"radius_mm": True}},
+    {"recipe": "fillet-constant", "parameters": {"radius_mm": float("nan")}},
+    {"recipe": "fillet-constant", "options": {"basis": "YZ"}},
+    {"recipe": "fillet-constant", "options": {"direction": -1}},
+    {
+        "recipe": "fillet-constant",
+        "options": {"variant": "curvature-continuous-profile"},
+    },
+    {"recipe": "extrude-midplane", "options": {"variant": "tangent-chain-off"}},
     {"recipe": "invented"},
     {"recipe": "extrude-surface"},
     {"recipe": "extrude-midplane", "parameters": {"unexpected": 1}},

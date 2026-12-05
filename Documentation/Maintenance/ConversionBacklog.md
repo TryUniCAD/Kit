@@ -855,3 +855,12 @@ The principal XZ extension reads all 68 committed draft sources through pinned S
 The measured cold-part CLI parity child reaches the existing SDK writer contract without changing its complete regenerated-document comparison or exact native receipt gate.
 The rim-fillet reader child adds bounded strict SDK/CLI projection of all 22 measured circular sources, with selected rim, parameter/mode bindings and full prior/current/snapshot validation. Its source output remains read-only; current production/native acceptance and full decoded-feature writing remain unfinished.
 Full decoded-feature writing remains active implementation work, with native acceptance unavailable while the API is down.
+
+## Bounded native fillet authoring
+
+Task `A08c-FilletConstant` is active, owned by Codex on `codex/catalogue-fillet-builder`.
+Its separate delivery PR is pending. Dependencies are written fillet/block recipes,
+extrude authoring, semantic topology selection and the exclusive native oracle.
+The [scope and evidence](../../re/automation/Acceptance/CatalogueFillet/README.md)
+record the compiler/process pass and pending fresh author/save/edit/restore/reopen
+proof. Discovery admission, decoder semantics and production acceptance remain open.
