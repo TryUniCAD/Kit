@@ -376,6 +376,33 @@ It executes no shell and imports no research modules into production conversion.
 The packaged `KitCli` developer composition lives in `Cli/`, separately from the two SDK packages in `src/`.
 Conversion and inspection do not import its process launcher dependencies.
 
+## Replay retained SOLIDWORKS catalogue archives
+
+Use this offline procedure when the reader changes after native authoring and verification.
+Keep `CatalogueResult.json` and the content-addressed `Store` from the authored catalogue output.
+For a programme, use the result under its `Catalogue` directory.
+Obtain the result's SHA-256 from the expected catalogue receipt.
+Select a new output directory outside the original catalogue directory.
+
+```sh
+kit research --root CHECKOUT catalogue-replay \
+  --catalogue-result OLD/CatalogueResult.json \
+  --catalogue-sha256 RESULT_SHA256 --output NEW_REPLAY --workers 2
+```
+
+This command reuses independently verified archives and their original native observations.
+Add `--sample solidworks:SAMPLE_ID` to replay a specific recorded sample.
+Repeat `--sample` to replay multiple samples.
+
+Read `Replay.json` for summary counts and `Decoder.json` for the decoder identity and options.
+The summary links to case reports with current and previous findings and decoded documents.
+Exit code `2` means the output records unresolved or unsupported archives.
+Exit code `1` means an input or replay error prevented publication.
+Check the recorded report digest and restore missing or changed store objects before retrying.
+Use a fresh native run for changed writer bytes or when there are no corresponding native observations.
+
+See the [offline replay change](../Changes/Research/Readers/CatalogueOfflineReplay.md).
+
 ## If the command fails
 
 | Symptom                              | Action and stop condition                                                                      |

@@ -1657,3 +1657,14 @@ B02–B05 and all unsupported native semantics remain open; no production suppor
 The source-fingerprinted replay covers 24 bundles and 223 archives, preserving all discrepancies and qualification gaps.
 Source `e87ffc717d1a39bd720fd67977883f240fa8e178` passed all applicable PR checks and configured approval [6195371472](https://github.com/TryUniCAD/Kit/pull/471#pullrequestreview-6195371472).
 The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
+
+### A08h-CatalogueOfflineReplay
+
+Codex `/root/replay` owns the offline SOLIDWORKS catalogue replay on `codex/catalogue-offline-replay`.
+Status is active in project item `PVTI_lADOFJcHKs4BtfoKzhOmFSc`.
+Replay runs offline through the existing public reader and needs no vendor oracle.
+It depends on [catalogue native evidence binding](https://github.com/TryUniCAD/Kit/pull/471).
+The scope is replay of independently verified archives and their pinned native reports through the public decoder.
+The exit requires a retained-corpus replay and rejection of changed or non-independent evidence at the CLI boundary.
+Delivery is the scoped replay PR.
+See the [offline replay change](../../Changes/Research/Readers/CatalogueOfflineReplay.md).

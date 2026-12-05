@@ -1,0 +1,64 @@
+from hashlib import sha256 as Sha256
+from json import loads as ReadJson
+from pathlib import Path as FilePath
+
+from pytest import mark as CaseMark
+
+from tests.CliResearch.ResearchClient import ResearchCli
+from tests.CliResearch.ResearchRoot import ResearchRoot
+from tests.Research.Inference.Authoring.Pipeline.RunPipeline import RunPipeline
+
+
+# the replay command must bind an unchanged native archive and refuse changed or unqualified inputs
+@CaseMark.parametrize("Fault", ("none", "bundle", "receipt", "catalogue", "routine"))
+def CheckCatalogueReplay(TmpPath: FilePath, Fault: str) -> None:
+    RootPath = ResearchRoot()
+    CapturePath = TmpPath / "Capture"
+    ReplayPath = TmpPath / "Replay"
+    InputPath = CapturePath / "CatalogueResult.json"
+    Setup = ReadJson(
+        RunPipeline(
+            RootPath / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py",
+            CapturePath,
+            "document_reopen" if Fault == "routine" else "fresh_process",
+        )
+    )
+    Original = InputPath.read_bytes()
+    Digest = Sha256(Original).hexdigest()
+    if Fault in {"bundle", "receipt"}:
+        _ = FilePath(Setup[Fault]).write_bytes(b"changed")
+    if Fault == "catalogue":
+        _ = InputPath.write_bytes(Original + b"\n")
+    Result = ResearchCli(
+        TmpPath,
+        "catalogue-replay",
+        "--catalogue-result",
+        str(InputPath),
+        "--catalogue-sha256",
+        Digest,
+        "--sample",
+        Setup["sample"],
+        "--output",
+        str(ReplayPath),
+        Checkout=RootPath,
+    )
+    if Fault != "none":
+        assert Result.returncode == 1, Result.stderr
+        assert not ReplayPath.exists()
+        return
+    assert Result.returncode == 2, Result.stderr
+    Report = ReadJson((ReplayPath / "Replay.json").read_bytes())
+    assert Report["source_catalogue_sha256"] == Digest
+    assert Report["archives"] == 1
+    assert Report["native_acceptance"] == "not_established"
+    assert Report["portable_complete"] is False
+    CasePath = ReplayPath / Report["cases"][0]["path"]
+    Case = ReadJson(CasePath.read_bytes())["archives"][0]
+    assert Case["replay"]["source_sha256"] == Setup["member"]["sha256"]
+    assert Case["replay"]["native_source_evidence"]["independent"] is True
+    assert (
+        Case["replay"]["neutral_sha256"]
+        == Sha256((CasePath.parent / Case["document"]).read_bytes()).hexdigest()
+    )
+    assert InputPath.read_bytes() == Original
+    assert not (TmpPath / "NativeApi").exists()

@@ -21,22 +21,23 @@ def ReadNativeEvidence(SessionPath, PacketValue, Sources):
             "native evidence must bind the same capture dependency and report"
         )
     Accepted = read_json_input(SessionPath, AcceptedDescriptor)
-    if (
-        Accepted.get("session_version") != 1
-        or Accepted.get("result", {}).get("outcome") != "completed"
-    ):
-        raise ValueError("native evidence requires a completed accepted capture")
     Content = read_input(SessionPath, ReportDescriptor, 16 * 1024 * 1024)
     Pin = {"sha256": sha256(Content).hexdigest(), "size_bytes": len(Content)}
+    if PacketValue["job"]["options"]["application"] != "solidworks":
+        raise ValueError("native report comparison supports SOLIDWORKS captures only")
+    return BindNativeEvidence(
+        Accepted, AcceptedDescriptor["sha256"], parse_metadata(Content), Pin,
+        BundleDescriptor["binding"]["artifact"], Sources,
+    )
+
+
+def BindNativeEvidence(Accepted, CaptureDigest, Report, Pin, BundleRole, Sources):
+    if Accepted.get("session_version") != 1 or Accepted["result"]["outcome"] != "completed":
+        raise ValueError("native evidence requires a completed accepted capture")
     if Accepted["output_artifacts"].get("report") != Pin:
         raise ValueError("native report differs from its accepted artifact")
-    Report = parse_metadata(Content)
     Records = Accepted["result"]["records"]
-    BundleRole = BundleDescriptor["binding"]["artifact"]
-    if (
-        Records.get("application") != "solidworks"
-        or PacketValue["job"]["options"]["application"] != "solidworks"
-    ):
+    if Records.get("application") != "solidworks":
         raise ValueError("native report comparison supports SOLIDWORKS captures only")
     if "cases" in Records:
         Cases = [
@@ -79,7 +80,7 @@ def ReadNativeEvidence(SessionPath, PacketValue, Sources):
             raise ValueError("native observation source identity differs")
         Bound[Name] = {
             "source_sha256": SourcePin["sha256"],
-            "capture_result_sha256": AcceptedDescriptor["sha256"],
+            "capture_result_sha256": CaptureDigest,
             "report_sha256": Pin["sha256"],
             "bundle_sha256": Accepted["output_artifacts"][BundleRole]["sha256"],
             "verification_mode": Mode,

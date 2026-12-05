@@ -13,29 +13,32 @@ from ReaderEvidence import reader_evidence
 from NativeSourceEvidence import native_source_evidence
 
 
+def SolidworksDecodeOptions():
+    return {
+        "source_format": "solidworks.sldprt",
+        "strict": True,
+        "include_brep": False,
+        "include_tessellation": False,
+    }
+
+
 # fresh native samples must exercise the public reader and retain every unresolved field
 def DecodeCapture(Content, Application, NameValue, NativeEvidence=None):
     from convert import open_document
 
-    FormatValue = {"fusion": "fusion.f3d", "solidworks": "solidworks.sldprt"}[
-        Application
-    ]
+    Options = {
+        "solidworks": SolidworksDecodeOptions(),
+        "fusion": {
+            "source_format": "fusion.f3d",
+            "strict": False,
+            "include_brep": False,
+            "include_tessellation": False,
+        },
+    }[Application]
     try:
-        Document = open_document(
-            Content,
-            source_format=FormatValue,
-            strict=Application == "solidworks",
-            include_brep=False,
-            include_tessellation=False,
-        )
+        Document = open_document(Content, **Options)
         Neutral = Document.to_json(indent=None)
-        Repeated = open_document(
-            Content,
-            source_format=FormatValue,
-            strict=Application == "solidworks",
-            include_brep=False,
-            include_tessellation=False,
-        ).to_json(indent=None)
+        Repeated = open_document(Content, **Options).to_json(indent=None)
         if Neutral != Repeated:
             raise ValueError("public reader produced different neutral bytes on repeat")
     except (ValueError, TypeError, RuntimeError, NotImplementedError) as ErrorValue:
