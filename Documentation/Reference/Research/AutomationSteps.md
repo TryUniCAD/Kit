@@ -22,6 +22,17 @@ Reader-evidence repair: Codex on `codex/pr468-catalogue-repair-20261205` retains
 The installed reader-session probe validates programme evidence and reads the controller and resident reader artifacts below `Catalogue`.
 The [repair entry](../../Changes/Research/Encoder/Desktop/CatalogueReaderProgrammeEvidence.md) records failed candidate `865d4448c3d71a41e6aee15eb2cf619bb9c606eb` and the source contract.
 Exit still requires current-head CI, configured approval, and fresh merge-queue acceptance; native acceptance was not repeated.
+Conflict follow-up integrates base `e5da87f8278de6ef42816b4a0abce9c71fdc6137`, preserving both task ownership records and regenerating their planning views.
+
+Task `A08c-RecipeModeStatus` is active, owned by Codex on `codex/catalogue-semantic-clusters`.
+Scope: classify sealed catalogue gaps and distinguish reserved capture modes from unavailable native builders.
+Dependencies are the existing written specifications, builder registry, execution mode guards and immutable 62-sample receipts.
+Delivery is [PR #491](https://github.com/TryUniCAD/Kit/pull/491). The native owner retains the oracle and shared host coordination.
+Exit requires the unchanged 62-case plan, planner/controller process checks, current-head CI and configured approval.
+The plan-only process exited zero in 20.7786932 seconds with all 62 identities and canonical cases unchanged.
+Seven reserved entries use six existing recipe families; no new native builder or semantic qualification is claimed.
+The [change entry](../../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) links exact cluster counts and recorded prerequisites.
+Remaining integration checks await the shared host handoff. B02–B05 and all CAD acceptance requirements remain open.
 
 Task `A08c-SolidWorksVerifyDispatch` is active and owned by the reader
 verification swarm on `codex/solidworks-native-com-accessors`.

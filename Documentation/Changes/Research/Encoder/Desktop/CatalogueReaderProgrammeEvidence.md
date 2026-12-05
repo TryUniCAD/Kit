@@ -14,3 +14,11 @@ The [failed candidate run](https://github.com/TryUniCAD/Kit/actions/runs/4755080
 Its captured child output was absent from the job log and uploaded shard report.
 This repair has not rerun native applications.
 Current-revision configured review and merge-queue acceptance remain required.
+
+## Base integration
+
+The conflict repair integrates base `e5da87f8278de6ef42816b4a0abce9c71fdc6137` after PR #491 merged.
+It preserves both automation task records and regenerates planning outputs from their combined sources.
+The catalogue evidence checks remain unchanged.
+The [preceding review](https://github.com/TryUniCAD/Kit/pull/468#pullrequestreview-6205187750) reported no findings and withheld approval because the PR conflicted.
+The repaired head still requires fresh CI, configured approval, and queue acceptance.

@@ -39,6 +39,14 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
         if Entry["recipe"] in KLegacyCases:
             assert Entry["id"] == KLegacyCases[Entry["recipe"]]
     Features = PlanValue["features"]["solidworks"]
+    for RecipeKey, FeatureKey in KRecipeTargets.items():
+        if RecipeKey not in Expected:
+            assert Features[FeatureKey] == {
+                "status": "authoring_mode_unselected",
+                "available_capture_modes": [
+                    "discovery" if RecipeKey.startswith("extrude-") else "holdout"
+                ],
+            }
     assert (
         Features["family:extrude:surface-extrude"]["status"]
         == "authoring_recipe_unavailable"

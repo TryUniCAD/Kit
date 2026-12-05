@@ -33,6 +33,10 @@ def ReadBatchState(TmpPath: FilePath) -> OutcomeData:
             }
         )
     Features["unregistered"] = {"status": "authoring_recipe_unavailable"}
+    Features["reserved"] = {
+        "status": "authoring_mode_unselected",
+        "available_capture_modes": ["holdout"],
+    }
     PlanValue = {
         "inputs_sha256": "fixture-only-transport-plan",
         "features": {"fusion": Features},
