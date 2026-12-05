@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "tested_revision": "85986b8982fa2c3ea8989ffa2f33988c9a2d2caf",
+  "tested_revision": "05cde3339e6556cc50321ed53e3191c37ee06d9f",
   "entries": {
     "CentralBindings.patch.xz": {
       "bytes": 1420,
@@ -13,6 +13,26 @@
     "Evidence/MirrorBodyBaseline.DecodedDocument.json.xz": {
       "bytes": 100340,
       "sha256": "73a000dbcff5eaccb609c3142482a2e46310b413a8eb4256c3ee479a14b90c47"
+    },
+    "Evidence/OwnershipRepair/MirrorBodyBaseline.DecodedDocument.json.xz": {
+      "bytes": 100340,
+      "sha256": "73a000dbcff5eaccb609c3142482a2e46310b413a8eb4256c3ee479a14b90c47"
+    },
+    "Evidence/OwnershipRepair/ProcessChecks.json": {
+      "bytes": 3998,
+      "sha256": "073137a478b4a6f23e469fd666ab1a47b63caa9b5007673be3159156aaba5a95"
+    },
+    "Evidence/OwnershipRepair/Report.json": {
+      "bytes": 3105,
+      "sha256": "c8f7cebe4ca6a97dd2068212210752f5644c87e95c2b2b50a050c71580a5ec68"
+    },
+    "Evidence/OwnershipRepair/ReviewRepairs.json": {
+      "bytes": 1300,
+      "sha256": "5de2ca12578b1468a5657539a409b2c0d0434ec17aaa089823e259725081d85f"
+    },
+    "Evidence/OwnershipRepair/SourcePins.json.xz": {
+      "bytes": 201752,
+      "sha256": "a74dea45b62dec352ce604103c8de8c2599af7a18dfbfc57829c3a0e79283387"
     },
     "Evidence/ProcessChecks.json": {
       "bytes": 3819,
@@ -39,8 +59,8 @@
       "sha256": "3d0bbbd755038d928f57dcd3710e406afe5d60f3eddf40060407e74a0dc961e7"
     },
     "Register.json": {
-      "bytes": 2351,
-      "sha256": "a82e87bde9c98d5552d62ec95cdfe176f0748828184b03a1403e171d1ab9c136"
+      "bytes": 2672,
+      "sha256": "c1beec84d420dff8f15f639ceb440f367d229c728ce27f16701b4f455341db5d"
     },
     "ReplayStrict.py": {
       "bytes": 6344,

@@ -5,7 +5,7 @@
   "Owner": "jdharcourt",
   "Agent": "Codex /root/mirror_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
   "Runner": "OpenAI",
-  "Status": "In Progress; exposed-control implementation verified; root integration pending",
+  "Status": "In Progress; reviewed exposed-control repair verified; root integration pending",
   "Branch": "feat/fusion-mirror-strict-20261205",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "DependencyRevision": "e92c173601c4e213017ba7adadc5e1712e222d68",
@@ -18,13 +18,13 @@
   ],
   "Scope": "One noncombined local whole-body mirror about the component YZ origin plane retaining original and reflected cuboids with full checked live source and auxiliary ownership",
   "Exit": "Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim",
-  "Evidence": "Evidence/Report.json",
+  "Evidence": "Evidence/OwnershipRepair/Report.json",
   "CompletedFeatures": 0,
   "NativeCalls": 0,
   "ModelCalls": 0,
   "Qualification": {
     "capture": "existing exposed baseline and edited control only",
-    "decode": "exposed baseline strict public SDK and CLI verified with exact seven-file central overlay; 32 integration/process checks passed",
+    "decode": "exposed baseline strict public SDK and CLI verified with exact seven-file central overlay; 38 integration/process checks passed after independent ownership and neutral geometry review",
     "semantics": "unqualified pending loader domains and unused same-family holdouts",
     "write": "read-only refusal retained",
     "native": "no generated output acceptance claimed"
@@ -38,6 +38,13 @@
     "current-head PR checks and configured review",
     "merge-group acceptance when separately authorized"
   ],
-  "TestedRevision": "85986b8982fa2c3ea8989ffa2f33988c9a2d2caf",
-  "Handoff": "root owns central integration, project sync, loader-domain analysis and unused same-family qualification; no publication requested from child"
+  "TestedRevision": "05cde3339e6556cc50321ed53e3191c37ee06d9f",
+  "Handoff": "root owns central integration, project sync, loader-domain analysis and unused same-family qualification; no publication requested from child",
+  "EvidenceHistory": [
+    {
+      "Revision": "85986b8982fa2c3ea8989ffa2f33988c9a2d2caf",
+      "Evidence": "Evidence/Report.json",
+      "Disposition": "initial implementation; later ownership and neutral validation findings repaired"
+    }
+  ]
 }
