@@ -8,6 +8,18 @@ license: MIT
 
 Activate this skill before every repository task, including work on this skill itself. Apply the sections relevant to the requested work; activation does not by itself authorize edits, publication, messages, or merging.
 
+## Normal pull request state
+
+Open normal, non-draft PRs, including delegated deliveries. Use a draft only when
+the user explicitly requests one. This rule overrides the draft-handoff steps in
+the preserved portable and Kiro worktree standards; retain their isolation rules.
+
+Pending CI, review, dependencies, qualification evidence, or merge authorization
+must be reported as outstanding gates. They do not require draft state. Marking
+a PR ready for review does not certify merge readiness or authorize merging.
+If the user requests correction of an existing task-owned draft, mark it ready
+and read back its state. Preserve its outstanding requirements and evidence.
+
 For an authorized repository change, implement the user's requested change, open its own scoped PR, clear every existing readiness gate on the current remote revision, and leave it open unless a verified repository administrator explicitly asks the agent to merge it. Stay with it through verified PR readiness, an authorized merge, or a specific external or authorization blocker. Do the work in the active task; do not stop at a plan, diagnosis, first push, or PR link.
 
 This incorporates CI repair, review follow-up, and merge-conflict resolution; no separate skills need to be installed or invoked. Read [ReviewBot.json](ReviewBot.json) at activation and again before requesting review. Its `Reviewers` array is the sole source of reviewer identities, native report names, and trigger configuration. Reviews run only after an authorized mention. When work is nearly ready, needs approval, or is being prepared for merge, post one exact command from `AccountReview.MentionCommands` as the whole new PR comment. The commenter must have current write, maintain, or admin permission. Check for an existing current-head request before posting; request again after material repairs are ready or a prior neutral review needs reassessment after its blocker is resolved. Opening, pushing, editing, ready-for-review transitions and scheduled scans do not start reviews. A workflow dispatch retry must identify an authorized unhandled mention with input `comment`; no bare PR or legacy CI input is supported. Follow the review timing below and never invoke a removed reviewer as a fallback. Add or change reviewers in that file alone. Missing, invalid, or empty configuration is a blocker, never permission to guess a trigger. Keep reviewer brands, handles, app slugs, account IDs, report names, and wake words out of other instructions, scripts, tests, and docs. All configured reviewers must pass their native reports and submit an actual `APPROVED` review on the current head before the PR is ready. Address every finding from every verified account or app, including top-level and advisory reports. Do not invoke an unconfigured fallback. Report independently enforced repository requirements separately. The canonical skill lives in `.agents/skills/standard-pr-practice`; Claude Code follows the root `CLAUDE.md` link to that same canonical skill. This repo does not register a separate native Claude Code slash command; use the plain-text request `use standard-pr-practice to <requested change>`. Keep one repository source rather than separate global Codex or Claude Code copies.
