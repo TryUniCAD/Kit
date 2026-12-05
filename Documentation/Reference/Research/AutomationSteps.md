@@ -1676,8 +1676,21 @@ Status: active. Owner: Codex catalogue phase-coordination agent on `codex/catalo
 
 ## A08-CATALOGUE-COMMIT-EXPERIMENT
 
-Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/CatalogueLearnedCommitExperiment.md).
+Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md).
 
 ## A08-CATALOGUE-RETRY-BACKOFF
 
 Status: active. Owner: Codex native-resume agent `/root/resume_native` on `codex/catalogue-retry-backoff`. Scope: route confirmed owned catalogue infrastructure failures through the existing capacity retry cooldown and counters, preserving failure kinds, phase identity, three-attempt group limits, source pins and fresh verification. Dependency: PR 480 and existing catalogue recovery. Delivery: [PR 488](https://github.com/TryUniCAD/Kit/pull/488), stacked on PR 480. Project item: `PVTI_lADOFJcHKs4BtfoKzhOmsPE`, In Progress, assigned to `Stephen316`. Exit: real Windows process-boundary cooldown, counters and ownership checks, current-head CI and configured review. Native crash and registration root causes remain unproven; fresh native measurement remains separate. The other chat owns the licensed oracle during this repair. The real Windows controlled-process proof passed in 4.74 seconds without CAD; [source hashes and boundaries](../../../re/automation/Acceptance/CatalogueRetryBackoff20261205/ProcessProof.json) are retained.
+
+| Child ID  | Deliverable                       | Status   | Owner                                   | Exit condition                                                                                 |
+| --------- | --------------------------------- | -------- | --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| A08-Retry | Catalogue retry admission backoff | checking | Stephen316; Codex `/root/resume_native` | Controlled process proof, current-head CI and configured review; native cause remains unproven |
+
+The bounded planning alias `A08-Retry` refers to `A08-CATALOGUE-RETRY-BACKOFF`.
+The owning register retains its complete scope and project identity.
+
+The desktop batch parent retains this historical verification summary, moved from its duplicate planning field to stay within the fixed reviewer budget:
+
+`147.7/h (24/24), 48/64 retained, 4/4 retry; re/automation/Acceptance/DesktopReaderWriter20261204`
+
+These generated-part figures are separate from catalogue timings.

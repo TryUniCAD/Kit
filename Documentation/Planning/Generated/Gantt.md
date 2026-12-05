@@ -211,8 +211,6 @@ flowchart LR
   A14 --> SavedEditReaderRepair
   SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
-  CatalogueRetryBackoff["CatalogueRetryBackoff: Record catalogue retry admission backoff"]
-  SolidWorksDesktopReaderWriterBatch --> CatalogueRetryBackoff
 ```
 
 Source gates and detailed child prerequisites remain binding.

@@ -546,8 +546,7 @@
     },
     {
       "ScopeId": "sw:family:document:part-document",
-      "TaskId": "CatalogueRetryBackoff",
-      "Boundary": "Retry admission telemetry only; native failure causes remain unproven",
+      "TaskId": "A08-Retry",
       "Stages": {}
     }
   ],
@@ -2463,26 +2462,8 @@
       "Branch": "codex/solidworks-reader-writer-batching",
       "Exit": "Matched timings, edit receipts and owned exits",
       "ExternalResource": "Licensed Windows desktop",
-      "Verification": "147.7/h (24/24), 48/64 retained, 4/4 retry; re/automation/Acceptance/DesktopReaderWriter20261204",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"
-    },
-    {
-      "Id": "CatalogueRetryBackoff",
-      "Name": "Record catalogue retry admission backoff",
-      "Status": "active",
-      "Owner": "Stephen316",
-      "Agent": "Codex /root/resume_native",
-      "Runner": "OpenAI",
-      "Area": "SOLIDWORKS",
-      "Dependencies": ["SolidWorksDesktopReaderWriterBatch"],
-      "Source": "Documentation/Reference/Research/AutomationSteps.md",
-      "Branch": "codex/catalogue-retry-backoff",
-      "Exit": "Confirmed process cooldown and counters with current CI and review",
-      "ExternalResource": "No native oracle during implementation",
-      "Verification": "Full bounded scope and evidence retained in owning register",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/488",
-      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOmsPE"
     }
   ],
   "Dependencies": {

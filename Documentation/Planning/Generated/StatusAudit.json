@@ -55,7 +55,8 @@
     "A16g",
     "A08c",
     "A08e",
-    "A14b"
+    "A14b",
+    "A08-Retry"
   ],
   "OpenDeliveryPRs": [
     120,
@@ -634,8 +635,7 @@
     },
     {
       "ScopeId": "sw:family:document:part-document",
-      "TaskId": "CatalogueRetryBackoff",
-      "Boundary": "Retry admission telemetry only; native failure causes remain unproven",
+      "TaskId": "A08-Retry",
       "Stages": {}
     }
   ],
