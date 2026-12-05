@@ -116,6 +116,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | A04-MidplaneTermination | Preserve midplane reader intent | checking | Codex | A04; See source | Source comparisons, SDK replay, CI and review ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 | A08-ProgrammeRecoveryComposition | Integrate checkpoint-safe programme recovery | active | Stephen316 | A03; See source | Exact scoped source composition, strict controller/corpus process proof, unchanged qualification flags, current-head CI and configured approval ([source](../../../Documentation/Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md)) |
 | A08-FinalProgrammeCandidate | Compose final explicitly rooted programme runtime | active | Stephen316 | A03, A08-ProgrammeRecoveryComposition; See source | Exact clean committed runtime, installed explicit-root CLI, planning/holdout safety, strict source refusal, immutable retained-fillet replay, current-head CI and actual configured approval; future native work separately owned ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
+| A08-DecoderRootCauses | Repair fabricated chamfer termination metadata | active | Stephen316 | A08-FinalProgrammeCandidate; See source | Authenticated SDK archive controls, genuine unknown preservation, shared-suite process coverage and current-head CI/configured approval ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 
 ## Detailed research rows
 

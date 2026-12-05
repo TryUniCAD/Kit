@@ -35,3 +35,13 @@ The receipt census covers 70 native-verified samples and 606 archives, with 35,1
 [Root-cause groups](../../../../../../re/acceptance/CatalogueDecoderRootCauses/RootCauses.json) distinguish the bounded defect from native ownership, properties, references and acceptance gaps.
 The captured chamfer mode and angle also disagree with the existing SDK projection. That larger semantic issue remains unresolved.
 This change does not qualify a chamfer family or reduce the existing portable acceptance boundary.
+
+## Measured process result
+
+The final complete-suite boundary passed one test in 63.57 pytest-reported seconds on executed source `2653059c3939d03c0bc05d89f06f26617592a7bc`.
+Its public SDK passes cover 38 authenticated archives: 16 chamfer changes and 22 identical controls.
+Required extrusion absence and a genuine native reference code remain unchanged on two separate recipe controls.
+The canonical semantic fingerprint is recomputed for the original, repaired expectation and actual candidate.
+All other document fields, unresolved findings and native comparisons are unchanged. Every document remains unresolved.
+Original controller database and result hashes are unchanged for all three programmes, with zero native jobs submitted.
+[Process evidence](../../../../../../re/acceptance/CatalogueDecoderRootCauses/ProcessProof.json) and [shared-suite evidence](../../../../../../re/acceptance/CatalogueDecoderRootCauses/SharedSuiteProof.json) retain the source hashes and failed attempts separately.
