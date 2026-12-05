@@ -202,5 +202,160 @@
     "NativeJob": "a90e7f679b6e399089bbdc26edb0ee5e",
     "Evidence": "re/CadCampaign20261205/ActStorage/NativeOutcome.json",
     "FailedPriorAttempt": "re/CadCampaign20261205/ActStorage/Attempt1Outcome.json"
+  },
+  "LinksDetails": {
+    "Pr515Merge": {
+      "Task": {
+        "Id": "CadCampaignCompletion20261205",
+        "Name": "Complete claimed CAD feature decoding scopes",
+        "Status": "active",
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Branch": "feat/cad-scope-completion-20261205",
+        "Source": "re/CadCampaign20261205/Register.json",
+        "Dependencies": [
+          "CadCampaign20261204"
+        ],
+        "Scope": "Complete existing root decoding claims without Stephen316 scope transfers",
+        "Exit": "Qualify every per-scope exit and CAD success criterion with revision-bound evidence",
+        "Evidence": "re/CadCampaign20261205/Ownership.json",
+        "Area": "Research",
+        "Kind": "Task",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/508"
+      },
+      "Scopes": [
+        {
+          "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        }
+      ],
+      "PreservedFromHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
+      "Reason": "Semantically preserve supplemental crosslink metadata under the unchanged review source limit after merging main32d8c3821"
+    }
   }
 }

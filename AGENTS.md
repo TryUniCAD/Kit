@@ -131,6 +131,7 @@ read its complete standards index and every applicable rule before coding.
 - Unit tests are prohibited, including policy, security, and tooling unit
   tests. Validate through integration, end-to-end, smoke, compatibility, and
   repository policy checks at real component or process boundaries.
+- Decoding research artifact checks supplement full candidate acceptance and security scans. The administrator-authorized CodeQL exception is specific to CodeQL: skip decoding-only PR analysis and duplicate queue analysis, while retaining every other applicable candidate gate. The former lightweight research queue proposal is superseded; it does not waive the full product suite or other security scans.
 - Run heavy acceptance and security checks on the merge-group candidate through
   [the native merge queue](MergeQueue.md). Keep every applicable CI gate enabled.
   Distinguish green PR checks from successful queue acceptance.
@@ -146,7 +147,10 @@ read its complete standards index and every applicable rule before coding.
   45 seconds run on merge-group candidates. The owner-authorized conversion contract
   preflight is a permanent PR-phase exception; retain its complete candidate coverage
   and the allocation recorded in `MergeQueue.md`. Security scans and test planning
-  run on the candidate. Preserve the former job set during trusted-base rollout
+  run on the candidate, except the administrator-authorized conditional CodeQL
+  workflow: scan non-decoding PRs once before enrollment, skip decoding-only PRs
+  and duplicate queue/post-merge scans, and retain explicit manual audit scans.
+  Preserve the former job set during trusted-base rollout
   until the phase-version marker reaches the base revision. A test module reuses
   a passing result only from an accepted ancestor candidate when every file and
   folder that it recorded is unchanged. Every other test executes on the candidate.
