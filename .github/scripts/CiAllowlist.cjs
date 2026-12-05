@@ -118,6 +118,39 @@ function CiWorkflows(IsPull, IncludeAgg = false, Opened = false) {
     return Workflows;
   }
 
+  Workflows.set(WorkflowRoot + "CodeqlPullRequest.yml", {
+    event: Event,
+    required: ["Select PR CodeQL scope", "PR CodeQL result"],
+    optional: [
+      "PR CodeQL analysis (actions)",
+      "PR CodeQL analysis (csharp)",
+      "PR CodeQL analysis (java-kotlin)",
+      "PR CodeQL analysis (javascript-typescript)",
+      "PR CodeQL analysis (python)",
+      "PR CodeQL analysis (${{ matrix.language }})",
+      "Publish PR CodeQL (actions)",
+      "Publish PR CodeQL (csharp)",
+      "Publish PR CodeQL (java-kotlin)",
+      "Publish PR CodeQL (javascript-typescript)",
+      "Publish PR CodeQL (python)",
+      "Publish PR CodeQL (${{ matrix.language }})",
+    ],
+    skip: [
+      "PR CodeQL analysis (actions)",
+      "PR CodeQL analysis (csharp)",
+      "PR CodeQL analysis (java-kotlin)",
+      "PR CodeQL analysis (javascript-typescript)",
+      "PR CodeQL analysis (python)",
+      "PR CodeQL analysis (${{ matrix.language }})",
+      "Publish PR CodeQL (actions)",
+      "Publish PR CodeQL (csharp)",
+      "Publish PR CodeQL (java-kotlin)",
+      "Publish PR CodeQL (javascript-typescript)",
+      "Publish PR CodeQL (python)",
+      "Publish PR CodeQL (${{ matrix.language }})",
+    ],
+  });
+
   const QueueDeferred = [
     ...QueueJobs,
     "Test suite / Platform (windows-2025) / shard-5",
