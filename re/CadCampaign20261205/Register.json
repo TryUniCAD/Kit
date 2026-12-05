@@ -79,13 +79,14 @@
   "Publication": {
     "PR": 508,
     "URL": "https://github.com/TryUniCAD/Kit/pull/508",
-    "Status": "draft",
-    "Head": "f633b135976ba220dd8f152baa2979617458a132",
+    "Status": "open; review preparation",
+    "Head": "9b267ea8a1f780fc18ff5806940ce2a06b5400cb",
     "Base": "main",
-    "BaseRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+    "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "DependencyPR": 476,
     "ReadyToMerge": false,
-    "Remaining": "current-head CI/review and prerequisite PR476; full feature scope exits remain open"
+    "Remaining": "current-head CI and configured review; full feature scope exits continue separately",
+    "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75"
   },
   "ProjectEvidence": "re/CadCampaign20261205/ProjectReadback.json",
   "PipelineEvidence": {

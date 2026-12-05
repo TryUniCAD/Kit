@@ -1,16 +1,17 @@
 {
-  "observed_at": "2026-12-05T11:12:14.103370+00:00",
+  "observed_at": "2026-12-05T11:16:08.209958+00:00",
   "project": "PVT_kwDOFJcHKs4BtfoK",
   "publication": {
     "PR": 508,
     "URL": "https://github.com/TryUniCAD/Kit/pull/508",
-    "Status": "draft",
-    "Head": "f633b135976ba220dd8f152baa2979617458a132",
+    "Status": "open; review preparation",
+    "Head": "9b267ea8a1",
     "Base": "main",
-    "BaseRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+    "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "DependencyPR": 476,
     "ReadyToMerge": false,
-    "Remaining": "current-head CI/review and prerequisite PR476; full feature scope exits remain open"
+    "Remaining": "current-head CI and configured review; full feature scope exits continue separately",
+    "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75"
   },
   "delegated_children": [
     {
@@ -61,10 +62,10 @@
         "name": "In Progress"
       },
       "dispatch": {
-        "text": "PR508 draft https://github.com/TryUniCAD/Kit/pull/508 head f633b135; dependency PR476; root sole native resource owner; native dispatch fenced; zero full scopes complete; offline strict blind flat-tip hole projection delegated to Codex /root/hole_strict, CadHoleStrict20261205; existing BoundHole and axial evidence; no ACT-tail waiver; unused holdouts required"
+        "text": "PR508 open https://github.com/TryUniCAD/Kit/pull/508; configured review pending; PR476 merged67b81dd9; root sole native resource owner; native dispatch fenced; zero full scopes complete; offline strict blind flat-tip hole projection delegated to Codex /root/hole_strict, CadHoleStrict20261205; existing BoundHole and axial evidence; no ACT-tail waiver; unused holdouts required"
       },
       "recorded": {
-        "text": "In Progress; PR508 draft with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
+        "text": "In Progress; PR508 open with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
       },
       "content": {
         "assignees": {
@@ -88,10 +89,10 @@
         "name": "In Progress"
       },
       "dispatch": {
-        "text": "PR508 draft https://github.com/TryUniCAD/Kit/pull/508 head f633b135; dependency PR476; root sole native resource owner; native dispatch fenced; zero full scopes complete; offline strict planar offset projection delegated to Codex /root/offset_face_strict, CadOffsetFaceStrict20261205; existing selection evidence; no ACT-tail waiver; unused holdouts required"
+        "text": "PR508 open https://github.com/TryUniCAD/Kit/pull/508; configured review pending; PR476 merged67b81dd9; root sole native resource owner; native dispatch fenced; zero full scopes complete; offline strict planar offset projection delegated to Codex /root/offset_face_strict, CadOffsetFaceStrict20261205; existing selection evidence; no ACT-tail waiver; unused holdouts required"
       },
       "recorded": {
-        "text": "In Progress; PR508 draft with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
+        "text": "In Progress; PR508 open with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
       },
       "content": {
         "assignees": {
@@ -115,10 +116,10 @@
         "name": "In Progress"
       },
       "dispatch": {
-        "text": "PR508 draft https://github.com/TryUniCAD/Kit/pull/508 head f633b135; dependency PR476; root sole native resource owner; native dispatch fenced; zero full scopes complete"
+        "text": "PR508 open https://github.com/TryUniCAD/Kit/pull/508; configured review pending; PR476 merged67b81dd9; root sole native resource owner; native dispatch fenced; zero full scopes complete"
       },
       "recorded": {
-        "text": "In Progress; PR508 draft with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
+        "text": "In Progress; PR508 open with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
       },
       "content": {
         "assignees": {
@@ -142,10 +143,10 @@
         "name": "In Progress"
       },
       "dispatch": {
-        "text": "PR508 draft https://github.com/TryUniCAD/Kit/pull/508 head f633b135; dependency PR476; root sole native resource owner; native dispatch fenced; zero full scopes complete"
+        "text": "PR508 open https://github.com/TryUniCAD/Kit/pull/508; configured review pending; PR476 merged67b81dd9; root sole native resource owner; native dispatch fenced; zero full scopes complete"
       },
       "recorded": {
-        "text": "In Progress; PR508 draft with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
+        "text": "In Progress; PR508 open with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
       },
       "content": {
         "assignees": {
