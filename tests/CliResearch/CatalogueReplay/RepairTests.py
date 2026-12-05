@@ -58,11 +58,13 @@ def CheckGroup(TmpPath: FilePath) -> None:
     assert all(Entry["target_after"] > 0 for Entry in Offline["archives"])
     assert all(Entry["comparisons"] for Entry in Offline["archives"])
     assert all(
-        Row["path"] == Row["before"]["path"] == Row["after"]["path"]
-        and Row["before"]["expected"] == Row["after"]["expected"]
-        and Row["before"]["actual"] == Row["after"]["actual"]
+        Comparison["path"]
+        == Comparison["before"]["path"]
+        == Comparison["after"]["path"]
+        and Comparison["before"]["expected"] == Comparison["after"]["expected"]
+        and Comparison["before"]["actual"] == Comparison["after"]["actual"]
         for Entry in Offline["archives"]
-        for Row in Entry["comparisons"]
+        for Comparison in Entry["comparisons"]
     )
     assert Offline["portable_complete"] is False
     assert Offline["native_acceptance"] == "not_established"

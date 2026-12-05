@@ -13,7 +13,7 @@ from CodexAdvice.AdviceOptions import AdviceOptions
 from CodexAdvice.ProviderEnv import provider_env
 from GapRepair.Groups import collect, public_finding
 from GapRepair.Offline import verify_group
-from GapRepair.FailureReport import publish_failures
+from GapRepair.FailureReport import publish_failures, write_evidence
 from GapRepair.Routing import routes
 from InferenceInputs import parse_metadata, read_file
 from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
@@ -136,7 +136,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         folder = CheckComponents(scope / key)
         folder.mkdir(mode=0o700, exist_ok=True)
         # Whole-document acceptance gates have no decoder field to repair.
-        write_private(folder / "Group.json", group)
+        write_evidence(folder / "Group.json", group)
         if not group["rule"]["field"] and group["rule"]["reason"] != "reader_refusal":
             counts[key] = "requires_independent_evidence"
             continue
@@ -200,7 +200,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             if not receipt.exists():
                 result = verify_group(key, group, cases, store, sources, runtime, base, stop)
                 result["image"] = runtime
-                write_private(receipt, result)
+                write_evidence(receipt, result)
             status = json.loads(receipt.read_bytes())["status"]
             if status not in {"offline_candidate", "needs_evidence", "refuted"}:
                 raise ValueError("unrecognized saved offline replay status")

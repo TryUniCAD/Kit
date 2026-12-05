@@ -7,7 +7,7 @@ from GapRepair.FailureEvidence import failure_details, provider_failures
 from InferenceGrid.Authoring.DecodeCapture import DecodeCapture
 from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
 from InferenceInputs import parse_metadata, read_file
-from Sessions import write_private
+from GapRepair.FailureReport import write_evidence
 
 
 CACHE_BYTES = 16 * 1024 * 1024
@@ -116,7 +116,7 @@ def cached_groups(case, pins, role, sources, bounds, directory):
                 parse_metadata(encoded)
             except ValueError:
                 return rows
-            write_private(path, value)
+            write_evidence(path, value)
         return rows
     rows = cache["rows"]
     if (
