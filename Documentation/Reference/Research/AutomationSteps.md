@@ -1679,6 +1679,19 @@ On 2026-12-03 the repository administrator explicitly approved the prepared nine
 Candidate `a6c5f1c6061b69fabb06827a24b32f465786baee` failed five first-party CodeQL findings after the Actions event policy was restored. Four traces originate in unrestricted SDK fixture path arguments, and one identifies an unchecked generated-body unpack. The [repair entry](../../Changes/Ci/Security/FusionQueueCodeqlContracts.md) and source-bound receipt retain the exact paths, original artifacts and verification. The process driver now uses fixed names and a supported-format selector, while span preparation validates exactly one body. All12 span SDK/CLI cases pass in28.51 seconds. Production path handling and CodeQL severity/threat-model/query gates remain unchanged. Fresh hosted CI/review and complete candidate acceptance remain required.
 The final complete source-attribute process directory passes all9 cases in31.65 seconds, including two rejected path-input invocations that preserve fixture and outside sentinel bytes. Black, steering, Mypy and Pyright pass the repaired files. The source-bound receipt retains both process-report hashes. Native candidate CodeQL has not yet been rerun.
 
+Task `A08c-FilletConstant` is active, owned by Codex on `codex/catalogue-fillet-builder`.
+Its delivery is [PR #492](https://github.com/TryUniCAD/Kit/pull/492). Scope/dependencies/exit are recorded in
+[the bounded fillet contract](../../../re/automation/Acceptance/CatalogueFillet/README.md).
+The native owner measured four cases/20 archives/48 witnesses on composed source427
+with eight planned owned force stops and zero graceful exits. All four decodes remain
+unresolved; current-head CI/review remain required. No discovery or production boundary is claimed.
+Conflict repair by Codex on `codex/pr492-main-conflict-repair-20261205` integrates main `e5da87f8278de6ef42816b4a0abce9c71fdc6137` after PR #491 merged.
+The original task owner and qualification boundary remain unchanged; fresh CI, configured approval, and queue acceptance remain pending.
+The [validation follow-up](../../Changes/Research/Catalogue/FilletValidationContracts.md) addresses the current C# findings without changing native qualification requirements.
+After PR #468 merged at `6640bfcaf8c7f70333c3d3a7a0a31a376d1baf89`, Codex integrates that accepted main into fillet head `1629a6cb6842ad839846efa874604d310229a3bb` without rewriting either history.
+Only the generated manifest conflicted; source records remain combined and planning outputs are regenerated.
+The [integration record](../../Changes/Research/Catalogue/ConstantFilletAuthoring.md#continuous-programme-base-integration) retains the prior passing evidence separately from required fresh head review, CI and queue acceptance.
+
 ## SOLIDWORKS desktop batch trials
 
 Use the [desktop batch command](../../Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md) to time native control builds, generation, independent edit-and-reopen checks, and handle-scoped force stops on the local Windows oracle.
