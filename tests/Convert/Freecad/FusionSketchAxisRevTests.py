@@ -89,6 +89,18 @@ def CheckAxisGuards() -> None:
     assert (
         ReadAxisRev(Replace(DocValue, sketches=(Invalid, Profile)), StepValue) is None
     )
+    for PointId in ("fusion-sketch-entity-228", "fusion-sketch-entity-230"):
+        Invalid = Replace(
+            AxisSketch,
+            entities=tuple(
+                Replace(Value, construction=True) if Value.id == PointId else Value
+                for Value in AxisSketch.entities
+            ),
+        )
+        assert (
+            ReadAxisRev(Replace(DocValue, sketches=(Invalid, Profile)), StepValue)
+            is None
+        )
     (BodyValue,) = DocValue.bodies
     assert BodyValue.topology is not None
     Stale = Replace(BodyValue, topology=Replace(BodyValue.topology, volume=1.0))

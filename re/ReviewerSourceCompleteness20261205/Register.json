@@ -11,8 +11,8 @@
   "Dependencies": [],
   "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
   "Exit": "Qualified completed adaptive five-point code approval with disclosed source limits, mandatory exact trusted planning reconstruction and fully supplied/reviewed changed planning inputs in every mode; full-source mode retains full source/policy proof; unchanged budgets and real process evidence",
-  "Blocker": "Latest explicit owner contract implemented; committed-source verification, current-head CI and configured review, protected deployment and root-owned stack/queue acceptance remain required",
-  "BaseRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+  "Blocker": "Explicit owner clarification linked; minimal rename refusal and fresh-main integration await source-bound checks, current-head CI and configured review; root owns queue orchestration",
+  "BaseRevision": "179d35c4111fa27165e63144b8d0612d97cccef6",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
   "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
   "Scope": [
@@ -61,7 +61,11 @@
     "PolicyAlignmentChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/ProcessChecks.json",
     "ScopedSourcePins": "re/ReviewerSourceCompleteness20261205/ScopedSourcePins.json",
     "ScopedPlanningChecks": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/ProcessChecks.json",
-    "ScopedPreservedLimits": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/PreservedLimits.json"
+    "ScopedPreservedLimits": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/PreservedLimits.json",
+    "CodeqlFollowup": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/CodeqlRepair.json",
+    "CodeqlSourcePins": "re/ReviewerSourceCompleteness20261205/CodeqlSourcePins.json",
+    "FinalDelivery": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/Checks.json",
+    "FinalSourcePins": "re/ReviewerSourceCompleteness20261205/FinalSourcePins.json"
   },
   "Unfinished": [
     "Protected runtime deployment and configured review of selected scoped-code/complete-planning contract",
@@ -69,11 +73,11 @@
     "Actual semantic/native qualification of decoding deliveries remains separate"
   ],
   "CompletedFeatures": 0,
-  "SourceRevision": "2833bc3f4650bdb9a8f0a7a8ae681414e6db6c93",
-  "Verification": "All63 requested process cases pass at2833 across retained54+1+8 source-bound outcomes; initial sandbox/concurrent failures retained;10021-test collection passes14.30s; Mypy/Pyright/steering17files pass",
+  "SourceRevision": "45bdeaa283b36ebf806fbac537392f83a7215f0f",
+  "Verification": "Final fresh-main CheckScoped including real rename refusal passed25.55s; actual trusted179d before/after rebuild matched11outputs/22comparisons; prior63-case/3-security-case proofs retain original revisions;210 current pins; current-head CI and configured review pending",
   "Handoff": "Root owns private board synchronization, stack and queue orchestration; this task repairs only PR516 under the latest scoped code and complete planning contract",
   "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
-  "ConfiguredReviewRequests": 2,
+  "ConfiguredReviewRequests": 3,
   "LinksDetails": {
     "Pr508StackMetadata": {
       "OriginalTask": {

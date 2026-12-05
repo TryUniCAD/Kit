@@ -23,6 +23,8 @@
   },
   "merge_authorization_preserved_through_repairs": true,
   "bypass_pending_or_failed_queue_acceptance": false,
-  "current_first_blocker": "PR516 configured review requests superseded scoped approval waiver; unresolved and no merge authorized while gates fail",
-  "completed_full_scopes": 0
+  "current_first_blocker": "Final PR516 current-head approval and CI; inherited CodeQL findings require ownership-safe coordinated diagnosis",
+  "completed_full_scopes": 0,
+  "selected_review_contract": "preserve scoped code approval; require complete planning proof",
+  "parent_516_revision": "4b3e52b1936873ad98b14206e561cd75276e7390"
 }

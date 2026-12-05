@@ -215,9 +215,9 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
-  CadCampaignCompletion20261205["CadCampaignCompletion20261205: Claimed CAD decoding"]
+  CadCampaignCompletion20261205["CadCampaignCompletion20261205: CAD decoding"]
   CadCampaign20261204 --> CadCampaignCompletion20261205
-  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture delivery"]
+  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture"]
   CadCampaign20261204 --> CadCampaignCaptureDelivery
   CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
   CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
@@ -225,6 +225,8 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   ReviewerSourceCompleteness20261205["ReviewerSourceCompleteness20261205: Scoped review; planning proof"]
+  SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
+  SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
 ```
 
 Source gates and detailed child prerequisites remain binding.

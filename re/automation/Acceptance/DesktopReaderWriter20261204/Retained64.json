@@ -1,0 +1,118 @@
+{
+  "authenticated_fresh_reopens": 224,
+  "batch_result_unchanged": true,
+  "boundaries": [
+    {
+      "cases": [
+        "passed",
+        "passed"
+      ],
+      "controls_healthy": true,
+      "error": null,
+      "mode": "baseline",
+      "status": "passed"
+    },
+    {
+      "cases": [
+        "failed",
+        "passed"
+      ],
+      "controls_healthy": true,
+      "error": null,
+      "mode": "case_rejection",
+      "status": "failed"
+    },
+    {
+      "cases": [
+        "failed"
+      ],
+      "controls_healthy": true,
+      "error": "ValueError: native case does not bind its owned session and leading control",
+      "mode": "foreign_session",
+      "status": "invalid_batch"
+    },
+    {
+      "cases": [
+        "failed"
+      ],
+      "controls_healthy": true,
+      "error": "ValueError: native desktop observation does not bind the input and owned process lifetime",
+      "mode": "tampered_digest",
+      "status": "invalid_batch"
+    },
+    {
+      "cases": [
+        "passed",
+        "passed"
+      ],
+      "controls_healthy": false,
+      "error": null,
+      "mode": "bad_control",
+      "status": "invalid_batch"
+    }
+  ],
+  "boundary_report_sha256": "a6f9b22ff0fdc4bb6f4c89fbd7b563b2bcc5fcc5168f76bef5e537d09312b92f",
+  "historical_batch_sha256": "c174799e894b73cf70bff5d6dc482564faee7e331e20a072cd5df6501c84a5c2",
+  "historical_elapsed_seconds": 1393.0106306999805,
+  "historical_revision": "7c572864bdaf99458c5ea483764df88877a9b869",
+  "historical_status": "failed",
+  "original_cases": 256,
+  "paired_receipts_passed": 96,
+  "passed_trials": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "result_sha256": "a7c64ec49809f9c74dacfc9ec3334a27546a2030c33c5807368b41c8d8a78f8c",
+  "schema": 1,
+  "scope": "retained_observation_validation_only_no_new_native_execution",
+  "trial_outcomes": {
+    "failed": 16,
+    "passed": 48
+  }
+}

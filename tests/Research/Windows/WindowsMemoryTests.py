@@ -23,6 +23,7 @@ def CheckWinMemory() -> None:
                     "windows:memory",
                     "fixture.decode",
                     max_attempts=1,
+                    lease_seconds=30,
                     options={
                         "mode": "hold",
                         "pid_file": str(RootPath / "ProcessIds.json"),

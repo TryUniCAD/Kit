@@ -192,8 +192,8 @@
     },
     {
       "file": "Register.json",
-      "sha256": "59e40b35435b57e3fe61705a804878f113b7224605009f9e07288b4172851b58",
-      "bytes": 17305
+      "sha256": "739294ce2eb9a9961c59355fad9282546039165d2266e9413beff07efe22a9ae",
+      "bytes": 17522
     },
     {
       "file": "SemanticExitAudit.json",
@@ -202,8 +202,8 @@
     },
     {
       "file": "Stack.json",
-      "sha256": "d28459abc248a34f98e19794fff73e0dd55445bed8d85cc96d10f879b3344a24",
-      "bytes": 1083
+      "sha256": "42a634789f6ba6dd0bd3ad7d32b99bcc19aa5b76519ed517a6887beab062af28",
+      "bytes": 1241
     },
     {
       "file": "TrackingGrammar/ActOwnerClosure.json",

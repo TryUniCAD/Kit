@@ -1,6 +1,10 @@
 {
-  "source_revision": "2833bc3f4650bdb9a8f0a7a8ae681414e6db6c93",
+  "source_revision": "45bdeaa283b36ebf806fbac537392f83a7215f0f",
   "files": {
+    "CodeqlSourcePins.json": {
+      "sha256": "02df3c5b361bf7d942db4c9aca06ddf22a640592a97425330d6ba6b45a03fc79",
+      "bytes": 33141
+    },
     "ContinuationSourcePins.json": {
       "sha256": "4b29b02b70b59115e52c1a57a94f19b9590cea1de74d836c422fe7590f14754c",
       "bytes": 29997
@@ -24,6 +28,14 @@
     "Evidence/Continuation/ReportedBefore.json": {
       "sha256": "bb83d54f37846d39ba7467bdd3c2bd32bd5a7c183254970bbbac203c1767a9b1",
       "bytes": 1222
+    },
+    "Evidence/FinalDelivery/Checks.json": {
+      "sha256": "71f519c595c85d364ebc411c9b523527b9aeb4000ebdf75899b74027d7d55ec9",
+      "bytes": 3845
+    },
+    "Evidence/FinalDelivery/Reconstruction.json": {
+      "sha256": "6f6e294f3877e744a730434540346165f7a9cb8310868ac332d5c1ab65e6c5e2",
+      "bytes": 4379
     },
     "Evidence/PathBoundary/Preflight.json": {
       "sha256": "18f66f10cbc64412bdcf7942a1d1a6d8814ef665256389e30e47960290c31ef3",
@@ -53,6 +65,14 @@
       "sha256": "592d4eb6c4f9185cf4ca1a6bbe9e8530b3370d5738de11c8032197367912a576",
       "bytes": 7136
     },
+    "Evidence/ScopedPlanning/CodeqlRepair.json": {
+      "sha256": "5b631b30cbfb0c9156f8a1ecdf15caa0a7694b78e0727707422b58e50549ae02",
+      "bytes": 2216
+    },
+    "Evidence/ScopedPlanning/CodeqlReported.json": {
+      "sha256": "b93fa50768d82210acfe58dfbb6ef9fb61dbff8bd86122c1b7186c95833f8214",
+      "bytes": 9251
+    },
     "Evidence/ScopedPlanning/PreservedLimits.json": {
       "sha256": "3b76de375b21918880b1536a0da0c1150163f2b171f57432c90538a165210ae5",
       "bytes": 1611
@@ -64,6 +84,10 @@
     "Evidence/SourceCases.json": {
       "sha256": "616c7d2f9e68e365b10a076a3d161f62375654969125e58eae534d70013f38d3",
       "bytes": 51819
+    },
+    "FinalSourcePins.json": {
+      "sha256": "d9b350c2559281b86d64bab60314cff60e5fc89c40c090a18f373630a979dd18",
+      "bytes": 33342
     },
     "OpenDeliveries.json": {
       "sha256": "878852f3559827ad605da7b4c9a4cebc8b2ff228c3b3d7e2c807173c0602e847",
@@ -98,12 +122,12 @@
       "bytes": 822
     },
     "README.md": {
-      "sha256": "7a02aba111e92a00a59d6b7e475d92149e35fa5a8eb8dda103a7171086a6d8e5",
-      "bytes": 3174
+      "sha256": "cf0fd2f44a8890d1ace13d6f66ecc2f172d2fa1d51ced267bf4cdcf299fb5f63",
+      "bytes": 3966
     },
     "Register.json": {
-      "sha256": "d539f54785cfd30c2eb566bb90058e4e0b30e63d8c581b7fa5d9c6ed6fb5f698",
-      "bytes": 8184
+      "sha256": "aba715ba0d96cdc7b63642d5290bbedbdbcd86ef7f71846c62c9dae1df22c4da",
+      "bytes": 8621
     },
     "ScopedSourcePins.json": {
       "sha256": "6c81d4c0f56eba7a489763206c27c9eab18c46e95228b7f528f9cc2cbe1c50cd",

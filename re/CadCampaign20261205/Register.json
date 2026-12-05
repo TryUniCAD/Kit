@@ -79,9 +79,9 @@
   "Publication": {
     "PR": 508,
     "URL": "https://github.com/TryUniCAD/Kit/pull/508",
-    "Status": "stack integration; no merge readiness",
+    "Status": "stacked; final scoped-planning parent propagated; current-head gates pending",
     "Base": "fix/reviewer-source-completeness-20261205",
-    "BaseRevision": "45da424ecc3288925193415f15cde35368ba9e6b",
+    "BaseRevision": "4b3e52b1936873ad98b14206e561cd75276e7390",
     "DependencyPR": 476,
     "ReadyToMerge": false,
     "Remaining": "complete current-head configured review and CI; edited semantics and unused holdout qualification remain separate unfinished feature exits",
@@ -359,5 +359,6 @@
       "Reason": "Semantically preserve supplemental crosslink metadata under the unchanged review source limit after merging main32d8c3821"
     }
   },
-  "StackEvidence": "re/CadCampaign20261205/Stack.json"
+  "StackEvidence": "re/CadCampaign20261205/Stack.json",
+  "ApprovalContract": "Completed qualified scoped5/5 code approval with disclosed limits; complete trusted planning proof mandatory; full-source mode retains full source proof"
 }
