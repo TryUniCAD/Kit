@@ -61,3 +61,12 @@ Discovery admission, unsupported feature modes, unresolved decoding, portable co
 This delivery does not change the roadmap milestone or production support boundary.
 
 The [sparse planner import gotcha](../../../Gotchas/Git/SparseResearchPlannerImports.md) records the initial missing-import failures and tracked-script hydration.
+
+The first process run passed 210 checks and failed 17 before planner assertions because sparse imports were absent.
+After tracked-script hydration, all 17 affected checks passed in 114.86 seconds.
+All 227 selected process cases therefore have passing evidence across the retained executions.
+Four planning process checks also passed.
+The first generated-budget check used the earlier committed oversized source snapshot and remained rejected.
+Its final committed-snapshot rerun is recorded separately in the [verification receipt](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/Verification.json).
+All 31 changed Python test files passed Black checking.
+Integration-owned prose and planning links passed Prettier checking; 19 planning views regenerated and matched recorded sources.
