@@ -50,9 +50,11 @@ def main():
     control=data['extrusion_control'];controlcase=CompileRecipe(control['case'])
     CheckProfile(controlcase,control['observed'])
     first=rows[0];firstcase=CompileRecipe(first['case']);negative=[]
-    for fault in ['region','area','center','radius','open contour','contour owner']:
+    for fault in ['region','boolean region','float region','area','center','radius','open contour','contour owner']:
         reading=copy.deepcopy(first['observed']);sketch=next(x for x in reading['sketches'] if x['name']=='RecipeProfile')
         if fault=='region':sketch['region_count']=2
+        elif fault=='boolean region':sketch['region_count']=True
+        elif fault=='float region':sketch['region_count']=1.0
         elif fault=='area':sketch['section_area_mm2']*=1.01
         elif fault=='center':sketch['entities'][0]['center_world_mm'][0]+=1
         elif fault=='radius':sketch['entities'][0]['radius_mm']+=.5

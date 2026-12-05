@@ -14,3 +14,5 @@ retain exactly two for extrusion/revolution face profiles. Preserve every contou
 geometry and area guard. A shared acceptance of either count would hide errors.
 The original rejected run is preserved; conditional profile replay does not grant
 whole native acceptance or fill the later affected-body evidence requirement.
+
+Region counts must also be exact integers. Numeric equality alone would treat True and1.0 as1; the supplemental real-profile process controls explicitly reject both without changing valid integer observations.

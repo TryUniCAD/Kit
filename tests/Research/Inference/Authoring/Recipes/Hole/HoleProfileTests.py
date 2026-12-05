@@ -38,7 +38,7 @@ def CheckProfiles(TmpPath: FilePath) -> None:
     Report = DecodeJson(Receipt.read_bytes())
     assert Report["hole_profiles_verified"] == 48
     assert Report["extrusion_two_region_controls"] == 1
-    assert len(Report["tamper_controls"]) == 7
+    assert len(Report["tamper_controls"]) == 9
     assert all(Row["refused"] for Row in Report["tamper_controls"])
     assert len(Report["whole_native_rejections"]) == 48
     assert Report["old_whole_native_admitted"] == 0
