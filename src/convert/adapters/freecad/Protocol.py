@@ -406,6 +406,7 @@ KFeatureWriteTypeIds: Mapping[FeatureKind, frozenset[str]] = MappingProxyType(
         FeatureKind.PATTERN: frozenset(),
         FeatureKind.MIRROR: frozenset(),
         FeatureKind.SCALE: frozenset(),
+        FeatureKind.KMove: frozenset(),
         FeatureKind.OFFSET: frozenset(),
         FeatureKind.PRIMITIVE: frozenset(),
         FeatureKind.SURFACE: frozenset(),

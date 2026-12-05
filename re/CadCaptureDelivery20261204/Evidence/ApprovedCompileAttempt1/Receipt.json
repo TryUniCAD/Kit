@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "tested_candidate_revision": "b55d6e33d509a5d1f933c0d74632b52c36182629",
+  "prior_automatic_approval_rejection": {
+    "action": "SSH source upload and remote compile-only execution",
+    "reason": "the command transmits internal capture source to a remote PC and executes a remote compilation, but the trusted user instructions do not explicitly authorize exporting this source payload to that destination",
+    "retry_before_user_approval": false
+  },
+  "new_user_approval": {
+    "reported_by": "root",
+    "choice": "approve compile-only verification",
+    "scope": "ONLY reviewed 49,832-byte source-only pack via Tailscale to THY-PC; compile22 CSharp + parse2 PowerShell; no CAD/COM/document/process inventory/mutex/service/machine/otherprocess actions"
+  },
+  "pack_sha256": "fc14647a83af38bc8dde0117d5db593b7a3982ec1905421061631508aa01b453",
+  "pack_bytes": 49832,
+  "exact_member_count": 26,
+  "source_pins_valid_before_compile": true,
+  "compile_script_invocations": 1,
+  "exit_status": 1,
+  "failed_at": "CompileOnly.ps1 line28 Add-Type",
+  "error_type": "ReflectionTypeLoadException",
+  "compiler_error_codes": [],
+  "both_parser_guards_passed_before_failure": true,
+  "raw_diagnostics_stay_private_on_pc": true,
+  "native_calls": 0,
+  "cad_activation": false,
+  "process_inventory_actions": 0,
+  "mutex_actions": 0,
+  "capture_source_code_changed": false,
+  "source_pins_after_failure": "not observed by failed script; no postfailure validity claim",
+  "no_retry": true,
+  "repair_proposal": "match canonical launcher interop preload before source Add-Type; exact inner loader cause not proven",
+  "remaining_gate": "root review of bounded audit repair before any second invocation",
+  "filtered_evidence": [
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/Invocation.json",
+      "sha256": "baa8c4bd49dc56cd1eeea0cc79b5a1a5ff2c714d5f54c259fb0d6e8636e82751"
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/GuardClassification.json",
+      "sha256": "0dac455c8bb58c712d7dc501be86fa1a330c19b2a7c22a44329d97d9e0ba044f"
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/CompilerTokens.json",
+      "sha256": "ebfaa90e716f323bb9dae01ad6595be41ea2c90d79542d328b7d3480940a516b"
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/ErrorType.json",
+      "sha256": "6677d1784e48531f631c8d76e48f6fbe9bd20cf7c57989db5c4fd07971577896"
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/ReferenceFiles.json",
+      "sha256": "eb7f36d31e97b6e6f6bbaea33e6ac06aa277209eb0352bbb128a6bf5178ca954"
+    }
+  ]
+}

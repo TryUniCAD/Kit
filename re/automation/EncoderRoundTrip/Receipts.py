@@ -113,7 +113,7 @@ def _verify_prepared_candidate(emit, prepared, manifest, role, suffix, candidate
     if type(regenerated) is not bytes:
         raise ValueError(mismatch)
     if regenerated != candidate:
-        raise ValueError(f"{mismatch} (expected SHA-256 {digest(candidate)}, replay SHA-256 {digest(regenerated)})")
+        raise ValueError(mismatch)
 
 
 def _check_writer_inputs(output, manifest, hashes, application, selected_roles):

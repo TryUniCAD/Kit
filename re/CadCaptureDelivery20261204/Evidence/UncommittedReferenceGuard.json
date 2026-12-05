@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "original_private_receipt_sha256": "c710fc5d844e8fb487a9fee9b516e8af25ce80c3e7fd23a053b424017c2df7ae",
+  "tests": 4,
+  "failures": 3,
+  "seconds": 0.478,
+  "cases": [
+    {
+      "class": "tests.Research.Inference.Authoring.Reference.ReferenceEvidenceTests",
+      "name": "CheckEvidence",
+      "seconds": 0.122,
+      "passed": false,
+      "failure_message_sha256": "d4567ccacb68c3dd9c866a8873e2ec0bcafb926f8211a4680a340e7f97b57985"
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Reference.ReferenceProcessTests",
+      "name": "CheckReference[discovery-48]",
+      "seconds": 0.114,
+      "passed": false,
+      "failure_message_sha256": "d4567ccacb68c3dd9c866a8873e2ec0bcafb926f8211a4680a340e7f97b57985"
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Reference.ReferenceProcessTests",
+      "name": "CheckReference[holdout-16]",
+      "seconds": 0.114,
+      "passed": false,
+      "failure_message_sha256": "d4567ccacb68c3dd9c866a8873e2ec0bcafb926f8211a4680a340e7f97b57985"
+    },
+    {
+      "class": "tests.Research.Inference.Authoring.Reference.ReferenceRefusalTests",
+      "name": "CheckRefusals",
+      "seconds": 0.085,
+      "passed": true,
+      "failure_message_sha256": null
+    }
+  ],
+  "privacy": "host name and raw traceback omitted; original XML remains in external private tmp"
+}

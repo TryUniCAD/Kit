@@ -14,6 +14,7 @@ from math import isclose
 
 from FusionCutExtentEvidence import REVISION, ROOT, SPECIFICATION, SPECIFICATION_SHA256
 from FusionRadialMutation import mutation_archive
+from LegacyEvidence.Vocabulary import legacy_vocabulary
 from PairedCaptureIntake import GitSnapshot, require, sha256
 from RectanglePairEvidence import capture
 
@@ -483,6 +484,7 @@ def legacy_controls(snapshot):
         raw = snapshot.blob(LEGACY_REVISION, f"re/Fusion/LocalOracle/{path}")
         document = open_document(raw, strict=True)
         legacy = json.loads(document.to_json(indent=None))
+        legacy["metadata"]["fusion.native_state"]["model"] = legacy_vocabulary(legacy["metadata"]["fusion.native_state"]["model"])
         for feature in legacy["feature_timeline"]["$tuple"]:
             require(feature.pop("output_body_ids") == {"$tuple": []}, "Legacy feature gained output body ownership")
         require(

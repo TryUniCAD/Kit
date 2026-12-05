@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "attempt": "18ee1928c4b11810-b55b0f52",
+  "sample": "solidworks:722504e62e09069c",
+  "recipe": "extrude-up-to",
+  "parameters": {
+    "diameter_mm": 10.0,
+    "plane_z_mm": 39.0
+  },
+  "measurements_sha256": "bc22dd420fe642602bc717825be70ed880e202e122bffad2811eaf4d07f657a6",
+  "verifier": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py:115",
+  "refusal": "SOLIDWORKS native profile region or area differs",
+  "observed_profile": {
+    "support_type": 2,
+    "fully_defined": true,
+    "constraint_status": 3,
+    "region_count": 2,
+    "section_area_mm2": 78.53981633974486,
+    "section_center_world_mm": [
+      20,
+      10,
+      10
+    ]
+  },
+  "expected_circle_area_mm2": 78.53981633974483,
+  "expected_region_count": 1,
+  "unchanged_rebuild_region_count": 2,
+  "baseline": {
+    "body_count": 1,
+    "volume_mm3": 10277.6546738526,
+    "center_of_mass_mm": [
+      20,
+      10,
+      9.321439817696945
+    ],
+    "bounds_mm": [
+      0,
+      0,
+      0,
+      40,
+      20,
+      39
+    ]
+  },
+  "status": "withheld; evidence supports investigating face-supported region enumeration; other gates have not been independently requalified after repair"
+}

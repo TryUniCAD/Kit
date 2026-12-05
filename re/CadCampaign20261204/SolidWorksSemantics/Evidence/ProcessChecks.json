@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "real_process_negative_intake_checks",
+  "source_pins_sha256": "26cc930a89bb4ffc496604186c51f1c7dfe510ba219286a15f1cd2de50fdf737",
+  "checks": [
+    {
+      "scenario": "altered_native_bundle",
+      "exit_status": 1,
+      "output_created": false,
+      "error": "ValueError: native bundle differs from its accepted bytes",
+      "stdout_sha256": "bfcfd3ab96d127d2d8b3d85d5c0517e7111cbbd136e89f8f95c7ce99276fa766",
+      "stderr_sha256": "17287ad56b6ac6bca047f14c9b48e709f99b8eb050dc2c50f5b91bf724bf7ba0"
+    },
+    {
+      "scenario": "altered_native_measurement",
+      "exit_status": 1,
+      "output_created": false,
+      "error": "ValueError: native truth differs from frozen input scope",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "31a887d1ca07aaefbe6ae1e6fb8e37cc0c0e09646eeb9a49f56cd257c8fb1f03"
+    },
+    {
+      "scenario": "altered_reader_source",
+      "exit_status": 1,
+      "output_created": false,
+      "error": "ValueError: reader/correlator source pin differs: src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e0230830acd84f95ca7f2a1b19197fa73127689d72fe6e1b2e49443d793c44e0"
+    }
+  ],
+  "passed": true
+}
