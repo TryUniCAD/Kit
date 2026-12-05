@@ -1,5 +1,9 @@
 # Conversion completion backlog
 
+`A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
+The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
+The production conversion boundary is unchanged.
+
 `A08c-SolidWorksOpenRetry` is checking in the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 It adds bounded native startup recovery and stage measurements to the continuous capture dependency in PR #288.
 
@@ -874,3 +878,13 @@ extrude authoring, semantic topology selection and the exclusive native oracle.
 The [scope and evidence](../../re/automation/Acceptance/CatalogueFillet/README.md)
 record the compiler/process pass and composed-source four-case native audit
 (20 archives, 48 witnesses, eight planned force stops and zero graceful exits). Discovery admission, decoder semantics and production acceptance remain open.
+
+## Native build failure diagnostics
+
+Task `A08c-SolidWorksPrimaryFailure` is active under the [automation register](../Reference/Research/AutomationSteps.md).
+Codex owns [PR #489](https://github.com/TryUniCAD/Kit/pull/489) on `codex/catalogue-primary-failure`, depending on PR #478's configured failure recorder.
+Scope is original build/units exceptions and separate document-cleanup diagnostics.
+Exit requires compiler/process evidence, receipt inspection, current-head CI and configured review.
+Owner-controlled native reproduction remains pending while the separate continuous programme owns the oracle.
+The [change entry](../Changes/Research/Encoder/Desktop/SolidWorksBuildFailurePreservation.md) preserves the evidence and limits.
+B02, B03, B05 and the production support boundary remain unchanged.

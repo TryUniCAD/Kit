@@ -110,9 +110,9 @@ class NativeProfile:
 def workload_key(operation, file_count):
     if operation == "standby" and file_count == 0:
         return operation, 0
-    if operation not in {"author", "edit", "reopen", "measure", "control"} or not 1 <= file_count <= 32:
+    if operation not in {"author", "edit", "reopen", "measure", "control"} or not 1 <= file_count <= 512:
         raise ValueError("invalid native resource workload")
-    return operation, next(size for size in (1, 4, 8, 16, 32) if file_count <= size)
+    return operation, next(size for size in (1, 4, 8, 16, 32, 64, 128, 256, 512) if file_count <= size)
 
 
 def startup_estimates(workload):
@@ -368,16 +368,18 @@ class DesktopCapacity:
             self.condition.notify_all()
         return delay
 
-    def native_retry_backoff(self, reason, attempt):
+    def native_retry_backoff(self, reason, attempt, *, operation=None):
         with self.condition:
             now = time.monotonic()
-            if reason == "registration_timeout":
+            if reason in {"registration_timeout", "owned_registration_timeout"}:
                 self.registration_timeouts += 1
                 while self.recent_registration_timeouts and now - self.recent_registration_timeouts[0] > 90:
                     self.recent_registration_timeouts.popleft()
                 self.recent_registration_timeouts.append(now)
                 if len(self.recent_registration_timeouts) < 2:
                     return {"delay_seconds": 0, "admitted_work": self.admitted}
+            elif operation == "author":
+                self.author_failures += 1
             else:
                 self.clean_reopen_failures += 1
             delay = min(8, 3 * (attempt + 1))

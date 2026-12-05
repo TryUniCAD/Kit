@@ -55,7 +55,9 @@
     "A16g",
     "A08c",
     "A08e",
-    "A14b"
+    "A14b",
+    "A08-Retry",
+    "A08-OpenLog"
   ],
   "OpenDeliveryPRs": [
     120,
@@ -1117,6 +1119,11 @@
           "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A08-Retry",
+      "Stages": {}
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

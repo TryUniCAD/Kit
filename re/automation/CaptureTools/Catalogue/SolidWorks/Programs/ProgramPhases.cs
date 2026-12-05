@@ -18,7 +18,7 @@ public sealed partial class SolidWorksCapture
     {
         var Document=BuildProgram(Program,TextValue(Options,"basis"),Convert.ToInt32(Options["direction"])==-1);
         try { Units(Document,TextValue(Options,"variant")=="units-inch"?3:5); return Document; }
-        catch { Close(Document); throw; }
+        catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
     }
 
     void ProgramFirst()
@@ -35,7 +35,7 @@ public sealed partial class SolidWorksCapture
             var Saved=Save(Document,Path.Combine(DirectoryName,Filename(Recipe,"baseline-a")),false);
             Write(Path.Combine(DirectoryName,"first.json"),Row("observations",Observed,"first_save",Saved,"authoring_process_id",app.GetProcessID()));
         } finally { Close(Document); }
-        Check(app.GetDocumentCount()==0,"Recipe first phase retained a document");
+        Check((DesktopRetain ? app.GetDocumentCount()==DesktopRetained.Count : app.GetDocumentCount()==0),"Recipe first phase retained a document");
     }
 
     void ProgramSecond()
@@ -115,6 +115,6 @@ public sealed partial class SolidWorksCapture
             "observations",Observed,"saves",Saves,"errors",new object[0]));
         Write(Path.Combine(DirectoryName,"receipt.json"),Row("recipe_id",Recipe,"measurements","measurements.json",
             "measurement_receipt_sha256",Hash(Measurements),"native_files",Saves,"errors",0));
-        Check(app.GetDocumentCount()==0,"Recipe second phase retained a document");
+        Check((DesktopRetain ? app.GetDocumentCount()==DesktopRetained.Count : app.GetDocumentCount()==0),"Recipe second phase retained a document");
     }
 }
