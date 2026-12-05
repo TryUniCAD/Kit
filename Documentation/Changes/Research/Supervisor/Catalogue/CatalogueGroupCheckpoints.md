@@ -33,3 +33,14 @@ run and a matched whole-campaign timing are separate evidence.
 The existing catalogue crash-recovery integration suite passed eight scenarios in
 13.08 seconds, including restart after a sealed terminal rejection and refusal
 if its confirmed-exit evidence changes.
+
+## Task record
+
+Task A08c-CatalogueGroupCheckpoints is in progress. The owner is the Codex
+checkpoint agent on branch codex/trial-group-checkpoints. Scope is checkpoint
+publication and recovery for independently verified SOLIDWORKS desktop groups.
+The task depends on [group recovery PR #475](https://github.com/TryUniCAD/Kit/pull/475)
+and the existing owned fresh-process verifier. Delivery is
+[PR #483](https://github.com/TryUniCAD/Kit/pull/483). Restart and integrity
+evidence, current-head CI and configured approval form the exit conditions.
+The [live project](https://github.com/orgs/TryUniCAD/projects/1) tracks the claim.

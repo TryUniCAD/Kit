@@ -565,26 +565,6 @@
       "Blocker": "Live native acceptance deferred by the user to PR test machines; Windows SOLIDWORKS and Windows/macOS Fusion plus Linux remote dispatch remain unexecuted; native project synchronization pending; queue repair: collection passes; candidate 0c8018354fe48b91db07be2f2bec64027a91f90e failed two path injection findings; path validation repair and PR query preflight awaiting current head CI review and queue acceptance"
     },
     {
-      "Id": "A08c-CatalogueGroupCheckpoints",
-      "Name": "Resume SOLIDWORKS catalogue captures at verified groups",
-      "Status": "active",
-      "Owner": "Codex checkpoint agent",
-      "Agent": "Codex /root/checkpoint",
-      "Runner": "OpenAI",
-      "Area": "SOLIDWORKS",
-      "Dependencies": [
-        "A08"
-      ],
-      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/CatalogueGroupCheckpoints.md",
-      "Branch": "codex/trial-group-checkpoints",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/483",
-      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOmFrc",
-      "Exit": "Process restart, fail-closed evidence validation, current-head CI and configured approval",
-      "Verification": "Offline Windows process restart with 12 cases and 106 original archive streams recovered from copied CD7 evidence",
-      "ScheduleEligible": false,
-    "ExternalResource": "Retained evidence; licensed desktop access coordinated by the parent owner"
-    },
-    {
       "Id": "ReviewerCompleteInputs20261129",
       "Name": "Complete immutable source access and verified input caching",
       "Status": "active",
