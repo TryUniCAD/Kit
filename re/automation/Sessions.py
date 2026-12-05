@@ -51,7 +51,7 @@ class Session:
         self.pid = None
         self.started = time.time()
         self.deadline = claim["deadline"]
-        self.lease_until = claim["lease_until"]
+        self.lease_until = claim.get("lease_until")
         self.stop_at = self.deadline - min(supervisor.grace + 2, self.spec["timeout_seconds"] / 2)
         self.renew_every = self.spec["lease_seconds"] / 3
         self.next_renew = self.started + self.renew_every
