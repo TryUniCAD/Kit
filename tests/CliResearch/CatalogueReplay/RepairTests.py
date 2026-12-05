@@ -47,11 +47,27 @@ def CheckGroup(TmpPath: FilePath) -> None:
     Output = TmpPath / "Repair"
     Result = RunRepair(TmpPath, RootPath, Catalogue, Output, Profile, EnvValue)
     assert Result.returncode in (0, 2), Result.stdout + Result.stderr
+    Cached = {
+        Baseline: Baseline.stat().st_mtime_ns
+        for Baseline in (Output / "Baseline").rglob("*.json")
+    }
+    assert len(Cached) >= 2
+    Repeated = RunRepair(
+        TmpPath, RootPath, Catalogue, Output, Profile, EnvValue, "--resume"
+    )
+    assert Repeated.returncode == Result.returncode, Repeated.stdout + Repeated.stderr
+    assert all(
+        Baseline.stat().st_mtime_ns == Timestamp
+        for Baseline, Timestamp in Cached.items()
+    )
     Receipts = list(Output.rglob("Offline-*.json"))
     assert len(Receipts) == 1
     Offline = LoadJson(Receipts[0].read_bytes())
     assert Offline["status"] == "refuted"
-    assert {Entry["source_sha256"] for Entry in Offline["archives"]} == {
+    assert len(Offline["archives"]) == 1
+    assert Offline["planned_archives"] == 2
+    assert Offline["coverage_complete"] is False
+    assert Offline["archives"][0]["source_sha256"] in {
         Entry["member"]["sha256"] for Entry in Setup
     }
     assert all(Entry["target_before"] > 0 for Entry in Offline["archives"])
@@ -72,7 +88,7 @@ def CheckGroup(TmpPath: FilePath) -> None:
     Calls = Trace.read_text(encoding="utf-8").splitlines()
     assert Calls[0] == "codex" and Calls.count("codex") == 1
     if Image is None:
-        assert Calls == ["codex", "saved-file-probe", "saved-file-probe"]
+        assert Calls == ["codex", "saved-file-probe"]
 
 
 # offline qualification must leave both the programme report and stored captures intact
@@ -92,6 +108,7 @@ def RunRepair(
     Output: FilePath,
     Profile: FilePath,
     EnvValue: dict[str, str],
+    *Extra: str,
 ) -> CompletedProcess[str]:
     return RunProcess(
         [
@@ -106,6 +123,7 @@ def RunRepair(
             str(Profile),
             "--directory",
             str(Output),
+            *Extra,
         ],
         cwd=WorkPath,
         env=EnvValue,
@@ -133,8 +151,10 @@ def RepairEnv(TmpPath: FilePath, *, UseDocker: bool) -> dict[str, str]:
 
 # the public command must use the authorized desktop profile and resume its saved authorization
 @TestMark.skipif(Platform == "win32", reason="uses a posix executable protocol peer")
-@TestMark.parametrize("AdoptSaved", (False, True))
-def CheckResume(TmpPath: FilePath, AdoptSaved: bool) -> None:
+@TestMark.parametrize(
+    "AdoptSaved,Concurrent", ((False, False), (True, False), (True, True))
+)
+def CheckResume(TmpPath: FilePath, AdoptSaved: bool, Concurrent: bool) -> None:
     RootPath = ResearchRoot()
     Capture = TmpPath / "Capture"
     _ = RunPipeline(
@@ -152,6 +172,8 @@ def CheckResume(TmpPath: FilePath, AdoptSaved: bool) -> None:
         "USERPROFILE": str(TmpPath),
         "PYTHONPATH": str(RootPath / "re/automation"),
     }
+    if Concurrent:
+        EnvValue["KIT_GAP_REPAIR_WAIT_FOR_PAIR"] = "1"
     _ = EnvValue.pop("KIT_SOLIDWORKS_REPAIR_PROFILE", None)
     Profile = TmpPath / ".kit/desktop/SolidWorksRepair.json"
     Profile.parent.mkdir(parents=True)
@@ -163,7 +185,7 @@ def CheckResume(TmpPath: FilePath, AdoptSaved: bool) -> None:
                     "src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"
                 ],
                 "guidance": "Investigate the unresolved rule from the grouped evidence.",
-                "max_calls": 1,
+                "max_calls": 2 if Concurrent else 1,
                 **(
                     {"saved_catalogue": str(Capture / "CatalogueResult.json")}
                     if AdoptSaved
@@ -204,7 +226,21 @@ def CheckResume(TmpPath: FilePath, AdoptSaved: bool) -> None:
             RunPath / "CatalogueChunk000001Receipt.json"
         ).is_file() is not AdoptSaved
         assert not (RunPath / "CatalogueChunk000002.log").exists()
+        if Concurrent and "--resume" not in Extra:
+            Requests = list(
+                (TmpPath / "SavedCatalogueRepairs").rglob("Request.json")
+            )
+            assert len(Requests) == 2
+            Requests[0].with_name("Proposal.json").unlink()
         Profile.unlink(missing_ok=True)
+    if Concurrent:
+        assert sorted(Trace.read_text(encoding="utf-8").splitlines()) == [
+            "codex",
+            "codex",
+            "provider-overlap",
+            "provider-overlap",
+        ]
+        return
     Expected = ["codex"] if AdoptSaved else ["catalogue-child", "codex"]
     assert Trace.read_text(encoding="utf-8").splitlines() == Expected
 

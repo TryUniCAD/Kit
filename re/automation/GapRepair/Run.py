@@ -4,6 +4,8 @@ import os
 import re
 import subprocess
 from time import monotonic
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event, Lock
 
 from CatalogueReplay import json_bytes, pinned_file, sha256
 from CodecPatch import git
@@ -114,7 +116,8 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         reader = sha256(json_bytes(decoder_identity()))
     else:
         reader = base
-    groups, cases = collect(report, store, directory / "Grouping" / reader)
+    cache = directory / "Baseline" / reader
+    groups, cases = collect(report, store, directory / "Grouping" / reader, baseline_cache=cache, decoder=reader)
     scope = CheckComponents(directory / sha256(json_bytes([base, {k: v for k, v in profile.items() if k != "max_calls"}])))
     scope.mkdir(mode=0o700, exist_ok=True)
     counts = {}
@@ -130,16 +133,26 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         priority.get(item[1]["rule"]["reason"], 3), -len(item[1]["cases"]), item[0]))
     failures = publish_failures(scope / ("Failures-" + report_hash + ".jsonl"), ordered)
     routing = routes(groups)
-    for key, group in ordered:
-        if stop():
+    guard = Lock()
+    cancelled = Event()
+
+    def repair_group(item):
+        try:
+            return evaluate_group(*item)
+        except BaseException:
+            cancelled.set()
+            raise
+
+    def evaluate_group(key, group):
+        nonlocal calls, runtime, runtime_error, provider_failed
+        if cancelled.is_set() or stop():
             raise InterruptedError("repair paused before the next rule")
         folder = CheckComponents(scope / key)
         folder.mkdir(mode=0o700, exist_ok=True)
         # Whole-document acceptance gates have no decoder field to repair.
         write_evidence(folder / "Group.json", group)
         if not group["rule"]["field"] and group["rule"]["reason"] != "reader_refusal":
-            counts[key] = "requires_independent_evidence"
-            continue
+            return "requires_independent_evidence"
         retries = sorted(folder.glob("Retry-*/Request.json"))
         attempt = CheckComponents(retries[-1].parent if retries else folder)
         response = CheckComponents(attempt / "Proposal.json")
@@ -150,31 +163,30 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 attempt.mkdir(mode=0o700, exist_ok=True)
                 response = attempt / "Proposal.json"
         if not response.exists():
-            request = CheckComponents(attempt / "Request.json")
-            if request.exists():
-                counts[key] = "interrupted_provider_request"
-                continue
-            if provider_failed:
-                counts[key] = "provider_unavailable"
-                continue
-            if calls >= profile["max_calls"]:
-                counts[key] = "call_budget_exhausted"
-                continue
-            if runtime is None and runtime_error is None:
-                runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
-            if runtime_error:
-                counts[key] = runtime_error["status"]
-                continue
-            model, effort = routing[key]
-            basis = ("reader_refusal" if group["rule"]["reason"] == "reader_refusal" else
-                     "multiple_measured_fields_in_one_file" if model == "gpt-6.2-sol" else "routine_rule")
-            finding = public_finding(group["rule"], group["cases"])
-            if not profile.get("share_failure_evidence"):
-                finding.pop("failures", None)
-            write_private(request, {"base": base, "rule": key, "catalogue_sha256": report_hash,
-                                    "max_calls": profile["max_calls"], "model": model, "effort": effort,
-                                    "routing_reason": basis, "finding": finding})
-            calls += 1
+            with guard:
+                if cancelled.is_set() or stop():
+                    raise InterruptedError("repair paused before reserving a request")
+                request = CheckComponents(attempt / "Request.json")
+                if request.exists():
+                    return "interrupted_provider_request"
+                if provider_failed:
+                    return "provider_unavailable"
+                if calls >= profile["max_calls"]:
+                    return "call_budget_exhausted"
+                if runtime is None and runtime_error is None:
+                    runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
+                if runtime_error:
+                    return runtime_error["status"]
+                model, effort = routing[key]
+                basis = ("reader_refusal" if group["rule"]["reason"] == "reader_refusal" else
+                         "multiple_measured_fields_in_one_file" if model == "gpt-6.2-sol" else "routine_rule")
+                finding = public_finding(group["rule"], group["cases"])
+                if not profile.get("share_failure_evidence"):
+                    finding.pop("failures", None)
+                write_private(request, {"base": base, "rule": key, "catalogue_sha256": report_hash,
+                                        "max_calls": profile["max_calls"], "model": model, "effort": effort,
+                                        "routing_reason": basis, "finding": finding})
+                calls += 1
             started = monotonic()
             try:
                 proposal = candidate(originals, finding, profile, attempt, model, effort)
@@ -187,26 +199,31 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         if status not in {"candidate", "needs_evidence", "provider_failed"}:
             raise ValueError("unrecognized saved proposal state")
         if status == "provider_failed":
-            provider_failed = True
+            with guard:
+                provider_failed = True
         if status == "candidate":
             sources = replacements(proposal["sources"], originals)
-            if runtime is None and runtime_error is None:
-                runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
+            with guard:
+                if runtime is None and runtime_error is None:
+                    runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
             if runtime_error:
-                counts[key] = runtime_error["status"]
-                continue
+                return runtime_error["status"]
             seal = sha256(json_bytes([reader, group, proposal, report_hash, runtime]))
             receipt = CheckComponents(folder / ("Offline-" + seal + ".json"))
             if not receipt.exists():
-                result = verify_group(key, group, cases, store, sources, runtime, base, stop)
+                result = verify_group(key, group, cases, store, sources, runtime, base,
+                                      lambda: cancelled.is_set() or stop(), cache=cache, identity=reader)
                 result["image"] = runtime
                 write_evidence(receipt, result)
             status = json.loads(receipt.read_bytes())["status"]
             if status not in {"offline_candidate", "needs_evidence", "refuted"}:
                 raise ValueError("unrecognized saved offline replay status")
-        counts[key] = status
+        return status
+
+    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="saved-repair") as workers:
+        counts = dict(zip((key for key, _ in ordered), workers.map(repair_group, ordered)))
     result = {**failures, "catalogue_sha256": report_hash, "groups": counts, "reserved_calls": calls,
-              "qualification_image": runtime, "runtime_error": runtime_error,
+              "qualification_image": runtime, "runtime_error": runtime_error, "repair_workers": 2,
               "native_acceptance": "not_established",
               "offline_finished": not any(status in {"provider_failed", "provider_unavailable", "offline_runtime_unavailable",
                   "offline_runtime_provision_failed", "image_mismatch", "call_budget_exhausted",
