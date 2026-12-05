@@ -17,8 +17,11 @@ the preserved portable and Kiro worktree standards; retain their isolation rules
 Pending CI, review, dependencies, qualification evidence, or merge authorization
 must be reported as outstanding gates. They do not require draft state. Marking
 a PR ready for review does not certify merge readiness or authorize merging.
-If the user requests correction of an existing task-owned draft, mark it ready
-and read back its state. Preserve its outstanding requirements and evidence.
+Before changing an existing draft, check whether a larger PR already incorporates
+its changes. Verify ancestry or source inclusion, then report the active delivery
+and preserve superseded PR dispositions. For an active delivery whose draft state
+the user requests correcting, mark it ready and read back its state. Preserve
+its outstanding requirements and evidence.
 
 For an authorized repository change, implement the user's requested change, open its own scoped PR, clear every existing readiness gate on the current remote revision, and leave it open unless a verified repository administrator explicitly asks the agent to merge it. Stay with it through verified PR readiness, an authorized merge, or a specific external or authorization blocker. Do the work in the active task; do not stop at a plan, diagnosis, first push, or PR link.
 
