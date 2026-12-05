@@ -1676,5 +1676,5 @@ Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue author
 Owner: Codex checkpoint agent, branch `codex/trial-group-checkpoints`.
 Scope: seal complete native catalogue groups before an enclosing worker exits and revalidate them on its next attempt.
 Dependencies: [PR #475](https://github.com/TryUniCAD/Kit/pull/475), the owned fresh-process verifier and the existing controller resume path.
-Delivery follows the branch pull request. The exit requires process restart and tampering checks, validation against retained measured groups, and current-head CI and configured review.
+Delivery: [PR #483](https://github.com/TryUniCAD/Kit/pull/483), stacked on PR #475. The exit requires process restart and tampering checks, validation against retained measured groups, and current-head CI and configured review.
 The [checkpoint change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueGroupCheckpoints.md) records evidence and its limits.

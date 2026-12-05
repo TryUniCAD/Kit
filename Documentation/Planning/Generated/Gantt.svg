@@ -64,10 +64,10 @@
 <text x="610" y="1056" fill="#615c54">planned · no date asserted</text>
 <text x="16" y="1090">A16 · Broader features and additional CAD families</text>
 <text x="610" y="1090" fill="#615c54">blocked · no date asserted</text>
-<text x="16" y="1124">A08c-CatalogueGroupCheckpoints · Resume SOLIDWORKS catalogue captures at verifi</text>
-<text x="610" y="1124" fill="#615c54">active · no date asserted</text>
-<text x="16" y="1158">CliAutomaticWorkflow · Automatic catalogue workflow and cross platform native v</text>
-<text x="610" y="1158" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="1124">CliAutomaticWorkflow · Automatic catalogue workflow and cross platform native v</text>
+<text x="610" y="1124" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="1158">A08c-CatalogueGroupCheckpoints · Resume SOLIDWORKS catalogue captures at verifi</text>
+<text x="610" y="1158" fill="#615c54">active · no date asserted</text>
 <text x="16" y="1192">ReviewerCompleteInputs20261129 · Complete immutable source access and verified </text>
 <text x="610" y="1192" fill="#615c54">active · no date asserted</text>
 <text x="16" y="1226">CaptureRpcRecovery · Count SOLIDWORKS RPC recovery independently of unrelated r</text>

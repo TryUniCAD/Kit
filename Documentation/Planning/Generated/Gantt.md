@@ -83,10 +83,10 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
-  A08c-CatalogueGroupCheckpoints["A08c-CatalogueGroupCheckpoints: Resume SOLIDWORKS catalogue captures at verified groups"]
-  A08 --> A08c-CatalogueGroupCheckpoints
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
+  A08c-CatalogueGroupCheckpoints["A08c-CatalogueGroupCheckpoints: Resume SOLIDWORKS catalogue captures at verified groups"]
+  A08 --> A08c-CatalogueGroupCheckpoints
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
   ReviewerCoverage --> ReviewerCompleteInputs20261129
   CaptureRpcRecovery["CaptureRpcRecovery: Count SOLIDWORKS RPC recovery independently of unrelated retries"]
