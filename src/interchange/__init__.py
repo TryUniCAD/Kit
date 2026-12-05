@@ -103,6 +103,10 @@ from interchange.Features.FeatureContract import FeatureDef
 from interchange.Features.FeatureBoundPlane import BoundConstructionPlane
 from interchange.Features.Axes.BoundPlaneAxis import BoundPlaneAxis
 from interchange.Features.FeatureBoundScale import BoundScale
+from interchange.Features.Move.FeatureBoundMove import BoundMove
+from interchange.Features.Hole.FeatureBoundHole import BoundHole
+from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
+from interchange.Features.Thin.FeatureThinExt import ThinExtrude
 from interchange.Features.FeatureDistExt import DistanceExtrude
 from interchange.Features.Distance.DistanceCut import DistanceCut
 from interchange.Features.Offsets.FaceOffset import FaceOffset
@@ -474,6 +478,10 @@ RegisterTypes(
     RadiusFillet,
     BoundConstructionPlane,
     BoundScale,
+    BoundMove,
+    BoundHole,
+    OffsetPlane,
+    ThinExtrude,
     DistanceExtrude,
     DistanceCut,
     FaceOffset,

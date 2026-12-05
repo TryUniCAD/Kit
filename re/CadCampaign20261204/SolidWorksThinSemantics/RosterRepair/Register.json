@@ -1,0 +1,28 @@
+{
+  "Id": "CadCampaign20261204SolidWorksLineRoster",
+  "Parent": "CadCampaign20261204SolidWorksThinSemantics",
+  "Status": "checking",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root/sw_profile_region on root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-decoding-campaign-20261204-1144",
+  "Scope": [
+    "native sgLineHandle raw inline line-roster selection"
+  ],
+  "Exit": "Accepted revision of roster-domain binding with real archive compatibility, negative selector guards and source-bound40thin comparison; complete thin semantic qualification remains parent work",
+  "NativeResource": "none; offline-only existing private corpus",
+  "DeliveryPR": null,
+  "Evidence": [
+    "Evidence/Report.json",
+    "Evidence/ProcessChecks.json",
+    "SourcePins.json",
+    "ReaderPins.json"
+  ],
+  "FullyDecodedFeatures": 0,
+  "Remaining": [
+    "root acceptance/commit and project synchronization",
+    "complete thin profile state and moThinSpec grammar",
+    "neutral thin intent and producer projection",
+    "same-family holdouts and full CAD acceptance"
+  ]
+}

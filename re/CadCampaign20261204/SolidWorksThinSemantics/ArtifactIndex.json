@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "files": {
+    "re/CadCampaign20261204/SolidWorksThinSemantics/InspectThin.py": {
+      "bytes": 10411,
+      "sha256": "8fd9b05a2738225c400999a1b9d7d7b56a45480003681c47ce2818340de73cef"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/RepairContract.md": {
+      "bytes": 6975,
+      "sha256": "80b8b338bdb605b66d459b84bf14999fa25a6bcf4e5afd58c6c9a3d1f84e8550"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/README.md": {
+      "bytes": 7151,
+      "sha256": "ec8ea9312c862d041f5c74069beb3a3b68f408631df9f8648fe84daa66c94458"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Register.json": {
+      "bytes": 1806,
+      "sha256": "7e145fd0bfec6b6c4caeb6d8d029730292ecf7fd987a73fb0eea5adbf9719438"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/InputScope.json": {
+      "bytes": 14576,
+      "sha256": "1f016da0004914772323446092dec2cbf7ae79f2eba9a25c82846a7f0f06fb2e"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/InspectProfileOwners.py": {
+      "bytes": 5799,
+      "sha256": "b8de080a071f5c6881272bd61237dca955b1337b04bc4c6ad054fb658ab0ae06"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Evidence/ProfileOwners.json": {
+      "bytes": 100695,
+      "sha256": "00f2f24e95f1b49ecd71de5da638449437a9e8fd27767679d446940df6c25d92"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Evidence/RectangleContrast.json": {
+      "bytes": 2730,
+      "sha256": "146fc51f9a01f6eefebbb44f6af0695098b748070b7088c5c3a3877c2d631774"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Evidence/ToolAvailability.json": {
+      "bytes": 1766,
+      "sha256": "f6e5d882b47a8d33f02c56fa3560ae02b8bcb18b55de8a036abd5984edf6bcdd"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Evidence/Baseline.json": {
+      "bytes": 263683,
+      "sha256": "1beac725f99f1a70c091911c1d673ea19799b22faa2f431e4564f0be12f0b1a3"
+    },
+    "Documentation/Changes/Research/Campaigns/SolidWorksThinSemanticInspection.md": {
+      "bytes": 1319,
+      "sha256": "347a8a1974aa3d8e404f2d3e352df79d5a7f074a73a440da3df68174fb8c95cf"
+    },
+    "Documentation/Gotchas/Conversion/Solidworks/Readers/ThinLineRelationHandleDiffersFromNativeId.md": {
+      "bytes": 1612,
+      "sha256": "347b3c29b915a97d62bc7e85376cb23dd7697d40a0f4eacae697b86095b45f66"
+    }
+  },
+  "validation": "all JSON parse; report-to-inspector hashes match; 200 baseline and40 profile agreements; rectangle contrast four roster bindings; local documentation links resolve; no production edits by this worker"
+}

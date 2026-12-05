@@ -40,6 +40,7 @@ KSavedDimFields = MappingProxyType(
             NativeField("Scalar", "f10a4", "i32"),
         ),
         "moSkDimHandleRadial_c": (NativeField("Base", "moSkDimHandle_c.Serialize"),),
+        "moSkDimHandleValG2_c": (NativeField("Base", "moSkDimHandle_c.Serialize"),),
         "moSkDimHandle_c.Serialize": (
             NativeField("Base", "moDimHandle_c.FUN_4c82a810"),
             NativeField(

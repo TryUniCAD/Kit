@@ -1,6 +1,7 @@
 from dataclasses import replace as Replace
 from typing import Mapping as TypeMap
 
+from convert.adapters.solidworks.Core.Dimensions.BindBossDims import BindBossDims
 from convert.adapters.solidworks.Core.Native import (
     NativeModel,
     NativeOperation,
@@ -70,12 +71,18 @@ def AttachRectBoss(Model: NativeModel, Parsed: RectanglePart) -> NativeModel:
     Depth = BossValue["depth_display"]["dimension"]
     EndData = BossValue["end_specification"]
     DepthMm = Depth["metres"] * 1000
-    Lengths = tuple(
-        ItemValue for ItemValue in Feature.dimensions if ItemValue.kind == "length"
-    )
-    if len(Lengths) != 1:
+    Projected = BindBossDims(Feature, BossValue)
+    if Projected is None:
         return Model
-    (Length,) = Lengths
+    SecondValue = BossValue["second_depth_display"]
+    StartValue = BossValue["start_display"]
+    StartMm = (
+        StartValue["dimension"]["metres"]
+        * 1000
+        * (-1 if BossValue["start_reversed"] else 1)
+        if StartValue is not None
+        else None
+    )
     ProfileRef = BossValue["profile_ref_offset"]
     EndStart = EndData["offset"]
     Operation = Replace(
@@ -85,6 +92,15 @@ def AttachRectBoss(Model: NativeModel, Parsed: RectanglePart) -> NativeModel:
         native_offset=BossValue["offset"],
         native_end=BossValue["end"],
         length_mm=DepthMm,
+        second_length_mm=(
+            SecondValue["dimension"]["metres"] * 1000
+            if SecondValue is not None
+            else None
+        ),
+        second_termination_code=(
+            EndData["conditions"][1] if SecondValue is not None else None
+        ),
+        start_offset_mm=StartMm,
         direction_code=EndData["direction"],
         termination_code=EndData["conditions"][0],
         end_spec_offset=EndStart,
@@ -101,23 +117,20 @@ def AttachRectBoss(Model: NativeModel, Parsed: RectanglePart) -> NativeModel:
                 "extrusion-end-spec",
             ),
             (Depth["value_offset"], 8, "extrusion-depth-scalar"),
+            *(
+                (
+                    (
+                        SecondValue["dimension"]["value_offset"],
+                        8,
+                        "extrusion-second-depth-scalar",
+                    ),
+                )
+                if SecondValue is not None
+                else ()
+            ),
         ),
     )
-    Authored = Replace(
-        Length,
-        value_mm=DepthMm,
-        native_value=Depth["metres"],
-        native_offset=Depth["value_offset"],
-    )
-    Projected = Replace(
-        Feature,
-        native_offset=BossValue["offset"],
-        native_end=BossValue["end"],
-        dimensions=tuple(
-            Authored if ItemValue is Length else ItemValue
-            for ItemValue in Feature.dimensions
-        ),
-    )
+
     return Replace(
         Model,
         operations=tuple(

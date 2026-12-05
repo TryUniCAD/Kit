@@ -1,0 +1,11 @@
+import concurrent.futures,hashlib,json,subprocess
+from pathlib import Path
+root=Path('/private/tmp/KitCadCampaign20261204-1144');output=Path('/private/tmp/KitCampaignHoldoutReservation20261204');assert not output.exists();output.mkdir()
+recipes=['hole-simple','chamfer-distance-distance','pattern-linear','pattern-circular','mirror-body','move-body','scale-body','offset-face'];script=root/'re/automation/CaptureTools/Catalogue/Fusion/CaptureFusion.py'
+def run(recipe):
+ request=output/(recipe+'.json');request.write_text(json.dumps([{'recipe':recipe}])+'\n');destination=output/recipe;args=[str(root/'.venv/bin/python'),str(script),'--output',str(destination),'--cases',str(request),'--mode','holdout'];p=subprocess.run(args,cwd=root,capture_output=True,text=True,timeout=60)
+ if recipe=='mirror-body':assert p.returncode==0 and (destination/'plan.json').is_file()
+ else:assert p.returncode==1 and 'reserved for another evidence mode'in p.stderr and not destination.exists()
+ return{'recipe':recipe,'requested_mode':'holdout','exit_code':p.returncode,'prepared':p.returncode==0,'refusal':p.stderr.strip(),'native_calls':0}
+with concurrent.futures.ThreadPoolExecutor(max_workers=4)as pool:results=list(pool.map(run,recipes))
+report={'schema':1,'source_revision':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'capture_tool_sha256':hashlib.sha256(script.read_bytes()).hexdigest(),'fusion_batch_sha256':hashlib.sha256((root/'re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py').read_bytes()).hexdigest(),'driver_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'parallel_workers':4,'cases':results,'same_family_holdout_capability':'unavailable for seven selected recipes through current reserved-mode dispatcher; mirror holdout mode alone does not establish independent unused lineage','existing_mirror_controls_used_for_research':True,'holdout_files_decoded':0,'native_calls':0,'completed_features':0};(output/'Report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'prepared':sum(v['prepared']for v in results),'explicit_mode_refusals':sum(not v['prepared']for v in results),'native_calls':0,'report_sha256':hashlib.sha256((output/'Report.json').read_bytes()).hexdigest()}))

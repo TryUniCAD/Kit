@@ -60,7 +60,7 @@ class BossChoices(TypedDict):
 def ReadCap(
     Cursor: ArchiveCursor,
     KindValue: str,
-    Occurrence: int,
+    Occurrence: int | tuple[int, int],
     Owner: ChooserOwner,
     *,
     ExpectedSides: int = 4,
@@ -70,7 +70,12 @@ def ReadCap(
     Primary = ReadSurfaceId(Cursor, KCapClass, KindValue, IsCap=True)
     Edges = [ReadSurfaceId(Cursor, KEdgeClass, KindValue)]
     Edges.extend(ReadSurfaceId(Cursor, KEdgeClass) for _ in range(Count - 1))
-    RequireArch(Primary["occurrence"], Occurrence, "saved chooser cap occurrence")
+    if isinstance(Occurrence, int):
+        RequireArch(Primary["occurrence"], Occurrence, "saved chooser cap occurrence")
+    else:
+        RequireArch(
+            Primary["occurrence"] in Occurrence, True, "bounded chooser cap occurrence"
+        )
     for Entity in (Primary, *Edges):
         RequireArch(
             (Entity["file_ref_object"], Entity["feature_id"], Entity["time_word"]),
@@ -149,6 +154,7 @@ def ReadBossChoices(
     Owner: ChooserOwner,
     *,
     EdgeIds: tuple[int, ...] | None = None,
+    AllowTwoEnds: bool = False,
 ) -> BossChoices:
     SideCount = 4 if EdgeIds is None else len(EdgeIds)
     RequireArch(SideCount in (1, 4), True, "witnessed boss chooser side count")
@@ -158,9 +164,31 @@ def ReadBossChoices(
     )
     RequireArch(Cursor.ReadInts("<H"), (2,), "two primary chooser caps")
     FaceCaps = [
-        ReadCap(Cursor, KDefinitionKind, 0, Owner, ExpectedSides=SideCount),
-        ReadCap(Cursor, KClassRefKind, 1, Owner, ExpectedSides=SideCount),
+        ReadCap(
+            Cursor,
+            KDefinitionKind,
+            (0, 1) if AllowTwoEnds else 0,
+            Owner,
+            ExpectedSides=SideCount,
+        ),
+        ReadCap(
+            Cursor,
+            KClassRefKind,
+            (0, 1) if AllowTwoEnds else 1,
+            Owner,
+            ExpectedSides=SideCount,
+        ),
     ]
+    RequireArch(
+        (
+            tuple(FaceValue["primary"]["occurrence"] for FaceValue in FaceCaps)
+            in ((0, 1), (1, 0))
+            if AllowTwoEnds
+            else True
+        ),
+        True,
+        "paired chooser cap occurrences",
+    )
     if EdgeIds is not None:
         for FaceValue in FaceCaps:
             RequireArch(

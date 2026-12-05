@@ -20,6 +20,8 @@ def ReadNames() -> tuple[NativeSchema, ...]:
     Paths = (
         RootPath / "DocumentCodec/Vocabulary/DesignClasses.json",
         RootPath / "DocumentCodec/Vocabulary/FaceStyleClasses.json",
+        RootPath / "DocumentCodec/Vocabulary/ApiAttributeClasses.json",
+        RootPath / "DocumentCodec/Vocabulary/SavedScaleClasses.json",
         RootPath / "ContainerCodec/Assembly/ActClasses.json",
         RootPath / "ContainerCodec/Browser/BrowserClasses.json",
     )
@@ -27,10 +29,16 @@ def ReadNames() -> tuple[NativeSchema, ...]:
         Schema.Value.ClassGuid.upper(): Schema
         for Schema in AuthorSchemas("cuboid", True, HasFeatures=True)
     }
+    CatalogClasses = ReadCatalog().Classes
     for Source in Paths:
         for Schema in ReadVocabulary(Source):
+            if Source.name == "SavedScaleClasses.json" and CatalogClasses.get(
+                Schema.Value.ClassGuid.upper()
+            ) != (Schema.Value,):
+                raise ValueError(
+                    "Saved Fusion Scale schema differs from native catalog"
+                )
             Catalog[Schema.Value.ClassGuid.upper()] = Schema
-    CatalogClasses = ReadCatalog().Classes
     Additional = (
         ("ParaMeshBodies", KMeshGroupGuid),
         ("ParaMeshTextureStore", KTextureGuid),

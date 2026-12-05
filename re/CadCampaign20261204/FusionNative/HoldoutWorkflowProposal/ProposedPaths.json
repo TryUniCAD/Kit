@@ -1,0 +1,89 @@
+{
+  "status": "read_only_path_proposal_requires_root_review_before_edits",
+  "groups": {
+    "reservation_and_admission": {
+      "new": [
+        "re/automation/CaptureTools/Catalogue/Fusion/FusionHoldouts.py"
+      ],
+      "existing": [
+        "re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py",
+        "re/automation/CaptureTools/Catalogue/Fusion/CaptureFusion.py",
+        "re/automation/CaptureTools/Catalogue/Fusion/ReadFusionPlan.py",
+        "re/automation/CaptureTools/Catalogue/Fusion/FusionInputs.py",
+        "re/automation/ApplicationWorkers/ApplicationProtocol.py"
+      ],
+      "change": "one bounded8-family validator checks exact reserved/frozen canonical input, rule/source/overlap commitments; source-pin module in existing3rosters. Keep exactschema1 acceptance unchanged, admit exactschema2 with embedded sealedreservation only. No global mode table rewrite"
+    },
+    "phase_evidence_propagation": {
+      "existing": [
+        "re/automation/CaptureTools/Catalogue/Fusion/FusionPhase.py",
+        "re/automation/CaptureTools/Catalogue/Fusion/VerifyReport.py",
+        "re/automation/ApplicationWorkers/FusionPhasePlan.py",
+        "re/automation/ApplicationWorkers/FusionApplicationWorker.py"
+      ],
+      "change": "carry exact reservation commitment through phase identity, artifact-role derivation, native reports, replay/fresh-process guards and independent report intake. Both phases compare the same frozen reservation and source. Existing QueueFusionPhases remains the native lifecycle/dispatch owner; no new native infrastructure"
+    },
+    "catalogue_entry_and_queue": {
+      "existing": [
+        "re/automation/InferenceGrid/RunFeatureCatalogue.py",
+        "re/automation/InferenceGrid/Authoring/RunAuthorBatch.py",
+        "re/automation/InferenceGrid/Authoring/BuildAuthorPlan.py",
+        "re/automation/InferenceGrid/Authoring/ReadCases.py",
+        "re/automation/InferenceGrid/Authoring/RecipeAccess.py",
+        "re/automation/InferenceGrid/Authoring/SubmitFusion.py"
+      ],
+      "change": "explicit --fusion-holdout-reservation input routed through existing authoring route; reject with anylegacyP01..P05 case, wrongmode, implicit catalogue enumeration or three-valuesgrid. Exactcase set fromprivate reservation; subsetmembership for bounded2casebatches; global closure sealed before splitting. No change to discovery/qualification admission and no unreservedholdout bypass"
+    },
+    "strict_decoder_and_bounded_result": {
+      "existing": [
+        "re/automation/InferenceGrid/Authoring/DecodeWorker.py",
+        "re/automation/InferenceGrid/Authoring/DecodeCapture.py",
+        "re/automation/InferenceGrid/Authoring/NativeProofs.py",
+        "re/automation/InferenceGrid/Authoring/AuthorOutcome.py"
+      ],
+      "new": [
+        "re/automation/InferenceGrid/Authoring/CheckFusionHoldout.py"
+      ],
+      "change": "samecatalogue.decode jobs receive exact pinned reservation/rule/expectednative artifact commitments; holdout-only strictFusion read and independent comparisons to actual saved liveparameter/selection/history/geometry evidence; every baseline/edit repeated+serialized and sourcebefore/after checked. Normalize acceptedFusionphase proofs separately fromSW; keep existing portable_complete=False and unfinishedwriter/nativeconversion acceptance. Record percase strict/semantic results, not featureDone"
+    },
+    "linear_independent_geometry": {
+      "existing": [
+        "re/automation/FeatureRecipeSpecs.json",
+        "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py",
+        "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py",
+        "re/automation/CaptureTools/Catalogue/Fusion/ReadRecipe.py",
+        "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py",
+        "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py"
+      ],
+      "change": "separate bounded variant exposes existingFusionSeed width input without alteringcurrent baseline. Re-pin writtenrecipe/global specs; retain default compiledbaselineidentity if unchangedwritten baseline remains separaterow. Fullwidthlivebinding andindependentmass/bounds/center+nativegeometry proof required before holdoutfreeze. Exact representation of newvariant requiresreview; no implementationapproved"
+    },
+    "process_compatibility_tests": {
+      "new": [
+        "tests/Research/Inference/Authoring/Fusion/HoldoutPrepareTests.py",
+        "tests/Research/Inference/Authoring/Fusion/HoldoutQueueTests.py",
+        "tests/Research/Inference/Authoring/Fusion/HoldoutDecodeTests.py"
+      ],
+      "existing": [
+        "tests/Research/Inference/Authoring/Fusion/PrepareCaptureTests.py",
+        "tests/Research/Inference/Authoring/Recipes/BatchSubmitTests.py"
+      ],
+      "change": "realCLI/nativeplan/intake/controller/strictSDK subprocess boundaries; existing suitepytestcollection automatically feeds tools/TestShards/PlanShards.py, normalmergequeue shards+MergeReports, no newCIworkflow or skip. Nativecapacity/process/control actualacceptance remains separately required, fixtures markedonlytransportproof"
+    }
+  },
+  "must_remain_unchanged": [
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionCases.py",
+    "re/automation/InferenceGrid/BuilderDevelopment/Verification/QualificationCases.py",
+    "re/automation/Sessions.py",
+    "re/automation/Ledger.py",
+    ".github/workflows/MergeQueue.yml",
+    "tools/TestShards/PlanShards.py"
+  ],
+  "excluded": [
+    "new workflow lanes",
+    "generic mode-policy loosening",
+    "production decoder changes",
+    "controller retry/accounting changes",
+    "native infrastructure",
+    "merge completion or featureDone claims"
+  ]
+}

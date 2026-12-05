@@ -1,5 +1,6 @@
 from dataclasses import replace as Replace
 
+from convert.adapters.solidworks.Core.Cut.CutBaseBoss import CutBaseBoss
 from convert.adapters.solidworks.Core.Native import (
     NativeDimension,
     NativeModel,
@@ -106,6 +107,9 @@ def AttachCutOp(Model: NativeModel, Proof: CutProof) -> NativeModel:
     DimsValue = EditCutDepth(Feature.dimensions, Saved)
     if DimsValue is None:
         return Model
+    BaseBoss = CutBaseBoss(Model, Proof)
+    if BaseBoss is None:
+        return Model
     Projected = BuildCutOp(Operation, Proof)
     Updated = Replace(
         Feature,
@@ -116,7 +120,13 @@ def AttachCutOp(Model: NativeModel, Proof: CutProof) -> NativeModel:
     return Replace(
         Model,
         operations=tuple(
-            Projected if ItemValue is Operation else ItemValue
+            (
+                Projected
+                if ItemValue is Operation
+                else (
+                    BaseBoss if ItemValue.object_id == BaseBoss.object_id else ItemValue
+                )
+            )
             for ItemValue in Model.operations
         ),
         features=tuple(

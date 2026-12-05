@@ -2,6 +2,8 @@ from convert.adapters.Fusion.Native.Cuts.ProjectBoundary import ProjectBoundary
 from convert.adapters.Fusion.Native.Circular.ProjectCircular import ProjectCircular
 from convert.adapters.Fusion.Native.Graph.BuildGraph import BuildGraph
 from convert.adapters.Fusion.Native.Projection.ProjectPrism import ProjectPrism
+from convert.adapters.Fusion.Native.Moves.ProjectMove import ProjectMove
+from convert.adapters.Fusion.Native.Scales.ProjectScale import ProjectScale
 from convert.Formats.Fusion.DocumentCodec.Model.DocumentModel import DocumentModel
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Records.RecordSource import CadSource
@@ -16,6 +18,10 @@ def ProjectVendor(Model: DocumentModel, Source: CadSource) -> CadDocument:
             "Native-state version 2 requires the qualified auxiliary-bearing profile"
         )
     Graph = BuildGraph(Model)
+    if Graph.ByClass("DcMoveFeature"):
+        return ProjectMove(Model, Source, Graph)
+    if Graph.ByClass("DcScaleFeature"):
+        return ProjectScale(Model, Source, Graph)
     Extrusions = Graph.ByClass("DcExtrudeFeature")
     if len(Extrusions) == 2 and any(
         Value.Fields["booleanOperation"] == 2 for Value in Extrusions

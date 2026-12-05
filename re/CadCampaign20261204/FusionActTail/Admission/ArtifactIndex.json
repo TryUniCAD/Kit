@@ -1,0 +1,19 @@
+{
+  "files": {
+    "Documentation/Changes/Research/Readers/FusionActIndependentAreaAdmission.md": "ec76ebf3478d58d167f6155a54ceaf0f9046efd4081fe572b610535b052af327",
+    "Documentation/Gotchas/Research/Workers/Verification/ControlEnvelopeDoesNotRewriteRawInspection.md": "e3aed907113c5a778deb554db940d54e06187bc178836ad441bcbeb0437b704c",
+    "re/CadCampaign20261204/FusionActTail/Admission/Evidence/AdmissionFacts.json": "90ae8365361d826a4af6cbafa68e5f6df6d5a3126e1dc9f5c4c8f57696b83bda",
+    "re/CadCampaign20261204/FusionActTail/Admission/Evidence/PrivacyScan.json": "256c1a47b71944301307f172b7990e3ed7b3fd0be0ed12ed2089e59c0c362775",
+    "re/CadCampaign20261204/FusionActTail/Admission/Evidence/ProcessChecks.json": "1ec67a024f0918497392aa6b74aee26068baa5593d6cda854b3f74de36c9b33e",
+    "re/CadCampaign20261204/FusionActTail/Admission/Evidence/Receipt.json": "679990420c1db129d67ec06e6b8ef8067621b1f3dd3a36173b26d12f5329b8d6",
+    "re/CadCampaign20261204/FusionActTail/Admission/Evidence/SourcePins.json": "8776fedf5609308e194678697f10d6a77ed8e3ce13e2368aba6a1a74437a6e74",
+    "re/CadCampaign20261204/FusionActTail/Admission/Handoff.md": "c501bc5a0ffd79a6799ee868da8e8f7a53b9c42e694f223405da9f77dde0a442",
+    "re/CadCampaign20261204/FusionActTail/Admission/InputScope.json": "8dc7366b0fda3d603b54387274298d678f41f8b616ba046d280ee098557a979a",
+    "re/CadCampaign20261204/FusionActTail/Admission/ProcessChecks.py": "79992221bbe0f24409bdafdca0b29457c10288f866cee7187886d694ed0a8969",
+    "re/CadCampaign20261204/FusionActTail/Admission/README.md": "348e81b838e214e17dd4a624c4220fc2c6cf316e99a7623380223794b1a7a3d6",
+    "re/CadCampaign20261204/FusionActTail/Admission/VerifyAdmission.py": "c113f237189e77366f6187f80478a40098fd1861b6541d0ec023c70987774eb6"
+  },
+  "owned_file_count": 12,
+  "stage": "independent-area-pose-research-admission",
+  "task_id": "CadCampaignFusionActTail"
+}

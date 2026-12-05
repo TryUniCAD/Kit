@@ -1,0 +1,2669 @@
+{
+  "accepted_base_revision": "7d15202c3d7c4f97e26e2f316f86a171c257e098",
+  "checks": [
+    {
+      "actual": 6.000000000000001,
+      "expected": 6.000000000000001,
+      "field": "diameter_mm",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 5.0,
+      "expected": 5.0,
+      "field": "depth_mm",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_radians",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "point_mm",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "field": "physical_drilling_direction",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "getter_point_mm",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "field": "getter_physical_drilling_direction",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "expected": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "field": "history_names",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "hole",
+      "expected": "hole",
+      "field": "hole_kind",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "cut",
+      "expected": "cut",
+      "field": "cut_operation",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "blind",
+      "expected": "blind",
+      "field": "end_condition",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "non_associative_point",
+      "expected": "non_associative_point",
+      "field": "position_mode",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "field": "partial_body_count",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "current_brep_absent",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "no_invented_outputs",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "native_archive_retained_exactly",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "read_only_marker",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "expected": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "field": "retained_diagnostics",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 0.6000000000000001,
+      "expected": 0.6000000000000001,
+      "field": "diameter_mm.internal_value",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "diameter_mm.preserved_unit",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "d8",
+      "expected": "d8",
+      "field": "diameter_mm.name",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "diameter_mm.owner",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "diameter_mm",
+      "expected": "diameter_mm",
+      "field": "diameter_mm.expression",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "diameter_mm"
+      ],
+      "expected": [
+        "diameter_mm"
+      ],
+      "field": "diameter_mm.dependencies",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 0.5,
+      "expected": 0.5,
+      "field": "hole_depth_mm.internal_value",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "hole_depth_mm.preserved_unit",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "d7",
+      "expected": "d7",
+      "field": "hole_depth_mm.name",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "hole_depth_mm.owner",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "hole_depth_mm",
+      "expected": "hole_depth_mm",
+      "field": "hole_depth_mm.expression",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "hole_depth_mm"
+      ],
+      "expected": [
+        "hole_depth_mm"
+      ],
+      "field": "hole_depth_mm.dependencies",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_angle.internal_value",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "rad",
+      "expected": "rad",
+      "field": "tip_angle.preserved_unit",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "d9",
+      "expected": "d9",
+      "field": "tip_angle.name",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "tip_angle.owner",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "180 deg",
+      "expected": "180 deg",
+      "field": "tip_angle.expression",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "tip_angle.dependencies",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "SeedExtrusion",
+      "expected": "SeedExtrusion",
+      "field": "source_feature_name",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion-feature-35-264"
+      ],
+      "expected": [
+        "fusion-feature-35-264"
+      ],
+      "field": "source_lineage",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "historical_body",
+      "expected": "historical_body",
+      "field": "historical_body_role",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "historical_face",
+      "expected": "historical_face",
+      "field": "historical_face_role",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "point_on_historical_face",
+      "expected": "point_on_historical_face",
+      "field": "nonassociative_point_role",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "same_source_body_recipe_state",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "frame_support_normal",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "api_plane_origin_incidence",
+      "file": "HoleBaseline.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 6.000000000000001,
+      "expected": 6.000000000000001,
+      "field": "diameter_mm",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 5.0,
+      "expected": 5.0,
+      "field": "depth_mm",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_radians",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "point_mm",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "field": "physical_drilling_direction",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "getter_point_mm",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "field": "getter_physical_drilling_direction",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "expected": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "field": "history_names",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "hole",
+      "expected": "hole",
+      "field": "hole_kind",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "cut",
+      "expected": "cut",
+      "field": "cut_operation",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "blind",
+      "expected": "blind",
+      "field": "end_condition",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "non_associative_point",
+      "expected": "non_associative_point",
+      "field": "position_mode",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "field": "partial_body_count",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "current_brep_absent",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "no_invented_outputs",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "native_archive_retained_exactly",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "read_only_marker",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "expected": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "field": "retained_diagnostics",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 0.6000000000000001,
+      "expected": 0.6000000000000001,
+      "field": "diameter_mm.internal_value",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "diameter_mm.preserved_unit",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "d8",
+      "expected": "d8",
+      "field": "diameter_mm.name",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "diameter_mm.owner",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "diameter_mm",
+      "expected": "diameter_mm",
+      "field": "diameter_mm.expression",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "diameter_mm"
+      ],
+      "expected": [
+        "diameter_mm"
+      ],
+      "field": "diameter_mm.dependencies",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 0.5,
+      "expected": 0.5,
+      "field": "hole_depth_mm.internal_value",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "hole_depth_mm.preserved_unit",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "d7",
+      "expected": "d7",
+      "field": "hole_depth_mm.name",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "hole_depth_mm.owner",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "hole_depth_mm",
+      "expected": "hole_depth_mm",
+      "field": "hole_depth_mm.expression",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "hole_depth_mm"
+      ],
+      "expected": [
+        "hole_depth_mm"
+      ],
+      "field": "hole_depth_mm.dependencies",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_angle.internal_value",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "rad",
+      "expected": "rad",
+      "field": "tip_angle.preserved_unit",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "d9",
+      "expected": "d9",
+      "field": "tip_angle.name",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "tip_angle.owner",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "180 deg",
+      "expected": "180 deg",
+      "field": "tip_angle.expression",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "tip_angle.dependencies",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "SeedExtrusion",
+      "expected": "SeedExtrusion",
+      "field": "source_feature_name",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion-feature-35-264"
+      ],
+      "expected": [
+        "fusion-feature-35-264"
+      ],
+      "field": "source_lineage",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "historical_body",
+      "expected": "historical_body",
+      "field": "historical_body_role",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "historical_face",
+      "expected": "historical_face",
+      "field": "historical_face_role",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "point_on_historical_face",
+      "expected": "point_on_historical_face",
+      "field": "nonassociative_point_role",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "same_source_body_recipe_state",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "frame_support_normal",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "api_plane_origin_incidence",
+      "file": "HoleBaseline.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 8.0,
+      "expected": 8.0,
+      "field": "diameter_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 5.0,
+      "expected": 5.0,
+      "field": "depth_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_radians",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "point_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "field": "physical_drilling_direction",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "getter_point_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "field": "getter_physical_drilling_direction",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "expected": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "field": "history_names",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "hole",
+      "expected": "hole",
+      "field": "hole_kind",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "cut",
+      "expected": "cut",
+      "field": "cut_operation",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "blind",
+      "expected": "blind",
+      "field": "end_condition",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "non_associative_point",
+      "expected": "non_associative_point",
+      "field": "position_mode",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "field": "partial_body_count",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "current_brep_absent",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "no_invented_outputs",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "native_archive_retained_exactly",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "read_only_marker",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "expected": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "field": "retained_diagnostics",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 0.8,
+      "expected": 0.8,
+      "field": "diameter_mm.internal_value",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "diameter_mm.preserved_unit",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "d8",
+      "expected": "d8",
+      "field": "diameter_mm.name",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "diameter_mm.owner",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "diameter_mm",
+      "expected": "diameter_mm",
+      "field": "diameter_mm.expression",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "diameter_mm"
+      ],
+      "expected": [
+        "diameter_mm"
+      ],
+      "field": "diameter_mm.dependencies",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 0.5,
+      "expected": 0.5,
+      "field": "hole_depth_mm.internal_value",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "hole_depth_mm.preserved_unit",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "d7",
+      "expected": "d7",
+      "field": "hole_depth_mm.name",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "hole_depth_mm.owner",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "hole_depth_mm",
+      "expected": "hole_depth_mm",
+      "field": "hole_depth_mm.expression",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "hole_depth_mm"
+      ],
+      "expected": [
+        "hole_depth_mm"
+      ],
+      "field": "hole_depth_mm.dependencies",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_angle.internal_value",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "rad",
+      "expected": "rad",
+      "field": "tip_angle.preserved_unit",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "d9",
+      "expected": "d9",
+      "field": "tip_angle.name",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "tip_angle.owner",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "180 deg",
+      "expected": "180 deg",
+      "field": "tip_angle.expression",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "tip_angle.dependencies",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "SeedExtrusion",
+      "expected": "SeedExtrusion",
+      "field": "source_feature_name",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion-feature-35-264"
+      ],
+      "expected": [
+        "fusion-feature-35-264"
+      ],
+      "field": "source_lineage",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "historical_body",
+      "expected": "historical_body",
+      "field": "historical_body_role",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "historical_face",
+      "expected": "historical_face",
+      "field": "historical_face_role",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "point_on_historical_face",
+      "expected": "point_on_historical_face",
+      "field": "nonassociative_point_role",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "same_source_body_recipe_state",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "frame_support_normal",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "api_plane_origin_incidence",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 8.0,
+      "expected": 8.0,
+      "field": "diameter_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 5.0,
+      "expected": 5.0,
+      "field": "depth_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_radians",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "point_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "field": "physical_drilling_direction",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "getter_point_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "field": "getter_physical_drilling_direction",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "expected": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "field": "history_names",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "hole",
+      "expected": "hole",
+      "field": "hole_kind",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "cut",
+      "expected": "cut",
+      "field": "cut_operation",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "blind",
+      "expected": "blind",
+      "field": "end_condition",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "non_associative_point",
+      "expected": "non_associative_point",
+      "field": "position_mode",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "field": "partial_body_count",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "current_brep_absent",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "no_invented_outputs",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "native_archive_retained_exactly",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "read_only_marker",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "expected": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "field": "retained_diagnostics",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 0.8,
+      "expected": 0.8,
+      "field": "diameter_mm.internal_value",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "diameter_mm.preserved_unit",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "d8",
+      "expected": "d8",
+      "field": "diameter_mm.name",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "diameter_mm.owner",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "diameter_mm",
+      "expected": "diameter_mm",
+      "field": "diameter_mm.expression",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "diameter_mm"
+      ],
+      "expected": [
+        "diameter_mm"
+      ],
+      "field": "diameter_mm.dependencies",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 0.5,
+      "expected": 0.5,
+      "field": "hole_depth_mm.internal_value",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "hole_depth_mm.preserved_unit",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "d7",
+      "expected": "d7",
+      "field": "hole_depth_mm.name",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "hole_depth_mm.owner",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "hole_depth_mm",
+      "expected": "hole_depth_mm",
+      "field": "hole_depth_mm.expression",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "hole_depth_mm"
+      ],
+      "expected": [
+        "hole_depth_mm"
+      ],
+      "field": "hole_depth_mm.dependencies",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_angle.internal_value",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "rad",
+      "expected": "rad",
+      "field": "tip_angle.preserved_unit",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "d9",
+      "expected": "d9",
+      "field": "tip_angle.name",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "tip_angle.owner",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "180 deg",
+      "expected": "180 deg",
+      "field": "tip_angle.expression",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "tip_angle.dependencies",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "SeedExtrusion",
+      "expected": "SeedExtrusion",
+      "field": "source_feature_name",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion-feature-35-264"
+      ],
+      "expected": [
+        "fusion-feature-35-264"
+      ],
+      "field": "source_lineage",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "historical_body",
+      "expected": "historical_body",
+      "field": "historical_body_role",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "historical_face",
+      "expected": "historical_face",
+      "field": "historical_face_role",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "point_on_historical_face",
+      "expected": "point_on_historical_face",
+      "field": "nonassociative_point_role",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "same_source_body_recipe_state",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "frame_support_normal",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "api_plane_origin_incidence",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 6.000000000000001,
+      "expected": 6.000000000000001,
+      "field": "diameter_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 5.25,
+      "expected": 5.25,
+      "field": "depth_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_radians",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "point_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "field": "physical_drilling_direction",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "getter_point_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "field": "getter_physical_drilling_direction",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "expected": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "field": "history_names",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "hole",
+      "expected": "hole",
+      "field": "hole_kind",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "cut",
+      "expected": "cut",
+      "field": "cut_operation",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "blind",
+      "expected": "blind",
+      "field": "end_condition",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "non_associative_point",
+      "expected": "non_associative_point",
+      "field": "position_mode",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "field": "partial_body_count",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "current_brep_absent",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "no_invented_outputs",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "native_archive_retained_exactly",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "read_only_marker",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "expected": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "field": "retained_diagnostics",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 0.6000000000000001,
+      "expected": 0.6000000000000001,
+      "field": "diameter_mm.internal_value",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "diameter_mm.preserved_unit",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "d8",
+      "expected": "d8",
+      "field": "diameter_mm.name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "diameter_mm.owner",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "diameter_mm",
+      "expected": "diameter_mm",
+      "field": "diameter_mm.expression",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "diameter_mm"
+      ],
+      "expected": [
+        "diameter_mm"
+      ],
+      "field": "diameter_mm.dependencies",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 0.525,
+      "expected": 0.525,
+      "field": "hole_depth_mm.internal_value",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "hole_depth_mm.preserved_unit",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "d7",
+      "expected": "d7",
+      "field": "hole_depth_mm.name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "hole_depth_mm.owner",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "hole_depth_mm",
+      "expected": "hole_depth_mm",
+      "field": "hole_depth_mm.expression",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "hole_depth_mm"
+      ],
+      "expected": [
+        "hole_depth_mm"
+      ],
+      "field": "hole_depth_mm.dependencies",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_angle.internal_value",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "rad",
+      "expected": "rad",
+      "field": "tip_angle.preserved_unit",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "d9",
+      "expected": "d9",
+      "field": "tip_angle.name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "tip_angle.owner",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "180 deg",
+      "expected": "180 deg",
+      "field": "tip_angle.expression",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "tip_angle.dependencies",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "SeedExtrusion",
+      "expected": "SeedExtrusion",
+      "field": "source_feature_name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion-feature-35-264"
+      ],
+      "expected": [
+        "fusion-feature-35-264"
+      ],
+      "field": "source_lineage",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "historical_body",
+      "expected": "historical_body",
+      "field": "historical_body_role",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "historical_face",
+      "expected": "historical_face",
+      "field": "historical_face_role",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": "point_on_historical_face",
+      "expected": "point_on_historical_face",
+      "field": "nonassociative_point_role",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "same_source_body_recipe_state",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "frame_support_normal",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "api_plane_origin_incidence",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "design_only",
+      "passed": true
+    },
+    {
+      "actual": 6.000000000000001,
+      "expected": 6.000000000000001,
+      "field": "diameter_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 5.25,
+      "expected": 5.25,
+      "field": "depth_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_radians",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "point_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "field": "physical_drilling_direction",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "getter_point_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "field": "getter_physical_drilling_direction",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "expected": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "field": "history_names",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "hole",
+      "expected": "hole",
+      "field": "hole_kind",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "cut",
+      "expected": "cut",
+      "field": "cut_operation",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "blind",
+      "expected": "blind",
+      "field": "end_condition",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "non_associative_point",
+      "expected": "non_associative_point",
+      "field": "position_mode",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "field": "partial_body_count",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "current_brep_absent",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "no_invented_outputs",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "native_archive_retained_exactly",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "read_only_marker",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "expected": [
+        "fusion.assembly.unsupported",
+        "fusion.extrude.body_unsupported",
+        "fusion.history.partial"
+      ],
+      "field": "retained_diagnostics",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 0.6000000000000001,
+      "expected": 0.6000000000000001,
+      "field": "diameter_mm.internal_value",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "diameter_mm.preserved_unit",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "d8",
+      "expected": "d8",
+      "field": "diameter_mm.name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "diameter_mm.owner",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "diameter_mm",
+      "expected": "diameter_mm",
+      "field": "diameter_mm.expression",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "diameter_mm"
+      ],
+      "expected": [
+        "diameter_mm"
+      ],
+      "field": "diameter_mm.dependencies",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 0.525,
+      "expected": 0.525,
+      "field": "hole_depth_mm.internal_value",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "cm",
+      "expected": "cm",
+      "field": "hole_depth_mm.preserved_unit",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "d7",
+      "expected": "d7",
+      "field": "hole_depth_mm.name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "hole_depth_mm.owner",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "hole_depth_mm",
+      "expected": "hole_depth_mm",
+      "field": "hole_depth_mm.expression",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "hole_depth_mm"
+      ],
+      "expected": [
+        "hole_depth_mm"
+      ],
+      "field": "hole_depth_mm.dependencies",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": 3.141592653589793,
+      "expected": 3.141592653589793,
+      "field": "tip_angle.internal_value",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "rad",
+      "expected": "rad",
+      "field": "tip_angle.preserved_unit",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "d9",
+      "expected": "d9",
+      "field": "tip_angle.name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "fusion-feature-35-305",
+      "expected": "fusion-feature-35-305",
+      "field": "tip_angle.owner",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "180 deg",
+      "expected": "180 deg",
+      "field": "tip_angle.expression",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "field": "tip_angle.dependencies",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "SeedExtrusion",
+      "expected": "SeedExtrusion",
+      "field": "source_feature_name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        "fusion-feature-35-264"
+      ],
+      "expected": [
+        "fusion-feature-35-264"
+      ],
+      "field": "source_lineage",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "historical_body",
+      "expected": "historical_body",
+      "field": "historical_body_role",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "historical_face",
+      "expected": "historical_face",
+      "field": "historical_face_role",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": "point_on_historical_face",
+      "expected": "point_on_historical_face",
+      "field": "nonassociative_point_role",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "same_source_body_recipe_state",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "frame_support_normal",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "field": "api_plane_origin_incidence",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "mode": "full",
+      "passed": true
+    }
+  ],
+  "comparison_groups": 264,
+  "complete_initial_snapshot_guarded": true,
+  "completed_features": 0,
+  "current_body_projection": "unqualified",
+  "getter_facts_sha256": "2560d32c2fab9ac90ba8d45bc720f337f2d10471c4257448e213883a1d6049a8",
+  "input_archives": {
+    "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+    "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+    "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68"
+  },
+  "loaded_reader_and_data_files": 3789,
+  "native_calls": 0,
+  "native_truth_sha256": "0ed80440a582ce277db42839dbc6e30670027a34386e5630cec2a721ad1b713b",
+  "public_mode_reads": 6,
+  "remaining": [
+    "wholegraph/auxiliary schema closure",
+    "periodic vertex opcode2",
+    "ACT tails",
+    "heldouts",
+    "other placement/termination/direction profiles",
+    "current body and donor-free native writer/conversion acceptance"
+  ],
+  "repeat_reads": 6,
+  "schema": 1,
+  "source_custody_sha256": "c65fac6924280508c97d852062accbfd3624fa4c562b40b9646b4cfa67be412e",
+  "stage": "partial native Hole bound intent only",
+  "strict_admission": false,
+  "summaries": [
+    {
+      "api_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "compressed_document_bytes": 90532,
+      "compressed_document_sha256": "11fff87176d83479b9b8c38a80c488ba3acf038affce8fff959c2687081f9da0",
+      "current_geometry_qualified": false,
+      "definition": "BoundHole",
+      "depth_mm": 5.0,
+      "diameter_mm": 6.000000000000001,
+      "file": "HoleBaseline.f3d",
+      "name": "RecipeFeature",
+      "neutral_body_count": 0,
+      "physical_drilling_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "point_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "source_name": "SeedExtrusion",
+      "source_sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "stored_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "tip_radians": 3.141592653589793,
+      "uncompressed_document_bytes": 178360,
+      "uncompressed_document_sha256": "7aea42540b056bcfa96892a5b70e971b94527f2850bdf3ab6c53570a87168c28"
+    },
+    {
+      "api_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "compressed_document_bytes": 95757,
+      "compressed_document_sha256": "95e8fcd22db9fa0296024bad0561e8af1dc2fc8e5eab0ef99c69e936143b75c1",
+      "current_geometry_qualified": false,
+      "definition": "BoundHole",
+      "depth_mm": 5.0,
+      "diameter_mm": 8.0,
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "name": "RecipeFeature",
+      "neutral_body_count": 0,
+      "physical_drilling_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "point_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "source_name": "SeedExtrusion",
+      "source_sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "stored_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "tip_radians": 3.141592653589793,
+      "uncompressed_document_bytes": 185254,
+      "uncompressed_document_sha256": "10e361adb9f57156bff429b6cf350e021d01115030195e4f53ec59a0d1ea9f49"
+    },
+    {
+      "api_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "compressed_document_bytes": 91762,
+      "compressed_document_sha256": "329400fd3270e35b5fbc945dd3be0e94e38ca5964cbd5e30ca4f01617a56eb34",
+      "current_geometry_qualified": false,
+      "definition": "BoundHole",
+      "depth_mm": 5.25,
+      "diameter_mm": 6.000000000000001,
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "name": "RecipeFeature",
+      "neutral_body_count": 0,
+      "physical_drilling_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "point_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "source_name": "SeedExtrusion",
+      "source_sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "stored_support_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "tip_radians": 3.141592653589793,
+      "uncompressed_document_bytes": 179952,
+      "uncompressed_document_sha256": "f34722bc0537251db4d5b7af0d9b581a8e5bb16551191e18d5495d954a5bbf10"
+    }
+  ],
+  "tools": {
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/FreezeSource.py": "701d60e6aa31c690b8b753a59a2d91781bfd663fa5a89069eca2748aa02f02d9",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/RunChecks.py": "47b2416e59c4eabe9ba504c250449d7e5246884bf1d9b8e7cb3753f01103df09",
+    "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/VerifyIntent.py": "ca8d05bf08ef7ce0bbeb7e91720666d08c8d307ee3dd88404964298a666a8e2d"
+  },
+  "typed_roundtrips": 6,
+  "writer_qualification": false
+}

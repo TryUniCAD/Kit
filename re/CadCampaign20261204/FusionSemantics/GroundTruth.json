@@ -1,0 +1,411 @@
+{
+  "schema": 1,
+  "capture_source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+  "native_reports": {
+    "a": {
+      "report_sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
+      "receipt_sha256": "98e2556528e8cb82cbff73ba734f3565b4fb184514ea20a1a856992e51610aa1",
+      "native_capture_verified": true,
+      "strict_decode_qualified": false
+    },
+    "b": {
+      "report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+      "receipt_sha256": "f76a3c10d56a63cae74654250f30939b8271d897e66d747e1392e2617f0f6308",
+      "native_capture_verified": true,
+      "strict_decode_qualified": false
+    }
+  },
+  "purpose": "Sanitized native API measurements for deterministic research correlation only; no authoring-ledger reconstruction",
+  "cases": [
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11",
+      "split": "discovery",
+      "recipe": "chamfer-distance-distance",
+      "feature_guid": "F757D611-217B-4B72-9C41-B617BDCE43DA",
+      "feature_version": 3,
+      "definition": {
+        "edge_set_type": "TwoDistancesChamferEdgeSet",
+        "input_edges": [
+          [
+            [
+              40.0,
+              20.0,
+              0.0
+            ],
+            [
+              40.0,
+              20.0,
+              10.0
+            ]
+          ]
+        ],
+        "is_flipped": true,
+        "parameters": {
+          "distance_x_mm": {
+            "dependencies": [
+              "distance_x_mm"
+            ],
+            "expression": "distance_x_mm",
+            "name": "d7",
+            "unit": "mm",
+            "value_internal": 0.2
+          },
+          "distance_y_mm": {
+            "dependencies": [
+              "distance_y_mm"
+            ],
+            "expression": "distance_y_mm",
+            "name": "d8",
+            "unit": "mm",
+            "value_internal": 0.30000000000000004
+          }
+        },
+        "parametric": true,
+        "tangent_chain": false,
+        "type": "ChamferFeature"
+      },
+      "volume_mm3": 7970.0,
+      "center_of_mass_mm": [
+        19.927227102,
+        9.966122961,
+        5.0
+      ],
+      "feature_history": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "seed_geometric_constraints": 1,
+      "seed_linear_dimensions": 2,
+      "native_observation": "phase-a/cases/1/authored/observed"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+      "split": "discovery",
+      "recipe": "chamfer-distance-distance",
+      "feature_guid": "F757D611-217B-4B72-9C41-B617BDCE43DA",
+      "feature_version": 3,
+      "definition": {
+        "edge_set_type": "TwoDistancesChamferEdgeSet",
+        "input_edges": [
+          [
+            [
+              40.0,
+              20.0,
+              0.0
+            ],
+            [
+              40.0,
+              20.0,
+              10.0
+            ]
+          ]
+        ],
+        "is_flipped": true,
+        "parameters": {
+          "distance_x_mm": {
+            "dependencies": [
+              "distance_x_mm"
+            ],
+            "expression": "distance_x_mm",
+            "name": "d7",
+            "unit": "mm",
+            "value_internal": 0.21000000000000002
+          },
+          "distance_y_mm": {
+            "dependencies": [
+              "distance_y_mm"
+            ],
+            "expression": "distance_y_mm",
+            "name": "d8",
+            "unit": "mm",
+            "value_internal": 0.30000000000000004
+          }
+        },
+        "parametric": true,
+        "tangent_chain": false,
+        "type": "ChamferFeature"
+      },
+      "volume_mm3": 7968.5,
+      "center_of_mass_mm": [
+        19.923705842,
+        9.964422413,
+        5.0
+      ],
+      "feature_history": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "seed_geometric_constraints": 1,
+      "seed_linear_dimensions": 2,
+      "native_observation": "phase-b/cases/1/edits/0/changed/observed"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1",
+      "split": "discovery",
+      "recipe": "chamfer-distance-distance",
+      "feature_guid": "F757D611-217B-4B72-9C41-B617BDCE43DA",
+      "feature_version": 3,
+      "definition": {
+        "edge_set_type": "TwoDistancesChamferEdgeSet",
+        "input_edges": [
+          [
+            [
+              40.0,
+              20.0,
+              0.0
+            ],
+            [
+              40.0,
+              20.0,
+              10.0
+            ]
+          ]
+        ],
+        "is_flipped": true,
+        "parameters": {
+          "distance_x_mm": {
+            "dependencies": [
+              "distance_x_mm"
+            ],
+            "expression": "distance_x_mm",
+            "name": "d7",
+            "unit": "mm",
+            "value_internal": 0.2
+          },
+          "distance_y_mm": {
+            "dependencies": [
+              "distance_y_mm"
+            ],
+            "expression": "distance_y_mm",
+            "name": "d8",
+            "unit": "mm",
+            "value_internal": 0.315
+          }
+        },
+        "parametric": true,
+        "tangent_chain": false,
+        "type": "ChamferFeature"
+      },
+      "volume_mm3": 7968.5,
+      "center_of_mass_mm": [
+        19.923574073,
+        9.964620067,
+        5.0
+      ],
+      "feature_history": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "seed_geometric_constraints": 1,
+      "seed_linear_dimensions": 2,
+      "native_observation": "phase-b/cases/1/edits/1/changed/observed"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "split": "discovery",
+      "recipe": "hole-simple",
+      "feature_guid": "1C037A07-4A15-43F6-ABFC-BBF61B9038D4",
+      "feature_version": 7,
+      "definition": {
+        "default_direction": true,
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "extent_type": "DistanceExtentDefinition",
+        "hole_type": 0,
+        "parameters": {
+          "diameter_mm": {
+            "dependencies": [
+              "diameter_mm"
+            ],
+            "expression": "diameter_mm",
+            "name": "d8",
+            "unit": "mm",
+            "value_internal": 0.6000000000000001
+          },
+          "hole_depth_mm": {
+            "dependencies": [
+              "hole_depth_mm"
+            ],
+            "expression": "hole_depth_mm",
+            "name": "d7",
+            "unit": "mm",
+            "value_internal": 0.5
+          }
+        },
+        "parametric": true,
+        "position_mm": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "tap_type": 0,
+        "tip_angle": {
+          "dependencies": [],
+          "expression": "180 deg",
+          "name": "d9",
+          "unit": "deg",
+          "value_internal": 3.141592653589793
+        },
+        "type": "HoleFeature"
+      },
+      "volume_mm3": 7858.628330588,
+      "center_of_mass_mm": [
+        20.179893569,
+        10.0,
+        4.955026608
+      ],
+      "feature_history": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "seed_geometric_constraints": 1,
+      "seed_linear_dimensions": 2,
+      "native_observation": "phase-a/cases/0/authored/observed"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "split": "discovery",
+      "recipe": "hole-simple",
+      "feature_guid": "1C037A07-4A15-43F6-ABFC-BBF61B9038D4",
+      "feature_version": 7,
+      "definition": {
+        "default_direction": true,
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "extent_type": "DistanceExtentDefinition",
+        "hole_type": 0,
+        "parameters": {
+          "diameter_mm": {
+            "dependencies": [
+              "diameter_mm"
+            ],
+            "expression": "diameter_mm",
+            "name": "d8",
+            "unit": "mm",
+            "value_internal": 0.8
+          },
+          "hole_depth_mm": {
+            "dependencies": [
+              "hole_depth_mm"
+            ],
+            "expression": "hole_depth_mm",
+            "name": "d7",
+            "unit": "mm",
+            "value_internal": 0.5
+          }
+        },
+        "parametric": true,
+        "position_mm": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "tap_type": 0,
+        "tip_angle": {
+          "dependencies": [],
+          "expression": "180 deg",
+          "name": "d9",
+          "unit": "deg",
+          "value_internal": 3.141592653589793
+        },
+        "type": "HoleFeature"
+      },
+      "volume_mm3": 7748.672587713,
+      "center_of_mass_mm": [
+        20.324348989,
+        10.0,
+        4.918912753
+      ],
+      "feature_history": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "seed_geometric_constraints": 1,
+      "seed_linear_dimensions": 2,
+      "native_observation": "phase-b/cases/0/edits/0/changed/observed"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "split": "discovery",
+      "recipe": "hole-simple",
+      "feature_guid": "1C037A07-4A15-43F6-ABFC-BBF61B9038D4",
+      "feature_version": 7,
+      "definition": {
+        "default_direction": true,
+        "direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "extent_type": "DistanceExtentDefinition",
+        "hole_type": 0,
+        "parameters": {
+          "diameter_mm": {
+            "dependencies": [
+              "diameter_mm"
+            ],
+            "expression": "diameter_mm",
+            "name": "d8",
+            "unit": "mm",
+            "value_internal": 0.6000000000000001
+          },
+          "hole_depth_mm": {
+            "dependencies": [
+              "hole_depth_mm"
+            ],
+            "expression": "hole_depth_mm",
+            "name": "d7",
+            "unit": "mm",
+            "value_internal": 0.525
+          }
+        },
+        "parametric": true,
+        "position_mm": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "tap_type": 0,
+        "tip_angle": {
+          "dependencies": [],
+          "expression": "180 deg",
+          "name": "d9",
+          "unit": "deg",
+          "value_internal": 3.141592653589793
+        },
+        "type": "HoleFeature"
+      },
+      "volume_mm3": 7851.559747118,
+      "center_of_mass_mm": [
+        20.189058299,
+        10.0,
+        4.955098654
+      ],
+      "feature_history": [
+        "SeedProfile",
+        "SeedExtrusion",
+        "RecipeFeature"
+      ],
+      "seed_geometric_constraints": 1,
+      "seed_linear_dimensions": 2,
+      "native_observation": "phase-b/cases/0/edits/1/changed/observed"
+    }
+  ]
+}

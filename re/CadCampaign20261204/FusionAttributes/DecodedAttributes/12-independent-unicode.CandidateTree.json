@@ -1,0 +1,1680 @@
+{
+  "archive": "12-independent-unicode.f3d",
+  "sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+  "records": [
+    {
+      "segment": 0,
+      "object_id": 291,
+      "frame": {
+        "RootId": "APIAttributeDocRoot",
+        "Subjects": null,
+        "Metadata": [
+          {
+            "FieldName": "APIAttributes",
+            "TypeName": "StrongRefMetaType",
+            "Value": {
+              "ObjectId": 292
+            },
+            "ElementName": ""
+          }
+        ]
+      },
+      "physical_record_span": {
+        "StartOffset": 31923,
+        "PayloadOffset": 31938,
+        "EndOffset": 32016,
+        "ObjectId": 291,
+        "TypeCode": 327,
+        "ClassGuid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 32016,
+      "payload_length": 0,
+      "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate": {
+        "class_guid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+        "kind": "APIAttributeAssetRoot",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {},
+        "fields": []
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 0,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": []
+    },
+    {
+      "segment": 0,
+      "object_id": 292,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 32016,
+        "PayloadOffset": 32031,
+        "EndOffset": 32063,
+        "ObjectId": 292,
+        "TypeCode": 315,
+        "ClassGuid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 32037,
+      "payload_length": 26,
+      "payload_sha256": "86270e7b713591e9eea267b70af23f5f738fe40e81cae2e8cfbdf3ff9144a82f",
+      "candidate": {
+        "class_guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttributes",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "owners": [
+            {
+              "object_id": 293
+            }
+          ],
+          "parent": {
+            "object_id": 291
+          }
+        },
+        "fields": [
+          {
+            "name": "owners",
+            "wire": "sequence<reference>",
+            "start": 0,
+            "end": 15
+          },
+          {
+            "name": "parent",
+            "wire": "reference",
+            "start": 15,
+            "end": 26
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 26,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "owners",
+          "result": "equal",
+          "expected": [
+            {
+              "object_id": 293
+            }
+          ]
+        },
+        {
+          "field": "parent",
+          "result": "equal",
+          "expected": {
+            "object_id": 291
+          }
+        }
+      ],
+      "native_interface_id": "Xl::APIAttributes"
+    },
+    {
+      "segment": 0,
+      "object_id": 293,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 32063,
+        "PayloadOffset": 32078,
+        "EndOffset": 32144,
+        "ObjectId": 293,
+        "TypeCode": 321,
+        "ClassGuid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 32084,
+      "payload_length": 60,
+      "payload_sha256": "ae8920f37c97817a80e089df28a775d255e3d36590e2f9906f6369dfae2e1369",
+      "candidate": {
+        "class_guid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+        "kind": "APIAssetAttributeOwner",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "candidate_own": {
+          "owningRootEntityName": "APIAttributeDocRoot"
+        },
+        "candidate_base_APIAttributeOwner": {
+          "attributes": [
+            {
+              "object_id": 294
+            },
+            {
+              "object_id": 296
+            }
+          ],
+          "parent": {
+            "object_id": 292
+          }
+        },
+        "unresolved": [
+          "formal own/base split and field option/type declarations await retained schema evidence"
+        ],
+        "fields": [
+          {
+            "name": "owningRootEntityName",
+            "wire": "ascii",
+            "start": 0,
+            "end": 23
+          },
+          {
+            "name": "attributes",
+            "wire": "sequence<reference>",
+            "start": 23,
+            "end": 49
+          },
+          {
+            "name": "parent",
+            "wire": "reference",
+            "start": 49,
+            "end": 60
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 60,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "owningRootEntityName",
+          "result": "equal",
+          "expected": "APIAttributeDocRoot"
+        },
+        {
+          "field": "attributes",
+          "result": "equal",
+          "expected": [
+            {
+              "object_id": 294
+            },
+            {
+              "object_id": 296
+            }
+          ]
+        },
+        {
+          "field": "parent",
+          "result": "equal",
+          "expected": {
+            "object_id": 292
+          }
+        }
+      ],
+      "native_interface_id": "Xl::APIAssetAttributeOwner"
+    },
+    {
+      "segment": 0,
+      "object_id": 294,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 32144,
+        "PayloadOffset": 32159,
+        "EndOffset": 32247,
+        "ObjectId": 294,
+        "TypeCode": 354,
+        "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 32165,
+      "payload_length": 82,
+      "payload_sha256": "78c8c4f39100e8b61c0fe13e7a451e4db3186e0b7bc071e852a9ab0195ec9aad",
+      "candidate": {
+        "class_guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttribute",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "group": "R\u00e9serve\u6f22",
+          "isCopied": true,
+          "name": "LongName-2039",
+          "owner": {
+            "object_id": 293
+          },
+          "value": "reserved-\ud801\udc37\n\u03bb"
+        },
+        "fields": [
+          {
+            "name": "group",
+            "wire": "utf16",
+            "start": 0,
+            "end": 20
+          },
+          {
+            "name": "isCopied",
+            "wire": "bool",
+            "start": 20,
+            "end": 21
+          },
+          {
+            "name": "name",
+            "wire": "utf16",
+            "start": 21,
+            "end": 51
+          },
+          {
+            "name": "owner",
+            "wire": "reference",
+            "start": 51,
+            "end": 62
+          },
+          {
+            "name": "value",
+            "wire": "utf8",
+            "start": 62,
+            "end": 82
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 82,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": []
+    },
+    {
+      "segment": 0,
+      "object_id": 295,
+      "frame": {
+        "RootId": "APIAttributeLookupTable",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 32247,
+        "PayloadOffset": 32262,
+        "EndOffset": 32487,
+        "ObjectId": 295,
+        "TypeCode": 323,
+        "ClassGuid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 32291,
+      "payload_length": 196,
+      "payload_sha256": "936ed467ba882274205da5f918dcf83a1ffb0d9e348dc87cf554d68b1c1fe1c3",
+      "candidate": {
+        "class_guid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttributeLookupTable",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "candidate_group_entries": [
+            {
+              "group": "SharedGroup",
+              "entries": [
+                {
+                  "name": "Second",
+                  "attribute": {
+                    "object_id": 300
+                  }
+                },
+                {
+                  "name": "Second",
+                  "attribute": {
+                    "object_id": 309
+                  }
+                },
+                {
+                  "name": "Second",
+                  "attribute": {
+                    "object_id": 313
+                  }
+                },
+                {
+                  "name": "Shared",
+                  "attribute": {
+                    "object_id": 299
+                  }
+                },
+                {
+                  "name": "Shared",
+                  "attribute": {
+                    "object_id": 308
+                  }
+                },
+                {
+                  "name": "Shared",
+                  "attribute": {
+                    "object_id": 312
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "unresolved": [
+          "inner group entries list/multimap/map multiplicity and duplicate-name semantics require mixed owners",
+          "lookup inclusion differs document versus entity owners; full policy not yet qualified"
+        ],
+        "fields": [
+          {
+            "name": "groupEntryCount",
+            "wire": "u32",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "name": "groupEntries/0/group",
+            "wire": "utf16",
+            "start": 4,
+            "end": 30
+          },
+          {
+            "name": "groupEntries/0/entryCount",
+            "wire": "u32",
+            "start": 30,
+            "end": 34
+          },
+          {
+            "name": "groupEntries/0/entries/0/name",
+            "wire": "utf16",
+            "start": 34,
+            "end": 50
+          },
+          {
+            "name": "groupEntries/0/entries/0/attribute",
+            "wire": "reference",
+            "start": 50,
+            "end": 61
+          },
+          {
+            "name": "groupEntries/0/entries/1/name",
+            "wire": "utf16",
+            "start": 61,
+            "end": 77
+          },
+          {
+            "name": "groupEntries/0/entries/1/attribute",
+            "wire": "reference",
+            "start": 77,
+            "end": 88
+          },
+          {
+            "name": "groupEntries/0/entries/2/name",
+            "wire": "utf16",
+            "start": 88,
+            "end": 104
+          },
+          {
+            "name": "groupEntries/0/entries/2/attribute",
+            "wire": "reference",
+            "start": 104,
+            "end": 115
+          },
+          {
+            "name": "groupEntries/0/entries/3/name",
+            "wire": "utf16",
+            "start": 115,
+            "end": 131
+          },
+          {
+            "name": "groupEntries/0/entries/3/attribute",
+            "wire": "reference",
+            "start": 131,
+            "end": 142
+          },
+          {
+            "name": "groupEntries/0/entries/4/name",
+            "wire": "utf16",
+            "start": 142,
+            "end": 158
+          },
+          {
+            "name": "groupEntries/0/entries/4/attribute",
+            "wire": "reference",
+            "start": 158,
+            "end": 169
+          },
+          {
+            "name": "groupEntries/0/entries/5/name",
+            "wire": "utf16",
+            "start": 169,
+            "end": 185
+          },
+          {
+            "name": "groupEntries/0/entries/5/attribute",
+            "wire": "reference",
+            "start": 185,
+            "end": 196
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 196,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": []
+    },
+    {
+      "segment": 0,
+      "object_id": 296,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 32487,
+        "PayloadOffset": 32502,
+        "EndOffset": 32839,
+        "ObjectId": 296,
+        "TypeCode": 354,
+        "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 32508,
+      "payload_length": 331,
+      "payload_sha256": "853eebef3d767a40654b8d40bfa88fdd5039f5520da4aad1892c07a1e5f36241",
+      "candidate": {
+        "class_guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttribute",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "group": "OtherReserve",
+          "isCopied": true,
+          "name": "LongName-2039",
+          "owner": {
+            "object_id": 293
+          },
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "fields": [
+          {
+            "name": "group",
+            "wire": "utf16",
+            "start": 0,
+            "end": 28
+          },
+          {
+            "name": "isCopied",
+            "wire": "bool",
+            "start": 28,
+            "end": 29
+          },
+          {
+            "name": "name",
+            "wire": "utf16",
+            "start": 29,
+            "end": 59
+          },
+          {
+            "name": "owner",
+            "wire": "reference",
+            "start": 59,
+            "end": 70
+          },
+          {
+            "name": "value",
+            "wire": "utf8",
+            "start": 70,
+            "end": 331
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 331,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "group",
+          "result": "equal",
+          "expected": "OtherReserve"
+        },
+        {
+          "field": "isCopied",
+          "result": "equal",
+          "expected": true
+        },
+        {
+          "field": "name",
+          "result": "equal",
+          "expected": "LongName-2039"
+        },
+        {
+          "field": "owner",
+          "result": "equal",
+          "expected": {
+            "object_id": 293
+          }
+        },
+        {
+          "field": "value",
+          "result": "equal",
+          "expected": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "native_interface_id": "Xl::APIAttribute"
+    },
+    {
+      "segment": 0,
+      "object_id": 297,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 32839,
+        "PayloadOffset": 32854,
+        "EndOffset": 32897,
+        "ObjectId": 297,
+        "TypeCode": 315,
+        "ClassGuid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 32860,
+      "payload_length": 37,
+      "payload_sha256": "21ad3a404875e896d4f40a56701655c2f52d6e6e28589e1e649b8e9f8c25afcc",
+      "candidate": {
+        "class_guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttributes",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "owners": [
+            {
+              "object_id": 298
+            },
+            {
+              "object_id": 307
+            }
+          ],
+          "parent": {
+            "object_id": 3
+          }
+        },
+        "fields": [
+          {
+            "name": "owners",
+            "wire": "sequence<reference>",
+            "start": 0,
+            "end": 26
+          },
+          {
+            "name": "parent",
+            "wire": "reference",
+            "start": 26,
+            "end": 37
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 37,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "owners",
+          "result": "equal",
+          "expected": [
+            {
+              "object_id": 298
+            },
+            {
+              "object_id": 307
+            }
+          ]
+        },
+        {
+          "field": "parent",
+          "result": "equal",
+          "expected": {
+            "object_id": 3
+          }
+        }
+      ],
+      "native_interface_id": "Xl::APIAttributes"
+    },
+    {
+      "segment": 0,
+      "object_id": 298,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 32897,
+        "PayloadOffset": 32912,
+        "EndOffset": 32983,
+        "ObjectId": 298,
+        "TypeCode": 332,
+        "ClassGuid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 32918,
+      "payload_length": 65,
+      "payload_sha256": "026987645482f6630574512b53b90734614948815a38e48254f124490745dbb2",
+      "candidate": {
+        "class_guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+        "kind": "APIEntityAttributeOwner",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "candidate_own": {
+          "owningObjectPath": null,
+          "owningObjectType": "adsk::fusion::Component"
+        },
+        "candidate_base_APIAttributeOwner": {
+          "attributes": [
+            {
+              "object_id": 299
+            },
+            {
+              "object_id": 300
+            }
+          ],
+          "parent": {
+            "object_id": 297
+          }
+        },
+        "unresolved": [
+          "formal own/base split and field option/type declarations await retained schema evidence",
+          "nonnull owningObjectPath requires complete tracking path semantics"
+        ],
+        "fields": [
+          {
+            "name": "owningObjectPath",
+            "wire": "reference",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "name": "owningObjectType",
+            "wire": "ascii",
+            "start": 1,
+            "end": 28
+          },
+          {
+            "name": "attributes",
+            "wire": "sequence<reference>",
+            "start": 28,
+            "end": 54
+          },
+          {
+            "name": "parent",
+            "wire": "reference",
+            "start": 54,
+            "end": 65
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 65,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "owningObjectPath",
+          "result": "equal",
+          "expected": null
+        },
+        {
+          "field": "owningObjectType",
+          "result": "equal",
+          "expected": "adsk::fusion::Component"
+        },
+        {
+          "field": "attributes",
+          "result": "equal",
+          "expected": [
+            {
+              "object_id": 299
+            },
+            {
+              "object_id": 300
+            }
+          ]
+        },
+        {
+          "field": "parent",
+          "result": "equal",
+          "expected": {
+            "object_id": 297
+          }
+        }
+      ],
+      "native_interface_id": "Xl::APIEntityAttributeOwner"
+    },
+    {
+      "segment": 0,
+      "object_id": 299,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 32983,
+        "PayloadOffset": 32998,
+        "EndOffset": 33074,
+        "ObjectId": 299,
+        "TypeCode": 354,
+        "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 33004,
+      "payload_length": 70,
+      "payload_sha256": "956cc41c70d0f058ac636583216c4c1c0d9426817e2ac6324f1e1346681f0aa9",
+      "candidate": {
+        "class_guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttribute",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "group": "SharedGroup",
+          "isCopied": true,
+          "name": "Shared",
+          "owner": {
+            "object_id": 298
+          },
+          "value": "component-31"
+        },
+        "fields": [
+          {
+            "name": "group",
+            "wire": "utf16",
+            "start": 0,
+            "end": 26
+          },
+          {
+            "name": "isCopied",
+            "wire": "bool",
+            "start": 26,
+            "end": 27
+          },
+          {
+            "name": "name",
+            "wire": "utf16",
+            "start": 27,
+            "end": 43
+          },
+          {
+            "name": "owner",
+            "wire": "reference",
+            "start": 43,
+            "end": 54
+          },
+          {
+            "name": "value",
+            "wire": "utf8",
+            "start": 54,
+            "end": 70
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 70,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "group",
+          "result": "equal",
+          "expected": "SharedGroup"
+        },
+        {
+          "field": "isCopied",
+          "result": "equal",
+          "expected": true
+        },
+        {
+          "field": "name",
+          "result": "equal",
+          "expected": "Shared"
+        },
+        {
+          "field": "owner",
+          "result": "equal",
+          "expected": {
+            "object_id": 298
+          }
+        },
+        {
+          "field": "value",
+          "result": "equal",
+          "expected": "component-31"
+        }
+      ],
+      "native_interface_id": "Xl::APIAttribute"
+    },
+    {
+      "segment": 0,
+      "object_id": 300,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 33074,
+        "PayloadOffset": 33089,
+        "EndOffset": 33165,
+        "ObjectId": 300,
+        "TypeCode": 354,
+        "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 33095,
+      "payload_length": 70,
+      "payload_sha256": "641c793fc3523dd2977368265738d7c0f2a802840fb8ecc55e509fb03bf62e16",
+      "candidate": {
+        "class_guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttribute",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "group": "SharedGroup",
+          "isCopied": true,
+          "name": "Second",
+          "owner": {
+            "object_id": 298
+          },
+          "value": "component-53"
+        },
+        "fields": [
+          {
+            "name": "group",
+            "wire": "utf16",
+            "start": 0,
+            "end": 26
+          },
+          {
+            "name": "isCopied",
+            "wire": "bool",
+            "start": 26,
+            "end": 27
+          },
+          {
+            "name": "name",
+            "wire": "utf16",
+            "start": 27,
+            "end": 43
+          },
+          {
+            "name": "owner",
+            "wire": "reference",
+            "start": 43,
+            "end": 54
+          },
+          {
+            "name": "value",
+            "wire": "utf8",
+            "start": 54,
+            "end": 70
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 70,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "group",
+          "result": "equal",
+          "expected": "SharedGroup"
+        },
+        {
+          "field": "isCopied",
+          "result": "equal",
+          "expected": true
+        },
+        {
+          "field": "name",
+          "result": "equal",
+          "expected": "Second"
+        },
+        {
+          "field": "owner",
+          "result": "equal",
+          "expected": {
+            "object_id": 298
+          }
+        },
+        {
+          "field": "value",
+          "result": "equal",
+          "expected": "component-53"
+        }
+      ],
+      "native_interface_id": "Xl::APIAttribute"
+    },
+    {
+      "segment": 0,
+      "object_id": 307,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 33708,
+        "PayloadOffset": 33723,
+        "EndOffset": 33803,
+        "ObjectId": 307,
+        "TypeCode": 332,
+        "ClassGuid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 33729,
+      "payload_length": 74,
+      "payload_sha256": "e5cfa31b572f4729b8d729c2608101a4e2cfe932acf8170018c22bf3f2574f0d",
+      "candidate": {
+        "class_guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+        "kind": "APIEntityAttributeOwner",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "candidate_own": {
+          "owningObjectPath": {
+            "object_id": 301
+          },
+          "owningObjectType": "adsk::fusion::BRepBody"
+        },
+        "candidate_base_APIAttributeOwner": {
+          "attributes": [
+            {
+              "object_id": 308
+            },
+            {
+              "object_id": 309
+            }
+          ],
+          "parent": {
+            "object_id": 297
+          }
+        },
+        "unresolved": [
+          "formal own/base split and field option/type declarations await retained schema evidence",
+          "nonnull owningObjectPath requires complete tracking path semantics"
+        ],
+        "fields": [
+          {
+            "name": "owningObjectPath",
+            "wire": "reference",
+            "start": 0,
+            "end": 11
+          },
+          {
+            "name": "owningObjectType",
+            "wire": "ascii",
+            "start": 11,
+            "end": 37
+          },
+          {
+            "name": "attributes",
+            "wire": "sequence<reference>",
+            "start": 37,
+            "end": 63
+          },
+          {
+            "name": "parent",
+            "wire": "reference",
+            "start": 63,
+            "end": 74
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 74,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "owningObjectPath",
+          "result": "equal",
+          "expected": {
+            "object_id": 301
+          }
+        },
+        {
+          "field": "owningObjectType",
+          "result": "equal",
+          "expected": "adsk::fusion::BRepBody"
+        },
+        {
+          "field": "attributes",
+          "result": "equal",
+          "expected": [
+            {
+              "object_id": 308
+            },
+            {
+              "object_id": 309
+            }
+          ]
+        },
+        {
+          "field": "parent",
+          "result": "equal",
+          "expected": {
+            "object_id": 297
+          }
+        }
+      ],
+      "native_interface_id": "Xl::APIEntityAttributeOwner"
+    },
+    {
+      "segment": 0,
+      "object_id": 308,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 33803,
+        "PayloadOffset": 33818,
+        "EndOffset": 33889,
+        "ObjectId": 308,
+        "TypeCode": 354,
+        "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 33824,
+      "payload_length": 65,
+      "payload_sha256": "0c11d1e6dc5c6f35c187e3e81586d30b3919a32e6ffd52ebedafcb5e7df8283d",
+      "candidate": {
+        "class_guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttribute",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "group": "SharedGroup",
+          "isCopied": true,
+          "name": "Shared",
+          "owner": {
+            "object_id": 307
+          },
+          "value": "body-31"
+        },
+        "fields": [
+          {
+            "name": "group",
+            "wire": "utf16",
+            "start": 0,
+            "end": 26
+          },
+          {
+            "name": "isCopied",
+            "wire": "bool",
+            "start": 26,
+            "end": 27
+          },
+          {
+            "name": "name",
+            "wire": "utf16",
+            "start": 27,
+            "end": 43
+          },
+          {
+            "name": "owner",
+            "wire": "reference",
+            "start": 43,
+            "end": 54
+          },
+          {
+            "name": "value",
+            "wire": "utf8",
+            "start": 54,
+            "end": 65
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 65,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "group",
+          "result": "equal",
+          "expected": "SharedGroup"
+        },
+        {
+          "field": "isCopied",
+          "result": "equal",
+          "expected": true
+        },
+        {
+          "field": "name",
+          "result": "equal",
+          "expected": "Shared"
+        },
+        {
+          "field": "owner",
+          "result": "equal",
+          "expected": {
+            "object_id": 307
+          }
+        },
+        {
+          "field": "value",
+          "result": "equal",
+          "expected": "body-31"
+        }
+      ],
+      "native_interface_id": "Xl::APIAttribute"
+    },
+    {
+      "segment": 0,
+      "object_id": 309,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 33889,
+        "PayloadOffset": 33904,
+        "EndOffset": 33975,
+        "ObjectId": 309,
+        "TypeCode": 354,
+        "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 33910,
+      "payload_length": 65,
+      "payload_sha256": "d641619ed5946da90796e2ccb4f863a76d97e98020ba73aab253c89338532b66",
+      "candidate": {
+        "class_guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttribute",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "group": "SharedGroup",
+          "isCopied": true,
+          "name": "Second",
+          "owner": {
+            "object_id": 307
+          },
+          "value": "body-53"
+        },
+        "fields": [
+          {
+            "name": "group",
+            "wire": "utf16",
+            "start": 0,
+            "end": 26
+          },
+          {
+            "name": "isCopied",
+            "wire": "bool",
+            "start": 26,
+            "end": 27
+          },
+          {
+            "name": "name",
+            "wire": "utf16",
+            "start": 27,
+            "end": 43
+          },
+          {
+            "name": "owner",
+            "wire": "reference",
+            "start": 43,
+            "end": 54
+          },
+          {
+            "name": "value",
+            "wire": "utf8",
+            "start": 54,
+            "end": 65
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 65,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "group",
+          "result": "equal",
+          "expected": "SharedGroup"
+        },
+        {
+          "field": "isCopied",
+          "result": "equal",
+          "expected": true
+        },
+        {
+          "field": "name",
+          "result": "equal",
+          "expected": "Second"
+        },
+        {
+          "field": "owner",
+          "result": "equal",
+          "expected": {
+            "object_id": 307
+          }
+        },
+        {
+          "field": "value",
+          "result": "equal",
+          "expected": "body-53"
+        }
+      ],
+      "native_interface_id": "Xl::APIAttribute"
+    },
+    {
+      "segment": 0,
+      "object_id": 310,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 33975,
+        "PayloadOffset": 33990,
+        "EndOffset": 34022,
+        "ObjectId": 310,
+        "TypeCode": 315,
+        "ClassGuid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 33996,
+      "payload_length": 26,
+      "payload_sha256": "c3f9cd36d493b4b964bb3850020c8ee03be074904e1310eee7d6736b48a3f823",
+      "candidate": {
+        "class_guid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttributes",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "owners": [
+            {
+              "object_id": 311
+            }
+          ],
+          "parent": {
+            "object_id": 258
+          }
+        },
+        "fields": [
+          {
+            "name": "owners",
+            "wire": "sequence<reference>",
+            "start": 0,
+            "end": 15
+          },
+          {
+            "name": "parent",
+            "wire": "reference",
+            "start": 15,
+            "end": 26
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 26,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "owners",
+          "result": "equal",
+          "expected": [
+            {
+              "object_id": 311
+            }
+          ]
+        },
+        {
+          "field": "parent",
+          "result": "equal",
+          "expected": {
+            "object_id": 258
+          }
+        }
+      ],
+      "native_interface_id": "Xl::APIAttributes"
+    },
+    {
+      "segment": 0,
+      "object_id": 311,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 34022,
+        "PayloadOffset": 34037,
+        "EndOffset": 34113,
+        "ObjectId": 311,
+        "TypeCode": 332,
+        "ClassGuid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 34043,
+      "payload_length": 70,
+      "payload_sha256": "428a213513aa5c76c6fd7d56a15c04fd08d70eb7943e4e834ce49f8240a2dc99",
+      "candidate": {
+        "class_guid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+        "kind": "APIEntityAttributeOwner",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "candidate_own": {
+          "owningObjectPath": null,
+          "owningObjectType": "adsk::fusion::ExtrudeFeature"
+        },
+        "candidate_base_APIAttributeOwner": {
+          "attributes": [
+            {
+              "object_id": 312
+            },
+            {
+              "object_id": 313
+            }
+          ],
+          "parent": {
+            "object_id": 310
+          }
+        },
+        "unresolved": [
+          "formal own/base split and field option/type declarations await retained schema evidence",
+          "nonnull owningObjectPath requires complete tracking path semantics"
+        ],
+        "fields": [
+          {
+            "name": "owningObjectPath",
+            "wire": "reference",
+            "start": 0,
+            "end": 1
+          },
+          {
+            "name": "owningObjectType",
+            "wire": "ascii",
+            "start": 1,
+            "end": 33
+          },
+          {
+            "name": "attributes",
+            "wire": "sequence<reference>",
+            "start": 33,
+            "end": 59
+          },
+          {
+            "name": "parent",
+            "wire": "reference",
+            "start": 59,
+            "end": 70
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 70,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "owningObjectPath",
+          "result": "equal",
+          "expected": null
+        },
+        {
+          "field": "owningObjectType",
+          "result": "equal",
+          "expected": "adsk::fusion::ExtrudeFeature"
+        },
+        {
+          "field": "attributes",
+          "result": "equal",
+          "expected": [
+            {
+              "object_id": 312
+            },
+            {
+              "object_id": 313
+            }
+          ]
+        },
+        {
+          "field": "parent",
+          "result": "equal",
+          "expected": {
+            "object_id": 310
+          }
+        }
+      ],
+      "native_interface_id": "Xl::APIEntityAttributeOwner"
+    },
+    {
+      "segment": 0,
+      "object_id": 312,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 34113,
+        "PayloadOffset": 34128,
+        "EndOffset": 34202,
+        "ObjectId": 312,
+        "TypeCode": 354,
+        "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 34134,
+      "payload_length": 68,
+      "payload_sha256": "6ca558a662918cdd4ccb0196be0685a132aeb1ba420b568d5497a6b84bfc61ee",
+      "candidate": {
+        "class_guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttribute",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "group": "SharedGroup",
+          "isCopied": true,
+          "name": "Shared",
+          "owner": {
+            "object_id": 311
+          },
+          "value": "feature-31"
+        },
+        "fields": [
+          {
+            "name": "group",
+            "wire": "utf16",
+            "start": 0,
+            "end": 26
+          },
+          {
+            "name": "isCopied",
+            "wire": "bool",
+            "start": 26,
+            "end": 27
+          },
+          {
+            "name": "name",
+            "wire": "utf16",
+            "start": 27,
+            "end": 43
+          },
+          {
+            "name": "owner",
+            "wire": "reference",
+            "start": 43,
+            "end": 54
+          },
+          {
+            "name": "value",
+            "wire": "utf8",
+            "start": 54,
+            "end": 68
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 68,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "group",
+          "result": "equal",
+          "expected": "SharedGroup"
+        },
+        {
+          "field": "isCopied",
+          "result": "equal",
+          "expected": true
+        },
+        {
+          "field": "name",
+          "result": "equal",
+          "expected": "Shared"
+        },
+        {
+          "field": "owner",
+          "result": "equal",
+          "expected": {
+            "object_id": 311
+          }
+        },
+        {
+          "field": "value",
+          "result": "equal",
+          "expected": "feature-31"
+        }
+      ],
+      "native_interface_id": "Xl::APIAttribute"
+    },
+    {
+      "segment": 0,
+      "object_id": 313,
+      "frame": {
+        "RootId": "",
+        "Subjects": null,
+        "Metadata": null
+      },
+      "physical_record_span": {
+        "StartOffset": 34202,
+        "PayloadOffset": 34217,
+        "EndOffset": 34291,
+        "ObjectId": 313,
+        "TypeCode": 354,
+        "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "ClassSpace": "EntityTracking",
+        "IsPrimary": true
+      },
+      "payload_bulk_start": 34223,
+      "payload_length": 68,
+      "payload_sha256": "112306e58ae2932b989e175633a2b22421b783ef0cc5ca3059699b04d4c8c8de",
+      "candidate": {
+        "class_guid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+        "kind": "APIAttribute",
+        "qualification": "candidate; discovery-derived; not production-qualified",
+        "own": {
+          "group": "SharedGroup",
+          "isCopied": true,
+          "name": "Second",
+          "owner": {
+            "object_id": 311
+          },
+          "value": "feature-53"
+        },
+        "fields": [
+          {
+            "name": "group",
+            "wire": "utf16",
+            "start": 0,
+            "end": 26
+          },
+          {
+            "name": "isCopied",
+            "wire": "bool",
+            "start": 26,
+            "end": 27
+          },
+          {
+            "name": "name",
+            "wire": "utf16",
+            "start": 27,
+            "end": 43
+          },
+          {
+            "name": "owner",
+            "wire": "reference",
+            "start": 43,
+            "end": 54
+          },
+          {
+            "name": "value",
+            "wire": "utf8",
+            "start": 54,
+            "end": 68
+          }
+        ]
+      },
+      "exact_reemit": true,
+      "typed_candidate_bytes": 68,
+      "unexplained_payload_bytes": 0,
+      "native_property_checks": [
+        {
+          "field": "group",
+          "result": "equal",
+          "expected": "SharedGroup"
+        },
+        {
+          "field": "isCopied",
+          "result": "equal",
+          "expected": true
+        },
+        {
+          "field": "name",
+          "result": "equal",
+          "expected": "Second"
+        },
+        {
+          "field": "owner",
+          "result": "equal",
+          "expected": {
+            "object_id": 311
+          }
+        },
+        {
+          "field": "value",
+          "result": "equal",
+          "expected": "feature-53"
+        }
+      ],
+      "native_interface_id": "Xl::APIAttribute"
+    }
+  ],
+  "unresolved_records": [
+    {
+      "segment": 0,
+      "object_id": 301,
+      "class_guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+      "unknown_payload_length": 15,
+      "sha256": "b086f684f5e4fa77e14d7df0cc558b0b2ba90974de375505c9d92081b1da77b3",
+      "unknown_payload_hex": "0000012e0100000000000000000000",
+      "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+    },
+    {
+      "segment": 0,
+      "object_id": 302,
+      "class_guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+      "unknown_payload_length": 22,
+      "sha256": "a60666c0b5d9961f7766ec75ec70bc3e9907312fb55dd2111272e96e54795313",
+      "unknown_payload_hex": "0132010000000000000000012f010000000000000000",
+      "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+    },
+    {
+      "segment": 0,
+      "object_id": 303,
+      "class_guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+      "unknown_payload_length": 100,
+      "sha256": "4632f395f43a21c4618eaaf3f0425356c81fa82a2f4e3c0532c8fac0c7c6bfe9",
+      "unknown_payload_hex": "24000000300030003000300030003000300030002d0030003000300030002d0030003000300030002d0030003000300030002d00300030003000300030003000300030003000300030003000000000000100000000000000013101000000000000000000",
+      "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+    }
+  ]
+}

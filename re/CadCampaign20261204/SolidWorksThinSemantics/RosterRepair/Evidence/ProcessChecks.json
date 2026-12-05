@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "geometry_sha256": "f4add6fd839fc7893489e1f6bfec25413b7cf7aed0e867a456ee7182bccf6e37",
+  "tests_sha256": "6f907abf3640146337b3088dafe580974c4285b8ca2b947d0925886b0ded42ef",
+  "legacy_integration": {
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/Convert/Solidworks/SketchDimensionRecords",
+      "tests/Convert/Solidworks/Core",
+      "-q",
+      "--tb=short"
+    ],
+    "passed": 315,
+    "skipped": 54,
+    "duration_seconds": 44.44,
+    "skips": "existing optional missing single-feature/multi-feature/random assembly corpus cases; full skip inventory retained in execution transcript",
+    "source_binding": "production Geometry.py unchanged throughout; tests later received only explicit unused-result assignment",
+    "skipped_by_module": {
+      "SolidworksAdapterTests.py": 8,
+      "SolidworksDecoderTests.py": 43,
+      "SolidworksDisplayTests.py": 2,
+      "SolidworksReadTests.py": 1
+    }
+  },
+  "extent_and_body_compatibility": {
+    "command": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-m",
+      "pytest",
+      "tests/Convert/Integration/Solidworks",
+      "tests/Convert/Geometry/BrepCarriers/SolidworksCarrierTests.py",
+      "-q",
+      "--tb=short"
+    ],
+    "passed": 28,
+    "skipped": 0,
+    "duration_seconds": 8.75
+  },
+  "full_thin_archive_process": {
+    "command": [
+      ".venv/bin/python",
+      "-u",
+      "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/VerifyRosterRepair.py",
+      "--reader-root",
+      "ACCEPTED_BASE_WITH_GEOMETRY_OVERLAY",
+      "--evidence-root",
+      "ORIGINAL_PRIVATE_NATIVE_EVIDENCE",
+      "--output",
+      "NEW_EXTERNAL_DIRECTORY",
+      "--workers",
+      "4"
+    ],
+    "archives": 40,
+    "full_read_repeats": 40,
+    "native_scalar_and_geometry_agreements": 200,
+    "native_axis_roster_binding_agreements": 40,
+    "mismatches": 0,
+    "full_profile_refusals_retained": 40,
+    "source_binding": "complete4764-file source inventory checked before and after; de83 plus Geometry.py only"
+  },
+  "formatting": {
+    "black": "passed2files"
+  },
+  "steering": "passed2files",
+  "mypy": "final passed2sourcefiles",
+  "pyright": {
+    "final_errors": 0,
+    "final_warnings": 0,
+    "final_informations": 0,
+    "existing_configuration_notices": [
+      "reportImplicitAbstractClass",
+      "reportIncompleteStubValue",
+      "reportUnsafeMultipleInheritance"
+    ],
+    "repair_history": "initial test unused-call-result diagnostic corrected by explicit discarded return; final type check and both archive guards reran successfully"
+  },
+  "fully_decoded_features": 0,
+  "native_output_acceptance": "not_established",
+  "final_guard_rerun": {
+    "passed": 2,
+    "duration_seconds": 1.02,
+    "command": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-m",
+      "pytest",
+      "tests/Convert/Solidworks/SketchDimensionRecords/LineRosterGuardTests.py",
+      "-q",
+      "--tb=short"
+    ]
+  }
+}

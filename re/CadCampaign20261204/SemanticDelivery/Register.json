@@ -1,0 +1,69 @@
+{
+  "AcceptedOffsetPaths": 67,
+  "AcceptedOffsetSource": "b6ae99f727f6bf0bdb66f4f9d0f8e508a69c6d2c",
+  "AcceptedSemanticSource": "ccf371266543a1f7affaac94a381a3b0646a79a3",
+  "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "BaseRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "Blocker": "root repair commit/publication and current-head CI/configured reviews pending",
+  "Branch": "feat/cad-semantic-decoding-20261204",
+  "CompletedFeatures": 0,
+  "CurrentCandidateCorpus": "postcommit generator verified18 committed original control blobs",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/476",
+  "Dependencies": [
+    "CadCampaign20261204"
+  ],
+  "Exit": "exact accepted source/data closure on fresh main; current committed-candidate input linkage; real SDK/CLI/negative/policy checks; root review/commit/publication",
+  "ExternalResource": "None; no CAD/native dispatch authorized",
+  "Full18Replay": {
+    "artifact_index_sha256": "90e236460e52953f16375dd71eb1722c4e8add3539bde0c730710dbba27782d9",
+    "counts": {
+      "assets": 18,
+      "decoded": 18,
+      "partial": 16,
+      "reader_error": 0,
+      "rejected": 0,
+      "strict": 2
+    },
+    "evidence": "re/CadCampaign20261204/SemanticDelivery/Evidence/PostcommitB6ee/ArtifactIndex.json",
+    "sdk_sources_sha256": "92630d29f07fda4dc3b48349b45b4704a5cf5ad07c1bd0a5e9eef0c4e6a41b6b"
+  },
+  "HistoricalPrecommitAssembly": "SourceAssembly.json and Evidence/PrecommitChecks.json retain original304-test stage; current repair is separately indexed under Evidence/SourceRepair",
+  "Id": "CadCampaignSemanticDelivery",
+  "MaterializedPartitions": [
+    "semantic_solidworks",
+    "semantic_fusion",
+    "semantic_shared"
+  ],
+  "MaterializedPaths": 763,
+  "Name": "Measured semantic readers and decoded data PR integration",
+  "NativeCalls": 0,
+  "OffsetCandidate": "accepted20-source dedicated bound offset plane; imported exact accepted source/evidence roster",
+  "Owner": "jdharcourt",
+  "Phase": "PR476_source_repairs_ready_for_root_commit",
+  "Policy": "171 source/test paths pass Black Pyright Mypy and exact existing CI-baseline steering",
+  "PostcommitCliChecks": 3,
+  "RegistryCompatibility": "14passed; exact4explicit admitted types added; exhaustiveequalities retained",
+  "Runner": "OpenAI",
+  "Scope": "Exact three semantic partitions, acceptedHoleccf plus root-approvedOffsetwhenavailable; fresh-main integration and source-bound reader/CLI proof",
+  "SdkChecks": 318,
+  "Source": "re/CadCampaign20261204/SemanticDelivery/Register.json",
+  "SourceAssembly": "re/CadCampaign20261204/SemanticDelivery/SourceAssembly.json",
+  "SourceAssemblySha256": "50c402f5f3ed516f384fbbac4d0bfe21c7c1c23a027c2672ba521bd4a17d3ae3",
+  "SourceDirectoryCounts": {
+    "Dimensions": 14,
+    "Features": 31,
+    "SolidWorksCore": 32
+  },
+  "SourcePartitionManifestSha256": "c0ddd1cf75ce28be9b4290a9a620bb47ce638891474065436e8a8db6ab53a22d",
+  "SourceReceiptMutation": false,
+  "SourceRepair": "re/CadCampaign20261204/SemanticDelivery/Evidence/SourceRepair/CurrentLayout.json",
+  "SourceRepairCliChecks": 3,
+  "SourceRepairFull18": "all18rawdecodedJSON documents byte-identical;2strict16partial;actualnewsourcehash separatelyattested",
+  "SourceRepairIndex": "re/CadCampaign20261204/SemanticDelivery/Evidence/SourceRepair/ArtifactIndex.json",
+  "SourceRepairIndexSha256": "0ba84938668234a4cdafdaa9fd9f3d0624680b1433b6cb673c6374c9b7a3e1ae",
+  "SourceRepairSha256": "6afb446416f868c35d234772e6e49000f2529c762358b6cad8b39ca09c531c9d",
+  "SourceRepairTests": 318,
+  "Status": "active",
+  "VerifiedSemanticRevision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+  "Worktree": "/private/tmp/KitCadSemanticDelivery20261204"
+}

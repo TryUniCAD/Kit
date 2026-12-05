@@ -1,0 +1,13 @@
+{
+  "native_acceptance": false,
+  "report_sha256": "267570950b9b8eb656c349e5bce29a3b271f1d227c1d69be54674619dca68e12",
+  "research_tool_pins": {
+    "../SolidWorksCutSemantics/Verify.py": "fc1173d7722900099a87743fcba348de5d043f97202d9c3c3c0fb264ebe84ed5",
+    "InspectRectangle.py": "8996f6048be6944a03122a45dd6068b8c670c123743d9c1cf44fa74958517b7c",
+    "ProcessChecks.py": "f4b32cf76ae788e9ebfe9c4da22d33b25271294476ee0cc948ecaecdd78a6e66",
+    "RankConstraints.py": "f6f10523faee99d3032361ccae473c288e36703c7194c6346ed6104cf9209b0f",
+    "Verify.py": "8aceff9426c98b37ff2ba0354e3fa43ac290edd62243b43e7c95c16dfd0bf273"
+  },
+  "tool_sha256": "8aceff9426c98b37ff2ba0354e3fa43ac290edd62243b43e7c95c16dfd0bf273",
+  "truth_sha256": "b5cefd6d09c6a18d1f47b251070ed52d3229cdc3b83498a7358b3bb426c98615"
+}

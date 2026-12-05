@@ -1,0 +1,197 @@
+{
+  "frame_xform_sha256": "13051666781be88c070757bd34b36c33ece596ae28b85e23b1cd321dec9a409c",
+  "full_document_json_egress": false,
+  "fully_decoded_features": 0,
+  "inspector_sha256": "c2ff342703388019340f1c931184f2d76a9d567d7cdf4839ff12f4a429d7b658",
+  "native_calls": 0,
+  "neutral_units": "mm",
+  "owners_sha256": "7d7c32a925b2e210f5da59eebddb4e135d4a2d0b43e5e2839443108355c2b633",
+  "pilot_sha256": "389eb0fb6778019dd4041c5fd42d9f12ecf80bbef90daabbb8febb03245bff20",
+  "production_edits": 0,
+  "raw_cad_egress": false,
+  "samples": [
+    {
+      "checks": {
+        "complete_inverse_structure_equal": true,
+        "complete_inverse_values_equal": true,
+        "live_parameter_matches_native": true,
+        "native_all_twelve_coordinates_equal": true,
+        "neutral_all_twelve_coordinates_equal": true,
+        "source_normal_matches_parent_normal": true,
+        "source_root_matches_metre_origin": true
+      },
+      "derived_world_frame_mm": {
+        "origin": [
+          0.0,
+          0.0,
+          15.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "z_axis": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "expected_inverse_world_to_plane_metres": {
+        "f58": 0.0,
+        "f60": 0.0,
+        "f68": -0.015,
+        "f70": 1.0,
+        "f78": 0,
+        "has_matrix": 0
+      },
+      "file": "A.SLDPRT",
+      "live_offset_metres": 0.015,
+      "parent_axis": 3,
+      "parent_persistent_identity": 2,
+      "sign_flags_physically_interpreted": false,
+      "source_raw_domain": {
+        "f50": 0,
+        "f54": 1,
+        "f58": 2,
+        "f5c": 5,
+        "f60": 0,
+        "f64": 0,
+        "fa0": 0,
+        "fa4": 1,
+        "fb4": 0,
+        "has_fa8": 0,
+        "old_e5": 0
+      },
+      "source_sha256": "74b6c008d945db24c6e299cc1412ccf16ac14774bc999d9f6735070d1d3efffe"
+    },
+    {
+      "checks": {
+        "complete_inverse_structure_equal": true,
+        "complete_inverse_values_equal": true,
+        "live_parameter_matches_native": true,
+        "native_all_twelve_coordinates_equal": true,
+        "neutral_all_twelve_coordinates_equal": true,
+        "source_normal_matches_parent_normal": true,
+        "source_root_matches_metre_origin": true
+      },
+      "derived_world_frame_mm": {
+        "origin": [
+          0.0,
+          0.0,
+          18.000000000000004
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "z_axis": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "expected_inverse_world_to_plane_metres": {
+        "f58": 0.0,
+        "f60": 0.0,
+        "f68": -0.018000000000000002,
+        "f70": 1.0,
+        "f78": 0,
+        "has_matrix": 0
+      },
+      "file": "E.SLDPRT",
+      "live_offset_metres": 0.018000000000000002,
+      "parent_axis": 3,
+      "parent_persistent_identity": 2,
+      "sign_flags_physically_interpreted": false,
+      "source_raw_domain": {
+        "f50": 0,
+        "f54": 1,
+        "f58": 2,
+        "f5c": 5,
+        "f60": 0,
+        "f64": 0,
+        "fa0": 0,
+        "fa4": 1,
+        "fb4": 0,
+        "has_fa8": 0,
+        "old_e5": 0
+      },
+      "source_sha256": "2847dd23847bdc22fb7f9c0a33e00f60bae5921ea81303dd0e0665f709733c66"
+    },
+    {
+      "checks": {
+        "complete_inverse_structure_equal": true,
+        "complete_inverse_values_equal": true,
+        "live_parameter_matches_native": true,
+        "native_all_twelve_coordinates_equal": true,
+        "neutral_all_twelve_coordinates_equal": true,
+        "source_normal_matches_parent_normal": true,
+        "source_root_matches_metre_origin": true
+      },
+      "derived_world_frame_mm": {
+        "origin": [
+          0.0,
+          0.0,
+          15.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "z_axis": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "expected_inverse_world_to_plane_metres": {
+        "f58": 0.0,
+        "f60": 0.0,
+        "f68": -0.015,
+        "f70": 1.0,
+        "f78": 0,
+        "has_matrix": 0
+      },
+      "file": "B.SLDPRT",
+      "live_offset_metres": 0.015,
+      "parent_axis": 3,
+      "parent_persistent_identity": 2,
+      "sign_flags_physically_interpreted": false,
+      "source_raw_domain": {
+        "f50": 0,
+        "f54": 1,
+        "f58": 2,
+        "f5c": 5,
+        "f60": 0,
+        "f64": 0,
+        "fa0": 0,
+        "fa4": 1,
+        "fb4": 0,
+        "has_fa8": 0,
+        "old_e5": 0
+      },
+      "source_sha256": "85f9c5e5559e6300705f028f0a926befac2671a5b8c0f715c5784e26ef57cf83"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "positive_original_A_E_B_only",
+  "source_units": "m"
+}

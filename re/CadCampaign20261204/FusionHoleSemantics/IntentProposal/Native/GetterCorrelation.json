@@ -1,0 +1,1597 @@
+{
+  "api_sources_sha256": "db7a384d008310effd43dd1c9ab91fce8d60f6f671f4b9e46620cbd249824419",
+  "both_unchanged_controls_verified": true,
+  "canonical_control_verifier_sha256": "39965c05a906f111fcceb8b32d281a146827ebf6195077e938faa057b78886be",
+  "checks": [
+    {
+      "actual": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "equal": true,
+      "expected": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "field": "input_sha256",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "complete",
+      "equal": true,
+      "expected": "complete",
+      "field": "stage_complete",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        3,
+        2,
+        3
+      ],
+      "equal": true,
+      "expected": [
+        3,
+        2,
+        3
+      ],
+      "field": "timeline_markers",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "adsk::fusion::PointHolePositionDefinition",
+      "equal": true,
+      "expected": "adsk::fusion::PointHolePositionDefinition",
+      "field": "after.position_definition_object_type",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "adsk::core::Point3D",
+      "equal": true,
+      "expected": "adsk::core::Point3D",
+      "field": "after.point_object_type",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "after.point_is_point3d",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "after.point_is_brep_vertex",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "adsk::fusion::BRepFace",
+      "equal": true,
+      "expected": "adsk::fusion::BRepFace",
+      "field": "after.planar_entity_object_type",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "after.support_face_is_param_reversed",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "equal": true,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "after.point_mm",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "equal": true,
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "after.outward_normal",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "after.plane_incidence_within_1e8mm",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "adsk::fusion::PointHolePositionDefinition",
+      "equal": true,
+      "expected": "adsk::fusion::PointHolePositionDefinition",
+      "field": "before.position_definition_object_type",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "adsk::core::Point3D",
+      "equal": true,
+      "expected": "adsk::core::Point3D",
+      "field": "before.point_object_type",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.point_is_point3d",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "before.point_is_brep_vertex",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "adsk::fusion::BRepFace",
+      "equal": true,
+      "expected": "adsk::fusion::BRepFace",
+      "field": "before.planar_entity_object_type",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "before.support_face_is_param_reversed",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "equal": true,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "before.point_mm",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "equal": true,
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "before.outward_normal",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.plane_incidence_within_1e8mm",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "default_direction",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "equal": true,
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "field": "physical_direction",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "equal": true,
+      "expected": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "field": "physical_direction_opposes_support",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "equal": true,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "physical_position_mm",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        4,
+        5
+      ],
+      "equal": true,
+      "expected": [
+        4,
+        5
+      ],
+      "field": "support_perimeter_before_after",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": 1,
+      "equal": true,
+      "expected": 1,
+      "field": "before.participant_count",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.support_body_matches_participant",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.support_body_matches_seed",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": 1,
+      "equal": true,
+      "expected": 1,
+      "field": "before.support_face_matches_seed_end_count",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": 0,
+      "equal": true,
+      "expected": 0,
+      "field": "before.support_face_matches_seed_start_count",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": [
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            0.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            0.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            20.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            40.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ]
+      ],
+      "equal": true,
+      "expected": [
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            0.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            0.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            20.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            40.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ]
+      ],
+      "field": "source_perimeter_incidence",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "d8",
+      "equal": true,
+      "expected": "d8",
+      "field": "diameter.name",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "mm",
+      "equal": true,
+      "expected": "mm",
+      "field": "diameter.unit",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "diameter_mm",
+      "equal": true,
+      "expected": "diameter_mm",
+      "field": "diameter.expression",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": 0.6000000000000001,
+      "equal": true,
+      "expected": 0.6000000000000001,
+      "field": "diameter.value_internal",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "d7",
+      "equal": true,
+      "expected": "d7",
+      "field": "depth.name",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "mm",
+      "equal": true,
+      "expected": "mm",
+      "field": "depth.unit",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "hole_depth_mm",
+      "equal": true,
+      "expected": "hole_depth_mm",
+      "field": "depth.expression",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": 0.5,
+      "equal": true,
+      "expected": 0.5,
+      "field": "depth.value_internal",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "d9",
+      "equal": true,
+      "expected": "d9",
+      "field": "tip_angle.name",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "deg",
+      "equal": true,
+      "expected": "deg",
+      "field": "tip_angle.unit",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "180 deg",
+      "equal": true,
+      "expected": "180 deg",
+      "field": "tip_angle.expression",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": 3.141592653589793,
+      "equal": true,
+      "expected": 3.141592653589793,
+      "field": "tip_angle.value_internal",
+      "file": "HoleBaseline.f3d"
+    },
+    {
+      "actual": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "equal": true,
+      "expected": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "field": "input_sha256",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "complete",
+      "equal": true,
+      "expected": "complete",
+      "field": "stage_complete",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        3,
+        2,
+        3
+      ],
+      "equal": true,
+      "expected": [
+        3,
+        2,
+        3
+      ],
+      "field": "timeline_markers",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "adsk::fusion::PointHolePositionDefinition",
+      "equal": true,
+      "expected": "adsk::fusion::PointHolePositionDefinition",
+      "field": "after.position_definition_object_type",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "adsk::core::Point3D",
+      "equal": true,
+      "expected": "adsk::core::Point3D",
+      "field": "after.point_object_type",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "after.point_is_point3d",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "after.point_is_brep_vertex",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "adsk::fusion::BRepFace",
+      "equal": true,
+      "expected": "adsk::fusion::BRepFace",
+      "field": "after.planar_entity_object_type",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "after.support_face_is_param_reversed",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "equal": true,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "after.point_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "equal": true,
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "after.outward_normal",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "after.plane_incidence_within_1e8mm",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "adsk::fusion::PointHolePositionDefinition",
+      "equal": true,
+      "expected": "adsk::fusion::PointHolePositionDefinition",
+      "field": "before.position_definition_object_type",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "adsk::core::Point3D",
+      "equal": true,
+      "expected": "adsk::core::Point3D",
+      "field": "before.point_object_type",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.point_is_point3d",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "before.point_is_brep_vertex",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "adsk::fusion::BRepFace",
+      "equal": true,
+      "expected": "adsk::fusion::BRepFace",
+      "field": "before.planar_entity_object_type",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "before.support_face_is_param_reversed",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "equal": true,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "before.point_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "equal": true,
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "before.outward_normal",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.plane_incidence_within_1e8mm",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "default_direction",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "equal": true,
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "field": "physical_direction",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "equal": true,
+      "expected": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "field": "physical_direction_opposes_support",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "equal": true,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "physical_position_mm",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        4,
+        5
+      ],
+      "equal": true,
+      "expected": [
+        4,
+        5
+      ],
+      "field": "support_perimeter_before_after",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": 1,
+      "equal": true,
+      "expected": 1,
+      "field": "before.participant_count",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.support_body_matches_participant",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.support_body_matches_seed",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": 1,
+      "equal": true,
+      "expected": 1,
+      "field": "before.support_face_matches_seed_end_count",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": 0,
+      "equal": true,
+      "expected": 0,
+      "field": "before.support_face_matches_seed_start_count",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": [
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            0.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            0.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            20.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            40.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ]
+      ],
+      "equal": true,
+      "expected": [
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            0.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            0.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            20.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            40.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ]
+      ],
+      "field": "source_perimeter_incidence",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "d8",
+      "equal": true,
+      "expected": "d8",
+      "field": "diameter.name",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "mm",
+      "equal": true,
+      "expected": "mm",
+      "field": "diameter.unit",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "diameter_mm",
+      "equal": true,
+      "expected": "diameter_mm",
+      "field": "diameter.expression",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": 0.8,
+      "equal": true,
+      "expected": 0.8,
+      "field": "diameter.value_internal",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "d7",
+      "equal": true,
+      "expected": "d7",
+      "field": "depth.name",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "mm",
+      "equal": true,
+      "expected": "mm",
+      "field": "depth.unit",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "hole_depth_mm",
+      "equal": true,
+      "expected": "hole_depth_mm",
+      "field": "depth.expression",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": 0.5,
+      "equal": true,
+      "expected": 0.5,
+      "field": "depth.value_internal",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "d9",
+      "equal": true,
+      "expected": "d9",
+      "field": "tip_angle.name",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "deg",
+      "equal": true,
+      "expected": "deg",
+      "field": "tip_angle.unit",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "180 deg",
+      "equal": true,
+      "expected": "180 deg",
+      "field": "tip_angle.expression",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": 3.141592653589793,
+      "equal": true,
+      "expected": 3.141592653589793,
+      "field": "tip_angle.value_internal",
+      "file": "HoleSimpleEditDiameterMm.f3d"
+    },
+    {
+      "actual": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "equal": true,
+      "expected": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "field": "input_sha256",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "complete",
+      "equal": true,
+      "expected": "complete",
+      "field": "stage_complete",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        3,
+        2,
+        3
+      ],
+      "equal": true,
+      "expected": [
+        3,
+        2,
+        3
+      ],
+      "field": "timeline_markers",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "adsk::fusion::PointHolePositionDefinition",
+      "equal": true,
+      "expected": "adsk::fusion::PointHolePositionDefinition",
+      "field": "after.position_definition_object_type",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "adsk::core::Point3D",
+      "equal": true,
+      "expected": "adsk::core::Point3D",
+      "field": "after.point_object_type",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "after.point_is_point3d",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "after.point_is_brep_vertex",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "adsk::fusion::BRepFace",
+      "equal": true,
+      "expected": "adsk::fusion::BRepFace",
+      "field": "after.planar_entity_object_type",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "after.support_face_is_param_reversed",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "equal": true,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "after.point_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "equal": true,
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "after.outward_normal",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "after.plane_incidence_within_1e8mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "adsk::fusion::PointHolePositionDefinition",
+      "equal": true,
+      "expected": "adsk::fusion::PointHolePositionDefinition",
+      "field": "before.position_definition_object_type",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "adsk::core::Point3D",
+      "equal": true,
+      "expected": "adsk::core::Point3D",
+      "field": "before.point_object_type",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.point_is_point3d",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "before.point_is_brep_vertex",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "adsk::fusion::BRepFace",
+      "equal": true,
+      "expected": "adsk::fusion::BRepFace",
+      "field": "before.planar_entity_object_type",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": false,
+      "equal": true,
+      "expected": false,
+      "field": "before.support_face_is_param_reversed",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "equal": true,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "before.point_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "equal": true,
+      "expected": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "field": "before.outward_normal",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.plane_incidence_within_1e8mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "default_direction",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "equal": true,
+      "expected": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "field": "physical_direction",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "equal": true,
+      "expected": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "field": "physical_direction_opposes_support",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "equal": true,
+      "expected": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "field": "physical_position_mm",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        4,
+        5
+      ],
+      "equal": true,
+      "expected": [
+        4,
+        5
+      ],
+      "field": "support_perimeter_before_after",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": 1,
+      "equal": true,
+      "expected": 1,
+      "field": "before.participant_count",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.support_body_matches_participant",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": true,
+      "equal": true,
+      "expected": true,
+      "field": "before.support_body_matches_seed",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": 1,
+      "equal": true,
+      "expected": 1,
+      "field": "before.support_face_matches_seed_end_count",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": 0,
+      "equal": true,
+      "expected": 0,
+      "field": "before.support_face_matches_seed_start_count",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": [
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            0.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            0.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            20.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            40.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ]
+      ],
+      "equal": true,
+      "expected": [
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            0.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            0.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            20.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            40.0,
+            0.0,
+            10.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ]
+      ],
+      "field": "source_perimeter_incidence",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "d8",
+      "equal": true,
+      "expected": "d8",
+      "field": "diameter.name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "mm",
+      "equal": true,
+      "expected": "mm",
+      "field": "diameter.unit",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "diameter_mm",
+      "equal": true,
+      "expected": "diameter_mm",
+      "field": "diameter.expression",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": 0.6000000000000001,
+      "equal": true,
+      "expected": 0.6000000000000001,
+      "field": "diameter.value_internal",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "d7",
+      "equal": true,
+      "expected": "d7",
+      "field": "depth.name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "mm",
+      "equal": true,
+      "expected": "mm",
+      "field": "depth.unit",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "hole_depth_mm",
+      "equal": true,
+      "expected": "hole_depth_mm",
+      "field": "depth.expression",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": 0.525,
+      "equal": true,
+      "expected": 0.525,
+      "field": "depth.value_internal",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "d9",
+      "equal": true,
+      "expected": "d9",
+      "field": "tip_angle.name",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "deg",
+      "equal": true,
+      "expected": "deg",
+      "field": "tip_angle.unit",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": "180 deg",
+      "equal": true,
+      "expected": "180 deg",
+      "field": "tip_angle.expression",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    },
+    {
+      "actual": 3.141592653589793,
+      "equal": true,
+      "expected": 3.141592653589793,
+      "field": "tip_angle.value_internal",
+      "file": "HoleSimpleEditHoleDepthMm.f3d"
+    }
+  ],
+  "comparison_groups": 132,
+  "completed_features": 0,
+  "facts": [
+    {
+      "actual_api_plane_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "end_condition": "blind",
+      "file": "HoleBaseline.f3d",
+      "full_native_feature_qualified": false,
+      "native_extent_type": "adsk::fusion::DistanceExtentDefinition",
+      "physical_drilling_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "point_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "position_mode": "non_associative_point",
+      "raw_depth_internal_cm": 0.5,
+      "raw_diameter_internal_cm": 0.6000000000000001,
+      "raw_tip_radians": 3.141592653589793,
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "source_support_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "stored_plane_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "support_edges_before_after": [
+        4,
+        5
+      ],
+      "support_identity": "actual predecessor end face of sole source/participant body, resolved by API entity identity at correct marker; matched to independently closed saved recipe"
+    },
+    {
+      "actual_api_plane_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "end_condition": "blind",
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "full_native_feature_qualified": false,
+      "native_extent_type": "adsk::fusion::DistanceExtentDefinition",
+      "physical_drilling_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "point_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "position_mode": "non_associative_point",
+      "raw_depth_internal_cm": 0.5,
+      "raw_diameter_internal_cm": 0.8,
+      "raw_tip_radians": 3.141592653589793,
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "source_support_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "stored_plane_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "support_edges_before_after": [
+        4,
+        5
+      ],
+      "support_identity": "actual predecessor end face of sole source/participant body, resolved by API entity identity at correct marker; matched to independently closed saved recipe"
+    },
+    {
+      "actual_api_plane_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "end_condition": "blind",
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "full_native_feature_qualified": false,
+      "native_extent_type": "adsk::fusion::DistanceExtentDefinition",
+      "physical_drilling_direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "point_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "position_mode": "non_associative_point",
+      "raw_depth_internal_cm": 0.525,
+      "raw_diameter_internal_cm": 0.6000000000000001,
+      "raw_tip_radians": 3.141592653589793,
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "source_support_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "stored_plane_origin_mm": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "support_edges_before_after": [
+        4,
+        5
+      ],
+      "support_identity": "actual predecessor end face of sole source/participant body, resolved by API entity identity at correct marker; matched to independently closed saved recipe"
+    }
+  ],
+  "native_dispatch_by_this_worker": false,
+  "native_process": {
+    "pid": 6284,
+    "start_unix_seconds": 1796418210.4023952
+  },
+  "old96_group_report_sha256": "b272db0121e90244fd4eb64c0a612bf4902831111f7e60520fd8d32bdfdb3a38",
+  "original_saved_cad_published": false,
+  "raw_receipt_sha256": "db659371409591a51a0c17c7a11685a863168af47e4a2fafd4c7932d6856329e",
+  "raw_report_sha256": "852efd843cd4b8d5e189660fefafcec048fef6e4935c0602bebe2255c3463a66",
+  "root_native_job_id": "227c32e6e04b626e83acf95a47939a09",
+  "schema": 1,
+  "script_sha256": "0210d4a7eb4f64bdbb9ad780a457ce2d6ef17290803c8a4ce0194806c8160566",
+  "source_inputs": {
+    "HoleBaseline.f3d": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+    "HoleSimpleEditDiameterMm.f3d": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+    "HoleSimpleEditHoleDepthMm.f3d": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68"
+  },
+  "source_pins": {
+    "re/automation/CaptureTools/Catalogue/Fusion/VerifyReport.py": "39965c05a906f111fcceb8b32d281a146827ebf6195077e938faa057b78886be",
+    "re/automation/PairedCaptures/FusionBindings.py": "bac7b4426fba087cce738e816871b9419c4adecad6c88c9470d9a6d4b0f3e3d9",
+    "re/automation/PairedCaptures/FusionCapture.py": "afb47d9939aad5892c770ba127e50633cc78349a815849121a8ae66533a3771e",
+    "re/automation/PairedCaptures/FusionFreshProcess.py": "4238a34afd4812a708281fd6865d62d24bc0a3a357595aeeee1eda3feaedcc87"
+  },
+  "stage": "independently checked root-owned getter facts; no production/strict/BRep qualification",
+  "tool_sha256": "6504a60f9fe6791242c4b23325a6ddc6ffaaa00d817581a7cbd58358e5f1d900",
+  "unqualified": [
+    "other positioning/flip/inside/termination/tip domains",
+    "wholegraph/auxiliary and periodic vertex opcode2",
+    "ACT tails",
+    "heldouts",
+    "native generation and conversion acceptance"
+  ],
+  "wrapper_contains_exact_authored_probe": true,
+  "wrapper_published": false,
+  "wrapper_sha256": "36be85f38ea0d9a0b317f20450ad2dc8e9da778bb9765b40dafd629a7d0d9edc"
+}

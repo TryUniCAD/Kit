@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 1543,
+      "path": "Documentation/Changes/Fusion/Reading/FusionSelectionTopologyCorrelation.md",
+      "sha256": "3bf66fa3fcfa76b74213b0ac9f099dedb3907c3cde3be0b8c4a798330a693d4a"
+    },
+    {
+      "bytes": 1848,
+      "path": "Documentation/Gotchas/Conversion/Fusion/Features/RecipeSelectionNeedsInputStateOwnership.md",
+      "sha256": "c1df4045cc5ab13580fe0ba0fc147d1173623c082830ea323656dec34e207c29"
+    },
+    {
+      "bytes": 1933,
+      "path": "re/CadCampaign20261204/FusionSelectionSemantics/Evidence/ProcessChecks.json",
+      "sha256": "1a394fd7e83fcf4c96494919a7d8908bc9a962f993c65417694b6fef3811a8fb"
+    },
+    {
+      "bytes": 500,
+      "path": "re/CadCampaign20261204/FusionSelectionSemantics/Evidence/Receipt.json",
+      "sha256": "22a76b1b472e399b7365250211b0720d1a05c5def0d7230b32763c8dfa7df454"
+    },
+    {
+      "bytes": 110779,
+      "path": "re/CadCampaign20261204/FusionSelectionSemantics/Evidence/Report.json",
+      "sha256": "5bc39a31b83578e50cd1a9fc29f9e09483e0fd8d3e1e1248341c859906654b5b"
+    },
+    {
+      "bytes": 364452,
+      "path": "re/CadCampaign20261204/FusionSelectionSemantics/Evidence/SourcePins.json",
+      "sha256": "6783513b3e3e64d09901ecaccb2ce73057a34e9c4f7a3e55eb43df3e76b06c4f"
+    },
+    {
+      "bytes": 4419,
+      "path": "re/CadCampaign20261204/FusionSelectionSemantics/ProcessChecks.py",
+      "sha256": "bc961f602fbd6e42f27ce491c5f8170d62e2c71d9d517dd8c9b27c1ce14e8b12"
+    },
+    {
+      "bytes": 8134,
+      "path": "re/CadCampaign20261204/FusionSelectionSemantics/README.md",
+      "sha256": "17fb30b96fe77b6f8bdcf921b697c1185abc504fdf6e4282b52191c4bb58a5ac"
+    },
+    {
+      "bytes": 24366,
+      "path": "re/CadCampaign20261204/FusionSelectionSemantics/ResolveSelection.py",
+      "sha256": "2aba7e9b4e14f04a298025f1788dc4f737287c6960a828be158952ebb7c51581"
+    },
+    {
+      "bytes": 15324,
+      "path": "re/CadCampaign20261204/FusionSelectionSemantics/Verify.py",
+      "sha256": "39cf05a79f57c0e9f27b6c4536e7d0c7fdf6b51d736a3f9765d9d4cbf98129f7"
+    }
+  ],
+  "fully_decoded_features": 0,
+  "native_calls": 0,
+  "owner": "/root/sw_semantic_correlate",
+  "raw_cad_published": false,
+  "schema": 1,
+  "scope": "five Fusion selected-input topology maps; research only"
+}

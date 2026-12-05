@@ -1,3 +1,9 @@
+from interchange.Features.Move.FeatureBoundMove import BoundMove
+from interchange.Features.Thin.FeatureThinExt import ThinExtrude
+from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
+from interchange.document.Validation.OffsetPlaneValidate import GetOffsetErrors
+from interchange.document.Validation.ThinDefErrors import GetThinErrors
+from interchange.Features.Move.MoveValues import GetMoveValues
 from interchange.document.Validation.BoundDefErrors import GetBoundErrors
 from interchange.Features.Distance.DistanceCut import DistanceCut
 from interchange.document.Validation.GetDistanceErrs import GetDistanceErrs
@@ -54,6 +60,16 @@ def GetDefErrors(
     AxisView: AxisConfigView | None = None,
 ) -> tuple[str, ...]:
     Definition = StepValue.definition
+    if isinstance(Definition, OffsetPlane):
+        return GetOffsetErrors(StepValue, Definition, Params, Frames)
+    if isinstance(Definition, ThinExtrude):
+        return GetThinErrors(StepValue, Definition, Params, Sketches, Frames)
+    if isinstance(Definition, BoundMove):
+        try:
+            _ = GetMoveValues(StepValue, Definition, Params, Selections)
+        except ValueError as ErrorInfo:
+            return (f"move {StepValue.id} is invalid: {ErrorInfo}",)
+        return ()
     if isinstance(Definition, ScopedExtrude):
         return GetScopeErrors(StepValue, Definition, IdentitySets["bodies"])
     if isinstance(Definition, (PlaneAxis, BoundPlaneAxis)):

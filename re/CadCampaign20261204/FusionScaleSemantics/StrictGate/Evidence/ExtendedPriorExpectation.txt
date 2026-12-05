@@ -1,0 +1,66 @@
+..................................................F..................... [ 79%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+_ CheckScaleClass[re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d] _
+
+FileName = 're/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d'
+Checksum = 'e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d'
+
+    @KRequiresCodec
+    @TestMarks.parametrize("FileName,Checksum", KScaleInputs)
+    def CheckScaleClass(FileName: str, Checksum: str) -> None:
+        Payload = (KRootPath / FileName).read_bytes()
+        assert HashBytes(Payload).hexdigest() == Checksum
+        ModelValue = ReadDocument(Payload)
+        Container, Indexes = ReadIndexed(Payload)
+        ScaleNode = BuildGraph(ModelValue).OneClass("DcScaleFeature")
+        assert BuildGraph(ModelValue).HasBase(ScaleNode, "DcBodyFeature")
+        for Segment, Original in zip(ModelValue.Segments, Container.Streams, strict=True):
+            Rebuilt = EmitDocSegment(Segment)
+            assert Rebuilt.Metadata == Original.Metadata
+            assert Rebuilt.BulkData == Original.BulkData
+        IndexValue = next(
+            Value
+            for Value in Indexes
+            if Value.Metadata.Header.SegmentId == ScaleNode.SegmentId
+        )
+        assert (
+            next(
+                Value.SchemaVersion
+                for Value in IndexValue.Metadata.Classes
+                if Value.ClassGuid.upper() == KScaleGuid
+            )
+            == 3
+        )
+        Owners = {Value.ObjectId: Value for Value in IndexValue.Spans if Value.IsPrimary}
+        BulkData = next(
+            Value.BulkData
+            for Value in Container.Streams
+            if Value.SegmentId == ScaleNode.SegmentId
+        )
+        Legacy = ReadScaleData(BulkData, Owners, ScaleNode.ObjectId)
+        Uniform = len(Legacy.FactorIds) == 1
+        Expected = {
+            "cacheScaleFactor": Legacy.CachedFactor,
+            "refPoint": LocalRef(Legacy.CenterId),
+            "scaleFactor": LocalRef(Legacy.FactorIds[0]) if Uniform else None,
+            "scaled": True,
+            "sketchTrackingRef": ValueSeries(()),
+            "uniformScaling": Uniform,
+            "xScaleFactor": None if Uniform else LocalRef(Legacy.FactorIds[0]),
+            "yScaleFactor": None if Uniform else LocalRef(Legacy.FactorIds[1]),
+            "zScaleFactor": None if Uniform else LocalRef(Legacy.FactorIds[2]),
+        }
+        OwnGroup = next(
+            Group for Group in ScaleNode.Groups if Group.ClassGuid.upper() == KScaleGuid
+        )
+        assert {Field.FieldName: Field.Value for Field in OwnGroup.Fields} == Expected
+        assert all(Group.Opaque is None for Group in ScaleNode.Groups)
+>       with ExpectError(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py:74: Failed
+=========================== short test summary info ============================
+FAILED tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleClass[re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d]
+1 failed, 90 passed in 17.24s
