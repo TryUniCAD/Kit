@@ -7,7 +7,8 @@
   "Branch": "feat/fusion-hole-strict-20261205",
   "Parent": "CadCampaignCompletion20261205",
   "Dependencies": [
-    "CadCampaignCompletion20261205"
+    "CadCampaignCompletion20261205",
+    "CadOffsetFaceStrict20261205"
   ],
   "Resource": "offline only; root owns all CAD/native resources",
   "Exit": "Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification",
@@ -71,5 +72,15 @@
   ],
   "PriorAgent": "Codex /root/hole_strict",
   "Runner": "OpenAI",
-  "DependencyRevision": "67dafcfefb76b37bbc2201fd451922f6860e40be"
+  "DependencyRevision": "67dafcfefb76b37bbc2201fd451922f6860e40be",
+  "OffsetDeliveryDependency": "https://github.com/TryUniCAD/Kit/pull/510",
+  "IndependentReview": {
+    "fixed_p2": 3,
+    "rechecked_contradictions": 9,
+    "all_controlled_refusals": true,
+    "original_baseline_accepted": true,
+    "explicit_identity_transform_accepted": true,
+    "remaining_evidenced_defects": 0,
+    "native_calls": 0
+  }
 }

@@ -1,0 +1,54 @@
+{
+  "Id": "CadOffsetFaceStrict20261205",
+  "Owner": "jdharcourt",
+  "Agent": "Codex /root, handoff from /root/offset_face_strict",
+  "Runner": "OpenAI",
+  "Status": "In Progress; root public integration",
+  "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+  "Branch": "feat/fusion-offset-face-strict-20261205",
+  "DependencyRevision": "67dafcfefb76b37bbc2201fd451922f6860e40be",
+  "NativeResource": "none; root owns oracle",
+  "Exit": "checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending",
+  "CompletedFeatures": 0,
+  "TestedImplementationRevision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+  "CentralBinding": "Integrated public ProjectVendor OffsetFaces dispatch before generic extrusion/prism dispatch",
+  "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json",
+  "DecodedData": "re/CadOffsetFaceStrict20261205/DecodedOffset.json.xz",
+  "NativeCalls": 0,
+  "ArchiveChecksPassed": 25,
+  "StrictExposedControls": 1,
+  "UnusedQualifiedHoldouts": 0,
+  "PriorAgent": "/root/offset_face_strict",
+  "Dependencies": [
+    "CadCampaignCompletion20261205"
+  ],
+  "DeliveryPR": null,
+  "IntegrationEvidence": "re/CadOffsetFaceStrict20261205/IntegratedVerification.json",
+  "IntegratedSourceRevision": "64a3455d62841f08983d77ab561d9fac90ea5f12",
+  "IntegratedVerification": "IntegratedVerification.json",
+  "PinnedResearchSummary": "PinnedOfflineSummary.json",
+  "CorpusVerification": {
+    "strict": 3,
+    "partial": 15,
+    "reader_errors": 0,
+    "exposed_controls": 18,
+    "summary": "FullPinnedCorpusSummary.json",
+    "complete_feature_families": 0
+  },
+  "PR": "https://github.com/TryUniCAD/Kit/pull/510",
+  "Publication": {
+    "Number": 510,
+    "Status": "draft",
+    "InitiallyPublishedHead": "99c4f6a35a9f3184636de084518d75b182e04c11",
+    "Base": "main",
+    "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "DependencyPR": 508,
+    "ReadyToMerge": false
+  },
+  "ReviewRepair": {
+    "finding": "P3: selected face empty cache raised IndexError",
+    "repair": "exact-one tuple cardinality produces ValueError",
+    "public_archive_checks": 27,
+    "native_calls": 0
+  }
+}

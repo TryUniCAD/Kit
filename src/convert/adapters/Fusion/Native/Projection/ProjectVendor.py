@@ -1,4 +1,5 @@
 from convert.adapters.Fusion.Native.Holes.ProjectHole import ProjectHole
+from convert.adapters.Fusion.Native.Offsets.ProjectOffset import ProjectOffset
 from convert.adapters.Fusion.Native.Cuts.ProjectBoundary import ProjectBoundary
 from convert.adapters.Fusion.Native.Circular.ProjectCircular import ProjectCircular
 from convert.adapters.Fusion.Native.Graph.BuildGraph import BuildGraph
@@ -25,6 +26,8 @@ def ProjectVendor(Model: DocumentModel, Source: CadSource) -> CadDocument:
         return ProjectScale(Model, Source, Graph)
     if Graph.ByClass("DcHoleFeature"):
         return ProjectHole(Model, Source, Graph)
+    if Graph.ByClass("DcOffsetFacesFeature"):
+        return ProjectOffset(Model, Source, Graph)
     Extrusions = Graph.ByClass("DcExtrudeFeature")
     if len(Extrusions) == 2 and any(
         Value.Fields["booleanOperation"] == 2 for Value in Extrusions

@@ -1,0 +1,16 @@
+{
+  "base_revision": "99c4f6a35a9f3184636de084518d75b182e04c11",
+  "finding": "A validly framed source with an empty selected cache collection raised IndexError at the public SDK",
+  "repair": "Require exactly one cache by tuple unpack before reading cache fields",
+  "archive_checks_passed": 27,
+  "archive_check_seconds": 8.61,
+  "new_public_refusals": [
+    "empty cache list",
+    "multiple cache list"
+  ],
+  "mypy": "2 files passed",
+  "black": "2 files unchanged",
+  "prettier": "five task-owned Markdown pages passed using pinned3.6.2",
+  "native_calls": 0,
+  "full_families_completed": 0
+}
