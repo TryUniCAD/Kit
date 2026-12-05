@@ -1660,6 +1660,7 @@ with eight planned owned force stops and zero graceful exits. All four decodes r
 unresolved; current-head CI/review remain required. No discovery or production boundary is claimed.
 Conflict repair by Codex on `codex/pr492-main-conflict-repair-20261205` integrates main `e5da87f8278de6ef42816b4a0abce9c71fdc6137` after PR #491 merged.
 The original task owner and qualification boundary remain unchanged; fresh CI, configured approval, and queue acceptance remain pending.
+The [validation follow-up](../../Changes/Research/Catalogue/FilletValidationContracts.md) addresses the current C# findings without changing native qualification requirements.
 
 ## SOLIDWORKS desktop batch trials
 

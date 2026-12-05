@@ -33,7 +33,7 @@ public sealed partial class SolidWorksCapture
         foreach(var Feature in Features(Document)) {
             bool Warning=false;
             int Error=Feature.GetErrorCode2(out Warning);
-            var Definition=Feature.GetDefinition();
+            object Definition=Feature.GetDefinition();
             object Operation=null;
             if(Definition is ISimpleFilletFeatureData2) Operation=FilletReading(Document,(ISimpleFilletFeatureData2)Definition);
             if(Definition is IExtrudeFeatureData2) Operation=ExtrudeReading(Document,(IExtrudeFeatureData2)Definition);
@@ -65,7 +65,7 @@ public sealed partial class SolidWorksCapture
             var Contract=MapValue(Binding.Value);
             string OwnerName=TextValue(Contract,"owner"), FieldName=TextValue(Contract,"field");
             var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
-            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,TextValue(MapValue(Program["operation"]),"kind")=="fillet"?false:IsFrameFlip(Document)));
+            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,TextValue(MapValue(Program["operation"]),"kind")!="fillet" && IsFrameFlip(Document)));
         }
         Reading["parameter_bindings"]=Bindings;
         return Reading;

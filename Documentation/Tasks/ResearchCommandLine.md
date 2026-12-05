@@ -609,6 +609,7 @@ Conversion refusal checks must follow the first applicable strict reader or writ
 ## Bounded fillet recipe qualification
 
 The research `fillet-constant` builder is reserved for qualification mode.
+Its [validation contract](../Changes/Research/Catalogue/FilletValidationContracts.md) requires an object parameter map and exact finite seed and radius identity.
 Select it through an explicit `--authoring-cases` file with
 `--capture-mode qualification --authoring-grid baseline`. It accepts only the
 bounded circular symmetric XY block-edge contract; unsupported orientations,

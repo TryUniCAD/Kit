@@ -57,3 +57,5 @@ Both owning task records and the independent desktop guidance remain present.
 Planning outputs are regenerated from the combined sources.
 No native application was run for this conflict repair.
 Current-head CI, configured approval, and merge-queue acceptance remain required.
+
+The [validation follow-up](FilletValidationContracts.md) preserves finite exact-value identity and required native interface conversions after C# findings.
