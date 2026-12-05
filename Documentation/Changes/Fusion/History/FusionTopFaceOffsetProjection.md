@@ -9,3 +9,5 @@ The public SDK and `kit decode` dispatch this profile through `ProjectVendor` to
 The task [register](../../../../re/CadOffsetFaceStrict20261205/Register.json) and evidence retain exact inputs, source hashes and executed checks. This is read-only decoding implementation evidence. Unused same-family controls, full API-family qualification and native output acceptance remain open. No native CAD application was called and no writer is enabled.
 
 The forge snapshot refresh retains every record and history field. Compact PR rows keep its complete source below the existing review source limit without a policy change; [the normalization receipt](../../../../re/CadOffsetFaceStrict20261205/PlanningSnapshotReceipt.json) verifies identical JSON values.
+
+The selected face must have exactly one cache. [Empty or multiple cache lists](../../../Gotchas/Conversion/Fusion/Geometry/Offsets/EmptyOffsetCacheNeedsCardinalityCheck.md) produce a controlled public SDK refusal; real framed source mutations verify this boundary.

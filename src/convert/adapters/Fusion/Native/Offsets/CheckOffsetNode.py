@@ -90,7 +90,7 @@ def CheckOffsetNode(
         if NumberValue(Update.Fields["timeStamp"]) <= 0:
             raise ValueError("Native Offset dynamic timestamp is invalid")
     for Owner in (Target,):
-        Cache = LinkedNodes(Graph, Owner, "caches")[0]
+        (Cache,) = LinkedNodes(Graph, Owner, "caches")
         RequireFields(Cache, {"progenitor": None})
         CheckIdentity(Cache.Fields["rCachedGeometry"])
         CheckIdentity(Cache.Fields["sketchTransf"])

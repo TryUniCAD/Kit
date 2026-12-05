@@ -3,6 +3,7 @@
   "decoded_json_sha256": "919d7cdf79ef22cfb9f4d10a62b68ca7796d83656c57541bc939ed9523b19597",
   "artifact_hashes": {
     "ArtifactIndex.json": "0652f388d5ba4fb4143becfce86c4f2b35cbd76df0af2655b66fed7946568adc",
+    "CacheRefusalRepair.json": "5a09f95eeb2edd7f8259a6221e185a07ce0070f94a5d080a40bcaec3c20f929c",
     "CollisionReadback.json": "8a6707e76a96f69f7b3d39ae1fac2806c52695f79becb8a98394a9f07f8b10f8",
     "Compression.json": "d8519b49398192a9ba92ebe9f7a7b190574323b242ee256ebb90838c74178dda",
     "DecodedOffset.json.xz": "aeab49e8279a9e5743958c6f59c2230bceb0b2480432bedc21465f24effd0a8b",
@@ -17,8 +18,9 @@
     "PlanningSnapshotReceipt.json": "8b1a17b12842cfd4bb89b77855b61a3320784498afdbf51b946edc90e9c5e37c",
     "PolicyChecks.json": "a61803ab005c09536bc9e71c4deb330a0d30f401702abd6494106ada5cc0b661",
     "ProjectReadback.json": "3c9fc9e0dd4249ab8660116c53792af20222e5276a95cf1aea8b93782c3f9d21",
+    "PublicationReadback.json": "df3f70b7ea4ee0533ab6174e46726f4d783ee838268be05885fc5191ec19d2ab",
     "README.md": "b0bbd7323df85ef6098f14d4c8f32e137f7ee0975046bc6acc236c171da139b3",
-    "Register.json": "8151a875d73483573f52fcf12fd70e353ba3d2495f0f9d5d6be818108abb3040",
+    "Register.json": "aca32177aed174f8f56bd533f4375889d671e19e17c034002692dda121e5c1cb",
     "SourcePins.json.xz": "8397c04c402661d495f62b7e6e91c536e12700489d641da840404e98e8090d8a",
     "Verification.json": "9b921968a3ec5fdd34ee072a8eff9f21aa42d899c02702426d4eaef4a01a08e9",
     "VerifyOffset.py": "9f26f7ff8a278782cafc74bcdc944c288820ef54194b0e19c3653b32026224dd"

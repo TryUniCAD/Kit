@@ -5,6 +5,7 @@ from typing import cast as CastValue
 
 import pytest as Pytest
 
+from convert import open_document as OpenDocument
 from convert.adapters.Fusion.Bridge.EncodeDocument import EncodeDocument
 from convert.adapters.Fusion.Native.Graph.BuildGraph import BuildGraph
 from convert.adapters.Fusion.Native.Offsets.ProjectOffset import ProjectOffset
@@ -125,3 +126,15 @@ def CheckOffsetEdit() -> None:
             BuildGraph(Native),
         )
     assert tuple(Value.BulkSlack for Value in ReadDocument(Payload).Segments) == Before
+
+
+# framed selected face cache cardinality faults must produce controlled public sdk refusals
+@Pytest.mark.parametrize(
+    "CacheRefs",
+    (ValueSeries(()), ValueSeries((LocalRef(372), LocalRef(372)))),
+)
+def CheckFaceCache(CacheRefs: KEntityValue) -> None:
+    Source = AlterScaleField(KOffsetSource, 305, "caches", CacheRefs)
+    _ = ReadDocument(Source.getvalue())
+    with Pytest.raises(ValueError):
+        _ = OpenDocument(Source, source_format="fusion.f3d")

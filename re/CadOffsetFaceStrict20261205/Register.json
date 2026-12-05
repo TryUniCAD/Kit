@@ -34,5 +34,21 @@
     "exposed_controls": 18,
     "summary": "FullPinnedCorpusSummary.json",
     "complete_feature_families": 0
+  },
+  "PR": "https://github.com/TryUniCAD/Kit/pull/510",
+  "Publication": {
+    "Number": 510,
+    "Status": "draft",
+    "InitiallyPublishedHead": "99c4f6a35a9f3184636de084518d75b182e04c11",
+    "Base": "main",
+    "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "DependencyPR": 508,
+    "ReadyToMerge": false
+  },
+  "ReviewRepair": {
+    "finding": "P3: selected face empty cache raised IndexError",
+    "repair": "exact-one tuple cardinality produces ValueError",
+    "public_archive_checks": 27,
+    "native_calls": 0
   }
 }

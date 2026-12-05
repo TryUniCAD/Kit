@@ -2853,7 +2853,8 @@
       ],
       "Scope": "Strict positive top-face offset projection; existing claimed family remains open",
       "Exit": "Complete checked source intent/body/auxiliary projection; unused native holdouts tracked separately",
-      "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
+      "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
     }
   ],
   "Dependencies": {
