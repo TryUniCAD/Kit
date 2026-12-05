@@ -2588,9 +2588,9 @@
       "Dependencies": [],
       "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
       "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
-      "Blocker": "Protected runtime deployment, actual complete configured review, current-head CI and merge-group acceptance remain unverified",
-      "Verification": "32 process checks passed at 88c7e2af04d1d154db51a9430d4e7367902165bc",
-      "EvidenceRevision": "88c7e2af04d1d154db51a9430d4e7367902165bc",
+      "Blocker": "Independent source rereview, current-head CI, protected runtime deployment, actual complete configured model review and queue acceptance remain pending",
+      "Verification": "37 process checks passed at 9ab1ddd893ae413eaffba8297a3f5c38aef8a12a",
+      "EvidenceRevision": "9ab1ddd893ae413eaffba8297a3f5c38aef8a12a",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516"
     }
   ],
