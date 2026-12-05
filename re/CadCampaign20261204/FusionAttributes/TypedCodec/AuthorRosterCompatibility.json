@@ -1,0 +1,367 @@
+{
+  "profiles_checked": 40,
+  "schema_rosters_identical": true,
+  "api_classes_added_to_authored_roster": false,
+  "before_and_after": [
+    {
+      "profile": "cuboid",
+      "constrained": false,
+      "features": false,
+      "paste": false,
+      "class_count": 188,
+      "sha256": "3db66aa5b8f9c18e5fa6af575ff5b611249618e3f51a8b1265c7d187433a58bb",
+      "api_classes_present": false
+    },
+    {
+      "profile": "cuboid",
+      "constrained": false,
+      "features": false,
+      "paste": true,
+      "class_count": 194,
+      "sha256": "2770af37be4b99176886b58061afa19ba6af1fc00b2abdd2892524323ee2e536",
+      "api_classes_present": false
+    },
+    {
+      "profile": "cuboid",
+      "constrained": false,
+      "features": true,
+      "paste": false,
+      "class_count": 245,
+      "sha256": "d79377fe19d5acf44553bbbcf47a3b0e791be4b24da5d6a58f5b3094fc677e99",
+      "api_classes_present": false
+    },
+    {
+      "profile": "cuboid",
+      "constrained": false,
+      "features": true,
+      "paste": true,
+      "class_count": 251,
+      "sha256": "8c5c413a86edfe11a05b06716485e7aa0d5006e878968f52190129379b694697",
+      "api_classes_present": false
+    },
+    {
+      "profile": "cuboid",
+      "constrained": true,
+      "features": false,
+      "paste": false,
+      "class_count": 194,
+      "sha256": "2f18424a861c6e3ad54ad10ebb954c86cf418a5fb451f3faf824dd3d4ffa35e9",
+      "api_classes_present": false
+    },
+    {
+      "profile": "cuboid",
+      "constrained": true,
+      "features": false,
+      "paste": true,
+      "class_count": 200,
+      "sha256": "6b115ddc02f502d54c5d7c71d2c2f311204ff3ec024e354a37abfb13a2aac6f1",
+      "api_classes_present": false
+    },
+    {
+      "profile": "cuboid",
+      "constrained": true,
+      "features": true,
+      "paste": false,
+      "class_count": 251,
+      "sha256": "b67e61b5e0e7f6e37b047ddc2f921f2355cbcdda934a4182fa6a4071cc7f04ab",
+      "api_classes_present": false
+    },
+    {
+      "profile": "cuboid",
+      "constrained": true,
+      "features": true,
+      "paste": true,
+      "class_count": 257,
+      "sha256": "6b3430ae8a2b7b0c08f40340032854ca94738b8e493c5cb73b60399ed8391c41",
+      "api_classes_present": false
+    },
+    {
+      "profile": "rectangle",
+      "constrained": false,
+      "features": false,
+      "paste": false,
+      "class_count": 188,
+      "sha256": "3db66aa5b8f9c18e5fa6af575ff5b611249618e3f51a8b1265c7d187433a58bb",
+      "api_classes_present": false
+    },
+    {
+      "profile": "rectangle",
+      "constrained": false,
+      "features": false,
+      "paste": true,
+      "class_count": 194,
+      "sha256": "2770af37be4b99176886b58061afa19ba6af1fc00b2abdd2892524323ee2e536",
+      "api_classes_present": false
+    },
+    {
+      "profile": "rectangle",
+      "constrained": false,
+      "features": true,
+      "paste": false,
+      "class_count": 245,
+      "sha256": "d79377fe19d5acf44553bbbcf47a3b0e791be4b24da5d6a58f5b3094fc677e99",
+      "api_classes_present": false
+    },
+    {
+      "profile": "rectangle",
+      "constrained": false,
+      "features": true,
+      "paste": true,
+      "class_count": 251,
+      "sha256": "8c5c413a86edfe11a05b06716485e7aa0d5006e878968f52190129379b694697",
+      "api_classes_present": false
+    },
+    {
+      "profile": "rectangle",
+      "constrained": true,
+      "features": false,
+      "paste": false,
+      "class_count": 194,
+      "sha256": "2f18424a861c6e3ad54ad10ebb954c86cf418a5fb451f3faf824dd3d4ffa35e9",
+      "api_classes_present": false
+    },
+    {
+      "profile": "rectangle",
+      "constrained": true,
+      "features": false,
+      "paste": true,
+      "class_count": 200,
+      "sha256": "6b115ddc02f502d54c5d7c71d2c2f311204ff3ec024e354a37abfb13a2aac6f1",
+      "api_classes_present": false
+    },
+    {
+      "profile": "rectangle",
+      "constrained": true,
+      "features": true,
+      "paste": false,
+      "class_count": 251,
+      "sha256": "b67e61b5e0e7f6e37b047ddc2f921f2355cbcdda934a4182fa6a4071cc7f04ab",
+      "api_classes_present": false
+    },
+    {
+      "profile": "rectangle",
+      "constrained": true,
+      "features": true,
+      "paste": true,
+      "class_count": 257,
+      "sha256": "6b3430ae8a2b7b0c08f40340032854ca94738b8e493c5cb73b60399ed8391c41",
+      "api_classes_present": false
+    },
+    {
+      "profile": "part",
+      "constrained": false,
+      "features": false,
+      "paste": false,
+      "class_count": 188,
+      "sha256": "3db66aa5b8f9c18e5fa6af575ff5b611249618e3f51a8b1265c7d187433a58bb",
+      "api_classes_present": false
+    },
+    {
+      "profile": "part",
+      "constrained": false,
+      "features": false,
+      "paste": true,
+      "class_count": 194,
+      "sha256": "2770af37be4b99176886b58061afa19ba6af1fc00b2abdd2892524323ee2e536",
+      "api_classes_present": false
+    },
+    {
+      "profile": "part",
+      "constrained": false,
+      "features": true,
+      "paste": false,
+      "class_count": 245,
+      "sha256": "d79377fe19d5acf44553bbbcf47a3b0e791be4b24da5d6a58f5b3094fc677e99",
+      "api_classes_present": false
+    },
+    {
+      "profile": "part",
+      "constrained": false,
+      "features": true,
+      "paste": true,
+      "class_count": 251,
+      "sha256": "8c5c413a86edfe11a05b06716485e7aa0d5006e878968f52190129379b694697",
+      "api_classes_present": false
+    },
+    {
+      "profile": "part",
+      "constrained": true,
+      "features": false,
+      "paste": false,
+      "class_count": 194,
+      "sha256": "2f18424a861c6e3ad54ad10ebb954c86cf418a5fb451f3faf824dd3d4ffa35e9",
+      "api_classes_present": false
+    },
+    {
+      "profile": "part",
+      "constrained": true,
+      "features": false,
+      "paste": true,
+      "class_count": 200,
+      "sha256": "6b115ddc02f502d54c5d7c71d2c2f311204ff3ec024e354a37abfb13a2aac6f1",
+      "api_classes_present": false
+    },
+    {
+      "profile": "part",
+      "constrained": true,
+      "features": true,
+      "paste": false,
+      "class_count": 251,
+      "sha256": "b67e61b5e0e7f6e37b047ddc2f921f2355cbcdda934a4182fa6a4071cc7f04ab",
+      "api_classes_present": false
+    },
+    {
+      "profile": "part",
+      "constrained": true,
+      "features": true,
+      "paste": true,
+      "class_count": 257,
+      "sha256": "6b3430ae8a2b7b0c08f40340032854ca94738b8e493c5cb73b60399ed8391c41",
+      "api_classes_present": false
+    },
+    {
+      "profile": "extrusion",
+      "constrained": false,
+      "features": false,
+      "paste": false,
+      "class_count": 187,
+      "sha256": "65fbec277247996af3b2b786183ecbf52a13859b7245aae29933aeb07d76ec75",
+      "api_classes_present": false
+    },
+    {
+      "profile": "extrusion",
+      "constrained": false,
+      "features": false,
+      "paste": true,
+      "class_count": 187,
+      "sha256": "65fbec277247996af3b2b786183ecbf52a13859b7245aae29933aeb07d76ec75",
+      "api_classes_present": false
+    },
+    {
+      "profile": "extrusion",
+      "constrained": false,
+      "features": true,
+      "paste": false,
+      "class_count": 187,
+      "sha256": "65fbec277247996af3b2b786183ecbf52a13859b7245aae29933aeb07d76ec75",
+      "api_classes_present": false
+    },
+    {
+      "profile": "extrusion",
+      "constrained": false,
+      "features": true,
+      "paste": true,
+      "class_count": 187,
+      "sha256": "65fbec277247996af3b2b786183ecbf52a13859b7245aae29933aeb07d76ec75",
+      "api_classes_present": false
+    },
+    {
+      "profile": "extrusion",
+      "constrained": true,
+      "features": false,
+      "paste": false,
+      "class_count": 187,
+      "sha256": "65fbec277247996af3b2b786183ecbf52a13859b7245aae29933aeb07d76ec75",
+      "api_classes_present": false
+    },
+    {
+      "profile": "extrusion",
+      "constrained": true,
+      "features": false,
+      "paste": true,
+      "class_count": 187,
+      "sha256": "65fbec277247996af3b2b786183ecbf52a13859b7245aae29933aeb07d76ec75",
+      "api_classes_present": false
+    },
+    {
+      "profile": "extrusion",
+      "constrained": true,
+      "features": true,
+      "paste": false,
+      "class_count": 187,
+      "sha256": "65fbec277247996af3b2b786183ecbf52a13859b7245aae29933aeb07d76ec75",
+      "api_classes_present": false
+    },
+    {
+      "profile": "extrusion",
+      "constrained": true,
+      "features": true,
+      "paste": true,
+      "class_count": 187,
+      "sha256": "65fbec277247996af3b2b786183ecbf52a13859b7245aae29933aeb07d76ec75",
+      "api_classes_present": false
+    },
+    {
+      "profile": "form",
+      "constrained": false,
+      "features": false,
+      "paste": false,
+      "class_count": 208,
+      "sha256": "440b8c438f2c6e931674206c743da9aea30f1759e89b686e1f0c449354394ec7",
+      "api_classes_present": false
+    },
+    {
+      "profile": "form",
+      "constrained": false,
+      "features": false,
+      "paste": true,
+      "class_count": 208,
+      "sha256": "440b8c438f2c6e931674206c743da9aea30f1759e89b686e1f0c449354394ec7",
+      "api_classes_present": false
+    },
+    {
+      "profile": "form",
+      "constrained": false,
+      "features": true,
+      "paste": false,
+      "class_count": 208,
+      "sha256": "440b8c438f2c6e931674206c743da9aea30f1759e89b686e1f0c449354394ec7",
+      "api_classes_present": false
+    },
+    {
+      "profile": "form",
+      "constrained": false,
+      "features": true,
+      "paste": true,
+      "class_count": 208,
+      "sha256": "440b8c438f2c6e931674206c743da9aea30f1759e89b686e1f0c449354394ec7",
+      "api_classes_present": false
+    },
+    {
+      "profile": "form",
+      "constrained": true,
+      "features": false,
+      "paste": false,
+      "class_count": 208,
+      "sha256": "440b8c438f2c6e931674206c743da9aea30f1759e89b686e1f0c449354394ec7",
+      "api_classes_present": false
+    },
+    {
+      "profile": "form",
+      "constrained": true,
+      "features": false,
+      "paste": true,
+      "class_count": 208,
+      "sha256": "440b8c438f2c6e931674206c743da9aea30f1759e89b686e1f0c449354394ec7",
+      "api_classes_present": false
+    },
+    {
+      "profile": "form",
+      "constrained": true,
+      "features": true,
+      "paste": false,
+      "class_count": 208,
+      "sha256": "440b8c438f2c6e931674206c743da9aea30f1759e89b686e1f0c449354394ec7",
+      "api_classes_present": false
+    },
+    {
+      "profile": "form",
+      "constrained": true,
+      "features": true,
+      "paste": true,
+      "class_count": 208,
+      "sha256": "440b8c438f2c6e931674206c743da9aea30f1759e89b686e1f0c449354394ec7",
+      "api_classes_present": false
+    }
+  ]
+}

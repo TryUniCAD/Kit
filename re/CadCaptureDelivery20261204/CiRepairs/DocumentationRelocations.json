@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "failed_pr_revision": "2286dbe784134f455e1b0d2cd05ef032d06e1d44",
+  "remote_failure": "Verify path policies run47436649378 job145403416090 PTH002: SolidWorks36>32,Verification33>32",
+  "native_calls": 0,
+  "sealed_historical_indices_changed": false,
+  "relocations": [
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/SolidWorks/FaceSupportedSketchRegionCount.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/SolidWorks/Profiles/FaceSupportedSketchRegionCount.md",
+      "historical_sha256": "c86918a690e817341da54b660fe3a11228232841b720e0acf48fc32c344941d6",
+      "current_sha256": "47f6525d492cfa4cd297f178f3ab242c77abad5c46622af5faa54f956ba7d3a7",
+      "content_change": "relative links adjusted for one folder level; three cross-delivery evidence links point to verified companion semantic PR476 commit"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/SolidWorks/ProfileCaptureMergeRequiresBothReaders.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/SolidWorks/Profiles/ProfileCaptureMergeRequiresBothReaders.md",
+      "historical_sha256": "fed1db7089e6fa3c4c711a02a6234f8f23ba57a53d6cc3fd1d3f11739bcb32ea",
+      "current_sha256": "96beba472ce0dfc54b92ee0f45e232a4f9dc587e5a56fb17d64c1ad3b773e2c3",
+      "content_change": "one added parent component in existing relative Markdown links only"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/SolidWorks/InteropPreloadBeforeCaptureTypeLoad.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/SolidWorks/Compile/InteropPreloadBeforeCaptureTypeLoad.md",
+      "historical_sha256": "9988c22383a47d5ecf0fb3a3db4d8cdbd3846855a7cd9a2143b266a13fa79f39",
+      "current_sha256": "4f9a93b51067adb281582374dc9deb2575bc54750f171c0a8470dbd367d31e9e",
+      "content_change": "one added parent component in existing relative Markdown links only"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/SolidWorks/BusyOracleConsumesCaptureAttempts.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/SolidWorks/Oracle/BusyOracleConsumesCaptureAttempts.md",
+      "historical_sha256": "d143df3dc42efcd80d9a5d0f62c687ebebc008f5e07d455d96011b2b3bc35e27",
+      "current_sha256": "2c91a44f027c3d3bd873a82a7dce2bfb189607ef0368e2e7c528d38aaa628a43",
+      "content_change": "one added parent component in existing relative Markdown links only"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/Verification/FusionRecipeModesDoNotReserveUnusedCases.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/Verification/Holdouts/FusionRecipeModesDoNotReserveUnusedCases.md",
+      "historical_sha256": "c22df0a89056e676a3cf108db818485a6321e6602e2fd4141344d8f85df67507",
+      "current_sha256": "8eef2abc6ac66601733979627e94e9c1ba6322cd04af35184f9098a665e1107e",
+      "content_change": "relative links adjusted for one folder level; three cross-delivery evidence links point to verified companion semantic PR476 commit"
+    }
+  ],
+  "maintained_document_link_updates": [
+    "Documentation/Changes/Research/Capture/FusionSameFamilyHoldoutProposal.md"
+  ],
+  "cross_delivery_evidence": {
+    "companion_pr": 476,
+    "verified_revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+    "verified_by": "root",
+    "paths": [
+      "re/CadCampaign20261204/ProfileRegions/README.md",
+      "re/CadCampaign20261204/FusionNative/HoldoutWorkflowProposal/Proposal.md",
+      "re/CadCampaign20261204/FusionNative/CurrentResearch/HoldoutModeProbe.json"
+    ],
+    "copied_into_capture_delivery": false
+  }
+}

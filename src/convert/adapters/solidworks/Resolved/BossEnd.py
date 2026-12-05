@@ -29,19 +29,28 @@ class BlindEnd(EndSpec):
 # successful closure retains the complete display and exact feature boundary
 class BossClose(TypedDict):
     depth_display: DepthDisplay
+    second_depth_display: DepthDisplay | None
     from_end_object: int
+    start_display: DepthDisplay | None
+    start_reversed: bool
+    start_mode: int
     end: int
 
 
 # supported operations may expose only the single end route with no direction reference
 def ReadEndHead(
-    Cursor: ArchiveCursor, KindValue: str, Directions: tuple[int, ...] = (0,)
+    Cursor: ArchiveCursor,
+    KindValue: str,
+    Directions: tuple[int, ...] = (0,),
+    SingleEnds: tuple[int, ...] = (1,),
 ) -> EndSpec:
     Offset = Cursor.Offset
     _, _, SpecValue = Cursor.TakePointer(("moEndSpec_c",), KindValue, CompactOnly=True)
     Cursor.ReadNull()
     Single, FlipValue, Direction = Cursor.ReadInts("<3i")
-    RequireArch((Single, FlipValue), (1, 0), "witnessed single extrusion direction")
+    RequireArch(
+        Single in SingleEnds and FlipValue == 0, True, "witnessed extrusion end mode"
+    )
     RequireArch(Direction in Directions, True, "witnessed extrusion direction")
     Cursor.ReadNull()
     First, Second = Cursor.ReadInts("<2i")
@@ -56,9 +65,20 @@ def ReadEndHead(
 
 
 # both termination slots must agree with the blind layout before reading the display
-def ReadBlindEnd(Cursor: ArchiveCursor, Directions: tuple[int, ...]) -> BlindEnd:
-    SpecValue = ReadEndHead(Cursor, KDefinitionKind, Directions)
-    RequireArch(SpecValue["conditions"], (0, 0), "witnessed blind end conditions")
+def ReadBlindEnd(
+    Cursor: ArchiveCursor,
+    Directions: tuple[int, ...],
+    Terminations: tuple[int, ...] = (0,),
+    SingleEnds: tuple[int, ...] = (1,),
+) -> BlindEnd:
+    SpecValue = ReadEndHead(Cursor, KDefinitionKind, Directions, SingleEnds)
+    RequireArch(
+        SpecValue["conditions"][0] in Terminations
+        and SpecValue["conditions"][1] == 0
+        and (SpecValue["single_end"] == 1 or SpecValue["conditions"] == (0, 0)),
+        True,
+        "witnessed boss end conditions",
+    )
     TagValue = ReadTag(Cursor.BlobValue, Cursor.Offset)
     RequireArch(
         (TagValue.kind, Cursor.Classes.get(TagValue.index)),
@@ -73,8 +93,11 @@ def ReadBlindEnd(Cursor: ArchiveCursor, Directions: tuple[int, ...]) -> BlindEnd
 
 
 # the empty draft and surface fields lead to a typed start record
-def ReadStartHead(Cursor: ArchiveCursor, KindValue: str, State: int) -> int:
-    Cursor.ReadNull()
+def ReadStartHead(
+    Cursor: ArchiveCursor, KindValue: str, State: int, SecondRead: bool = False
+) -> int:
+    if not SecondRead:
+        Cursor.ReadNull()
     RequireArch(
         Cursor.ReadValue("<BHBHd6i"),
         (1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0),
@@ -100,8 +123,41 @@ def ReadEndTail(Cursor: ArchiveCursor, KindValue: str, State: int) -> int:
 
 
 # the modeled depth and the starting plane record must both finish before the feature returns
-def ReadBossClose(Cursor: ArchiveCursor) -> BossClose:
-    Depth = ReadBossDepth(Cursor)
-    Origin = ReadEndTail(Cursor, KDefinitionKind, 0)
+def ReadBossClose(
+    Cursor: ArchiveCursor, AllowOffset: bool = False, SecondDepth: bool = False
+) -> BossClose:
+    from convert.adapters.solidworks.Resolved.ReadBossStart import ReadBossStart
+
+    Depth = ReadBossDepth(Cursor, AllowCacheRoundoff=AllowOffset)
+    Other = (
+        ReadBossDepth(Cursor, KClassRefKind, AllowCacheRoundoff=True)
+        if SecondDepth
+        else None
+    )
+    RequireArch(
+        Other is None
+        or (
+            Other["dimension"]["metres"] > 0
+            and Other["dimension"]["native_dimension_id"]
+            != Depth["dimension"]["native_dimension_id"]
+            and Other["dimension"]["parameter_object"]
+            != Depth["dimension"]["parameter_object"]
+        ),
+        True,
+        "independent positive secondary depth owner",
+    )
+    if AllowOffset:
+        Origin, Start, IsReversed, StartMode = ReadBossStart(Cursor, SecondDepth)
+    else:
+        Origin = ReadEndTail(Cursor, KDefinitionKind, 0)
+        Start, IsReversed, StartMode = None, False, 0
     RequireArch(Cursor.ReadValue("<di"), (0, -1), "guarded extrusion return state")
-    return {"depth_display": Depth, "from_end_object": Origin, "end": Cursor.Offset}
+    return {
+        "depth_display": Depth,
+        "second_depth_display": Other,
+        "from_end_object": Origin,
+        "start_display": Start,
+        "start_reversed": IsReversed,
+        "start_mode": StartMode,
+        "end": Cursor.Offset,
+    }

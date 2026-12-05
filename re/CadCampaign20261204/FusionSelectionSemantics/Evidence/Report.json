@@ -1,0 +1,4269 @@
+{
+  "cases": [
+    {
+      "native_comparisons": {
+        "check_fields": [
+          "selected_count",
+          "type",
+          "normal_x",
+          "normal_y",
+          "normal_z",
+          "api_origin_plane_incidence",
+          "api_origin_inside_selected_face"
+        ],
+        "face_boundary_halfspace_values_mm2": [
+          400.0,
+          400.0,
+          400.0,
+          400.0
+        ],
+        "native_checks": 7,
+        "native_oriented_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "native_plane_origin_mm": [
+          20.0,
+          10.0,
+          10.0
+        ],
+        "native_type": "Plane",
+        "origins_equal": true,
+        "plane_incidence_residual_mm": 0.0,
+        "selected_count": 1,
+        "stored_plane_origin_mm": [
+          20.0,
+          10.0,
+          10.0
+        ]
+      },
+      "native_reports": [
+        {
+          "id": "PatternMove",
+          "sha256": "52d9e7117404e23fc0439099b2a9910c3039834253741cb19c663b5190ae087f",
+          "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74"
+        },
+        {
+          "id": "Circular",
+          "sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+          "source_revision": "3a1eff0113583a06d2643123d658958191ac0004"
+        },
+        {
+          "id": "Offset",
+          "sha256": "c62853fbd6d4990882225841bbaa86c2a2e171d78b4014179b678505565a22bf",
+          "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+        },
+        {
+          "id": "Mirror",
+          "sha256": "070b8be7605432c902634fa2cedcabc0de34ab62e37b6562f522e27435000609",
+          "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+        }
+      ],
+      "native_truth_path": "re/CadCampaign20261204/FusionOperations/GroundTruth.json",
+      "native_truth_sha256": "226ab32b420fc0a25ae0a76a3dd274c3bce7118a0370c5d07522e41a46fcf176",
+      "parsed_document_integration_refusals": [
+        {
+          "case": "post_feature_state_as_input",
+          "reason": "invalid feature journal boundaries",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_identity",
+          "reason": "selected body identity differs",
+          "refused": true
+        },
+        {
+          "case": "foreign_recipe_tag_operation",
+          "reason": "recipe tag has no owned pre-feature face",
+          "refused": true
+        },
+        {
+          "case": "lightweight_recipe_tag_branch",
+          "reason": "unsupported recipe version or lightweight tags",
+          "refused": true
+        },
+        {
+          "case": "duplicate_selection_reference",
+          "reason": "expected one owned targetDataRefs",
+          "refused": true
+        },
+        {
+          "case": "foreign_component_scope",
+          "reason": "selected recipe component scope differs",
+          "refused": true
+        },
+        {
+          "case": "duplicate_bounded_perimeter",
+          "reason": "bounded face recipe does not exhaust selected face perimeter",
+          "refused": true
+        },
+        {
+          "case": "foreign_journal_attribute_owner",
+          "reason": "Fusion historical entity reference is absent or class-incompatible",
+          "refused": true
+        },
+        {
+          "case": "ambiguous_journal_face_tag",
+          "reason": "ambiguous body face naming tag",
+          "refused": true
+        },
+        {
+          "case": "reflexive_revision_alias_bulletin",
+          "reason": "Empty or reflexive Fusion bulletin",
+          "refused": true
+        }
+      ],
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceBaseline.f3d",
+      "recipe_scope": "offset-face",
+      "repeat_decode_identical": true,
+      "selection": {
+        "body_attribute_chain": [
+          {
+            "record": 154,
+            "slot": 154,
+            "type": "TimeAttrib"
+          },
+          {
+            "record": 153,
+            "slot": 4,
+            "type": "TagAttrib"
+          }
+        ],
+        "body_entity_tag": 2,
+        "body_id": 302,
+        "body_progenitor_id": 295,
+        "body_progenitor_secondary_id": 7,
+        "body_slot": 1,
+        "body_tag": {
+          "ApproachId": 0,
+          "OperationIds": [],
+          "PrimaryId": "301",
+          "SecondaryId": 7
+        },
+        "body_uuid": "48eeffcc-30a2-4950-a2de-6cf8a8aab4b5",
+        "component_id": 3,
+        "end_state": 26,
+        "feature_id": 304,
+        "history_part": "Breps.BlobParts/BREP.e3109eb2-6ef9-4372-ab5e-946081d65e22.smbh",
+        "live_alias_slots": [
+          {
+            "canonical": 27,
+            "record": 102,
+            "slot": 102
+          },
+          {
+            "canonical": 46,
+            "record": 103,
+            "slot": 103
+          },
+          {
+            "canonical": 88,
+            "record": 105,
+            "slot": 105
+          },
+          {
+            "canonical": 93,
+            "record": 107,
+            "slot": 107
+          },
+          {
+            "canonical": 83,
+            "record": 109,
+            "slot": 109
+          },
+          {
+            "canonical": 62,
+            "record": 111,
+            "slot": 111
+          },
+          {
+            "canonical": 38,
+            "record": 113,
+            "slot": 113
+          },
+          {
+            "canonical": 65,
+            "record": 114,
+            "slot": 114
+          },
+          {
+            "canonical": 78,
+            "record": 115,
+            "slot": 115
+          },
+          {
+            "canonical": 95,
+            "record": 116,
+            "slot": 116
+          },
+          {
+            "canonical": 57,
+            "record": 117,
+            "slot": 117
+          },
+          {
+            "canonical": 85,
+            "record": 118,
+            "slot": 118
+          },
+          {
+            "canonical": 39,
+            "record": 119,
+            "slot": 119
+          },
+          {
+            "canonical": 67,
+            "record": 120,
+            "slot": 120
+          },
+          {
+            "canonical": 26,
+            "record": 121,
+            "slot": 121
+          },
+          {
+            "canonical": 17,
+            "record": 122,
+            "slot": 122
+          },
+          {
+            "canonical": 7,
+            "record": 123,
+            "slot": 123
+          },
+          {
+            "canonical": 6,
+            "record": 124,
+            "slot": 124
+          },
+          {
+            "canonical": 16,
+            "record": 125,
+            "slot": 125
+          },
+          {
+            "canonical": 12,
+            "record": 126,
+            "slot": 126
+          },
+          {
+            "canonical": 11,
+            "record": 127,
+            "slot": 127
+          },
+          {
+            "canonical": 8,
+            "record": 128,
+            "slot": 128
+          },
+          {
+            "canonical": 64,
+            "record": 133,
+            "slot": 133
+          },
+          {
+            "canonical": 94,
+            "record": 134,
+            "slot": 134
+          },
+          {
+            "canonical": 84,
+            "record": 135,
+            "slot": 135
+          },
+          {
+            "canonical": 66,
+            "record": 136,
+            "slot": 136
+          },
+          {
+            "canonical": 91,
+            "record": 141,
+            "slot": 141
+          },
+          {
+            "canonical": 81,
+            "record": 142,
+            "slot": 142
+          },
+          {
+            "canonical": 60,
+            "record": 143,
+            "slot": 143
+          },
+          {
+            "canonical": 45,
+            "record": 144,
+            "slot": 144
+          },
+          {
+            "canonical": 75,
+            "record": 146,
+            "slot": 146
+          },
+          {
+            "canonical": 51,
+            "record": 147,
+            "slot": 147
+          },
+          {
+            "canonical": 31,
+            "record": 148,
+            "slot": 148
+          },
+          {
+            "canonical": 21,
+            "record": 149,
+            "slot": 149
+          },
+          {
+            "canonical": 72,
+            "record": 150,
+            "slot": 150
+          },
+          {
+            "canonical": 73,
+            "record": 151,
+            "slot": 151
+          },
+          {
+            "canonical": 1,
+            "record": 152,
+            "slot": 152
+          },
+          {
+            "canonical": 4,
+            "record": 153,
+            "slot": 153
+          }
+        ],
+        "native_class": "DcOffsetFacesFeature",
+        "pre_feature_closed_body_volume_mm3": 8000.0,
+        "recipe": {
+          "LwdTags": [],
+          "Payload": {
+            "Edges": [
+              {
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 1
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "AdjacentVertices": [
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 2
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 1
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  },
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 3
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 1
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  }
+                ],
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": -1,
+                "ReferenceFaceIndex": -1
+              },
+              {
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 3
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "AdjacentVertices": [
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 3
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 1
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  },
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 4
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 3
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  }
+                ],
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": -1,
+                "ReferenceFaceIndex": -1
+              },
+              {
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 4
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "AdjacentVertices": [
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 4
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 3
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  },
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 2
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 4
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  }
+                ],
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": -1,
+                "ReferenceFaceIndex": -1
+              },
+              {
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 2
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "AdjacentVertices": [
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 2
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 4
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  },
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 2
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 1
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  }
+                ],
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": -1,
+                "ReferenceFaceIndex": -1
+              }
+            ],
+            "LwdTagIndex": -1,
+            "PrimaryTagIndex": 0
+          },
+          "Tags": [
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  50
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  51
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  54
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  52
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  53
+                ],
+                "SecondaryId": 0
+              }
+            ]
+          ],
+          "Version": 3
+        },
+        "recipe_id": 311,
+        "recipe_tag_face_slots": [
+          27,
+          17,
+          6,
+          12,
+          8
+        ],
+        "reference_provenance": [
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 304,
+            "target": 27
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 27,
+            "target": 26
+          },
+          {
+            "class": "DcNodes",
+            "field": "rNodes",
+            "owner": 26,
+            "target": 27
+          },
+          {
+            "class": "FusionComponent",
+            "field": "rParent",
+            "owner": 26,
+            "target": 3
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rDesignFragment",
+            "owner": 3,
+            "target": 26
+          },
+          {
+            "class": "ModelDataRef",
+            "field": "targetDataRefs",
+            "owner": 304,
+            "target": 305
+          },
+          {
+            "class": "BrepRef",
+            "field": "dataRefs",
+            "owner": 305,
+            "target": 308
+          },
+          {
+            "class": "DcOffsetFacesFeature",
+            "field": "rParentFeature",
+            "owner": 305,
+            "target": 304
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 305,
+            "target": 27
+          },
+          {
+            "class": "DcOffsetFacesFeature",
+            "field": "rParentFeature",
+            "owner": 308,
+            "target": 304
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 308,
+            "target": 27
+          },
+          {
+            "class": "DcBody",
+            "field": "refBodies",
+            "owner": 308,
+            "target": 302
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 302,
+            "target": 26
+          },
+          {
+            "class": "Body",
+            "field": "rBody",
+            "owner": 302,
+            "target": 296
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 3,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rGroupParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "BRepHistorySerializer",
+            "field": "rBRepSerializer",
+            "owner": 7,
+            "target": 8
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 8,
+            "target": 7
+          },
+          {
+            "class": "DcExtrudeFeature",
+            "field": "rOwnFeature",
+            "owner": 302,
+            "target": 264
+          },
+          {
+            "class": "DcFeatureIdManager",
+            "field": "rFeatureIdManager",
+            "owner": 26,
+            "target": 31
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rOwnerFragment",
+            "owner": 31,
+            "target": 26
+          },
+          {
+            "class": "ProgenitorTable",
+            "field": "rProgenitorTable",
+            "owner": 264,
+            "target": 283
+          },
+          {
+            "class": "ASMRecipe",
+            "field": "rRecipe",
+            "owner": 308,
+            "target": 311
+          }
+        ],
+        "scope": {
+          "assetId": "0fa7b66c-5c15-4913-aea7-b7465a13950f",
+          "scopeEntityIdentifier": "f3c4ab04-17cd-429a-b055-cce4f3ac417f",
+          "scopeIdType": 2,
+          "segmentId": 0
+        },
+        "seed_feature_id": 264,
+        "seed_operation_id": 301,
+        "selected_face": {
+          "boundary_mm": [
+            [
+              0.0,
+              20.0,
+              10.0
+            ],
+            [
+              0.0,
+              0.0,
+              10.0
+            ],
+            [
+              40.0,
+              0.0,
+              10.0
+            ],
+            [
+              40.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "face_record": 102,
+          "face_reversed": false,
+          "face_slot": 27,
+          "outward_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "recipe_boundary_edges": [
+            {
+              "adjacent_face_slots": [
+                17,
+                27
+              ],
+              "edge_record": 105,
+              "edge_slot": 88,
+              "endpoints_mm": [
+                [
+                  0.0,
+                  20.0,
+                  10.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  10.0
+                ]
+              ],
+              "recipe_endpoint_vertex_slots": [
+                64,
+                94
+              ]
+            },
+            {
+              "adjacent_face_slots": [
+                12,
+                27
+              ],
+              "edge_record": 107,
+              "edge_slot": 93,
+              "endpoints_mm": [
+                [
+                  0.0,
+                  0.0,
+                  10.0
+                ],
+                [
+                  40.0,
+                  0.0,
+                  10.0
+                ]
+              ],
+              "recipe_endpoint_vertex_slots": [
+                94,
+                84
+              ]
+            },
+            {
+              "adjacent_face_slots": [
+                8,
+                27
+              ],
+              "edge_record": 109,
+              "edge_slot": 83,
+              "endpoints_mm": [
+                [
+                  40.0,
+                  0.0,
+                  10.0
+                ],
+                [
+                  40.0,
+                  20.0,
+                  10.0
+                ]
+              ],
+              "recipe_endpoint_vertex_slots": [
+                84,
+                66
+              ]
+            },
+            {
+              "adjacent_face_slots": [
+                6,
+                27
+              ],
+              "edge_record": 111,
+              "edge_slot": 62,
+              "endpoints_mm": [
+                [
+                  40.0,
+                  20.0,
+                  10.0
+                ],
+                [
+                  0.0,
+                  20.0,
+                  10.0
+                ]
+              ],
+              "recipe_endpoint_vertex_slots": [
+                66,
+                64
+              ]
+            }
+          ],
+          "stored_plane_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "stored_plane_origin_mm": [
+            20.0,
+            10.0,
+            10.0
+          ],
+          "surface_slot": 145
+        },
+        "serializer_id": 8,
+        "source_body_id": 296,
+        "start_state": 21,
+        "tagged_faces": [
+          {
+            "attribute_chain": [
+              {
+                "record": 123,
+                "slot": 7,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 124,
+            "face_slot": 6,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "6",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 127,
+                "slot": 11,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 128,
+            "face_slot": 8,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "5",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 125,
+                "slot": 16,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 126,
+            "face_slot": 12,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "4",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 121,
+                "slot": 26,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 122,
+            "face_slot": 17,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "3",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 104,
+                "slot": 104,
+                "type": "TrackAttrib"
+              },
+              {
+                "record": 103,
+                "slot": 46,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 102,
+            "face_slot": 27,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "2",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 150,
+                "slot": 72,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 47,
+            "face_slot": 47,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "1",
+              "SecondaryId": 0
+            }
+          }
+        ],
+        "unresolved": [
+          "complete operation field ownership and legal variant domains",
+          "same-family held-out selection variants",
+          "distance-leg orientation beyond unordered edge endpoints",
+          "writer and native generated conversion acceptance"
+        ]
+      },
+      "sha256": "c2adc8db664923703019ea2bdaa7fc927607d6f18c80071fd00c00f7c2394a86"
+    },
+    {
+      "native_comparisons": {
+        "check_fields": [
+          "selected_count",
+          "type",
+          "normal_x",
+          "normal_y",
+          "normal_z",
+          "api_origin_plane_incidence",
+          "api_origin_inside_selected_face"
+        ],
+        "face_boundary_halfspace_values_mm2": [
+          400.0,
+          400.0,
+          400.0,
+          400.0
+        ],
+        "native_checks": 7,
+        "native_oriented_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "native_plane_origin_mm": [
+          20.0,
+          10.0,
+          10.0
+        ],
+        "native_type": "Plane",
+        "origins_equal": true,
+        "plane_incidence_residual_mm": 0.0,
+        "selected_count": 1,
+        "stored_plane_origin_mm": [
+          20.0,
+          10.0,
+          10.0
+        ]
+      },
+      "native_reports": [
+        {
+          "id": "PatternMove",
+          "sha256": "52d9e7117404e23fc0439099b2a9910c3039834253741cb19c663b5190ae087f",
+          "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74"
+        },
+        {
+          "id": "Circular",
+          "sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+          "source_revision": "3a1eff0113583a06d2643123d658958191ac0004"
+        },
+        {
+          "id": "Offset",
+          "sha256": "c62853fbd6d4990882225841bbaa86c2a2e171d78b4014179b678505565a22bf",
+          "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+        },
+        {
+          "id": "Mirror",
+          "sha256": "070b8be7605432c902634fa2cedcabc0de34ab62e37b6562f522e27435000609",
+          "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+        }
+      ],
+      "native_truth_path": "re/CadCampaign20261204/FusionOperations/GroundTruth.json",
+      "native_truth_sha256": "226ab32b420fc0a25ae0a76a3dd274c3bce7118a0370c5d07522e41a46fcf176",
+      "parsed_document_integration_refusals": [
+        {
+          "case": "post_feature_state_as_input",
+          "reason": "invalid feature journal boundaries",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_identity",
+          "reason": "selected body identity differs",
+          "refused": true
+        },
+        {
+          "case": "foreign_recipe_tag_operation",
+          "reason": "recipe tag has no owned pre-feature face",
+          "refused": true
+        },
+        {
+          "case": "lightweight_recipe_tag_branch",
+          "reason": "unsupported recipe version or lightweight tags",
+          "refused": true
+        },
+        {
+          "case": "duplicate_selection_reference",
+          "reason": "expected one owned targetDataRefs",
+          "refused": true
+        },
+        {
+          "case": "foreign_component_scope",
+          "reason": "selected recipe component scope differs",
+          "refused": true
+        },
+        {
+          "case": "duplicate_bounded_perimeter",
+          "reason": "bounded face recipe does not exhaust selected face perimeter",
+          "refused": true
+        },
+        {
+          "case": "foreign_journal_attribute_owner",
+          "reason": "Fusion historical entity reference is absent or class-incompatible",
+          "refused": true
+        },
+        {
+          "case": "ambiguous_journal_face_tag",
+          "reason": "ambiguous body face naming tag",
+          "refused": true
+        },
+        {
+          "case": "reflexive_revision_alias_bulletin",
+          "reason": "Empty or reflexive Fusion bulletin",
+          "refused": true
+        }
+      ],
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+      "recipe_scope": "offset-face",
+      "repeat_decode_identical": true,
+      "selection": {
+        "body_attribute_chain": [
+          {
+            "record": 154,
+            "slot": 154,
+            "type": "TimeAttrib"
+          },
+          {
+            "record": 153,
+            "slot": 4,
+            "type": "TagAttrib"
+          }
+        ],
+        "body_entity_tag": 6,
+        "body_id": 302,
+        "body_progenitor_id": 295,
+        "body_progenitor_secondary_id": 7,
+        "body_slot": 1,
+        "body_tag": {
+          "ApproachId": 0,
+          "OperationIds": [],
+          "PrimaryId": "301",
+          "SecondaryId": 7
+        },
+        "body_uuid": "48eeffcc-30a2-4950-a2de-6cf8a8aab4b5",
+        "component_id": 3,
+        "end_state": 73,
+        "feature_id": 304,
+        "history_part": "Breps.BlobParts/BREP.1a414f3c-26fb-4028-bfce-e7318bbf37c8.smbh",
+        "live_alias_slots": [
+          {
+            "canonical": 27,
+            "record": 102,
+            "slot": 102
+          },
+          {
+            "canonical": 46,
+            "record": 103,
+            "slot": 103
+          },
+          {
+            "canonical": 88,
+            "record": 105,
+            "slot": 105
+          },
+          {
+            "canonical": 93,
+            "record": 107,
+            "slot": 107
+          },
+          {
+            "canonical": 83,
+            "record": 109,
+            "slot": 109
+          },
+          {
+            "canonical": 62,
+            "record": 111,
+            "slot": 111
+          },
+          {
+            "canonical": 38,
+            "record": 113,
+            "slot": 113
+          },
+          {
+            "canonical": 65,
+            "record": 114,
+            "slot": 114
+          },
+          {
+            "canonical": 78,
+            "record": 115,
+            "slot": 115
+          },
+          {
+            "canonical": 95,
+            "record": 116,
+            "slot": 116
+          },
+          {
+            "canonical": 57,
+            "record": 117,
+            "slot": 117
+          },
+          {
+            "canonical": 85,
+            "record": 118,
+            "slot": 118
+          },
+          {
+            "canonical": 39,
+            "record": 119,
+            "slot": 119
+          },
+          {
+            "canonical": 67,
+            "record": 120,
+            "slot": 120
+          },
+          {
+            "canonical": 26,
+            "record": 121,
+            "slot": 121
+          },
+          {
+            "canonical": 17,
+            "record": 122,
+            "slot": 122
+          },
+          {
+            "canonical": 7,
+            "record": 123,
+            "slot": 123
+          },
+          {
+            "canonical": 6,
+            "record": 124,
+            "slot": 124
+          },
+          {
+            "canonical": 16,
+            "record": 125,
+            "slot": 125
+          },
+          {
+            "canonical": 12,
+            "record": 126,
+            "slot": 126
+          },
+          {
+            "canonical": 11,
+            "record": 127,
+            "slot": 127
+          },
+          {
+            "canonical": 8,
+            "record": 128,
+            "slot": 128
+          },
+          {
+            "canonical": 64,
+            "record": 133,
+            "slot": 133
+          },
+          {
+            "canonical": 94,
+            "record": 134,
+            "slot": 134
+          },
+          {
+            "canonical": 84,
+            "record": 135,
+            "slot": 135
+          },
+          {
+            "canonical": 66,
+            "record": 136,
+            "slot": 136
+          },
+          {
+            "canonical": 91,
+            "record": 141,
+            "slot": 141
+          },
+          {
+            "canonical": 81,
+            "record": 142,
+            "slot": 142
+          },
+          {
+            "canonical": 60,
+            "record": 143,
+            "slot": 143
+          },
+          {
+            "canonical": 45,
+            "record": 144,
+            "slot": 144
+          },
+          {
+            "canonical": 75,
+            "record": 146,
+            "slot": 146
+          },
+          {
+            "canonical": 51,
+            "record": 147,
+            "slot": 147
+          },
+          {
+            "canonical": 31,
+            "record": 148,
+            "slot": 148
+          },
+          {
+            "canonical": 21,
+            "record": 149,
+            "slot": 149
+          },
+          {
+            "canonical": 72,
+            "record": 150,
+            "slot": 150
+          },
+          {
+            "canonical": 73,
+            "record": 151,
+            "slot": 151
+          },
+          {
+            "canonical": 1,
+            "record": 152,
+            "slot": 152
+          },
+          {
+            "canonical": 4,
+            "record": 153,
+            "slot": 153
+          }
+        ],
+        "native_class": "DcOffsetFacesFeature",
+        "pre_feature_closed_body_volume_mm3": 8000.0,
+        "recipe": {
+          "LwdTags": [],
+          "Payload": {
+            "Edges": [
+              {
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 1
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "AdjacentVertices": [
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 2
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 1
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  },
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 3
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 1
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  }
+                ],
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": -1,
+                "ReferenceFaceIndex": -1
+              },
+              {
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 3
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "AdjacentVertices": [
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 3
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 1
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  },
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 4
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 3
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  }
+                ],
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": -1,
+                "ReferenceFaceIndex": -1
+              },
+              {
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 4
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "AdjacentVertices": [
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 4
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 3
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  },
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 2
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 4
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  }
+                ],
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": -1,
+                "ReferenceFaceIndex": -1
+              },
+              {
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 2
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "AdjacentVertices": [
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 2
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 4
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  },
+                  {
+                    "AdjacentEdges": [],
+                    "AdjacentFaces": [
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 2
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 1
+                      },
+                      {
+                        "LwdTagIndex": -1,
+                        "PrimaryTagIndex": 0
+                      }
+                    ],
+                    "PrimaryTagIndex": -1,
+                    "UvOrders": []
+                  }
+                ],
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": -1,
+                "ReferenceFaceIndex": -1
+              }
+            ],
+            "LwdTagIndex": -1,
+            "PrimaryTagIndex": 0
+          },
+          "Tags": [
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  50
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  51
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  54
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  52
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  53
+                ],
+                "SecondaryId": 0
+              }
+            ]
+          ],
+          "Version": 3
+        },
+        "recipe_id": 311,
+        "recipe_tag_face_slots": [
+          27,
+          17,
+          6,
+          12,
+          8
+        ],
+        "reference_provenance": [
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 304,
+            "target": 27
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 27,
+            "target": 26
+          },
+          {
+            "class": "DcNodes",
+            "field": "rNodes",
+            "owner": 26,
+            "target": 27
+          },
+          {
+            "class": "FusionComponent",
+            "field": "rParent",
+            "owner": 26,
+            "target": 3
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rDesignFragment",
+            "owner": 3,
+            "target": 26
+          },
+          {
+            "class": "ModelDataRef",
+            "field": "targetDataRefs",
+            "owner": 304,
+            "target": 305
+          },
+          {
+            "class": "BrepRef",
+            "field": "dataRefs",
+            "owner": 305,
+            "target": 308
+          },
+          {
+            "class": "DcOffsetFacesFeature",
+            "field": "rParentFeature",
+            "owner": 305,
+            "target": 304
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 305,
+            "target": 27
+          },
+          {
+            "class": "DcOffsetFacesFeature",
+            "field": "rParentFeature",
+            "owner": 308,
+            "target": 304
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 308,
+            "target": 27
+          },
+          {
+            "class": "DcBody",
+            "field": "refBodies",
+            "owner": 308,
+            "target": 302
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 302,
+            "target": 26
+          },
+          {
+            "class": "Body",
+            "field": "rBody",
+            "owner": 302,
+            "target": 296
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 3,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rGroupParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "BRepHistorySerializer",
+            "field": "rBRepSerializer",
+            "owner": 7,
+            "target": 8
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 8,
+            "target": 7
+          },
+          {
+            "class": "DcExtrudeFeature",
+            "field": "rOwnFeature",
+            "owner": 302,
+            "target": 264
+          },
+          {
+            "class": "DcFeatureIdManager",
+            "field": "rFeatureIdManager",
+            "owner": 26,
+            "target": 31
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rOwnerFragment",
+            "owner": 31,
+            "target": 26
+          },
+          {
+            "class": "ProgenitorTable",
+            "field": "rProgenitorTable",
+            "owner": 264,
+            "target": 283
+          },
+          {
+            "class": "ASMRecipe",
+            "field": "rRecipe",
+            "owner": 308,
+            "target": 311
+          }
+        ],
+        "scope": {
+          "assetId": "0fa7b66c-5c15-4913-aea7-b7465a13950f",
+          "scopeEntityIdentifier": "f3c4ab04-17cd-429a-b055-cce4f3ac417f",
+          "scopeIdType": 2,
+          "segmentId": 0
+        },
+        "seed_feature_id": 264,
+        "seed_operation_id": 301,
+        "selected_face": {
+          "boundary_mm": [
+            [
+              0.0,
+              20.0,
+              10.0
+            ],
+            [
+              0.0,
+              0.0,
+              10.0
+            ],
+            [
+              40.0,
+              0.0,
+              10.0
+            ],
+            [
+              40.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "face_record": 102,
+          "face_reversed": false,
+          "face_slot": 27,
+          "outward_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "recipe_boundary_edges": [
+            {
+              "adjacent_face_slots": [
+                17,
+                27
+              ],
+              "edge_record": 105,
+              "edge_slot": 88,
+              "endpoints_mm": [
+                [
+                  0.0,
+                  20.0,
+                  10.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  10.0
+                ]
+              ],
+              "recipe_endpoint_vertex_slots": [
+                64,
+                94
+              ]
+            },
+            {
+              "adjacent_face_slots": [
+                12,
+                27
+              ],
+              "edge_record": 107,
+              "edge_slot": 93,
+              "endpoints_mm": [
+                [
+                  0.0,
+                  0.0,
+                  10.0
+                ],
+                [
+                  40.0,
+                  0.0,
+                  10.0
+                ]
+              ],
+              "recipe_endpoint_vertex_slots": [
+                94,
+                84
+              ]
+            },
+            {
+              "adjacent_face_slots": [
+                8,
+                27
+              ],
+              "edge_record": 109,
+              "edge_slot": 83,
+              "endpoints_mm": [
+                [
+                  40.0,
+                  0.0,
+                  10.0
+                ],
+                [
+                  40.0,
+                  20.0,
+                  10.0
+                ]
+              ],
+              "recipe_endpoint_vertex_slots": [
+                84,
+                66
+              ]
+            },
+            {
+              "adjacent_face_slots": [
+                6,
+                27
+              ],
+              "edge_record": 111,
+              "edge_slot": 62,
+              "endpoints_mm": [
+                [
+                  40.0,
+                  20.0,
+                  10.0
+                ],
+                [
+                  0.0,
+                  20.0,
+                  10.0
+                ]
+              ],
+              "recipe_endpoint_vertex_slots": [
+                66,
+                64
+              ]
+            }
+          ],
+          "stored_plane_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "stored_plane_origin_mm": [
+            20.0,
+            10.0,
+            10.0
+          ],
+          "surface_slot": 145
+        },
+        "serializer_id": 8,
+        "source_body_id": 296,
+        "start_state": 68,
+        "tagged_faces": [
+          {
+            "attribute_chain": [
+              {
+                "record": 123,
+                "slot": 7,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 124,
+            "face_slot": 6,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "6",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 127,
+                "slot": 11,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 128,
+            "face_slot": 8,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "5",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 125,
+                "slot": 16,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 126,
+            "face_slot": 12,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "4",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 121,
+                "slot": 26,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 122,
+            "face_slot": 17,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "3",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 104,
+                "slot": 104,
+                "type": "TrackAttrib"
+              },
+              {
+                "record": 103,
+                "slot": 46,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 102,
+            "face_slot": 27,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "2",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 150,
+                "slot": 72,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 47,
+            "face_slot": 47,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "1",
+              "SecondaryId": 0
+            }
+          }
+        ],
+        "unresolved": [
+          "complete operation field ownership and legal variant domains",
+          "same-family held-out selection variants",
+          "distance-leg orientation beyond unordered edge endpoints",
+          "writer and native generated conversion acceptance"
+        ]
+      },
+      "sha256": "fa14408aa3ba1279ca2b5730e5b470f4b51cc17f41d2326316c00bcaee9d0ace"
+    },
+    {
+      "native_comparisons": {
+        "check_fields": [
+          "selected_count",
+          "unordered_endpoint_a_x",
+          "unordered_endpoint_a_y",
+          "unordered_endpoint_a_z",
+          "unordered_endpoint_b_x",
+          "unordered_endpoint_b_y",
+          "unordered_endpoint_b_z",
+          "local_flip",
+          "local_tangent_chain"
+        ],
+        "native_checks": 9,
+        "native_endpoints_mm": [
+          [
+            40.0,
+            20.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "native_is_flipped": true,
+        "native_tangent_chain": false,
+        "selected_count": 1,
+        "unordered_endpoints_match": true
+      },
+      "native_reports": {
+        "a": {
+          "native_capture_verified": true,
+          "receipt_sha256": "98e2556528e8cb82cbff73ba734f3565b4fb184514ea20a1a856992e51610aa1",
+          "report_sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
+          "strict_decode_qualified": false
+        },
+        "b": {
+          "native_capture_verified": true,
+          "receipt_sha256": "f76a3c10d56a63cae74654250f30939b8271d897e66d747e1392e2617f0f6308",
+          "report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+          "strict_decode_qualified": false
+        }
+      },
+      "native_truth_path": "re/CadCampaign20261204/FusionSemantics/GroundTruth.json",
+      "native_truth_sha256": "de82628e656394eb98d536095c7339af05b6f20511dce29959b4bd41a01ec8d5",
+      "parsed_document_integration_refusals": [
+        {
+          "case": "post_feature_state_as_input",
+          "reason": "invalid feature journal boundaries",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_identity",
+          "reason": "selected body identity differs",
+          "refused": true
+        },
+        {
+          "case": "foreign_recipe_tag_operation",
+          "reason": "recipe tag has no owned pre-feature face",
+          "refused": true
+        },
+        {
+          "case": "lightweight_recipe_tag_branch",
+          "reason": "unsupported recipe version or lightweight tags",
+          "refused": true
+        },
+        {
+          "case": "duplicate_selection_reference",
+          "reason": "expected one owned targetDataRefs",
+          "refused": true
+        },
+        {
+          "case": "foreign_component_scope",
+          "reason": "selected recipe component scope differs",
+          "refused": true
+        },
+        {
+          "case": "duplicate_adjacency_endpoint",
+          "reason": "recipe edge endpoint collapse",
+          "refused": true
+        },
+        {
+          "case": "foreign_journal_attribute_owner",
+          "reason": "Fusion historical entity reference is absent or class-incompatible",
+          "refused": true
+        },
+        {
+          "case": "ambiguous_journal_face_tag",
+          "reason": "ambiguous body face naming tag",
+          "refused": true
+        },
+        {
+          "case": "reflexive_revision_alias_bulletin",
+          "reason": "Empty or reflexive Fusion bulletin",
+          "refused": true
+        }
+      ],
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "recipe_scope": "chamfer-distance-distance",
+      "repeat_decode_identical": true,
+      "selection": {
+        "body_attribute_chain": [
+          {
+            "record": 170,
+            "slot": 170,
+            "type": "TimeAttrib"
+          },
+          {
+            "record": 169,
+            "slot": 4,
+            "type": "TagAttrib"
+          }
+        ],
+        "body_entity_tag": 44,
+        "body_id": 302,
+        "body_progenitor_id": 295,
+        "body_progenitor_secondary_id": 7,
+        "body_slot": 1,
+        "body_tag": {
+          "ApproachId": 0,
+          "OperationIds": [],
+          "PrimaryId": "301",
+          "SecondaryId": 7
+        },
+        "body_uuid": "d9420e23-2b09-4178-9ff7-ad836fa94a67",
+        "chamfer": {
+          "endpoint_order_qualification": "unordered native comparison; bflip does not establish ordered distance-leg binding",
+          "is_flipped": true,
+          "tangent_chain": false
+        },
+        "component_id": 3,
+        "end_state": 14,
+        "feature_id": 305,
+        "history_part": "Breps.BlobParts/BREP.03a3e88e-fc42-45a0-ad80-7fc1c96c07a9.smbh",
+        "live_alias_slots": [
+          {
+            "canonical": 51,
+            "record": 124,
+            "slot": 124
+          },
+          {
+            "canonical": 65,
+            "record": 126,
+            "slot": 126
+          },
+          {
+            "canonical": 25,
+            "record": 130,
+            "slot": 130
+          },
+          {
+            "canonical": 17,
+            "record": 131,
+            "slot": 131
+          },
+          {
+            "canonical": 95,
+            "record": 132,
+            "slot": 132
+          },
+          {
+            "canonical": 47,
+            "record": 133,
+            "slot": 133
+          },
+          {
+            "canonical": 38,
+            "record": 135,
+            "slot": 135
+          },
+          {
+            "canonical": 78,
+            "record": 137,
+            "slot": 137
+          },
+          {
+            "canonical": 74,
+            "record": 139,
+            "slot": 139
+          },
+          {
+            "canonical": 48,
+            "record": 140,
+            "slot": 140
+          },
+          {
+            "canonical": 49,
+            "record": 141,
+            "slot": 141
+          },
+          {
+            "canonical": 30,
+            "record": 142,
+            "slot": 142
+          },
+          {
+            "canonical": 91,
+            "record": 144,
+            "slot": 144
+          },
+          {
+            "canonical": 83,
+            "record": 146,
+            "slot": 146
+          },
+          {
+            "canonical": 62,
+            "record": 147,
+            "slot": 147
+          },
+          {
+            "canonical": 85,
+            "record": 148,
+            "slot": 148
+          },
+          {
+            "canonical": 53,
+            "record": 152,
+            "slot": 152
+          },
+          {
+            "canonical": 18,
+            "record": 153,
+            "slot": 153
+          },
+          {
+            "canonical": 64,
+            "record": 155,
+            "slot": 155
+          },
+          {
+            "canonical": 66,
+            "record": 156,
+            "slot": 156
+          },
+          {
+            "canonical": 13,
+            "record": 158,
+            "slot": 158
+          },
+          {
+            "canonical": 5,
+            "record": 160,
+            "slot": 160
+          },
+          {
+            "canonical": 96,
+            "record": 161,
+            "slot": 161
+          },
+          {
+            "canonical": 1,
+            "record": 168,
+            "slot": 168
+          },
+          {
+            "canonical": 4,
+            "record": 169,
+            "slot": 169
+          }
+        ],
+        "native_class": "DcChamferFeature",
+        "pre_feature_closed_body_volume_mm3": 8000.0,
+        "recipe": {
+          "LwdTags": [],
+          "Payload": {
+            "AdjacentFaces": [
+              {
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": 0
+              },
+              {
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": 1
+              }
+            ],
+            "AdjacentVertices": [
+              {
+                "AdjacentEdges": [],
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 1
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 2
+                  }
+                ],
+                "PrimaryTagIndex": -1,
+                "UvOrders": []
+              },
+              {
+                "AdjacentEdges": [],
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 1
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 3
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "PrimaryTagIndex": -1,
+                "UvOrders": []
+              }
+            ],
+            "LwdTagIndex": -1,
+            "PrimaryTagIndex": -1,
+            "ReferenceFaceIndex": -1
+          },
+          "Tags": [
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  53
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  54
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  49
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  50
+                ],
+                "SecondaryId": 0
+              }
+            ]
+          ],
+          "Version": 3
+        },
+        "recipe_id": 334,
+        "recipe_tag_face_slots": [
+          129,
+          17,
+          159,
+          66
+        ],
+        "reference_provenance": [
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 305,
+            "target": 27
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 27,
+            "target": 26
+          },
+          {
+            "class": "DcNodes",
+            "field": "rNodes",
+            "owner": 26,
+            "target": 27
+          },
+          {
+            "class": "FusionComponent",
+            "field": "rParent",
+            "owner": 26,
+            "target": 3
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rDesignFragment",
+            "owner": 3,
+            "target": 26
+          },
+          {
+            "class": "ModelDataRef",
+            "field": "targetDataRefs",
+            "owner": 305,
+            "target": 328
+          },
+          {
+            "class": "BrepRef",
+            "field": "dataRefs",
+            "owner": 328,
+            "target": 331
+          },
+          {
+            "class": "DcChamferFeature",
+            "field": "rParentFeature",
+            "owner": 328,
+            "target": 305
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 328,
+            "target": 27
+          },
+          {
+            "class": "DcChamferFeature",
+            "field": "rParentFeature",
+            "owner": 331,
+            "target": 305
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 331,
+            "target": 27
+          },
+          {
+            "class": "DcBody",
+            "field": "refBodies",
+            "owner": 331,
+            "target": 302
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 302,
+            "target": 26
+          },
+          {
+            "class": "Body",
+            "field": "rBody",
+            "owner": 302,
+            "target": 296
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 3,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rGroupParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "BRepHistorySerializer",
+            "field": "rBRepSerializer",
+            "owner": 7,
+            "target": 8
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 8,
+            "target": 7
+          },
+          {
+            "class": "DcExtrudeFeature",
+            "field": "rOwnFeature",
+            "owner": 302,
+            "target": 264
+          },
+          {
+            "class": "DcFeatureIdManager",
+            "field": "rFeatureIdManager",
+            "owner": 26,
+            "target": 31
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rOwnerFragment",
+            "owner": 31,
+            "target": 26
+          },
+          {
+            "class": "ProgenitorTable",
+            "field": "rProgenitorTable",
+            "owner": 264,
+            "target": 283
+          },
+          {
+            "class": "ASMRecipe",
+            "field": "rRecipe",
+            "owner": 331,
+            "target": 334
+          },
+          {
+            "class": "DcChamferData",
+            "field": "rChamferData",
+            "owner": 305,
+            "target": 313
+          },
+          {
+            "class": "DcChamferFeature",
+            "field": "rParentFeature",
+            "owner": 313,
+            "target": 305
+          },
+          {
+            "class": "ModelDataRef",
+            "field": "rInputEdgesRef",
+            "owner": 313,
+            "target": 328
+          }
+        ],
+        "scope": {
+          "assetId": "9990fb12-b191-4b1e-bcd0-9feca3b65a4e",
+          "scopeEntityIdentifier": "7d6ec502-ef1a-444e-9f38-a69dd2dc1cd3",
+          "scopeIdType": 2,
+          "segmentId": 0
+        },
+        "seed_feature_id": 264,
+        "seed_operation_id": 301,
+        "selected_edge": {
+          "adjacent_face_slots": [
+            129,
+            17
+          ],
+          "edge_record": 122,
+          "edge_slot": 122,
+          "endpoints_mm": [
+            [
+              40.0,
+              20.0,
+              0.0
+            ],
+            [
+              40.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "recipe_endpoint_vertex_slots": [
+            138,
+            163
+          ]
+        },
+        "serializer_id": 8,
+        "source_body_id": 296,
+        "start_state": 13,
+        "tagged_faces": [
+          {
+            "attribute_chain": [
+              {
+                "record": 130,
+                "slot": 25,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 131,
+            "face_slot": 17,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "6",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 128,
+                "slot": 128,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 129,
+            "face_slot": 129,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "5",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 43,
+                "slot": 43,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 26,
+            "face_slot": 26,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "4",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 69,
+                "slot": 69,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 44,
+            "face_slot": 44,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "3",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 161,
+                "slot": 96,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 156,
+            "face_slot": 66,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "2",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 162,
+                "slot": 162,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 159,
+            "face_slot": 159,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "1",
+              "SecondaryId": 0
+            }
+          }
+        ],
+        "unresolved": [
+          "complete operation field ownership and legal variant domains",
+          "same-family held-out selection variants",
+          "distance-leg orientation beyond unordered edge endpoints",
+          "writer and native generated conversion acceptance"
+        ]
+      },
+      "sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11"
+    },
+    {
+      "native_comparisons": {
+        "check_fields": [
+          "selected_count",
+          "unordered_endpoint_a_x",
+          "unordered_endpoint_a_y",
+          "unordered_endpoint_a_z",
+          "unordered_endpoint_b_x",
+          "unordered_endpoint_b_y",
+          "unordered_endpoint_b_z",
+          "local_flip",
+          "local_tangent_chain"
+        ],
+        "native_checks": 9,
+        "native_endpoints_mm": [
+          [
+            40.0,
+            20.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "native_is_flipped": true,
+        "native_tangent_chain": false,
+        "selected_count": 1,
+        "unordered_endpoints_match": true
+      },
+      "native_reports": {
+        "a": {
+          "native_capture_verified": true,
+          "receipt_sha256": "98e2556528e8cb82cbff73ba734f3565b4fb184514ea20a1a856992e51610aa1",
+          "report_sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
+          "strict_decode_qualified": false
+        },
+        "b": {
+          "native_capture_verified": true,
+          "receipt_sha256": "f76a3c10d56a63cae74654250f30939b8271d897e66d747e1392e2617f0f6308",
+          "report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+          "strict_decode_qualified": false
+        }
+      },
+      "native_truth_path": "re/CadCampaign20261204/FusionSemantics/GroundTruth.json",
+      "native_truth_sha256": "de82628e656394eb98d536095c7339af05b6f20511dce29959b4bd41a01ec8d5",
+      "parsed_document_integration_refusals": [
+        {
+          "case": "post_feature_state_as_input",
+          "reason": "invalid feature journal boundaries",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_identity",
+          "reason": "selected body identity differs",
+          "refused": true
+        },
+        {
+          "case": "foreign_recipe_tag_operation",
+          "reason": "recipe tag has no owned pre-feature face",
+          "refused": true
+        },
+        {
+          "case": "lightweight_recipe_tag_branch",
+          "reason": "unsupported recipe version or lightweight tags",
+          "refused": true
+        },
+        {
+          "case": "duplicate_selection_reference",
+          "reason": "expected one owned targetDataRefs",
+          "refused": true
+        },
+        {
+          "case": "foreign_component_scope",
+          "reason": "selected recipe component scope differs",
+          "refused": true
+        },
+        {
+          "case": "duplicate_adjacency_endpoint",
+          "reason": "recipe edge endpoint collapse",
+          "refused": true
+        },
+        {
+          "case": "foreign_journal_attribute_owner",
+          "reason": "Fusion historical entity reference is absent or class-incompatible",
+          "refused": true
+        },
+        {
+          "case": "ambiguous_journal_face_tag",
+          "reason": "ambiguous body face naming tag",
+          "refused": true
+        },
+        {
+          "case": "reflexive_revision_alias_bulletin",
+          "reason": "Empty or reflexive Fusion bulletin",
+          "refused": true
+        }
+      ],
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "recipe_scope": "chamfer-distance-distance",
+      "repeat_decode_identical": true,
+      "selection": {
+        "body_attribute_chain": [
+          {
+            "record": 170,
+            "slot": 170,
+            "type": "TimeAttrib"
+          },
+          {
+            "record": 169,
+            "slot": 4,
+            "type": "TagAttrib"
+          }
+        ],
+        "body_entity_tag": 75,
+        "body_id": 302,
+        "body_progenitor_id": 295,
+        "body_progenitor_secondary_id": 7,
+        "body_slot": 1,
+        "body_tag": {
+          "ApproachId": 0,
+          "OperationIds": [],
+          "PrimaryId": "301",
+          "SecondaryId": 7
+        },
+        "body_uuid": "d9420e23-2b09-4178-9ff7-ad836fa94a67",
+        "chamfer": {
+          "endpoint_order_qualification": "unordered native comparison; bflip does not establish ordered distance-leg binding",
+          "is_flipped": true,
+          "tangent_chain": false
+        },
+        "component_id": 3,
+        "end_state": 29,
+        "feature_id": 305,
+        "history_part": "Breps.BlobParts/BREP.58fbaf05-bc7d-4d9c-a008-d853f6b75c94.smbh",
+        "live_alias_slots": [
+          {
+            "canonical": 51,
+            "record": 124,
+            "slot": 124
+          },
+          {
+            "canonical": 65,
+            "record": 126,
+            "slot": 126
+          },
+          {
+            "canonical": 25,
+            "record": 130,
+            "slot": 130
+          },
+          {
+            "canonical": 17,
+            "record": 131,
+            "slot": 131
+          },
+          {
+            "canonical": 95,
+            "record": 132,
+            "slot": 132
+          },
+          {
+            "canonical": 47,
+            "record": 133,
+            "slot": 133
+          },
+          {
+            "canonical": 38,
+            "record": 135,
+            "slot": 135
+          },
+          {
+            "canonical": 78,
+            "record": 137,
+            "slot": 137
+          },
+          {
+            "canonical": 74,
+            "record": 139,
+            "slot": 139
+          },
+          {
+            "canonical": 48,
+            "record": 140,
+            "slot": 140
+          },
+          {
+            "canonical": 49,
+            "record": 141,
+            "slot": 141
+          },
+          {
+            "canonical": 30,
+            "record": 142,
+            "slot": 142
+          },
+          {
+            "canonical": 91,
+            "record": 144,
+            "slot": 144
+          },
+          {
+            "canonical": 83,
+            "record": 146,
+            "slot": 146
+          },
+          {
+            "canonical": 62,
+            "record": 147,
+            "slot": 147
+          },
+          {
+            "canonical": 85,
+            "record": 148,
+            "slot": 148
+          },
+          {
+            "canonical": 53,
+            "record": 152,
+            "slot": 152
+          },
+          {
+            "canonical": 18,
+            "record": 153,
+            "slot": 153
+          },
+          {
+            "canonical": 64,
+            "record": 155,
+            "slot": 155
+          },
+          {
+            "canonical": 66,
+            "record": 156,
+            "slot": 156
+          },
+          {
+            "canonical": 13,
+            "record": 158,
+            "slot": 158
+          },
+          {
+            "canonical": 5,
+            "record": 160,
+            "slot": 160
+          },
+          {
+            "canonical": 96,
+            "record": 161,
+            "slot": 161
+          },
+          {
+            "canonical": 1,
+            "record": 168,
+            "slot": 168
+          },
+          {
+            "canonical": 4,
+            "record": 169,
+            "slot": 169
+          }
+        ],
+        "native_class": "DcChamferFeature",
+        "pre_feature_closed_body_volume_mm3": 8000.0,
+        "recipe": {
+          "LwdTags": [],
+          "Payload": {
+            "AdjacentFaces": [
+              {
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": 0
+              },
+              {
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": 1
+              }
+            ],
+            "AdjacentVertices": [
+              {
+                "AdjacentEdges": [],
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 1
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 2
+                  }
+                ],
+                "PrimaryTagIndex": -1,
+                "UvOrders": []
+              },
+              {
+                "AdjacentEdges": [],
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 1
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 3
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "PrimaryTagIndex": -1,
+                "UvOrders": []
+              }
+            ],
+            "LwdTagIndex": -1,
+            "PrimaryTagIndex": -1,
+            "ReferenceFaceIndex": -1
+          },
+          "Tags": [
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  53
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  54
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  49
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  50
+                ],
+                "SecondaryId": 0
+              }
+            ]
+          ],
+          "Version": 3
+        },
+        "recipe_id": 334,
+        "recipe_tag_face_slots": [
+          129,
+          17,
+          159,
+          66
+        ],
+        "reference_provenance": [
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 305,
+            "target": 27
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 27,
+            "target": 26
+          },
+          {
+            "class": "DcNodes",
+            "field": "rNodes",
+            "owner": 26,
+            "target": 27
+          },
+          {
+            "class": "FusionComponent",
+            "field": "rParent",
+            "owner": 26,
+            "target": 3
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rDesignFragment",
+            "owner": 3,
+            "target": 26
+          },
+          {
+            "class": "ModelDataRef",
+            "field": "targetDataRefs",
+            "owner": 305,
+            "target": 328
+          },
+          {
+            "class": "BrepRef",
+            "field": "dataRefs",
+            "owner": 328,
+            "target": 331
+          },
+          {
+            "class": "DcChamferFeature",
+            "field": "rParentFeature",
+            "owner": 328,
+            "target": 305
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 328,
+            "target": 27
+          },
+          {
+            "class": "DcChamferFeature",
+            "field": "rParentFeature",
+            "owner": 331,
+            "target": 305
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 331,
+            "target": 27
+          },
+          {
+            "class": "DcBody",
+            "field": "refBodies",
+            "owner": 331,
+            "target": 302
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 302,
+            "target": 26
+          },
+          {
+            "class": "Body",
+            "field": "rBody",
+            "owner": 302,
+            "target": 296
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 3,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rGroupParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "BRepHistorySerializer",
+            "field": "rBRepSerializer",
+            "owner": 7,
+            "target": 8
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 8,
+            "target": 7
+          },
+          {
+            "class": "DcExtrudeFeature",
+            "field": "rOwnFeature",
+            "owner": 302,
+            "target": 264
+          },
+          {
+            "class": "DcFeatureIdManager",
+            "field": "rFeatureIdManager",
+            "owner": 26,
+            "target": 31
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rOwnerFragment",
+            "owner": 31,
+            "target": 26
+          },
+          {
+            "class": "ProgenitorTable",
+            "field": "rProgenitorTable",
+            "owner": 264,
+            "target": 283
+          },
+          {
+            "class": "ASMRecipe",
+            "field": "rRecipe",
+            "owner": 331,
+            "target": 334
+          },
+          {
+            "class": "DcChamferData",
+            "field": "rChamferData",
+            "owner": 305,
+            "target": 313
+          },
+          {
+            "class": "DcChamferFeature",
+            "field": "rParentFeature",
+            "owner": 313,
+            "target": 305
+          },
+          {
+            "class": "ModelDataRef",
+            "field": "rInputEdgesRef",
+            "owner": 313,
+            "target": 328
+          }
+        ],
+        "scope": {
+          "assetId": "9990fb12-b191-4b1e-bcd0-9feca3b65a4e",
+          "scopeEntityIdentifier": "7d6ec502-ef1a-444e-9f38-a69dd2dc1cd3",
+          "scopeIdType": 2,
+          "segmentId": 0
+        },
+        "seed_feature_id": 264,
+        "seed_operation_id": 301,
+        "selected_edge": {
+          "adjacent_face_slots": [
+            129,
+            17
+          ],
+          "edge_record": 122,
+          "edge_slot": 122,
+          "endpoints_mm": [
+            [
+              40.0,
+              20.0,
+              0.0
+            ],
+            [
+              40.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "recipe_endpoint_vertex_slots": [
+            138,
+            163
+          ]
+        },
+        "serializer_id": 8,
+        "source_body_id": 296,
+        "start_state": 28,
+        "tagged_faces": [
+          {
+            "attribute_chain": [
+              {
+                "record": 130,
+                "slot": 25,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 131,
+            "face_slot": 17,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "6",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 128,
+                "slot": 128,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 129,
+            "face_slot": 129,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "5",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 43,
+                "slot": 43,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 26,
+            "face_slot": 26,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "4",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 69,
+                "slot": 69,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 44,
+            "face_slot": 44,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "3",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 161,
+                "slot": 96,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 156,
+            "face_slot": 66,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "2",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 162,
+                "slot": 162,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 159,
+            "face_slot": 159,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "1",
+              "SecondaryId": 0
+            }
+          }
+        ],
+        "unresolved": [
+          "complete operation field ownership and legal variant domains",
+          "same-family held-out selection variants",
+          "distance-leg orientation beyond unordered edge endpoints",
+          "writer and native generated conversion acceptance"
+        ]
+      },
+      "sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877"
+    },
+    {
+      "native_comparisons": {
+        "check_fields": [
+          "selected_count",
+          "unordered_endpoint_a_x",
+          "unordered_endpoint_a_y",
+          "unordered_endpoint_a_z",
+          "unordered_endpoint_b_x",
+          "unordered_endpoint_b_y",
+          "unordered_endpoint_b_z",
+          "local_flip",
+          "local_tangent_chain"
+        ],
+        "native_checks": 9,
+        "native_endpoints_mm": [
+          [
+            40.0,
+            20.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "native_is_flipped": true,
+        "native_tangent_chain": false,
+        "selected_count": 1,
+        "unordered_endpoints_match": true
+      },
+      "native_reports": {
+        "a": {
+          "native_capture_verified": true,
+          "receipt_sha256": "98e2556528e8cb82cbff73ba734f3565b4fb184514ea20a1a856992e51610aa1",
+          "report_sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
+          "strict_decode_qualified": false
+        },
+        "b": {
+          "native_capture_verified": true,
+          "receipt_sha256": "f76a3c10d56a63cae74654250f30939b8271d897e66d747e1392e2617f0f6308",
+          "report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+          "strict_decode_qualified": false
+        }
+      },
+      "native_truth_path": "re/CadCampaign20261204/FusionSemantics/GroundTruth.json",
+      "native_truth_sha256": "de82628e656394eb98d536095c7339af05b6f20511dce29959b4bd41a01ec8d5",
+      "parsed_document_integration_refusals": [
+        {
+          "case": "post_feature_state_as_input",
+          "reason": "invalid feature journal boundaries",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_identity",
+          "reason": "selected body identity differs",
+          "refused": true
+        },
+        {
+          "case": "foreign_recipe_tag_operation",
+          "reason": "recipe tag has no owned pre-feature face",
+          "refused": true
+        },
+        {
+          "case": "lightweight_recipe_tag_branch",
+          "reason": "unsupported recipe version or lightweight tags",
+          "refused": true
+        },
+        {
+          "case": "duplicate_selection_reference",
+          "reason": "expected one owned targetDataRefs",
+          "refused": true
+        },
+        {
+          "case": "foreign_component_scope",
+          "reason": "selected recipe component scope differs",
+          "refused": true
+        },
+        {
+          "case": "duplicate_adjacency_endpoint",
+          "reason": "recipe edge endpoint collapse",
+          "refused": true
+        },
+        {
+          "case": "foreign_journal_attribute_owner",
+          "reason": "Fusion historical entity reference is absent or class-incompatible",
+          "refused": true
+        },
+        {
+          "case": "ambiguous_journal_face_tag",
+          "reason": "ambiguous body face naming tag",
+          "refused": true
+        },
+        {
+          "case": "reflexive_revision_alias_bulletin",
+          "reason": "Empty or reflexive Fusion bulletin",
+          "refused": true
+        }
+      ],
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "recipe_scope": "chamfer-distance-distance",
+      "repeat_decode_identical": true,
+      "selection": {
+        "body_attribute_chain": [
+          {
+            "record": 170,
+            "slot": 170,
+            "type": "TimeAttrib"
+          },
+          {
+            "record": 169,
+            "slot": 4,
+            "type": "TagAttrib"
+          }
+        ],
+        "body_entity_tag": 96,
+        "body_id": 302,
+        "body_progenitor_id": 295,
+        "body_progenitor_secondary_id": 7,
+        "body_slot": 1,
+        "body_tag": {
+          "ApproachId": 0,
+          "OperationIds": [],
+          "PrimaryId": "301",
+          "SecondaryId": 7
+        },
+        "body_uuid": "d9420e23-2b09-4178-9ff7-ad836fa94a67",
+        "chamfer": {
+          "endpoint_order_qualification": "unordered native comparison; bflip does not establish ordered distance-leg binding",
+          "is_flipped": true,
+          "tangent_chain": false
+        },
+        "component_id": 3,
+        "end_state": 39,
+        "feature_id": 305,
+        "history_part": "Breps.BlobParts/BREP.796d585d-2d57-49b4-a2f5-310ec6fa3f59.smbh",
+        "live_alias_slots": [
+          {
+            "canonical": 51,
+            "record": 124,
+            "slot": 124
+          },
+          {
+            "canonical": 65,
+            "record": 126,
+            "slot": 126
+          },
+          {
+            "canonical": 25,
+            "record": 130,
+            "slot": 130
+          },
+          {
+            "canonical": 17,
+            "record": 131,
+            "slot": 131
+          },
+          {
+            "canonical": 95,
+            "record": 132,
+            "slot": 132
+          },
+          {
+            "canonical": 47,
+            "record": 133,
+            "slot": 133
+          },
+          {
+            "canonical": 38,
+            "record": 135,
+            "slot": 135
+          },
+          {
+            "canonical": 78,
+            "record": 137,
+            "slot": 137
+          },
+          {
+            "canonical": 74,
+            "record": 139,
+            "slot": 139
+          },
+          {
+            "canonical": 48,
+            "record": 140,
+            "slot": 140
+          },
+          {
+            "canonical": 49,
+            "record": 141,
+            "slot": 141
+          },
+          {
+            "canonical": 30,
+            "record": 142,
+            "slot": 142
+          },
+          {
+            "canonical": 91,
+            "record": 144,
+            "slot": 144
+          },
+          {
+            "canonical": 83,
+            "record": 146,
+            "slot": 146
+          },
+          {
+            "canonical": 62,
+            "record": 147,
+            "slot": 147
+          },
+          {
+            "canonical": 85,
+            "record": 148,
+            "slot": 148
+          },
+          {
+            "canonical": 53,
+            "record": 152,
+            "slot": 152
+          },
+          {
+            "canonical": 18,
+            "record": 153,
+            "slot": 153
+          },
+          {
+            "canonical": 64,
+            "record": 155,
+            "slot": 155
+          },
+          {
+            "canonical": 66,
+            "record": 156,
+            "slot": 156
+          },
+          {
+            "canonical": 13,
+            "record": 158,
+            "slot": 158
+          },
+          {
+            "canonical": 5,
+            "record": 160,
+            "slot": 160
+          },
+          {
+            "canonical": 96,
+            "record": 161,
+            "slot": 161
+          },
+          {
+            "canonical": 1,
+            "record": 168,
+            "slot": 168
+          },
+          {
+            "canonical": 4,
+            "record": 169,
+            "slot": 169
+          }
+        ],
+        "native_class": "DcChamferFeature",
+        "pre_feature_closed_body_volume_mm3": 8000.0,
+        "recipe": {
+          "LwdTags": [],
+          "Payload": {
+            "AdjacentFaces": [
+              {
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": 0
+              },
+              {
+                "LwdTagIndex": -1,
+                "PrimaryTagIndex": 1
+              }
+            ],
+            "AdjacentVertices": [
+              {
+                "AdjacentEdges": [],
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 1
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 2
+                  }
+                ],
+                "PrimaryTagIndex": -1,
+                "UvOrders": []
+              },
+              {
+                "AdjacentEdges": [],
+                "AdjacentFaces": [
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 1
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 3
+                  },
+                  {
+                    "LwdTagIndex": -1,
+                    "PrimaryTagIndex": 0
+                  }
+                ],
+                "PrimaryTagIndex": -1,
+                "UvOrders": []
+              }
+            ],
+            "LwdTagIndex": -1,
+            "PrimaryTagIndex": -1,
+            "ReferenceFaceIndex": -1
+          },
+          "Tags": [
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  53
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  54
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  49
+                ],
+                "SecondaryId": 0
+              }
+            ],
+            [
+              {
+                "ApproachId": 0,
+                "OperationIds": [
+                  301
+                ],
+                "PrimaryId": [
+                  50
+                ],
+                "SecondaryId": 0
+              }
+            ]
+          ],
+          "Version": 3
+        },
+        "recipe_id": 334,
+        "recipe_tag_face_slots": [
+          129,
+          17,
+          159,
+          66
+        ],
+        "reference_provenance": [
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 305,
+            "target": 27
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 27,
+            "target": 26
+          },
+          {
+            "class": "DcNodes",
+            "field": "rNodes",
+            "owner": 26,
+            "target": 27
+          },
+          {
+            "class": "FusionComponent",
+            "field": "rParent",
+            "owner": 26,
+            "target": 3
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rDesignFragment",
+            "owner": 3,
+            "target": 26
+          },
+          {
+            "class": "ModelDataRef",
+            "field": "targetDataRefs",
+            "owner": 305,
+            "target": 328
+          },
+          {
+            "class": "BrepRef",
+            "field": "dataRefs",
+            "owner": 328,
+            "target": 331
+          },
+          {
+            "class": "DcChamferFeature",
+            "field": "rParentFeature",
+            "owner": 328,
+            "target": 305
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 328,
+            "target": 27
+          },
+          {
+            "class": "DcChamferFeature",
+            "field": "rParentFeature",
+            "owner": 331,
+            "target": 305
+          },
+          {
+            "class": "DcNodes",
+            "field": "rParent",
+            "owner": 331,
+            "target": 27
+          },
+          {
+            "class": "DcBody",
+            "field": "refBodies",
+            "owner": 331,
+            "target": 302
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rParent",
+            "owner": 302,
+            "target": 26
+          },
+          {
+            "class": "Body",
+            "field": "rBody",
+            "owner": 302,
+            "target": 296
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 3,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "Bodies",
+            "field": "rGroupParent",
+            "owner": 296,
+            "target": 7
+          },
+          {
+            "class": "BRepHistorySerializer",
+            "field": "rBRepSerializer",
+            "owner": 7,
+            "target": 8
+          },
+          {
+            "class": "Bodies",
+            "field": "rBodies",
+            "owner": 8,
+            "target": 7
+          },
+          {
+            "class": "DcExtrudeFeature",
+            "field": "rOwnFeature",
+            "owner": 302,
+            "target": 264
+          },
+          {
+            "class": "DcFeatureIdManager",
+            "field": "rFeatureIdManager",
+            "owner": 26,
+            "target": 31
+          },
+          {
+            "class": "DcDesignFragment",
+            "field": "rOwnerFragment",
+            "owner": 31,
+            "target": 26
+          },
+          {
+            "class": "ProgenitorTable",
+            "field": "rProgenitorTable",
+            "owner": 264,
+            "target": 283
+          },
+          {
+            "class": "ASMRecipe",
+            "field": "rRecipe",
+            "owner": 331,
+            "target": 334
+          },
+          {
+            "class": "DcChamferData",
+            "field": "rChamferData",
+            "owner": 305,
+            "target": 313
+          },
+          {
+            "class": "DcChamferFeature",
+            "field": "rParentFeature",
+            "owner": 313,
+            "target": 305
+          },
+          {
+            "class": "ModelDataRef",
+            "field": "rInputEdgesRef",
+            "owner": 313,
+            "target": 328
+          }
+        ],
+        "scope": {
+          "assetId": "9990fb12-b191-4b1e-bcd0-9feca3b65a4e",
+          "scopeEntityIdentifier": "7d6ec502-ef1a-444e-9f38-a69dd2dc1cd3",
+          "scopeIdType": 2,
+          "segmentId": 0
+        },
+        "seed_feature_id": 264,
+        "seed_operation_id": 301,
+        "selected_edge": {
+          "adjacent_face_slots": [
+            129,
+            17
+          ],
+          "edge_record": 122,
+          "edge_slot": 122,
+          "endpoints_mm": [
+            [
+              40.0,
+              20.0,
+              0.0
+            ],
+            [
+              40.0,
+              20.0,
+              10.0
+            ]
+          ],
+          "recipe_endpoint_vertex_slots": [
+            138,
+            163
+          ]
+        },
+        "serializer_id": 8,
+        "source_body_id": 296,
+        "start_state": 38,
+        "tagged_faces": [
+          {
+            "attribute_chain": [
+              {
+                "record": 130,
+                "slot": 25,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 131,
+            "face_slot": 17,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "6",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 128,
+                "slot": 128,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 129,
+            "face_slot": 129,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "5",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 43,
+                "slot": 43,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 26,
+            "face_slot": 26,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "4",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 69,
+                "slot": 69,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 44,
+            "face_slot": 44,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "3",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 161,
+                "slot": 96,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 156,
+            "face_slot": 66,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "2",
+              "SecondaryId": 0
+            }
+          },
+          {
+            "attribute_chain": [
+              {
+                "record": 162,
+                "slot": 162,
+                "type": "TagAttrib"
+              }
+            ],
+            "face_record": 159,
+            "face_slot": 159,
+            "tag": {
+              "ApproachId": 0,
+              "OperationIds": [
+                301
+              ],
+              "PrimaryId": "1",
+              "SecondaryId": 0
+            }
+          }
+        ],
+        "unresolved": [
+          "complete operation field ownership and legal variant domains",
+          "same-family held-out selection variants",
+          "distance-leg orientation beyond unordered edge endpoints",
+          "writer and native generated conversion acceptance"
+        ]
+      },
+      "sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1"
+    }
+  ],
+  "observed_repository_revision": "a7cf9be554b10c9ceb6d42e7b9f44c0308c6671d",
+  "reader_source_custody": "frozen independently pinned source; observed repository HEAD is context, not a byte-equivalence claim",
+  "schema": 1,
+  "source_pins_sha256": "6783513b3e3e64d09901ecaccb2ce73057a34e9c4f7a3e55eb43df3e76b06c4f",
+  "status": "selection_topology_mapped_and_native_compared; feature_semantics_unqualified",
+  "totals": {
+    "files": 5,
+    "fully_decoded_features": 0,
+    "native_calls": 0,
+    "native_checks": 41,
+    "parsed_document_refusals": 50,
+    "repeat_decodes_identical": 5,
+    "selection_scopes": 2
+  }
+}

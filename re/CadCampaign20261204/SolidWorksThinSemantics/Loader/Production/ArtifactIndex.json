@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "scope": "CadCampaign20261204SolidWorksThinSourceGrammar",
+  "files": {
+    "Documentation/Changes/Research/Readers/SolidWorksThinSourceGrammar.md": {
+      "bytes": 1946,
+      "sha256": "f6305ba6c38710a6770fb452252f0f49225788ed18cd35423315098b77ae4560"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/AuditPrivateStreams.py": {
+      "bytes": 3258,
+      "sha256": "df5222e34a4e74928ba69d9f169d0019994f539a10839660299f5d6f2295b8c9"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/ClassifyPrivatePaths.py": {
+      "bytes": 4007,
+      "sha256": "d6e08ee7ab691b3865f8a0911f1ee356731d435dbcfb6025927a051d99990822"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/Evidence/Checks.json": {
+      "bytes": 3289,
+      "sha256": "156dbfd94cf2cf84f79c845e48273d81ac23006ff6abdcf89e412481cbde91a1"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/Evidence/InitialSourceRead.json": {
+      "bytes": 41781,
+      "sha256": "453aa772ef13bada0962047cce3e36b05b6e27954b1d949793533edf21ead849"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/Evidence/PacketChecks.json": {
+      "bytes": 490,
+      "sha256": "6350e1db0c6dcd9c14c7097bfd52626afc3606b05b246199f0fe1917fce34919"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/Evidence/PathClassification.json": {
+      "bytes": 60064,
+      "sha256": "a4c95a1d199ba9825d62bb926d67b2a7e351d6284dbb6ab1a83e9c7d935b609d"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/Evidence/PublicBridge.json": {
+      "bytes": 15334,
+      "sha256": "58e1d2290bde155ab42b3dd928140a40d97daa353673cb8e4864a560908bf273"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/Evidence/PublicComparison.json": {
+      "bytes": 25088,
+      "sha256": "01a2731db7bbd8350a71e9bd2f45b58195f36cf716ae5e2446087f6267dce14b"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/Evidence/SourceRead.json": {
+      "bytes": 42130,
+      "sha256": "35ccc668ace02a6e65bea726d0492f8b7327fb1d2ff2b37f677aa12207cfb246"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/Evidence/StreamPrivacy.json": {
+      "bytes": 92131,
+      "sha256": "0f29bf6cfdcc5f4a168d1c723f3fcee9464767ef4f44e0472b67139878d1c291"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/InitialReaderPins.json": {
+      "bytes": 665671,
+      "sha256": "e6d54eca6720a56168938419895a2818e0ba1791ad9423e9099fca0706967d9d"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/README.md": {
+      "bytes": 5059,
+      "sha256": "2bedffcfc30f5f1ca9e5725ea250a27790eaf5099e3d7347ed961fa3cc17f0d2"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/ReaderPins.json": {
+      "bytes": 665991,
+      "sha256": "ce7c8e019bae59d2e43b2b5cbe54417e5a94ba2c203a7fb6fef4b5999dcaa307"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/Register.json": {
+      "bytes": 1523,
+      "sha256": "7a7045f651fbe8a4403d11ce90ffd243725e088b29cd4810afcdb7d50c061f3b"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/VerifyPublic.py": {
+      "bytes": 3480,
+      "sha256": "748cfea9baf324122bce48e3944dfd3b907c686d37f67b38270da94631df4322"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/VerifySource.py": {
+      "bytes": 7233,
+      "sha256": "d30940bf52d12c6bf2a2222451ab291bf42479d4ced28c8b21642888b3c9ddab"
+    },
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/DimensionFields.py": {
+      "bytes": 36773,
+      "sha256": "7b14476cc86bc448290481b032899f94f29c200d0f9c88536bb43a4b3180e4d6"
+    },
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/ResolvedVirtuals.py": {
+      "bytes": 5075,
+      "sha256": "62c0cf6ba37d8dfadae111116fc7c50666f2b7afcace4168616c6dcd896d710c"
+    },
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedDimFields.py": {
+      "bytes": 8829,
+      "sha256": "6c081213c3132d097d067d5c3126ac39f5a96c0f96399c25cf8f31f5d93fe0fe"
+    },
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedLayouts.py": {
+      "bytes": 4548,
+      "sha256": "d01e0914357689da9c330306b5a25e961593c92ed816da0eab37d79d819272d3"
+    },
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedRefFields.py": {
+      "bytes": 17052,
+      "sha256": "c898e298b178e18531c00d81bf0f6f625e4aab5c6867a202eb713302adca25cc"
+    },
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/ThinSchemas.py": {
+      "bytes": 430,
+      "sha256": "64c948dd9fd31c07409186d0cbd28806dfc29f02ad6afa278bac6a24d9b1604c"
+    },
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/SketchFields.py": {
+      "bytes": 37461,
+      "sha256": "1660c5b4e50fb34481cd754c9d4d1ada799890ea33b3f928a8823a2c3486a186"
+    }
+  }
+}

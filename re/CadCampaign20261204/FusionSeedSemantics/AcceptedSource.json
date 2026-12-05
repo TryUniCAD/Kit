@@ -1,0 +1,13 @@
+{
+  "accepted_source_revision": "37c6f98c618c0005254ad79807e7b5aa5eaa0a0a",
+  "implementation_files": {
+    "src/convert/Formats/Fusion/Sketches/SketchPrimitive.py": "9da2827d79749322339c26ae109ad05e41dd8f50d04c21814fdf61704adf8c54",
+    "tests/Convert/Api/Fusion/Native/SeedSketchArchiveTests.py": "474e51112131e5f9e30a371d2a4e7d40349c891efd3537a83da674e096acfa74",
+    "tests/Convert/Api/Fusion/Native/SeedSketchRejectTests.py": "01a3adee9cb7d0f70bb7816d4b7de655f90f3f9e65fc2228a7030307dd75ede7"
+  },
+  "archive_checks": 40,
+  "native_typed_comparisons": 334,
+  "sdk_comparisons": 866,
+  "final_planar_files": 11,
+  "completed_features": 0
+}

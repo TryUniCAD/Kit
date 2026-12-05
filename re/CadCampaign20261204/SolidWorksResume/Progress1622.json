@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "observed_utc": null,
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "attempt": "18ee1928c4b11810-b55b0f52",
+  "dispatch": "KitCadCampaignC002-Resume161541",
+  "native_calls_by_observer": 0,
+  "archive_count": 72,
+  "measurement_receipts": 7,
+  "phase_receipts": {
+    "first-owner.json": {
+      "sha256": "7e07ddc5519ed6ccd125ec8394e193b51ce02832f35aeadfac616f0dfc9f0196",
+      "value": {
+        "phase": "first",
+        "pid": 7764,
+        "created": 134408745702283180,
+        "owned_process_exit_observed": true,
+        "forced_owned_cleanup": false,
+        "existing_processes_before": [],
+        "existing_processes_after": [],
+        "unrelated_processes_preserved": true,
+        "window_close_requested": false
+      }
+    },
+    "first-native.json": {
+      "sha256": "89341c79b914320cbef3a3dd7fef2a53680faf0d5ced40457a6489bcf1cdcc95",
+      "value": {
+        "pid": 7764,
+        "phase": "first",
+        "normal_exit_requested": true,
+        "initial_documents": 0,
+        "background_control": true,
+        "cleanup_errors": [],
+        "frame_handle": 21042796,
+        "documents_after_final_quit": 0,
+        "empty_session_exit_app_requested": true,
+        "normal_exit_method": "last_background_document"
+      }
+    }
+  },
+  "controller_states": {
+    "failed": 2,
+    "queued": 2,
+    "running": 1,
+    "waiting_evidence": 55
+  },
+  "accepted_native_cases": 0,
+  "fully_decoded_features": 0,
+  "notes": [
+    "Current second phase is still active; archive and case receipt counts do not establish acceptance",
+    "Two historical exhausted capture jobs are preserved; no attempt budgets reset",
+    "One native worker remains the sole application owner"
+  ],
+  "recorded_utc": "2026-12-04T16:23:24.948904+00:00",
+  "observation_time_note": "Intermediate observation time was not independently recorded; use TerminalState.json for the exact final desktop readback"
+}
