@@ -10,10 +10,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
-using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
+    const int FilletDefinitionId=1;
+    const int ConstantRadiusFilletType=0;
+    const int CircularFilletProfile=0;
+    const int DefaultFilletOverflow=0;
     static void CheckFilletProgram(Dictionary<string,object> Program)
     {
         var Seed=MapValue(Program["seed"]);
@@ -79,16 +82,16 @@ public sealed partial class SolidWorksCapture
         var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
         Selection.Mark=1;
         Check(((IEntity)Edge).Select4(false,Selection),"Select unique semantic seed edge");
-        var Definition=Document.FeatureManager.CreateDefinition((int)swFeatureNameID_e.swFmFillet) as ISimpleFilletFeatureData2;
-        Check(Definition!=null && Definition.Initialize((int)swSimpleFilletType_e.swConstRadiusFillet),"Initialize typed constant-radius fillet");
-        Definition.ConicTypeForCrossSectionProfile=(int)swFeatureFilletProfileType_e.swFeatureFilletCircular;
+        var Definition=Document.FeatureManager.CreateDefinition(FilletDefinitionId) as ISimpleFilletFeatureData2;
+        Check(Definition!=null && Definition.Initialize(ConstantRadiusFilletType),"Initialize typed constant-radius fillet");
+        Definition.ConicTypeForCrossSectionProfile=CircularFilletProfile;
         Definition.AsymmetricFillet=false;
         Definition.CurvatureContinuous=false;
         Definition.IsMultipleRadius=false;
         Definition.ConstantWidth=false;
         Definition.RoundCorners=false;
         Definition.PropagateToTangentFaces=Convert.ToBoolean(Operation["tangent_propagation"]);
-        Definition.OverflowType=(int)swFilletOverFlowType_e.swFilletOverFlowType_Default;
+        Definition.OverflowType=DefaultFilletOverflow;
         Definition.DefaultRadius=Millimetres(Operation,"radius_mm");
         var Feature=Document.FeatureManager.CreateFeature(Definition) as IFeature;
         Check(Feature!=null,"Create typed semantic-edge fillet");

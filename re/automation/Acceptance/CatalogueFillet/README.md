@@ -2,7 +2,7 @@
 
 Task `A08c-FilletConstant` is active, owned by Codex on
 `codex/catalogue-fillet-builder`, based on `734bdc6c3236733cab1feb4538a53979e1f9902f`.
-Delivery is its own normal PR, separate from reserved-mode classification.
+Delivery is [PR #492](https://github.com/TryUniCAD/Kit/pull/492), separate from reserved-mode classification.
 Dependencies are the written `fillet-constant` recipe, block/extrude authoring,
 semantic topology selection, typed native fillet API, shared owned capture lifecycle
 and an explicitly coordinated exclusive native window.
@@ -45,7 +45,7 @@ Original captures and the existing 62-case cohort remain immutable.
 
 ## Process evidence and proposed native roster
 
-The full-source native interop compiler and source-independent selector boundary
+At source `4962516b0b49cef6925412f3172b9631084fa64d`, the full-source native interop compiler and source-independent selector boundary
 passed without starting an application. The complete bounded compiler/registry/
 planner/edit/variant/refusal subset then passed 80 checks in 121.77 seconds.
 [ProcessProof.json](ProcessProof.json) retains exact source hashes, commands and
@@ -64,3 +64,27 @@ with `verification_mode: fresh_process`. Licensed binaries remain outside checko
 The parent owns composition onto cache candidate `45c43f58d94de87dc92ef86db62d736c2fa379d5`.
 Use a fresh candidate-pinned plan/output; never resume the sealed 62-case run.
 No native invocation is authorized by this record.
+
+## External enum dependency repair
+
+The initial source used the installed `swconst` assembly as a new compiler
+reference. Existing native/cache provenance pins executable and primary interop,
+so that would introduce an unbound external dependency. The current source removes
+that reference and uses independently authored named API constants for fillet
+feature ID 1, constant-radius type 0, circular profile 0 and default overflow 0.
+All runtime interfaces still come from the already pinned primary interop.
+No vendor binary, SDK code or decompiled listing is copied into the checkout.
+Exact installed enum metadata confirmed values 1/0/0/0, and the repaired compiler/
+selector process passed in 2.82 seconds. [EnumMetadata.json](EnumMetadata.json)
+retains version 34.4.1.1011, the external metadata hash and compiled reference
+roster without swconst. [EnumRepairProof.json](EnumRepairProof.json) retains exact
+sources and the two failed receipt-publication attempts. The previous 80-check receipt remains historical
+and is not relabeled as verification of this repair. Native proof remains pending.
+
+The named API constants are traceable to these authoritative enum contracts;
+the exact installed public metadata receipt separately establishes numeric values:
+
+- [Fillet definition ID](https://help.solidworks.com/2024/english/api/swconst/SolidWorks.Interop.swconst~SolidWorks.Interop.swconst.swFeatureNameID_e.html)
+- [Constant-radius fillet type](https://help.solidworks.com/2025/english/api/swconst/SolidWorks.Interop.swconst~SolidWorks.Interop.swconst.swSimpleFilletType_e.html)
+- [Circular cross section](https://help.solidworks.com/2025/english/api/swconst/SolidWorks.Interop.swconst~SolidWorks.Interop.swconst.swFeatureFilletProfileType_e.html)
+- [Default overflow](https://help.solidworks.com/2023/English/api/swconst/SOLIDWORKS.Interop.swconst~SOLIDWORKS.Interop.swconst.swFilletOverFlowType_e.html)

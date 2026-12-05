@@ -859,7 +859,7 @@ Full decoded-feature writing remains active implementation work, with native acc
 ## Bounded native fillet authoring
 
 Task `A08c-FilletConstant` is active, owned by Codex on `codex/catalogue-fillet-builder`.
-Its separate delivery PR is pending. Dependencies are written fillet/block recipes,
+Its delivery is [PR #492](https://github.com/TryUniCAD/Kit/pull/492). Dependencies are written fillet/block recipes,
 extrude authoring, semantic topology selection and the exclusive native oracle.
 The [scope and evidence](../../re/automation/Acceptance/CatalogueFillet/README.md)
 record the compiler/process pass and pending fresh author/save/edit/restore/reopen

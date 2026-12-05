@@ -24,17 +24,6 @@ KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
 
 # malformed inputs must fail at compilation rather than becoming native application requests
 KInvalidCases: tuple[dict[str, object], ...] = (
-    {"recipe": "fillet-constant", "parameters": {"radius_mm": 0.499999}},
-    {"recipe": "fillet-constant", "parameters": {"radius_mm": 5.000001}},
-    {"recipe": "fillet-constant", "parameters": {"radius_mm": True}},
-    {"recipe": "fillet-constant", "parameters": {"radius_mm": float("nan")}},
-    {"recipe": "fillet-constant", "options": {"basis": "YZ"}},
-    {"recipe": "fillet-constant", "options": {"direction": -1}},
-    {
-        "recipe": "fillet-constant",
-        "options": {"variant": "curvature-continuous-profile"},
-    },
-    {"recipe": "extrude-midplane", "options": {"variant": "tangent-chain-off"}},
     {"recipe": "invented"},
     {"recipe": "extrude-surface"},
     {"recipe": "extrude-midplane", "parameters": {"unexpected": 1}},

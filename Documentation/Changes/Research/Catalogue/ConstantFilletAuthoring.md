@@ -24,3 +24,10 @@ The compiler/selector and planner/registry/refusal subset passed all 80 checks i
 121.77 seconds without starting an application. Exact source hashes and setup
 error receipts are retained in the scoped contract. No native
 measurement, decoder completeness or production conversion acceptance is claimed.
+
+The subsequent compiler-dependency repair removed the initially added constants
+assembly reference. A new full compiler/selector process passed in 2.82 seconds,
+confirmed the four API constants against reflection-only installed enum metadata,
+and retained a compiler reference roster with no `swconst` runtime dependency.
+The original 80-check source receipt and failed metadata-publication attempts
+remain separate. Native measurements remain pending.

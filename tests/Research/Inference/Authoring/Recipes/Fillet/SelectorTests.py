@@ -18,7 +18,7 @@ from tests.Research.SupervisorClient import KRepoRoot
 
 
 # a native compiler process proves selector ownership and ambiguous refusal before any application can start
-def CheckFilletSelector(TmpPath: FilePath) -> None:
+def CheckSelector(TmpPath: FilePath) -> None:
     Compiled = RunProbe(TmpPath, "compile", {"recipe": "fillet-constant"})
     assert Compiled.returncode == 0, Compiled.stderr
     CasePath = TmpPath / "Case.json"
@@ -43,6 +43,10 @@ def CheckFilletSelector(TmpPath: FilePath) -> None:
     Environment["KIT_FILLET_SELECTOR_PROBE"] = str(
         NativeRoot / "FilletSelectorProbe.ps1"
     )
+    Environment["KIT_FILLET_METADATA"] = str(
+        KRepoRoot / "re/automation/Acceptance/CatalogueFillet/EnumMetadata.ps1"
+    )
+    Environment["KIT_FILLET_ENUM_RECEIPT"] = str(TmpPath / "EnumMetadata.json")
     Process = RunProcess(
         [
             str(ShellPath),
@@ -53,8 +57,9 @@ def CheckFilletSelector(TmpPath: FilePath) -> None:
             "Bypass",
             "-Command",
             "$ErrorActionPreference='Stop'; & $env:KIT_COMPILE_SCRIPT -CasePath $env:KIT_COMPILE_CASE "
-            "-OutputDirectory $env:KIT_COMPILE_OUTPUT -ExecutablePath $env:KIT_COMPILE_EXECUTABLE "
-            "-InteropAssembly $env:KIT_COMPILE_INTEROP -Phase first -CompileOnly; & $env:KIT_FILLET_SELECTOR_PROBE",
+            + "-OutputDirectory $env:KIT_COMPILE_OUTPUT -ExecutablePath $env:KIT_COMPILE_EXECUTABLE "
+            + "-InteropAssembly $env:KIT_COMPILE_INTEROP -Phase first -CompileOnly; & $env:KIT_FILLET_SELECTOR_PROBE; "
+            + "& $env:KIT_FILLET_METADATA -PrimaryInterop $env:KIT_COMPILE_INTEROP -OutputFile $env:KIT_FILLET_ENUM_RECEIPT",
         ],
         cwd=KRepoRoot,
         env=Environment,
@@ -66,4 +71,8 @@ def CheckFilletSelector(TmpPath: FilePath) -> None:
     assert Process.returncode == 0, Process.stdout + Process.stderr
     assert "without starting an application" in Process.stdout
     assert "near-ambiguity-refusal,duplicate-refusal" in Process.stdout
+    Metadata = DecodeJson((TmpPath / "EnumMetadata.json").read_bytes())
+    assert Metadata["constants_runtime_reference"] is False
+    assert "SolidWorks.Interop.swconst" not in Metadata["native_compiler_references"]
+    assert [Entry["value"] for Entry in Metadata["enums"]] == [1, 0, 0, 0]
     assert not OutputPath.exists()

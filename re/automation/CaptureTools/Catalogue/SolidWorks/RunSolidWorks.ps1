@@ -43,13 +43,11 @@ if ($Destination.StartsWith($Repository + [IO.Path]::DirectorySeparatorChar, [St
     throw 'Native captures require an output directory outside the source checkout.'
 }
 $WebExtensions = Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()) 'System.Web.Extensions.dll'
-$Constants = Get-Item -LiteralPath (Join-Path $Interop.DirectoryName 'SolidWorks.Interop.swconst.dll')
-Add-Type -Path $Constants.FullName
 Add-Type -Path $Interop.FullName
 $ProgramSources = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorksCapture.cs'),
     (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),
-    (Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName, $Constants.FullName, 'System.Core.dll', $WebExtensions)
+    (Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll', $WebExtensions)
 $Annular = $Phase -in @('annular-restore', 'annular-reopen')
 if ($Annular -and ($Batch -or $QueueDirectory)) {
     throw 'The annular continuation requires its own single-case native phases.'

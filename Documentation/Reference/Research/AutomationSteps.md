@@ -1643,6 +1643,6 @@ Candidate `a6c5f1c6061b69fabb06827a24b32f465786baee` failed five first-party Cod
 The final complete source-attribute process directory passes all9 cases in31.65 seconds, including two rejected path-input invocations that preserve fixture and outside sentinel bytes. Black, steering, Mypy and Pyright pass the repaired files. The source-bound receipt retains both process-report hashes. Native candidate CodeQL has not yet been rerun.
 
 Task `A08c-FilletConstant` is active, owned by Codex on `codex/catalogue-fillet-builder`.
-Its separate delivery PR is pending. Scope/dependencies/exit are recorded in
+Its delivery is [PR #492](https://github.com/TryUniCAD/Kit/pull/492). Scope/dependencies/exit are recorded in
 [the bounded fillet contract](../../../re/automation/Acceptance/CatalogueFillet/README.md).
 Native proof awaits the shared oracle owner; no new supported production boundary is claimed.
