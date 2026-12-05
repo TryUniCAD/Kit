@@ -2609,6 +2609,24 @@
       "Blocker": "Current-head verification pending; original implementation owner retained; native project synchronization unavailable without read:project"
     },
     {
+      "Id": "SolidWorksDesktopReaderWriterBatch",
+      "Name": "Batch native builds and fresh reopens",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex 01a24063-11bb-7021-b254-8062238759c5",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["SolidWorksResidentReader"],
+      "Source": "Documentation/Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md",
+      "Branch": "codex/solidworks-reader-writer-batching",
+      "Exit": "Matched timings, edit receipts and owned exits",
+      "ExternalResource": "Licensed Windows desktop",
+      "Verification": "147.7/h (24/24), 48/64 retained, 4/4 retry; re/automation/Acceptance/DesktopReaderWriter20261204",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
+      "ConflictRepair": "T3 Code Codex /root fix/pr466-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head e0d1a11e880719fd5e2ff31a67ea29ba6570032a; planning sources reconciled and views regenerated; native project sync unavailable without read:project; no CAD acceptance rerun; queue repair owner T3 Code Codex /root, failed candidate 60bbae7520fa6e11a4d1cb89dc31f92fad9cc6cc; archive seals, fixed origin compatibility, codeql imports and enum binding, and exact receipt diagnostic repaired; candidate f045d3207cde3d7d4983ea8207f25b16b71597a6 exposed further historical vocabulary seals and construction readback; exact original report seals reproduced after traced normalization; assert mutations removed; current-head CI and review and native queue acceptance pending",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"
+    },
+    {
       "Id": "DecodingPrCodeql",
       "Name": "Selective CodeQL scanning for decoding pull requests",
       "Status": "active",
@@ -2622,7 +2640,7 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
       "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
       "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
-      "Blocker": "Child 514 merged into parent 467; trusted graph enforcement and candidate-history secret repairs await current-head CI and configured review; managed service remains enabled pending accepted default-branch rollout; native project sync unavailable without read:project"
+      "Blocker": "PR467 and child514 are merged; accepted main32d8c3821b75b0e9fafede72fca0f4ab6b4b735e contains replacement enforcement. All five analyses and five native uploads, PR CodeQL result and CI Agg passed for0f3038749f914fb4d9d446c1e364abf505513b73; managed setup readback is not-configured after authorized activation. PR466 records activation and the in-flight legacy upload configuration failure; refreshed current-head CI/review and queue acceptance remain pending. Native project sync unavailable without read:project"
     }
   ],
   "Dependencies": {
