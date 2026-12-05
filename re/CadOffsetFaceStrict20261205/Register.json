@@ -3,7 +3,7 @@
   "Owner": "jdharcourt",
   "Agent": "Codex /root/chamfer_strict under /root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
   "Runner": "OpenAI",
-  "Status": "In Progress; bounded retained sheet repair; independent root review pending",
+  "Status": "In Progress; retained sheet implementation independently reviewed; stacked draft publication preparation",
   "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
   "Branch": "feat/fusion-offset-face-strict-20261205",
   "DependencyRevision": "67dafcfefb76b37bbc2201fd451922f6860e40be",
@@ -65,9 +65,32 @@
     "NativeCalls": 0,
     "CompletedFeatures": 0,
     "Qualification": "Exposed controls and framed counterexamples only; ACT storage rule unproven; unused independent same-family qualification remains pending",
-    "Publish": "No push until root independent re-review",
+    "Publish": "Root authorized publication after accepted final PR508 head is supplied and merged; configured review awaits final stack base confirmation",
     "CommittedArchiveProcessSeconds": 26.24,
     "SourcePinsVerified": 4916,
     "Evidence": "RetainedSheet/CommittedChecks.json"
+  },
+  "PublicationPreparation": {
+    "Agent": "Codex /root/chamfer_strict under /root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+    "ParentPR": 508,
+    "ParentAcceptedHead": null,
+    "ParentGate": "Await exact accepted final parent head from root; never merge older508",
+    "IntendedBaseBranch": "feat/cad-scope-completion-20261205",
+    "SourceRepairRevision": "025b52c24603be9544045dbbc5471d398163e7c2",
+    "FrozenEvidenceHead": "d7d442423c87771b4064616f4c028b8192e698af",
+    "IndependentVerifier": "Codex /root/hole_strict",
+    "IndependentFindingCount": {
+      "P1": 0,
+      "P2": 0
+    },
+    "IndependentNewProcessCases": 15,
+    "IndependentProcessSeconds": 15.37,
+    "IndependentReceipt": "Publication/IndependentReview.json",
+    "PrivateProjectSync": "Root owned",
+    "ConfiguredReview": "Do not request before root confirms final stack base",
+    "ReadyToMerge": false,
+    "NativeCalls": 0,
+    "CompletedFeatures": 0,
+    "IndependentReceiptSha256": "c4875bcc1a809dbcbbf9f44d29ca8a29ac4694ab382b883ef2c76f0c9202158b"
   }
 }
