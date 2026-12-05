@@ -5,14 +5,19 @@
     "sha256": "03a2b7d9582310a970f4cf1fe80486a755155d292df557f5a6ca4d5bd8b744d0"
   },
   {
+    "path": "re/CadMirrorStrict20261205/Evidence/CompatibilityRepair/CompatibilityResults.xml",
+    "bytes": 590,
+    "sha256": "adcdc062ef0083178a75cdc45895b93557441e6bb2c2b994a3b83333164f0a86"
+  },
+  {
     "path": "re/CadMirrorStrict20261205/Evidence/CompatibilityRepair/FailedConversionContracts.jsonl",
     "bytes": 228669,
     "sha256": "e6fcc2d549761c9cd31dd16de430ee013f76b56a2a74f16329da9349a7efa290"
   },
   {
-    "path": "re/CadMirrorStrict20261205/Evidence/CompatibilityRepair/FailedReviewer.log",
-    "bytes": 4974,
-    "sha256": "8d97d814df0933c0d0b5a324a286d8cef5a34713049633546dcf392567fa6899"
+    "path": "re/CadMirrorStrict20261205/Evidence/CompatibilityRepair/FailedReviewer.json",
+    "bytes": 5248,
+    "sha256": "a8b65ffe7773b013a2896cc7adfc98d668e444eecf5f941f05e5814de6a33a2b"
   },
   {
     "path": "re/CadMirrorStrict20261205/Evidence/CompatibilityRepair/RegistryResults.xml",
@@ -21,8 +26,8 @@
   },
   {
     "path": "re/CadMirrorStrict20261205/Evidence/CompatibilityRepair/Report.json",
-    "bytes": 1657,
-    "sha256": "0d7b887d50a3ee838f07ec4b6a15e380d91c77471237b4af70485f6aa085b57a"
+    "bytes": 3098,
+    "sha256": "d4c22c0fa6ad7582a4cd9e9dc1760b2f784e51b024cd164bdb3777a0289dccfa"
   },
   {
     "path": "re/CadMirrorStrict20261205/Evidence/FieldCensus.json.xz",
@@ -136,8 +141,8 @@
   },
   {
     "path": "re/CadMirrorStrict20261205/PublicationPreparation.json",
-    "bytes": 1689,
-    "sha256": "61835e4c607a27fa5cce575e049e15c71c25d7a6ff412253e15449af547c09bc"
+    "bytes": 1837,
+    "sha256": "bc24b20178e171ad5f58310f0774c9ea7f8da97a8baa5ad874fd9f5a65673f11"
   },
   {
     "path": "re/CadMirrorStrict20261205/PublicationProjectReadback.json",
@@ -151,8 +156,8 @@
   },
   {
     "path": "re/CadMirrorStrict20261205/Register.json",
-    "bytes": 5196,
-    "sha256": "893ba54d7e485b6a776ec75de16cc5fd8ccb9fedcef4cf13e774d42302f4f6e4"
+    "bytes": 5376,
+    "sha256": "72f3b48cde40345b05c12082d1191d7a44dedb90153823561965a2331a288c51"
   },
   {
     "path": "re/CadMirrorStrict20261205/ReplayStrict.py",

@@ -11,7 +11,7 @@
   "ForgeSnapshotRawSha256": "069a6ccf8756a8cc91be4736396fc6278c04dbfcf8a22656a8535bcc2df3971e",
   "SelectedParentClaimsPreserved": 35,
   "OtherDelegatedChildrenUnchanged": true,
-  "LinksBytes": 159176,
+  "LinksBytes": 158764,
   "FullScopeRecords": "re/CadMirrorStrict20261205/Register.json",
   "Qualification": "Existing exposed sources only; zero completed families; no review queue or native acceptance inferred",
   "RootProjectSyncPending": false,
@@ -26,5 +26,7 @@
   "PublicationForgeOpenPRs": 74,
   "PublicationForgeObservedAt": "2026-12-05T13:54:14+00:00",
   "Draft": true,
-  "Remaining": "Qualification, current-head CI and configured reviews remain open; no Ready queue or merge requested"
+  "Remaining": "Qualification, current-head CI and configured reviews remain open; no Ready queue or merge requested",
+  "CompatibilityRepairRevision": "3a40960bfc2758ba28703b0ebf5c3254cccd3596",
+  "CompatibilityEvidence": "Evidence/CompatibilityRepair/Report.json"
 }

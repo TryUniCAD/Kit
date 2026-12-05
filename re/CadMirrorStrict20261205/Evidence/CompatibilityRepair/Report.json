@@ -25,11 +25,41 @@
     "seconds": 0.16,
     "receipt": "RegistryResults.xml"
   },
-  "CommittedBaselineProcess": "pending exact repair commit",
+  "CommittedBaselineProcess": {
+    "revision": "3a40960bfc2758ba28703b0ebf5c3254cccd3596",
+    "passed": 3,
+    "seconds": 91.62,
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py",
+      "tests/Interchange/Document/DocumentTests.py::CheckRegistry",
+      "tests/Interchange/Compatibility/PythonCompatibilityTests.py::CheckRegistry"
+    ],
+    "receipt": "CompatibilityResults.xml",
+    "receipt_sha256": "adcdc062ef0083178a75cdc45895b93557441e6bb2c2b994a3b83333164f0a86",
+    "checked_inputs": {
+      "Documentation/Planning/Links.json": "7928e66d20f73065dfcd4fb5049fb2110619b605d0717607124de2c39bb7402f",
+      "tests/Interchange/Document/DocumentTests.py": "601660d8313e2ec44ce7eb35c1e640a6b1b599038ec7a967839b2fd79a660502",
+      "tests/Interchange/Compatibility/PythonCompatibilityTests.py": "93b44316339bb8a19d14607ef7352988988ac328b48bc7cfc5592942d79ce17c",
+      "re/CadMirrorStrict20261205/MakeOverlay.py": "7b0cbe6eb77412344445ea7c396f108682e6e22f24316f53db8274dd54fd62be"
+    }
+  },
   "PrecommitDiagnostic": "input_complete passed after compaction; synthetic padding failed because uncommitted task-label changes also changed diagrams relative to HEAD; rerun against committed corrected baseline required",
   "FormattedLinksBytes": 158764,
   "ExpandedLinksBytes": 159900,
   "FixtureExpandedLinksBytes": 159973,
   "NativeCalls": 0,
-  "ModelCalls": 0
+  "ModelCalls": 0,
+  "NativeThread": {
+    "id": "PRRT_kwDOTqO1f87AG5H8",
+    "head": "3a40960bfc2758ba28703b0ebf5c3254cccd3596",
+    "resolved": true,
+    "outdated": true,
+    "resolved_by": "Copilot",
+    "basis": "Unused json import removed; native readback confirmed automatic resolution"
+  },
+  "RemoteCI": "Pending rerun on published repair; prior failing run retained separately"
 }

@@ -69,7 +69,9 @@
     "HeadRepository": "TryUniCAD/Kit",
     "RemoteHeadVerified": true,
     "Upstream": "origin/feat/fusion-mirror-strict-20261205",
-    "CompatibilityRepair": "Real CI failures at a29ed9d4: exact BoundMirror registry fixtures and Links serialization boundary; decoder sources remain frozen at TestedRevision"
+    "CompatibilityRepair": "Real CI failures at a29ed9d4: exact BoundMirror registry fixtures and Links serialization boundary; decoder sources remain frozen at TestedRevision",
+    "CompatibilityRepairRevision": "3a40960bfc2758ba28703b0ebf5c3254cccd3596",
+    "CompatibilityChecks": "3 exact committed-baseline process checks passed; remote rerun pending"
   },
   "LinksDetails": {
     "Task": {
