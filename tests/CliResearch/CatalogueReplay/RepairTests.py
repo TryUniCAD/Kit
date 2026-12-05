@@ -47,19 +47,19 @@ def CheckGroup(TmpPath: FilePath) -> None:
     Output = TmpPath / "Repair"
     Result = RunRepair(TmpPath, RootPath, Catalogue, Output, Profile, EnvValue)
     assert Result.returncode in (0, 2), Result.stdout + Result.stderr
-    Cached = {
-        Baseline: Baseline.stat().st_mtime_ns
-        for Baseline in (Output / "Baseline").rglob("*.json")
-    }
-    assert len(Cached) >= 2
-    Repeated = RunRepair(
-        TmpPath, RootPath, Catalogue, Output, Profile, EnvValue, "--resume"
+    CheckCache(
+        TmpPath, RootPath, Catalogue, Output, Profile, EnvValue, Result.returncode
     )
-    assert Repeated.returncode == Result.returncode, Repeated.stdout + Repeated.stderr
-    assert all(
-        Baseline.stat().st_mtime_ns == Timestamp
-        for Baseline, Timestamp in Cached.items()
-    )
+    CheckOutcome(Output, {Entry["member"]["sha256"] for Entry in Setup})
+    CheckSources(Catalogue, Originals, [FilePath(Entry["bundle"]) for Entry in Setup])
+    Calls = Trace.read_text(encoding="utf-8").splitlines()
+    assert Calls[0] == "codex" and Calls.count("codex") == 1
+    if Image is None:
+        assert Calls == ["codex", "saved-file-probe"]
+
+
+# the independent receipt must record early refutation and the precise tested source
+def CheckOutcome(Output: FilePath, SourceHashes: set[str]) -> None:
     Receipts = list(Output.rglob("Offline-*.json"))
     assert len(Receipts) == 1
     Offline = LoadJson(Receipts[0].read_bytes())
@@ -67,9 +67,7 @@ def CheckGroup(TmpPath: FilePath) -> None:
     assert len(Offline["archives"]) == 1
     assert Offline["planned_archives"] == 2
     assert Offline["coverage_complete"] is False
-    assert Offline["archives"][0]["source_sha256"] in {
-        Entry["member"]["sha256"] for Entry in Setup
-    }
+    assert Offline["archives"][0]["source_sha256"] in SourceHashes
     assert all(Entry["target_before"] > 0 for Entry in Offline["archives"])
     assert all(Entry["target_after"] > 0 for Entry in Offline["archives"])
     assert all(Entry["comparisons"] for Entry in Offline["archives"])
@@ -84,11 +82,31 @@ def CheckGroup(TmpPath: FilePath) -> None:
     )
     assert Offline["portable_complete"] is False
     assert Offline["native_acceptance"] == "not_established"
-    CheckSources(Catalogue, Originals, [FilePath(Entry["bundle"]) for Entry in Setup])
-    Calls = Trace.read_text(encoding="utf-8").splitlines()
-    assert Calls[0] == "codex" and Calls.count("codex") == 1
-    if Image is None:
-        assert Calls == ["codex", "saved-file-probe"]
+
+
+# a resumed process must reuse the validated baseline records without changing their bytes
+def CheckCache(
+    TmpPath: FilePath,
+    RootPath: FilePath,
+    Catalogue: FilePath,
+    Output: FilePath,
+    Profile: FilePath,
+    EnvValue: dict[str, str],
+    ExpectedCode: int,
+) -> None:
+    Cached = {
+        Baseline: Baseline.stat().st_mtime_ns
+        for Baseline in (Output / "Baseline").rglob("*.json")
+    }
+    assert len(Cached) >= 2
+    Repeated = RunRepair(
+        TmpPath, RootPath, Catalogue, Output, Profile, EnvValue, "--resume"
+    )
+    assert Repeated.returncode == ExpectedCode, Repeated.stdout + Repeated.stderr
+    assert all(
+        Baseline.stat().st_mtime_ns == Timestamp
+        for Baseline, Timestamp in Cached.items()
+    )
 
 
 # offline qualification must leave both the programme report and stored captures intact
@@ -227,12 +245,15 @@ def CheckResume(TmpPath: FilePath, AdoptSaved: bool, Concurrent: bool) -> None:
         ).is_file() is not AdoptSaved
         assert not (RunPath / "CatalogueChunk000002.log").exists()
         if Concurrent and "--resume" not in Extra:
-            Requests = list(
-                (TmpPath / "SavedCatalogueRepairs").rglob("Request.json")
-            )
+            Requests = list((TmpPath / "SavedCatalogueRepairs").rglob("Request.json"))
             assert len(Requests) == 2
             Requests[0].with_name("Proposal.json").unlink()
         Profile.unlink(missing_ok=True)
+    CheckTrace(Trace, Concurrent, AdoptSaved)
+
+
+# provider overlap and native admission are verified through the durable process trace
+def CheckTrace(Trace: FilePath, Concurrent: bool, AdoptSaved: bool) -> None:
     if Concurrent:
         assert sorted(Trace.read_text(encoding="utf-8").splitlines()) == [
             "codex",
