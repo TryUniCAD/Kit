@@ -117,6 +117,7 @@ public sealed partial class SolidWorksCapture
         var owned=application as ISldWorks;
         Check(owned!=null && (DesktopRetain ? owned.GetDocumentCount()==DesktopRetained.Count : owned.GetDocumentCount()==0), "Configured authoring requires an empty owned application");
         var run=new SolidWorksCapture(owned,repo,output);
+        run.StageProcessId=owned.GetProcessID();
         run.configuredCase=configured;
         run.configuredParams=(Dictionary<string,object>)configured["parameters"];
         run.configuredOptions=(Dictionary<string,object>)configured["options"];
@@ -131,6 +132,7 @@ public sealed partial class SolidWorksCapture
         bool preference=owned.GetUserPreferenceToggle(10);
         owned.SetUserPreferenceToggle(10,false);
         bool completed=false;
+        Exception failure=null;
         run.MarkStage("preparation");
         try {
             var specification=run.IsProgram()?null:run.ConfiguredRecipe(recipe);
@@ -162,9 +164,11 @@ public sealed partial class SolidWorksCapture
             }
             Check(Hash(configuration)==pin, "Configured authoring input changed during execution");
             completed=true;
+        } catch(Exception error) {
+            failure=error;
+            throw;
         } finally {
-            try { run.FinishStages(phase,completed); }
-            finally { owned.SetUserPreferenceToggle(10,preference); }
+            run.FinishConfiguredStages(phase,completed,failure,()=>owned.SetUserPreferenceToggle(10,preference));
         }
     }
 }
