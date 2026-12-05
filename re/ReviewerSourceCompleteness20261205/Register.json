@@ -122,5 +122,11 @@
     "Head": "b985db0e122efc9bb681bfe882b4c8b3cc1bfbdb",
     "FailedRun": "https://github.com/TryUniCAD/Kit/actions/runs/47558697606/job/145794731741",
     "Remaining": "Current-head verification and native project sync (read:project unavailable)"
+  },
+  "ConflictRepairMain6640": {
+    "Base": "6640bfcaf8c7f70333c3d3a7a0a31a376d1baf89",
+    "Head": "15cdefbaa5a98b2c707727571ee0b4d8206b2473",
+    "Resolution": "Preserve relocated DecodingPrCodeql once with main current blocker; regenerate views",
+    "Pending": "Current-head CI/review; trusted reporter repair PR528; native project access lacks read:project"
   }
 }

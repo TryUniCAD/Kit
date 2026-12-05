@@ -2623,7 +2623,7 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
       "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
       "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
-      "Blocker": "PR467 and child514 are merged; accepted main32d8c3821b75b0e9fafede72fca0f4ab6b4b735e contains replacement enforcement. All five analyses and five native uploads, PR CodeQL result and CI Agg passed for0f3038749f914fb4d9d446c1e364abf505513b73; managed setup readback is not-configured after authorized activation. PR466 records activation and the in-flight legacy upload configuration failure; refreshed current-head CI/review and queue acceptance remain pending. Native project sync unavailable without read:project"
+      "Blocker": "Activation and PR466 merge history are preserved in Source. PR499 whole-workflow query-repair verification and native project sync remain pending; project access lacks read:project"
     },
     {
       "Id": "PR491ConflictRepair",
