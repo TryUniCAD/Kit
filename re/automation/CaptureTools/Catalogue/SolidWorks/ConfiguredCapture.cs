@@ -36,7 +36,7 @@ public sealed partial class SolidWorksCapture
         if(options!=null && options.ContainsKey("program")) {
             string written=value["recipe"] as string;
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
-                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","fillet-constant","chamfer-angle-distance"}.Contains(written),"Unsupported written native recipe");
+                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","fillet-constant","chamfer-angle-distance","hole-simple"}.Contains(written),"Unsupported written native recipe");
             Check(parameters!=null && options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
                 && options.ContainsKey("variant"),"Invalid written native case options");
             Check(new[]{"XY","YZ","XZ"}.Contains(options["basis"] as string),"Invalid written native basis");
@@ -47,6 +47,15 @@ public sealed partial class SolidWorksCapture
                 Check(new[]{"baseline","units-inch","tangent-chain-off"}.Contains(options["variant"] as string),"Unsupported fillet variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("radius_mm"),"Unsupported fillet parameter roster");
                 Check(NumberValue(parameters,"radius_mm")==NumberValue(MapValue(MapValue(options["program"])["operation"]),"radius_mm"),"Fillet parameter binding differs");
+            }
+            if(written=="hole-simple") {
+                var HoleOperation=MapValue(MapValue(options["program"])["operation"]);
+                Check(TextValue(HoleOperation,"kind")=="simple_hole","Simple hole operation differs from its written recipe");
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Hole seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch","through-all"}.Contains(options["variant"] as string),"Unsupported simple hole variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("diameter_mm"),"Unsupported hole parameter roster");
+                Check(NumberValue(parameters,"diameter_mm")==NumberValue(HoleOperation,"diameter_mm"),"Hole parameter binding differs");
+                Check((TextValue(MapValue(HoleOperation["end"]),"kind")=="through_all")==((string)options["variant"]=="through-all"),"Hole end differs from its selected variation");
             }
             if(written=="chamfer-angle-distance") {
                 Check(TextValue(MapValue(MapValue(options["program"])["operation"]),"kind")=="chamfer","Chamfer operation differs from its written recipe");

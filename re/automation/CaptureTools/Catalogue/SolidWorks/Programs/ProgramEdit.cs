@@ -20,6 +20,7 @@ public sealed partial class SolidWorksCapture
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         var Fillet=Definition as ISimpleFilletFeatureData2;
+        if(FieldName=="diameter_mm" && Definition is ISimpleHoleFeatureData2) return ((ISimpleHoleFeatureData2)Definition).Diameter*1000;
         if(FieldName=="distance_mm" && Definition is IChamferFeatureData2) return ((IChamferFeatureData2)Definition).GetEdgeChamferDistance(0)*1000;
         if(FieldName=="radius_mm" && Fillet!=null) return Fillet.DefaultRadius*1000;
         if(FieldName=="offset_mm" && Extrude!=null) return Extrude.FromOffsetDistance*1000*((Extrude.FromOffsetReverse^FrameFlip)?-1:1);
@@ -39,7 +40,7 @@ public sealed partial class SolidWorksCapture
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
         var Binding=MapValue(MapValue(Program["bindings"])[Parameter]);
-        bool FrameFlip=!IsEdgeProgram(Program) && IsFrameFlip(Document);
+        bool FrameFlip=!IsEdgeProgram(Program) && TextValue(MapValue(Program["operation"]),"kind")!="simple_hole" && IsFrameFlip(Document);
         string OwnerName=TextValue(Binding,"owner"), FieldName=TextValue(Binding,"field").Split('.').Last();
         var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
         var Definition=Feature.GetDefinition();
@@ -69,6 +70,17 @@ public sealed partial class SolidWorksCapture
                 Access=false;
                 Check(Modified,"Modify typed revolution owner");
             } finally { if(Access) Revolve.ReleaseSelectionAccess(); }
+        } else if(Definition is ISimpleHoleFeatureData2) {
+            Check(FieldName=="diameter_mm" && Value>=4 && Value<=8,"Hole edit is outside the bounded diameter domain");
+            var Hole=(ISimpleHoleFeatureData2)Definition;
+            Check(Hole.AccessSelections(Document,null),"Access editable simple hole owner");
+            bool Access=true;
+            try {
+                Hole.Diameter=Value*.001;
+                bool Modified=Feature.ModifyDefinition(Definition,Document,null);
+                Access=false;
+                Check(Modified,"Modify typed simple hole owner");
+            } finally { if(Access) Hole.ReleaseSelectionAccess(); }
         } else if(Definition is IChamferFeatureData2 && Feature.GetTypeName2()=="Chamfer") {
             Check(FieldName=="distance_mm" && Value>=.5 && Value<=5,"Chamfer edit is outside the bounded distance domain");
             var Chamfer=(IChamferFeatureData2)Definition;

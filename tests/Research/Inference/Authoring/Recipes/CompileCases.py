@@ -8,6 +8,9 @@
 
 # distinct overrides exercise every registered primitive without treating defaults as independent acceptance evidence
 KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
+    ("hole-simple", {"diameter_mm": 4}),
+    ("hole-simple", {"diameter_mm": 7.25}),
+    ("hole-simple", {"diameter_mm": 8}),
     ("chamfer-angle-distance", {"distance_mm": 0.5}),
     ("chamfer-angle-distance", {"distance_mm": 2.75}),
     ("chamfer-angle-distance", {"distance_mm": 5}),

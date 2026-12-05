@@ -625,3 +625,7 @@ orientations, modes and selectors are refused before native dispatch.
 [The scoped contract](../../re/automation/Acceptance/CatalogueChamfer/README.md)
 retains provisional domain limits and pending native readback. A compiler pass
 does not establish native or portable CAD acceptance.
+
+## Bounded simple-hole qualification
+
+Select family:holes:simple-hole through an explicit authoring case with diameter_mm, --capture-mode qualification and --authoring-grid baseline. Blind flat-bottom and through-all programs have independent typed end-condition contracts; the 118-degree drill-point variation remains unsupported. [The scoped evidence](../../re/automation/Acceptance/CatalogueSimpleHole/README.md) retains process verification and pending native placement/readback. This does not admit discovery or establish portable CAD acceptance.
