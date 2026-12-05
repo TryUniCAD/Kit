@@ -1692,3 +1692,7 @@ The [change entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/Catalo
 Source `626a0c0cedec2c41d7f438d37cec6fb937d9d1f8` passed applicable PR checks and configured approval [6198338779](https://github.com/TryUniCAD/Kit/pull/479#pullrequestreview-6198338779).
 The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
 Broad PR #474 optimization, default integration, portable semantics and native conversion acceptance remain open.
+
+## A08-CATALOGUE-COMMIT-EXPERIMENT
+
+Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md).
