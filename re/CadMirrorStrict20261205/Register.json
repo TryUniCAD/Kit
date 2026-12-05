@@ -5,7 +5,7 @@
   "Owner": "jdharcourt",
   "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
   "Runner": "OpenAI",
-  "Status": "In Progress; bounded implementation published; current main conflict repair and configured review pending; qualification remains open",
+  "Status": "In Progress; current main conflicts resolved with source-bound process evidence; current-head remote CI and configured review pending; qualification remains open",
   "Branch": "feat/fusion-mirror-strict-20261205",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "DependencyRevision": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
@@ -78,7 +78,9 @@
       "Agent": "Codex /root/mirror_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
       "SdkSourcesChanged": false,
       "PlanningCompaction": "Original supplemental crosslinks retained in owning Registers.LinksDetails.Pr515Merge; all task and scope identities retained",
-      "Acceptance": "Fresh conflict repair process evidence and current head remote checks pending; zero full families"
+      "Acceptance": "136 archive/process and3policy/registry cases passed; all19planning outputs reconstructed exactly before/after; current-head remote CI/review pending",
+      "TestedRevision": "8ca8834efd7e3ae7059ff384af86a3ed02168393",
+      "Evidence": "Evidence/MergeRepair/Report.json"
     }
   },
   "LinksDetails": {

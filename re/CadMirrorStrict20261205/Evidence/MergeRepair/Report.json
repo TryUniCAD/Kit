@@ -1,0 +1,41 @@
+{
+  "head": "8ca8834efd7e3ae7059ff384af86a3ed02168393",
+  "merged_main": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+  "sdk_cli_sources_unchanged": 4986,
+  "sdk_cli_source_sha256": "1c8df566327c17e1f03ca540a25144aadd87dfa13016adfb888d58f78f2f685a",
+  "implementation_revision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+  "snapshot_format": {
+    "before_bytes": 175120,
+    "after_bytes": 145045,
+    "records": 180,
+    "json_equal": true,
+    "all_fields_preserved": true,
+    "all_string_values_preserved": true
+  },
+  "planning_reconstruction": "PlanningReconstruction.json",
+  "processes": "ProcessChecks.json",
+  "completed_full_families": 0,
+  "native_calls": 0,
+  "model_calls": 0,
+  "edited_act_tail": "two unexplained bytes remain refused",
+  "artifacts": {
+    "ArchiveResults.xml": "e91289449e7a2bd729f7f468f1b29c2401902ec89a8d8e214f5b09aa71af6ab3",
+    "InitialProcessChecks.json": "570cd9c6f68083ddd2b60925db23e0dd715c5d9013def9a8ef452a572a64cbab",
+    "KitMirrorMergeVerify20261205.py": "d18fcf630b52a7827c1c8af51f0c5ee6a3b7bb0d2eba49717cee97c04508e53f",
+    "KitMirrorPlanningProof20261205.py": "525eb19b98bffa8dab735fd9649ee3a93d61f8503ebba1a0150b07ef25f10f37",
+    "PlanningReconstruction.json": "ac8745f363c8b091c30a473507692f6a4af4e783b39a831e1d380456114d9f69",
+    "PolicyPermitted2Results.xml": "37f39a9bb7aa4031a465486e8df1376770309f2c3970fde6778d59f3bf1c1e4e",
+    "PolicyPermittedResults.xml": "cc6a8d99e9b7967629a5327b40b2b15a64492e9f725657a5db9a4c56bf363187",
+    "PolicyResults.xml": "6c1b21cea2c0752662ff25a548b6b81751f05287cab32652f91e18ca14fc6b74",
+    "ProcessChecks.json": "3c54f179c6625908e7dffc419288301db7f4051b67973cbcb680c2c04da1bccf"
+  },
+  "all_final_processes_passed": true,
+  "archive_cases_passed": 136,
+  "policy_registry_cases_passed": 3,
+  "formatted_links_bytes": 159917,
+  "conflicts_resolved": [
+    "Documentation/Planning/Links.json",
+    "nine generated planning outputs"
+  ],
+  "earlier_failed_attempts_preserved": true
+}

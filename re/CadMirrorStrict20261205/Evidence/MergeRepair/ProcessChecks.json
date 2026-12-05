@@ -1,0 +1,89 @@
+{
+  "head": "8ca8834efd7e3ae7059ff384af86a3ed02168393",
+  "base": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+  "processes": [
+    {
+      "name": "compatibility_policy",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--basetemp=/private/tmp/KitMirrorMergePolicyPermitted2_20261205",
+        "tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py",
+        "tests/Interchange/Document/DocumentTests.py::CheckRegistry",
+        "tests/Interchange/Compatibility/PythonCompatibilityTests.py::CheckRegistry",
+        "--junitxml=/private/tmp/KitMirrorMergeEvidence8ca8834ef20261205/PolicyPermitted2Results.xml"
+      ],
+      "environment": {
+        "PYTHONPATH": "/private/tmp/KitMirrorStrict20261205/src:/private/tmp/KitMirrorStrict20261205/Cli:/private/tmp/KitMirrorStrict20261205"
+      },
+      "sandbox": "required Git object-store fixture permission supplied",
+      "exit_code": 0,
+      "passed": 3,
+      "junit_seconds": 56.057,
+      "terminal_output": "...                                                                      [100%]\n3 passed in 56.06s\n",
+      "junit": "PolicyPermitted2Results.xml"
+    },
+    {
+      "name": "archive_process",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--basetemp=/private/tmp/KitMirrorMergeEvidence8ca8834ef20261205/ArchiveTmp",
+        "tests/Convert/Integration/Fusion/MirrorStrict",
+        "tests/Convert/Integration/Fusion/Offset",
+        "tests/Convert/Integration/Fusion/HoleStrict",
+        "tests/Convert/Api/HoleIntentTests.py",
+        "tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py",
+        "--junitxml=/private/tmp/KitMirrorMergeEvidence8ca8834ef20261205/ArchiveResults.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 66.868,
+      "stdout": "........................................................................ [ 52%]\n................................................................         [100%]\n136 passed in 66.22s (0:01:06)\n",
+      "stderr": ""
+    },
+    {
+      "name": "planning_freshness",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "/private/tmp/KitMirrorStrict20261205/re/automation/Planning/Build.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 1.936,
+      "stdout": "Planning views match all recorded sources\n",
+      "stderr": ""
+    }
+  ],
+  "native_calls": 0,
+  "model_calls": 0,
+  "earlier_attempts": [
+    {
+      "name": "compatibility_policy",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--basetemp=/private/tmp/KitMirrorMergeEvidence8ca8834ef20261205/PolicyTmp",
+        "tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py",
+        "tests/Interchange/Document/DocumentTests.py::CheckRegistry",
+        "tests/Interchange/Compatibility/PythonCompatibilityTests.py::CheckRegistry",
+        "--junitxml=/private/tmp/KitMirrorMergeEvidence8ca8834ef20261205/PolicyResults.xml"
+      ],
+      "exit_code": 1,
+      "seconds": 2.732,
+      "stdout": "F..                                                                      [100%]\n=================================== FAILURES ===================================\n_______________________________ CheckPlanBudget ________________________________\n\nTmpPath = PosixPath('/private/tmp/KitMirrorMergeEvidence8ca8834ef20261205/PolicyTmp/CheckPlanBudget0')\n\n    def CheckPlanBudget(TmpPath: Path) -> None:\n>       BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, \"budget\")\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/Policy/GeneratedCoverage/GeneratedBudgetTests.py:12: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nTempPath = PosixPath('/private/tmp/KitMirrorMergeEvidence8ca8834ef20261205/PolicyTmp/CheckPlanBudget0')\nCaseName = 'budget'\n\n    def CreatePlan(TempPath: Path, CaseName: str) -> tuple[str, str, dict[str, str]]:\n        RootPath = Path(__file__).resolve().parents[3]\n        Revision = ProcessTools.run(\n            [\"git\", \"rev-parse\", \"HEAD\"],\n            cwd=RootPath,\n            capture_output=True,\n            text=True,\n            check=True,\n        ).stdout.strip()\n        GitDir = ProcessTools.run(\n            [\"git\", \"rev-parse\", \"--absolute-git-dir\"],\n            cwd=RootPath,\n            capture_output=True,\n            text=True,\n            check=True,\n        ).stdout.strip()\n        EnvState = {\n            \"PATH\": OsTools.environ.get(\"PATH\", OsTools.defpath),\n            \"SYSTEMROOT\": OsTools.environ.get(\"SYSTEMROOT\", \"\"),\n            \"TEMP\": str(TempPath),\n            \"TMP\": str(TempPath),\n            \"PYTHONUTF8\": \"1\",\n            \"GIT_DIR\": GitDir,\n            \"GIT_WORK_TREE\": str(TempPath),\n            \"GIT_INDEX_FILE\": str(TempPath / \"Index\"),\n            \"GIT_AUTHOR_NAME\": \"Coverage process\",\n            \"GIT_AUTHOR_EMAIL\": \"coverage@example.invalid\",\n            \"GIT_COMMITTER_NAME\": \"Coverage process\",\n            \"GIT_COMMITTER_EMAIL\": \"coverage@example.invalid\",\n        }\n        ProcessInfo = ProcessTools.run(\n            [\"git\", \"read-tree\", Revision], cwd=TempPath, env=EnvState, check=False\n        )\n        assert ProcessInfo.returncode == 0, ProcessInfo.stderr\n        FileNames = CopyPlan(RootPath, TempPath, CaseName, EnvState)\n        ProcessInfo = ProcessTools.run(\n            [\"git\", \"add\", \"--\", *FileNames], cwd=TempPath, env=EnvState, check=False\n        )\n>       assert ProcessInfo.returncode == 0, ProcessInfo.stderr\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: None\n\ntests/Policy/GeneratedCoverage/CreatePlan.py:46: AssertionError\n----------------------------- Captured stderr call -----------------------------\nerror: unable to create temporary file: Operation not permitted\nerror: Documentation/Maintenance/ConversionBacklog.md: failed to insert into database\nerror: unable to index file 'Documentation/Maintenance/ConversionBacklog.md'\nfatal: updating files failed\n=========================== short test summary info ============================\nFAILED tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py::CheckPlanBudget\n1 failed, 2 passed in 2.28s\n",
+      "stderr": ""
+    },
+    {
+      "exit_code": 4,
+      "reason": "retry omitted explicit PYTHONPATH and imported stale editable install; collection failed before execution",
+      "junit": "PolicyPermittedResults.xml",
+      "accepted": false
+    }
+  ]
+}
