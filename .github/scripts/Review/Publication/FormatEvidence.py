@@ -1,4 +1,5 @@
 from ObjectMap import ObjectMap
+from Approval.HasSourceProof import HasSourceProof
 from Publication.SafeText import SafeText
 
 
@@ -11,7 +12,7 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
             "Coverage",
             (
                 "Complete"
-                if Report["complete"] and Context["input_complete"]
+                if Report["complete"] and HasSourceProof(Context)
                 else "Incomplete; approval blocked"
             ),
         ),
@@ -38,20 +39,20 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
         )
     if "review_scope" in Context:
         Scope = ObjectMap(Context["review_scope"])
-        EvidenceRows.append(("Review mode", "Budget sized diff assessment"))
+        EvidenceRows.append(
+            ("Review mode", "Adaptive initial diff with required source reads")
+        )
         EvidenceRows.append(
             ("Selected files", f"{Scope['selected_files']} of {Scope['changed_files']}")
         )
-        EvidenceRows.append(("Outside scope files", Scope["outside_scope_files"]))
+        EvidenceRows.append(
+            ("Outside initial excerpt files", Scope["outside_scope_files"])
+        )
         EvidenceRows.append(
             (
                 "Approval scope",
-                "Assessed changed-code excerpts only; no native acceptance or reconstruction certification",
+                "Complete required source and policy assessment; native acceptance and reconstruction remain independent",
             )
-        )
-        EvidenceRows[0] = (
-            "Coverage",
-            "Declared excerpts only; no exhaustive coverage claimed",
         )
     Content = [
         "<details>",

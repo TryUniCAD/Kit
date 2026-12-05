@@ -80,7 +80,7 @@ function CheckPlanning(scripts) {
       ),
     );
     const context = result.context;
-    assert.equal(result.eligible, true);
+    assert.equal(result.eligible, false);
     assert.equal(context.review_scope.generated_inputs_complete, true);
     assert.equal(context.review_scope.planning_input_files, 1);
     CheckPlanPacket(root, scripts, context, before, after);

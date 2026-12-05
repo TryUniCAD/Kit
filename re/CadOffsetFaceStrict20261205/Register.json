@@ -6,7 +6,7 @@
   "Status": "In Progress; retained sheet implementation independently reviewed; stacked draft publication preparation",
   "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
   "Branch": "feat/fusion-offset-face-strict-20261205",
-  "DependencyRevision": "67dafcfefb76b37bbc2201fd451922f6860e40be",
+  "DependencyRevision": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
   "NativeResource": "none; root owns oracle",
   "Exit": "checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending",
   "CompletedFeatures": 0,
@@ -73,8 +73,8 @@
   "PublicationPreparation": {
     "Agent": "Codex /root/chamfer_strict under /root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
     "ParentPR": 508,
-    "ParentAcceptedHead": null,
-    "ParentGate": "Await exact accepted final parent head from root; never merge older508",
+    "ParentAcceptedHead": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
+    "ParentGate": "Exact final accepted parent fetched and verified against remote before merge",
     "IntendedBaseBranch": "feat/cad-scope-completion-20261205",
     "SourceRepairRevision": "025b52c24603be9544045dbbc5471d398163e7c2",
     "FrozenEvidenceHead": "d7d442423c87771b4064616f4c028b8192e698af",
@@ -92,5 +92,38 @@
     "NativeCalls": 0,
     "CompletedFeatures": 0,
     "IndependentReceiptSha256": "c4875bcc1a809dbcbbf9f44d29ca8a29ac4694ab382b883ef2c76f0c9202158b"
+  },
+  "PlanningLinkDetails": {
+    "Task": {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Name": "Strict bounded Fusion top-face offset reader",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root; implementation /root/offset_face_strict",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadOffsetFaceStrict20261205/Register.json",
+      "Dependencies": ["CadCampaignCompletion20261205"],
+      "Scope": "Strict positive top-face offset projection; existing claimed family remains open",
+      "Exit": "Complete checked source intent/body/auxiliary projection; unused native holdouts tracked separately",
+      "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+    },
+    "Scope": {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+        }
+      }
+    }
   }
 }

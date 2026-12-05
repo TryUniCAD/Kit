@@ -2,8 +2,7 @@ import json as JsonTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
-from Runtime.ModelArguments import ModelArguments
-from Runtime.RunAttempt import RunAttempt
+from Runtime.RunSourceTurns import RunSourceTurns
 from Runtime.Scoped.FinishScoped import FinishScoped
 
 
@@ -20,35 +19,17 @@ def RunScoped(
         FinishScoped(Context, "preflight_mismatch")
         return
     try:
-        Current = ModelArguments(
+        RunSourceTurns(
             {
                 **Runtime,
                 "budget_units": Budget["run_units"],
                 "reasoning_effort": "low",
                 "service_tier": "default",
-            }
+            },
+            Prompt,
+            Timeout,
+            Counts,
         )
-        Current[-1:-1] = [
-            "-c",
-            "mcp_servers.review_source.enabled=false",
-            "-c",
-            "mcp_servers.review_source.required=false",
-            "-c",
-            'model_provider="scoped"',
-            "-c",
-            (
-                'model_providers.scoped={name="OpenAI",requires_openai_auth=true,'
-                + 'wire_api="responses",request_max_retries=0,stream_max_retries=0,'
-                + "supports_websockets=true}"
-            ),
-            "-c",
-            "model_context_window=872000",
-            "--disable",
-            "context_management",
-            "--disable",
-            "token_budget",
-        ]
-        _ = RunAttempt(Current, Prompt, Timeout, None, Counts)
     except Exception as ErrorInfo:
         FinishScoped(Context, type(ErrorInfo).__name__)
         return

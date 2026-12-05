@@ -63,5 +63,30 @@
   "CompletionEvidence": "re/CadCampaign20261205/PlanningBudget/Pr477Merged.json",
   "HistoricalAgent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
   "ProjectCompletionEvidence": "re/CadCampaign20261205/FinalProjectReadback.json",
-  "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOqv0I"
+  "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOqv0I",
+  "LinksDetails": {
+    "Pr515Merge": {
+      "Task": {
+        "Id": "CadCampaignCaptureDelivery",
+        "Name": "Bounded capture controller delivery",
+        "Status": "complete",
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Area": "Research",
+        "Source": "re/CadCaptureDelivery20261204/Register.json",
+        "Dependencies": [
+          "CadCampaign20261204"
+        ],
+        "Scope": "Exact PR477 capture/controller source handoff",
+        "Exit": "Source/process/compile handoff with current-head approved delivery",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
+        "AcceptedRevision": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
+        "Evidence": "re/CadCampaign20261205/PlanningBudget/Pr477Merged.json"
+      },
+      "Scopes": [],
+      "PreservedFromHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
+      "Reason": "Semantically preserve supplemental crosslink metadata under the unchanged review source limit after merging main32d8c3821"
+    }
+  }
 }

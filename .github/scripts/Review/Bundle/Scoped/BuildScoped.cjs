@@ -46,6 +46,21 @@ function BuildScoped(context, manifest, digest) {
     planning_inputs: manifest.scoped_inputs,
     referenced_evidence: manifest.scoped_references,
     review_scope: scope,
+    required_sources: manifest.required.map((id) => {
+      const entry = manifest.entries.find((item) => item.id === id);
+      if (!entry) throw Error("Required source identity missing");
+      const metadata = manifest.blobs[entry.oid];
+      return {
+        id,
+        path: entry.path,
+        revision: entry.revision,
+        bytes: metadata?.bytes ?? null,
+        text: metadata?.text ?? false,
+        unavailable: entry.unavailable || null,
+      };
+    }),
+    required_policies: context.bundle.policy,
+    source_coverage_required: true,
   };
   let prompt =
     instructions +

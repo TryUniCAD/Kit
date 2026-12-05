@@ -88,7 +88,6 @@
     261,
     262,
     466,
-    467,
     468,
     469,
     470,
@@ -98,33 +97,39 @@
     474,
     475,
     478,
-    508,
-    507,
-    506,
-    505,
-    504,
-    500,
-    499,
-    498,
-    497,
-    496,
-    495,
-    494,
-    493,
-    492,
-    491,
-    490,
-    489,
-    488,
-    487,
-    486,
-    485,
-    484,
-    483,
-    482,
-    481,
+    479,
     480,
-    479
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    495,
+    497,
+    498,
+    499,
+    500,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    515,
+    516,
+    517,
+    518
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -1153,9 +1158,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1169,9 +1172,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1185,9 +1186,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1201,9 +1200,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1217,9 +1214,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1233,9 +1228,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1249,9 +1242,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1265,25 +1256,24 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
+      "Stages": {}
     },
     {
       "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
       "TaskId": "CadOffsetFaceStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking",
-          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
-          "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
+          "Status": "checking"
         },
         "semantics": {
-          "Status": "checking",
-          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
-          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+          "Status": "checking"
         }
       }
     }

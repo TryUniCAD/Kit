@@ -8,8 +8,9 @@ replayed through successive model requests. It reached its allowance even though
 source delivery was complete.
 
 Fit one immutable assessment packet before execution, reserve output and client
-overhead, and remove lower-ranked excerpts until it fits. Disable browsing,
-continuation and automatic transport retries for that mode. Low reasoning effort
+overhead, and remove lower-ranked excerpts until it fits. Finish required source and policy reads through the restricted immutable reader.
+Permit at most one continuation within the original deadline and verified remaining allowance.
+Keep automatic transport retries disabled. Low reasoning effort
 and the default service tier reduce unnecessary work. Preserve semantic approval
 and mandatory evidence checks separately from execution completion.
 
@@ -20,8 +21,8 @@ defines the request and stream retry controls. Native spend observations remain
 a safety check; they can arrive after tokens were consumed. Hosted cost and
 quality for the fitted path remain unmeasured until trusted deployment.
 
-The pinned client ignores retry overrides under its built-in `openai` key.
-Use the internal scoped provider entry with the same `OpenAI` identity, managed
+The earlier excerpt-only transport found that the pinned client ignored retry overrides under its built-in `openai` key.
+Its internal scoped provider entry used with the same `OpenAI` identity, managed
 OpenAI authentication, default backend routing and Responses protocol to apply
-zero retry settings. No credentials or requests are redirected to another
+zero retry settings. The current complete-coverage runtime retains its existing no-transport-retry boundary. No credentials or requests are redirected to another
 service. [Pinned provider merge and routing](https://github.com/openai/codex/blob/ccf9be8cc458bd6b8336fe84d68d8893f2691a5e/codex-rs/model-provider-info/src/lib.rs).
