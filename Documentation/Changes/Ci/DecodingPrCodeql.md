@@ -4,10 +4,10 @@ GitHub-managed Code Quality does not expose a per-pull-request decoding filter.
 The repository workflow `CodeqlPullRequest.yml` replaces that service after rollout.
 It retains Actions, C#, Java/Kotlin, JavaScript/TypeScript and Python analysis on other pull requests.
 
-The scope job checks out the immutable target-base revision. Its selector reads
-`DecodingResearch.json` from that same revision and compares exact base and head
+The scope job checks out an immutable accepted default-branch revision. Its selector reads
+`CodeqlDecoding.json` from that same revision and compares exact base and head
 commits. Only the complete eligible decoding path set can skip PR analysis.
-Production, writer, mixed, renamed-from-production, planning-only, empty, divergent
+Writer, mixed, renamed-from-writer, planning-only, empty, divergent
 and comparisons of 300 files or more retain analysis. Missing trusted selector
 or policy retains full PR analysis; API errors and invalid policy fail the gate.
 Binary decoding assets can skip PR CodeQL, but still require full queue acceptance.
@@ -38,7 +38,7 @@ Process coverage exercises the real selector and CI aggregate commands. Existing
 queue binary refusal coverage remains in place. PR selection cases cover eligible
 text and binary research, companions, mixed code, renames, writers, invalid or
 missing policy, API refusal, oversized and divergent comparisons. Remote CI and
-configured review are required before activation; no activation is claimed here.
+configured review were required before the activation recorded below.
 
 The findings gate runs with isolated Python imports from a sparse checkout of
 the immutable PR base. Rules, query suites and model extensions use that same
@@ -58,8 +58,7 @@ Analysis uses a read-only token. Native alert publication runs in fresh jobs
 with pinned official artifact and SARIF actions, exact analyzed ref/SHA and no
 candidate checkout or candidate command. Findings still block readiness, and
 alerts are published even when findings fail analysis. No new privileged trigger
-or security suppression is introduced. Initial activation remains pending the
-trusted default-branch rollout and all current-head gates.
+or security suppression is introduced. The accepted default-branch rollout and current-head replacement checks passed before activation.
 
 The dependency-ownership rebuild also uses the accepted builder and its locked
 compiler, while reading the proposed board sources as data. Package lifecycle
@@ -96,3 +95,9 @@ waive analysis of shared interchange runtime by accompanying it. The mixed-model
 process counterexample retains CodeQL; pure production decoder changes remain
 exempt. Dedicated serialization decoder entry points are primary paths rather
 than a general shared-runtime companion exception.
+
+## Activation evidence
+
+On 2026-12-05, the administrator-authorized replacement was activated after main `32d8c3821b75b0e9fafede72fca0f4ab6b4b735e` contained the workflow and trusted aggregate enforcement. All five language analyses, all five native SARIF publication jobs and the final result passed on PR466 head `0f3038749f914fb4d9d446c1e364abf505513b73` in [workflow run 47537550498](https://github.com/TryUniCAD/Kit/actions/runs/47537550498); CI Agg also passed. The supported setup API returned `state: not-configured` after the update. Other security scans and queue acceptance remain enabled.
+
+An already-running managed Python scan subsequently failed while uploading to the disabled service, with a configuration error rather than a reported source defect. Preserve that historical result and refresh current-head CI under the accepted replacement; do not overwrite its check or bypass queue acceptance. See [the in-flight upload gotcha](../../Gotchas/Ci/Queue/ManagedScanUploadAfterDisable.md).
