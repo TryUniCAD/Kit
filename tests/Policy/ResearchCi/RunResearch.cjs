@@ -30,6 +30,12 @@ const Files = [
     patch: "@@ -1 +1 @@\n-old\n+new",
   },
 ];
+if (CaseMode === "planning-tool")
+  Files[0].filename = "re/automation/Planning/Build.py";
+if (CaseMode === "planning-board")
+  Files[0].filename = "re/automation/Planning/Board/Build.mjs";
+if (CaseMode === "research-runtime")
+  Files[0].filename = "re/automation/InferenceGrid/Runtime/Client.py";
 if (CaseMode.startsWith("production"))
   Files[0].filename = "src/convert/formats/Fusion/EntityCodec/DecodeEntity.py";
 if (CaseMode === "production-models")

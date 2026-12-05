@@ -84,3 +84,8 @@ acceptance and all other applicable checks.
 Process coverage checks production decoders alone, related models/tests, mixed
 writer changes, renames from writers, emit/pack/author code and ordinary runtime
 changes. The accepted default-branch policy controls these exemptions.
+
+Primary research paths are limited to listed decoding studies and evidence;
+there is no blanket `re/` exemption. Planning/bundle builders and unrelated
+inference runtime changes retain CodeQL, including when mixed with decoding
+changes. The real selector process covers these infrastructure counterexamples.

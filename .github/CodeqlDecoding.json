@@ -1,7 +1,6 @@
 {
   "Version": 1,
   "Prefixes": [
-    "re/",
     "re/Decoding/",
     "re/OfflinePartCorpusReplay/",
     "re/solidworks/records/",
@@ -14,7 +13,6 @@
     "re/Fusion/Notes/",
     "re/Fusion/UnequalAxisReaderProof20261201/",
     "re/Fusion/OffsetFrames20261201/",
-    "re/automation/InferenceGrid/",
     "re/automation/OfflineCorpus/",
     "re/automation/CatalogueReader/",
     "re/automation/BatchEvidence/",
@@ -92,6 +90,8 @@
     "src/convert/adapters/Fusion/Authoring/",
     "tests/Convert/NativeWrites/",
     "tests/Convert/Solidworks/PlainWriting/",
-    "tests/Convert/Solidworks/SavedPartMvp/"
+    "tests/Convert/Solidworks/SavedPartMvp/",
+    "re/automation/Planning/",
+    "re/automation/InferenceGrid/"
   ]
 }
