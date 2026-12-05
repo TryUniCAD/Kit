@@ -25,6 +25,10 @@ Exit still requires current-head CI, configured approval, and fresh merge-queue 
 Conflict follow-up integrates base `e5da87f8278de6ef42816b4a0abce9c71fdc6137`, preserving both task ownership records and regenerating their planning views.
 Queue security follow-up retains the same task and owner: the [filelock upgrade](../../Changes/Ci/Dependencies/FilelockSecurityUpgrade.md) repairs candidate `04a53d8865b6f1c3e7c2a26a84e6a7d69a9d4764`; fresh CI, configured approval, and queue acceptance remain pending.
 
+Queue process follow-up retains that ownership after candidate `85c94f406fa927df13109c8738fe875d0368912c` failed reader identity and supervisor learning scenarios.
+The [reader evidence entry](../../Changes/Research/Encoder/Desktop/CatalogueReaderProgrammeEvidence.md#retained-reader-lifetimes) records immutable chunk-reader validation and the inherited fixture-lease hazard, with diagnostic limits.
+Fresh configured approval, current-head CI and both scenarios on a new accepted queue candidate remain required.
+
 Task `A08c-RecipeModeStatus` is active, owned by Codex on `codex/catalogue-semantic-clusters`.
 Scope: classify sealed catalogue gaps and distinguish reserved capture modes from unavailable native builders.
 Dependencies are the existing written specifications, builder registry, execution mode guards and immutable 62-sample receipts.

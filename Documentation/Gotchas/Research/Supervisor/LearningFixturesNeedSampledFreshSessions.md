@@ -27,3 +27,9 @@ The supervisor drains logs in the same `tend` call that reads that pass's proces
 That sample comes from a `ps` refresh taken after launch and while the runner is still alive.
 The window scenario gives its jobs a 30-second lease, so a slow pass cannot make the completion stale.
 With both changes, the targeted test passed 8 of 8 times under the same load.
+
+The five-job tool-version scenario still inherited the common three-second lease.
+The [later queue run](https://github.com/TryUniCAD/Kit/actions/runs/47557447575/job/145791261852) emitted four estimates; its shard artifact omitted the original session receipts.
+That scenario now uses the same thirty-second fixture lease for both versions and retains its exact sample-count assertions.
+A count failure includes the events and session receipts to distinguish stale completions from unsampled or failed jobs.
+The original missing event is not classified as a measured stale completion without those receipts.
