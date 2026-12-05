@@ -1,6 +1,10 @@
 {
   "source_revision": "88c7e2af04d1d154db51a9430d4e7367902165bc",
   "files": {
+    "Evidence/PathRepair.json": {
+      "sha256": "385f655dfff74efce260cf4458f6bba14deea761b8009508221cceb1ef7003ff",
+      "bytes": 650
+    },
     "Evidence/ProcessChecks.json": {
       "sha256": "592d4eb6c4f9185cf4ca1a6bbe9e8530b3370d5738de11c8032197367912a576",
       "bytes": 7136
@@ -21,17 +25,25 @@
       "sha256": "e3c0dec3e65fbcf37ecaa6d21f765a6115bec36f877f732c6d82865db5eea47b",
       "bytes": 29828
     },
+    "ProjectPublicationReadback.json": {
+      "sha256": "933a77a40dd0b58ceb7936e23f094a5c4ee1819d21780070e1399d032edf40df",
+      "bytes": 716
+    },
     "ProjectReadback.json": {
       "sha256": "2539aeaa7a1e3751f45602b89c1a55c3192bd8145a0a5f91a90ed8c3dc8f0b83",
       "bytes": 807
     },
+    "PublicationReadback.json": {
+      "sha256": "3d1db3245e309eebdf94632994a21cda8ac9dcda42a9c639af8843fefa6c0923",
+      "bytes": 822
+    },
     "README.md": {
-      "sha256": "162a4b2622f05b05e31a0013fccac63768db8b688121808fd733e72733565c0e",
-      "bytes": 1296
+      "sha256": "af3dfffcd11d195fe84676a58767a010303c6ad15852755f8af9a9e17a3c7852",
+      "bytes": 1378
     },
     "Register.json": {
-      "sha256": "1a86143919d5ae65f75e39feda23485cf757187120adefc4b44a1c6eedf3f989",
-      "bytes": 2982
+      "sha256": "baf020ccb4c9c973906215d14e95c536c876c3c35eb7c8e65b0e8820998e632a",
+      "bytes": 3485
     },
     "SourcePins.json": {
       "sha256": "bfb0502a1a38d4837ef608395ce8c9b85047b8bc80a369b5154616e4fadb2d55",

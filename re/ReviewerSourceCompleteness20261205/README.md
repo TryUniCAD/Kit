@@ -2,6 +2,8 @@
 
 Task `ReviewerSourceCompleteness20261205`, owner `jdharcourt`, delegated runtime `/root/offset_face_strict`.
 
+Delivery: https://github.com/TryUniCAD/Kit/pull/516 (draft, not ready to merge).
+
 Implementation source: `88c7e2af04d1d154db51a9430d4e7367902165bc`. All 189 pinned source files match that commit. The committed-source run passed 32 process checks in 44.45 seconds. `Evidence/ProcessChecks.json` retains the exact command and outcomes; `Evidence/SourceCases.json` retains seven real collector/MCP/runtime/publication-preview cases. Provider events and spending counters in these cases are authored transport fixtures, not live model calls or charges.
 
 `UnchangedLimits.json` verifies the registry, workflow, existing limits and isolation against fresh main. No model, CAD runtime, private credential or publication API was used for these checks. Protected deployment, actual model completion under the unchanged budget, current-head CI and merge-group acceptance remain unverified. PR #508's opaque compressed artifacts remain semantically unqualified after raw byte delivery.

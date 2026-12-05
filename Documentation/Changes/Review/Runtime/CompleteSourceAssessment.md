@@ -10,4 +10,4 @@ Raw binary or compressed delivery remains unqualified for semantic artifact cove
 
 The `ReviewerSourceCompleteness20261205` register retains revision-bound evidence. Process coverage uses the real Git collector, restricted MCP reader, runtime turns and native publication preview with a local transport fixture; no model, CAD runtime or publication API is invoked. It covers 79 required sources, a policy-overflow case, a source larger than the legacy inline limit, same-session continuation, unread-source refusal, opaque compressed-artifact refusal and exhausted-budget refusal. Existing bundle, diagnostics and native publication compatibility checks remain applicable.
 
-See the [operator guide](../../../Tasks/AccountReviewer.md) and [coverage gotcha](../../../Gotchas/Review/Runtime/ScopedPacketsDoNotProveSourceCoverage.md).
+See the [operator guide](../../../Tasks/AccountReviewer.md) and [coverage gotcha](../../../Gotchas/Review/Runtime/Assessment/ScopedPacketsDoNotProveSourceCoverage.md).

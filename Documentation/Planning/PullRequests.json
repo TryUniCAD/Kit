@@ -3437,6 +3437,20 @@
       "isDraft": false,
       "observedOn": "2026-12-05",
       "updatedAt": "2026-12-05T13:46:46Z"
+    },
+    {
+      "number": 516,
+      "title": "fix(review): require complete source assessment within existing limits",
+      "url": "https://github.com/TryUniCAD/Kit/pull/516",
+      "author": "jdharcourt",
+      "headBranch": "fix/reviewer-source-completeness-20261205",
+      "headSha": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
+      "baseBranch": "main",
+      "baseSha": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+      "state": "open",
+      "isDraft": true,
+      "observedOn": "2026-12-05",
+      "updatedAt": "2026-12-05T13:54:49Z"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",

@@ -6,4 +6,4 @@ PR #508's recorded run selected 18 of 75 changed files, truncated two evidence e
 
 The repaired runtime keeps the existing caps, exposes every required identity to the existing paged reader and resumes unfinished reads only within the original measured allowance. Complete reports and approvals require independent gap-free receipts. The policy page excluded from the inline prefix remains a mandatory read. Opaque compressed bytes remain semantically unqualified even when their raw transport receipts are complete.
 
-[Repair and process verification](../../../Changes/Review/Runtime/CompleteSourceAssessment.md)
+[Repair and process verification](../../../../Changes/Review/Runtime/CompleteSourceAssessment.md)

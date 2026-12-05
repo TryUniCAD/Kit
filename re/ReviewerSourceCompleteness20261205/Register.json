@@ -13,7 +13,7 @@
   "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
   "Blocker": "Protected runtime deployment, actual complete configured review, current-head CI and merge-group acceptance remain unverified",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
-  "DeliveryPR": null,
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
   "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
   "Scope": [
     "Existing adaptive review source delivery and supported continuation",
@@ -46,7 +46,9 @@
     "PreparationChecks": "re/ReviewerSourceCompleteness20261205/PreparationChecks.json",
     "ProcessChecks": "re/ReviewerSourceCompleteness20261205/Evidence/ProcessChecks.json",
     "SourceCases": "re/ReviewerSourceCompleteness20261205/Evidence/SourceCases.json",
-    "UnchangedLimits": "re/ReviewerSourceCompleteness20261205/UnchangedLimits.json"
+    "UnchangedLimits": "re/ReviewerSourceCompleteness20261205/UnchangedLimits.json",
+    "PublicationReadback": "re/ReviewerSourceCompleteness20261205/PublicationReadback.json",
+    "ProjectPublicationReadback": "re/ReviewerSourceCompleteness20261205/ProjectPublicationReadback.json"
   },
   "Unfinished": [
     "Protected runtime deployment and actual complete configured review",
@@ -55,5 +57,7 @@
   ],
   "CompletedFeatures": 0,
   "SourceRevision": "88c7e2af04d1d154db51a9430d4e7367902165bc",
-  "Verification": "32 committed-source process cases passed44.45s; source pins189 verified; static checks and unchanged8limit/configuration files verified"
+  "Verification": "32 committed-source process cases passed44.45s; source pins189 verified; static checks and unchanged8limit/configuration files verified",
+  "Handoff": "Draft PR516 published and native project association verified In Progress with jdharcourt; root owns actual configured review request, protected deployment and readiness gates",
+  "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe"
 }
