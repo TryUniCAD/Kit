@@ -45,6 +45,7 @@ def ScopedReplay() -> None:
     if CaseName == "progress":
         Report["complete"] = IsResume
     if CaseName in (
+        "progress",
         "missing",
         "binary",
         "overrun",
