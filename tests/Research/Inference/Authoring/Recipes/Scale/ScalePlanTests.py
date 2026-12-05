@@ -12,6 +12,7 @@ from pathlib import Path as FilePath
 from tests.Research.Inference.Authoring.Recipes.RunCatalogue import RunCatalogue
 from tests.Research.SupervisorClient import KRepoRoot
 
+
 # the real planner preserves fresh scale requests and dimensionless edit ownership
 def CheckScalePlan(TmpPath: FilePath) -> None:
     CasePath = KRepoRoot / "re/automation/Acceptance/CatalogueScaleBody/Cases.json"

@@ -13,6 +13,7 @@ from sys import executable as PythonExe
 
 from tests.Research.SupervisorClient import KRepoRoot
 
+
 # authentic rejected observations cannot gain source identity through a missing native witness
 def CheckOldScopes(TmpPath: FilePath) -> None:
     Evidence = KRepoRoot / "re/automation/Acceptance/CatalogueScaleBody/Scope"

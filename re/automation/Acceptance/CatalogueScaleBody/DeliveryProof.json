@@ -448,5 +448,21 @@
       "generated_manifest_sha256": "901eeaf5507211b57831689adab30c0fb88a4d16799543c6aae805d245d2a0c1"
     },
     "blocked_local_generated_budget_tests_executed": false
+  },
+  "publication_metadata_generation": {
+    "schema": 1,
+    "scope": "A08c-ScaleBody",
+    "reason": "record actual draft512 link and exact owner in owning registers",
+    "commands": [
+      "pinned python re/automation/Planning/Build.py",
+      "pinned python re/automation/Planning/Build.py --check"
+    ],
+    "exit_code": 0,
+    "generated_views": 19,
+    "tool_wall_seconds_including_metadata_and_formatter": 6.0572526,
+    "generated_manifest_sha256": "fc815087ad452725e43dff5ed0bcfc2cbf7f2aab31d6eb38ddfab7fb69e4426f",
+    "blocked_tests_executed": false,
+    "native_or_reader_executed": false,
+    "receipt_sha256": "fc5ebe9e7a49619c0e9bd64789d2dce8a6c9c036aed05a9166ee1f0386af4253"
   }
 }

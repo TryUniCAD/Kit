@@ -13,6 +13,7 @@ from sys import executable as PythonExe
 
 from tests.Research.SupervisorClient import KRepoRoot
 
+
 # genuine native scale readings and deliberate identity faults cross the complete verifier process
 def CheckMeasured(TmpPath: FilePath) -> None:
     Evidence = KRepoRoot / "re/automation/Acceptance/CatalogueScaleBody/Scope"
