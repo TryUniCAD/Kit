@@ -1798,3 +1798,14 @@ Exit: clean explicitly rooted installed CLI source, planning/holdout safety, str
 Evidence: executed source `4c227cb0796aa022902766aead8187e03cbe72da`; installed CLI28.3657s; twelve planning checks53.14s; full controller proof178.1993s retains five archives/290 unresolved issues and original hashes/nondecode counts.
 Historical45/427, D trial source and old plans remain immutable. No settled62 cases repeat, promotion or native/conversion acceptance is claimed.
 [Change entry](../../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md).
+
+
+## A08-DecoderRootCauses
+
+Owner: Stephen316; Codex /root/resume_cache on `codex/catalogue-decoder-root-causes`.
+Status: active receipt classification and bounded metadata repair.
+Scope: preserved catalogue root-cause census and removal of manufactured absent termination metadata for nonextrusion operations.
+Dependencies: approved PR496 `024a053702ec3cbeb8a2f10a6baa28fef8f81148`, existing research pipeline, immutable accepted native source evidence and coordination with active PR476.
+Delivery: separate scoped PR pending.
+Exit: actual SDK/archive before-after controls, genuine unknown-code and required extrusion evidence preserved, all other unresolved findings retained, complete-suite process coverage, current-head CI/configured approval.
+No native oracle is used. Historical source roots, plans, stores and captures remain immutable. Broader source semantics and conversion acceptance remain unfinished.

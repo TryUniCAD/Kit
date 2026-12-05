@@ -142,6 +142,7 @@ from convert.adapters.solidworks.Container.Format import (
     SUFFIX_BY_FORMAT_ID as SuffixByFormatId,
 )
 from convert.adapters.solidworks.Core.Extrusion.ReadEndMode import ReadEndMode
+from convert.adapters.solidworks.Core.Extrusion.ReadLengthAttrs import ReadLengthAttrs
 from convert.adapters.solidworks.Core.FeatureKindByNative import KFeatureKindByNative
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BuildRevolve import BuildRevolve as BuildRevolve
@@ -3792,7 +3793,7 @@ def IsBossReversed(Operation: NativeOperation) -> bool:
     )
 
 
-# this definition exists because focused behavior needs one stable owner
+# native feature metadata must preserve source values without inventing fields for unrelated operations
 def OperationAttrs(Operation: NativeOperation) -> dict[str, object]:
     Result: dict[str, object] = {
         "profile_native_id": Operation.profile_id,
@@ -3808,24 +3809,14 @@ def OperationAttrs(Operation: NativeOperation) -> dict[str, object]:
         "selection_kind": Operation.selection_kind,
         "mode": Operation.mode,
     }
-    if Operation.length_mm is not None:
-        EndMode = ReadEndMode(Operation.termination_code)
-        Result.update(
-            {
-                "length_mm": Operation.length_mm,
-                "direction_multiplier": (
-                    -1
-                    if Operation.kind in {"cut", "revolve_cut", "hole"}
-                    or IsBossReversed(Operation)
-                    else 1
-                ),
-                "end_condition": (
-                    EndMode.value
-                    if isinstance(EndMode, ExtrusionEndCondition)
-                    else EndMode
-                ),
-            }
+    Result.update(
+        ReadLengthAttrs(
+            Operation.kind,
+            Operation.length_mm,
+            Operation.termination_code,
+            IsBossReversed(Operation),
         )
+    )
     if Operation.radius_mm is not None:
         Result["radius_mm"] = Operation.radius_mm
     if Operation.angle_degrees is not None:
