@@ -313,5 +313,9 @@ KSavedRefFields = MappingProxyType(
         "moSegmLeftTrimEdgeIdRep_c": KTrimEdgeFields,
         "moSegmRightTrimEdgeIdRep_c": KTrimEdgeFields,
         "moSimpleSurfIdRep_c": (NativeField("Base", "er.FUN_4bbaa6a0"),),
+        "moThinClosingSurfIdRep_c": (
+            NativeField("Base", "er.FUN_4bba41f0.FUN_4bbabca0"),
+        ),
+        "moThinOffsetSurfIdRep_c": (NativeField("Base", "er.FUN_4bbaa6a0"),),
     }
 )

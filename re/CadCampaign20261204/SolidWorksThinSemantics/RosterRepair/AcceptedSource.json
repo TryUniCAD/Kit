@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "9e8d2368d8419ac645847c5758e5870c33c091d6",
+  "production_source": {
+    "src/convert/adapters/solidworks/Sketch/Geometry.py": "f4add6fd839fc7893489e1f6bfec25413b7cf7aed0e867a456ee7182bccf6e37"
+  },
+  "independent_root_report": "/private/tmp/KitThinRosterRootReview20261204/Report.json",
+  "independent_root_report_sha256": "f0446e12f41923c67c27e5c36082e9d0414aea9c8bd5d1af6de9a7bb1e7d9926",
+  "identical_to_original": true,
+  "native_archives": 40,
+  "native_comparisons": 240,
+  "fully_decoded_features": 0
+}

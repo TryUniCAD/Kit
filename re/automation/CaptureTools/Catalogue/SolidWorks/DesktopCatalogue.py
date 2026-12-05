@@ -128,11 +128,11 @@ class CatalogueDesktop:
                     result=read_record(folder/"Native.json")
                     if result["pid"]!=cad.pid or result["nonce"]!=nonce or "attached" not in life or sha256(manifest.read_bytes()).hexdigest()!=pin or result["documents_at_stop"]>count:
                         raise ValueError("catalogue phase response identity differs")
-            except BaseException as error:
+            except Exception as error:
                 failure=error
                 result=None
                 life["failure"]=str(error)
-                if not isinstance(error,(KeyboardInterrupt,SystemExit,ValueError)):
+                if not isinstance(error,ValueError):
                     resource=self.capacity.resource_failure(cad,failed=True)
                     if resource is not None:
                         life['resource_stop']=resource
@@ -146,7 +146,7 @@ class CatalogueDesktop:
                                 failure=RuntimeError('catalogue owned native resource protection stopped phase')
                                 life['failure']=str(failure)
                             result=None
-                    except BaseException as error:
+                    except Exception as error:
                         if failure is None:
                             failure=error
                             life['failure']=str(error)
@@ -158,7 +158,7 @@ class CatalogueDesktop:
                         on_unconfirmed=self.capacity.block_launches)
             self.capacity.phase_finished(manifest,phase,failure is None and result is not None)
         if failure is not None:
-            if isinstance(failure,(KeyboardInterrupt,SystemExit,ValueError)):
+            if isinstance(failure,ValueError):
                 raise failure
             log=(folder/'Worker.log').read_text(errors='replace') if (folder/'Worker.log').exists() else ''
             kind=(life['resource_stop']['reason'] if life.get('resource_stop') is not None and life.get('exit_observed') is True

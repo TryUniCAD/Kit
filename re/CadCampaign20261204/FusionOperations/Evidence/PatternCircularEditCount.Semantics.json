@@ -1,0 +1,319 @@
+{
+  "confidence": "partial; independent field agreement without same-family heldouts or complete conversion",
+  "definition": {
+    "axis_direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "compute_option": 1,
+    "input_entities": [
+      {
+        "name": "PatternSeed",
+        "type": "HoleFeature"
+      }
+    ],
+    "parameters": {
+      "count": {
+        "dependencies": [
+          "count"
+        ],
+        "expression": "count",
+        "name": "d7",
+        "unit": "",
+        "value_internal": 3
+      }
+    },
+    "parametric": true,
+    "suppressed_ids": [],
+    "symmetric": false,
+    "total_angle": {
+      "dependencies": [],
+      "expression": "360 deg",
+      "name": "d8",
+      "unit": "deg",
+      "value_internal": 6.283185307179586
+    },
+    "type": "CircularPatternFeature"
+  },
+  "feature_id": 334,
+  "native_class": "DcCircularPattern",
+  "native_comparisons": [
+    {
+      "decoded": "d7",
+      "field": "parameters/count/name",
+      "native": "d7"
+    },
+    {
+      "decoded": "count",
+      "field": "parameters/count/expression",
+      "native": "count"
+    },
+    {
+      "decoded": 3,
+      "field": "parameters/count/value_internal",
+      "native": 3.0
+    },
+    {
+      "decoded": "",
+      "field": "parameters/count/unit",
+      "native": ""
+    },
+    {
+      "decoded": "count",
+      "field": "parameters/count/dependencies/0",
+      "native": "count"
+    },
+    {
+      "decoded": true,
+      "field": "parametric",
+      "native": true
+    },
+    {
+      "decoded": 1,
+      "field": "compute_option",
+      "native": 1
+    },
+    {
+      "decoded": "HoleFeature",
+      "field": "input_entities/0/type",
+      "native": "HoleFeature"
+    },
+    {
+      "decoded": "PatternSeed",
+      "field": "input_entities/0/name",
+      "native": "PatternSeed"
+    },
+    {
+      "decoded": "CircularPatternFeature",
+      "field": "type",
+      "native": "CircularPatternFeature"
+    },
+    {
+      "decoded": 0.0,
+      "field": "axis_direction/0",
+      "native": 0.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "axis_direction/1",
+      "native": 0.0
+    },
+    {
+      "decoded": 1.0,
+      "field": "axis_direction/2",
+      "native": 1.0
+    },
+    {
+      "decoded": "d8",
+      "field": "total_angle/name",
+      "native": "d8"
+    },
+    {
+      "decoded": "360 deg",
+      "field": "total_angle/expression",
+      "native": "360 deg"
+    },
+    {
+      "decoded": 6.283185307179586,
+      "field": "total_angle/value_internal",
+      "native": 6.283185307179586
+    },
+    {
+      "decoded": "deg",
+      "field": "total_angle/unit",
+      "native": "deg"
+    },
+    {
+      "decoded": false,
+      "field": "symmetric",
+      "native": false
+    }
+  ],
+  "native_definition_fields_unprojected": [],
+  "native_report": "Circular",
+  "parameter_bindings": [
+    {
+      "binding_class": "DcIntParameter",
+      "binding_id": 350,
+      "live_dependencies": [
+        {
+          "expression": "3",
+          "id": 280,
+          "name": "count",
+          "unit": "",
+          "value_internal": 3.0
+        }
+      ],
+      "model_parameter_id": 349,
+      "owner_feature_id": 334,
+      "quantity": {
+        "dependencies": [
+          "count"
+        ],
+        "expression": "count",
+        "name": "d7",
+        "unit": "",
+        "value_internal": 3
+      },
+      "semantic_field": "rCountUParam"
+    },
+    {
+      "binding_class": "DcDoubleParameter",
+      "binding_id": 353,
+      "live_dependencies": [],
+      "model_parameter_id": 352,
+      "owner_feature_id": 334,
+      "quantity": {
+        "dependencies": [],
+        "expression": "360 deg",
+        "name": "d8",
+        "unit": "deg",
+        "value_internal": 6.283185307179586
+      },
+      "semantic_field": "rAngle"
+    }
+  ],
+  "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularEditCount.f3d",
+  "recipe": "pattern-circular",
+  "reference_provenance": [
+    {
+      "class": "DcCircularPatternData",
+      "field": "rPatternBaseData",
+      "owner": 334,
+      "target": 341
+    },
+    {
+      "class": "DcCircularPattern",
+      "field": "rDcFeature",
+      "owner": 341,
+      "target": 334
+    },
+    {
+      "class": "DcIntParameter",
+      "field": "rCountUParam",
+      "owner": 341,
+      "target": 350
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 350,
+      "target": 349
+    },
+    {
+      "class": "DcCircularPattern",
+      "field": "rrOwnerFeature",
+      "owner": 350,
+      "target": 334
+    },
+    {
+      "class": "DcIntParameter",
+      "field": "dcParameter",
+      "owner": 349,
+      "target": 350
+    },
+    {
+      "class": "DcCircularPatternData",
+      "field": "rPatternData",
+      "owner": 362,
+      "target": 341
+    },
+    {
+      "class": "DcCircularPatternData",
+      "field": "rPatternData",
+      "owner": 363,
+      "target": 341
+    },
+    {
+      "class": "DcCircularPatternData",
+      "field": "rPatternData",
+      "owner": 364,
+      "target": 341
+    },
+    {
+      "class": "ModelDataRef",
+      "field": "rSourceRef",
+      "owner": 341,
+      "target": 342
+    },
+    {
+      "class": "EntityDataRef",
+      "field": "dataRefs[0]",
+      "owner": 342,
+      "target": 345
+    },
+    {
+      "class": "EntityRecipe",
+      "field": "rRecipe",
+      "owner": 345,
+      "target": 348
+    },
+    {
+      "class": "DcHoleFeature",
+      "field": "m_entityId",
+      "owner": 348,
+      "target": 281
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "rAngle",
+      "owner": 341,
+      "target": 353
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 353,
+      "target": 352
+    },
+    {
+      "class": "DcCircularPattern",
+      "field": "rrOwnerFeature",
+      "owner": 353,
+      "target": 334
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "dcParameter",
+      "owner": 352,
+      "target": 353
+    },
+    {
+      "class": "DRVector",
+      "field": "rAxisDir",
+      "owner": 341,
+      "target": 355
+    }
+  ],
+  "repeat_decode_identical": true,
+  "semantics": {
+    "axis_direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "instance_count": 3,
+    "occurrence_tags": [
+      1,
+      2,
+      3
+    ],
+    "operation": "circular_pattern",
+    "source_feature": {
+      "id": 281,
+      "name": "PatternSeed",
+      "native_class": "DcHoleFeature"
+    },
+    "suppressed_occurrence_tags": [],
+    "symmetric": false,
+    "total_angle_radians": 6.283185307179586
+  },
+  "sha256": "f3415115c06b3e85417739b4af4286ce4bb7d81081835c41a342bc19c1423c8f",
+  "unresolved": [
+    "complete source field ownership and legal variant domain",
+    "final JournalModel and snapshot topology projection",
+    "same-family held-out qualification",
+    "native acceptance of a generated conversion"
+  ]
+}

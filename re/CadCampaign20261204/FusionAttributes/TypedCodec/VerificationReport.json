@@ -1,0 +1,483 @@
+{
+  "schema": 1,
+  "input_scope_sha256": "47d8dcbbd3f591ed33efb3104f4015dc284050a934e6096d7eb28a2df96fe209",
+  "stage": "typed attribute reader verification; not complete native semantic acceptance",
+  "verification_tool_sha256": "35d362a842cc09dc152092546960ed4a2f3360b2eec09483b2c3d25ba8987d06",
+  "source_pins": {
+    "src/convert/Formats/Fusion/EntityCodec/Wire/ReadUtfTextMut.py": "36b38fba512fb74fb2810080e84e1895d57b9ed704ee74f62fc5344b220b7347",
+    "src/convert/Formats/Fusion/EntityCodec/Wire/EmitUtfText.py": "427077052f87b797388b4bad464b4dac8457fa5e952fd6bea7ea796037e5af12",
+    "src/convert/Formats/Fusion/EntityCodec/Schema/WireType.py": "335dbe5080dbc8c35b8aa0e9fce39d302c9094f1d01566cf7b482b5afdda99be",
+    "src/convert/Formats/Fusion/EntityCodec/Schema/CheckWireType.py": "42b49bf8833a58c4f3ef168dee792c96680d231b5e544fbab10de48a398995dc",
+    "src/convert/Formats/Fusion/EntityCodec/Values/ReadValueMut.py": "13bfe17799e13dd2e22d9b3e07b9e74f014d8668ed3a936a9ae91e1f74ec3479",
+    "src/convert/Formats/Fusion/EntityCodec/Values/EmitValueMut.py": "e77df14e4581affadc101a660e6270ff1084dfd97ed108848cb402cad1c769d1",
+    "src/convert/Formats/Fusion/DocumentCodec/Records/ReadDocSchemas.py": "4ddcdfdff6312ea735b8734e927714daf22caab7260736357b844ae7fbc1cd03",
+    "src/convert/adapters/Fusion/Native/Graph/ReadNames.py": "49664413550a4088ed29d50279110acf593f671b1faf1f2465c05aaf77eac6bf",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/ApiAttributeClasses.json": "cd3a1f1a0c116e13face00db37569dad6df86f055874941ef3b3b6d1ee104d0e",
+    "src/convert/Formats/Fusion/DocumentCodec/Records/EmitDocSegment.py": "14f9bc50979532f2a248687b51d68a122fd7daa5830305bb79dd1e4fcfe3ead1",
+    "src/convert/Formats/Fusion/DocumentCodec/Records/DecodeSegment.py": "c3c0dddcbf0d5905a7907b05e21f438327b4d36c22f18354c863f5e0f0a91e70"
+  },
+  "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+  "cases": [
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/00-empty.f3d",
+      "sha256": "ffca5d42506e8fbcb2c566c045ac92cebf0cac3e102af1f8b8649d80466c54dd",
+      "api_records": 0,
+      "attribute_values": 0,
+      "api_record_bytes": 0,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/01-ascii.f3d",
+      "sha256": "06976a54eddac3346a3478b959df64c7f990f46443aadfbaea370367488105f7",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 270,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 5,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/02-unicode.f3d",
+      "sha256": "cbec1f7bec415b0fa21e8257e6561493f497b258e6ab725adcd047540a2f3a68",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 279,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 5,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/03-empty-value.f3d",
+      "sha256": "1bd1dbb18b9be42fbcbca3d144531fe0db9bfdaae8b6bc5fbd930cc7ea396b90",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 262,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 5,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/04-two-names.f3d",
+      "sha256": "def77cc6a54bbe1c5a9131cace07a5991a3a2c266e35e7cf00e92a53d53efda3",
+      "api_records": 6,
+      "attribute_values": 2,
+      "api_record_bytes": 366,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 6,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/05-two-groups.f3d",
+      "sha256": "ddc3e7420fc4203cc79e22e24b00cb7e12ef864c85adcb918c80ddfd83540e8d",
+      "api_records": 6,
+      "attribute_values": 2,
+      "api_record_bytes": 348,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 6,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/06-delete.f3d",
+      "sha256": "9c9c1e7398953122c97ff6ee44554a488a977e10c9ea2a23c917c2f9999e4b11",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 283,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 5,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/07-component.f3d",
+      "sha256": "3ee6908f9a99dc02bd03cac9ddaa89fbf955b10131b65455a67b1d856047bad4",
+      "api_records": 4,
+      "attribute_values": 1,
+      "api_record_bytes": 254,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 4,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17",
+      "api_records": 4,
+      "attribute_values": 1,
+      "api_record_bytes": 263,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 4,
+      "unresolved_record_groups": [
+        {
+          "guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "bytes": 15
+        },
+        {
+          "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "bytes": 22
+        },
+        {
+          "guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "bytes": 100
+        }
+      ],
+      "preserved_stream_slack": [],
+      "graph_status": "still refused: Unknown native Fusion entity class 77102857-FEA3-4B85-8608-3AEF9C8ABF37 in segment 0, object 343",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/09-feature.f3d",
+      "sha256": "7d76fbaaa5d07bb587a9036016f36ade6ff02785d7079051870cc239c61b834d",
+      "api_records": 4,
+      "attribute_values": 1,
+      "api_record_bytes": 259,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 4,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/10-mixed-owners.f3d",
+      "sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f",
+      "api_records": 17,
+      "attribute_values": 8,
+      "api_record_bytes": 1295,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 17,
+      "unresolved_record_groups": [
+        {
+          "guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "bytes": 15
+        },
+        {
+          "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "bytes": 22
+        },
+        {
+          "guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "bytes": 100
+        }
+      ],
+      "preserved_stream_slack": [],
+      "graph_status": "still refused: Unknown native Fusion entity class 77102857-FEA3-4B85-8608-3AEF9C8ABF37 in segment 0, object 340",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/11-mixed-delete-all.f3d",
+      "sha256": "7343f47fe17ae05cdbd8352f802523811ecf623783da18fe401b41c3e0268c72",
+      "api_records": 2,
+      "attribute_values": 0,
+      "api_record_bytes": 62,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 2,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/12-independent-unicode.f3d",
+      "sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+      "api_records": 17,
+      "attribute_values": 8,
+      "api_record_bytes": 1570,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 17,
+      "unresolved_record_groups": [
+        {
+          "guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "bytes": 15
+        },
+        {
+          "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "bytes": 22
+        },
+        {
+          "guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "bytes": 100
+        }
+      ],
+      "preserved_stream_slack": [],
+      "graph_status": "still refused: Unknown native Fusion entity class 77102857-FEA3-4B85-8608-3AEF9C8ABF37 in segment 0, object 301",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/13-independent-repeated-key.f3d",
+      "sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3",
+      "api_records": 17,
+      "attribute_values": 8,
+      "api_record_bytes": 1323,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 17,
+      "unresolved_record_groups": [
+        {
+          "guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "bytes": 15
+        },
+        {
+          "guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "bytes": 22
+        },
+        {
+          "guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "bytes": 100
+        }
+      ],
+      "preserved_stream_slack": [],
+      "graph_status": "still refused: Unknown native Fusion entity class 77102857-FEA3-4B85-8608-3AEF9C8ABF37 in segment 0, object 301",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/14-component-two-groups.f3d",
+      "sha256": "234b4026d68b33bcefa6213ffadb4e31472cb92e1528e50f9434bf5d0627374c",
+      "api_records": 6,
+      "attribute_values": 3,
+      "api_record_bytes": 513,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 6,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 6570,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 6570,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [
+        {
+          "segment": 1,
+          "bytes": 2,
+          "sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+          "hex": "7661",
+          "semantic_classification": "not established by this metadata codec"
+        }
+      ],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 6570,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [
+        {
+          "segment": 1,
+          "bytes": 2,
+          "sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+          "hex": "7661",
+          "semantic_classification": "not established by this metadata codec"
+        }
+      ],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 6983,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 6983,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [
+        {
+          "segment": 1,
+          "bytes": 2,
+          "sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+          "hex": "7661",
+          "semantic_classification": "not established by this metadata codec"
+        }
+      ],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 6983,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [
+        {
+          "segment": 1,
+          "bytes": 2,
+          "sha256": "08f52087a8cba4b63f8ae140f1aabea04455a86ba2425916ec7cd7af1ffc92ea",
+          "hex": "7322",
+          "semantic_classification": "not established by this metadata codec"
+        }
+      ],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 6125,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 6125,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [
+        {
+          "segment": 1,
+          "bytes": 2,
+          "sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+          "hex": "7661",
+          "semantic_classification": "not established by this metadata codec"
+        }
+      ],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 9501,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+      "api_records": 5,
+      "attribute_values": 1,
+      "api_record_bytes": 9501,
+      "all_record_payloads_with_preserved_stream_slack_exact": true,
+      "non_api_record_mismatches": [],
+      "semantic_equalities": 0,
+      "unresolved_record_groups": [],
+      "preserved_stream_slack": [
+        {
+          "segment": 1,
+          "bytes": 2,
+          "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+          "hex": "0000",
+          "semantic_classification": "not established by this metadata codec"
+        }
+      ],
+      "graph_status": "typed graph constructed; semantic qualification not attempted",
+      "strict_decode_qualified": false
+    }
+  ],
+  "totals": {
+    "files": 25,
+    "api_records": 153,
+    "attributes": 48,
+    "native_semantic_equalities": 103,
+    "remaining_opaque_record_group_bytes": 548,
+    "all_segments_metadata_and_bulk_exact": true,
+    "all_record_payloads_with_preserved_stream_slack_exact": true,
+    "preserved_stream_slack_bytes": 12,
+    "strict_qualified_features": 0
+  }
+}

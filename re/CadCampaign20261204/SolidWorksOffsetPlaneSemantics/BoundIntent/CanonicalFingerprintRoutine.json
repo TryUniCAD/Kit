@@ -1,0 +1,20 @@
+{
+  "all_four_function_asts_unchanged": true,
+  "functions": {
+    "baseline": {
+      "DocWithout": "93cecbd657ca29206e3ea9b08cfa3dcbece4e6609e0269600634bb6b9a9eef5a",
+      "RetainSource": "8eb5068cfc315c803e89d21adc821de8a81ac16be55507b31a75432c4c630f13",
+      "SemanticDoc": "049e776584d3083c3a9bdae3b40c18b8a869da97d44b0cddb82524725b365d5d",
+      "SemanticShaTwo": "e73e5d2baf3d82c9ff9cb743d257923b5a3a6610d28c22e3401667635a38cecb"
+    },
+    "candidate": {
+      "DocWithout": "93cecbd657ca29206e3ea9b08cfa3dcbece4e6609e0269600634bb6b9a9eef5a",
+      "RetainSource": "8eb5068cfc315c803e89d21adc821de8a81ac16be55507b31a75432c4c630f13",
+      "SemanticDoc": "049e776584d3083c3a9bdae3b40c18b8a869da97d44b0cddb82524725b365d5d",
+      "SemanticShaTwo": "e73e5d2baf3d82c9ff9cb743d257923b5a3a6610d28c22e3401667635a38cecb"
+    }
+  },
+  "normalization": "canonical SDK SemanticShaTwo(DocWithout(document)); independent verification required for both complete docs before comparator excludes derived digest",
+  "production_changes": 0,
+  "schema_version": 1
+}
