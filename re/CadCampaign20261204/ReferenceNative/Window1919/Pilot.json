@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+  "started_utc": "2026-12-04T19:18:49.815618+00:00",
+  "finished_utc": "2026-12-04T19:20:57.841891+00:00",
+  "phases": [
+    {
+      "phase": "compile",
+      "started_utc": "2026-12-04T19:18:52.197425+00:00",
+      "status": "passed",
+      "exit_code": 0,
+      "finished_utc": "2026-12-04T19:18:54.068397+00:00"
+    },
+    {
+      "phase": "first",
+      "started_utc": "2026-12-04T19:18:54.068907+00:00",
+      "status": "passed",
+      "exit_code": 0,
+      "finished_utc": "2026-12-04T19:19:30.118458+00:00"
+    },
+    {
+      "phase": "second",
+      "started_utc": "2026-12-04T19:19:30.118921+00:00",
+      "status": "passed",
+      "exit_code": 0,
+      "finished_utc": "2026-12-04T19:20:13.226363+00:00"
+    },
+    {
+      "phase": "third",
+      "started_utc": "2026-12-04T19:20:13.226873+00:00",
+      "status": "passed",
+      "exit_code": 0,
+      "finished_utc": "2026-12-04T19:20:56.574397+00:00"
+    }
+  ],
+  "actor_user": "jdhar",
+  "actor_session": 4,
+  "preflight_mutex_free": true,
+  "preexisting_solidworks": [],
+  "prepare_exit": 0,
+  "verify_exit": 0,
+  "task_id": "CadCampaignReferenceNativeWindow",
+  "task_name": "KitCadCampaign-ReferencePilot1919",
+  "scope": "sw:family:planes:offset-plane",
+  "cases": 1,
+  "source_pin_count": 27,
+  "raw_report_sha256": "0525317c3bfa2a0bd5d96c7f2ba438a479cfe8dbefff8443e82aa11c5239ba01",
+  "canonical_verification_sha256": "2b4b4118696dbee8db3869ced0530ffeac5485838dff5ea76d4437dd3aa26139",
+  "native_archives": 3,
+  "other_export_files": 4,
+  "fully_decoded_features": 0,
+  "historical_capture_ledgers_modified": false,
+  "writer_qualified": false,
+  "decode_qualified": false,
+  "private_raw_custody": "private PC campaign directory ReferencePilot1919; no CAD files published"
+}

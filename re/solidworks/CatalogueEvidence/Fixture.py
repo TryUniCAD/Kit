@@ -65,6 +65,8 @@ def probe(directory, fault):
         report["padding"] = "x" * (16 * 1024 * 1024)
     if fault == "complexity":
         report["padding"] = [0] * 200001
+    if fault in {"missing_mode", "fresh_process"}:
+        report["verification_mode"] = "fresh_process"
     report_raw = json.dumps(report).encode()
     report_pin = publish(objects, report_raw)
     bundle_pin = publish(objects, bundle_raw)
@@ -81,6 +83,11 @@ def probe(directory, fault):
     }
     if fault == "mode":
         records["verification_mode"] = "fresh_process"
+    if fault in {"missing_mode", "fresh_process"}:
+        records["native_verified"] = True
+        records["verification_mode"] = "fresh_process"
+    if fault == "missing_mode":
+        records.pop("verification_mode")
     accepted = {
         "session_version": 1,
         "receipt": {"job_id": "contract-fixture"},
@@ -107,7 +114,7 @@ def probe(directory, fault):
         text=True,
         timeout=120,
     )
-    if fault in {"normal", "depth", "ambiguous"}:
+    if fault in {"normal", "depth", "ambiguous", "missing_mode", "fresh_process"}:
         if result.returncode:
             raise RuntimeError(result.stdout + result.stderr)
         decoded = json.loads((session / "result.json").read_bytes())
@@ -115,7 +122,7 @@ def probe(directory, fault):
         native = sample["native_source_evidence"]
         if (
             native is None
-            or native["independent"] is not False
+            or native["independent"] is not (fault == "fresh_process")
             or native["report_sha256"] != report_pin
         ):
             raise ValueError("fixture observation identity or independence changed")
@@ -140,11 +147,12 @@ def probe(directory, fault):
             for row in sample["unresolved"]
         ):
             raise ValueError("fixture ambiguous native name was not retained")
-        if not any(
+        unavailable = any(
             row["reason"] == "independent_source_inventory_unavailable"
             for row in sample["unresolved"]
-        ):
-            raise ValueError("fixture evidence lost independent qualification gap")
+        )
+        if unavailable is (fault == "fresh_process"):
+            raise ValueError("fixture evidence independence gap differs")
     elif result.returncode == 0 or (session / "result.json").exists():
         raise ValueError("invalid native evidence was accepted")
     print(
@@ -182,6 +190,8 @@ if __name__ == "__main__":
             "complexity",
             "artifact",
             "mode",
+            "missing_mode",
+            "fresh_process",
         ],
     )
     args = parser.parse_args()

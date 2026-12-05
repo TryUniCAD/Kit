@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "files": {
+    "A56CompileOnly.json": {
+      "sha256": "0a0b4e3966c1a0592aa4d5a3bfba6f8c84839ffdfe0f7db4d6f3817d10113ed6",
+      "size_bytes": 547
+    },
+    "A56Negative.json": {
+      "sha256": "ab18770b54ae83d2ee9ef3622d96d80b88bfefe6840d4428e6b1b1a87ccd332b",
+      "size_bytes": 3478
+    },
+    "A56Positive.json": {
+      "sha256": "d667b424726d01173676c0949e13e12abbd37f2004975f9247cbbb256125f307",
+      "size_bytes": 2806
+    },
+    "CollectorSourceDiff.json": {
+      "sha256": "531b292317825e1f191dc0170a404f6941c8f540fee0bd6447c7f5d5537c2142",
+      "size_bytes": 1848
+    },
+    "Handoff.md": {
+      "sha256": "f427d0964fe6a9ecc4acad87c98895270e4c6f0dfee095078e85c12f13f226a9",
+      "size_bytes": 1122
+    },
+    "ObservationProposal/AuthoritativeFacts.json": {
+      "sha256": "3fadf610fedc8f4fa9484d734bbd46bfa675688cefa382c5f5895f63fd64be84",
+      "size_bytes": 3560
+    },
+    "ObservationProposal/Hypotheses.json": {
+      "sha256": "1c87e1b6935704aea24e1b644a8151a268192ab93ba251bd7cc84f312fe3e0f9",
+      "size_bytes": 1336
+    },
+    "ObservationProposal/Proposal.json": {
+      "sha256": "8bc2ec05a8e3eeb498aaca46a818cc1d5e88aa899532e7ef9d51de04a32b8ecb",
+      "size_bytes": 4307
+    },
+    "Old0153Positive.json": {
+      "sha256": "60df8e71e2ea626d245c496579e4d05c038b9abb114b85fe1d775716d667a5b3",
+      "size_bytes": 3674
+    },
+    "RawTransferDisposition.json": {
+      "sha256": "aee70ad6befb0c1cdb763d336937658c365c30ceba471cfbaa994b9f1f30909b",
+      "size_bytes": 432
+    },
+    "SourceA56Receipt.json": {
+      "sha256": "d383114c4611666b6f28ba43a11bc60a8d56645153b744bcbe39c4cdb97db14b",
+      "size_bytes": 6100
+    },
+    "Summary.json": {
+      "sha256": "928236934a6c1acd3e223c0d87298d1ac2e2f5cc4b07efba25c970dccff1b490",
+      "size_bytes": 505
+    }
+  },
+  "raw_cad_published": false,
+  "full_document_json_published": false,
+  "fully_decoded_features": 0,
+  "native_dispatch_status": "stopped_pending_evidenced_environment_or_lifetime_repair"
+}

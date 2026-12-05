@@ -1,0 +1,49 @@
+{
+  "all_source_pins_unchanged": true,
+  "black": "passed all23current source/test paths",
+  "fully_decoded_features": 0,
+  "normal_suite": {
+    "existing_optional_corpus_skips": 54,
+    "passed": 488,
+    "report_sha256": "7267acfdbaac909ebe02bc49beb7d186dcb9db27a7bc6ade3aaf986b08924c16",
+    "seconds": 61.11
+  },
+  "private_corpus_ci_availability": "not established; no new lane or optional bypass",
+  "private_process_proofs": {
+    "complete_document_processes": 12,
+    "native_calls": 0,
+    "original_archives": 3,
+    "public_reads": 6,
+    "raw_and_full_document_egress": false,
+    "specific_contradictions": 30,
+    "unrelated_complete_document_pairs": 6
+  },
+  "schema_version": 1,
+  "snapshot": "/private/tmp/KitOffsetBoundIntentSource4_20261204",
+  "source3_legacy_regression": {
+    "corrected_without_expected_message_edits": true,
+    "failed": 26,
+    "passed": 462,
+    "report_sha256": "2efdb5e298d5b6542e074757868edf232579ab5d36f17fc3c7ef8a67d0e17fe6",
+    "skipped": 54
+  },
+  "source_files": 4843,
+  "source_import_path_asserted": true,
+  "source_pins_sha256": "c79a3ab3e7c42ee8c0b5f24c5eac87f27f2d3c11591e4026ccb27c2594a7ae36",
+  "steering": "passed all23current source/test paths",
+  "targeted_legacy_and_model_checks": {
+    "passed": 55,
+    "report_sha256": "c17cd1dc1ca0e2e01e8db7bc6eea822cf66ae9bec425044b3a8c292700adc843",
+    "seconds": 11.52
+  },
+  "test_pins": "Source3TestPins.json",
+  "test_snapshot": "/private/tmp/KitOffsetBoundIntentTests3_20261204",
+  "type_checks": {
+    "all_final23_paths_mypy": "passed",
+    "all_final23_paths_pyright": "0errors0warnings0info;3existing config notices",
+    "all_prior22_paths_mypy": "passed",
+    "all_prior22_paths_pyright": "0errors0warnings0info",
+    "final11_core_planes_mypy": "passed",
+    "final11_core_planes_pyright": "0errors0warnings0info;3existing config notices"
+  }
+}

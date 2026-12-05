@@ -2,6 +2,8 @@ from typing import Mapping as TypeMap
 
 from interchange.document.Validation.BoundPlaneValidate import CheckBoundPlane
 from interchange.Features.BoundScaleValues import GetScaleValues
+from interchange.Features.Hole.BoundHoleValues import GetHoleValues
+from interchange.Features.Hole.FeatureBoundHole import BoundHole
 from interchange.Features.FeatureBoundPlane import BoundDatum
 from interchange.Features.FeatureBoundScale import BoundScale
 from interchange.Features.FeaturePlaneExt import PlaneExtrude
@@ -25,13 +27,19 @@ def GetBoundErrors(
     Label = (
         "construction plane"
         if isinstance(Definition, BoundDatum)
-        else "scale" if isinstance(Definition, BoundScale) else "plane extrusion"
+        else (
+            "scale"
+            if isinstance(Definition, BoundScale)
+            else "hole" if isinstance(Definition, BoundHole) else "plane extrusion"
+        )
     )
     try:
         if isinstance(Definition, BoundDatum):
             CheckBoundPlane(StepValue, Definition, Parameters, Frames)
         elif isinstance(Definition, BoundScale):
             _ = GetScaleValues(StepValue, Definition, Parameters, Selections)
+        elif isinstance(Definition, BoundHole):
+            _ = GetHoleValues(StepValue, Definition, Parameters, Selections)
         elif isinstance(Definition, PlaneExtrude):
             _ = GetPlaneExt(
                 StepValue, Definition, Parameters, Selections, Frames, Sketches

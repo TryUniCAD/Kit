@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "365ba3be9b9420572fad9895c472ecdbf9f74a50",
+  "production_pins": {
+    "src/convert/adapters/solidworks/Core/Adapter.py": "99f9603a1c7ec1851de19a2b24690df1d078fdc050e35632a6709598dcb7b906",
+    "src/convert/adapters/solidworks/Core/RectangleOnly/BodyRoster.py": "78c1a2e5d9d663d0211fd6bf10d56ee5179fb10aecf9b48230b04de2b8c9b314"
+  },
+  "root_report_sha256": "267570950b9b8eb656c349e5bce29a3b271f1d227c1d69be54674619dca68e12",
+  "matches_recorded_report": true,
+  "native_archives": 12,
+  "native_comparisons": 684,
+  "public_compatibility_checks": 72,
+  "zero_body_standalone_archives": 12,
+  "fully_decoded_features": 0
+}

@@ -22,6 +22,8 @@ from tests.Research.Inference.Authoring.Pipeline.RunPipeline import RunPipeline
         "complexity",
         "artifact",
         "mode",
+        "missing_mode",
+        "fresh_process",
     ),
 )
 def CheckEvidence(TmpPath: FilePath, FaultValue: str) -> None:
@@ -31,6 +33,9 @@ def CheckEvidence(TmpPath: FilePath, FaultValue: str) -> None:
         FaultValue,
     )
     Result = DecodeJson(Output)
-    assert Result["rejected"] is (FaultValue not in {"normal", "depth", "ambiguous"})
+    assert Result["rejected"] is (
+        FaultValue
+        not in {"normal", "depth", "ambiguous", "missing_mode", "fresh_process"}
+    )
     if FaultValue == "oversize":
         assert Result["report_bytes"] > 16 * 1024 * 1024

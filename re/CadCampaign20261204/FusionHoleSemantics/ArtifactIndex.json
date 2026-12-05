@@ -1,0 +1,22 @@
+{
+  "files": {
+    "Documentation/Changes/Research/Readers/FusionHoleSupportSemantics.md": "bb81e8a0280de3c0d95af9e484de142b893914e92bad0594b55d6b2b0c0c4418",
+    "Documentation/Gotchas/Conversion/Fusion/Features/HoleSupportAxisIsNotPhysicalCutDirection.md": "a654518af849a626226990e0f8650e42f13971cf4a009c73ab073eb4f269c18b",
+    "re/CadCampaign20261204/FusionHoleSemantics/CheckContradictions.py": "5a84e478a9d45365d5532b11d23f6108e3609406248f903dd1f00c089d600e22",
+    "re/CadCampaign20261204/FusionHoleSemantics/DecodeHole.py": "a608c8c56466ae0835214268d97878b380930871d5ea568fba4119a09decbdcc",
+    "re/CadCampaign20261204/FusionHoleSemantics/Evidence/ProcessChecks.json": "d06f87ce42617553700a9dca5be04f918c79229985ef65d8e108fe018170a293",
+    "re/CadCampaign20261204/FusionHoleSemantics/Evidence/Receipt.json": "555595656c90a4dfa5ce1c03405a299453cd8fac3baa81cb79fadfd2f302b7b5",
+    "re/CadCampaign20261204/FusionHoleSemantics/Evidence/Report.json": "b272db0121e90244fd4eb64c0a612bf4902831111f7e60520fd8d32bdfdb3a38",
+    "re/CadCampaign20261204/FusionHoleSemantics/Evidence/SourcePins.json": "4136260fc01305a47b805b8a5ec5747720e60922507011bd0c9db766a822ab63",
+    "re/CadCampaign20261204/FusionHoleSemantics/Handoff.md": "dd183e39cbe8c5aa0b3a111ccd4dcf926b89644d1fa7a33bd0d545cb609bf71f",
+    "re/CadCampaign20261204/FusionHoleSemantics/NativeTruth.json": "0ed80440a582ce277db42839dbc6e30670027a34386e5630cec2a721ad1b713b",
+    "re/CadCampaign20261204/FusionHoleSemantics/ProcessChecks.py": "42098136bff0c90db4df77a975a2fee0df3f2446bac74009185f5bd1b3fbb9c8",
+    "re/CadCampaign20261204/FusionHoleSemantics/ProductionProposal.md": "ee84b5169ee188ce6c04749b4fdd74e5d1b9150b0d195d8ef0e4f0999592a282",
+    "re/CadCampaign20261204/FusionHoleSemantics/README.md": "19ec933c1f336be1460a1faf878288ec43f53a707903aa9019816e8809bc0f12",
+    "re/CadCampaign20261204/FusionHoleSemantics/Register.json": "a147ea3549340aa0ef649f8057ba15061915ea7d29510e5c9faf518f349a7400",
+    "re/CadCampaign20261204/FusionHoleSemantics/ResolveHoleSupport.py": "6c38c7485becb30838cc724087eb0b125c98afbc6cac6817c07df37539afdcff",
+    "re/CadCampaign20261204/FusionHoleSemantics/Verify.py": "3c31e909dc6559b86d4997544f0a31412d5562c63d3f655def1bdb14a91e8a77"
+  },
+  "owned_file_count": 16,
+  "task_id": "CadCampaignFusionHoleSemantics"
+}

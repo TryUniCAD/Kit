@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:sketchlines:corner-rectangle"
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:extrude:cut-extrude"
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:extrude:thin-extrude"
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:extrude:two-direction-extrude"
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:extrude:midplane-extrude"
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:extrude:offset-start-extrude"
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:extrude:up-to-geometry-extrude"
+    }
+  ]
+}

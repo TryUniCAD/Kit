@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "scope": "CadCampaign20261204SolidWorksThinIntentProposal",
+  "production_implementation": "not authorized pending exact path approval",
+  "files": {
+    "Documentation/Changes/Research/Readers/SolidWorksThinRoleInspection.md": {
+      "bytes": 1282,
+      "sha256": "dd0cd793c32c1026f72e1a8830e6bd70e9a296d8ca307cd0736a81f9e67d8dea"
+    },
+    "Documentation/Gotchas/Conversion/Solidworks/Readers/DimensionDriveStateUsesInternalEnum.md": {
+      "bytes": 1260,
+      "sha256": "8d8b58e18e18583516af9c7e5ba48931503158473d5b4981edcdda99a4533a14"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Evidence/DrivenStates.json": {
+      "bytes": 90962,
+      "sha256": "b77d398a19ef53e76e2cbc4102676932da9ebcb360771619496a1d5a8ed62bc4"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Evidence/PacketChecks.json": {
+      "bytes": 518,
+      "sha256": "121f2ec07a44891b03af040eff36b462d5ba0635935be844cd9e0e968025cd9a"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Evidence/RoleLoader.json": {
+      "bytes": 4228,
+      "sha256": "b5a4f0e7749b3c69154ae8ef00959a3af623880dbdc16b402dff1c13a374ddad"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Evidence/RoleMeaning.json": {
+      "bytes": 12838,
+      "sha256": "430e90b2bb891b50316f1c3aa15513b7cf8502865eaf8fc8a4125a357aba340e"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/InspectDriven.py": {
+      "bytes": 4339,
+      "sha256": "5e0d340f5509e1ff0b7492bc5dcb9259ec584e5be74b246bced68049e1177ce1"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/ProductionContract.md": {
+      "bytes": 14539,
+      "sha256": "597eb4fb25b05b31f6171e1c4ce084118bc6e195e847524ee3e18b8bfc75279f"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/README.md": {
+      "bytes": 3206,
+      "sha256": "9d81b9db8eaaa46f413a353bbbc80cb78bf1af3749057f1a257d3d6109c5974d"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Register.json": {
+      "bytes": 1303,
+      "sha256": "db2ffb3389e0a270b25faeda1f1bfaaaedbfd65af4678b246e880f1b9f991665"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/RoleConsumers.md": {
+      "bytes": 5843,
+      "sha256": "74238c7a4ea24c9573f5016d5a929afb17f578a29af182e8d9f37a5868cfad3b"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Tools/InspectRole.py": {
+      "bytes": 1784,
+      "sha256": "d8d6517b16a79406260480ab75d581b7d2b8722633d60ec44d5dfdba7f84cfa8"
+    }
+  }
+}
