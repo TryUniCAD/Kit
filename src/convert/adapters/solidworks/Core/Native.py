@@ -1501,12 +1501,15 @@ def BuildNativeList(
                 for ItemValue in Semantic(Feature.kind, tuple(Feature.dimensions))
             )
         )
-        if (
+        Dimensions = ReadMoveDims(
+            Dimensions,
+            Owned,
+            Display,
+            ResolvedStream,
             Feature.kind.casefold() in KMoveBodyFeatureTypes
-            and Record
-            and Record.name == Feature.name
-        ):
-            Dimensions = ReadMoveDims(Dimensions, Owned, Display, ResolvedStream)
+            and Record is not None
+            and Record.name == Feature.name,
+        )
         if (
             Feature.kind == "Sketch"
             and Record
@@ -1971,7 +1974,7 @@ def ParseDimension(NameValue: str, TextValue: str) -> NativeDimension:
             if TextValue.lstrip().startswith("R")
             else (
                 "angle"
-                if "°" in TextValue or "deg" in TextValue.casefold()
+                if "Â°" in TextValue or "deg" in TextValue.casefold()
                 else "length"
             )
         )

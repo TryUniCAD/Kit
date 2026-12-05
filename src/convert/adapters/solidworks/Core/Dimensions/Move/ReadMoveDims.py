@@ -15,7 +15,10 @@ def ReadMoveDims(
     Scalars: tuple[NativeScalar, ...],
     Display: LinearDisplay | None,
     Stream: str,
+    MatchesOwner: bool,
 ) -> tuple[NativeDimension, ...]:
+    if not MatchesOwner:
+        return Dimensions
     Occurrences = Counter(Dimension.name for Dimension in Dimensions)
     ByName = IndexInch(Scalars)
     return tuple(
