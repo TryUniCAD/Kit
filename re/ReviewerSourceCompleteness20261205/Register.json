@@ -11,7 +11,7 @@
   "Dependencies": [],
   "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
   "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
-  "Blocker": "Protected runtime deployment, actual complete configured review, current-head CI and merge-group acceptance remain unverified",
+  "Blocker": "Independent P2 continuation-retention repair implemented; committed-source verification and fresh current-head CI pending",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
   "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
@@ -48,7 +48,8 @@
     "SourceCases": "re/ReviewerSourceCompleteness20261205/Evidence/SourceCases.json",
     "UnchangedLimits": "re/ReviewerSourceCompleteness20261205/UnchangedLimits.json",
     "PublicationReadback": "re/ReviewerSourceCompleteness20261205/PublicationReadback.json",
-    "ProjectPublicationReadback": "re/ReviewerSourceCompleteness20261205/ProjectPublicationReadback.json"
+    "ProjectPublicationReadback": "re/ReviewerSourceCompleteness20261205/ProjectPublicationReadback.json",
+    "ContinuationRecheck": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/IndependentRecheck.json"
   },
   "Unfinished": [
     "Protected runtime deployment and actual complete configured review",

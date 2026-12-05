@@ -9,10 +9,9 @@ from Bundle.CheckCoverage import CheckCoverage
 
 # interrupted or incomplete source assessments must preserve validated findings while refusing a fabricated complete verdict
 def ReadScopeReport(
-    Context: dict[str, object], Reason: str
+    Context: dict[str, object], Reason: str, ReportPath: Path
 ) -> dict[str, object] | None:
     Report = None
-    ReportPath = Path("ReviewOutput/Report.json")
     if ReportPath.exists():
         try:
             Candidate = ObjectMap(JsonTools.loads(ReportPath.read_text()))

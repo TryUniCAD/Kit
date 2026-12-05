@@ -3,6 +3,7 @@ from pathlib import Path
 
 from Runtime.ModelArguments import ModelArguments
 from Runtime.RunAttempt import RunAttempt
+from Runtime.Scoped.StoreReadReport import StoreReadReport
 
 
 # failed adaptive attempts must retain validated findings without altering ordinary source mode failure behavior
@@ -22,11 +23,13 @@ def RunReadAttempt(
     Current[Current.index("--name") + 1] += f"-{Attempt}"
     if Session is not None:
         Current[-1:] = ["resume", Session, "-"]
+    IsSuccess = False
     try:
         Session = RunAttempt(Current, Prompt, Timeout, Session, Counts)
+        IsSuccess = True
     finally:
         if Runtime.get("review_mode") == "adaptive-diff" and ReportPath.exists():
-            _ = Path("ReviewOutput/Report.json").write_bytes(ReportPath.read_bytes())
+            StoreReadReport(ReportPath, IsSuccess)
     Report = JsonTools.loads(ReportPath.read_text())
     IsComplete = Report.get("complete")
     if type(IsComplete) is not bool:

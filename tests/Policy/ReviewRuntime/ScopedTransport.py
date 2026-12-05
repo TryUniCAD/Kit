@@ -28,6 +28,10 @@ def ScopedReplay() -> None:
     if IsResume:
         assert "Continue the same review" in Prompt
     if CaseName in (
+        "malformed",
+        "invalid",
+        "interrupted",
+        "retained",
         "success",
         "approved",
         "partial",
@@ -42,7 +46,27 @@ def ScopedReplay() -> None:
         Report["score"] = 5
     if CaseName in ("missing", "binary", "overrun"):
         Report["score"] = 5
+    if CaseName in ("malformed", "invalid", "interrupted", "retained"):
+        Report["complete"] = IsResume
+        Report["score"] = 5
+        if not IsResume:
+            Report["findings"] = [
+                {
+                    "priority": "P2",
+                    "path": "SourceAA.py",
+                    "line": 1,
+                    "title": "Earlier blocking finding",
+                    "body": "This valid blocking finding must survive the continuation",
+                }
+            ]
     EmitScopedMut(Report, CaseName)
+    if IsResume and CaseName in ("malformed", "invalid"):
+        Destination = SysTools.argv[SysTools.argv.index("--output-last-message") + 1]
+        if CaseName == "invalid":
+            Report["head"] = "0" * 40
+        _ = (Path("ReviewOutput") / Path(Destination).name).write_text(
+            '{"complete":' if CaseName == "malformed" else JsonTools.dumps(Report)
+        )
 
 
 # the fake provider verifies the real child process disables expensive transports and context extensions
@@ -118,6 +142,10 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
     if CaseName not in (
         "success",
         "progress",
+        "malformed",
+        "invalid",
+        "retained",
+        *([] if "resume" in SysTools.argv else ["interrupted"]),
         "missing",
         "binary",
         "overrun",

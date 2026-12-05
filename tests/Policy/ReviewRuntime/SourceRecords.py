@@ -70,6 +70,7 @@ class SourceReply(TypedDict):
 # native publication must expose its real verdict independently of model report assertions
 class SourceReview(TypedDict):
     event: str
+    body: str
 
 
 # native preview checks compare eligibility and the actual github review event together

@@ -8,7 +8,7 @@ from Runtime.Scoped.ReadScopeReport import ReadScopeReport
 # completion preserves valid verdicts and findings without inventing approval after a transport failure
 def FinishScoped(Context: dict[str, object], Reason: str) -> None:
     ReportPath = Path("ReviewOutput/Report.json")
-    Report = ReadScopeReport(Context, Reason)
+    Report = ReadScopeReport(Context, Reason, ReportPath)
     if Report is None:
         Evidence = ObjectMap(Context["evidence"])
         Report = {

@@ -19,7 +19,19 @@ from tests.Policy.ReviewRuntime.MakeSourceCase import MakeSourceCase
 )
 @Pytest.mark.parametrize(
     "CaseName",
-    ("success", "progress", "missing", "binary", "budget", "exhausted", "overrun"),
+    (
+        "success",
+        "progress",
+        "missing",
+        "binary",
+        "budget",
+        "exhausted",
+        "overrun",
+        "malformed",
+        "invalid",
+        "interrupted",
+        "retained",
+    ),
 )
 def CheckSources(TmpPath: Path, CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]

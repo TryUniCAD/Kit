@@ -20,7 +20,7 @@ def CheckSourceExit(
         dict[str, object],
         JsonTools.loads((TmpPath / "ReviewOutput/Report.json").read_text()),
     )
-    assert Report["complete"] is (CaseName in ("success", "progress"))
+    assert Report["complete"] is (CaseName in ("success", "progress", "retained"))
     Preview = ProcessTools.run(
         [
             SysTools.executable,
@@ -40,13 +40,20 @@ def CheckSourceExit(
     Payload = cast(SourcePreview, JsonTools.loads(Preview.stdout))
     assert Payload["eligible"] is (CaseName in ("success", "progress"))
     assert Payload["review"]["event"] == (
-        "APPROVE" if CaseName in ("success", "progress") else "COMMENT"
+        "REQUEST_CHANGES"
+        if CaseName in ("malformed", "invalid", "interrupted", "retained")
+        else "APPROVE" if CaseName in ("success", "progress") else "COMMENT"
     )
     Calls = [
         cast(SourceCall, JsonTools.loads(LineText))
         for LineText in (TmpPath / "TransportCalls.jsonl").read_text().splitlines()
     ]
-    assert len(Calls) == (2 if CaseName in ("progress", "missing") else 1)
+    assert len(Calls) == (
+        2
+        if CaseName
+        in ("progress", "missing", "malformed", "invalid", "interrupted", "retained")
+        else 1
+    )
     assert [CallData["resume"] for CallData in Calls] == (
         [False, True] if len(Calls) == 2 else [False]
     )
@@ -69,10 +76,25 @@ def CheckSourceExit(
     )
     assert Diagnostic["source_delivery"]["fully_read_sources"] == (
         79
-        if CaseName in ("success", "progress", "binary", "overrun")
+        if CaseName
+        in (
+            "success",
+            "progress",
+            "binary",
+            "overrun",
+            "malformed",
+            "invalid",
+            "interrupted",
+            "retained",
+        )
         else 39 if CaseName == "missing" else 0
     )
     assert (TmpPath / "ReviewCoverage/Missing.json").is_file()
     if CaseName in ("exhausted", "overrun"):
         assert Usage["execution_status"] == "budget_exhausted"
         assert Usage["base_api_equivalent_nano_usd"] >= 1200000000
+    if CaseName in ("malformed", "invalid", "interrupted", "retained"):
+        Earlier = JsonTools.loads((TmpPath / "ReviewOutput/Report-0.json").read_text())
+        assert Report["findings"] == Earlier["findings"]
+        assert "Earlier blocking finding" in Payload["review"]["body"]
+        assert "No findings reported" not in Payload["review"]["body"]

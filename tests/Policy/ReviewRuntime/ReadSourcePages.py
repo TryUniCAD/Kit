@@ -21,7 +21,10 @@ def ReadSourcePages(Context: SourceContext, CaseName: str, IsResume: bool) -> No
     )
     Entries = {Entry["id"]: Entry for Entry in Manifest["entries"]}
     Required = Manifest["required"]
-    if CaseName in ("partial", "missing") or (CaseName == "progress" and not IsResume):
+    if CaseName in ("partial", "missing") or (
+        CaseName in ("progress", "malformed", "invalid", "interrupted", "retained")
+        and not IsResume
+    ):
         Required = Required[: max(1, len(Required) // 2)]
     ReaderPath = (
         Path(__file__).resolve().parents[3] / ".github/scripts/Review/Bundle/Reader.cjs"
