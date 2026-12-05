@@ -8,6 +8,25 @@
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
 KRecipeBuilders = {
+    "fillet-constant": {
+        "applications": ("solidworks",),
+        "modes": ("qualification",),
+        "profile": "rectangle",
+        "operation": "fillet",
+        "extent": "edge",
+        "effect": "removes",
+        "seed": "block",
+        "defaults": {"radius_mm": 2},
+        "units": {"radius_mm": "mm"},
+        "domains": {"radius_mm": (0.5, 5)},
+        "native_fields": {"radius_mm": ("RecipeFeature", "operation.radius_mm")},
+        "basis": ("XY",),
+        "direction": (1,),
+        "supported_variants": ("units-inch", "tangent-chain-off"),
+        "unsupported_variants": ("curvature-continuous-profile",),
+        "written_edit": ("radius_mm", 3),
+        "written_recipe_sha256": "564108759ebed49951b7bf827b775533ad65fe97cc0774f5e961d1e05896aff6",
+    },
     "extrude-two-direction": {
         "applications": ("solidworks",),
         "modes": ("discovery",),

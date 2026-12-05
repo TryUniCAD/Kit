@@ -11,6 +11,7 @@ from math import isclose
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
 from CaptureTools.Catalogue.SolidWorks.CheckProgramOps import CheckProgramOps
 from CaptureTools.Catalogue.SolidWorks.CheckProfile import CheckProfile
+from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFilletSeed
 
 
 # written recipes require measured native semantics beyond coincident solid geometry
@@ -46,7 +47,9 @@ def CheckProgramShape(CaseValue, Observed):
     ):
         raise ValueError("SOLIDWORKS written recipe has an unhealthy native feature")
     Names = [Feature["name"] for Feature in Features]
-    Required = {"Origin", "RecipeProfile", "RecipeFeature"}
+    Required = {"Origin", "RecipeFeature"}
+    if Program["operation"]["kind"] != "fillet":
+        Required.add("RecipeProfile")
     if Program["seed"] is not None:
         Required |= {"SeedProfile", "SeedFeature"}
     if Program["operation"]["end"]["kind"] == "up_to_plane":
@@ -54,6 +57,8 @@ def CheckProgramShape(CaseValue, Observed):
     if len(Names) != len(set(Names)) or not Required <= set(Names):
         raise ValueError("SOLIDWORKS written recipe lacks native feature owners")
     CheckProfile(CaseValue, Observed)
+    if Program["operation"]["kind"] == "fillet":
+        CheckFilletSeed(Program, Observed)
     CheckProgramOps(CaseValue, Observed)
     Bindings = Observed["parameter_bindings"]
     if set(Bindings) != set(CaseValue["parameters"]):

@@ -36,12 +36,18 @@ public sealed partial class SolidWorksCapture
         if(options!=null && options.ContainsKey("program")) {
             string written=value["recipe"] as string;
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
-                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut"}.Contains(written),"Unsupported written native recipe");
+                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","fillet-constant"}.Contains(written),"Unsupported written native recipe");
             Check(parameters!=null && options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
                 && options.ContainsKey("variant"),"Invalid written native case options");
             Check(new[]{"XY","YZ","XZ"}.Contains(options["basis"] as string),"Invalid written native basis");
             Check(options["direction"] is int && ((int)options["direction"]==1 || (int)options["direction"]==-1),"Invalid written native direction");
             CheckProgram(MapValue(options["program"]));
+            if(written=="fillet-constant") {
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Fillet seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch","tangent-chain-off"}.Contains(options["variant"] as string),"Unsupported fillet variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("radius_mm"),"Unsupported fillet parameter roster");
+                Check(NumberValue(parameters,"radius_mm")==NumberValue(MapValue(MapValue(options["program"])["operation"]),"radius_mm"),"Fillet parameter binding differs");
+            }
             return value;
         }
         var names=new Dictionary<string, string[]> {

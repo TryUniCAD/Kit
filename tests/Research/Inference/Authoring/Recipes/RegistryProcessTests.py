@@ -39,7 +39,9 @@ def CheckRegistry(TmpPath: FilePath) -> None:
         assert Descriptor["written_recipe_sha256"] == HashBytes(Source).hexdigest()
         assert Descriptor["applications"] == ["solidworks"]
         assert Descriptor["modes"] == (
-            ["discovery"] if Recipe.startswith("extrude-") else ["holdout"]
+            ["qualification"]
+            if Recipe == "fillet-constant"
+            else ["discovery"] if Recipe.startswith("extrude-") else ["holdout"]
         )
         assert (
             set(Descriptor["defaults"])

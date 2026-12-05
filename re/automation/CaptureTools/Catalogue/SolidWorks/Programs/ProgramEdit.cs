@@ -19,6 +19,8 @@ public sealed partial class SolidWorksCapture
         var Definition=Feature.GetDefinition();
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
+        var Fillet=Definition as ISimpleFilletFeatureData2;
+        if(FieldName=="radius_mm" && Fillet!=null) return Fillet.DefaultRadius*1000;
         if(FieldName=="offset_mm" && Extrude!=null) return Extrude.FromOffsetDistance*1000*((Extrude.FromOffsetReverse^FrameFlip)?-1:1);
         if(FieldName=="depth1_mm" && Extrude!=null) return Extrude.GetDepth(true)*1000;
         if(FieldName=="depth2_mm" && Extrude!=null) return Extrude.GetDepth(false)*1000;
@@ -36,7 +38,7 @@ public sealed partial class SolidWorksCapture
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
         var Binding=MapValue(MapValue(Program["bindings"])[Parameter]);
-        bool FrameFlip=IsFrameFlip(Document);
+        bool FrameFlip=TextValue(MapValue(Program["operation"]),"kind")!="fillet" && IsFrameFlip(Document);
         string OwnerName=TextValue(Binding,"owner"), FieldName=TextValue(Binding,"field").Split('.').Last();
         var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
         var Definition=Feature.GetDefinition();
@@ -66,6 +68,17 @@ public sealed partial class SolidWorksCapture
                 Access=false;
                 Check(Modified,"Modify typed revolution owner");
             } finally { if(Access) Revolve.ReleaseSelectionAccess(); }
+        } else if(Definition is ISimpleFilletFeatureData2) {
+            Check(FieldName=="radius_mm" && Value>=.5 && Value<=5,"Fillet edit is outside the bounded radius domain");
+            var Fillet=(ISimpleFilletFeatureData2)Definition;
+            Check(Fillet.AccessSelections(Document,null),"Access editable fillet owner");
+            bool Access=true;
+            try {
+                Fillet.DefaultRadius=Value*.001;
+                bool Modified=Feature.ModifyDefinition(Definition,Document,null);
+                Access=false;
+                Check(Modified,"Modify typed constant-radius fillet owner");
+            } finally { if(Access) Fillet.ReleaseSelectionAccess(); }
         } else {
             var Dimension=Dimensions(Feature).Single(Found=>Found.Name==FieldName);
             Check(Dimension.DrivenState==2 && Dimension.SetSystemValue3(Value*(FieldName.EndsWith("_deg")?Math.PI/180:.001),1,null)==0,
