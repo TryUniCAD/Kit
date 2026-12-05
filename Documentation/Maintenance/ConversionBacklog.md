@@ -1,5 +1,7 @@
 # Conversion completion backlog
 
+`A08c-SketchG2` is checking the bounded saved point-distance record/reference grammar under its [owning register](../../re/automation/Acceptance/SketchG2Decode/Task.json). Codex owns this scope on the PR #497 decoder baseline; [measured evidence](../../re/automation/Acceptance/SketchG2Decode/ProcessProof.json) retains 64 unchanged public outputs and unfinished feature/portable requirements. Its separate delivery [PR #518](https://github.com/TryUniCAD/Kit/pull/518) is a draft with current-revision gates pending. This does not complete B03 or a feature family.
+
 `A08c-SolidWorksOpenRetry` is checking in the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 It adds bounded native startup recovery and stage measurements to the continuous capture dependency in PR #288.
 
