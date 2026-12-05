@@ -7,9 +7,7 @@
   "Runner": "OpenAI",
   "Branch": "feat/cad-scope-completion-20261205",
   "Source": "re/CadCampaign20261205/Register.json",
-  "Dependencies": [
-    "CadCampaign20261204"
-  ],
+  "Dependencies": ["CadCampaign20261204"],
   "Scope": "Continue the same 35 claimed board scopes; complete semantic decoding, independent controls/holdouts and all recorded exit obligations without reassigning Stephen316 work",
   "SelectedFeatureScopes": [
     "sw:family:sketchlines:corner-rectangle",
@@ -215,9 +213,7 @@
         "Runner": "OpenAI",
         "Branch": "feat/cad-scope-completion-20261205",
         "Source": "re/CadCampaign20261205/Register.json",
-        "Dependencies": [
-          "CadCampaign20261204"
-        ],
+        "Dependencies": ["CadCampaign20261204"],
         "Scope": "Complete existing root decoding claims without Stephen316 scope transfers",
         "Exit": "Qualify every per-scope exit and CAD success criterion with revision-bound evidence",
         "Evidence": "re/CadCampaign20261205/Ownership.json",
@@ -360,5 +356,23 @@
     }
   },
   "StackEvidence": "re/CadCampaign20261205/Stack.json",
-  "ApprovalContract": "Completed qualified scoped5/5 code approval with disclosed limits; complete trusted planning proof mandatory; full-source mode retains full source proof"
+  "ApprovalContract": "Completed qualified scoped5/5 code approval with disclosed limits; complete trusted planning proof mandatory; full-source mode retains full source proof",
+  "FinalStackPublication": {
+    "SourceRevision": "dd05a0e45310d101d2006996b65adeabfa5ea041",
+    "Parent516": "41417bb019dbfdaffeac957c3e140d7f678ea69e",
+    "InheritedMain": "179d35c4111fa27165e63144b8d0612d97cccef6",
+    "Base": "fix/reviewer-source-completeness-20261205",
+    "Evidence": "re/CadCampaign20261205/Finalization/Report.json",
+    "SDKSourcePins": 4893,
+    "SDKSourceSha256": "321123c19ea81c6795138bb7b125dc9e92ec66ae5b1eca65ebcfeb7d37cabaf0",
+    "ArchiveBoundaryCases": 118,
+    "EmbeddedProfileContradictions": 32,
+    "NativePilotFilesUnchanged": 14,
+    "Status": "Localpre-review complete; accepted publication readback and root-controlled current-head review/CI/queue remain pending",
+    "Owner": "jdharcourt",
+    "Agent": "Codex /root/mirror_strict temporary exclusive508finalization under root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+    "NativeCalls": 0,
+    "ModelCalls": 0,
+    "CompletedFamilies": 0
+  }
 }

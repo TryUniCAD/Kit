@@ -71,6 +71,61 @@
       "bytes": 3342
     },
     {
+      "file": "Finalization/ArchiveResults.xml",
+      "sha256": "046760777c1a95d7885401ab248760d07116e588bd97647f2371af60a9eeb41b",
+      "bytes": 16105
+    },
+    {
+      "file": "Finalization/BeforeReviewerArtifactIndex.json.xz",
+      "sha256": "dcdf638885e0f57d02612ef508193b581b87e586c04bce0fcc0b707f8338333a",
+      "bytes": 2016
+    },
+    {
+      "file": "Finalization/DecodeTrackingProcess.json",
+      "sha256": "07aff46940293ae5b6b00210a6c126c5e41600f02d23535b3d67a27c1831e4ef",
+      "bytes": 509
+    },
+    {
+      "file": "Finalization/DecodedOwners.json.xz",
+      "sha256": "28fbad204eeb451d376062632c86c24e54cd98503dab060246ee5be2206fe323",
+      "bytes": 197936
+    },
+    {
+      "file": "Finalization/NativePreservationPins.json",
+      "sha256": "8f67f54290dc77f92cbc9276c79b8c78089a1e572e242d8f8163e7deef9b48b7",
+      "bytes": 1785
+    },
+    {
+      "file": "Finalization/PlanningReconstruction.json",
+      "sha256": "0b4eda0400bf3a96c903204697caf1720b7a697516c3970e23dba44897deb415",
+      "bytes": 15389
+    },
+    {
+      "file": "Finalization/ProcessChecks.json",
+      "sha256": "c43f95fa0737913f7ab0bdba1ce59b8a289cdb6201144f8614a6c03b29cdd01f",
+      "bytes": 1590
+    },
+    {
+      "file": "Finalization/Report.json",
+      "sha256": "47f8ececd708c6587380f59642104ad1eb038e1ed727a2631e3f2a8247c2d7c7",
+      "bytes": 2148
+    },
+    {
+      "file": "Finalization/RunBoundaries.py",
+      "sha256": "c14dc053ca75f951fd033d4b265b53a683021a91a2055e042a310c88202fe26c",
+      "bytes": 2783
+    },
+    {
+      "file": "Finalization/SourcePins.json.xz",
+      "sha256": "e5c55d8ef3a18c341e2cb5368f7b67ec6eddb66596de16c0b1ad30b0775071d7",
+      "bytes": 198060
+    },
+    {
+      "file": "Finalization/VerifyPlanning.py",
+      "sha256": "0f8c6636171dfe85e2dad32c72fe3cf3c354ae35136851e6a89ec542929ef5bf",
+      "bytes": 1702
+    },
+    {
       "file": "Ownership.json",
       "sha256": "58884c18e17412fec4698c569c4b02a8b3da9994a97dc17ab3e7b26fd787f508",
       "bytes": 39117
@@ -187,13 +242,13 @@
     },
     {
       "file": "README.md",
-      "sha256": "3cb26e0340134d6a2738ab69b36d81eb35d72d6245bb2b1e14e80dabf0100831",
-      "bytes": 5167
+      "sha256": "0ded35c647fe1496dd11bc3e68d78bdbc3f75a06c03f4a108710d03dd9b8d6c8",
+      "bytes": 6248
     },
     {
       "file": "Register.json",
-      "sha256": "739294ce2eb9a9961c59355fad9282546039165d2266e9413beff07efe22a9ae",
-      "bytes": 17522
+      "sha256": "4aa9eed9d1e2a69f68a9767873254642742244d76502abb877c98fd52b122d7e",
+      "bytes": 18439
     },
     {
       "file": "SemanticExitAudit.json",
@@ -202,8 +257,8 @@
     },
     {
       "file": "Stack.json",
-      "sha256": "42a634789f6ba6dd0bd3ad7d32b99bcc19aa5b76519ed517a6887beab062af28",
-      "bytes": 1241
+      "sha256": "fb6e8c8c23d84391426e303f4aa4c554e657d488eb879c3dc6af0adcd581ce5c",
+      "bytes": 1199
     },
     {
       "file": "TrackingGrammar/ActOwnerClosure.json",

@@ -1,11 +1,5 @@
 {
-  "order": [
-    516,
-    508,
-    510,
-    513,
-    515
-  ],
+  "order": [516, 508, 510, 513, 515],
   "merge_policy": "one PR at a time; current-head configured approval, applicable CI, conflict-free state and successful native merge-queue candidate required before each merge",
   "authorization": {
     "request": "fix all conflicts and tell me when ti merge, add them to a stack and merge one by one",
@@ -23,8 +17,8 @@
   },
   "merge_authorization_preserved_through_repairs": true,
   "bypass_pending_or_failed_queue_acceptance": false,
-  "current_first_blocker": "Final PR516 current-head approval and CI; inherited CodeQL findings require ownership-safe coordinated diagnosis",
+  "current_first_blocker": "Final516current-head approval and CI; root coordinates ordered enrollment and queue acceptance",
   "completed_full_scopes": 0,
   "selected_review_contract": "preserve scoped code approval; require complete planning proof",
-  "parent_516_revision": "4b3e52b1936873ad98b14206e561cd75276e7390"
+  "parent_516_revision": "41417bb019dbfdaffeac957c3e140d7f678ea69e"
 }

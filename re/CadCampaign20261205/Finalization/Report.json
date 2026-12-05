@@ -1,0 +1,33 @@
+{
+  "source_revision": "dd05a0e45310d101d2006996b65adeabfa5ea041",
+  "parent_516": "41417bb019dbfdaffeac957c3e140d7f678ea69e",
+  "trusted_main": "179d35c4111fa27165e63144b8d0612d97cccef6",
+  "actual_archive_sdk_cli_cases": 118,
+  "actual_recipe_profile_contradictions": 32,
+  "tracking_replay_controls": 4,
+  "sdk_cli_source_count": 4893,
+  "sdk_cli_source_sha256": "321123c19ea81c6795138bb7b125dc9e92ec66ae5b1eca65ebcfeb7d37cabaf0",
+  "native_pilot_files_preserved": 14,
+  "local_native_calls": 0,
+  "local_model_calls": 0,
+  "completed_full_families": 0,
+  "new_scope_claims": 0,
+  "unit_or_pure_policy_pytest_invocations": 0,
+  "planning_outputs_exact_before_after": 19,
+  "links_bytes": 159981,
+  "base_branch": "fix/reviewer-source-completeness-20261205",
+  "approval_contract": "qualified scoped5/5changed-code assessment with disclosed omissions; complete trusted planning proof mandatory; full-source retains full source requirements",
+  "limits": "The existing five-stage exposed native field counterexample is unchanged; production tail guards, unused same-family qualification and writer/native acceptance limits remain unchanged",
+  "artifacts": {
+    "ArchiveResults.xml": "046760777c1a95d7885401ab248760d07116e588bd97647f2371af60a9eeb41b",
+    "BeforeReviewerArtifactIndex.json.xz": "dcdf638885e0f57d02612ef508193b581b87e586c04bce0fcc0b707f8338333a",
+    "DecodeTrackingProcess.json": "07aff46940293ae5b6b00210a6c126c5e41600f02d23535b3d67a27c1831e4ef",
+    "DecodedOwners.json.xz": "28fbad204eeb451d376062632c86c24e54cd98503dab060246ee5be2206fe323",
+    "NativePreservationPins.json": "8f67f54290dc77f92cbc9276c79b8c78089a1e572e242d8f8163e7deef9b48b7",
+    "PlanningReconstruction.json": "0b4eda0400bf3a96c903204697caf1720b7a697516c3970e23dba44897deb415",
+    "ProcessChecks.json": "c43f95fa0737913f7ab0bdba1ce59b8a289cdb6201144f8614a6c03b29cdd01f",
+    "RunBoundaries.py": "c14dc053ca75f951fd033d4b265b53a683021a91a2055e042a310c88202fe26c",
+    "SourcePins.json.xz": "e5c55d8ef3a18c341e2cb5368f7b67ec6eddb66596de16c0b1ad30b0775071d7",
+    "VerifyPlanning.py": "0f8c6636171dfe85e2dad32c72fe3cf3c354ae35136851e6a89ec542929ef5bf"
+  }
+}

@@ -35,3 +35,9 @@ The production tracking graph also closes four additional ACT owners with twelve
 [ActStorage/LoaderFacts.json](ActStorage/LoaderFacts.json) records exact-build physical stream-size storage and save allocation facts. [ActStorage/NativeOutcome.json](ActStorage/NativeOutcome.json) binds one two-byte trailing-storage removal to a successful five-stage native check. Original before and after readbacks, rebuilt candidate and restored candidate are exactly equal. A 0.125 mm driving edit preserved volume, area and topology. All owned documents closed and Fusion returned idle.
 
 The first attempted window failed a stale desktop-session pin before document access; its receipt remains retained. This single exposed Move counterexample does not establish a general tail rule or qualify a feature family. Production guards remain unchanged, and unused same-family holdouts are still absent.
+
+## Final stacked publication verification
+
+[Finalization/Report.json](Finalization/Report.json) binds the current composed SDK to final reviewer parent `41417bb019dbfdaffeac957c3e140d7f678ea69e` and trusted main `179d35c4111fa27165e63144b8d0612d97cccef6`. The same 118 actual archive/Move/Scale/Hole cases and 32 embedded recipe-profile contradictions pass, and the four-control tracking replay remains deterministic. All 4893 current SDK/CLI source pins are retained. The final metadata-only parent merge preserves those exact tested source bytes.
+
+All 19 planning outputs were reconstructed exactly before and after against the actual parent and unchanged trusted-default generator. The full-tree path and research-artifact checks accompany publication. The 14 existing ACT pilot files remain byte-identical; this verification makes no new native or model calls. No unit or pure-policy pytest checks were invoked. Root coordinates current-head review, CI and ordered merge-queue acceptance for #516 → #508 → #510 → #513 → #515. Zero full feature families are completed.
