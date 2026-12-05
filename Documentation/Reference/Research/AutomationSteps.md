@@ -2,6 +2,16 @@
 
 ## Status and ownership
 
+Task `A08c-RecipeModeStatus` is active, owned by Codex on `codex/catalogue-semantic-clusters`.
+Scope: classify sealed catalogue gaps and distinguish reserved capture modes from unavailable native builders.
+Dependencies are the existing written specifications, builder registry, execution mode guards and immutable 62-sample receipts.
+Delivery is [PR #491](https://github.com/TryUniCAD/Kit/pull/491). The native owner retains the oracle and shared host coordination.
+Exit requires the unchanged 62-case plan, planner/controller process checks, current-head CI and configured approval.
+The plan-only process exited zero in 20.7786932 seconds with all 62 identities and canonical cases unchanged.
+Seven reserved entries use six existing recipe families; no new native builder or semantic qualification is claimed.
+The [change entry](../../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) links exact cluster counts and recorded prerequisites.
+Remaining integration checks await the shared host handoff. B02–B05 and all CAD acceptance requirements remain open.
+
 Task `A08c-SolidWorksVerifyDispatch` is active and owned by the reader
 verification swarm on `codex/solidworks-native-com-accessors`.
 Delivery is [PR #405](https://github.com/TryUniCAD/Kit/pull/405).

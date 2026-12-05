@@ -65,6 +65,7 @@ def CheckBatchRead(TmpPath: FilePath) -> None:
     assert Outcome["features"]["fusion"] == {
         "decode_unresolved": 2,
         "authoring_recipe_unavailable": 1,
+        "authoring_mode_unselected": 1,
     }
 
 

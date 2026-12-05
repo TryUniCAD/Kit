@@ -1,0 +1,40 @@
+{
+  "exit_code": 0,
+  "passed": 16,
+  "elapsed_seconds": 118.33,
+  "command": "uv run --locked --no-sync --project C:/Users/jdhar/Desktop/Kit-main python -m pytest tests/Research/Inference/Authoring/CataloguePlanTests.py tests/Research/Inference/Authoring/Recipes/RecipePlanTests.py tests/Research/Inference/Authoring/Recipes/BatchTransportTests.py -q --basetemp C:/Users/jdhar/Desktop/Kit-main/.rescratch/CatalogueSemanticClusters20261205/IntegrationRetry",
+  "sources": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/BuildAuthorPlan.py",
+      "sha256": "91c406becba5092f6d2e21121334742b1d95debc4562e8a54f8a2d0f3a0a3122"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/RecipeState.py",
+      "sha256": "59af4b9f988774368ea79d7782349fb16f2e821752666f567ad69000d730c284"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/CataloguePlanTests.py",
+      "sha256": "1bab60e83f754247f7a8337a2f898dbb2738d57e777a6f729b43bc29cef32987"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RecipePlanTests.py",
+      "sha256": "b1b103f6371b1c588ef1589af7eb50877683f21f3a2bc4e5baad13e4fa5f3dd9"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/BatchTransportTests.py",
+      "sha256": "73adf65aab3415b9e67b19a575ac41f2a6abcf953789d501b4c390d5fcab0a54"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/ReadBatchState.py",
+      "sha256": "1f2ae37fc0eb295f11a00f52834b67d414d42b4f48a94b551fbc260a2b551c7b"
+    }
+  ],
+  "native_launched": false,
+  "prior_attempt": {
+    "exit_code": 1,
+    "passed": 4,
+    "failed": 12,
+    "elapsed_seconds": 55.94,
+    "cause": "Sparse checkout expansion removed unchanged tracked Fusion study Python imports; restored exact HEAD files before retry"
+  }
+}
