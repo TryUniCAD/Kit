@@ -8,7 +8,7 @@ Core/Adapter.OperationAttrs calls ReadEndMode for every operation with length_mm
 This string is a Python absence marker, not a stored native enum value. ReaderEvidence then classifies that invented string as uninterpreted native code.
 The active PR476 LengthAttrs module repeats this applicability error. No source changes have been applied there.
 
-The bounded repair retains absent raw termination_code and all existing metadata, and omits only an inapplicable end_condition for nonextrusions with no code.
+The bounded repair retains absent raw termination_code and all existing metadata, and omits only an inapplicable end_condition for chamfers with no code.
 Required extrusion absence and every actual unknown code must remain unresolved.
 Real retained-archive before-after and independent feature-family controls are required before the repair is proven.
 No native oracle or new vendor field inference is authorized in this task.
@@ -16,3 +16,5 @@ No native oracle or new vendor field inference is authorized in this task.
 The first real archive comparison completed both SDK passes but correctly refused exact equality because the derived semantic fingerprint changed.
 Only the intended metadata path and solidworks_source_semantic_sha256 differed. The next verification recomputes that typed digest through SemanticShaTwo and CadDocument JSON readback for original, repaired expectation and actual candidate.
 No fingerprint is stripped or ignored. Original failed-run outputs remain at the recorded private proof location.
+
+The final guard is narrowed to chamfer only, because other operation families may have required but unread termination semantics. All absent termination contexts outside chamfer retain their prior evidence.

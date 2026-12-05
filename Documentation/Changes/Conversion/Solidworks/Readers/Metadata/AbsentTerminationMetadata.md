@@ -2,7 +2,7 @@
 
 ## Behavior
 
-The reader no longer invents `native:None` extrusion termination metadata for unrelated length-bearing features with no termination code.
+The reader no longer invents `native:None` extrusion termination metadata for chamfer operations with no termination code.
 Chamfer distance remains available through its existing metadata. Raw `termination_code: null` remains unchanged.
 A required extrusion termination that is not decoded remains explicitly unresolved.
 Every actual unknown code continues through the existing native-code path.
@@ -26,3 +26,5 @@ No new workflow or runner is added.
 The first shared-boundary source transport used `git archive`, which omitted research modules under repository export attributes.
 The corrected transport reads the pinned Git tree and verifies each returned blob identity, without changing export attributes.
 See the [existing research-copy gotcha](../../../../../Gotchas/Research/Offline/GitArchiveResearchCopies.md).
+
+The omission is limited to the proven chamfer context. Missing termination in every other operation family remains visible.
