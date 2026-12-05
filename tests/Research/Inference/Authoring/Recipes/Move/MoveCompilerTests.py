@@ -14,7 +14,7 @@ from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.SolidWorks.CompileCapture import CompileCapture
 
 
-# the actual interop compiler validates the typed translation-only movement program without starting any native application
+# the actual interop compiler validates the typed translation only movement program without starting any native application
 @CaseMark.parametrize("Variant", ("baseline", "units-inch"))
 def CheckMove(TmpPath: FilePath, Variant: str) -> None:
     Compiled = RunProbe(
