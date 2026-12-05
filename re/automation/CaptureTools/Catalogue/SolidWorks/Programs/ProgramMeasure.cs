@@ -27,7 +27,7 @@ public sealed partial class SolidWorksCapture
             Bounds[Index]=new[]{First,Second,Third}[Index%3]*1000;
         }
         Reading["bounds_mm"]=Bounds;
-        if(IsEdgeProgram(Program) || new[]{"simple_hole","shell","move_body","scale_body"}.Contains(TextValue(MapValue(Program["operation"]),"kind"))) Reading["solid_body_names"]=Bodies.Select(Body=>Body.Name).ToArray();
+        if(IsEdgeProgram(Program) || new[]{"simple_hole","shell","move_body","scale_body","draft_neutral"}.Contains(TextValue(MapValue(Program["operation"]),"kind"))) Reading["solid_body_names"]=Bodies.Select(Body=>Body.Name).ToArray();
         var Tree=new List<object>();
         var Sketches=new List<object>();
         foreach(var Feature in Features(Document)) {
@@ -37,6 +37,7 @@ public sealed partial class SolidWorksCapture
             object Operation=null;
             if(Definition is IChamferFeatureData2 && Feature.GetTypeName2()=="Chamfer") Operation=ChamferReading(Document,(IChamferFeatureData2)Definition);
             else if(Definition is ISimpleFilletFeatureData2) Operation=FilletReading(Document,(ISimpleFilletFeatureData2)Definition);
+            if(Definition is IDraftFeatureData2) Operation=DraftReading(Document,(IDraftFeatureData2)Definition);
             if(Definition is IScaleFeatureData) Operation=ScaleReading(Document,(IScaleFeatureData)Definition);
             if(Definition is IMoveCopyBodyFeatureData) Operation=MoveReading(Document,(IMoveCopyBodyFeatureData)Definition);
             if(Definition is IShellFeatureData) Operation=ShellReading(Document,(IShellFeatureData)Definition);
@@ -69,7 +70,7 @@ public sealed partial class SolidWorksCapture
             var Contract=MapValue(Binding.Value);
             string OwnerName=TextValue(Contract,"owner"), FieldName=TextValue(Contract,"field");
             var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
-            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,IsEdgeProgram(Program) || new[]{"simple_hole","shell","move_body","scale_body"}.Contains(TextValue(MapValue(Program["operation"]),"kind"))?false:IsFrameFlip(Document)));
+            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,IsEdgeProgram(Program) || new[]{"simple_hole","shell","move_body","scale_body","draft_neutral"}.Contains(TextValue(MapValue(Program["operation"]),"kind"))?false:IsFrameFlip(Document)));
         }
         Reading["parameter_bindings"]=Bindings;
         return Reading;

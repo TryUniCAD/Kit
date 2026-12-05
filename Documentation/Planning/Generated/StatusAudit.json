@@ -56,7 +56,8 @@
     "A08c",
     "A08e",
     "A14b",
-    "A08c-ScaleBody"
+    "A08c-ScaleBody",
+    "A08c-NeutralDraft"
   ],
   "OpenDeliveryPRs": [
     120,
@@ -95,12 +96,10 @@
     {
       "ScopeId": "sw:family:bodytransform:move-bodies",
       "TaskId": "A08c-MoveBody",
-      "Boundary": "Qualification +X only; rotation/copy/portable acceptance unsupported",
       "Stages": {
         "capture": {
           "Status": "active",
-          "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md",
-          "Revision": ""
+          "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md"
         }
       }
     },
@@ -648,6 +647,11 @@
     {
       "ScopeId": "sw:family:bodytransform:scale",
       "TaskId": "A08c-ScaleBody",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:prismatic:neutral-plane-draft",
+      "TaskId": "A08c-NeutralDraft",
       "Stages": {}
     }
   ],

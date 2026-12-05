@@ -48,6 +48,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
                 "shell",
                 "move-body",
                 "scale-body",
+                "draft-neutral",
             }
             else ["discovery"] if Recipe.startswith("extrude-") else ["holdout"]
         )

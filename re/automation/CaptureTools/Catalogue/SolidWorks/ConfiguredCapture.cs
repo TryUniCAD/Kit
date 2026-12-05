@@ -36,7 +36,7 @@ public sealed partial class SolidWorksCapture
         if(options!=null && options.ContainsKey("program")) {
             string written=value["recipe"] as string;
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
-                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell"}.Contains(written),"Unsupported written native recipe");
+                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral"}.Contains(written),"Unsupported written native recipe");
             Check(parameters!=null && options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
                 && options.ContainsKey("variant"),"Invalid written native case options");
             Check(new[]{"XY","YZ","XZ"}.Contains(options["basis"] as string),"Invalid written native basis");
@@ -71,6 +71,13 @@ public sealed partial class SolidWorksCapture
                 Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported shell variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("thickness_mm"),"Unsupported shell parameter roster");
                 Check(NumberValue(parameters,"thickness_mm")==NumberValue(ShellOperation,"thickness_mm"),"Shell parameter binding differs");
+            }
+            if(written=="draft-neutral") {
+                var DraftOperation=MapValue(MapValue(options["program"])["operation"]);
+                Check(TextValue(DraftOperation,"kind")=="draft_neutral","Neutral draft operation differs from its written recipe");
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Draft seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported neutral draft variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("angle_deg") && NumberValue(parameters,"angle_deg")==NumberValue(DraftOperation,"angle_deg"),"Draft parameter roster or binding differs");
             }
             if(written=="hole-simple") {
                 var HoleOperation=MapValue(MapValue(options["program"])["operation"]);

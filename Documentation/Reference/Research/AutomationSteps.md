@@ -1707,3 +1707,12 @@ Evidence: native8e verified 4 controls, 15 archives, 38 measurements and 273 pin
 | A08c-ScaleBody | Uniform origin scale qualification | checking | Stephen316 | PR509 delivery ancestry; typed pipeline available; parent owns oracle | Native8e evidence plus current delivery process/CI/review gates; portable acceptance remains open |
 
 [Native evidence](../../../re/automation/Acceptance/CatalogueScaleBody/NativeEvidence.md) and [full task/dependency metadata](../../../re/automation/Acceptance/CatalogueScaleBody/DeliveryTask.json).
+
+
+## A08c-NeutralDraft
+
+Owner Stephen316 / Codex /root/resume_native; checking in [draft PR517](https://github.com/TryUniCAD/Kit/pull/517) on codex/catalogue-neutral-draft-delivery, dependent on PR512 and the exclusive parent-owned native oracle. Scope: qualification-only inward bottom-neutral draft of the generated block. Four retained controls/15 archives pass source-bound corrected verification; original failure remains immutable. Controller import, SDK decode, current delivery CI/configured approval and portable acceptance remain open. [Full scope, dependency, delivery and exit record](../../../re/automation/Acceptance/CatalogueNeutralDraft/DeliveryTask.json); [measured evidence](../../../re/automation/Acceptance/CatalogueNeutralDraft/NativeEvidence.md).
+
+| ID | Deliverable | Status | Owner | Depends on | Exit criterion |
+| --- | --- | --- | --- | --- | --- |
+| A08c-NeutralDraft | Inward neutral draft controls | checking | Stephen316 | PR512; typed pipeline; parent oracle | Source-bound recovery plus current CI/review; portable acceptance remains open |

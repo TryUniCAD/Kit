@@ -8,6 +8,10 @@
 
 # distinct overrides exercise every registered primitive without treating defaults as independent acceptance evidence
 KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
+    ("draft-neutral", {"angle_deg": 1}),
+    ("draft-neutral", {"angle_deg": 5}),
+    ("draft-neutral", {"angle_deg": 7.25}),
+    ("draft-neutral", {"angle_deg": 10}),
     ("scale-body", {"factor": 1.25}),
     ("scale-body", {"factor": 2}),
     ("scale-body", {"factor": 2.375}),

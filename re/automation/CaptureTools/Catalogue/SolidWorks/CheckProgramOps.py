@@ -15,6 +15,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckHole import CheckHole
 from CaptureTools.Catalogue.SolidWorks.CheckShell import CheckShell
 from CaptureTools.Catalogue.SolidWorks.CheckMove import CheckMove
 from CaptureTools.Catalogue.SolidWorks.CheckScale import CheckScale
+from CaptureTools.Catalogue.SolidWorks.CheckDraft import CheckDraft
 
 
 # operation identity must survive native saving rather than merely produce equivalent geometry
@@ -27,6 +28,9 @@ def CheckProgramOps(CaseValue, Observed):
         if Feature["name"] == "RecipeFeature"
     )
     Reading = Feature["operation"]
+    if Operation["kind"] == "draft_neutral":
+        CheckDraft(Program, Feature)
+        return
     if Operation["kind"] == "scale_body":
         CheckScale(Program, Feature)
         return

@@ -20,6 +20,7 @@ public sealed partial class SolidWorksCapture
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         var Fillet=Definition as ISimpleFilletFeatureData2;
+        if(FieldName=="angle_deg" && Definition is IDraftFeatureData2) return ((IDraftFeatureData2)Definition).Angle*180/Math.PI;
         if(FieldName=="factor" && Definition is IScaleFeatureData) return ((IScaleFeatureData)Definition).ScaleUniform;
         if(FieldName=="dx_mm" && Definition is IMoveCopyBodyFeatureData) {
             var Move=(IMoveCopyBodyFeatureData)Definition;
@@ -47,7 +48,7 @@ public sealed partial class SolidWorksCapture
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
         var Binding=MapValue(MapValue(Program["bindings"])[Parameter]);
-        bool FrameFlip=!IsEdgeProgram(Program) && !new[]{"simple_hole","shell","move_body","scale_body"}.Contains(TextValue(MapValue(Program["operation"]),"kind")) && IsFrameFlip(Document);
+        bool FrameFlip=!IsEdgeProgram(Program) && !new[]{"simple_hole","shell","move_body","scale_body","draft_neutral"}.Contains(TextValue(MapValue(Program["operation"]),"kind")) && IsFrameFlip(Document);
         string OwnerName=TextValue(Binding,"owner"), FieldName=TextValue(Binding,"field").Split('.').Last();
         var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
         var Definition=Feature.GetDefinition();
@@ -77,6 +78,13 @@ public sealed partial class SolidWorksCapture
                 Access=false;
                 Check(Modified,"Modify typed revolution owner");
             } finally { if(Access) Revolve.ReleaseSelectionAccess(); }
+        } else if(Definition is IDraftFeatureData2 && Feature.GetTypeName2()=="Draft") {
+            Check(FieldName=="angle_deg" && !double.IsNaN(Value) && !double.IsInfinity(Value) && Value>=1 && Value<=10,"Draft edit is outside the bounded angle domain");
+            var Draft=(IDraftFeatureData2)Definition;Check(Draft.AccessSelections(Document,null),"Access editable neutral draft owner");bool Access=true;
+            try {
+                Check(Draft.Type==0 && Draft.ReverseDirection && Draft.FacePropagation==0 && !Draft.AllowReducedAngle,"Edit only the authored neutral draft owner");
+                Draft.Angle=Value*Math.PI/180;bool Modified=Feature.ModifyDefinition(Draft,Document,null);Access=false;Check(Modified,"Modify typed neutral draft angle");
+            } finally { if(Access) Draft.ReleaseSelectionAccess(); }
         } else if(Definition is IScaleFeatureData && Feature.GetTypeName2()=="Scale") {
             Check(FieldName=="factor" && !double.IsNaN(Value) && !double.IsInfinity(Value) && Value>=1.25 && Value<=3,"Scale edit is outside the bounded factor domain");
             var Scale=(IScaleFeatureData)Definition;

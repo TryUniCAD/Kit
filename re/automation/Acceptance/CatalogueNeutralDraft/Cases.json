@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:prismatic:neutral-plane-draft",
+      "parameters": {
+        "angle_deg": 1
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:prismatic:neutral-plane-draft",
+      "parameters": {
+        "angle_deg": 5
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:prismatic:neutral-plane-draft",
+      "parameters": {
+        "angle_deg": 7.25
+      },
+      "options": {
+        "variant": "units-inch"
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:prismatic:neutral-plane-draft",
+      "parameters": {
+        "angle_deg": 10
+      }
+    }
+  ]
+}
