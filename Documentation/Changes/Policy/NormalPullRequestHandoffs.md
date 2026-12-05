@@ -24,6 +24,7 @@ See the [preserved instruction gotcha](../../Gotchas/Git/PreservedDraftHandoffIn
 
 Task `NormalPrHandoffs` is owned by Stephen316 and Codex `/root` on `codex/normal-pr-handoffs`.
 Its claim is recorded in `Documentation/Planning/Links.json` and the organization project.
+The guidance delivery is [PR #531](https://github.com/TryUniCAD/Kit/pull/531).
 The project reports native In Progress, the responsible assignee, Agent, and Local Codex runner.
 No native oracle, feature qualification, or schedule change is part of this task.
 The exit requires verified non-draft states, this guidance correction, current-head CI, and configured approval.
