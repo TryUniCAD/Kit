@@ -44,12 +44,19 @@ def ScopedReplay() -> None:
         ReadSourcePages(Context, CaseName, IsResume)
     if CaseName == "progress":
         Report["complete"] = IsResume
-        Report["score"] = 5
-    if CaseName in ("missing", "binary", "overrun"):
+    if CaseName in (
+        "missing",
+        "binary",
+        "overrun",
+        "malformed",
+        "invalid",
+        "interrupted",
+        "writefail",
+        "retained",
+    ):
         Report["score"] = 5
     if CaseName in ("malformed", "invalid", "interrupted", "writefail", "retained"):
         Report["complete"] = IsResume
-        Report["score"] = 5
         if not IsResume:
             Report["findings"] = [
                 {
