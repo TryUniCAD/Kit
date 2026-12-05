@@ -1655,6 +1655,7 @@ Use `--record-recovery` on the original campaign to retain the evidence needed f
 Codex owns grouping saved edits by desktop trial and reporting provisional
 native reopen latency. This depends on [PR #466](https://github.com/TryUniCAD/Kit/pull/466)
 for paired writer receipts, streamed readiness and fresh verification worker
-ownership. Exit requires real process validation of grouping, index
-preservation, no early receipts and a matched native timing run. See
+ownership. Delivery is [PR #481](https://github.com/TryUniCAD/Kit/pull/481).
+Exit requires real process validation of grouping, index preservation, no
+early receipts and a matched native timing run. See
 [trial-grouped verification](../../Changes/Research/Encoder/Desktop/TrialGroupedFreshReopens.md).

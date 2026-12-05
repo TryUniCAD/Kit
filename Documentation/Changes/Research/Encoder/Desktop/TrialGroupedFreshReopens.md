@@ -21,9 +21,20 @@ summary records time from command start to the first provisional native
 reopen milestone, first passing trial and last passing trial. The actual
 command elapsed time continues to include failed attempts and shutdown.
 
-A staged, retained 24-trial run used four verifiers with 24 files per process.
+The retained 24-trial run used four verifiers with 24 files per process.
 Each verifier had one role from every trial. The stored process records place
 the first verifier's exit 114 seconds before the last. Grouping by trial lets
 one complete group deliver evidence covering up to six four-file trials.
 The 114 seconds measure the old schedule. Measure a new licensed run to
 compare actual wall time and provisional latency.
+
+On source revision `bfe91fcb92135610e5b2c690441b1560c15b19e9`, a replay
+used the 96 original and 96 saved observations from that run. It started
+disposable Windows Python processes with confirmed exits for the scheduler's
+editor and verifier requests. The phased pass produced four 24-file groups,
+with six complete trials per group and all 96 canonical source and save
+hashes preserved. In the staggered pass the first two trials reported
+provisional completion while the remaining two were still waiting for inputs.
+With a three-file cap, four oversized trials used six verifier processes. A
+contaminated reopen warning withheld the affected trial's provisional marker.
+This process replay does not establish licensed application throughput.
