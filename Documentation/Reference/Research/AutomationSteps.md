@@ -1641,3 +1641,14 @@ On 2026-12-03 the repository administrator explicitly approved the prepared nine
 
 Candidate `a6c5f1c6061b69fabb06827a24b32f465786baee` failed five first-party CodeQL findings after the Actions event policy was restored. Four traces originate in unrestricted SDK fixture path arguments, and one identifies an unchecked generated-body unpack. The [repair entry](../../Changes/Ci/Security/FusionQueueCodeqlContracts.md) and source-bound receipt retain the exact paths, original artifacts and verification. The process driver now uses fixed names and a supported-format selector, while span preparation validates exactly one body. All12 span SDK/CLI cases pass in28.51 seconds. Production path handling and CodeQL severity/threat-model/query gates remain unchanged. Fresh hosted CI/review and complete candidate acceptance remain required.
 The final complete source-attribute process directory passes all9 cases in31.65 seconds, including two rejected path-input invocations that preserve fixture and outside sentinel bytes. Black, steering, Mypy and Pyright pass the repaired files. The source-bound receipt retains both process-report hashes. Native candidate CodeQL has not yet been rerun.
+
+## A08-NativePendingContention
+
+Owner: Codex supervisor-native-pending-lock task, 2026-12-05.
+Scope: tolerate only SQLite BUSY/LOCKED in the authoring idle observer.
+Dependencies: existing controller ledger and authoring supervisor; no native capture is needed.
+Delivery: separate `codex/supervisor-native-pending-lock` PR, pending publication.
+Exit condition: real concurrent-process contention and release checks, preserved non-contention errors, and current-revision remote gates.
+The Windows process fixture passed; remote acceptance remains pending.
+The [change entry](../../Changes/Research/Supervisor/NativePendingContention.md) records the exact verification boundary.
+A08, A13 and A15 parent acceptance remain open.

@@ -384,3 +384,11 @@ Do not enroll, merge, or close a pull request under this handoff.
 - [Windows queue identities](../../Gotchas/Research/Workers/WindowsQueueClientIdentity.md)
 - [Step register](../../Reference/Research/AutomationSteps.md)
 - [Handoff source and verification record](../../Changes/Research/Workers/ProcessAudit/NativeTestHandoff.md)
+
+## Ledger contention during idle checks
+
+The authoring supervisor retains possible pending native work when its short ledger read encounters SQLite BUSY or LOCKED.
+It retries through the next poll without changing leases or receipts.
+Other read failures remain errors.
+See [native pending contention](../../Changes/Research/Supervisor/NativePendingContention.md).
+Preserve source pins and the failed receipt when arranging recovery of an interrupted run.
