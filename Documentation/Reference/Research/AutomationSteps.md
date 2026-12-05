@@ -1819,3 +1819,14 @@ Exit: revision-bound grouped census and deterministic reproduction, explicit mis
 Evidence: 20 authenticated archives reproduce original neutral hashes and complete comparisons in 27.897s; 1,266 unresolved occurrences retained, no native jobs.
 [Diagnostic entry](../../Changes/Research/Readers/Holes/SimpleHoleDecoderCensus.md).
 Related pending-circle receipt census: one verified case/five archives retains 275 unresolved occurrences, with no inch ambiguity marker and no new SDK replay or native recapture.
+
+## A08c-MoveBodyDecode
+
+Owner: Codex `/root/fix_sqlite_lock`, runner OpenAI, 2026-12-05.
+Scope: group the 16 archived move-body decode reports and repair only the evidence-proven rounded metric translation binding.
+Dependencies: immutable move-body qualification `00e5c6bb28b1586252e5272580ba0fb146def35e`, existing scalar framing/ownership and original native receipts.
+Delivery: separate `codex/catalogue-move-body-decoder` branch; narrow publication base pending parent selection.
+Exit: deterministic archived replay preserves exact binary translation and source provenance on the rounded edit, leaves unrelated findings unresolved and rejects ambiguous or mismatched bindings.
+Status: bounded archived replay and process controls passed; candidate awaits narrow publication/remote gates. Sixteen archived replays retained unresolved status, with only the exact rounded-coordinate document changing and 15 byte-identical neutral controls. The 13 native-stream positive/refusal scenarios passed in 2.37 seconds. No native recapture, original receipt changes, portable-completeness promotion or product acceptance is authorized.
+
+Delivery integration: `codex/catalogue-move-metric-delivery` applies only this task onto its existing remote dependency. Original measured source and process receipts remain distinct from delivery source. Current delivery checks/publication/review remain pending.

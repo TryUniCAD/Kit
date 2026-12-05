@@ -92,6 +92,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:bodytransform:move-bodies",
+      "TaskId": "A08c-MoveBodyDecode",
+      "Boundary": "Existing owned scalar framing and saved metric precision recover only the exact coordinate; other native records and product acceptance remain unresolved",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/MoveBodyDecode/EvidenceGroups.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:extrude:midplane-extrude",
       "TaskId": "A04-MidplaneTermination",
       "Boundary": "Code 6 and symmetry only; broader ownership unchanged",
