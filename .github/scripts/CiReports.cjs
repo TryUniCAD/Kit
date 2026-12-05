@@ -1,4 +1,5 @@
 const Fs = require("node:fs");
+const { IsResearch } = require("./Research/SelectResearch.cjs");
 const { CiWorkflows } = require("./CiAllowlist.cjs");
 
 async function ReadReports(Github, Context, Refs, Workflows, Gate) {
@@ -72,7 +73,9 @@ async function ReadReports(Github, Context, Refs, Workflows, Gate) {
     )
       continue;
     Seen.add(Check.id);
-    const AllowedSkip = Spec.skip?.includes(Check.name);
+    const AllowedSkip =
+      Spec.skip?.includes(Check.name) ||
+      Spec.skipMatching?.some((Pattern) => Pattern.test(Check.name));
     Rows.push({
       name: Check.name,
       workflow: Run.workflow,
@@ -216,7 +219,9 @@ async function NewJobFailure(Github, Context, Gate, Run, Spec) {
       if (
         Job.status !== "completed" ||
         Job.conclusion === "success" ||
-        (Job.conclusion === "skipped" && Spec.skip?.includes(Job.name))
+        (Job.conclusion === "skipped" &&
+          (Spec.skip?.includes(Job.name) ||
+            Spec.skipMatching?.some((Pattern) => Pattern.test(Job.name))))
       )
         continue;
       Gate.jobFailure = true;
@@ -263,7 +268,11 @@ async function QueueRunsSettled(Github, Context, Workflows, Gate) {
     if (
       Run.status !== "completed" &&
       (await NewJobFailure(
-        Github, Context, Gate, Run, Workflows.get(Run.path?.split("@")[0]),
+        Github,
+        Context,
+        Gate,
+        Run,
+        Workflows.get(Run.path?.split("@")[0]),
       ))
     )
       Failed = true;
@@ -288,7 +297,12 @@ async function QueueDelay(Github, Context, Core, Gate) {
   return Delay;
 }
 
-async function Aggregate({ github: Github, context: Context, core: Core }) {
+async function Aggregate({
+  github: Github,
+  context: Context,
+  core: Core,
+  codeqlResearch: CodeqlResearch = null,
+}) {
   const IsPull = ["pull_request", "pull_request_target"].includes(
     Context.eventName,
   );
@@ -303,7 +317,28 @@ async function Aggregate({ github: Github, context: Context, core: Core }) {
     IsPull,
     false,
     Context.payload.action === "opened",
+    await IsResearch(Github, Context),
   );
+  if (IsPull && CodeqlResearch !== null) {
+    if (!["true", "false"].includes(CodeqlResearch))
+      throw new Error("Missing trusted CodeQL scope verdict");
+    const Spec = Workflows.get(".github/workflows/CodeqlPullRequest.yml");
+    if (CodeqlResearch === "false") {
+      Spec.required.push(
+        ...[
+          "actions",
+          "csharp",
+          "java-kotlin",
+          "javascript-typescript",
+          "python",
+        ].flatMap((Language) => [
+          `PR CodeQL analysis (${Language})`,
+          `Publish PR CodeQL (${Language})`,
+        ]),
+      );
+      Spec.skip = [];
+    }
+  }
   const Deadline = Date.now() + 80 * 60000;
   const Gate = {};
   let Rows;
@@ -426,4 +461,4 @@ async function Aggregate({ github: Github, context: Context, core: Core }) {
   }
 }
 
-module.exports = { Aggregate };
+module.exports = { Aggregate, PullMergeRef };

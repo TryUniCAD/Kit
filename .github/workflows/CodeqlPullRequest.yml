@@ -1,0 +1,178 @@
+name: Pull request CodeQL
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    name: Select PR CodeQL scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      research: ${{ steps.scope.outputs.research }}
+      accepted_policy: ${{ steps.trusted.outputs.accepted_policy }}
+    steps:
+      - name: Pin accepted default-branch policy
+        id: trusted
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const Commit = await github.rest.repos.getCommit({ ...context.repo, ref: context.payload.repository.default_branch });
+            if (!/^[0-9a-f]{40}$/.test(Commit.data.sha)) throw new Error("Invalid accepted policy revision");
+            core.setOutput("accepted_policy", Commit.data.sha);
+      - name: Checkout trusted base selector
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ steps.trusted.outputs.accepted_policy }}
+      - name: Classify complete pull request comparison
+        id: scope
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const Path = `${process.env.GITHUB_WORKSPACE}/.github/scripts/Research/SelectPrResearch.cjs`;
+            if (!require("node:fs").existsSync(Path)) {
+              core.setOutput("research", "false");
+              return;
+            }
+            const { IsResearchPr } = require(Path);
+            core.setOutput("research", String(await IsResearchPr(github, context, require("node:child_process").execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim())));
+
+  analyze:
+    needs: select
+    if: needs.select.outputs.research == 'false'
+    name: PR CodeQL analysis (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read # Reads CodeQL workflow metadata.
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: actions
+            queries: ""
+          - language: csharp
+            queries: ""
+            config: JavaResearch.yml
+          - language: java-kotlin
+            queries: ""
+            config: JavaResearch.yml
+          - language: javascript-typescript
+            queries: ""
+          - language: python
+            queries: PythonMaximal.qls
+    steps:
+      - name: Checkout pull request merge revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checkout trusted CodeQL enforcement
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ needs.select.outputs.accepted_policy }}
+          path: TrustedCodeql
+          sparse-checkout: |
+            .github/CodeQL
+            tools/Security
+            re/automation/Planning/Board
+      - name: Prepare trusted configuration and model extensions
+        run: |
+          mv TrustedCodeql "${RUNNER_TEMP}/TrustedCodeql"
+          PolicyPath=$(mktemp -d "${GITHUB_WORKSPACE}/.CodeqlPolicy.XXXXXX")
+          cp -R "${RUNNER_TEMP}/TrustedCodeql/.github/CodeQL/." "$PolicyPath"
+          echo "CODEQL_POLICY_PATH=./${PolicyPath##*/}" >> "$GITHUB_ENV"
+          rm -rf .github/codeql
+          mkdir -p .github/codeql
+          cp -R "${RUNNER_TEMP}/TrustedCodeql/.github/CodeQL/extensions" .github/codeql/extensions
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@faaa5d804fc648d0fdb28822a8e36cf7d0a6132c # v4.37.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          config-file: ${{ env.CODEQL_POLICY_PATH }}/${{ matrix.config || 'CodeqlConfig.yml' }}
+          queries: ${{ matrix.queries && format('{0}/{1}', env.CODEQL_POLICY_PATH, matrix.queries) || '' }}
+      - name: Analyze pull request
+        uses: github/codeql-action/analyze@faaa5d804fc648d0fdb28822a8e36cf7d0a6132c # v4.37.7
+        with:
+          category: /pull-request/language:${{ matrix.language }}
+          post-processed-sarif-path: CodeqlResults
+          upload: never
+          upload-database: false
+      - name: Verify exact dependency ownership with the trusted builder
+        run: |
+          npm ci --ignore-scripts --prefix "${RUNNER_TEMP}/TrustedCodeql/re/automation/Planning/Board"
+          npm ci --ignore-scripts --prefix re/automation/Planning/Board
+          (
+            cd re/automation/Planning/Board
+            node "${RUNNER_TEMP}/TrustedCodeql/re/automation/Planning/Board/Build.mjs"
+          )
+          git diff --exit-code -- Documentation/Planning/Generated/Board.js Documentation/Planning/Generated/Board.css Documentation/Planning/Generated/BoardSourceMap.json Documentation/Planning/BundleManifest.json
+      - name: Block reported findings
+        run: >-
+          python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]);
+          from tools.Security.Codeql.CheckFindings import MainRun;
+          raise SystemExit(MainRun())' "${RUNNER_TEMP}/TrustedCodeql"
+      - name: Retain analysis evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PrCodeql-${{ matrix.language }}
+          path: |
+            CodeqlResults
+            CodeqlClassification.json
+            CodeqlSummary.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  publish:
+    needs: [select, analyze]
+    if: always() && needs.select.result == 'success' && needs.select.outputs.research == 'false'
+    name: Publish PR CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read # Downloads SARIF from this workflow run only.
+      security-events: write # Publishes native alerts without checking out candidate code.
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, csharp, java-kotlin, javascript-typescript, python]
+    steps:
+      - name: Download exact-run analysis evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: PrCodeql-${{ matrix.language }}
+          path: Evidence
+      - name: Publish native SARIF alerts
+        uses: github/codeql-action/upload-sarif@faaa5d804fc648d0fdb28822a8e36cf7d0a6132c # v4.37.7
+        with:
+          sarif_file: Evidence/CodeqlResults
+          ref: ${{ github.ref }}
+          sha: ${{ github.sha }}
+          category: /pull-request/language:${{ matrix.language }}
+
+  result:
+    needs: [select, analyze, publish]
+    if: always()
+    name: PR CodeQL result
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify the selected analysis outcome
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          printf '%s' "$RESULTS" | jq --exit-status '
+            .select.result == "success" and
+            ((.select.outputs.research == "true" and .analyze.result == "skipped" and .publish.result == "skipped") or
+             (.select.outputs.research == "false" and .analyze.result == "success" and .publish.result == "success"))'
