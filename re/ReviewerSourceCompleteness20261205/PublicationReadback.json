@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-05T13:55:28.221891+00:00",
+  "url": "https://github.com/TryUniCAD/Kit/pull/516",
+  "number": 516,
+  "repository": "TryUniCAD/Kit",
+  "state": "OPEN",
+  "draft": true,
+  "mergeable": "MERGEABLE",
+  "head_ref": "fix/reviewer-source-completeness-20261205",
+  "head_revision": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
+  "base_ref": "main",
+  "base_revision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "author": "jdharcourt",
+  "assignees": [
+    "jdharcourt"
+  ],
+  "upstream": "origin/fix/reviewer-source-completeness-20261205",
+  "source_tested_revision": "88c7e2af04d1d154db51a9430d4e7367902165bc",
+  "configured_model_review_requested": false,
+  "ready": false,
+  "queued": false,
+  "merged": false,
+  "phase": "initial publication before final metadata and documentation path repair"
+}

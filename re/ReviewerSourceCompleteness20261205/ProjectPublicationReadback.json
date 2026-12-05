@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-12-05T13:58:58.400566+00:00",
+  "pr": 516,
+  "items": [
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhOsmZY",
+      "scope": {
+        "text": "ReviewerSourceCompleteness20261205"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "Codex /root/offset_face_strict under /root"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL_vfE",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    }
+  ],
+  "feature_done_updates": 0,
+  "stephen_item_updates": 0,
+  "native_calls": 0
+}

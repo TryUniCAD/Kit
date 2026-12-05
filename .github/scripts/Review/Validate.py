@@ -4,7 +4,7 @@ from typing import cast
 
 from ObjectMap import ObjectMap
 from Security.ResolveInput import ResolveInput
-from Bundle.CheckCoverage import CheckCoverage
+from Bundle.CheckAssessment import CheckAssessment
 from Validation.CheckEnvelope import CheckEnvelope
 
 
@@ -34,7 +34,7 @@ def ValidateReport(Value: object, Context: dict[str, object]) -> dict[str, objec
             ):
                 raise ValueError("Invalid finding text")
     if Report["complete"] and "bundle" in Context:
-        CheckCoverage(Context)
+        CheckAssessment(Context)
     return Report
 
 

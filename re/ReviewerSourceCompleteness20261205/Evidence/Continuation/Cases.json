@@ -1,0 +1,407 @@
+{
+  "malformed": {
+    "source_revision": "9ab1ddd893ae413eaffba8297a3f5c38aef8a12a",
+    "first_report": {
+      "head": "016cec73cc2ef61aa592c5cdaf03ea63f1fc8aaf",
+      "base": "68f3cdc1401edc67517b87e714ead8deb51bb4cb",
+      "complete": false,
+      "scope_matches": true,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "second_report": "{\"complete\":",
+    "final_report": {
+      "head": "016cec73cc2ef61aa592c5cdaf03ea63f1fc8aaf",
+      "base": "68f3cdc1401edc67517b87e714ead8deb51bb4cb",
+      "complete": false,
+      "scope_matches": false,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "diagnostics": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 2,
+        "turn.started": 0,
+        "turn.completed": 2,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 141,
+        "error": 0,
+        "input_tokens": 200,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 200,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 141,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 79,
+        "read_calls": 141
+      },
+      "report_available": true
+    },
+    "transport_calls": [
+      {
+        "resume": false,
+        "budget_units": 1167232
+      },
+      {
+        "resume": true,
+        "budget_units": 1199400
+      }
+    ]
+  },
+  "invalid": {
+    "source_revision": "9ab1ddd893ae413eaffba8297a3f5c38aef8a12a",
+    "first_report": {
+      "head": "c7201ccab76604300edd0d4c05e144178d63e4a6",
+      "base": "a1ed184a782547c6f025ae5a00d9aa282f170367",
+      "complete": false,
+      "scope_matches": true,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "second_report": "{\"head\": \"0000000000000000000000000000000000000000\", \"base\": \"a1ed184a782547c6f025ae5a00d9aa282f170367\", \"complete\": true, \"scope_matches\": true, \"score\": 5, \"summary\": \"Fixture assessed declared diff excerpts only\", \"findings\": []}",
+    "final_report": {
+      "head": "c7201ccab76604300edd0d4c05e144178d63e4a6",
+      "base": "a1ed184a782547c6f025ae5a00d9aa282f170367",
+      "complete": false,
+      "scope_matches": false,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "diagnostics": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 2,
+        "turn.started": 0,
+        "turn.completed": 2,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 141,
+        "error": 0,
+        "input_tokens": 200,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 200,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 141,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 79,
+        "read_calls": 141
+      },
+      "report_available": true
+    },
+    "transport_calls": [
+      {
+        "resume": false,
+        "budget_units": 1167232
+      },
+      {
+        "resume": true,
+        "budget_units": 1199400
+      }
+    ]
+  },
+  "interrupted": {
+    "source_revision": "9ab1ddd893ae413eaffba8297a3f5c38aef8a12a",
+    "first_report": {
+      "head": "d11b5f010983bff9b31906357b323e4cec2df06d",
+      "base": "2a019c3bec082487609bae7d45e0506377e3c256",
+      "complete": false,
+      "scope_matches": true,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "second_report": "{\"head\": \"d11b5f010983bff9b31906357b323e4cec2df06d\", \"base\": \"2a019c3bec082487609bae7d45e0506377e3c256\", \"complete\": true, \"scope_matches\": true, \"score\": 5, \"summary\": \"Fixture assessed declared diff excerpts only\", \"findings\": []}",
+    "final_report": {
+      "head": "d11b5f010983bff9b31906357b323e4cec2df06d",
+      "base": "2a019c3bec082487609bae7d45e0506377e3c256",
+      "complete": false,
+      "scope_matches": false,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "diagnostics": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 2,
+        "turn.started": 0,
+        "turn.completed": 1,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 141,
+        "error": 0,
+        "input_tokens": 100,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 141,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 79,
+        "read_calls": 141
+      },
+      "report_available": true
+    },
+    "transport_calls": [
+      {
+        "resume": false,
+        "budget_units": 1167232
+      },
+      {
+        "resume": true,
+        "budget_units": 1199400
+      }
+    ]
+  },
+  "writefail": {
+    "source_revision": "9ab1ddd893ae413eaffba8297a3f5c38aef8a12a",
+    "first_report": {
+      "head": "109cd9c9be8cb9f0fa17d2a5a09d8ffbf62b49e6",
+      "base": "c7bb037d40abe2b2629dcc8bdbb20d9438ec3ce7",
+      "complete": false,
+      "scope_matches": true,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "second_report": "{\"head\": \"109cd9c9be8cb9f0fa17d2a5a09d8ffbf62b49e6\", \"base\": \"c7bb037d40abe2b2629dcc8bdbb20d9438ec3ce7\", \"complete\": true, \"scope_matches\": true, \"score\": 5, \"summary\": \"Fixture assessed declared diff excerpts only\", \"findings\": []}",
+    "final_report": {
+      "head": "109cd9c9be8cb9f0fa17d2a5a09d8ffbf62b49e6",
+      "base": "c7bb037d40abe2b2629dcc8bdbb20d9438ec3ce7",
+      "complete": false,
+      "scope_matches": false,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "diagnostics": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 2,
+        "turn.started": 0,
+        "turn.completed": 2,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 141,
+        "error": 0,
+        "input_tokens": 200,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 200,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 141,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 79,
+        "read_calls": 141
+      },
+      "report_available": true
+    },
+    "transport_calls": [
+      {
+        "resume": false,
+        "budget_units": 1167232
+      },
+      {
+        "resume": true,
+        "budget_units": 1199400
+      }
+    ]
+  },
+  "retained": {
+    "source_revision": "9ab1ddd893ae413eaffba8297a3f5c38aef8a12a",
+    "first_report": {
+      "head": "5343617de743caca01e4e650a79a282cb00da7c8",
+      "base": "45fc49f9833391b3f0ed3592a098f8357f7c3490",
+      "complete": false,
+      "scope_matches": true,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "second_report": "{\"head\": \"5343617de743caca01e4e650a79a282cb00da7c8\", \"base\": \"45fc49f9833391b3f0ed3592a098f8357f7c3490\", \"complete\": true, \"scope_matches\": true, \"score\": 5, \"summary\": \"Fixture assessed declared diff excerpts only\", \"findings\": []}",
+    "final_report": {
+      "head": "5343617de743caca01e4e650a79a282cb00da7c8",
+      "base": "45fc49f9833391b3f0ed3592a098f8357f7c3490",
+      "complete": true,
+      "scope_matches": true,
+      "score": 5,
+      "summary": "Fixture assessed declared diff excerpts only",
+      "findings": [
+        {
+          "priority": "P2",
+          "path": "SourceAA.py",
+          "line": 1,
+          "title": "Earlier blocking finding",
+          "body": "This valid blocking finding must survive the continuation"
+        }
+      ]
+    },
+    "diagnostics": {
+      "schema": 1,
+      "process": "success",
+      "events": {
+        "thread.started": 2,
+        "turn.started": 0,
+        "turn.completed": 2,
+        "turn.failed": 0,
+        "item.started": 0,
+        "item.updated": 0,
+        "item.completed": 141,
+        "error": 0,
+        "input_tokens": 200,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 200,
+        "reasoning_output_tokens": 0,
+        "agent_messages": 0,
+        "tool_calls": 141,
+        "tool_failures": 0,
+        "invalid_lines": 0,
+        "unknown_events": 0,
+        "oversized_lines": 0,
+        "truncated_lines": 0
+      },
+      "source_delivery": {
+        "status": "recorded",
+        "required_sources": 79,
+        "fully_read_sources": 79,
+        "read_calls": 141
+      },
+      "report_available": true
+    },
+    "transport_calls": [
+      {
+        "resume": false,
+        "budget_units": 1167232
+      },
+      {
+        "resume": true,
+        "budget_units": 1199400
+      }
+    ]
+  }
+}
