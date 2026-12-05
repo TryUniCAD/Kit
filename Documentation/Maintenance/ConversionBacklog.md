@@ -865,3 +865,19 @@ The bounded reporting repair preserves all 62 sample identities and canonical ca
 It distinguishes seven reserved entries using six existing recipe families from 568 entries without an executable route.
 The [change entry](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) retains classification and process evidence.
 Exit requires planner/controller process checks and current-head CI and review. Native builders and full semantic qualification remain unfinished.
+
+### A08h-TrialGroupedFreshReopens
+
+Task `A08h-TrialGroupedFreshReopens` is checking. Codex owns the
+`codex/trial-first-reopens` branch and groups saved edits by desktop trial.
+It depends on [PR #466](https://github.com/TryUniCAD/Kit/pull/466) for paired
+writer receipts, streamed readiness and fresh verification worker ownership.
+Delivery is [PR #481](https://github.com/TryUniCAD/Kit/pull/481), tracked through
+the [organization project](https://github.com/orgs/TryUniCAD/projects/1).
+The parent agent owns the licensed Windows desktop. Exit requires real process
+validation of grouping, index preservation, no early receipts and a matched
+native timing run. See [trial-grouped verification](../Changes/Research/Encoder/Desktop/TrialGroupedFreshReopens.md).
+
+The combined source completed 24 native trials in 742.026 seconds. Provisional
+results appeared 139.365 seconds apart, with final results gated by the healthy
+closing control and exact receipts. Current-revision CI and review are pending.

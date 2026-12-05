@@ -1,4 +1,4 @@
-from collections import deque
+from collections import Counter, defaultdict, deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import ExitStack
 from dataclasses import dataclass
@@ -11,7 +11,7 @@ from EncoderRoundTrip.DesktopSession import DesktopGroupFailure
 from NativeAcceptance.DesktopCaseRejected import DesktopCaseRejected
 from NativeAcceptance.DesktopProcessIdentity import OwnedDesktopProcesses, confirmed_lifetime
 from NativeAcceptance.Records import FileHash
-from NativeAcceptance.VerifyBatch import ResolveDesktopSample
+from NativeAcceptance.VerifyBatch import CheckMeasurement, DesktopLoadClean, ResolveDesktopSample
 
 
 def group_observations(session, operation, requests, inputs):
@@ -56,13 +56,79 @@ def saved_edits(index, folder, observation, editor_group_size):
         )
 
 
-def verification_groups(stack, initial, reopen, samples, workers, reopen_size, editor_size, comparisons, schedule):
+class TrialReopens:
+    def __init__(self, samples, file_limit, on_complete):
+        self.trials = [sample.get("trial_index") for sample in samples]
+        self.keys = [
+            (trial is None, index if trial is None else trial)
+            for index, trial in enumerate(self.trials)
+        ]
+        self.editor_counts = Counter(self.keys)
+        self.remaining_editors = self.editor_counts.copy()
+        self.edits = defaultdict(list)
+        self.healthy_editors = Counter()
+        self.pending_reopens = {}
+        self.ready = deque()
+        self.ready_files = 0
+        self.file_limit = file_limit
+        self.on_complete = on_complete
+
+    def editor_finished(self, index, edits=(), *, healthy=False):
+        key = self.keys[index]
+        self.remaining_editors[key] -= 1
+        self.edits[key].extend(edits)
+        if healthy and edits:
+            self.healthy_editors[key] += 1
+        if self.remaining_editors[key]:
+            return
+        saved = sorted(self.edits.pop(key), key=lambda edit: (edit.case_index, edit.edit_index))
+        trial = self.trials[index]
+        if self.on_complete is not None and trial is not None and self.healthy_editors[key] == self.editor_counts[key]:
+            self.pending_reopens[trial] = {(edit.case_index, edit.edit_index) for edit in saved}
+        if saved:
+            self.ready.append((key, saved, len(saved) > self.file_limit))
+            self.ready_files += len(saved)
+
+    def order_by_trial(self):
+        self.ready = deque(sorted(self.ready, key=lambda cohort: cohort[0]))
+
+    def take_group(self):
+        group = []
+        while self.ready and len(group) < self.file_limit:
+            key, saved, can_split = self.ready[0]
+            available = self.file_limit - len(group)
+            if len(saved) > available and not can_split:
+                break
+            self.ready.popleft()
+            group.extend(saved[:available])
+            if len(saved) > available:
+                self.ready.appendleft((key, saved[available:], can_split))
+        self.ready_files -= len(group)
+        return group
+
+    def reopen_finished(self, index, edit_index, result):
+        trial = self.trials[index]
+        if self.on_complete is None or trial not in self.pending_reopens:
+            return
+        if not (CheckMeasurement(result) and DesktopLoadClean(result)):
+            del self.pending_reopens[trial]
+            return
+        pending = self.pending_reopens[trial]
+        pending.remove((index, edit_index))
+        if not pending:
+            del self.pending_reopens[trial]
+            self.on_complete(trial)
+
+
+def verification_groups(
+    stack, initial, reopen, samples, workers, reopen_size, editor_size, comparisons, schedule, on_trial_reopened,
+):
     editor_pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
     pipelined = schedule == "staggered" and workers > 1
     reopen_pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers)) if pipelined else editor_pool
     pending = dict(enumerate(samples))
     ready_editors = deque()
-    ready = deque()
+    ready = TrialReopens(samples, reopen_size, on_trial_reopened)
     editing = {}
     reopening = {}
     initial_by_index = {}
@@ -75,7 +141,7 @@ def verification_groups(stack, initial, reopen, samples, workers, reopen_size, e
     phased_ordered = False
 
     try:
-        while pending or ready_editors or ready or editing or reopening:
+        while pending or ready_editors or ready.ready or editing or reopening:
             waiting_sources = set()
             for idx, sample in tuple(pending.items()):
                 source_ready = sample.get("source_ready")
@@ -87,6 +153,7 @@ def verification_groups(stack, initial, reopen, samples, workers, reopen_size, e
                     samples[idx] = ResolveDesktopSample(sample)
                 except DesktopCaseRejected as failure:
                     preparation_failures[idx] = failure
+                    ready.editor_finished(idx)
                     continue
                 ready_editors.append(idx)
             while ready_editors and len(editing) < workers:
@@ -97,12 +164,12 @@ def verification_groups(stack, initial, reopen, samples, workers, reopen_size, e
             editors_remaining = bool(pending or ready_editors or editing)
             if pipelined or not editors_remaining:
                 if not pipelined and not phased_ordered:
-                    ready = deque(sorted(ready, key=lambda edit: (edit.case_index, edit.edit_index)))
+                    ready.order_by_trial()
                     phased_ordered = True
-                while ready and len(reopening) < workers:
-                    if pipelined and editors_remaining and reopening and len(ready) < reopen_size:
+                while ready.ready and len(reopening) < workers:
+                    if pipelined and editors_remaining and reopening and ready.ready_files < reopen_size:
                         break
-                    group = [ready.popleft() for _ in range(min(reopen_size, len(ready)))]
+                    group = ready.take_group()
                     reopening[reopen_pool.submit(reopen, group)] = group, next(group_ids)
 
             done, _ = wait(
@@ -116,14 +183,19 @@ def verification_groups(stack, initial, reopen, samples, workers, reopen_size, e
                         observations = future.result()
                     except DesktopGroupFailure as failure:
                         editor_failures.update(dict.fromkeys(indexes, failure))
+                        for index in indexes:
+                            ready.editor_finished(index)
                         continue
                     for idx, pair in zip(indexes, observations, strict=True):
                         folder, record = pair
                         processes.register("editor", group_id, record)
                         initial_by_index[idx] = pair
                         if record.get("status") != "measured" or record.get("load_errors"):
+                            ready.editor_finished(idx)
                             continue
-                        ready.extend(saved_edits(idx, folder, record, editor_size))
+                        edits = tuple(saved_edits(idx, folder, record, editor_size))
+                        healthy = on_trial_reopened is not None and CheckMeasurement(record) and DesktopLoadClean(record)
+                        ready.editor_finished(idx, edits, healthy=healthy)
                         if comparisons is not None:
                             comparisons.submit(idx, folder, record, original=True)
                 else:
@@ -136,6 +208,7 @@ def verification_groups(stack, initial, reopen, samples, workers, reopen_size, e
                     for idx, edit_index, folder, record in observations:
                         processes.register("reopen", group_id, record)
                         reopened[idx, edit_index] = folder, record
+                        ready.reopen_finished(idx, edit_index, record)
                         if comparisons is not None and record.get("status") == "measured" and not record.get("load_errors"):
                             comparisons.submit(idx, folder, record, original=False)
             if comparisons is not None:
@@ -155,7 +228,7 @@ def reject_group(failure, stage):
 
 def prepare_reopens(
     session, samples, workers, reopen_group_size, editor_group_size=1, comparison_workers=1, *,
-    comparison_capacity=None, schedule="phased",
+    comparison_capacity=None, schedule="phased", on_trial_reopened=None,
 ):
     if schedule not in ("staggered", "phased"):
         raise ValueError("native verification schedule must be staggered or phased")
@@ -243,7 +316,7 @@ def prepare_reopens(
         )
         initial_by_index, reopened, preparation_failures, editor_failures, reopen_failures = verification_groups(
             stack, initial, reopen, samples,
-            workers, reopen_group_size, editor_group_size, comparisons, schedule,
+            workers, reopen_group_size, editor_group_size, comparisons, schedule, on_trial_reopened,
         )
         comparison_results = comparisons.finish() if comparisons is not None else None
 
