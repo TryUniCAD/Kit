@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "pack_sha256": "fc14647a83af38bc8dde0117d5db593b7a3982ec1905421061631508aa01b453",
+  "pack_bytes": 49832,
+  "member_count": 26,
+  "exact_member_roster": true,
+  "exit_status": 1,
+  "native_calls": 0,
+  "cad_activation": false,
+  "process_inventory_actions": 0,
+  "mutex_actions": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "b1127e634748eec705efc101a4ea4474782e508969c487bfc715ba63c5acd81a",
+  "compile_invocations": 1,
+  "source_pins_valid_before_compile": true,
+  "compiler_error_codes": [],
+  "error_line_columns": []
+}

@@ -1,0 +1,114 @@
+{
+  "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+  "observed_utc": "2026-12-04T20:17:08.903780+00:00",
+  "status": "failed_stop_all_native",
+  "phase_started_utc": "2026-12-04T20:13:24.932166+00:00",
+  "phase_finished_utc": "2026-12-04T20:14:28.969798+00:00",
+  "phase_exit_code": 1,
+  "owner": {
+    "phase": "first",
+    "pid": 9136,
+    "created": 134408888067803424,
+    "owned_process_exit_observed": false,
+    "forced_owned_cleanup": true,
+    "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+    "source_receipt_sha256": "9643eccf72599db9e73dc606fbe8b4335a7bb27d59e7920c7ce0dd62f961d78c",
+    "manifest_sha256": "4caca00b434b987d8060cb15334a14583d621a83647d0bfeb290dcaef3bab964",
+    "unrelated_processes_before": [],
+    "unrelated_processes_after": [],
+    "unrelated_processes_unchanged": true
+  },
+  "native": {
+    "pid": 9136,
+    "phase": "first",
+    "initial_documents": 0,
+    "background_control": true,
+    "normal_exit_requested": true,
+    "cleanup_errors": []
+  },
+  "resource_checks": [
+    {
+      "stage": "before_prepare",
+      "observed_utc": "2026-12-04T20:13:22.519112+00:00",
+      "mutex_free": true,
+      "solidworks_processes": []
+    },
+    {
+      "stage": "before_native_first",
+      "observed_utc": "2026-12-04T20:13:24.671185+00:00",
+      "mutex_free": true,
+      "solidworks_processes": []
+    }
+  ],
+  "all27_source_pins_unchanged_after_failure": true,
+  "terminal_solidworks_processes": [],
+  "controls": {
+    "before": {
+      "label": "before",
+      "units_code": 5,
+      "configuration": "Default",
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.034225857556210874,
+        -0.017878227577792664,
+        9.882160680038078
+      ],
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "after": {
+      "label": "after",
+      "units_code": 5,
+      "configuration": "Default",
+      "body_count": 1,
+      "volume_mm3": 881814.3482038013,
+      "center_of_mass_mm": [
+        0.03422585755620877,
+        -0.017878227577793622,
+        9.88216068003808
+      ],
+      "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+      "open_status": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "application_build": "34.4.1",
+    "pid": 9136
+  },
+  "hashes": {
+    "first-owner.json": {
+      "sha256": "2ee05feb9e6fab61ef09dbee9a9635549610a38a46d4d81e99ee82cbc4188f6f",
+      "size_bytes": 460
+    },
+    "first-native.json": {
+      "sha256": "dcb9e5a5133aabe16dbff25e00e1a2da13a639759ad361def418a82e362c56ac",
+      "size_bytes": 126
+    },
+    "first-controls.json": {
+      "sha256": "2f1ed244cda3390369e067fec63cca917cd21feb35d8df1ee5aa851b2ecd5536",
+      "size_bytes": 684
+    },
+    "SourceReceipt.json": {
+      "sha256": "9643eccf72599db9e73dc606fbe8b4335a7bb27d59e7920c7ce0dd62f961d78c",
+      "size_bytes": 5883
+    },
+    "ReferenceManifest.json": {
+      "sha256": "4caca00b434b987d8060cb15334a14583d621a83647d0bfeb290dcaef3bab964",
+      "size_bytes": 379
+    },
+    "FrozenExpectations.json": {
+      "sha256": "17777fdce647dcf240dc8122ddabe431e5687e16acd9d16f2823ae1e776fe0ea",
+      "size_bytes": 9018
+    }
+  },
+  "stdout_sha256": "c9645fef386bb0d416308c35fed5895c2e3cbfb6f5107d4c94df553f1490bd34",
+  "stderr_sha256": "e7c2ca786c67f233696d65893333646c9dab3fc1e52e0b9af8290d7b2226ed9e",
+  "native_capture_verified": false,
+  "fully_decoded_features": 0,
+  "diagnostic": "old source also failed normal exit; current environment/lifetime unresolved"
+}

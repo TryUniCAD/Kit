@@ -51,6 +51,19 @@ CATALOGUE_BRIDGE = "re/automation/ApplicationWorkers/CatalogueFusion.py"
 
 # only these reviewed helpers may participate in parameterized native authoring
 CATALOGUE_INPUTS = {
+    "re/automation/FeatureRecipeSpecs.json",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionCalls.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionSeed.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionHole.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionPatterns.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionTransforms.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionChamfer.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/BuildRecipe.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/ReadRecipe.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py",
     "re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py",
     "re/automation/CaptureTools/Catalogue/Fusion/FusionCases.py",
     "re/automation/CaptureTools/Catalogue/Fusion/FusionParams.py",

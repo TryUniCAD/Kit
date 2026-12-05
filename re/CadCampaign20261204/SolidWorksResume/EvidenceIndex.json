@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "task_id": "CadCampaign20261204",
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "files": {
+    "Batch1DecodeSummary.json": {
+      "sha256": "cecb3b61978c7bff670d2aa3ec4cfa55fd8877e186b5b6c8ec4b4ffb7fe939f4",
+      "size_bytes": 8012
+    },
+    "Batch1Verification.json": {
+      "sha256": "2b4f6b84349662f3c2c674cc973fb5afda5d7f96d4fa586c4fbe5b0ae66ff2f3",
+      "size_bytes": 84915
+    },
+    "Batch2DecodeSummary.json": {
+      "sha256": "6a6b00a3c12bcfa7595961be25e485d4c7eb6d86dad7668ce0ec11a9b7690458",
+      "size_bytes": 7977
+    },
+    "Batch2Verification.json": {
+      "sha256": "9ef952eec00f79ada23c352117b6c29587b9a5b92fa9e3dc56a521135a2fb648",
+      "size_bytes": 88693
+    },
+    "Batch3DecodeSummary.json": {
+      "sha256": "e73bee4c10b82d25e27295dbbcadfd3c9db2ad3a54fe524e61ef9903c5173514",
+      "size_bytes": 4652
+    },
+    "Batch3Verification.json": {
+      "sha256": "96e03dbdc2069741f9c72cb32973a4c649fd9e54a1afeb16c10740c38a8d9642",
+      "size_bytes": 45106
+    },
+    "Handoff.md": {
+      "sha256": "0443dbd8d7a5f38d14bb22550c73b22f475fe212a6b5fbed3485007332dede37",
+      "size_bytes": 4475
+    },
+    "HistoricalFailures.json": {
+      "sha256": "49784c8d033010463de13de537f34ec873b96654718648636ba37af599399b24",
+      "size_bytes": 1743
+    },
+    "HistoricalRefusalIndex.json": {
+      "sha256": "ed8ab8d40420f3bcdb10e927c91723c44962ae13e6594b165476913474e09102",
+      "size_bytes": 2086
+    },
+    "NativeAttemptInventory.json": {
+      "sha256": "cc7e6d87be0a579e0a38621a9f9555f445f90486ce8cc7aa8bb930d8d0aca91a",
+      "size_bytes": 1572
+    },
+    "ObserverMemoryRecovery.json": {
+      "sha256": "10c652a3201623e7e27f5fc5752068af35084cb8c88136e4a4cf607f34be2c0e",
+      "size_bytes": 1772
+    },
+    "Progress1622.json": {
+      "sha256": "89e9a968e94c9d74b404605f765dd5d3f1f59d9233c2621bab31e6ac2ca41a58",
+      "size_bytes": 1949
+    },
+    "Resume1615.json": {
+      "sha256": "102710839c29568cfdf1b35ce910518c44d108bf4871c302165944d6b6d21c1e",
+      "size_bytes": 739
+    },
+    "ResumeAttempt.json": {
+      "sha256": "ee88a42c55e8afc9241f50575704ac41716e9cfaa445bcedb42fd65ed182fb38",
+      "size_bytes": 2505
+    },
+    "SupportedRpcRetry.json": {
+      "sha256": "c4251e534a9ca990edcd7d800c15fc63993c463e450bec573289e85e0f249e1a",
+      "size_bytes": 4642
+    },
+    "TerminalState.json": {
+      "sha256": "0ac5b5e2116d87cec04099d367cddef74751b8ef4fc5fd2f38f486a370164d06",
+      "size_bytes": 22791
+    },
+    "UpToProfileRefusal.json": {
+      "sha256": "871620bfb5f643fd0a3e5c2a86f738e4f1e57806b2eb0e6cca85313ca2e87753",
+      "size_bytes": 1272
+    }
+  },
+  "private_raw_custody": "/private/tmp/KitSwResume20261204",
+  "private_raw_contents": [
+    "three complete native reports",
+    "28 CAD-only accepted archive bundles",
+    "28 immutable decoder result objects",
+    "terminal desktop readback and failed up-to measurements",
+    "independent archive/control verification scripts"
+  ],
+  "publication": "Sanitized receipts only; raw evidence remains private pending root packaging review",
+  "prohibited_vendor_software_exported": false
+}

@@ -1,0 +1,41 @@
+{
+  "old_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+  "new_revision": "a56f004f6bc805760d1886fa34819861062dfddc",
+  "old_pin_count": 27,
+  "new_pin_count": 28,
+  "added": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileRegionRead.cs",
+      "sha256": "eac09eab8d2cbc26c05bae70003399d7efc2e8feef577a81d7ccfaaeb24e7fe9",
+      "size_bytes": 5543
+    }
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceExpect.py",
+      "old_sha256": "d4f6d77c851b9496c54ebcc0563f14c3d03438535c3cc40b8753f0b49543150a",
+      "new_sha256": "3f0b6c018d3056de3cdc4476ff5336d7ffa90369ca047ddee5c99dd5912bad11"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.ps1",
+      "old_sha256": "a36e310581bd44867895545d3faa39e29b5982384c2b030f82e5a846ac64e14e",
+      "new_sha256": "9268b463ca09f74525162a1aa53f3b44902560f9a2119c0a7c5f3cf6c430075f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "old_sha256": "e54e36d9faa5d439c9806f8a8f044d2acc551ce981c9158aa7f3ad25f3c1a066",
+      "new_sha256": "218bb0781975a1f59c31d7e5498f5f545235d4da605779b8d9e0a3557be7ca5b"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceVerify.py",
+      "old_sha256": "a7d1f91412616403c22c224c4a1aa0cf17d651c6a0245ff1177119d4f3322d3c",
+      "new_sha256": "c15b4a6e87e5b342b7962223357e5cf24a2f07e1e3b40d5b07fa958a64507052"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceBuild.cs",
+      "old_sha256": "402f57cac359250d28e7cbdbad5251a30f6031cc970fb4c9494477da4e2bd516",
+      "new_sha256": "88575e3a1daa905c8acd929dc00bf78e6c8e09c750dd47888aea8faa828356d6"
+    }
+  ]
+}

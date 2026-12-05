@@ -12,7 +12,7 @@ from pathlib import Path
 
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
 from CaptureTools.Catalogue.SolidWorks.SolidPhaseFault import SolidPhaseFault
-from CaptureTools.Catalogue.SolidWorks.SolidRecovery import RPC_LOST, SHUTDOWN_TIMEOUT, SolidRecovery
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import ORACLE_BUSY, RPC_LOST, SHUTDOWN_TIMEOUT, SolidRecovery
 
 
 # a dedicated job bounds native descendants without touching other application sessions
@@ -70,7 +70,7 @@ def RunSolidPhase(CasePath, OutputPath, HostConfig, PhaseName, IsBatch=False):
                 Output.flush()
                 Errors.flush()
                 Fault = SolidPhaseFault(OutputPath, PhaseName, ExitCode)
-                if ExitCode in (RPC_LOST, SHUTDOWN_TIMEOUT):
+                if ExitCode in (RPC_LOST, SHUTDOWN_TIMEOUT, ORACLE_BUSY):
                     raise SolidRecovery(ExitCode, Fault)
                 raise Fault
         finally:

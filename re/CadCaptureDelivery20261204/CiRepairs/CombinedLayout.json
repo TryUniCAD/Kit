@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "capture_revision": "e2b8aabffaaea1502e187408da8370f407a90ddd",
+  "semantic_revision": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+  "native_calls": 0,
+  "scope": "seven capture-owned unique direct Verification notes only; semantic source and shared direct note unchanged",
+  "before_union_direct_files": 39,
+  "target_union_direct_files": 32,
+  "relocations": [
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/Verification/CollectorPinsCanOmitImports.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/Verification/Sources/CollectorPinsCanOmitImports.md",
+      "old_sha256": "fdc3aa7ce82c211b709042ff0d5c609d036d5795a86b3a558fca8c3e568f18b3",
+      "new_sha256": "f1a6dfef930ed436889a2bd6422ca579358da73635f94d2bae60442ec0622bee",
+      "content_changes": "relative links gain one parent component; excluded semantic evidence uses immutable companion links where applicable"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/Verification/GeneratedBytecodeIsNotAuthoredSource.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/Verification/Sources/GeneratedBytecodeIsNotAuthoredSource.md",
+      "old_sha256": "7483ad62ca1fbedb2cf48ac31a1867a703519bbc69768347c82befa49fbb5a42",
+      "new_sha256": "49e25a90f27355807f8a8a149928d7e0392113a237a13393168f114672b07301",
+      "content_changes": "relative links gain one parent component; excluded semantic evidence uses immutable companion links where applicable"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/Verification/FusionAnalyticExpectationsCanVaryByLibm.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/Verification/Fusion/FusionAnalyticExpectationsCanVaryByLibm.md",
+      "old_sha256": "7f58ccca93d37710417486c6879aba96541ea5d10bb1bb653b68a24a41536501",
+      "new_sha256": "7f58ccca93d37710417486c6879aba96541ea5d10bb1bb653b68a24a41536501",
+      "content_changes": "relative links gain one parent component; excluded semantic evidence uses immutable companion links where applicable"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/Verification/FusionEntityPropertyStringsCanBreakJson.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/Verification/Fusion/FusionEntityPropertyStringsCanBreakJson.md",
+      "old_sha256": "b955d6885ff480b2c3ddd097d28664f41ade452d945f126088a4ebfd498aa526",
+      "new_sha256": "b955d6885ff480b2c3ddd097d28664f41ade452d945f126088a4ebfd498aa526",
+      "content_changes": "relative links gain one parent component; excluded semantic evidence uses immutable companion links where applicable"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/Verification/FusionFaceSketchProfileOrder.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/Verification/Fusion/FusionFaceSketchProfileOrder.md",
+      "old_sha256": "f4c0f46e41a9bf018ddcb688b06c39a6c4c25c94d7c2008609f508658df9aec1",
+      "new_sha256": "f4c0f46e41a9bf018ddcb688b06c39a6c4c25c94d7c2008609f508658df9aec1",
+      "content_changes": "relative links gain one parent component; excluded semantic evidence uses immutable companion links where applicable"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/Verification/FusionNamedSeedDimensionsAreModelParameters.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/Verification/Fusion/FusionNamedSeedDimensionsAreModelParameters.md",
+      "old_sha256": "0d9e4d38dcdb91a7c1345685ea25a320ac68bed49f8cf33b18beb6c17bdda402",
+      "new_sha256": "b05d9420913090aab38bc4a090219e9ed9bf887fe902da570e3a33c30adfbb1e",
+      "content_changes": "relative links gain one parent component; excluded semantic evidence uses immutable companion links where applicable"
+    },
+    {
+      "old_path": "Documentation/Gotchas/Research/Workers/Verification/FusionScaleNamedInputExpression.md",
+      "new_path": "Documentation/Gotchas/Research/Workers/Verification/Fusion/FusionScaleNamedInputExpression.md",
+      "old_sha256": "826e1fbe98cbf50ea1da09e42438c8a995fd0c15ac233de3f0f757ed09ee69ba",
+      "new_sha256": "826e1fbe98cbf50ea1da09e42438c8a995fd0c15ac233de3f0f757ed09ee69ba",
+      "content_changes": "relative links gain one parent component; excluded semantic evidence uses immutable companion links where applicable"
+    }
+  ],
+  "maintained_document_inbound_links_updated": [
+    "Documentation/Changes/Research/Campaigns/FusionPatternSeedProfile.md",
+    "Documentation/Changes/Research/Campaigns/LargeFeatureCampaignPreflight.md",
+    "Documentation/Changes/Research/Campaigns/FusionScaleFactorBinding.md"
+  ],
+  "companion_semantic_links": [
+    {
+      "source": "Documentation/Gotchas/Research/Workers/Verification/Sources/GeneratedBytecodeIsNotAuthoredSource.md",
+      "target": "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/RootVerification/VerifyIntegrated365.py",
+      "revision": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+      "pr": 476
+    },
+    {
+      "source": "Documentation/Gotchas/Research/Workers/Verification/Sources/GeneratedBytecodeIsNotAuthoredSource.md",
+      "target": "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/RootVerification/IntegratedReport.json",
+      "revision": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+      "pr": 476
+    },
+    {
+      "source": "Documentation/Gotchas/Research/Workers/Verification/Fusion/FusionNamedSeedDimensionsAreModelParameters.md",
+      "target": "re/CadCampaign20261204/FusionOperations/DecodeOperations.py",
+      "revision": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+      "pr": 476
+    },
+    {
+      "source": "Documentation/Gotchas/Research/Workers/Verification/Fusion/FusionNamedSeedDimensionsAreModelParameters.md",
+      "target": "re/CadCampaign20261204/FusionOperations/Evidence/SemanticReport.json",
+      "revision": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+      "pr": 476
+    }
+  ],
+  "shared_file": {
+    "path": "Documentation/Gotchas/Research/Workers/Verification/FusionPinKeysUsePortableSeparators.md",
+    "sha256": "c862072b148500252ed97a0ccd41ec981c678ee984065e1addbc11662be82f57",
+    "matches_both_deliveries": true,
+    "modified": false
+  },
+  "historical_source_and_evidence_indices_modified": false,
+  "planning_modified_by_this_stage": false,
+  "validation": {
+    "combined_full_path_policy": "passed unchanged CheckPathPolicy against complete NUL-delimited Git path union with seven exact capture renames",
+    "before_union_path_count": 23444,
+    "after_union_path_count": 23445,
+    "before_verification_direct": 39,
+    "after_verification_direct": 32,
+    "policy_findings": 0,
+    "path_roster_sha256": "af0a03e35904ca7b199ec30db70dad04ccaf1ee4d261a5a4bcc93dfc968cb803",
+    "relative_links_checked": 7,
+    "relative_links_missing": 0,
+    "companion_link_targets_verified_in_semantic_tree": 4,
+    "relative_link_details": [
+      {
+        "source": "Documentation/Gotchas/Research/Workers/Verification/Sources/CollectorPinsCanOmitImports.md",
+        "target": "../../../../../../re/CadCampaign20261204/CollectorDependencyAudit.json",
+        "exists": true
+      },
+      {
+        "source": "Documentation/Changes/Research/Campaigns/FusionPatternSeedProfile.md",
+        "target": "../../../Gotchas/Research/Workers/Verification/Fusion/FusionFaceSketchProfileOrder.md",
+        "exists": true
+      },
+      {
+        "source": "Documentation/Changes/Research/Campaigns/LargeFeatureCampaignPreflight.md",
+        "target": "../../../../re/CadCampaign20261204/ScopeMatrix.json",
+        "exists": true
+      },
+      {
+        "source": "Documentation/Changes/Research/Campaigns/LargeFeatureCampaignPreflight.md",
+        "target": "../../../../re/CadCampaign20261204/Task.json",
+        "exists": true
+      },
+      {
+        "source": "Documentation/Changes/Research/Campaigns/LargeFeatureCampaignPreflight.md",
+        "target": "../../../Gotchas/Research/Workers/Verification/Sources/CollectorPinsCanOmitImports.md",
+        "exists": true
+      },
+      {
+        "source": "Documentation/Changes/Research/Campaigns/LargeFeatureCampaignPreflight.md",
+        "target": "../../../../re/CadCampaign20261204/README.md",
+        "exists": true
+      },
+      {
+        "source": "Documentation/Changes/Research/Campaigns/FusionScaleFactorBinding.md",
+        "target": "../../../Gotchas/Research/Workers/Verification/Fusion/FusionScaleNamedInputExpression.md",
+        "exists": true
+      }
+    ],
+    "collector_dependency_audit": "target exists in working tree under separately owned planning/orchestration stage; absent from both earlier accepted Git path rosters",
+    "native_calls": 0
+  }
+}

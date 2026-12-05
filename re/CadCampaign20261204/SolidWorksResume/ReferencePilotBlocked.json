@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-04T16:58:00.473225+00:00",
+  "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+  "scope": "plane-offset discovery case0",
+  "status": "waiting_application",
+  "oracle_mutex_free": false,
+  "native_calls": 0,
+  "phases_launched": [],
+  "reason": "Shared oracle mutex occupied at desktop preflight; no native launch",
+  "historical_capture_ledgers_modified": false
+}

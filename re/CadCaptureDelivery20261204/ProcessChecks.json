@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "base_revision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "source_state": "uncommitted integrated candidate",
+  "native_calls": 0,
+  "checks": [
+    {
+      "name": "InitialSmoke",
+      "tests": 59,
+      "failures": 2,
+      "errors": 0,
+      "seconds": 30.548,
+      "artifact_sha256": "8819d423c0dab703d6db3864f0e526548ad4315050c881d1b43e451df396fc00",
+      "artifact": "/private/tmp/KitCaptureDeliverySmoke20261204.xml"
+    },
+    {
+      "name": "ControllerRecovery",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 27.951,
+      "artifact_sha256": "edb586ce711317916e2a96bf7c611ee786ace384f8c2d40b35b279ddf7c6ad47",
+      "artifact": "/private/tmp/KitCaptureDeliveryRecovery20261204.xml"
+    },
+    {
+      "name": "UncommittedReferenceGuard",
+      "tests": 4,
+      "failures": 3,
+      "errors": 0,
+      "seconds": 0.478,
+      "artifact_sha256": "c710fc5d844e8fb487a9fee9b516e8af25ce80c3e7fd23a053b424017c2df7ae",
+      "artifact": "/private/tmp/KitCaptureDeliveryReferenceGuard20261204.xml"
+    },
+    {
+      "name": "FusionCampaignProcess",
+      "scenarios": 8,
+      "all_passed": true,
+      "native_calls": 0,
+      "model_calls": 0,
+      "report_sha256": "f4a0a1ab396a9daf674dabf16d9d7f3516638493e6a2cc8df3ebbe378652deae",
+      "source_custody": "base HEAD reported by existing driver; actual working source hashes are in AcceptedPaths.json"
+    }
+  ],
+  "interpretation": {
+    "InitialSmoke": "57 passed; 2 process checks failed before runner release because sandbox process identity was unavailable",
+    "ControllerRecovery": "3 passed with authorized local process access; no CAD/native or remote calls",
+    "UncommittedReferenceGuard": "1 passed; 3 failed because correct source pins reject uncommitted ProfileRegionRead against base HEAD; rerun after root candidate commit",
+    "FusionCampaignProcess": "8 scenarios passed, 15 prepared samples across 8 bindings; no native imports or CAD calls"
+  },
+  "remaining_required_checks": [
+    "reference canonical 4 against committed candidate",
+    "combined CSharp/PowerShell compile-only if PC source staging explicitly approved"
+  ],
+  "additional_checks": {
+    "Black": "7 changed capture/ref process-test source files unchanged",
+    "Prettier": "2 new maintained Markdown pages passed",
+    "git_diff_check": "passed",
+    "CheckBinaries": "tracked base/candidate history passed; untracked partition reviewed by explicit path inventory",
+    "compileall": "Fusion/Reference/SolidAttemptBudget research source compiled to Python bytecode; no API imports/CAD"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "syntax_valid": true,
+  "parser": "5.1.26100.9818",
+  "success_only_gc_calls": 0,
+  "finally_gc_calls": [
+    "Collect",
+    "WaitForPendingFinalizers",
+    "Collect",
+    "WaitForPendingFinalizers"
+  ],
+  "gc_before_original_exit_wait": true,
+  "original_failure_retained": true,
+  "completion_and_error_recorded": true,
+  "native_calls": 0,
+  "source_sha256": "9268b463ca09f74525162a1aa53f3b44902560f9a2119c0a7c5f3cf6c430075f",
+  "scope": "Real PowerShell parser audit; no native cleanup behavior established"
+}

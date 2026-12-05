@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "task_id": "CadCampaignReferenceBuilders",
+  "parent_task": "CadCampaign20261204",
+  "status": "in_progress",
+  "owner": "jdharcourt",
+  "runner": "OpenAI",
+  "agent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0 gpt-6.1-sol high",
+  "source_revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
+  "branch": "feat/cad-campaign-reference-builders-20261204",
+  "delivery_pr": null,
+  "native_resource": "root exclusively; no native launch permitted here",
+  "project_sync": {
+    "status": "root verified native In Progress",
+    "item_id": "PVTI_lADOFJcHKs4BtfoKzhObYi0",
+    "assignee": "jdharcourt",
+    "evidence": "root ChildClaims.json receipt read 2026-12-04",
+    "bounded_dependencies": "A14; offline implementation only; native seed/profile/reference prerequisite measurement pending"
+  },
+  "dependencies": [
+    "sw:family:document",
+    "sw:family:selection",
+    "sw:family:reference"
+  ],
+  "scopes": [
+    {
+      "id": "sw:family:reference:reference-plane",
+      "recipe": "ref-plane-three-points",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "bounded_discovery_verified",
+      "decode": "deterministic_unresolved",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified",
+      "capture_cases": 3,
+      "capture_archives": 9,
+      "capture_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+      "capture_evidence": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "id": "sw:family:reference:reference-axis",
+      "recipe": "ref-axis",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "bounded_discovery_verified",
+      "decode": "deterministic_unresolved",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified",
+      "capture_cases": 3,
+      "capture_archives": 9,
+      "capture_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+      "capture_evidence": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "id": "sw:family:reference:reference-point",
+      "recipe": "ref-point",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "bounded_discovery_verified",
+      "decode": "deterministic_unresolved",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified",
+      "capture_cases": 3,
+      "capture_archives": 9,
+      "capture_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+      "capture_evidence": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "id": "sw:family:reference:coordinate-system",
+      "recipe": "ref-csys",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "native_captured_independent_basis_refused",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified",
+      "capture_cases": 3,
+      "capture_evidence": "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json",
+      "repair_revision": "017d714975000a2602dd724942d94bc57c4489c2"
+    },
+    {
+      "id": "sw:family:reference:center-of-mass-reference",
+      "recipe": "ref-com",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "first_phase_interface_failure_owned_cleanup_forced",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified",
+      "capture_evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "repair_revision": "a56f004f6bc805760d1886fa34819861062dfddc"
+    },
+    {
+      "id": "sw:family:reference:bounding-box",
+      "recipe": "ref-bounding-box",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    },
+    {
+      "id": "sw:family:reference:mate-reference",
+      "recipe": "ref-mate-reference",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    },
+    {
+      "id": "sw:family:planes:coincident-plane",
+      "recipe": "plane-coincident",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    },
+    {
+      "id": "sw:family:planes:offset-plane",
+      "recipe": "plane-offset",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "pilot_verified",
+      "decode": "unverified",
+      "semantics": "active_typed_owner_grammar_prerequisite",
+      "write": "unclaimed",
+      "native": "unverified",
+      "capture_cases": 1,
+      "capture_archives": 3,
+      "capture_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+      "capture_evidence": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "id": "sw:family:planes:mid-plane",
+      "recipe": "plane-mid",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    },
+    {
+      "id": "sw:family:planes:angled-plane",
+      "recipe": "plane-angle",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    },
+    {
+      "id": "sw:family:planes:parallel-plane",
+      "recipe": "plane-parallel",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    },
+    {
+      "id": "sw:family:planes:perpendicular-plane",
+      "recipe": "plane-perpendicular",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    },
+    {
+      "id": "sw:family:planes:tangent-plane",
+      "recipe": "plane-tangent",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    },
+    {
+      "id": "sw:family:planes:projected-plane",
+      "recipe": "plane-projected",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    },
+    {
+      "id": "sw:family:planes:view-parallel-plane",
+      "recipe": "plane-view",
+      "prior_child_owners": [],
+      "broader_owners_retained": [
+        "A04",
+        "A12",
+        "SwarmSolidworksClosure"
+      ],
+      "capture": "unverified",
+      "decode": "unverified",
+      "semantics": "unverified",
+      "write": "unclaimed",
+      "native": "unverified"
+    }
+  ],
+  "bounded_scope": "API corpus builders, independent expectations, strict measured readback verifier, native driving edit/restore/fresh reopen request, process verification; no production writer or completed decoding claim",
+  "exit": "source-pinned native compile and control-backed captures; deterministic decoder artifacts and receipts; independently checked readback, edits/restoration and fresh archive reopen for all implemented bounded domains; current revision evidence",
+  "publication_boundary": "no PR before decoded data is available; retain commits for root",
+  "stopping_conditions": [
+    "every CAD success criterion passes",
+    "end of available context"
+  ],
+  "evidence": [
+    {
+      "kind": "process integration",
+      "revision": "8cc8aa88e",
+      "command": "uv run --locked --no-sync pytest -q tests/Research/Inference/Authoring/Reference",
+      "result": "4 passed in 2.07s",
+      "runtime": "CPython 3.14.6; locked pytest 9.1.1 minimal development extra",
+      "native_executed": false
+    }
+  ],
+  "remaining": "Complete source-bound reference semantics, remaining native discovery and controlled lifecycle recovery, same-family holdouts and output acceptance remain open; no PR before complete selected scope/decoded data",
+  "root_integration": {
+    "branch": "feat/cad-decoding-campaign-20261204-1144",
+    "owner": "jdharcourt",
+    "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+    "status": "in_progress",
+    "delivery_pr": null,
+    "coordinate_system": "native endpoint-set selection preserved downward Z edge; root fixing explicit orientation without changing independent requested basis",
+    "native_resource": "compile-only and one controlled failure-path finalization diagnostic authorized on accepted a56; native continuation conditional on normal owned exit and all fresh resource/source gates",
+    "evidence": "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json",
+    "accepted_exception_finalization_revision": "a56f004f6bc805760d1886fa34819861062dfddc"
+  }
+}
