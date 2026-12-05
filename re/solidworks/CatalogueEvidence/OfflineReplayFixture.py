@@ -12,21 +12,19 @@ from Artifacts import Artifacts
 from Records import digest
 
 
-def fixture(directory, mode):
+def capture(directory, mode, name, store):
     source = ROOT / "re/automation/PairedCaptures/P03/solidworks-db1390476325"
-    name = "P03-solidworks-baseline-a.SLDPRT"
     evidence = json.loads((source / "receipt.json").read_bytes())
     original = next(row for row in evidence["native_files"] if row["file"] == name)
     member = {key: original[key] for key in ("sha256", "size_bytes")}
-    case = {"recipe": "P03", "fixture": "P03 native capture"}
+    case = {"recipe": "P03", "fixture": name}
     identity = "solidworks:" + digest(case)[:16]
     application = "solidworks"
-    store = Artifacts(directory / "Store")
     payload = io.BytesIO()
     with ZipFile(payload, "w") as archive:
         archive.writestr(name, (source / name).read_bytes())
     bundle_raw = payload.getvalue()
-    bundle = directory / "Bundle.zip"
+    bundle = directory / (name + ".zip")
     bundle.write_bytes(bundle_raw)
     bundle_pin = store.put_file(bundle)
     measurements = json.loads((source / "measurements.json").read_bytes())
@@ -38,11 +36,11 @@ def fixture(directory, mode):
         "archives": [original],
         "measurements": {"observations": {"reopened_files": {name: reopened}}},
     }
-    report_path = directory / "Report.json"
+    report_path = directory / (name + ".json")
     report_path.write_text(json.dumps(report), encoding="utf-8")
     report_pin = store.put_file(report_path)
     capture = {
-        "id": "capture",
+        "id": "capture:" + identity,
         "kind": "capture.catalogue.solidworks",
         "state": "completed",
         "attempts": 1,
@@ -77,14 +75,25 @@ def fixture(directory, mode):
         "tool_version": execution["tool_version"], "rule_version": execution["rule_version"],
         "snapshot": {"definition_hash": execution["definition_sha256"], "inputs": {}},
     })
-    decode = {"id": "decode", "kind": "catalogue.decode", "state": "queued"}
+    decode = {"id": "decode:" + identity, "kind": "catalogue.decode", "state": "queued"}
+    sample = {"native_verified": True, "status": "decode_unresolved", "jobs": [capture, decode]}
+    setup = {"sample": identity, "bundle": str(store.path(bundle_pin)),
+             "receipt": str(store.path(capture["receipt"])), "member": member}
+    return identity, sample, setup
+
+
+def fixture(directory, mode, grouped=False):
+    store = Artifacts(directory / "Store")
+    base = "P03-solidworks-baseline-a.SLDPRT"
+    names = [base, "P03-solidworks-edit-depth_mm-12.SLDPRT"] if grouped else [base]
+    samples = [capture(directory, mode, name, store) for name in names]
     result = {
-        "schema_version": 1, "plan_sha256": digest(case),
-        "samples": {identity: {"native_verified": True, "jobs": [capture, decode]}},
+        "schema_version": 1, "plan_sha256": digest(names), "status": "coverage_incomplete",
+        "samples": {identity: sample for identity, sample, _ in samples},
     }
     (directory / "CatalogueResult.json").write_text(json.dumps(result), encoding="utf-8")
-    print(json.dumps({"sample": identity, "bundle": str(store.path(bundle_pin)), "receipt": str(store.path(capture["receipt"])), "member": member}))
+    print(json.dumps([setup for _, _, setup in samples] if grouped else samples[0][2]))
 
 
 if __name__ == "__main__":
-    fixture(Path(sys.argv[1]), sys.argv[2])
+    fixture(Path(sys.argv[1]), sys.argv[2], grouped="--grouped" in sys.argv[3:])

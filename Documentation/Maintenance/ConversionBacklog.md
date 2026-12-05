@@ -1,5 +1,11 @@
 # Conversion completion backlog
 
+Codex owns [A10-CatalogueGapReplay](../Reference/Research/AutomationSteps.md#a10-cataloguegapreplay) on `feat/solidworks-codex-gap-replay`.
+The active scope groups SOLIDWORKS reader gaps, requests opt-in Codex proposals and replays retained files before further native work.
+Delivery is [PR #522](https://github.com/TryUniCAD/Kit/pull/522).
+It depends on the catalogue programme, sealed replay receipts and the pinned offline codec qualification image.
+Exit requires grouped requests, saved-file comparison and durable resume evidence for the delivered revision.
+
 `A08c-SolidWorksOpenRetry` is checking in the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 It adds bounded native startup recovery and stage measurements to the continuous capture dependency in PR #288.
 

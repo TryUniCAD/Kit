@@ -120,7 +120,7 @@ def previous_samples(store, job, capture_digest, bundle_digest, report_digest):
     return {"receipt_sha256": job["receipt"], "result_sha256": job["result"], **execution}, samples
 
 
-def replay_case(case, store_directory, output):
+def capture_inputs(case, store_directory):
     identity, capture_job, decode_job = case
     store = Artifacts(store_directory, create=False)
     accepted, records = completed_result(store, capture_job)
@@ -148,6 +148,12 @@ def replay_case(case, store_directory, output):
         set(old) != set(sources) or any(row["source_sha256"] != bindings[name]["source_sha256"] for name, row in old.items())
     ):
         raise ValueError(f"previous decoder result has a different archive roster for {identity}")
+    return records["execution"]["tool_version"], pins, role, sources, bindings, previous, old
+
+
+def replay_case(case, store_directory, output):
+    identity, capture_job, decode_job = case
+    capture_revision, pins, role, sources, bindings, previous, old = capture_inputs(case, store_directory)
     folder_name = identity.split(":")[1]
     folder = output / folder_name
     folder.mkdir(mode=0o700)
@@ -178,7 +184,7 @@ def replay_case(case, store_directory, output):
         "sample": identity,
         "capture_receipt_sha256": capture_job["receipt"],
         "capture_result_sha256": capture_job["result"],
-        "capture_revision": records["execution"]["tool_version"],
+        "capture_revision": capture_revision,
         "native_report_sha256": pins["report"]["sha256"],
         "archive_bundle_sha256": pins[role]["sha256"],
         "previous_decoder": previous,

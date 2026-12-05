@@ -413,6 +413,58 @@ Use a fresh native run for changed writer bytes or when there are no correspondi
 
 See the [offline replay change](../Changes/Research/Readers/Catalogue/CatalogueOfflineReplay.md).
 
+## Request Codex repairs for saved SOLIDWORKS cases
+
+Enable the optional repair step when running the SOLIDWORKS catalogue research programme.
+Use a trusted checkout, an authenticated Codex CLI, and Docker with a locally installed qualification image.
+The image needs Python and the SDK runtime dependencies.
+Use the immutable image ID. See [qualification image requirements](../Gotchas/Ci/Dependencies/CodecQualificationRuntime.md).
+
+Create a JSON profile with four fields.
+Use `image` for the immutable image ID and `modules` for the tracked SOLIDWORKS adapter files Codex can change.
+Use `guidance` for approved format evidence and `max_calls` for the permitted number of Codex requests.
+Include only guidance and source modules that you can send to the provider.
+To reuse the profile for new catalogue runs, set the SOLIDWORKS preset option
+`--codex-repair` to its absolute path. The programme saves the profile with its run plan.
+
+Choose a new output directory outside the research checkout.
+Start a catalogue programme with the profile.
+
+```sh
+kit run --root CHECKOUT solidworks --directory NEW_RUN --codex-repair PROFILE.json
+```
+
+For retained cases, keep `CatalogueResult.json` alongside its original `Store` directory.
+Choose an unused output path outside the original catalogue directory and research checkout.
+Run the same repair step without starting SOLIDWORKS.
+
+```sh
+kit run --root CHECKOUT solidworks --codex-repair PROFILE.json \
+  --repair-saved OLD/Catalogue/CatalogueResult.json --directory NEW_REPAIR
+```
+
+Review the group records, proposed patches, and saved-file replay results.
+For a programme, find these under `CodexRepair` in the output directory.
+For a retained run, find these in the selected output directory.
+Use the replay result to decide whether to pursue a candidate or collect an independent measurement.
+Keep the original catalogue result and the proposal records for investigation.
+
+Resume a programme with its existing directory and `--resume`.
+For a retained run, repeat its command with the same profile, result and output directory, and add `--resume`.
+The repair step reuses recorded proposals.
+A failed request, an interrupted request without a response, or an exhausted call budget blocks further native batches.
+To extend the cumulative call budget, increase only `max_calls` and supply the profile again with `--resume`.
+An increased budget also permits a fresh attempt for a group with a recorded provider failure. A reservation with no recorded response stays blocked to prevent a duplicate charge.
+When the Docker runtime or pinned image is unavailable, the repair report records the blocker before any provider request.
+A recorded refutation or a request for more evidence allows unrelated pending batches to continue.
+The programme remains blocked when all queued work finishes and coverage remains unresolved.
+
+Apply a candidate only through the normal codec review and qualification workflow.
+This procedure applies to captured catalogue cases.
+The source-depth desktop benchmark uses its own execution path.
+
+See the [grouped repair change](../Changes/Research/Readers/Catalogue/CatalogueCodexGapReplay.md).
+
 ## If the command fails
 
 | Symptom                              | Action and stop condition                                                                      |

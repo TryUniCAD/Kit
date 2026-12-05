@@ -1798,3 +1798,16 @@ Exit: clean explicitly rooted installed CLI source, planning/holdout safety, str
 Evidence: executed source `4c227cb0796aa022902766aead8187e03cbe72da`; installed CLI28.3657s; twelve planning checks53.14s; full controller proof178.1993s retains five archives/290 unresolved issues and original hashes/nondecode counts.
 Historical45/427, D trial source and old plans remain immutable. No settled62 cases repeat, promotion or native/conversion acceptance is claimed.
 [Change entry](../../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md).
+
+## A10-CatalogueGapReplay
+
+Codex owns this active scope on `feat/solidworks-codex-gap-replay`.
+Group unresolved SOLIDWORKS reader findings for an explicitly enabled Codex repair request.
+Replay the resulting candidate on the corresponding retained files before another native batch.
+Dependencies are the catalogue programme, sealed capture and decoder receipts, and the pinned offline codec qualification image.
+No native host reservation is assigned.
+
+Delivery is [PR #522](https://github.com/TryUniCAD/Kit/pull/522).
+Exit requires process evidence of grouped requests, saved-file replay, durable resume and native admission order.
+The current delivery revision must pass applicable CI and configured review.
+See the [change entry](../../Changes/Research/Readers/Catalogue/CatalogueCodexGapReplay.md) and [project claim](https://github.com/orgs/TryUniCAD/projects/1).

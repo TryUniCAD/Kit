@@ -1,0 +1,184 @@
+import difflib
+import json
+import os
+import re
+import subprocess
+from time import monotonic
+
+from CatalogueReplay import json_bytes, pinned_file, sha256
+from CodecPatch import git
+from CodecPromotion.Candidate import propose, replacements
+from CodecPromotion.Contract import relative
+from CodexAdvice.AdviceOptions import AdviceOptions
+from CodexAdvice.ProviderEnv import provider_env
+from GapRepair.Groups import collect, public_finding
+from GapRepair.Offline import verify_group
+from InferenceInputs import parse_metadata, read_file
+from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
+from Sessions import write_private
+from Supervisor import lock
+
+
+def read_profile(path):
+    profile = parse_metadata(read_file(path, 64 * 1024))
+    return validate_profile(profile)
+
+
+def validate_profile(profile):
+    if set(profile) != {"image", "modules", "guidance", "max_calls"}:
+        raise ValueError("repair profile requires image, modules, guidance and max_calls")
+    if not isinstance(profile["image"], str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", profile["image"]):
+        raise ValueError("pin a local qualification image by ID")
+    modules = profile["modules"]
+    if (not isinstance(modules, list) or not 1 <= len(modules) <= 12 or
+            not all(isinstance(module, str) for module in modules) or len(set(modules)) != len(modules)):
+        raise ValueError("specify one to twelve distinct repair modules")
+    for path in modules:
+        if not relative(path).startswith("src/convert/adapters/solidworks/") or not path.endswith(".py"):
+            raise ValueError("repair modules must be tracked SOLIDWORKS adapter sources")
+    if not isinstance(profile["guidance"], str) or not 1 <= len(profile["guidance"]) <= 3200:
+        raise ValueError("supply bounded approved format guidance")
+    if type(profile["max_calls"]) is not int or not 1 <= profile["max_calls"] <= 100:
+        raise ValueError("max_calls must be between 1 and 100")
+    return profile
+
+
+def approved_sources(root, base, profile):
+    originals = {}
+    for module in profile["modules"]:
+        blob = f"{base}:{module}"
+        if int(git(root, "cat-file", "-s", blob, stdout=subprocess.PIPE).stdout) > 128 * 1024:
+            raise ValueError("codec module exceeds 128 KiB")
+        data = git(root, "cat-file", "blob", blob, stdout=subprocess.PIPE).stdout
+        if len(data) > 128 * 1024:
+            raise ValueError("codec module exceeds 128 KiB")
+        originals[module] = data.decode("utf-8")
+    if sum(len(source.encode()) for source in originals.values()) > 240 * 1024:
+        raise ValueError("approved source context exceeds 240 KiB")
+    return originals
+
+
+def candidate(originals, group, profile, folder):
+    options = AdviceOptions("codex", "login", "gpt-6.2-sol", 1)
+    answer = propose(public_finding(group["rule"], group["cases"]), profile["guidance"], originals,
+                     environment=provider_env(options))
+    if answer == originals:
+        return {"status": "needs_evidence"}
+    sources = replacements(answer, originals)
+    patch = "".join(line for path, source in sources.items() for line in difflib.unified_diff(
+        originals[path].splitlines(keepends=True), source.splitlines(keepends=True),
+        fromfile="a/" + path, tofile="b/" + path))
+    with (folder / "Candidate.patch").open("xb") as output:
+        output.write(patch.encode())
+    return {"status": "candidate", "sources": sources}
+
+
+def process(root, catalogue, report_hash, profile, directory, base, stop, *, store=None):
+    validate_profile(profile)
+    directory = CheckComponents(directory)
+    directory.mkdir(mode=0o700, exist_ok=True)
+    descriptor = lock(CheckComponents(directory / "Repair.lock"))
+    try:
+        return run_locked(root, catalogue, report_hash, profile, directory, base, stop,
+                          catalogue.parent / "Store" if store is None else store)
+    finally:
+        os.close(descriptor)
+
+
+def run_locked(root, catalogue, report_hash, profile, directory, base, stop, store):
+    report = parse_metadata(pinned_file(catalogue, report_hash))
+    if report.get("samples"):
+        from CatalogueReplay import decoder_identity
+        reader = sha256(json_bytes(decoder_identity()))
+    else:
+        reader = base
+    groups, cases = collect(report, store, directory / "Grouping" / reader)
+    scope = CheckComponents(directory / sha256(json_bytes([base, {k: v for k, v in profile.items() if k != "max_calls"}])))
+    scope.mkdir(mode=0o700, exist_ok=True)
+    counts = {}
+    originals = approved_sources(root, base, profile) if groups else {}
+    runtime = None
+    provider_failed = False
+    calls = sum(1 for pattern in ("*/Request.json", "*/Retry-*/Request.json") for _ in scope.glob(pattern))
+    priority = {"native_source_comparison_mismatch": 0, "uninterpreted_native_code": 1,
+                "missing_feature_definition": 2, "reader_refusal": 2,
+                "native_only_record": 4, "retained_bytes_are_not_portable_semantics": 5}
+    ordered = sorted(groups.items(), key=lambda item: (
+        priority.get(item[1]["rule"]["reason"], 3), -len(item[1]["cases"]), item[0]))
+    for key, group in ordered:
+        if stop():
+            raise InterruptedError("repair paused before the next rule")
+        folder = CheckComponents(scope / key)
+        folder.mkdir(mode=0o700, exist_ok=True)
+        # Whole-document acceptance gates have no decoder field to repair.
+        write_private(folder / "Group.json", group)
+        if not group["rule"]["field"] and group["rule"]["reason"] != "reader_refusal":
+            counts[key] = "requires_independent_evidence"
+            continue
+        retries = sorted(folder.glob("Retry-*/Request.json"))
+        attempt = CheckComponents(retries[-1].parent if retries else folder)
+        response = CheckComponents(attempt / "Proposal.json")
+        if response.exists() and parse_metadata(read_file(response, 2 * 1024 * 1024)).get("status") == "provider_failed":
+            reserved = parse_metadata(read_file(attempt / "Request.json", 65536))
+            if profile["max_calls"] > reserved.get("max_calls", profile["max_calls"]) and calls < profile["max_calls"]:
+                attempt = CheckComponents(folder / f"Retry-{calls + 1:03}")
+                attempt.mkdir(mode=0o700, exist_ok=True)
+                response = attempt / "Proposal.json"
+        if not response.exists():
+            request = CheckComponents(attempt / "Request.json")
+            if request.exists():
+                counts[key] = "interrupted_provider_request"
+                continue
+            if provider_failed:
+                counts[key] = "provider_unavailable"
+                continue
+            if calls >= profile["max_calls"]:
+                counts[key] = "call_budget_exhausted"
+                continue
+            if runtime is None:
+                try:
+                    image = subprocess.check_output(
+                        ["docker", "image", "inspect", "--format", "{{.Id}}", profile["image"]],
+                        text=True, timeout=30,
+                    ).strip()
+                    runtime = "ready" if image == profile["image"] else "image_mismatch"
+                except (OSError, subprocess.SubprocessError):
+                    runtime = "offline_runtime_unavailable"
+            if runtime != "ready":
+                counts[key] = runtime
+                continue
+            write_private(request, {"base": base, "rule": key, "catalogue_sha256": report_hash,
+                                    "max_calls": profile["max_calls"]})
+            calls += 1
+            started = monotonic()
+            try:
+                proposal = candidate(originals, group, profile, attempt)
+            except (OSError, ValueError, SyntaxError, subprocess.SubprocessError) as error:
+                proposal = {"status": "provider_failed", "error": str(error)[:2048]}
+            proposal["elapsed_seconds"] = round(monotonic() - started, 3)
+            write_private(response, proposal)
+        proposal = parse_metadata(read_file(response, 2 * 1024 * 1024))
+        status = proposal["status"]
+        if status not in {"candidate", "needs_evidence", "provider_failed"}:
+            raise ValueError("unrecognized saved proposal state")
+        if status == "provider_failed":
+            provider_failed = True
+        if status == "candidate":
+            sources = replacements(proposal["sources"], originals)
+            seal = sha256(json_bytes([reader, group, proposal, report_hash]))
+            receipt = CheckComponents(folder / ("Offline-" + seal + ".json"))
+            if not receipt.exists():
+                result = verify_group(key, group, cases, store, sources, profile["image"], base, stop)
+                write_private(receipt, result)
+            status = json.loads(receipt.read_bytes())["status"]
+            if status not in {"offline_candidate", "needs_evidence", "refuted"}:
+                raise ValueError("unrecognized saved offline replay status")
+        counts[key] = status
+    result = {"catalogue_sha256": report_hash, "groups": counts, "reserved_calls": calls,
+              "native_acceptance": "not_established",
+              "offline_finished": not any(status in {"provider_failed", "provider_unavailable", "offline_runtime_unavailable",
+                  "image_mismatch", "call_budget_exhausted",
+                  "interrupted_provider_request"} for status in counts.values())}
+    pinned_file(catalogue, report_hash)
+    write_private(directory / "Result.json", result)
+    return result

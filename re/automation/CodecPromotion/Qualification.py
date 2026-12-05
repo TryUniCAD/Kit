@@ -15,9 +15,8 @@ from uuid import uuid4
 from CodecPromotion.Contract import matches
 
 
-def observe(tree, sample, contract, case, image, reference):
+def run_probe(tree, sample, image, reference, probe, arguments, limit):
     name = "kit-codec-" + uuid4().hex
-    probe = Path(__file__).with_name("Probe.py").resolve()
     source = "/input" + sample.suffix
     argv = [
         "docker", "run", "--rm", "--pull=never", "--name", name, "--network=none",
@@ -28,19 +27,25 @@ def observe(tree, sample, contract, case, image, reference):
         "--volume", f"{reference}:/reference:ro", "--env", "KIT_CODEC_REFERENCE=/reference",
         "--volume", f"{tree}:/kit:ro", "--volume", f"{sample}:{source}:ro",
         "--volume", f"{probe}:/probe.py:ro", "--entrypoint", "python", image,
-        "/probe.py", source, contract["mode"], contract["target_suffix"], json.dumps(list(case["expect"])),
+        "/probe.py", source, *arguments,
     ]
     with subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
         timer = Timer(120, process.kill)
         timer.start()
         try:
-            output = process.stdout.read(65537)
-            if len(output) > 65536:
-                raise ValueError("qualification response exceeds 64 KiB")
+            output = process.stdout.read(limit + 1)
+            if len(output) > limit:
+                raise ValueError("qualification response exceeds its byte limit")
             if process.wait(timeout=120):
                 raise ValueError("qualification container failed")
         finally:
             timer.cancel()
             process.kill()
             subprocess.run(["docker", "rm", "-f", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+    return output
+
+
+def observe(tree, sample, contract, case, image, reference):
+    args = [contract["mode"], contract["target_suffix"], json.dumps(list(case["expect"]))]
+    output = run_probe(tree, sample, image, reference, Path(__file__).with_name("Probe.py").resolve(), args, 65536)
     return matches(json.loads(output), case["expect"].values())
