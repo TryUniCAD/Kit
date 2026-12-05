@@ -242,13 +242,20 @@ def finalize_trials(trials, report, wave, points, original, *, began, verify_sec
 def campaign_timings(summary):
     trials = [r for r in summary["trials"] if r["status"] != "incomplete"]
     waves = [w for w in summary["waves"] if w.get("verification_complete", True)]
-    passed = sum(trial["status"] == "passed" for trial in trials)
+    passed_times = [trial["campaign_elapsed_seconds"] for trial in trials if trial["status"] == "passed"]
+    reopened_times = [
+        row["campaign_elapsed_seconds"]
+        for wave in summary["waves"] for row in wave.get("provisional_native_reopens", [])
+    ]
     elapsed = summary["elapsed_seconds"]
     return {
         "attempted_trials": len(summary["trials"]),
         "completed_trials": len(trials),
-        "passed_trials": passed,
-        "verified_trials_per_hour": 3600 * passed / elapsed if elapsed > 0 else None,
+        "passed_trials": len(passed_times),
+        "verified_trials_per_hour": 3600 * len(passed_times) / elapsed if elapsed > 0 else None,
+        "first_provisional_native_reopen_seconds": min(reopened_times, default=None),
+        "first_passed_trial_seconds": min(passed_times, default=None),
+        "slowest_passed_trial_seconds": max(passed_times, default=None),
         "median_trial_seconds": (
             {
                 name: median(trial[name] for trial in trials)
@@ -302,17 +309,17 @@ def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, sch
         )
         return report, started, time.monotonic()
 
+    roles = ("native", "native_edit", *ROLES)
     if schedule == "wave" and required_build is None:
         paths, timings = prepare(prepare_wave)
         samples = [
-            ready_sample(output, path, trial["prepared_hashes"][path])
-            for role_group in zip(*paths, strict=True)
-            for path, trial in zip(role_group, trials, strict=True)
+            {**ready_sample(output, path, trial["prepared_hashes"][path]), "trial_index": index, "role": role}
+            for role, role_group in zip(roles, zip(*paths, strict=True), strict=True)
+            for index, (path, trial) in enumerate(zip(role_group, trials, strict=True))
         ]
         report, started, ended = run_verification(samples, prepare_cases)
         return report, timings, started, ended, len(samples)
 
-    roles = ("native", "native_edit", *ROLES)
     readiness = [[Future() for _ in roles] for _ in trials]
     publication = [None] * len(trials)
     samples = []
@@ -577,6 +584,19 @@ def run_batch(
                             source_cache=cached_source, **kwargs,
                         )
 
+                    provisional = {}
+
+                    def trial_reopened(index):
+                        trial = trials[index]
+                        elapsed = time.monotonic() - start
+                        record = {
+                            "trial": trial["trial"],
+                            "status": "provisional_native_reopens_complete",
+                            "campaign_elapsed_seconds": elapsed,
+                        }
+                        WriteJson(Path(trial["output"]) / "NativeReopensProvisional.json", record)
+                        provisional[trial["trial"]] = record
+
                     def prepare_cases(inputs):
                         return prepare_reopens(
                             session,
@@ -587,6 +607,7 @@ def run_batch(
                             comparison_workers,
                             comparison_capacity=lambda ready: capacity.offline_width(ready, comparison_workers),
                             schedule=native_schedule,
+                            on_trial_reopened=trial_reopened,
                         )
 
                     ledger = (
@@ -632,11 +653,14 @@ def run_batch(
                         points, original, began=began, verify_seconds=verify_s,
                         eligible=eligible, workers=finalization_workers,
                     )
+                    for outcome in outcomes:
+                        outcome["campaign_elapsed_seconds"] = began - start + outcome["total_seconds"]
                     summary["trials"].extend(outcomes)
                     summary["waves"].append(
                         {
                             "trials": len(trials),
                             "verification_complete": complete,
+                            "provisional_native_reopens": list(provisional.values()),
                             **({"recovery": seal_recovery_wave(output, wave, outcomes)} if record_recovery else {}),
                             **({"verification_error": report["error"]} if report.get("error") else {}),
                             "finalization_workers": finalization_workers,

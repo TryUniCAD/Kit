@@ -1649,3 +1649,12 @@ Use the [desktop batch command](../../Changes/Research/Encoder/SolidworksDesktop
 Use `--source-cache on` when trials decode identical input bytes in the same campaign. Use `--preparation-schedule streamed` to release each trial after both controls and both writer files are ready. The separate `--native-schedule` option controls editor and fresh-verifier overlap. [Cache measurements](../../Changes/Research/Encoder/Desktop/CampaignSourceDecodeReuse.md) · [Streamed preparation](../../Changes/Research/Encoder/Desktop/StreamedDesktopPreparation.md) · [Native scheduling results](../../Changes/Research/Encoder/Desktop/StaggeredDesktopVerification.md)
 
 Use `--record-recovery` on the original campaign to retain the evidence needed for a selective retry. A closed partial campaign can retry eligible transient failures in a fresh output directory. Each retried trial earns new native observations and both writer receipts. [Retained groups](../../Changes/Research/Encoder/Desktop/RetainedDesktopVerificationGroups.md) · [Retry command](../../Changes/Research/Encoder/Desktop/TargetedDesktopVerificationRetries.md)
+
+### A08h-TrialGroupedFreshReopens
+
+Codex owns grouping saved edits by desktop trial and reporting provisional
+native reopen latency. This depends on [PR #466](https://github.com/TryUniCAD/Kit/pull/466)
+for paired writer receipts, streamed readiness and fresh verification worker
+ownership. Exit requires real process validation of grouping, index
+preservation, no early receipts and a matched native timing run. See
+[trial-grouped verification](../../Changes/Research/Encoder/Desktop/TrialGroupedFreshReopens.md).
