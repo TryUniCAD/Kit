@@ -9,6 +9,7 @@
 from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
 from InferenceGrid.Authoring.ReadCases import KRecipeModes, MakeCase, ReadOverrides
 from InferenceGrid.Authoring.RecipeGrid import ExpandCaseGrid
+from InferenceGrid.Authoring.RecipeState import RecipeState
 from Records import digest
 
 
@@ -30,9 +31,11 @@ def BuildAuthorPlan(
     Samples, Features = {}, {}
     for Application, Catalogue in sorted(Catalogues.items()):
         Features[Application] = {
-            FeatureKey: {
-                "status": "not_selected" if CasePath else "authoring_recipe_unavailable"
-            }
+            FeatureKey: (
+                {"status": "not_selected"}
+                if CasePath
+                else RecipeState(Application, FeatureKey, ModeValue)
+            )
             for FeatureKey in sorted(Catalogue["features"])
         }
     for Selection in Selected:

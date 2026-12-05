@@ -1,0 +1,203 @@
+{
+  "archives": 570,
+  "missing_recipe_buckets": {
+    "outside_written_recipe_scope": 325,
+    "reserved_for_other_capture_mode": 7,
+    "written_recipe_without_native_builder": 243
+  },
+  "missing_recipe_families": {
+    "family:advancedmate": 7,
+    "family:annotation": 12,
+    "family:appearance": 10,
+    "family:assembly": 9,
+    "family:assemblyfeatures": 10,
+    "family:assemblypattern": 7,
+    "family:assemblyrefs": 7,
+    "family:assemblyrepresentation": 7,
+    "family:baseview": 7,
+    "family:bodyboolean": 9,
+    "family:bodytransform": 8,
+    "family:boundary": 3,
+    "family:chamfer": 5,
+    "family:configuration": 10,
+    "family:curves": 8,
+    "family:custom": 8,
+    "family:cutlist": 6,
+    "family:document": 8,
+    "family:drawing": 10,
+    "family:extended": 11,
+    "family:extrude": 1,
+    "family:faceedit": 9,
+    "family:fillet": 8,
+    "family:holes": 7,
+    "family:interchange": 16,
+    "family:loft": 6,
+    "family:mbd": 10,
+    "family:mechanicalmate": 8,
+    "family:mesh": 10,
+    "family:mold": 8,
+    "family:motion": 12,
+    "family:pattern": 8,
+    "family:planes": 9,
+    "family:prismatic": 6,
+    "family:properties": 9,
+    "family:reference": 7,
+    "family:revolve": 6,
+    "family:routing": 15,
+    "family:scantothree": 5,
+    "family:selection": 8,
+    "family:shapedeform": 6,
+    "family:sheetbase": 6,
+    "family:sheetcorner": 11,
+    "family:sheetflange": 8,
+    "family:sheetflatten": 8,
+    "family:simulation": 16,
+    "family:sketch": 9,
+    "family:sketchconics": 9,
+    "family:sketchdimensions": 8,
+    "family:sketchedit": 19,
+    "family:sketchlines": 9,
+    "family:sketchpattern": 8,
+    "family:sketchrelations": 16,
+    "family:sketchslots": 4,
+    "family:sketchsplines": 6,
+    "family:standardmate": 8,
+    "family:state": 8,
+    "family:strictdata": 10,
+    "family:structure": 7,
+    "family:surfaceedit": 7,
+    "family:surfaces": 7,
+    "family:sweep": 6,
+    "family:symbols": 9,
+    "family:tables": 10,
+    "family:thicken": 3,
+    "family:viewderived": 9,
+    "family:viewdisplay": 9,
+    "family:weldment": 9
+  },
+  "native_comparisons": [
+    {
+      "count": 341,
+      "scope": "primary_extrusion_depth_only",
+      "status": "matched"
+    },
+    {
+      "count": 15359,
+      "scope": "reader_name_presence_only",
+      "status": "matched"
+    },
+    {
+      "count": 570,
+      "scope": "reader_name_presence_only",
+      "status": "missing_native_name"
+    }
+  ],
+  "native_only_feature_labels": {
+    "/sketches/$tuple/0/entities/$tuple/2/geometry": 70,
+    "/sketches/$tuple/0/entities/$tuple/8/geometry": 60,
+    "/sketches/$tuple/1/entities/$tuple/1/geometry": 35,
+    "Ambient": 570,
+    "Annotations": 570,
+    "Comments": 570,
+    "CutSketch": 143,
+    "Design Binder": 570,
+    "Directional1": 570,
+    "Directional2": 570,
+    "Directional3": 570,
+    "EndPlane": 10,
+    "Equations": 570,
+    "Exploded Views 19": 570,
+    "Favorites": 570,
+    "Front Plane": 570,
+    "History": 570,
+    "Lights and Cameras": 570,
+    "Markups": 570,
+    "Material <not specified>": 570,
+    "Notes": 570,
+    "Notes1___EndTag___": 570,
+    "Origin": 570,
+    "RecipeFeature": 35,
+    "RecipeProfile": 341,
+    "RectangleSketch": 229,
+    "Right Plane": 570,
+    "SeedProfile": 35,
+    "Selection Sets": 570,
+    "Sensors": 570,
+    "Solid Bodies": 570,
+    "Surface Bodies": 570,
+    "Top Plane": 570
+  },
+  "native_verified_samples": 62,
+  "nonmatched_native_names": [
+    {
+      "count": 570,
+      "name": "Exploded Views 19",
+      "status": "missing_native_name"
+    }
+  ],
+  "plan_sha256": "fe8dfe7521c9b3714f3864b8b159b0e7702be9b330d839161ed13b601dce9141",
+  "portable_complete": false,
+  "qualification": "receipt classification only not new decoding or native acceptance",
+  "recipes": {
+    "P01": 5,
+    "P03": 7,
+    "P04": 13,
+    "extrude-midplane": 7,
+    "extrude-offset-start": 9,
+    "extrude-thin": 7,
+    "extrude-two-direction": 9,
+    "extrude-up-to": 5
+  },
+  "result_sha256": "fee072fa0c585e5bb6488201ba26caaf4161fb7db31e02d0a8c8de3a5855ce0c",
+  "source_revision": "bdc44435bbad1bbf73b096e3feddaf335d8ad0a6",
+  "unresolved": [
+    {
+      "archives": 570,
+      "occurrences": 570,
+      "reason": "complete_source_inventory_comparison_not_established",
+      "samples": 62
+    },
+    {
+      "archives": 540,
+      "occurrences": 683,
+      "reason": "direction_frame_operation_require_independent_evidence",
+      "samples": 57
+    },
+    {
+      "archives": 570,
+      "occurrences": 570,
+      "reason": "native_acceptance_unavailable",
+      "samples": 62
+    },
+    {
+      "archives": 570,
+      "occurrences": 14638,
+      "reason": "native_only_record",
+      "samples": 62
+    },
+    {
+      "archives": 570,
+      "occurrences": 570,
+      "reason": "native_source_comparison_missing_native_name",
+      "samples": 62
+    },
+    {
+      "archives": 570,
+      "occurrences": 570,
+      "reason": "reader_diagnostic",
+      "samples": 62
+    },
+    {
+      "archives": 570,
+      "occurrences": 15208,
+      "reason": "retained_bytes_are_not_portable_semantics",
+      "samples": 62
+    },
+    {
+      "archives": 125,
+      "occurrences": 215,
+      "reason": "uninterpreted_native_code",
+      "samples": 14
+    }
+  ]
+}

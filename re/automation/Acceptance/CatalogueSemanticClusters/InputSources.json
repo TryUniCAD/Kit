@@ -1,0 +1,34 @@
+[
+  {
+    "path": "re/automation/FeatureRecipeSpecs.json",
+    "sha256": "5d88faa6c435ee11153e815f8e4365bdb89c1db2aaeec8e74e7f88252cb19525"
+  },
+  {
+    "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+    "sha256": "97b2d5e922cb51d615c4fcfebedc874c6019389988a3607ddf16d2ea7845c5f4"
+  },
+  {
+    "path": "re/automation/InferenceGrid/Authoring/ReadCases.py",
+    "sha256": "d18ae60f7683a14301760452f24e6417d8bce644e648648482e0d9291a92e7f7"
+  },
+  {
+    "path": "re/automation/InferenceGrid/Authoring/RecipeAccess.py",
+    "sha256": "21111bfdbf4aeb627589d9d2decd382279b1be7e3b5a1ceffed86eb4c6fb33db"
+  },
+  {
+    "path": "re/automation/InferenceGrid/Authoring/BuildAuthorPlan.py",
+    "sha256": "62cd9b8beb6d286a0f80f7ace6d920de2608e306d58759677176db860279f590"
+  },
+  {
+    "path": "re/automation/InferenceGrid/Authoring/DecodeCapture.py",
+    "sha256": "b8fcdfb93b45f5ba68b45864623788cb8842c37c0bba34f84a6e7d0b60c05cb0"
+  },
+  {
+    "path": "re/automation/ReaderEvidence.py",
+    "sha256": "18a99953ccf2e71bd1438e5b74d8f962734f470c2305e7fc886524df53cd11b2"
+  },
+  {
+    "path": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+    "sha256": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1"
+  }
+]

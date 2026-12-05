@@ -856,6 +856,16 @@ The measured cold-part CLI parity child reaches the existing SDK writer contract
 The rim-fillet reader child adds bounded strict SDK/CLI projection of all 22 measured circular sources, with selected rim, parameter/mode bindings and full prior/current/snapshot validation. Its source output remains read-only; current production/native acceptance and full decoded-feature writing remain unfinished.
 Full decoded-feature writing remains active implementation work, with native acceptance unavailable while the API is down.
 
+## Catalogue recipe mode classification
+
+Task `A08c-RecipeModeStatus` is active under the [automation register](../Reference/Research/AutomationSteps.md).
+Codex owns `codex/catalogue-semantic-clusters`; delivery is [PR #491](https://github.com/TryUniCAD/Kit/pull/491).
+Dependencies are the existing recipe specifications, builder registry, mode guards and sealed catalogue evidence.
+The bounded reporting repair preserves all 62 sample identities and canonical cases.
+It distinguishes seven reserved entries using six existing recipe families from 568 entries without an executable route.
+The [change entry](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) retains classification and process evidence.
+Exit requires planner/controller process checks and current-head CI and review. Native builders and full semantic qualification remain unfinished.
+
 ## Bounded native fillet authoring
 
 Task `A08c-FilletConstant` is active, owned by Codex on `codex/catalogue-fillet-builder`.
