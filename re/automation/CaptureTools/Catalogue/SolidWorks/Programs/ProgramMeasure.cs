@@ -27,6 +27,7 @@ public sealed partial class SolidWorksCapture
             Bounds[Index]=new[]{First,Second,Third}[Index%3]*1000;
         }
         Reading["bounds_mm"]=Bounds;
+        if(TextValue(MapValue(Program["operation"]),"kind")=="fillet") Reading["solid_body_names"]=Bodies.Select(Body=>Body.Name).ToArray();
         var Tree=new List<object>();
         var Sketches=new List<object>();
         foreach(var Feature in Features(Document)) {
@@ -34,6 +35,7 @@ public sealed partial class SolidWorksCapture
             int Error=Feature.GetErrorCode2(out Warning);
             var Definition=Feature.GetDefinition();
             object Operation=null;
+            if(Definition is ISimpleFilletFeatureData2) Operation=FilletReading(Document,(ISimpleFilletFeatureData2)Definition);
             if(Definition is IExtrudeFeatureData2) Operation=ExtrudeReading(Document,(IExtrudeFeatureData2)Definition);
             if(Definition is IRevolveFeatureData2) {
                 var Revolve=(IRevolveFeatureData2)Definition;
@@ -62,7 +64,7 @@ public sealed partial class SolidWorksCapture
             var Contract=MapValue(Binding.Value);
             string OwnerName=TextValue(Contract,"owner"), FieldName=TextValue(Contract,"field");
             var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
-            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,IsFrameFlip(Document)));
+            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,TextValue(MapValue(Program["operation"]),"kind")=="fillet"?false:IsFrameFlip(Document)));
         }
         Reading["parameter_bindings"]=Bindings;
         return Reading;

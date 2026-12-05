@@ -22,6 +22,11 @@ public sealed partial class SolidWorksCapture
             var Operation=MapValue(Program["operation"]);
             bool Revolving=TextValue(Operation,"kind")=="revolve";
             if(Program["seed"]!=null) ProgramSeed(Document,MapValue(Program["seed"]),Revolving?"XY":BasisName);
+            if(TextValue(Operation,"kind")=="fillet") {
+                FilletProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
             var Profile=ProgramProfile(Document,MapValue(Program["profile"]),BasisName,"RecipeProfile",Revolving);
             if(Revolving) RevolveProgram(Document,Profile,Operation,Reverse);
             else ExtrudeProgram(Document,Profile,Operation,BasisName,Reverse);

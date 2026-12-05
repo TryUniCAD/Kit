@@ -1,0 +1,72 @@
+{
+  "exit_code": 0,
+  "passed": 22,
+  "elapsed_seconds": 121.07,
+  "prerequisite_pr": 491,
+  "prerequisite_head": "d6ff475e69ce40e82c82d4dafaf6a6208da764b0",
+  "merge_source": "28c4118ac",
+  "command": "uv run --locked --no-sync --project C:/Users/jdhar/Desktop/Kit-main python -m pytest tests/Research/Inference/Authoring/CataloguePlanTests.py tests/Research/Inference/Authoring/Recipes/RecipePlanTests.py tests/Research/Inference/Authoring/Recipes/BatchTransportTests.py tests/Research/Inference/Authoring/Recipes/RegistryProcessTests.py tests/Research/Inference/Authoring/Recipes/Fillet/SelectorTests.py -q --basetemp C:/Users/jdhar/Desktop/Kit-main/.rescratch/CatalogueFillet20261205/CombinedPrerequisiteFinal",
+  "native_launched": false,
+  "decoder_executed": false,
+  "sources": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/BuildAuthorPlan.py",
+      "sha256": "91c406becba5092f6d2e21121334742b1d95debc4562e8a54f8a2d0f3a0a3122"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/RecipeState.py",
+      "sha256": "59af4b9f988774368ea79d7782349fb16f2e821752666f567ad69000d730c284"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "61220c1c485f4b465102ff9e98cdcf40b681bb08b51f0d6ef56534688e9298cc"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/CataloguePlanTests.py",
+      "sha256": "610bd101643ca6f1e5b4b6bd4e986244c317f19043b724cfbde1cf43d422dee3"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RecipePlanTests.py",
+      "sha256": "1f3cf5bab6f0ff86a50d62861f01c94aa4096c54a9318701f08c06882342adba"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/BatchTransportTests.py",
+      "sha256": "73adf65aab3415b9e67b19a575ac41f2a6abcf953789d501b4c390d5fcab0a54"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/RegistryProcessTests.py",
+      "sha256": "eda96d8c0280de76c403d607ea4ed84508d66b20e38277b50b9e97644812a8ae"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/Fillet/SelectorTests.py",
+      "sha256": "1442717d68c4063a75ee7ddd7af43323991a1ee0317a26e1bebe760544d3c7bb"
+    }
+  ],
+  "prior_attempts": [
+    {
+      "exit_code": 1,
+      "failed": 12,
+      "passed": 10,
+      "elapsed_seconds": 59.31,
+      "cause": "Merge reapplied cone sparse rules and removed out-of-cone shared Fusion imports; pytest was incorrectly allowed to continue after false precheck. No planner assertion was reached in those failures."
+    },
+    {
+      "exit_code": 1,
+      "failed": 1,
+      "passed": 21,
+      "elapsed_seconds": 121.17,
+      "cause": "A qualification fixture still expected only P02; repaired to require exactly P02 plus the qualification-only fillet."
+    }
+  ],
+  "sparse_repair": {
+    "scope": "only this isolated worktree configuration",
+    "mode": "non-cone",
+    "preserved_existing_patterns": true,
+    "additional_patterns": [
+      "/re/Fusion/Study/*.py",
+      "/re/Fusion/Study/**/*.py"
+    ],
+    "missing_import_precheck": "throws before pytest",
+    "global_git_configuration_changed": false
+  }
+}

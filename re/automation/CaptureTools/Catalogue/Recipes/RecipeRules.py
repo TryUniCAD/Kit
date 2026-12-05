@@ -58,8 +58,9 @@ def RecipeRules(CaseValue):
         raise ValueError("reusable recipe does not support the selected direction")
     if (
         not isinstance(Variant, str)
-        or Variant not in ("baseline", "units-inch", "midplane-wall")
+        or Variant not in ("baseline", "units-inch", "midplane-wall", "tangent-chain-off")
         or (Variant == "midplane-wall" and RecipeKey != "extrude-thin")
+        or (Variant == "tangent-chain-off" and RecipeKey != "fillet-constant")
     ):
         raise ValueError("reusable recipe does not implement the selected variant")
     if (

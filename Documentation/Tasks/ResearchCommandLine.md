@@ -605,3 +605,14 @@ The [rim-fillet pack](../../re/Fusion/RimFilletPack/README.md) separates source-
 Replay uses existing codecs without a CAD runtime. Native measurements remain revision-bound research evidence.
 
 Conversion refusal checks must follow the first applicable strict reader or writer boundary. A reader improvement can expose an existing feature-history, material or manager-context refusal without admitting conversion. Preserve exact diagnostics, input bytes and destination controls; see [native refusal compatibility](../Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md).
+
+## Bounded fillet recipe qualification
+
+The research `fillet-constant` builder is reserved for qualification mode.
+Select it through an explicit `--authoring-cases` file with
+`--capture-mode qualification --authoring-grid baseline`. It accepts only the
+bounded circular symmetric XY block-edge contract; unsupported orientations,
+radii and curvature-continuous profile fail before native scheduling.
+See [the scoped contract](../../re/automation/Acceptance/CatalogueFillet/README.md)
+for the measured composed-source desktop scope and remaining limits. Compiler success does not admit
+this family into discovery or establish conversion acceptance.

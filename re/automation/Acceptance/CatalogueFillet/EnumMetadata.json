@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "inspection": "reflection-only public enum metadata; no native application",
+  "constants_path": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS (3)\\api\\redist\\SolidWorks.Interop.swconst.dll",
+  "constants_sha256": "b15e28ed5b2e8332d409ca79635f933a60e8cc0d9bd5ec980e2a2301220e7741",
+  "constants_assembly_identity": "SolidWorks.Interop.swconst, Version=34.4.1.1011, Culture=neutral, PublicKeyToken=19f43e188e4269d8",
+  "constants_file_version": "34.4.1.1011",
+  "primary_interop_sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+  "native_compiler_references": [
+    "mscorlib",
+    "System.Web.Extensions",
+    "SolidWorks.Interop.sldworks",
+    "System.Core",
+    "System"
+  ],
+  "constants_runtime_reference": false,
+  "enums": [
+    {
+      "type": "swFeatureNameID_e",
+      "member": "swFmFillet",
+      "value": 1
+    },
+    {
+      "type": "swSimpleFilletType_e",
+      "member": "swConstRadiusFillet",
+      "value": 0
+    },
+    {
+      "type": "swFeatureFilletProfileType_e",
+      "member": "swFeatureFilletCircular",
+      "value": 0
+    },
+    {
+      "type": "swFilletOverFlowType_e",
+      "member": "swFilletOverFlowType_Default",
+      "value": 0
+    }
+  ]
+}

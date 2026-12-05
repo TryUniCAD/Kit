@@ -8,6 +8,7 @@
 
 # independent catalogue identities prevent registry expansion from silently broadening executable coverage
 KRecipeTargets = {
+    "fillet-constant": "family:fillet:constant-radius-fillet",
     "extrude-two-direction": "family:extrude:two-direction-extrude",
     "extrude-midplane": "family:extrude:midplane-extrude",
     "extrude-offset-start": "family:extrude:offset-start-extrude",
@@ -30,5 +31,4 @@ KExtraFeatures = (
     "family:revolve:boss-base-revolve",
     "family:extrude:surface-extrude",
     "family:revolve:surface-revolve",
-    "family:fillet:constant-radius-fillet",
 )

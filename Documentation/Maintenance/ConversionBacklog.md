@@ -865,3 +865,12 @@ The bounded reporting repair preserves all 62 sample identities and canonical ca
 It distinguishes seven reserved entries using six existing recipe families from 568 entries without an executable route.
 The [change entry](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) retains classification and process evidence.
 Exit requires planner/controller process checks and current-head CI and review. Native builders and full semantic qualification remain unfinished.
+
+## Bounded native fillet authoring
+
+Task `A08c-FilletConstant` is active, owned by Codex on `codex/catalogue-fillet-builder`.
+Its delivery is [PR #492](https://github.com/TryUniCAD/Kit/pull/492). Dependencies are written fillet/block recipes,
+extrude authoring, semantic topology selection and the exclusive native oracle.
+The [scope and evidence](../../re/automation/Acceptance/CatalogueFillet/README.md)
+record the compiler/process pass and composed-source four-case native audit
+(20 archives, 48 witnesses, eight planned force stops and zero graceful exits). Discovery admission, decoder semantics and production acceptance remain open.
