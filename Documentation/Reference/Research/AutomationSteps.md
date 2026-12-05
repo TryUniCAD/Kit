@@ -1647,7 +1647,7 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 Owner: Codex supervisor-native-pending-lock task, 2026-12-05.
 Scope: tolerate only SQLite BUSY/LOCKED in the authoring idle observer.
 Dependencies: existing controller ledger and authoring supervisor; no native capture is needed.
-Delivery: separate `codex/supervisor-native-pending-lock` PR, pending publication.
+Delivery: [PR #507](https://github.com/TryUniCAD/Kit/pull/507), branch `codex/supervisor-native-pending-lock`.
 Exit condition: real concurrent-process contention and release checks, preserved non-contention errors, and current-revision remote gates.
 The Windows process fixture passed; remote acceptance remains pending.
 The [change entry](../../Changes/Research/Supervisor/NativePendingContention.md) records the exact verification boundary.
