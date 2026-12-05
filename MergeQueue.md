@@ -309,6 +309,8 @@ Trusted Enterprise candidates use eight native process shards per platform; olde
 
 [Conditional pull request CodeQL](Documentation/Changes/Ci/DecodingPrCodeql.md)
 replaces GitHub-managed PR Code Quality after verified rollout. The trusted-base
-selector skips only eligible decoding scope. Other PRs retain four language
-analyses and an aggregate result. Queue security follows its independent policy.
+selector skips only eligible decoding scope. Other PRs retain five language
+analyses and an aggregate result before enrollment. Queue candidates and
+post-merge pushes skip duplicate CodeQL. Explicit manual audits retain it.
+Other queue security follows its independent policy.
 Managed scanning remains enabled until the replacement has merged and passed.

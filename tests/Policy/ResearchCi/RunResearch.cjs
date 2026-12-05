@@ -120,6 +120,17 @@ const Github = {
   });
   const Workflows = CiWorkflows(false, false, false, Research);
   const Queue = Workflows.get(".github/workflows/MergeQueue.yml");
+  const PullWorkflows = CiWorkflows(true);
+  const PullCodeql = PullWorkflows.get(
+    ".github/workflows/CodeqlPullRequest.yml",
+  );
+  if (
+    !PullCodeql.required.includes("PR CodeQL result") ||
+    !PullCodeql.required.includes("Select PR CodeQL scope") ||
+    Queue.required.some((CheckName) => CheckName.startsWith("Analyze ")) ||
+    !Queue.skip.includes("Analyze ${{ matrix.language }}")
+  )
+    throw new Error("CodeQL must gate PRs and skip duplicate queue analysis");
   if (
     Research &&
     (!Queue.required.includes("Decoding research checks") ||
