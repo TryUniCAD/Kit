@@ -2579,10 +2579,29 @@
       "Status": "checking",
       "Owner": "Codex",
       "Area": "SOLIDWORKS",
-      "Dependencies": ["A04"],
+      "Dependencies": [
+        "A04"
+      ],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Exit": "Source comparisons, SDK replay, CI and review",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/469"
+    },
+    {
+      "Id": "A08-ProgrammeRecoveryComposition",
+      "Name": "Integrate checkpoint-safe programme recovery",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex failure-cache integration worker",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A03"
+      ],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md",
+      "Branch": "codex/programme-cache-delivery",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/493",
+      "Exit": "Exact scoped source composition, strict controller/corpus process proof, unchanged qualification flags, current-head CI and configured approval",
+      "Blocker": "Bounded runtime and shared-suite corpus proof passed; current-head CI and configured approval pending; fresh native acceptance remains separate"
     }
   ],
   "Dependencies": {

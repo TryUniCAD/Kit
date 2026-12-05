@@ -1766,7 +1766,7 @@ Owner: Codex failure-cache integration worker on `codex/programme-cache-delivery
 Status: bounded runtime/process evidence complete; integration publication active.
 Scope: compose the frozen `bdc44435` programme with the bounded PR 482, 488, 489 and 490 runtime repairs.
 Dependencies: those exact source deliveries, the existing SDK/shared fixes and the single native-oracle owner.
-Delivery: separate integration PR from `codex/programme-cache-delivery`, with each implementation retained in its own source PR.
+Delivery: [PR 493](https://github.com/TryUniCAD/Kit/pull/493) from `codex/programme-cache-delivery`, with each implementation retained in its own source PR.
 Exit: unchanged SDK/CLI and checkpoint behavior, canonical sealed-reader replay, source invalidation and real process proof on the composed revision.
 A fresh native plan and independent native acceptance remain required before broader qualification.
 [Composition entry](../../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md).

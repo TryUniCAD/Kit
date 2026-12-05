@@ -904,7 +904,7 @@ The bounded task is checking pending current-head CI and configured review.
 
 ## A08-ProgrammeRecoveryComposition
 
-Codex owns the bounded programme recovery integration on `codex/programme-cache-delivery`.
+Codex owns the bounded programme recovery integration on `codex/programme-cache-delivery`, delivered through [PR 493](https://github.com/TryUniCAD/Kit/pull/493).
 It depends on frozen programme `bdc44435` and source PRs 482, 488, 489 and 490.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-programmerecoverycomposition) retains its scope and exit.
 The [composition entry](../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md) links source-bound controller and process evidence.

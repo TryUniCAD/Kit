@@ -114,6 +114,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | SavedEditReaderRepair | Repair native saved blind prism reader | checking | Stephen316 | A14; See source | Full contract and unresolved scope retained in History ([source](../../../Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md)) |
 | SolidWorksDesktopReaderWriterBatch | Batch native builds and fresh reopens | active | Stephen316 | SolidWorksResidentReader; See source | Matched timings, edit receipts and owned exits ([source](../../../Documentation/Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md)) |
 | A04-MidplaneTermination | Preserve midplane reader intent | checking | Codex | A04; See source | Source comparisons, SDK replay, CI and review ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
+| A08-ProgrammeRecoveryComposition | Integrate checkpoint-safe programme recovery | active | Stephen316 | A03; See source | Exact scoped source composition, strict controller/corpus process proof, unchanged qualification flags, current-head CI and configured approval ([source](../../../Documentation/Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md)) |
 
 ## Detailed research rows
 
