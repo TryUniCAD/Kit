@@ -26,7 +26,7 @@ async function CheckPrCodeql(Github, Context, MergeSha) {
     );
   return IsResearchPr(
     Github,
-    { ...Context, eventName: "pull_request" },
+    { ...Context, repo: Context.repo, eventName: "pull_request" },
     TrustedSha,
   );
 }

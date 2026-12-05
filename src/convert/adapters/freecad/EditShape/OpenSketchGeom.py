@@ -26,7 +26,7 @@ def ReadOpenGeom(
     Segment: LineGeometry | None = None
     for Entity in SketchValue.entities:
         Geometry = Entity.geometry
-        if (Entity.fixed and not IsFixedOrigin(Entity)) or Entity.construction:
+        if (Entity.fixed or Entity.construction) and not IsFixedOrigin(Entity):
             return None
         if Entity.kind == GeometryKind.KPoint and isinstance(Geometry, PointGeometry):
             if not IsFinitePlane(Geometry.point):
