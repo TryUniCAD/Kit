@@ -68,7 +68,9 @@
     "FinalSourcePins": "re/ReviewerSourceCompleteness20261205/FinalSourcePins.json",
     "BudgetFix": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/BudgetFixChecks.json",
     "BudgetFixSourcePins": "re/ReviewerSourceCompleteness20261205/BudgetFixSourcePins.json",
-    "SnapshotScopeCustody": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/SnapshotScopeCustody.json"
+    "SnapshotScopeCustody": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/SnapshotScopeCustody.json",
+    "SnapshotScopeChecks": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/SnapshotScopeChecks.json",
+    "SnapshotScopeSourcePins": "re/ReviewerSourceCompleteness20261205/SnapshotScopeSourcePins.json"
   },
   "Unfinished": [
     "Protected runtime deployment and configured review of selected scoped-code/complete-planning contract",
@@ -76,8 +78,8 @@
     "Actual semantic/native qualification of decoding deliveries remains separate"
   ],
   "CompletedFeatures": 0,
-  "SourceRevision": "b39b6181ed7c9a9ebfc0f42b1381e1465a12e571",
-  "Verification": "Actual blocking generated-budget process passes31.50s after exact full-custody summary compaction;160000/900000 limits and every assertion unchanged; previous source/reconstruction/static proofs retain original revisions",
+  "SourceRevision": "0e43b04d5697c870b97d2b95a1d4edf00d10d43d",
+  "Verification": "Actual scope-separated Git/collector pressure process1pass29.74s; unchanged trusted generator9outputs18exactbefore/after comparisons; onlyLinks340262encodedbytes below512000; completeglobalcampaignsnapshot archived for508",
   "Handoff": "Root owns private board synchronization, stack and queue orchestration; this task repairs only PR516 under the latest scoped code and complete planning contract",
   "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
   "ConfiguredReviewRequests": 3

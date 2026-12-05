@@ -1,5 +1,5 @@
 {
-  "source_revision": "b39b6181ed7c9a9ebfc0f42b1381e1465a12e571",
+  "source_revision": "0e43b04d5697c870b97d2b95a1d4edf00d10d43d",
   "files": {
     "BudgetFixSourcePins.json": {
       "sha256": "3f82bc1ce2f62f1e4beed67189a278030b4c7a96dad2cea0e27c26528572d531",
@@ -37,6 +37,10 @@
       "sha256": "9587a86bb11ed28dac9b755deb57c3c57c7753a1e41a365237d386632a61b1cb",
       "bytes": 2344
     },
+    "Evidence/FinalDelivery/CampaignPullRequestsSnapshot.json": {
+      "sha256": "bb0604df7b0cbcc125b0c906813a6fac0f8991b8079afc537e50802832b14eb5",
+      "bytes": 151675
+    },
     "Evidence/FinalDelivery/Checks.json": {
       "sha256": "71f519c595c85d364ebc411c9b523527b9aeb4000ebdf75899b74027d7d55ec9",
       "bytes": 3845
@@ -48,6 +52,18 @@
     "Evidence/FinalDelivery/Reconstruction.json": {
       "sha256": "6f6e294f3877e744a730434540346165f7a9cb8310868ac332d5c1ab65e6c5e2",
       "bytes": 4379
+    },
+    "Evidence/FinalDelivery/SnapshotScopeChecks.json": {
+      "sha256": "55e2e207a64f46b278deafaf680160c5b8cad6e2431eb6f846f840f3b3d7669c",
+      "bytes": 1583
+    },
+    "Evidence/FinalDelivery/SnapshotScopeCustody.json": {
+      "sha256": "aa140106058ff12229ded2257c41fe2d7a7a8f9ad4dee667f3888d5454351a80",
+      "bytes": 831
+    },
+    "Evidence/FinalDelivery/SnapshotScopeReconstruction.json": {
+      "sha256": "518e5be14d8baba0bfb09a1483852d9f1ecc33513a26bc882e4fedc0c6f4703d",
+      "bytes": 3639
     },
     "Evidence/PathBoundary/Preflight.json": {
       "sha256": "18f66f10cbc64412bdcf7942a1d1a6d8814ef665256389e30e47960290c31ef3",
@@ -138,12 +154,16 @@
       "bytes": 3966
     },
     "Register.json": {
-      "sha256": "dec7c9bb83ad0df3d3489d52b9b1d376350b6a027ffabf3dd3d8945399b24042",
-      "bytes": 5699
+      "sha256": "30d78f0c8d4372c17dc2b3cff80c49d1d134aadbde71baf4b5b4e63312f7b292",
+      "bytes": 6029
     },
     "ScopedSourcePins.json": {
       "sha256": "6c81d4c0f56eba7a489763206c27c9eab18c46e95228b7f528f9cc2cbe1c50cd",
       "bytes": 32945
+    },
+    "SnapshotScopeSourcePins.json": {
+      "sha256": "307835f050fbd55498a24d928e976330432b81f3ae568c6decd604f2496d8779",
+      "bytes": 33902
     },
     "SourcePins.json": {
       "sha256": "bfb0502a1a38d4837ef608395ce8c9b85047b8bc80a369b5154616e4fadb2d55",
