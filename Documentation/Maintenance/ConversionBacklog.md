@@ -875,3 +875,29 @@ configured review. The 223-source replay changed 24 primary-depth mismatches to
 matches while retaining all qualification gaps. The existing native-offset
 selection policy remains unproven as a general ownership rule.
 [Evidence and remaining requirements](../../re/solidworks/DepthPrimary/Findings.md).
+
+### A08h-TrialGroupedFreshReopens
+
+Task `A08h-TrialGroupedFreshReopens` is checking. Codex owns the
+`codex/trial-first-reopens` branch and groups saved edits by desktop trial.
+It depends on [PR #466](https://github.com/TryUniCAD/Kit/pull/466) for paired
+writer receipts, streamed readiness and fresh verification worker ownership.
+Delivery is [PR #481](https://github.com/TryUniCAD/Kit/pull/481), tracked through
+the [organization project](https://github.com/orgs/TryUniCAD/projects/1).
+The parent agent owns the licensed Windows desktop. Exit requires real process
+validation of grouping, index preservation, no early receipts and a matched
+native timing run. See [trial-grouped verification](../Changes/Research/Encoder/Desktop/TrialGroupedFreshReopens.md).
+
+The combined source completed 24 native trials in 742.026 seconds. Provisional
+results appeared 139.365 seconds apart, with final results gated by the healthy
+closing control and exact receipts. Current-revision CI and review are pending.
+
+### A08h-DesktopMeasurementReuse
+
+Codex owns campaign-scoped writer input and body-scoped native edge reuse on
+`codex/trial-measurement-reuse`. Delivery is [PR #485](https://github.com/TryUniCAD/Kit/pull/485),
+dependent on [PR #481](https://github.com/TryUniCAD/Kit/pull/481). Verification
+uses the licensed Windows desktop. All 24 trials at `4b62d9eed` passed native
+reopen and receipt verification. The [measurement record](../Changes/Research/Encoder/Desktop/DesktopMeasurementReuse.md)
+gives direct writer parity, tamper refusal, exact geometry and campaign timings.
+The bounded task is checking pending current-head CI and configured review.

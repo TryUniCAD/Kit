@@ -12,7 +12,9 @@ import time
 from ApplicationWorkers.SolidWorksAvailability import HoldMutex, IsSolidWorksRunning, OracleMutex
 from EncoderRoundTrip.DesktopSession import DesktopSession
 from EncoderRoundTrip.DesktopReopens import prepare_reopens
-from EncoderRoundTrip.Pipeline import ROLES
+from EncoderRoundTrip.Artifacts import write_artifact
+from EncoderRoundTrip.Pipeline import ROLES, _checkout_identity
+from EncoderRoundTrip.Source import decode_document
 from EncoderRoundTrip.DesktopPreparation import prepare_streamed, prepare_wave
 from EncoderRoundTrip.DesktopSourceCache import SourceDecodeCache
 from EncoderRoundTrip.DesktopReceipts import ReceiptReplayError, attach_desktop_receipts
@@ -39,7 +41,7 @@ def pinned_blob(root, revision, path, data):
     return blob
 
 
-def source_plan(root, source, out):
+def source_plan(root, source, out, *, cache_writer=False):
     rel = source.relative_to(root).as_posix()
     data = ReadBytes(source)
     digest = hashlib.sha256(data).hexdigest()
@@ -78,14 +80,26 @@ def source_plan(root, source, out):
             ],
         },
     )
-    doc = reconstruct(
-        open_document(data, source_format="solidworks.sldprt", strict=True), str(out / "Source.SLDPRT")
-    )
+    snapshot = None
+    if cache_writer:
+        module = "EncoderRoundTrip.Solidworks"
+        checkout = _checkout_identity(root, module)
+        decoded, neutral, comparison = decode_document(data, "solidworks.sldprt")
+        if _checkout_identity(root, module) != checkout or checkout["sdk_revision"] != rev:
+            raise ValueError("checkout changed during the campaign writer decode")
+        saved = write_artifact(out, "WriterSource.json", neutral)
+        snapshot = {
+            "path": out / saved["path"], "neutral_sha256": saved["sha256"],
+            "source_sha256": digest, "comparison_only_archive": comparison, "checkout": checkout,
+        }
+    else:
+        decoded = open_document(data, source_format="solidworks.sldprt", strict=True)
+    doc = reconstruct(decoded, str(out / "Source.SLDPRT"))
     (sketch,) = doc.sketches
     (loop,) = sketch.closed_profile_entity_ids
     entities = {e.id: e for e in sketch.entities}
     points = [[entities[k].geometry.start.x / 1000, entities[k].geometry.start.y / 1000] for k in loop]
-    return rel, points, doc.feature_timeline[0].definition.length.value, digest
+    return rel, points, doc.feature_timeline[0].definition.length.value, digest, snapshot
 
 
 def measurement_record(wave, reference, expected_name):
@@ -242,13 +256,20 @@ def finalize_trials(trials, report, wave, points, original, *, began, verify_sec
 def campaign_timings(summary):
     trials = [r for r in summary["trials"] if r["status"] != "incomplete"]
     waves = [w for w in summary["waves"] if w.get("verification_complete", True)]
-    passed = sum(trial["status"] == "passed" for trial in trials)
+    passed_times = [trial["campaign_elapsed_seconds"] for trial in trials if trial["status"] == "passed"]
+    reopened_times = [
+        row["campaign_elapsed_seconds"]
+        for wave in summary["waves"] for row in wave.get("provisional_native_reopens", [])
+    ]
     elapsed = summary["elapsed_seconds"]
     return {
         "attempted_trials": len(summary["trials"]),
         "completed_trials": len(trials),
-        "passed_trials": passed,
-        "verified_trials_per_hour": 3600 * passed / elapsed if elapsed > 0 else None,
+        "passed_trials": len(passed_times),
+        "verified_trials_per_hour": 3600 * len(passed_times) / elapsed if elapsed > 0 else None,
+        "first_provisional_native_reopen_seconds": min(reopened_times, default=None),
+        "first_passed_trial_seconds": min(passed_times, default=None),
+        "slowest_passed_trial_seconds": max(passed_times, default=None),
         "median_trial_seconds": (
             {
                 name: median(trial[name] for trial in trials)
@@ -302,17 +323,17 @@ def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, sch
         )
         return report, started, time.monotonic()
 
+    roles = ("native", "native_edit", *ROLES)
     if schedule == "wave" and required_build is None:
         paths, timings = prepare(prepare_wave)
         samples = [
-            ready_sample(output, path, trial["prepared_hashes"][path])
-            for role_group in zip(*paths, strict=True)
-            for path, trial in zip(role_group, trials, strict=True)
+            {**ready_sample(output, path, trial["prepared_hashes"][path]), "trial_index": index, "role": role}
+            for role, role_group in zip(roles, zip(*paths, strict=True), strict=True)
+            for index, (path, trial) in enumerate(zip(role_group, trials, strict=True))
         ]
         report, started, ended = run_verification(samples, prepare_cases)
         return report, timings, started, ended, len(samples)
 
-    roles = ("native", "native_edit", *ROLES)
     readiness = [[Future() for _ in roles] for _ in trials]
     publication = [None] * len(trials)
     samples = []
@@ -501,7 +522,9 @@ def run_batch(
         if not held or IsSolidWorksRunning():
             raise ValueError("desktop already has a SOLIDWORKS owner")
         output.mkdir(parents=True, exist_ok=False)
-        rel, points, original, source_sha256 = source_plan(root, source, output)
+        rel, points, original, source_sha256, writer_snapshot = source_plan(
+            root, source, output, cache_writer=source_cache_mode == "on",
+        )
         corpus_sha256 = FileHash(output / "Corpus.json")
         if retry_plan is not None and (
             source_sha256 != retry_plan["source_sha256"]
@@ -574,8 +597,21 @@ def run_batch(
                         return run_preparation(
                             root, source, rel, reader, trials, items, template, session, builder_width,
                             author_group_size, capacity.offline_width(len(trials), writer_workers), wave,
-                            source_cache=cached_source, **kwargs,
+                            source_cache=cached_source, writer_snapshot=writer_snapshot, **kwargs,
                         )
+
+                    provisional = {}
+
+                    def trial_reopened(index):
+                        trial = trials[index]
+                        elapsed = time.monotonic() - start
+                        record = {
+                            "trial": trial["trial"],
+                            "status": "provisional_native_reopens_complete",
+                            "campaign_elapsed_seconds": elapsed,
+                        }
+                        WriteJson(Path(trial["output"]) / "NativeReopensProvisional.json", record)
+                        provisional[trial["trial"]] = record
 
                     def prepare_cases(inputs):
                         return prepare_reopens(
@@ -587,6 +623,7 @@ def run_batch(
                             comparison_workers,
                             comparison_capacity=lambda ready: capacity.offline_width(ready, comparison_workers),
                             schedule=native_schedule,
+                            on_trial_reopened=trial_reopened,
                         )
 
                     ledger = (
@@ -632,11 +669,14 @@ def run_batch(
                         points, original, began=began, verify_seconds=verify_s,
                         eligible=eligible, workers=finalization_workers,
                     )
+                    for outcome in outcomes:
+                        outcome["campaign_elapsed_seconds"] = began - start + outcome["total_seconds"]
                     summary["trials"].extend(outcomes)
                     summary["waves"].append(
                         {
                             "trials": len(trials),
                             "verification_complete": complete,
+                            "provisional_native_reopens": list(provisional.values()),
                             **({"recovery": seal_recovery_wave(output, wave, outcomes)} if record_recovery else {}),
                             **({"verification_error": report["error"]} if report.get("error") else {}),
                             "finalization_workers": finalization_workers,

@@ -10,6 +10,10 @@ The verification worker checks each trial’s manifest, regenerates its two cand
 
 ## Matched desktop sample
 
+The desktop writer also consumes its own pinned [campaign source
+decode](DesktopMeasurementReuse.md). Writer and resident-reader decode
+settings remain separate.
+
 | Same 24 trials, six native slots, phased | Source decodes / hits | Reader stage (s) | Native builds (s) | Preparation wall (s) | Shared verification (s) | Final checks (s) | Campaign wall (s) | Verified trials/h |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Independent reads and per-role replay | 24 / 0 | 63.5 | 88.7 | 88.9 | 517.5 | 12.1 | 631.7 | 136.8 |
