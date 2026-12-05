@@ -33,20 +33,28 @@ public sealed partial class SolidWorksCapture
             && value.ContainsKey("parameters") && value.ContainsKey("options"), "Invalid configured authoring fields");
         var parameters=value["parameters"] as Dictionary<string, object>;
         var options=value["options"] as Dictionary<string, object>;
-        if(options!=null && options.ContainsKey("program")) {
+        object WrittenProgram;
+        if(options!=null && options.TryGetValue("program",out WrittenProgram)) {
             string written=value["recipe"] as string;
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
-                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","fillet-constant"}.Contains(written),"Unsupported written native recipe");
+                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","fillet-constant","chamfer-angle-distance"}.Contains(written),"Unsupported written native recipe");
             Check(parameters!=null && options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
                 && options.ContainsKey("variant"),"Invalid written native case options");
             Check(new[]{"XY","YZ","XZ"}.Contains(options["basis"] as string),"Invalid written native basis");
             Check(options["direction"] is int && ((int)options["direction"]==1 || (int)options["direction"]==-1),"Invalid written native direction");
-            CheckProgram(MapValue(options["program"]));
+            CheckProgram(MapValue(WrittenProgram));
             if(written=="fillet-constant") {
                 Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Fillet seed requires XY positive orientation");
                 Check(new[]{"baseline","units-inch","tangent-chain-off"}.Contains(options["variant"] as string),"Unsupported fillet variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("radius_mm"),"Unsupported fillet parameter roster");
-                Check(NumberValue(parameters,"radius_mm")==NumberValue(MapValue(MapValue(options["program"])["operation"]),"radius_mm"),"Fillet parameter binding differs");
+                Check(NumberValue(parameters,"radius_mm").Equals(NumberValue(MapValue(MapValue(WrittenProgram)["operation"]),"radius_mm")),"Fillet parameter binding differs");
+            }
+            if(written=="chamfer-angle-distance") {
+                Check(TextValue(MapValue(MapValue(WrittenProgram)["operation"]),"kind")=="chamfer","Chamfer operation differs from its written recipe");
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Chamfer seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported chamfer variation");
+                Check(parameters!=null && parameters.Count==1 && parameters.ContainsKey("distance_mm"),"Unsupported chamfer parameter roster");
+                Check(NumberValue(parameters,"distance_mm").Equals(NumberValue(MapValue(MapValue(WrittenProgram)["operation"]),"distance_mm")),"Chamfer parameter binding differs");
             }
             return value;
         }

@@ -1760,7 +1760,6 @@ Status: active. Owner: Codex catalogue phase-coordination agent on `codex/catalo
 
 Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md).
 
-
 ### A08-ProgrammeRecoveryComposition
 
 Owner: Codex failure-cache integration worker on `codex/programme-cache-delivery`.
@@ -1786,7 +1785,6 @@ Delivery: [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493, 
 Exit: clean source-bound composition, unchanged shared recovery behavior, compiler/selector boundary proof, exact four-case input and host pins, controlled edit/fresh reopen/readback evidence and current-revision CI/configured review. Discovery promotion and broader CAD acceptance remain unfinished.
 [Composition entry](../../Changes/Research/Catalogue/FilletQualificationComposition.md).
 
-
 ## A08-FinalProgrammeCandidate
 
 Owner: Stephen316; Codex /root/resume_cache on `codex/programme-final-runtime`.
@@ -1798,3 +1796,15 @@ Exit: clean explicitly rooted installed CLI source, planning/holdout safety, str
 Evidence: executed source `4c227cb0796aa022902766aead8187e03cbe72da`; installed CLI28.3657s; twelve planning checks53.14s; full controller proof178.1993s retains five archives/290 unresolved issues and original hashes/nondecode counts.
 Historical45/427, D trial source and old plans remain immutable. No settled62 cases repeat, promotion or native/conversion acceptance is claimed.
 [Change entry](../../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md).
+
+### A08c-ChamferQualification
+
+Owner: Codex `/root/resume_native`, branch `codex/programme-chamfer-qualification`.
+Status: checking; source0309 passed four bounded research-native controls, all four decoder outcomes remain unresolved.
+Scope: process-proven recovery/fillet runtime plus PR495's bounded angle-distance chamfer, with four fresh qualification cases only.
+Dependencies: PR495 builder, PR496 final programme runtime, PR492 fillet, written block/chamfer recipes and exclusive licensed oracle coordination.
+Delivery: [PR499](https://github.com/TryUniCAD/Kit/pull/499); administrator-authorized stack merge remains subject to current-head review, CI and queue acceptance.
+Conflict repair: jdharcourt, Codex `/root`, branch `fix/pr499-conflicts-20261205`, integrates programme stack base `28c81c8b55f8a66097140d5c39d83d046505ddeb` while preserving the recorded native source and process-proof paths. Native project ownership/status synchronization is pending project access.
+CI repair: current candidate changes three historical native source pins for equivalent finite-value comparisons, dictionary retrieval and short-circuit logic; CodeqlRepair.json retains exact before/after hashes. Native source0309 receipts remain historical, no new native acceptance is claimed, and current-head compiler/process checks, CodeQL, review and queue acceptance remain pending.
+Exit: clean exact source and four-case/host pins, meaningful composed process checks, zero old-case overlap, controlled typed edit/restore/fresh-reopen and independent moments, honest unresolved flags, current-revision CI and configured review. Discovery and portable conversion remain unfinished.
+[Composition entry](../../Changes/Research/Catalogue/ChamferQualificationComposition.md).

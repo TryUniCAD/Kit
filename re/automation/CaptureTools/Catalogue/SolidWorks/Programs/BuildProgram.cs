@@ -27,6 +27,11 @@ public sealed partial class SolidWorksCapture
                 Rebuild(Document);
                 return Document;
             }
+            if(TextValue(Operation,"kind")=="chamfer") {
+                ChamferProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
             var Profile=ProgramProfile(Document,MapValue(Program["profile"]),BasisName,"RecipeProfile",Revolving);
             if(Revolving) RevolveProgram(Document,Profile,Operation,Reverse);
             else ExtrudeProgram(Document,Profile,Operation,BasisName,Reverse);
