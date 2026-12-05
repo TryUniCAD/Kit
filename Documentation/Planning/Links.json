@@ -3,6 +3,18 @@
   "ObservedOn": "2026-12-04",
   "MainRevision": "3f01994a50d643e08ce4ff7d1cc607d265cfbd7a",
   "ScopeLinks": [
+{
+  "ScopeId": "sw:family:bodytransform:move-bodies",
+  "TaskId": "A08c-MoveBody",
+  "Boundary": "Qualification +X only; rotation/copy/portable acceptance unsupported",
+  "Stages": {
+    "capture": {
+      "Status": "active",
+      "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md",
+      "Revision": ""
+    }
+  }
+},
     {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
@@ -2443,7 +2455,17 @@
       "Verification": "Source bound measurements retained in History; no new native acceptance",
       "Blocker": "Current head CI and review required; queue acceptance remains separate",
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
-    }
+    },
+{
+  "Id": "A08c-MoveBody",
+  "Name": "Bounded move controls",
+  "Status": "checking",
+  "Owner": "Stephen316",
+  "Dependencies": [],
+  "Source": "Documentation/Reference/Research/AutomationSteps.md",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
+  "Exit": "Pinned edits/reopens and CI/review; see source"
+}
   ],
   "Dependencies": {
     "B01": [],

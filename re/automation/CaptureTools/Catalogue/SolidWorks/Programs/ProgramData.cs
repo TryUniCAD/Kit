@@ -51,8 +51,8 @@ public sealed partial class SolidWorksCapture
         Check(Array(Profile["origin_mm"]).Length==3,"Invalid native profile origin");
         var Operation=MapValue(Program["operation"]);
         string Method=TextValue(Operation,"kind"), Effect=TextValue(Operation,"effect");
-        Check(Method=="extrude" || Method=="revolve" || Method=="fillet" || Method=="chamfer" || Method=="simple_hole" || Method=="shell","Unsupported native operation");
-        Check(new[]{"new_body","join","cut","removes"}.Contains(Effect),"Unsupported native effect");
+        Check(Method=="extrude" || Method=="revolve" || Method=="fillet" || Method=="chamfer" || Method=="simple_hole" || Method=="shell" || Method=="move_body","Unsupported native operation");
+        Check(new[]{"new_body","join","cut","removes","keeps"}.Contains(Effect),"Unsupported native effect");
         Check((Method=="fillet" || Method=="chamfer" || Method=="simple_hole" || Method=="shell")== (Effect=="removes"),"Fillet material removal requires its own typed operation");
         Check(Method!="extrude" || Effect!="cut","Typed extrusion cut is outside the supported program contract");
         Check(Effect=="new_body"?Program["seed"]==null:Program["seed"]!=null,"Native effect differs from its seed ownership");
@@ -61,6 +61,8 @@ public sealed partial class SolidWorksCapture
         if(Method=="chamfer") CheckChamferProgram(Program);
         if(Method=="simple_hole") CheckHoleProgram(Program);
         if(Method=="shell") CheckShellProgram(Program);
+        Check((Method=="move_body")==(Effect=="keeps"),"Body movement requires its explicit preserving effect");
+        if(Method=="move_body") CheckMoveProgram(Program);
         if(Method=="extrude") {
             var Start=MapValue(Operation["start"]);
             var End=MapValue(Operation["end"]);

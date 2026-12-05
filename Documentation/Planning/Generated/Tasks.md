@@ -112,6 +112,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | SolidWorksSerialTen | Ten serial reader writer native research runs | checking | Stephen316 | A14; See source | Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes ([source](../../../Documentation/Changes/Research/Automation/SolidWorksSerialTen.md)) |
 | SolidWorksCatalogueResident | Share the resident reader across automatic SOLIDWORKS catalogue workers | active | Stephen316 | A14, SolidWorksResidentReader, SolidWorksNativeSemanticRepair; See source | Full contract and unresolved scope retained in History ([source](../../../Documentation/Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md)) |
 | SavedEditReaderRepair | Repair native saved blind prism reader | checking | Stephen316 | A14; See source | Full contract and unresolved scope retained in History ([source](../../../Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md)) |
+| A08c-MoveBody | Bounded move controls | checking | Stephen316 | ; See source | Pinned edits/reopens and CI/review; see source ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 
 ## Detailed research rows
 

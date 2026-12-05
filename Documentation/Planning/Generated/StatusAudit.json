@@ -92,6 +92,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:bodytransform:move-bodies",
+      "TaskId": "A08c-MoveBody",
+      "Boundary": "Qualification +X only; rotation/copy/portable acceptance unsupported",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",

@@ -8,6 +8,25 @@
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
 KRecipeBuilders = {
+    "move-body": {
+        "applications": ("solidworks",),
+        "modes": ("qualification",),
+        "profile": "rectangle",
+        "operation": "move_body",
+        "extent": "translation",
+        "effect": "keeps",
+        "seed": "block",
+        "defaults": {"dx_mm": 10},
+        "units": {"dx_mm": "mm"},
+        "domains": {"dx_mm": (5, 20)},
+        "native_fields": {"dx_mm": ("RecipeFeature", "operation.dx_mm")},
+        "basis": ("XY",),
+        "direction": (1,),
+        "supported_variants": ("units-inch",),
+        "unsupported_variants": ("rotation-z-90",),
+        "written_edit": ("dx_mm", 15),
+        "written_recipe_sha256": "e12a6a225be01c86f8872db32ff1c1bf2f584215c6aaae9123290f1f9d80eda6",
+    },
     "shell": {
         "applications": ("solidworks",),
         "modes": ("qualification",),

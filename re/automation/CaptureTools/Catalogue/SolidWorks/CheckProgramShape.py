@@ -48,7 +48,7 @@ def CheckProgramShape(CaseValue, Observed):
         raise ValueError("SOLIDWORKS written recipe has an unhealthy native feature")
     Names = [Feature["name"] for Feature in Features]
     Required = {"Origin", "RecipeFeature"}
-    if Program["operation"]["kind"] not in ("fillet", "chamfer", "shell"):
+    if Program["operation"]["kind"] not in ("fillet", "chamfer", "shell", "move_body"):
         Required.add("RecipeProfile")
     if Program["seed"] is not None:
         Required |= {"SeedProfile", "SeedFeature"}
@@ -57,7 +57,7 @@ def CheckProgramShape(CaseValue, Observed):
     if len(Names) != len(set(Names)) or not Required <= set(Names):
         raise ValueError("SOLIDWORKS written recipe lacks native feature owners")
     CheckProfile(CaseValue, Observed)
-    if Program["operation"]["kind"] in ("fillet", "chamfer", "simple_hole", "shell"):
+    if Program["operation"]["kind"] in ("fillet", "chamfer", "simple_hole", "shell", "move_body"):
         CheckFilletSeed(Program, Observed)
     CheckProgramOps(CaseValue, Observed)
     Bindings = Observed["parameter_bindings"]

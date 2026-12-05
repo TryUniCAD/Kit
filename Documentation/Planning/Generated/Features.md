@@ -199,7 +199,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:keep-body | Keep body | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:save-bodies | Save bodies | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:join | Join | Unmapped — check current claims |
-| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | Unmapped — check current claims |
+| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | A08c-MoveBody |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:copy-bodies | Copy bodies | Unmapped — check current claims |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:scale | Scale | Unmapped — check current claims |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:mirror-body | Mirror body | Unmapped — check current claims |

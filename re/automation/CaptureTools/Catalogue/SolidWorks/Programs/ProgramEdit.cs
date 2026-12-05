@@ -20,6 +20,11 @@ public sealed partial class SolidWorksCapture
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         var Fillet=Definition as ISimpleFilletFeatureData2;
+        if(FieldName=="dx_mm" && Definition is IMoveCopyBodyFeatureData) {
+            var Move=(IMoveCopyBodyFeatureData)Definition;
+            Check(Move.TransformType==MoveTranslation,"Read translation binding before its axes");
+            return Move.TransformX*1000;
+        }
         if(FieldName=="diameter_mm" && Definition is ISimpleHoleFeatureData2) return ((ISimpleHoleFeatureData2)Definition).Diameter*1000;
         if(FieldName=="distance_mm" && Definition is IChamferFeatureData2) return ((IChamferFeatureData2)Definition).GetEdgeChamferDistance(0)*1000;
         if(FieldName=="radius_mm" && Fillet!=null) return Fillet.DefaultRadius*1000;
@@ -41,7 +46,7 @@ public sealed partial class SolidWorksCapture
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
         var Binding=MapValue(MapValue(Program["bindings"])[Parameter]);
-        bool FrameFlip=!IsEdgeProgram(Program) && !new[]{"simple_hole","shell"}.Contains(TextValue(MapValue(Program["operation"]),"kind")) && IsFrameFlip(Document);
+        bool FrameFlip=!IsEdgeProgram(Program) && !new[]{"simple_hole","shell","move_body"}.Contains(TextValue(MapValue(Program["operation"]),"kind")) && IsFrameFlip(Document);
         string OwnerName=TextValue(Binding,"owner"), FieldName=TextValue(Binding,"field").Split('.').Last();
         var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
         var Definition=Feature.GetDefinition();
@@ -71,6 +76,19 @@ public sealed partial class SolidWorksCapture
                 Access=false;
                 Check(Modified,"Modify typed revolution owner");
             } finally { if(Access) Revolve.ReleaseSelectionAccess(); }
+        } else if(Definition is IMoveCopyBodyFeatureData && Feature.GetTypeName2()=="MoveCopyBody") {
+            Check(FieldName=="dx_mm" && Value>=5 && Value<=20,"Move edit is outside the bounded positive-X domain");
+            var Move=(IMoveCopyBodyFeatureData)Definition;
+            Check(Move.AccessSelections((ModelDoc2)Document,null),"Access editable native body movement");
+            bool Access=true;
+            try {
+                Check(Move.TransformType==MoveTranslation && !Move.Copy,"Edit only the authored translation owner");
+                Move.TransformType=MoveTranslation;
+                Move.TransformX=Value*.001;
+                bool Modified=Feature.ModifyDefinition(Definition,Document,null);
+                Access=false;
+                Check(Modified,"Modify typed positive-X body movement");
+            } finally { if(Access) Move.ReleaseSelectionAccess(); }
         } else if(Definition is IShellFeatureData && Feature.GetTypeName2()=="Shell") {
             Check(FieldName=="thickness_mm" && Value>=.5 && Value<=3,"Shell edit is outside the bounded thickness domain");
             var Shell=(IShellFeatureData)Definition;
