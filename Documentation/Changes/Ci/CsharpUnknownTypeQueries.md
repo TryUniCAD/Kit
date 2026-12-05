@@ -1,0 +1,7 @@
+# C# query-pack repair for unresolved vendor types
+
+The research configuration pins `codeql/csharp-queries@1.9.2` for both security-and-quality and security-experimental suites. It retains the existing Java suites through `codeql/java-queries@1.11.8`, the version shipped with the previously executing CodeQL2.26.3 bundle. Query IDs, findings enforcement, immutable workflow verification, SARIF publication and queue acceptance remain enabled. No query or source suppression is added.
+
+[PR499 analysis](https://github.com/TryUniCAD/Kit/actions/runs/47538606687/job/145731844900) used C# pack1.9.1 and reported seven redundant casts between unknown vendor types in build-mode none. [The official CodeQL2.26.4 release notes](https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.26.4/) document the upstream repair. The exact release tag exposes C# pack1.9.2 and retains both complete suite files. Required COM interface casts remain in the research source.
+
+The accepted default-branch checkout supplies this configuration, so candidate configuration edits do not change their own enforcement. After the repair merges into the trusted default branch, rerun affected PR CodeQL workflows and verify their exact query-pack versions, complete suite results and native alerts. Compatibility with the executing CLI and fresh all-language CI remain pending; no passing repaired scan is claimed here.

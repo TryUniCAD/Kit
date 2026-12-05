@@ -316,6 +316,7 @@ jobs:
           tests/Convert/Api/ApiMetadataTests.py tests/Policy/DiffBreakdownTests.py
           tests/Policy/Shards/PlatformPlanTests.py
           tests/Policy/QueueTailTests.py
+          tests/Policy/ResearchCi
           tests/Policy/ShardPlanTests.py
           tests/Convert/Commands/CliRuntimeTests.py
 
