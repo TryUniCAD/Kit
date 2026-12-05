@@ -3,6 +3,8 @@ from os import environ as ProcessEnvironment, pathsep as PathSeparator
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import argv as Arguments, executable as PythonExe, stdin as InputStream
+from tempfile import NamedTemporaryFile
+from time import monotonic as ClockTime, sleep as SleepFor
 
 
 # the provider protocol needs a reproducible candidate that cannot cure the gap
@@ -11,6 +13,9 @@ def Answer() -> None:
     Packet = LoadJson(Prompt.split("\n", 1)[1])
     assert "P03-solidworks-" not in Prompt
     Record("codex")
+    if ProcessEnvironment.get("KIT_GAP_REPAIR_WAIT_FOR_PAIR"):
+        WaitForPair()
+        raise SystemExit(4)
     if ProcessEnvironment.get("KIT_GAP_REPAIR_FAIL_PROVIDER"):
         raise SystemExit(4)
     assert Packet["finding"]["cases"] == 2
@@ -38,6 +43,20 @@ def Record(Event: str) -> None:
         _ = Trace.write(Event + "\n")
 
 
+# both provider processes must start before either returns an outcome
+def WaitForPair() -> None:
+    BinPath = FilePath(__file__).resolve().parent
+    with NamedTemporaryFile(dir=BinPath, prefix="provider-", delete=False):
+        pass
+    Deadline = ClockTime() + 15
+    while len(list(BinPath.glob("provider-*"))) < 2:
+        if ClockTime() >= Deadline:
+            Record("provider-serial")
+            return
+        SleepFor(0.02)
+    Record("provider-overlap")
+
+
 # the fixture exercises the saved file decoder even when an oci runtime is unavailable
 def Probe() -> None:
     if Arguments[1:3] == ["image", "inspect"]:
@@ -56,7 +75,11 @@ def Probe() -> None:
     }
     TreePath = FilePath(Mounts["/kit"])
     Entry = Arguments.index("/probe.py")
-    ProbeArgs = [Mounts[Arguments[Entry]], Mounts[Arguments[Entry + 1]]]
+    ProbeArgs = (
+        [Mounts["/probe.py"], "--batch"]
+        if Arguments[Entry + 1] == "--batch"
+        else [Mounts["/probe.py"], Mounts[Arguments[Entry + 1]]]
+    )
     Record("saved-file-probe")
     _ = RunProcess(
         [PythonExe, "-B", *ProbeArgs, *Arguments[Entry + 2 :]],

@@ -4,10 +4,10 @@ from tempfile import TemporaryDirectory
 
 from CatalogueReplay import capture_inputs, sha256
 from CodecPatch import snapshot
-from CodecPromotion.Qualification import run_probe
+from GapRepair.Baseline import baseline
+from GapRepair.BatchProbe import batch_probe
 from GapRepair.FailureEvidence import failure_details
 from GapRepair.Groups import findings, witnesses
-from InferenceGrid.Authoring.DecodeCapture import DecodeCapture
 from ReaderEvidence import reader_evidence
 
 
@@ -102,7 +102,7 @@ def compare(key, before, baseline, candidate, bound):
     }
 
 
-def verify_group(key, group, cases, store, replacements, image, base, stop):
+def verify_group(key, group, cases, store, replacements, image, base, stop, *, cache=None, identity=None):
     probe = Path(__file__).with_name("ReadSaved.py").resolve()
     outcomes = []
     with TemporaryDirectory() as temporary:
@@ -112,50 +112,62 @@ def verify_group(key, group, cases, store, replacements, image, base, stop):
         snapshot(tree, base)
         for module, content in replacements.items():
             (tree / module).write_text(content, encoding="utf-8", newline="\n")
-        sample = folder / "source.SLDPRT"
+        planned = [(case, entry) for case, members in group["cases"].items() for entry in members]
         control = None
+        control_baseline = None
+        control_source = None
         ordered = dict(group["cases"]) | {identity: [] for identity in cases if identity not in group["cases"]}
-        for identity, members in ordered.items():
-            if not members and control is not None:
-                continue
-            _, _, _, sources, bounds, _, _ = capture_inputs(cases[identity], store)
-            for entry in members:
-                if stop():
-                    raise InterruptedError("offline replay paused")
-                name = entry["file"]
-                raw, bound = sources[name], bounds[name]
-                if sha256(raw) != entry["sha256"]:
-                    raise ValueError("saved source changed since grouping")
-                old, neutral = DecodeCapture(raw, "solidworks", name, bound)
-                sample.write_bytes(raw)
-                sample.chmod(0o644)
-                output = run_probe(tree, sample, image, tree, probe, [], 64 * 1024 * 1024)
-                outcome = compare(key, old, json.loads(neutral) if neutral else {}, json.loads(output), bound)
-                outcomes.append({"case": identity, "source_sha256": entry["sha256"], **outcome})
-            if control is not None:
-                continue
+        for case, members in ordered.items():
+            if stop():
+                raise InterruptedError("offline replay paused")
+            _, _, _, sources, bounds, _, _ = capture_inputs(cases[case], store)
             member_names = {entry["file"] for entry in members}
             for name in sorted(sources.keys() - member_names):
                 if stop():
                     raise InterruptedError("offline replay paused")
                 raw, bound = sources[name], bounds[name]
-                result, neutral = DecodeCapture(raw, "solidworks", name, bound)
+                result, neutral = baseline(raw, name, bound, cache, identity)
                 if neutral is None or not witnesses(result):
                     continue
-                baseline = json.loads(neutral)
-                if key in findings(result, baseline):
+                document = json.loads(neutral)
+                if key in findings(result, document):
                     continue
-                sample.write_bytes(raw)
-                sample.chmod(0o644)
-                output = run_probe(tree, sample, image, tree, probe, [], 64 * 1024 * 1024)
-                control = {"case": identity, "source_sha256": bound["source_sha256"],
-                           "unchanged": json.loads(output) == baseline}
+                control = {"case": case, "source_sha256": bound["source_sha256"]}
+                control_source = raw
+                control_baseline = document
                 break
+            if control is not None:
+                break
+        with batch_probe(tree, image, probe) as replay:
+            if control is not None:
+                if stop():
+                    raise InterruptedError("offline replay paused")
+                control["unchanged"] = replay(control_source) == control_baseline
+            active_case = None
+            if control is None or control["unchanged"]:
+                for case, entry in planned:
+                    if stop():
+                        raise InterruptedError("offline replay paused")
+                    if case != active_case:
+                        _, _, _, sources, bounds, _, _ = capture_inputs(cases[case], store)
+                        active_case = case
+                    name = entry["file"]
+                    bound = bounds[name]
+                    raw = sources[name]
+                    if sha256(raw) != entry["sha256"]:
+                        raise ValueError("saved source changed since grouping")
+                    old, neutral = baseline(raw, name, bound, cache, identity)
+                    candidate = replay(raw)
+                    outcome = compare(key, old, json.loads(neutral) if neutral else {}, candidate, bound)
+                    outcomes.append({"case": case, "source_sha256": bound["source_sha256"], **outcome})
+                    if not outcome["matched_offline"]:
+                        break
     if any(not item["matched_offline"] for item in outcomes) or control and not control["unchanged"]:
         status = "refuted"
-    elif control and all(item["independent_target_match"] for item in outcomes):
+    elif control and outcomes and all(item["independent_target_match"] for item in outcomes):
         status = "offline_candidate"
     else:
         status = "needs_evidence"
     return {"status": status, "archives": outcomes, "control": control,
+            "planned_archives": len(planned), "coverage_complete": len(outcomes) == len(planned),
             "native_acceptance": "not_established", "portable_complete": False}

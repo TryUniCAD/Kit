@@ -6,6 +6,7 @@ from pathlib import Path
 from CatalogueReplay import sha256
 from CodecPatch import snapshot
 from CodecPromotion.Qualification import run_probe
+from GapRepair.BatchProbe import batch_probe
 from GapRepair.Groups import findings, public_finding
 from GapRepair.Offline import compare
 from ReaderEvidence import reader_evidence
@@ -30,10 +31,10 @@ def ReadAction(Instance, Source, Options=None):
 """
 
 
-def saved_fixture(root, work):
+def saved_fixture(root, work, name="Run01.SLDPRT"):
     fixture = root / FIXTURES
     manifest = json.loads((fixture / "Manifest.json").read_bytes())["files"]
-    sample = work / "Run01.SLDPRT"
+    sample = work / name
     raw = (fixture / sample.name).read_bytes()
     report_name = sample.with_suffix(".json").name
     captured = (fixture / report_name).read_bytes()
@@ -68,12 +69,18 @@ def exercise_saved_reader(root, work, image, base):
     tree.mkdir()
     snapshot(tree, base)
     sample, evidence = saved_fixture(root, work)
+    heldout, heldout_evidence = saved_fixture(root, work, "Run10.SLDPRT")
     module = tree / MODULE
     original = module.read_bytes()
     module.write_bytes(original + DEPTH_OFFSET.encode("utf-8"))
     baseline = json.loads(run_probe(tree, sample, image, tree, PROBE, [], 64 * 1024 * 1024))
     module.write_bytes(original)
-    candidate = json.loads(run_probe(tree, sample, image, tree, PROBE, [], 64 * 1024 * 1024))
+    raw = sample.read_bytes()
+    with batch_probe(tree, image, PROBE) as replay:
+        candidate = replay(raw)
+        second = replay(heldout.read_bytes())
+    if second.get("source", {}).get("sha256") != heldout_evidence["source_sha256"]:
+        raise RuntimeError("saved reader did not replay the distinct held-out input")
 
     before = {"status": "unresolved", **reader_evidence(baseline, native_evidence=evidence)}
     key, = (

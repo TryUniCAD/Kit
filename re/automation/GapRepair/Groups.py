@@ -3,8 +3,8 @@ import re
 from collections import Counter, defaultdict
 
 from CatalogueReplay import capture_inputs, choose_cases, json_bytes, sha256
+from GapRepair.Baseline import baseline
 from GapRepair.FailureEvidence import failure_details, provider_failures
-from InferenceGrid.Authoring.DecodeCapture import DecodeCapture
 from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
 from InferenceInputs import parse_metadata, read_file
 from GapRepair.FailureReport import write_evidence
@@ -88,10 +88,10 @@ def witnesses(result):
     )
 
 
-def group_case(sources, bounds):
+def group_case(sources, bounds, baseline_cache=None, decoder=None):
     rows = []
     for name, source in sources.items():
-        result, neutral = DecodeCapture(source, "solidworks", name, bounds[name])
+        result, neutral = baseline(source, name, bounds[name], baseline_cache, decoder)
         document = json.loads(neutral) if neutral is not None else {}
         for key, (rule, paths) in findings(result, document).items():
             rows.append({"key": key, "rule": rule, "file": name,
@@ -100,7 +100,7 @@ def group_case(sources, bounds):
     return rows
 
 
-def cached_groups(case, pins, role, sources, bounds, directory):
+def cached_groups(case, pins, role, sources, bounds, directory, baseline_cache=None, decoder=None):
     roster = {name: bound["source_sha256"] for name, bound in bounds.items()}
     binding = {"version": 3, "case": case, "bundle": pins[role],
                "report": pins["report"], "roster": roster}
@@ -108,7 +108,7 @@ def cached_groups(case, pins, role, sources, bounds, directory):
     try:
         cache = parse_metadata(read_file(path, CACHE_BYTES))
     except FileNotFoundError:
-        rows = group_case(sources, bounds)
+        rows = group_case(sources, bounds, baseline_cache, decoder)
         value = {"binding": binding, "rows": rows, "rows_sha256": sha256(json_bytes(rows))}
         encoded = json_bytes(value)
         if len(encoded) <= CACHE_BYTES:
@@ -135,7 +135,7 @@ def cached_groups(case, pins, role, sources, bounds, directory):
     return rows
 
 
-def collect(report, store, cache_directory=None):
+def collect(report, store, cache_directory=None, *, baseline_cache=None, decoder=None):
     selected = [
         case for case, sample in report.get("samples", {}).items()
         if sample.get("native_verified") and sample.get("status") in {"read", "decode_unresolved"}
@@ -151,8 +151,8 @@ def collect(report, store, cache_directory=None):
         if report["samples"][identity]["status"] == "read":
             continue
         _, pins, role, sources, bounds, _, _ = capture_inputs(case, store)
-        rows = (group_case(sources, bounds) if cache_directory is None else
-                cached_groups(case, pins, role, sources, bounds, cache_directory))
+        rows = (group_case(sources, bounds, baseline_cache, decoder) if cache_directory is None else
+                cached_groups(case, pins, role, sources, bounds, cache_directory, baseline_cache, decoder))
         for row in rows:
             group = groups.setdefault(row["key"], {"rule": row["rule"], "cases": defaultdict(list)})
             group["cases"][identity].append({name: row[name] for name in ("file", "paths", "sha256", "failures")})

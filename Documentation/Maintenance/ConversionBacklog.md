@@ -1,5 +1,7 @@
 # Conversion completion backlog
 
+Codex owns A10-CatalogueReplaySpeed on codex/solidworks-replay-speed. It depends on PR #526 and requires shared baseline caching, isolated batch replay and bounded request reservations. See [the change](../Changes/Research/Readers/Catalogue/CachedBatchReplay.md).
+
 Codex owns [A10-CatalogueGapReplay](../Reference/Research/AutomationSteps.md#a10-cataloguegapreplay) on `feat/solidworks-codex-gap-replay`.
 The active scope groups SOLIDWORKS reader gaps, requests opt-in Codex proposals and replays retained files before further native work.
 Delivery is [PR #522](https://github.com/TryUniCAD/Kit/pull/522).

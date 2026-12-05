@@ -457,7 +457,7 @@ Keep the original catalogue result and the proposal records for investigation.
 
 Resume a programme with its existing directory and `--resume`.
 For a retained run, repeat its command with the same profile, result and output directory, and add `--resume`.
-The repair step reuses recorded proposals.
+The repair step reuses recorded proposals. Two workers can propose and test independent groups concurrently. Request reservations share the original cumulative budget. Grouping and replay reuse the same baseline cache. Each proposal uses one isolated container with a fresh reader process for each file. Controls and representative affected files run first. A refutation stops further files and records incomplete coverage.
 A failed request, an interrupted request without a response, or an exhausted call budget blocks further native batches.
 To extend the cumulative call budget, increase only `max_calls` and supply the profile again with `--resume`.
 An increased budget also permits a fresh attempt for a group with a recorded provider failure. A reservation with no recorded response stays blocked to prevent a duplicate charge.
