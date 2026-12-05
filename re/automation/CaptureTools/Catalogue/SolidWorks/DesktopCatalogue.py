@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
 from os import environ
 from pathlib import Path
@@ -12,8 +12,8 @@ from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
 from CaptureTools.Catalogue.SolidWorks.DesktopRecovery import DesktopGroup, DesktopPhaseFailure, DesktopGroupFailure
 from CaptureTools.Catalogue.SolidWorks.DesktopRetryKind import DesktopRetryKind
 from CaptureTools.Catalogue.SolidWorks.CatalogueReliability import (
-    DesktopCaseFailure, blocked_rows, circuit, cohort, phase_failure, retain_canary,
-    retained_canaries, split_canaries,
+    DesktopCaseFailure, blocked_rows, circuit, cohort, phase_failure, retain_case_failure,
+    retained_case_failures, split_canaries,
 )
 from CaptureTools.Catalogue.SolidWorks.SolidRecovery import (
     CAPTURE_CONTRACT_FAILURE, SolidRecovery, UNSAFE_NATIVE_EXIT,
@@ -270,6 +270,18 @@ def PlanDesktopGroups(root,manifest,size,canaries=()):
     return groups
 
 
+def RecoverLateSiblings(group, failure):
+    case_pin = failure.primary["case_pin"]
+    rows = [row for row in group.rows if digest(read_record(row["configuration"])) != case_pin]
+    if len(rows) != len(group.rows) - 1:
+        raise ValueError("catalogue deterministic failure does not identify one admitted case")
+    if not rows:
+        return None
+    group.archive("first")
+    path = group.path.with_name("DesktopRetry" + digest(rows)[:16] + ".json")
+    write_private(path, {"schema": 1, "cases": rows})
+    return DesktopGroup(group.session, (path, rows), group.retained_count)
+
 def RunDesktopPhases(prepared,host,*,checkpoints=None):
     from ApplicationWorkers.SolidWorksAvailability import HoldMutex,IsSolidWorksRunning,OracleMutex
     from CaptureTools.Catalogue.SolidWorks.CatalogueCommitCapacity import CatalogueCommitCapacity
@@ -292,7 +304,7 @@ def RunDesktopPhases(prepared,host,*,checkpoints=None):
             and "native_rejection" not in report
         }
     rejected = {}
-    circuits = retained_canaries(checkpoints, manifest["cases"], rejected)
+    circuits = retained_case_failures(checkpoints, manifest["cases"], rejected)
     pending = {**pending, "cases": blocked_rows(pending["cases"], circuits, rejected)}
     canaries, _ = split_canaries(pending["cases"], known)
     groups = PlanDesktopGroups(root, pending, size, canaries) if pending["cases"] else []
@@ -300,6 +312,7 @@ def RunDesktopPhases(prepared,host,*,checkpoints=None):
     capacity=None
     completed=False
     admitted = []
+    admitted_evidence = []
     if checkpoints is not None:
         for row in manifest["cases"]:
             case = digest(read_record(row["configuration"]))
@@ -317,9 +330,12 @@ def RunDesktopPhases(prepared,host,*,checkpoints=None):
                 experimental=host.get('desktop_learned_commit_margin')==1.10) as capacity:
                 session=CatalogueDesktop(root,host,capacity)
                 recoveries=[DesktopGroup(session,group,RetainedCount) for group in groups]
-                def run_phase(group, phase):
+                def run_phase(group, phase, probe=False):
                     try:
                         group.run(phase)
+                    except DesktopCaseFailure as error:
+                        retain_case_failure(checkpoints, error, group.path, cohort_blocker=probe)
+                        raise
                     except DesktopGroupFailure as error:
                         if checkpoints is not None:
                             checkpoints.seal(group, exhausted=str(error))
@@ -327,37 +343,60 @@ def RunDesktopPhases(prepared,host,*,checkpoints=None):
                     if phase == "second" and checkpoints is not None:
                         checkpoints.seal(group)
 
-                def chain(group):
+                def chain(group, probe=False):
                     try:
-                        run_phase(group, "first")
-                        run_phase(group, "second")
+                        run_phase(group, "first", probe)
+                        run_phase(group, "second", probe)
                     finally:
                         capacity.phase_cancel(group.path)
 
-                def collect(futures):
-                    errors=[]
-                    for future,group in futures:
+                def record_admitted(groups):
+                    for group in groups:
+                        admitted.append(group.path.name)
+                        admitted_evidence.append({
+                            "manifest": group.path.name,
+                            "sha256": sha256(group.path.read_bytes()).hexdigest(),
+                            "case_count": len(group.rows),
+                        })
+
+                def collect(futures, *, recover=False, resubmit=None):
+                    finished, survivors, errors = [], [], []
+                    while futures:
+                        future = next(as_completed(futures))
+                        group = futures.pop(future)
                         try:
                             future.result()
-                        except (DesktopGroupFailure, DesktopCaseFailure) as error:
-                            if isinstance(error, DesktopCaseFailure) and group.path in probe_paths:
-                                retain_canary(checkpoints, error)
+                        except DesktopCaseFailure as error:
+                            capacity.phase_cancel(group.path)
+                            replacement = RecoverLateSiblings(group, error) if recover else None
                             for row in group.rows:
-                                reason = str(error)
-                                if isinstance(error, DesktopCaseFailure):
-                                    if digest(read_record(row["configuration"])) != error.primary["case_pin"]:
-                                        reason = "native group stopped before its case could qualify: " + reason
-                                rejected[row["configuration"]] = reason
+                                if digest(read_record(row["configuration"])) == error.primary["case_pin"]:
+                                    rejected[row["configuration"]] = str(error)
+                            if replacement is not None:
+                                if resubmit is not None and not errors:
+                                    record_admitted([replacement])
+                                    futures[resubmit(replacement)] = replacement
+                                else:
+                                    survivors.append(replacement)
+                        except DesktopGroupFailure as error:
+                            capacity.phase_cancel(group.path)
+                            for row in group.rows:
+                                rejected[row["configuration"]] = str(error)
                         except Exception as error:
+                            capacity.phase_cancel(group.path)
                             errors.append(error)
+                        else:
+                            finished.append(group)
                     if errors:
                         raise errors[0]
+                    return finished, survivors
+
                 with ThreadPoolExecutor(max_workers=workers) as pool:
                     probes = recoveries[:len(canaries)]
                     remainder = recoveries[len(canaries):]
-                    admitted.extend(group.path.name for group in probes)
-                    collect([(pool.submit(chain, group), group) for group in probes])
-                    circuits.update(retained_canaries(checkpoints, manifest["cases"], rejected))
+                    record_admitted(probes)
+                    collect({pool.submit(chain, group, True): group for group in probes})
+                    circuits.update(retained_case_failures(checkpoints, manifest["cases"], rejected))
                     for group in probes:
                         row = group.rows[0]
                         case = read_record(row["configuration"])
@@ -388,19 +427,30 @@ def RunDesktopPhases(prepared,host,*,checkpoints=None):
                                 else:
                                     ready.append(group)
                         remainder = ready
-                    admitted.extend(group.path.name for group in remainder)
-                    if schedule=="staggered":
-                        collect([(pool.submit(chain,group),group) for group in remainder])
+                    if schedule == "staggered":
+                        record_admitted(remainder)
+                        collect(
+                            {pool.submit(chain, group): group for group in remainder},
+                            recover=True, resubmit=lambda group: pool.submit(chain, group),
+                        )
                     else:
-                        collect([(pool.submit(run_phase,group,"first"),group) for group in remainder])
-                        collect([(pool.submit(run_phase,group,"second"),group) for group in remainder
-                            if not any(row['configuration'] in rejected for row in group.rows)])
+                        while remainder:
+                            verifier_groups = []
+                            while remainder:
+                                record_admitted(remainder)
+                                verified, remainder = collect({
+                                    pool.submit(run_phase, group, "first"): group for group in remainder
+                                }, recover=True)
+                                verifier_groups.extend(verified)
+                            _, remainder = collect({
+                                pool.submit(run_phase, group, "second"): group for group in verifier_groups
+                            }, recover=True)
         completed=True
         return rejected
     finally:
         write_private(root/"DesktopSchedule.json",{"started":began,"ended":time(),"wall_seconds":time()-began,
         "status":("partial" if rejected else "completed") if completed else "failed","rejected_cases":rejected,
-        "cohort_circuits":circuits,"admitted_group_manifests":admitted,
+        "cohort_circuits":circuits,"admitted_group_manifests":admitted,"admitted_group_evidence":admitted_evidence,
         "walltime_scope":"group preparation, admission, startup, native work and owned cleanup",
             "workers":workers,"group_size":size,"schedule":schedule,"cases":len(manifest["cases"]),
             "checkpoint_cases_reused": len(checkpoints.reused) if checkpoints is not None else 0,

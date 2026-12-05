@@ -1,78 +1,157 @@
 # SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+from hashlib import sha256 as HashBytes
 from importlib import import_module as ImportModule
 from json import dumps as EncodeJson
 from os import environ as ProcessEnvironment
 from pathlib import Path as FilePath
-from subprocess import run as RunProcess
+from subprocess import Popen as StartPeer, run as RunProcess
 from sys import argv as Arguments, executable as PythonExecutable
 from types import SimpleNamespace as Record
 
-from pytest import raises as ExpectError
+from pytest import mark as MarkTests, raises as ExpectError
 
 # the operated fixture resolves the actual research modules in the candidate checkout
 KRoot = FilePath(__file__).resolve().parents[3]
 
 
-# a real child publishes the phase receipt before a replacement process examines the circuit
-def RunPeer(Action: str, RunRoot: FilePath) -> None:
+# the fixture uses real paths owned by one simulated native attempt
+def FixtureRows(Attempt: FilePath) -> list[dict[str, str]]:
+    return [
+        {
+            "configuration": str(Attempt / NameValue / "ConfiguredCase.json"),
+            "output": str(Attempt / NameValue),
+        }
+        for NameValue in ("Failed", "SameCohort", "Survivor")
+    ]
+
+
+# a child publishes the phase receipt only after observing the process exit
+def WriteWitness(RunRoot: FilePath, Canary: bool) -> None:
     Module = ImportModule("CaptureTools.Catalogue.SolidWorks.CatalogueReliability")
-    Records = ImportModule("Records")
+    Desktop = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopCatalogue")
+    Recovery = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRecovery")
     Attempt = RunRoot / "NativeAttempts" / "Attempt" / "Capture"
     Checkpoints = Record(run=RunRoot, directory=RunRoot / "NativeCheckpoints" / "Bound")
-    Rows = [
-        {"configuration": str(Attempt / Name / "ConfiguredCase.json"), "output": str(Attempt / Name)}
-        for Name in ("Canary", "Sibling", "Independent")
-    ]
-    LifeFolder = Attempt / "first-phase"
+    CaseRows = FixtureRows(Attempt)
+    for Index, RowValue in enumerate(CaseRows):
+        Configuration = FilePath(RowValue["configuration"])
+        Configuration.parent.mkdir(parents=True)
+        _ = Configuration.write_text(
+            EncodeJson({"recipe": "Shared" if Index < 2 else "Other", "index": Index}),
+            encoding="utf-8",
+        )
+    Checkpoints.directory.mkdir(parents=True)
+    (Probe,) = Module.split_canaries(CaseRows, set())[0]
+    assert Probe == CaseRows[0]
+    GroupRows = [Probe] if Canary else [Probe, CaseRows[2]]
+    Manifest = Attempt / "Group.json"
+    _ = Manifest.write_text(
+        EncodeJson({"schema": 1, "cases": GroupRows}), encoding="utf-8"
+    )
+    Failure = OwnedFailure(Module, Manifest, Probe)
+    Module.retain_case_failure(Checkpoints, Failure, Manifest, cohort_blocker=Canary)
+    if not Canary:
+        Group = Recovery.DesktopGroup(
+            Record(root=Attempt), (Manifest, GroupRows), Desktop.RetainedCount
+        )
+        InspectSalvage(Desktop, Group, Failure, CaseRows)
 
-    if Action == "write":
-        for Index, Row in enumerate(Rows):
-            Configuration = FilePath(Row["configuration"])
-            Configuration.parent.mkdir(parents=True)
-            _ = Configuration.write_text(EncodeJson({
-                "recipe": "Shared" if Index < 2 else "Independent", "index": Index
-            }), encoding="utf-8")
-        Checkpoints.directory.mkdir(parents=True)
-        LifeFolder.mkdir()
-        (Canary,) = Module.split_canaries(Rows, set())[0]
-        assert Canary == Rows[0]
-        Group = Attempt / "Group.json"
-        _ = Group.write_text(EncodeJson({"cases": [Canary]}), encoding="utf-8")
-        Timing = FilePath(Canary["output"]) / "first-timings.json"
-        _ = Timing.write_text(EncodeJson({
-            "phase": "first", "pid": 42, "completed": False, "failed_stage": "author",
-            "failure": "primary semantic failure", "document_cleanup_failures": ["secondary cleanup failure"]
-        }), encoding="utf-8")
-        Primary = Module.phase_failure(Group, "first", 42)
-        assert Primary["case_pin"] == Records.digest(Records.read_record(Canary["configuration"]))
-        assert Primary["document_cleanup_failures"] == ["secondary cleanup failure"]
-        _ = (LifeFolder / "Lifetime.json").write_text(EncodeJson({
-            "exit_observed": True, "primary_case_failure": Primary
-        }), encoding="utf-8")
-        Module.retain_canary(Checkpoints, Module.DesktopCaseFailure(LifeFolder, Primary))
-        return
 
+# the witnessed process is a real disposable peer with a confirmed nonzero return
+def OwnedFailure(Module: object, Manifest: FilePath, Failed: dict[str, str]) -> object:
+    PhaseFolder = Manifest.parent / "second-phase"
+    PhaseFolder.mkdir()
+    with StartPeer([PythonExecutable, "-B", "-c", "raise SystemExit(4)"]) as Process:
+        assert Process.wait(timeout=10) == 4
+        PeerPid = Process.pid
+    Timing = FilePath(Failed["output"]) / "second-timings.json"
+    _ = Timing.write_text(
+        EncodeJson(
+            {
+                "phase": "second",
+                "pid": PeerPid,
+                "completed": False,
+                "failed_stage": "author",
+                "failure": "primary semantic failure",
+                "document_cleanup_failures": ["secondary cleanup failure"],
+            }
+        ),
+        encoding="utf-8",
+    )
+    Primary = getattr(Module, "phase_failure")(Manifest, "second", PeerPid)
+    assert Primary["document_cleanup_failures"] == ["secondary cleanup failure"]
+    _ = (PhaseFolder / "Lifetime.json").write_text(
+        EncodeJson(
+            {
+                "phase": "second",
+                "pid": PeerPid,
+                "exit_observed": True,
+                "manifest_sha256": HashBytes(Manifest.read_bytes()).hexdigest(),
+                "primary_case_failure": Primary,
+            }
+        ),
+        encoding="utf-8",
+    )
+    return getattr(Module, "DesktopCaseFailure")(PhaseFolder, Primary)
+
+
+# recovery archives only incomplete group artifacts before changing the scope
+def InspectSalvage(
+    Desktop: object, Group: object, Failure: object, CaseRows: list[dict[str, str]]
+) -> None:
+    Outside = FilePath(CaseRows[1]["output"]) / "first-timings.json"
+    Survivor = FilePath(CaseRows[2]["output"]) / "first-timings.json"
+    _ = Outside.write_bytes(b"untouched independent group")
+    _ = Survivor.write_bytes(b"archived baseline witness")
+    Replacement = getattr(Desktop, "RecoverLateSiblings")(Group, Failure)
+    assert Replacement.rows == [CaseRows[2]]
+    assert Replacement.path.name.startswith("DesktopRetry")
+    Replacement.check_sources()
+    assert Outside.read_bytes() == b"untouched independent group"
+    assert not Survivor.exists()
+    assert all(FilePath(RowValue["configuration"]).is_file() for RowValue in CaseRows)
+    assert len(list(Replacement.path.parent.glob("f-*/1/first-timings.json"))) == 1
+
+
+# the resumed process excludes only the bound failed case unless it was a canary
+def ReadWitness(RunRoot: FilePath, Action: str, Canary: bool) -> None:
+    Module = ImportModule("CaptureTools.Catalogue.SolidWorks.CatalogueReliability")
+    Attempt = RunRoot / "NativeAttempts" / "Attempt" / "Capture"
+    Checkpoints = Record(run=RunRoot, directory=RunRoot / "NativeCheckpoints" / "Bound")
+    CaseRows = FixtureRows(Attempt)
     Rejected: dict[str, str] = {}
     if Action == "tamper":
-        Lifetime = LifeFolder / "Lifetime.json"
-        _ = Lifetime.write_bytes(Lifetime.read_bytes() + b"\n")
+        Lifetime = Attempt / "second-phase" / "Lifetime.json"
+        _ = Lifetime.write_bytes(Lifetime.read_bytes() + bytes([10]))
         with ExpectError(ValueError, match="owned failure evidence changed"):
-            Module.retained_canaries(Checkpoints, Rows, Rejected)
+            Module.retained_case_failures(Checkpoints, CaseRows, Rejected)
         assert not Rejected
         return
+    Circuits = Module.retained_case_failures(Checkpoints, CaseRows, Rejected)
+    Expected = CaseRows[2:] if Canary else CaseRows[1:]
+    assert Module.blocked_rows(CaseRows, Circuits, Rejected) == Expected
+    assert "primary semantic failure" in Rejected[CaseRows[0]["configuration"]]
+    if Canary:
+        assert "not run" in Rejected[CaseRows[1]["configuration"]]
+    else:
+        assert CaseRows[1]["configuration"] not in Rejected
+    assert CaseRows[2]["configuration"] not in Rejected
 
-    Circuits = Module.retained_canaries(Checkpoints, Rows, Rejected)
-    assert Module.blocked_rows(Rows, Circuits, Rejected) == [Rows[2]]
-    assert "primary semantic failure" in Rejected[Rows[0]["configuration"]]
-    assert "not run" in Rejected[Rows[1]["configuration"]]
-    assert Rows[2]["configuration"] not in Rejected
 
-
-# restarting the owner process must recover only the exact immutable failure evidence
-def TestPersistentCanaryCircuit(TmpPath: FilePath) -> None:
+# actual process restarts preserve exact witnesses and remaining eligibility
+@MarkTests.parametrize("KindValue", ("canary", "late"))
+def TestRecovery(TmpPath: FilePath, KindValue: str) -> None:
     for Action in ("write", "resume", "tamper"):
         Process = RunProcess(
-            [PythonExecutable, "-B", str(FilePath(__file__).resolve()), Action, str(TmpPath)],
+            [
+                PythonExecutable,
+                "-B",
+                str(FilePath(__file__).resolve()),
+                Action,
+                KindValue,
+                str(TmpPath),
+            ],
             cwd=KRoot,
             env={**ProcessEnvironment, "PYTHONPATH": str(KRoot / "re/automation")},
             capture_output=True,
@@ -84,4 +163,13 @@ def TestPersistentCanaryCircuit(TmpPath: FilePath) -> None:
 
 
 if __name__ == "__main__":
-    RunPeer(Arguments[1], FilePath(Arguments[2]).resolve(strict=True))
+    if Arguments[1] == "write":
+        WriteWitness(
+            FilePath(Arguments[3]).resolve(strict=True), Arguments[2] == "canary"
+        )
+    else:
+        ReadWitness(
+            FilePath(Arguments[3]).resolve(strict=True),
+            Arguments[1],
+            Arguments[2] == "canary",
+        )
