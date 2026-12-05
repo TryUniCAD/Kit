@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "source_revision": "53b2f41042de46662080b7af2e3e580a0ee4ca6e",
+  "native_verified": 1,
+  "decode_unresolved": 1,
+  "portable_complete": false,
+  "archives": 4,
+  "geometry_witnesses": 10,
+  "source_pins": 282,
+  "jobs_completed": 2,
+  "owned_lifetimes": 2,
+  "all_owned_exits_observed": true,
+  "accepted_planned_force_stop_owners": 2,
+  "accepted_graceful_owners": 0,
+  "failed_attempts": [],
+  "native_processes": 0,
+  "both_mutexes_free": true,
+  "old_results_default_lineage_unchanged": true,
+  "source_clean": true,
+  "command_seconds": 155.85412260000157,
+  "catalogue_result_sha256": "4b50c9a73b29e781450558be2d02131f1e84933f5d5cd13b577523e2c69a7d41",
+  "programme_result_sha256": "24027d7331eea815298ade4588db4aec1f7d829c360df100f33c880c3cbf0b63",
+  "command_receipt_sha256": "003677fc7fceca26e9f3eeda8f79f673f0ed39888e10cee7503954f9775be3e0",
+  "accepted_capture_sha256": "c04cf266a6ab9e8fdb7406f2b1697d179e7dedaa81b4540b3e82622abe262866",
+  "binding": {
+    "execution": {
+      "definition_sha256": "e336632fb14e8a97fa83ba308b70541ce198c6b422c96e237c00044cd473d920",
+      "fingerprint": "41ef040c79c66decc372cec014c19a762d9cf2267a488ac42a1983289888b257",
+      "input_sha256": {
+        "cases": "86ed1b47e9c6aa596b90c1cf88027711f24283283a9ca4cf2791c4f91de23eca"
+      },
+      "rule_version": "catalogue-recipe-builders@1",
+      "tool_version": "53b2f41042de46662080b7af2e3e580a0ee4ca6e"
+    },
+    "source_pins_sha256": "30150cd3993eb5c94317e211298e897a55f92722548e0645ac66ea358e7a41dd",
+    "host_sha256": "38fa67cc0057a46d8607cda95b9bd637af16164db25959100716be35bf8ca284",
+    "native_binaries_sha256": {
+      "executable": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f",
+      "interop_assembly": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477"
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "D:\\KitRuns\\MirrorBodyMassRun01\\Catalogue\\NativeCheckpoints\\0e95620b9477246c40c2fac2804cb74bccb027e71c2da1d9a676bf176213e791\\71697e9b9f9f8cebca25c5f3d9913d87481b5fd860c245128829be8b743ca56e.json",
+      "sha256": "adac7054c2b1b5b3cd17ea9cb407336792409e32a5a381b1fd33a676d1b4d03a"
+    }
+  ],
+  "archives_manifest": [
+    {
+      "file": "mirror-body-solidworks-baseline-a.SLDPRT",
+      "sha256": "97a4054179d126628bfc312c3f1eac5654a06beb4b3fb1f6e790d501591b9fbe",
+      "size_bytes": 61244,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "save_mutex_wait_seconds": 4.8599999999999995e-05,
+      "path": "D:\\KitRuns\\MirrorBodyMassRun01\\Catalogue\\NativeAttempts\\18ee68cd5259d99c-be6215e8\\Capture\\Case9abc77824a4cd33b\\mirror-body\\mirror-body-solidworks-baseline-a.SLDPRT"
+    },
+    {
+      "file": "mirror-body-solidworks-baseline-b.SLDPRT",
+      "sha256": "85fb2bb07109a96bcd7c378f27a7ca1e0621c020b7ee3dad71ca61a29978e811",
+      "size_bytes": 61956,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "save_mutex_wait_seconds": 4.4699999999999996e-05,
+      "path": "D:\\KitRuns\\MirrorBodyMassRun01\\Catalogue\\NativeAttempts\\18ee68cd5259d99c-be6215e8\\Capture\\Case9abc77824a4cd33b\\mirror-body\\mirror-body-solidworks-baseline-b.SLDPRT"
+    },
+    {
+      "file": "mirror-body-solidworks-edit-seed_width_mm-42.SLDPRT",
+      "sha256": "59368ed35f35b2c6804c7ef1a2b71b0b9ac871dd79daeee4aba6332f3bb9e985",
+      "size_bytes": 61794,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "save_mutex_wait_seconds": 5.3099999999999996e-05,
+      "path": "D:\\KitRuns\\MirrorBodyMassRun01\\Catalogue\\NativeAttempts\\18ee68cd5259d99c-be6215e8\\Capture\\Case9abc77824a4cd33b\\mirror-body\\mirror-body-solidworks-edit-seed_width_mm-42.SLDPRT"
+    },
+    {
+      "file": "mirror-body-solidworks-units-inch.SLDPRT",
+      "sha256": "970e5fad290709ad410f46fd5883108f49d2071d61fb22801655fcacfbea702c",
+      "size_bytes": 60745,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "save_mutex_wait_seconds": 4.68e-05,
+      "path": "D:\\KitRuns\\MirrorBodyMassRun01\\Catalogue\\NativeAttempts\\18ee68cd5259d99c-be6215e8\\Capture\\Case9abc77824a4cd33b\\mirror-body\\mirror-body-solidworks-units-inch.SLDPRT"
+    }
+  ],
+  "lifetimes": [
+    {
+      "path": "D:\\KitRuns\\MirrorBodyMassRun01\\Catalogue\\NativeAttempts\\18ee68cd5259d99c-be6215e8\\Capture\\first-lmr14dg4\\Lifetime.json",
+      "sha256": "b9515d47a56d7d1458990d4c1211986752ce7ab69a1ba0039ac5d6d72ad4aef6"
+    },
+    {
+      "path": "D:\\KitRuns\\MirrorBodyMassRun01\\Catalogue\\NativeAttempts\\18ee68cd5259d99c-be6215e8\\Capture\\second-024_o_21\\Lifetime.json",
+      "sha256": "0edcd15f34a9f6d354b56066e83265ef9182c644bb468db02b14c7e7bb0ff22b"
+    }
+  ]
+}

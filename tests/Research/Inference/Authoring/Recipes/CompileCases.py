@@ -8,6 +8,10 @@
 
 # distinct overrides exercise every registered primitive without treating defaults as independent acceptance evidence
 KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
+    ("mirror-body", {"seed_width_mm": 32}),
+    ("mirror-body", {"seed_width_mm": 40}),
+    ("mirror-body", {"seed_width_mm": 43.5}),
+    ("mirror-body", {"seed_width_mm": 48}),
     ("draft-neutral", {"angle_deg": 1}),
     ("draft-neutral", {"angle_deg": 5}),
     ("draft-neutral", {"angle_deg": 7.25}),

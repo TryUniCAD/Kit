@@ -34,6 +34,7 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
             "move-body",
             "scale-body",
             "draft-neutral",
+            "mirror-body",
         },
         "holdout": {"P05"},
     }[ModeValue]
@@ -64,6 +65,7 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
                             "move-body",
                             "scale-body",
                             "draft-neutral",
+                            "mirror-body",
                         }
                         else (
                             "discovery"

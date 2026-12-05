@@ -36,7 +36,7 @@ public sealed partial class SolidWorksCapture
         if(options!=null && options.ContainsKey("program")) {
             string written=value["recipe"] as string;
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
-                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral"}.Contains(written),"Unsupported written native recipe");
+                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral","mirror-body"}.Contains(written),"Unsupported written native recipe");
             Check(parameters!=null && options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
                 && options.ContainsKey("variant"),"Invalid written native case options");
             Check(new[]{"XY","YZ","XZ"}.Contains(options["basis"] as string),"Invalid written native basis");
@@ -71,6 +71,11 @@ public sealed partial class SolidWorksCapture
                 Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported shell variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("thickness_mm"),"Unsupported shell parameter roster");
                 Check(NumberValue(parameters,"thickness_mm")==NumberValue(ShellOperation,"thickness_mm"),"Shell parameter binding differs");
+            }
+            if(written=="mirror-body") {
+                var MirrorSeed=MapValue(MapValue(options["program"])["seed"]);
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1 && new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported mirror seed orientation or variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("seed_width_mm") && NumberValue(parameters,"seed_width_mm")==NumberValue(MirrorSeed,"width_mm"),"Mirror seed driving width differs");
             }
             if(written=="draft-neutral") {
                 var DraftOperation=MapValue(MapValue(options["program"])["operation"]);

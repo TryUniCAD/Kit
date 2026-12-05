@@ -23,6 +23,7 @@ from tests.Research.Inference.Authoring.Recipes.Shell.BadInputs import KShellCas
 from tests.Research.Inference.Authoring.Recipes.Move.BadInputs import KMoveCases
 from tests.Research.Inference.Authoring.Recipes.Scale.BadInputs import KScaleCases
 from tests.Research.Inference.Authoring.Recipes.Draft.BadInputs import KDraftCases
+from tests.Research.Inference.Authoring.Recipes.Mirror.BadInputs import KMirrorCases
 
 
 # real process compilation must produce canonical complete programs and accept only its own unchanged recomputation
@@ -39,23 +40,13 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
     )
     Program = Compiled["options"]["program"]
     assert Program["schema"] == 1 and type(Program["schema"]) is int
-    assert Program["operation"]["kind"] == (
-        "simple_hole"
-        if RecipeKey == "hole-simple"
-        else (
-            "draft_neutral"
-            if RecipeKey == "draft-neutral"
-            else (
-                "scale_body"
-                if RecipeKey == "scale-body"
-                else (
-                    "move_body"
-                    if RecipeKey == "move-body"
-                    else RecipeKey.split("-", 1)[0]
-                )
-            )
-        )
-    )
+    assert Program["operation"]["kind"] == {
+        "hole-simple": "simple_hole",
+        "draft-neutral": "draft_neutral",
+        "scale-body": "scale_body",
+        "move-body": "move_body",
+        "mirror-body": "mirror_body",
+    }.get(RecipeKey, RecipeKey.split("-", 1)[0])
     if RecipeKey == "shell":
         assert Program["operation"]["thin"] is None
         assert Program["operation"]["thickness_mm"] == Params["thickness_mm"]
@@ -77,7 +68,8 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
     + KShellCases
     + KMoveCases
     + KScaleCases
-    + KDraftCases,
+    + KDraftCases
+    + KMirrorCases,
 )
 def CheckBadInputs(TmpPath: FilePath, CaseValue: dict[str, object]) -> None:
     Process = RunProbe(TmpPath, "compile", CaseValue)
