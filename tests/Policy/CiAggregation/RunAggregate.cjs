@@ -10,7 +10,7 @@ const PullData = {
   number: 42,
   state: "open",
   head: { sha: "a".repeat(40), repo: { id: Inputs.Forked ? 2 : 1 } },
-  base: { sha: "b".repeat(40) },
+  base: { sha: "b".repeat(40), ref: "main", repo: { id: 1 } },
   changed_files: Inputs.Files.length,
 };
 const Context = {
@@ -73,6 +73,7 @@ const Github = {
       listFiles: "listFiles",
     },
     git: {
+      getRef: async () => ({ data: { object: { sha: "b".repeat(40) } } }),
       getCommit: async () => ({ data: { tree: { sha: "c".repeat(40) } } }),
     },
   },

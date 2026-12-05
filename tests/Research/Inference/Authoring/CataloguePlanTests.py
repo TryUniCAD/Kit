@@ -94,10 +94,10 @@ def CheckDiscovery(TmpPath: FilePath) -> None:
         Features["family:sketchdimensions:diameter-dimension"]
         == Features["family:sketchconics:circle"]
     )
-    assert (
-        Features["family:fillet:constant-radius-fillet"]["status"]
-        == "authoring_recipe_unavailable"
-    )
+    assert Features["family:fillet:constant-radius-fillet"] == {
+        "status": "authoring_mode_unselected",
+        "available_capture_modes": ["qualification"],
+    }
     assert not (TmpPath / "Run/Store").exists()
 
 
@@ -145,8 +145,11 @@ def CheckReserved(TmpPath: FilePath) -> None:
     )
     assert ExitCode == 0, Output
     PlanValue = DecodeJson((TmpPath / "Run/AuthoringPlan.json").read_bytes())
-    assert len(PlanValue["samples"]) == 1
-    assert next(iter(PlanValue["samples"].values()))["case"]["recipe"] == "P02"
+    assert len(PlanValue["samples"]) == 2
+    assert {Entry["case"]["recipe"] for Entry in PlanValue["samples"].values()} == {
+        "P02",
+        "fillet-constant",
+    }
 
 
 # text recipes must not be interpreted as executable native authoring instructions

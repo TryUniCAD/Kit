@@ -22,3 +22,8 @@ Run the process compatibility check after committing the corrected baseline.
 Keep the source limit, review budgets and complete-input assertions unchanged.
 
 See the [change entry](../../../Changes/Planning/CanonicalTaskClaimInputs.md) and its appended reconstruction and preservation receipts.
+
+PR #468 encountered the same limit after integrating PR #491: the combined `Links.json` reached 160,024 bytes.
+The reviewer budget process omitted that input before applying its synthetic pressure.
+Move accumulated historical blocker text to its existing owning source, retain the exact previous value there, and keep unresolved requirements in the canonical task.
+The [preserved CodeQL task history](../../../Changes/Ci/DecodingPrCodeql.md#planning-history-preservation) records this correction.

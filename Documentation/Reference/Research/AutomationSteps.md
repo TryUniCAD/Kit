@@ -2,6 +2,33 @@
 
 ## Status and ownership
 
+Task `A08c-SolidworksContinuousProgramme` is checking, owned by Stephen316 through Codex.
+Delivery is [PR #468](https://github.com/TryUniCAD/Kit/pull/468), depending on the desktop batching delivery in PR #466.
+Scope: continuous catalogue dispatch, at most 60 cases per chunk, automatic continuation, draining, durable controls and sealed receipts.
+Exit requires real controller proofs, licensed native dispatch, current-revision CI and configured approval.
+Source `0f151e86505684667b610f03a4f25ca50dbb7fd9` completed automatic 60-case and two-case chunks in 3,397.303 seconds.
+All 62 samples passed fresh-process native verification; all 62 decodes remained unresolved.
+The programme stopped as `blocked` without an empty third native chunk.
+The [run record](../../../re/automation/Acceptance/SolidworksCatalogue20261204/FreshRun.json) preserves revision-bound receipt and report digests.
+The [change entry](../../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) states the remaining acceptance limits.
+The observation does not close A04c or native conversion acceptance.
+Conflict maintenance: T3 Code Codex /root on `fix/pr468-conflicts-20261205` integrates base
+`43175c80b7f2fe2c846f7b23a253607ecaaea519` into head `ca46f2a938fa9f62cb747be87ba2b544798dcebb`.
+Only generated planning outputs conflicted; source behavior and existing ownership are preserved.
+Native project synchronization remains unavailable without `read:project`; no native acceptance was rerun.
+Control-path repair: jdharcourt, T3 Code Codex `/root` on `fix/pr468-conflicts-20261205`, permits pause/stop draining after checkout revision drift while retaining plan-root/schema checks and strict resume/new-chunk pins. Three real Git/process integration checks passed locally without CAD; current-head CI, configured review and queue acceptance remain pending.
+
+Reader-evidence repair: Codex on `codex/pr468-catalogue-repair-20261205` retains task `A08c-SolidworksContinuousProgramme` and delivery PR #468.
+The installed reader-session probe validates programme evidence and reads the controller and resident reader artifacts below `Catalogue`.
+The [repair entry](../../Changes/Research/Encoder/Desktop/CatalogueReaderProgrammeEvidence.md) records failed candidate `865d4448c3d71a41e6aee15eb2cf619bb9c606eb` and the source contract.
+Exit still requires current-head CI, configured approval, and fresh merge-queue acceptance; native acceptance was not repeated.
+Conflict follow-up integrates base `e5da87f8278de6ef42816b4a0abce9c71fdc6137`, preserving both task ownership records and regenerating their planning views.
+Queue security follow-up retains the same task and owner: the [filelock upgrade](../../Changes/Ci/Dependencies/FilelockSecurityUpgrade.md) repairs candidate `04a53d8865b6f1c3e7c2a26a84e6a7d69a9d4764`; fresh CI, configured approval, and queue acceptance remain pending.
+
+Queue process follow-up retains that ownership after candidate `85c94f406fa927df13109c8738fe875d0368912c` failed reader identity and supervisor learning scenarios.
+The [reader evidence entry](../../Changes/Research/Encoder/Desktop/CatalogueReaderProgrammeEvidence.md#retained-reader-lifetimes) records immutable chunk-reader validation and the inherited fixture-lease hazard, with diagnostic limits.
+Fresh configured approval, current-head CI and both scenarios on a new accepted queue candidate remain required.
+
 Task `A08c-RecipeModeStatus` is active, owned by Codex on `codex/catalogue-semantic-clusters`.
 Scope: classify sealed catalogue gaps and distinguish reserved capture modes from unavailable native builders.
 Dependencies are the existing written specifications, builder registry, execution mode guards and immutable 62-sample receipts.
@@ -1652,6 +1679,19 @@ On 2026-12-03 the repository administrator explicitly approved the prepared nine
 Candidate `a6c5f1c6061b69fabb06827a24b32f465786baee` failed five first-party CodeQL findings after the Actions event policy was restored. Four traces originate in unrestricted SDK fixture path arguments, and one identifies an unchecked generated-body unpack. The [repair entry](../../Changes/Ci/Security/FusionQueueCodeqlContracts.md) and source-bound receipt retain the exact paths, original artifacts and verification. The process driver now uses fixed names and a supported-format selector, while span preparation validates exactly one body. All12 span SDK/CLI cases pass in28.51 seconds. Production path handling and CodeQL severity/threat-model/query gates remain unchanged. Fresh hosted CI/review and complete candidate acceptance remain required.
 The final complete source-attribute process directory passes all9 cases in31.65 seconds, including two rejected path-input invocations that preserve fixture and outside sentinel bytes. Black, steering, Mypy and Pyright pass the repaired files. The source-bound receipt retains both process-report hashes. Native candidate CodeQL has not yet been rerun.
 
+Task `A08c-FilletConstant` is active, owned by Codex on `codex/catalogue-fillet-builder`.
+Its delivery is [PR #492](https://github.com/TryUniCAD/Kit/pull/492). Scope/dependencies/exit are recorded in
+[the bounded fillet contract](../../../re/automation/Acceptance/CatalogueFillet/README.md).
+The native owner measured four cases/20 archives/48 witnesses on composed source427
+with eight planned owned force stops and zero graceful exits. All four decodes remain
+unresolved; current-head CI/review remain required. No discovery or production boundary is claimed.
+Conflict repair by Codex on `codex/pr492-main-conflict-repair-20261205` integrates main `e5da87f8278de6ef42816b4a0abce9c71fdc6137` after PR #491 merged.
+The original task owner and qualification boundary remain unchanged; fresh CI, configured approval, and queue acceptance remain pending.
+The [validation follow-up](../../Changes/Research/Catalogue/FilletValidationContracts.md) addresses the current C# findings without changing native qualification requirements.
+After PR #468 merged at `6640bfcaf8c7f70333c3d3a7a0a31a376d1baf89`, Codex integrates that accepted main into fillet head `1629a6cb6842ad839846efa874604d310229a3bb` without rewriting either history.
+Only the generated manifest conflicted; source records remain combined and planning outputs are regenerated.
+The [integration record](../../Changes/Research/Catalogue/ConstantFilletAuthoring.md#continuous-programme-base-integration) retains the prior passing evidence separately from required fresh head review, CI and queue acceptance.
+
 ## A08-NativePendingContention
 
 Owner: Codex supervisor-native-pending-lock task, 2026-12-05.
@@ -1662,7 +1702,7 @@ Exit condition: real concurrent-process contention and release checks, preserved
 The Windows process fixture passed; remote acceptance remains pending.
 The [change entry](../../Changes/Research/Supervisor/Idle/NativePendingContention.md) records the exact verification boundary.
 A08, A13 and A15 parent acceptance remain open.
-Merge follow-up on 2026-12-05 preserves both this task and the independent desktop batch and CodeQL register entries from main; deterministic planning views were regenerated. Current-head CI, configured review and native queue acceptance remain pending.
+Merge follow-up on 2026-12-05 preserves this task and accepted desktop, catalogue and CodeQL register entries from main. The pending-work observer retains catalogue claim membership inside its SQLite contention guard. Deterministic planning views are regenerated from combined source records. Current-head CI, configured review and native queue acceptance remain pending.
 
 ## SOLIDWORKS desktop batch trials
 

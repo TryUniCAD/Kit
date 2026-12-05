@@ -27,3 +27,8 @@ See the [contention gotcha](../../../../Gotchas/Research/Workers/Idle/NativePend
 ## Merge follow-up
 
 The 5 December 2026 conflict repair retains the independent desktop batch and CodeQL planning entries alongside this task. Generated views were rebuilt from the combined sources and checked for freshness. Runtime behavior is identical to the existing PR head. Hosted CI, configured review and queue acceptance must complete for the repaired revision.
+
+The subsequent integration of accepted main preserves catalogue-selected job membership inside the same contention guard.
+The unrestricted restart-pair behavior and selected-chunk draining rules remain intact.
+The combined source retains non-contention error propagation and both owning register sections.
+Planning generation, syntax checks, current-head CI and configured review are recorded separately from queue acceptance.
