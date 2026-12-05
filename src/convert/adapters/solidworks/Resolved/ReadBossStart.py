@@ -2,7 +2,7 @@ from convert.adapters.solidworks.Container.Archive import KClassRefKind, KDefini
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor
 from convert.adapters.solidworks.Resolved.BossDepth import DepthDisplay, ReadBossDepth
-from convert.adapters.solidworks.Resolved.ReadStartHead import ReadStartHead
+from convert.adapters.solidworks.Resolved.Start.ReadStartHead import ReadStartHead
 
 
 # offset starts need their own live display owner before the enclosing extrusion can close

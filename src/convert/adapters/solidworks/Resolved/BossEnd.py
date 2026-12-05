@@ -8,7 +8,7 @@ from convert.adapters.solidworks.Container.Archive import (
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor
 from convert.adapters.solidworks.Resolved.BossDepth import DepthDisplay, ReadBossDepth
-from convert.adapters.solidworks.Resolved.ReadStartHead import ReadStartHead
+from convert.adapters.solidworks.Resolved.Start.ReadStartHead import ReadStartHead
 
 
 # the saved end specification determines one signed direction and its termination
