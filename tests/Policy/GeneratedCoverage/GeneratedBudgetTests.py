@@ -2,18 +2,43 @@ import json as JsonTools
 from pathlib import Path
 from typing import cast as CastValue
 
+import pytest as Pytest
+
 from tests.Policy.GeneratedCoverage.CreatePlan import CreatePlan
 from tests.Policy.GeneratedCoverage.MakePlanRequest import MakePlanRequest
 from tests.Policy.GeneratedCoverage.RunPlanContext import RunPlanContext
 
 
 # generated reconstruction must reclaim patch space before any complete snapshot is irreversibly discarded
-def CheckPlanBudget(TmpPath: Path) -> None:
-    BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, "budget")
+@Pytest.mark.parametrize("CaseName", ("budget", "oversize"))
+def CheckPlanBudget(TmpPath: Path, CaseName: str) -> None:
+    BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, CaseName)
     Request = MakePlanRequest(TmpPath, BeforeSha, HeadValue, EnvState)
     Baseline = RunPlanContext(TmpPath, Request, EnvState)
     Initial = JsonTools.loads(Baseline)
+    if CaseName == "oversize":
+        assert len(Baseline.encode()) <= 900000
+        assert Initial["input_complete"] is False
+        Source = next(
+            Source
+            for Source in Initial["files"]
+            if Source["path"] == "Documentation/Planning/Links.json"
+        )
+        assert Source["omitted"] == (
+            "Changed content requires a separate binary or large file review"
+        )
+        assert not any("verified_generated" in Source for Source in Initial["files"])
+        return
     assert Initial["input_complete"] is True
+    Source = next(
+        Source
+        for Source in Initial["files"]
+        if Source["path"] == "Documentation/Planning/Links.json"
+    )
+    RootPath = Path(__file__).resolve().parents[3]
+    assert JsonTools.loads(Source["before"]) == JsonTools.loads(
+        (RootPath / "Documentation/Planning/Links.json").read_text()
+    )
     Initial["related_context"]["sources"] = []
     for Source in Initial["files"]:
         if isinstance(Source.get("before"), str) and isinstance(
