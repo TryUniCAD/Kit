@@ -17,7 +17,10 @@ def ResumeBudget(
     ) // 1000
     CanContinue = UsageLast["usage_complete"] is True and Remaining > 0
     if not CanContinue and (
-        UsageLast["usage_complete"] is not True or Missing or not IsComplete
+        UsageLast["usage_complete"] is not True
+        or Remaining < 0
+        or Missing
+        or not IsComplete
     ):
         UsageData["status"] = (
             "budget_exhausted"

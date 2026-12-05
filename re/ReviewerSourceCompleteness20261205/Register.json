@@ -1,0 +1,55 @@
+{
+  "Id": "ReviewerSourceCompleteness20261205",
+  "Name": "Complete immutable review source coverage within existing runtime limits",
+  "Status": "checking",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
+  "Runner": "OpenAI",
+  "Branch": "fix/reviewer-source-completeness-20261205",
+  "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
+  "Area": "Infrastructure",
+  "Dependencies": [],
+  "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
+  "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
+  "Blocker": "Committed-source process receipt, protected deployment, actual configured review and native queue acceptance remain pending",
+  "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "DeliveryPR": null,
+  "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
+  "Scope": [
+    "Existing adaptive review source delivery and supported continuation",
+    "Mandatory policy access through existing source reader",
+    "Approval retains actual complete immutable source coverage requirement",
+    "Real subprocess source/read/turn/report integration checks"
+  ],
+  "Limits": {
+    "ReviewBudgetCents": 120,
+    "AdaptiveDiffBytes": 36000,
+    "SourceReadBytes": 160000,
+    "InlinePolicyBytes": 200000,
+    "ConfigurationChanges": false,
+    "NativeOrModelCalls": 0
+  },
+  "Evidence": {
+    "OwnershipAudit": {
+      "Path": "/private/tmp/KitReviewRuntimeOwnershipAudit20261205.json",
+      "Sha256": "be39bb04a7651813c9c0ed2bfa91b0166e6c93a40b2587384f356df075d5cd5d",
+      "Items": 5009,
+      "ExactCollisions": 0
+    },
+    "OpenPullRequests": {
+      "Count": 72,
+      "ExactRuntimeOrScopedSourceChanges": 0,
+      "AllLargeFileListsPaginated": true
+    },
+    "ProjectReadback": "re/ReviewerSourceCompleteness20261205/ProjectReadback.json",
+    "SourcePins": "re/ReviewerSourceCompleteness20261205/SourcePins.json",
+    "PreparationChecks": "re/ReviewerSourceCompleteness20261205/PreparationChecks.json"
+  },
+  "Unfinished": [
+    "Committed-source process verification",
+    "Protected deployment and actual configured complete review",
+    "Remote CI and native queue acceptance",
+    "PR508 opaque artifact semantic review coverage"
+  ],
+  "CompletedFeatures": 0
+}

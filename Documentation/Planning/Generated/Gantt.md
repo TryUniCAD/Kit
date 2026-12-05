@@ -215,6 +215,7 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
+  ReviewerSourceCompleteness20261205["ReviewerSourceCompleteness20261205: Complete immutable review source coverage within existing runtime limits"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

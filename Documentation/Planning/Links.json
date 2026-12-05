@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-04",
-  "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "ObservedOn": "2026-12-05",
+  "MainRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2574,6 +2574,21 @@
       "Handoff": "Offline implementation handed to root for native measurement, decoder qualification and delivery; previous implementation agent retained separately",
       "Blocker": "10native cases/30archives verified at0153; csys3basisrefusals and centre-of-mass interface failure preserved. Later a56 and old0153 controlled launches forcedownedcleanup; native stopped, offline semantic model work continues",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477"
+    },
+    {
+      "Id": "ReviewerSourceCompleteness20261205",
+      "Name": "Complete immutable review source coverage within existing runtime limits",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
+      "Runner": "OpenAI",
+      "Branch": "fix/reviewer-source-completeness-20261205",
+      "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
+      "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
+      "Blocker": "Protected runtime deployment and actual complete configured review remain pending; process verification recorded in owning register"
     }
   ],
   "Dependencies": {

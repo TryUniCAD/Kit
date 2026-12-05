@@ -4,11 +4,14 @@ import sys as SysTools
 import time as TimeTools
 from pathlib import Path
 
+from tests.Policy.ReviewRuntime.ReadSourcePages import ReadSourcePages
+
 
 # process verification needs actual transport exits and report files without a live model account
 def ScopedReplay() -> None:
     if SysTools.argv[1] in ("exec", "stop"):
         raise SystemExit(1 if SysTools.argv[1] == "exec" else 0)
+    Prompt = SysTools.stdin.read()
     CheckTransport()
     Context = JsonTools.loads(Path("ReviewInput/Context.json").read_text())
     CaseName = OsTools.environ["KIT_SCOPED_CASE"]
@@ -21,14 +24,48 @@ def ScopedReplay() -> None:
         "summary": "Fixture assessed declared diff excerpts only",
         "findings": [],
     }
+    IsResume = "resume" in SysTools.argv
+    if IsResume:
+        assert "Continue the same review" in Prompt
+    if CaseName in (
+        "success",
+        "approved",
+        "partial",
+        "progress",
+        "missing",
+        "binary",
+        "overrun",
+    ):
+        ReadSourcePages(Context, CaseName, IsResume)
+    if CaseName == "progress":
+        Report["complete"] = IsResume
+        Report["score"] = 5
+    if CaseName in ("missing", "binary", "overrun"):
+        Report["score"] = 5
     EmitScopedMut(Report, CaseName)
 
 
 # the fake provider verifies the real child process disables expensive transports and context extensions
 def CheckTransport() -> None:
-    assert "mcp_servers.review_source.enabled=false" in SysTools.argv
-    assert "mcp_servers.review_source.required=false" in SysTools.argv
-    assert "resume" not in SysTools.argv
+    assert "mcp_servers.review_source.enabled=false" not in SysTools.argv
+    assert "mcp_servers.review_source.required=true" in SysTools.argv
+    if "resume" in SysTools.argv:
+        assert (
+            SysTools.argv[SysTools.argv.index("resume") + 1]
+            == "11111111-1111-1111-1111-111111111111"
+        )
+    BudgetFlag = next(
+        Value for Value in SysTools.argv if Value.startswith("features.rollout_budget=")
+    )
+    BudgetUnits = int(BudgetFlag.split("limit_tokens=", 1)[1].split(",", 1)[0])
+    assert 0 < BudgetUnits <= 1200000
+    with Path("TransportCalls.jsonl").open("a") as Receipt:
+        _ = Receipt.write(
+            JsonTools.dumps(
+                {"resume": "resume" in SysTools.argv, "budget_units": BudgetUnits}
+            )
+            + "\n"
+        )
     assert 'model_reasoning_effort="low"' in SysTools.argv
     assert 'service_tier="default"' in SysTools.argv
     assert 'model_provider="scoped"' in SysTools.argv
@@ -64,7 +101,11 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
     if CaseName == "partial":
         Report["complete"] = False
     if CaseName not in ("budget", "token", "timeout"):
-        _ = Path("ReviewOutput/Report.json").write_text(JsonTools.dumps(Report))
+        Destination = SysTools.argv[SysTools.argv.index("--output-last-message") + 1]
+        assert Destination in ("/output/Report-0.json", "/output/Report-1.json")
+        _ = (Path("ReviewOutput") / Path(Destination).name).write_text(
+            JsonTools.dumps(Report)
+        )
     print(
         JsonTools.dumps(
             {
@@ -74,7 +115,15 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
         ),
         flush=True,
     )
-    if CaseName != "success":
+    if CaseName not in (
+        "success",
+        "progress",
+        "missing",
+        "binary",
+        "overrun",
+        "partial",
+        "exhausted",
+    ):
         print(
             (
                 "token budget exhausted"
@@ -90,7 +139,9 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
             {
                 "type": "turn.completed",
                 "usage": {
-                    "input_tokens": 100,
+                    "input_tokens": (
+                        1300000 if CaseName in ("exhausted", "overrun") else 100
+                    ),
                     "cached_input_tokens": 0,
                     "output_tokens": 100,
                 },
