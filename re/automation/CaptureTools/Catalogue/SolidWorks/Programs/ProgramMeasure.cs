@@ -83,7 +83,7 @@ public sealed partial class SolidWorksCapture
             var Contract=MapValue(Binding.Value);
             string OwnerName=TextValue(Contract,"owner"), FieldName=TextValue(Contract,"field");
             var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
-            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,IsEdgeProgram(Program) || new[]{"simple_hole","shell","move_body","scale_body","draft_neutral","mirror_body"}.Contains(TextValue(MapValue(Program["operation"]),"kind"))?false:IsFrameFlip(Document)));
+            Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName,!IsEdgeProgram(Program) && !new[]{"simple_hole","shell","move_body","scale_body","draft_neutral","mirror_body"}.Contains(TextValue(MapValue(Program["operation"]),"kind")) && IsFrameFlip(Document)));
         }
         Reading["parameter_bindings"]=Bindings;
         return Reading;

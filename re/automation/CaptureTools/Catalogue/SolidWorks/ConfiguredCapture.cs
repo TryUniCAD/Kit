@@ -56,7 +56,7 @@ public sealed partial class SolidWorksCapture
                 Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Scale seed requires XY positive orientation");
                 Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported scale variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("factor"),"Unsupported scale parameter roster");
-                Check(NumberValue(parameters,"factor")==NumberValue(ScaleOperation,"factor"),"Scale parameter binding differs");
+                Check(NumberValue(parameters,"factor").Equals(NumberValue(ScaleOperation,"factor")),"Scale parameter binding differs");
             }
             if(written=="move-body") {
                 var MoveOperation=MapValue(MapValue(options["program"])["operation"]);
@@ -64,7 +64,7 @@ public sealed partial class SolidWorksCapture
                 Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Move seed requires XY positive orientation");
                 Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported move variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("dx_mm"),"Unsupported move parameter roster");
-                Check(NumberValue(parameters,"dx_mm")==NumberValue(MoveOperation,"dx_mm"),"Move parameter binding differs");
+                Check(NumberValue(parameters,"dx_mm").Equals(NumberValue(MoveOperation,"dx_mm")),"Move parameter binding differs");
             }
             if(written=="shell") {
                 var ShellOperation=MapValue(MapValue(options["program"])["operation"]);
@@ -72,19 +72,19 @@ public sealed partial class SolidWorksCapture
                 Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Shell seed requires XY positive orientation");
                 Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported shell variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("thickness_mm"),"Unsupported shell parameter roster");
-                Check(NumberValue(parameters,"thickness_mm")==NumberValue(ShellOperation,"thickness_mm"),"Shell parameter binding differs");
+                Check(NumberValue(parameters,"thickness_mm").Equals(NumberValue(ShellOperation,"thickness_mm")),"Shell parameter binding differs");
             }
             if(written=="mirror-body") {
                 var MirrorSeed=MapValue(MapValue(options["program"])["seed"]);
                 Check((string)options["basis"]=="XY" && (int)options["direction"]==1 && new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported mirror seed orientation or variation");
-                Check(parameters.Count==1 && parameters.ContainsKey("seed_width_mm") && NumberValue(parameters,"seed_width_mm")==NumberValue(MirrorSeed,"width_mm"),"Mirror seed driving width differs");
+                Check(parameters.Count==1 && parameters.ContainsKey("seed_width_mm") && NumberValue(parameters,"seed_width_mm").Equals(NumberValue(MirrorSeed,"width_mm")),"Mirror seed driving width differs");
             }
             if(written=="draft-neutral") {
                 var DraftOperation=MapValue(MapValue(options["program"])["operation"]);
                 Check(TextValue(DraftOperation,"kind")=="draft_neutral","Neutral draft operation differs from its written recipe");
                 Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Draft seed requires XY positive orientation");
                 Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported neutral draft variation");
-                Check(parameters.Count==1 && parameters.ContainsKey("angle_deg") && NumberValue(parameters,"angle_deg")==NumberValue(DraftOperation,"angle_deg"),"Draft parameter roster or binding differs");
+                Check(parameters.Count==1 && parameters.ContainsKey("angle_deg") && NumberValue(parameters,"angle_deg").Equals(NumberValue(DraftOperation,"angle_deg")),"Draft parameter roster or binding differs");
             }
             if(written=="hole-simple") {
                 var HoleOperation=MapValue(MapValue(options["program"])["operation"]);
@@ -92,7 +92,7 @@ public sealed partial class SolidWorksCapture
                 Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Hole seed requires XY positive orientation");
                 Check(new[]{"baseline","units-inch","through-all"}.Contains(options["variant"] as string),"Unsupported simple hole variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("diameter_mm"),"Unsupported hole parameter roster");
-                Check(NumberValue(parameters,"diameter_mm")==NumberValue(HoleOperation,"diameter_mm"),"Hole parameter binding differs");
+                Check(NumberValue(parameters,"diameter_mm").Equals(NumberValue(HoleOperation,"diameter_mm")),"Hole parameter binding differs");
                 Check((TextValue(MapValue(HoleOperation["end"]),"kind")=="through_all")==((string)options["variant"]=="through-all"),"Hole end differs from its selected variation");
             }
             if(written=="chamfer-angle-distance") {

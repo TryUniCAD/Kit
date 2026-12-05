@@ -18,13 +18,13 @@ public sealed partial class SolidWorksCapture
         var Seed=MapValue(Program["seed"]);var Operation=MapValue(Program["operation"]);
         var Profile=MapValue(Program["profile"]);var Selector=MapValue(Operation["selector"]);
         double Angle=NumberValue(Operation,"angle_deg");
-        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm")==40 && NumberValue(Seed,"depth_mm")==20 && NumberValue(Seed,"height_mm")==10,"Draft requires the written semantic seed");
-        Check(Angle>=1 && Angle<=10 && NumberValue(Operation,"angle1_deg")==Angle && NumberValue(Operation,"angle2_deg")==0,"Draft angle is outside the bounded domain");
+        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm").Equals(40.0) && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Draft requires the written semantic seed");
+        Check(Angle>=1 && Angle<=10 && NumberValue(Operation,"angle1_deg").Equals(Angle) && NumberValue(Operation,"angle2_deg").Equals(0.0),"Draft angle is outside the bounded domain");
         Check(TextValue(Operation,"effect")=="removes" && Operation["inward"] is bool && (bool)Operation["inward"]
             && Operation["tangent_propagation"] is bool && !(bool)Operation["tangent_propagation"]
             && Operation["flip_direction"] is bool && (bool)Operation["flip_direction"]
             && Operation["allow_reduced_angle"] is bool && !(bool)Operation["allow_reduced_angle"] && Operation["thin"]==null,"Unsupported neutral draft options");
-        Check(TextValue(Profile,"kind")=="rectangle" && TextValue(Profile,"support")=="plane" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
+        Check(TextValue(Profile,"kind")=="rectangle" && TextValue(Profile,"support")=="plane" && NumberValue(Profile,"width_mm").Equals(40.0) && NumberValue(Profile,"height_mm").Equals(20.0)
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Draft seed profile differs");
         Check(TextValue(Selector,"kind")=="seed_bottom_and_four_sides" && TextValue(Selector,"seed_owner")=="SeedFeature" && Selector.Count==2
             && TextValue(MapValue(Operation["end"]),"kind")=="neutral_plane","Unsupported neutral draft selector");
@@ -33,20 +33,20 @@ public sealed partial class SolidWorksCapture
     void DraftProgram(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         CheckDraftProgram(Program);
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();Check(Bodies.Length==1,"Draft requires one generated seed body");Bodies[0].Name="SeedBody";
+        var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();Check(Bodies.Length==1,"Draft requires one generated seed body");Bodies[0].Name="SeedBody";
         var SeedProfile=Features(Document).Single(Found=>Found.Name=="SeedProfile");var Seed=Features(Document).Single(Found=>Found.Name=="SeedFeature");
         Dimensions(SeedProfile).Single(Dimension=>Dimension.Name=="width_mm").Name="seed_width_mm";
         Dimensions(SeedProfile).Single(Dimension=>Dimension.Name=="height_mm").Name="seed_depth_mm";
         Dimensions(Seed).Single(Dimension=>Dimension.Name=="depth_mm").Name="seed_height_mm";
         var Faces=DraftSourceFaces(Document);Document.ClearSelection2(true);
         for(int Index=0;Index<Faces.Length;Index++) {
-            var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();Selection.Mark=Index==0?1:2;
-            Check(((IEntity)Faces[Index]).Select4(Index!=0,Selection),"Select exact neutral plane and four drafted side faces");
+            var Selection=(NativeCast<ISelectionMgr>(Document.SelectionManager)).CreateSelectData();Selection.Mark=Index==0?1:2;
+            Check((NativeCast<IEntity>(Faces[Index])).Select4(Index!=0,Selection),"Select exact neutral plane and four drafted side faces");
         }
         double Angle=Radians(MapValue(Program["operation"]),"angle_deg");
-        var Feature=Document.FeatureManager.InsertMultiFaceDraft(Angle,true,false,0,false,false) as IFeature;
+        var Feature=NativeAs<IFeature>(Document.FeatureManager.InsertMultiFaceDraft(Angle,true,false,0,false,false));
         Check(Feature!=null && Feature.GetTypeName2()=="Draft" && Feature.GetDefinition() is IDraftFeatureData2,"Create typed neutral plane draft");
-        Feature.Name="RecipeFeature";var Draft=(IDraftFeatureData2)Feature.GetDefinition();
+        Feature.Name="RecipeFeature";var Draft=NativeCast<IDraftFeatureData2>(Feature.GetDefinition());
         Check(Draft.AccessSelections(Document,null),"Access explicit neutral draft source references");bool Access=true;
         try {
             Draft.Angle=Angle;Draft.ReverseDirection=true;Draft.FacePropagation=0;Draft.AllowReducedAngle=false;
@@ -59,7 +59,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Draft.AccessSelections(Document,null),"Access neutral draft face references");
         try {
-            var Seed=Features(Document).Single(Found=>Found.Name=="SeedFeature");var Neutral=Draft.NeutralPlane as IFace2;
+            var Seed=Features(Document).Single(Found=>Found.Name=="SeedFeature");var Neutral=NativeAs<IFace2>(Draft.NeutralPlane);
             Check(Neutral!=null,"Neutral draft must reference the actual bottom seed face");
             var Faces=Array(Draft.FacesToDraft).Cast<IFace2>().ToArray();
             return Row("kind","draft_neutral","draft_type",Draft.Type,"angle_rad",Draft.Angle,

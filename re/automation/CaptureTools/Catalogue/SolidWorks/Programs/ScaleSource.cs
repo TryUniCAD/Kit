@@ -15,7 +15,7 @@ public sealed partial class SolidWorksCapture
 {
     Dictionary<string,object> ScaleSource(IModelDoc2 Document,IBody2[] Selected)
     {
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         var Body=Bodies[ScaleBodyIndex(Bodies.Select(Found=>Found.Name).ToArray())];
         var Seed=Features(Document).Single(Found=>Found.Name=="SeedFeature");
         Check(Seed.GetTypeName2()=="Extrusion","Scale rollback requires the authored seed extrusion");
@@ -29,12 +29,12 @@ public sealed partial class SolidWorksCapture
             Bounds[Index]=new[]{First,Second,Third}[Index%3]*1000;
         }
         return Row("body_count",Bodies.Length,"body_name",Body.Name,
-            "surface_body_count",Array(((IPartDoc)Document).GetBodies2(1,false)).Length,
+            "surface_body_count",Array((NativeCast<IPartDoc>(Document)).GetBodies2(1,false)).Length,
             "bounds_mm",Bounds,"vertices_mm",Array(Body.GetVertices()).Cast<IVertex>()
                 .Select(Vertex=>Array(Vertex.GetPoint()).Select(Value=>Convert.ToDouble(Value)*1000).ToArray()).ToArray(),
             "face_count",Body.GetFaceCount(),"seed_face_count",SeedFaces.Length,
-            "face_planar",Faces.Select(Face=>((ISurface)Face.GetSurface()).IsPlane()).ToArray(),
-            "face_owner_names",Faces.Select(Face=>((IFeature)Face.GetFeature()).Name).ToArray(),
+            "face_planar",Faces.Select(Face=>(NativeCast<ISurface>(Face.GetSurface())).IsPlane()).ToArray(),
+            "face_owner_names",Faces.Select(Face=>(NativeCast<IFeature>(Face.GetFeature())).Name).ToArray(),
             "face_owner_equalities",Faces.Select(Face=>app.IsSame(Face.GetFeature(),Seed)).ToArray(),
             "seed_face_body_equalities",SeedFaces.Select(Face=>app.IsSame(Face.GetBody(),Body)).ToArray(),
             "face_seed_matches",Faces.Select(Face=>SeedFaces.Count(SeedFace=>Face.IsSame(SeedFace))).ToArray(),

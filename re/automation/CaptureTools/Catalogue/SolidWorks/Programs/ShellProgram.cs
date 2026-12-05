@@ -20,12 +20,12 @@ public sealed partial class SolidWorksCapture
         var Profile=MapValue(Program["profile"]);
         var Selector=MapValue(Operation["selector"]);
         double Wall=NumberValue(Operation,"thickness_mm");
-        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm")==40
-            && NumberValue(Seed,"depth_mm")==20 && NumberValue(Seed,"height_mm")==10,"Shell requires the written semantic seed");
+        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm").Equals(40.0)
+            && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Shell requires the written semantic seed");
         Check(TextValue(Operation,"effect")=="removes" && Wall>=.5 && Wall<=3
             && Operation["outward"] is bool && !(bool)Operation["outward"] && Operation["thin"]==null,"Unsupported bounded inward shell geometry");
         Check(TextValue(Profile,"kind")=="rectangle" && TextValue(Profile,"support")=="plane"
-            && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
+            && NumberValue(Profile,"width_mm").Equals(40.0) && NumberValue(Profile,"height_mm").Equals(20.0)
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Shell seed profile differs");
         Check(TextValue(Selector,"kind")=="seed_top_plane" && TextValue(Selector,"seed_owner")=="SeedFeature"
             && Selector.Count==2 && TextValue(MapValue(Operation["end"]),"kind")=="removed_face","Unsupported semantic shell selector");
@@ -34,7 +34,7 @@ public sealed partial class SolidWorksCapture
     void ShellProgram(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         CheckShellProgram(Program);
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         Check(Bodies.Length==1,"Shell seed must have exactly one solid body");
         Bodies[0].Name="SeedBody";
         var SeedProfile=Features(Document).Single(Found=>Found.Name=="SeedProfile");
@@ -44,10 +44,10 @@ public sealed partial class SolidWorksCapture
         Dimensions(SeedFeature).Single(Dimension=>Dimension.Name=="depth_mm").Name="seed_height_mm";
         var Faces=Array(Bodies[0].GetFaces()).Cast<IFace2>().ToArray();
         var Face=Faces[HoleFaceIndex(Faces.Select(HoleFacePoints).ToArray(),MapValue(Program["seed"]))];
-        var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
+        var Selection=(NativeCast<ISelectionMgr>(Document.SelectionManager)).CreateSelectData();
         Selection.Mark=1;
         Document.ClearSelection2(true);
-        Check(((IEntity)Face).Select4(false,Selection),"Select unique semantic shell top face with removal mark");
+        Check((NativeCast<IEntity>(Face)).Select4(false,Selection),"Select unique semantic shell top face with removal mark");
         var Before=Features(Document).Select(Feature=>Feature.Name).ToArray();
         Check(Before.Distinct().Count()==Before.Length,"Shell requires unique preexisting feature identities");
         Document.InsertFeatureShell(Millimetres(MapValue(Program["operation"]),"thickness_mm"),false);
@@ -64,7 +64,7 @@ public sealed partial class SolidWorksCapture
         try {
             var Faces=Array(Shell.FacesRemoved).Cast<IFace2>().ToArray();
             var Removed=Faces.Select(Face=>{
-                var Body=Face.GetBody() as IBody2;
+                var Body=NativeAs<IBody2>(Face.GetBody());
                 var Points=HoleFacePoints(Face);
                 return Row("body_name",Body==null?null:Body.Name,"normal",Face.Normal,
                     "points_mm",Points==null?null:Points.Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray());

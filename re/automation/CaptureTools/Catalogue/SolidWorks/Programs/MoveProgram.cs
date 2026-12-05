@@ -22,16 +22,16 @@ public sealed partial class SolidWorksCapture
         var Profile=MapValue(Program["profile"]);
         var Selector=MapValue(Operation["selector"]);
         double Distance=NumberValue(Operation,"dx_mm");
-        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm")==40
-            && NumberValue(Seed,"depth_mm")==20 && NumberValue(Seed,"height_mm")==10,"Move requires the written semantic seed");
+        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm").Equals(40.0)
+            && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Move requires the written semantic seed");
         Check(TextValue(Operation,"effect")=="keeps" && Distance>=5 && Distance<=20
             && Operation["copy"] is bool && !(bool)Operation["copy"] && Operation["thin"]==null,"Unsupported positive-X move geometry");
         var Rotation=Array(Operation["rotation_deg"]);
         Check(Rotation.Length==3 && Rotation.All(Value=>(Value is int || Value is long || Value is double || Value is decimal)
-            && Convert.ToDouble(Value)==0) && NumberValue(Operation,"angle1_deg")==0
-            && NumberValue(Operation,"angle2_deg")==0,"Rotation is outside bounded move authoring");
+            && Convert.ToDouble(Value).Equals(0.0)) && NumberValue(Operation,"angle1_deg").Equals(0.0)
+            && NumberValue(Operation,"angle2_deg").Equals(0.0),"Rotation is outside bounded move authoring");
         Check(TextValue(Profile,"kind")=="rectangle" && TextValue(Profile,"support")=="plane"
-            && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
+            && NumberValue(Profile,"width_mm").Equals(40.0) && NumberValue(Profile,"height_mm").Equals(20.0)
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Move seed profile differs");
         Check(TextValue(Selector,"kind")=="single_seed_body" && TextValue(Selector,"seed_owner")=="SeedFeature"
             && TextValue(Selector,"body_name")=="SeedBody" && Selector.Count==3
@@ -47,7 +47,7 @@ public sealed partial class SolidWorksCapture
     void MoveProgram(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         CheckMoveProgram(Program);
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         Check(Bodies.Length==1,"Move seed must have exactly one solid body");
         Bodies[0].Name="SeedBody";
         var SeedProfile=Features(Document).Single(Found=>Found.Name=="SeedProfile");
@@ -56,11 +56,11 @@ public sealed partial class SolidWorksCapture
         Dimensions(SeedProfile).Single(Dimension=>Dimension.Name=="height_mm").Name="seed_depth_mm";
         Dimensions(SeedFeature).Single(Dimension=>Dimension.Name=="depth_mm").Name="seed_height_mm";
         var Body=Bodies[MoveBodyIndex(Bodies.Select(Found=>Found.Name).ToArray())];
-        var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
+        var Selection=(NativeCast<ISelectionMgr>(Document.SelectionManager)).CreateSelectData();
         Selection.Mark=1;
         Document.ClearSelection2(true);
         Check(Body.Select2(false,Selection),"Select exactly the semantic seed body with move mark");
-        var Feature=Document.FeatureManager.InsertMoveCopyBody2(Millimetres(MapValue(Program["operation"]),"dx_mm"),0,0,0,0,0,0,0,0,0,false,1) as IFeature;
+        var Feature=NativeAs<IFeature>(Document.FeatureManager.InsertMoveCopyBody2(Millimetres(MapValue(Program["operation"]),"dx_mm"),0,0,0,0,0,0,0,0,0,false,1));
         Check(Feature!=null && Feature.GetTypeName2()=="MoveCopyBody" && Feature.GetDefinition() is IMoveCopyBodyFeatureData,
             "Create the typed positive-X movement feature");
         Feature.Name=TextValue(MapValue(Program["operation"]),"feature_name");
@@ -70,7 +70,7 @@ public sealed partial class SolidWorksCapture
 
     static object MoveReading(IModelDoc2 Document,IMoveCopyBodyFeatureData Move)
     {
-        Check(Move.AccessSelections((ModelDoc2)Document,null),"Access native movement source body references");
+        Check(Move.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access native movement source body references");
         try {
             int TransformType=Move.TransformType;
             var Bodies=Array(Move.Bodies).Cast<IBody2>().ToArray();

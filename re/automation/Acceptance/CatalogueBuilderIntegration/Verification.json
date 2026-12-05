@@ -36,6 +36,30 @@
       "tests": 1,
       "failures": 0,
       "seconds": 80.341
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueBuilderIntegration/InitialRepairCompilerReport.xml",
+      "published_sha256": "9e966601dfbad1da3fc56970c8039a4af3a1a82d789a1ffd50cd438b17fabc41",
+      "tests": 4,
+      "failures": 4,
+      "seconds": 4.94,
+      "normalization": "user home paths removed and line endings/trailing whitespace normalized; verdicts unchanged"
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueBuilderIntegration/RepairCompilerReport.xml",
+      "published_sha256": "175715677329f7e8a780ed517468ec203c5e23909ab762ddbbf1621db417ba7e",
+      "tests": 4,
+      "failures": 0,
+      "seconds": 9.046,
+      "normalization": "user home paths removed and line endings/trailing whitespace normalized; verdicts unchanged"
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueBuilderIntegration/RepairedProcessReport.xml",
+      "published_sha256": "bfbd9e1b3a8e23a7c2f8017cbf68cb709a96cddcb2482ad6f95e8eab7e016762",
+      "tests": 227,
+      "failures": 0,
+      "seconds": 273.415,
+      "normalization": "user home paths removed and line endings/trailing whitespace normalized; verdicts unchanged"
     }
   ],
   "process_cases_with_passing_evidence": 227,
@@ -171,5 +195,13 @@
     "re/automation/CaptureTools/Catalogue/SolidWorks/VerifyRoutine.py": "f34a8e279b3654d00ed63125afbc5450fa968c2f3a6ebbd4375a49342e2c54d6",
     "re/automation/CaptureTools/Catalogue/SolidWorks/VerifySolid.py": "833131d59c45267dff49e4bddeb500da17797b0b1dd1d7486a2f770e45c39c64"
   },
-  "committed_planning_source_hashes_verified": 17
+  "committed_planning_source_hashes_verified": 17,
+  "repaired_composition": {
+    "passed_process_cases": 227,
+    "seconds": 273.54,
+    "compiler_cases": 4,
+    "compiler_seconds": 9.16,
+    "source_hashes": "Ci/CsharpRepair.json",
+    "fresh_remote_ci_and_approval_pending": true
+  }
 }

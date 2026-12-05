@@ -22,14 +22,14 @@ public sealed partial class SolidWorksCapture
         var Profile=MapValue(Program["profile"]);
         var Selector=MapValue(Operation["selector"]);
         double Factor=NumberValue(Operation,"factor");
-        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm")==40
-            && NumberValue(Seed,"depth_mm")==20 && NumberValue(Seed,"height_mm")==10,"Scale requires the written semantic seed");
+        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm").Equals(40.0)
+            && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Scale requires the written semantic seed");
         Check(TextValue(Operation,"effect")=="adds" && Factor>=1.25 && Factor<=3
             && Operation["uniform"] is bool && (bool)Operation["uniform"] && TextValue(Operation,"about")=="origin"
-            && Operation["thin"]==null && NumberValue(Operation,"angle1_deg")==0
-            && NumberValue(Operation,"angle2_deg")==0,"Unsupported uniform origin scale geometry");
+            && Operation["thin"]==null && NumberValue(Operation,"angle1_deg").Equals(0.0)
+            && NumberValue(Operation,"angle2_deg").Equals(0.0),"Unsupported uniform origin scale geometry");
         Check(TextValue(Profile,"kind")=="rectangle" && TextValue(Profile,"support")=="plane"
-            && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
+            && NumberValue(Profile,"width_mm").Equals(40.0) && NumberValue(Profile,"height_mm").Equals(20.0)
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Scale seed profile differs");
         Check(TextValue(Selector,"kind")=="single_seed_body" && TextValue(Selector,"seed_owner")=="SeedFeature"
             && TextValue(Selector,"body_name")=="SeedBody" && Selector.Count==3
@@ -45,7 +45,7 @@ public sealed partial class SolidWorksCapture
     void ScaleProgram(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         CheckScaleProgram(Program);
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         Check(Bodies.Length==1,"Scale seed must have exactly one solid body");
         Bodies[0].Name="SeedBody";
         ScaleBodyIndex(Bodies.Select(Found=>Found.Name).ToArray());
@@ -56,15 +56,15 @@ public sealed partial class SolidWorksCapture
         Dimensions(SeedFeature).Single(Dimension=>Dimension.Name=="depth_mm").Name="seed_height_mm";
         double Factor=NumberValue(MapValue(Program["operation"]),"factor");
         Document.ClearSelection2(true);
-        var Feature=Document.FeatureManager.InsertScale(ScaleAboutOrigin,true,Factor,Factor,Factor) as IFeature;
+        var Feature=NativeAs<IFeature>(Document.FeatureManager.InsertScale(ScaleAboutOrigin,true,Factor,Factor,Factor));
         Check(Feature!=null && Feature.GetTypeName2()=="Scale" && Feature.GetDefinition() is IScaleFeatureData,
             "Create the typed uniform origin scale feature");
         Feature.Name=TextValue(MapValue(Program["operation"]),"feature_name");
-        var Scale=(IScaleFeatureData)Feature.GetDefinition();
-        Check(Scale.AccessSelections((ModelDoc2)Document,null),"Access explicit scale source body");
+        var Scale=NativeCast<IScaleFeatureData>(Feature.GetDefinition());
+        Check(Scale.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access explicit scale source body");
         bool Access=true;
         try {
-            var SourceBodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+            var SourceBodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
             ScaleBodyIndex(SourceBodies.Select(Body=>Body.Name).ToArray());
             Scale.Bodies=SourceBodies.Cast<object>().ToArray();
             Scale.Type=ScaleAboutOrigin;
@@ -80,7 +80,7 @@ public sealed partial class SolidWorksCapture
 
     object ScaleReading(IModelDoc2 Document,IScaleFeatureData Scale)
     {
-        Check(Scale.AccessSelections((ModelDoc2)Document,null),"Access native scale source body references");
+        Check(Scale.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access native scale source body references");
         try {
             var Bodies=Array(Scale.Bodies).Cast<IBody2>().ToArray();
             return Row("kind","scale_body","scale_type",Scale.Type,"uniform",Scale.IsUniform,

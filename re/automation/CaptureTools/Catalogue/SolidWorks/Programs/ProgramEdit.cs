@@ -88,7 +88,7 @@ public sealed partial class SolidWorksCapture
         } else if(Definition is IScaleFeatureData && Feature.GetTypeName2()=="Scale") {
             Check(FieldName=="factor" && !double.IsNaN(Value) && !double.IsInfinity(Value) && Value>=1.25 && Value<=3,"Scale edit is outside the bounded factor domain");
             var Scale=(IScaleFeatureData)Definition;
-            Check(Scale.AccessSelections((ModelDoc2)Document,null),"Access editable native body scale");
+            Check(Scale.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access editable native body scale");
             bool Access=true;
             try {
                 Check(Scale.Type==ScaleAboutOrigin && Scale.IsUniform,"Edit only the authored uniform origin scale owner");
@@ -100,7 +100,7 @@ public sealed partial class SolidWorksCapture
         } else if(Definition is IMoveCopyBodyFeatureData && Feature.GetTypeName2()=="MoveCopyBody") {
             Check(FieldName=="dx_mm" && Value>=5 && Value<=20,"Move edit is outside the bounded positive-X domain");
             var Move=(IMoveCopyBodyFeatureData)Definition;
-            Check(Move.AccessSelections((ModelDoc2)Document,null),"Access editable native body movement");
+            Check(Move.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access editable native body movement");
             bool Access=true;
             try {
                 Check(Move.TransformType==MoveTranslation && !Move.Copy,"Edit only the authored translation owner");

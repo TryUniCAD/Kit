@@ -1776,3 +1776,8 @@ The [proof](../../../re/automation/Acceptance/CatalogueBuilderIntegration/Integr
 | ID                        | Deliverable                         | Status   | Owner | Depends on                          | Exit criterion                                                    |
 | ------------------------- | ----------------------------------- | -------- | ----- | ----------------------------------- | ----------------------------------------------------------------- |
 | A08c-CatalogueIntegration | Combined bounded catalogue builders | checking | Codex | Eight source heads and current main | Complete scoped inclusion; process CI review and queue acceptance |
+
+Integration update: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530).
+The parent coordinator closed all eight originals unmerged after verifying their source inclusion; branches and historical evidence remain retained.
+Current delivery adds the explicit source repairs in the [C# repair receipt](../../../re/automation/Acceptance/CatalogueBuilderIntegration/Ci/CsharpRepair.json).
+Fresh CI, actual configured current-head approval and native merge-group acceptance remain required; no merged or native-qualified outcome is claimed.

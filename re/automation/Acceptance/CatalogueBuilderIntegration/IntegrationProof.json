@@ -65,7 +65,7 @@
   ],
   "excluded_selected_prs": [],
   "native_oracle_run": false,
-  "original_prs_closed": false,
+  "original_prs_closed": true,
   "portable_complete": false,
   "acceptance": "current integration process CI review and queue evidence required; historical native results do not qualify this integration",
   "unchanged_historical_evidence": [
@@ -712,57 +712,62 @@
       ]
     }
   ],
-  "unchanged_key_implementations": [
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs",
-      "source": "136c501dfd2010efb4b5350cbc1332d9697e466f",
-      "sha256": "7e435a19dea8d1518be40050ce476a997c05142bb8d0939c38ddcb76c55bc65b"
-    },
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs",
-      "source": "3dda0a44c5cda9dd731fa678c80cfecea1d98c85",
-      "sha256": "667ecb3d4ffdd16808fe3d2712118fe24114e65ce89131fdb0e7cc2a32a560c9"
-    },
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
-      "source": "4ce3123081e39790a0d4ac098aeb236d9d4b3d4f",
-      "sha256": "931a8f762448c9b1507e4fc3c982840117a348c4906d5d3c5f4f43595ca1104f"
-    },
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
-      "source": "6b6e7846ab43bd292b1dd2c08743522ebd1f0f92",
-      "sha256": "756d34b5ab2813d2493f581f8ca288556868fb589647bfcedf405c3818f40f2e"
-    },
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
-      "source": "4acbf49b88947667327976f9784ec179d3464f54",
-      "sha256": "e74346e47913ce06aff5772ff6d7935bf98f0e6f4b79bc97ab5802b7b6032158"
-    },
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
-      "source": "aab594b3aaf135b79b228274825258ad155e77f9",
-      "sha256": "09cd4c9dee255ad3a56643be6b2e342f6130331fc8baa08c82403543057bcba9"
-    },
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
-      "source": "cb9fbb1f0187613dedd60ed4a569aa5dec497854",
-      "sha256": "fff192ec745253f0472d6380b4083d5f01316a282bf460c41c652e6162c8cfb2"
-    },
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
-      "source": "ed85a267df84e1f9fbe773b00a2c8e229a0fa135",
-      "sha256": "29083af06481345cfbb42257be30130268628db5a56c907bc450233936715539"
-    },
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs",
-      "source": "c2243b7fa67a52666d9cb493ff65783070f9f66a",
-      "sha256": "ceefb6aaa96198255293b865d2f96375dc0eb8f867f4f3ca3b37b5894639abb8"
-    },
-    {
-      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs",
-      "source": "c2243b7fa67a52666d9cb493ff65783070f9f66a",
-      "sha256": "60daf8bb7de81e70477c0b1e7249931ea43f496f32f1e2e6dfce20aaffb9cf91"
-    }
-  ],
-  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/530"
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/530",
+  "initial_key_implementation_comparison": {
+    "integration_head": "1b65adcf868dd8aa266051e27965608a75db7bd2",
+    "files": [
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs",
+        "source": "136c501dfd2010efb4b5350cbc1332d9697e466f",
+        "sha256": "7e435a19dea8d1518be40050ce476a997c05142bb8d0939c38ddcb76c55bc65b"
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs",
+        "source": "3dda0a44c5cda9dd731fa678c80cfecea1d98c85",
+        "sha256": "667ecb3d4ffdd16808fe3d2712118fe24114e65ce89131fdb0e7cc2a32a560c9"
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+        "source": "4ce3123081e39790a0d4ac098aeb236d9d4b3d4f",
+        "sha256": "931a8f762448c9b1507e4fc3c982840117a348c4906d5d3c5f4f43595ca1104f"
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+        "source": "6b6e7846ab43bd292b1dd2c08743522ebd1f0f92",
+        "sha256": "756d34b5ab2813d2493f581f8ca288556868fb589647bfcedf405c3818f40f2e"
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+        "source": "4acbf49b88947667327976f9784ec179d3464f54",
+        "sha256": "e74346e47913ce06aff5772ff6d7935bf98f0e6f4b79bc97ab5802b7b6032158"
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+        "source": "aab594b3aaf135b79b228274825258ad155e77f9",
+        "sha256": "09cd4c9dee255ad3a56643be6b2e342f6130331fc8baa08c82403543057bcba9"
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+        "source": "cb9fbb1f0187613dedd60ed4a569aa5dec497854",
+        "sha256": "fff192ec745253f0472d6380b4083d5f01316a282bf460c41c652e6162c8cfb2"
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+        "source": "ed85a267df84e1f9fbe773b00a2c8e229a0fa135",
+        "sha256": "29083af06481345cfbb42257be30130268628db5a56c907bc450233936715539"
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs",
+        "source": "c2243b7fa67a52666d9cb493ff65783070f9f66a",
+        "sha256": "ceefb6aaa96198255293b865d2f96375dc0eb8f867f4f3ca3b37b5894639abb8"
+      },
+      {
+        "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs",
+        "source": "c2243b7fa67a52666d9cb493ff65783070f9f66a",
+        "sha256": "60daf8bb7de81e70477c0b1e7249931ea43f496f32f1e2e6dfce20aaffb9cf91"
+      }
+    ]
+  },
+  "post_integration_source_repairs": "Ci/CsharpRepair.json",
+  "original_pr_disposition": "All eight originals were closed unmerged by the parent coordinator after verified inclusion; source branches and heads retained; integration is not merged"
 }

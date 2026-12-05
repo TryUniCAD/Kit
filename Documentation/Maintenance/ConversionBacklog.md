@@ -914,3 +914,6 @@ The [change entry](../Changes/Research/Builders/CatalogueBuilderIntegration.md) 
 Status remains checking until current integration CI, actual configured approval and native merge-group acceptance pass.
 Original PR records remain open; historical native receipts do not qualify the integrated revision.
 The production support snapshot and roadmap milestones remain unchanged.
+
+The eight original catalogue PRs were closed unmerged after verified inclusion in PR #530; their source branches remain retained.
+The integration remains checking, with current-head C# source repairs and fresh CI/review pending.

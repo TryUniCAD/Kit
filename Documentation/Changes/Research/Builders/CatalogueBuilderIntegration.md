@@ -7,7 +7,9 @@ The catalogue gains qualification-only chamfer, simple-hole, inward-shell, move,
 It also preserves primary first-phase failures when cleanup fails.
 The repaired fillet and chamfer validation from accepted prerequisite integration remains present.
 
-This integration does not close the original PRs.
+The parent coordinator closed the eight original PRs after verified source inclusion.
+Their branches and exact heads remain retained.
+The original PRs are closed unmerged; this integration remains a separate open delivery.
 Merging this integration delivers their content; it does not merge or close their original PR records.
 No selected change is excluded.
 Original PR disposition remains a separate authorized operation.
@@ -73,3 +75,27 @@ Integration-owned prose and planning links passed Prettier checking; 19 planning
 
 The final committed-snapshot generated-budget process passed in 80.52 seconds with all completeness assertions unchanged.
 All 17 planning source hashes match their committed Git blobs.
+
+## Current-head C# analysis repair
+
+The first integration analysis reported 91 blocking source findings.
+The [unchanged classified findings](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/Ci/InitialCsharpClassification.json) and [repair receipt](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/Ci/CsharpRepair.json) retain the failed revision, artifact and original SARIF digest.
+No query, classification rule or CI gate changes.
+
+The repair keeps all 44 finite-value identity checks exact through typed `Double.Equals` calls.
+It preserves 42 required COM conversions through explicitly object-typed generic cast and safe-reference boundaries.
+Direct null refusals retain both draft-face guards and their original errors.
+The frame-flip condition uses equivalent short-circuit Boolean operations.
+The cleanup helper records and rethrows secondary failures; the first-phase owner always rethrows the original exception with its stack.
+
+The earlier ten-file byte comparison belongs to initial integration head `1b65adcf868dd8aa266051e27965608a75db7bd2`.
+Subsequent source amendments are explicit in the repair receipt; historical native receipts remain unchanged.
+Four complete capture compiler processes passed in 9.16 seconds without starting CAD.
+The initial compiler syntax failure remains retained.
+Fresh remote analysis and review are still required.
+
+The [build-mode interop gotcha](../../../Gotchas/Research/Workers/SolidWorks/Compilers/CodeqlNoBuildInteropTypes.md) explains the static type boundary.
+The [finally rethrow gotcha](../../../Gotchas/Research/Workers/SolidWorks/Compilers/RethrowInsideFinally.md) records the real compiler refusal and stack-preserving repair.
+
+The repaired composition passed all 227 selected process checks in 273.54 seconds.
+The [repaired report](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/RepairedProcessReport.xml) and source hashes bind this execution; no CAD application started.

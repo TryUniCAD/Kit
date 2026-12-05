@@ -17,27 +17,27 @@ public sealed partial class SolidWorksCapture
     {
         var Seed=MapValue(Program["seed"]);var Operation=MapValue(Program["operation"]);var Profile=MapValue(Program["profile"]);var Selector=MapValue(Operation["selector"]);
         double Width=NumberValue(Seed,"width_mm");
-        Check(TextValue(Seed,"kind")=="block" && Width>=32 && Width<=48 && NumberValue(Seed,"depth_mm")==20 && NumberValue(Seed,"height_mm")==10,"Mirror requires its bounded written block seed");
-        Check(TextValue(Operation,"effect")=="adds" && TextValue(Operation,"plane")=="YZ" && Operation["merge"] is bool && !(bool)Operation["merge"] && Operation["knit"] is bool && !(bool)Operation["knit"] && Operation["mirror_features"] is bool && !(bool)Operation["mirror_features"] && NumberValue(Operation,"scope_options")==0 && Operation["thin"]==null,"Unsupported mirror operation options");
-        Check(TextValue(Profile,"kind")=="rectangle" && TextValue(Profile,"support")=="plane" && NumberValue(Profile,"width_mm")==Width && NumberValue(Profile,"height_mm")==20 && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Mirror seed profile differs");
+        Check(TextValue(Seed,"kind")=="block" && Width>=32 && Width<=48 && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Mirror requires its bounded written block seed");
+        Check(TextValue(Operation,"effect")=="adds" && TextValue(Operation,"plane")=="YZ" && Operation["merge"] is bool && !(bool)Operation["merge"] && Operation["knit"] is bool && !(bool)Operation["knit"] && Operation["mirror_features"] is bool && !(bool)Operation["mirror_features"] && NumberValue(Operation,"scope_options").Equals(0.0) && Operation["thin"]==null,"Unsupported mirror operation options");
+        Check(TextValue(Profile,"kind")=="rectangle" && TextValue(Profile,"support")=="plane" && NumberValue(Profile,"width_mm").Equals(Width) && NumberValue(Profile,"height_mm").Equals(20.0) && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Mirror seed profile differs");
         Check(TextValue(Selector,"kind")=="single_seed_body" && TextValue(Selector,"seed_owner")=="SeedFeature" && TextValue(Selector,"body_name")=="SeedBody" && TextValue(Selector,"plane_owner")=="Right Plane" && Selector.Count==4 && TextValue(MapValue(Operation["end"]),"kind")=="mirror_plane","Mirror source selector differs");
     }
 
     void MirrorProgram(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         CheckMirrorProgram(Program);
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();Check(Bodies.Length==1,"Mirror requires exactly one original seed body");Bodies[0].Name="SeedBody";
+        var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();Check(Bodies.Length==1,"Mirror requires exactly one original seed body");Bodies[0].Name="SeedBody";
         var SeedProfile=Features(Document).Single(Found=>Found.Name=="SeedProfile");var Seed=Features(Document).Single(Found=>Found.Name=="SeedFeature");
         Dimensions(SeedProfile).Single(Dimension=>Dimension.Name=="width_mm").Name="seed_width_mm";
         Dimensions(SeedProfile).Single(Dimension=>Dimension.Name=="height_mm").Name="seed_depth_mm";
         Dimensions(Seed).Single(Dimension=>Dimension.Name=="depth_mm").Name="seed_height_mm";
         var Plane=Features(Document).Single(Found=>Found.Name=="Right Plane");Check(Plane.GetTypeName2()=="RefPlane" && Plane.GetSpecificFeature2() is IRefPlane,"Mirror requires the original YZ reference plane");
         Document.ClearSelection2(true);Check(Plane.Select2(false,2),"Select original YZ mirror plane with mark2");
-        var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();Selection.Mark=256;Check(Bodies[0].Select2(true,Selection),"Select only the original seed body with mark256");
-        var Feature=Document.FeatureManager.InsertMirrorFeature2(true,false,false,false,0) as IFeature;
+        var Selection=(NativeCast<ISelectionMgr>(Document.SelectionManager)).CreateSelectData();Selection.Mark=256;Check(Bodies[0].Select2(true,Selection),"Select only the original seed body with mark256");
+        var Feature=NativeAs<IFeature>(Document.FeatureManager.InsertMirrorFeature2(true,false,false,false,0));
         Check(Feature!=null && Feature.GetTypeName2()=="MirrorSolid" && Feature.GetDefinition() is IMirrorSolidFeatureData,"Create typed unmerged mirror solid feature");Feature.Name="RecipeFeature";
         Document.ClearSelection2(true);Rebuild(Document);
-        var Results=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();Check(Results.Length==2,"Unmerged mirror must produce two solid bodies");
+        var Results=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();Check(Results.Length==2,"Unmerged mirror must produce two solid bodies");
         double Width=NumberValue(MapValue(Program["seed"]),"width_mm");var Named=new HashSet<string>();
         foreach(var Body in Results) {
             var Bounds=MirrorBounds(Body);string Name=null;

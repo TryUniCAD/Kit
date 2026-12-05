@@ -32,7 +32,7 @@ public sealed partial class SolidWorksCapture
     static object MirrorBodyWitness(IBody2 Body,double[] Mass)
     {
         return Row("name",Body.Name,"mass_properties_si",Mass,"density_kg_m3",1.0,"volume_mm3",Mass[3]*1e9,"surface_area_mm2",Mass[4]*1e6,"center_of_mass_mm",Mass.Take(3).Select(Value=>Value*1000).ToArray(),"bounds_mm",MirrorBounds(Body),
-            "face_count",Body.GetFaceCount(),"face_planar",Array(Body.GetFaces()).Cast<IFace2>().Select(Face=>((ISurface)Face.GetSurface()).IsPlane()).ToArray(),
+            "face_count",Body.GetFaceCount(),"face_planar",Array(Body.GetFaces()).Cast<IFace2>().Select(Face=>(NativeCast<ISurface>(Face.GetSurface())).IsPlane()).ToArray(),
             "vertices_mm",Array(Body.GetVertices()).Cast<IVertex>().Select(Vertex=>Array(Vertex.GetPoint()).Select(Value=>Convert.ToDouble(Value)*1000).ToArray()).ToArray());
     }
 }

@@ -23,15 +23,15 @@ public sealed partial class SolidWorksCapture
         var End=MapValue(Operation["end"]);
         var Selector=MapValue(Operation["selector"]);
         double Diameter=NumberValue(Operation,"diameter_mm");
-        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm")==40
-            && NumberValue(Seed,"depth_mm")==20 && NumberValue(Seed,"height_mm")==10,"Hole requires the written semantic seed");
+        Check(TextValue(Seed,"kind")=="block" && NumberValue(Seed,"width_mm").Equals(40.0)
+            && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Hole requires the written semantic seed");
         Check(TextValue(Operation,"effect")=="removes" && TextValue(Operation,"bottom")=="flat"
             && Diameter>=4 && Diameter<=8,"Unsupported bounded simple hole geometry");
         Check(TextValue(Profile,"kind")=="circle" && TextValue(Profile,"support")=="seed_top_face"
-            && NumberValue(Profile,"diameter_mm")==Diameter,"Hole profile differs from its driving diameter");
+            && NumberValue(Profile,"diameter_mm").Equals(Diameter),"Hole profile differs from its driving diameter");
         Check(Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{10.0,10.0,10.0})
             && Array(Operation["center_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{10.0,10.0,10.0}),"Hole position differs from its written top face point");
-        Check(new[]{"blind","through_all"}.Contains(TextValue(End,"kind")) && NumberValue(End,"depth1_mm")==5,"Unsupported simple hole termination");
+        Check(new[]{"blind","through_all"}.Contains(TextValue(End,"kind")) && NumberValue(End,"depth1_mm").Equals(5.0),"Unsupported simple hole termination");
         Check(TextValue(Selector,"kind")=="seed_top_plane" && TextValue(Selector,"seed_owner")=="SeedFeature"
             && Selector.Count==2,"Unsupported semantic hole selector");
     }
@@ -62,7 +62,7 @@ public sealed partial class SolidWorksCapture
     void HoleProgram(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         CheckHoleProgram(Program);
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         Check(Bodies.Length==1,"Hole seed must have exactly one solid body");
         Bodies[0].Name="SeedBody";
         var SeedProfile=Features(Document).Single(Found=>Found.Name=="SeedProfile");
@@ -72,10 +72,10 @@ public sealed partial class SolidWorksCapture
         Dimensions(SeedFeature).Single(Dimension=>Dimension.Name=="depth_mm").Name="seed_height_mm";
         var Faces=Array(Bodies[0].GetFaces()).Cast<IFace2>().ToArray();
         var Face=Faces[HoleFaceIndex(Faces.Select(HoleFacePoints).ToArray(),MapValue(Program["seed"]))];
-        var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
+        var Selection=(NativeCast<ISelectionMgr>(Document.SelectionManager)).CreateSelectData();
         Selection.Mark=0; Selection.X=.01; Selection.Y=.01; Selection.Z=.01;
         Document.ClearSelection2(true);
-        Check(((IEntity)Face).Select4(false,Selection),"Select unique semantic top face at the written point");
+        Check((NativeCast<IEntity>(Face)).Select4(false,Selection),"Select unique semantic top face at the written point");
         var Operation=MapValue(Program["operation"]);
         bool Through=TextValue(MapValue(Operation["end"]),"kind")=="through_all";
         var Feature=Document.FeatureManager.SimpleHole2(Millimetres(Operation,"diameter_mm"),true,false,false,
@@ -90,11 +90,11 @@ public sealed partial class SolidWorksCapture
 
     static void SetHoleScope(IModelDoc2 Document,IFeature Feature)
     {
-        var Hole=Feature.GetDefinition() as ISimpleHoleFeatureData2;
+        var Hole=NativeAs<ISimpleHoleFeatureData2>(Feature.GetDefinition());
         Check(Hole!=null && Hole.AccessSelections(Document,null),"Access explicit simple hole body scope");
         bool Access=true;
         try {
-            var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+            var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();
             Check(Bodies.Length==1 && Bodies[0].Name=="SeedBody","Hole scope requires its one generated seed body");
             Hole.FeatureScope=true;
             Hole.AutoSelect=false;
@@ -111,11 +111,11 @@ public sealed partial class SolidWorksCapture
         Check(Profiles.Length==1,"Simple hole requires exactly one owned circle profile");
         Check(Profiles[0].Select2(false,0),"Select actual native hole profile");
         Document.EditSketch();
-        var Sketch=(ISketch)Document.SketchManager.ActiveSketch;
+        var Sketch=NativeCast<ISketch>(Document.SketchManager.ActiveSketch);
         Check(Sketch!=null,"Edit actual native hole profile");
         var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
         Check(Segments.Length==1 && Segments[0] is ISketchArc,"Hole profile requires one native circle");
-        var Centre=((ISketchArc)Segments[0]).IGetCenterPoint2();
+        var Centre=(NativeCast<ISketchArc>(Segments[0])).IGetCenterPoint2();
         OriginDimension(Document,Sketch,Centre,"XY",0,"center_u_mm",.01);
         OriginDimension(Document,Sketch,Centre,"XY",1,"center_v_mm",.01);
         EndSketch(Document,Sketch,"RecipeProfile");
