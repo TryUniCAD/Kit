@@ -25,4 +25,4 @@ CI-pinned uv 0.12.5 passed `uv lock --check`.
 Frozen installation dry runs passed for Python 3.14.6 with the `dev` extra and Python 3.11.15 with all groups and extras.
 These commands installed nothing and ran no tests.
 Current-head CI, configured approval, and a fresh candidate OSV audit remain required.
-The [lock generator gotcha](../../../Gotchas/Packaging/UvLockGeneratorRevision.md) records why the generator version differs from the CI verifier.
+The [lock generator gotcha](../../../Gotchas/Ci/Dependencies/UvLockGeneratorRevision.md) records why the generator version differs from the CI verifier.
