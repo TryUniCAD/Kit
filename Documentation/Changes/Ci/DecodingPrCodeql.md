@@ -101,3 +101,7 @@ than a general shared-runtime companion exception.
 On 2026-12-05, the administrator-authorized replacement was activated after main `32d8c3821b75b0e9fafede72fca0f4ab6b4b735e` contained the workflow and trusted aggregate enforcement. All five language analyses, all five native SARIF publication jobs and the final result passed on PR466 head `0f3038749f914fb4d9d446c1e364abf505513b73` in [workflow run 47537550498](https://github.com/TryUniCAD/Kit/actions/runs/47537550498); CI Agg also passed. The supported setup API returned `state: not-configured` after the update. Other security scans and queue acceptance remain enabled.
 
 An already-running managed Python scan subsequently failed while uploading to the disabled service, with a configuration error rather than a reported source defect. Preserve that historical result and refresh current-head CI under the accepted replacement; do not overwrite its check or bypass queue acceptance. See [the in-flight upload gotcha](../../Gotchas/Ci/Queue/ManagedScanUploadAfterDisable.md).
+
+## Repository identity during aggregation
+
+The aggregate adapter explicitly copies the Actions context repository getter when adapting the event name. A spread-only copy lost owner/repository identity and issued a malformed policy request, conservatively retaining full analysis. The repair preserves complete accepted-policy classification and every workflow-integrity and findings gate. See [the context getter gotcha](../../Gotchas/Ci/Queue/ActionsContextRepositoryGetter.md).
