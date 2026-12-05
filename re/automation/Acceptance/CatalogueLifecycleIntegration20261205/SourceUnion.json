@@ -456,8 +456,8 @@
   },
   "LocalUnitTestsRun": false,
   "NativeOraclesRun": false,
-  "CurrentHeadCi": "pending",
-  "ConfiguredReview": "pending",
+  "CurrentHeadCi": "revision-bound results in RevisionVerification; fresh metadata-head checks required",
+  "ConfiguredReview": "5/5 no findings on recorded source head, neutral while draft; actual approval required after ready state and final metadata head",
   "MergeQueueAcceptance": "required; not run",
   "NativeAcceptance": "not repeated; historical receipts retain their original source pins",
   "ScopedRepairs": [
@@ -529,5 +529,168 @@
       "NativeCadLaunched": false,
       "Limitation": "callback process proof does not establish retained-native document lifecycle"
     }
-  ]
+  ],
+  "SupersededPullRequests": [
+    {
+      "PullRequest": 474,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/474",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:24:55Z",
+      "SourceHead": "f5ad861d00a9aa15157fc4a149219d8a52b046cf",
+      "OriginalBase": "3dda0a44c5cda9dd731fa678c80cfecea1d98c85",
+      "RetainedBranch": "codex/catalogue-native-batching",
+      "RetainedBranchHead": "f5ad861d00a9aa15157fc4a149219d8a52b046cf",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "Retained groups and fresh verification are preserved through the selected recovery scheduler and RunRetainedBatch",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    },
+    {
+      "PullRequest": 475,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/475",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:25:00Z",
+      "SourceHead": "6e1f248e7f1bb377697feb63ba948301376dccb6",
+      "OriginalBase": "ed059fe2afce95242ff92e2662dcd18e40116f22",
+      "RetainedBranch": "codex/catalogue-group-recovery",
+      "RetainedBranchHead": "6e1f248e7f1bb377697feb63ba948301376dccb6",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "DesktopGroup source/baseline pins, archived failed outputs, three-attempt bounds and successful peer preservation remain; checkpoint wrapper delegates each phase to the unchanged group recovery",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    },
+    {
+      "PullRequest": 478,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/478",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:25:05Z",
+      "SourceHead": "4a0624bb46913484950434ac042dfe31802cca52",
+      "OriginalBase": "ed059fe2afce95242ff92e2662dcd18e40116f22",
+      "RetainedBranch": "codex/catalogue-failure-diagnostics",
+      "RetainedBranchHead": "4a0624bb46913484950434ac042dfe31802cca52",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "Cached process identity, failed-stage/primary exception and restoration diagnostics remain, with additional separate document-cleanup fields",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    },
+    {
+      "PullRequest": 479,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/479",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:25:10Z",
+      "SourceHead": "0029111b6e3577d080584e154e680b9cb4d8a27c",
+      "OriginalBase": "6e1f248e7f1bb377697feb63ba948301376dccb6",
+      "RetainedBranch": "codex/catalogue-phase-coordination",
+      "RetainedBranchHead": "0029111b6e3577d080584e154e680b9cb4d8a27c",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "CatalogueCapacity phase intents and fairness are inherited by CatalogueCommitCapacity; final chain always phase_cancel even when sealing or a phase fails",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    },
+    {
+      "PullRequest": 480,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/480",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:25:14Z",
+      "SourceHead": "bcf2fbf4946fd7f22d6b5d47dd9ad90f4a104cf5",
+      "OriginalBase": "0029111b6e3577d080584e154e680b9cb4d8a27c",
+      "RetainedBranch": "codex/catalogue-commit-margin",
+      "RetainedBranchHead": "bcf2fbf4946fd7f22d6b5d47dd9ad90f4a104cf5",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "Explicit learned-margin admission remains opt-in; bootstrap/reserves and owned process caps remain; later selected modes/config keys extend the original sets",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    },
+    {
+      "PullRequest": 483,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/483",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:25:19Z",
+      "SourceHead": "737a6a364533e64b9681cd03b1385527dda9976b",
+      "OriginalBase": "6e1f248e7f1bb377697feb63ba948301376dccb6",
+      "RetainedBranch": "codex/trial-group-checkpoints",
+      "RetainedBranchHead": "737a6a364533e64b9681cd03b1385527dda9976b",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "Checkpoints reaches RunSolidBatch and RunDesktopPhases, revalidates and filters saved seals, and seals completed or exhausted groups before final phase-intent cancellation",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    },
+    {
+      "PullRequest": 487,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/487",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:25:24Z",
+      "SourceHead": "948c0b6b2aef7ded8e8702d84cd3f7acca6eb7e5",
+      "OriginalBase": "bcf2fbf4946fd7f22d6b5d47dd9ad90f4a104cf5",
+      "RetainedBranch": "codex/catalogue-oracle-wait",
+      "RetainedBranchHead": "948c0b6b2aef7ded8e8702d84cd3f7acca6eb7e5",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "WaitCheck reaches worker, batch phases and CatalogueOracle; pause, pin and deadline checks remain; pending capacity plans only after ownership; fully sealed recovery starts no native work",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    },
+    {
+      "PullRequest": 488,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/488",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:25:29Z",
+      "SourceHead": "e00d50bd2d53696ba7fe702b2a5464b68e4176de",
+      "OriginalBase": "bcf2fbf4946fd7f22d6b5d47dd9ad90f4a104cf5",
+      "RetainedBranch": "codex/catalogue-retry-backoff",
+      "RetainedBranchHead": "e00d50bd2d53696ba7fe702b2a5464b68e4176de",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "Original retry/backoff source additions remain; current main task metadata is retained and A08-Retry scope link added",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    },
+    {
+      "PullRequest": 489,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/489",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:25:34Z",
+      "SourceHead": "f43f11ee1ddd4867e04b01082e27226b92e1f832",
+      "OriginalBase": "4a0624bb46913484950434ac042dfe31802cca52",
+      "RetainedBranch": "codex/catalogue-primary-failure",
+      "RetainedBranchHead": "f43f11ee1ddd4867e04b01082e27226b92e1f832",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "Build and units primary failures retain separate known cleanup evidence through C#5-compatible typed handlers; supported PowerShell wrapper handled only for known operational cause",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    },
+    {
+      "PullRequest": 490,
+      "Url": "https://github.com/TryUniCAD/Kit/pull/490",
+      "State": "closed as superseded; not merged",
+      "ClosedAt": "2026-12-05T23:25:39Z",
+      "SourceHead": "dcbdd19e79ba6539a6ebc98e5578a1d6d1267a0d",
+      "OriginalBase": "e00d50bd2d53696ba7fe702b2a5464b68e4176de",
+      "RetainedBranch": "codex/catalogue-open-telemetry",
+      "RetainedBranchHead": "dcbdd19e79ba6539a6ebc98e5578a1d6d1267a0d",
+      "IncludedAtHead": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+      "Replacement": "https://github.com/TryUniCAD/Kit/pull/529",
+      "OverlapAssessment": "Canonical fixed-name telemetry, mutex serialization, complete records, primary/log and cleanup aggregates remain; failed-open callback force-closes exact owned path outside successful retention",
+      "UnfinishedAcceptance": "carried by replacement register; no native or conversion completion inferred"
+    }
+  ],
+  "RevisionVerification": {
+    "Head": "6ce8b2a6d54edd7c10a788933709da852d2a7028",
+    "Base": "3dda0a44c5cda9dd731fa678c80cfecea1d98c85",
+    "SyntheticPrMerge": "fde9eab2b830ccf285c7b503a9b35edde7b99b2e",
+    "PrCi": {
+      "Pass": 52,
+      "ConditionalSkip": 34,
+      "Pending": 0,
+      "Failure": 0
+    },
+    "Review": {
+      "Soundness": "5/5",
+      "Findings": 0,
+      "SelectedFiles": 13,
+      "ChangedFiles": 110,
+      "Verdict": "COMMENTED; draft prevented actual approval",
+      "Url": "https://github.com/TryUniCAD/Kit/pull/529#pullrequestreview-6206755639"
+    },
+    "ReadyForReview": true,
+    "Next": "fresh exact-head checks and actual configured approval after final closure/register metadata publication"
+  }
 }
