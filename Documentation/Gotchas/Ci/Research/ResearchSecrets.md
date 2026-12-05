@@ -13,3 +13,8 @@ The upstream default policy excludes alphabet-sequence token placeholders.
 A positive control made from the alphabet therefore passes without detection.
 Generate a deterministic synthetic token body from a fixed public phrase hash
 instead, and require exit 23 with redacted output. The control is not a credential.
+
+A clean net diff does not prove a clean commit range. Scan the candidate history
+with `gitleaks git --log-opts=BASE..HEAD` in addition to the final diff. Older manual
+audits may lack the workflow revision in local objects; retrieve the immutable
+control configuration through the authenticated repository API.

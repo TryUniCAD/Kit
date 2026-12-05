@@ -107,6 +107,7 @@ const Summary = {
   },
 };
 Aggregate({
+  codeqlResearch: process.argv[6] ?? null,
   github: Github,
   context: Context,
   core: {

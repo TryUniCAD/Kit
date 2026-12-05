@@ -172,6 +172,12 @@ function CiWorkflows(
       "PR CodeQL analysis (javascript-typescript)",
       "PR CodeQL analysis (python)",
       "PR CodeQL analysis (${{ matrix.language }})",
+      "Publish PR CodeQL (actions)",
+      "Publish PR CodeQL (csharp)",
+      "Publish PR CodeQL (java-kotlin)",
+      "Publish PR CodeQL (javascript-typescript)",
+      "Publish PR CodeQL (python)",
+      "Publish PR CodeQL (${{ matrix.language }})",
     ],
     skip: [
       "PR CodeQL analysis (actions)",
@@ -180,6 +186,12 @@ function CiWorkflows(
       "PR CodeQL analysis (javascript-typescript)",
       "PR CodeQL analysis (python)",
       "PR CodeQL analysis (${{ matrix.language }})",
+      "Publish PR CodeQL (actions)",
+      "Publish PR CodeQL (csharp)",
+      "Publish PR CodeQL (java-kotlin)",
+      "Publish PR CodeQL (javascript-typescript)",
+      "Publish PR CodeQL (python)",
+      "Publish PR CodeQL (${{ matrix.language }})",
     ],
   });
 

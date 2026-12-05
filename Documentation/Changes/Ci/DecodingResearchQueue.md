@@ -59,3 +59,8 @@ and negative controls still run before the full history scan.
 The secret scanner's positive control uses a deterministic synthetic token body
 rather than an alphabet sequence that upstream rules intentionally allowlist.
 The control still requires detection exit 23 and never prints unredacted data.
+
+The research secret check scans both the net diff and every candidate-range
+commit, so adding and later removing a secret cannot bypass it. Historical
+manual audits fetch control configuration from the executing workflow's immutable
+revision through the repository API instead of relying on local Git objects.

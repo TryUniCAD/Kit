@@ -132,3 +132,55 @@ def CheckPrScope(CaseMode: str) -> None:
             in Result.stdout
         )
         assert "phase=pull_request" in Result.stdout
+
+
+# the command boundary rejects modified workflow graphs and policy from an unaccepted revision
+@TestMark.parametrize(
+    "CaseMode", ("research", "mixed", "tampered", "missing", "invalid", "denied")
+)
+def CheckGraphGate(CaseMode: str) -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    Result = RunProcess(
+        ["node", str(RootPath / "tests/Policy/ResearchCi/RunGraph.cjs"), CaseMode],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert Result.returncode == (
+        0 if CaseMode in {"research", "mixed"} else 1
+    ), Result.stderr
+    if Result.returncode == 0:
+        assert f"research={str(CaseMode == 'research').lower()}" in Result.stdout
+
+
+# trusted nondecoding scope requires native analysis and publishing evidence through the real aggregate process
+@TestMark.parametrize(
+    "CheckName",
+    (
+        "PR CodeQL result",
+        "Select PR CodeQL scope",
+        "PR CodeQL analysis (python)",
+        "Publish PR CodeQL (python)",
+    ),
+)
+@TestMark.parametrize("Verdict", ("success", "failure", "skipped", "cancelled"))
+def CheckCodeqlGate(CheckName: str, Verdict: str, TmpPath: FilePath) -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    Result = RunProcess(
+        [
+            "node",
+            str(RootPath / "tests/Policy/CiAggregation/RunAggregate.cjs"),
+            "check",
+            Verdict,
+            CheckName,
+            "4",
+            "false",
+        ],
+        cwd=TmpPath,
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert Result.returncode == (0 if Verdict == "success" else 1), (
+        Result.stdout + Result.stderr
+    )

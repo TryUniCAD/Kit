@@ -1,7 +1,7 @@
 const { IsDecodeScope } = require("./IsDecodeScope.cjs");
 const { ReadPolicy } = require("./ReadPolicy.cjs");
 
-async function IsResearchPr(Github, Context) {
+async function IsResearchPr(Github, Context, PolicySha) {
   if (Context.eventName !== "pull_request") return false;
   const Pull = Context.payload.pull_request;
   const BaseSha = Pull?.base?.sha;
@@ -11,7 +11,7 @@ async function IsResearchPr(Github, Context) {
     !/^[0-9a-f]{40}$/.test(HeadSha ?? "")
   )
     return false;
-  const Policy = await ReadPolicy(Github, Context, BaseSha);
+  const Policy = await ReadPolicy(Github, Context, PolicySha ?? BaseSha);
   if (!Policy) return false;
   const Comparison = (
     await Github.rest.repos.compareCommits({

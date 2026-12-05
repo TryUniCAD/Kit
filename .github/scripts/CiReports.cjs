@@ -297,7 +297,12 @@ async function QueueDelay(Github, Context, Core, Gate) {
   return Delay;
 }
 
-async function Aggregate({ github: Github, context: Context, core: Core }) {
+async function Aggregate({
+  github: Github,
+  context: Context,
+  core: Core,
+  codeqlResearch: CodeqlResearch = null,
+}) {
   const IsPull = ["pull_request", "pull_request_target"].includes(
     Context.eventName,
   );
@@ -314,6 +319,26 @@ async function Aggregate({ github: Github, context: Context, core: Core }) {
     Context.payload.action === "opened",
     await IsResearch(Github, Context),
   );
+  if (IsPull && CodeqlResearch !== null) {
+    if (!["true", "false"].includes(CodeqlResearch))
+      throw new Error("Missing trusted CodeQL scope verdict");
+    const Spec = Workflows.get(".github/workflows/CodeqlPullRequest.yml");
+    if (CodeqlResearch === "false") {
+      Spec.required.push(
+        ...[
+          "actions",
+          "csharp",
+          "java-kotlin",
+          "javascript-typescript",
+          "python",
+        ].flatMap((Language) => [
+          `PR CodeQL analysis (${Language})`,
+          `Publish PR CodeQL (${Language})`,
+        ]),
+      );
+      Spec.skip = [];
+    }
+  }
   const Deadline = Date.now() + 80 * 60000;
   const Gate = {};
   let Rows;
@@ -436,4 +461,4 @@ async function Aggregate({ github: Github, context: Context, core: Core }) {
   }
 }
 
-module.exports = { Aggregate };
+module.exports = { Aggregate, PullMergeRef };

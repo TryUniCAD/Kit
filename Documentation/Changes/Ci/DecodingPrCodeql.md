@@ -44,3 +44,23 @@ The findings gate runs with isolated Python imports from a sparse checkout of
 the immutable PR base. Rules, query suites and model extensions use that same
 trusted checkout. C# and Java include research sources to avoid an empty database.
 The proposed source remains the analysis target. Native SARIF upload is enabled.
+
+## Trusted enforcement
+
+The existing trusted CI aggregator independently classifies the PR comparison
+with accepted default-branch policy. It compares the actual verified merge
+revision's workflow blob with the accepted workflow, then requires all five
+analysis and native-publishing jobs for non-decoding scope. Modified enforcement
+graphs fail closed and need a separate trusted rollout; check names alone do not
+authorize success. Existing run, check-suite, app and revision checks remain.
+
+Analysis uses a read-only token. Native alert publication runs in fresh jobs
+with pinned official artifact and SARIF actions, exact analyzed ref/SHA and no
+candidate checkout or candidate command. Findings still block readiness, and
+alerts are published even when findings fail analysis. No new privileged trigger
+or security suppression is introduced. Initial activation remains pending the
+trusted default-branch rollout and all current-head gates.
+
+The dependency-ownership rebuild also uses the accepted builder and its locked
+compiler, while reading the proposed board sources as data. Package lifecycle
+scripts are disabled. Proposed build scripts never execute in the analysis job.

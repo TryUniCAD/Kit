@@ -135,11 +135,16 @@ jobs:
         name: Verify research secret scan controls
         env:
           HarnessSha: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           ScannerPath="${RUNNER_TEMP}/gitleaks"
           ConfigPath=$(mktemp "${RUNNER_TEMP}/ResearchSecrets.XXXXXX")
-          git show "${HarnessSha}:.github/scripts/Research/ResearchSecrets.toml" > "$ConfigPath"
+          curl --fail --silent --show-error --retry 5 --retry-all-errors \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header 'Accept: application/vnd.github.raw+json' \
+            --output "$ConfigPath" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/contents/.github/scripts/Research/ResearchSecrets.toml?ref=${HarnessSha}"
           printf 'ordinary research text\n' | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner
           ControlValue=$(printf '%s' 'kit research scanner detection control' | sha256sum | cut -c1-36)
           if printf 'ghp_%s\n' "$ControlValue" | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner --exit-code 23; then
@@ -156,6 +161,8 @@ jobs:
           set -euo pipefail
           git diff --no-ext-diff --unified=0 "$ResearchBase" HEAD \
             | "${RUNNER_TEMP}/gitleaks" stdin --config .github/scripts/Research/ResearchSecrets.toml --redact --no-banner
+          "${RUNNER_TEMP}/gitleaks" git . --log-opts="${ResearchBase}..HEAD" \
+            --config .github/scripts/Research/ResearchSecrets.toml --redact --no-banner
 
   test-plan:
     needs: admission
