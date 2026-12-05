@@ -45,3 +45,8 @@ The fastest two-trial-batch campaign used two work instances, an empty standby a
 The matched SDK combines the serial benchmark revision with two saved-body readback changes from [PR 464](https://github.com/TryUniCAD/Kit/pull/464). The research harness revisions and raw report hashes are recorded with the [per-trial results and stage timings](../../../../re/automation/Acceptance/DesktopReaderWriter20261204/Timings.json). The report also retains the separate 123.1-second profile of serial trial six.
 
 A separate two-trial run on PR revision `13b6a7434` exercised the final Windows job ownership path. All eight native edit and fresh reopen cycles passed and all fourteen owned processes stopped. The PR checkout’s SDK passed four of the eight semantic cases. Offline comparison of the identical originals and saved edits against the retained native observations passed all eight with the matched readback repair. Main incorporated the readback change at `734bdc6c3`. Its complete `src` tree matches the SDK used in the benchmarks.
+
+### Matched 24-trial comparison
+
+A fixed-memory before/after comparison measured the combined trial grouping and measurement reuse changes.
+See the [24-trial comparison](Desktop/FairDesktopTrialComparison.md) for all four full-command timings and the verification outcomes.
