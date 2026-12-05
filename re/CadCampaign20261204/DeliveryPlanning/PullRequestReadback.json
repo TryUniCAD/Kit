@@ -1,0 +1,63 @@
+{
+  "observed_at": "2026-12-04T22:23:43.462795+00:00",
+  "actual_open_count": 42,
+  "refreshed_closed_or_merged": [
+    464
+  ],
+  "preserved_total_history_records": 146,
+  "deliveries": [
+    {
+      "number": 476,
+      "title": "Decode measured SolidWorks and Fusion feature semantics with native evidence",
+      "url": "https://github.com/TryUniCAD/Kit/pull/476",
+      "author": "jdharcourt",
+      "headBranch": "feat/cad-semantic-decoding-20261204",
+      "headSha": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+      "baseBranch": "main",
+      "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-04",
+      "updatedAt": "2026-12-04T22:19:18Z"
+    },
+    {
+      "number": 477,
+      "title": "Repair owned CAD capture and controller recovery with PC compile evidence",
+      "url": "https://github.com/TryUniCAD/Kit/pull/477",
+      "author": "jdharcourt",
+      "headBranch": "feat/cad-capture-controller-20261204",
+      "headSha": "2286dbe784134f455e1b0d2cd05ef032d06e1d44",
+      "baseBranch": "main",
+      "baseSha": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-04",
+      "updatedAt": "2026-12-04T22:19:29Z"
+    }
+  ],
+  "repository": "TryUniCAD/Kit",
+  "final_delivery_readback": [
+    {
+      "baseRefName": "main",
+      "baseRefOid": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+      "headRefName": "feat/cad-semantic-decoding-20261204",
+      "headRefOid": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+      "isDraft": false,
+      "number": 476,
+      "state": "OPEN",
+      "updatedAt": "2026-12-04T22:27:21Z",
+      "url": "https://github.com/TryUniCAD/Kit/pull/476"
+    },
+    {
+      "baseRefName": "main",
+      "baseRefOid": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+      "headRefName": "feat/cad-capture-controller-20261204",
+      "headRefOid": "e2b8aabffaaea1502e187408da8370f407a90ddd",
+      "isDraft": false,
+      "number": 477,
+      "state": "OPEN",
+      "updatedAt": "2026-12-04T22:25:25Z",
+      "url": "https://github.com/TryUniCAD/Kit/pull/477"
+    }
+  ]
+}

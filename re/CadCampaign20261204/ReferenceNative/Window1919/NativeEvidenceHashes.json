@@ -1,0 +1,54 @@
+{
+  "PilotReport.json": {
+    "sha256": "0525317c3bfa2a0bd5d96c7f2ba438a479cfe8dbefff8443e82aa11c5239ba01",
+    "size_bytes": 2029
+  },
+  "Capture/Verification.json": {
+    "sha256": "2b4b4118696dbee8db3869ced0530ffeac5485838dff5ea76d4437dd3aa26139",
+    "size_bytes": 558
+  },
+  "Capture/first-owner.json": {
+    "sha256": "143403f17a12e0e6f0e03487ddc2cb04ba2722ee1c00a683734c3ffd8e97b8e5",
+    "size_bytes": 461
+  },
+  "Capture/first-native.json": {
+    "sha256": "3f3bce090abc77211435c764cc24328b92bc4e84216a368fe526045906373ac1",
+    "size_bytes": 127
+  },
+  "Capture/first-controls.json": {
+    "sha256": "b8517bf8a8d5f470371a30ae7601495192793576ae0a82f2e2ea186549941f3c",
+    "size_bytes": 683
+  },
+  "Capture/second-owner.json": {
+    "sha256": "99fdb2a8a386eeb28d209683cc64d41f542d6516ee483607f98d6153d63ae323",
+    "size_bytes": 462
+  },
+  "Capture/second-native.json": {
+    "sha256": "339962ac0f0fb892254964f94991f467ee330b7f475e0c2247375217b0b4968c",
+    "size_bytes": 128
+  },
+  "Capture/second-controls.json": {
+    "sha256": "fc4db4864811d5480a773fa399bef5dc584f3360f539d01ec318664fbbb6288e",
+    "size_bytes": 683
+  },
+  "Capture/third-owner.json": {
+    "sha256": "e5b9a8a3579ee2b2565df9dfb0348cf371ab769de47f23ef0fd9dfd2a557a987",
+    "size_bytes": 461
+  },
+  "Capture/third-native.json": {
+    "sha256": "4a623c4692a5233bb4e67c965c72518ca598a89bf7f7addc1247aeeb2d20de40",
+    "size_bytes": 127
+  },
+  "Capture/third-controls.json": {
+    "sha256": "dc1497c724c808e912805b0db0b664ca54f2c62ac08c188938272cc4a901816e",
+    "size_bytes": 683
+  },
+  "Capture/plane-offset-discovery-0/measurements.json": {
+    "sha256": "af7dc0e31f7a2b7c94040204a3e20fe3a48062a3f2070480a17483f3cc890ab0",
+    "size_bytes": 67643
+  },
+  "Capture/plane-offset-discovery-0/receipt.json": {
+    "sha256": "a71838d4c1dbccfec2114cd1c1bed856a9af76caec74c04bc1b225e3d7dd1c3f",
+    "size_bytes": 1525
+  }
+}

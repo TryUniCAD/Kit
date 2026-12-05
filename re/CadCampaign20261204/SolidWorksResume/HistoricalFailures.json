@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "reviewed_utc": "2026-12-04 16:24:32 UTC",
+  "native_calls_by_observer": 0,
+  "attempt_budgets_unchanged": true,
+  "failed_jobs": [
+    {
+      "job_id": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "attempt": 3,
+      "outcome": "expired",
+      "receipt_sha256": "d486d25bd39be76b9cf1964b1a9ed70f2aa8be2aa3e47f4f0c495f5528b504ed",
+      "result_sha256": null,
+      "cases": 12,
+      "recipes": {
+        "extrude-two-direction": 4,
+        "P04": 4,
+        "extrude-thin": 1,
+        "P01": 1,
+        "extrude-up-to": 2
+      },
+      "finding": "Final controller receipt is expired with no result; no geometry conclusion can be drawn"
+    },
+    {
+      "job_id": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "attempt": 3,
+      "outcome": "retry",
+      "receipt_sha256": "acff1580d9bfa0cf5eb089f1262610b12f32781540be9a45378816d87bc976cd",
+      "result_sha256": "3369e37e4c02fc4b3389dedefb5359a632a7ead57fb890a6f8dfdf0b1126a4d9",
+      "cases": 12,
+      "recipes": {
+        "extrude-offset-start": 1,
+        "P01": 2,
+        "extrude-two-direction": 2,
+        "P04": 3,
+        "extrude-thin": 2,
+        "extrude-midplane": 2
+      },
+      "finding": "Final attempt refused before CAD capture because shared SOLIDWORKS oracle was owned by another operation",
+      "refusal_file": "RunSolidWorks.ps1",
+      "refusal_line": 80
+    }
+  ],
+  "next": "Finish current unexhausted queued work; root must choose an evidence-bound supported recovery or repaired source intake for failed jobs while preserving all historical attempts"
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "observed_utc": "2026-12-04 16:52:04 UTC",
+  "native_calls_by_observer": 0,
+  "attempts": [
+    {
+      "attempt": "18ee0d4c2609a8b8-fa2b4334",
+      "native_archives": 0,
+      "measurements": 0
+    },
+    {
+      "attempt": "18ee0d4d9b5620a0-191c44d9",
+      "native_archives": 0,
+      "measurements": 0
+    },
+    {
+      "attempt": "18ee0d4f762205f4-bac9af73",
+      "native_archives": 0,
+      "measurements": 0
+    },
+    {
+      "attempt": "18ee0d512542f7f4-68405f3b",
+      "native_archives": 0,
+      "measurements": 0
+    },
+    {
+      "attempt": "18ee0d52ca4bd10c-4c102120",
+      "native_archives": 0,
+      "measurements": 0
+    },
+    {
+      "attempt": "18ee0d5e2bee6a68-3d51e2f7",
+      "native_archives": 0,
+      "measurements": 0
+    },
+    {
+      "attempt": "18ee1928c4b11810-b55b0f52",
+      "native_archives": 109,
+      "measurements": 12
+    },
+    {
+      "attempt": "18ee19e6eb65df90-9c15dd44",
+      "native_archives": 123,
+      "measurements": 12
+    },
+    {
+      "attempt": "18ee1a80c0c2ae90-3b4a401b",
+      "native_archives": 0,
+      "measurements": 0
+    },
+    {
+      "attempt": "18ee1a89c3120200-9986885a",
+      "native_archives": 57,
+      "measurements": 7
+    }
+  ],
+  "total_native_archives": 289,
+  "total_measurements": 31,
+  "accepted_native_cases": 28,
+  "withheld_native_cases": 3,
+  "note": "Preserved six mutex refusals and one RPC failure have zero native archives; successful phases remain independently verified by case"
+}

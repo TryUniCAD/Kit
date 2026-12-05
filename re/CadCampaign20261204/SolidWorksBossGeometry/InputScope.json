@@ -1,0 +1,702 @@
+{
+  "schema_version": 1,
+  "accepted_reader_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "native_truth_sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde",
+  "source_input_scope_sha256": "a461b4b93ec6e5c46fa4452b66c1d1e7f6fe1016dee283cb641b18febeb42971",
+  "cases": 13,
+  "archives": 120,
+  "selected_cases": [
+    {
+      "recipe": "extrude-offset-start",
+      "configuration_sha256": "e408fc783bae118d46be49e7cf35ef0f91bb409687354896564172683e8e0556",
+      "bundle_sha256": "0b6c7c97f409dc8cad4826e0a70f46996c8faf1484a9fa7932807c36cebc9bd4",
+      "archives": [
+        {
+          "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+          "sha256": "c8c3d04afd24d81d6fcded0c1f30eda32dcf060f76d3f5fa7ee0bbe34ec40518",
+          "size_bytes": 53642
+        },
+        {
+          "file": "extrude-offset-start-solidworks-baseline-b.SLDPRT",
+          "sha256": "ca4c028f3ef2ef892e7bcd4b263845d2f427240959bc88936f107aa5d1a5b714",
+          "size_bytes": 54911
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "80e33478d0c7f63acc8a1d0fe51e29fd0d30f7215528b085c65ab1a9672af81a",
+          "size_bytes": 56271
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-height_mm-14.7.SLDPRT",
+          "sha256": "4c73573b55eacde348e484187a107698152c7a375072f5355e1c0884e47d4ed5",
+          "size_bytes": 55524
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-depth_mm-10.5.SLDPRT",
+          "sha256": "7df02d5174d27289ce701f712cf2b0ca8ba07babadaee4e65aed6df2719ed12b",
+          "size_bytes": 55287
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+          "sha256": "7ad4e741178845ca93c5eff0c0b6a4c08f3d575098026b6a7027683dcc7865ca",
+          "size_bytes": 55204
+        },
+        {
+          "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+          "sha256": "5068c27914f741ee49fd0c71edbaf45b95f6bdf941065d1bc3e14a3127c3d02f",
+          "size_bytes": 53980
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+          "sha256": "aa3ea4feec5f5d2b2e6f08e9dffd52f9457a2d57e06d203bdb45e14c8dcfb1a0",
+          "size_bytes": 49429
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-xz.SLDPRT",
+          "sha256": "a97a87996916bdc3d8e4c79f49ae024a3ba4e7e723e51575ef2dea3a4ff0379d",
+          "size_bytes": 55569
+        },
+        {
+          "file": "extrude-offset-start-solidworks-direction-negative.SLDPRT",
+          "sha256": "d7c5179b44df2d74256cb33845ef51cb0723b5540bab2c698bd211680ab396ae",
+          "size_bytes": 53587
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-midplane",
+      "configuration_sha256": "817a7a268bd4fea0749c09a6dc088d82cb6e71b262d40cace549d7c7f0d9a4db",
+      "bundle_sha256": "392a2ed01eac5be24eb723c8f4a685f4faeb517980ae7f67e20b9650b24c7d8e",
+      "archives": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "sha256": "94a8e6a537c25b18abbff9c971982ee4ab65ff2e99f981d766b866ac73300037",
+          "size_bytes": 52624
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "sha256": "61bdee96a71e930e578b32539bf593a2e343ac5085889e754d609639cdaa7ad8",
+          "size_bytes": 53230
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "e1507095eb3046f12e65bf3452fe8b527fe2e3581c4ca29c6ad5a1b85c0816b1",
+          "size_bytes": 53284
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-27.3.SLDPRT",
+          "sha256": "bd3c8ce954e907e25d073a89596962bfd7e3438d59da947f4a136e8c717aee82",
+          "size_bytes": 53873
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+          "sha256": "dc0d753e112c1f8fd2a82e0ad6c7079863b857fc13fba70122a4d6b35bdfb1dd",
+          "size_bytes": 54853
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "sha256": "26b974adf4e816d73e582f8e0e644bb9ac42953c3f8a1cbc84e668a0cfd06e45",
+          "size_bytes": 52569
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "sha256": "31cab84c2fb18cc279250c47530e29d9ace0d8385d1786ce00529b1efe0c6969",
+          "size_bytes": 50166
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "sha256": "2ba7519599ac2d2ed6eb01d2de3bb29d0c69ef389a06828ffb285071b61e630a",
+          "size_bytes": 55132
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-offset-start",
+      "configuration_sha256": "5447638bd0e2ba1c1c18745d834ade0d2279c71cc10fc306723e4b2e22bd33d8",
+      "bundle_sha256": "5c662c4b8db2f20dded657d9f9bd298cdb16378aeb56fe0ea1ff9460275cee26",
+      "archives": [
+        {
+          "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+          "sha256": "70ae43caf524eb1350fdb08525d8439df3be0e23452598d2c334b6225708536f",
+          "size_bytes": 53115
+        },
+        {
+          "file": "extrude-offset-start-solidworks-baseline-b.SLDPRT",
+          "sha256": "7dbe823ad2c7fcbaa46935422fac0b6ffffc65ed5ac996670a9842d7419ab060",
+          "size_bytes": 53861
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "b2c06b627cc8aa95794236388c7f3f2fea11d00d481097c4ea836b0de33dc687",
+          "size_bytes": 55035
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "fa2fa854b962a623dbd29f0a4a5f23dd488e66110cd79263ee4cf39df0c8b19e",
+          "size_bytes": 54761
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-depth_mm-10.5.SLDPRT",
+          "sha256": "81c463876363e739674a3fac7dad79d91a1e1a2cfc745b0b631016ff3b99ce4a",
+          "size_bytes": 54753
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-offset_mm-3.675.SLDPRT",
+          "sha256": "a2c7211902852ce76e567cd77a64b0ffe9bc93b203ef6619aea30a4a8cf74aab",
+          "size_bytes": 54712
+        },
+        {
+          "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+          "sha256": "7f5e79c90d713014cf3532493e1161cd82a3d5808fddcfc4f805e64fa4857bc7",
+          "size_bytes": 52850
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+          "sha256": "8e7c75f57f67800787a0ef6c19df630df6f0b74a07109dc566b591df2c5a8d40",
+          "size_bytes": 49704
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-xz.SLDPRT",
+          "sha256": "2729026a39f80fb92d2211363f7f41fb4b0e9db8b1bb9926c4300a956b5e52cb",
+          "size_bytes": 55046
+        },
+        {
+          "file": "extrude-offset-start-solidworks-direction-negative.SLDPRT",
+          "sha256": "4edcd65dc7573f607958e347f10ef9ea0724784e5be62f8285222effa8605f12",
+          "size_bytes": 53192
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-offset-start",
+      "configuration_sha256": "e542ddffcf09ab2e050e2bd01fe2b345cdb829e562405cd7e8aa2da4bedfc948",
+      "bundle_sha256": "8f4281dbe24ed663015979ac10337f690cace95286f43526fb14ccaba38506be",
+      "archives": [
+        {
+          "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+          "sha256": "9501551837b68ef429e8aaafd2005c4f041a24e70047f6487c8b43c6ae4bd31a",
+          "size_bytes": 53293
+        },
+        {
+          "file": "extrude-offset-start-solidworks-baseline-b.SLDPRT",
+          "sha256": "35cf12b300b0ecd26391c5684dad29d53eb02068aef80fde77dc7e6234e900e7",
+          "size_bytes": 55200
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "f9a653d45a4445bab7c0384e8860c2dcb7e2792372db4f0e038bfe9574008b15",
+          "size_bytes": 55197
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "ad54e589e51b362bc9955098a1be0c6da036b35a1fa8dc363ffa94e13d8ee3c8",
+          "size_bytes": 54887
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-depth_mm-10.5.SLDPRT",
+          "sha256": "b1c7d731d2285fa5a63a4eef6e900440d2f45aea197b1284812f4c416b456792",
+          "size_bytes": 54993
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+          "sha256": "b34a2caa7b22aa48d0fac7c8d6e24d45d5826cd1d0657a8aa2c716a7363294a7",
+          "size_bytes": 54743
+        },
+        {
+          "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+          "sha256": "219e9c63a883bfe7e77952529f8842f7263f910f28aa01b374de57d059e7b958",
+          "size_bytes": 53430
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+          "sha256": "aa1a1f978e1f1111d4fea1cbbd6f2d911090eca6b674b663c9710ecc7f22a197",
+          "size_bytes": 49637
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-xz.SLDPRT",
+          "sha256": "02e1df46345adf846fb1a4ce496c56fed9540b82d0b2ca2572722e2786e55a04",
+          "size_bytes": 55999
+        },
+        {
+          "file": "extrude-offset-start-solidworks-direction-negative.SLDPRT",
+          "sha256": "c7622a2a72d10d02aa772b9650624ef032871701ba829f9a1ce006c404433b5b",
+          "size_bytes": 53439
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-offset-start",
+      "configuration_sha256": "3790065a5a31b49afcb975d161a0914d432dcf1b3386afa63d72ea564a6a702e",
+      "bundle_sha256": "91670c7fd1b351d72872120c60b5dca6c8fb94b78a4982f9cbc6ded0b407806e",
+      "archives": [
+        {
+          "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+          "sha256": "69c599f28fd1e1c79ade40d8fe31b57e899674aa3d85ac97c3b1318f56c7b9c2",
+          "size_bytes": 52890
+        },
+        {
+          "file": "extrude-offset-start-solidworks-baseline-b.SLDPRT",
+          "sha256": "29e6545914d5063d8322fb8cced2924f9fa924fe2aad1d5d714b0320fcc692fd",
+          "size_bytes": 53223
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-width_mm-29.4.SLDPRT",
+          "sha256": "3508bb13a0fc8d933c09380ced164c25892803d968fa2e1cc73ff53c772d7377",
+          "size_bytes": 54177
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "4d3f0d7138cd2291abda7c6d533d2f91fa795add864c3e3b9e43e497dc3760ac",
+          "size_bytes": 53807
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-depth_mm-10.5.SLDPRT",
+          "sha256": "2798a7332f3155f537a254af662f2bf1e0448dc841769878a48d23d7e2ff5b4d",
+          "size_bytes": 54146
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+          "sha256": "b78596662a72c2602907da2ff0cc338380367ae08b9e48b4ddba4644d6cc9135",
+          "size_bytes": 53978
+        },
+        {
+          "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+          "sha256": "a87ec92cdf44d98e60f264087be283603261b88c841442b1666e6aad9b5592a7",
+          "size_bytes": 52115
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+          "sha256": "815412bf27fe669b6b95277b25803fd98a50cc6db49f56a4a534ea405106da9d",
+          "size_bytes": 50634
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-xz.SLDPRT",
+          "sha256": "596a3a4704c322f7325743ceb46299661db94c6bf798e1f26f3c840e29c5d0fb",
+          "size_bytes": 55997
+        },
+        {
+          "file": "extrude-offset-start-solidworks-direction-negative.SLDPRT",
+          "sha256": "8c8559eedde65cd222e06499b9149bcee628a036f7eded5175a3704526c4d84b",
+          "size_bytes": 52529
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-midplane",
+      "configuration_sha256": "21f4a83016045dc1ce4aaf5dfdfbe03ac2fe3ba91e71f781ff33fe5eeb7a6d22",
+      "bundle_sha256": "a10f98213ddaa759258503abb4c1371cfcd749f1685b27d2e637f7b08ce03046",
+      "archives": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "sha256": "a9e59819fe6ebd3654b90d2e4253b7ec3c1e737d26202a6330cf187b9357c32b",
+          "size_bytes": 52320
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "sha256": "b55016aaa5f18c5f15708cb8cc8f5a7cecce3f8289746b1923ccb6d31936eb64",
+          "size_bytes": 54038
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "460729401437336c0a9e64f80d344f0100063052b07924a1631eefa86b002492",
+          "size_bytes": 55104
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "36beaba0a41fab179ef7d3e16638b80997b9b2ed0681e26587a1cefc5010b2e8",
+          "size_bytes": 54784
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+          "sha256": "c48bda07d21912dce93465cb78bc60e8f8e626a24190007245a4c8f4e5e6c25d",
+          "size_bytes": 55503
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "sha256": "6363d909c30c6a97aeee1253325cb736341ee90ea393c33665f42d695a0cba8e",
+          "size_bytes": 53989
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "sha256": "3e633f87095a6dc93e14d06645fd87200502101557a2b33ac24d43c0a0248293",
+          "size_bytes": 49452
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "sha256": "963914e5c18b25cb07513f3d7a938c270a3288cf6eab9f2bbdc909913fc4d93f",
+          "size_bytes": 55731
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-offset-start",
+      "configuration_sha256": "36b0f09551b19d91e851f16319bb65216a8b420af5ebb242266a7639e17b2639",
+      "bundle_sha256": "a4fe8c8e42d848774bcf50d9febe49ed86d6c0772723d4b2a371c5b14e78bdd2",
+      "archives": [
+        {
+          "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+          "sha256": "d77b1822b288b2319ab789d73ba1cc4273efe00774a2d9fd68eae278705c4dad",
+          "size_bytes": 52870
+        },
+        {
+          "file": "extrude-offset-start-solidworks-baseline-b.SLDPRT",
+          "sha256": "574d0a9c3ec360623d59ab97841e4e51fc0d1d531f1c6127fb465c4795e0c5bd",
+          "size_bytes": 53620
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "465e66de7b6a3c1b3d104f8077e97203a534e2c296a5533c7252c24a757d2516",
+          "size_bytes": 54100
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "6cdad97e472b1a8ef6f93cb77525fd6c2074d54224c3be5fc4d60be121dbed77",
+          "size_bytes": 53938
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-depth_mm-7.35.SLDPRT",
+          "sha256": "79349adb67a8677abd15883d4e213196fd6745261797b3bac6fbc433f28565be",
+          "size_bytes": 54243
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+          "sha256": "d54a3504a4d55515deb34e8cb9cc154bd5a77c2ee96b6131beff6d7ffc389a96",
+          "size_bytes": 54390
+        },
+        {
+          "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+          "sha256": "6db54c1594349f6ef76005542c30ee542d1d7baa293f607631511810c33f37f6",
+          "size_bytes": 53241
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+          "sha256": "968347df3a99bd40aa14162fdb43dc96eef2c4963b6a9099a3571dd27565e70b",
+          "size_bytes": 49550
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-xz.SLDPRT",
+          "sha256": "6dfc34bf973b351e9b0441354eb61c7c4e80126e7c6b67ff8a8aeb61e8871699",
+          "size_bytes": 54568
+        },
+        {
+          "file": "extrude-offset-start-solidworks-direction-negative.SLDPRT",
+          "sha256": "b84f1cca15bdb47a63bf7b1b4d92b6321905829fef0feb1da0d37b68c6f80029",
+          "size_bytes": 52833
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-offset-start",
+      "configuration_sha256": "6fb089bbd8bb18cba190575ca7111c6b9a97f3102449314dc6a5649ff826b056",
+      "bundle_sha256": "d9a4890fa56e720d4f65b7517c43d5a2be80b627827e5934a95328a4d196cea3",
+      "archives": [
+        {
+          "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+          "sha256": "28fdbc2d2d8808392dc54ea2197e9cf22d859530a151bc51b379dcc2ae4fe439",
+          "size_bytes": 54308
+        },
+        {
+          "file": "extrude-offset-start-solidworks-baseline-b.SLDPRT",
+          "sha256": "ddcfed65e49f9c1eab3a6ebeac93903ef0c8c4f31154b761eb2f04c7f2308f16",
+          "size_bytes": 54232
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "9e083842b22893c9c01a5a1d5609f83864cb9dc4498b70a09a520057641f5812",
+          "size_bytes": 55361
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "76e76e612ee651c5345a8ec6ce91dd181fe62af65d8bfcb7c3017fc56dab98fc",
+          "size_bytes": 55721
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-depth_mm-13.65.SLDPRT",
+          "sha256": "b42c4df30daa97614de0a7135daea2640a77f8450f140e494dda27797712bc2f",
+          "size_bytes": 55264
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+          "sha256": "d2836b3fb8aa6480be16e38732d6ac7b6ecff9a1aeb276bace1d350263c1c9b6",
+          "size_bytes": 55060
+        },
+        {
+          "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+          "sha256": "4f8c8b356964537894eb59dc2efc44cb89a074d222d84956d6f7d21027f5cb22",
+          "size_bytes": 54139
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+          "sha256": "fa5701f6420d439fc60f52495d43002f201bb9cc9b129ce7c545a94a3c9005a6",
+          "size_bytes": 50263
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-xz.SLDPRT",
+          "sha256": "d69c5d15bcf01658cc228c20d8ffd287473c433c2f4529a72743abe924299df1",
+          "size_bytes": 54699
+        },
+        {
+          "file": "extrude-offset-start-solidworks-direction-negative.SLDPRT",
+          "sha256": "fa25d4ddadc1a6572213e5cf1df48d3eaed9cd34631477ec9ff210df689c0be5",
+          "size_bytes": 53993
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-offset-start",
+      "configuration_sha256": "67c630589b2fcf41673e374b0d8c4c61cf1ba52bed3b37828e5b6af5411edb8e",
+      "bundle_sha256": "5fd482b11083f06f3a7015c39c21a30f26b5742cbac4a631659427ecc010b10b",
+      "archives": [
+        {
+          "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+          "sha256": "78c790218608be686d842be4b1f284e9a5327324fa27c697b6254cd96898834d",
+          "size_bytes": 53523
+        },
+        {
+          "file": "extrude-offset-start-solidworks-baseline-b.SLDPRT",
+          "sha256": "d7fc562cc1e2a25509055819374ff88d5dac0ccca252fb7967e3e0050918750d",
+          "size_bytes": 54779
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-width_mm-54.6.SLDPRT",
+          "sha256": "c39d3278b81d894dfd34a02932fbc3028eedef4e8a14a3e507b5e6db3277d349",
+          "size_bytes": 54845
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "8b454c3786ea1cf205663f9d7fe0b180da3949bd71aefaf4d1cf44cfda712143",
+          "size_bytes": 54683
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-depth_mm-10.5.SLDPRT",
+          "sha256": "98288aa4a83d421bb3e3535267aa93c29934f638f588492b1660d0122b54eb48",
+          "size_bytes": 55120
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-offset_mm-8.SLDPRT",
+          "sha256": "6a57656e0865eff82338b32f0516d750227600f6abb32282c09013f1e4e0a898",
+          "size_bytes": 55010
+        },
+        {
+          "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+          "sha256": "bd60591bc76e2315a6a359e3277dbe8ab2682981a745dbfdcb32504f2ef6f753",
+          "size_bytes": 53719
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+          "sha256": "d12987a6cdd6e9417c56a9b5bbc088b57999907f0373f2323d36267dd89c9448",
+          "size_bytes": 48208
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-xz.SLDPRT",
+          "sha256": "f8a4707090f9729a15c5ed92a917644c639dc2647f558a27c265509d2b10c3d2",
+          "size_bytes": 54931
+        },
+        {
+          "file": "extrude-offset-start-solidworks-direction-negative.SLDPRT",
+          "sha256": "6baab33c4c65ba2bddd59fe5edd15cf59c7856ddba01ce9e2234d4c26ec8cae8",
+          "size_bytes": 53835
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-offset-start",
+      "configuration_sha256": "19ecab882e2ae118a3fc8dcc009d6bf84a479e2a7edf18f7245735e9479bb3e3",
+      "bundle_sha256": "d9748afdd932f06b4cde4bf7e315765c6185a79b67d11d03d3ee97ae97fe6fcc",
+      "archives": [
+        {
+          "file": "extrude-offset-start-solidworks-baseline-a.SLDPRT",
+          "sha256": "2ad457ff61c464098e2da8ca30642f63bfafd4eadc4c166a2fd2ebb1a5d393f5",
+          "size_bytes": 53353
+        },
+        {
+          "file": "extrude-offset-start-solidworks-baseline-b.SLDPRT",
+          "sha256": "0a194cc74cdecf4b8d9aea871f3d37a29db312ed75a7e4f0cd3ec486e73191a9",
+          "size_bytes": 54959
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "2f05313e66b60a89f2f02f6ff075182e9503d333de81375164afe5c1ee53ef9a",
+          "size_bytes": 55084
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "a0d72622125dd6555978d0af2302083565e9bab4db26393fd0fe52485ee3955c",
+          "size_bytes": 54834
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-depth_mm-10.5.SLDPRT",
+          "sha256": "91b291e9fa9f1334689a12f755a388d0764e48f54bc93f7ee2cf7eaa590de24a",
+          "size_bytes": 54680
+        },
+        {
+          "file": "extrude-offset-start-solidworks-edit-offset_mm-6.825.SLDPRT",
+          "sha256": "c1a77b43ffe730faacd75bef6456a0cd68dc586e4f7a9ef2919dbf5e94840360",
+          "size_bytes": 55640
+        },
+        {
+          "file": "extrude-offset-start-solidworks-units-inch.SLDPRT",
+          "sha256": "2e7d9e4b576c3cd84f4d418e0a27c8e0df861ab686ad618ade5c46fad1df413a",
+          "size_bytes": 53403
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-yz.SLDPRT",
+          "sha256": "f29226e3807af580e9720198ae6c0902f24fafba3bf75e9a99bfaa435dd7bc77",
+          "size_bytes": 49115
+        },
+        {
+          "file": "extrude-offset-start-solidworks-basis-xz.SLDPRT",
+          "sha256": "7d52999fe0493d78320db4c1a25a67c4d37a5d9e5cdecd4d589609f8223a5091",
+          "size_bytes": 55381
+        },
+        {
+          "file": "extrude-offset-start-solidworks-direction-negative.SLDPRT",
+          "sha256": "8eb0bb26268ec905479e9fd117ff92b48d3bdf2fb62e3b472a6a1dcd250fe34d",
+          "size_bytes": 53901
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-midplane",
+      "configuration_sha256": "c6eb1d1a4f44f6919a99d03da42ec04a41f194f2d43d96ad890356ec4c26ecf7",
+      "bundle_sha256": "8057d771ed44a65a8aca1f24549ab8c114c42583292ad6313424fdc22c82f144",
+      "archives": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "sha256": "03d5e5a8f0b2a06290dde2313a6b398440779dbec61cafc5aea9632523920eb5",
+          "size_bytes": 53289
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "sha256": "b4936d3aa8f1a39122a7567ce4508446db0fbfc04af81e531b0afa67c2269969",
+          "size_bytes": 54271
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "bee7e6b01896e7d99371fe60730fa0e1f941169eba1226dd95e2aeee20c51242",
+          "size_bytes": 55411
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-14.7.SLDPRT",
+          "sha256": "9a21096525323f27c554ca3f2754adb57dc486c64e9809adf57de8fa4932be83",
+          "size_bytes": 55242
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+          "sha256": "e29f2b4e47ecace67d037c5ae5525483e2fa17a02e82243f34a5e65b847af363",
+          "size_bytes": 55586
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "sha256": "8fa55bdf6838a65a639cbd465814713d35742aed88810e34b0747c8f36e00d07",
+          "size_bytes": 54232
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "sha256": "670050641af960ea64a0e4698179b6d5d8c360a84c655a4eda6bb522ef006673",
+          "size_bytes": 48648
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "sha256": "0c0ac093dac68dcf5e5934a191035dee5bc5cea38f3b3875a1c912c9b5f9d2ce",
+          "size_bytes": 54689
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-midplane",
+      "configuration_sha256": "ae62fefdf12a6429ec893727059c923f3cf662d82ad77773df65f59da84fa764",
+      "bundle_sha256": "d19ec013f86aa3cefa6af338dd9caff0fd6f2cc78b8ae912016b142a536b0e71",
+      "archives": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "sha256": "c9166fcf4fe6d60d5ceb205573c9ebd77d3e270cbb80b5f7076aa662d9c131f6",
+          "size_bytes": 53102
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "sha256": "d121a94eeaf96b7b3249e9b1ee382a08fa795f6a5c8fcf4165e29145de076d60",
+          "size_bytes": 54997
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-42.SLDPRT",
+          "sha256": "40eb601551ce3ef0687f1a85b52342af43412088fbf8e9760c079e5555e050ec",
+          "size_bytes": 54747
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "6b86914ba6d58be736cbc7a8fdfe1e5f45c20e1a491200a49689cfd2eaf3a94f",
+          "size_bytes": 54996
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-13.65.SLDPRT",
+          "sha256": "6a11d64b0294f5f5d0174b5f0718c2149e8914e9a1f9c4aa4decf4ac5cca774a",
+          "size_bytes": 54674
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "sha256": "c58a9dff29cf737e066f0974bb72470ca0b7a05abd78b141d873c4725519f710",
+          "size_bytes": 53510
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "sha256": "b910cccdc9007c105b8a20442a0ea451cd7fb57e8c7a05a2b431c58f4dfbb857",
+          "size_bytes": 50210
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "sha256": "f867922a90bdf5871397cef20703f6836e01f9ad2f815ad8408ba1de1705ad2a",
+          "size_bytes": 55514
+        }
+      ]
+    },
+    {
+      "recipe": "extrude-midplane",
+      "configuration_sha256": "8932ddb2e51a117fe77fa573209bce4677a5973a4041fd1987ee4383fc85af41",
+      "bundle_sha256": "f2d5842305b261278554e0c8dab0a7ac2806273818972927609d9c8fc72e7b20",
+      "archives": [
+        {
+          "file": "extrude-midplane-solidworks-baseline-a.SLDPRT",
+          "sha256": "fabb398684eac264e43f41f65d82404b752525a0b4e1ec43a2f3800ac37a0866",
+          "size_bytes": 53861
+        },
+        {
+          "file": "extrude-midplane-solidworks-baseline-b.SLDPRT",
+          "sha256": "0cdeea6de1cff7a7cf6f1eab935f7268722d315a3a8fda4e364b3e65c0cbd260",
+          "size_bytes": 54863
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-width_mm-54.6.SLDPRT",
+          "sha256": "2501d224df8f21fa825a954bc35c9861ad2279b1e478ae640c2eaf48d74b506b",
+          "size_bytes": 54830
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-height_mm-21.SLDPRT",
+          "sha256": "919314a2b8a766ca7ecf9c7c193d5aa4a4e749d83bb1650dc7b4d76236f1cd98",
+          "size_bytes": 54807
+        },
+        {
+          "file": "extrude-midplane-solidworks-edit-depth_mm-16.SLDPRT",
+          "sha256": "db54453c8d3e2698c144c43089f3fb2ac9d920cecd2a5d33a22cde7b705d99e7",
+          "size_bytes": 55610
+        },
+        {
+          "file": "extrude-midplane-solidworks-units-inch.SLDPRT",
+          "sha256": "4a66f755dbfe612a02f213d101b5b5379f4b0bba69e005072af6c4f92ec3431f",
+          "size_bytes": 54222
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-yz.SLDPRT",
+          "sha256": "397829625ac6a12231c793d7295459e9a8bf6fc3f2cfa159aafff48a8d4c07f1",
+          "size_bytes": 48220
+        },
+        {
+          "file": "extrude-midplane-solidworks-basis-xz.SLDPRT",
+          "sha256": "f15166aa3d8b5621924f415596dab90829f31787c1f2290ae6fca27980e756ca",
+          "size_bytes": 54953
+        }
+      ]
+    }
+  ],
+  "publication": "CAD files and complete raw reports remain private; this scope contains only hashes and sanitized observed fields"
+}
