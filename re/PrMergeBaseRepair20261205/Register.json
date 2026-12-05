@@ -1,0 +1,16 @@
+{
+  "Id": "PrMergeBaseRepair20261205",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root gpt-6.1-sol medium",
+  "Runner": "OpenAI",
+  "Status": "active",
+  "Branch": "fix/pr516-trusted-merge-base-20261205",
+  "Scope": "Trusted CI merge verification for stale PR base metadata",
+  "Dependencies": [
+    "DecodingPrCodeql"
+  ],
+  "DeliveryPR": "pending",
+  "Exit": "Exact live base/head parent verification, configured review and current-head CI; deployment on main required to unblock PR516",
+  "ProjectSync": "Unavailable: read:project scope missing",
+  "Evidence": "Real GitHub metadata smoke and node --check; remote gates pending"
+}
