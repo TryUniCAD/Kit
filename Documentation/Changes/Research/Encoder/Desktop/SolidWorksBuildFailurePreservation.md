@@ -21,9 +21,13 @@ That exception replaced the original build exception.
 Two separate owned-registration timeouts do not establish the same cause.
 
 The existing native compiler integration checks compile the complete capture sources against the registered interop assembly.
-No local test or native reproduction has run for this revision.
+At `f492f728d54eed1654a4b4318cd30d9dd3f52e1e`, the existing compiler-bound diagnostic process check passed in 3.70 seconds.
+It compiled the complete capture source and published the timing receipt with `document_cleanup_failures: null`.
+The process did not launch or attach SOLIDWORKS.
+The [process record](../../../../../re/automation/Acceptance/CfThreeNativeFailure/CompilerBoundary.json) retains source hashes, the receipt and execution limits.
+That check does not exercise a failed native build followed by failed document cleanup.
 The native owner is running a separate continuous programme on frozen source.
-Compiler-process verification and owner-controlled failure reproduction remain pending until that workload drains.
+Owner-controlled failure reproduction remains pending until that workload drains.
 Current-head PR checks, configured approval and merge-group acceptance remain separate requirements.
 
 This change repairs diagnostic loss.

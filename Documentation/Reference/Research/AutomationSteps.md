@@ -7,6 +7,7 @@ Scope: preserve build and units failures through document cleanup, with separate
 It depends on the configured capture and diagnostic recorder in PR #478 at `7348c47b6b4d5e359f9dda5ed78a5c4e94723a8c`.
 Delivery is [PR #489](https://github.com/TryUniCAD/Kit/pull/489), based on that diagnostic branch.
 Exit requires compiler/process evidence, receipt inspection, current-head CI and configured review.
+The complete capture compiled and the existing diagnostic process check passed in 3.70 seconds at `f492f728d54eed1654a4b4318cd30d9dd3f52e1e`.
 The parent native owner retains the active oracle. Native reproduction remains pending until its workload drains.
 The [change entry](../../Changes/Research/Encoder/Desktop/SolidWorksBuildFailurePreservation.md) links the hashed CF3 diagnosis.
 Native crash prevention and conversion acceptance remain open.

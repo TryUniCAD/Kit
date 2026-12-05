@@ -84,3 +84,13 @@ Its failed baseline-authoring stage lasted 26.935651 seconds.
 `1dfe6a20d6581e11a291e84d3fcd52028f7b3e882088782fe6daca7ff6b9c686`.
 These completed files were read only while the larger capture continued.
 The repetition supports the need to preserve the original exception, without identifying a crash cause.
+## Compiler-bound verification
+
+At `f492f728d54eed1654a4b4318cd30d9dd3f52e1e`, the existing complete-capture
+compiler/receipt process scenario passed: exit 0, `1 passed in 3.70s`, measured
+command wall 4.8264779 seconds. No native application was launched or attached.
+[CompilerBoundary.json](CompilerBoundary.json) retains source hashes, actual
+receipt fields and exact limits. This confirms compilation and the existing
+receipt scenario, including the additive null field. It does not exercise a
+failed native operation followed by a failed document cleanup. The initiating
+crash operation remains unavailable pending the owner-controlled next measurement.
