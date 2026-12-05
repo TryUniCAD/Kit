@@ -1807,3 +1807,14 @@ Delivery: [PR497](https://github.com/TryUniCAD/Kit/pull/497).
 Exit: actual SDK/archive before-after controls, genuine unknown-code and required extrusion evidence preserved, all other unresolved findings retained, complete-suite process coverage, current-head CI/configured approval.
 No native oracle is used. Historical source roots, plans, stores and captures remain immutable. Broader source semantics and conversion acceptance remain unfinished.
 Evidence: 606-archive census; 38 authenticated SDK controls, 16 bounded repairs and 22 identical controls; shared suite passed in 63.57 pytest-reported seconds on `2653059c3939d03c0bc05d89f06f26617592a7bc`. All other findings and original store hashes are retained.
+
+## A08-SimpleHoleDecoder
+
+Owner: Stephen316; Codex /root/resume_cache on `codex/simple-hole-decoder`.
+Status: bounded diagnostic passed; decoder fixes remain unproven and publication gates active.
+Scope: group preserved simple-hole unresolved findings without native recapture or ambiguity relaxation.
+Dependencies: approved PR497 `fef053f7d7ff3f09fb457c9d734ae4b937fe6042`, immutable retest source `ed83013c87bf275976ed322ebdebd0b246dad37e`, PR498 native qualification and existing artifact/SDK pipeline.
+Delivery: separate investigation PR pending.
+Exit: revision-bound grouped census and deterministic reproduction, explicit missing loader capability, unchanged original receipts and unresolved status, current-head CI and configured approval. Decoder ownership and portable semantics remain unfinished.
+Evidence: 20 authenticated archives reproduce original neutral hashes and complete comparisons in 27.897s; 1,266 unresolved occurrences retained, no native jobs.
+[Diagnostic entry](../../Changes/Research/Readers/SimpleHoleDecoderCensus.md).

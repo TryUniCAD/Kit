@@ -220,6 +220,8 @@ flowchart LR
   A08-ProgrammeRecoveryComposition --> A08-FinalProgrammeCandidate
   A08-DecoderRootCauses["A08-DecoderRootCauses: Repair fabricated chamfer termination metadata"]
   A08-FinalProgrammeCandidate --> A08-DecoderRootCauses
+  A08-SimpleHoleDecoder["A08-SimpleHoleDecoder: Investigate preserved simple-hole decoder findings"]
+  A08-DecoderRootCauses --> A08-SimpleHoleDecoder
 ```
 
 Source gates and detailed child prerequisites remain binding.
