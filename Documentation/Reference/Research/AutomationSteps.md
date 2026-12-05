@@ -1814,6 +1814,6 @@ Owner: Codex /root/chamfer_semantics, branch codex/chamfer-semantic-controls
 Status: blocked capture extension; bounded eleven-slot preparation only, no native execution
 Scope: alternate-angle and chamfer-mode research controls for the demonstrated equal-distance projection mismatch
 Dependencies: A08c-ChamferQualification, reviewed compiler/native/readback/moment extensions and parent-coordinated exclusive desktop access
-Delivery: separate preparation branch; publication pending
+Delivery: [PR #500](https://github.com/TryUniCAD/Kit/pull/500), stacked on PR #499; native preparation remains blocked
 Exit: executable reviewed cases, healthy retained controls, exact-source author/edit/restore/reopen receipts and loader-backed deterministic held-out comparison
 [Preparation and explicit gaps](../../../re/automation/Acceptance/ChamferSemanticControls/README.md); [change entry](../../Changes/Research/Catalogue/ChamferSemanticControlPreparation.md)

@@ -4,7 +4,7 @@ Task: `A08c-ChamferSemanticControls`
 Owner: Codex `/root/chamfer_semantics`
 Scope: bounded research case preparation; no native execution or decoder promotion
 Dependencies: A08c-ChamferQualification, compiler/native capture extensions and a parent-coordinated exclusive desktop window
-Delivery: `codex/chamfer-semantic-controls`; publication pending
+Delivery: [PR #500](https://github.com/TryUniCAD/Kit/pull/500), stacked on PR #499
 Exit: executable reviewed cases, retained healthy controls, exact-source author/edit/restore/reopen receipts, deterministic held-out comparison and loader-backed mode evidence
 
 ## State
