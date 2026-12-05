@@ -1,0 +1,1472 @@
+[
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneFirst"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneSecond"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "22709494-9149-4A70-A829-7D748A7B5DB1",
+    "message": "Unknown native Fusion entity class 22709494-9149-4A70-A829-7D748A7B5DB1 in segment 0, object 211",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4",
+    "message": "Unknown native Fusion entity class 2BF3AA37-63FB-4DDA-ACC7-32BBDEA702F4 in segment 0, object 212",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "508CD3DA-48EF-47B5-93FC-3958BD60F195",
+    "message": "Unknown native Fusion entity class 508CD3DA-48EF-47B5-93FC-3958BD60F195 in segment 0, object 221",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "6C90740C-229E-4EE5-8F35-A4E5AE4F7C73",
+    "message": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "82423792-0D50-46D9-A0AC-B9686497B157",
+    "message": "Unknown native Fusion entity class 82423792-0D50-46D9-A0AC-B9686497B157 in segment 0, object 250",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "824F8CA4-91A4-4968-9B88-AEE23418A0C3",
+    "message": "Unknown native Fusion entity class 824F8CA4-91A4-4968-9B88-AEE23418A0C3 in segment 0, object 238",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571",
+    "message": "Unknown native Fusion entity class 830A2A2B-0AA9-4D6A-ACA1-F7A2B2A06571 in segment 0, object 280",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "A95DF847-7544-45A4-A48A-E6AC5FABE00B",
+    "message": "Unknown native Fusion entity class A95DF847-7544-45A4-A48A-E6AC5FABE00B in segment 0, object 215",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B251C722-3D64-45D3-BB0F-F70B21D6D64E",
+    "message": "Unknown native Fusion entity class b251c722-3d64-45d3-bb0f-f70b21d6d64e in segment 0, object 283",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B47597BB-C85F-4C05-AD92-BC64FD1B746A",
+    "message": "Unknown native Fusion entity class B47597BB-C85F-4C05-AD92-BC64FD1B746A in segment 0, object 213",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "C5369F86-3DD9-4566-80B9-275C5072D082",
+    "message": "Unknown native Fusion entity class C5369F86-3DD9-4566-80B9-275C5072D082 in segment 0, object 317",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "E079B079-016A-43C2-ACC7-9627B32A8960",
+    "message": "Unknown native Fusion entity class E079B079-016A-43C2-ACC7-9627B32A8960 in segment 0, object 208",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "FA1F0081-C9A1-4E14-8F25-D12DD868ED90",
+    "message": "Unknown native Fusion entity class FA1F0081-C9A1-4E14-8F25-D12DD868ED90 in segment 0, object 281",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "wrong_version",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "wrong_base",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "wrong_namespace",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "opaque_schema",
+    "source": "PlaneReopened"
+  },
+  {
+    "guid": "B10FD0AF-2BC2-493D-8128-7844C355B743",
+    "message": "Unknown native Fusion entity class B10FD0AF-2BC2-493D-8128-7844C355B743 in segment 2, object 33",
+    "refused": true,
+    "scenario": "value_schema",
+    "source": "PlaneReopened"
+  }
+]

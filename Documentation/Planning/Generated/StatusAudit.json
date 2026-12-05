@@ -680,7 +680,7 @@
     {
       "ScopeId": "sw:family:sketchlines:corner-rectangle",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -697,7 +697,7 @@
     {
       "ScopeId": "sw:family:sketchdimensions:diameter-dimension",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -709,7 +709,7 @@
     {
       "ScopeId": "sw:family:extrude:cut-extrude",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -726,7 +726,7 @@
     {
       "ScopeId": "sw:family:extrude:thin-extrude",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -743,7 +743,7 @@
     {
       "ScopeId": "sw:family:extrude:two-direction-extrude",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -760,7 +760,7 @@
     {
       "ScopeId": "sw:family:extrude:midplane-extrude",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -777,7 +777,7 @@
     {
       "ScopeId": "sw:family:extrude:offset-start-extrude",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -794,7 +794,7 @@
     {
       "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -806,7 +806,7 @@
     {
       "ScopeId": "sw:family:revolve:cut-revolve",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -818,7 +818,7 @@
     {
       "ScopeId": "sw:family:revolve:two-direction-revolve",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -830,7 +830,7 @@
     {
       "ScopeId": "sw:family:revolve:midplane-revolve",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -842,7 +842,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -854,7 +854,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -866,7 +866,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -883,7 +883,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -895,7 +895,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -912,7 +912,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -924,7 +924,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -936,7 +936,7 @@
     {
       "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "active",
@@ -953,7 +953,7 @@
     {
       "ScopeId": "sw:family:reference:reference-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "checking",
@@ -965,7 +965,7 @@
     {
       "ScopeId": "sw:family:reference:reference-axis",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "checking",
@@ -977,7 +977,7 @@
     {
       "ScopeId": "sw:family:reference:reference-point",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "checking",
@@ -989,7 +989,7 @@
     {
       "ScopeId": "sw:family:reference:coordinate-system",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1001,7 +1001,7 @@
     {
       "ScopeId": "sw:family:reference:center-of-mass-reference",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1013,7 +1013,7 @@
     {
       "ScopeId": "sw:family:reference:bounding-box",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1025,7 +1025,7 @@
     {
       "ScopeId": "sw:family:reference:mate-reference",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1037,7 +1037,7 @@
     {
       "ScopeId": "sw:family:planes:coincident-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1049,7 +1049,7 @@
     {
       "ScopeId": "sw:family:planes:offset-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "checking",
@@ -1071,7 +1071,7 @@
     {
       "ScopeId": "sw:family:planes:mid-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1083,7 +1083,7 @@
     {
       "ScopeId": "sw:family:planes:angled-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1095,7 +1095,7 @@
     {
       "ScopeId": "sw:family:planes:parallel-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1107,7 +1107,7 @@
     {
       "ScopeId": "sw:family:planes:perpendicular-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1119,7 +1119,7 @@
     {
       "ScopeId": "sw:family:planes:tangent-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1131,7 +1131,7 @@
     {
       "ScopeId": "sw:family:planes:projected-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1143,7 +1143,7 @@
     {
       "ScopeId": "sw:family:planes:view-parallel-plane",
       "TaskId": "CadCampaign20261204",
-      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Boundary": "Bounded contribution only; full per-scope requirements remain in the owning register",
       "Stages": {
         "capture": {
           "Status": "blocked",
@@ -1151,6 +1151,123 @@
           "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
+      "Stages": {}
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

@@ -1,0 +1,175 @@
+{
+  "rows": [
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "input_sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17",
+      "model_repeat_equal": true,
+      "all_segment_metadata_bulk_exact": true,
+      "segment_count": 3,
+      "tracked_records": [
+        {
+          "segment": 0,
+          "object": 343,
+          "class_guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "opaque_bytes": 0,
+          "fields": [
+            {
+              "name": "m_rCache",
+              "type": "NoneType"
+            },
+            {
+              "name": "m_rOccurrenceRecipe",
+              "type": "NoneType"
+            },
+            {
+              "name": "m_rTrackedElement",
+              "type": "LocalRef"
+            }
+          ]
+        },
+        {
+          "segment": 0,
+          "object": 345,
+          "class_guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "opaque_bytes": 0,
+          "fields": [
+            {
+              "name": "m_scope",
+              "type": "ValueObject"
+            }
+          ]
+        }
+      ],
+      "graph_refusal": "Unknown native Fusion entity class 37106B65-FEB3-40E6-AD80-6C56DF2E7874 in segment 0, object 344"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/10-mixed-owners.f3d",
+      "input_sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f",
+      "model_repeat_equal": true,
+      "all_segment_metadata_bulk_exact": true,
+      "segment_count": 3,
+      "tracked_records": [
+        {
+          "segment": 0,
+          "object": 340,
+          "class_guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "opaque_bytes": 0,
+          "fields": [
+            {
+              "name": "m_rCache",
+              "type": "NoneType"
+            },
+            {
+              "name": "m_rOccurrenceRecipe",
+              "type": "NoneType"
+            },
+            {
+              "name": "m_rTrackedElement",
+              "type": "LocalRef"
+            }
+          ]
+        },
+        {
+          "segment": 0,
+          "object": 342,
+          "class_guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "opaque_bytes": 0,
+          "fields": [
+            {
+              "name": "m_scope",
+              "type": "ValueObject"
+            }
+          ]
+        }
+      ],
+      "graph_refusal": "Unknown native Fusion entity class 37106B65-FEB3-40E6-AD80-6C56DF2E7874 in segment 0, object 341"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/12-independent-unicode.f3d",
+      "input_sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+      "model_repeat_equal": true,
+      "all_segment_metadata_bulk_exact": true,
+      "segment_count": 3,
+      "tracked_records": [
+        {
+          "segment": 0,
+          "object": 301,
+          "class_guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "opaque_bytes": 0,
+          "fields": [
+            {
+              "name": "m_rCache",
+              "type": "NoneType"
+            },
+            {
+              "name": "m_rOccurrenceRecipe",
+              "type": "NoneType"
+            },
+            {
+              "name": "m_rTrackedElement",
+              "type": "LocalRef"
+            }
+          ]
+        },
+        {
+          "segment": 0,
+          "object": 303,
+          "class_guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "opaque_bytes": 0,
+          "fields": [
+            {
+              "name": "m_scope",
+              "type": "ValueObject"
+            }
+          ]
+        }
+      ],
+      "graph_refusal": "Unknown native Fusion entity class 37106B65-FEB3-40E6-AD80-6C56DF2E7874 in segment 0, object 302"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/13-independent-repeated-key.f3d",
+      "input_sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3",
+      "model_repeat_equal": true,
+      "all_segment_metadata_bulk_exact": true,
+      "segment_count": 3,
+      "tracked_records": [
+        {
+          "segment": 0,
+          "object": 301,
+          "class_guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "opaque_bytes": 0,
+          "fields": [
+            {
+              "name": "m_rCache",
+              "type": "NoneType"
+            },
+            {
+              "name": "m_rOccurrenceRecipe",
+              "type": "NoneType"
+            },
+            {
+              "name": "m_rTrackedElement",
+              "type": "LocalRef"
+            }
+          ]
+        },
+        {
+          "segment": 0,
+          "object": 303,
+          "class_guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "opaque_bytes": 0,
+          "fields": [
+            {
+              "name": "m_scope",
+              "type": "ValueObject"
+            }
+          ]
+        }
+      ],
+      "graph_refusal": "Unknown native Fusion entity class 37106B65-FEB3-40E6-AD80-6C56DF2E7874 in segment 0, object 302"
+    }
+  ],
+  "native_calls": 0,
+  "model_calls": 0,
+  "completed_features": 0
+}

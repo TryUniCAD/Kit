@@ -6,13 +6,11 @@
   "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
   "Runner": "OpenAI",
   "Area": "SOLIDWORKS / Fusion",
-  "Dependencies": [
-    "A14"
-  ],
+  "Dependencies": ["A14"],
   "Source": "re/CadCampaign20261204/README.md",
-  "Branch": "feat/cad-capture-controller-20261204",
+  "Branch": "feat/cad-scope-completion-20261205",
   "Exit": "Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR",
-  "Blocker": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
+  "Blocker": "Complete feature domains, unused holdouts, ACT tail meanings, writers and native output acceptance remain open",
   "ExternalResource": "No native experiments authorized. Root withdrew all native dispatch; another batch held the shared oracle mutex at21:42:49UTC. Native history is retained; no additional native experiment is implied by these PRs.",
   "SelectedFeatureScopes": [
     "sw:family:sketchlines:corner-rectangle",
@@ -118,9 +116,7 @@
       "Runner": "OpenAI",
       "Source": "re/CadCampaign20261204/Task.json",
       "Area": "Fusion",
-      "Dependencies": [
-        "A14"
-      ],
+      "Dependencies": ["A14"],
       "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
       "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit",
       "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449 gpt-6.1-sol high",
@@ -142,9 +138,7 @@
       "Runner": "OpenAI",
       "Source": "re/CadCampaign20261204/Task.json",
       "Area": "SOLIDWORKS",
-      "Dependencies": [
-        "A14"
-      ],
+      "Dependencies": ["A14"],
       "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
       "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit",
       "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0 gpt-6.1-sol high",
@@ -161,7 +155,7 @@
   },
   "StrictSourceFilesDecoded": 2,
   "NativeControlOutcomes": "Two historical control/source files decoded strictly; both API control pairs healthy but complete candidate qualification failed. These files count as zero completed board features.",
-  "ExecutionState": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
+  "ExecutionState": "35 existing claims remain In Progress;0completefamilies. PR477 merged; PR476 open and approved. Four controlled body tracking graphs decoded; nineteen existing form-state types registered; seven archive integration and111compatibility checks passed; native dispatch fenced.",
   "IntegratedBuilderSourceRevision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
   "FusionPilot": {
     "scopes": [
@@ -424,6 +418,11 @@
           }
         }
       }
+    },
+    {
+      "SourceRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+      "ExecutionState": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
+      "Branch": "feat/cad-capture-controller-20261204"
     }
   ],
   "FusionRecovery": {
@@ -454,9 +453,7 @@
       "Runner": "OpenAI",
       "Status": "checking_native_evidence",
       "Scope": "Exact SolidWorks busy-oracle classification and preserved effective retry accounting; process-boundary verification",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "Exit": "Busy parks the native resource without consuming geometry/RPC retry budget; historical ledgers preserved",
       "Evidence": "re/CadCampaign20261204/SolidWorksResume/BusyOracleRepair/ProcessChecks.json"
     },
@@ -467,9 +464,7 @@
       "Runner": "OpenAI",
       "Status": "checking_native_evidence",
       "Scope": "Read-only region/contour geometry instrumentation and evidence; no blind region-count relaxation",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "Exit": "Native selected-region geometry explains the supported face circle roster and every remaining gate passes",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/ProfileRegions/SourceHandoff.json"
     },
@@ -480,9 +475,7 @@
       "Runner": "OpenAI",
       "Status": "checking",
       "Scope": "Source-bound correlation of 268 admitted archives to independent native driving measurements",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "Exit": "Deterministic field evidence with unresolved domains retained; no broader acceptance implied",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
     },
@@ -521,9 +514,7 @@
       "Runner": "OpenAI",
       "Status": "active",
       "Scope": "Decode actual cylinder/plane multi-loop final topology and independently integrate geometric measures for seven admitted curved files",
-      "Dependencies": [
-        "CadCampaignFusionOperations"
-      ],
+      "Dependencies": ["CadCampaignFusionOperations"],
       "Exit": "All seven typed topology graphs explain independent native volume, area, centre, bounds and edge/face/vertex counts; no skipped loops or mass-cache fitting"
     },
     {
@@ -551,9 +542,7 @@
       "Runner": "OpenAI",
       "Status": "checking",
       "Scope": "Live bound translation, historical body selection and full geometry with strict three-feature qualification",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "Exit": "Current live controls and complete per-entity/auxiliary semantics verified; unknowns refuse",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/StrictGate/AcceptedSource.json"
     },
@@ -564,9 +553,7 @@
       "Runner": "OpenAI",
       "Status": "checking",
       "Scope": "Source-owned complete thin intent projection on40 native archives; live controls, actual constraints/body and geometry; wider domains and heldouts remain open",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "Exit": "Whole source-owned cursor and field domains proven against native corpus; no offset fit",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json"
     },
@@ -577,9 +564,7 @@
       "Runner": "OpenAI",
       "Status": "checking",
       "Scope": "Closed cut-history first-body CREATE repair and full66 archive intent/geometry verification",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "Exit": "Native dimensions, history, physical direction and actual geometry agree without losing selection/frame guards",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics"
     },
@@ -590,9 +575,7 @@
       "Runner": "OpenAI",
       "Status": "checking",
       "Scope": "12 standalone P01 rectangle archives: exact live dimensions, source-owned constraints, support frames, line geometry and correct absence of bodies",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "Exit": "All recorded native rectangle meanings compared against full/design-only public reads with unresolved domains retained",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics"
     },
@@ -603,9 +586,7 @@
       "Runner": "OpenAI",
       "Status": "checking",
       "Scope": "Three selected native hole baseline/diameter/depth archives: true hole controls, origin/direction, selected support/source body and independently measured final topology",
-      "Dependencies": [
-        "CadCampaignSolidWorksRectangleSemantics"
-      ],
+      "Dependencies": ["CadCampaignSolidWorksRectangleSemantics"],
       "Exit": "Source-bound complete recorded hole semantic comparison; production changes only after exact path/model review; unknown variants and native acceptance retained",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics"
     },
@@ -616,9 +597,7 @@
       "Runner": "OpenAI",
       "Status": "active",
       "Scope": "Exact edited-file ACT revGuidMap tail grammar and meaning from source-bound existing native corpus, then explicit controlled contrast if needed",
-      "Dependencies": [
-        "CadCampaignFusionHoleSemantics"
-      ],
+      "Dependencies": ["CadCampaignFusionHoleSemantics"],
       "Exit": "Explain and deterministically verify all two retained ACT bytes without whitelist, normalization or donor replay; unknowns refuse",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionActTail"
     },
@@ -629,9 +608,7 @@
       "Runner": "OpenAI",
       "Status": "active",
       "Scope": "10cases/30archives originally verified; threepriorlifecycle failures preserved.64360oneinstrumentedphase returned normally; only2new offset-plane discoverycases authorized afterofflinePCsemanticproofs, firstfailurestops; current native authorization withdrawn by root",
-      "Dependencies": [
-        "CadCampaignReferenceBuilders"
-      ],
+      "Dependencies": ["CadCampaignReferenceBuilders"],
       "ExternalResource": "not leased by this campaign; last observation belongs to another batch",
       "Exit": "Complete native captures and independent verification with source-bound decoding evidence, or explicit preserved mutex/native failure; no feature qualification inferred",
       "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
@@ -644,9 +621,7 @@
       "Runner": "OpenAI",
       "Status": "active",
       "Scope": "Already-claimed reference coordinate-system scope: orient native selected X/Z edges explicitly while retaining requested analytic basis and strict flip/reference verification; current native authorization withdrawn by root",
-      "Dependencies": [
-        "CadCampaignReferenceNativeWindow"
-      ],
+      "Dependencies": ["CadCampaignReferenceNativeWindow"],
       "Exit": "Fresh pinned native capture and unchanged requested basis pass; original failed captures and forced-cleanup COM failure remain preserved",
       "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json",
       "NativeAuthorization": "withdrawn; no experiments authorized",
@@ -659,9 +634,7 @@
       "Runner": "OpenAI",
       "Status": "checking",
       "Scope": "Dedicated single-live-control OffsetPlane accepted on3 original positive archives; source/control/parent/full frame and30 contradictions verified; all other records preserved; wider domains remain open",
-      "Dependencies": [
-        "CadCampaignReferenceNativeWindow"
-      ],
+      "Dependencies": ["CadCampaignReferenceNativeWindow"],
       "Exit": "Exact source/owner/dimension proof and current-source native pilot comparisons; wider domains/holdouts retained",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/Register.json"
     },
@@ -686,9 +659,7 @@
       "Runner": "OpenAI",
       "Status": "checking",
       "Scope": "Partial-only source-owned BoundHole intent verified on3 original archives; strict graph/ACT/curved geometry and writer/native output acceptance remain open",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "Exit": "Complete bounded reviewed implementation and revision-bound process evidence; no feature qualification inferred",
       "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics/IntentProposal"
     },
@@ -699,9 +670,7 @@
       "Runner": "OpenAI",
       "Status": "checking",
       "Scope": "Accepted64360source/4canonicalchecks; actualknown-goodfirstphase normal7.57s/healthycontrols/sourcepreserved; bounded256windowcensus incomplete and no causeproven;0newadmittedarchives; current native authorization withdrawn by root",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "Exit": "Complete bounded reviewed implementation and revision-bound process evidence; no feature qualification inferred",
       "Evidence": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Register.json",
       "NativeAuthorization": "withdrawn; no experiments authorized",
@@ -714,9 +683,7 @@
       "Runner": "OpenAI",
       "Status": "active",
       "Scope": "Already-claimed reference-axis: offline source-bound nine archived controls, explicit whitelisted semantic/grammar boundary only; no native/newgrammar dispatch",
-      "Dependencies": [
-        "CadCampaignReferenceNativeWindow"
-      ],
+      "Dependencies": ["CadCampaignReferenceNativeWindow"],
       "Exit": "Identify actual public semantics and typed source ownership boundary against original nine hash-bound controls; unqualified domains preserved",
       "Evidence": "re/CadCampaign20261204/ReferenceNative/AxisSemantics"
     },
@@ -727,9 +694,7 @@
       "Runner": "OpenAI",
       "Status": "active",
       "Scope": "Selective fresh-main campaign planning merge and exact trusted before/after reconstruction; source/audit/live project sync only",
-      "Dependencies": [
-        "CadCampaign20261204"
-      ],
+      "Dependencies": ["CadCampaign20261204"],
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
       "Branch": "feat/cad-capture-controller-20261204",
       "Exit": "Fresh-main records preserved, all source/evidence links classified, exact trusted22-output reconstruction and live35scope/root readback; root owns commit/push/reviews",
@@ -1023,7 +988,9 @@
       "base": "734bdc6c3236733cab1feb4538a53979e1f9902f",
       "qualification": "owned capture/controller and compile evidence only; no new native qualification",
       "current_known_local_head": "e2b8aabffaaea1502e187408da8370f407a90ddd",
-      "current_verified_head": "e2b8aabffaaea1502e187408da8370f407a90ddd"
+      "current_verified_head": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
+      "state": "merged",
+      "merge_revision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f"
     }
   },
   "InitialCampaignBaseRevision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
@@ -1057,6 +1024,16 @@
     }
   ],
   "OriginalCampaignBranch": "feat/cad-decoding-campaign-20261204-1144",
+  "ActiveContinuation": {
+    "Task": "CadCampaignCompletion20261205",
+    "Source": "re/CadCampaign20261205/Register.json",
+    "Branch": "feat/cad-scope-completion-20261205",
+    "CodeRevision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+    "Evidence": "re/CadCampaign20261205/TrackingGrammar/DecodedOwners.json",
+    "FeaturesCompleted": 0,
+    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/508",
+    "DeliveryState": "open bounded tracking/reporting delivery; configured review pending; no full feature completion"
+  },
   "LinksDetails": {
     "StackBuilderRows": {
       "CadCampaignFusionBuilders": {
@@ -1072,9 +1049,7 @@
         "Runner": "OpenAI",
         "Source": "re/CadCampaign20261204/Task.json",
         "Area": "Fusion",
-        "Dependencies": [
-          "A14"
-        ],
+        "Dependencies": ["A14"],
         "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
         "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit",
         "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449 gpt-6.1-sol high",
@@ -1097,9 +1072,7 @@
         "Runner": "OpenAI",
         "Source": "re/CadCampaign20261204/Task.json",
         "Area": "SOLIDWORKS",
-        "Dependencies": [
-          "A14"
-        ],
+        "Dependencies": ["A14"],
         "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
         "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit",
         "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0 gpt-6.1-sol high",

@@ -29,6 +29,12 @@
     "5C069ACB-169F-4555-9792-815B4671DDA0",
     "Fusion"
   ],
+  "96CBEA21-17E0-4BCB-BA77-04EA87B47934": [
+    "OccurrenceRecipe",
+    4,
+    "70F5E801-1E8E-436E-8A09-36487F8A2859",
+    "EntityTracking"
+  ],
   "BA3059E4-4B23-4D02-9D18-E7BB95C991F3": [
     "DcPasteBodies",
     1,
@@ -64,5 +70,11 @@
     1,
     "63D6AD42-466A-40B7-9CCD-EB21BC500EF6",
     "Geometry"
+  ],
+  "FF415D89-A1DB-44AC-B824-E9A772B86ED4": [
+    "XAssetOccurrenceRecipe",
+    1,
+    "70F5E801-1E8E-436E-8A09-36487F8A2859",
+    "EntityTracking"
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "executed_revision": "dcc48308123f94bc51131acca11a7de31a9b9d0c",
+  "argv": [
+    "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--basetemp=/private/tmp/Kit508FinalBoundaryDcc20261205/ArchiveTmp",
+    "tests/Research/Archives/FusionState/FusionTrackingTests.py",
+    "tests/Research/Archives/FusionState/FusionFormStateTests.py",
+    "tests/Convert/Api/MoveNativeTests.py",
+    "tests/Convert/Api/MoveStrictProjectionTests.py",
+    "tests/Convert/Api/MoveStrictSourceTests.py",
+    "tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py",
+    "tests/Convert/Integration/Fusion/Scale/ScaleCliTests.py",
+    "tests/Convert/Api/HoleIntentTests.py",
+    "tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py",
+    "--junitxml=/private/tmp/Kit508FinalBoundaryDcc20261205/ArchiveResults.xml"
+  ],
+  "PYTHONPATH": "/private/tmp/KitCadScopeCompletion20261205/src:/private/tmp/KitCadScopeCompletion20261205/Cli",
+  "exit_code": 0,
+  "seconds": 28.849,
+  "stdout": "........................................................................ [ 61%]\n..............................................                           [100%]\n118 passed in 28.44s\n",
+  "stderr": "",
+  "actual_recipe_profile_contradictions": 32,
+  "unit_or_pure_policy_pytest_invocations": 0,
+  "native_calls": 0,
+  "model_calls": 0,
+  "byte_equivalent_final_composition": "dd05a0e45310d101d2006996b65adeabfa5ea041",
+  "binding": "Final516merge changes only metadata/docs after dcc; every tested SDK/CLI source byte remains identical to the final composition"
+}

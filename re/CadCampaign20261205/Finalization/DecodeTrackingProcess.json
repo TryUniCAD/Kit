@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+    "/private/tmp/KitCadScopeCompletion20261205/re/CadCampaign20261205/TrackingGrammar/DecodeTracking.py",
+    "--root",
+    "/private/tmp/KitCadScopeCompletion20261205",
+    "--output",
+    "/private/tmp/Kit508FinalBoundaryDcc20261205/DecodedOwners.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"files\": 4, \"body_attribute_owners\": 4, \"source_files\": 4866, \"native_calls\": 0, \"completed_features\": 0}\n",
+  "stderr": ""
+}

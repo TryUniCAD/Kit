@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4010" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4112" role="img" aria-labelledby="title desc">
 <title id="title">Kit scope and status</title>
 <desc id="desc">Calendar Gantt of explicitly supplied windows; undated work has no duration assumption. Current open deliveries and detailed scopes are available in the scheduling board.</desc>
-<rect width="1200" height="4010" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
+<rect width="1200" height="4112" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
 <text x="16" y="26" font-size="18">Repository scope and status</text>
 <text x="16" y="48">Only explicit windows are dated · source prerequisites still bind · no assumed duration or delivery commitment</text>
 <text x="16" y="104">B01 · Supported version, feature and route matrix</text>
@@ -226,12 +226,18 @@
 <text x="610" y="3810" fill="#615c54">active · no date asserted</text>
 <text x="16" y="3844">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and plane </text>
 <text x="610" y="3844" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3878">ReviewerSourceCompleteness20261205 · Scoped adaptive code approval with complet</text>
-<text x="610" y="3878" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="3912">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
-<text x="610" y="3912" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3946">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<text x="16" y="3878">CadCampaignCompletion20261205 · CAD decoding</text>
+<text x="610" y="3878" fill="#615c54">active · no date asserted</text>
+<text x="16" y="3912">CadCampaignCaptureDelivery · Capture</text>
+<text x="610" y="3912" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="3946">CadCircularPatternStrict20261205 · Fusion circular pattern</text>
 <text x="610" y="3946" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3980">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
+<text x="16" y="3980">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
 <text x="610" y="3980" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4014">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<text x="610" y="4014" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4048">ReviewerSourceCompleteness20261205 · Scoped review; planning proof</text>
+<text x="610" y="4048" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4082">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
+<text x="610" y="4082" fill="#615c54">active · no date asserted</text>
 </g></svg>

@@ -1,0 +1,485 @@
+{
+  "observed_at": "2026-12-05T11:18:16.638329+00:00",
+  "complete_items": 5004,
+  "all_pages_read": true,
+  "source_sha256": "df048b1eb5777db9bf369f822fdeb261a751dab6bcdae845875d9b6e530ba01a",
+  "active_items": 200,
+  "stephen_active_count": 50,
+  "claimed_count": 35,
+  "exact_collisions": [],
+  "our_claims": [
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVPw",
+      "scope": "sw:family:reference:reference-axis",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:reference:reference-axis \u00b7 Reference geometry / Reference axis",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVQQ",
+      "scope": "sw:family:reference:reference-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:reference:reference-plane \u00b7 Reference geometry / Reference plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVVA",
+      "scope": "sw:family:reference:reference-point",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:reference:reference-point \u00b7 Reference geometry / Reference point",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVWI",
+      "scope": "sw:family:reference:coordinate-system",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:reference:coordinate-system \u00b7 Reference geometry / Coordinate system",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVW0",
+      "scope": "sw:family:reference:center-of-mass-reference",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:reference:center-of-mass-reference \u00b7 Reference geometry / Center of mass reference",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVXo",
+      "scope": "sw:family:reference:bounding-box",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:reference:bounding-box \u00b7 Reference geometry / Bounding box",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVZU",
+      "scope": "sw:family:reference:mate-reference",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:reference:mate-reference \u00b7 Reference geometry / Mate reference",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVc8",
+      "scope": "sw:family:planes:coincident-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:planes:coincident-plane \u00b7 Plane definitions / Coincident plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVdM",
+      "scope": "sw:family:planes:offset-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:planes:offset-plane \u00b7 Plane definitions / Offset plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVdY",
+      "scope": "sw:family:planes:mid-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:planes:mid-plane \u00b7 Plane definitions / Mid plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVfU",
+      "scope": "sw:family:planes:angled-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:planes:angled-plane \u00b7 Plane definitions / Angled plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVhU",
+      "scope": "sw:family:planes:parallel-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:planes:parallel-plane \u00b7 Plane definitions / Parallel plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVhs",
+      "scope": "sw:family:planes:perpendicular-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:planes:perpendicular-plane \u00b7 Plane definitions / Perpendicular plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVh8",
+      "scope": "sw:family:planes:tangent-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:planes:tangent-plane \u00b7 Plane definitions / Tangent plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVjs",
+      "scope": "sw:family:planes:projected-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:planes:projected-plane \u00b7 Plane definitions / Projected plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVmM",
+      "scope": "sw:family:planes:view-parallel-plane",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:planes:view-parallel-plane \u00b7 Plane definitions / View parallel plane",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcV3s",
+      "scope": "sw:family:sketchlines:corner-rectangle",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:sketchlines:corner-rectangle \u00b7 Sketch linear geometry / Corner rectangle",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcWsM",
+      "scope": "sw:family:sketchdimensions:diameter-dimension",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:sketchdimensions:diameter-dimension \u00b7 Sketch dimensions / Diameter dimension",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXk4",
+      "scope": "sw:family:extrude:cut-extrude",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:extrude:cut-extrude \u00b7 Extrusion family / Cut extrude",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXpA",
+      "scope": "sw:family:extrude:thin-extrude",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:extrude:thin-extrude \u00b7 Extrusion family / Thin extrude",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXqw",
+      "scope": "sw:family:extrude:two-direction-extrude",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:extrude:two-direction-extrude \u00b7 Extrusion family / Two direction extrude",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXs4",
+      "scope": "sw:family:extrude:midplane-extrude",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:extrude:midplane-extrude \u00b7 Extrusion family / Midplane extrude",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXvU",
+      "scope": "sw:family:extrude:offset-start-extrude",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:extrude:offset-start-extrude \u00b7 Extrusion family / Offset start extrude",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXwE",
+      "scope": "sw:family:extrude:up-to-geometry-extrude",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:extrude:up-to-geometry-extrude \u00b7 Extrusion family / Up to geometry extrude",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXx4",
+      "scope": "sw:family:revolve:cut-revolve",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:revolve:cut-revolve \u00b7 Revolution family / Cut revolve",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcX44",
+      "scope": "sw:family:revolve:two-direction-revolve",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:revolve:two-direction-revolve \u00b7 Revolution family / Two direction revolve",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcX5Y",
+      "scope": "sw:family:revolve:midplane-revolve",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+      "archived": false,
+      "title": "sw:family:revolve:midplane-revolve \u00b7 Revolution family / Midplane revolve",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMchms",
+      "scope": "fusion:api:adsk.fusion.ChamferFeature",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+      "archived": false,
+      "title": "fusion:api:adsk.fusion.ChamferFeature \u00b7 API feature declarations / ChamferFeature",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMchoc",
+      "scope": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+      "archived": false,
+      "title": "fusion:api:adsk.fusion.CircularPatternFeature \u00b7 API feature declarations / CircularPatternFeature",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMciHs",
+      "scope": "fusion:api:adsk.fusion.HoleFeature",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+      "archived": false,
+      "title": "fusion:api:adsk.fusion.HoleFeature \u00b7 API type declarations / HoleFeature",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcidw",
+      "scope": "fusion:api:adsk.fusion.MirrorFeature",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+      "archived": false,
+      "title": "fusion:api:adsk.fusion.MirrorFeature \u00b7 API type declarations / MirrorFeature",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcif8",
+      "scope": "fusion:api:adsk.fusion.MoveFeature",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+      "archived": false,
+      "title": "fusion:api:adsk.fusion.MoveFeature \u00b7 API type declarations / MoveFeature",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcihM",
+      "scope": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+      "archived": false,
+      "title": "fusion:api:adsk.fusion.OffsetFacesFeature \u00b7 API type declarations / OffsetFacesFeature",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcimE",
+      "scope": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+      "archived": false,
+      "title": "fusion:api:adsk.fusion.RectangularPatternFeature \u00b7 API type declarations / RectangularPatternFeature",
+      "assignees": [
+        "jdharcourt"
+      ]
+    },
+    {
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMci20",
+      "scope": "fusion:api:adsk.fusion.ScaleFeature",
+      "status": "In Progress",
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+      "archived": false,
+      "title": "fusion:api:adsk.fusion.ScaleFeature \u00b7 API type declarations / ScaleFeature",
+      "assignees": [
+        "jdharcourt"
+      ]
+    }
+  ],
+  "stephen_active_scope_ids": [
+    "A05",
+    "A11c:14",
+    "A12a:15",
+    "A13a:16",
+    "A08i:20",
+    "A05c:51",
+    "sw:family:extrude:boss-base-extrude",
+    "fusion:api:adsk.fusion.ExtrudeFeature",
+    "PR299",
+    "PR345",
+    "PR340",
+    "PR343",
+    "PR348",
+    "PR342",
+    "PR335",
+    "PR339",
+    "PR338",
+    "PR328",
+    "PR330",
+    "PR329",
+    "PR325",
+    "PR314",
+    "PR344",
+    "PR341",
+    "PR337",
+    "PR336",
+    "PR333",
+    "PR331",
+    "PR327",
+    "PR326",
+    "PR318",
+    "PR313",
+    "PR307",
+    "PR303",
+    "PR296",
+    "PR169",
+    "PR120",
+    "fusion:api:adsk.core.Appearance",
+    "fusion:api:adsk.fusion.Parameter",
+    "SolidWorksSerialTen",
+    "SolidWorksDesktopReaderWriterBatch",
+    "A08c-SolidworksProgrammeDefaults",
+    "A08c-SolidworksContinuousProgramme",
+    "A08-CATALOGUE-DESKTOP-BATCHING",
+    "A08-CATALOGUE-FAILURE-CACHE",
+    "A08h-CatalogueOracleWait",
+    "A08-ProgrammeRecoveryComposition",
+    "A08-FinalProgrammeCandidate",
+    "A08-DecoderRootCauses",
+    "A08-SimpleHoleDecoder"
+  ],
+  "mutations": 0
+}

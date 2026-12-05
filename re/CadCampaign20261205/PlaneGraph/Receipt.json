@@ -1,0 +1,9 @@
+{
+  "bounded_owner_closure_controls": 3,
+  "production_applied": false,
+  "proposed_patch_sha256": "b595addf6022fc4b4329ef5922971bcc7cba8229214601962915b392fea1058c",
+  "report_sha256": "3117b6a7710a6647e56629abe4ceb61a92537b7f988224e5ab3fce09cc782cf1",
+  "source_equals_revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+  "source_pins_sha256": "60be3c8de94400a8b43971741caeb1ec541e1b5ad01ca9c42292607c21179200",
+  "tail_semantics_qualified": false
+}

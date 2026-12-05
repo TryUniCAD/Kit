@@ -1,0 +1,89 @@
+[
+  {
+    "ClassGuid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+    "BaseGuid": "63D6AD42-466A-40B7-9CCD-EB21BC500EF6",
+    "SchemaVersion": 0,
+    "Members": [
+      {
+        "FieldName": "m_rCache",
+        "ValueType": {
+          "KindValue": "ref",
+          "ClassGuid": "FA85BB02-9D57-4E5E-A3A1-3D150C7ED082"
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "m_rOccurrenceRecipe",
+        "ValueType": {
+          "KindValue": "ref",
+          "ClassGuid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F"
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "m_rTrackedElement",
+        "ValueType": {
+          "KindValue": "ref",
+          "ClassGuid": "9899B041-996B-477C-A815-EFAE79D94CBF"
+        },
+        "IsSaved": true
+      }
+    ],
+    "IsValue": false,
+    "NameValue": "TrackedEntity",
+    "ClassSpace": "EntityTracking"
+  },
+  {
+    "ClassGuid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+    "BaseGuid": "9899B041-996B-477C-A815-EFAE79D94CBF",
+    "SchemaVersion": 2,
+    "Members": [
+      {
+        "FieldName": "m_scope",
+        "ValueType": {
+          "KindValue": "object",
+          "ClassGuid": "E75C74EA-DD4C-47E1-8EFB-4AA4F8A7D51A"
+        },
+        "IsSaved": true
+      }
+    ],
+    "IsValue": false,
+    "NameValue": "TrackedOccurrence",
+    "ClassSpace": "EntityTracking"
+  },
+  {
+    "ClassGuid": "9899B041-996B-477C-A815-EFAE79D94CBF",
+    "BaseGuid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+    "SchemaVersion": 0,
+    "Members": [
+      {
+        "FieldName": "m_rRecipe",
+        "ValueType": {
+          "KindValue": "ref",
+          "ClassGuid": "70F5E801-1E8E-436E-8A09-36487F8A2859"
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "m_rTargetOccurrence",
+        "ValueType": {
+          "KindValue": "ref",
+          "ClassGuid": "9899B041-996B-477C-A815-EFAE79D94CBF"
+        },
+        "IsSaved": true
+      }
+    ],
+    "IsValue": false,
+    "NameValue": "TrackedElement",
+    "ClassSpace": "EntityTracking"
+  },
+  {
+    "ClassGuid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+    "BaseGuid": "9899B041-996B-477C-A815-EFAE79D94CBF",
+    "SchemaVersion": 0,
+    "Members": [],
+    "IsValue": false,
+    "NameValue": "TrackedNsEntity",
+    "ClassSpace": "EntityTracking"
+  }
+]

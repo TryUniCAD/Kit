@@ -1,0 +1,5 @@
+{
+  "result": null,
+  "reason": "InspectState returns [] upon encountering non-Journal dataclass DocumentForm; no permissive repair was made",
+  "source": "/private/tmp/KitCadScopeCompletion20261205/re/automation/InferenceGrid/RepairState.py"
+}

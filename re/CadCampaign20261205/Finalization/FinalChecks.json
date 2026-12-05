@@ -1,0 +1,21 @@
+{
+  "composed_source_revision": "dd05a0e45310d101d2006996b65adeabfa5ea041",
+  "validated_data_head": "bfc4d765c403460d8a0d32d615da376f7103f2e8",
+  "path_full_tree": {
+    "exit_code": 0,
+    "tracked_paths": 23713
+  },
+  "planning_freshness": {
+    "exit_code": 0,
+    "outputs": 19
+  },
+  "artifact_cli": {
+    "exit_code": 0,
+    "paths": 203,
+    "receipt": "ArtifactGuard.json"
+  },
+  "earlier_failure": "InitialSparseArtifactGuard.json records missing sparse-excluded files; immutable source materialization fixed validation environment without changing gates",
+  "native_calls": 0,
+  "model_calls": 0,
+  "pure_policy_or_unit_pytest_invocations": 0
+}

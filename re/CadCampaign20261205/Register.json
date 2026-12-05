@@ -1,0 +1,378 @@
+{
+  "Id": "CadCampaignCompletion20261205",
+  "Name": "Complete claimed CAD feature decoding scopes",
+  "Status": "active",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-scope-completion-20261205",
+  "Source": "re/CadCampaign20261205/Register.json",
+  "Dependencies": ["CadCampaign20261204"],
+  "Scope": "Continue the same 35 claimed board scopes; complete semantic decoding, independent controls/holdouts and all recorded exit obligations without reassigning Stephen316 work",
+  "SelectedFeatureScopes": [
+    "sw:family:sketchlines:corner-rectangle",
+    "sw:family:sketchdimensions:diameter-dimension",
+    "sw:family:extrude:cut-extrude",
+    "sw:family:extrude:thin-extrude",
+    "sw:family:extrude:two-direction-extrude",
+    "sw:family:extrude:midplane-extrude",
+    "sw:family:extrude:offset-start-extrude",
+    "sw:family:extrude:up-to-geometry-extrude",
+    "sw:family:revolve:cut-revolve",
+    "sw:family:revolve:two-direction-revolve",
+    "sw:family:revolve:midplane-revolve",
+    "fusion:api:adsk.fusion.ChamferFeature",
+    "fusion:api:adsk.fusion.CircularPatternFeature",
+    "fusion:api:adsk.fusion.HoleFeature",
+    "fusion:api:adsk.fusion.MirrorFeature",
+    "fusion:api:adsk.fusion.MoveFeature",
+    "fusion:api:adsk.fusion.OffsetFacesFeature",
+    "fusion:api:adsk.fusion.RectangularPatternFeature",
+    "fusion:api:adsk.fusion.ScaleFeature",
+    "sw:family:reference:reference-plane",
+    "sw:family:reference:reference-axis",
+    "sw:family:reference:reference-point",
+    "sw:family:reference:coordinate-system",
+    "sw:family:reference:center-of-mass-reference",
+    "sw:family:reference:bounding-box",
+    "sw:family:reference:mate-reference",
+    "sw:family:planes:coincident-plane",
+    "sw:family:planes:offset-plane",
+    "sw:family:planes:mid-plane",
+    "sw:family:planes:angled-plane",
+    "sw:family:planes:parallel-plane",
+    "sw:family:planes:perpendicular-plane",
+    "sw:family:planes:tangent-plane",
+    "sw:family:planes:projected-plane",
+    "sw:family:planes:view-parallel-plane"
+  ],
+  "CurrentOfflineScopes": [
+    "fusion:api:adsk.fusion.ChamferFeature",
+    "fusion:api:adsk.fusion.CircularPatternFeature",
+    "fusion:api:adsk.fusion.HoleFeature",
+    "fusion:api:adsk.fusion.MirrorFeature",
+    "fusion:api:adsk.fusion.MoveFeature",
+    "fusion:api:adsk.fusion.OffsetFacesFeature",
+    "fusion:api:adsk.fusion.RectangularPatternFeature",
+    "fusion:api:adsk.fusion.ScaleFeature"
+  ],
+  "Exclusions": [
+    "Stephen316 boss-base/extrusion, parameter and appearance scopes retained",
+    "Stephen316 SolidWorks catalogue/native scheduling and active decoder modules reserved",
+    "Root continues only the existing 35 explicit claims; Fusion eight first; no additional feature claims"
+  ],
+  "Exit": "Each selected scope has complete source grammar and feature/parameter/constraint/reference/body meanings, deterministic independent replays, counterexample refusals, unused holdout qualification and all applicable CAD success criteria; no partial output or inferred broader acceptance",
+  "CompletedFeatures": 0,
+  "ModelsEnabled": false,
+  "NativeOwner": "root only; no subagent CAD access",
+  "NativeDispatch": "narrow root-owned Fusion ACT field pilot completed; two process starts including failed session preflight, one measured field candidate; no further native dispatch active",
+  "AcceptedSemanticDependency": {
+    "PR": 476,
+    "OriginalHead": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
+    "LocalDependencyRevision": "68025805cccb3ddc92c2ae18e369ee732bb220e9",
+    "MainBase": "734bdc6c3236733cab1feb4538a53979e1f9902f"
+  },
+  "Evidence": "re/CadCampaign20261205/Ownership.json",
+  "CurrentQuestion": "All44bounded ACT logical owners are accounted for:37historical,4production tracking controls,3research-only Form controls. This does not resolve unread tail meanings, portable full feature semantics or unused holdout qualification. Existing production aliases now require nonopaque/nonvalue typed profiles;14new Form/browser labels remain unpromoted.",
+  "Publication": {
+    "PR": 508,
+    "URL": "https://github.com/TryUniCAD/Kit/pull/508",
+    "Status": "stacked; final scoped-planning parent propagated; current-head gates pending",
+    "Base": "fix/reviewer-source-completeness-20261205",
+    "BaseRevision": "4b3e52b1936873ad98b14206e561cd75276e7390",
+    "DependencyPR": 476,
+    "ReadyToMerge": false,
+    "Remaining": "complete current-head configured review and CI; edited semantics and unused holdout qualification remain separate unfinished feature exits",
+    "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "HeadBeforeStack": "67dafcfefb76b37bbc2201fd451922f6860e40be",
+    "StackPrerequisite": 516
+  },
+  "ProjectEvidence": "re/CadCampaign20261205/ProjectReadback.json",
+  "PipelineEvidence": {
+    "body": "/private/tmp/KitDecodeGraphBody20261205",
+    "plane": "/private/tmp/KitDecodeGraphPlane20261205",
+    "native_jobs": 0,
+    "model_calls": 0,
+    "foreign_P03_queue": "not resumed; no authoring or source changes to Stephen316 extrusion scope",
+    "findings": [
+      "TrackedEntity profile is opaque; automatic class alias proposal correctly refused",
+      "Plane native reporting fails unsupported semantic-state value",
+      "Unrelated counted-text reader proposal withheld as out of current feature semantics scope"
+    ]
+  },
+  "TrackingEvidence": "re/CadCampaign20261205/TrackingGrammar/DecodedOwners.json",
+  "PlaneStateEvidence": "re/CadCampaign20261205/PlaneState/Diagnosis.json",
+  "ProductionPaths": [
+    "src/convert/adapters/Fusion/Native/Graph/DesignNames.json",
+    "src/convert/Formats/Fusion/DocumentCodec/Records/ReadDocSchemas.py",
+    "src/convert/adapters/Fusion/Native/Graph/ReadNames.py",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/TrackedClasses.json",
+    "src/convert/adapters/Fusion/State/Types/BrepTypes.py",
+    "src/convert/adapters/Fusion/State/Types/FormTypes.py",
+    "src/convert/adapters/Fusion/State/StateTypes.py",
+    "src/convert/adapters/Fusion/Native/Graph/BuildGraph.py",
+    "src/convert/adapters/Fusion/Native/Graph/ReadSavedClass.py",
+    "src/convert/adapters/Fusion/Native/Graph/DesignNames.py"
+  ],
+  "DeliveryStatus": {
+    "PR477": "merged at6a5e4a973b594823b7d55b70c79b07d69ebfa77f; repaired head20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
+    "PR476": "merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "continuation": "source and evidence in progress; no ready PR or completed feature claim"
+  },
+  "EvidenceByStage": {
+    "typed_tracking": "TrackingGrammar/DecodedOwners.json",
+    "act_owner": "TrackingGrammar/ActOwnerClosure.json",
+    "form_reporting": "PlaneState/Diagnosis.json",
+    "research_form_graph": "PlaneGraph/Report.json",
+    "source_checks": "Verification.json",
+    "project": "FinalProjectReadback.json"
+  },
+  "DelegatedWork": [
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/chamfer_strict under /root",
+      "Status": "In Progress; advancing edited snapshot ownership with ACT refusal preserved",
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "Scope": "Existing positive planar top-face offset plus complete unconsumed disjoint duplicate current-sketch snapshot ownership in edited source; ACT and metric guards unchanged",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "Dependencies": [
+        "CadCampaign20261205",
+        "existing measured selection proof",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access",
+      "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
+      "DeliveryPR": 510
+    },
+    {
+      "Id": "CadHoleStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/hole_strict",
+      "Status": "In Progress; advancing edited source history with ACT refusal preserved",
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "Scope": "Existing blind-hole baseline plus complete retained duplicate-sheet ownership in edited sources; diameter inertia uncertainty remains unqualified",
+      "Branch": "feat/fusion-hole-strict-20261205",
+      "Dependencies": [
+        "CadCampaign20261205",
+        "existing BoundHole and axial geometry evidence",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access",
+      "Exit": "Strict public SDK/CLI projection with full historical intent, live parameters, current curved body and auxiliary/source verification; deterministic counterexample checks; edited ACT-tail refusal retained until explained",
+      "DeliveryPR": 513
+    },
+    {
+      "Id": "CadCircularPatternStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/mirror_strict",
+      "Runner": "OpenAI",
+      "Status": "In Progress; root delegated existing bounded semantic decoding",
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "Scope": "Complete checked decoding of exposed circular feature pattern: driven XY cylinder followed by off-axis simple through-all flat-tip hole and full-turn identical feature pattern; one final solid",
+      "Branch": "feat/fusion-circular-pattern-strict-20261205",
+      "Worktree": "/private/tmp/KitCircularPatternStrict20261205",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+        "unused same-family native qualification remains pending"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access; no model calls",
+      "Exit": "Complete typed source definition, graph census, current and historic geometry, snapshot and auxiliary ownership with source-bound public SDK/CLI process evidence and framed semantic counterexamples; no full-family qualification",
+      "DeliveryPR": null,
+      "NativeAcceptance": "not claimed; writer read-only and research unqualified marker retained",
+      "FreshMainRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+      "Parent": "CadCampaignCompletion20261205"
+    }
+  ],
+  "ActStorageEvidence": "re/CadCampaign20261205/ActStorage/LoaderFacts.json",
+  "CurrentNativeWindow": {
+    "Owner": "root only",
+    "Application": "Fusion",
+    "Resource": "thy-pc Fusion CAD API",
+    "Scope": "one prepared ACT tail-removal pilot with healthy original before/after and one driving edit/restore",
+    "Plan": "re/CadCampaign20261205/ActStorage/NativePlan.json",
+    "ScriptSha256": "f957bda53f7f006b2ab7b29b0236484df974ef5913fe979c0ecff19c33e6b1c7",
+    "MaxJobs": 1,
+    "Status": "completed narrow field counterexample; native application idle; no broader acceptance",
+    "StopOnBusyOrFailure": true,
+    "BroaderCaptureAuthorizedByThisWindow": false,
+    "ProjectEvidence": "re/CadCampaign20261205/ActStorage/ProjectReadback.json",
+    "NativeJob": "a90e7f679b6e399089bbdc26edb0ee5e",
+    "Evidence": "re/CadCampaign20261205/ActStorage/NativeOutcome.json",
+    "FailedPriorAttempt": "re/CadCampaign20261205/ActStorage/Attempt1Outcome.json"
+  },
+  "LinksDetails": {
+    "Pr515Merge": {
+      "Task": {
+        "Id": "CadCampaignCompletion20261205",
+        "Name": "Complete claimed CAD feature decoding scopes",
+        "Status": "active",
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Branch": "feat/cad-scope-completion-20261205",
+        "Source": "re/CadCampaign20261205/Register.json",
+        "Dependencies": ["CadCampaign20261204"],
+        "Scope": "Complete existing root decoding claims without Stephen316 scope transfers",
+        "Exit": "Qualify every per-scope exit and CAD success criterion with revision-bound evidence",
+        "Evidence": "re/CadCampaign20261205/Ownership.json",
+        "Area": "Research",
+        "Kind": "Task",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/508"
+      },
+      "Scopes": [
+        {
+          "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        },
+        {
+          "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+          "TaskId": "CadCampaignCompletion20261205",
+          "Stages": {
+            "decode": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            },
+            "semantics": {
+              "Status": "active",
+              "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+              "Evidence": "re/CadCampaign20261205/Register.json"
+            }
+          }
+        }
+      ],
+      "PreservedFromHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
+      "Reason": "Semantically preserve supplemental crosslink metadata under the unchanged review source limit after merging main32d8c3821"
+    }
+  },
+  "StackEvidence": "re/CadCampaign20261205/Stack.json",
+  "ApprovalContract": "Completed qualified scoped5/5 code approval with disclosed limits; complete trusted planning proof mandatory; full-source mode retains full source proof",
+  "FinalStackPublication": {
+    "SourceRevision": "dd05a0e45310d101d2006996b65adeabfa5ea041",
+    "Parent516": "41417bb019dbfdaffeac957c3e140d7f678ea69e",
+    "InheritedMain": "179d35c4111fa27165e63144b8d0612d97cccef6",
+    "Base": "fix/reviewer-source-completeness-20261205",
+    "Evidence": "re/CadCampaign20261205/Finalization/Report.json",
+    "SDKSourcePins": 4893,
+    "SDKSourceSha256": "321123c19ea81c6795138bb7b125dc9e92ec66ae5b1eca65ebcfeb7d37cabaf0",
+    "ArchiveBoundaryCases": 118,
+    "EmbeddedProfileContradictions": 32,
+    "NativePilotFilesUnchanged": 14,
+    "Status": "Localpre-review complete; accepted publication readback and root-controlled current-head review/CI/queue remain pending",
+    "Owner": "jdharcourt",
+    "Agent": "Codex /root/mirror_strict temporary exclusive508finalization under root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+    "NativeCalls": 0,
+    "ModelCalls": 0,
+    "CompletedFamilies": 0
+  }
+}

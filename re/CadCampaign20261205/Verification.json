@@ -1,0 +1,69 @@
+{
+  "revision": "3126aaa019",
+  "code_revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+  "archive_integration": {
+    "passed": 7,
+    "failed": 0,
+    "seconds": 5.32
+  },
+  "move_scale_hole_compatibility": {
+    "passed": 111,
+    "failed": 0,
+    "seconds": 42.42
+  },
+  "planning_budget_process": {
+    "passed": 1,
+    "failed": 0,
+    "seconds": 132.09,
+    "assertions_unchanged": true
+  },
+  "mypy": {
+    "files": 10,
+    "errors": 0
+  },
+  "pyright": {
+    "files": 10,
+    "errors": 0,
+    "configuration_notices": "three existing unrecognized settings; configuration unchanged"
+  },
+  "steering": {
+    "files": 10,
+    "violations": 0
+  },
+  "path_policy": {
+    "changed_paths": 920,
+    "violations": 0
+  },
+  "vendor_binary_guard": {
+    "exit": 0
+  },
+  "act_owner_trace": {
+    "closed": 4,
+    "contradiction_refusals": 12,
+    "tail_meanings_proven": false,
+    "historical_plus_continuation_closed": 44,
+    "scope_files": 44
+  },
+  "native_cad_calls": 0,
+  "completed_feature_families": 0,
+  "new_delivery_pr": null,
+  "typed_alias_guard": {
+    "source": "src/convert/adapters/Fusion/Native/Graph/DesignNames.py",
+    "archive_boundary_contradictions": 32,
+    "archive_cases_passed": 4,
+    "seconds": 2.76
+  },
+  "post_guard_archive_and_feature_compatibility": {
+    "passed": 118,
+    "failed": 0,
+    "seconds": 27.16
+  },
+  "research_plane_graph_proposal": {
+    "closed_controls": 3,
+    "nodes_each": 340,
+    "guard_refusals": 210,
+    "owner_contradiction_refusals": 9,
+    "segment_reemissions": 9,
+    "additional_names_promoted": 0
+  }
+}
