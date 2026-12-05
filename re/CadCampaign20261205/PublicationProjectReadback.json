@@ -1,0 +1,118 @@
+{
+  "observed_at": "2026-12-05T11:08:37.633897+00:00",
+  "project": "PVT_kwDOFJcHKs4BtfoK",
+  "publication": {
+    "PR": 508,
+    "URL": "https://github.com/TryUniCAD/Kit/pull/508",
+    "Status": "draft",
+    "Head": "f633b135976ba220dd8f152baa2979617458a132",
+    "Base": "main",
+    "BaseRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+    "DependencyPR": 476,
+    "ReadyToMerge": false,
+    "Remaining": "current-head CI/review and prerequisite PR476; full feature scope exits remain open"
+  },
+  "delegated_child": {
+    "Id": "CadOffsetFaceStrict20261205",
+    "Owner": "jdharcourt",
+    "Agent": "Codex /root/offset_face_strict",
+    "Status": "In Progress",
+    "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+    "Scope": "Strict checked projection of the existing positive planar top-face offset profile; baseline first; preserve edited ACT-tail refusal until explained",
+    "Branch": "feat/fusion-offset-face-strict-20261205",
+    "Dependencies": [
+      "CadCampaign20261205",
+      "existing measured selection proof",
+      "unused same-family holdouts before qualification"
+    ],
+    "Resource": "offline only; root owns all CAD/native/static-PC access",
+    "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
+    "DeliveryPR": null
+  },
+  "feature_done_updates": 0,
+  "stephen_item_updates": 0,
+  "native_calls": 0,
+  "items": [
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhMcihM",
+      "scope": {
+        "text": "fusion:api:adsk.fusion.OffsetFacesFeature"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "dispatch": {
+        "text": "PR508 draft https://github.com/TryUniCAD/Kit/pull/508 head f633b135; dependency PR476; root sole native resource owner; native dispatch fenced; zero full scopes complete; offline strict planar offset projection delegated to Codex /root/offset_face_strict, CadOffsetFaceStrict20261205; existing selection evidence; no ACT-tail waiver; unused holdouts required"
+      },
+      "recorded": {
+        "text": "In Progress; PR508 draft with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
+      },
+      "content": {
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    },
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhOa644",
+      "scope": {
+        "text": "CadCampaign20261204"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "dispatch": {
+        "text": "PR508 draft https://github.com/TryUniCAD/Kit/pull/508 head f633b135; dependency PR476; root sole native resource owner; native dispatch fenced; zero full scopes complete"
+      },
+      "recorded": {
+        "text": "In Progress; PR508 draft with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
+      },
+      "content": {
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    },
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhOqNm4",
+      "scope": {
+        "text": "CadCampaignCompletion20261205"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "dispatch": {
+        "text": "PR508 draft https://github.com/TryUniCAD/Kit/pull/508 head f633b135; dependency PR476; root sole native resource owner; native dispatch fenced; zero full scopes complete"
+      },
+      "recorded": {
+        "text": "In Progress; PR508 draft with decoded tracking owners; no full feature completion or native output acceptance; bounded strict offset-face implementation active"
+      },
+      "content": {
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    }
+  ]
+}

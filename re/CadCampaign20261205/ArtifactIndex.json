@@ -111,14 +111,24 @@
       "bytes": 3331
     },
     {
+      "file": "PublicationProjectReadback.json",
+      "sha256": "861e58d523ca2ee42c9b3c48e1cc1a6da02d22fe06d6ce6125f84667e9d7ae41",
+      "bytes": 4223
+    },
+    {
       "file": "README.md",
       "sha256": "9e143e1c3f44055ecfea8f7c34acfecea70bf923a06ebe527850574706af51c0",
       "bytes": 4283
     },
     {
       "file": "Register.json",
-      "sha256": "c931ba2534eb7c7f4560e0966d61e761e2bdb85ef6266a32313d882128300443",
-      "bytes": 6206
+      "sha256": "d3f53c40894c0a6ea5e9c426d16a8ab678f49a96e36954980ad31d2b7ff33613",
+      "bytes": 7549
+    },
+    {
+      "file": "SemanticExitAudit.json",
+      "sha256": "18d6722a84b4d7aad47b29613a3dcd1ab928184fcbd2a9bae5649797cbd177e9",
+      "bytes": 211419
     },
     {
       "file": "TrackingGrammar/ActOwnerClosure.json",

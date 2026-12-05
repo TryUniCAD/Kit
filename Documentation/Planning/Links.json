@@ -2802,7 +2802,8 @@
       "Exit": "Qualify every per-scope exit and CAD success criterion with revision-bound evidence",
       "Evidence": "re/CadCampaign20261205/Ownership.json",
       "Area": "Research",
-      "Kind": "Task"
+      "Kind": "Task",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/508"
     },
     {
       "Id": "CadCampaignCaptureDelivery",

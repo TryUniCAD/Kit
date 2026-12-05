@@ -76,7 +76,17 @@
   },
   "Evidence": "re/CadCampaign20261205/Ownership.json",
   "CurrentQuestion": "All44bounded ACT logical owners are accounted for:37historical,4production tracking controls,3research-only Form controls. This does not resolve unread tail meanings, portable full feature semantics or unused holdout qualification. Existing production aliases now require nonopaque/nonvalue typed profiles;14new Form/browser labels remain unpromoted.",
-  "Publication": null,
+  "Publication": {
+    "PR": 508,
+    "URL": "https://github.com/TryUniCAD/Kit/pull/508",
+    "Status": "draft",
+    "Head": "f633b135976ba220dd8f152baa2979617458a132",
+    "Base": "main",
+    "BaseRevision": "6a5e4a973b594823b7d55b70c79b07d69ebfa77f",
+    "DependencyPR": 476,
+    "ReadyToMerge": false,
+    "Remaining": "current-head CI/review and prerequisite PR476; full feature scope exits remain open"
+  },
   "ProjectEvidence": "re/CadCampaign20261205/ProjectReadback.json",
   "PipelineEvidence": {
     "body": "/private/tmp/KitDecodeGraphBody20261205",
@@ -116,5 +126,24 @@
     "research_form_graph": "PlaneGraph/Report.json",
     "source_checks": "Verification.json",
     "project": "FinalProjectReadback.json"
-  }
+  },
+  "DelegatedWork": [
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/offset_face_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "Scope": "Strict checked projection of the existing positive planar top-face offset profile; baseline first; preserve edited ACT-tail refusal until explained",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "Dependencies": [
+        "CadCampaign20261205",
+        "existing measured selection proof",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access",
+      "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
+      "DeliveryPR": null
+    }
+  ]
 }
