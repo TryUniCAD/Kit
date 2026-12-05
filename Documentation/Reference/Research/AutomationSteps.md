@@ -1807,3 +1807,13 @@ Dependencies: PR495 builder, PR496 final programme runtime, PR492 fillet, writte
 Delivery: separate normal PR pending the source-bound process/native evidence; no merge authorization.
 Exit: clean exact source and four-case/host pins, meaningful composed process checks, zero old-case overlap, controlled typed edit/restore/fresh-reopen and independent moments, honest unresolved flags, current-revision CI and configured review. Discovery and portable conversion remain unfinished.
 [Composition entry](../../Changes/Research/Catalogue/ChamferQualificationComposition.md).
+
+### A08c-ChamferSemanticControls
+
+Owner: Codex /root/chamfer_semantics, branch codex/chamfer-semantic-controls
+Status: blocked capture extension; bounded eleven-slot preparation only, no native execution
+Scope: alternate-angle and chamfer-mode research controls for the demonstrated equal-distance projection mismatch
+Dependencies: A08c-ChamferQualification, reviewed compiler/native/readback/moment extensions and parent-coordinated exclusive desktop access
+Delivery: separate preparation branch; publication pending
+Exit: executable reviewed cases, healthy retained controls, exact-source author/edit/restore/reopen receipts and loader-backed deterministic held-out comparison
+[Preparation and explicit gaps](../../../re/automation/Acceptance/ChamferSemanticControls/README.md); [change entry](../../Changes/Research/Catalogue/ChamferSemanticControlPreparation.md)
