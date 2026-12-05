@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 from os import environ as ProcessEnv
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
