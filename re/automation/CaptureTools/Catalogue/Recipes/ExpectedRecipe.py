@@ -16,6 +16,7 @@ from CaptureTools.Catalogue.Recipes.ExpectedHole import ExpectedHole
 from CaptureTools.Catalogue.Recipes.ExpectedShell import ExpectedShell
 from CaptureTools.Catalogue.Recipes.ExpectedMove import ExpectedMove
 from CaptureTools.Catalogue.Recipes.ExpectedScale import ExpectedScale
+from CaptureTools.Catalogue.Recipes.ExpectedDraft import ExpectedDraft
 from CaptureTools.Catalogue.Recipes.ExpectedRevolve import ExpectedRevolve
 
 # an explicit right handed basis separates source sketch coordinates from vendor plane names
@@ -32,7 +33,9 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
-    if Operation["kind"] == "scale_body":
+    if Operation["kind"] == "draft_neutral":
+        Expected = ExpectedDraft(Program)
+    elif Operation["kind"] == "scale_body":
         Expected = ExpectedScale(Program)
     elif Operation["kind"] == "move_body":
         Expected = ExpectedMove(Program)

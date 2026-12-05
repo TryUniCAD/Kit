@@ -1,0 +1,23 @@
+{
+  "Id": "A08c-NeutralDraft",
+  "Owner": "Stephen316",
+  "Agent": "Codex /root/resume_native",
+  "Runner": "OpenAI",
+  "Status": "checking",
+  "Scope": "Qualification-only inward bottom-neutral draft of generated40x20x10mm seed; angles1/5/7.25inch/10 with typed edits and fresh readback",
+  "Dependencies": [
+    "PR512@aab594b3aaf135b79b228274825258ad155e77f9",
+    "existing typed block/recipe/native comparison pipeline"
+  ],
+  "TaskGraphPrerequisites": [],
+  "TaskGraphRationale": "Executable prerequisites supplied by frozen delivery base; native oracle is an external exclusive resource",
+  "Branch": "codex/catalogue-neutral-draft-delivery",
+  "DeliveryPR": "pending",
+  "NativeSource": "0bcffa883fa56e3f01ef48b04733392a78e88ce2",
+  "VerifierSource": "e0b920986d97ba585cdf80f030a1086c53142e77",
+  "NativeStatus": "4 supplemental recovered qualification cases/15 archives/38 witnesses; original programme failed; no native recapture",
+  "ExternalResource": "Parent owns native oracle; all native work terminal and leases free",
+  "Exit": "Bounded source-bound acceptance, current delivery CI and actual configured approval; queue/portable acceptance separate",
+  "Blocker": "Controller import, SDK decode and current delivery process/CI/review remain unfinished",
+  "Evidence": "re/automation/Acceptance/CatalogueNeutralDraft/NativeEvidence.md"
+}

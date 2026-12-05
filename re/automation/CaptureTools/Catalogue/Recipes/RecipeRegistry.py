@@ -8,6 +8,24 @@
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
 KRecipeBuilders = {
+    "draft-neutral": {'applications': ('solidworks',),
+ 'modes': ('qualification',),
+ 'profile': 'rectangle',
+ 'operation': 'draft_neutral',
+ 'extent': 'neutral_plane',
+ 'effect': 'removes',
+ 'seed': 'block',
+ 'defaults': {'angle_deg': 5},
+ 'units': {'angle_deg': 'deg'},
+ 'domains': {'angle_deg': (1, 10)},
+ 'native_fields': {'angle_deg': ('RecipeFeature', 'operation.angle_deg')},
+ 'basis': ('XY',),
+ 'direction': (1,),
+ 'supported_variants': ('units-inch',),
+ 'unsupported_variants': ('outward', 'tangent-propagation', 'parting-line', 'step-draft'),
+ 'written_edit': None,
+ 'written_recipe_sha256': '619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092'},
+
     "scale-body": {
         "applications": ("solidworks",),
         "modes": ("qualification",),

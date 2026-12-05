@@ -6,12 +6,10 @@
     {
       "ScopeId": "sw:family:bodytransform:move-bodies",
       "TaskId": "A08c-MoveBody",
-      "Boundary": "Qualification +X only; rotation/copy/portable acceptance unsupported",
       "Stages": {
         "capture": {
           "Status": "active",
-          "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md",
-          "Revision": ""
+          "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md"
         }
       }
     },
@@ -559,6 +557,11 @@
     {
       "ScopeId": "sw:family:bodytransform:scale",
       "TaskId": "A08c-ScaleBody",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:prismatic:neutral-plane-draft",
+      "TaskId": "A08c-NeutralDraft",
       "Stages": {}
     }
   ],
@@ -2561,13 +2564,13 @@
     },
     {
       "Id": "A08c-MoveBody",
-      "Name": "Bounded move controls",
+      "Name": "Move",
       "Status": "checking",
       "Owner": "Stephen316",
       "Dependencies": [],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
-      "Exit": "Pinned edits/reopens and CI/review; see source"
+      "Exit": "See source"
     }
   ],
   "Dependencies": {
@@ -2669,7 +2672,8 @@
       "A13",
       "A15"
     ],
-    "A08c-ScaleBody": []
+    "A08c-ScaleBody": [],
+    "A08c-NeutralDraft": []
   },
   "DependencyPolicy": "These are parent-level prerequisite edges only; all detailed source dependency cells and external/native gates remain binding. A missing graph edge never makes a task runnable. B12 and B14 may qualify narrow subsets before all routes are complete.",
   "SchedulePolicy": {

@@ -15,7 +15,7 @@ def RecipeProgram(CaseValue, Descriptor):
         "support": "plane",
         "origin_mm": [0.0, 0.0, 0.0],
     }
-    if Descriptor["operation"] in ("fillet", "chamfer", "shell", "move_body", "scale_body"):
+    if Descriptor["operation"] in ("fillet", "chamfer", "shell", "move_body", "scale_body", "draft_neutral"):
         Profile.update(width_mm=40.0, height_mm=20.0)
     elif Profile["kind"] == "rectangle":
         Profile.update(
@@ -79,6 +79,10 @@ def RecipeProgram(CaseValue, Descriptor):
         "angle2_deg": Parameters.get("angle2_deg", 0.0),
         "thin": Thin,
     }
+    if Descriptor["operation"] == "draft_neutral":
+        Operation.update(angle_deg=Parameters["angle_deg"], inward=True,
+            tangent_propagation=False, flip_direction=True, allow_reduced_angle=False,
+            selector={"kind": "seed_bottom_and_four_sides", "seed_owner": "SeedFeature"})
     if Descriptor["operation"] == "scale_body":
         Operation.update(
             factor=Parameters["factor"],
