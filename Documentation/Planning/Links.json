@@ -3,6 +3,18 @@
   "ObservedOn": "2026-12-04",
   "MainRevision": "3f01994a50d643e08ce4ff7d1cc607d265cfbd7a",
   "ScopeLinks": [
+{
+  "ScopeId": "sw:family:bodytransform:move-bodies",
+  "TaskId": "A08c-MoveBody",
+  "Boundary": "Translation-only 5..20 mm +X on the written 40x20x10 mm seed; baseline10/edit15; no copying or rotation; no portable semantics or product acceptance",
+  "Stages": {
+    "capture": {
+      "Status": "active",
+      "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md",
+      "Revision": ""
+    }
+  }
+},
     {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
@@ -2443,7 +2455,24 @@
       "Verification": "Source bound measurements retained in History; no new native acceptance",
       "Blocker": "Current head CI and review required; queue acceptance remains separate",
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
-    }
+    },
+{
+  "Id": "A08c-MoveBody",
+  "Name": "Author bounded positive-X body movement controls",
+  "Status": "checking",
+  "Owner": "Stephen316",
+  "Agent": "Codex /root/fix_sqlite_lock",
+  "Runner": "OpenAI",
+  "Area": "SOLIDWORKS",
+  "Dependencies": [],
+  "Source": "Documentation/Reference/Research/AutomationSteps.md",
+  "Branch": "codex/catalogue-move-body-delivery",
+  "ExternalResource": "Root alone owns licensed native oracle; builder agent has no native application access",
+  "DeliveryPR": "",
+  "Exit": "Qualification-only source-bound positive-X creation, driving edit, restoration and fresh reopen, with healthy controls and preserved seed history; rotation remains unsupported",
+  "Verification": "Measured original source and process proof remain revision bound; no new native run or portable acceptance is claimed by this delivery branch",
+  "Blocker": "Separate narrow delivery source verification, explicit publication approval if enforced, current-head CI and configured review remain pending; merge-group acceptance is separate"
+}
   ],
   "Dependencies": {
     "B01": [],

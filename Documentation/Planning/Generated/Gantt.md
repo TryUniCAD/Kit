@@ -209,6 +209,7 @@ flowchart LR
   SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
   SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
   A14 --> SavedEditReaderRepair
+  A08c-MoveBody["A08c-MoveBody: Author bounded positive-X body movement controls"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

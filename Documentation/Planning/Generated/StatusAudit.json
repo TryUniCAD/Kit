@@ -92,6 +92,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:bodytransform:move-bodies",
+      "TaskId": "A08c-MoveBody",
+      "Boundary": "Translation-only 5..20 mm +X on the written 40x20x10 mm seed; baseline10/edit15; no copying or rotation; no portable semantics or product acceptance",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",

@@ -1676,3 +1676,16 @@ Repair update: `A08c-SimpleHole`/PR #498 remains active. Original source823 stay
 
 
 Task claim: `A08c-InwardShell`, owner Codex on `codex/catalogue-inward-shell-builder`, adds a separate qualification-only written shell catalogue builder based on PR #498 `4ce3123081e39790a0d4ac098aeb236d9d4b3d4f`. Delivery is [draft PR #506](https://github.com/TryUniCAD/Kit/pull/506). Dependencies: generated SeedBody40×20×10, unique semantic top face, typed inward IShellFeatureData, licensed pinned interop, shared research pipeline and exclusive native owner. Proposed thickness0.5–3mm remains provisional; outward and multiple-thickness variants are explicitly unsupported. Exit requires real compiler/selector/refusal/planner compatibility and controlled author/save/edit/restore/fresh-reopen readback plus current CI/configured approval. PR #250/#255/#262 retain separate source/SDK ownership and undisclosed sealed cases are untouched. Discovery, broad shell domains, portable/product and queue acceptance remain open.
+
+## A08c-MoveBody
+
+Owner: Codex `/root/fix_sqlite_lock`, runner OpenAI, 2026-12-05.
+Scope: qualification-only SOLIDWORKS `move-body` on `family:bodytransform:move-bodies`; one editable 40 x 20 x 10 mm SeedBody translated along +X, baseline 10 mm and written edit 15 mm.
+Dependencies: frozen programme recovery source `f9b1a3c795501ab696c28af4475b58f89a80da97`, typed recipe pipeline and root-owned licensed oracle.
+Delivery: separate branch `codex/catalogue-move-body-builder`; publication base and delivery PR pending parent integration selection.
+External resource: root coordinates the sole native oracle; this builder agent never launches CAD.
+Exit: real compile/refusal/planner process checks and independently measured creation, driving edit, restore and fresh reopen with healthy controls; scope-specific revision pins and receipts retained.
+Status: process-verified candidate awaiting root-owned native qualification. Shared process compatibility passed 158 checks in 214.56 seconds; the final strict native-entrypoint guard passed three compile-only/selector checks in 8.72 seconds. Runtime and proof hashes are recorded in `re/automation/Acceptance/CatalogueMoveBody/ProcessProof.json`. No native measurement or product acceptance is claimed.
+Rotation, copying, other translation axes, portable semantics, writing and complete parent acceptance remain unfinished.
+
+Delivery integration: `codex/catalogue-move-body-delivery` applies only this task onto its existing remote dependency. Original measured source and process receipts remain distinct from delivery source. Current delivery checks/publication/review remain pending.

@@ -27,6 +27,11 @@ public sealed partial class SolidWorksCapture
                 Rebuild(Document);
                 return Document;
             }
+            if(TextValue(Operation,"kind")=="move_body") {
+                MoveProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
             if(TextValue(Operation,"kind")=="shell") {
                 ShellProgram(Document,Program);
                 Rebuild(Document);
