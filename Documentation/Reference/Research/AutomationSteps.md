@@ -1782,6 +1782,6 @@ Owner: Codex `/root/resume_native` on `codex/programme-fillet-qualification`.
 Status: checking; four research-native controls passed at source427, current delivery CI/review pending.
 Scope: narrow composition of recovery candidate45 and PR492's constant-radius fillet builder, followed by four fresh qualification cases only.
 Dependencies: PR482, PR488, PR489, PR490, PR492, the proven recovery candidate, the written fillet/block recipe and the exclusive licensed oracle.
-Delivery: separate normal PR pending publication with immutable source427 audit and the independently repaired PR493 base; no merge authorization.
+Delivery: [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493, with immutable source427 audit and independently repaired delivery source; no merge authorization.
 Exit: clean source-bound composition, unchanged shared recovery behavior, compiler/selector boundary proof, exact four-case input and host pins, controlled edit/fresh reopen/readback evidence and current-revision CI/configured review. Discovery promotion and broader CAD acceptance remain unfinished.
 [Composition entry](../../Changes/Research/Catalogue/FilletQualificationComposition.md).

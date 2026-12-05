@@ -912,3 +912,7 @@ Runtime `45c43f58d` passed current, recovered-checkpoint and legacy replay while
 Shared-suite coverage requires the original configured corpus.
 Current-head CI, configured approval and independent fresh native acceptance remain separate gates.
 This integration does not change the production support boundary or complete B13.
+
+### Bounded fillet research qualification
+
+Task `A08c-FilletQualification`, owned by Codex `/root/resume_native`, delivers [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493 and depending on PR492's builder. Four source427 qualification cases passed the declared desktop-group native contract; all eight owners used planned observed force stops and all four decodes remain unresolved. The [composition entry](../Changes/Research/Catalogue/FilletQualificationComposition.md) links the immutable 20-archive/48-witness audit and acceptance limits. Current delivery CI/configured review remain pending. Discovery promotion, portable conversion and production format support remain unfinished.
