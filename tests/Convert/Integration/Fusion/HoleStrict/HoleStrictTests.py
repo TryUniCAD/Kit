@@ -11,7 +11,6 @@ from convert.adapters.Fusion.Native.Graph.BuildGraph import BuildGraph
 from convert.Formats.Fusion.Holes.SelectHole import SelectHole
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Features.Hole.FeatureBoundHole import BoundHole
-from interchange.Features.Hole.BoundHoleValues import GetHoleValues
 from tests.Convert.Api.Fusion.HoleIntent.HoleArchive import (
     ChangeHoleFile,
     KHoleCases,
@@ -93,13 +92,13 @@ def CheckHoleResult(Fault: str) -> None:
         )
     Selected[BodyValue.id] = Replace(BodyValue, query=Query)
     assert isinstance(Feature.definition, BoundHole)
+    Changed = Replace(
+        Document,
+        feature_timeline=(*Document.feature_timeline[:-1], Feature),
+        selections=tuple(Selected.values()),
+    )
     with Pytest.raises(ValueError, match="output"):
-        _ = GetHoleValues(
-            Feature,
-            Feature.definition,
-            {Value.id: Value for Value in Document.parameters},
-            Selected,
-        )
+        Changed.AssertValid()
 
 
 # partial source intent cannot acquire a current output without the independently checked result identity
@@ -107,13 +106,15 @@ def CheckPartialOut() -> None:
     Document = OpenResearch(KHoleRoot / KHoleCases[0][0], StrictMode=False)
     Feature = Document.feature_timeline[-1]
     assert isinstance(Feature.definition, BoundHole)
-    with Pytest.raises(ValueError, match="output"):
-        _ = GetHoleValues(
+    Changed = Replace(
+        Document,
+        feature_timeline=(
+            *Document.feature_timeline[:-1],
             Replace(Feature, OutputBodyIds=("invented",)),
-            Feature.definition,
-            {Value.id: Value for Value in Document.parameters},
-            {Value.id: Value for Value in Document.selections},
-        )
+        ),
+    )
+    with Pytest.raises(ValueError, match="output"):
+        Changed.AssertValid()
 
 
 # decoded parameters and selected support must not mask a contradictory actual native hole branch

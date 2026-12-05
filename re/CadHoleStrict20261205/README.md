@@ -69,3 +69,8 @@ The combined archive, SDK, CLI and existing partial-intent slice passed 55 cases
 Mypy and Python steering passed for all 36 new Python files.
 Pyright reported zero errors and zero warnings with the pinned Python environment.
 The local `pnpm` executable was unavailable; Markdown formatting remains assigned to root.
+
+The committed-source replay uses the existing research `FusionReader.encode_document` boundary.
+Its decoded artifact retains `kit.research_read_status: unqualified`.
+`Evidence/Report.json` pins that pipeline and the complete copied SDK.
+`Evidence/ProcessChecks.json` records the real process invocation against implementation revision `f7ad35c09805c4908e4469f24efebef9a83d87ff`.

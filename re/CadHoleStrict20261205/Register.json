@@ -18,9 +18,10 @@
   "Checks": {
     "ArchiveSdkCli": {
       "Passed": 55,
-      "Seconds": 18.16,
+      "Seconds": 21.28,
       "Source": "copied SDK with two explicit root-owned integration edits",
-      "Includes": "25 new strict/contradiction/CLI cases and30 existing partial intent cases"
+      "Includes": "25 new strict/contradiction/CLI cases and30 existing partial intent cases",
+      "WholeDocumentLineageRefusals": true
     },
     "Mypy": {
       "Files": 36,
@@ -35,7 +36,8 @@
       "Files": 36,
       "Passed": true
     },
-    "MarkdownFormatter": "pnpm absent; parent will perform pinned formatter check"
+    "MarkdownFormatter": "pnpm absent; parent will perform pinned formatter check",
+    "ResearchPipeline": "existing FusionReader.encode_document, typed reconstruction and mandatory unqualified research marker; four pinned pipeline tools"
   },
   "Qualification": {
     "StrictExposedBaseline": 1,
@@ -43,5 +45,20 @@
     "UnusedHoldouts": 0,
     "NativeWriter": "refused",
     "FullFeatureFamily": "In Progress"
-  }
+  },
+  "TestedCodeRevision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
+  "Evidence": {
+    "Replay": "Evidence/Report.json",
+    "Decoded": "Evidence/HoleBaseline.DecodedDocument.json.xz",
+    "Pins": "ReaderPins.json.xz",
+    "Integration": "IntegrationEdits.json",
+    "Process": "Evidence/ProcessChecks.json"
+  },
+  "CodeFrozen": true,
+  "Remaining": [
+    "root central binding and result-lineage contract integration",
+    "root existing baseline CLI/research expectation and existing guide updates",
+    "unused same-family source controls and native qualification",
+    "parent PR/review/CI gates"
+  ]
 }

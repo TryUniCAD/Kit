@@ -1,6 +1,13 @@
 {
   "schema": 1,
-  "revision": "2f6f5bde32a37ffb1215f0bef49e216f0d71100c",
+  "pipeline_tools": {
+    "FusionReader.py": "3a90d0fe23e34790691c58d2600ad9a2c755810be2eb97f7f4221667ae133fcf",
+    "ReaderEvidence.py": "c4a71ee5f8e40e4129c9538e83f619205cab0bf8b8ee53ef3bedd6f47fa28cac",
+    "Corpus.py": "3df8bfda57c323cf0c2fc97bdb3066d7a3cd600b7534e917a88bf04274b7e6a4",
+    "Evidence.py": "cb76b9cc8c821cb9f93089410c7cbfd15926d8bef0111b8427dac5850926fd29"
+  },
+  "tool_sha256": "4ff39e1fda8158b735a691eaa101f5b21252604ead143631c24c85387b63472f",
+  "revision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
   "source_state": "exact overlay source pins; two explicit root-owned integration edits",
   "reader_source_count": 4896,
   "reader_source_sha256": "f6214ce9ff485598c3e7f1b967ac8ce3faa66195ce38635bed46f86716fd9baf",
@@ -11,8 +18,8 @@
       "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
       "strict": "admitted_exposed_control",
       "document": "HoleBaseline.DecodedDocument.json.xz",
-      "document_sha256": "3d827c6254bf327531396cb1737cafd54d9c4c2e711f286188dbfbb01b72074a",
-      "compressed_sha256": "02f4dd025cb8ffcf3039e402aa11896aa94a6876d198308262eff22ea48ab0f2",
+      "document_sha256": "9d24143f7d4ca9d903fba9f9067bed83f29abb322bfeb154146b1f96ec0b141a",
+      "compressed_sha256": "37a66afd4618645f25d7c16cb7251bcf5582089a183336fb978b4c853621144d",
       "repeat_exact": true,
       "native_comparisons": {
         "body_count": 1,
@@ -124,6 +131,5 @@
   "native_calls": 0,
   "unused_holdouts": 0,
   "completed_features": 0,
-  "confidence": "bounded implementation on previously exposed controls; generalization and whole-family acceptance remain unqualified",
-  "verification": "working source frozen by reader pins before first implementation commit"
+  "confidence": "bounded implementation on previously exposed controls; generalization and whole-family acceptance remain unqualified"
 }

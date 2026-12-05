@@ -1,0 +1,52 @@
+{
+  "source_code_revision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
+  "native_calls": 0,
+  "completed_features": 0,
+  "artifacts": [
+    {
+      "file": "Evidence/HoleBaseline.DecodedDocument.json.xz",
+      "bytes": 111152,
+      "sha256": "37a66afd4618645f25d7c16cb7251bcf5582089a183336fb978b4c853621144d"
+    },
+    {
+      "file": "Evidence/ProcessChecks.json",
+      "bytes": 1620,
+      "sha256": "a27cb10717e6a18a2fc828200f3764e8cbf0b77813a7a04d151a07d0e72bfc31"
+    },
+    {
+      "file": "Evidence/Report.json",
+      "bytes": 4259,
+      "sha256": "e84d109e1c897dcc194349ff77ad8118235c0d54776553e340428852a6998132"
+    },
+    {
+      "file": "IntegrationEdits.json",
+      "bytes": 4746,
+      "sha256": "aa149cfdb00ee5d9d17c9f802e1022cddc79337cd4e84ec11223190809ae5cac"
+    },
+    {
+      "file": "PreCommitChecks.json",
+      "bytes": 574,
+      "sha256": "65470866c345af73eeea213ca9a82fa7079ef18bf4b77510ee6c095de08979fe"
+    },
+    {
+      "file": "README.md",
+      "bytes": 4718,
+      "sha256": "2d33b308339a94d47b856084c9d22d13e2488a8a4e181c9c5f81cb16757f5bf4"
+    },
+    {
+      "file": "ReaderPins.json.xz",
+      "bytes": 198152,
+      "sha256": "6245b7fd2822a18939f75bb03131147cc13fd31fecafec7c10515ef3f9207886"
+    },
+    {
+      "file": "Register.json",
+      "bytes": 2315,
+      "sha256": "071cb58108a44fbc6ecaaa5838bdf82df80d5186fb9474fbe7e58dbcb7d3f97b"
+    },
+    {
+      "file": "ReplayStrict.py",
+      "bytes": 6763,
+      "sha256": "4ff39e1fda8158b735a691eaa101f5b21252604ead143631c24c85387b63472f"
+    }
+  ]
+}
