@@ -34,7 +34,8 @@ public sealed partial class SolidWorksCapture
     void ChamferProgram(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         CheckChamferProgram(Program);
-        var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        object PartObject=Document;
+        var Bodies=Array(((IPartDoc)PartObject).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         Check(Bodies.Length==1,"Chamfer seed must have exactly one solid body");
         Bodies[0].Name="SeedBody";
         var SeedProfile=Features(Document).Single(Found=>Found.Name=="SeedProfile");
@@ -44,9 +45,11 @@ public sealed partial class SolidWorksCapture
         Dimensions(SeedFeature).Single(Dimension=>Dimension.Name=="depth_mm").Name="seed_height_mm";
         var Edge=FilletSelection(Array(Bodies[0].GetEdges()).Cast<IEdge>(),MapValue(Program["seed"]));
         Document.ClearSelection2(true);
-        var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
+        object SelectionObject=Document.SelectionManager;
+        var Selection=((ISelectionMgr)SelectionObject).CreateSelectData();
         Selection.Mark=0;
-        Check(((IEntity)Edge).Select4(false,Selection),"Select unique semantic seed edge for chamfer");
+        object EdgeObject=Edge;
+        Check(((IEntity)EdgeObject).Select4(false,Selection),"Select unique semantic seed edge for chamfer");
         var Operation=MapValue(Program["operation"]);
         var Feature=Document.FeatureManager.InsertFeatureChamfer(0,AngleDistanceChamferType,
             Millimetres(Operation,"distance_mm"),Math.PI/4,0,0,0,0);

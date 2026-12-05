@@ -34,3 +34,10 @@ Planning outputs are regenerated from both owning task records.
 The historical 94 process checks and source0309 native observations remain bound to their recorded revisions.
 This integration runs no native application or unit test and claims no new native acceptance.
 Fresh current-head CI, configured approval and merge-queue acceptance remain required.
+
+The [integrated-head C# scan](https://github.com/TryUniCAD/Kit/actions/runs/47565366274/job/145816011286) reported three casts between unknown types in `ChamferProgram.cs`.
+[Artifact 15952226072](https://github.com/TryUniCAD/Kit/actions/runs/47565366274/artifacts/15952226072) retains the original SARIF and classifications.
+The required part, selection-manager and entity interface conversions now take explicitly declared `System.Object` values, matching the accepted fillet boundary.
+The casts, semantic edge choice and native API calls remain intact; no query, classification or gate is changed.
+The [existing interop extraction gotcha](../../../Gotchas/Research/Authoring/UnknownFilletInteropTypes.md) explains why removing required native casts would be incorrect.
+Fresh C# analysis and queue process coverage remain required for this repair.
