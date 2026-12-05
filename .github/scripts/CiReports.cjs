@@ -137,8 +137,34 @@ async function PullMergeRef(Github, Context) {
   const Current = (
     await Github.rest.pulls.get({ ...Context.repo, pull_number: Pull.number })
   ).data;
-  if (Current.head.sha === Pull.head.sha && Current.base.sha === Pull.base.sha)
-    Candidates.push(Current.merge_commit_sha);
+  if (
+    Current.state !== "open" ||
+    Current.head.sha !== Pull.head.sha ||
+    Current.base.ref !== Pull.base.ref ||
+    Current.base.repo.id !== Pull.base.repo.id
+  )
+    throw new Error("The PR target changed during merge verification");
+  const BaseSha = (
+    await Github.rest.git.getRef({
+      ...Context.repo,
+      ref: `heads/${Pull.base.ref}`,
+    })
+  ).data.object.sha;
+  if (!/^[0-9a-f]{40}$/.test(BaseSha ?? ""))
+    throw new Error("Invalid live PR base revision");
+  if (BaseSha !== Pull.base.sha) {
+    const Comparison = (
+      await Github.rest.repos.compareCommits({
+        ...Context.repo,
+        base: Pull.base.sha,
+        head: BaseSha,
+        per_page: 1,
+      })
+    ).data;
+    if (Comparison.merge_base_commit.sha !== Pull.base.sha)
+      throw new Error("The PR base history changed during merge verification");
+  }
+  Candidates.push(Current.merge_commit_sha);
   for (const Sha of new Set(Candidates)) {
     if (typeof Sha !== "string" || !/^[0-9a-f]{40}$/.test(Sha)) continue;
     let Commit;
@@ -152,9 +178,12 @@ async function PullMergeRef(Github, Context) {
     }
     if (
       Commit.parents.some((Parent) => Parent.sha === Pull.head.sha) &&
-      Commit.parents.some((Parent) => Parent.sha === Pull.base.sha)
-    )
+      Commit.parents.some((Parent) => Parent.sha === BaseSha) &&
+      Commit.parents.length === 2
+    ) {
+      Pull.base.sha = BaseSha;
       return Sha;
+    }
   }
   return null;
 }

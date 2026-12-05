@@ -309,6 +309,17 @@ kit run --root . fusion --directory /tmp/KitFusion --resume
 Resume from the same source revision. Kit reuses the original catalogue and worker settings.
 To retry a parked native job after its owner restores the application, add `--native-ready` to `--resume`.
 
+## Read recipe availability
+
+`AuthoringPlan.json` reports `authoring_mode_unselected` when a registered recipe belongs to another capture mode.
+Its `available_capture_modes` list identifies those existing reservations.
+`authoring_recipe_unavailable` remains the status for an entry without an executable route.
+Explicit case filters retain `not_selected` for omitted entries.
+
+The status does not authorize a mode change or start native work.
+Qualification and holdout cases retain their execution guards.
+These entries keep full catalogue coverage incomplete.
+See [reserved recipe modes](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) for the measured boundary.
 ## Keep the interfaces distinct
 
 ### Author new catalogue samples
@@ -597,3 +608,15 @@ The [rim-fillet pack](../../re/Fusion/RimFilletPack/README.md) separates source-
 Replay uses existing codecs without a CAD runtime. Native measurements remain revision-bound research evidence.
 
 Conversion refusal checks must follow the first applicable strict reader or writer boundary. A reader improvement can expose an existing feature-history, material or manager-context refusal without admitting conversion. Preserve exact diagnostics, input bytes and destination controls; see [native refusal compatibility](../Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md).
+
+## Bounded fillet recipe qualification
+
+The research `fillet-constant` builder is reserved for qualification mode.
+Its [validation contract](../Changes/Research/Catalogue/FilletValidationContracts.md) requires an object parameter map and exact finite seed and radius identity.
+Select it through an explicit `--authoring-cases` file with
+`--capture-mode qualification --authoring-grid baseline`. It accepts only the
+bounded circular symmetric XY block-edge contract; unsupported orientations,
+radii and curvature-continuous profile fail before native scheduling.
+See [the scoped contract](../../re/automation/Acceptance/CatalogueFillet/README.md)
+for the measured composed-source desktop scope and remaining limits. Compiler success does not admit
+this family into discovery or establish conversion acceptance.

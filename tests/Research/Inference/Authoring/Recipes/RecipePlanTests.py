@@ -25,7 +25,7 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
     Samples = [Entry["case"] for Entry in PlanValue["samples"].values()]
     Expected = {
         "discovery": {"P01", "P03", "P04"},
-        "qualification": {"P02"},
+        "qualification": {"P02", "fillet-constant"},
         "holdout": {"P05"},
     }[ModeValue]
     Prefix = {
@@ -39,6 +39,22 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
         if Entry["recipe"] in KLegacyCases:
             assert Entry["id"] == KLegacyCases[Entry["recipe"]]
     Features = PlanValue["features"]["solidworks"]
+    for RecipeKey, FeatureKey in KRecipeTargets.items():
+        if RecipeKey not in Expected:
+            assert Features[FeatureKey] == {
+                "status": "authoring_mode_unselected",
+                "available_capture_modes": [
+                    (
+                        "qualification"
+                        if RecipeKey == "fillet-constant"
+                        else (
+                            "discovery"
+                            if RecipeKey.startswith("extrude-")
+                            else "holdout"
+                        )
+                    )
+                ],
+            }
     assert (
         Features["family:extrude:surface-extrude"]["status"]
         == "authoring_recipe_unavailable"
@@ -47,9 +63,8 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
         Features["family:revolve:surface-revolve"]["status"]
         == "authoring_recipe_unavailable"
     )
-    assert (
-        Features["family:fillet:constant-radius-fillet"]["status"]
-        == "authoring_recipe_unavailable"
+    assert Features["family:fillet:constant-radius-fillet"]["status"] == (
+        "planned" if ModeValue == "qualification" else "authoring_mode_unselected"
     )
     Result = DecodeJson((TmpPath / "Run/CatalogueResult.json").read_bytes())
     assert Result["status"] == "prepared"

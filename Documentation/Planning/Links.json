@@ -2594,6 +2594,21 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477"
     },
     {
+      "Id": "PR491ConflictRepair",
+      "Name": "Integrate reserved recipe status planning with main",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root fix/pr491-merge-conflicts-20261205",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md",
+      "Branch": "codex/catalogue-semantic-clusters",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/491",
+      "Exit": "Reconstructed planning and current-head CI and configured review preserve the bounded recipe classification; all native requirements remain separate",
+      "Blocker": "Current-head verification pending; original implementation owner retained; native project synchronization unavailable without read:project"
+    },
+    {
       "Id": "SolidWorksDesktopReaderWriterBatch",
       "Name": "Batch native builds and fresh reopens",
       "Status": "active",
@@ -2613,6 +2628,7 @@
     },
     {
       "Id": "DecodingPrCodeql",
+      "Followup": "re/PrMergeBaseRepair20261205/Register.json",
       "Name": "Selective CodeQL scanning for decoding pull requests",
       "Status": "active",
       "Owner": "jdharcourt",
@@ -2625,7 +2641,7 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
       "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
       "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
-      "Blocker": "PR467 and child514 are merged; accepted main32d8c3821b75b0e9fafede72fca0f4ab6b4b735e contains replacement enforcement. All five analyses and five native uploads, PR CodeQL result and CI Agg passed for0f3038749f914fb4d9d446c1e364abf505513b73; managed setup readback is not-configured after authorized activation. PR466 merged into main as179d35c4111fa27165e63144b8d0612d97cccef6 after current-head approval and complete native queue acceptance. The accepted C#1.9.2 query repair awaits whole-workflow PR499 verification; failed-job retries retained the old successful selector output. Native project sync unavailable without read:project"
+      "Blocker": "Activation and PR466 merge history are preserved in Source. PR499 whole-workflow query-repair verification and native project sync remain pending; project access lacks read:project"
     }
   ],
   "Dependencies": {

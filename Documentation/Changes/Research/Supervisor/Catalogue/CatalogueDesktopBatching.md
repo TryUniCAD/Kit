@@ -42,3 +42,5 @@ Desktop capture runner configuration now sets its owned-process-group memory cei
 ## Stack maintenance
 
 The conflict repair integrates PR #468 at `b181a90394c8e73e124e8c7ae34ae5d25e7fd02f` into head `367e5f2000cc506ac3871aab7e569337c2f74e9e`. Generated planning views are rebuilt from both sources. The native phase handler catches ordinary exceptions; cancellation and process-exit exceptions propagate after the existing `finally` block cleans up owned processes. No native CAD acceptance rerun is claimed. Current-head CI, configured review and merge-group acceptance remain required.
+
+The main-retarget repair integrates accepted base `3dda0a44c5cda9dd731fa678c80cfecea1d98c85` into head `2a6a14f37e50657d94acbd2228f18306e6213619` without rewriting published history. Accepted PR #468 source and squash trees are identical. Its inherited changes remain on main; this PR preserves the catalogue scheduler delta alongside the current recipe guards and both task registers. Planning views are regenerated from canonical Git source bytes. No native sampling or local unit test was run; current-head CI, configured approval and merge-group acceptance remain required.
