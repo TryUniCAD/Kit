@@ -334,11 +334,13 @@ public sealed partial class SolidWorksCapture
             }
         }
     }
-    static void EmitOpenRecord(string directory, Func<string> serialize, Exception primary)
+    static void EmitOpenRecord(string directory, Func<string> serialize, Exception primary, Action closeOpened)
     {
         try { AppendOpenRecord(directory,serialize()); }
         catch(Exception telemetry) {
             if(primary!=null) throw new AggregateException("Open attempt and telemetry both failed",primary,telemetry);
+            try { if(closeOpened!=null) closeOpened(); }
+            catch(Exception cleanup) { throw new AggregateException("Open telemetry and document cleanup both failed",telemetry,cleanup); }
             throw;
         }
     }
@@ -382,7 +384,13 @@ public sealed partial class SolidWorksCapture
                 record["seconds"]=clock.Elapsed.TotalSeconds;
                 record["total_seconds"]=elapsed.Elapsed.TotalSeconds;
                 EmitOpenRecord(output,
-                    ()=>Json.Serialize(Row("file",Path.GetFullPath(path),"pid",app.GetProcessID(),"attempt",record))+"\n",operationFailure);
+                    ()=>Json.Serialize(Row("file",Path.GetFullPath(path),"pid",app.GetProcessID(),"attempt",record))+"\n",operationFailure,()=>{
+                        if(doc!=null) {
+                            Check(String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
+                                "Refuse telemetry cleanup of a different document "+path);
+                            Close(doc);
+                        }
+                    });
             }
             System.Threading.Thread.Sleep(1000);
         }
