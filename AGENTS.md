@@ -198,10 +198,12 @@ read its complete standards index and every applicable rule before coding.
   enforced protections. Other administrators require verified current GitHub
   `admin` permission.
 - An explicit merge request from a user with verified repository merge permission
-  authorizes an agent to enroll the selected PRs in the queue or enable auto-merge
-  after every applicable pre-enrollment check, configured review, and conflict
-  check passes. Merge only after every applicable merge-queue acceptance gate
-  passes. Verify the requester's GitHub identity and
+  authorizes an agent to enroll the selected PRs in the queue, enable auto-merge,
+  or merge them. Before queue enrollment or enabling auto-merge, every applicable
+  pre-enrollment check, configured review, and conflict check must pass. Merge
+  only after every applicable check, configured review, and conflict check passes,
+  including merge-queue acceptance where the destination requires a queue.
+  Verify the requester's GitHub identity and
   current base-repository permission. GitHub roles `write`, `maintain`, and `admin`
   qualify, subject to live branch rules. Verify effective merge capability for
   custom roles. This rule takes precedence over administrator-only merge
