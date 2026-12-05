@@ -63,7 +63,9 @@
     "ScopedPlanningChecks": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/ProcessChecks.json",
     "ScopedPreservedLimits": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/PreservedLimits.json",
     "CodeqlFollowup": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/CodeqlRepair.json",
-    "CodeqlSourcePins": "re/ReviewerSourceCompleteness20261205/CodeqlSourcePins.json"
+    "CodeqlSourcePins": "re/ReviewerSourceCompleteness20261205/CodeqlSourcePins.json",
+    "FinalDelivery": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/Checks.json",
+    "FinalSourcePins": "re/ReviewerSourceCompleteness20261205/FinalSourcePins.json"
   },
   "Unfinished": [
     "Protected runtime deployment and configured review of selected scoped-code/complete-planning contract",
@@ -71,8 +73,8 @@
     "Actual semantic/native qualification of decoding deliveries remains separate"
   ],
   "CompletedFeatures": 0,
-  "SourceRevision": "d9259d90a158a8930e64fe6caaea15fda02246c8",
-  "Verification": "63 process cases pass at2833 plus3 targeted boundary cases32.49s atd925 security followup;10021 collection and17-file static checks remain bound to2833;209 latest source pins; actual new-head CI/review pending",
+  "SourceRevision": "45bdeaa283b36ebf806fbac537392f83a7215f0f",
+  "Verification": "Final fresh-main CheckScoped including real rename refusal passed25.55s; actual trusted179d before/after rebuild matched11outputs/22comparisons; prior63-case/3-security-case proofs retain original revisions;210 current pins; current-head CI and configured review pending",
   "Handoff": "Root owns private board synchronization, stack and queue orchestration; this task repairs only PR516 under the latest scoped code and complete planning contract",
   "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
   "ConfiguredReviewRequests": 3
