@@ -138,3 +138,15 @@ Observed 2026-12-04; contacts are PR authors, not inferred owners. Refresh live 
 | [#464](https://github.com/TryUniCAD/Kit/pull/464) | fix(solidworks): preserve typed readback after native saved edits | Stephen316 | codex/solidworks-saved-edit-fix-20261203 → main |
 | [#465](https://github.com/TryUniCAD/Kit/pull/465) | chore(research): verify merged decoder against 79-part baseline | jdharcourt | feat/offline-merged-decoder-replay-20261204 → main |
 | [#466](https://github.com/TryUniCAD/Kit/pull/466) | feat(research): batch SOLIDWORKS builds and fresh saved-edit checks on one desktop | Stephen316 | codex/solidworks-reader-writer-batching → main |
+| [#467](https://github.com/TryUniCAD/Kit/pull/467) | feat(ci): use lightweight queue acceptance for decoding research | jdharcourt | feat/decoding-research-ci-20261204 → main |
+| [#468](https://github.com/TryUniCAD/Kit/pull/468) | feat: run continuous SOLIDWORKS catalogue chunks through kit run | Stephen316 | codex/solidworks-run-batch → codex/solidworks-reader-writer-batching (stack parent #466) |
+| [#469](https://github.com/TryUniCAD/Kit/pull/469) | fix(solidworks): preserve midplane extrusion intent | Stephen316 | codex/solidworks-catalogue-gap-repair → main |
+| [#470](https://github.com/TryUniCAD/Kit/pull/470) | feat: measure generated keyword native inventory | Stephen316 | codex/native-inventory-mismatch → main |
+| [#471](https://github.com/TryUniCAD/Kit/pull/471) | fix(research): bind catalogue native source evidence | Stephen316 | codex/native-capture-evidence-binding → main |
+| [#472](https://github.com/TryUniCAD/Kit/pull/472) | fix(solidworks): consume selected primary extrusion dimension | Stephen316 | codex/native-depth-mismatch → main |
+| [#473](https://github.com/TryUniCAD/Kit/pull/473) | fix(research): enable native defaults for modern solidworks programmes | Stephen316 | codex/explicit-root-run-defaults → codex/solidworks-run-batch (stack parent #468) |
+| [#474](https://github.com/TryUniCAD/Kit/pull/474) | feat(research): schedule retained catalogue native groups | Stephen316 | codex/catalogue-native-batching → codex/solidworks-run-batch (stack parent #468) |
+| [#475](https://github.com/TryUniCAD/Kit/pull/475) | fix: retry failed catalogue groups without replaying successful captures | Stephen316 | codex/catalogue-group-recovery → codex/catalogue-native-batching (stack parent #474) |
+| [#476](https://github.com/TryUniCAD/Kit/pull/476) | Decode measured SolidWorks and Fusion feature semantics with native evidence | jdharcourt | feat/cad-semantic-decoding-20261204 → main |
+| [#477](https://github.com/TryUniCAD/Kit/pull/477) | Repair owned CAD capture and controller recovery with PC compile evidence | jdharcourt | feat/cad-capture-controller-20261204 → main |
+| [#478](https://github.com/TryUniCAD/Kit/pull/478) | fix: preserve solidworks phase failure diagnostics | Stephen316 | codex/catalogue-failure-diagnostics → codex/catalogue-native-batching (stack parent #474) |

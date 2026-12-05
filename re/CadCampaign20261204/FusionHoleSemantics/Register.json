@@ -1,0 +1,42 @@
+{
+  "accepted_conversion_features": 0,
+  "accepted_reader_revision": "501af185c4a3a3d8ab0086caa4307baf06a88760",
+  "central_project_sync": "root owns synchronization",
+  "completed_features": 0,
+  "dependencies": [
+    "source-pinned native phase A/B capture at57e6d88",
+    "unchanged root axial geometry proof"
+  ],
+  "evidence": {
+    "pins": "Evidence/SourcePins.json",
+    "process": "Evidence/ProcessChecks.json",
+    "report": "Evidence/Report.json"
+  },
+  "exit_condition": "source-bound native hole parameter/pose/support/operation controls and dependencies mapped with explicit unknown/refusal domains; no full feature acceptance claim",
+  "native_calls": 0,
+  "native_resource": "none; root owns Fusion oracle",
+  "open_requirements": [
+    "full source seed/auxiliary graph projection",
+    "generic direction and hole option controls",
+    "same-family holdouts",
+    "production neutral feature/adapter integration",
+    "generative native conversion acceptance"
+  ],
+  "owner": "/root/sw_semantic_correlate",
+  "parent": "CadCampaign20261204",
+  "phase": "checking_semantic_evidence",
+  "production_ownership": [],
+  "production_proposal": "ProductionProposal.md",
+  "reader_source_custody_sha256": "c12f7a330598a15535205bf731d4517a04fcdfa46893a31b6cfbc831ae4016c1",
+  "report_sha256": "b272db0121e90244fd4eb64c0a612bf4902831111f7e60520fd8d32bdfdb3a38",
+  "research_exit": "bounded three-file correlation and integrity checks passed; root review pending",
+  "runner": "OpenAI",
+  "scope": [
+    "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+    "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+    "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d"
+  ],
+  "source_pins_sha256": "4136260fc01305a47b805b8a5ec5747720e60922507011bd0c9db766a822ab63",
+  "status": "InProgress",
+  "task_id": "CadCampaignFusionHoleSemantics"
+}

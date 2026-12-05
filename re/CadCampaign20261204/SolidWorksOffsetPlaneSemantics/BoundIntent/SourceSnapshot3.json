@@ -1,0 +1,8 @@
+{
+  "archive_bytes": 2843577,
+  "archive_sha256": "0037407e0f600bae6bfe3313536f718c7823e23fdee142cf6b4d59cbce0c290b",
+  "base_revision": "9f82ccebe06b63aab813f9bb371ae489768bec52",
+  "overlays": 19,
+  "pins_sha256": "4cd409b103313d680e3b673266cf055a1773ef44d9a49b3bd8063aea22111d85",
+  "source_files": 4842
+}

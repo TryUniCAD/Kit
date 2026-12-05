@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "candidate_source_pins_sha256": "cc05c1ea1f0c910304f3a635804428804d8a615a113a89e9f9e6ce552325338f",
+  "owned_source_files": 5,
+  "frozen_files_checked_unchanged": 4812,
+  "black": "passed5",
+  "steering": "passed5 after declaration split; prior67line SPL001 retained as superseded candidate",
+  "mypy": "Success: no issues found in5source files",
+  "pyright": "0errors0warnings0informations",
+  "pyright_existing_unrecognized_config_notices": 3,
+  "normal_suite": {
+    "frozen_sdk": "/private/tmp/KitOffsetGrammarSource5_20261204",
+    "source_import_path_asserted": true,
+    "passes": 391,
+    "existing_optional_corpus_skips": 54,
+    "seconds": 63.11,
+    "exec_session_id": 52580,
+    "modules": [
+      "tests/Interchange/Document/ThinModelTests.py",
+      "tests/Convert/Geometry/ThinExtrudeTests.py",
+      "tests/Convert/Solidworks/Core",
+      "tests/Convert/Solidworks/SketchDimensionRecords",
+      "tests/Convert/Integration/Solidworks",
+      "tests/Convert/Geometry/BrepCarriers/SolidworksCarrierTests.py"
+    ]
+  },
+  "pc_production_integration": {
+    "result": "passed",
+    "fresh_processes": 18,
+    "original_archives": 3,
+    "public_mode_comparisons": 6,
+    "public_json_byte_identical": true,
+    "graph_repeats_match_frozen_research": 3,
+    "wrong_parent_guard_refusals": 3,
+    "wrong_parsed_version_refusals": 3,
+    "cold_context_refusals": 3,
+    "native_scalar_agreements": 3,
+    "native_scalar_metres": [
+      0.015,
+      0.018000000000000002,
+      0.015
+    ],
+    "native_api_driven_state": 2,
+    "source_pins_unchanged": 4812,
+    "writer_target_outputs": 0,
+    "raw_and_full_document_egress": false,
+    "report_sha256": "2ce12b7928274b80f5df9c009096f01b0d5e1e84005f249afd55d4437155b3e3",
+    "private_report_sha256": "eb2bb1d54b8973b32d07c65c4d7186ff0e8fedc85e6d7799c2fdae9efb4a5396",
+    "semantic_opaque_counter_available": false
+  },
+  "private_corpus_ci_availability": "not established; no optional bypass or new lane",
+  "native_calls": 0,
+  "fully_decoded_features": 0
+}

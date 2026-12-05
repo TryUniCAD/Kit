@@ -35,6 +35,8 @@ class FixtureProcess:
         )
         Program = {
             "rpc": "raise SystemExit(71)",
+            "busy": "raise SystemExit(73)",
+            "fault": "raise SystemExit(19)",
             "shutdown": "raise SystemExit(72)",
             "hung": "import time; time.sleep(120)",
             "ok": "raise SystemExit(0)",

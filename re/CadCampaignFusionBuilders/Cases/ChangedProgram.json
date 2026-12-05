@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "fusion",
+      "feature": "api:adsk.fusion.HoleFeature",
+      "options": {
+        "program": {
+          "schema": 1,
+          "parameters": {
+            "diameter_mm": 1
+          }
+        }
+      }
+    }
+  ]
+}

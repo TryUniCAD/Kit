@@ -6,9 +6,6 @@ function Start-OwnedSolid {
     $Total = [Diagnostics.Stopwatch]::StartNew()
     try {
         for ($Attempt = 1; $Attempt -le 3; $Attempt++) {
-            if (Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue) {
-                throw 'Preserve the existing SOLIDWORKS session and use an idle native host.'
-            }
             $Native = $null
             $Created = $null
             $Record = [ordered]@{ attempt = $Attempt; ready = $false }
@@ -21,7 +18,7 @@ function Start-OwnedSolid {
                 [IO.Directory]::CreateDirectory($Destination) | Out-Null
                 [IO.File]::AppendAllText((Join-Path $Destination ($Phase + '-startup.jsonl')),
                     (($Record | ConvertTo-Json -Compress) + [Environment]::NewLine), [Text.UTF8Encoding]::new($false))
-                if (@(Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue).Count -ne 1) {
+                if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $Created) {
                     throw 'The application identity changed before authoring.'
                 }
                 [SolidOwner]::CheckReady($Native, $Executable.FullName)
