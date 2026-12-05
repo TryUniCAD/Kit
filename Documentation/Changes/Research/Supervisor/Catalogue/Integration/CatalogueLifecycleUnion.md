@@ -1,6 +1,6 @@
 # Catalogue lifecycle and recovery integration
 
-The catalogue scheduler, retries, checkpoints and oracle admission previously lived on separate stacked branches. This integration combines their bounded source changes on accepted main without rewriting or closing the original PRs.
+The catalogue scheduler, retries, checkpoints and oracle admission previously lived on separate stacked branches. [PR #529](https://github.com/TryUniCAD/Kit/pull/529) combines their bounded source changes on accepted main without rewriting published history. An original PR may close as superseded only after its selected scope is verified in this published replacement. Its branch, worktree and source evidence remain intact.
 
 ## Included scope
 
