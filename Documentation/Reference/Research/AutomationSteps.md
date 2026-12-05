@@ -1759,7 +1759,7 @@ Status: active. Owner: Codex catalogue phase-coordination agent on `codex/catalo
 
 ## A08-CATALOGUE-COMMIT-EXPERIMENT
 
-Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/CatalogueLearnedCommitExperiment.md).
+Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md).
 
 
 ### A08-ProgrammeRecoveryComposition
@@ -1772,3 +1772,13 @@ Delivery: separate research candidate, with each implementation retained in its 
 Exit: unchanged SDK/CLI and checkpoint behavior, canonical sealed-reader replay, source invalidation and real process proof on the composed revision.
 A fresh native plan and independent native acceptance remain required before broader qualification.
 [Composition entry](../../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md).
+
+### A08c-FilletQualification
+
+Owner: Codex `/root/resume_native` on `codex/programme-fillet-qualification`.
+Status: active isolated composition; native qualification pending.
+Scope: narrow composition of recovery candidate45 and PR492's constant-radius fillet builder, followed by four fresh qualification cases only.
+Dependencies: PR482, PR488, PR489, PR490, PR492, the proven recovery candidate, the written fillet/block recipe and the exclusive licensed oracle.
+Delivery: separate normal PR pending frozen source and process/native receipts; no merge authorization.
+Exit: clean source-bound composition, unchanged shared recovery behavior, compiler/selector boundary proof, exact four-case input and host pins, controlled edit/fresh reopen/readback evidence and current-revision CI/configured review. Discovery promotion and broader CAD acceptance remain unfinished.
+[Composition entry](../../Changes/Research/Catalogue/FilletQualificationComposition.md).

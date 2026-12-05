@@ -8,6 +8,9 @@
 
 # distinct overrides exercise every registered primitive without treating defaults as independent acceptance evidence
 KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
+    ("fillet-constant", {"radius_mm": 0.5}),
+    ("fillet-constant", {"radius_mm": 2.5}),
+    ("fillet-constant", {"radius_mm": 5}),
     ("extrude-two-direction", {"depth1_mm": 13, "depth2_mm": 7}),
     ("extrude-midplane", {"depth_mm": 16}),
     ("extrude-offset-start", {"offset_mm": -7, "depth_mm": 12}),

@@ -94,7 +94,7 @@ Consequently, the receipt reports byte accounting as unavailable and never claim
 
 Retained native bytes are research evidence and can contain the source design.
 They are not portable design semantics or an authorized writer template.
-See [the replay-evidence gotcha](../../Gotchas/Research/ReaderReplayIsNotPortableSemantics.md).
+See [the replay-evidence gotcha](../../Gotchas/Research/Readers/Qualification/ReaderReplayIsNotPortableSemantics.md).
 
 ## If the command fails
 

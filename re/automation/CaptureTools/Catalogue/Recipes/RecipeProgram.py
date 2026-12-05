@@ -15,7 +15,9 @@ def RecipeProgram(CaseValue, Descriptor):
         "support": "plane",
         "origin_mm": [0.0, 0.0, 0.0],
     }
-    if Profile["kind"] == "rectangle":
+    if Descriptor["operation"] == "fillet":
+        Profile.update(width_mm=40.0, height_mm=20.0)
+    elif Profile["kind"] == "rectangle":
         Profile.update(
             width_mm=Parameters["width_mm"], height_mm=Parameters["height_mm"]
         )
@@ -75,6 +77,13 @@ def RecipeProgram(CaseValue, Descriptor):
         "angle2_deg": Parameters.get("angle2_deg", 0.0),
         "thin": Thin,
     }
+    if Descriptor["operation"] == "fillet":
+        Operation.update(
+            radius_mm=Parameters["radius_mm"],
+            profile="circular",
+            tangent_propagation=Options["variant"] != "tangent-chain-off",
+            selector={"kind": "seed_max_uv_vertical", "seed_owner": "SeedFeature"},
+        )
     Bindings = {
         ParamName: {"owner": Owner, "field": Field}
         for ParamName, (Owner, Field) in Descriptor["native_fields"].items()

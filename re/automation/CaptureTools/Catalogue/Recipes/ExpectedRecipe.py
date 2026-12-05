@@ -10,6 +10,7 @@ from itertools import product
 
 from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
 from CaptureTools.Catalogue.Recipes.ExpectedExtrude import ExpectedExtrude
+from CaptureTools.Catalogue.Recipes.ExpectedFillet import ExpectedFillet
 from CaptureTools.Catalogue.Recipes.ExpectedRevolve import ExpectedRevolve
 
 # an explicit right handed basis separates source sketch coordinates from vendor plane names
@@ -26,7 +27,9 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
-    if Operation["kind"] == "revolve":
+    if Operation["kind"] == "fillet":
+        Expected = ExpectedFillet(Program)
+    elif Operation["kind"] == "revolve":
         Expected = ExpectedRevolve(Program)
     else:
         Expected = ExpectedExtrude(Program, Options["direction"])

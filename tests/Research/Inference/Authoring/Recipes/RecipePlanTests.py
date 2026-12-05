@@ -25,7 +25,7 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
     Samples = [Entry["case"] for Entry in PlanValue["samples"].values()]
     Expected = {
         "discovery": {"P01", "P03", "P04"},
-        "qualification": {"P02"},
+        "qualification": {"P02", "fillet-constant"},
         "holdout": {"P05"},
     }[ModeValue]
     Prefix = {
@@ -47,9 +47,8 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
         Features["family:revolve:surface-revolve"]["status"]
         == "authoring_recipe_unavailable"
     )
-    assert (
-        Features["family:fillet:constant-radius-fillet"]["status"]
-        == "authoring_recipe_unavailable"
+    assert Features["family:fillet:constant-radius-fillet"]["status"] == (
+        "planned" if ModeValue == "qualification" else "authoring_recipe_unavailable"
     )
     Result = DecodeJson((TmpPath / "Run/CatalogueResult.json").read_bytes())
     assert Result["status"] == "prepared"
