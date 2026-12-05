@@ -1,0 +1,87 @@
+{
+  "all_six_bound": false,
+  "full_document_json_egress": false,
+  "fully_decoded_features": 0,
+  "inspector_sha256": "3a43769eeb290ec45c716f9773b7f316b94e1168a2e7914587dedc1e195676bc",
+  "native_calls": 0,
+  "private_report_sha256": "4f0091d1f0c195cf81af82dabe8a96d44870344a0edaf9f095c750bda03993ca",
+  "raw_cad_egress": false,
+  "results": [
+    {
+      "bound_count": 0,
+      "case": "A.SLDPRT",
+      "include_brep": false,
+      "original_sha256": "74b6c008d945db24c6e299cc1412ccf16ac14774bc999d9f6735070d1d3efffe",
+      "public_sha256": "23eb5fa18900204b985f6ab18075a91b7675b565ffe1a0aee5c70958015daca8",
+      "refusal_diagnostic_count": 0,
+      "refusal_sha256": [],
+      "repeat_and_roundtrip": true,
+      "source_intent_verified": false,
+      "success": true
+    },
+    {
+      "bound_count": 0,
+      "case": "A.SLDPRT",
+      "include_brep": true,
+      "original_sha256": "74b6c008d945db24c6e299cc1412ccf16ac14774bc999d9f6735070d1d3efffe",
+      "public_sha256": "bf1b4c33d6e2e8dc21dc4fb04f8bccdbaeba52eb200c69049f1dc0c885292c89",
+      "refusal_diagnostic_count": 0,
+      "refusal_sha256": [],
+      "repeat_and_roundtrip": true,
+      "source_intent_verified": false,
+      "success": true
+    },
+    {
+      "bound_count": 0,
+      "case": "E.SLDPRT",
+      "include_brep": false,
+      "original_sha256": "2847dd23847bdc22fb7f9c0a33e00f60bae5921ea81303dd0e0665f709733c66",
+      "public_sha256": "62a5a521ec77cbfbb41ed461920b3d4a1c85464e434dc9c658660b8632b644b5",
+      "refusal_diagnostic_count": 0,
+      "refusal_sha256": [],
+      "repeat_and_roundtrip": true,
+      "source_intent_verified": false,
+      "success": true
+    },
+    {
+      "bound_count": 0,
+      "case": "E.SLDPRT",
+      "include_brep": true,
+      "original_sha256": "2847dd23847bdc22fb7f9c0a33e00f60bae5921ea81303dd0e0665f709733c66",
+      "public_sha256": "2c84d54beb17413eb109cd25e62cb57bbea45a8c66f8ed9d43efc890bda139cf",
+      "refusal_diagnostic_count": 0,
+      "refusal_sha256": [],
+      "repeat_and_roundtrip": true,
+      "source_intent_verified": false,
+      "success": true
+    },
+    {
+      "bound_count": 0,
+      "case": "B.SLDPRT",
+      "include_brep": false,
+      "original_sha256": "85f9c5e5559e6300705f028f0a926befac2671a5b8c0f715c5784e26ef57cf83",
+      "public_sha256": "924152de1d132acb7df2bea95aa59b84ee4c05a7f76512241d9ef3d41217e6c5",
+      "refusal_diagnostic_count": 0,
+      "refusal_sha256": [],
+      "repeat_and_roundtrip": true,
+      "source_intent_verified": false,
+      "success": true
+    },
+    {
+      "bound_count": 0,
+      "case": "B.SLDPRT",
+      "include_brep": true,
+      "original_sha256": "85f9c5e5559e6300705f028f0a926befac2671a5b8c0f715c5784e26ef57cf83",
+      "public_sha256": "28da65688187298c5615fbb6888333289ab02d8904246b8d4d82fe9d35631ca6",
+      "refusal_diagnostic_count": 0,
+      "refusal_sha256": [],
+      "repeat_and_roundtrip": true,
+      "source_intent_verified": false,
+      "success": true
+    }
+  ],
+  "schema_version": 1,
+  "source_files": 4842,
+  "source_pins_sha256": "6ecd17f6d89bf586a382dadc58745fe8e7a31675df056d0c1b9f1048aa17e267",
+  "source_unchanged": true
+}

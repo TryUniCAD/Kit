@@ -52,6 +52,7 @@ public sealed partial class SolidWorksCapture
                 var SketchRow=MapValue(Sketch.GetSketchRegionCount()>0?DescribeSketch(Document,Feature,Sketch):OpenSketchRead(Feature,Sketch));
                 SketchRow["contours"]=ProfileContours(Sketch);
                 SketchRow["normal_world"]=ProgramNormal(Sketch);
+                if(Sketch.GetSketchRegionCount()>0) SketchRow["profile_topology"]=ProfileTopologyRead(Sketch);
                 Sketches.Add(SketchRow);
             }
         }
@@ -71,10 +72,14 @@ public sealed partial class SolidWorksCapture
     static object ExtrudeReading(IModelDoc2 Document,IExtrudeFeatureData2 Extrude)
     {
         object Reference=null;
+        object SelectedProfiles=null;
         int ReferenceType=0;
         if(Extrude.GetEndCondition(true)==4) {
             Check(Extrude.AccessSelections(Document,null),"Access native extrusion references");
-            try { Reference=Extrude.GetEndConditionReference(true,out ReferenceType); }
+            try {
+                Reference=Extrude.GetEndConditionReference(true,out ReferenceType);
+                SelectedProfiles=SelectedProfileRead(Extrude);
+            }
             finally { Extrude.ReleaseSelectionAccess(); }
         }
         var Feature=Reference as IFeature;
@@ -83,6 +88,7 @@ public sealed partial class SolidWorksCapture
             "both_directions",Extrude.BothDirections,"from_type",Extrude.FromType,"offset_m",Extrude.FromOffsetDistance,
             "offset_reverse",Extrude.FromOffsetReverse,"thin",Extrude.IsThinFeature(),"thin_type",Extrude.ThinWallType,
             "thickness1_m",Extrude.GetWallThickness(true),"thickness2_m",Extrude.GetWallThickness(false),"merge",Extrude.Merge,
-            "end_reference_type",ReferenceType,"end_reference_name",Feature==null?null:Feature.Name);
+            "end_reference_type",ReferenceType,"end_reference_name",Feature==null?null:Feature.Name,
+            "selected_profile_topology",SelectedProfiles);
     }
 }

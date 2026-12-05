@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "accepted_source_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "production_pins": {
+    "src/convert/adapters/solidworks/Core/Adapter.py": "994a633141b23bfb2e4bb9ce6a3348566f208dc3b4d605be00bf0f952e201a1f",
+    "src/convert/adapters/solidworks/Core/BindBossDims.py": "a23d07a12203cd50aa069cf3a61dd6f7351eb997183dd5b8c5aa98743ad0a0e2",
+    "src/convert/adapters/solidworks/Core/BossProjection.py": "a9c260ef9c906adc944895fa788a2e377f93dd7561376b637cba3c8aab15a8d5",
+    "src/convert/adapters/solidworks/Core/Native.py": "cea7a3eb8d7333b6cafbeaeaa9313329ac4c57f7c7285a49c7b6f06bc5275b53",
+    "src/convert/adapters/solidworks/Resolved/BossEnd.py": "2d2e291c5cbb6ce16ef66e32b37d8268c631e7198f637f126c1a42ead066e1f6",
+    "src/convert/adapters/solidworks/Resolved/BossEntry.py": "540ffb6533e9784cf1ef1e9bbc9ef2da53d5780da5f931d3ba7109169c5bfe85",
+    "src/convert/adapters/solidworks/Resolved/ProfilePlane.py": "fc3d55f601df2ee205a606fc72bfd784243ca3d894139092c65d679b62fae3bb",
+    "src/convert/adapters/solidworks/Resolved/ReadBossStart.py": "edb23764a9c05ee2742dd4dd165f009a61db8178de207083de73f952a0d17935"
+  },
+  "independent_root_report_sha256": "ca623a59664e76422f65dee53eb5e3984248777d5a77d869e28f6475f98024f9",
+  "independent_root_archives": 268,
+  "repaired_intent_archives": 120,
+  "completed_features": 0,
+  "raw_native_archives_published": false,
+  "native_output_acceptance": "not_established"
+}

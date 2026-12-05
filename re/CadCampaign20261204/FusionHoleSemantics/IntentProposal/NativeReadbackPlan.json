@@ -1,0 +1,89 @@
+{
+  "arguments": {
+    "application": "root-injected SDK application from exact freshly owned Fusion PID",
+    "input_directory": "directory containing only the three named exact immutable existing Hole files; no edits to originals",
+    "output_directory": "new unused absolute directory outside source_root and input_directory",
+    "process": "root-verified exact pid+creation envelope; module requires pid==os.getpid() and positive start_unix_seconds",
+    "source_root": "canonical57e6d88 helper checkout with all four exact PINS; wrapper verifies actual Git revision"
+  },
+  "completed_features": 0,
+  "entry": "run_capture(application, output_directory, source_root, input_directory, process)",
+  "errors": [
+    "type name",
+    "stage name",
+    "message SHA-256",
+    "message byte length"
+  ],
+  "expected_application_build": "2706.1.17; root must revalidate exact executable/build before dispatch",
+  "expected_helper_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+  "field_whitelist": [
+    "input basename/hash",
+    "helper and script pins",
+    "application build",
+    "owned PID/creation time",
+    "timeline index/original/current/restored marker",
+    "exact PointHolePositionDefinition/Point3D/BRepVertex/BRepFace class names",
+    "actual definition point internal cm",
+    "actual planar-entity origin/parametric normal/evaluator outward normal/face reversal",
+    "actual hole position/direction/default-direction/type/tap/parametric/suppression/health/extent class",
+    "diameter/depth/tip model parameter names/units/expressions/values",
+    "before-hole participant count and support-to-participant/source/end-face identity booleans",
+    "complete four linear pre-feature support-edge endpoint coordinates",
+    "whitelisted numeric/health canonical control observations",
+    "typed hashed errors and source preservation facts"
+  ],
+  "inputs": {
+    "HoleBaseline.f3d": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+    "HoleSimpleEditDiameterMm.f3d": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+    "HoleSimpleEditHoleDepthMm.f3d": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68"
+  },
+  "native_dispatch_performed_by_child": false,
+  "no_raw_error_or_traceback_text": true,
+  "outputs": [
+    "HoleGetterReport.json",
+    "HoleGetterReceipt.json"
+  ],
+  "parent_wrapper_required": [
+    "exclusive Fusion resource ownership",
+    "fresh launched exact PID, creation time, executable identity and actor/session verified through supported desktop wrapper",
+    "zero open documents before probe",
+    "script bytes verified against this hash",
+    "exact immutable input source hashes copied without repurposing previous outputs",
+    "no unrelated process/session modifications",
+    "report/receipt returned and independently verified; source/input/control preserved"
+  ],
+  "raw_CAD_exports": 0,
+  "schema": 1,
+  "script": "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/ProbeHoleGetters.py",
+  "script_sha256": "0210d4a7eb4f64bdbb9ad780a457ce2d6ef17290803c8a4ce0194806c8160566",
+  "source_pins": {
+    "re/automation/CaptureTools/Catalogue/Fusion/VerifyReport.py": "39965c05a906f111fcceb8b32d281a146827ebf6195077e938faa057b78886be",
+    "re/automation/PairedCaptures/FusionBindings.py": "bac7b4426fba087cce738e816871b9419c4adecad6c88c9470d9a6d4b0f3e3d9",
+    "re/automation/PairedCaptures/FusionCapture.py": "afb47d9939aad5892c770ba127e50633cc78349a815849121a8ae66533a3771e",
+    "re/automation/PairedCaptures/FusionFreshProcess.py": "4238a34afd4812a708281fd6865d62d24bc0a3a357595aeeee1eda3feaedcc87"
+  },
+  "stages": [
+    "healthy_control_before: unchanged canonical helper and VerifyControls expectations",
+    "each of three immutable inputs: complete end marker definition/point/support/type and existing pose/control corroboration",
+    "each input: marker immediately before Hole for participantBodies and source-body/end-face identity; fresh same_entity resolution in same document only",
+    "finally restore exact prior marker even on failure; reread end pose and definition; close only imported document without saving",
+    "healthy_control_after plus canonical VerifyControls; complete source roster, imported helper, script and input preservation"
+  ],
+  "status": "proposed_only_root_review_and_dispatch_required",
+  "strict_decode_qualified": false,
+  "task_id": "CadCampaignFusionHoleIntentProposal",
+  "token_policy": "only pinned same_entity helper resolves tokens within same design at same timeline marker; no token strings or tempIds published or compared across files",
+  "vendor_mutations_forbidden": [
+    "parameter or definition setters",
+    "save/saveAs",
+    "archive export",
+    "document renaming",
+    "geometry editing",
+    "component insertion",
+    "closing documents not owned by probe"
+  ],
+  "vendor_mutations_permitted": [
+    "timelineObject.rollTo(True) and restoring original timeline.markerPosition only",
+    "normal recomputation of unchanged healthy controls through unchanged pinned helper"
+  ]
+}

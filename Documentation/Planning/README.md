@@ -68,6 +68,9 @@ head/base and evidence before relying on any such row. No new CAD acceptance is 
 2. Claim a bounded task in its owning register. Record task ID, owner, exact scope,
    dependencies, branch, delivery PR, external resource and observable exit condition.
    Use the existing controller's exclusive native-host leases; this chart is not a lock.
+   Keep task claims concise and link the complete owning register through `Source`.
+   Use `Details` for preserved supplemental history outside `Links.json`.
+   Read both records before treating a scope as available.
 3. Add an explicit `ScopeLinks` entry for each relevant catalogue scope. Use the IDs
    printed in the feature index. Link the owning task; never move ownership merely
    by editing this file. Parent edges belong in `Dependencies`; detailed child and

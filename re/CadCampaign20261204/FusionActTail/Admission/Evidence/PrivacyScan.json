@@ -1,0 +1,8 @@
+{
+  "facts_sha256": "90ae8365361d826a4af6cbafa68e5f6df6d5a3126e1dc9f5c4c8f57696b83bda",
+  "passed": true,
+  "patterns": "user-home paths, native entity tokens, authorization/private-key material and raw ZIP/CAD magic",
+  "raw_reports_or_CAD_copied": false,
+  "scanned_artifact": "AdmissionFacts.json",
+  "schema": 1
+}

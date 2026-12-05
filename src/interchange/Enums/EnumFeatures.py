@@ -1,8 +1,9 @@
 from interchange.Enums.EnumBase import WireEnum
+from interchange.Enums.FeatAliases import BindFeatMut, FeatAliases
 
 
 # feature categories provide exhaustive portable dispatch without erasing native extensions
-class FeatureKind(WireEnum):
+class FeatureKind(FeatAliases, WireEnum):
     EXTRUSION = "extrusion"
     REVOLUTION = "revolution"
     SWEEP = "sweep"
@@ -16,6 +17,7 @@ class FeatureKind(WireEnum):
     PATTERN = "pattern"
     MIRROR = "mirror"
     SCALE = "scale"
+    MOVE = "move"
     OFFSET = "offset"
     PRIMITIVE = "primitive"
     SURFACE = "surface"
@@ -25,28 +27,9 @@ class FeatureKind(WireEnum):
     IMPORTED = "imported"
     REFERENCE = "reference"
     NATIVE = "native"
-    KExtrusion = "extrusion"
-    KRevolution = "revolution"
-    KSweep = "sweep"
-    KLoft = "loft"
-    KHole = "hole"
-    KHelix = "helix"
-    KFillet = "fillet"
-    KChamfer = "chamfer"
-    KShell = "shell"
-    KDraft = "draft"
-    KPattern = "pattern"
-    KMirror = "mirror"
-    KScale = "scale"
-    KOffset = "offset"
-    KPrimitive = "primitive"
-    KSurface = "surface"
-    KRefine = "refine"
-    KReverse = "reverse"
-    KBoolean = "boolean"
-    KImported = "imported"
-    KReference = "reference"
-    KNative = "native"
+
+
+BindFeatMut(FeatureKind)
 
 
 # boolean operations preserve constructive intent between feature history implementations

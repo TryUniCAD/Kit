@@ -1,0 +1,265 @@
+{
+  "confidence": "partial; independent field agreement without same-family heldouts or complete conversion",
+  "definition": {
+    "combine": false,
+    "input_entities": [
+      {
+        "name": "SeedBody",
+        "type": "BRepBody"
+      }
+    ],
+    "parameters": {
+      "seed_width_mm": {
+        "dependencies": [],
+        "expression": "40 mm",
+        "name": "seed_width_mm",
+        "unit": "mm",
+        "value_internal": 4.0
+      }
+    },
+    "parametric": true,
+    "plane_normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "plane_origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "type": "MirrorFeature"
+  },
+  "feature_id": 303,
+  "native_class": "DcMirrorPattern",
+  "native_comparisons": [
+    {
+      "decoded": "seed_width_mm",
+      "field": "parameters/seed_width_mm/name",
+      "native": "seed_width_mm"
+    },
+    {
+      "decoded": "40 mm",
+      "field": "parameters/seed_width_mm/expression",
+      "native": "40 mm"
+    },
+    {
+      "decoded": 4.0,
+      "field": "parameters/seed_width_mm/value_internal",
+      "native": 4.0
+    },
+    {
+      "decoded": "mm",
+      "field": "parameters/seed_width_mm/unit",
+      "native": "mm"
+    },
+    {
+      "decoded": true,
+      "field": "parametric",
+      "native": true
+    },
+    {
+      "decoded": "MirrorFeature",
+      "field": "type",
+      "native": "MirrorFeature"
+    },
+    {
+      "decoded": false,
+      "field": "combine",
+      "native": false
+    },
+    {
+      "decoded": 0.0,
+      "field": "plane_origin_mm/0",
+      "native": 0.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "plane_origin_mm/1",
+      "native": 0.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "plane_origin_mm/2",
+      "native": 0.0
+    },
+    {
+      "decoded": 1.0,
+      "field": "plane_normal/0",
+      "native": 1.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "plane_normal/1",
+      "native": 0.0
+    },
+    {
+      "decoded": 0.0,
+      "field": "plane_normal/2",
+      "native": 0.0
+    },
+    {
+      "decoded": "BRepBody",
+      "field": "input_entities/0/type",
+      "native": "BRepBody"
+    },
+    {
+      "decoded": "SeedBody",
+      "field": "input_entities/0/name",
+      "native": "SeedBody"
+    }
+  ],
+  "native_definition_fields_unprojected": [],
+  "native_report": "Mirror",
+  "parameter_bindings": [
+    {
+      "binding_class": "DcIntParameter",
+      "binding_id": 319,
+      "live_dependencies": [],
+      "model_parameter_id": 318,
+      "owner_feature_id": 303,
+      "quantity": {
+        "dependencies": [],
+        "expression": "2",
+        "name": "d5",
+        "unit": "",
+        "value_internal": 2
+      },
+      "semantic_field": "rCountUParam"
+    }
+  ],
+  "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d",
+  "recipe": "mirror-body",
+  "reference_provenance": [
+    {
+      "class": "DcMirrorPatternData",
+      "field": "rPatternBaseData",
+      "owner": 303,
+      "target": 310
+    },
+    {
+      "class": "DcMirrorPattern",
+      "field": "rDcFeature",
+      "owner": 310,
+      "target": 303
+    },
+    {
+      "class": "DcIntParameter",
+      "field": "rCountUParam",
+      "owner": 310,
+      "target": 319
+    },
+    {
+      "class": "Parameter",
+      "field": "parameter",
+      "owner": 319,
+      "target": 318
+    },
+    {
+      "class": "DcMirrorPattern",
+      "field": "rrOwnerFeature",
+      "owner": 319,
+      "target": 303
+    },
+    {
+      "class": "DcIntParameter",
+      "field": "dcParameter",
+      "owner": 318,
+      "target": 319
+    },
+    {
+      "class": "DcMirrorPatternData",
+      "field": "rPatternData",
+      "owner": 331,
+      "target": 310
+    },
+    {
+      "class": "DcMirrorPatternData",
+      "field": "rPatternData",
+      "owner": 332,
+      "target": 310
+    },
+    {
+      "class": "ModelDataRef",
+      "field": "rSourceRef",
+      "owner": 310,
+      "target": 311
+    },
+    {
+      "class": "ModelDataRef",
+      "field": "rRefPlaneDataRef",
+      "owner": 310,
+      "target": 321
+    },
+    {
+      "class": "EntityDataRef",
+      "field": "dataRefs[0]",
+      "owner": 321,
+      "target": 324
+    },
+    {
+      "class": "EntityRecipe",
+      "field": "rRecipe",
+      "owner": 324,
+      "target": 327
+    },
+    {
+      "class": "WorkPlane",
+      "field": "m_entityId",
+      "owner": 327,
+      "target": 44
+    },
+    {
+      "class": "DcDoubleParameter",
+      "field": "dcParameter",
+      "owner": 245,
+      "target": 246
+    },
+    {
+      "class": "Parameter",
+      "field": "seed_width_mm",
+      "role": "seed driving model dimension; not a mirror-owned binding",
+      "target": 245
+    },
+    {
+      "class": "DRBody",
+      "field": "dataRefs[0]",
+      "owner": 311,
+      "target": 314
+    },
+    {
+      "class": "Body",
+      "field": "rBody",
+      "owner": 302,
+      "target": 296
+    }
+  ],
+  "repeat_decode_identical": true,
+  "semantics": {
+    "combine": false,
+    "instance_count": 2,
+    "occurrence_tags": [
+      1,
+      2
+    ],
+    "operation": "mirror_bodies",
+    "plane_normal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "plane_origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "suppressed_occurrence_tags": []
+  },
+  "sha256": "63866b3ba016bb612483fc0dfe801d08e06fb1bdaaed732b0f8f9f43de2c339c",
+  "unresolved": [
+    "complete source field ownership and legal variant domain",
+    "final JournalModel and snapshot topology projection",
+    "same-family held-out qualification",
+    "native acceptance of a generated conversion"
+  ]
+}

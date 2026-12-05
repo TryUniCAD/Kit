@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "base_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "source_patch_pending_commit": true,
+  "checks": [
+    {
+      "argv": [
+        ".venv/bin/black",
+        "--check",
+        "src/convert/adapters/solidworks/Core/Adapter.py",
+        "src/convert/adapters/solidworks/Core/BossProjection.py",
+        "src/convert/adapters/solidworks/Core/Native.py",
+        "src/convert/adapters/solidworks/Core/BindBossDims.py",
+        "src/convert/adapters/solidworks/Core/LengthAttrs.py",
+        "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+        "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+        "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+        "src/convert/adapters/solidworks/Resolved/BossChooser.py",
+        "tests/Convert/Integration/Solidworks/ExtentModes/ExtentModeGuardTests.py"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "All done! \u2728 \ud83c\udf70 \u2728\n10 files would be left unchanged.\n"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/Steering/SteeringCompliance.py",
+        "src/convert/adapters/solidworks/Core/Adapter.py",
+        "src/convert/adapters/solidworks/Core/BossProjection.py",
+        "src/convert/adapters/solidworks/Core/BindBossDims.py",
+        "src/convert/adapters/solidworks/Core/LengthAttrs.py",
+        "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+        "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+        "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+        "src/convert/adapters/solidworks/Resolved/BossChooser.py",
+        "tests/Convert/Integration/Solidworks/ExtentModes/ExtentModeGuardTests.py"
+      ],
+      "exit_status": 0,
+      "stdout": "steering compliance passed for 9 python files\n",
+      "stderr": ""
+    }
+  ],
+  "pyright": {
+    "version": "1.1.414",
+    "pythonpath": ".venv/bin/python",
+    "files": [
+      "src/convert/adapters/solidworks/Core/Adapter.py",
+      "src/convert/adapters/solidworks/Core/BossProjection.py",
+      "src/convert/adapters/solidworks/Core/Native.py",
+      "src/convert/adapters/solidworks/Core/BindBossDims.py",
+      "src/convert/adapters/solidworks/Core/LengthAttrs.py",
+      "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+      "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+      "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+      "src/convert/adapters/solidworks/Resolved/BossChooser.py",
+      "tests/Convert/Integration/Solidworks/ExtentModes/ExtentModeGuardTests.py"
+    ],
+    "errors": 0,
+    "warnings": 0,
+    "informations": 0
+  },
+  "public_archive_integration": {
+    "passed": 18,
+    "duration_seconds": 6.33,
+    "command": ".venv/bin/python -m pytest tests/Convert/Integration/Solidworks/ExtentModes/ExtentModeGuardTests.py tests/Convert/Integration/Solidworks/Reverse/ReverseReadTests.py tests/Convert/Solidworks/Core/FirstBossOperation/FirstBossOperationTests.py tests/Convert/Solidworks/Core/Support/PrincipalSupportProofTests.py tests/Convert/Solidworks/Core/ConstrainedBossBrep/ConstrainedBossBrepTests.py -q",
+    "new_cases": 3,
+    "new_case_scope": "duplicate cap identities, swapped cap order with single end, and two ended flag with ordinary cap order through actual native archive components"
+  },
+  "prettier": {
+    "version": "3.8.1",
+    "write_exit_status": 0,
+    "check_exit_status": 0,
+    "paths": [
+      "Documentation/Changes/Research/Readers/SolidWorksTwoDirectionExtentOwners.md",
+      "Documentation/Gotchas/Conversion/Solidworks/Readers/TwoDirectionCapsReverseChooserOrder.md"
+    ]
+  },
+  "existing_steering_debt": "Native.py ReadHeaderObjs and DecodeNative remain identical to acceptedde83 except shifted line positions; previous root-accepted stage recorded exact AST hashes for these2existing SPL001 declarations",
+  "native_fixture_publication": "no private CAD copied or patched; positive clean native fixture publication remains pending"
+}

@@ -1,0 +1,142 @@
+{
+  "checker_sha256": "7cf5c7864cae0965e4089f4cdbea4031842cc6668087239cb80f2b6af0df37e2",
+  "checks": [
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/Convert/Api/MoveStrictProjectionTests.py",
+        "tests/Convert/Api/MoveStrictSourceTests.py",
+        "tests/Convert/Api/MoveNativeTests.py",
+        "tests/Convert/Api/ScaleNativeTests.py",
+        "tests/Convert/Api/ApiFusionScaleTests.py",
+        "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py"
+      ],
+      "exit_code": 0,
+      "name": "archives",
+      "seconds": 45.144,
+      "stderr": "",
+      "stdout": "....................................................................     [100%]\n68 passed in 43.29s\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/black",
+        "--check",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveAttrs.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveAux.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveGraph.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveSketch.py",
+        "src/convert/adapters/Fusion/Native/Moves/ProjectMove.py",
+        "src/convert/adapters/Fusion/Native/Moves/SelectMove.py",
+        "src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py",
+        "tests/Convert/Api/MoveStrictSourceTests.py",
+        "tests/Convert/Api/MoveStrictProjectionTests.py"
+      ],
+      "exit_code": 0,
+      "name": "black",
+      "seconds": 1.905,
+      "stderr": "All done! \u2728 \ud83c\udf70 \u2728\n9 files would be left unchanged.\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "tools.Steering.SteeringCompliance",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveAttrs.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveAux.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveGraph.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveSketch.py",
+        "src/convert/adapters/Fusion/Native/Moves/ProjectMove.py",
+        "src/convert/adapters/Fusion/Native/Moves/SelectMove.py",
+        "src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py",
+        "tests/Convert/Api/MoveStrictSourceTests.py",
+        "tests/Convert/Api/MoveStrictProjectionTests.py"
+      ],
+      "exit_code": 0,
+      "name": "steering",
+      "seconds": 0.424,
+      "stderr": "",
+      "stdout": "steering compliance passed for 9 python files\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--follow-imports=silent",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveAttrs.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveAux.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveGraph.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveSketch.py",
+        "src/convert/adapters/Fusion/Native/Moves/ProjectMove.py",
+        "src/convert/adapters/Fusion/Native/Moves/SelectMove.py",
+        "src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py",
+        "tests/Convert/Api/MoveStrictSourceTests.py",
+        "tests/Convert/Api/MoveStrictProjectionTests.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "seconds": 3.767,
+      "stderr": "",
+      "stdout": "Success: no issues found in 9 source files\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/pyright",
+        "--pythonpath",
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveAttrs.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveAux.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveGraph.py",
+        "src/convert/adapters/Fusion/Native/Moves/CheckMoveSketch.py",
+        "src/convert/adapters/Fusion/Native/Moves/ProjectMove.py",
+        "src/convert/adapters/Fusion/Native/Moves/SelectMove.py",
+        "src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py",
+        "tests/Convert/Api/MoveStrictSourceTests.py",
+        "tests/Convert/Api/MoveStrictProjectionTests.py"
+      ],
+      "exit_code": 0,
+      "name": "pyright",
+      "seconds": 4.222,
+      "stderr": "Config contains unrecognized setting \"reportImplicitAbstractClass\".\nConfig contains unrecognized setting \"reportIncompleteStubValue\".\nConfig contains unrecognized setting \"reportUnsafeMultipleInheritance\".\n",
+      "stdout": "0 errors, 0 warnings, 0 informations\n"
+    },
+    {
+      "argv": [
+        "node",
+        "/Users/jdharc/.npm/_npx/75399663b1768a01/node_modules/prettier/bin/prettier.cjs",
+        "--check",
+        "/private/tmp/KitCadCampaign20261204-1144/Documentation/Changes/Conversion/Fusion/History/FusionStrictMoveBaseline.md",
+        "/private/tmp/KitCadCampaign20261204-1144/Documentation/Gotchas/Conversion/Fusion/Snapshots/MoveSnapshotRolesUsePassiveOwnership.md",
+        "/private/tmp/KitCadCampaign20261204-1144/Documentation/Gotchas/Conversion/Fusion/History/MoveSeedPreservesUnderconstraint.md"
+      ],
+      "exit_code": 0,
+      "name": "markdown",
+      "seconds": 0.374,
+      "stderr": "",
+      "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n"
+    }
+  ],
+  "completed_features": 0,
+  "head_at_end": "365ba3be9b9420572fad9895c472ecdbf9f74a50",
+  "head_at_start": "365ba3be9b9420572fad9895c472ecdbf9f74a50",
+  "native_calls": 0,
+  "schema": 1,
+  "source_files_unchanged": true,
+  "source_pins": {
+    "src/convert/adapters/Fusion/Native/Moves/CheckMoveAttrs.py": "2a5bd51a954d2755bfc39fed9d5f20b10e4d7272cd0eb31592226961031444c7",
+    "src/convert/adapters/Fusion/Native/Moves/CheckMoveAux.py": "5f2741e7ebcec2bf3c3e9cfbe3ec42c0f8ff5041e0bdca31b277016648e9bf12",
+    "src/convert/adapters/Fusion/Native/Moves/CheckMoveGraph.py": "37f3c639fedefa1a687219b68e2cfd63b656b818188e4a6dcd8a0765db0e7ff8",
+    "src/convert/adapters/Fusion/Native/Moves/CheckMoveSketch.py": "7ffa3d0651758fa9f3bacba3ac7933f4e268bcca61db8d92a127d37c7b820418",
+    "src/convert/adapters/Fusion/Native/Moves/ProjectMove.py": "c09ec9c8315bcb125bdc9810569571e12f0833690defe96ea0537bce0517533a",
+    "src/convert/adapters/Fusion/Native/Moves/SelectMove.py": "38be88594274f8c6c591141dc942fcce102ba5ebcb44d2256ca61d0ce2ef1d96",
+    "src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py": "54123e7d2fbc4a5d6ce6c9746291af59abca0aaf85955e57e4a55cb6e48b8a5b",
+    "tests/Convert/Api/MoveStrictProjectionTests.py": "01978b1d0e551751c89287558a3bc1e31f588d7c2591c8b50d66c01d0e6810c5",
+    "tests/Convert/Api/MoveStrictSourceTests.py": "fd5c0e30bff4419d07e83b23e9202c6ea96c40e7c706967451ccef5421cd2e25"
+  },
+  "stage": "strict Move closed baseline; edited ACT tail remains refused",
+  "status": "passed"
+}

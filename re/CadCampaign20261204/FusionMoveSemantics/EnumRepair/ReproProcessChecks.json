@@ -1,0 +1,371 @@
+{
+  "checker_sha256": "61eeca79db08e66e30bba1b7c734697ce5144cf163dd27381826f709aeaecf44",
+  "checks": [
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/Convert/Api/MoveNativeTests.py",
+        "tests/Convert/Api/ScaleNativeTests.py",
+        "tests/Convert/Api/ApiFusionScaleTests.py",
+        "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py"
+      ],
+      "exit_code": 0,
+      "name": "archive_compatibility",
+      "seconds": 5.061,
+      "stderr": "",
+      "stdout": "...............................................                          [100%]\n47 passed in 4.64s\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/black",
+        "--check",
+        "src/convert/Formats/Fusion/DocumentRead.py",
+        "src/convert/Formats/Fusion/Moves/MoveAsmHistory.py",
+        "src/convert/Formats/Fusion/Moves/MoveAsmNames.py",
+        "src/convert/Formats/Fusion/Moves/MoveBodies.py",
+        "src/convert/Formats/Fusion/Moves/MoveControls.py",
+        "src/convert/Formats/Fusion/Moves/MoveParams.py",
+        "src/convert/Formats/Fusion/Moves/MoveProject.py",
+        "src/convert/Formats/Fusion/Moves/MoveRecords.py",
+        "src/convert/Formats/Fusion/Moves/MoveSnapshot.py",
+        "src/convert/Formats/Fusion/Moves/MoveSource.py",
+        "src/convert/adapters/freecad/Protocol.py",
+        "src/interchange/Enums/EnumFeatures.py",
+        "src/interchange/Features/FeatureBoundMove.py",
+        "src/interchange/Features/MoveValues.py",
+        "src/interchange/__init__.py",
+        "src/interchange/document/Validation/DocumentDefValidate.py",
+        "tests/Convert/Api/Fusion/MoveNative/MoveArchive.py",
+        "tests/Convert/Api/MoveNativeTests.py",
+        "src/interchange/Enums/FeatAliases.py"
+      ],
+      "exit_code": 0,
+      "name": "black",
+      "seconds": 0.45,
+      "stderr": "All done! \u2728 \ud83c\udf70 \u2728\n19 files would be left unchanged.\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "tools.Steering.SteeringCompliance",
+        "--baseline-file",
+        "tools/Steering/SteeringBaseline.txt",
+        "src/convert/Formats/Fusion/DocumentRead.py",
+        "src/convert/Formats/Fusion/Moves/MoveAsmHistory.py",
+        "src/convert/Formats/Fusion/Moves/MoveAsmNames.py",
+        "src/convert/Formats/Fusion/Moves/MoveBodies.py",
+        "src/convert/Formats/Fusion/Moves/MoveControls.py",
+        "src/convert/Formats/Fusion/Moves/MoveParams.py",
+        "src/convert/Formats/Fusion/Moves/MoveProject.py",
+        "src/convert/Formats/Fusion/Moves/MoveRecords.py",
+        "src/convert/Formats/Fusion/Moves/MoveSnapshot.py",
+        "src/convert/Formats/Fusion/Moves/MoveSource.py",
+        "src/convert/adapters/freecad/Protocol.py",
+        "src/interchange/Enums/EnumFeatures.py",
+        "src/interchange/Features/FeatureBoundMove.py",
+        "src/interchange/Features/MoveValues.py",
+        "src/interchange/__init__.py",
+        "src/interchange/document/Validation/DocumentDefValidate.py",
+        "tests/Convert/Api/Fusion/MoveNative/MoveArchive.py",
+        "tests/Convert/Api/MoveNativeTests.py",
+        "src/interchange/Enums/FeatAliases.py"
+      ],
+      "exit_code": 0,
+      "name": "steering",
+      "seconds": 0.199,
+      "stderr": "",
+      "stdout": "steering compliance passed for 19 python files\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "mypy",
+        "--follow-imports=silent",
+        "src/convert/Formats/Fusion/DocumentRead.py",
+        "src/convert/Formats/Fusion/Moves/MoveAsmHistory.py",
+        "src/convert/Formats/Fusion/Moves/MoveAsmNames.py",
+        "src/convert/Formats/Fusion/Moves/MoveBodies.py",
+        "src/convert/Formats/Fusion/Moves/MoveControls.py",
+        "src/convert/Formats/Fusion/Moves/MoveParams.py",
+        "src/convert/Formats/Fusion/Moves/MoveProject.py",
+        "src/convert/Formats/Fusion/Moves/MoveRecords.py",
+        "src/convert/Formats/Fusion/Moves/MoveSnapshot.py",
+        "src/convert/Formats/Fusion/Moves/MoveSource.py",
+        "src/convert/adapters/freecad/Protocol.py",
+        "src/interchange/Enums/EnumFeatures.py",
+        "src/interchange/Features/FeatureBoundMove.py",
+        "src/interchange/Features/MoveValues.py",
+        "src/interchange/__init__.py",
+        "src/interchange/document/Validation/DocumentDefValidate.py",
+        "tests/Convert/Api/Fusion/MoveNative/MoveArchive.py",
+        "tests/Convert/Api/MoveNativeTests.py",
+        "src/interchange/Enums/FeatAliases.py"
+      ],
+      "exit_code": 0,
+      "name": "mypy",
+      "seconds": 2.085,
+      "stderr": "",
+      "stdout": "Success: no issues found in 19 source files\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/pyright",
+        "--pythonpath",
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "src/convert/Formats/Fusion/DocumentRead.py",
+        "src/convert/Formats/Fusion/Moves/MoveAsmHistory.py",
+        "src/convert/Formats/Fusion/Moves/MoveAsmNames.py",
+        "src/convert/Formats/Fusion/Moves/MoveBodies.py",
+        "src/convert/Formats/Fusion/Moves/MoveControls.py",
+        "src/convert/Formats/Fusion/Moves/MoveParams.py",
+        "src/convert/Formats/Fusion/Moves/MoveProject.py",
+        "src/convert/Formats/Fusion/Moves/MoveRecords.py",
+        "src/convert/Formats/Fusion/Moves/MoveSnapshot.py",
+        "src/convert/Formats/Fusion/Moves/MoveSource.py",
+        "src/convert/adapters/freecad/Protocol.py",
+        "src/interchange/Enums/EnumFeatures.py",
+        "src/interchange/Features/FeatureBoundMove.py",
+        "src/interchange/Features/MoveValues.py",
+        "src/interchange/__init__.py",
+        "src/interchange/document/Validation/DocumentDefValidate.py",
+        "tests/Convert/Api/Fusion/MoveNative/MoveArchive.py",
+        "tests/Convert/Api/MoveNativeTests.py",
+        "src/interchange/Enums/FeatAliases.py"
+      ],
+      "exit_code": 0,
+      "name": "pyright",
+      "seconds": 1.635,
+      "stderr": "Config contains unrecognized setting \"reportImplicitAbstractClass\".\nConfig contains unrecognized setting \"reportIncompleteStubValue\".\nConfig contains unrecognized setting \"reportUnsafeMultipleInheritance\".\n",
+      "stdout": "0 errors, 0 warnings, 0 informations\n"
+    }
+  ],
+  "completed_features": 0,
+  "enum": {
+    "alias_count": 23,
+    "canonical_count": 23,
+    "members": [
+      {
+        "alias": "KExtrusion",
+        "canonical": "EXTRUSION",
+        "identity_preserved": true,
+        "json_wire": "extrusion",
+        "pickle_identity": true,
+        "value": "extrusion"
+      },
+      {
+        "alias": "KRevolution",
+        "canonical": "REVOLUTION",
+        "identity_preserved": true,
+        "json_wire": "revolution",
+        "pickle_identity": true,
+        "value": "revolution"
+      },
+      {
+        "alias": "KSweep",
+        "canonical": "SWEEP",
+        "identity_preserved": true,
+        "json_wire": "sweep",
+        "pickle_identity": true,
+        "value": "sweep"
+      },
+      {
+        "alias": "KLoft",
+        "canonical": "LOFT",
+        "identity_preserved": true,
+        "json_wire": "loft",
+        "pickle_identity": true,
+        "value": "loft"
+      },
+      {
+        "alias": "KHole",
+        "canonical": "HOLE",
+        "identity_preserved": true,
+        "json_wire": "hole",
+        "pickle_identity": true,
+        "value": "hole"
+      },
+      {
+        "alias": "KHelix",
+        "canonical": "HELIX",
+        "identity_preserved": true,
+        "json_wire": "helix",
+        "pickle_identity": true,
+        "value": "helix"
+      },
+      {
+        "alias": "KFillet",
+        "canonical": "FILLET",
+        "identity_preserved": true,
+        "json_wire": "fillet",
+        "pickle_identity": true,
+        "value": "fillet"
+      },
+      {
+        "alias": "KChamfer",
+        "canonical": "CHAMFER",
+        "identity_preserved": true,
+        "json_wire": "chamfer",
+        "pickle_identity": true,
+        "value": "chamfer"
+      },
+      {
+        "alias": "KShell",
+        "canonical": "SHELL",
+        "identity_preserved": true,
+        "json_wire": "shell",
+        "pickle_identity": true,
+        "value": "shell"
+      },
+      {
+        "alias": "KDraft",
+        "canonical": "DRAFT",
+        "identity_preserved": true,
+        "json_wire": "draft",
+        "pickle_identity": true,
+        "value": "draft"
+      },
+      {
+        "alias": "KPattern",
+        "canonical": "PATTERN",
+        "identity_preserved": true,
+        "json_wire": "pattern",
+        "pickle_identity": true,
+        "value": "pattern"
+      },
+      {
+        "alias": "KMirror",
+        "canonical": "MIRROR",
+        "identity_preserved": true,
+        "json_wire": "mirror",
+        "pickle_identity": true,
+        "value": "mirror"
+      },
+      {
+        "alias": "KScale",
+        "canonical": "SCALE",
+        "identity_preserved": true,
+        "json_wire": "scale",
+        "pickle_identity": true,
+        "value": "scale"
+      },
+      {
+        "alias": "KMove",
+        "canonical": "MOVE",
+        "identity_preserved": true,
+        "json_wire": "move",
+        "pickle_identity": true,
+        "value": "move"
+      },
+      {
+        "alias": "KOffset",
+        "canonical": "OFFSET",
+        "identity_preserved": true,
+        "json_wire": "offset",
+        "pickle_identity": true,
+        "value": "offset"
+      },
+      {
+        "alias": "KPrimitive",
+        "canonical": "PRIMITIVE",
+        "identity_preserved": true,
+        "json_wire": "primitive",
+        "pickle_identity": true,
+        "value": "primitive"
+      },
+      {
+        "alias": "KSurface",
+        "canonical": "SURFACE",
+        "identity_preserved": true,
+        "json_wire": "surface",
+        "pickle_identity": true,
+        "value": "surface"
+      },
+      {
+        "alias": "KRefine",
+        "canonical": "REFINE",
+        "identity_preserved": true,
+        "json_wire": "refine",
+        "pickle_identity": true,
+        "value": "refine"
+      },
+      {
+        "alias": "KReverse",
+        "canonical": "REVERSE",
+        "identity_preserved": true,
+        "json_wire": "reverse",
+        "pickle_identity": true,
+        "value": "reverse"
+      },
+      {
+        "alias": "KBoolean",
+        "canonical": "BOOLEAN",
+        "identity_preserved": true,
+        "json_wire": "boolean",
+        "pickle_identity": true,
+        "value": "boolean"
+      },
+      {
+        "alias": "KImported",
+        "canonical": "IMPORTED",
+        "identity_preserved": true,
+        "json_wire": "imported",
+        "pickle_identity": true,
+        "value": "imported"
+      },
+      {
+        "alias": "KReference",
+        "canonical": "REFERENCE",
+        "identity_preserved": true,
+        "json_wire": "reference",
+        "pickle_identity": true,
+        "value": "reference"
+      },
+      {
+        "alias": "KNative",
+        "canonical": "NATIVE",
+        "identity_preserved": true,
+        "json_wire": "native",
+        "pickle_identity": true,
+        "value": "native"
+      }
+    ],
+    "move_writer_types": [],
+    "protocol_exhaustive": true,
+    "runtime_hints_resolved": 23
+  },
+  "head_at_end": "226abd7ee355a959156f754afa4f4562e68b119b",
+  "head_at_start": "226abd7ee355a959156f754afa4f4562e68b119b",
+  "historical_other32_files_unchanged": true,
+  "output": "/private/tmp/KitFusionMoveEnumReproProcessChecks20261204.json",
+  "schema": 1,
+  "source_files_unchanged": true,
+  "source_pins": {
+    "src/convert/Formats/Fusion/DocumentRead.py": "e1d6c45c1a4275e6910344c1e00e641d296e1d093b6fcc9f9b839c634a4d7dc1",
+    "src/convert/Formats/Fusion/Moves/MoveAsmHistory.py": "aa5e4b25c9faee4b1e3b3b1acea9869dacb576dd0741ef64a5098b5a519d3123",
+    "src/convert/Formats/Fusion/Moves/MoveAsmNames.py": "14f24db98f65a724564ae6305b806fd1afedf56dd8dca3951d3d6684a3a03213",
+    "src/convert/Formats/Fusion/Moves/MoveBodies.py": "b1184d9b01c7343799b52dbf0f11a4d0418d966a253e676975ff03728fe815eb",
+    "src/convert/Formats/Fusion/Moves/MoveControls.py": "8720a7daf1063182cfa3c20b0ad5fd52979c362b14bc5d53cd3b4db8594f1868",
+    "src/convert/Formats/Fusion/Moves/MoveParams.py": "f6ec737b09f97b91679ddc5b0de22e3d4d1781198505d0014ce27909c84b4d58",
+    "src/convert/Formats/Fusion/Moves/MoveProject.py": "ecf15ad666b82e03fe3f65c601c2f47c055494fd1247db06875862e55d922689",
+    "src/convert/Formats/Fusion/Moves/MoveRecords.py": "9b98b751a780b3845262778f2c5036be451b6f0b81f99423459db9af6c0c4b8d",
+    "src/convert/Formats/Fusion/Moves/MoveSnapshot.py": "cf32c214a0683efcf360ad67d70df4c94633b064b14836dc64a221a76d4e21ba",
+    "src/convert/Formats/Fusion/Moves/MoveSource.py": "62d178e258d21ce4ba7d47f8af459ce39714b5b1ee387a0f658f2a20d06a6304",
+    "src/convert/adapters/freecad/Protocol.py": "f70c2638a33f06cf6d72a8dab53c2e1088bc1649a10577fbe4e6f18b48855808",
+    "src/interchange/Enums/EnumFeatures.py": "acc60c1c715eadaf2cd81f8cc1833f84467a9d7ce99035a62235d521b2648fd3",
+    "src/interchange/Enums/FeatAliases.py": "9d9f16468cb2e641060537270de210704baf3f6ce2e3e7f53503f805935cdd17",
+    "src/interchange/Features/FeatureBoundMove.py": "917aac0c4737759257425dc670cfc9042c53021d6bd10854c819762d23254325",
+    "src/interchange/Features/MoveValues.py": "2da5b6df611ffaa72257b35d6bf3ee8134eb0b98c9ba7f58a9c93562186962a1",
+    "src/interchange/__init__.py": "7877ee9e3921919ec301a9e1d301057f77ec9a898ad7e7a0d312ddae4b7cbf99",
+    "src/interchange/document/Validation/DocumentDefValidate.py": "f30ed186e6906e57ebe3b8b31712afc70c486c50a001dd1be0bbbe8392d41763",
+    "tests/Convert/Api/Fusion/MoveNative/MoveArchive.py": "dcb26bc4069b44d68f0155331409530a259e7dbeadc6adbc2940fbc3b6185a7b",
+    "tests/Convert/Api/MoveNativeTests.py": "b2eef5fff8cc9dc562dcfe4666c462d0b11fca240129f3dcfb03b6cc82f96f57"
+  },
+  "stage": "enum declaration repair",
+  "status": "passed; all19 source paths including enum pass steering, no suppression or baseline change"
+}
