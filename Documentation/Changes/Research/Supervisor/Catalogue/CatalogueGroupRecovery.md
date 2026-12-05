@@ -22,4 +22,4 @@ CD7 then published twelve native-verified samples from the same twelve selected 
 
 The operator retains these CD7 receipts with their original data: `WholeCommand.json` SHA-256 `79df1bf96e31231d0514a55bf6c1477f9e12faeeea574edd9d09be4005cac99d`; programme result `f4d466b06609b3c77adbfd1db2737255837ca62069d7fb89410f46d750b1b55e`; catalogue result `cd1cfbe56536fb221a9dd4c923b60b79970d768723c13d4f70dfda3c91bd4fd8`; desktop schedule `62edd0fe5dac44ced18de26cd365f64c0001db3dbdade1665deccfb5bdffb69f`; phase scheduling `b78ba9623d03fe393bb2393ee912795a3eeefdc65dfae8bfdd5934d32aea3aa7`. The scheduling receipt records four author grants, four reopen grants, seven priority waits and no remaining intents. Recovery and qualification guards were unchanged; broader performance and decode work remain open.
 
-The follow-up [group checkpoint task](CatalogueGroupCheckpoints.md) makes these completed results reusable across capture-worker attempts.
+The follow-up [group checkpoint task](Checkpoints/CatalogueGroupCheckpoints.md) makes these completed results reusable across capture-worker attempts.
