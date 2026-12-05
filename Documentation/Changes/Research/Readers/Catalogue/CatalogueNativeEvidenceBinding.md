@@ -24,6 +24,15 @@ The design-only reader's body placeholders do not establish matching measured ge
 All native-only records, missing definitions and other unproven acceptance requirements remain unresolved.
 `portable_complete` remains `false`; `native_acceptance` remains `not_established`.
 
+## Saved plan compatibility
+
+New SOLIDWORKS plans record native evidence version 1 and bind the report to
+each decode job. Plans saved before that field was introduced retain their
+original decoder job identifiers and input bindings on resubmission.
+
+The [queue compatibility finding](../../../../Gotchas/Research/Authoring/Catalogue/SavedPlanReportBindingVersion.md)
+records the failed candidate and the unchanged report-equality verification.
+
 ## Offline replay
 
 Use the existing pinned Python runtime and an unused output directory.
