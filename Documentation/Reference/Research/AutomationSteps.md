@@ -1803,7 +1803,7 @@ Owner: Stephen316; Codex /root/resume_cache on `codex/catalogue-decoder-root-cau
 Status: final conservative shared-boundary proof passed; publication gates active.
 Scope: preserved catalogue root-cause census and removal of manufactured absent termination metadata for chamfer operations only.
 Dependencies: approved PR496 `024a053702ec3cbeb8a2f10a6baa28fef8f81148`, existing research pipeline, immutable accepted native source evidence and coordination with active PR476.
-Delivery: separate scoped PR pending.
+Delivery: [PR497](https://github.com/TryUniCAD/Kit/pull/497).
 Exit: actual SDK/archive before-after controls, genuine unknown-code and required extrusion evidence preserved, all other unresolved findings retained, complete-suite process coverage, current-head CI/configured approval.
 No native oracle is used. Historical source roots, plans, stores and captures remain immutable. Broader source semantics and conversion acceptance remain unfinished.
 Evidence: 606-archive census; 38 authenticated SDK controls, 16 bounded repairs and 22 identical controls; shared suite passed in 63.57 pytest-reported seconds on `2653059c3939d03c0bc05d89f06f26617592a7bc`. All other findings and original store hashes are retained.

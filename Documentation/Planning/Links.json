@@ -2578,7 +2578,7 @@
       ],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/catalogue-decoder-root-causes",
-      "DeliveryPR": "pending",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/497",
       "Exit": "Authenticated SDK archive controls, genuine unknown preservation, shared-suite process coverage and current-head CI/configured approval",
       "Blocker": "Publication gates pending; all broader semantics and portable acceptance remain unresolved",
       "Verification": "38 real archives:16 metadata repairs/22 identical controls; shared suite1passed63.57s; three original stores unchanged; no native jobs",
