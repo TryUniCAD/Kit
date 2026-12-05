@@ -2,8 +2,8 @@
 
 Task `A08c-SimpleHole` is active, owned by Codex on
 `codex/catalogue-simple-hole-builder`, based on PR #495 source
-`f2c3fd207380d74aaa493b1a40e7531af94c172f`. Delivery is its own normal PR,
-pending creation after implementation. Dependencies are the written hole-simple
+`f2c3fd207380d74aaa493b1a40e7531af94c172f`. Delivery is [draft PR #498](https://github.com/TryUniCAD/Kit/pull/498),
+stacked on PR #495. Dependencies are the written hole-simple
 recipe, proven generated block seed, geometry-derived unique top-face selection,
 pinned primary interop, strict parametric placement and exclusive native owner.
 
