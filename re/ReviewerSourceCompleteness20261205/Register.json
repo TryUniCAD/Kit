@@ -62,8 +62,8 @@
     "PR508 opaque artifact semantic review coverage"
   ],
   "CompletedFeatures": 0,
-  "SourceRevision": "82beebc66697a88933b42493943165b189331c56",
-  "Verification": "42 committed-source process checks passed93.89s;191 pins verified; five transport path refusals preserve all sentinel files",
+  "SourceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
+  "Verification": "42 process checks passed51.77s in parallel; full9913-test collection passed12.03s; actual CodeQL path scan passed atd61; final rename-head CI pending",
   "Handoff": "Draft PR516 published and native project association verified In Progress with jdharcourt; root owns actual configured review request, protected deployment and readiness gates",
   "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe"
 }

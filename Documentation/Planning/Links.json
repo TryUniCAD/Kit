@@ -2589,8 +2589,8 @@
       "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
       "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
       "Blocker": "Current-head CI including actual CodeQL path preflight, independent rereview, actual complete configured model review/deployment and queue acceptance remain required",
-      "Verification": "42 process checks passed at 82beebc66697a88933b42493943165b189331c56",
-      "EvidenceRevision": "82beebc66697a88933b42493943165b189331c56",
+      "Verification": "42 process checks and9913-test collection passed at 79b07b99b651f7ddec0373f016977230a0d2405a",
+      "EvidenceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516"
     }
   ],
