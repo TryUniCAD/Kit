@@ -894,3 +894,13 @@ Repair update: `A08c-SimpleHole`/PR #498 remains active. Original source823 stay
 
 
 Task claim: `A08c-InwardShell`, owner Codex on `codex/catalogue-inward-shell-builder`, adds a separate qualification-only written shell catalogue builder based on PR #498 `4ce3123081e39790a0d4ac098aeb236d9d4b3d4f`. Delivery is [draft PR #506](https://github.com/TryUniCAD/Kit/pull/506). Dependencies: generated SeedBody40×20×10, unique semantic top face, typed inward IShellFeatureData, licensed pinned interop, shared research pipeline and exclusive native owner. Proposed thickness0.5–3mm remains provisional; outward and multiple-thickness variants are explicitly unsupported. Exit requires real compiler/selector/refusal/planner compatibility and controlled author/save/edit/restore/fresh-reopen readback plus current CI/configured approval. PR #250/#255/#262 retain separate source/SDK ownership and undisclosed sealed cases are untouched. Discovery, broad shell domains, portable/product and queue acceptance remain open.
+
+## A08c-ScaleBody
+
+Owner: Codex `/root/resume_native/diagnose_cf3_native`, runner OpenAI, 2026-12-05.
+Scope: qualification-only SOLIDWORKS `scale-body`, `family:bodytransform:scale`; a generated 40 x 20 x 10 mm SeedBody uniformly enlarged about the origin with an editable factor.
+Dependencies: frozen move-body source `00e5c6bb28b1586252e5272580ba0fb146def35e`, the typed recipe pipeline and the parent-owned licensed native oracle.
+Delivery: branch `codex/catalogue-scale-body-builder`; own draft PR pending pre-review process evidence and enforced publication approval.
+Exit: actual installed-interop compiler, strict refusal and shared planner/compatibility process checks; source-bound native creation, factor edit, restoration and fresh owner reopen, healthy controls, exact typed source-body/reference readback, independently derived geometry and retained unresolved outcomes.
+Status: compiler/selector/refusal process verification passed 3 checks in 10.17 seconds. Shared compatibility has 210 original passes plus 2 targeted environment-corrected passes, covering all 212 selected cases. Original setup failures remain retained. Native measurement, source-bound application acceptance and product acceptance remain pending. The proposed factor domain 1.25 to 3 is provisional research scope. Nonuniform scaling, centroid/coordinate-system origins, shrinking, discovery/holdout scheduling and portable conversion remain unsupported or unqualified.
+Earlier shell audit and decoder publication holds remain separate and unchanged.

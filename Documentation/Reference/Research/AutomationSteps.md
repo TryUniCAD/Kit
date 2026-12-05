@@ -1689,3 +1689,13 @@ Status: process-verified candidate awaiting root-owned native qualification. Sha
 Rotation, copying, other translation axes, portable semantics, writing and complete parent acceptance remain unfinished.
 
 Delivery integration: `codex/catalogue-move-body-delivery` applies only this task onto its existing remote dependency. Original measured source and process receipts remain distinct from delivery source. Current delivery checks/publication/review remain pending.
+
+## A08c-ScaleBody
+
+Owner: Codex `/root/resume_native/diagnose_cf3_native`, runner OpenAI, 2026-12-05.
+Scope: qualification-only SOLIDWORKS `scale-body`, `family:bodytransform:scale`; a generated 40 x 20 x 10 mm SeedBody uniformly enlarged about the origin with an editable factor.
+Dependencies: frozen move-body source `00e5c6bb28b1586252e5272580ba0fb146def35e`, the typed recipe pipeline and the parent-owned licensed native oracle.
+Delivery: branch `codex/catalogue-scale-body-builder`; own draft PR pending pre-review process evidence and enforced publication approval.
+Exit: actual installed-interop compiler, strict refusal and shared planner/compatibility process checks; source-bound native creation, factor edit, restoration and fresh owner reopen, healthy controls, exact typed source-body/reference readback, independently derived geometry and retained unresolved outcomes.
+Status: compiler/selector/refusal process verification passed 3 checks in 10.17 seconds. Shared compatibility has 210 original passes plus 2 targeted environment-corrected passes, covering all 212 selected cases. Original setup failures remain retained. Native measurement, source-bound application acceptance and product acceptance remain pending. The proposed factor domain 1.25 to 3 is provisional research scope. Nonuniform scaling, centroid/coordinate-system origins, shrinking, discovery/holdout scheduling and portable conversion remain unsupported or unqualified.
+Earlier shell audit and decoder publication holds remain separate and unchanged.

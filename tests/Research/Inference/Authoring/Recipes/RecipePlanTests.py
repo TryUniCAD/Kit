@@ -32,6 +32,7 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
             "hole-simple",
             "shell",
             "move-body",
+            "scale-body",
         },
         "holdout": {"P05"},
     }[ModeValue]
@@ -60,6 +61,7 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
                             "hole-simple",
                             "shell",
                             "move-body",
+                            "scale-body",
                         }
                         else (
                             "discovery"
@@ -136,6 +138,8 @@ def CheckPlanCases(TmpPath: FilePath) -> None:
         (KRecipeTargets["shell"], "holdout"),
         (KRecipeTargets["move-body"], "discovery"),
         (KRecipeTargets["move-body"], "holdout"),
+        (KRecipeTargets["scale-body"], "discovery"),
+        (KRecipeTargets["scale-body"], "holdout"),
         ("family:extrude:invented", "discovery"),
     ),
 )
