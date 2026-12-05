@@ -1169,12 +1169,12 @@
       "Stages": {
         "decode": {
           "Status": "checking",
-          "Revision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
-          "Evidence": "re/CadHoleStrict20261205/Evidence/Report.json"
+          "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
+          "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json"
         },
         "semantics": {
           "Status": "checking",
-          "Revision": "f7ad35c09805c4908e4469f24efebef9a83d87ff",
+          "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
           "Evidence": "re/CadHoleStrict20261205/Register.json"
         }
       }
@@ -2887,7 +2887,8 @@
       ],
       "Scope": "Strict blind flat-tip hole projection; existing claimed family remains open",
       "Exit": "Complete checked source intent/current-body/auxiliary projection; unused native holdouts tracked separately",
-      "Evidence": "re/CadHoleStrict20261205/Evidence/Report.json"
+      "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513"
     }
   ],
   "Dependencies": {

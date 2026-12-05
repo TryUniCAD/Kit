@@ -84,6 +84,11 @@
       "sha256": "a81ee4542b3bc3f2638e26e86904b1e93800701853c7bfd78f831f7eb22eb684"
     },
     {
+      "file": "PublicationReadback.json",
+      "bytes": 1294,
+      "sha256": "66737ed95651743d97d0059cde2ba7d310fe3a15a0fa55d9d0eff49044d1bb5e"
+    },
+    {
       "file": "README.md",
       "bytes": 5542,
       "sha256": "054ee70a5ba1d069e1473bbe8b2c5db8268af1f1ce75e7dcad591b4a896296e3"
@@ -95,8 +100,8 @@
     },
     {
       "file": "Register.json",
-      "bytes": 4288,
-      "sha256": "a8ef5b2b6f9e0016964aeeb93381e6663aede10ff0656ef8b7c355ad8f9c17cd"
+      "bytes": 4738,
+      "sha256": "baba5e5fe93cd082f5593e98384f77f7dd726904a0c4f249de72f34bb13ea1b8"
     },
     {
       "file": "ReplayStrict.py",

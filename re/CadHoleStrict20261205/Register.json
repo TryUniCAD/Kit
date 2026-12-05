@@ -14,7 +14,7 @@
   "Exit": "Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification",
   "NativeCalls": 0,
   "CompletedFeatures": 0,
-  "PR": null,
+  "PR": 513,
   "Checks": {
     "ArchiveSdkCli": {
       "Passed": 68,
@@ -81,7 +81,8 @@
     "Composed": "Evidence/Composed/ReplayReport.json",
     "ComposedDecoded": "Evidence/Composed/document.json.xz",
     "ComposedReceipt": "Evidence/Composed/receipt.json.xz",
-    "ComposedPins": "Evidence/Composed/ReaderPins.json.xz"
+    "ComposedPins": "Evidence/Composed/ReaderPins.json.xz",
+    "PublicationReadback": "PublicationReadback.json"
   },
   "CodeFrozen": true,
   "Remaining": [
@@ -105,12 +106,17 @@
   },
   "PriorTestedCodeRevision": "8f6895d12306f86527d4c4a3dd02de7b09401ed0",
   "Publication": {
-    "Status": "preparing draft",
+    "URL": "https://github.com/TryUniCAD/Kit/pull/513",
+    "Status": "draft",
+    "HeadAtCreation": "6049aba2b8d892665ef63056214fe50981ecc923",
+    "Base": "main",
+    "BaseRevisionAtCreation": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "DependsOn": [
       510,
       508
     ],
     "ReadyToMerge": false,
-    "NativeProjectSync": "root will associate actual PR URL after creation"
+    "NativeProjectSync": "verified; PublicationReadback.json; bounded task and parent feature remain In Progress",
+    "Remaining": "current-head CI, complete configured review evidence and dependency readiness; unused same-family/native qualification remains open"
   }
 }
