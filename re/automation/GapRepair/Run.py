@@ -115,7 +115,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         from CatalogueReplay import decoder_identity
         reader = sha256(json_bytes(decoder_identity()))
     else:
-        reader = base
+        reader = sha256(json_bytes({"revision": base}))
     cache = directory / "Baseline" / reader
     groups, cases = collect(report, store, directory / "Grouping" / reader, baseline_cache=cache, decoder=reader)
     scope = CheckComponents(directory / sha256(json_bytes([base, {k: v for k, v in profile.items() if k != "max_calls"}])))
