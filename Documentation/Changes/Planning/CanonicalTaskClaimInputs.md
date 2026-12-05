@@ -18,5 +18,8 @@ The preservation receipt and appended reconstruction proof are under `re/CadCapt
 The unchanged trusted generator reconstructed all 22 view and bundled-asset files for main, the previous head and the proposed inputs.
 Each reconstruction matched the expected bytes exactly.
 The earlier reconstruction receipts remain unchanged.
-Process compatibility and current-head remote evidence must be verified before readiness.
+All 75 reviewer process compatibility cases passed on `e3002004a26a7f18302f285f0cf81eade7b4c140`.
+The production context retained complete input and both generated receipts at 877,187 encoded bytes.
+Prettier checks passed for the changed documents and the two earlier audit pages.
+Current-head remote CI and configured approval remain separate readiness requirements.
 This correction establishes no additional CAD qualification or merge-group acceptance.

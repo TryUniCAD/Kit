@@ -130,5 +130,18 @@
   "native_compile_repeated": false,
   "historical_artifact_modified": false,
   "all22_canonical_csharp_hashes_unchanged": true,
-  "disposition": "all ten findings target a preserved historical source specimen; no supported execution path compiles that file; no behavioral repair of the specimen is claimed"
+  "disposition": "all ten findings target a preserved historical source specimen; no supported execution path compiles that file; no behavioral repair of the specimen is claimed",
+  "canonical_powershell_launchers": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1",
+      "sha256": "17760e0038039c36a167f05a532f0f611a0c289f72a940dcb3312d9b4a2d4ee9",
+      "matches_successful_parser_audit": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.ps1",
+      "sha256": "ccf73aae3dd6cc2e135c80c16c4c4df7ed98ed9ab66e809d1cf7f993de5f4019",
+      "matches_successful_parser_audit": true
+    }
+  ],
+  "all24_compiled_or_parsed_source_hashes_unchanged": true
 }
