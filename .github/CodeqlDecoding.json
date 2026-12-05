@@ -66,20 +66,15 @@
     "Documentation/Planning/Generated/Gantt.md",
     "Documentation/Planning/Generated/BoardData.json",
     "Roadmap.md",
-    "README.md",
-    "src/interchange/__init__.py"
+    "README.md"
   ],
   "CompanionPrefixes": [
-    "src/interchange/Features/",
-    "src/interchange/Enums/",
-    "src/interchange/document/Validation/",
     "tests/Convert/",
     "tests/Research/",
     "tests/Interchange/",
     "Documentation/Changes/Conversion/",
     "Documentation/Gotchas/Conversion/",
     "Documentation/Reference/Operations/",
-    "src/interchange/",
     "Documentation/Changes/",
     "Documentation/Gotchas/",
     "Documentation/Reference/"

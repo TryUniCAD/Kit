@@ -75,13 +75,14 @@ query, suppression, permission or analyzed source.
 The administrator confirmed that the exemption includes production decoding,
 not only research/evidence. CodeQL scope uses its own `CodeqlDecoding.json` policy,
 separate from lightweight queue acceptance in `DecodingResearch.json`. Production
-readers/codecs and decoding commands can qualify, with related model, validation,
-test and documentation companions. Every changed and renamed path must qualify;
+readers/codecs and decoding commands can qualify, with test and documentation
+companions. Shared interchange model, enum and validation runtime changes retain
+CodeQL even when they accompany decoder changes. Every changed and renamed path must qualify;
 writer, encoder, emission, packing, authoring and unrelated runtime paths retain
 CodeQL. Companion-only PRs do not qualify. Production decoding keeps full queue
 acceptance and all other applicable checks.
 
-Process coverage checks production decoders alone, related models/tests, mixed
+Process coverage checks production decoders alone, related tests, shared model changes, mixed
 writer changes, renames from writers, emit/pack/author code and ordinary runtime
 changes. The accepted default-branch policy controls these exemptions.
 
@@ -89,3 +90,9 @@ Primary research paths are limited to listed decoding studies and evidence;
 there is no blanket `re/` exemption. Planning/bundle builders and unrelated
 inference runtime changes retain CodeQL, including when mixed with decoding
 changes. The real selector process covers these infrastructure counterexamples.
+
+Executable companions under `src/` are not permitted. A decoder change cannot
+waive analysis of shared interchange runtime by accompanying it. The mixed-model
+process counterexample retains CodeQL; pure production decoder changes remain
+exempt. Dedicated serialization decoder entry points are primary paths rather
+than a general shared-runtime companion exception.
