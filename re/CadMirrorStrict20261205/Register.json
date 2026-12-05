@@ -5,7 +5,7 @@
   "Owner": "jdharcourt",
   "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
   "Runner": "OpenAI",
-  "Status": "In Progress; frozen integrated public SDK verified; draft publication; qualification and review remain open",
+  "Status": "In Progress; bounded implementation published; current main conflict repair and configured review pending; qualification remains open",
   "Branch": "feat/fusion-mirror-strict-20261205",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "DependencyRevision": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
@@ -38,7 +38,7 @@
     "merge-group acceptance when separately authorized"
   ],
   "TestedRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
-  "Handoff": "Draft PR515 published; root retains project ownership and qualification; production source remains frozen at TestedRevision; no Ready review queue or merge requested",
+  "Handoff": "Open PR515; root owns stack/base coordination and native project synchronization; no family completion or native acceptance claimed",
   "EvidenceHistory": [
     {
       "Revision": "85986b8982fa2c3ea8989ffa2f33988c9a2d2caf",
@@ -57,7 +57,7 @@
     "Base": "main",
     "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "HeadBranch": "feat/fusion-mirror-strict-20261205",
-    "RequestedState": "draft",
+    "RequestedState": "open",
     "DependencyPRs": [508, 510, 513],
     "FrozenImplementationRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
     "NativeCalls": 0,
@@ -65,13 +65,21 @@
     "ProjectSync": "Root-owned native publication readback verified; both items remain In Progress with sole assignee jdharcourt",
     "ProjectReadback": "PublicationProjectReadback.json",
     "VerifiedPublishedHead": "9eb8c491139db91347248a82f7e16973d5797f0b",
-    "Draft": true,
+    "Draft": false,
     "HeadRepository": "TryUniCAD/Kit",
     "RemoteHeadVerified": true,
     "Upstream": "origin/feat/fusion-mirror-strict-20261205",
     "CompatibilityRepair": "Real CI failures at a29ed9d4: exact BoundMirror registry fixtures and Links serialization boundary; decoder sources remain frozen at TestedRevision",
     "CompatibilityRepairRevision": "3a40960bfc2758ba28703b0ebf5c3254cccd3596",
-    "CompatibilityChecks": "3 exact committed-baseline process checks passed; remote rerun pending"
+    "CompatibilityChecks": "3 exact committed-baseline process checks passed; remote rerun pending",
+    "ConflictRepair": {
+      "PreviousHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
+      "MergedMainRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+      "Agent": "Codex /root/mirror_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+      "SdkSourcesChanged": false,
+      "PlanningCompaction": "Original supplemental crosslinks retained in owning Registers.LinksDetails.Pr515Merge; all task and scope identities retained",
+      "Acceptance": "Fresh conflict repair process evidence and current head remote checks pending; zero full families"
+    }
   },
   "LinksDetails": {
     "Task": {

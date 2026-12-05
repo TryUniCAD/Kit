@@ -1160,9 +1160,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1176,9 +1174,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1192,9 +1188,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1208,9 +1202,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1224,9 +1216,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1240,9 +1230,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1256,9 +1244,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1272,9 +1258,7 @@
           "Evidence": "re/CadCampaign20261205/Register.json"
         },
         "semantics": {
-          "Status": "active",
-          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
-          "Evidence": "re/CadCampaign20261205/Register.json"
+          "Status": "active"
         }
       }
     },
@@ -1288,9 +1272,7 @@
           "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
         },
         "semantics": {
-          "Status": "checking",
-          "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
-          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+          "Status": "checking"
         }
       }
     },
@@ -1304,9 +1286,7 @@
           "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json"
         },
         "semantics": {
-          "Status": "checking",
-          "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
-          "Evidence": "re/CadHoleStrict20261205/Register.json"
+          "Status": "checking"
         }
       }
     },

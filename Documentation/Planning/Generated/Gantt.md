@@ -209,23 +209,26 @@ flowchart LR
   SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
   SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
   A14 --> SavedEditReaderRepair
+  DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
   CadCampaign20261204["CadCampaign20261204: Multi-family SOLIDWORKS and Fusion deterministic decoding campaign"]
   A14 --> CadCampaign20261204
   CadCampaignFusionBuilders["CadCampaignFusionBuilders: Eight selected Fusion capture builders and verifiers"]
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
-  CadCampaignCompletion20261205["CadCampaignCompletion20261205: Complete claimed CAD feature decoding scopes"]
+  CadCampaignCompletion20261205["CadCampaignCompletion20261205: Claimed CAD decoding"]
   CadCampaign20261204 --> CadCampaignCompletion20261205
-  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Bounded capture controller delivery"]
+  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture delivery"]
   CadCampaign20261204 --> CadCampaignCaptureDelivery
-  CadOffsetFaceStrict20261205["CadOffsetFaceStrict20261205: Strict bounded Fusion top-face offset reader"]
+  CadOffsetFaceStrict20261205["CadOffsetFaceStrict20261205: Fusion face offset"]
   CadCampaignCompletion20261205 --> CadOffsetFaceStrict20261205
-  CadHoleStrict20261205["CadHoleStrict20261205: Strict bounded Fusion blind-hole reader"]
+  CadHoleStrict20261205["CadHoleStrict20261205: Fusion blind hole"]
   CadCampaignCompletion20261205 --> CadHoleStrict20261205
   CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
   CadMirrorStrict20261205["CadMirrorStrict20261205: Fusion mirror"]
   CadHoleStrict20261205 --> CadMirrorStrict20261205
+  DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
+  DecodingResearchCi --> DecodingPrCodeql
 ```
 
 Source gates and detailed child prerequisites remain binding.
