@@ -30,3 +30,8 @@ The full retained-fillet controller proof passed in 178.1993 seconds with five a
 Warm reuse hit both cache stages; SDK/comparison invalidation, deduplication, specification, envelope/layout, old seal, capture, checkpoint and staged identity refusals passed.
 Original store/capture hashes and nondecode job counts were unchanged, with zero native jobs submitted.
 The [runtime manifest](../../../../../../re/acceptance/FinalProgrammeCandidate20261205/RuntimeManifest.json) permits exact byte readback after evidence-only publication changes.
+
+The added scope exceeded the remote planning-context budget.
+Two inherited historical verification/integration objects were retained exactly in linked research sidecars, preserving their owners, evidence, blockers and qualification.
+Strict context limits and all CI gates remain unchanged; no denied local budget test or equivalent was executed.
+See the [lossless relocation record](../../../../../../re/acceptance/FinalProgrammeCandidate20261205/PlanningEvidenceRelocation.json).
