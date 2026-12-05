@@ -23,3 +23,5 @@ Native reproduction and complete CAD conversion acceptance remain separate.
 
 The mutex ownership and abandoned-owner handling follow the [Microsoft mutex contract](https://learn.microsoft.com/en-us/dotnet/standard/threading/mutexes).
 The path key covers workers in one Windows session using the same normalized path. External aliases and nonparticipating writers remain outside that contract.
+
+A successful open can lose its pending return when the final telemetry append throws. The emitter now cleans up the identity-checked successful document before propagating that error, preserves cleanup and logging failures together, and avoids repeating failed-open cleanup. The [ownership gotcha](../../../../../Gotchas/Research/Workers/SolidWorks/Scheduling/TelemetryFailureCancelsDocumentReturn.md) records the exact failure path. The current source-PR process proof and configured review must pass again before readiness.
