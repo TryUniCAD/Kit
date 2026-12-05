@@ -44,7 +44,7 @@ def CheckHostAbsent(TmpPath: FilePath, RootEquals: bool) -> None:
 
 
 # an explicit offline resume must fail before the installed cli can dispatch a saved native programme
-def CheckOfflineResumeRefused(TmpPath: FilePath) -> None:
+def CheckResume(TmpPath: FilePath) -> None:
     Checkout = FilePath(__file__).resolve().parents[3]
     RunPath = TmpPath / "Run"
     RunPath.mkdir()
