@@ -54,6 +54,10 @@ def MakeApproval(
                     "body": "Concrete changed-code process finding",
                 }
             ]
+    if CaseName == "scoped-planning":
+        Context["files"] = [
+            {"path": "Documentation/Planning/Links.json", "status": "modified"}
+        ]
     RepoData = {"full_name": "example/repository", "id": 123}
     Fixture: dict[str, object] = {
         "ci": "failed" if CaseName == "failed" else "pending",

@@ -1,0 +1,70 @@
+{
+  "SourceRevision": "45bdeaa283b36ebf806fbac537392f83a7215f0f",
+  "BaseRevision": "179d35c4111fa27165e63144b8d0612d97cccef6",
+  "Scope": "Minimal configured rename P2 guard plus safe fresh-main merge, preserving selected scoped-code approval and mandatory complete planning proof",
+  "RootOwnerClarification": {
+    "URL": "https://github.com/TryUniCAD/Kit/pull/516#issuecomment-7441587798",
+    "Login": "jdharcourt",
+    "UserId": 73539072,
+    "Quote": "preserve scoped code approval; require complete planning proof (recommended)"
+  },
+  "NativeReview": {
+    "Id": 6204412070,
+    "Head": "c7e2d641ededfe3672696c167e5e951b83122258",
+    "State": "CHANGES_REQUESTED",
+    "Score": 2,
+    "SelectedFiles": 17,
+    "ChangedFiles": 98,
+    "P1": "Unconditional planning proof conflicts with old trusted scoped exception; current explicit owner choice intentionally requires that proof",
+    "P1Disposition": "Replied once, updated same reply with authenticated owner clarification; unresolved pending current-head reassessment",
+    "P1Reply": "https://github.com/TryUniCAD/Kit/pull/516#discussion_r4812070983",
+    "P2": "Expected previous path did not match current-only file lookup",
+    "P2Repair": "Matches current/previous identity and explicitly refuses unsupported renamed inputs before reading status; does not add rename reconstruction support"
+  },
+  "ProcessChecks": {
+    "Passed": 1,
+    "Seconds": 25.55,
+    "Cases": [
+      {
+        "Node": "tests/Policy/ReviewBundle/BundleTests.py::CheckScoped",
+        "Outcome": "passed"
+      }
+    ],
+    "Command": "PYTHONPATH=/private/tmp/KitReviewerSourceCompleteness20261205/src:/private/tmp/KitReviewerSourceCompleteness20261205/Cli /private/tmp/KitCadCampaign20261204-1144/.venv/bin/python -m pytest -q tests/Policy/ReviewBundle/BundleTests.py::CheckScoped",
+    "Log": "/private/tmp/KitScopedPlanningFinalMainChecks20261205.jsonl",
+    "Sha256": "a430dc2937f57d28a315531b8716b2362a32b812ccae72fff3defabdb1d91d63",
+    "Meaning": "Existing scoped/runtime/retention controls, inline and paged planning profiles, sealed-inventory negative and genuine Git planning-input rename refusal"
+  },
+  "Reconstruction": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/Reconstruction.json",
+  "ReconstructedOutputs": 11,
+  "BeforeAfterByteComparisons": 22,
+  "ChangedPlanningInputs": [
+    "Documentation/Planning/Links.json",
+    "Documentation/Planning/PullRequests.json"
+  ],
+  "SemanticModelReviewOfChangedPlanningInputs": "Separate current-head obligation; rebuild success is not claimed to establish semantic review",
+  "MainIntegration": {
+    "From": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+    "To": "179d35c4111fa27165e63144b8d0612d97cccef6",
+    "Preserved": "Both task inventories, Stephen DesktopReaderWriterBatch ownership and all main changes; source conflicts only BudgetSizedReview appendix and planning data/views",
+    "RelevantCiDelta": [
+      "JavaResearch.yml explicitly pins Csharp1.9.2 and Java1.11.8 security/experimental packs",
+      "CheckPrCodeql.cjs preserves repo metadata in adapted PR context"
+    ],
+    "CsharpSourceDelta": 0,
+    "ReviewRuntimeGeneratorBudgetDeltaFromMain": 0,
+    "BaselineSuppressionApplied": false
+  },
+  "PreviousProofs": [
+    "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/ProcessChecks.json",
+    "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/CodeqlRepair.json"
+  ],
+  "PinnedFiles": 210,
+  "Pins": "re/ReviewerSourceCompleteness20261205/FinalSourcePins.json",
+  "PlanningFreshness": "passed",
+  "NativeCalls": 0,
+  "LocalModelCalls": 0,
+  "CurrentHeadRemoteCI": "pending; all inherited findings remain blocking",
+  "CurrentHeadConfiguredApproval": "required after authenticated clarification and final publication",
+  "QueueAndMerge": "Root only; no worker enrollment/merge"
+}

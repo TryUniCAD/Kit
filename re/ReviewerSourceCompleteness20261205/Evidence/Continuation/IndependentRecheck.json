@@ -1,0 +1,59 @@
+{
+  "tmp": "/private/tmp/KitReviewerContinuation-6b97l6iz",
+  "runtime_returncode": 0,
+  "first_report": {
+    "head": "abc63f6aa51809c2529094245ac67fb8e3cb9075",
+    "base": "cdfeda80e60baa270722870903acad4e1f9b0389",
+    "complete": false,
+    "scope_matches": true,
+    "score": 5,
+    "summary": "Fixture assessed declared diff excerpts only",
+    "findings": [
+      {
+        "priority": "P2",
+        "path": "SourceAA.py",
+        "line": 1,
+        "title": "Earlier blocking finding",
+        "body": "This valid blocking finding must survive an interrupted continuation"
+      }
+    ]
+  },
+  "continuation_report": "{\"complete\":",
+  "final_report": {
+    "head": "abc63f6aa51809c2529094245ac67fb8e3cb9075",
+    "base": "cdfeda80e60baa270722870903acad4e1f9b0389",
+    "complete": false,
+    "scope_matches": false,
+    "score": 5,
+    "summary": "Fixture assessed declared diff excerpts only",
+    "findings": [
+      {
+        "priority": "P2",
+        "path": "SourceAA.py",
+        "line": 1,
+        "title": "Earlier blocking finding",
+        "body": "This valid blocking finding must survive an interrupted continuation"
+      }
+    ]
+  },
+  "preview_returncode": 0,
+  "preview": {
+    "eligible": false,
+    "review": {
+      "commit_id": "abc63f6aa51809c2529094245ac67fb8e3cb9075",
+      "event": "REQUEST_CHANGES",
+      "body": "## Changes requested\n\n**Soundness: 5/5** \u00b7 Coverage: **incomplete source assessment**\n\nFixture assessed declared diff excerpts only\n\nThe initial adaptive diff packet prioritizes changed code; mandatory policy and full required sources use the immutable reader. Selected files: 73 of 73. Complete planning inputs: 0. Excerpt limits remain visible; only gap-free source receipts and a completed assessment establish full review coverage.\n\n### Findings\n\n#### P2 \u00b7 Blocking\n\n**Earlier blocking finding**\n\n[`SourceAA.py:1`](https://github.com/fixture/repository/blob/abc63f6aa51809c2529094245ac67fb8e3cb9075/SourceAA.py#L1)\n\nThis valid blocking finding must survive an interrupted continuation\n\n<details>\n<summary>Verification and approval checks</summary>\n\n| Check | Result |\n| --- | --- |\n| Coverage | Incomplete; approval blocked |\n| Scope | Needs attention |\n| Approval gate | Fixture revision gate |\n| Reviewed head | abc63f6aa51809c2529094245ac67fb8e3cb9075 |\n| Reviewed base | cdfeda80e60baa270722870903acad4e1f9b0389 |\n| Model | gpt-6.1-terra / low reasoning |\n| Service tier | default |\n| Trusted policy | cdfeda80e60baa270722870903acad4e1f9b0389 |\n| Review mode | Adaptive initial diff with required source reads |\n| Selected files | 73 of 73 |\n| Outside initial excerpt files | 0 |\n| Approval scope | Complete required source and policy assessment; native acceptance and reconstruction remain independent |\n\n</details>\n\nReview snapshot: source:process-fixture",
+      "comments": []
+    }
+  },
+  "transport_calls": [
+    {
+      "resume": false,
+      "budget_units": 1167232
+    },
+    {
+      "resume": true,
+      "budget_units": 1199400
+    }
+  ]
+}

@@ -4,14 +4,16 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
+const { CheckPlanPacket } = require("./CheckPlanPacket.cjs");
+const { ReadPlanDecision } = require("./ReadPlanDecision.cjs");
 
-function CheckPlanning(scripts) {
+function CheckPlanning(scripts, rows = 81000, isRename = false) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "KitPlanningPacket-"));
   const python = process.platform === "win32" ? "python.exe" : "python3";
   try {
-    const revision = SeedPlanning(root);
+    const revision = SeedPlanning(root, rows);
     const inputPath = "Documentation/Planning/Links.json";
-    const after = JSON.stringify({ rows: "x".repeat(81000), value: 2 });
+    const after = JSON.stringify({ rows: "x".repeat(rows), value: 2 });
     const before = execFileSync("git", ["show", `${revision}:${inputPath}`], {
       cwd: root,
       encoding: "utf8",
@@ -21,6 +23,11 @@ function CheckPlanning(scripts) {
       cwd: root,
       stdio: "pipe",
     });
+    if (isRename)
+      fs.renameSync(
+        path.join(root, inputPath),
+        path.join(root, "Documentation/Planning/ArchivedLinks.json"),
+      );
     for (const args of [
       ["add", "."],
       ["commit", "-qm", "updated planning input"],
@@ -61,7 +68,13 @@ function CheckPlanning(scripts) {
               changed_files: 2,
             },
             FileList: [
-              { filename: inputPath, status: "modified" },
+              isRename
+                ? {
+                    filename: "Documentation/Planning/ArchivedLinks.json",
+                    status: "renamed",
+                    previous_filename: inputPath,
+                  }
+                : { filename: inputPath, status: "modified" },
               {
                 filename: "Documentation/Planning/Generated/Tasks.md",
                 status: "modified",
@@ -80,53 +93,40 @@ function CheckPlanning(scripts) {
       ),
     );
     const context = result.context;
-    assert.equal(result.eligible, true);
-    assert.equal(context.review_scope.generated_inputs_complete, true);
-    assert.equal(context.review_scope.planning_input_files, 1);
-    CheckPlanPacket(root, scripts, context, before, after);
+    assert.equal(result.eligible, false);
+    if (isRename) {
+      assert.equal(context.generated_verification, undefined);
+      assert.ok(context.bundle.generated_unverified.length);
+      fs.writeFileSync(
+        path.join(root, "ReviewInput/Context.json"),
+        JSON.stringify(context),
+      );
+      execFileSync(
+        "node",
+        [path.join(scripts, "Scoped/BuildScoped.cjs"), context.bundle.sha256],
+        { cwd: root, stdio: "pipe" },
+      );
+      assert.equal(
+        ReadPlanDecision(root, scripts, "adaptive-diff", 5).eligible,
+        false,
+      );
+      return;
+    }
+    assert.equal(
+      context.review_scope.generated_inputs_complete,
+      rows === 81000,
+    );
+    assert.equal(
+      context.review_scope.planning_input_files,
+      rows === 81000 ? 1 : 0,
+    );
+    CheckPlanPacket(root, scripts, context, before, after, rows);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
 }
 
-function CheckPlanPacket(root, scripts, context, before, after) {
-  const manifest = JSON.parse(
-    fs.readFileSync(path.join(root, "ReviewInput/Bundle/Manifest.json")),
-  );
-  assert.ok(
-    manifest.generated.files["Documentation/Planning/Generated/Tasks.md"],
-  );
-  assert.ok(manifest.scoped_inputs.selected_bytes > 160000);
-  assert.ok(manifest.scoped_inputs.selected_bytes <= 512000);
-  assert.equal(manifest.scoped_inputs.files[0].before, before);
-  assert.equal(manifest.scoped_inputs.files[0].after, after);
-  fs.writeFileSync(
-    path.join(root, "ReviewInput/Context.json"),
-    JSON.stringify(context),
-  );
-  execFileSync(
-    "node",
-    [path.join(scripts, "Scoped/BuildScoped.cjs"), context.bundle.sha256],
-    { cwd: root, stdio: "pipe" },
-  );
-  const prompt = fs.readFileSync(
-    path.join(root, "ReviewInput/Prompt.txt"),
-    "utf8",
-  );
-  const packet = JSON.parse(
-    prompt.split("Untrusted immutable review input:\n")[1],
-  );
-  assert.equal(packet.planning_inputs.files[0].before, before);
-  assert.equal(packet.planning_inputs.files[0].after, after);
-  assert.ok(Buffer.byteLength(prompt) <= 1000000);
-  execFileSync(
-    "node",
-    [path.join(scripts, "Scoped/CheckScope.cjs"), context.bundle.sha256],
-    { cwd: root, stdio: "pipe" },
-  );
-}
-
-function SeedPlanning(root) {
+function SeedPlanning(root, rows) {
   const python = process.platform === "win32" ? "python.exe" : "python3";
   for (const args of [
     ["init", "-q", "--initial-branch=fix/planning-input-fixture"],
@@ -134,7 +134,7 @@ function SeedPlanning(root) {
     ["config", "user.email", "planning@example.invalid"],
   ])
     execFileSync("git", args, { cwd: root, stdio: "pipe" });
-  const content = JSON.stringify({ rows: "x".repeat(81000), value: 1 });
+  const content = JSON.stringify({ rows: "x".repeat(rows), value: 1 });
   for (const [name, value] of [
     ...[
       "AGENTS.md",

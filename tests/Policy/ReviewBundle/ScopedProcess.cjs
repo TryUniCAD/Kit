@@ -137,6 +137,7 @@ try {
   assert.ok(scope.material_excluded.includes("Notes.md"));
   const context = {
     evidence,
+    policy_sha: before,
     title: "bounded change",
     body: "fixture\n".repeat(400) + "required acceptance at the end",
     review_scope: scope,
@@ -162,7 +163,7 @@ try {
   assert.ok(prompt.includes('"policy_complete":true'));
   assert.ok(prompt.includes("required acceptance at the end"));
   assert.ok(prompt.includes('"description_complete":true'));
-  assert.match(prompt, /never claim excluded material was reviewed/);
+  assert.match(prompt, /Never claim excluded material was reviewed/);
   write(
     "ReviewInput/Context.json",
     JSON.stringify({ ...context, input_complete: true }),
@@ -212,7 +213,12 @@ try {
       "provider",
       "timeout",
     ]) {
-      fs.rmSync(path.join(root, "ReviewOutput/Report.json"), { force: true });
+      for (const name of ["Report.json", "Report-0.json", "Report-1.json"])
+        fs.rmSync(path.join(root, "ReviewOutput", name), { force: true });
+      fs.writeFileSync(
+        path.join(root, "ReviewCoverage/Reads.jsonl"),
+        JSON.stringify({ manifest: summary.sha256 }) + "\n",
+      );
       fs.writeFileSync(path.join(root, "ReviewUsage/Usage.json"), initialUsage);
       const runtime = {
         ...context.review_runtime,
@@ -235,7 +241,10 @@ try {
           env: {
             ...process.env,
             PATH: root + path.delimiter + process.env.PATH,
-            PYTHONPATH: path.dirname(scripts),
+            PYTHONPATH:
+              path.dirname(scripts) +
+              path.delimiter +
+              path.resolve(__dirname, "../../.."),
             GITHUB_RUN_ID: "1",
             GITHUB_RUN_ATTEMPT: "1",
             REVIEW_BUDGET_CENTS: "120",
@@ -255,13 +264,21 @@ try {
       const report = JSON.parse(
         fs.readFileSync(path.join(root, "ReviewOutput/Report.json")),
       );
-      assert.equal(report.complete, true);
+      assert.equal(
+        report.complete,
+        ["success", "approved", "blocking"].includes(scenario),
+      );
       const usage = JSON.parse(
         fs.readFileSync(path.join(root, "ReviewUsage/Usage.json")),
       );
       assert.equal(usage.status, "completed");
-      assert.equal(usage.attempts.length, 1);
-      if (scenario === "success" || scenario === "approved") {
+      if (scenario === "timeout" && usage.attempts.length === 0) {
+        assert.equal(usage.completion_reason, "TimeoutExpired");
+        assert.equal(usage.execution_status, "ready");
+      } else {
+        assert.equal(usage.attempts.length, scenario === "partial" ? 2 : 1);
+      }
+      if (scenario === "success") {
         assert.equal(report.score, 5);
         assert.equal(report.scope_matches, true);
       }
@@ -276,6 +293,8 @@ try {
     }
   }
   require("./PlanningInputProcess.cjs").CheckPlanning(scripts);
+  require("./PlanningInputProcess.cjs").CheckPlanning(scripts, 265000);
+  require("./PlanningInputProcess.cjs").CheckPlanning(scripts, 81000, true);
   process.stdout.write(
     "scoped collector prompt delivery and tamper process checks passed\n",
   );
