@@ -12,6 +12,7 @@ from CaptureTools.Catalogue.SolidWorks.CheckProfile import ProfileWorld
 from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFillet
 from CaptureTools.Catalogue.SolidWorks.CheckChamfer import CheckChamfer
 from CaptureTools.Catalogue.SolidWorks.CheckHole import CheckHole
+from CaptureTools.Catalogue.SolidWorks.CheckShell import CheckShell
 
 
 # operation identity must survive native saving rather than merely produce equivalent geometry
@@ -24,6 +25,9 @@ def CheckProgramOps(CaseValue, Observed):
         if Feature["name"] == "RecipeFeature"
     )
     Reading = Feature["operation"]
+    if Operation["kind"] == "shell":
+        CheckShell(Program, Feature)
+        return
     if Operation["kind"] == "simple_hole":
         CheckHole(Program, Feature, Observed)
         return

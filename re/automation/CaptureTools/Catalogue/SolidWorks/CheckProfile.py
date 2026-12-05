@@ -34,7 +34,7 @@ def CheckProfile(CaseValue, Observed):
     Profile = Program["profile"]
     Basis = CaseValue["options"]["basis"]
     Sketches = Observed["sketches"]
-    Applied = Program["operation"]["kind"] in ("fillet", "chamfer")
+    Applied = Program["operation"]["kind"] in ("fillet", "chamfer", "shell")
     if len(Sketches) != (1 if Applied else 2 if Program["seed"] is not None else 1) or any(
         Sketch["fully_defined"] is not True or Sketch["constraint_status"] != 3
         for Sketch in Sketches

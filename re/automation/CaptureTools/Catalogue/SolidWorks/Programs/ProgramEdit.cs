@@ -28,6 +28,7 @@ public sealed partial class SolidWorksCapture
         if(FieldName=="depth2_mm" && Extrude!=null) return Extrude.GetDepth(false)*1000;
         if(FieldName=="angle1_deg" && Revolve!=null) return Revolve.GetRevolutionAngle(true)*180/Math.PI;
         if(FieldName=="angle2_deg" && Revolve!=null) return Revolve.GetRevolutionAngle(false)*180/Math.PI;
+        if(FieldName=="thickness_mm" && Definition is IShellFeatureData) return ((IShellFeatureData)Definition).Thickness*1000;
         if(FieldName=="thickness_mm") {
             if(Extrude!=null) return Extrude.GetWallThickness(true)*1000;
             if(Revolve!=null) return Revolve.GetWallThickness(true)*1000;
@@ -40,7 +41,7 @@ public sealed partial class SolidWorksCapture
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
         var Binding=MapValue(MapValue(Program["bindings"])[Parameter]);
-        bool FrameFlip=!IsEdgeProgram(Program) && TextValue(MapValue(Program["operation"]),"kind")!="simple_hole" && IsFrameFlip(Document);
+        bool FrameFlip=!IsEdgeProgram(Program) && !new[]{"simple_hole","shell"}.Contains(TextValue(MapValue(Program["operation"]),"kind")) && IsFrameFlip(Document);
         string OwnerName=TextValue(Binding,"owner"), FieldName=TextValue(Binding,"field").Split('.').Last();
         var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
         var Definition=Feature.GetDefinition();
@@ -70,6 +71,17 @@ public sealed partial class SolidWorksCapture
                 Access=false;
                 Check(Modified,"Modify typed revolution owner");
             } finally { if(Access) Revolve.ReleaseSelectionAccess(); }
+        } else if(Definition is IShellFeatureData && Feature.GetTypeName2()=="Shell") {
+            Check(FieldName=="thickness_mm" && Value>=.5 && Value<=3,"Shell edit is outside the bounded thickness domain");
+            var Shell=(IShellFeatureData)Definition;
+            Check(Shell.AccessSelections(Document,null),"Access editable inward shell owner");
+            bool Access=true;
+            try {
+                Shell.Thickness=Value*.001;
+                bool Modified=Feature.ModifyDefinition(Definition,Document,null);
+                Access=false;
+                Check(Modified,"Modify typed inward shell owner");
+            } finally { if(Access) Shell.ReleaseSelectionAccess(); }
         } else if(Definition is ISimpleHoleFeatureData2) {
             Check(FieldName=="diameter_mm" && Value>=4 && Value<=8,"Hole edit is outside the bounded diameter domain");
             var Hole=(ISimpleHoleFeatureData2)Definition;

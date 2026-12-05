@@ -19,6 +19,7 @@ from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.Recipes.Fillet.BadInputs import KFilletCases
 from tests.Research.Inference.Authoring.Recipes.Chamfer.BadInputs import KChamferCases
 from tests.Research.Inference.Authoring.Recipes.Hole.BadInputs import KHoleCases
+from tests.Research.Inference.Authoring.Recipes.Shell.BadInputs import KShellCases
 
 
 # real process compilation must produce canonical complete programs and accept only its own unchanged recomputation
@@ -38,6 +39,10 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
     assert Program["operation"]["kind"] == (
         "simple_hole" if RecipeKey == "hole-simple" else RecipeKey.split("-", 1)[0]
     )
+    if RecipeKey == "shell":
+        assert Program["operation"]["thin"] is None
+        assert Program["operation"]["thickness_mm"] == Params["thickness_mm"]
+        assert Program["operation"]["outward"] is False
     assert set(Program["bindings"]) == set(Compiled["parameters"])
     assert Program["edits"]
     Repeated = RunProbe(TmpPath, "compile", Compiled)
@@ -47,7 +52,7 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
 
 # unsupported controls are rejected by a fresh interpreter before native authoring can be scheduled
 @CaseMark.parametrize(
-    "CaseValue", KInvalidCases + KFilletCases + KChamferCases + KHoleCases
+    "CaseValue", KInvalidCases + KFilletCases + KChamferCases + KHoleCases + KShellCases
 )
 def CheckBadInputs(TmpPath: FilePath, CaseValue: dict[str, object]) -> None:
     Process = RunProbe(TmpPath, "compile", CaseValue)

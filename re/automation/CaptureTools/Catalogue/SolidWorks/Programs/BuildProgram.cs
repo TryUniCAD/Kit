@@ -27,6 +27,11 @@ public sealed partial class SolidWorksCapture
                 Rebuild(Document);
                 return Document;
             }
+            if(TextValue(Operation,"kind")=="shell") {
+                ShellProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
             if(TextValue(Operation,"kind")=="simple_hole") {
                 HoleProgram(Document,Program);
                 Rebuild(Document);

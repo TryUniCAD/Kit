@@ -30,6 +30,7 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
             "fillet-constant",
             "chamfer-angle-distance",
             "hole-simple",
+            "shell",
         },
         "holdout": {"P05"},
     }[ModeValue]
@@ -52,7 +53,12 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
                     (
                         "qualification"
                         if RecipeKey
-                        in {"fillet-constant", "chamfer-angle-distance", "hole-simple"}
+                        in {
+                            "fillet-constant",
+                            "chamfer-angle-distance",
+                            "hole-simple",
+                            "shell",
+                        }
                         else (
                             "discovery"
                             if RecipeKey.startswith("extrude-")
@@ -124,6 +130,8 @@ def CheckPlanCases(TmpPath: FilePath) -> None:
         ("family:extrude:surface-extrude", "discovery"),
         (KRecipeTargets["revolve-thin"], "discovery"),
         (KRecipeTargets["extrude-midplane"], "holdout"),
+        (KRecipeTargets["shell"], "discovery"),
+        (KRecipeTargets["shell"], "holdout"),
         ("family:extrude:invented", "discovery"),
     ),
 )

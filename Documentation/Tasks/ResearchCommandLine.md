@@ -629,3 +629,7 @@ does not establish native or portable CAD acceptance.
 ## Bounded simple-hole qualification
 
 Select family:holes:simple-hole through an explicit authoring case with diameter_mm, --capture-mode qualification and --authoring-grid baseline. Blind flat-bottom and through-all programs have independent typed end-condition contracts; the 118-degree drill-point variation remains unsupported. [The scoped evidence](../../re/automation/Acceptance/CatalogueSimpleHole/README.md) retains process verification and pending native placement/readback. This does not admit discovery or establish portable CAD acceptance.
+
+## Qualification-only inward shell
+
+The bounded shell builder uses feature `family:prismatic:shell`, `thickness_mm`, `--capture-mode qualification` and `--authoring-grid baseline`. Pass the selected checkout's `re/automation/Acceptance/CatalogueInwardShell/Cases.json` through `--authoring-cases` to the existing `kit run --root CHECKOUT solidworks` programme, with an unused output directory and exclusively owned configured native host. The generated top face is removed inward; outward and alternate-thickness requests remain unsupported. The .5/1/1.75/3 mm cases remain research qualification inputs, without discovery or portable acceptance. [Contract and measured process evidence](../Changes/Research/Catalogue/InwardShellAuthoring.md) distinguishes compiler/planner proof from the pending native creation/edit/fresh-reopen boundary.
