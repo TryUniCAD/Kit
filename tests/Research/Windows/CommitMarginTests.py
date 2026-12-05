@@ -13,7 +13,7 @@ KRepoRoot = FilePath(__file__).resolve().parents[3]
 
 # real processes prove private commit denial fallback and owned pressure cleanup
 @MarkTests.skipif(HostPlatform != "win32", reason="Windows job memory limits")
-@MarkTests.parametrize("ModeValue", ("Learn", "Default", "Pressure"))
+@MarkTests.parametrize("ModeValue", ("Learn", "Default", "Pressure", "Retry"))
 def CheckCommit(ModeValue: str) -> None:
     Result = RunProcess(
         [

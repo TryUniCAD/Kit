@@ -113,6 +113,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | SolidWorksCatalogueResident | Share the resident reader across automatic SOLIDWORKS catalogue workers | active | Stephen316 | A14, SolidWorksResidentReader, SolidWorksNativeSemanticRepair; See source | Full contract and unresolved scope retained in History ([source](../../../Documentation/Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md)) |
 | SavedEditReaderRepair | Repair native saved blind prism reader | checking | Stephen316 | A14; See source | Full contract and unresolved scope retained in History ([source](../../../Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md)) |
 | SolidWorksDesktopReaderWriterBatch | Batch native builds and fresh reopens | active | Stephen316 | SolidWorksResidentReader; See source | Matched timings, edit receipts and owned exits ([source](../../../Documentation/Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md)) |
+| CatalogueRetryBackoff | Record catalogue retry admission backoff | active | Stephen316 | SolidWorksDesktopReaderWriterBatch; See source | Confirmed process cooldown and counters with current CI and review ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 
 ## Detailed research rows
 

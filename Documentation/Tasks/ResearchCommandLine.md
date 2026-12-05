@@ -598,7 +598,12 @@ Replay uses existing codecs without a CAD runtime. Native measurements remain re
 
 Conversion refusal checks must follow the first applicable strict reader or writer boundary. A reader improvement can expose an existing feature-history, material or manager-context refusal without admitting conversion. Preserve exact diagnostics, input bytes and destination controls; see [native refusal compatibility](../Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md).
 
-
 Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
 
 For explicitly authorized memory experiments only, a desktop host may set `"desktop_learned_commit_margin": 1.10`. This changes mature same-bucket commit estimates, adds held-process allocation limits and owned pressure cleanup, and falls back conservatively for an affected group. The [experiment entry](../Changes/Research/Supervisor/Catalogue/CatalogueLearnedCommitExperiment.md) describes the exact unchanged reserves, sampling prerequisite, receipts and descendant-containment limits. Omit the option for the conservative default.
+
+### Inspect catalogue native retries
+
+Read failed phase `Lifetime.json` together with each `DesktopGroup*.Recovery.json` before interpreting resource summaries.
+The [catalogue retry repair](../Changes/Research/Supervisor/Catalogue/CatalogueRetryBackoff.md) records cooldown decisions and separates author and reopen failure counters.
+A completed retry does not remove the failed attempt or qualify unresolved decoding.

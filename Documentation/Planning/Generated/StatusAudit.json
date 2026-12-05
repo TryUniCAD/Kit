@@ -631,6 +631,12 @@
       "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
       "TaskId": "Replay20261204",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "CatalogueRetryBackoff",
+      "Boundary": "Retry admission telemetry only; native failure causes remain unproven",
+      "Stages": {}
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"
