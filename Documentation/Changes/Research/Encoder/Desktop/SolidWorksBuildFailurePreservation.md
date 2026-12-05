@@ -32,6 +32,6 @@ The production support boundary is unchanged.
 
 ## Related information
 
-- [Document cleanup masking](../../../../Gotchas/Research/Workers/SolidWorks/DocumentCleanupMasksBuildFailure.md)
+- [Document cleanup masking](../../../../Gotchas/Research/Workers/SolidWorks/Diagnostics/DocumentCleanupMasksBuildFailure.md)
 - [Failed-phase diagnostics](SolidWorksFailureDiagnostics.md)
 - [Automation register](../../../../Reference/Research/AutomationSteps.md)

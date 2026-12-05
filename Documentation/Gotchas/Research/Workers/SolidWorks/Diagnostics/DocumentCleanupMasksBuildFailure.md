@@ -18,5 +18,5 @@ Keep the original exception when a build-error cleanup also fails.
 Read `failure` and `document_cleanup_failures` separately in the timing receipt.
 Retain the worker log and held-process exit receipt.
 The failed cleanup does not identify the initial native API failure.
-The [hashed diagnosis](../../../../../re/automation/Acceptance/CfThreeNativeFailure/Diagnosis.md) records the immutable source and captures.
-The [change entry](../../../../Changes/Research/Encoder/Desktop/SolidWorksBuildFailurePreservation.md) records verification limits.
+The [hashed diagnosis](../../../../../../re/automation/Acceptance/CfThreeNativeFailure/Diagnosis.md) records the immutable source and captures.
+The [change entry](../../../../../Changes/Research/Encoder/Desktop/SolidWorksBuildFailurePreservation.md) records verification limits.
