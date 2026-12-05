@@ -15,6 +15,7 @@ from interchange.Features.FeatureBoundPlane import BoundDatum
 from interchange.Features.FeatureBoundScale import BoundScale
 from interchange.Features.Move.FeatureBoundMove import BoundMove
 from interchange.Features.Hole.FeatureBoundHole import BoundHole
+from interchange.Features.Mirrors.BoundMirror import BoundMirror
 from interchange.Features.Thin.FeatureThinExt import ThinExtrude
 from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 from interchange.Features.FeatureDistExt import DistanceExtrude
@@ -266,6 +267,7 @@ def CheckRegistry() -> None:
             BoundScale,
             BoundMove,
             BoundHole,
+            BoundMirror,
             ThinExtrude,
             OffsetPlane,
             DistanceExtrude,

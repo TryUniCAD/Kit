@@ -167,10 +167,7 @@
     "HeadAtCreation": "6049aba2b8d892665ef63056214fe50981ecc923",
     "Base": "feat/fusion-offset-face-strict-20261205",
     "BaseRevisionAtCreation": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
-    "DependsOn": [
-      510,
-      508
-    ],
+    "DependsOn": [510, 508],
     "ReadyToMerge": false,
     "NativeProjectSync": "root will synchronize accepted publication head; EditedSnapshots/HandoffReadback.json confirms existing task and feature In Progress",
     "Remaining": "current-head CI, configured approval and dependency readiness; original ACT and inertia refusals, unused same-family/native qualification remain open",
@@ -217,6 +214,46 @@
           "Evidence": "re/CadHoleStrict20261205/Register.json"
         }
       }
+    },
+    "Pr515Merge": {
+      "Task": {
+        "Id": "CadHoleStrict20261205",
+        "Name": "Strict bounded Fusion blind-hole reader",
+        "Status": "active",
+        "Owner": "jdharcourt",
+        "Agent": "Codex /root; implementation /root/hole_strict",
+        "Runner": "OpenAI",
+        "Area": "Research",
+        "Source": "re/CadHoleStrict20261205/Register.json",
+        "Dependencies": [
+          "CadCampaignCompletion20261205",
+          "CadOffsetFaceStrict20261205"
+        ],
+        "Scope": "Strict blind flat-tip hole projection; existing claimed family remains open",
+        "Exit": "Complete checked source intent/current-body/auxiliary projection; unused native holdouts tracked separately",
+        "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513"
+      },
+      "Scopes": [
+        {
+          "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+          "TaskId": "CadHoleStrict20261205",
+          "Stages": {
+            "decode": {
+              "Status": "checking",
+              "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
+              "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json"
+            },
+            "semantics": {
+              "Status": "checking",
+              "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
+              "Evidence": "re/CadHoleStrict20261205/Register.json"
+            }
+          }
+        }
+      ],
+      "PreservedFromHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
+      "Reason": "Semantically preserve supplemental crosslink metadata under the unchanged review source limit after merging main32d8c3821"
     }
   }
 }

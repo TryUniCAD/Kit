@@ -2086,7 +2086,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MinimumRadiusAnalyses | MinimumRadiusAnalyses | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MinimumRadiusAnalysis | MinimumRadiusAnalysis | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MinimumRadiusAnalysisInput | MinimumRadiusAnalysisInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeature | MirrorFeature | CadCampaign20261204, CadCampaignCompletion20261205 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeature | MirrorFeature | CadCampaign20261204, CadCampaignCompletion20261205, CadMirrorStrict20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeatureInput | MirrorFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeatures | MirrorFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ModelParameter | ModelParameter | Unmapped — check current claims |

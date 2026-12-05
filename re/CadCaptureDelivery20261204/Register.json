@@ -7,9 +7,7 @@
   "Runner": "OpenAI",
   "Source": "re/CadCampaign20261204/DeliveryPreparation/ProposalManifest.json",
   "Branch": "feat/cad-capture-controller-20261204",
-  "Dependencies": [
-    "CadCampaign20261204"
-  ],
+  "Dependencies": ["CadCampaign20261204"],
   "Scope": "Exact capture_controller partition only, fresh-main integration; root retains orchestration/planning and all publication",
   "ExternalResource": "None; no CAD/native dispatch authorized",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
@@ -75,9 +73,7 @@
         "Runner": "OpenAI",
         "Area": "Research",
         "Source": "re/CadCaptureDelivery20261204/Register.json",
-        "Dependencies": [
-          "CadCampaign20261204"
-        ],
+        "Dependencies": ["CadCampaign20261204"],
         "Scope": "Exact PR477 capture/controller source handoff",
         "Exit": "Source/process/compile handoff with current-head approved delivery",
         "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",

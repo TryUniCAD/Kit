@@ -7,9 +7,7 @@
   "Runner": "OpenAI",
   "Branch": "feat/cad-scope-completion-20261205",
   "Source": "re/CadCampaign20261205/Register.json",
-  "Dependencies": [
-    "CadCampaign20261204"
-  ],
+  "Dependencies": ["CadCampaign20261204"],
   "Scope": "Continue the same 35 claimed board scopes; complete semantic decoding, independent controls/holdouts and all recorded exit obligations without reassigning Stephen316 work",
   "SelectedFeatureScopes": [
     "sw:family:sketchlines:corner-rectangle",
@@ -215,9 +213,7 @@
         "Runner": "OpenAI",
         "Branch": "feat/cad-scope-completion-20261205",
         "Source": "re/CadCampaign20261205/Register.json",
-        "Dependencies": [
-          "CadCampaign20261204"
-        ],
+        "Dependencies": ["CadCampaign20261204"],
         "Scope": "Complete existing root decoding claims without Stephen316 scope transfers",
         "Exit": "Qualify every per-scope exit and CAD success criterion with revision-bound evidence",
         "Evidence": "re/CadCampaign20261205/Ownership.json",

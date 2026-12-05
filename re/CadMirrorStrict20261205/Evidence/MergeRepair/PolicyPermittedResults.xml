@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="0.205" timestamp="2026-12-05T15:30:57.436983+00:00" hostname="Jamess-MacBook-Air-2.local"><testcase classname="" name="tests.Interchange.Document.DocumentTests" time="0.000"><error message="collection failure">ImportError while importing test module '/private/tmp/KitMirrorStrict20261205/tests/Interchange/Document/DocumentTests.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/jdharc/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/Interchange/Document/DocumentTests.py:23: in &lt;module&gt;
+    from interchange.Features.Move.FeatureBoundMove import BoundMove
+E   ModuleNotFoundError: No module named 'interchange.Features.Move'</error></testcase><testcase classname="" name="tests.Interchange.Compatibility.PythonCompatibilityTests" time="0.000"><error message="collection failure">ImportError while importing test module '/private/tmp/KitMirrorStrict20261205/tests/Interchange/Compatibility/PythonCompatibilityTests.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/jdharc/.local/share/uv/python/cpython-3.14.6-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/Interchange/Compatibility/PythonCompatibilityTests.py:16: in &lt;module&gt;
+    from interchange.Features.Move.FeatureBoundMove import BoundMove
+E   ModuleNotFoundError: No module named 'interchange.Features.Move'</error></testcase></testsuite></testsuites>

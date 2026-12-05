@@ -123,6 +123,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | ReviewerSourceCompleteness20261205 | Complete-source review | checking | jdharcourt | ; See source | Complete source coverage; unchanged budgets and gates ([source](../../../re/ReviewerSourceCompleteness20261205/Register.json)) |
 | CadOffsetFaceStrict20261205 | Fusion offset | active | jdharcourt | CadCampaignCompletion20261205; See source | See source ([source](../../../re/CadOffsetFaceStrict20261205/Register.json)) |
 | CadHoleStrict20261205 | Hole | active | jdharcourt | CadCampaignCompletion20261205, CadOffsetFaceStrict20261205; See source | See source ([source](../../../re/CadHoleStrict20261205/Register.json)) |
+| CadMirrorStrict20261205 | Fusion mirror | active | jdharcourt | CadHoleStrict20261205; See source | See source ([source](../../../re/CadMirrorStrict20261205/Register.json)) |
 
 ## Detailed research rows
 

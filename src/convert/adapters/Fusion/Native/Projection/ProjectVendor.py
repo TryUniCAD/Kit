@@ -1,3 +1,4 @@
+from convert.adapters.Fusion.Native.Mirrors.ProjectMirror import ProjectMirror
 from convert.adapters.Fusion.Native.Holes.ProjectHole import ProjectHole
 from convert.adapters.Fusion.Native.Offsets.ProjectOffset import ProjectOffset
 from convert.adapters.Fusion.Native.Cuts.ProjectBoundary import ProjectBoundary
@@ -20,6 +21,8 @@ def ProjectVendor(Model: DocumentModel, Source: CadSource) -> CadDocument:
             "Native-state version 2 requires the qualified auxiliary-bearing profile"
         )
     Graph = BuildGraph(Model)
+    if Graph.ByClass("DcMirrorPattern"):
+        return ProjectMirror(Model, Source, Graph)
     if Graph.ByClass("DcMoveFeature"):
         return ProjectMove(Model, Source, Graph)
     if Graph.ByClass("DcScaleFeature"):

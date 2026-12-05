@@ -139,5 +139,44 @@
         }
       }
     }
+  },
+  "LinksDetails": {
+    "Pr515Merge": {
+      "Task": {
+        "Id": "CadOffsetFaceStrict20261205",
+        "Name": "Strict bounded Fusion top-face offset reader",
+        "Status": "active",
+        "Owner": "jdharcourt",
+        "Agent": "Codex /root; implementation /root/offset_face_strict",
+        "Runner": "OpenAI",
+        "Area": "Research",
+        "Source": "re/CadOffsetFaceStrict20261205/Register.json",
+        "Dependencies": ["CadCampaignCompletion20261205"],
+        "Scope": "Strict positive top-face offset projection; existing claimed family remains open",
+        "Exit": "Complete checked source intent/body/auxiliary projection; unused native holdouts tracked separately",
+        "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+      },
+      "Scopes": [
+        {
+          "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+          "TaskId": "CadOffsetFaceStrict20261205",
+          "Stages": {
+            "decode": {
+              "Status": "checking",
+              "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+              "Evidence": "re/CadOffsetFaceStrict20261205/Verification.json"
+            },
+            "semantics": {
+              "Status": "checking",
+              "Revision": "9a473d5cde33d4500a0d0a2d901c6e088e34b272",
+              "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+            }
+          }
+        }
+      ],
+      "PreservedFromHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
+      "Reason": "Semantically preserve supplemental crosslink metadata under the unchanged review source limit after merging main32d8c3821"
+    }
   }
 }

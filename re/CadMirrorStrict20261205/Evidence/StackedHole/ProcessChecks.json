@@ -1,0 +1,27 @@
+{
+  "executed_precommit_head": "a4b749a4aea3e0b42640510d6c0ddb1c9e2dd97a",
+  "active_merge_parent": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
+  "byte_equivalent_committed_sdk_revision": "b529c74114ac0f753a9d99242b7436c39675e2a1",
+  "binding": "Only metadata changed between the162-case run and source commit; actual committed public replay verifies every composed SDK/CLI source pin",
+  "argv": [
+    "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--basetemp=/private/tmp/KitMirrorStackPrecommit162_20261205",
+    "tests/Convert/Integration/Fusion/MirrorStrict",
+    "tests/Convert/Integration/Fusion/Offset",
+    "tests/Convert/Integration/Fusion/HoleStrict",
+    "tests/Convert/Api/HoleIntentTests.py",
+    "tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py",
+    "--junitxml=/private/tmp/KitMirrorStackPrecommit162_20261205.xml"
+  ],
+  "PYTHONPATH": "/private/tmp/KitMirrorStrict20261205/src:/private/tmp/KitMirrorStrict20261205/Cli",
+  "exit_code": 0,
+  "passed": 162,
+  "seconds": 52.63,
+  "junit": "ArchiveResults.xml",
+  "pure_policy_or_unit_pytest_invocations": 0,
+  "native_calls": 0,
+  "model_calls": 0
+}

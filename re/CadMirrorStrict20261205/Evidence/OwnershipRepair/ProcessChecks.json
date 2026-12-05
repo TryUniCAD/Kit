@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "revision": "05cde3339e6556cc50321ed53e3191c37ee06d9f",
+  "environment": "python3.14 task environment; copied task SDK and CLI overlay; zero native/model calls",
+  "results": [
+    {
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/Convert/Integration/Fusion/MirrorStrict"
+      ],
+      "exit_code": 0,
+      "stdout": "......................................                                   [100%]\n38 passed in 12.37s\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/pyright",
+        "--pythonpath",
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "src/convert/adapters/Fusion/Native/Mirrors",
+        "src/interchange/Features/Mirrors",
+        "tests/Convert/Integration/Fusion/MirrorStrict",
+        "--outputjson"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n    \"version\": \"1.1.414\",\n    \"time\": \"1796477594942\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 53,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.411\n    }\n}\n\n",
+      "stderr": "Config contains unrecognized setting \"reportImplicitAbstractClass\".\nConfig contains unrecognized setting \"reportIncompleteStubValue\".\nConfig contains unrecognized setting \"reportUnsafeMultipleInheritance\".\n"
+    },
+    {
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/mypy",
+        "src/convert/adapters/Fusion/Native/Mirrors",
+        "src/interchange/Features/Mirrors",
+        "tests/Convert/Integration/Fusion/MirrorStrict",
+        "--follow-imports=silent"
+      ],
+      "exit_code": 0,
+      "stdout": "Success: no issues found in 53 source files\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "tools.Steering.SteeringCompliance",
+        "src/convert/adapters/Fusion/Native/Mirrors",
+        "src/interchange/Features/Mirrors",
+        "tests/Convert/Integration/Fusion/MirrorStrict"
+      ],
+      "exit_code": 0,
+      "stdout": "steering compliance passed for 53 python files\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "black",
+        "--check",
+        "src/convert/adapters/Fusion/Native/Mirrors",
+        "src/interchange/Features/Mirrors",
+        "tests/Convert/Integration/Fusion/MirrorStrict"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "All done! \u2728 \ud83c\udf70 \u2728\n53 files would be left unchanged.\n"
+    },
+    {
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "tools.Donors.CheckReplays",
+        "src/convert/adapters/Fusion/Native/Mirrors",
+        "src/interchange/Features/Mirrors"
+      ],
+      "exit_code": 0,
+      "stdout": "no recorded payloads in 43 files\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "npx",
+        "--offline",
+        "--yes",
+        "--cache",
+        "/private/tmp/KitNativeDocsNpmCache20261205",
+        "prettier@3.6.2",
+        "--check",
+        "Documentation/Changes/Fusion/Readers/FusionBodyMirrorProjection.md",
+        "Documentation/Gotchas/Conversion/Fusion/Mirrors/MirrorSnapshotSourceRoles.md",
+        "Documentation/Gotchas/Conversion/Fusion/Mirrors/MirrorCurrentStateFollowsFeatureEnd.md",
+        "Documentation/Reference/Research/FusionMirrorBodyRead.md",
+        "re/CadMirrorStrict20261205/Register.json",
+        "Documentation/Changes/Fusion/Readers/FusionMirrorOwnershipClosure.md",
+        "Documentation/Gotchas/Conversion/Fusion/Mirrors/MirrorEndStateAttributesNeedClosure.md"
+      ],
+      "exit_code": 0,
+      "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+      "stderr": ""
+    }
+  ],
+  "all_passed": true
+}

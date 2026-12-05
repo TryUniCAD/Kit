@@ -1,0 +1,119 @@
+{
+  "Id": "CadMirrorStrict20261205",
+  "Parent": "CadCampaignCompletion20261205",
+  "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+  "Owner": "jdharcourt",
+  "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
+  "Runner": "OpenAI",
+  "Status": "In Progress; final Hole composition verified with source-bound162case evidence; publication and final policy propagation pending; native qualification remains open",
+  "Branch": "feat/fusion-mirror-strict-20261205",
+  "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "DependencyRevision": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
+  "Resource": "offline only; root owns all CAD native and static-PC access",
+  "Dependencies": [
+    "CadCampaignCompletion20261205",
+    "checked source rectangle and extrusion readers",
+    "recorded mirror source measurements"
+  ],
+  "Scope": "One noncombined local whole-body mirror about the component YZ origin plane retaining original and reflected cuboids with full checked live source and auxiliary ownership",
+  "Exit": "Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim",
+  "Evidence": "Evidence/StackedHole/Report.json",
+  "CompletedFeatures": 0,
+  "NativeCalls": 0,
+  "ModelCalls": 0,
+  "Qualification": {
+    "capture": "existing exposed baseline and edited control only",
+    "decode": "Current composed public SDK:162 actual archive/SDK/CLI cases,4988sourcepins; baseline two solids and six live parameters; edited ACT2Brefused; prior136proof retained",
+    "semantics": "unqualified pending loader domains and unused same-family holdouts",
+    "write": "read-only refusal retained",
+    "native": "no generated output acceptance claimed"
+  },
+  "Remaining": [
+    "unexplained edited ACT tail",
+    "remaining loader-domain evidence",
+    "genuinely unused independent same-family native qualification",
+    "full feature-family domains",
+    "current-head PR checks and configured review",
+    "merge-group acceptance when separately authorized"
+  ],
+  "TestedRevision": "b529c74114ac0f753a9d99242b7436c39675e2a1",
+  "Handoff": "Open PR515; root owns stack/base coordination and native project synchronization; no family completion or native acceptance claimed",
+  "EvidenceHistory": [
+    {
+      "Revision": "85986b8982fa2c3ea8989ffa2f33988c9a2d2caf",
+      "Evidence": "Evidence/Report.json",
+      "Disposition": "initial implementation; later ownership and neutral validation findings repaired"
+    },
+    {
+      "Revision": "05cde3339e6556cc50321ed53e3191c37ee06d9f",
+      "Evidence": "Evidence/OwnershipRepair/Report.json",
+      "Disposition": "Independent ownership/neutral validation repair before root public integration"
+    }
+  ],
+  "Publication": {
+    "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
+    "AuthenticatedPublisher": "jdharcourt",
+    "Base": "feat/fusion-hole-strict-20261205",
+    "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "HeadBranch": "feat/fusion-mirror-strict-20261205",
+    "RequestedState": "open",
+    "DependencyPRs": [508, 510, 513],
+    "FrozenImplementationRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+    "NativeCalls": 0,
+    "PublicationOnly": true,
+    "ProjectSync": "Root-owned native publication readback verified; both items remain In Progress with sole assignee jdharcourt",
+    "ProjectReadback": "PublicationProjectReadback.json",
+    "VerifiedPublishedHead": "9eb8c491139db91347248a82f7e16973d5797f0b",
+    "Draft": false,
+    "HeadRepository": "TryUniCAD/Kit",
+    "RemoteHeadVerified": true,
+    "Upstream": "origin/feat/fusion-mirror-strict-20261205",
+    "CompatibilityRepair": "Real CI failures at a29ed9d4: exact BoundMirror registry fixtures and Links serialization boundary; decoder sources remain frozen at TestedRevision",
+    "CompatibilityRepairRevision": "3a40960bfc2758ba28703b0ebf5c3254cccd3596",
+    "CompatibilityChecks": "3 exact committed-baseline process checks passed; remote rerun pending",
+    "ConflictRepair": {
+      "PreviousHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
+      "MergedMainRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+      "Agent": "Codex /root/mirror_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+      "SdkSourcesChanged": false,
+      "PlanningCompaction": "Original supplemental crosslinks retained in owning Registers.LinksDetails.Pr515Merge; all task and scope identities retained",
+      "Acceptance": "136 archive/process and3policy/registry cases passed; all19planning outputs reconstructed exactly before/after; current-head remote CI/review pending",
+      "TestedRevision": "8ca8834efd7e3ae7059ff384af86a3ed02168393",
+      "Evidence": "Evidence/MergeRepair/Report.json"
+    },
+    "StackedParentRevision": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
+    "ConfiguredReview": "Held by root until final PR516 security propagation",
+    "StackedEvidence": "Evidence/StackedHole/Report.json"
+  },
+  "LinksDetails": {
+    "Task": {
+      "Id": "CadMirrorStrict20261205",
+      "Name": "Fusion body mirror reader",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadMirrorStrict20261205/Register.json",
+      "Dependencies": ["CadHoleStrict20261205"],
+      "Exit": "All gates in source register",
+      "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
+      "Runner": "OpenAI",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515"
+    },
+    "Scope": {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadMirrorStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+          "Evidence": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json"
+        }
+      }
+    }
+  },
+  "CompatibilityEvidence": "Evidence/CompatibilityRepair/Report.json",
+  "MirrorImplementationRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+  "ComposedReaderSourceCount": 4988,
+  "ComposedReaderSourceSha256": "338e15a09aabcb62bbefb6b6b6ca7033aa85f9a4ee236b54a756de9ed3b1ed7d"
+}
