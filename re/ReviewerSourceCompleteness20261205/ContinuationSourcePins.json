@@ -480,8 +480,8 @@
     "bytes": 1229
   },
   ".github/scripts/Review/Runtime/Scoped/StoreReadReport.py": {
-    "sha256": "59309a29e06ca54e77c52e046b6b40761322776ca136b70b019262437c68dd68",
-    "bytes": 1158
+    "sha256": "483988eeb2f4df479adacdbd03cf695a196c28b867fd4a27881f9a46212462e1",
+    "bytes": 1259
   },
   ".github/scripts/Review/Runtime/SelectImage.py": {
     "sha256": "42fbd803801603776a26e5edef385e5f32776a2ce566f901342cf0a9cb48ad83",
@@ -700,8 +700,8 @@
     "bytes": 2427
   },
   "tests/Policy/ReviewRuntime/CheckSourceExit.py": {
-    "sha256": "cb20f88d6db081af2252472523da5984d2b7c5f67c06197eb5235da533d21ff3",
-    "bytes": 3659
+    "sha256": "5e712580c80e28157369b1da1ce1c9051dde723650fa6de8a24af0d8de408f2f",
+    "bytes": 3818
   },
   "tests/Policy/ReviewRuntime/DiagnosticsTests.py": {
     "sha256": "ed02cd3e6cac154603405d24fd24c9d2ee47df638e8dd5c204b6f039bdd1a731",
@@ -716,24 +716,24 @@
     "bytes": 3439
   },
   "tests/Policy/ReviewRuntime/ReadSourcePages.py": {
-    "sha256": "873702328cc8fbabb487635fa787a4a2eae3fde53eda394918fece5a0104cafd",
-    "bytes": 3399
+    "sha256": "b1731eb8d886642c09842ca2285e6c271a64a21558ab28cb042885b95b829af3",
+    "bytes": 3420
   },
   "tests/Policy/ReviewRuntime/ReplayDocker.py": {
     "sha256": "adb88d2942e17b22059403f517e147084741458bc0ffdd4980afe9f29bcb9aac",
     "bytes": 3515
   },
   "tests/Policy/ReviewRuntime/ScopedTransport.py": {
-    "sha256": "a9dee0001cc013bd91e3f9dad5c9d46b73110191f5711df5995febbc65fe5c07",
-    "bytes": 6363
+    "sha256": "8bd1ba690cf5a2a76003dca265f5111d3a696e0b871aa0203ca50c6cd46cfccb",
+    "bytes": 6521
   },
   "tests/Policy/ReviewRuntime/SeedSourceCase.py": {
     "sha256": "cd0888924397c348a5ca7924955b1f49a450dee6b034de94a7ca34493e67018c",
     "bytes": 1664
   },
   "tests/Policy/ReviewRuntime/SourceCoverageTests.py": {
-    "sha256": "f0b0f269dab376082f15b640ceb775bd3ab4030508fbc628a012dca7129d5831",
-    "bytes": 3120
+    "sha256": "b828b45555a16c1f46615884b4cf5bdd24ab3471f18a03781bdc439ac196eb04",
+    "bytes": 3141
   },
   "tests/Policy/ReviewRuntime/SourceRecords.py": {
     "sha256": "7501a9425f217d65fd64e13bd146b3c97923662c8cb08d7d4cdb7689b3b5927e",

@@ -22,7 +22,8 @@ def ReadSourcePages(Context: SourceContext, CaseName: str, IsResume: bool) -> No
     Entries = {Entry["id"]: Entry for Entry in Manifest["entries"]}
     Required = Manifest["required"]
     if CaseName in ("partial", "missing") or (
-        CaseName in ("progress", "malformed", "invalid", "interrupted", "retained")
+        CaseName
+        in ("progress", "malformed", "invalid", "interrupted", "writefail", "retained")
         and not IsResume
     ):
         Required = Required[: max(1, len(Required) // 2)]

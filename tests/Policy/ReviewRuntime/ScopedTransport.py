@@ -31,6 +31,7 @@ def ScopedReplay() -> None:
         "malformed",
         "invalid",
         "interrupted",
+        "writefail",
         "retained",
         "success",
         "approved",
@@ -46,7 +47,7 @@ def ScopedReplay() -> None:
         Report["score"] = 5
     if CaseName in ("missing", "binary", "overrun"):
         Report["score"] = 5
-    if CaseName in ("malformed", "invalid", "interrupted", "retained"):
+    if CaseName in ("malformed", "invalid", "interrupted", "writefail", "retained"):
         Report["complete"] = IsResume
         Report["score"] = 5
         if not IsResume:
@@ -60,6 +61,8 @@ def ScopedReplay() -> None:
                 }
             ]
     EmitScopedMut(Report, CaseName)
+    if IsResume and CaseName == "writefail":
+        Path("ReviewOutput/ValidatedReport.json").mkdir()
     if IsResume and CaseName in ("malformed", "invalid"):
         Destination = SysTools.argv[SysTools.argv.index("--output-last-message") + 1]
         if CaseName == "invalid":
@@ -145,6 +148,7 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
         "malformed",
         "invalid",
         "retained",
+        "writefail",
         *([] if "resume" in SysTools.argv else ["interrupted"]),
         "missing",
         "binary",

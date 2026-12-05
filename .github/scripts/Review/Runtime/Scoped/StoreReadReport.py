@@ -25,4 +25,6 @@ def StoreReadReport(ReportPath: Path, IsSuccess: bool) -> None:
             if Finding not in cast(list[object], Previous["findings"])
         ]
     Validated = ValidateReport(Candidate, Context)
-    _ = TargetPath.write_text(JsonTools.dumps(Validated))
+    StagedPath = TargetPath.with_name("ValidatedReport.json")
+    _ = StagedPath.write_text(JsonTools.dumps(Validated))
+    _ = StagedPath.replace(TargetPath)

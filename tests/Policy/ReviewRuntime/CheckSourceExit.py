@@ -41,7 +41,7 @@ def CheckSourceExit(
     assert Payload["eligible"] is (CaseName in ("success", "progress"))
     assert Payload["review"]["event"] == (
         "REQUEST_CHANGES"
-        if CaseName in ("malformed", "invalid", "interrupted", "retained")
+        if CaseName in ("malformed", "invalid", "interrupted", "writefail", "retained")
         else "APPROVE" if CaseName in ("success", "progress") else "COMMENT"
     )
     Calls = [
@@ -51,7 +51,15 @@ def CheckSourceExit(
     assert len(Calls) == (
         2
         if CaseName
-        in ("progress", "missing", "malformed", "invalid", "interrupted", "retained")
+        in (
+            "progress",
+            "missing",
+            "malformed",
+            "invalid",
+            "interrupted",
+            "writefail",
+            "retained",
+        )
         else 1
     )
     assert [CallData["resume"] for CallData in Calls] == (
@@ -85,6 +93,7 @@ def CheckSourceExit(
             "malformed",
             "invalid",
             "interrupted",
+            "writefail",
             "retained",
         )
         else 39 if CaseName == "missing" else 0
@@ -93,7 +102,7 @@ def CheckSourceExit(
     if CaseName in ("exhausted", "overrun"):
         assert Usage["execution_status"] == "budget_exhausted"
         assert Usage["base_api_equivalent_nano_usd"] >= 1200000000
-    if CaseName in ("malformed", "invalid", "interrupted", "retained"):
+    if CaseName in ("malformed", "invalid", "interrupted", "writefail", "retained"):
         Earlier = JsonTools.loads((TmpPath / "ReviewOutput/Report-0.json").read_text())
         assert Report["findings"] == Earlier["findings"]
         assert "Earlier blocking finding" in Payload["review"]["body"]

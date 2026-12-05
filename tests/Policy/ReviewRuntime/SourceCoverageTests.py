@@ -30,6 +30,7 @@ from tests.Policy.ReviewRuntime.MakeSourceCase import MakeSourceCase
         "malformed",
         "invalid",
         "interrupted",
+        "writefail",
         "retained",
     ),
 )
