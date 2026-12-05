@@ -1676,6 +1676,10 @@ The final complete source-attribute process directory passes all9 cases in31.65 
 
 ## SOLIDWORKS desktop batch trials
 
+### A08-CATALOGUE-FAILURE-CACHE
+
+Owner: Codex failure-cache agent, branch `codex/batched-failure-recovery`. Status: active, bounded process evidence complete. Scope: immutable two-stage research decode caching, unresolved cluster ledger and selective existing-controller replay from canonically sealed native captures. Dependencies: explicit validated integration base `e5f8533b83800f9ffaef38648a9c275c27f0fe58`, PR 475 bounded retry and the existing A03 controller/supervisor. Delivery: [PR 482](https://github.com/TryUniCAD/Kit/pull/482). Exit: actual controller/process hit, invalidation, deduplication and retained-capture refusal evidence with unchanged qualification flags, current-head CI and configured approval. Source `2f4deceff` passed schema-2 cold/warm, SDK/comparison invalidation, actual PR 476 SDK replay, custom-layout and seal refusal checks on eight retained archives. All 448 issues remain unresolved. Original store/capture hashes and nondecode job counts were unchanged. Two process suite checks passed in 48.69 seconds. Current-head CI and configured approval remain required. Native worker failure taxonomy, automatic model repair and production conversion remain open. [Process evidence](../../../re/acceptance/CatalogueFailureCache20261205/SchemaProof.json). [Change entry](../../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueFailureCache.md).
+
 ### A08c-CatalogueGroupRecovery
 
 Owner: Codex catalogue recovery agent, branch `codex/catalogue-group-recovery`. Status: active. Scope: bounded per-group/per-phase infrastructure retry, failed-output retention and hash-bound verifier recapture. Dependencies: PR 474 at `367e5f2000cc506ac3871aab7e569337c2f74e9e`, its desktop ownership/admission controls, and the parent-owned exclusive native oracle. Delivery: [PR 475](https://github.com/TryUniCAD/Kit/pull/475), stacked on PR 474. Exit: real process-boundary regression evidence, parent-owned native crash recovery with unchanged qualification guards, current-head CI and configured review. Five process scenarios passed against source `c901b57c447755e947837c30e67a68c7fa82cde4` with Windows Python 3.14.6 and pytest 9.1.1 in 6.26 seconds. Native recovery acceptance remains pending; no wider conversion milestone closes. [Change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueGroupRecovery.md).
@@ -1734,7 +1738,6 @@ claimed. [Evidence](../../../re/solidworks/DepthPrimary/Findings.md).
 
 Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
 Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
-
 
 ## A08-CATALOGUE-PHASE-COORDINATION
 

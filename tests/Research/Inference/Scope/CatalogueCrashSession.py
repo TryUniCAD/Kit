@@ -18,7 +18,6 @@ class CrashSession:
         self.RootPath = RootPath
         self.Outcomes = Outcomes
         self.Phases: list[str] = []
-        self.Attempts: list[FilePath] = []
 
     # the runtime expects the capture root on the same interface as a desktop session
     def AsSession(self) -> SimpleNamespace:
@@ -31,7 +30,6 @@ class CrashSession:
         Folder = self.RootPath / f"{Manifest.stem}-{Index}"
         Folder.mkdir()
         self.Phases.append(PhaseName)
-        self.Attempts.append(Folder)
         Outcome = self.Outcomes[Index]
         Process = RunProcess(
             [
