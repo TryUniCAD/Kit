@@ -61,7 +61,9 @@
     "PolicyAlignmentChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/ProcessChecks.json",
     "ScopedSourcePins": "re/ReviewerSourceCompleteness20261205/ScopedSourcePins.json",
     "ScopedPlanningChecks": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/ProcessChecks.json",
-    "ScopedPreservedLimits": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/PreservedLimits.json"
+    "ScopedPreservedLimits": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/PreservedLimits.json",
+    "CodeqlFollowup": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/CodeqlRepair.json",
+    "CodeqlSourcePins": "re/ReviewerSourceCompleteness20261205/CodeqlSourcePins.json"
   },
   "Unfinished": [
     "Protected runtime deployment and configured review of selected scoped-code/complete-planning contract",
@@ -69,9 +71,9 @@
     "Actual semantic/native qualification of decoding deliveries remains separate"
   ],
   "CompletedFeatures": 0,
-  "SourceRevision": "2833bc3f4650bdb9a8f0a7a8ae681414e6db6c93",
-  "Verification": "All63 requested process cases pass at2833 across retained54+1+8 source-bound outcomes; initial sandbox/concurrent failures retained;10021-test collection passes14.30s; Mypy/Pyright/steering17files pass",
+  "SourceRevision": "d9259d90a158a8930e64fe6caaea15fda02246c8",
+  "Verification": "63 process cases pass at2833 plus3 targeted boundary cases32.49s atd925 security followup;10021 collection and17-file static checks remain bound to2833;209 latest source pins; actual new-head CI/review pending",
   "Handoff": "Root owns private board synchronization, stack and queue orchestration; this task repairs only PR516 under the latest scoped code and complete planning contract",
   "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
-  "ConfiguredReviewRequests": 2
+  "ConfiguredReviewRequests": 3
 }

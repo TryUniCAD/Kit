@@ -1,0 +1,41 @@
+{
+  "SourceRevision": "d9259d90a158a8930e64fe6caaea15fda02246c8",
+  "PreviousContractSource": "2833bc3f4650bdb9a8f0a7a8ae681414e6db6c93",
+  "ReportedHead": "c7e2d641ededfe3672696c167e5e951b83122258",
+  "Workflow": 47542534094,
+  "Job": 145743951988,
+  "Artifact": 15942137766,
+  "Rule": "js/user-controlled-bypass",
+  "ReportedPath": ".github/scripts/Review/Planning/CheckPlanning.cjs:60",
+  "OriginalFinding": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/CodeqlReported.json",
+  "Repair": "Removed manifest-controlled process.exit(0). Explicit empty-planning validation rejects unexpected proof and completes normally; nonempty reconstruction/input/identity checks retained. No query, classification or suppression change.",
+  "ProcessChecks": {
+    "Passed": 3,
+    "Seconds": 32.49,
+    "ExitCode": 0,
+    "Cases": [
+      {
+        "Node": "tests/Policy/ReviewBundle/BundleTests.py::CheckScoped",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[missing]",
+        "Outcome": "passed"
+      },
+      {
+        "Node": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[retained]",
+        "Outcome": "passed"
+      }
+    ],
+    "Command": "PYTHONPATH=/private/tmp/KitReviewerSourceCompleteness20261205/src:/private/tmp/KitReviewerSourceCompleteness20261205/Cli /private/tmp/KitCadCampaign20261204-1144/.venv/bin/python -m pytest -q tests/Policy/ReviewBundle/BundleTests.py::CheckScoped tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[missing] tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[retained]",
+    "Log": "/private/tmp/KitScopedPlanningCodeqlCommittedChecks20261205.jsonl",
+    "Sha256": "0398394ed21228c596a89044439bc2f060eaf3ff5eae91c4c628fcf2de6c3271"
+  },
+  "Previous63CaseProof": "re/ReviewerSourceCompleteness20261205/Evidence/ScopedPlanning/ProcessChecks.json",
+  "Pins": "re/ReviewerSourceCompleteness20261205/CodeqlSourcePins.json",
+  "PinnedFiles": 209,
+  "SyntaxAndPinnedFormatting": "passed",
+  "NativeCalls": 0,
+  "ModelCalls": 0,
+  "RemoteCodeql": "Required on the newly published head; prior c7 finding is not called cleared before actual scan"
+}
