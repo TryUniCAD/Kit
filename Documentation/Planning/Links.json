@@ -2592,7 +2592,7 @@
       "ExternalResource": "Licensed Windows desktop",
       "Verification": "147.7/h (24/24), 48/64 retained, 4/4 retry; re/automation/Acceptance/DesktopReaderWriter20261204",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOZ4gE",
-      "ConflictRepair": "T3 Code Codex /root fix/pr466-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head e0d1a11e880719fd5e2ff31a67ea29ba6570032a; planning sources reconciled and views regenerated; native project sync unavailable without read:project; no CAD acceptance rerun",
+      "ConflictRepair": "T3 Code Codex /root fix/pr466-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head e0d1a11e880719fd5e2ff31a67ea29ba6570032a; planning sources reconciled and views regenerated; native project sync unavailable without read:project; no CAD acceptance rerun; queue repair owner T3 Code Codex /root, failed candidate 60bbae7520fa6e11a4d1cb89dc31f92fad9cc6cc; archive seals, fixed origin compatibility, codeql imports and enum binding, and exact receipt diagnostic repaired; current-head CI and review and native queue acceptance pending",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/466"
     }
   ],
