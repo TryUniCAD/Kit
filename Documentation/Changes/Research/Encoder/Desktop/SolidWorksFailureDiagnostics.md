@@ -38,3 +38,5 @@ These receipts support an instrumentation repair, without proving a deterministi
 The owning automation register records the satisfied bounded exit and exact approved implementation revision.
 The completion audit preserves broader semantic, native conversion and queue acceptance requirements.
 Final documentation-head CI and configured review precede project closure.
+
+The [build-failure follow-up](SolidWorksBuildFailurePreservation.md) preserves exceptions before document cleanup and records cleanup failures separately.

@@ -286,7 +286,7 @@ public sealed partial class SolidWorksCapture
             Rebuild(doc);
             return doc;
         }
-        catch { Close(doc); throw; }
+        catch(Exception failure) { CloseAfterFailure(doc,failure); throw; }
     }
 
     static void SetEquation(IEquationMgr manager, IDimension dimension, string parent, string width)
