@@ -46,3 +46,9 @@ The mirror path instead reads the typed journal, checks the complete manifold, a
 Snapshots and native state are preserved; preservation alone does not qualify conversion.
 Research decoding must retain `kit.research_read_status: unqualified`.
 All writer paths remain refused.
+
+## Current stacked composition
+
+The current reader composes final Hole parent `3c39a33dfc1a266022ee7bda0b08c4790f68f0cf` at source `b529c74114ac0f753a9d99242b7436c39675e2a1`. [Stacked evidence](Evidence/StackedHole/Report.json) records 162 real archive/public SDK/CLI cases, all 4988 current SDK/CLI source pins, decoded baseline data and deterministic replay. The Mirror modules remain byte-identical to their original implementation; inherited Hole and Offset checks include the new complete retained-sheet proofs. The earlier 136-case implementation evidence remains intact.
+
+All 19 planning outputs were rebuilt exactly before and after against both the actual accepted parent and the unchanged trusted-default generator. Every parent task/scope row remains preserved. Full original builder supplements and premerge records remain source-linked. These offline receipts do not assert current configured review approval: root holds review until final PR516 security propagation. The edited ACT tail remains refused, writing remains read-only, and research remains unqualified.

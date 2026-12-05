@@ -5,7 +5,7 @@
   "Owner": "jdharcourt",
   "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
   "Runner": "OpenAI",
-  "Status": "In Progress; final Hole parent composition verified locally; fresh composed pins and publication pending; configured review held for final policy propagation",
+  "Status": "In Progress; final Hole composition verified with source-bound162case evidence; publication and final policy propagation pending; native qualification remains open",
   "Branch": "feat/fusion-mirror-strict-20261205",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "DependencyRevision": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
@@ -18,13 +18,13 @@
   ],
   "Scope": "One noncombined local whole-body mirror about the component YZ origin plane retaining original and reflected cuboids with full checked live source and auxiliary ownership",
   "Exit": "Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim",
-  "Evidence": "Evidence/Integrated/Report.json",
+  "Evidence": "Evidence/StackedHole/Report.json",
   "CompletedFeatures": 0,
   "NativeCalls": 0,
   "ModelCalls": 0,
   "Qualification": {
     "capture": "existing exposed baseline and edited control only",
-    "decode": "Actual integrated public SDK and CLI:136 combined archive/process checks; baseline strict with two solids and six live parameters; edited ACT tail explicitly refused; full18control corpus5strict13partial0readererrors",
+    "decode": "Current composed public SDK:162 actual archive/SDK/CLI cases,4988sourcepins; baseline two solids and six live parameters; edited ACT2Brefused; prior136proof retained",
     "semantics": "unqualified pending loader domains and unused same-family holdouts",
     "write": "read-only refusal retained",
     "native": "no generated output acceptance claimed"
@@ -37,7 +37,7 @@
     "current-head PR checks and configured review",
     "merge-group acceptance when separately authorized"
   ],
-  "TestedRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+  "TestedRevision": "b529c74114ac0f753a9d99242b7436c39675e2a1",
   "Handoff": "Open PR515; root owns stack/base coordination and native project synchronization; no family completion or native acceptance claimed",
   "EvidenceHistory": [
     {
@@ -113,5 +113,7 @@
     }
   },
   "CompatibilityEvidence": "Evidence/CompatibilityRepair/Report.json",
-  "MirrorImplementationRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8"
+  "MirrorImplementationRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+  "ComposedReaderSourceCount": 4988,
+  "ComposedReaderSourceSha256": "338e15a09aabcb62bbefb6b6b6ca7033aa85f9a4ee236b54a756de9ed3b1ed7d"
 }
