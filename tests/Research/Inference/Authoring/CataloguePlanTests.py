@@ -86,9 +86,13 @@ def CheckDiscovery(TmpPath: FilePath) -> None:
         Features["family:sketchlines:corner-rectangle"]["samples"]
         == Features["family:sketchdimensions:linear-dimension"]["samples"]
     )
+    assert Features["family:sketchconics:circle"] == {
+        "status": "authoring_mode_unselected",
+        "available_capture_modes": ["qualification"],
+    }
     assert (
-        Features["family:sketchconics:circle"]["status"]
-        == "authoring_recipe_unavailable"
+        Features["family:sketchdimensions:diameter-dimension"]
+        == Features["family:sketchconics:circle"]
     )
     assert (
         Features["family:fillet:constant-radius-fillet"]["status"]

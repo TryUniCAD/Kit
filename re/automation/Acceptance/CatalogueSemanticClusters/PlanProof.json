@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 20.7786932,
+  "samples": 62,
+  "sample_id_changes": 0,
+  "canonical_case_changes": 0,
+  "feature_status_counts": {
+    "planned": 10,
+    "authoring_recipe_unavailable": 568,
+    "authoring_mode_unselected": 7
+  },
+  "source_revision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "plan_sha256": "36f00fd48e9925e37e3614484c2a436888bae22df13bc7346f3e7ab0b2e2999a",
+  "original_plan_sha256": "fe8dfe7521c9b3714f3864b8b159b0e7702be9b330d839161ed13b601dce9141",
+  "store_created": false,
+  "native_launched": false
+}

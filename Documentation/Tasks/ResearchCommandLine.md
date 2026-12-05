@@ -307,6 +307,17 @@ kit run --root . fusion --directory /tmp/KitFusion --resume
 Resume from the same source revision. Kit reuses the original catalogue and worker settings.
 To retry a parked native job after its owner restores the application, add `--native-ready` to `--resume`.
 
+## Read recipe availability
+
+`AuthoringPlan.json` reports `authoring_mode_unselected` when a registered recipe belongs to another capture mode.
+Its `available_capture_modes` list identifies those existing reservations.
+`authoring_recipe_unavailable` remains the status for an entry without an executable route.
+Explicit case filters retain `not_selected` for omitted entries.
+
+The status does not authorize a mode change or start native work.
+Qualification and holdout cases retain their execution guards.
+These entries keep full catalogue coverage incomplete.
+See [reserved recipe modes](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) for the measured boundary.
 ## Keep the interfaces distinct
 
 ### Author new catalogue samples

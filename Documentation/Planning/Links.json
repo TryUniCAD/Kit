@@ -2594,6 +2594,21 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477"
     },
     {
+      "Id": "PR491ConflictRepair",
+      "Name": "Integrate reserved recipe status planning with main",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root fix/pr491-merge-conflicts-20261205",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md",
+      "Branch": "codex/catalogue-semantic-clusters",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/491",
+      "Exit": "Reconstructed planning and current-head CI and configured review preserve the bounded recipe classification; all native requirements remain separate",
+      "Blocker": "Current-head verification pending; original implementation owner retained; native project synchronization unavailable without read:project"
+    },
+    {
       "Id": "SolidWorksDesktopReaderWriterBatch",
       "Name": "Batch native builds and fresh reopens",
       "Status": "active",
