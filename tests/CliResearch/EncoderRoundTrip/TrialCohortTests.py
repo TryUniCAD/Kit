@@ -7,7 +7,7 @@ from pytest import mark as TestMark
 
 # a subprocess must exercise trial grouping across isolated editor and verifier process exits
 @TestMark.parametrize("FileLimit", (3, 8))
-def CheckTrialReopens(TmpPath: FilePath, FileLimit: int) -> None:
+def CheckReopens(TmpPath: FilePath, FileLimit: int) -> None:
     RootPath = FilePath(__file__).resolve().parents[3]
     ProcessResult = RunProcess(
         [
