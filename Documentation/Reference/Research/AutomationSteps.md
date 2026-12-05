@@ -1658,3 +1658,10 @@ Its delivery is [PR #492](https://github.com/TryUniCAD/Kit/pull/492). Scope/depe
 The native owner measured four cases/20 archives/48 witnesses on composed source427
 with eight planned owned force stops and zero graceful exits. All four decodes remain
 unresolved; current-head CI/review remain required. No discovery or production boundary is claimed.
+
+Task `A08c-ChamferAngleDistance` is active, owned by Codex on `codex/catalogue-chamfer-builder`.
+Delivery is a separate PR pending publication, based on PR #492's validated selector/seed.
+The [scope, dependencies and exit](../../../re/automation/Acceptance/CatalogueChamfer/README.md)
+record the written fixed-45-degree distance-only contract and held native window.
+PR #240's SDK distance modes retain separate ownership. No native, decoder,
+discovery or production acceptance is claimed by this new builder scope.

@@ -34,15 +34,15 @@ def CheckProfile(CaseValue, Observed):
     Profile = Program["profile"]
     Basis = CaseValue["options"]["basis"]
     Sketches = Observed["sketches"]
-    Fillet = Program["operation"]["kind"] == "fillet"
-    if len(Sketches) != (1 if Fillet else 2 if Program["seed"] is not None else 1) or any(
+    Applied = Program["operation"]["kind"] in ("fillet", "chamfer")
+    if len(Sketches) != (1 if Applied else 2 if Program["seed"] is not None else 1) or any(
         Sketch["fully_defined"] is not True or Sketch["constraint_status"] != 3
         for Sketch in Sketches
     ):
         raise ValueError(
             "SOLIDWORKS written recipe lacks fully defined native sketches"
         )
-    ProfileName = "SeedProfile" if Fillet else "RecipeProfile"
+    ProfileName = "SeedProfile" if Applied else "RecipeProfile"
     Sketch = next(Sketch for Sketch in Sketches if Sketch["name"] == ProfileName)
     PlaneName = {"XY": "Front Plane", "YZ": "Right Plane", "XZ": "Top Plane"}[Basis]
     if Profile["support"] == "plane":

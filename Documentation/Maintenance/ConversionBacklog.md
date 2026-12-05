@@ -874,3 +874,12 @@ extrude authoring, semantic topology selection and the exclusive native oracle.
 The [scope and evidence](../../re/automation/Acceptance/CatalogueFillet/README.md)
 record the compiler/process pass and composed-source four-case native audit
 (20 archives, 48 witnesses, eight planned force stops and zero graceful exits). Discovery admission, decoder semantics and production acceptance remain open.
+
+## Bounded angle-distance chamfer authoring
+
+Task `A08c-ChamferAngleDistance` is active, owned by Codex on `codex/catalogue-chamfer-builder`.
+Its separate delivery PR is pending, stacked on ready PR #492's selector/seed.
+The [scope, dependencies and evidence](../../re/automation/Acceptance/CatalogueChamfer/README.md)
+record the written 45-degree distance-only contract and 94-check process pass.
+Native measurement, discovery admission and all product CAD acceptance remain open.
+PR #240's cold SDK equal-/two-distance modes retain separate ownership.

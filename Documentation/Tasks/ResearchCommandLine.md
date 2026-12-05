@@ -616,3 +616,12 @@ radii and curvature-continuous profile fail before native scheduling.
 See [the scoped contract](../../re/automation/Acceptance/CatalogueFillet/README.md)
 for the measured composed-source desktop scope and remaining limits. Compiler success does not admit
 this family into discovery or establish conversion acceptance.
+
+## Bounded chamfer recipe qualification
+
+The research `chamfer-angle-distance` builder stays qualification-only. An explicit
+case supplies `distance_mm`; angle remains the written 45 degrees. Unknown angles,
+orientations, modes and selectors are refused before native dispatch.
+[The scoped contract](../../re/automation/Acceptance/CatalogueChamfer/README.md)
+retains provisional domain limits and pending native readback. A compiler pass
+does not establish native or portable CAD acceptance.
