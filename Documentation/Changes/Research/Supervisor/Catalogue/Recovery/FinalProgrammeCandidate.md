@@ -35,3 +35,9 @@ The added scope exceeded the remote planning-context budget.
 Two inherited historical verification/integration objects were retained exactly in linked research sidecars, preserving their owners, evidence, blockers and qualification.
 Strict context limits and all CI gates remain unchanged; no denied local budget test or equivalent was executed.
 See the [lossless relocation record](../../../../../../re/acceptance/FinalProgrammeCandidate20261205/PlanningEvidenceRelocation.json).
+
+The existing complete-suite checkpoint replay fixture also explicitly allowlists `D:/KitRuns/FilletQualification20261205/Catalogue/Store`.
+Set `KIT_CATALOGUE_CHECKPOINT_STORE` to that exact retained store for the fillet verifier source.
+The same staged-source/full-controller protocol passed above; the older continuous-catalogue fixture remains available only with its matching historical verifier source.
+An explicitly selected mismatched source/corpus still refuses reuse, and arbitrary environment-provided filesystem paths remain rejected.
+Hosted environments without the original trusted corpus retain the explicit capability skip.
