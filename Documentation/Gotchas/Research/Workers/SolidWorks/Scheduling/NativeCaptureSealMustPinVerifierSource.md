@@ -6,4 +6,4 @@ Actual: canonical revalidation checks native observations against the currently 
 
 Before creating a replay seal, require every canonical verifier dependency, shared specification and control hash to match the original accepted capture's `source_pins`. Keep newly introduced cache implementation identity separate. Seal schema 2 records that captured closure and refuses older seals. Reader SDK changes invalidate decoding independently; changes to native verifier/specification dependencies refuse reuse without silently minting qualification under a different guard revision.
 
-The original CD7 capture records all 26 required native dependencies, and their bytes matched the cache delivery's validator closure. Final controller refusal evidence is required after the new guard, independently of earlier cache timing observations.
+The original CD7 capture records all 25 required native dependencies, and their bytes matched the cache delivery's validator closure. Final controller refusal evidence is required after the new guard, independently of earlier cache timing observations.
