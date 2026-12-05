@@ -2486,7 +2486,7 @@
       "Dependencies": ["A08-DecoderRootCauses"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/simple-hole-decoder",
-      "DeliveryPR": "pending",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/505",
       "Exit": "Grouped source-bound diagnostic, original hashes and unresolved status preserved, current-head CI/configured approval; production fixes require structural proof",
       "Blocker": "Native scalar ownership and termination grammar unproven; REA analysis engines/client registration unavailable",
       "Verification": "20 public SDK double reads unchanged in27.897s;1266unresolved findings retained,0native jobs",
