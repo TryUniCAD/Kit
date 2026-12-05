@@ -1659,3 +1659,13 @@ ownership. Delivery is [PR #481](https://github.com/TryUniCAD/Kit/pull/481).
 Exit requires real process validation of grouping, index preservation, no
 early receipts and a matched native timing run. See
 [trial-grouped verification](../../Changes/Research/Encoder/Desktop/TrialGroupedFreshReopens.md).
+
+### A08h-DesktopMeasurementReuse
+
+Codex owns snapshot-scoped native edge geometry and campaign-scoped writer
+source reuse on `codex/trial-measurement-reuse`. It depends on the desktop
+trial runner and trial-level timing from [PR #481](https://github.com/TryUniCAD/Kit/pull/481).
+Exit requires independently identical writer bytes, changed-input refusal,
+matched native geometry and a timed trial campaign. The [measurement
+record](../../Changes/Research/Encoder/Desktop/DesktopMeasurementReuse.md)
+gives usage, scope and observed results.
