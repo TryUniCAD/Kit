@@ -2579,10 +2579,29 @@
       "Status": "checking",
       "Owner": "Codex",
       "Area": "SOLIDWORKS",
-      "Dependencies": ["A04"],
+      "Dependencies": [
+        "A04"
+      ],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Exit": "Source comparisons, SDK replay, CI and review",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/469"
+    },
+    {
+      "Id": "A08-CATALOGUE-FAILURE-CACHE",
+      "Name": "Cache unresolved catalogue stages and batch sealed decode replay",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex failure-cache agent",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A03"
+      ],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/CatalogueFailureCache.md",
+      "Branch": "codex/batched-failure-recovery",
+      "DeliveryPR": "",
+      "Exit": "Canonical retained-capture/controller process cache invalidation and refusal; current CI and configured approval",
+      "Blocker": "Current-head CI and configured review pending; general native failure taxonomy and model repair remain open"
     }
   ],
   "Dependencies": {

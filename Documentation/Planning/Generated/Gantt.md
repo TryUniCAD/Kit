@@ -213,6 +213,8 @@ flowchart LR
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
   A04-MidplaneTermination["A04-MidplaneTermination: Preserve midplane reader intent"]
   A04 --> A04-MidplaneTermination
+  A08-CATALOGUE-FAILURE-CACHE["A08-CATALOGUE-FAILURE-CACHE: Cache unresolved catalogue stages and batch sealed decode replay"]
+  A03 --> A08-CATALOGUE-FAILURE-CACHE
 ```
 
 Source gates and detailed child prerequisites remain binding.
