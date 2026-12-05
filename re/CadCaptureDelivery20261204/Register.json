@@ -27,5 +27,20 @@
   "CompletedFeatures": 0,
   "NativeCalls": 0,
   "SourceGuard": "unchanged",
-  "Handoff": "Handoff.md"
+  "Handoff": "Handoff.md",
+  "ReadinessRepair": {
+    "Owner": "jdharcourt",
+    "Agent": "T3 Code Codex PR477 implementation sub-agent for root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+    "Runner": "OpenAI",
+    "Status": "checking",
+    "Scope": "PR477 planning input and evidence-only thread disposition; no CAD actions or new decoding claim",
+    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
+    "ObservedHead": "7f90db6a8a2b1c518efc3319dae826159f13ca44",
+    "BaseRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+    "Evidence": "re/CadCaptureDelivery20261204/PlanningBudget",
+    "CompletedFeatures": 0,
+    "Exit": "actual process compatibility passes without relaxed gates, current-head CI and configured approval, addressed native threads; merge-group acceptance deferred",
+    "Remaining": "current-head remote checks and review; live project synchronization remains root-owned and pending for this bounded handoff",
+    "PriorBlockersDisposition": "previous root-commit and compile restrictions describe historical preparation; committed reference checks and approved compile attempt2 now retain passing bounded evidence"
+  }
 }

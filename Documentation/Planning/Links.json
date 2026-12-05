@@ -1030,9 +1030,7 @@
       "Agent": "T3 Code Codex /root PR457 queue repair 2026-12-03",
       "Runner": "OpenAI",
       "Parent": "UxCli",
-      "Dependencies": [
-        "B10"
-      ],
+      "Dependencies": ["B10"],
       "Source": "Documentation/Changes/Commands/Automation/AutomaticWorkflow.md",
       "Branch": "codex/automatic-kit-run-upstream",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/457",
@@ -1047,9 +1045,7 @@
       "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e",
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
-      "Dependencies": [
-        "ReviewerCoverage"
-      ],
+      "Dependencies": ["ReviewerCoverage"],
       "Source": "Documentation/Changes/Review/Context/CompleteReviewInputs.md",
       "Branch": "fix/reviewer-complete-context-root-20261129",
       "Exit": "All necessary immutable sources available through restricted reader with revision bound coverage validation and verified blob cache; process and container checks pass; current head CI and configured approval; protected deployment verified separately",
@@ -1066,10 +1062,7 @@
       "Owner": "jdharcourt bounded repair; original PR author usehoplite retained",
       "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1 gpt-6.1-sol high",
       "Runner": "OpenAI",
-      "Dependencies": [
-        "A03",
-        "A08"
-      ],
+      "Dependencies": ["A03", "A08"],
       "Source": "Documentation/Changes/Research/Supervisor/Catalogue/SolidWorksRpcAttemptHistory.md",
       "Branch": "codex/capture-resilience",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/381",
@@ -1086,9 +1079,7 @@
       "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
       "Runner": "OpenAI",
       "Parent": "ReviewerCoverage",
-      "Dependencies": [
-        "ReviewerCoverage"
-      ],
+      "Dependencies": ["ReviewerCoverage"],
       "Source": "Documentation/Changes/Review/GeneratedViewCoverage.md",
       "Branch": "t3/unified-cad-pr-review",
       "Exit": "Real context CLI verifies all seven supported outputs before and after with unchanged trusted generator and fully supplied changed inputs; tampering including manifest and html plus symlink dependency and stale base controls refuse coverage; current-head CI and native approval",
@@ -1118,141 +1109,13 @@
       "Agent": "T3 Code Codex session feat/reviewer-live-deployment-20261129",
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
-      "Dependencies": [
-        "ReviewerInline"
-      ],
+      "Dependencies": ["ReviewerInline"],
       "Source": "Documentation/Changes/Review/CloudflareAccountReviewer.md",
       "Branch": "feat/reviewer-live-deployment-20261129",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/413",
       "Exit": "Free signed webhook acknowledges authorized mentions and dispatches protected GitHub hosted reviews; actual native verdict and timing evidence; no account authentication on Cloudflare; hard expiry blocks late approval without claiming runner startup guarantee",
       "Blocker": "Live runtime and counted app approval verified; native queue candidate failed Python CodeQL, TLS exporter process acceptance and historical Gitleaks fixture setup; repairs in PR413 await exact-head remote CI, review and native queue acceptance; native project sync unavailable",
-      "RequestedRuntime": {
-        "ModelSource": "AccountReview in canonical reviewer registry",
-        "ServiceTier": "priority",
-        "Reasoning": "medium retained",
-        "DeadlineSeconds": 300,
-        "ScopeReview": "Trace provided caller context and bounded project requirements without inventing broader acceptance or speculative defects"
-      },
-      "Hosting": "Cloudflare Workers Free webhook and standard public repository GitHub hosted runners; GHCR only stores public digest pinned runtime images; no paid containers or reserved runners",
-      "Verification": "Observed app acknowledgement in three and four seconds; native finding reviews in 159 and 164 seconds; isolated model and credential persistence passed; public image manifest and trusted source hashes verified without account credentials",
-      "DeployedEvidence": "Documentation/Changes/Review/CloudflareWebhookEvidence.json",
-      "CredentialAuthorization": "Owner explicitly authorized the existing app private signing key as a Cloudflare secret on 2026-11-29; Codex account auth remains GitHub only",
-      "CiRepair": {
-        "SourceRevision": "5414982f2d7171f7cecfd9d5c716376dfd7c8a55",
-        "BlackJob": "https://github.com/TryUniCAD/Kit/actions/runs/46205166598/job/141166062426",
-        "ZizmorJob": "https://github.com/TryUniCAD/Kit/actions/runs/46205166559/job/141166062827",
-        "Repair": "Document package write access and format 31 formerly excluded files; all 31 before and after syntax trees identical; unchanged steering migration baseline retained",
-        "LocalValidation": "Full Black check leaves 6246 files unchanged; pedantic Zizmor has no findings; formatted paths pass steering with existing baseline",
-        "Remaining": "Current repaired head remote CI and model review; default branch rollout and actual comment acceptance remain pending"
-      },
-      "SecurityAuditRepair": {
-        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46205230781",
-        "SourceRevision": "5414982f2d7171f7cecfd9d5c716376dfd7c8a55",
-        "Repair": "Contained file channels and command values; seven day dependency cooldown and mature SDK; nonroot image and health check; public checksum classification with real detector controls",
-        "Status": "Local process and static checks pass; current revision full security audit and native publisher API acceptance remain pending",
-        "Evidence": "Documentation/Changes/Review/SecurityAuditRepair.md"
-      },
-      "LiveDeployment": {
-        "Source": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
-        "WorkerVersion": "83279916-a626-4319-8b71-8cad447fe286",
-        "DispatchEnabled": true,
-        "Receipt": "Documentation/Changes/Review/CloudflareLiveDeployment.json",
-        "EvidenceBranch": "feat/reviewer-live-deployment-20261129",
-        "PublicImageVerified": true,
-        "CompletedFindingTrials": [
-          46255782018,
-          46255982588,
-          46256777293
-        ],
-        "CleanApproval": {
-          "Run": 46258676465,
-          "Head": "be50a9f8c90c19ee52e45604c417bfae8b4b46d9",
-          "ReviewNode": "PRR_kwDOTqO1f88AAAABa8A8-Q",
-          "NativeState": "APPROVED",
-          "Score": 4,
-          "Coverage": "complete",
-          "Seconds": 160,
-          "CiRun": 46256399557,
-          "CiAttempt": 2
-        },
-        "HostedCachedImageReuseVerified": true,
-        "DraftReassessment": {
-          "Run": 46259049427,
-          "Head": "be50a9f8c90c19ee52e45604c417bfae8b4b46d9",
-          "ReviewNode": "PRR_kwDOTqO1f88AAAABa8B2hQ",
-          "NativeState": "COMMENTED",
-          "PriorApprovalNativeState": "DISMISSED",
-          "Seconds": 153,
-          "Fixture": "Closed without merge after trial"
-        }
-      },
-      "ImplementationDelivery": {
-        "PullRequest": "https://github.com/TryUniCAD/Kit/pull/410",
-        "SourceRevision": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
-        "Branch": "feat/reviewer-inline-findings-20261128",
-        "Boundary": "Implementation merged; finding publication, clean approval and same-head draft approval withdrawal verified; aggregate repair deployment and native queue acceptance remain open"
-      },
-      "LiveEvidenceSource": "Documentation/Changes/Review/CloudflareLiveDeployment.md",
-      "ApprovalGateRepair": {
-        "Source": "Documentation/Changes/Review/SupersededCiReceipt.md",
-        "Evidence": "Documentation/Changes/Review/SupersededCiReceiptEvidence.json",
-        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/413",
-        "Cause": "Latest-per-suite check inventory retained an older cancelled aggregate after a verified successful replacement",
-        "Repair": "Pass selected aggregate identity; ignore only older aggregates, reject a newer selection, keep all other native CI requirements",
-        "LiveReadOnlyProbe": "Original gate false; repaired gate true with exact trusted CI evidence; negative head and older selection remain blocked",
-        "Deployment": "pending accepted repair merge"
-      },
-      "QueueRepair": {
-        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46264727335",
-        "Candidate": "36b8c9039701137a1d631acd80fd7b56053ebcac",
-        "SourceBase": "b6f30b6fc762d73730af1ea14b28de94a09d419d",
-        "Source": "Documentation/Changes/Review/QueueAcceptanceRepair.md",
-        "Failures": [
-          "Python CodeQL 24 findings",
-          "RuntimeTrustTests obsolete exporter output argument",
-          "Gitleaks historical commit not fetched after squash"
-        ],
-        "Repair": "Explicit immutable history fetch with unchanged detector controls; fixed certificate filename; complete realpath and permitted-root boundary before safe return; corrected module member models and literal API method allowlist",
-        "Ownership": "This session owns necessary PR413 repairs; overlap with PR411 and PR412 recorded on shared PR without changing their branches",
-        "LocalVerification": "35 process and repository policy checks passed; three symlink-parent regressions fail with old guard and pass with original-path canonical resolution; explicit history-fetch detector controls pass; strict typing and steering pass",
-        "Remaining": "Current-head remote audit, bot approval and native merge-queue acceptance",
-        "ReviewRepair": {
-          "PriorRevision": "67865bcacbf548d75560447f8e132325dcb46a18",
-          "Finding": "Lexical helper was incorrectly modeled as a complete path barrier",
-          "Repair": "Remove lexical helper/model; canonical ResolveSafe checks roots before returning; only fully validated outputs end taint tracking",
-          "Verification": "35 real process/policy checks pass; removing canonical containment in an isolated source copy breaks all five escaping-path controls while two valid cases pass; final remote CodeQL and acceptance pending"
-        },
-        "ContainerAcceptance": {
-          "Module": "tests/Policy/ReviewSecurity/ContainerTests.py",
-          "Boundary": "Real image build and production ModelArguments isolation; writable private mounts, readonly system path, pinned client startup and verified account-service TLS without account credentials",
-          "Execution": "Existing native queue planner and Linux shard suite; no separate workflow or runner pool",
-          "Status": "Remote execution pending"
-        },
-        "EarlierReviewRepairs": [
-          {
-            "PriorRevision": "632b835bc9ff5a65ce22e51032e27a38205a8dc5",
-            "Finding": "Normalized parent traversal before symlink resolution could select a different file",
-            "Repair": "Use normalized form only for containment and preserve original path for filesystem resolution; derive aliases solely from permitted roots",
-            "Verification": "Three real process controls reproduced the prior defect and pass after repair; prior remote CodeQL and Gitleaks passed, final audit pending"
-          }
-        ]
-      },
-      "CountedApproval": {
-        "ReviewNode": "PRR_kwDOTqO1f88AAAABa8IZaw",
-        "Head": "b6f30b6fc762d73730af1ea14b28de94a09d419d",
-        "AppInstallationContents": "write",
-        "PublisherTokenContents": "read",
-        "AuthorCanPushToRepository": true,
-        "ReviewDecision": "APPROVED",
-        "QueueEntryObserved": true
-      },
-      "ReviewCalibration": {
-        "Source": "Documentation/Changes/Review/PragmaticReview.md",
-        "Request": "Practical review without being overly permissive",
-        "Behavior": "No concrete blocking defects and complete necessary source context normally scores four; specific defects or material unanswered behavior justify lower confidence; pending CI or unclaimed rollout alone does not reduce source coverage",
-        "RetainedGates": "P1 and P2 block; P3 advisory; score minimum four, complete coverage, current CI, revisions, scope, draft, conflict and deadline remain enforced",
-        "Deployment": "Updated trusted prompt requires merge to default branch before use"
-      }
+      "Details": "re/CadCaptureDelivery20261204/PlanningBudget/TaskDetails.json#ReviewerCloudflare"
     },
     {
       "Id": "ReviewerLatency",
@@ -1262,9 +1125,7 @@
       "Agent": "T3 Code Codex session feat/reviewer-inline-findings-20261128",
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
-      "Dependencies": [
-        "ReviewerInline"
-      ],
+      "Dependencies": ["ReviewerInline"],
       "Source": "Documentation/Changes/Review/MentionOnlyReview.md",
       "Branch": "feat/reviewer-inline-findings-20261128",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
@@ -1288,37 +1149,7 @@
       "Evidence": "Production publication preview and static checks recorded; real PR409 acknowledgement observed after 86 seconds; new mention only admission and publication scenarios await final remote audit",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/410",
       "VerificationRevision": "7c2f2778dc145e42d43b2ed3dcf96facdbfb1702",
-      "TriggerPolicy": "User explicitly replaced automatic PR lifecycle and scheduled reviews with mention only; opening pushing editing or ready transitions alone must not start model execution; agents post a configured command when nearly ready seeking approval or preparing merge",
-      "AdditionalSource": "Documentation/Changes/Review/MentionOnlyReview.md",
-      "ReviewFindings": {
-        "ReviewedHead": "8227d854ac68f322723046f96bcb221734f1cab7",
-        "ReviewNode": "PRR_kwDOTqO1f88AAAABa55p0g",
-        "ActualStateVerification": "Now require the returned native review state to match its requested event before reporting success",
-        "ProcessAcceptance": "Audit 46200887416 reached collection and failed on a PublicationTests module basename collision; renamed the new suite ReviewPublicationTests and retained both suites; full current revision audit still required",
-        "PublisherApiAcceptance": "The fourteen passing scenarios exercise BuildReview CLI only; WriteReview and WriteCheck real GitHub publication acceptance is unverified and remains open",
-        "DuplicateCompletion": "689bd574 review identified false failure after handled receipt; explicit reused output now prevents new failure reporting and restores reaction from native review; expiry applies only to new model execution; live duplicate acceptance pending rollout",
-        "ReassessmentApproval": "5414982 review found neutral reassessment could retain approval; neutral publisher now dismisses only its own approvals and verifies identity commit and DISMISSED state; if dismissal is unverifiable a native change request withdraws the earlier approval; actual API acceptance remains pending",
-        "ExpiredPreparation": "5414982 review found expiry before selection could suppress native failure report; persist verified context and selected output before enforcing preparation budget",
-        "LateFindings": "Expired approval gate retains completed findings; both new expired COMMENT and blocking REQUEST_CHANGES payload process cases pass locally"
-      },
-      "AuditRepair": {
-        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46200887416",
-        "SourceRevision": "8227d854ac68f322723046f96bcb221734f1cab7",
-        "FailedJob": 141152612784,
-        "Step": "Collect the complete test suite",
-        "Cause": "New publication test basename collided with existing research publication suite under pytest import mode",
-        "Repair": "Distinct ReviewPublicationTests basename with all fourteen process cases retained",
-        "EvidenceStatus": "All fourteen publication scenarios and complete shared suite report passed on repaired revision; overall audit failed two container scratch path Bandit findings now repaired; new Cloudflare and deadline changes require current revision audit",
-        "RepairedRevision": "689bd574eef0bf4a770b30a8d41110b2ebea684a",
-        "RepairedAudit": "https://github.com/TryUniCAD/Kit/actions/runs/46202395085"
-      },
-      "ProcessEvidence": "Documentation/Changes/Review/InlineReviewEvidence.json",
-      "ContextCompatibility": {
-        "FailedAudit": "https://github.com/TryUniCAD/Kit/actions/runs/46205230781",
-        "Cause": "Seven offline generated coverage process fixtures had no admitted request deadline",
-        "Repair": "Preserve supplied execution metadata without inventing missing deadline or service tier; authenticated runtime still requires both",
-        "LocalEvidence": "All seven real Git reconstruction process cases pass; sixteen publication payload CLI cases and ten admission cases pass; actual GitHub publisher process acceptance remains pending"
-      }
+      "Details": "re/CadCaptureDelivery20261204/PlanningBudget/TaskDetails.json#ReviewerInline"
     },
     {
       "Id": "ReviewerPresentation",
@@ -1376,137 +1207,9 @@
       "Branch": "feat/reviewer-live-smoke-20261128",
       "Blocker": "Hosted model and finding publication now work; clean current-head approval and automatic commit rereview remain under verification; source coverage remains bounded; native project sync lacks project permission",
       "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/46171114534",
-      "DeploymentRevision": "141f396f183220e691194907cdcacb7ba56d9ce6",
-      "RuntimeEvidence": {
-        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46177823012",
-        "DeploymentRevision": "141f396f183220e691194907cdcacb7ba56d9ce6",
-        "Outcome": "Hosted configured model returned validated findings and score; registered app submitted CHANGES_REQUESTED on the deliberate defect; credential persistence and workflow succeeded",
-        "LinuxManifest": "sha256:d20a7b8b4184bf74fe77499b5460a3d69e582bc733d50287e40c3fe791764851",
-        "VerifiedImageLayers": 5,
-        "SystemCaBundlePresent": false,
-        "PreviousRun": "https://github.com/TryUniCAD/Kit/actions/runs/46171251547"
-      },
-      "ReactionEvidence": {
-        "Comment": "https://github.com/TryUniCAD/Kit/pull/398#issuecomment-7241935072",
-        "IssuesWriteStatus": 403,
-        "IssuesWritePullReadStatus": 403,
-        "BothWriteStatus": 201,
-        "BotIdentityMatchesRegistry": true,
-        "AllProbeTokensRevoked": true,
-        "Limitation": "Automatic finding completion and concurrent acknowledgement verified; clean approval reaction remains unverified",
-        "AutomaticCompletion": {
-          "Comment": "https://github.com/TryUniCAD/Kit/pull/401#issuecomment-7243325861",
-          "Reaction": "-1",
-          "CreatedAt": "2026-11-28T18:57:58Z",
-          "IdentityMatchesRegistry": true
-        },
-        "ConcurrentAcknowledgement": {
-          "Comment": "https://github.com/TryUniCAD/Kit/pull/384#issuecomment-7242016696",
-          "Reaction": "eyes",
-          "CreatedAt": "2026-11-28T18:56:01Z",
-          "ConcurrentRuntimeRun": "https://github.com/TryUniCAD/Kit/actions/runs/46177739145",
-          "Limitation": "Admission and reaction succeeded; this PR later failed source inventory verification before model execution"
-        }
-      },
-      "LocalTrustSmoke": {
-        "AuthorityCount": 146,
-        "VerifiedTlsStatus": 403,
-        "ExporterSha256": "f5379964f774f4d1b99f509cb7aa53aa15554c95bcbcab5bf8d470ee67dbbb1a",
-        "Limitation": "Public HTTP response verifies TLS only; not authenticated model execution"
-      },
-      "AutomaticMention": {
-        "Comment": "https://github.com/TryUniCAD/Kit/pull/401#issuecomment-7243325861",
-        "DispatcherRun": "https://github.com/TryUniCAD/Kit/actions/runs/46172610068",
-        "Outcome": "Real issue comment automatically started the trusted metadata dispatcher and its job passed; protected worker reaction and model acceptance remain pending runtime repair",
-        "ProtectedWorkerRun": "https://github.com/TryUniCAD/Kit/actions/runs/46172619822"
-      },
-      "QueueGuardEvidence": {
-        "SourceRun": "https://github.com/TryUniCAD/Kit/actions/runs/46171251547",
-        "Head": "c9682038719ade0661f43b74bf69943d7a4b70d8",
-        "AutomaticProcessResult": "run=false",
-        "ExplicitForcedProcessResult": "run=true",
-        "GuardSha256": "7e16689f5828c84e78869510b9bb7b999577636f6e1bb1efe55fc0f2fe741132",
-        "Boundary": "Real guard process with actual hosted input and actual live GitHub native receipts; no account credentials or mocked APIs"
-      },
       "Scope": "Restore pinned runtime TLS and valid PR reaction token scopes; acknowledge new messages independently of another account job; preserve serialized auth persistence and publication with queued native receipt reuse",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/401",
-      "CiRepair": {
-        "Revision": "e230f7d889d7eb7a063cbd1f355c698d5a4bd931",
-        "Job": "https://github.com/TryUniCAD/Kit/actions/runs/46173892991/job/141068162816",
-        "Finding": "Pyright reportUnusedCallResult on the real certificate exporter smoke subprocess",
-        "Repair": "Capture the process result and assert its successful exit before TLS verification; no type check or test assertion is disabled",
-        "Status": "All 69 PR checks passed at d4164603ed1cc58f9a5a51fab13225de1b8d558f; user merged PR 407; native queue acceptance not claimed"
-      },
-      "CodeDeliveryPR": "https://github.com/TryUniCAD/Kit/pull/407",
-      "FindingEvidence": {
-        "PullRequest": "https://github.com/TryUniCAD/Kit/pull/401",
-        "Head": "c9682038719ade0661f43b74bf69943d7a4b70d8",
-        "Base": "141f396f183220e691194907cdcacb7ba56d9ce6",
-        "Reviews": [
-          "https://github.com/TryUniCAD/Kit/pull/401#pullrequestreview-6099650637",
-          "https://github.com/TryUniCAD/Kit/pull/401#pullrequestreview-6099655225"
-        ],
-        "Score": 3,
-        "State": "CHANGES_REQUESTED",
-        "Priority": "P2",
-        "Defect": "Case sensitive extension rejected documented Count.JSON input",
-        "Runtime": "Configured registry model with medium reasoning; no fallback"
-      },
-      "QueueRecovery": {
-        "cancelled_unstarted_obsolete_runs": [
-          46177357162,
-          46176540985,
-          46176257774,
-          46176229256,
-          46176052748,
-          46175967452,
-          46175866883,
-          46175661252,
-          46175618779,
-          46175384057,
-          46173702647
-        ],
-        "skipped_runs": [
-          46175271964
-        ],
-        "obsolete_revision": "68cec987d0b720762ae95f2f92799eb113d23b44",
-        "fixed_revision": "141f396f183220e691194907cdcacb7ba56d9ce6",
-        "active_account_run_cancelled": false,
-        "recovery": "Rediscover current open PRs using fixed workflow after the hosted fixture succeeds"
-      },
-      "FixtureDisposition": "Temporary PR 401 must never merge; preserve findings and later approval evidence then close it",
-      "AccountRecovery": {
-        "FailedRun": "https://github.com/TryUniCAD/Kit/actions/runs/46181042194",
-        "Failure": "account refresh failed",
-        "ExistingLocalLoginAlsoFailed": true,
-        "NewDedicatedLoginValidated": true,
-        "SameAccountVerifiedPrivately": true,
-        "SecretUpdatedAt": "2026-11-28T19:46:18Z",
-        "CredentialsDisplayed": false,
-        "OriginalAccountFileModified": false,
-        "AdmissionRestored": true,
-        "HostedTrial": "https://github.com/TryUniCAD/Kit/actions/runs/46183035457",
-        "HostedResult": "Model execution credential persistence and native publication passed; native review correctly withheld approval because generated sources remain omitted in the deployed version",
-        "QueueRecovery": {
-          "reason": "Confirmed account refresh failure; new admission temporarily disabled for safe recovery",
-          "cancelled_requests_without_active_account_job": [
-            46182044945,
-            46181993657
-          ],
-          "active_account_jobs_preserved": [],
-          "other_runs_skipped": [],
-          "active_account_refresh_cancelled": false
-        },
-        "WorkflowStatus": "queued",
-        "WorkflowConclusion": null,
-        "HostedHead": "fa405f5b0710d5cc971985901232519a9acaba63",
-        "HostedDeploymentRevision": "141f396f183220e691194907cdcacb7ba56d9ce6",
-        "NativeReviewNodeId": "PRR_kwDOTqO1f88AAAABa5QMew",
-        "NativeReviewAt": "2026-11-28T19:51:51Z",
-        "CiEvidenceRun": 46179099098,
-        "RecordSource": "b8ccef9e3fb1aff90a174307c3831f5537d6ef3b",
-        "RecordBoundary": "Historical credential recovery snapshot retained; it does not establish current head approval or Cloudflare acceptance"
-      }
+      "Details": "re/CadCaptureDelivery20261204/PlanningBudget/TaskDetails.json#ReviewerHosted"
     },
     {
       "Id": "ReviewerContinuous",
@@ -1522,78 +1225,8 @@
       "Branch": "fix/reviewer-review-on-change-20261128",
       "Blocker": "Owner merged PR 402; deployed reviewer failed during progress reaction; live runtime and automatic behavior acceptance continues under ReviewerHosted; native project synchronization remains unavailable",
       "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/46163285662",
-      "HostedSmoke": {
-        "PullRequest": "https://github.com/TryUniCAD/Kit/pull/401",
-        "Revision": "c9682038719ade0661f43b74bf69943d7a4b70d8",
-        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46166204811",
-        "Outcome": "Input preparation and container build passed; model exited with status 1; no model report or approving review",
-        "Disposition": "Disposable fixture must not merge and must close after finding and approval verification"
-      },
-      "LocalRuntime": "Same authenticated model reasoning and tool free CLI invocation returned a schema compliant report; hosted runtime acceptance remains unverified",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/402",
-      "PreparationEvidence": [
-        {
-          "pull": 330,
-          "implementation_revision": "a384ed232df29a34ea6818ebedc09b78629aed4f",
-          "head": "c5665fc5edd894cf80cea207be76dfc29a77c659",
-          "base": "91069da35b02ccbd0c7cc7a543c9a6fd016adb52",
-          "mergeable": true,
-          "input_complete": true,
-          "context_bytes": 422112,
-          "collected_files": 14,
-          "omitted_file_count": 0,
-          "omitted_sources": 0
-        },
-        {
-          "pull": 384,
-          "implementation_revision": "a384ed232df29a34ea6818ebedc09b78629aed4f",
-          "head": "1c189c4bcb0b06166e3773941d1f82d81cbd6f7f",
-          "base": "9415b79e4e2c23171440fe43560a39575d34aed5",
-          "mergeable": true,
-          "input_complete": false,
-          "context_bytes": 339220,
-          "collected_files": 40,
-          "omitted_file_count": 3,
-          "omitted_sources": 0
-        },
-        {
-          "pull": 398,
-          "implementation_revision": "a384ed232df29a34ea6818ebedc09b78629aed4f",
-          "head": "cc22eadb06daa508b51b2b4f513298ad95f3f33f",
-          "base": "9415b79e4e2c23171440fe43560a39575d34aed5",
-          "mergeable": false,
-          "input_complete": false,
-          "context_bytes": 880876,
-          "collected_files": 20,
-          "omitted_file_count": 0,
-          "omitted_sources": 7
-        }
-      ],
-      "DispatcherException": {
-        "ApprovedBy": "jdharcourt",
-        "ApprovedOn": "2026-11-28",
-        "Scope": "Only dangerous-triggers annotations on pull_request_target and issue_comment in .github/workflows/ReviewRequest.yml",
-        "Constraints": "Metadata only; no PR code checkout or private credentials; live comment authorization; dispatch only the protected default branch reviewer; CI approval and merge queue gates unchanged",
-        "Verification": "Pinned Zizmor 1.32.0 pedantic offline audit passed both reviewer workflows with exactly two approved findings ignored"
-      },
-      "BootstrapReview": {
-        "PullRequest": "https://github.com/TryUniCAD/Kit/pull/402",
-        "Revision": "781797694e2d2ebf7a10bc907ec3f2908dd80e7d",
-        "Run": "https://github.com/TryUniCAD/Kit/actions/runs/46169826495",
-        "CheckId": 141055892952,
-        "Outcome": "PR exceeds the complete review file limit; input preparation published failure and skipped model review and publication",
-        "Approval": "Explicit owner bootstrap exception waives only failed reviewer check and missing app approval for PR 402; every other CI and native merge queue gate remains required"
-      },
-      "BootstrapAuthorization": {
-        "ApprovedBy": "jdharcourt",
-        "VerifiedUserId": 73539072,
-        "ApprovedOn": "2026-11-28",
-        "PullRequest": "https://github.com/TryUniCAD/Kit/pull/402",
-        "Scope": "One time bootstrap merge only; failed account reviewer check and missing app approval waived",
-        "Requirements": "All other CI checks pass; native merge queue acceptance passes; do not alter protections or bypass pending or failed queue acceptance",
-        "Continuation": "Authorization persists through ordinary task repairs; hosted runtime verification remains incomplete after merge"
-      },
-      "DeploymentRevision": "68cec987d0b720762ae95f2f92799eb113d23b44"
+      "Details": "re/CadCaptureDelivery20261204/PlanningBudget/TaskDetails.json#ReviewerContinuous"
     },
     {
       "Id": "ReviewerLiveEvidence",
@@ -1752,9 +1385,7 @@
       "Name": "Local decoded-document and evidence inspector",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": [
-        "B01"
-      ],
+      "Dependencies": ["B01"],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -1764,10 +1395,7 @@
       "Name": "Conversion setup and route eligibility interface",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": [
-        "B01",
-        "B12"
-      ],
+      "Dependencies": ["B01", "B12"],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -1777,9 +1405,7 @@
       "Name": "Preservation differences and refusal explanation interface",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": [
-        "B12"
-      ],
+      "Dependencies": ["B12"],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -1789,9 +1415,7 @@
       "Name": "Research queue and blocked-work interface",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": [
-        "A03"
-      ],
+      "Dependencies": ["A03"],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -1801,9 +1425,7 @@
       "Name": "Keyboard navigation and accessible status reporting",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": [
-        "UiInspector"
-      ],
+      "Dependencies": ["UiInspector"],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -1813,9 +1435,7 @@
       "Name": "CLI workflow and recovery improvements",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": [
-        "B10"
-      ],
+      "Dependencies": ["B10"],
       "Source": "Documentation/Planning/README.md",
       "Exit": "Proposed scope requiring specification and owner claim; implemented behavior must pass process or browser acceptance and accessibility checks",
       "Area": "UI/UX"
@@ -1837,10 +1457,7 @@
       "Name": "Direct local and Hoplite agent dispatch",
       "Status": "proposed",
       "Owner": "Unassigned",
-      "Dependencies": [
-        "A03",
-        "UiPlanning"
-      ],
+      "Dependencies": ["A03", "UiPlanning"],
       "Source": "Documentation/Planning/README.md",
       "Area": "UI/UX",
       "Exit": "Supported authenticated runtime adapters launch real jobs from the board, atomically claim and recheck bounded scopes, publish job and agent identities, update native status and assignees, and retain receipts; unavailable adapters stay visibly unavailable and credentials never enter the static client"
@@ -1852,9 +1469,7 @@
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex session d4a0abca-0c36-4016-86a6-6e5046edcfe1, gpt-6.1-sol high",
       "Runner": "OpenAI",
-      "Dependencies": [
-        "PlanningViews"
-      ],
+      "Dependencies": ["PlanningViews"],
       "Source": "Documentation/Changes/Research/Automation/AutomationRegisterMergeReconciliation.md",
       "Exit": "Fresh generated baseline, all seven real context reconstruction/refusal cases and current-head PR checks; native queue acceptance before merge",
       "Branch": "codex/automation-register-pr288-status",
@@ -1900,9 +1515,7 @@
       "Runner": "OpenAI",
       "Blocker": "Rename identity is now retained through trimming, generated receipts and explicit omissions; all20realcontext cases passed72.39s at58b6577111ab7b436608a26da1e6cca0c86287d3. Current-head remote CI, legacy review disposition, native queue acceptance and native project synchronization remain pending.",
       "FollowupEvidence": "Generated patch pressure reproduces incomplete coverage in the earlier collector; repaired collector and all seventeen context and reconstruction scenarios pass in 65.05 seconds on Python 3.14.7; scoped Mypy Black Ruff and steering pass; local Pyright bootstrap unavailable",
-      "Dependencies": [
-        "ReviewerHosted"
-      ],
+      "Dependencies": ["ReviewerHosted"],
       "Source": "Documentation/Changes/Review/CompleteSourceBudget.md",
       "Exit": "Fifteen real Git/context and generated reconstruction scenarios passed in 120.88 seconds; both final-metadata regressions reproduce the old failure and now publish bounded honest coverage. The frozen PR225 input retains 120 snapshots in 789581 bytes and its two count-limit omissions. Current-head CI, configured approval and remote project synchronization remain pending; no source limit or trust gate changes",
       "Area": "Infrastructure",
@@ -1967,9 +1580,7 @@
       "Agent": "T3 Code Codex session 7c7c9f21-c0a8-4401-9e6b-f585d2f09669",
       "Runner": "OpenAI",
       "Parent": "A11b",
-      "Dependencies": [
-        "A05"
-      ],
+      "Dependencies": ["A05"],
       "Source": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
       "Branch": "codex/fusion-generated-snapshot",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/318",
@@ -1986,9 +1597,7 @@
       "Agent": "T3 Code Codex session t3-200d02f6-b33e332937145a5b; bounded PR 344 integration repair",
       "Runner": "OpenAI",
       "Parent": "A05",
-      "Dependencies": [
-        "A05"
-      ],
+      "Dependencies": ["A05"],
       "Source": "re/Fusion/LegacyBodyAppearance/Task.md",
       "Area": "Fusion",
       "Branch": "codex/fusion-legacy-appearance-descriptor",
@@ -2196,9 +1805,7 @@
       "Agent": "T3 Code Codex session 35f4eae9-0c26-4494-81bc-446f70f8226e",
       "Runner": "OpenAI",
       "Parent": "AccountReviewer",
-      "Dependencies": [
-        "ReviewerCompleteInputs20261129"
-      ],
+      "Dependencies": ["ReviewerCompleteInputs20261129"],
       "Source": "Documentation/Changes/Review/Runtime/ReviewRuntimeScanFindings.md",
       "Branch": "fix/review-runtime-scan-findings",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/411",
@@ -2273,10 +1880,7 @@
       "Agent": "Codex session 01a23132-f692-7e31-8f06-65199d49523b gpt-6.2-sol medium",
       "Runner": "OpenAI",
       "Parent": "ReaderWriterSwarmDelivery",
-      "Dependencies": [
-        "A04",
-        "A12"
-      ],
+      "Dependencies": ["A04", "A12"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-sw-semantic-closure",
       "Exit": "Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance",
@@ -2303,53 +1907,14 @@
       "Agent": "Codex session 01a23133-1074-7432-8cfd-fad42ae14a55 gpt-6.2-sol medium",
       "Runner": "OpenAI",
       "Parent": "ReaderWriterSwarmDelivery",
-      "Dependencies": [
-        "A05",
-        "A11"
-      ],
+      "Dependencies": ["A05", "A11"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Exit": "Selected portable-reader and source-free writer increments pass complete semantic preservation, SDK/CLI compatibility and measured editable-native acceptance",
       "Blocker": "Saved legacy appearance and texture mapping rules, independent green held-out evidence, general color precision, remaining portable feature semantics and cross-format acceptance remain unfinished; blue exact candidate passed its two-driver native bracket but no public receipt qualifies",
       "Branch": "codex/fusion-closure-20261201",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/441",
-      "ObservedHead": "13a25915cddb72b117ae37354bd86ccfea9deebf",
-      "StackBase": "https://github.com/TryUniCAD/Kit/pull/397",
       "SourceDependencies": "PR397 depends on396; exact native receipt work406 remains separate",
-      "Verification": "139 strict source reads and 2780 comparisons retained with 109 prior XY documents unchanged and 20 non-XY held-outs sharing campaign lineage. Public PrepareNeutral/prepare-fusion source at 5db8d7467b364aaefccfe3a3049aa07449b8f978 independently passed 17 SDK/CLI integration checks at tree 170a541e759996bd69422cdbf1ee167f9435431c. Separate native source-free and public endpoint-color runs retain exact geometry/driver results, raw identity/reference differences and material limits; they do not establish whole-archive publication. Intake verification pins 2423c715605a4d47c3c5ca6cc2ac99d8b03bc427 on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 across205 selected cases; later measured-publication changes are outside that result. Coordinator independently passed27 preparation/publication SDK/CLI cases at73478d8 on treed095937b294738be2b803d6cd978e68c5e621753 and reproduced the44-observation metric report byte-for-byte; modern material diagnostic6lifetimes remains separate from production qualification. Root matched blue8 native receipt sets and6 archive hashes, replayed22 geometry and16 candidate material observations plus4 saved-material comparisons at69ba composed source; all4 saves retain legacy_appearance/body_texture_mapping. Later716613a1 restored-material SDK/CLI process test passed in the12-case targeted composition; no whole-source or publication qualification",
-      "QueueIntegration": {
-        "Owner": "Codex root",
-        "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
-        "Runner": "OpenAI",
-        "Branch": "fix/pr441-main-integration-20261202",
-        "RemoteBranch": "codex/fusion-closure-20261201",
-        "PreviousHead": "ca891c4dc80548bd373ece1d23eb2d614cff51a4",
-        "AcceptedMain": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
-        "Status": "in progress",
-        "Scope": "Reconcile accepted source and planning histories, preserve strict source guards and organize seven new promotion change entries into focused folders; preserve unqualified archive generation and strict public measurement/source-extension refusals and require both complete source-attribute modules in PR conversion preflight",
-        "Evidence": "Documentation/Changes/Fusion/Readers/FusionClosureMainIntegration.md",
-        "Blocker": "Fresh repaired-head CI and configured approval plus complete native candidate CodeQL and queue acceptance; native project synchronization unavailable; native CAD acceptance unchanged",
-        "Verification": "233 composed SDK reader cases pass22.93s; wider installed CLI/SDK run78 passed and3 stale measurement expectations failed in80.19s; repaired complete source-attribute directory7 passed18.20s;73 CI phase/aggregation processes passed4.27s; path policy and19 planning views pass; native acceptance unchanged",
-        "Receipt": "Documentation/Changes/Fusion/Readers/FusionClosureMainIntegration.json",
-        "PolicyEvidence": "Documentation/Gotchas/Ci/Scheduling/GitHubTargetEventPolicyBlocksAggregation.md",
-        "PreviousPolicyBlocker": "GitHub default public-repository pull_request_target policy blocks all nine trusted metadata workflows during startup, including required CI Agg. Head dcb0e0c2ffbecb98a73ad5c7c192f34d7442103b has63 passing visible checks and current approval; auto-merge enabled but no queue entry. Explicit authorization is required for a narrowly scoped Actions event policy; all existing CI and queue gates remain enabled.",
-        "ActionsPolicy": {
-          "Id": 20467,
-          "ApprovedOn": "2026-12-03",
-          "Status": "active; creation and separate GET verified",
-          "Evidence": "Documentation/Changes/Ci/Scheduling/TrustedMetadataEventPolicy.md",
-          "Scope": "Exact nine existing metadata workflow paths; only pull_request_target and merge_group; no branch protection or CI/queue gate changes"
-        },
-        "CandidateCodeqlRepair": {
-          "Candidate": "a6c5f1c6061b69fabb06827a24b32f465786baee",
-          "PreviousHead": "aa2345d28a9d4c35958e85dd91397e5b852ac4f8",
-          "Findings": "Four py/path-injection flows from SDK fixture argv paths and one py/mismatched-multiple-assignment in PrepareSpan",
-          "Evidence": "Documentation/Changes/Ci/Security/FusionQueueCodeqlContracts.md",
-          "Receipt": "Documentation/Changes/Ci/Security/FusionQueueCodeqlContracts.json",
-          "Status": "in progress",
-          "Scope": "Bound the source-attribute SDK process driver to fixed names and supported formats; require exact generated-body cardinality; preserve production paths and all scan gates",
-          "Verification": "Complete source-attribute process directory9 passed31.65s including2 negative path-argument processes;12 asymmetric symmetric direct-finish and refusal SDK/CLI cases passed28.51s; Black steering Mypy and Pyright pass; native CodeQL rerun not yet executed"
-        }
-      }
+      "Details": "re/CadCaptureDelivery20261204/PlanningBudget/TaskDetails.json#SwarmFusionClosure"
     },
     {
       "Id": "SwarmSharedClosure",
@@ -2359,12 +1924,7 @@
       "Agent": "Codex session 01a23133-3809-7da0-97f0-943cd6292b52 gpt-6.2-sol medium",
       "Runner": "OpenAI",
       "Parent": "ReaderWriterSwarmDelivery",
-      "Dependencies": [
-        "A03",
-        "A06",
-        "A08",
-        "A13"
-      ],
+      "Dependencies": ["A03", "A06", "A08", "A13"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/swarm-shared-semantic-20261201",
       "Exit": "Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence",
@@ -2396,14 +1956,7 @@
       "Name": "Decoded SOLIDWORKS and Fusion SDK/CLI read write programme",
       "Status": "active",
       "Owner": "Codex root",
-      "Dependencies": [
-        "A04",
-        "A05",
-        "A11",
-        "A12",
-        "A13",
-        "A14"
-      ],
+      "Dependencies": ["A04", "A05", "A11", "A12", "A13", "A14"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
       "Exit": "Every evidenced decoded family has complete semantic reads and donor free generative writes through SDK and CLI with independent target acceptance; full writing and native acceptance remain unfinished",
       "Area": "SDK",
@@ -2414,51 +1967,7 @@
       "ExternalResource": "Native CAD API unavailable; no new oracle lease; models off",
       "Evidence": "re/DecodedReadWrite20261127/README.md",
       "AcceptedRevision": "",
-      "PlanningNotes": "Documentation/Planning/DecodedPromotion.md#a16-decodedreadwrite20261127",
-      "RemainingParentRequirements": "Full decoded family writing and independent native generated output qualification remain unfinished; inspect the exact child exit rather than applying this parent gap as a new child blocker",
-      "PrerequisitePRs": [
-        396
-      ],
-      "IntegrationEvidence": "Documentation/Changes/Fusion/Readers/FusionReaderCompatibility.md",
-      "HistoricalAuditRepair": "Historical Windows audit selection repaired after review of 8931f6853d76a618e1e7f90f057e1f34db72f587; twelve actual selector process cases passed. Documentation/Changes/Ci/Testing/HistoricalCadSuiteSelection.md. Current-head CI and complete review pending; native acceptance unclaimed. Codex root T3 session 35f4eae9-0c26-4494-81bc-446f70f8226e. Native project sync blocked by read:project access.",
-      "ConflictRepair": "T3 Code Codex /root fix/pr397-conflicts-20261130 integrates main 674af69c779e92bd936d917728331047c3ae20f9 after PR396 acceptance; retains dual draft and frame admission, canonical offset refusal diagnostics and planning sources; 139 real SDK, CLI and reader-process cases passed in 35.10 seconds; Black and generated planning freshness pass; current-head remote CI and review pending; native project synchronization remains unavailable because credential lacks read:project",
-      "RegisterIntegration": "T3 Code Codex /root fix/pr397-conflicts-20261130 integrates accepted register PR367 at daa55e83a15e08c33b0ba95c8ac3f4632ae6fb2c after green head7e9f65352f8ecba35de2b57fcee29c19bedd4329; retains both planning source histories and all unfinished CAD requirements; no production or process assertion changes; native project synchronization unavailable",
-      "QueueMainIntegration": {
-        "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
-        "Branch": "fix/pr397-conflicts-20261130",
-        "InputHead": "908ce3b994f980491f8264bf15a351d4d6ca7e42",
-        "AcceptedMain": "948436f2aa440e18642270d7c9935efb7c2af7a1",
-        "Status": "in progress",
-        "Evidence": "Documentation/Changes/Fusion/Readers/FusionAcceptedMainIntegration.md",
-        "Verification": "105 real SDK CLI cold-read receipt/refusal offset/rim and deferred-import process cases pass in103.15 seconds with Python3.14.6 and uv0.12.5; no assertions changed",
-        "Blocker": "Fresh current-head CI and configured review and complete native queue acceptance; native project synchronization unavailable; native CAD acceptance unchanged",
-        "ExcludedReaderStack": {
-          "PullRequests": [
-            340,
-            343,
-            345
-          ],
-          "ExcludedParent": 121,
-          "Status": "blocked",
-          "Reason": "Missing inherited typed body-owner modules and five-argument ReadXmtArrayMut support; no parent ancestry authorized for merge",
-          "ScopeIds": [
-            "B04-SW2026-PARTITION-VERTEX-BOUNDARIES",
-            "B04-SW2026-P03-TRIMMED-CARRIER-BOUNDARY",
-            "B04-SW2026-P03-ACTIVE-OWNER-BOUNDARY"
-          ],
-          "Ownership": "Existing reader owners retained; no scope claimed or replaced"
-        },
-        "CandidateRefusalRepair": {
-          "Candidate": "cd76f8ac01e3bd1a6ad8a8e435cc34cc7cda27d4",
-          "AcceptedBase": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
-          "RunWorktreeBase": "9503532814f2dc94cb653197d26a9be4acf905bd",
-          "Evidence": "Documentation/Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md",
-          "Receipt": "Documentation/Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.json",
-          "Verification": "39 focused process cases:16 real revision-bound research CLI refusal/header/reconstruction cases pass15.26s;23 reverse SDK/CLI cases pass8.81s; exact errors and input/output preservation retained; no production changes",
-          "Status": "in progress",
-          "Blocker": "Fresh current-head CI and configured review plus Windows/Linux candidate execution and complete native merge-group acceptance; native project synchronization unavailable; native CAD qualification unchanged"
-        }
-      }
+      "Details": "re/CadCaptureDelivery20261204/PlanningBudget/TaskDetails.json#A16-DecodedReadWrite20261127"
     },
     {
       "Id": "A11-GeneratedOffsetSpan20261127",
@@ -2545,9 +2054,7 @@
       "Name": "Bounded independent XY circular draft SDK/CLI reads",
       "Status": "active",
       "Owner": "Codex root",
-      "Dependencies": [
-        "A11-DualDraftGeometry20261127"
-      ],
+      "Dependencies": ["A11-DualDraftGeometry20261127"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
       "Exit": "Full bounded parameter identity live history snapshots auxiliary checks and source backed SDK/CLI proof; writing and native acceptance remain unfinished",
       "Area": "SDK",
@@ -2567,9 +2074,7 @@
       "Name": "Source selected principal XZ circular draft reading",
       "Status": "active",
       "Owner": "Codex root",
-      "Dependencies": [
-        "A11-DualDraftRead20261127"
-      ],
+      "Dependencies": ["A11-DualDraftRead20261127"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
       "Exit": "Actual frame ownership world geometry mass strict SDK/CLI reads preserved XY controls and encoded counterexamples; arbitrary frames writing and target acceptance remain unfinished",
       "Area": "SDK",
@@ -2792,9 +2297,7 @@
       "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
       "Runner": "OpenAI",
       "Area": "CI",
-      "Dependencies": [
-        "SbomCliQueue20261203"
-      ],
+      "Dependencies": ["SbomCliQueue20261203"],
       "Source": "Documentation/Changes/Ci/Security/CheckovQueueIntegration.md",
       "Branch": "fix/checkov-queue-20261203",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/451",
@@ -2878,9 +2381,7 @@
       "Status": "complete",
       "Owner": "jdharcourt",
       "Runner": "OpenAI",
-      "Dependencies": [
-        "A03"
-      ],
+      "Dependencies": ["A03"],
       "Source": "re/OfflinePartCorpusReplay/Tasks.json",
       "Exit": "Verified archive, CI and approval",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460",
@@ -2894,9 +2395,7 @@
       "Owner": "jdharcourt",
       "Runner": "OpenAI",
       "Parent": "OfflinePartCorpusReplay",
-      "Dependencies": [
-        "A03"
-      ],
+      "Dependencies": ["A03"],
       "Source": "re/OfflinePartCorpusReplay/Tasks.json",
       "Exit": "79 verified decodes",
       "Evidence": "re/OfflinePartCorpusReplay/Tasks.json",
@@ -2909,9 +2408,7 @@
       "Owner": "jdharcourt",
       "Runner": "OpenAI",
       "Parent": "OfflinePartCorpusReplay",
-      "Dependencies": [
-        "OfflinePartReplayDecode"
-      ],
+      "Dependencies": ["OfflinePartReplayDecode"],
       "Source": "re/OfflinePartCorpusReplay/Tasks.json",
       "Exit": "Verified gap ledger",
       "Evidence": "re/OfflinePartCorpusReplay/Tasks.json",
@@ -2925,9 +2422,7 @@
       "Agent": "Codex /root",
       "Runner": "OpenAI",
       "Area": "SOLIDWORKS",
-      "Dependencies": [
-        "A14"
-      ],
+      "Dependencies": ["A14"],
       "Source": "Documentation/Changes/Research/Automation/SolidWorksSemanticProjection.md",
       "Branch": "codex/solidworks-native-semantics",
       "Exit": "Recorded P03 and generated polygon candidates pass fresh controlled native semantic verification and process regressions retain negative coverage",
@@ -2944,9 +2439,7 @@
       "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
       "Runner": "OpenAI",
       "Area": "SOLIDWORKS",
-      "Dependencies": [
-        "A14"
-      ],
+      "Dependencies": ["A14"],
       "Source": "Documentation/Changes/Research/Readers/Sessions/SolidworksResidentReader.md",
       "Branch": "codex/solidworks-resident-reader",
       "Exit": "Same owned reader PID and one SDK initialization across files and separate chunk requests, unchanged decoded documents, recoverable request errors, fatal source drift, bounded protocol and verified EOF/parent cleanup, complete process suite and current-head PR gates",
@@ -2964,9 +2457,7 @@
       "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
       "Runner": "OpenAI",
       "Area": "SOLIDWORKS",
-      "Dependencies": [
-        "A14"
-      ],
+      "Dependencies": ["A14"],
       "Source": "Documentation/Changes/Research/Automation/SolidWorksSerialTen.md",
       "Branch": "codex/solidworks-ten-report-20261203",
       "Exit": "Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes",
@@ -3006,9 +2497,7 @@
       "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
       "Runner": "OpenAI",
       "Area": "SOLIDWORKS",
-      "Dependencies": [
-        "A14"
-      ],
+      "Dependencies": ["A14"],
       "Source": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksSavedEditReadback.md",
       "Branch": "codex/solidworks-saved-edit-fix-20261203",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/464",
@@ -3025,1057 +2514,20 @@
       "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
       "Runner": "OpenAI",
       "Area": "SOLIDWORKS / Fusion",
-      "Dependencies": [
-        "A14"
-      ],
-      "Source": "re/CadCampaign20261204/README.md",
+      "Dependencies": ["A14"],
+      "Source": "re/CadCampaign20261204/Task.json",
       "Branch": "feat/cad-capture-controller-20261204",
       "Exit": "Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR",
       "Blocker": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
       "ExternalResource": "No native experiments authorized. Root withdrew all native dispatch; another batch held the shared oracle mutex at21:42:49UTC. Native history is retained; no additional native experiment is implied by these PRs.",
-      "SelectedFeatureScopes": [
-        "sw:family:sketchlines:corner-rectangle",
-        "sw:family:sketchdimensions:diameter-dimension",
-        "sw:family:extrude:cut-extrude",
-        "sw:family:extrude:thin-extrude",
-        "sw:family:extrude:two-direction-extrude",
-        "sw:family:extrude:midplane-extrude",
-        "sw:family:extrude:offset-start-extrude",
-        "sw:family:extrude:up-to-geometry-extrude",
-        "sw:family:revolve:cut-revolve",
-        "sw:family:revolve:two-direction-revolve",
-        "sw:family:revolve:midplane-revolve",
-        "fusion:api:adsk.fusion.ChamferFeature",
-        "fusion:api:adsk.fusion.CircularPatternFeature",
-        "fusion:api:adsk.fusion.HoleFeature",
-        "fusion:api:adsk.fusion.MirrorFeature",
-        "fusion:api:adsk.fusion.MoveFeature",
-        "fusion:api:adsk.fusion.OffsetFacesFeature",
-        "fusion:api:adsk.fusion.RectangularPatternFeature",
-        "fusion:api:adsk.fusion.ScaleFeature",
-        "sw:family:reference:reference-plane",
-        "sw:family:reference:reference-axis",
-        "sw:family:reference:reference-point",
-        "sw:family:reference:coordinate-system",
-        "sw:family:reference:center-of-mass-reference",
-        "sw:family:reference:bounding-box",
-        "sw:family:reference:mate-reference",
-        "sw:family:planes:coincident-plane",
-        "sw:family:planes:offset-plane",
-        "sw:family:planes:mid-plane",
-        "sw:family:planes:angled-plane",
-        "sw:family:planes:parallel-plane",
-        "sw:family:planes:perpendicular-plane",
-        "sw:family:planes:tangent-plane",
-        "sw:family:planes:projected-plane",
-        "sw:family:planes:view-parallel-plane"
-      ],
-      "CaseSelectionStatus": "343 distinct candidates in46 related batches;35 claimed bindings In Progress; accepted bounded semantic reader repairs recorded separately from complete field-domain/feature qualification",
       "CompletedFeatures": 0,
       "NewRules": 0,
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
-      "BaseRevision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
-      "CollectorRevision": "b41493a1123270575eb948dace00c8eda388c77d8cb2eb87aeb5b21f03fba943",
-      "SupersededProposal": {
-        "FeatureScopes": [
-          "sw:family:extrude:boss-base-extrude",
-          "fusion:api:adsk.fusion.ExtrudeFeature"
-        ],
-        "Cases": {
-          "solidworks": 200,
-          "fusion": 200
-        },
-        "Reason": "User requires several hundred distinct board features, not two feature scopes with many instances"
-      },
-      "TargetBoardScopes": 400,
-      "CandidateScopeCount": 343,
-      "CandidateByFormat": {
-        "SOLIDWORKS": 280,
-        "Fusion": 63
-      },
-      "CandidateBatches": 46,
-      "ScopeMatrix": "re/CadCampaign20261204/ScopeMatrix.json",
-      "OwnershipAudit": "4972 live board items inspected; 13 explicit collisions excluded; candidates still require prerequisite checks before dispatch",
-      "ExecutableCandidateScopes": 35,
-      "MissingExecutableCandidateScopes": 308,
-      "CollectorSetup": "Versioned eleven-file import closure, current and legacy admission, exact hash refusal and HTTPS transport verified; subsequent native runs and failures are recorded separately",
-      "Evidence": "re/CadCampaign20261204/ScopeMatrix.json; re/CadCampaign20261204/CapturePlan.json; re/CadCampaign20261204/CollectorTransportRepair.json",
-      "DelegatedWork": [
-        {
-          "scope": "Selected Fusion capture builders and verifiers",
-          "branch": "feat/cad-campaign-fusion-builders-20261204",
-          "thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449",
-          "status": "bounded offline implementation complete; handed to root for native/decode qualification; no child or feature marked Done"
-        },
-        {
-          "scope": "16 SOLIDWORKS reference and plane builder/verifier scopes",
-          "branch": "feat/cad-campaign-reference-builders-20261204",
-          "thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0",
-          "status": "bounded offline implementation complete; handed to root for native/decode qualification; no child or feature marked Done"
-        }
-      ],
-      "RootWindowsCaptureRepair": {
-        "scope": "Fusion catalogue native identity callback; preserves exact host/restart controls",
-        "source_files": [
-          "re/automation/ApplicationWorkers/CatalogueFusion.py",
-          "re/automation/CaptureTools/Catalogue/Fusion/CaptureFusion.py",
-          "re/automation/CaptureTools/Catalogue/Fusion/FusionPhase.py"
-        ],
-        "verification": "Existing process checks passed; actual Windows hole/chamfer phases A+B passed at57e6d88. Broader catalogue semantics, remaining recipes and full native qualification remain unfinished."
-      },
-      "Children": [
-        {
-          "Id": "CadCampaignFusionBuilders",
-          "Name": "Eight selected Fusion capture builders and verifiers",
-          "Branch": "feat/cad-campaign-fusion-builders-20261204",
-          "Thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449",
-          "Scope": "hole-simple, chamfer-distance-distance, pattern-linear, pattern-circular, mirror-body, move-body, scale-body, offset-face; excludes generic FilletFeature",
-          "OwnRegister": "re/CadCampaignFusionBuilders",
-          "Status": "active",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Source": "re/CadCampaign20261204/Task.json",
-          "Area": "Fusion",
-          "Dependencies": [
-            "A14"
-          ],
-          "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
-          "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit",
-          "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449 gpt-6.1-sol high",
-          "NativeQualificationOwner": "jdharcourt",
-          "ImplementationStatus": "bounded offline builder/verifier implementation complete; child exit remains unfinished",
-          "Handoff": "Offline implementation handed to root for native measurement, decoder qualification and delivery; previous implementation agent retained separately",
-          "Blocker": "all8 native baseline A+B controls/reopen/edits passed; complete strict semantics, same-family holdouts and native output acceptance unfinished"
-        },
-        {
-          "Id": "CadCampaignReferenceBuilders",
-          "Name": "Sixteen selected SOLIDWORKS reference and plane capture builders",
-          "Branch": "feat/cad-campaign-reference-builders-20261204",
-          "Thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0",
-          "Scope": "16 reference and plane scopes from343 candidate matrix; existing parent owners retained",
-          "OwnRegister": "re/CadCampaignReferenceBuilders",
-          "Status": "active",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Source": "re/CadCampaign20261204/Task.json",
-          "Area": "SOLIDWORKS",
-          "Dependencies": [
-            "A14"
-          ],
-          "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
-          "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit",
-          "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0 gpt-6.1-sol high",
-          "NativeQualificationOwner": "jdharcourt",
-          "ImplementationStatus": "bounded offline builder/verifier implementation complete; child exit remains unfinished",
-          "Handoff": "Offline implementation handed to root for native measurement, decoder qualification and delivery; previous implementation agent retained separately",
-          "Blocker": "10native cases/30archives verified at0153; csys3basisrefusals and centre-of-mass interface failure preserved. Later a56 and old0153 controlled launches forcedownedcleanup; native stopped, offline semantic model work continues"
-        }
-      ],
-      "NativeExecutionRevision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
-      "NativeSourceBundle": {
-        "sha256": "0c6e91d506c15eeff26ce428ecb3cd7645316d9866ab1d3c9cb776b1a255f0ce",
-        "required_base": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
-      },
-      "StrictSourceFilesDecoded": 2,
-      "NativeControlOutcomes": "Two historical control/source files decoded strictly; both API control pairs healthy but complete candidate qualification failed. These files count as zero completed board features.",
-      "ExecutionState": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
-      "IntegratedBuilderSourceRevision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
-      "FusionPilot": {
-        "scopes": [
-          "fusion:api:adsk.fusion.HoleFeature",
-          "fusion:api:adsk.fusion.ChamferFeature"
-        ],
-        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
-        "script_sha256": "4566923d6ffe8de74b4cdd8e7b7ef5aee98c8c405ef198488951fbf222244a00",
-        "status": "Hole and chamfer phases A and B passed healthy controls, independent geometry, fresh reopen and four driving edits/restorations; complete decoding remains rejected",
-        "repair_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
-        "strict_decode_revision": "7a5653579ef7ff77a0409f4c7bec0ce0aacef327",
-        "strict_counts": {
-          "inputs": 2,
-          "decoded": 0,
-          "rejected": 2,
-          "partial": 0,
-          "reader_error": 0
-        },
-        "strict_blocker": "API attribute codec accepted cd2dbb45d; strict operation histories now reach unsupported feature-sequence qualification gate",
-        "completed_features": 0
-      },
-      "ClaimedFeatureContributions": 35,
-      "InitialExecutableCandidateScopes": 11,
-      "AutomationCoverage": {
-        "boundary": "Implemented research bindings are not fully decoded or qualified features",
-        "initial_executable_bindings": 11,
-        "new_offline_fusion_bindings": 8,
-        "new_offline_reference_bindings": 16,
-        "implemented_binding_total": 35,
-        "remaining_written_recipes_without_bindings": 278,
-        "remaining_scopes_without_recipes": 30,
-        "remaining_automation_gap": 308,
-        "remaining_full_qualification_scopes": 343
-      },
-      "StrictControlFilesDecoded": 2,
-      "StrictNewFeatureInputsDecoded": 2,
-      "StrictNewFeatureInputsRejected": 16,
-      "ReferenceNativeQualification": {
-        "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
-        "status": "pilot and 9 discovery matrix cases native verified; stopped after separate centre-of-mass readback interface failure and forced owned cleanup",
-        "compile_exit_code": 0,
-        "native_calls": 0,
-        "receipt": "/private/tmp/KitCollectorRegistration20261204/Reference0153Compile.json",
-        "independent_verification": "/private/tmp/KitCollectorRegistration20261204/Reference0153Verification.json",
-        "pilot": {
-          "status": "three fresh phases plus edit/restore/fresh reopen independently verified",
-          "case": "plane-offset-discovery-0",
-          "verification_sha256": "2b4b4118696dbee8db3869ced0530ffeac5485838dff5ea76d4437dd3aa26139",
-          "evidence": "re/CadCampaign20261204/ReferenceNative/Window1919"
-        },
-        "prior_pilot_refusal": {
-          "status": "blocked before native launch at18:03:33UTC",
-          "evidence": "re/CadCampaign20261204/ReferenceNative/Pilot1804.json",
-          "native_calls": 0
-        },
-        "matrix_verified_cases": 9,
-        "matrix_verified_archives": 27,
-        "coordinate_system_refusals": 3,
-        "centre_of_mass_failed_phase": 1,
-        "holdouts_executed": 0,
-        "native_dispatch": "withdrawn; no current native experiments authorized",
-        "decoded_feature_qualification": "positive three-original bound OffsetPlane intent verified; wider domains/holdouts and native converted output acceptance remain open",
-        "current_candidate_revision": "a56f004f6bc805760d1886fa34819861062dfddc",
-        "current_candidate_pins": 28,
-        "current_candidate_compile": "passed actual desktop4 all28pins",
-        "current_candidate_lifecycle": "a56negativeCOM,a56positiveoffset and immutableold0153positiveoffset allfailednormalexit; positivegeometry/healthycontrols passed; sourcepins/unrelatedinventory unchanged; no source-specific or external cause proven; allnative launch stopped",
-        "lifetime_evidence": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics",
-        "accepted_native_cases": 10,
-        "accepted_native_archives": 30,
-        "lifetime_observation": {
-          "source_revision": "64360b6e9d2331a6497832b9e77b9fe998efe7c8",
-          "canonical_process_checks": 4,
-          "canonical_evidence": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/CommittedCanonicalChecks64360b6.json",
-          "authorization": "one known-good plane-offset-discovery-0 first phase with explicit ObserveLifetime fixed180s; ifbusypark; no later phases/retries/otherrecipes",
-          "status": "first_phase_diagnostic_succeeded_normally; all complete case/native feature qualification separate",
-          "native_qualification": "not_established",
-          "normal_exit_seconds": 7.5705849,
-          "forced_cleanup": false,
-          "healthy_controls": true,
-          "source_pins_unchanged": true,
-          "unrelated_inventory_unchanged": true,
-          "pre_exit_window_census": "bounded/incomplete:256windowlimitreached; no fullmodalabsence or cause claim",
-          "root_cause": "unproven",
-          "admitted_archives": 0,
-          "terminal_evidence": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostic64360",
-          "next_authorization": "withdrawn; no new offset discovery runs authorized",
-          "prior_next_authorization": "AfterpendingPCsemanticproofs: plane-offset discovery1 and2 only, allthreefreshphases/independentverifier, fixedObserveLifetime; failurestops/no retries/no otherrecipes"
-        },
-        "authorization_state": "withdrawn by root",
-        "withdrawal_record": "CurrentNativeAuthorization"
-      },
-      "FusionPatternMovePilot": {
-        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
-        "phase": "a",
-        "status": "failed",
-        "pattern": "native compute rejected pattern-linear",
-        "move": "creation passed only",
-        "phase_b_qualification": "not performed",
-        "completed_features": 0,
-        "retry_revision": "9f3537c1f3cb78b60e5b66580c9c7663f1fadff6",
-        "retry_status": "canonical A+B passed at44b4e49cb; two new strict CLI inputs rejected without partial fallback; complete features remain unqualified",
-        "verification": "re/CadCampaign20261204/FusionNative/PatternMoveVerification.json",
-        "strict_decode_counts": {
-          "inputs": 2,
-          "decoded": 0,
-          "rejected": 2,
-          "partial": 0
-        }
-      },
-      "AttributeGrammarInvestigation": {
-        "status": "saved-only seven-class production codec and bounded UTF-8 integration passed on 25 pinned inputs; feature semantics unfinished",
-        "cases": 15,
-        "discovery_cases": 12,
-        "holdout_cases": 2,
-        "frozen_candidate_sha256": "9084537a820793640761603c273c2c14603eac534c97c67d03f2e6376e8898fe",
-        "evidence": "re/CadCampaign20261204/FusionAttributes/EvidenceIndex.json",
-        "remaining": "548 opaque tracking bytes and 12 uninterpreted bulk slack bytes in fixed 25-input scope; complete feature projection, same-family holdouts and native conversion acceptance open",
-        "implementation": {
-          "status": "committed cd2dbb45d619f39ecb244330f88a9b4d7532229a; real-archive integration passed",
-          "owner": "Codex native subagent /root/fusion_semantics on root session99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
-          "runner": "OpenAI",
-          "scope": "UTF8 typed wire and saved-only API attribute schemas; preserve writer vocabulary and strict unmodeled-class rejection",
-          "evidence": "re/CadCampaign20261204/FusionAttributes/TypedCodec/VerificationReport.json"
-        },
-        "qualification_cases": 1
-      },
-      "SolidWorksCapture": {
-        "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
-        "discovery_samples": 55,
-        "complete_selected_roster_samples": 87,
-        "status": "discovery terminal; native owner returned to root at 16:49:23 UTC, availability point-in-time only",
-        "native_archives": 289,
-        "external_owner": "unverified; preserved; no competing process was stopped",
-        "receipt": "re/CadCampaign20261204/SolidWorksResume/TerminalState.json",
-        "next": "continue semantic projection offline; native capture, region diagnostics, qualification and holdouts stopped pending lifecycle evidence; historical budgets unchanged",
-        "resume_evidence": "re/CadCampaign20261204/SolidWorksResume/EvidenceIndex.json",
-        "accepted_archives": 268,
-        "accepted_cases": 28,
-        "physically_captured_cases": 31,
-        "withheld_cases": 3,
-        "historical_mutex_exhausted_cases": 24,
-        "repeat_decodes_deterministic": true,
-        "fully_decoded_features": 0,
-        "native_availability": "20:17:08 UTC last controlled diagnostic: no SW processes/unrelated inventory unchanged; old0153 also required owned cleanup. No current exclusive native launch authorization"
-      },
-      "ProgressObservedAt": "2026-12-04T22:22:40.210138+00:00",
-      "ProgressEvidenceCustody": [
-        {
-          "role": "solidworks_capture_block",
-          "path": "/private/tmp/KitCollectorRegistration20261204/SolidWorksCaptureBlocked.json",
-          "sha256": "de7d3ab44e87a507cb457f9bff9ab55d0e08a207eaf3f5b24acadc2dc788c2ad",
-          "publication": "retained local evidence; root owns packaging and source files"
-        },
-        {
-          "role": "reference_compile",
-          "path": "/private/tmp/KitCollectorRegistration20261204/Reference0153Compile.json",
-          "sha256": "eb4f4e1c9f4035493380b9e4405a1ee4839be2de73cb70fedaa338d59ada881e",
-          "publication": "retained local evidence; root owns packaging and source files"
-        },
-        {
-          "role": "reference_compile_verification",
-          "path": "/private/tmp/KitCollectorRegistration20261204/Reference0153Verification.json",
-          "sha256": "4e2422de9b9bf3c69fd7e504e17f334aedb76683c76be2bea65a37b2c81640d1",
-          "publication": "retained local evidence; root owns packaging and source files"
-        },
-        {
-          "role": "fusion_hole_chamfer_phase_a",
-          "path": "/private/tmp/KitCadCampaignFusionPilotA57Result20261204/Capture-phase-a-report.json",
-          "sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
-          "publication": "retained local evidence; root owns packaging and source files"
-        },
-        {
-          "role": "fusion_hole_chamfer_phase_b",
-          "path": "/private/tmp/KitCadCampaignFusionPilotB57Result20261204/Capture-phase-b-report.json",
-          "sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
-          "publication": "retained local evidence; root owns packaging and source files"
-        },
-        {
-          "role": "fusion_pattern_move_phase_a",
-          "path": "/private/tmp/KitCadCampaignFusionPatternMoveA57Result20261204/Capture-phase-a-report.json",
-          "sha256": "ed1d15476b547f83f33759ef7e924e5f135eadcb1ff154bcd2ae4cb6cce61040",
-          "publication": "retained local evidence; root owns packaging and source files"
-        },
-        {
-          "role": "fusion_strict_decode",
-          "path": "/private/tmp/KitCadCampaignNewFusionStrictDecodes20261204/summary.json",
-          "sha256": "776183b47b25d6d35e68691abfddd70c1ba94ded217225575679f18ba2855e96",
-          "publication": "retained local evidence; root owns packaging and source files"
-        }
-      ],
-      "ProgressHistory": [
-        {
-          "previous_blocker": "Before selected-scope capture: live feature claims, prerequisite checks and Windows host configuration; 332 of 343 candidates require executable automation (302 written recipes without bindings plus 30 without recipes)",
-          "superseded_by": "current revision-bound native outcomes and stage-specific blockers",
-          "observed_at": "2026-12-04T13:01:46.231704+00:00"
-        },
-        {
-          "previous_blocker": "SOLIDWORKS resumed with1activecaptureworker and2queuedbatches;resultsnotyetverified. All8Fusionbindings have baseline A+B native evidence. TypedAPIattribute7-classcodeccommittedcd2dbb45d;fourstrictinputsnowrejectunsupportedfeaturesequence,withoutpartialfallback.35of343candidatebindingsimplemented;308automationgaps;0completedfeatures;noPR",
-          "superseded_by": "terminal SOLIDWORKS capture and independent decode evidence",
-          "observed_at": "2026-12-04T16:56:50.123617+00:00"
-        },
-        {
-          "observed_at": "2026-12-04T22:22:40.210138+00:00",
-          "reason": "separate fresh-main semantic/capture deliveries; no full family completion; native authorization withdrawn",
-          "previous_current_state": {
-            "Blocker": "Semantic decoding active:14boundedreaderchanges accepted; measured intent/body evidence spans268originalSWarchives. FusionMove/Scalebaselines strict;16otherinputs refuse. DedicatedOffsetPlane/Holemodels active. Reference10cases/30archives verified. Threepriorcontrolledlifecycles failed;64360instrumented firstphase exitednormally7.57s with healthycontrols, causeunproven. Only2new offsetdiscoverycases authorized afterofflinePCproofs; othernativework stopped.343candidates/35bindings/308automationgaps/0completefeatures; full domains/same-familyholdouts/native outputacceptance open;noPR",
-            "ExternalResource": "Root owns Fusion native dispatch; /root/sw_busy_repair owns SOLIDWORKS. Accepted64360b6 first-phase observer diagnostic passed normalexit/controls/source/unrelated guards. After offline semantic PC proofs, only plane-offset discovery1/2 allthreefreshphases authorized; mutexbusyparks, first native/lifecycle/verifier failure stops everything with no retry. No other SW recipes/holdouts authorized",
-            "ExecutionState": "Semantic decoding active:14boundedreaderchanges accepted; measured intent/body evidence spans268originalSWarchives. FusionMove/Scalebaselines strict;16otherinputs refuse. DedicatedOffsetPlane/Holemodels active. Reference10cases/30archives verified. Threepriorcontrolledlifecycles failed;64360instrumented firstphase exitednormally7.57s with healthycontrols, causeunproven. Only2new offsetdiscoverycases authorized afterofflinePCproofs; othernativework stopped.343candidates/35bindings/308automationgaps/0completefeatures; full domains/same-familyholdouts/native outputacceptance open;noPR",
-            "DeliveryPR": null,
-            "ProgressObservedAt": "2026-12-04T21:20:12.416519+00:00",
-            "ReferenceNativeQualification": {
-              "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
-              "status": "pilot and 9 discovery matrix cases native verified; stopped after separate centre-of-mass readback interface failure and forced owned cleanup",
-              "compile_exit_code": 0,
-              "native_calls": 0,
-              "receipt": "/private/tmp/KitCollectorRegistration20261204/Reference0153Compile.json",
-              "independent_verification": "/private/tmp/KitCollectorRegistration20261204/Reference0153Verification.json",
-              "pilot": {
-                "status": "three fresh phases plus edit/restore/fresh reopen independently verified",
-                "case": "plane-offset-discovery-0",
-                "verification_sha256": "2b4b4118696dbee8db3869ced0530ffeac5485838dff5ea76d4437dd3aa26139",
-                "evidence": "re/CadCampaign20261204/ReferenceNative/Window1919"
-              },
-              "prior_pilot_refusal": {
-                "status": "blocked before native launch at18:03:33UTC",
-                "evidence": "re/CadCampaign20261204/ReferenceNative/Pilot1804.json",
-                "native_calls": 0
-              },
-              "matrix_verified_cases": 9,
-              "matrix_verified_archives": 27,
-              "coordinate_system_refusals": 3,
-              "centre_of_mass_failed_phase": 1,
-              "holdouts_executed": 0,
-              "native_dispatch": "offlinePCsemanticproofs prioritized; only2new offset-plane discoverycases1/2 allowed aftersingle diagnostic success; no other recipes/retries",
-              "decoded_feature_qualification": "unverified; filtered d38 offset proof has correct live values/frame but missing portable parameter link",
-              "current_candidate_revision": "a56f004f6bc805760d1886fa34819861062dfddc",
-              "current_candidate_pins": 28,
-              "current_candidate_compile": "passed actual desktop4 all28pins",
-              "current_candidate_lifecycle": "a56negativeCOM,a56positiveoffset and immutableold0153positiveoffset allfailednormalexit; positivegeometry/healthycontrols passed; sourcepins/unrelatedinventory unchanged; no source-specific or external cause proven; allnative launch stopped",
-              "lifetime_evidence": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostics",
-              "accepted_native_cases": 10,
-              "accepted_native_archives": 30,
-              "lifetime_observation": {
-                "source_revision": "64360b6e9d2331a6497832b9e77b9fe998efe7c8",
-                "canonical_process_checks": 4,
-                "canonical_evidence": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/CommittedCanonicalChecks64360b6.json",
-                "authorization": "one known-good plane-offset-discovery-0 first phase with explicit ObserveLifetime fixed180s; ifbusypark; no later phases/retries/otherrecipes",
-                "status": "first_phase_diagnostic_succeeded_normally; all complete case/native feature qualification separate",
-                "native_qualification": "not_established",
-                "normal_exit_seconds": 7.5705849,
-                "forced_cleanup": false,
-                "healthy_controls": true,
-                "source_pins_unchanged": true,
-                "unrelated_inventory_unchanged": true,
-                "pre_exit_window_census": "bounded/incomplete:256windowlimitreached; no fullmodalabsence or cause claim",
-                "root_cause": "unproven",
-                "admitted_archives": 0,
-                "terminal_evidence": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostic64360",
-                "next_authorization": "AfterpendingPCsemanticproofs: plane-offset discovery1 and2 only, allthreefreshphases/independentverifier, fixedObserveLifetime; failurestops/no retries/no otherrecipes"
-              }
-            }
-          }
-        }
-      ],
-      "FusionRecovery": {
-        "status": "supported recovery completed; only exact-owned failed orphan terminated after two graceful closes",
-        "evidence": "re/CadCampaign20261204/FusionRecovery/RecoveryAndSourceVerification.json",
-        "native_source_revision": "e55a5ad2482bc63e939c25a89ef5d609b4eb4f6a",
-        "pins_verified": 33
-      },
-      "FusionCircularScalePilot": {
-        "source_revision": "3a1eff011",
-        "phase_a": "passed independent geometry/definition/controls",
-        "phase_b": "passed canonical native and independent Mac verification on source3a1eff011",
-        "native_oracle_owner": "root; delegated native baseline verification returned idle healthy"
-      },
-      "VerifiedNativeBaselineScopes": 8,
-      "NativeBaselineEvidence": [
-        "re/CadCampaign20261204/FusionNative/PhaseVerification.json",
-        "re/CadCampaign20261204/FusionNative/PatternMoveVerification.json",
-        "re/CadCampaign20261204/FusionNative/CircularScaleVerification.json",
-        "re/CadCampaign20261204/FusionNative/OffsetVerification.json",
-        "re/CadCampaign20261204/FusionNative/MirrorVerification.json"
-      ],
-      "ActiveWork": [
-        {
-          "Id": "CadCampaignBusyOracle",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking_native_evidence",
-          "Scope": "Exact SolidWorks busy-oracle classification and preserved effective retry accounting; process-boundary verification",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "Exit": "Busy parks the native resource without consuming geometry/RPC retry budget; historical ledgers preserved",
-          "Evidence": "re/CadCampaign20261204/SolidWorksResume/BusyOracleRepair/ProcessChecks.json"
-        },
-        {
-          "Id": "CadCampaignProfileRegions",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_profile_region on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking_native_evidence",
-          "Scope": "Read-only region/contour geometry instrumentation and evidence; no blind region-count relaxation",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "Exit": "Native selected-region geometry explains the supported face circle roster and every remaining gate passes",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/ProfileRegions/SourceHandoff.json"
-        },
-        {
-          "Id": "CadCampaignSolidWorksSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Source-bound correlation of 268 admitted archives to independent native driving measurements",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "Exit": "Deterministic field evidence with unresolved domains retained; no broader acceptance implied",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
-        },
-        {
-          "Id": "CadCampaignFusionOperations",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "active",
-          "Scope": "Decode saved move, pattern, mirror and offset operation meanings, source identities and live parameter chains against native baseline/edit readbacks",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionOperations/GroundTruth.json",
-          "Exit": "Every decoded meaning matches independent native data, complete semantics and same-family holdouts remain required"
-        },
-        {
-          "Id": "CadCampaignFusionSeedSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_profile_region on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Actual saved seed sketch and partial constraint semantics; no fabricated horizontal or vertical rules",
-          "Exit": "Faithful sketch projection and independent semantic verification"
-        },
-        {
-          "Id": "CadCampaignFusionScaleSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Actual uniform scale live factor, origin and input body semantic projection",
-          "Exit": "Source-bound semantic field proof and production repair; no strict admission bypass"
-        },
-        {
-          "Id": "CadCampaignFusionCurvedSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "active",
-          "Scope": "Decode actual cylinder/plane multi-loop final topology and independently integrate geometric measures for seven admitted curved files",
-          "Dependencies": [
-            "CadCampaignFusionOperations"
-          ],
-          "Exit": "All seven typed topology graphs explain independent native volume, area, centre, bounds and edge/face/vertex counts; no skipped loops or mass-cache fitting"
-        },
-        {
-          "Id": "CadCampaignSolidWorksBidirectional",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Source-owned two-ended D1/D2 display records and all30nativearchive semantic comparisons",
-          "Exit": "Both depths, directions, start/end conditions, CREATE and bounds agree with independent native measurements; complete qualification remains open"
-        },
-        {
-          "Id": "CadCampaignSolidWorksBossGeometry",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_profile_region on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Full SDKBrep and independent intent-derived geometry for120 midplane/offset archives",
-          "Exit": "All native volume, area, centre and bounds checked without mass-cache fitting; preserve unrequested versus unavailable distinction"
-        },
-        {
-          "Id": "CadCampaignFusionMoveSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Live bound translation, historical body selection and full geometry with strict three-feature qualification",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "Exit": "Current live controls and complete per-entity/auxiliary semantics verified; unknowns refuse",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/StrictGate/AcceptedSource.json"
-        },
-        {
-          "Id": "CadCampaignSolidWorksThinSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_profile_region on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Source-owned complete thin intent projection on40 native archives; live controls, actual constraints/body and geometry; wider domains and heldouts remain open",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "Exit": "Whole source-owned cursor and field domains proven against native corpus; no offset fit",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json"
-        },
-        {
-          "Id": "CadCampaignSolidWorksCutSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Closed cut-history first-body CREATE repair and full66 archive intent/geometry verification",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "Exit": "Native dimensions, history, physical direction and actual geometry agree without losing selection/frame guards",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics"
-        },
-        {
-          "Id": "CadCampaignSolidWorksRectangleSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "12 standalone P01 rectangle archives: exact live dimensions, source-owned constraints, support frames, line geometry and correct absence of bodies",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "Exit": "All recorded native rectangle meanings compared against full/design-only public reads with unresolved domains retained",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics"
-        },
-        {
-          "Id": "CadCampaignFusionHoleSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Three selected native hole baseline/diameter/depth archives: true hole controls, origin/direction, selected support/source body and independently measured final topology",
-          "Dependencies": [
-            "CadCampaignSolidWorksRectangleSemantics"
-          ],
-          "Exit": "Source-bound complete recorded hole semantic comparison; production changes only after exact path/model review; unknown variants and native acceptance retained",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics"
-        },
-        {
-          "Id": "CadCampaignFusionActTail",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "active",
-          "Scope": "Exact edited-file ACT revGuidMap tail grammar and meaning from source-bound existing native corpus, then explicit controlled contrast if needed",
-          "Dependencies": [
-            "CadCampaignFusionHoleSemantics"
-          ],
-          "Exit": "Explain and deterministically verify all two retained ACT bytes without whitelist, normalization or donor replay; unknowns refuse",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionActTail"
-        },
-        {
-          "Id": "CadCampaignReferenceNativeWindow",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "active",
-          "Scope": "10cases/30archives originally verified; threepriorlifecycle failures preserved.64360oneinstrumentedphase returned normally; only2new offset-plane discoverycases authorized afterofflinePCsemanticproofs, firstfailurestops; current native authorization withdrawn by root",
-          "Dependencies": [
-            "CadCampaignReferenceBuilders"
-          ],
-          "ExternalResource": "not leased by this campaign; last observation belongs to another batch",
-          "Exit": "Complete native captures and independent verification with source-bound decoding evidence, or explicit preserved mutex/native failure; no feature qualification inferred",
-          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
-          "NativeAuthorization": "withdrawn; no experiments authorized"
-        },
-        {
-          "Id": "CadCampaignReferenceCsysDirection",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "active",
-          "Scope": "Already-claimed reference coordinate-system scope: orient native selected X/Z edges explicitly while retaining requested analytic basis and strict flip/reference verification; current native authorization withdrawn by root",
-          "Dependencies": [
-            "CadCampaignReferenceNativeWindow"
-          ],
-          "Exit": "Fresh pinned native capture and unchanged requested basis pass; original failed captures and forced-cleanup COM failure remain preserved",
-          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json",
-          "NativeAuthorization": "withdrawn; no experiments authorized",
-          "ExternalResource": "not leased by this campaign; last observation belongs to another batch"
-        },
-        {
-          "Id": "CadCampaignSolidWorksOffsetPlaneSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_profile_region on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Dedicated single-live-control OffsetPlane accepted on3 original positive archives; source/control/parent/full frame and30 contradictions verified; all other records preserved; wider domains remain open",
-          "Dependencies": [
-            "CadCampaignReferenceNativeWindow"
-          ],
-          "Exit": "Exact source/owner/dimension proof and current-source native pilot comparisons; wider domains/holdouts retained",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/Register.json"
-        },
-        {
-          "Id": "CadCampaignFusionStrictScale",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Already-claimed ScaleFeature: complete guarded single-local-uniform-origin strict baseline projection; actual edit must retain ACT-tail refusal",
-          "Dependencies": [
-            "CadCampaignFusionScaleSemantics",
-            "CadCampaignFusionMoveSemantics"
-          ],
-          "Exit": "Exact per-entity/parameter/selection/body/snapshot/auxiliary guards; native comparison and real archive/CLI checks; no global waiver or legacy fallback",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json"
-        },
-        {
-          "Id": "CadCampaignFusionHoleIntentProposal",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_semantic_correlate on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Partial-only source-owned BoundHole intent verified on3 original archives; strict graph/ACT/curved geometry and writer/native output acceptance remain open",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "Exit": "Complete bounded reviewed implementation and revision-bound process evidence; no feature qualification inferred",
-          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics/IntentProposal"
-        },
-        {
-          "Id": "CadCampaignReferenceLifetimeObservation",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "checking",
-          "Scope": "Accepted64360source/4canonicalchecks; actualknown-goodfirstphase normal7.57s/healthycontrols/sourcepreserved; bounded256windowcensus incomplete and no causeproven;0newadmittedarchives; current native authorization withdrawn by root",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "Exit": "Complete bounded reviewed implementation and revision-bound process evidence; no feature qualification inferred",
-          "Evidence": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Register.json",
-          "NativeAuthorization": "withdrawn; no experiments authorized",
-          "ExternalResource": "not leased by this campaign; last observation belongs to another batch"
-        },
-        {
-          "Id": "CadCampaignReferenceAxisSemantics",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_busy_repair on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "active",
-          "Scope": "Already-claimed reference-axis: offline source-bound nine archived controls, explicit whitelisted semantic/grammar boundary only; no native/newgrammar dispatch",
-          "Dependencies": [
-            "CadCampaignReferenceNativeWindow"
-          ],
-          "Exit": "Identify actual public semantics and typed source ownership boundary against original nine hash-bound controls; unqualified domains preserved",
-          "Evidence": "re/CadCampaign20261204/ReferenceNative/AxisSemantics"
-        },
-        {
-          "Id": "CadCampaignDeliveryPlanning",
-          "Owner": "jdharcourt",
-          "Agent": "T3 Code Codex /root/sw_profile_region on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
-          "Runner": "OpenAI",
-          "Status": "active",
-          "Scope": "Selective fresh-main campaign planning merge and exact trusted before/after reconstruction; source/audit/live project sync only",
-          "Dependencies": [
-            "CadCampaign20261204"
-          ],
-          "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/477",
-          "Branch": "feat/cad-capture-controller-20261204",
-          "Exit": "Fresh-main records preserved, all source/evidence links classified, exact trusted22-output reconstruction and live35scope/root readback; root owns commit/push/reviews",
-          "Evidence": "re/CadCampaign20261204/DeliveryPlanning"
-        }
-      ],
-      "SemanticStages": {
-        "solidworks_midplane_offset": {
-          "status": "bounded intent verified; complete feature unfinished",
-          "source_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
-          "native_archives": 120,
-          "independent_all_archive_rechecks": 268,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
-        },
-        "solidworks_bidirectional": {
-          "status": "both live lengths, directions, CREATE and full geometry independently verified30; complete feature unfinished",
-          "source_revision": "a7cf9be554b10c9ceb6d42e7b9f44c0308c6671d",
-          "native_files": 30,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json"
-        },
-        "solidworks_full_geometry": {
-          "status": "full public B-rep and independently derived intent solids verified120; absent design-only mass was not_requested",
-          "native_files": 120,
-          "native_comparisons": 1200,
-          "source_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksBossGeometry/Evidence/Report.json"
-        },
-        "fusion_operations": {
-          "status": "bounded current field decoding verified; complete feature unfinished",
-          "files": 10,
-          "native_comparisons": 166,
-          "source_revision": "32797e732f19658ae9aeb2e5c13068b8864ed8e6",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionOperations/Evidence/SemanticReport.json"
-        },
-        "fusion_scale": {
-          "status": "Strict uniform local-origin baseline accepted with exact source/entity/selection/auxiliary guards; edit retains unknown ACT refusal; full family open",
-          "native_files": 2,
-          "native_comparisons": 114,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/Evidence/Report.json",
-          "source_revision": "7a1b24503279f8e6308775fd384f4e2b61ce03e6",
-          "strict_source_revision": "8e22f606e144e3080d89c8b58946cf3eb101363d",
-          "strict_inputs_admitted": 1,
-          "strict_native_comparisons": 53,
-          "strict_evidence": "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json"
-        },
-        "fusion_seed": {
-          "status": "accepted actual saved relations, origin construction and per-entity constraint flags; solver underconstraint retained",
-          "native_files": 18,
-          "native_typed_comparisons": 334,
-          "sdk_comparisons": 866,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionSeedSemantics/ProcessChecks.json",
-          "source_revision": "37c6f98c618c0005254ad79807e7b5aa5eaa0a0a"
-        },
-        "fusion_curved_geometry": {
-          "status": "seven Z-axial body geometries match independent native measurements; vertex owner index2 remains unqualified, no mass-cache fit",
-          "native_files": 7,
-          "native_comparison_groups": 56,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionCurvedSemantics/Evidence/AxialReport.json"
-        },
-        "fusion_selections": {
-          "status": "exact offset input face and chamfer input edge verified; ordered chamfer leg binding and general selections open",
-          "native_files": 5,
-          "native_comparisons": 41,
-          "contradiction_refusals": 50,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionSelectionSemantics/Evidence/Report.json"
-        },
-        "fusion_move": {
-          "status": "strict baseline accepted with complete per-entity/auxiliary guards and exact native state; edited ACT tails remain refused; complete family open",
-          "native_files": 2,
-          "native_comparisons": 96,
-          "owner": "Codex /root/sw_busy_repair",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/Handoff.md",
-          "source_revision": "448a1ee69fabe65381ed06aceba7dd6535948db0",
-          "strict_source_revision": "029dbe3f86e97beb93b8738665a12aa3baf2e695",
-          "strict_inputs_admitted": 1,
-          "strict_native_comparisons": 64,
-          "strict_evidence": "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/AcceptedSource.json"
-        },
-        "solidworks_thin": {
-          "status": "accepted complete-source bound ThinExtrude projection: live D1/D5/D6, actual open profile/constraints/source atom and derived geometry; D6 activity and full field-domain qualification open",
-          "native_files": 40,
-          "native_comparisons": 920,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json",
-          "source_revision": "2c7820a8a6d3dc89ecd857df374a6f514fd02fae"
-        },
-        "solidworks_cut": {
-          "status": "accepted complete-proof firstCREATE with actual live cut direction/frame and full66 intent/geometry verified; full field-domain qualification open",
-          "native_files": 66,
-          "native_comparisons": 2616,
-          "source_revision": "501af185c4a3a3d8ab0086caa4307baf06a88760",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json"
-        },
-        "solidworks_rectangle": {
-          "status": "accepted complete-history zero-body sketch roster; exact live controls/constraints/frames verified12; unknown partitions retained unqualified",
-          "source_revision": "365ba3be9b9420572fad9895c472ecdbf9f74a50",
-          "native_files": 12,
-          "native_comparisons": 684,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json"
-        },
-        "fusion_hole": {
-          "status": "partial-only bound Hole intent implemented and verified on3 original archives; strict graph/curved geometry/ACT/target acceptance remain open",
-          "native_files": 3,
-          "partial_intent_documents": 3,
-          "source_revision": "ccf371266543a1f7affaac94a381a3b0646a79a3",
-          "delivery_revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json"
-        },
-        "fusion_act_tail": {
-          "status": "39-input audit and five-state native contrast demonstrate retained extent, not tail value grammar; independent exact-five area/pose readback revalidated; both report-bookkeeping failures preserved separately",
-          "audit_inputs": 39,
-          "audit_records": 367,
-          "retained_tail_bytes": 118,
-          "new_native_exports": 5,
-          "tail_grammar_qualified": false,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionActTail/NativeContrast/ArtifactIndex.json",
-          "admission_evidence": "re/CadCampaign20261204/FusionActTail/Admission/Evidence/AdmissionFacts.json",
-          "admission_source_revision": "0dce4f751",
-          "owner_boundary": {
-            "source_revision": "28eefad08",
-            "files": 44,
-            "final_record_owner_closed": 37,
-            "graph_class_refused_files": 7,
-            "contradiction_refusals": 15,
-            "tail_grammar_qualified": false,
-            "evidence": "re/CadCampaign20261204/FusionActTail/OwnerBoundary/Evidence/Report.json"
-          }
-        },
-        "solidworks_offset_plane": {
-          "status": "dedicated source-owned live OffsetPlane verified on3 original positive controls and both geometry modes; complete field/sign/parent domains and heldouts remain open",
-          "native_files": 3,
-          "live_intent_documents": 3,
-          "source_revision": "b6ae99f727f6bf0bdb66f4f9d0f8e508a69c6d2c",
-          "delivery_revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
-          "source_grammar_revision": "6b34384f5fca73e571fd0381d47686fc9f9676fe",
-          "native_calls": 0,
-          "positive_reads": 6,
-          "specific_contradictions": 30,
-          "complete_document_processes": 12,
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json"
-        }
-      },
-      "NewRulesBoundary": "NewRules counts complete field-domain rules only; bounded semantic reader repairs below are independently measured but do not complete native feature families",
-      "BoundedSemanticRepairs": [
-        {
-          "id": "SavedApiAttributes",
-          "revision": "cd2dbb45d619f39ecb244330f88a9b4d7532229a",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionAttributes/TypedCodec/VerificationReport.json"
-        },
-        {
-          "id": "SolidWorksMidplaneOffset",
-          "revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
-        },
-        {
-          "id": "FusionScaleLiveSource",
-          "revision": "7a1b24503279f8e6308775fd384f4e2b61ce03e6",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/AcceptedSource.json"
-        },
-        {
-          "id": "FusionSketchOriginFlags",
-          "revision": "37c6f98c618c0005254ad79807e7b5aa5eaa0a0a",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionSeedSemantics/AcceptedSource.json"
-        },
-        {
-          "id": "SolidWorksTwoEndedExtents",
-          "revision": "a7cf9be554b10c9ceb6d42e7b9f44c0308c6671d",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json"
-        },
-        {
-          "id": "SolidWorksLineRoster",
-          "revision": "9e8d2368d8419ac645847c5758e5870c33c091d6",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/AcceptedSource.json"
-        },
-        {
-          "id": "FusionLiveMove",
-          "revision": "448a1ee69fabe65381ed06aceba7dd6535948db0",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/AcceptedSource.json"
-        },
-        {
-          "id": "SolidWorksCutCreator",
-          "revision": "501af185c4a3a3d8ab0086caa4307baf06a88760",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json"
-        },
-        {
-          "id": "SolidWorksStandaloneRectangle",
-          "revision": "365ba3be9b9420572fad9895c472ecdbf9f74a50",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json"
-        },
-        {
-          "id": "SolidWorksThinSavedGrammar",
-          "revision": "d38d36090b265ea81e23c3f978336241485cecbd",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/RootAcceptedSource.json"
-        },
-        {
-          "id": "FusionStrictMoveBaseline",
-          "revision": "029dbe3f86e97beb93b8738665a12aa3baf2e695",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/StrictGate/AcceptedSource.json"
-        },
-        {
-          "id": "SolidWorksBoundThinIntent",
-          "revision": "2c7820a8a6d3dc89ecd857df374a6f514fd02fae",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json"
-        },
-        {
-          "id": "FusionStrictScaleBaseline",
-          "revision": "8e22f606e144e3080d89c8b58946cf3eb101363d",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json"
-        },
-        {
-          "id": "SolidWorksOffsetPlaneSourceGraph",
-          "revision": "6b34384f5fca73e571fd0381d47686fc9f9676fe",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/AcceptedSource.json"
-        },
-        {
-          "id": "FusionBoundHoleIntent",
-          "revision": "ccf371266543a1f7affaac94a381a3b0646a79a3",
-          "delivery_revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json"
-        },
-        {
-          "id": "SolidWorksBoundOffsetPlaneIntent",
-          "revision": "b6ae99f727f6bf0bdb66f4f9d0f8e508a69c6d2c",
-          "delivery_revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
-          "evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json"
-        }
-      ],
-      "StrictNewFeatureInputsCountBoundary": "18 actual Fusion inputs:2 strict Move/Scale baselines;16 strict refusals retained as partial fallback; Hole bound intent verified in3 partial archives only; no complete feature family",
-      "CurrentResearchReplay": "re/CadCampaign20261204/FusionNative/CurrentResearch/ScaleAcceptedReplay/Verification.json",
-      "MissingAutomationCapabilities": [
-        {
-          "capability": "Executable bindings for remaining candidate scopes",
-          "count": 308,
-          "boundary": "278 written recipes have no binding;30 have no recipe; no feature qualification inferred"
-        },
-        {
-          "capability": "Same-family unused Fusion holdout dispatch",
-          "boundary": "Current reserved-mode dispatcher rejects holdout requests for seven selected recipes; Mirror mode is holdout but existing controls have been used for research; no independent unused holdout claim",
-          "evidence": "re/CadCampaign20261204/FusionNative/CurrentResearch/HoldoutModeProbe.json"
-        },
-        {
-          "capability": "Bound live offset-plane neutral semantics and complete domains",
-          "boundary": "Dedicated positive XY/+Z live source binding verified on3 originals; signed/alternate-parent/axis/held-out/full-field domains remain unqualified",
-          "evidence": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/Register.json"
-        },
-        {
-          "capability": "Native reference centre-of-mass readback interface",
-          "boundary": "IRefPoint cast fails; actual supported specific interface unrecorded; recipe remainsblocked"
-        },
-        {
-          "capability": "Reliable normal native reference shutdown",
-          "boundary": "Historical failures and one bounded healthy diagnostic retained; root withdrew all current experiments; another batch held mutex atlast21:42:49UTC observation",
-          "evidence": "re/CadCampaign20261204/ReferenceNative/LifetimeDiagnostic64360"
-        }
-      ],
+      "Evidence": "re/CadCampaign20261204/DeliveryPlanning",
       "DeliveryPRs": [
         "https://github.com/TryUniCAD/Kit/pull/476",
         "https://github.com/TryUniCAD/Kit/pull/477"
-      ],
-      "BoundedReaderChanges": 16,
-      "CurrentNativeAuthorization": {
-        "authorized": false,
-        "decision": "root withdrew all native experiments and two proposed offset discovery runs",
-        "recorded_at": "2026-12-04T22:22:40.210138+00:00",
-        "last_external_mutex_observation": {
-          "observed_utc": "2026-12-04T21:42:49Z",
-          "owned_by_other_batch": true,
-          "solidworks_pid": 30904,
-          "creation_time_filetime": 134408941375258736,
-          "session_id": 4
-        },
-        "new_experiments_started": 0,
-        "resource_owner": "root; prior sole SolidWorks workflow owner /root/sw_busy_repair",
-        "current_state_claim": "last observation only; no new native/preflight calls performed for planning"
-      },
-      "DeliverySources": {
-        "semantic": {
-          "pr": 476,
-          "url": "https://github.com/TryUniCAD/Kit/pull/476",
-          "branch": "feat/cad-semantic-decoding-20261204",
-          "initial_head": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
-          "base": "734bdc6c3236733cab1feb4538a53979e1f9902f",
-          "qualification": "bounded source semantics; zero complete families",
-          "current_verified_head": "8459afb9b1fa97f587efb5392ebbd47a97a4fbbb",
-          "proof_source_head": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5"
-        },
-        "capture": {
-          "pr": 477,
-          "url": "https://github.com/TryUniCAD/Kit/pull/477",
-          "branch": "feat/cad-capture-controller-20261204",
-          "initial_head": "2286dbe784134f455e1b0d2cd05ef032d06e1d44",
-          "base": "734bdc6c3236733cab1feb4538a53979e1f9902f",
-          "qualification": "owned capture/controller and compile evidence only; no new native qualification",
-          "current_known_local_head": "e2b8aabffaaea1502e187408da8370f407a90ddd",
-          "current_verified_head": "e2b8aabffaaea1502e187408da8370f407a90ddd"
-        }
-      },
-      "InitialCampaignBaseRevision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
-      "CurrentDeliveryBaseRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
-      "SemanticStageHistory": [
-        {
-          "observed_at": "2026-12-04T22:22:40.210138+00:00",
-          "stage": "fusion_hole",
-          "previous": {
-            "status": "source-owned support, target, point, live depth/diameter and physical cavity direction agree; production neutral projection proposal remains unclaimed",
-            "owner": "Codex /root/sw_semantic_correlate",
-            "native_files": 3,
-            "evidence": "re/CadCampaign20261204/FusionHoleSemantics/Evidence/Report.json",
-            "native_comparisons": 96,
-            "contradiction_refusals": 63,
-            "source_revision": "029dbe3f86e97beb93b8738665a12aa3baf2e695"
-          }
-        },
-        {
-          "observed_at": "2026-12-04T22:22:40.210138+00:00",
-          "stage": "solidworks_offset_plane",
-          "previous": {
-            "status": "Saved-source owner grammar accepted on3originals; source-owned15/18/15mm parameter and actualparent close; dedicated live model active; physical sign/otherparents/heldouts open",
-            "source_revision": "6b34384f5fca73e571fd0381d47686fc9f9676fe",
-            "native_files": 3,
-            "source_files": 5,
-            "fresh_processes": 18,
-            "native_calls": 0,
-            "evidence": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/AcceptedSource.json"
-          }
-        }
-      ],
-      "OriginalCampaignBranch": "feat/cad-decoding-campaign-20261204-1144"
+      ]
     },
     {
       "Id": "CadCampaignFusionBuilders",
@@ -4090,9 +2542,7 @@
       "Runner": "OpenAI",
       "Source": "re/CadCampaign20261204/Task.json",
       "Area": "Fusion",
-      "Dependencies": [
-        "A14"
-      ],
+      "Dependencies": ["A14"],
       "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
       "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit",
       "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449 gpt-6.1-sol high",
@@ -4115,9 +2565,7 @@
       "Runner": "OpenAI",
       "Source": "re/CadCampaign20261204/Task.json",
       "Area": "SOLIDWORKS",
-      "Dependencies": [
-        "A14"
-      ],
+      "Dependencies": ["A14"],
       "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
       "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit",
       "ImplementationAgent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0 gpt-6.1-sol high",
@@ -4131,102 +2579,34 @@
   "Dependencies": {
     "B01": [],
     "B02": [],
-    "B03": [
-      "B02"
-    ],
-    "B04": [
-      "B03"
-    ],
-    "B05": [
-      "B02",
-      "B03",
-      "B04"
-    ],
-    "B06": [
-      "B05"
-    ],
-    "B07": [
-      "B06"
-    ],
+    "B03": ["B02"],
+    "B04": ["B03"],
+    "B05": ["B02", "B03", "B04"],
+    "B06": ["B05"],
+    "B07": ["B06"],
     "B08": [],
-    "B09": [
-      "B01",
-      "B05"
-    ],
+    "B09": ["B01", "B05"],
     "B10": [],
     "B11": [],
-    "B12": [
-      "B01"
-    ],
-    "B13": [
-      "A07",
-      "A08",
-      "A14"
-    ],
-    "B14": [
-      "B10",
-      "B11",
-      "B12"
-    ],
+    "B12": ["B01"],
+    "B13": ["A07", "A08", "A14"],
+    "B14": ["B10", "B11", "B12"],
     "A01": [],
-    "A02": [
-      "A01"
-    ],
-    "A03": [
-      "A01"
-    ],
-    "A04": [
-      "A01"
-    ],
-    "A05": [
-      "A01"
-    ],
-    "A06": [
-      "A04",
-      "A05"
-    ],
-    "A07": [
-      "A03",
-      "A06"
-    ],
+    "A02": ["A01"],
+    "A03": ["A01"],
+    "A04": ["A01"],
+    "A05": ["A01"],
+    "A06": ["A04", "A05"],
+    "A07": ["A03", "A06"],
     "A08": [],
-    "A09": [
-      "A07"
-    ],
-    "A10": [
-      "A07",
-      "A08",
-      "A09"
-    ],
-    "A11": [
-      "A01",
-      "A06",
-      "A09"
-    ],
-    "A12": [
-      "A01",
-      "A06",
-      "A09"
-    ],
-    "A13": [
-      "A04",
-      "A05",
-      "A08",
-      "A11",
-      "A12"
-    ],
-    "A14": [
-      "A03"
-    ],
-    "A15": [
-      "A07",
-      "A08",
-      "A14"
-    ],
-    "A16": [
-      "A13",
-      "A15"
-    ]
+    "A09": ["A07"],
+    "A10": ["A07", "A08", "A09"],
+    "A11": ["A01", "A06", "A09"],
+    "A12": ["A01", "A06", "A09"],
+    "A13": ["A04", "A05", "A08", "A11", "A12"],
+    "A14": ["A03"],
+    "A15": ["A07", "A08", "A14"],
+    "A16": ["A13", "A15"]
   },
   "DependencyPolicy": "These are parent-level prerequisite edges only; all detailed source dependency cells and external/native gates remain binding. A missing graph edge never makes a task runnable. B12 and B14 may qualify narrow subsets before all routes are complete.",
   "SchedulePolicy": {

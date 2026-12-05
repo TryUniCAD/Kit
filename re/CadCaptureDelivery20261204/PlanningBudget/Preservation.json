@@ -1,0 +1,22 @@
+{
+  "source_revision": "7f90db6a8a2b1c518efc3319dae826159f13ca44",
+  "before_links_sha256": "91ca32d1168dcd5933e4a10832af51ff524ba9be0244ed8be1e8399b9e5ab025",
+  "before_links_bytes": 255338,
+  "after_links_bytes": 155204,
+  "canonical_campaign_register_equal_to_original_link_task": true,
+  "canonical_campaign_register_sha256": "bd2e69d22e85aa5e05db0f4e68c26e2e660e8f49ce058ffc60b48d1fce6a30b9",
+  "moved_metadata_tasks": [
+    "ReviewerCloudflare",
+    "ReviewerHosted",
+    "SwarmFusionClosure",
+    "A16-DecodedReadWrite20261127",
+    "ReviewerInline",
+    "ReviewerContinuous"
+  ],
+  "every_noncampaign_task_exactly_restored_with_details": true,
+  "scope_links_dependencies_schedules_and_all_other_link_fields_unchanged": true,
+  "collector_budgets_and_assertions_unchanged": true,
+  "reason": "campaign duplicates full canonical register; six existing tasks retain their canonical claims with exact supplemental metadata under stable task IDs",
+  "formatted_after_links_bytes": 154132,
+  "after_links_sha256": "2400f6f080b25780e8667912ff497c261b531a4cffb3ba000b16286c9ebd0718"
+}

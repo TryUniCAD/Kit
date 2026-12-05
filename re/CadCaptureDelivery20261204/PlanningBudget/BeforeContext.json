@@ -1,0 +1,62 @@
+{
+  "before": "7f90db6a8a2b1c518efc3319dae826159f13ca44",
+  "proposed": "b3256b49e56295f3b6dd6ad4989ff9eae55d00e5",
+  "encoded_bytes": 894742,
+  "input_complete": false,
+  "files": [
+    {
+      "path": "Documentation/Planning/Links.json",
+      "status": "modified",
+      "omitted": "Changed content requires a separate binary or large file review",
+      "snapshots": {
+        "patch": 40000
+      }
+    },
+    {
+      "path": "Documentation/Planning/Generated/BoardData.js",
+      "status": "modified",
+      "omitted": "Changed content requires a separate binary or large file review",
+      "snapshots": {
+        "patch": 40000
+      }
+    },
+    {
+      "path": "Documentation/Planning/Generated/BoardData.json",
+      "status": "modified",
+      "omitted": "Changed content requires a separate binary or large file review",
+      "snapshots": {
+        "patch": 40000
+      }
+    },
+    {
+      "path": "Documentation/Planning/Generated/Manifest.json",
+      "status": "modified",
+      "snapshots": {
+        "before": 2270,
+        "after": 2270,
+        "target": 2270,
+        "patch": 40000
+      }
+    },
+    {
+      "path": "Documentation/Planning/Generated/DependencyTiers.svg",
+      "status": "modified",
+      "snapshots": {
+        "before": 52781,
+        "after": 52814,
+        "target": 52781,
+        "patch": 40000
+      }
+    },
+    {
+      "path": "Documentation/Planning/Generated/Tasks.md",
+      "status": "modified",
+      "snapshots": {
+        "before": 79648,
+        "after": 79681,
+        "target": 79648,
+        "patch": 40000
+      }
+    }
+  ]
+}
