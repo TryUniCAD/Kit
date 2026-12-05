@@ -40,7 +40,7 @@ def CheckRegistry(TmpPath: FilePath) -> None:
         assert Descriptor["applications"] == ["solidworks"]
         assert Descriptor["modes"] == (
             ["qualification"]
-            if Recipe == "fillet-constant"
+            if Recipe in {"fillet-constant", "chamfer-angle-distance"}
             else ["discovery"] if Recipe.startswith("extrude-") else ["holdout"]
         )
         assert (

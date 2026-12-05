@@ -1699,3 +1699,16 @@ Use the [desktop batch command](../../Changes/Research/Encoder/SolidworksDesktop
 Use `--source-cache on` when trials decode identical input bytes in the same campaign. Use `--preparation-schedule streamed` to release each trial after both controls and both writer files are ready. The separate `--native-schedule` option controls editor and fresh-verifier overlap. [Cache measurements](../../Changes/Research/Encoder/Desktop/CampaignSourceDecodeReuse.md) · [Streamed preparation](../../Changes/Research/Encoder/Desktop/StreamedDesktopPreparation.md) · [Native scheduling results](../../Changes/Research/Encoder/Desktop/StaggeredDesktopVerification.md)
 
 Use `--record-recovery` on the original campaign to retain the evidence needed for a selective retry. A closed partial campaign can retry eligible transient failures in a fresh output directory. Each retried trial earns new native observations and both writer receipts. [Retained groups](../../Changes/Research/Encoder/Desktop/RetainedDesktopVerificationGroups.md) · [Retry command](../../Changes/Research/Encoder/Desktop/TargetedDesktopVerificationRetries.md)
+
+Task `A08c-ChamferAngleDistance` is active, owned by Codex on `codex/catalogue-chamfer-builder`.
+Delivery is PR #495, building on merged PR #492's validated selector/seed.
+The [scope, dependencies and exit](../../../re/automation/Acceptance/CatalogueChamfer/README.md)
+record the written fixed-45-degree distance-only contract and held native window.
+PR #240's SDK distance modes retain separate ownership. No native, decoder,
+discovery or production acceptance is claimed by this new builder scope.
+
+Delivery update: `A08c-ChamferAngleDistance` is owned by Codex in [PR #495](https://github.com/TryUniCAD/Kit/pull/495), building on merged PR #492. The actual compiler/refusal/planner/selector boundary passed 94 checks; exclusive native author/save/edit/restore/reopen/readback remains pending, so qualification-only routing and the provisional domain remain unchanged.
+
+Evidence update: `A08c-ChamferAngleDistance`, owned by Codex in PR #495, now retains exact-source0309 research desktop proof for 4 native-verified cases, 16 archives and 40 typed witnesses; all 4 decodes remain unresolved. All 8 exits were planned owned force stops, with no graceful exits. Discovery/portable/product acceptance remains open; current-head CI and configured review are still required. [Native evidence](../../../re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md).
+
+Conflict repair: Codex on `codex/pr495-main-conflict-repair-20261205` integrates accepted main `772135f9e9e0a6d6eea59b3b7bd8a6bd536f12c2` into verified chamfer head `f2c3fd207380d74aaa493b1a40e7531af94c172f`. The scoped 34-path chamfer delta is reconciled with accepted fillet validation fixes; both histories and all research acceptance limits remain. Fresh CI, configured approval and native queue acceptance remain required.

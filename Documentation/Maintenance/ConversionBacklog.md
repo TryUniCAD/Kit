@@ -874,3 +874,16 @@ extrude authoring, semantic topology selection and the exclusive native oracle.
 The [scope and evidence](../../re/automation/Acceptance/CatalogueFillet/README.md)
 record the compiler/process pass and composed-source four-case native audit
 (20 archives, 48 witnesses, eight planned force stops and zero graceful exits). Discovery admission, decoder semantics and production acceptance remain open.
+
+## Bounded angle-distance chamfer authoring
+
+Task `A08c-ChamferAngleDistance` is active, owned by Codex on `codex/catalogue-chamfer-builder`.
+Its separate delivery PR is pending, stacked on ready PR #492's selector/seed.
+The [scope, dependencies and evidence](../../re/automation/Acceptance/CatalogueChamfer/README.md)
+record the written 45-degree distance-only contract and 94-check process pass.
+Native measurement, discovery admission and all product CAD acceptance remain open.
+PR #240's cold SDK equal-/two-distance modes retain separate ownership.
+
+Delivery update: `A08c-ChamferAngleDistance` is owned by Codex in [draft PR #495](https://github.com/TryUniCAD/Kit/pull/495), stacked on PR #492. The actual compiler/refusal/planner/selector boundary passed 94 checks; exclusive native author/save/edit/restore/reopen/readback remains pending, so qualification-only routing and the provisional domain remain unchanged.
+
+Evidence update: `A08c-ChamferAngleDistance`, owned by Codex in PR #495, now retains exact-source0309 research desktop proof for 4 native-verified cases, 16 archives and 40 typed witnesses; all 4 decodes remain unresolved. All 8 exits were planned owned force stops, with no graceful exits. Discovery/portable/product acceptance remains open; current-head CI and configured review are still required. [Native evidence](../../re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md).

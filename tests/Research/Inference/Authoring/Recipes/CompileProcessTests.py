@@ -17,6 +17,7 @@ from tests.Research.Inference.Authoring.Recipes.CompileCases import (
 )
 from tests.Research.Inference.Authoring.Recipes.RunProbe import RunProbe
 from tests.Research.Inference.Authoring.Recipes.Fillet.BadInputs import KFilletCases
+from tests.Research.Inference.Authoring.Recipes.Chamfer.BadInputs import KChamferCases
 
 
 # real process compilation must produce canonical complete programs and accept only its own unchanged recomputation
@@ -42,7 +43,7 @@ def CheckCompile(TmpPath: FilePath, RecipeKey: str, Params: dict[str, float]) ->
 
 
 # unsupported controls are rejected by a fresh interpreter before native authoring can be scheduled
-@CaseMark.parametrize("CaseValue", KInvalidCases + KFilletCases)
+@CaseMark.parametrize("CaseValue", KInvalidCases + KFilletCases + KChamferCases)
 def CheckBadInputs(TmpPath: FilePath, CaseValue: dict[str, object]) -> None:
     Process = RunProbe(TmpPath, "compile", CaseValue)
     assert Process.returncode != 0

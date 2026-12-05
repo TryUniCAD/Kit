@@ -1,0 +1,45 @@
+{
+  "inspection": "reflection-only public API method signatures; no native application",
+  "sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+  "assembly_identity": "SolidWorks.Interop.sldworks, Version=34.4.1.1011, Culture=neutral, PublicKeyToken=7c4797c3e4eeac03",
+  "methods": [
+    {
+      "returns": "System.Boolean",
+      "name": "GetIsFlipped",
+      "parameters": [
+        {
+          "is_out": false,
+          "name": "Entity",
+          "type": "System.Object"
+        }
+      ]
+    },
+    {
+      "returns": "System.Double",
+      "name": "GetEdgeChamferDistance",
+      "parameters": [
+        {
+          "is_out": false,
+          "name": "Side",
+          "type": "System.Int32"
+        }
+      ]
+    },
+    {
+      "returns": "System.Void",
+      "name": "SetEdgeChamferDistance",
+      "parameters": [
+        {
+          "is_out": false,
+          "name": "Side",
+          "type": "System.Int32"
+        },
+        {
+          "is_out": false,
+          "name": "Distance",
+          "type": "System.Double"
+        }
+      ]
+    }
+  ]
+}
