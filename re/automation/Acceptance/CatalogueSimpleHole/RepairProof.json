@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "base_revision": "95d87adbe6f0f62740fbf63811d487d9dadc4d3c",
+  "original_native_source": "823aa31e5323b0ed44e83c7c775b04c20f20c8d4",
+  "original_native_verified": 0,
+  "original_verdicts_changed": false,
+  "short_verifier_compiler": {
+    "exit_code": 0,
+    "passed": 2,
+    "seconds": 4.36,
+    "exec_wall_seconds": 5.6093233,
+    "junit_sha256": "70cee3dd1e817ea6babbf38f5f556e20a1b25a55c6687de93d501d0f936e9f40"
+  },
+  "compatibility": {
+    "exit_code": 0,
+    "passed": 113,
+    "seconds": 158.02,
+    "session_id": 79458,
+    "junit_sha256": "8ffca36cb330f39c3fa401f54b9243c4848c922946834771e514941db3859ab2",
+    "junit_testcases": 113
+  },
+  "profile_replay": {
+    "file": "ProfileReplayProof.json",
+    "sha256": "9a8cb2871150b247be1921c5bac06ed2b54551b194a62d235fd6fd9ff85c54d9",
+    "actual_hole_profiles": 48,
+    "actual_extrusion_two_region_controls": 1,
+    "tamper_refusals": 7,
+    "old_whole_native_admitted": 0
+  },
+  "runtime_sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFaceLoop.py",
+      "sha256": "f9033bb8e39eb97cfa15d5d47361f77bcb9bef0015a96e82b55f255dba9d2100"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "sha256": "ac29392e5fc611cf2a9e31372b89d43a4d298ec87092dbcd003b4bac483ca705"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckHole.py",
+      "sha256": "514b9cdf2e963126eff02c7926f800c10413f8d063f470fb823e63a6f6c34e4c"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+      "sha256": "0ca732b07fc5ff1adf8c343c734d8e5f38e4fb72b55b372626e6ce792900cc86"
+    }
+  ],
+  "scope": "operation-specific profile contract, official SketchHole identity and explicit affected body construction/readback; native runtime result pending",
+  "native_launched": false,
+  "new_native_acceptance": false
+}

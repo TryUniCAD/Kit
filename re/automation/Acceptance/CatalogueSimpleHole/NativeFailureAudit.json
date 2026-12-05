@@ -1,0 +1,150 @@
+{
+  "source": "823aa31e5323b0ed44e83c7c775b04c20f20c8d4",
+  "command_receipt": {
+    "cases_sha256": "3bd5e4a9512c6395ba70b99182f4d94420a36d9c9324b2076816014dfd020885",
+    "exit_status": 1,
+    "source": "823aa31e5323b0ed44e83c7c775b04c20f20c8d4",
+    "output": "D:/KitRuns/SimpleHoleQualification20261205",
+    "seconds": 229.9020531,
+    "host_sha256": "da103cc556c82b5449908dc29dd68f4472109d7d030a059eba2178c86bc9e556"
+  },
+  "catalogue_sha256": "e5d91d453a6973df5a953bb1bf341e075930e4117ee249ec812c310b7326ef5e",
+  "native_verified": 0,
+  "status": "failed",
+  "portable_complete": false,
+  "samples": [
+    {
+      "id": "solidworks:54baa3c3f6a592a7",
+      "status": "failed",
+      "rejection": "SOLIDWORKS native profile region or area differs"
+    },
+    {
+      "id": "solidworks:56c018c876f0e30c",
+      "status": "failed",
+      "rejection": "SOLIDWORKS native profile region or area differs"
+    },
+    {
+      "id": "solidworks:adcace132108183e",
+      "status": "failed",
+      "rejection": "SOLIDWORKS native profile region or area differs"
+    },
+    {
+      "id": "solidworks:da6ab4a5b7f39de2",
+      "status": "failed",
+      "rejection": "SOLIDWORKS native profile region or area differs"
+    }
+  ],
+  "lifetime_count": 8,
+  "all_owned_exits_observed": true,
+  "planned_forced": 8,
+  "archives": [
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Case11b22081a0c7cc4d\\hole-simple\\hole-simple-solidworks-baseline-a.SLDPRT",
+      "sha256": "7eb420caf19c0130260ce364a6ba9c037e8c9cac6fcf65204f87fe675c27fb91",
+      "bytes": 54554
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Case11b22081a0c7cc4d\\hole-simple\\hole-simple-solidworks-baseline-b.SLDPRT",
+      "sha256": "8c9edcc1d3b5ae252e3e772dfb0af2ccc59e823cf8a9743ee4ffae820368422f",
+      "bytes": 55519
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Case11b22081a0c7cc4d\\hole-simple\\hole-simple-solidworks-edit-diameter_mm-7.6.SLDPRT",
+      "sha256": "9eae0af10d303fbbfc9511f12ccd943898a8f707e4a241facc50f81e023e862e",
+      "bytes": 55947
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Case11b22081a0c7cc4d\\hole-simple\\hole-simple-solidworks-through-all.SLDPRT",
+      "sha256": "afe978c07bf4986d6939436fe0024c64e608788688f9fa71205d38269d123965",
+      "bytes": 54254
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Case11b22081a0c7cc4d\\hole-simple\\hole-simple-solidworks-units-inch.SLDPRT",
+      "sha256": "efcb9308e9a5db407ee9e88a3247f8fd4d16d961c31d6d1f352317e7f61492cd",
+      "bytes": 55227
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casebe3ab22afdb58e0d\\hole-simple\\hole-simple-solidworks-baseline-a.SLDPRT",
+      "sha256": "b04b58dc0dd1951834671d164b7fc9191603ca78ef99d7ad955753145f52f426",
+      "bytes": 52477
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casebe3ab22afdb58e0d\\hole-simple\\hole-simple-solidworks-baseline-b.SLDPRT",
+      "sha256": "a661d5905782f79c7d533f9ec99d55b39ce6a3d242d5c7502789a5d57670c9fa",
+      "bytes": 52680
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casebe3ab22afdb58e0d\\hole-simple\\hole-simple-solidworks-edit-diameter_mm-4.2.SLDPRT",
+      "sha256": "0dce825cc5667b072dfca3794b1a004bd1e7a4e132027823b6674b847384b93f",
+      "bytes": 53486
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casebe3ab22afdb58e0d\\hole-simple\\hole-simple-solidworks-through-all.SLDPRT",
+      "sha256": "7828635d2217e5ec403a73aa7de2392f7d4919d65c0d25bae5147fd5d716bd4a",
+      "bytes": 51034
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casebe3ab22afdb58e0d\\hole-simple\\hole-simple-solidworks-units-inch.SLDPRT",
+      "sha256": "aa5bab0cb73a6877560f6ba718fdc92e6f826bbac6a842d1be36284489954ee4",
+      "bytes": 52399
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Cased3267adff20992ab\\hole-simple\\hole-simple-solidworks-baseline-a.SLDPRT",
+      "sha256": "07bdd1a1f16991bad974bc70e77ff6a1203839c55d628bd5bb6fb4fa20a513d4",
+      "bytes": 54023
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Cased3267adff20992ab\\hole-simple\\hole-simple-solidworks-baseline-b.SLDPRT",
+      "sha256": "878ddc0590761d5c370ee426c9ec72abe9373f2c6648a599fd1c3a87ec232b55",
+      "bytes": 55424
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Cased3267adff20992ab\\hole-simple\\hole-simple-solidworks-edit-diameter_mm-7.6125.SLDPRT",
+      "sha256": "e870f5d65d08d5ffaad8458ca18d81b1c940126097a5008c22cc36b113ff67d2",
+      "bytes": 55301
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Cased3267adff20992ab\\hole-simple\\hole-simple-solidworks-through-all.SLDPRT",
+      "sha256": "942167b9a1c3839e5d427bd14ac9746415981a15523715702075e0c82ae271ad",
+      "bytes": 53200
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Cased3267adff20992ab\\hole-simple\\hole-simple-solidworks-units-inch.SLDPRT",
+      "sha256": "91da8a6d49dc5d32b2addcd0d7eeca5f28a4ba7c2f1e95489d7e6005a9748597",
+      "bytes": 54302
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casedb8204aaa6f5a1c4\\hole-simple\\hole-simple-solidworks-baseline-a.SLDPRT",
+      "sha256": "791e399a4943beeed9cf26d0c1d79d9a52eba7ee367db76cc6ecca4cdd7404dc",
+      "bytes": 62718
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casedb8204aaa6f5a1c4\\hole-simple\\hole-simple-solidworks-baseline-b.SLDPRT",
+      "sha256": "847c7c335efe4503ee486ad9d4a9103968a9aa28ac23114069ad16d9f70ce46a",
+      "bytes": 63432
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casedb8204aaa6f5a1c4\\hole-simple\\hole-simple-solidworks-edit-diameter_mm-8.SLDPRT",
+      "sha256": "8279643858c66e1f9a0b362ac82f0e1b4a6890f55c4c17d1f8f1cbbb77b2c4f4",
+      "bytes": 65590
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casedb8204aaa6f5a1c4\\hole-simple\\hole-simple-solidworks-through-all.SLDPRT",
+      "sha256": "0a9a1c9e67f2c5df472ad9dbe861c0725a7074e991c9dbe527ce5bb4dbb8ca5f",
+      "bytes": 62800
+    },
+    {
+      "path": "D:\\KitRuns\\SimpleHoleQualification20261205\\Catalogue\\NativeAttempts\\18ee4ee0014da33c-3f23707c\\Capture\\Casedb8204aaa6f5a1c4\\hole-simple\\hole-simple-solidworks-units-inch.SLDPRT",
+      "sha256": "2dcea54c866ecfa774a494b76abccae71a34ced72bec36a38d4ca54697e17dd1",
+      "bytes": 62540
+    }
+  ],
+  "release": {
+    "priority_free": true,
+    "oracle_free": true,
+    "native_running": false
+  },
+  "retry_attempts": 1,
+  "identical_rerun_scheduled": false,
+  "diagnostic_owner": "/root/resume_native/diagnose_cf3_native"
+}

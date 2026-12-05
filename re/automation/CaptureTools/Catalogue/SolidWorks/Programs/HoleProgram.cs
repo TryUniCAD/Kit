@@ -80,11 +80,29 @@ public sealed partial class SolidWorksCapture
         bool Through=TextValue(MapValue(Operation["end"]),"kind")=="through_all";
         var Feature=Document.FeatureManager.SimpleHole2(Millimetres(Operation,"diameter_mm"),true,false,false,
             Through?1:0,0,.005,0,false,false,false,false,0,0,false,false,false,false,true,true,false,false,false);
-        Check(Feature!=null && Feature.GetDefinition() is ISimpleHoleFeatureData2,"Create typed simple hole");
+        Check(Feature!=null && Feature.GetTypeName2()=="SketchHole" && Feature.GetDefinition() is ISimpleHoleFeatureData2,"Create typed simple hole");
         Feature.Name=TextValue(Operation,"feature_name");
         Document.ClearSelection2(true);
+        SetHoleScope(Document,Feature);
         Rebuild(Document);
         DefineHoleProfile(Document);
+    }
+
+    static void SetHoleScope(IModelDoc2 Document,IFeature Feature)
+    {
+        var Hole=Feature.GetDefinition() as ISimpleHoleFeatureData2;
+        Check(Hole!=null && Hole.AccessSelections(Document,null),"Access explicit simple hole body scope");
+        bool Access=true;
+        try {
+            var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+            Check(Bodies.Length==1 && Bodies[0].Name=="SeedBody","Hole scope requires its one generated seed body");
+            Hole.FeatureScope=true;
+            Hole.AutoSelect=false;
+            Hole.FeatureScopeBodies=Bodies.Cast<object>().ToArray();
+            bool Modified=Feature.ModifyDefinition(Hole,Document,null);
+            Access=false;
+            Check(Modified,"Bind typed simple hole to its generated seed body");
+        } finally { if(Access) Hole.ReleaseSelectionAccess(); }
     }
 
     void DefineHoleProfile(IModelDoc2 Document)
@@ -109,7 +127,9 @@ public sealed partial class SolidWorksCapture
         try {
             return Row("kind","simple_hole","type",Hole.Type,"diameter_m",Hole.Diameter,"depth_m",Hole.Depth,
                 "reverse_direction",Hole.ReverseDirection,"draft",Hole.DraftWhileExtruding,"draft_angle_rad",Hole.DraftAngle,
-                "draft_outward",Hole.DraftOutward,"feature_scope",Hole.FeatureScope,"auto_select",Hole.AutoSelect);
+                "draft_outward",Hole.DraftOutward,"feature_scope",Hole.FeatureScope,"auto_select",Hole.AutoSelect,
+                "scope_body_count",Hole.GetFeatureScopeBodiesCount(),
+                "scope_body_names",Array(Hole.FeatureScopeBodies).Cast<IBody2>().Select(Body=>Body.Name).ToArray());
         } finally { Hole.ReleaseSelectionAccess(); }
     }
 }
