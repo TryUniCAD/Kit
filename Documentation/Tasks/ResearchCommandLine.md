@@ -401,7 +401,7 @@ Exit code `1` means an input or replay error prevented publication.
 Check the recorded report digest and restore missing or changed store objects before retrying.
 Use a fresh native run for changed writer bytes or when there are no corresponding native observations.
 
-See the [offline replay change](../Changes/Research/Readers/CatalogueOfflineReplay.md).
+See the [offline replay change](../Changes/Research/Readers/Catalogue/CatalogueOfflineReplay.md).
 
 ## If the command fails
 

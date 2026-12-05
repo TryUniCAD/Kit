@@ -1,4 +1,4 @@
-from hashlib import sha256 as Sha256
+from hashlib import sha256 as HashBytes
 from json import loads as ReadJson
 from pathlib import Path as FilePath
 
@@ -11,7 +11,7 @@ from tests.Research.Inference.Authoring.Pipeline.RunPipeline import RunPipeline
 
 # the replay command must bind an unchanged native archive and refuse changed or unqualified inputs
 @CaseMark.parametrize("Fault", ("none", "bundle", "receipt", "catalogue", "routine"))
-def CheckCatalogueReplay(TmpPath: FilePath, Fault: str) -> None:
+def CheckReplay(TmpPath: FilePath, Fault: str) -> None:
     RootPath = ResearchRoot()
     CapturePath = TmpPath / "Capture"
     ReplayPath = TmpPath / "Replay"
@@ -24,7 +24,7 @@ def CheckCatalogueReplay(TmpPath: FilePath, Fault: str) -> None:
         )
     )
     Original = InputPath.read_bytes()
-    Digest = Sha256(Original).hexdigest()
+    Digest = HashBytes(Original).hexdigest()
     if Fault in {"bundle", "receipt"}:
         _ = FilePath(Setup[Fault]).write_bytes(b"changed")
     if Fault == "catalogue":
@@ -47,18 +47,23 @@ def CheckCatalogueReplay(TmpPath: FilePath, Fault: str) -> None:
         assert not ReplayPath.exists()
         return
     assert Result.returncode == 2, Result.stderr
+    AssertReceipt(ReplayPath, Digest, Setup["member"]["sha256"])
+    assert InputPath.read_bytes() == Original
+    assert not (TmpPath / "NativeApi").exists()
+
+
+# published receipts must bind the prior source and the actual emitted document bytes
+def AssertReceipt(ReplayPath: FilePath, Digest: str, SourceHash: str) -> None:
     Report = ReadJson((ReplayPath / "Replay.json").read_bytes())
     assert Report["source_catalogue_sha256"] == Digest
     assert Report["archives"] == 1
     assert Report["native_acceptance"] == "not_established"
     assert Report["portable_complete"] is False
     CasePath = ReplayPath / Report["cases"][0]["path"]
-    Case = ReadJson(CasePath.read_bytes())["archives"][0]
-    assert Case["replay"]["source_sha256"] == Setup["member"]["sha256"]
-    assert Case["replay"]["native_source_evidence"]["independent"] is True
+    CaseValue = ReadJson(CasePath.read_bytes())["archives"][0]
+    assert CaseValue["replay"]["source_sha256"] == SourceHash
+    assert CaseValue["replay"]["native_source_evidence"]["independent"] is True
     assert (
         Case["replay"]["neutral_sha256"]
-        == Sha256((CasePath.parent / Case["document"]).read_bytes()).hexdigest()
+        == HashBytes((CasePath.parent / CaseValue["document"]).read_bytes()).hexdigest()
     )
-    assert InputPath.read_bytes() == Original
-    assert not (TmpPath / "NativeApi").exists()

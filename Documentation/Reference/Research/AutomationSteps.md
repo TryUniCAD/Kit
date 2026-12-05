@@ -1665,6 +1665,8 @@ Status is active in project item `PVTI_lADOFJcHKs4BtfoKzhOmFSc`.
 Replay runs offline through the existing public reader and needs no vendor oracle.
 It depends on [catalogue native evidence binding](https://github.com/TryUniCAD/Kit/pull/471).
 The scope is replay of independently verified archives and their pinned native reports through the public decoder.
-The exit requires a retained-corpus replay and rejection of changed or non-independent evidence at the CLI boundary.
-Delivery is the scoped replay PR.
-See the [offline replay change](../../Changes/Research/Readers/CatalogueOfflineReplay.md).
+The exit requires a retained-corpus replay, CLI refusals for changed or non-independent evidence, and current PR checks and review.
+Candidate `e88b967500c88d7352facb1a8bb6c5a4767d025f` replayed all 62 cases and 570 archives in 97.676 seconds at the CLI boundary.
+Every replay retained its previously unresolved status, original document digest and bound independent native observation.
+Delivery is [PR #484](https://github.com/TryUniCAD/Kit/pull/484).
+See the [offline replay change](../../Changes/Research/Readers/Catalogue/CatalogueOfflineReplay.md).
