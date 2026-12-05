@@ -76,7 +76,18 @@
   },
   "Evidence": "re/CadCampaign20261205/Ownership.json",
   "CurrentQuestion": "All44bounded ACT logical owners are accounted for:37historical,4production tracking controls,3research-only Form controls. This does not resolve unread tail meanings, portable full feature semantics or unused holdout qualification. Existing production aliases now require nonopaque/nonvalue typed profiles;14new Form/browser labels remain unpromoted.",
-  "Publication": null,
+  "Publication": {
+    "PR": 508,
+    "URL": "https://github.com/TryUniCAD/Kit/pull/508",
+    "Status": "open; review preparation",
+    "Head": "9b267ea8a1f780fc18ff5806940ce2a06b5400cb",
+    "Base": "main",
+    "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "DependencyPR": 476,
+    "ReadyToMerge": false,
+    "Remaining": "current-head CI and configured review; full feature scope exits continue separately",
+    "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75"
+  },
   "ProjectEvidence": "re/CadCampaign20261205/ProjectReadback.json",
   "PipelineEvidence": {
     "body": "/private/tmp/KitDecodeGraphBody20261205",
@@ -116,5 +127,41 @@
     "research_form_graph": "PlaneGraph/Report.json",
     "source_checks": "Verification.json",
     "project": "FinalProjectReadback.json"
-  }
+  },
+  "DelegatedWork": [
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/offset_face_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "Scope": "Strict checked projection of the existing positive planar top-face offset profile; baseline first; preserve edited ACT-tail refusal until explained",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "Dependencies": [
+        "CadCampaign20261205",
+        "existing measured selection proof",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access",
+      "Exit": "Strict public SDK/CLI projection with complete source/feature/current-body/auxiliary verification and deterministic counterexample checks; no full-family completion without unused holdouts",
+      "DeliveryPR": null
+    },
+    {
+      "Id": "CadHoleStrict20261205",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/hole_strict",
+      "Status": "In Progress",
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "Scope": "Strict checked projection of the existing simple blind flat-tip hole, owned historical support face and nonassociative point, negative-Z drilling; baseline first",
+      "Branch": "feat/fusion-hole-strict-20261205",
+      "Dependencies": [
+        "CadCampaign20261205",
+        "existing BoundHole and axial geometry evidence",
+        "unused same-family holdouts before qualification"
+      ],
+      "Resource": "offline only; root owns all CAD/native/static-PC access",
+      "Exit": "Strict public SDK/CLI projection with full historical intent, live parameters, current curved body and auxiliary/source verification; deterministic counterexample checks; edited ACT-tail refusal retained until explained",
+      "DeliveryPR": null
+    }
+  ]
 }

@@ -1070,6 +1070,8 @@
     "Branch": "feat/cad-scope-completion-20261205",
     "CodeRevision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
     "Evidence": "re/CadCampaign20261205/TrackingGrammar/DecodedOwners.json",
-    "FeaturesCompleted": 0
+    "FeaturesCompleted": 0,
+    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/508",
+    "DeliveryState": "open bounded tracking/reporting delivery; configured review pending; no full feature completion"
   }
 }
