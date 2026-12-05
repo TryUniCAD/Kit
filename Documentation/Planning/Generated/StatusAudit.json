@@ -129,7 +129,8 @@
     510,
     511,
     512,
-    513
+    513,
+    514
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -1305,6 +1306,17 @@
           "Status": "checking",
           "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
           "Evidence": "re/CadHoleStrict20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadMirrorStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+          "Evidence": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json"
         }
       }
     }

@@ -10,6 +10,46 @@
     "sha256": "fbc55ef8c36116ac027f2555f0512a8d8d2ec9c954fe02bc4133e93d64fcb728"
   },
   {
+    "path": "re/CadMirrorStrict20261205/Evidence/Integrated/CorpusCommand.json",
+    "bytes": 2539,
+    "sha256": "49ba7bf4c2d63b5b8f1e8786e70dddee69975cca00fee107e4e4ac3e6736e1ee"
+  },
+  {
+    "path": "re/CadMirrorStrict20261205/Evidence/Integrated/CorpusSummary.json",
+    "bytes": 9987,
+    "sha256": "62783e502c4864d2e495fd53e8c043ced68a70f5b70297ad6eee73d8434e4ae6"
+  },
+  {
+    "path": "re/CadMirrorStrict20261205/Evidence/Integrated/ForgeSnapshot.json.xz",
+    "bytes": 6328,
+    "sha256": "9fac4423fffe94dc4f1797c40e2c59144c7aab5a7beb46e24608588d2b0cc0e0"
+  },
+  {
+    "path": "re/CadMirrorStrict20261205/Evidence/Integrated/IntegrationResults.xml",
+    "bytes": 18304,
+    "sha256": "baf0b1c3e337e600d5df177cce7795115b7cd555d9426a582a84f354e45d61f8"
+  },
+  {
+    "path": "re/CadMirrorStrict20261205/Evidence/Integrated/MirrorBodyBaseline.DecodedDocument.json.xz",
+    "bytes": 100340,
+    "sha256": "73a000dbcff5eaccb609c3142482a2e46310b413a8eb4256c3ee479a14b90c47"
+  },
+  {
+    "path": "re/CadMirrorStrict20261205/Evidence/Integrated/ProcessChecks.json",
+    "bytes": 989,
+    "sha256": "875bd9068591279a76f0552ab69ad3e7afc68cdbc5a352b3deb2a93d67a1a87e"
+  },
+  {
+    "path": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json",
+    "bytes": 2737,
+    "sha256": "63baa799bdbde96a5ea53e95d17f495e34ffa5c31669a10d6730e02263932444"
+  },
+  {
+    "path": "re/CadMirrorStrict20261205/Evidence/Integrated/SourcePins.json.xz",
+    "bytes": 201756,
+    "sha256": "971ca48149e19c0818bc8f425de80a35c5ea1b454e1d7e6f9639142dec8d46b5"
+  },
+  {
     "path": "re/CadMirrorStrict20261205/Evidence/MirrorBodyBaseline.DecodedDocument.json.xz",
     "bytes": 100340,
     "sha256": "73a000dbcff5eaccb609c3142482a2e46310b413a8eb4256c3ee479a14b90c47"
@@ -65,14 +105,24 @@
     "sha256": "ef7a5df2780da55ec8c79e56931ec43859ec9c4a659b9c6a18c0ea997cd14ab7"
   },
   {
+    "path": "re/CadMirrorStrict20261205/ProjectReadback.json",
+    "bytes": 1414,
+    "sha256": "74f2c791a0c0744147123bda0cb7a21cc2bd8c6a2f3542c4c71e820d14728a66"
+  },
+  {
+    "path": "re/CadMirrorStrict20261205/PublicationPreparation.json",
+    "bytes": 1066,
+    "sha256": "2b2481cf8dfa9b2aae9540bb0ca82d6e2d284274ee3bb2f5728508f4174ce413"
+  },
+  {
     "path": "re/CadMirrorStrict20261205/README.md",
     "bytes": 3514,
     "sha256": "8a0c445fc432e81ea441f354bbc28cfd5df211260cc86031637f388bd17b56a9"
   },
   {
     "path": "re/CadMirrorStrict20261205/Register.json",
-    "bytes": 2549,
-    "sha256": "a38943c52303d0ea37e71599e0cabfff83aa8a53190acddb097a562dd7d2229e"
+    "bytes": 3562,
+    "sha256": "efbbd6653afaceba95007608d8be421a7ad8e2b4ec57e9997bb1d8538779207f"
   },
   {
     "path": "re/CadMirrorStrict20261205/ReplayStrict.py",

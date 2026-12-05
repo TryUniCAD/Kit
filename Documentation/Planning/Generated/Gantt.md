@@ -224,6 +224,8 @@ flowchart LR
   CadHoleStrict20261205["CadHoleStrict20261205: Strict bounded Fusion blind-hole reader"]
   CadCampaignCompletion20261205 --> CadHoleStrict20261205
   CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
+  CadMirrorStrict20261205["CadMirrorStrict20261205: Fusion body mirror reader"]
+  CadHoleStrict20261205 --> CadMirrorStrict20261205
 ```
 
 Source gates and detailed child prerequisites remain binding.

@@ -182,3 +182,4 @@ Observed 2026-12-05; contacts are PR authors, not inferred owners. Refresh live 
 | [#511](https://github.com/TryUniCAD/Kit/pull/511) | fix(solidworks): preserve exact metric move coordinates | Stephen316 | codex/catalogue-move-metric-delivery → codex/simple-hole-decoder (stack parent #505) |
 | [#512](https://github.com/TryUniCAD/Kit/pull/512) | feat(research): qualify uniform origin scale-body controls | Stephen316 | codex/catalogue-scale-body-delivery → codex/catalogue-move-body-delivery (stack parent #509) |
 | [#513](https://github.com/TryUniCAD/Kit/pull/513) | Decode checked simple blind-hole semantics | jdharcourt | feat/fusion-hole-strict-20261205 → main |
+| [#514](https://github.com/TryUniCAD/Kit/pull/514) | feat(ci): replace managed PR CodeQL with conditional decoding workflow | jdharcourt | feat/decoding-pr-codeql-20261205 → feat/decoding-research-ci-20261204 (stack parent #467) |

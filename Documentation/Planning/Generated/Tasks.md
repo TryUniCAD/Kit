@@ -119,6 +119,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | CadCampaignCaptureDelivery | Bounded capture controller delivery | complete | jdharcourt | CadCampaign20261204; See source | Source/process/compile handoff with current-head approved delivery ([source](../../../re/CadCaptureDelivery20261204/Register.json)) |
 | CadOffsetFaceStrict20261205 | Strict bounded Fusion top-face offset reader | active | jdharcourt | CadCampaignCompletion20261205; See source | Complete checked source intent/body/auxiliary projection; unused native holdouts tracked separately ([source](../../../re/CadOffsetFaceStrict20261205/Register.json)) |
 | CadHoleStrict20261205 | Strict bounded Fusion blind-hole reader | active | jdharcourt | CadCampaignCompletion20261205, CadOffsetFaceStrict20261205; See source | Complete checked source intent/current-body/auxiliary projection; unused native holdouts tracked separately ([source](../../../re/CadHoleStrict20261205/Register.json)) |
+| CadMirrorStrict20261205 | Fusion body mirror reader | active | jdharcourt | CadHoleStrict20261205; See source | All gates in source register ([source](../../../re/CadMirrorStrict20261205/Register.json)) |
 
 ## Detailed research rows
 

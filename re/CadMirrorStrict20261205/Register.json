@@ -3,9 +3,9 @@
   "Parent": "CadCampaignCompletion20261205",
   "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
   "Owner": "jdharcourt",
-  "Agent": "Codex /root, handoff from /root/mirror_strict",
+  "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
   "Runner": "OpenAI",
-  "Status": "In Progress; actual public SDK integration verified; unused qualification and review remain open",
+  "Status": "In Progress; frozen integrated public SDK verified; draft publication; qualification and review remain open",
   "Branch": "feat/fusion-mirror-strict-20261205",
   "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
   "DependencyRevision": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
@@ -18,13 +18,13 @@
   ],
   "Scope": "One noncombined local whole-body mirror about the component YZ origin plane retaining original and reflected cuboids with full checked live source and auxiliary ownership",
   "Exit": "Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim",
-  "Evidence": "Evidence/OwnershipRepair/Report.json",
+  "Evidence": "Evidence/Integrated/Report.json",
   "CompletedFeatures": 0,
   "NativeCalls": 0,
   "ModelCalls": 0,
   "Qualification": {
     "capture": "existing exposed baseline and edited control only",
-    "decode": "Actual integrated public SDK and CLI passed 136 combined mirror/offset/hole archive and process checks; source-bound integrated replay being recorded",
+    "decode": "Actual integrated public SDK and CLI:136 combined archive/process checks; baseline strict with two solids and six live parameters; edited ACT tail explicitly refused; full18control corpus5strict13partial0readererrors",
     "semantics": "unqualified pending loader domains and unused same-family holdouts",
     "write": "read-only refusal retained",
     "native": "no generated output acceptance claimed"
@@ -37,13 +37,31 @@
     "current-head PR checks and configured review",
     "merge-group acceptance when separately authorized"
   ],
-  "TestedRevision": "05cde3339e6556cc50321ed53e3191c37ee06d9f",
-  "Handoff": "Root owns the integrated public SDK, source-bound evidence, project sync, publication and qualification",
+  "TestedRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+  "Handoff": "Bounded publication delegated to /root/chamfer_strict; root retains private project sync native resources and qualification",
   "EvidenceHistory": [
     {
       "Revision": "85986b8982fa2c3ea8989ffa2f33988c9a2d2caf",
       "Evidence": "Evidence/Report.json",
       "Disposition": "initial implementation; later ownership and neutral validation findings repaired"
+    },
+    {
+      "Revision": "05cde3339e6556cc50321ed53e3191c37ee06d9f",
+      "Evidence": "Evidence/OwnershipRepair/Report.json",
+      "Disposition": "Independent ownership/neutral validation repair before root public integration"
     }
-  ]
+  ],
+  "Publication": {
+    "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
+    "AuthenticatedPublisher": "jdharcourt",
+    "Base": "main",
+    "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+    "HeadBranch": "feat/fusion-mirror-strict-20261205",
+    "RequestedState": "draft",
+    "DependencyPRs": [508, 510, 513],
+    "FrozenImplementationRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+    "NativeCalls": 0,
+    "PublicationOnly": true,
+    "ProjectSync": "Root-owned publication readback pending"
+  }
 }

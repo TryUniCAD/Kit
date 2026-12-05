@@ -7,9 +7,7 @@
   "Runner": "OpenAI",
   "Branch": "feat/cad-scope-completion-20261205",
   "Source": "re/CadCampaign20261205/Register.json",
-  "Dependencies": [
-    "CadCampaign20261204"
-  ],
+  "Dependencies": ["CadCampaign20261204"],
   "Scope": "Continue the same 35 claimed board scopes; complete semantic decoding, independent controls/holdouts and all recorded exit obligations without reassigning Stephen316 work",
   "SelectedFeatureScopes": [
     "sw:family:sketchlines:corner-rectangle",
@@ -167,19 +165,22 @@
     {
       "Id": "CadMirrorStrict20261205",
       "Owner": "jdharcourt",
-      "Agent": "Codex /root/mirror_strict",
-      "Status": "In Progress",
+      "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
+      "Status": "In Progress; integrated public SDK verified; draft publication",
       "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
       "Scope": "Checked strict projection of the existing bounded native profile; no new family claim",
       "Branch": "feat/fusion-mirror-strict-20261205",
       "Dependencies": [
         "CadCampaignCompletion20261205",
-        "source-bound composed readers e92c173601",
+        "CadHoleStrict20261205",
         "unused same-family holdouts before qualification"
       ],
       "Resource": "offline only; root owns all CAD/native/static-PC resources",
       "Exit": "Complete checked source intent, current geometry and auxiliary projection with deterministic public archive and contradiction evidence; no family completion without unused controls",
-      "DeliveryPR": null
+      "DeliveryPR": null,
+      "TestedRevision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+      "DependencyRevision": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
+      "Evidence": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json"
     },
     {
       "Id": "CadChamferStrict20261205",
