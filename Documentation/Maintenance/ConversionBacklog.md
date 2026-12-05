@@ -885,7 +885,7 @@ The bounded task is checking pending current-head CI and configured review.
 ### A08h-FairDesktopTrialComparison
 
 Codex owns the matched desktop trial report on `codex/fair-trial-comparison`.
-The report depends on [PR #485](https://github.com/TryUniCAD/Kit/pull/485) and uses a separate stacked PR.
+Delivery is [PR #504](https://github.com/TryUniCAD/Kit/pull/504), stacked on [PR #485](https://github.com/TryUniCAD/Kit/pull/485).
 The exit evidence is a four-run before/after series and an audit of every original, fresh reopen and writer receipt.
 The [comparison](../Changes/Research/Encoder/Desktop/FairDesktopTrialComparison.md) records 96 passing research trials and a 5.0% reduction in mean command time.
 The report is in review.
