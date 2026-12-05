@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "base_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "source_state": "tested working tree hashes authoritative; root owns commit",
+  "command": ".venv/bin/python -m pytest tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py tests/Convert/Api/ScaleNativeTests.py tests/Convert/Api/ApiFusionScaleTests.py -q --report-log=/private/tmp/KitScaleNamedSchemaFinalProcess20261204.jsonl",
+  "exit_code": 0,
+  "passed": 26,
+  "duration_seconds": 4.71,
+  "checks": [
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleClass[re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d]",
+      "outcome": "passed",
+      "duration_seconds": 0.2950747500290163
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleClass[re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d-c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8]",
+      "outcome": "passed",
+      "duration_seconds": 0.21541825000895187
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleClass[re/Fusion/Study/tools-fda3948848f4/Scale.f3d-49a726d8dfa9590ba350ac13fe823bf1368d1dc31b4a5a5653de47aeb1b35646]",
+      "outcome": "passed",
+      "duration_seconds": 0.21670166699914262
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleClass[re/Fusion/Study/bodymodes-df9b7113539f/scale_uniform.f3d-98a75221dd3b44c233f2e7feb142d25042340863030152e5a4b87b23d233ad04]",
+      "outcome": "passed",
+      "duration_seconds": 0.21737741702236235
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleClass[re/Fusion/Study/bodymodes-df9b7113539f/scale_nonuniform.f3d-31974211d9b6ff0ec899c208f04ba57a1a84ca405b04b58eac7d969164ea74cb]",
+      "outcome": "passed",
+      "duration_seconds": 0.21975166600896046
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleClass[re/Fusion/Study/bodymodes-d696a14d5f0b/scale_holdout.f3d-30863518ee8fc889e1f08a57c5b2a50d04806f45a0841713249af155c9ec6735]",
+      "outcome": "passed",
+      "duration_seconds": 0.21599812497152016
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleClass[re/Fusion/Study/bodyselections-62e42366c722/scale_two_bodies_point.f3d-102cd32ea5fd1322f8cd404928d91004bbfed0169ec315c6c460c8a9cc42c30d]",
+      "outcome": "passed",
+      "duration_seconds": 0.25319174997275695
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleClass[re/Fusion/Study/scaleshellinputs-97ef1cfd19e4/scale_construction_point.f3d-df4dd93a0da0fa957d92e9c2fe90fd0eab1ac9b3bc8d23272da3fd9d098a0957]",
+      "outcome": "passed",
+      "duration_seconds": 0.22578337497543544
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleVer[re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d]",
+      "outcome": "passed",
+      "duration_seconds": 0.2254239169997163
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleVer[re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d-c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8]",
+      "outcome": "passed",
+      "duration_seconds": 0.1785774590098299
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleTail[re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d]",
+      "outcome": "passed",
+      "duration_seconds": 0.04519541701301932
+    },
+    {
+      "nodeid": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py::CheckScaleTail[re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d-c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8]",
+      "outcome": "passed",
+      "duration_seconds": 0.04491600004257634
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckScaleLive[ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d-2.0-64000.0-11200.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.07377512496896088
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckScaleLive[ScaleBodyEditScaleFactor.f3d-c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8-2.1-74088.0-12348.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.057841749978251755
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckPickMarks[0-ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d-2.0-64000.0-11200.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.03457654197700322
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckPickMarks[0-ScaleBodyEditScaleFactor.f3d-c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8-2.1-74088.0-12348.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.03456387500045821
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckPickMarks[1-ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d-2.0-64000.0-11200.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.03392804099712521
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckPickMarks[1-ScaleBodyEditScaleFactor.f3d-c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8-2.1-74088.0-12348.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.0347546249977313
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[tools-fda3948848f4/Scale.f3d-Factors0-Center0-46875-8125-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.05409824999514967
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[bodymodes-df9b7113539f/scale_uniform.f3d-Factors1-Center1-128625-15925-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.053417959017679095
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[bodymodes-df9b7113539f/scale_nonuniform.f3d-Factors2-Center2-36864-6912-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.05467149999458343
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[bodymodes-d696a14d5f0b/scale_holdout.f3d-Factors3-Center3-6591-2197-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.052887291996739805
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[bodyselections-62e42366c722/scale_two_bodies_point.f3d-Factors4-Center4-49392-8232-2]",
+      "outcome": "passed",
+      "duration_seconds": 0.07617941597709432
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[scaleshellinputs-97ef1cfd19e4/scale_construction_point.f3d-Factors5-Center5-39546-7098-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.057751125015784055
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleSwap",
+      "outcome": "passed",
+      "duration_seconds": 0.04256558301858604
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleVertex",
+      "outcome": "passed",
+      "duration_seconds": 0.02722504100529477
+    }
+  ],
+  "process_report_sha256": "30c306eb06ac5783204c73f943b04cbcb634301f4e50e55cd4062257b72a0759",
+  "source_pins": [
+    {
+      "path": "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/SavedScaleClasses.json",
+      "sha256": "5ab85e259dbd9d76476ff536c2dbd2cb7c22d8fe2d54d2ad69165cd4a4976c60"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Graph/ReadNames.py",
+      "sha256": "aa3fe54107d0ddebf9d5102d93eeb07c19db99aab27e363f82c1b74ae79e4a8a"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Graph/BuildGraph.py",
+      "sha256": "283e53d30eb9d3fdfed055f15c57e9921cd5c54840b3ba29e3705f5751853616"
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Graph/CheckSavedScale.py",
+      "sha256": "31cdbc9400f83d3d4b597e0cadcbd9e945596e44fd29f48f784cda24aa3d105d"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/EntityCodec/Vocabulary/NativeClasses.xz",
+      "sha256": "294826c3f59ef31422e7bd94fbecb49db32b39cee6fbbe95eb3ede53898cf490"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/DocumentCodec/Records/ReadDocSchemas.py",
+      "sha256": "4ddcdfdff6312ea735b8734e927714daf22caab7260736357b844ae7fbc1cd03"
+    },
+    {
+      "path": "tests/Convert/Formats/FusionCodec/Entities/ScaleInputsCases.py",
+      "sha256": "f72b276d5e3ca520fbaa612fdb6aceed49462f2f296e445fa757e11692b44414"
+    },
+    {
+      "path": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py",
+      "sha256": "1cc00aaefd2846960e0971fe948df4849016011793ec20a60a3cd6af63497a60"
+    },
+    {
+      "path": "tests/Convert/Api/ScaleNativeTests.py",
+      "sha256": "5c94592a5ed61e043b5b0464d9cbe68e9854787a7fbf670178f77dc19036c57d"
+    },
+    {
+      "path": "tests/Convert/Api/ApiFusionScaleTests.py",
+      "sha256": "24ebdad6ec908f7d801d5785529cded18f4900ea05b7ebdde46665547dc6abbd"
+    }
+  ],
+  "candidate_instance_proof_sha256": "091af7beeecbdc7ce26bd47362aab28df57e3f20c308ceeed3dfaa536a06c2f3",
+  "verification": {
+    "steering": "passed5Pythonfiles",
+    "black": "passed5Pythonfiles",
+    "mypy": "passed5Pythonfiles",
+    "pyright": "1.1.414 explicitvenv0errors0warnings; three preexisting unrecognized config setting messages",
+    "prettier": "cachedformatter; configured pnpm installation missing"
+  },
+  "native_schema_probe": {
+    "remote_job": "cc2f125ffa10a4606a8250de560320e7",
+    "original_report_sha256": "e124c03f71d5b2cff4b4e97b7362e730e1d225a8f70987efb1fdcac6c0e8d2ca",
+    "before_and_after_controls": "passed",
+    "unchanged_uploaded_archive": true,
+    "owned_documents_remaining": 0,
+    "api_returned_idle": true
+  },
+  "new_typed_byte_count": 0,
+  "completed_features": 0,
+  "limits": [
+    "preexisting native catalog already typed all9scaleownfields",
+    "namedversion3graphprerequisite only",
+    "unknownversion4 retainedopaque only by partialcontainer and refused bynamedgraph",
+    "no nativewriter/conversion or whole feature acceptance"
+  ]
+}

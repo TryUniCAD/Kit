@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "stage": "bounded typed metadata reader; no native semantic or complete format acceptance",
+  "totals": {
+    "files": 25,
+    "api_records": 153,
+    "attributes": 48,
+    "native_semantic_equalities": 103,
+    "remaining_opaque_record_group_bytes": 548,
+    "all_segments_metadata_and_bulk_exact": true,
+    "all_record_payloads_with_preserved_stream_slack_exact": true,
+    "preserved_stream_slack_bytes": 12,
+    "strict_qualified_features": 0
+  },
+  "original_fourteen_sealed_cases": 14,
+  "additional_qualification_cases": 1,
+  "reserved_original_holdouts": 2,
+  "original_twenty_four_totals": {
+    "files": 24,
+    "api_records": 147,
+    "attributes": 45,
+    "native_semantic_equalities": 97,
+    "remaining_opaque_record_group_bytes": 548,
+    "all_segments_metadata_and_bulk_exact": true,
+    "all_record_payloads_with_preserved_stream_slack_exact": true,
+    "preserved_stream_slack_bytes": 12,
+    "strict_qualified_features": 0
+  },
+  "unchanged_head_export_comparison": {
+    "files": 24,
+    "complete_segments_metadata_bulk_exact": true,
+    "preserved_slack_classification": "not established by this metadata codec"
+  },
+  "source_pins": {
+    "src/convert/Formats/Fusion/EntityCodec/Wire/ReadUtfTextMut.py": "36b38fba512fb74fb2810080e84e1895d57b9ed704ee74f62fc5344b220b7347",
+    "src/convert/Formats/Fusion/EntityCodec/Wire/EmitUtfText.py": "427077052f87b797388b4bad464b4dac8457fa5e952fd6bea7ea796037e5af12",
+    "src/convert/Formats/Fusion/EntityCodec/Schema/WireType.py": "335dbe5080dbc8c35b8aa0e9fce39d302c9094f1d01566cf7b482b5afdda99be",
+    "src/convert/Formats/Fusion/EntityCodec/Schema/CheckWireType.py": "42b49bf8833a58c4f3ef168dee792c96680d231b5e544fbab10de48a398995dc",
+    "src/convert/Formats/Fusion/EntityCodec/Values/ReadValueMut.py": "13bfe17799e13dd2e22d9b3e07b9e74f014d8668ed3a936a9ae91e1f74ec3479",
+    "src/convert/Formats/Fusion/EntityCodec/Values/EmitValueMut.py": "e77df14e4581affadc101a660e6270ff1084dfd97ed108848cb402cad1c769d1",
+    "src/convert/Formats/Fusion/DocumentCodec/Records/ReadDocSchemas.py": "4ddcdfdff6312ea735b8734e927714daf22caab7260736357b844ae7fbc1cd03",
+    "src/convert/adapters/Fusion/Native/Graph/ReadNames.py": "49664413550a4088ed29d50279110acf593f671b1faf1f2465c05aaf77eac6bf",
+    "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/ApiAttributeClasses.json": "cd3a1f1a0c116e13face00db37569dad6df86f055874941ef3b3b6d1ee104d0e",
+    "src/convert/Formats/Fusion/DocumentCodec/Records/EmitDocSegment.py": "14f9bc50979532f2a248687b51d68a122fd7daa5830305bb79dd1e4fcfe3ead1",
+    "src/convert/Formats/Fusion/DocumentCodec/Records/DecodeSegment.py": "c3c0dddcbf0d5905a7907b05e21f438327b4d36c22f18354c863f5e0f0a91e70"
+  },
+  "verification_tool_sha256": "35d362a842cc09dc152092546960ed4a2f3360b2eec09483b2c3d25ba8987d06",
+  "native_archive_integration_suite": {
+    "cases": 19,
+    "status": "passed",
+    "native_calls": 0
+  },
+  "research_utf8_record_graph_scenarios": 10,
+  "artifacts": {
+    "VerificationReport.json": "581df0809c569437f156ad10178e6b56b37bd16bb9f734dba2834862fe8630b8",
+    "OriginalTwentyFourVerification.json": "7d54f1a3085a3f4bf7dfc1a727b745c421299fb32a37a6e93ed94d1629975bdb",
+    "OriginalTwentyFourBaselineVerification.json": "4a9bf98b2e728f69849af3389d496a7515f4c4e1fd59eb563baa52ad17d0d0a8",
+    "Utf8ArchiveBoundary.json": "2a1d20f318852e25c5e58eff81724d72dfbd87b576d9bcfa998f43d958be8152",
+    "TwoGroupsVerification.json": "ec3d9628c91f0b6d0cc801b3545991cfb6055ca2ab6c30ab0425f2b925b6179b",
+    "CompleteArchiveWriterProbe.json": "2982d701ab8cdd16aac0b3b592b7a42c3d5a76d87d2ee25f8f1d91f684a4c112",
+    "AuthorRosterCompatibility.json": "96f542e814211a90b0ce808ebd776c065c0bb7ba972ef5c4de83a8b337887b60",
+    "InputScope.json": "47d8dcbbd3f591ed33efb3104f4015dc284050a934e6096d7eb28a2df96fe209"
+  },
+  "strict_decode_qualified": false,
+  "author_schema_roster_comparison": {
+    "profiles": 40,
+    "unchanged_against_immutable_head_export": true,
+    "new_api_classes_in_authored_roster": false
+  },
+  "input_scope_sha256": "47d8dcbbd3f591ed33efb3104f4015dc284050a934e6096d7eb28a2df96fe209",
+  "local_style_checks": {
+    "black": {
+      "version": "26.10.1",
+      "python_files": 10,
+      "status": "passed"
+    },
+    "pyright": {
+      "version": "1.1.414",
+      "python_files": 10,
+      "pythonpath": ".venv/bin/python",
+      "status": "passed",
+      "errors": 0,
+      "warnings": 0,
+      "existing_configuration_notes": [
+        "reportImplicitAbstractClass",
+        "reportIncompleteStubValue",
+        "reportUnsafeMultipleInheritance"
+      ]
+    },
+    "python_steering": {
+      "python_files": 10,
+      "status": "passed"
+    },
+    "prettier": {
+      "version": "3.8.1",
+      "files": 4,
+      "status": "passed"
+    },
+    "git_diff_check": "passed"
+  }
+}

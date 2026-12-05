@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "base_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "owned_files": [
+    {
+      "path": "Documentation/Changes/Fusion/History/SavedScaleNamedSchema.md",
+      "sha256": "1a4d059d2df3c0f97e3b6dd60e01a9b27fdae5b7a885075e813861cbdf574dfb",
+      "size_bytes": 2996
+    },
+    {
+      "path": "Documentation/Changes/Fusion/History/ScaleTargetInputProjection.md",
+      "sha256": "71a57c1070ef511858bc63d6afa102b3708f63aa5809a95c283f6658a612e771",
+      "size_bytes": 2272
+    },
+    {
+      "path": "Documentation/Gotchas/Conversion/Fusion/History/TypedScaleMayLackGraphName.md",
+      "sha256": "d709ad2c5c5739fd5d478599e1ef73fff02360b73d811cb4e4739025c2a485ed",
+      "size_bytes": 1310
+    },
+    {
+      "path": "Documentation/Reference/Research/FusionResearchReader.md",
+      "sha256": "1d51d66f52e5374baba394b89ddc49a023f6a8cab39e1eae15fc900cc897fbb4",
+      "size_bytes": 6514
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Decode.py",
+      "sha256": "c80da52ac234d919f0ca827a71ea0c93c016e034244b9f6ee88a7c6743278787",
+      "size_bytes": 9429
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Evidence/NamedSchemaAdmission.json",
+      "sha256": "b046db6ca1cc21a83ba61e2cd6b85aef4b50f85f59877c0165f1feff4ad54c77",
+      "size_bytes": 2583
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Evidence/NamedSchemaProcessChecks.json",
+      "sha256": "44f9fe36d4617c394aee0d5c024647545a4e1d913c3ebf332cadea9969de5a9d",
+      "size_bytes": 10586
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Evidence/ProcessChecks.json",
+      "sha256": "78605199072e370081296a66a120a3bb1038feefd69d25c74ff01ee66b59755f",
+      "size_bytes": 5319
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Evidence/Report.json",
+      "sha256": "77a1c8c856c3b1548b8ca226950c6eceac08b3f2306840ee7b9c7bdfb2fe5c59",
+      "size_bytes": 6724
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Evidence/ScaleBodyBaseline.json",
+      "sha256": "f6103432caf2804b41a079b86fd9221027253982e83a86c3c575bc5a5583bc72",
+      "size_bytes": 77141
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Evidence/ScaleBodyEditScaleFactor.json",
+      "sha256": "65e895dbbc383c6b79859d04c81aec68d12ec3335f04ce647bc3319926a12ea8",
+      "size_bytes": 77199
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Evidence/SchemaCandidateProof.json",
+      "sha256": "091af7beeecbdc7ce26bd47362aab28df57e3f20c308ceeed3dfaa536a06c2f3",
+      "size_bytes": 25463
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Evidence/SchemaFrozenProof.json",
+      "sha256": "aae7ae344275858c30941050962337bb6dda2dd69e391f1efe0f8b27fd24a700",
+      "size_bytes": 25110
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/NativeTruth.json",
+      "sha256": "17a0dbfd4cdabd564e1d52d53dfa83a5dd2b1c2c7b8361fc1a5c0df2bafd7c93",
+      "size_bytes": 9061
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/README.md",
+      "sha256": "41bb02dc7696341934db77ada31d2b4d7596e8440650d44b335c7551d21a31ea",
+      "size_bytes": 7551
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/SchemaCandidate.json",
+      "sha256": "5ab85e259dbd9d76476ff536c2dbd2cb7c22d8fe2d54d2ad69165cd4a4976c60",
+      "size_bytes": 2013
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/SchemaFreeze.json",
+      "sha256": "0e574e741396918a6b7807f714e896d5e1909b4ec5b1974ac4eae9eaf670b45c",
+      "size_bytes": 818
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/SchemaInputs.json",
+      "sha256": "493e92e4ac8992fa3ccb141cebabfd1ae6563340aad7656c1ad7d655fcac1bc9",
+      "size_bytes": 1666
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/SchemaNativeTruth.json",
+      "sha256": "eb31c8022ac682d417a9f5b7c54a254281ed4f71dcbdbafd3022a681424be004",
+      "size_bytes": 43001
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/SchemaRejectedCandidate.json",
+      "sha256": "702f53feb509e4a745250f21abd59aaa229cc46b20fc06db73886e958bedfe05",
+      "size_bytes": 2013
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/VerifySchema.py",
+      "sha256": "ec564aa651ee2444c9c1b89da2fef49b85f6b669e25a57abe78cf7797cf0c7aa",
+      "size_bytes": 8626
+    },
+    {
+      "path": "src/convert/Formats/Fusion/DocumentCodec/Vocabulary/SavedScaleClasses.json",
+      "sha256": "5ab85e259dbd9d76476ff536c2dbd2cb7c22d8fe2d54d2ad69165cd4a4976c60",
+      "size_bytes": 2013
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Graph/BuildGraph.py",
+      "sha256": "283e53d30eb9d3fdfed055f15c57e9921cd5c54840b3ba29e3705f5751853616",
+      "size_bytes": 3229
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Graph/CheckSavedScale.py",
+      "sha256": "31cdbc9400f83d3d4b597e0cadcbd9e945596e44fd29f48f784cda24aa3d105d",
+      "size_bytes": 1145
+    },
+    {
+      "path": "src/convert/adapters/Fusion/Native/Graph/ReadNames.py",
+      "sha256": "aa3fe54107d0ddebf9d5102d93eeb07c19db99aab27e363f82c1b74ae79e4a8a",
+      "size_bytes": 2458
+    },
+    {
+      "path": "tests/Convert/Formats/FusionCodec/Entities/ScaleInputsCases.py",
+      "sha256": "f72b276d5e3ca520fbaa612fdb6aceed49462f2f296e445fa757e11692b44414",
+      "size_bytes": 1682
+    },
+    {
+      "path": "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py",
+      "sha256": "1cc00aaefd2846960e0971fe948df4849016011793ec20a60a3cd6af63497a60",
+      "size_bytes": 4845
+    }
+  ]
+}
