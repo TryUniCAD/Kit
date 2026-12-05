@@ -1,5 +1,4 @@
-import ctypes
-from ctypes import wintypes
+from ctypes import POINTER, Structure, WinError, byref, c_int, c_size_t, c_void_p, get_last_error, sizeof, wintypes
 import os
 import secrets
 import subprocess
@@ -14,15 +13,15 @@ import win32process
 from WindowsApi import KERNEL, create_suspended
 
 
-KERNEL.GetQueuedCompletionStatus.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD),
-    ctypes.POINTER(ctypes.c_size_t), ctypes.POINTER(ctypes.c_void_p), wintypes.DWORD]
+KERNEL.GetQueuedCompletionStatus.argtypes = [wintypes.HANDLE, POINTER(wintypes.DWORD),
+    POINTER(c_size_t), POINTER(c_void_p), wintypes.DWORD]
 KERNEL.GetQueuedCompletionStatus.restype = wintypes.BOOL
-KERNEL.SetInformationJobObject.argtypes = [wintypes.HANDLE,ctypes.c_int,ctypes.c_void_p,wintypes.DWORD]
+KERNEL.SetInformationJobObject.argtypes = [wintypes.HANDLE,c_int,c_void_p,wintypes.DWORD]
 KERNEL.SetInformationJobObject.restype = wintypes.BOOL
 
 
-class MemoryCompletion(ctypes.Structure):
-    _fields_=[('key',ctypes.c_void_p),('port',wintypes.HANDLE)]
+class MemoryCompletion(Structure):
+    _fields_=[('key',c_void_p),('port',wintypes.HANDLE)]
 
 
 class DesktopProcess:
@@ -51,8 +50,8 @@ class DesktopProcess:
                 self.memory_port = win32file.CreateIoCompletionPort(win32file.INVALID_HANDLE_VALUE, None, 0, 1)
                 completion=MemoryCompletion(1,int(self.memory_port))
                 if not KERNEL.SetInformationJobObject(int(self.job),win32job.JobObjectAssociateCompletionPortInformation,
-                    ctypes.byref(completion),ctypes.sizeof(completion)):
-                    raise ctypes.WinError(ctypes.get_last_error())
+                    byref(completion),sizeof(completion)):
+                    raise WinError(get_last_error())
             win32job.SetInformationJobObject(self.job, win32job.JobObjectExtendedLimitInformation, limits)
             if commit_limit_bytes is not None:
                 applied=win32job.QueryInformationJobObject(self.job,win32job.JobObjectExtendedLimitInformation)
@@ -107,9 +106,9 @@ class DesktopProcess:
     def memory_limit_hit(self):
         if self.memory_port is not None:
             while True:
-                message, key, pid = wintypes.DWORD(), ctypes.c_size_t(), ctypes.c_void_p()
-                ok=KERNEL.GetQueuedCompletionStatus(int(self.memory_port),ctypes.byref(message),ctypes.byref(key),ctypes.byref(pid),0)
-                error=ctypes.get_last_error() if not ok else 0
+                message, key, pid = wintypes.DWORD(), c_size_t(), c_void_p()
+                ok=KERNEL.GetQueuedCompletionStatus(int(self.memory_port),byref(message),byref(key),byref(pid),0)
+                error=get_last_error() if not ok else 0
                 if error == 258:
                     break
                 if error:

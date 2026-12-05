@@ -1,0 +1,6 @@
+{
+  "exit_code": 2,
+  "stderr": "usage: RunEnumChecks.py [-h] [--output OUTPUT]\nRunEnumChecks.py: error: output must be unused; choose an external --output path\n",
+  "existing_receipt_sha256": "5eb651ada9947d3275de5df6a75c9ec23a8281f5d85d24fe8295ab5e8efb9eba",
+  "existing_receipt_unchanged": true
+}
