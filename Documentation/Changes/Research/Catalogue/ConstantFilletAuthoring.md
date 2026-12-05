@@ -59,3 +59,12 @@ No native application was run for this conflict repair.
 Current-head CI, configured approval, and merge-queue acceptance remain required.
 
 The [validation follow-up](FilletValidationContracts.md) preserves finite exact-value identity and required native interface conversions after C# findings.
+
+## Continuous programme base integration
+
+After PR #468 merged, the queue could not combine fillet head `1629a6cb6842ad839846efa874604d310229a3bb` with main `6640bfcaf8c7f70333c3d3a7a0a31a376d1baf89`.
+Only the generated planning manifest conflicted, at the backlog and automation-register source hashes.
+The source registers and CLI guide merged automatically; both task histories and the fillet's independent delivery remain intact.
+Planning outputs are regenerated from the combined sources rather than selecting either branch's old hashes.
+The preceding head passed its current-head checks, C# analysis with zero findings, and configured approval; that evidence does not substitute for fresh review, CI, or queue acceptance on this integrated head.
+No native application or unit test ran for this integration.

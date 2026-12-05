@@ -107,3 +107,23 @@ An already-running managed Python scan subsequently failed while uploading to th
 The aggregate adapter explicitly copies the Actions context repository getter when adapting the event name. A spread-only copy lost owner/repository identity and issued a malformed policy request, conservatively retaining full analysis. The repair preserves complete accepted-policy classification and every workflow-integrity and findings gate. See [the context getter gotcha](../../Gotchas/Ci/Queue/ActionsContextRepositoryGetter.md).
 
 The trusted C#/Java configuration retains both full suites through exact query-pack versions. [The C# unknown-type query repair](CsharpUnknownTypeQueries.md) records the seven scanner false positives found in PR499, required COM casts, immutable trusted rollout and pending revised scan evidence.
+
+After an accepted policy or query-pack repair lands, rerun the complete PR CodeQL workflow. A failed-job retry retains the successful selector’s previous immutable policy digest. [The cached-policy retry gotcha](../../Gotchas/Ci/Queue/CachedCodeqlPolicyOnRetry.md) records the observed PR499 attempt and required fresh-selector evidence.
+
+## Planning history preservation
+
+The PR #468 base integration grew `Documentation/Planning/Links.json` to 160,024 bytes.
+That exceeded the unchanged 160,000-byte complete-source limit in the reviewer process.
+The canonical blocker now links this source for historical observations and retains its unfinished verification and project-access requirements.
+The exact preceding value for task `DecodingPrCodeql` is preserved below.
+
+```json
+{
+  "Id": "DecodingPrCodeql",
+  "Blocker": "PR467 and child514 are merged; accepted main32d8c3821b75b0e9fafede72fca0f4ab6b4b735e contains replacement enforcement. All five analyses and five native uploads, PR CodeQL result and CI Agg passed for0f3038749f914fb4d9d446c1e364abf505513b73; managed setup readback is not-configured after authorized activation. PR466 merged into main as179d35c4111fa27165e63144b8d0612d97cccef6 after current-head approval and complete native queue acceptance. The accepted C#1.9.2 query repair awaits whole-workflow PR499 verification; failed-job retries retained the old successful selector output. Native project sync unavailable without read:project"
+}
+```
+
+The [failed process check](https://github.com/TryUniCAD/Kit/actions/runs/47554569849/job/145781736154) recorded 74 passes and one incomplete-input failure.
+Source limits, review budgets, generator behavior, task ownership, dependencies, scope links, and assertions remain unchanged.
+Current-head reviewer process compatibility still requires a successful remote execution.

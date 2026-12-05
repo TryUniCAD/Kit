@@ -7,16 +7,22 @@
 # to you under it immediately and permanently.
 
 from StoreRead import read_store
+from SolidworksCatalogueChunk import claim_jobs
 
 
 # application restart waits must not trigger the offline supervisor idle cutoff
 def HasNativeWork(StorePath):
+    Allowed = claim_jobs(StorePath)
+    Membership = (
+        "" if Allowed is None else " AND j.id IN (SELECT value FROM json_each(?)) "
+    )
     with read_store(StorePath / "ledger.sqlite3", None, (4,), timeout=0.1) as Database:
         PairTable = Database.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='fusion_restart_pairs'"
         ).fetchone()
         if (
-            PairTable
+            Allowed is None
+            and PairTable
             and Database.execute(
                 "SELECT 1 FROM fusion_restart_pairs p JOIN jobs b ON b.id=p.phase_b "
                 "WHERE p.a_receipt IS NOT NULL AND p.final_evidence IS NULL "
@@ -29,7 +35,8 @@ def HasNativeWork(StorePath):
                 "SELECT 1 FROM jobs j JOIN job_resources r ON r.job_id=j.id "
                 "JOIN resources a ON a.name=r.resource "
                 "WHERE j.state IN ('queued','running','waiting_application','waiting_evidence') "
-                "AND a.available=1 LIMIT 1"
+                "AND a.available=1 " + Membership + " LIMIT 1",
+                () if Allowed is None else (Allowed,),
             ).fetchone()
             is not None
         )

@@ -22,6 +22,7 @@ from Ledger import Ledger
 from Pilot.PilotFiles import WriteRecord
 from Records import digest, label, read_record
 from Sessions import write_private
+from SolidworksCatalogueChunk import prepare_gate, read_gate
 
 
 # prepared authoring jobs survive pauses without changing their native sample identities
@@ -47,6 +48,11 @@ def RunAuthorBatch(
     if Directory.is_relative_to(SourceRoot):
         raise ValueError("use an authoring run directory outside the source checkout")
     PlanValue = BuildAuthorPlan(Catalogues, Revision, CasePath, ModeValue, GridValue)
+    _, ChunkGate = read_gate(Directory / "Store")
+    if ChunkGate is not None and "solidworks_batch_size" in PlanValue:
+        PlanValue["solidworks_batch_size"] = min(
+            PlanValue["solidworks_batch_size"], ChunkGate["case_limit"]
+        )
     if (
         HostPath is not None
         and read_record(HostPath).get("verification_mode", "document_reopen")
@@ -166,6 +172,7 @@ def FinishAuthor(
             SubmitFusion(Directory, PlanValue, (Path(Native[0]), Native[1], Native[2]))
         )
     write_private(Directory / "AuthoringSubmissions.json", {"submissions": Submissions})
+    prepare_gate(Directory / "Store", Submissions)
     if NativeReady:
         with Ledger(Directory / "Store") as StateValue:
             for Resource in RunValue["resources"].values():
