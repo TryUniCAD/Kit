@@ -8,6 +8,7 @@ from os import environ as ProcessEnv, pathsep as PathSep
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import argv as Arguments, executable as PythonBinary, platform as HostPlatform
+from tempfile import TemporaryDirectory
 from threading import Event as CancelEvent
 from typing import cast as CastValue
 
@@ -77,7 +78,7 @@ def RunContention(
         Owner.result(timeout=25)
 
 
-# the real monitor and child lifetimes remain isolated to the supplied directory
+# the real monitor and child lifetimes share an internally allocated directory
 def RunProbe(RootPath: FilePath, ModeValue: str) -> None:
     Catalogue = ImportModule("CaptureTools.Catalogue.SolidWorks.CatalogueCapacity")
     Runtime = CastValue(
@@ -94,14 +95,13 @@ def RunProbe(RootPath: FilePath, ModeValue: str) -> None:
 # both native admission refusal paths are exercised through disposable kernel processes
 @MarkTests.skipif(HostPlatform != "win32", reason="Windows process admission")
 @MarkTests.parametrize("ModeValue", ("Scoped", "Fence"))
-def CheckBroker(TmpPath: FilePath, ModeValue: str) -> None:
+def CheckBroker(ModeValue: str) -> None:
     RepoRoot = FilePath(__file__).resolve().parents[3]
     Process = RunProcess(
         [
             PythonBinary,
             "-B",
             str(FilePath(__file__).resolve()),
-            str(TmpPath),
             ModeValue,
         ],
         cwd=RepoRoot,
@@ -120,4 +120,7 @@ def CheckBroker(TmpPath: FilePath, ModeValue: str) -> None:
 
 
 if __name__ == "__main__":
-    RunProbe(FilePath(Arguments[1]), Arguments[2])
+    with TemporaryDirectory(prefix="KitNativeAdmission") as Temporary:
+        RunProbe(
+            FilePath(Temporary), {"Scoped": "Scoped", "Fence": "Fence"}[Arguments[1]]
+        )
