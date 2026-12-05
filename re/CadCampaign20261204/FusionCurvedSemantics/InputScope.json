@@ -1,0 +1,377 @@
+{
+  "schema": 1,
+  "scope": "seven selected Z-axial curved archive geometries; no full feature acceptance",
+  "inputs": [
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "native_observation": {
+        "archive_sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+        "recipe": "hole-simple",
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 7858.628330588,
+        "native_final_center_mm": [
+          20.179893569,
+          10.0,
+          4.955026608
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
+        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 14,
+            "faces": 8,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 7858.628330588
+          }
+        ]
+      },
+      "native_surface_area_mm2": 2894.2477796076937
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "native_observation": {
+        "archive_sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+        "recipe": "hole-simple",
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 7748.672587713,
+        "native_final_center_mm": [
+          20.324348989,
+          10.0,
+          4.918912753
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 14,
+            "faces": 8,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 7748.672587713
+          }
+        ]
+      },
+      "native_surface_area_mm2": 2925.6637061435918
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "native_observation": {
+        "archive_sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+        "recipe": "hole-simple",
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 7851.559747118,
+        "native_final_center_mm": [
+          20.189058299,
+          10.0,
+          4.955098654
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 14,
+            "faces": 8,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 7851.559747118
+          }
+        ]
+      },
+      "native_surface_area_mm2": 2898.9601685880784
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularBaseline.f3d",
+      "sha256": "878cb7bda5c81ec213d58975e20d4b9064d0282207a3a88467de21214f480de5",
+      "native_observation": {
+        "archive_sha256": "878cb7bda5c81ec213d58975e20d4b9064d0282207a3a88467de21214f480de5",
+        "recipe": "pattern-circular",
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 2638.937829016,
+        "native_final_center_mm": [
+          0.0,
+          -0.0,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            -10.0,
+            -10.0,
+            0.0
+          ],
+          [
+            10.0,
+            10.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "0f3beae5ae4f2c0f64f301736b2c8aba19eec1e943c4cbed986b6d25fe9adb42",
+        "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                -10.0,
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                10.0,
+                10.0
+              ]
+            ],
+            "edges": 10,
+            "faces": 7,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 2638.937829016
+          }
+        ]
+      },
+      "native_surface_area_mm2": 1658.7609210954106
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularEditCount.f3d",
+      "sha256": "f3415115c06b3e85417739b4af4286ce4bb7d81081835c41a342bc19c1423c8f",
+      "native_observation": {
+        "archive_sha256": "f3415115c06b3e85417739b4af4286ce4bb7d81081835c41a342bc19c1423c8f",
+        "recipe": "pattern-circular",
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 2764.601535159,
+        "native_final_center_mm": [
+          0.0,
+          -0.0,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            -10.0,
+            -10.0,
+            0.0
+          ],
+          [
+            10.0,
+            10.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+        "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                -10.0,
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                10.0,
+                10.0
+              ]
+            ],
+            "edges": 8,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 2764.601535159
+          }
+        ]
+      },
+      "native_surface_area_mm2": 1558.2299561805376
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+      "native_observation": {
+        "archive_sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+        "recipe": "pattern-linear",
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 8282.743338823,
+        "native_final_center_mm": [
+          19.743976729,
+          10.0,
+          5.256023271
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            15.0
+          ]
+        ],
+        "source_report_sha256": "62a5d78194552426d927c4d82d8dc79c5da477e685b35453080c3c8d1c017a44",
+        "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                15.0
+              ]
+            ],
+            "edges": 16,
+            "faces": 10,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 12,
+            "volume_mm3": 8282.743338823
+          }
+        ]
+      },
+      "native_surface_area_mm2": 2988.4955592153874
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+      "native_observation": {
+        "archive_sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+        "recipe": "pattern-linear",
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 8424.115008235,
+        "native_final_center_mm": [
+          20.0,
+          10.0,
+          5.377590116
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            15.0
+          ]
+        ],
+        "source_report_sha256": "52d9e7117404e23fc0439099b2a9910c3039834253741cb19c663b5190ae087f",
+        "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                15.0
+              ]
+            ],
+            "edges": 18,
+            "faces": 12,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 14,
+            "volume_mm3": 8424.115008235
+          }
+        ]
+      },
+      "native_surface_area_mm2": 3082.7433388230816
+    }
+  ]
+}

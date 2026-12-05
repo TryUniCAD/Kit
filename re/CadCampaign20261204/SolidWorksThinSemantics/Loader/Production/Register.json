@@ -1,0 +1,37 @@
+{
+  "Id": "CadCampaign20261204SolidWorksThinSourceGrammar",
+  "Parent": "CadCampaign20261204SolidWorksThinLoader",
+  "Owner": "jdharcourt",
+  "Agent": "OpenAI Codex /root/sw_profile_region",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-decoding-campaign-20261204-1144",
+  "Status": "InProgress",
+  "Stage": "bounded source grammar implemented and offline verified; root review and delivery pending",
+  "Scope": [
+    "sw:family:extrude:extrude-thin"
+  ],
+  "Dependencies": [
+    "CadCampaign20261204SolidWorksThinLoader",
+    "matching binary2201734e and sealed40 discovery archives"
+  ],
+  "NativeResource": "none; existing private captures only",
+  "DeliveryPR": null,
+  "ReaderBaseRevision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "SourcePins": "ReaderPins.json",
+  "SourceReadEvidence": "Evidence/SourceRead.json",
+  "OfflineGraphs": 40,
+  "NativeCorrelationsRetained": 760,
+  "FullyDecodedFeatures": 0,
+  "ProductionThinIntentQualification": false,
+  "NativeOutputAcceptance": "not_established",
+  "Unfinished": [
+    "remote access to original private corpus for CI",
+    "neutral thin intent and faithful open profile projection",
+    "semantic design body linkage",
+    "second control activity and independent edits",
+    "unclassified ancillary semantics and heldouts",
+    "native conversion acceptance"
+  ],
+  "NextStageContract": "../ProductionContract.md",
+  "Handoff": "root owns central register/project synchronization, current revision acceptance, commit and PR; no native jobs or writer changes"
+}

@@ -1,0 +1,26 @@
+{
+  "observed_date": "2026-12-04",
+  "binding_status": "implemented; native execution unverified",
+  "wire_grammar_confidence": "not found",
+  "declarations": "FusionPlannerCatalog2706.1.17 API inventory, source hash in catalog manifest",
+  "official_docs": [
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/HoleFeatureInput_setPositionByPoint.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_HoleFeatureInput_tipAngle.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_ChamferEdgeSets_addTwoDistancesChamferEdgeSet.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_TwoDistancesChamferEdgeSet.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_RectangularPatternFeatures_createInput.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_CircularPatternFeatures_createInput.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_MirrorFeatures_createInput.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_ScaleFeatures_createInput.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_MoveFeatureInput_defineAsTranslateXYZ.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_MoveFeatures_createInput2.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_OffsetFacesFeature.htm",
+    "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_OffsetFacesFeatures_add.htm"
+  ],
+  "remaining": [
+    "licensed native API execution of each binding",
+    "same-family independent holdouts",
+    "root decoder/semantic qualification",
+    "all CAD criteria"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "original_raw_receipt_sha256": "5b635d249b70b42fdb1737034b7dfc2d42216a3c1e554ed829f45c2ec0817375",
+  "published_lf_receipt_sha256": "db659371409591a51a0c17c7a11685a863168af47e4a2fafd4c7932d6856329e",
+  "change": "CRLF to LF only; parsed JSON identical",
+  "original_receipt_custody": "private /private/tmp/KitHoleGetterNative20261204/HoleGetterReceipt.json",
+  "raw_report_sha256": "852efd843cd4b8d5e189660fefafcec048fef6e4935c0602bebe2255c3463a66",
+  "raw_report_unchanged": true,
+  "original_correlation": "OriginalGetterCorrelation.json",
+  "boundary": "Only JSON receipt line endings changed; no CAD, vendor bytes, native observations or source semantics changed"
+}

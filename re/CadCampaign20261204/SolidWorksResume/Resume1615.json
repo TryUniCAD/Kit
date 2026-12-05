@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-04T16:17:33.915169+00:00",
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "desktop_task": "KitCadCampaignC002-Resume161541",
+  "mutex_free_at_dispatch": true,
+  "dispatch_started_utc": "2026-12-04T16:15:56.905676+00:00",
+  "supported_resume": true,
+  "prior_attempts_preserved": true,
+  "observed_active_workers": 1,
+  "observed_queued_capture_batches": 2,
+  "decode_jobs_waiting_evidence": 55,
+  "completed_features": 0,
+  "status": "running; actual native worker progress observed; capture results pending",
+  "last_observed_at": "2026-12-04T16:20:42.737652+00:00",
+  "observed_native_saves": 40,
+  "phase": "second active; first exited cleanly",
+  "native_verification_complete": false
+}

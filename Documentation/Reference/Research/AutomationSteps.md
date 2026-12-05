@@ -12,6 +12,10 @@ The programme stopped as `blocked` without an empty third native chunk.
 The [run record](../../../re/automation/Acceptance/SolidworksCatalogue20261204/FreshRun.json) preserves revision-bound receipt and report digests.
 The [change entry](../../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) states the remaining acceptance limits.
 The observation does not close A04c or native conversion acceptance.
+Conflict maintenance: T3 Code Codex /root on `fix/pr468-conflicts-20261205` integrates base
+`43175c80b7f2fe2c846f7b23a253607ecaaea519` into head `ca46f2a938fa9f62cb747be87ba2b544798dcebb`.
+Only generated planning outputs conflicted; source behavior and existing ownership are preserved.
+Native project synchronization remains unavailable without `read:project`; no native acceptance was rerun.
 
 Task `A08c-SolidWorksVerifyDispatch` is active and owned by the reader
 verification swarm on `codex/solidworks-native-com-accessors`.
@@ -1668,7 +1672,7 @@ Use `--record-recovery` on the original campaign to retain the evidence needed f
 ## A08-CATALOGUE-DESKTOP-BATCHING
 
 Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
-Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
+Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Conflict maintenance owner: T3 Code Codex /root on `fix/pr474-conflicts-20261205`, integrating parent `b181a90394c8e73e124e8c7ae34ae5d25e7fd02f`; generated sources reconciled and cancellation propagation repaired. Native project synchronization remains unavailable without `read:project`. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
 
 ## A08-CATALOGUE-PHASE-COORDINATION
 

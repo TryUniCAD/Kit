@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "CadCampaign20261204/ProfileRegions",
+  "scope": "Read-only collector instrumentation; unchanged profile verifier",
+  "source_files": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs": "218bb0781975a1f59c31d7e5498f5f545235d4da605779b8d9e0a3557be7ca5b",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileRegionRead.cs": "eac09eab8d2cbc26c05bae70003399d7efc2e8feef577a81d7ccfaaeb24e7fe9"
+  },
+  "automatic_inventory": "re/automation/InferenceGrid/Authoring/NativeSources.py:SolidSourceSet recursively includes Catalogue/SolidWorks; no static roster edit required",
+  "automatic_compilation": "RunSolidWorks.ps1 and Reference/RunReference.ps1 compile Programs/**/*.cs",
+  "native_compilation": "pending actual-PC root execution",
+  "native_execution": "pending exclusive root execution",
+  "newly_accepted_cases": 0,
+  "fully_decoded_features": 0,
+  "shared_collector": "SolidWorksCapture.cs unchanged; ProgramMeasure owns diagnostic injection to preserve older source compile sets"
+}
