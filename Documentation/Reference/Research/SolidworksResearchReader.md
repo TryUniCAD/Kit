@@ -163,3 +163,10 @@ Rendered usability and full language conformance remain unverified.
 - [Parallel sessions](ParallelSessions.md)
 
 Unresolved equation and inch-dimension markers block public and direct interchange writes even after the source format is relabeled. See [retained semantic markers](../../Changes/Research/Qualification/ReidentifiedWriteMarkers.md).
+
+### Absent chamfer termination metadata
+
+The reader omits an inapplicable `end_condition` attribute when a chamfer has no termination code.
+It retains raw null termination metadata, required termination gaps in other families and every actual unsupported code.
+The [bounded repair](../../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records real SDK/archive controls.
+This removes a manufactured diagnostic and establishes no new chamfer semantics, native writing or conversion acceptance.

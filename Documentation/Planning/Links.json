@@ -2564,6 +2564,25 @@
       "Blocker": "Current-head CI/configured approval remain required; native/portable semantics and merge-group acceptance remain open",
       "Verification": "12 planning checks; installed CLI28.3657s; strict old-source refusal; controller178.1993s preserves5archives/290issues and original hashes/nondecode counts, no native jobs",
       "Evidence": "re/acceptance/FinalProgrammeCandidate20261205/ProcessProof.json"
+    },
+    {
+      "Id": "A08-DecoderRootCauses",
+      "Name": "Repair fabricated chamfer termination metadata",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/resume_cache",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08-FinalProgrammeCandidate"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/catalogue-decoder-root-causes",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/497",
+      "Exit": "Authenticated SDK archive controls, genuine unknown preservation, shared-suite process coverage and current-head CI/configured approval",
+      "Blocker": "Publication gates pending; all broader semantics and portable acceptance remain unresolved",
+      "Verification": "38 real archives:16 metadata repairs/22 identical controls; shared suite1passed63.57s; three original stores unchanged; no native jobs",
+      "Evidence": "re/acceptance/CatalogueDecoderRootCauses/SharedSuiteProof.json"
     }
   ],
   "Dependencies": {

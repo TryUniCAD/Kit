@@ -1760,7 +1760,6 @@ Status: active. Owner: Codex catalogue phase-coordination agent on `codex/catalo
 
 Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md).
 
-
 ### A08-ProgrammeRecoveryComposition
 
 Owner: Codex failure-cache integration worker on `codex/programme-cache-delivery`.
@@ -1786,7 +1785,6 @@ Delivery: [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493, 
 Exit: clean source-bound composition, unchanged shared recovery behavior, compiler/selector boundary proof, exact four-case input and host pins, controlled edit/fresh reopen/readback evidence and current-revision CI/configured review. Discovery promotion and broader CAD acceptance remain unfinished.
 [Composition entry](../../Changes/Research/Catalogue/FilletQualificationComposition.md).
 
-
 ## A08-FinalProgrammeCandidate
 
 Owner: Stephen316; Codex /root/resume_cache on `codex/programme-final-runtime`.
@@ -1798,3 +1796,14 @@ Exit: clean explicitly rooted installed CLI source, planning/holdout safety, str
 Evidence: executed source `4c227cb0796aa022902766aead8187e03cbe72da`; installed CLI28.3657s; twelve planning checks53.14s; full controller proof178.1993s retains five archives/290 unresolved issues and original hashes/nondecode counts.
 Historical45/427, D trial source and old plans remain immutable. No settled62 cases repeat, promotion or native/conversion acceptance is claimed.
 [Change entry](../../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md).
+
+## A08-DecoderRootCauses
+
+Owner: Stephen316; Codex /root/resume_cache on `codex/catalogue-decoder-root-causes`.
+Status: final conservative shared-boundary proof passed; publication gates active.
+Scope: preserved catalogue root-cause census and removal of manufactured absent termination metadata for chamfer operations only.
+Dependencies: approved PR496 `024a053702ec3cbeb8a2f10a6baa28fef8f81148`, existing research pipeline, immutable accepted native source evidence and coordination with active PR476.
+Delivery: [PR497](https://github.com/TryUniCAD/Kit/pull/497).
+Exit: actual SDK/archive before-after controls, genuine unknown-code and required extrusion evidence preserved, all other unresolved findings retained, complete-suite process coverage, current-head CI/configured approval.
+No native oracle is used. Historical source roots, plans, stores and captures remain immutable. Broader source semantics and conversion acceptance remain unfinished.
+Evidence: 606-archive census; 38 authenticated SDK controls, 16 bounded repairs and 22 identical controls; shared suite passed in 63.57 pytest-reported seconds on `2653059c3939d03c0bc05d89f06f26617592a7bc`. All other findings and original store hashes are retained.
