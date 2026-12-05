@@ -1813,3 +1813,5 @@ The current delivery revision must pass applicable CI and configured review.
 See the [change entry](../../Changes/Research/Readers/Catalogue/CatalogueCodexGapReplay.md) and [project claim](https://github.com/orgs/TryUniCAD/projects/1).
 
 Codex owns the unattended follow-up on `codex/solidworks-auto-repair`, dependent on PR #522. Its exit requires a standing host profile to admit the old saved cases before a new native chunk, preserve authorized calls on resume and qualify proposed changes in the pinned Linux runtime. See [unattended catalogue repair](../../Changes/Research/Readers/Catalogue/UnattendedCatalogueRepairs.md).
+
+Codex owns the [saved failure comparisons](../../Changes/Research/Readers/Catalogue/SavedFailureComparisons.md) follow-up on `codex/solidworks-failure-details`, dependent on [PR #524](https://github.com/TryUniCAD/Kit/pull/524). Its exit requires exact saved expectations, actuals, recorded provider routing, and replay evidence for the same field.

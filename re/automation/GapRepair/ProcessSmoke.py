@@ -1,10 +1,12 @@
+from copy import deepcopy
 import json
+from math import isclose
 from pathlib import Path
 
 from CatalogueReplay import sha256
 from CodecPatch import snapshot
 from CodecPromotion.Qualification import run_probe
-from GapRepair.Groups import findings
+from GapRepair.Groups import findings, public_finding
 from GapRepair.Offline import compare
 from ReaderEvidence import reader_evidence
 
@@ -35,6 +37,8 @@ def saved_fixture(root, work):
     raw = (fixture / sample.name).read_bytes()
     report_name = sample.with_suffix(".json").name
     captured = (fixture / report_name).read_bytes()
+    if manifest[report_name]["sha256"] != sha256(captured) and b"\r" not in captured:
+        captured = captured.replace(b"\n", b"\r\n")
     for name, data in ((sample.name, raw), (report_name, captured)):
         if manifest[name] != {"sha256": sha256(data), "bytes": len(data)}:
             raise ValueError(f"saved-edit fixture changed: {name}")
@@ -78,12 +82,36 @@ def exercise_saved_reader(root, work, image, base):
     )
     repaired = compare(key, before, baseline, candidate, evidence)
     unfixed = compare(key, before, baseline, baseline, evidence)
+    fixed_depth, = repaired["comparisons"]
+    wrong_depth, = unfixed["comparisons"]
+    expected = fixed_depth["before"]["expected"]["value"]
+    moved = deepcopy(candidate)
+    position = int(fixed_depth["path"].split("/")[3])
+    steps = moved["feature_timeline"]["$tuple"]
+    alternate = position - 1 if position > 0 else position + 1
+    steps[position], steps[alternate] = steps[alternate], steps[position]
+    moved_result = compare(key, before, baseline, moved, evidence)
+    moved_depth, = moved_result["comparisons"]
+    rule, _ = findings(before, baseline)[key]
+    request = public_finding(rule, {"local": [{"file": sample.name, "failures": [fixed_depth["before"]]}]})
+    example, = request["failures"]["examples"]
     if (
         repaired["target_after"] != 0
         or repaired["independent_target_match"] is not True
         or repaired["matched_offline"] is not True
         or unfixed["target_after"] != 1
         or unfixed["matched_offline"] is not False
+        or fixed_depth["path"] != wrong_depth["path"]
+        or fixed_depth["before"]["expected"]["unit"] != "mm"
+        or not isclose(fixed_depth["before"]["actual"]["value"], expected + 1.0, abs_tol=1e-10)
+        or not isclose(fixed_depth["after"]["actual"]["value"], expected, abs_tol=1e-10)
+        or wrong_depth["after"]["actual"] != fixed_depth["before"]["actual"]
+        or moved_result["matched_offline"]
+        or moved_depth["after"]["expected"] != fixed_depth["before"]["expected"]
+        or moved_depth["after"]["comparison"]["status"] != "different_source_feature"
+        or example["expected"] != fixed_depth["before"]["expected"]
+        or example["actual"] != fixed_depth["before"]["actual"]
+        or sample.name in json.dumps(request)
         or sha256(sample.read_bytes()) != evidence["source_sha256"]
     ):
         raise RuntimeError("offline SOLIDWORKS replay did not distinguish the wrong depth from observed depth")

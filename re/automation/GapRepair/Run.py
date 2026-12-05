@@ -13,6 +13,8 @@ from CodexAdvice.AdviceOptions import AdviceOptions
 from CodexAdvice.ProviderEnv import provider_env
 from GapRepair.Groups import collect, public_finding
 from GapRepair.Offline import verify_group
+from GapRepair.FailureReport import publish_failures
+from GapRepair.Routing import routes
 from InferenceInputs import parse_metadata, read_file
 from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
 from Sessions import write_private
@@ -25,8 +27,10 @@ def read_profile(path):
 
 
 def validate_profile(profile):
-    if set(profile) != {"image", "modules", "guidance", "max_calls"}:
+    if set(profile) - {"share_failure_evidence"} != {"image", "modules", "guidance", "max_calls"}:
         raise ValueError("repair profile requires image, modules, guidance and max_calls")
+    if type(profile.get("share_failure_evidence", False)) is not bool:
+        raise ValueError("share_failure_evidence must be a boolean")
     if not isinstance(profile["image"], str) or not re.fullmatch(r"(?:auto|sha256:[0-9a-f]{64})", profile["image"]):
         raise ValueError("use auto or a pinned local qualification image ID")
     modules = profile["modules"]
@@ -58,10 +62,10 @@ def approved_sources(root, base, profile):
     return originals
 
 
-def candidate(originals, group, profile, folder):
-    options = AdviceOptions("codex", "login", "gpt-6.2-sol", 1)
-    answer = propose(public_finding(group["rule"], group["cases"]), profile["guidance"], originals,
-                     environment=provider_env(options))
+def candidate(originals, finding, profile, folder, model, effort):
+    options = AdviceOptions("codex", "login", model, 1)
+    answer = propose(finding, profile["guidance"], originals, environment=provider_env(options),
+                     model=model, effort=effort)
     if answer == originals:
         return {"status": "needs_evidence"}
     sources = replacements(answer, originals)
@@ -124,6 +128,8 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 "native_only_record": 4, "retained_bytes_are_not_portable_semantics": 5}
     ordered = sorted(groups.items(), key=lambda item: (
         priority.get(item[1]["rule"]["reason"], 3), -len(item[1]["cases"]), item[0]))
+    failures = publish_failures(scope / ("Failures-" + report_hash + ".jsonl"), ordered)
+    routing = routes(groups)
     for key, group in ordered:
         if stop():
             raise InterruptedError("repair paused before the next rule")
@@ -159,12 +165,19 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             if runtime_error:
                 counts[key] = runtime_error["status"]
                 continue
+            model, effort = routing[key]
+            basis = ("reader_refusal" if group["rule"]["reason"] == "reader_refusal" else
+                     "multiple_measured_fields_in_one_file" if model == "gpt-6.2-sol" else "routine_rule")
+            finding = public_finding(group["rule"], group["cases"])
+            if not profile.get("share_failure_evidence"):
+                finding.pop("failures", None)
             write_private(request, {"base": base, "rule": key, "catalogue_sha256": report_hash,
-                                    "max_calls": profile["max_calls"]})
+                                    "max_calls": profile["max_calls"], "model": model, "effort": effort,
+                                    "routing_reason": basis, "finding": finding})
             calls += 1
             started = monotonic()
             try:
-                proposal = candidate(originals, group, profile, attempt)
+                proposal = candidate(originals, finding, profile, attempt, model, effort)
             except (OSError, ValueError, SyntaxError, subprocess.SubprocessError) as error:
                 proposal = {"status": "provider_failed", "error": str(error)[:2048]}
             proposal["elapsed_seconds"] = round(monotonic() - started, 3)
@@ -192,7 +205,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             if status not in {"offline_candidate", "needs_evidence", "refuted"}:
                 raise ValueError("unrecognized saved offline replay status")
         counts[key] = status
-    result = {"catalogue_sha256": report_hash, "groups": counts, "reserved_calls": calls,
+    result = {**failures, "catalogue_sha256": report_hash, "groups": counts, "reserved_calls": calls,
               "qualification_image": runtime, "runtime_error": runtime_error,
               "native_acceptance": "not_established",
               "offline_finished": not any(status in {"provider_failed", "provider_unavailable", "offline_runtime_unavailable",

@@ -14,6 +14,10 @@ def Answer() -> None:
     if ProcessEnvironment.get("KIT_GAP_REPAIR_FAIL_PROVIDER"):
         raise SystemExit(4)
     assert Packet["finding"]["cases"] == 2
+    assert Packet["finding"]["failures"]["examples"]
+    assert Packet["finding"]["failures"]["total"] > 0
+    assert Arguments[Arguments.index("--model") + 1] == "gpt-6.1-terra"
+    assert 'model_reasoning_effort="low"' in Arguments
     PathValue = FilePath.cwd() / "Candidate.json"
     assert Arguments[Arguments.index("--output-last-message") + 1] == str(PathValue)
     with PathValue.open("x", encoding="utf-8") as Output:
