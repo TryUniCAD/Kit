@@ -1659,3 +1659,19 @@ Use the [desktop batch command](../../Changes/Research/Encoder/SolidworksDesktop
 Use `--source-cache on` when trials decode identical input bytes in the same campaign. Use `--preparation-schedule streamed` to release each trial after both controls and both writer files are ready. The separate `--native-schedule` option controls editor and fresh-verifier overlap. [Cache measurements](../../Changes/Research/Encoder/Desktop/CampaignSourceDecodeReuse.md) · [Streamed preparation](../../Changes/Research/Encoder/Desktop/StreamedDesktopPreparation.md) · [Native scheduling results](../../Changes/Research/Encoder/Desktop/StaggeredDesktopVerification.md)
 
 Use `--record-recovery` on the original campaign to retain the evidence needed for a selective retry. A closed partial campaign can retry eligible transient failures in a fresh output directory. Each retried trial earns new native observations and both writer receipts. [Retained groups](../../Changes/Research/Encoder/Desktop/RetainedDesktopVerificationGroups.md) · [Retry command](../../Changes/Research/Encoder/Desktop/TargetedDesktopVerificationRetries.md)
+
+## A04-CatalogueNativeEvidence — bound catalogue source observations
+
+Codex `/root/fix_native_evidence_binding` owns the bounded research transport repair on `codex/native-capture-evidence-binding`.
+Status is complete at the bounded evidence-transport scope; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
+Dependencies are the accepted native capture receipt, published report, selected bundle and source hashes.
+The root task owns the desktop oracle; this child performs offline replay only.
+Project item `PVTI_lADOFJcHKs4BtfoKzhOh_zs` records this bounded child with the assigned agent and OpenAI runner.
+Scope: stage the report, bind case and archive identities, expose bounded name/depth comparisons and retain every unproven acceptance requirement.
+The exit requires revision-bound real worker process coverage, fresh capture artifact replay, current PR CI and configured review.
+The [change entry](../../Changes/Research/Readers/Catalogue/CatalogueNativeEvidenceBinding.md) and [evidence record](../../../re/solidworks/CatalogueEvidence/Findings.md) retain the limits.
+B02–B05 and all unsupported native semantics remain open; no production support boundary changes.
+
+The source-fingerprinted replay covers 24 bundles and 223 archives, preserving all discrepancies and qualification gaps.
+Source `e87ffc717d1a39bd720fd67977883f240fa8e178` passed all applicable PR checks and configured approval [6195371472](https://github.com/TryUniCAD/Kit/pull/471#pullrequestreview-6195371472).
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.

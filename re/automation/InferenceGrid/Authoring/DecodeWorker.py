@@ -18,6 +18,7 @@ path[:0] = [
 
 from InferenceGrid.Authoring.DecodeCapture import DecodeCapture
 from InferenceGrid.Authoring.ReadNative import ReadNative
+from InferenceGrid.Authoring.ReadNativeEvidence import ReadNativeEvidence
 from InferenceSession import read_session
 from Sessions import write_private
 
@@ -33,10 +34,14 @@ def RunDecode(SessionPath, ResultPath=None):
     ):
         raise ValueError("invalid catalogue sample decoding job")
     Sources = ReadNative(SessionPath, PacketValue)
+    NativeEvidence = ReadNativeEvidence(SessionPath, PacketValue, Sources)
     RecordsValue, Artifacts = [], {}
     for IndexValue, (NameValue, Content) in enumerate(sorted(Sources.items())):
         ReportValue, Neutral = DecodeCapture(
-            Content, JobValue["options"]["application"], NameValue
+            Content,
+            JobValue["options"]["application"],
+            NameValue,
+            NativeEvidence.get(NameValue),
         )
         RecordsValue.append(ReportValue)
         if (
@@ -80,7 +85,10 @@ def MainDecode():
     ArgsValue = ParserValue.parse_args()
     SessionPath = ArgsValue.session.resolve()
     PacketValue, _ = read_session(SessionPath)
-    if ArgsValue.resident_directory is not None and PacketValue["job"]["options"].get("application") == "solidworks":
+    if (
+        ArgsValue.resident_directory is not None
+        and PacketValue["job"]["options"].get("application") == "solidworks"
+    ):
         from CatalogueReader.Request import request_session
 
         request_session(ArgsValue.resident_directory, SessionPath)

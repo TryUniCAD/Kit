@@ -865,3 +865,11 @@ The bounded reporting repair preserves all 62 sample identities and canonical ca
 It distinguishes seven reserved entries using six existing recipe families from 568 entries without an executable route.
 The [change entry](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) retains classification and process evidence.
 Exit requires planner/controller process checks and current-head CI and review. Native builders and full semantic qualification remain unfinished.
+
+## Catalogue source evidence transport
+
+Task `A04-CatalogueNativeEvidence` is active in the [owning register](../Reference/Research/AutomationSteps.md#a04-cataloguenativeevidence--bound-catalogue-source-observations).
+Codex owns the offline report binding repair on `codex/native-capture-evidence-binding`; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
+Accepted capture receipts, selected native bundles and hash-bound reports are prerequisites.
+Exit requires real worker transport coverage, revision-bound capture replay and current PR readiness.
+This scope preserves native-only and output acceptance gaps and does not change the production snapshot.
