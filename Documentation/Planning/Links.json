@@ -2586,11 +2586,9 @@
       "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
       "Area": "Infrastructure",
       "Dependencies": [],
-      "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
-      "Exit": "Qualified adaptive code approval with explicit source limits and mandatory complete trusted planning reconstruction/input review; full-source mode retains full source/policy proof; unchanged budgets and process evidence",
-      "Blocker": "Latest scoped-code/complete-planning contract implemented; source verification, current-head CI/configured review, deployment and root-owned queue acceptance pending",
-      "Verification": "42 process checks and9913-test collection passed at 79b07b99b651f7ddec0373f016977230a0d2405a",
-      "EvidenceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
+      "ExternalResource": "See Source",
+      "Exit": "See Source",
+      "Blocker": "See Source",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516"
     },
     {
