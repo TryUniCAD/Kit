@@ -127,8 +127,13 @@
     },
     {
       "file": "Register.json",
-      "sha256": "4c02d1dca51106d0289ecb07b609b3941640e71d8b86432cbcf0b769bf5dc2bc",
-      "bytes": 8609
+      "sha256": "fbb0a7991455d0eca261945b754890081d93ca530a7c1f51cd61dd9b76d4db81",
+      "bytes": 8787
+    },
+    {
+      "file": "ReviewCoverageReadback.json",
+      "sha256": "4933cf906cd3ba34d83efd5e782a47694bf0e70e358f3d16a841168451a3ff4f",
+      "bytes": 834
     },
     {
       "file": "SemanticExitAudit.json",

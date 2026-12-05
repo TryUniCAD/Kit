@@ -79,13 +79,13 @@
   "Publication": {
     "PR": 508,
     "URL": "https://github.com/TryUniCAD/Kit/pull/508",
-    "Status": "open; review preparation",
-    "Head": "9b267ea8a1f780fc18ff5806940ce2a06b5400cb",
+    "Status": "open; complete review coverage blocked",
+    "Head": "67dafcfefb76b37bbc2201fd451922f6860e40be",
     "Base": "main",
     "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "DependencyPR": 476,
     "ReadyToMerge": false,
-    "Remaining": "current-head CI and configured review; full feature scope exits continue separately",
+    "Remaining": "CI76passed and scoped5/5native approval;18of75files assessed,twoexcerpts truncated,input_complete false;current complete-coverage rule blocks readiness",
     "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75"
   },
   "ProjectEvidence": "re/CadCampaign20261205/ProjectReadback.json",
@@ -132,8 +132,8 @@
     {
       "Id": "CadOffsetFaceStrict20261205",
       "Owner": "jdharcourt",
-      "Agent": "Codex /root/offset_face_strict",
-      "Status": "In Progress",
+      "Agent": "Codex /root; implementation handed off by /root/offset_face_strict",
+      "Status": "In Progress; public binding and actual CLI verified; own PR preparation",
       "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
       "Scope": "Strict checked projection of the existing positive planar top-face offset profile; baseline first; preserve edited ACT-tail refusal until explained",
       "Branch": "feat/fusion-offset-face-strict-20261205",

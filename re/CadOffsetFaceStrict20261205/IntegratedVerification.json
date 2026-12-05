@@ -1,0 +1,102 @@
+{
+  "source_revision": "64a3455d62841f08983d77ab561d9fac90ea5f12",
+  "source_manifest_sha256": "e9ac82b62f39e7d69fb32e39ea8a15bdedc5c9bc334d953b67b6fafb017d83f7",
+  "tool_sha256": "9f26f7ff8a278782cafc74bcdc944c288820ef54194b0e19c3653b32026224dd",
+  "source_sha256": "c2adc8db664923703019ea2bdaa7fc927607d6f18c80071fd00c00f7c2394a86",
+  "native_truth_sha256": "226ab32b420fc0a25ae0a76a3dd274c3bce7118a0370c5d07522e41a46fcf176",
+  "native_calls": 0,
+  "strict_control_projections": 1,
+  "unused_same_family_holdouts": 0,
+  "full_feature_scopes_completed": 0,
+  "repeat_identical": true,
+  "segments": [
+    {
+      "kind": "FusionDesignSegmentType",
+      "bulk_sha256": "b480b5bca13424f20dd3501d0bea11ec9e5df4bf17a3112f493daf2c823d67f4",
+      "identical": true
+    },
+    {
+      "kind": "FusionACTSegmentType",
+      "bulk_sha256": "290467caf190c3a65cf6cbb51425833c59520ac60276c2f9c8da790ec793e7b2",
+      "identical": true
+    },
+    {
+      "kind": "FusionBrowserSegmentType",
+      "bulk_sha256": "12b421ef34792648c8812fcebf65b181d8ea2e0f9b3fb60320b1e4dcaaeb8289",
+      "identical": true
+    }
+  ],
+  "decoded": {
+    "features": 3,
+    "bodies": 1,
+    "volume_mm3": 9600.0,
+    "center_of_mass_mm": [
+      20.0,
+      10.0,
+      6.0
+    ],
+    "area_mm2": 3040.0,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        40.0,
+        20.0,
+        12.0
+      ]
+    ]
+  },
+  "dispatcher_overlay": {
+    "root_unchanged": true,
+    "before_sha256": "66829e77b573bac8a577cfd22cb1ebb2f7864ee877c5b890c042ff34528cc644",
+    "after_sha256": "66829e77b573bac8a577cfd22cb1ebb2f7864ee877c5b890c042ff34528cc644",
+    "scope": "byte-identical copied SDK with committed production dispatch; no overlay"
+  },
+  "commands": [
+    {
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "KitCli",
+        "decode",
+        "/private/tmp/KitOffsetFaceStrict20261205/re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceBaseline.f3d",
+        "--output",
+        "/private/tmp/KitOffsetIntegratedVerification20261205/OffsetFaceBaseline.Cli.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "published": true
+    },
+    {
+      "command": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "KitCli",
+        "decode",
+        "/private/tmp/KitOffsetFaceStrict20261205/re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+        "--output",
+        "/private/tmp/KitOffsetIntegratedVerification20261205/OffsetFaceEditDistanceMm.Cli.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Native Offset strict projection retains unqualified bulk stream slack\"}\n",
+      "published": false
+    }
+  ],
+  "archive_integration": {
+    "exit_code": 0,
+    "stdout": ".........................                                                [100%]\n25 passed in 13.72s\n",
+    "stderr": ""
+  },
+  "limits": [
+    "one research-exposed positive top-face control",
+    "edited ACT tail remains refused",
+    "unused same-family native qualification pending",
+    "writer remains read-only",
+    "no native output acceptance claim"
+  ]
+}

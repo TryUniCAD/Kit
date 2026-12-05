@@ -23,5 +23,16 @@
     "CadCampaignCompletion20261205"
   ],
   "DeliveryPR": null,
-  "IntegrationEvidence": "re/CadOffsetFaceStrict20261205/IntegratedVerification.json"
+  "IntegrationEvidence": "re/CadOffsetFaceStrict20261205/IntegratedVerification.json",
+  "IntegratedSourceRevision": "64a3455d62841f08983d77ab561d9fac90ea5f12",
+  "IntegratedVerification": "IntegratedVerification.json",
+  "PinnedResearchSummary": "PinnedOfflineSummary.json",
+  "CorpusVerification": {
+    "strict": 3,
+    "partial": 15,
+    "reader_errors": 0,
+    "exposed_controls": 18,
+    "summary": "FullPinnedCorpusSummary.json",
+    "complete_feature_families": 0
+  }
 }
