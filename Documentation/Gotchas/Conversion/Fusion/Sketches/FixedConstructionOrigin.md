@@ -6,4 +6,4 @@ Observed after main `67b81dd9fd19eef4486f3d67e381efb38a5b3d75`: Fusion's intrins
 
 Permit this state only when `IsFixedOrigin` verifies the fixed point, zero local coordinates, intrinsic-origin marker, Fusion provenance, and matching native identity. Retain the construction rejection for movable points. Preserve the origin construction flag in the emitted archive and verify archive readback and direction contrasts.
 
-[Queue failure](https://github.com/TryUniCAD/Kit/actions/runs/47519619014) and [repair](../../../Changes/Research/Encoder/Desktop/DesktopQueueIntegrationRepair.md).
+[Queue failure](https://github.com/TryUniCAD/Kit/actions/runs/47519619014) and [repair](../../../../Changes/Research/Encoder/Desktop/DesktopQueueIntegrationRepair.md).

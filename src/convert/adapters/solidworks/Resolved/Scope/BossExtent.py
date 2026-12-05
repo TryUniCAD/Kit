@@ -15,7 +15,7 @@ from convert.adapters.solidworks.Resolved.BossEnd import (
     ReadEndHead,
 )
 from convert.adapters.solidworks.Resolved.PlaneGeom import DatumData
-from convert.adapters.solidworks.Resolved.ReadStartHead import ReadStartHead
+from convert.adapters.solidworks.Resolved.Start.ReadStartHead import ReadStartHead
 from convert.adapters.solidworks.Resolved.Scope.Distance import (
     KPlaneTolerance,
     PointOffset,
