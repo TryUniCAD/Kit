@@ -2,6 +2,43 @@
 
 ## Status and ownership
 
+Task `A08c-SolidworksContinuousProgramme` is checking, owned by Stephen316 through Codex.
+Delivery is [PR #468](https://github.com/TryUniCAD/Kit/pull/468), depending on the desktop batching delivery in PR #466.
+Scope: continuous catalogue dispatch, at most 60 cases per chunk, automatic continuation, draining, durable controls and sealed receipts.
+Exit requires real controller proofs, licensed native dispatch, current-revision CI and configured approval.
+Source `0f151e86505684667b610f03a4f25ca50dbb7fd9` completed automatic 60-case and two-case chunks in 3,397.303 seconds.
+All 62 samples passed fresh-process native verification; all 62 decodes remained unresolved.
+The programme stopped as `blocked` without an empty third native chunk.
+The [run record](../../../re/automation/Acceptance/SolidworksCatalogue20261204/FreshRun.json) preserves revision-bound receipt and report digests.
+The [change entry](../../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) states the remaining acceptance limits.
+The observation does not close A04c or native conversion acceptance.
+Conflict maintenance: T3 Code Codex /root on `fix/pr468-conflicts-20261205` integrates base
+`43175c80b7f2fe2c846f7b23a253607ecaaea519` into head `ca46f2a938fa9f62cb747be87ba2b544798dcebb`.
+Only generated planning outputs conflicted; source behavior and existing ownership are preserved.
+Native project synchronization remains unavailable without `read:project`; no native acceptance was rerun.
+Control-path repair: jdharcourt, T3 Code Codex `/root` on `fix/pr468-conflicts-20261205`, permits pause/stop draining after checkout revision drift while retaining plan-root/schema checks and strict resume/new-chunk pins. Three real Git/process integration checks passed locally without CAD; current-head CI, configured review and queue acceptance remain pending.
+
+Reader-evidence repair: Codex on `codex/pr468-catalogue-repair-20261205` retains task `A08c-SolidworksContinuousProgramme` and delivery PR #468.
+The installed reader-session probe validates programme evidence and reads the controller and resident reader artifacts below `Catalogue`.
+The [repair entry](../../Changes/Research/Encoder/Desktop/CatalogueReaderProgrammeEvidence.md) records failed candidate `865d4448c3d71a41e6aee15eb2cf619bb9c606eb` and the source contract.
+Exit still requires current-head CI, configured approval, and fresh merge-queue acceptance; native acceptance was not repeated.
+Conflict follow-up integrates base `e5da87f8278de6ef42816b4a0abce9c71fdc6137`, preserving both task ownership records and regenerating their planning views.
+Queue security follow-up retains the same task and owner: the [filelock upgrade](../../Changes/Ci/Dependencies/FilelockSecurityUpgrade.md) repairs candidate `04a53d8865b6f1c3e7c2a26a84e6a7d69a9d4764`; fresh CI, configured approval, and queue acceptance remain pending.
+
+Queue process follow-up retains that ownership after candidate `85c94f406fa927df13109c8738fe875d0368912c` failed reader identity and supervisor learning scenarios.
+The [reader evidence entry](../../Changes/Research/Encoder/Desktop/CatalogueReaderProgrammeEvidence.md#retained-reader-lifetimes) records immutable chunk-reader validation and the inherited fixture-lease hazard, with diagnostic limits.
+Fresh configured approval, current-head CI and both scenarios on a new accepted queue candidate remain required.
+
+Task `A08c-RecipeModeStatus` is active, owned by Codex on `codex/catalogue-semantic-clusters`.
+Scope: classify sealed catalogue gaps and distinguish reserved capture modes from unavailable native builders.
+Dependencies are the existing written specifications, builder registry, execution mode guards and immutable 62-sample receipts.
+Delivery is [PR #491](https://github.com/TryUniCAD/Kit/pull/491). The native owner retains the oracle and shared host coordination.
+Exit requires the unchanged 62-case plan, planner/controller process checks, current-head CI and configured approval.
+The plan-only process exited zero in 20.7786932 seconds with all 62 identities and canonical cases unchanged.
+Seven reserved entries use six existing recipe families; no new native builder or semantic qualification is claimed.
+The [change entry](../../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) links exact cluster counts and recorded prerequisites.
+Remaining integration checks await the shared host handoff. B02–B05 and all CAD acceptance requirements remain open.
+
 Task `A08c-SolidWorksVerifyDispatch` is active and owned by the reader
 verification swarm on `codex/solidworks-native-com-accessors`.
 Delivery is [PR #405](https://github.com/TryUniCAD/Kit/pull/405).

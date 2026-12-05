@@ -43,6 +43,8 @@ Preserve the original CAD files.
 
 ## Short workflow commands
 
+The SOLIDWORKS `kit run --root CHECKOUT solidworks` entry point selects continuous catalogue execution when the checkout supplies the programme controller. Use `--directory OUTPUT` to select its saved run directory. The programme advances pending catalogue cases in hour-sized chunks and retains the catalogue ledger across pause and resume. See [continuous SOLIDWORKS programme controls](../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) for automatic continuation, native setup and the separate source/depth batch form.
+
 From a trusted research checkout, run `kit run solidworks` or `kit run fusion`.
 Saved presets retain precedence; an unconfigured command uses the selected checkout catalogue.
 Results go to fresh directories below `~/.kit/Runs`.
@@ -307,6 +309,17 @@ kit run --root . fusion --directory /tmp/KitFusion --resume
 Resume from the same source revision. Kit reuses the original catalogue and worker settings.
 To retry a parked native job after its owner restores the application, add `--native-ready` to `--resume`.
 
+## Read recipe availability
+
+`AuthoringPlan.json` reports `authoring_mode_unselected` when a registered recipe belongs to another capture mode.
+Its `available_capture_modes` list identifies those existing reservations.
+`authoring_recipe_unavailable` remains the status for an entry without an executable route.
+Explicit case filters retain `not_selected` for omitted entries.
+
+The status does not authorize a mode change or start native work.
+Qualification and holdout cases retain their execution guards.
+These entries keep full catalogue coverage incomplete.
+See [reserved recipe modes](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) for the measured boundary.
 ## Keep the interfaces distinct
 
 ### Author new catalogue samples
