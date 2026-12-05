@@ -1,0 +1,41 @@
+{
+  "Id": "CadMirrorStrict20261205",
+  "Parent": "CadCampaignCompletion20261205",
+  "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+  "Owner": "jdharcourt",
+  "Agent": "Codex /root/mirror_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+  "Runner": "OpenAI",
+  "Status": "In Progress; exposed-control implementation checking",
+  "Branch": "feat/fusion-mirror-strict-20261205",
+  "BaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "DependencyRevision": "e92c173601c4e213017ba7adadc5e1712e222d68",
+  "DeliveryPR": null,
+  "Resource": "offline only; root owns all CAD native and static-PC access",
+  "Dependencies": [
+    "CadCampaignCompletion20261205",
+    "checked source rectangle and extrusion readers",
+    "recorded mirror source measurements"
+  ],
+  "Scope": "One noncombined local whole-body mirror about the component YZ origin plane retaining original and reflected cuboids with full checked live source and auxiliary ownership",
+  "Exit": "Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim",
+  "Evidence": "Evidence/Report.json",
+  "CompletedFeatures": 0,
+  "NativeCalls": 0,
+  "ModelCalls": 0,
+  "Qualification": {
+    "capture": "existing exposed baseline and edited control only",
+    "decode": "implementation checking with exact overlay source pins",
+    "semantics": "unqualified pending loader domains and unused same-family holdouts",
+    "write": "read-only refusal retained",
+    "native": "no generated output acceptance claimed"
+  },
+  "Remaining": [
+    "root central integration",
+    "unexplained edited ACT tail",
+    "remaining loader-domain evidence",
+    "genuinely unused independent same-family native qualification",
+    "full feature-family domains",
+    "current-head PR checks and configured review",
+    "merge-group acceptance when separately authorized"
+  ]
+}

@@ -1,0 +1,43 @@
+# Strict mirror body decoder
+
+Task `CadMirrorStrict20261205` is an offline child of the existing root-owned scope `fusion:api:adsk.fusion.MirrorFeature`.
+Root confirmed live In Progress ownership and delegation before implementation.
+The task does not claim another catalogue scope, native resource, writer qualification, or complete feature family.
+
+The checked profile is one local XY rectangle, positive untapered extrusion, and noncombined whole-body mirror about the component YZ origin plane.
+The six actual parameters remain bound to their exact sketch, extrusion, and mirror owners.
+`BoundMirror` records the historical source body, defining plane, two result identities, count binding and stitch-tolerance binding.
+The original sketch and extrusion drive the dimensions of both cuboids.
+
+The implementation checks all 20 compute nodes, all 20 dynamic records, all 13 statuses, complete reciprocal dependency maps, and exact classes/schema versions.
+The history retains empty state 2, seed state 12, mirror state 13 and current state 14 in this exposed baseline.
+Both final solids have complete independently checked planar manifold geometry and named cap/side lineage.
+The origin-based inertia tensors include reflection-dependent signs in the cross terms.
+The snapshot contains pattern source, extrusion tool, profile sheet and sketch sheet; its roles close disjointly over every record.
+
+`CentralBindings.patch.xz` is intentionally separate from the owned implementation.
+`MakeOverlay.py` copies the SDK to an external directory and applies those exact seven integration changes for public SDK/CLI replay.
+Shared registry, policy, planning, and kernel files remain unchanged.
+The owning root agent integrates the patch after handoff.
+
+## Confidence and remaining work
+
+Native original saves and independent edit/reopen observations were already recorded by the parent campaign.
+These controls were exposed before this task; none is a genuinely unused same-family holdout.
+The two-byte ACT tail in the edited save remains unexplained and is refused before semantic projection.
+Native runtime calls and model calls in this child: zero.
+No new native capture was authorized for this child.
+
+Reflection and prism measures use proven mathematical definitions, not fitted volume constants.
+The loader/type schema records establish stored class/member types and versions.
+Internal `computeOption=2`, `computeType=2`, `countUMax=-1` and `extengType=true` are exact admitted constraints, not claimed universal API mappings.
+The source API's public compute enum does not by itself prove a mapping to those internal fields.
+The root owns further static loader analysis and independent unused same-family qualification.
+Full field-domain qualification and the full declared Mirror API family remain In Progress.
+
+`ReadPrismCache` refuses reflected multi-operation face names.
+This work does not relax that shared helper.
+The mirror path instead reads the typed journal, checks the complete manifold, and verifies each reflected face's full source/mirror/occurrence lineage.
+Snapshots and native state are preserved; preservation alone does not qualify conversion.
+Research decoding must retain `kit.research_read_status: unqualified`.
+All writer paths remain refused.
