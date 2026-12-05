@@ -21,6 +21,6 @@ The first attempt stopped before opening documents because a historical desktop 
 The failed receipt remains retained; a read-only operating-system probe established the new session before the separate repaired attempt.
 This verifies one exposed counterexample, not a general ACT tail rule, unused holdouts or a completed feature family.
 Production tail refusal remains unchanged.
-[The native outcome](../../../../re/CadCampaign20261205/ActStorage/NativeOutcome.json) binds the successful job, source and report.
-[The frozen plan](../../../../re/CadCampaign20261205/ActStorage/NativePlan.json) records exact inputs and source hashes.
-[The loader facts](../../../../re/CadCampaign20261205/ActStorage/LoaderFacts.json) preserve confirmed and refuted hypotheses.
+[The native outcome](../../../../../re/CadCampaign20261205/ActStorage/NativeOutcome.json) binds the successful job, source and report.
+[The frozen plan](../../../../../re/CadCampaign20261205/ActStorage/NativePlan.json) records exact inputs and source hashes.
+[The loader facts](../../../../../re/CadCampaign20261205/ActStorage/LoaderFacts.json) preserve confirmed and refuted hypotheses.

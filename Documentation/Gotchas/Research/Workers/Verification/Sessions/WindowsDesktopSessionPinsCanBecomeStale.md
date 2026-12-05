@@ -17,4 +17,4 @@ Bind the actual launched executable, PID, creation time and session before openi
 Record observed identity before enforcing the guard so failures retain their cause.
 Stop and retain a failed preflight; repair its evidenced assumption before a separate admission.
 Keep owned cleanup and unrelated-session protections intact.
-The [failed attempt](../../../../../re/CadCampaign20261205/ActStorage/Attempt1Outcome.json) and [successful repaired outcome](../../../../../re/CadCampaign20261205/ActStorage/NativeOutcome.json) retain both results.
+The [failed attempt](../../../../../../re/CadCampaign20261205/ActStorage/Attempt1Outcome.json) and [successful repaired outcome](../../../../../../re/CadCampaign20261205/ActStorage/NativeOutcome.json) retain both results.
