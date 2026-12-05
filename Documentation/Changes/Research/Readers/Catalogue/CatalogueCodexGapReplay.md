@@ -26,7 +26,8 @@ This change applies to the developer research programme. Production conversion d
 
 The installed Codex CLI returned a structured, unchanged source proposal in 6.042 seconds for one synthetic request.
 The request contained an invented Python module and no CAD data.
-On two retained catalogue cases, offline grouping covered 16 saved archives and found seven shared gaps.
-The same two cases produced identical results in 9.129 seconds with an empty grouping cache and 0.344 seconds with the populated cache.
+On two retained catalogue cases, offline grouping covered 16 saved archives and found 52 distinct gaps, 49 shared across both cases. The grouping distinguishes native record classes such as reference planes and document folders.
+The same two cases produced identical results in 7.788 seconds with an empty grouping cache and 0.357 seconds with the populated cache.
 These measurements cover grouping and the provider separately.
 End-to-end container replay requires the qualification image. The development desktop had no Docker runtime.
+The public saved-only command and its resume returned exit 2 with byte-identical results on two sealed fixture parts. It reported 48 groups blocked on the missing runtime and two requiring independent evidence. It reserved zero Codex calls.

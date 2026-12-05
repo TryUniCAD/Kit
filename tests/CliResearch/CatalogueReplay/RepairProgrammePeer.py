@@ -1,3 +1,4 @@
+from importlib import import_module as ImportModule
 from json import dumps as DumpJson
 from pathlib import Path as FilePath
 from sys import argv as Arguments, path as ImportPath
@@ -5,16 +6,15 @@ from sys import argv as Arguments, path as ImportPath
 
 # the test drives the normal programme scheduler inside its own python process
 def RunProgramme() -> None:
-    Automation, Checkout, Output, Mode = Arguments[1:]
+    Automation, Checkout, Output, RunMode = Arguments[1:]
     ImportPath.insert(0, Automation)
-    from EncoderRoundTrip.CatalogueProgramme import main as StartProgramme
-
+    StartProgramme = ImportModule("EncoderRoundTrip.CatalogueProgramme").main
     Result = StartProgramme(
         FilePath(Checkout),
         FilePath(Output),
         3600,
         ["--catalogue", "fixture"],
-        Mode == "resume",
+        RunMode == "resume",
         False,
         False,
         repair={

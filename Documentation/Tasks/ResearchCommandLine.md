@@ -454,6 +454,7 @@ For a retained run, repeat its command with the same profile, result and output 
 The repair step reuses recorded proposals.
 A failed request, an interrupted request without a response, or an exhausted call budget blocks further native batches.
 To extend the cumulative call budget, increase only `max_calls` and supply the profile again with `--resume`.
+An increased budget also permits a fresh attempt for a group with a recorded provider failure. A reservation with no recorded response stays blocked to prevent a duplicate charge.
 When the Docker runtime or pinned image is unavailable, the repair report records the blocker before any provider request.
 A recorded refutation or a request for more evidence allows unrelated pending batches to continue.
 The programme remains blocked when all queued work finishes and coverage remains unresolved.

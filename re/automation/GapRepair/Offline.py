@@ -15,11 +15,15 @@ def compare(key, before, baseline, candidate, bound):
         return {"matched_offline": False, "reader_error": candidate["error"]}
     if (
         not isinstance(candidate, dict) or candidate.get("$type") != "CadDocument"
-        or (candidate.get("source") or {}).get("sha256") != bound["source_sha256"]
+        or not isinstance(candidate.get("source"), dict)
+        or candidate["source"].get("sha256") != bound["source_sha256"]
         or baseline and candidate.get("source") != baseline.get("source")
     ):
-        raise ValueError("candidate returned a different document identity")
-    evidence = reader_evidence(candidate, native_evidence=bound)
+        return {"matched_offline": False, "reader_error": "invalid_document_identity"}
+    try:
+        evidence = reader_evidence(candidate, native_evidence=bound)
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+        return {"matched_offline": False, "reader_error": "invalid_document_structure"}
     after = {"status": "unresolved", "unresolved": evidence["unresolved"],
              "native_source_evidence": evidence["native_source_evidence"]}
     original = findings(before, baseline)

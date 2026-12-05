@@ -573,7 +573,9 @@
       ],
       "Source": "Documentation/Reference/Research/AutomationSteps.md#a10-cataloguegapreplay",
       "Branch": "feat/solidworks-codex-gap-replay",
-      "Exit": "Show one bounded request per grouped decoder gap, replay the candidate on retained files before further native work, preserve replay outcomes across resume, and pass current revision CI and review"
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/522",
+      "Exit": "Show one bounded request per grouped decoder gap, replay the candidate on retained files before further native work, preserve replay outcomes across resume, and pass current revision CI and review",
+      "Blocker": "Current delivery CI and configured review remain pending. The pinned qualification image is unavailable on the local host."
     },
     {
       "Id": "CliAutomaticWorkflow",

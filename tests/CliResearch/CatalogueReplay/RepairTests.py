@@ -28,7 +28,7 @@ def CheckGroup(TmpPath: FilePath) -> None:
     Originals = Catalogue.read_bytes()
     Trace = TmpPath / "Calls.log"
     Image = ProcessEnvironment.get("KIT_GAP_REPAIR_TEST_IMAGE")
-    EnvValue = RepairEnv(TmpPath, Trace, UseDocker=Image is not None)
+    EnvValue = RepairEnv(TmpPath, UseDocker=Image is not None)
     Profile = TmpPath / "Profile.json"
     _ = Profile.write_text(
         DumpJson(
@@ -57,14 +57,20 @@ def CheckGroup(TmpPath: FilePath) -> None:
     assert all(Entry["target_after"] > 0 for Entry in Offline["archives"])
     assert Offline["portable_complete"] is False
     assert Offline["native_acceptance"] == "not_established"
-    assert Catalogue.read_bytes() == Originals
-    for Entry in Setup:
-        Bundle = FilePath(Entry["bundle"])
-        assert HashBytes(Bundle.read_bytes()).hexdigest() == Bundle.name
+    CheckSources(Catalogue, Originals, [FilePath(Entry["bundle"]) for Entry in Setup])
     Calls = Trace.read_text(encoding="utf-8").splitlines()
     assert Calls[0] == "codex" and Calls.count("codex") == 1
     if Image is None:
         assert Calls == ["codex", "saved-file-probe", "saved-file-probe"]
+
+
+# offline qualification must leave both the programme report and stored captures intact
+def CheckSources(
+    Catalogue: FilePath, Originals: bytes, Bundles: list[FilePath]
+) -> None:
+    assert Catalogue.read_bytes() == Originals
+    for Bundle in Bundles:
+        assert HashBytes(Bundle.read_bytes()).hexdigest() == Bundle.name
 
 
 # the cli must preserve its normal downstream dispatch and require a pinned saved report
@@ -100,18 +106,17 @@ def RunRepair(
 
 
 # the provider is deterministic and the optional real container uses the same pinned fixture
-def RepairEnv(TmpPath: FilePath, Trace: FilePath, *, UseDocker: bool) -> dict[str, str]:
+def RepairEnv(TmpPath: FilePath, *, UseDocker: bool) -> dict[str, str]:
     BinPath = TmpPath / "Bin"
     BinPath.mkdir()
     Source = FilePath(__file__).with_name("RepairPeer.py").read_text(encoding="utf-8")
     for PeerName in ("codex",) if UseDocker else ("codex", "docker"):
-        Peer = BinPath / PeerName
-        _ = Peer.write_text(f"#!{PythonExe}\n" + Source, encoding="utf-8")
-        Peer.chmod(0o700)
+        PeerPath = BinPath / PeerName
+        _ = PeerPath.write_text(f"#!{PythonExe}\n" + Source, encoding="utf-8")
+        PeerPath.chmod(0o700)
     return {
         **ProcessEnvironment,
         "PATH": str(BinPath) + PathSeparator + ProcessEnvironment.get("PATH", ""),
-        "KIT_GAP_REPAIR_TRACE": str(Trace),
     }
 
 
@@ -129,8 +134,7 @@ def CheckResume(TmpPath: FilePath) -> None:
     Checkout = BuildCheckout(TmpPath)
     Trace = TmpPath / "Calls.log"
     EnvValue = {
-        **RepairEnv(TmpPath, Trace, UseDocker=False),
-        "KIT_GAP_REPAIR_CAPTURE": str(Capture),
+        **RepairEnv(TmpPath, UseDocker=False),
         "KIT_GAP_REPAIR_FAIL_PROVIDER": "1",
     }
     RunPath = TmpPath / "Programme"

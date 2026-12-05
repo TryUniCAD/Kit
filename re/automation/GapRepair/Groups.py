@@ -12,16 +12,41 @@ from Sessions import write_private
 CACHE_BYTES = 16 * 1024 * 1024
 
 
+def native_record_type(node):
+    kind = node.get("$type")
+    if kind == "NativeFeatureDefinition":
+        properties = node.get("object_data")
+        if not isinstance(properties, dict):
+            properties = {}
+        values = {
+            "type_id": node.get("type_id"),
+            "native_class": properties.get("native_class"),
+            "xml_tag": properties.get("xml_tag"),
+        }
+    elif kind == "NativeGeometry":
+        properties = node.get("data")
+        if not isinstance(properties, dict):
+            properties = {}
+        values = {"entity_type": node.get("entity_type"),
+                "native_kind": properties.get("native_kind")}
+    else:
+        return None
+    return {key: value for key, value in values.items()
+            if type(value) is int or (isinstance(value, str) and len(value) <= 256)}
+
+
 def signature(issue, document):
     """Keep record type and unresolved enum value while removing positional list indexes."""
     node = document
     owners = []
     field = []
+    native_type = None
     for token in issue["path"].split("/")[1:]:
         token = token.replace("~1", "/").replace("~0", "~")
         if isinstance(node, dict):
             if isinstance(node.get("$type"), str):
                 owners.append(node["$type"])
+                native_type = native_record_type(node) or native_type
             field.append(token)
             node = node.get(token)
         elif isinstance(node, list) and token.isascii() and token.isdecimal() and int(token) < len(node):
@@ -32,9 +57,11 @@ def signature(issue, document):
             node = None
     if isinstance(node, dict) and isinstance(node.get("$type"), str):
         owners.append(node["$type"])
+        native_type = native_record_type(node) or native_type
     return {
         "reason": issue["reason"], "field": field, "owners": owners,
         "code": node if issue["reason"] == "uninterpreted_native_code" else None,
+        **({"native_type_sha256": sha256(json_bytes(native_type))} if native_type else {}),
     }
 
 
@@ -73,7 +100,7 @@ def group_case(sources, bounds):
 
 def cached_groups(case, pins, role, sources, bounds, directory):
     roster = {name: bound["source_sha256"] for name, bound in bounds.items()}
-    binding = {"version": 1, "case": case, "bundle": pins[role],
+    binding = {"version": 2, "case": case, "bundle": pins[role],
                "report": pins["report"], "roster": roster}
     path = directory / (sha256(json_bytes(binding)) + ".json")
     try:

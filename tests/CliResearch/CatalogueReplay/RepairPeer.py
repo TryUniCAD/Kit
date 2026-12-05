@@ -14,23 +14,23 @@ def Answer() -> None:
     if ProcessEnvironment.get("KIT_GAP_REPAIR_FAIL_PROVIDER"):
         raise SystemExit(4)
     assert Packet["finding"]["cases"] == 2
-    PathValue = FilePath(Arguments[Arguments.index("--output-last-message") + 1])
-    _ = PathValue.write_text(
-        DumpJson(
-            {
-                ModuleName: Source + "\n"
-                for ModuleName, Source in Packet["sources"].items()
-            }
-        ),
-        encoding="utf-8",
-    )
+    PathValue = FilePath.cwd() / "Candidate.json"
+    assert Arguments[Arguments.index("--output-last-message") + 1] == str(PathValue)
+    with PathValue.open("x", encoding="utf-8") as Output:
+        _ = Output.write(
+            DumpJson(
+                {
+                    ModuleName: Source + "\n"
+                    for ModuleName, Source in Packet["sources"].items()
+                }
+            )
+        )
 
 
 # the process order must survive separate invocations and the resume boundary
 def Record(Event: str) -> None:
-    with FilePath(ProcessEnvironment["KIT_GAP_REPAIR_TRACE"]).open(
-        "a", encoding="utf-8"
-    ) as Trace:
+    FixturePath = FilePath(__file__).resolve().parents[1]
+    with (FixturePath / "Calls.log").open("a", encoding="utf-8") as Trace:
         _ = Trace.write(Event + "\n")
 
 
@@ -50,16 +50,18 @@ def Probe() -> None:
         for Outside, Inside, MountMode in (Arguments[Index + 1].rsplit(":", 2),)
         if MountMode == "ro"
     }
-    Tree = FilePath(Mounts["/kit"])
+    TreePath = FilePath(Mounts["/kit"])
     Entry = Arguments.index("/probe.py")
     ProbeArgs = [Mounts[Arguments[Entry]], Mounts[Arguments[Entry + 1]]]
     Record("saved-file-probe")
     _ = RunProcess(
         [PythonExe, "-B", *ProbeArgs, *Arguments[Entry + 2 :]],
-        cwd=Tree,
+        cwd=TreePath,
         env={
             **ProcessEnvironment,
-            "PYTHONPATH": PathSeparator.join((str(Tree / "src"), str(Tree / "Cli"))),
+            "PYTHONPATH": PathSeparator.join(
+                (str(TreePath / "src"), str(TreePath / "Cli"))
+            ),
         },
         check=True,
         timeout=120,

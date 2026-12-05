@@ -99,7 +99,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
     originals = approved_sources(root, base, profile) if groups else {}
     runtime = None
     provider_failed = False
-    calls = sum(1 for _ in scope.glob("*/Request.json"))
+    calls = sum(1 for pattern in ("*/Request.json", "*/Retry-*/Request.json") for _ in scope.glob(pattern))
     priority = {"native_source_comparison_mismatch": 0, "uninterpreted_native_code": 1,
                 "missing_feature_definition": 2, "reader_refusal": 2,
                 "native_only_record": 4, "retained_bytes_are_not_portable_semantics": 5}
@@ -115,9 +115,17 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         if not group["rule"]["field"] and group["rule"]["reason"] != "reader_refusal":
             counts[key] = "requires_independent_evidence"
             continue
-        response = CheckComponents(folder / "Proposal.json")
+        retries = sorted(folder.glob("Retry-*/Request.json"))
+        attempt = CheckComponents(retries[-1].parent if retries else folder)
+        response = CheckComponents(attempt / "Proposal.json")
+        if response.exists() and parse_metadata(read_file(response, 2 * 1024 * 1024)).get("status") == "provider_failed":
+            reserved = parse_metadata(read_file(attempt / "Request.json", 65536))
+            if profile["max_calls"] > reserved.get("max_calls", profile["max_calls"]) and calls < profile["max_calls"]:
+                attempt = CheckComponents(folder / f"Retry-{calls + 1:03}")
+                attempt.mkdir(mode=0o700, exist_ok=True)
+                response = attempt / "Proposal.json"
         if not response.exists():
-            request = CheckComponents(folder / "Request.json")
+            request = CheckComponents(attempt / "Request.json")
             if request.exists():
                 counts[key] = "interrupted_provider_request"
                 continue
@@ -139,11 +147,12 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             if runtime != "ready":
                 counts[key] = runtime
                 continue
-            write_private(request, {"base": base, "rule": key, "catalogue_sha256": report_hash})
+            write_private(request, {"base": base, "rule": key, "catalogue_sha256": report_hash,
+                                    "max_calls": profile["max_calls"]})
             calls += 1
             started = monotonic()
             try:
-                proposal = candidate(originals, group, profile, folder)
+                proposal = candidate(originals, group, profile, attempt)
             except (OSError, ValueError, SyntaxError, subprocess.SubprocessError) as error:
                 proposal = {"status": "provider_failed", "error": str(error)[:2048]}
             proposal["elapsed_seconds"] = round(monotonic() - started, 3)
@@ -162,6 +171,8 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 result = verify_group(key, group, cases, store, sources, profile["image"], base, stop)
                 write_private(receipt, result)
             status = json.loads(receipt.read_bytes())["status"]
+            if status not in {"offline_candidate", "needs_evidence", "refuted"}:
+                raise ValueError("unrecognized saved offline replay status")
         counts[key] = status
     result = {"catalogue_sha256": report_hash, "groups": counts, "reserved_calls": calls,
               "native_acceptance": "not_established",

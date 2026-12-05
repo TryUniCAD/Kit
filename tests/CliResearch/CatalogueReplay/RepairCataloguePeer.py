@@ -1,22 +1,20 @@
 from argparse import ArgumentParser
 from json import dumps as DumpJson, loads as LoadJson
-from os import environ as ProcessEnvironment
 from pathlib import Path as FilePath
 from shutil import copytree as CopyTree
-from typing import cast as CastValue
 
 
 # an independent child publishes the real saved receipts without invoking licensed software
-def PublishCatalogue() -> None:
+def PublishReport() -> None:
     Parser = ArgumentParser()
     _ = Parser.add_argument("--directory", required=True, type=FilePath)
     Options, _ = Parser.parse_known_args()
-    Catalogue = CastValue(FilePath, Options.directory)
-    with FilePath(ProcessEnvironment["KIT_GAP_REPAIR_TRACE"]).open(
-        "a", encoding="utf-8"
-    ) as Trace:
+    FixturePath = FilePath(__file__).resolve().parents[4]
+    Catalogue = FixturePath / "Programme" / "Catalogue"
+    assert Options.directory == Catalogue
+    with (FixturePath / "Calls.log").open("a", encoding="utf-8") as Trace:
         _ = Trace.write("catalogue-child\n")
-    _ = CopyTree(FilePath(ProcessEnvironment["KIT_GAP_REPAIR_CAPTURE"]), Catalogue)
+    _ = CopyTree(FixturePath / "Capture", Catalogue)
     _ = (Catalogue / "AuthoringRun.json").write_text("{}", encoding="utf-8")
     ResultPath = Catalogue / "CatalogueResult.json"
     Report = LoadJson(ResultPath.read_bytes())
@@ -30,5 +28,5 @@ def PublishCatalogue() -> None:
 
 
 if __name__ == "__main__":
-    PublishCatalogue()
+    PublishReport()
     raise SystemExit(2)

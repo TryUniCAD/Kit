@@ -1807,7 +1807,7 @@ Replay the resulting candidate on the corresponding retained files before anothe
 Dependencies are the catalogue programme, sealed capture and decoder receipts, and the pinned offline codec qualification image.
 No native host reservation is assigned.
 
-Delivery is pending on the recorded branch.
+Delivery is [PR #522](https://github.com/TryUniCAD/Kit/pull/522).
 Exit requires process evidence of grouped requests, saved-file replay, durable resume and native admission order.
 The current delivery revision must pass applicable CI and configured review.
 See the [change entry](../../Changes/Research/Readers/Catalogue/CatalogueCodexGapReplay.md) and [project claim](https://github.com/orgs/TryUniCAD/projects/1).

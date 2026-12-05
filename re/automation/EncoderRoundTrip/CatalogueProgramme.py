@@ -118,6 +118,7 @@ def latest_result(directory, plan_hash):
     index = receipt["chunk"]
     snapshot = receipt["catalogue_result"]
     selected_sha256 = receipt.get("case_selection_sha256")
+    exit_sha256 = receipt.get("child_exit_sha256")
     if (
         receipt.get("schema") != 1 or receipt.get("plan_sha256") != plan_hash
         or receipts[-1].name != f"CatalogueChunk{index:06}Receipt.json"
@@ -129,6 +130,7 @@ def latest_result(directory, plan_hash):
         or (selected_sha256 is not None and sha256(
             (directory / f"CatalogueChunk{index:06}Cases.json").read_bytes()
         ) != selected_sha256)
+        or (exit_sha256 is not None and sha256(child_exit_path(directory, index).read_bytes()) != exit_sha256)
     ):
         raise ValueError("catalogue programme receipt or snapshot does not match its saved plan")
     if result is None or result.get("chunk", 0) < index:
@@ -153,7 +155,7 @@ def authoring_work_exhausted(report):
     )
 
 
-def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached):
+def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached, *, recovery=False):
     error = None
     try:
         data, report = child_report(directory, chunk, exit_code)
@@ -179,7 +181,12 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached
     snapshot = None
     if data is not None:
         snapshot = f"CatalogueChunk{chunk:06}.json"
-        write_new(directory / snapshot, data)
+        path = directory / snapshot
+        if recovery and path.exists():
+            if path.read_bytes() != data:
+                raise ValueError(f"{snapshot} differs from the recovered child report")
+        else:
+            write_new(path, data)
     gate_path = directory / f"CatalogueChunk{chunk:06}Cases.json"
     gate_data = gate_path.read_bytes() if gate_path.is_file() else None
     gate = json.loads(gate_data) if gate_data is not None else None
@@ -197,6 +204,92 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached
         } if gate is not None else {}),
         **({"error": error} if error else {}),
     }
+    return record
+
+
+def seal_chunk(directory, record, previous):
+    if (
+        record["status"] == "coverage_incomplete" and previous
+        and not record["budget_reached"]
+        and record["progress_sha256"] == previous.get("progress_sha256")
+    ):
+        record["status"] = "blocked"
+    record["directory"] = str(directory)
+    chunk = record["chunk"]
+    write_new(
+        directory / f"CatalogueChunk{chunk:06}Receipt.json",
+        (json.dumps(record, sort_keys=True) + "\n").encode(),
+    )
+    write_private(directory / RESULT, record)
+
+
+def child_exit_path(directory, chunk):
+    return directory / f"CatalogueChunk{chunk:06}Exit.json"
+
+
+def is_sealed_result(directory, plan_hash, digest):
+    for path in directory.glob("CatalogueChunk*Receipt.json"):
+        receipt = read(path)
+        index = receipt.get("chunk")
+        if type(index) is not int or receipt.get("schema") != 1 or receipt.get("plan_sha256") != plan_hash:
+            continue
+        snapshot = f"CatalogueChunk{index:06}.json"
+        if (
+            receipt.get("catalogue_result_sha256") == digest
+            and path.name == f"CatalogueChunk{index:06}Receipt.json"
+            and receipt.get("catalogue_result") == snapshot
+            and sha256((directory / snapshot).read_bytes()) == digest
+        ):
+            return True
+    return False
+
+
+def recover_unsealed_chunk(directory, plan_hash, previous):
+    last = previous.get("chunk", 0) if previous else 0
+    unsealed = sorted(
+        path for path in directory.glob("CatalogueChunk*.log")
+        if path.name[14:-4].isdigit() and int(path.name[14:-4]) > last
+    )
+    source = directory / "Catalogue" / "CatalogueResult.json"
+    if not unsealed:
+        if source.is_file():
+            digest = sha256(source.read_bytes())
+            if not is_sealed_result(directory, plan_hash, digest):
+                return {"status": "blocked", "directory": str(directory),
+                        "blocked_reason": "the current CatalogueResult.json has no sealed chunk receipt or recoverable log; confirm the catalogue child has exited and replay the retained result using --repair-saved in a new directory"}
+        return None
+
+    log = unsealed[-1]
+    chunk = int(log.name[14:-4])
+    exit_path = child_exit_path(directory, chunk)
+    try:
+        if len(unsealed) != 1:
+            raise ValueError("multiple unsealed native chunk logs")
+        exit_data = exit_path.read_bytes()
+        exit_receipt = json.loads(exit_data)
+        if (
+            exit_receipt["schema"] != 1 or exit_receipt["plan_sha256"] != plan_hash
+            or exit_receipt["chunk"] != chunk
+            or type(exit_receipt["exit_code"]) is not int
+            or type(exit_receipt["elapsed_seconds"]) not in {int, float}
+            or not 0 <= exit_receipt["elapsed_seconds"] < float("inf")
+            or type(exit_receipt["budget_reached"]) is not bool
+        ):
+            raise ValueError("child exit record does not match the saved plan and log")
+        record = chunk_report(
+            directory, plan_hash, chunk, exit_receipt["exit_code"],
+            exit_receipt["elapsed_seconds"], exit_receipt["budget_reached"], recovery=True,
+        )
+        if record["catalogue_result_sha256"] is None:
+            raise ValueError(record.get("error", "child exit has no matching published result"))
+        record["child_exit_sha256"] = sha256(exit_data)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        return {
+            "status": "blocked", "directory": str(directory), "chunk": chunk,
+            "blocked_reason": "cannot seal the interrupted catalogue chunk; confirm the catalogue child has exited and replay the retained CatalogueResult.json using --repair-saved in a new directory",
+            "recovery_log": str(log), "recovery_result": str(source), "recovery_error": str(error),
+        }
+    seal_chunk(directory, record, previous)
     return record
 
 
@@ -296,6 +389,14 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             result = {**(previous or {}), "plan_sha256": plan_hash, "status": "stopped", "directory": str(directory)}
             write_private(result_path, result)
             return result
+        if resume and plan.get("codex_repair"):
+            recovered = recover_unsealed_chunk(directory, plan_hash, previous)
+            if recovered is not None:
+                if "catalogue_result_sha256" not in recovered:
+                    return recovered
+                previous = recovered
+                if previous["status"] in {"completed", "stopped"}:
+                    return previous
         request_path.unlink(missing_ok=True)
         if previous and plan.get("codex_repair"):
             waiting = repair_saved_chunk(root, directory, plan, previous)
@@ -323,16 +424,16 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                 root, directory, plan["chunk_seconds"], cmd_args, chunk,
                 plan["invocation_directory"], case_limit,
             )
+            if plan.get("codex_repair"):
+                exit_data = (json.dumps({
+                    "schema": 1, "plan_sha256": plan_hash, "chunk": chunk, "exit_code": exit_code,
+                    "elapsed_seconds": elapsed, "budget_reached": budget_reached,
+                }, sort_keys=True) + "\n").encode()
+                write_new(child_exit_path(directory, chunk), exit_data)
             record = chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached)
-            if (
-                record["status"] == "coverage_incomplete" and previous
-                and not budget_reached
-                and record["progress_sha256"] == previous.get("progress_sha256")
-            ):
-                record["status"] = "blocked"
-            record["directory"] = str(directory)
-            write_new(directory / f"CatalogueChunk{chunk:06}Receipt.json", (json.dumps(record, sort_keys=True) + "\n").encode())
-            write_private(result_path, record)
+            if plan.get("codex_repair"):
+                record["child_exit_sha256"] = sha256(exit_data)
+            seal_chunk(directory, record, previous)
             print(f"solidworks catalogue chunk {chunk} {record['status']}", file=sys.stderr, flush=True)
             if record["status"] in {"coverage_incomplete", "blocked"} and not requested_action(directory):
                 waiting = repair_saved_chunk(root, directory, plan, record)
