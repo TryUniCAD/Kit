@@ -2604,6 +2604,7 @@
       "Dependencies": ["DecodingResearchCi"],
       "Source": "Documentation/Changes/Ci/DecodingPrCodeql.md",
       "Branch": "feat/decoding-pr-codeql-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/514",
       "Exit": "Trusted decoding classification skips PR CodeQL only for eligible paths; other PRs retain four language analyses; managed replacement activated only after merged workflow verification; queue scanners retain their independent policy",
       "Blocker": "Implementation and current-head CI and configured review pending; managed service remains enabled until replacement is verified; native project sync unavailable without read:project"
     }
