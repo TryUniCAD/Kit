@@ -11,7 +11,7 @@
   "Dependencies": [],
   "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
   "Exit": "Qualified completed adaptive five-point code approval with disclosed source limits, mandatory exact trusted planning reconstruction and fully supplied/reviewed changed planning inputs in every mode; full-source mode retains full source/policy proof; unchanged budgets and real process evidence",
-  "Blocker": "Explicit owner clarification linked; minimal rename refusal and fresh-main integration await source-bound checks, current-head CI and configured review; root owns queue orchestration",
+  "Blocker": "Scope-separated global campaign snapshot retained exactly for508; own Links registration awaits exact reconstruction, complete input review and current-head CI; root owns queue",
   "BaseRevision": "179d35c4111fa27165e63144b8d0612d97cccef6",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
   "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
@@ -67,7 +67,8 @@
     "FinalDelivery": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/Checks.json",
     "FinalSourcePins": "re/ReviewerSourceCompleteness20261205/FinalSourcePins.json",
     "BudgetFix": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/BudgetFixChecks.json",
-    "BudgetFixSourcePins": "re/ReviewerSourceCompleteness20261205/BudgetFixSourcePins.json"
+    "BudgetFixSourcePins": "re/ReviewerSourceCompleteness20261205/BudgetFixSourcePins.json",
+    "SnapshotScopeCustody": "re/ReviewerSourceCompleteness20261205/Evidence/FinalDelivery/SnapshotScopeCustody.json"
   },
   "Unfinished": [
     "Protected runtime deployment and configured review of selected scoped-code/complete-planning contract",
