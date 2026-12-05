@@ -52,7 +52,6 @@ with ZipFile(source) as archive:
  for segment in model.Segments:
   emitted = EmitDocSegment(segment)
   kind = segment.Metadata.Header.Segment.value
-  prefix = f'FusionAssetName[Active]/{kind}1/'
   names = [name for name in archive.namelist() if name.endswith('BulkStream.dat') and f'/{kind}' in name]
   assert len(names) == 1
   assert archive.read(names[0]) == emitted.BulkData
