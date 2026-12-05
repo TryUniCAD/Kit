@@ -1,32 +1,57 @@
-# Programme recovery candidate composition
+# Programme recovery integration
 
-This research candidate combines the frozen programme source with bounded cache, retry, build-diagnostic and telemetry repairs.
-The base is `bdc44435bbad1bbf73b096e3feddaf335d8ad0a6`.
+The integration combines frozen programme source `bdc44435` with bounded cache, retry, build-diagnostic and concurrent telemetry repairs.
 The source deliveries are PR 482 at `1eab2f810`, PR 488 at `06e2e13a9`, PR 489 at `de274d991`, and PR 490 at `8daf3402b`.
+The proven runtime candidate is `45c43f58d94de87dc92ef86db62d736c2fa379d5`.
+Its frozen checkout remains unchanged while this separate branch publishes evidence and test coverage.
 
-The composition preserves the base SDK and CLI trees, checkpoint-aware native phases, and the extracted native-evidence binding helper.
-The cache adds only its feature-family field to that helper.
-The two C# repairs affect separate build-failure and open-log boundaries.
+The SDK and CLI trees are identical to the programme base.
+Checkpoint-aware phases, the native-evidence binding helper, and existing build diagnostics remain intact.
 No vendor software is included.
 
-Use a fresh candidate-pinned native plan and an unused programme directory after the composed-source checks pass.
-The existing CLI accepts `kit run --root CANDIDATE solidworks ...`.
+Use a fresh candidate-pinned native plan and an unused programme directory.
+The CLI accepts `kit run --root CANDIDATE solidworks ...`.
 Do not resume an older native plan with changed source or rewrite its source pins.
 Keep original captures, failed attempts, checkpoints and receipts unchanged.
-Reader-only replay must retain canonical seal checks and unresolved qualification flags.
 
-The live programme source was not modified.
-The completed programme reported 62 native-qualified cases and 62 unresolved decodes, with 575 missing recipes.
-Those reported outcomes do not establish portable conversion support.
-Composed-source controller, process and SDK verification remains pending at this source-freeze checkpoint.
-Fresh native operation and complete conversion acceptance remain unqualified.
+Checkpoint-aware reports add a `desktop_checkpoint` reference after canonical verification.
+The integration independently validates its typed record, producer pins, execution/source/host binding and complete group evidence.
+The immutable store retains the exact raw checkpoint and a separate provenance receipt.
+Replay rechecks both artifacts, controls and canonical case outcomes.
+It preserves the original annotation and independently compares the unchanged canonical verifier report.
+Missing, corrupt or mismatched evidence refuses reuse.
+This research replay requires the original host descriptor and native binary hash evidence, without launching or loading CAD.
+See the [checkpoint provenance gotcha](../../../../../Gotchas/Research/Replay/CheckpointReportProvenance.md).
 
+| Declared replay boundary                    | Files | Retained unresolved issues | Result                                   |
+| ------------------------------------------- | ----: | -------------------------: | ---------------------------------------- |
+| Newly sealed current-programme bundle       |     7 |                        459 | Cold/warm and source invalidation passed |
+| Recovered checkpoint bundle                 |    11 |                        649 | Cold/warm compatibility passed           |
+| Legacy bundle without checkpoint annotation |     8 |                        448 | Cold/warm compatibility passed           |
 
-Checkpoint-aware reports carry a separate `desktop_checkpoint` reference that the original canonical verifier does not emit.
-The candidate validates its exact schema, checkpoint digest, original execution/source/host binding and complete group evidence with the unchanged producer inspection.
-It stores the raw checkpoint and a separate typed provenance receipt in the immutable research store.
-Replay rechecks both artifacts, producer source pins, controls and canonical case outcomes.
-It preserves the original report annotation and independently compares the canonical verifier report.
-Missing or changed evidence refuses reuse.
-This checkpoint replay requires the original host descriptor and native binary hash evidence, without launching or loading a CAD runtime.
-It remains research-only evidence and does not qualify conversion.
+All original store/capture hashes and nondecode job counts were unchanged.
+Checkpoint missing-artifact, corrupt-artifact, binding-mismatch and producer-pin refusals passed before publication.
+Existing seal, specification, capture-identity and staged-identity refusals remain enforced.
+[Source-bound summary](../../../../../../re/acceptance/ProgrammeRecovery20261205/Summary.json) and separate [current](../../../../../../re/acceptance/ProgrammeRecovery20261205/current.json), [recovered](../../../../../../re/acceptance/ProgrammeRecovery20261205/reused.json) and [legacy](../../../../../../re/acceptance/ProgrammeRecovery20261205/legacy.json) receipts retain the bounded evidence.
+
+The real telemetry process proof preserved 640 records from eight writers and checked both-error and truncated-tail refusal.
+The corrected compiler boundary passed after an inside-source fixture output was correctly refused.
+The SDK cache process checks and owned retry proof passed without CAD.
+Independent adoption checks verified 642 research, 4766 public and 247 native source files, plus explicit-root CLI routing.
+These checks do not qualify fresh native operation or conversion.
+All declared documents remain unresolved and `portable_complete: false`.
+No automatic repair model provider is configured.
+
+## Shared-suite process coverage
+
+`tests/Research/Inference/Scope/CatalogueCheckpointReplayTests.py` joins the existing complete-suite discovery, planner and shards.
+It runs the full controller protocol with private source/store copies.
+Set the test-only `KIT_CATALOGUE_CHECKPOINT_STORE` fixture to an existing trusted checkpoint-aware Windows programme store.
+Its original checkpoint, host, controls and binary hash evidence must remain available.
+The test refuses missing or altered evidence and never registers a native runner.
+Without that corpus fixture, the test reports an explicit capability skip.
+Hosted CI does not contain this machine-bound native corpus by default.
+Current-head CI and configured approval remain required, and merge-group acceptance remains separate.
+
+The enrolled corpus process test passed on the preserved programme store in 132.34 seconds.
+Published replay scripts retain the executed script hashes and separately record LF-normalized publication hashes.

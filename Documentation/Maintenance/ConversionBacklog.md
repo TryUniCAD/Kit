@@ -901,3 +901,14 @@ uses the licensed Windows desktop. All 24 trials at `4b62d9eed` passed native
 reopen and receipt verification. The [measurement record](../Changes/Research/Encoder/Desktop/DesktopMeasurementReuse.md)
 gives direct writer parity, tamper refusal, exact geometry and campaign timings.
 The bounded task is checking pending current-head CI and configured review.
+
+## A08-ProgrammeRecoveryComposition
+
+Codex owns the bounded programme recovery integration on `codex/programme-cache-delivery`.
+It depends on frozen programme `bdc44435` and source PRs 482, 488, 489 and 490.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-programmerecoverycomposition) retains its scope and exit.
+The [composition entry](../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md) links source-bound controller and process evidence.
+Runtime `45c43f58d` passed current, recovered-checkpoint and legacy replay while preserving all unresolved flags and original hashes.
+Shared-suite coverage requires the original configured corpus.
+Current-head CI, configured approval and independent fresh native acceptance remain separate gates.
+This integration does not change the production support boundary or complete B13.
