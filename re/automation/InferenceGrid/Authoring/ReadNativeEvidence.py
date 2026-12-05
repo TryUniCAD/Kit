@@ -57,9 +57,13 @@ def ReadNativeEvidence(SessionPath, PacketValue, Sources):
     if Selected.get("application") != "solidworks":
         raise ValueError("native report belongs to another application")
     Mode = Selected.get("verification_mode", "not_recorded")
-    Independent = Case.get("native_verified") is True and Mode == "fresh_process"
-    if Case.get("verification_mode", Mode) != Mode:
+    AcceptedMode = Case.get("verification_mode")
+    if "verification_mode" in Case and AcceptedMode != Mode:
         raise ValueError("native report verification mode differs from accepted case")
+    Independent = (
+        Case.get("native_verified") is True
+        and AcceptedMode == Mode == "fresh_process"
+    )
     Archives = Selected["archives"]
     Roster = {
         Row["file"]: {"sha256": Row["sha256"], "size_bytes": Row["size_bytes"]}
