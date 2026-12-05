@@ -1152,6 +1152,8 @@ class NativeOperation(NativeOpFrame):
     spacing_mm: float | None = None
     archive_spans: tuple[tuple[int, int, str], ...] = ()
     creates_base_body: bool = False
+    start_offset_mm: float | None = None
+    second_termination_code: int | None = None
 
 
 # this definition exists because focused behavior needs one stable owner

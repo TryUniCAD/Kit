@@ -1,0 +1,570 @@
+{
+  "status": "research candidate only; discovery byte coverage and native value equality do not establish complete CAD decoding",
+  "candidate_grammar_versions": {
+    "APIAttribute": 1,
+    "other_API_classes": 0
+  },
+  "source_root": "",
+  "candidate_script_sha256": "9b1e5fd54eddc9acb835c8f632bed5effc7da7bc272d5f850ae4b43c2ee0d177",
+  "native_report": "re/CadCampaign20261204/FusionAttributes/NativeObservations.json",
+  "native_report_sha256": "276cdb430033ccd4557e3ae23befbfe03fb121cd161188c98fcb0529d5c385f3",
+  "native_report_capture_revision": null,
+  "application_build": null,
+  "cases": [
+    {
+      "case": "00-empty",
+      "sha256": "ffca5d42506e8fbcb2c566c045ac92cebf0cac3e102af1f8b8649d80466c54dd",
+      "candidate_tree": "00-empty.CandidateTree.json",
+      "candidate_tree_sha256": "abe581d7bd84d9424bb71ef75609029d52d210baaf1fcf4c6bd2dac0ae3659cd",
+      "api_records": 0,
+      "attributes": 0,
+      "typed_candidate_payload_bytes": 0,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 0,
+          "decoded_count": 0
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 0,
+          "decoded_count": 0
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 0,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "01-ascii",
+      "sha256": "06976a54eddac3346a3478b959df64c7f990f46443aadfbaea370367488105f7",
+      "candidate_tree": "01-ascii.CandidateTree.json",
+      "candidate_tree_sha256": "e49687ef661b78f30fc7d47b57bfd9f13a6278c9cbeccc1b0d7a9452c09336ac",
+      "api_records": 5,
+      "attributes": 1,
+      "typed_candidate_payload_bytes": 145,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 0,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "02-unicode",
+      "sha256": "cbec1f7bec415b0fa21e8257e6561493f497b258e6ab725adcd047540a2f3a68",
+      "candidate_tree": "02-unicode.CandidateTree.json",
+      "candidate_tree_sha256": "0b1af0d66865aaef1c00f0b985ebeb81c700754607f5508d76fe22e1bf6a3f1a",
+      "api_records": 5,
+      "attributes": 1,
+      "typed_candidate_payload_bytes": 154,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 0,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "03-empty-value",
+      "sha256": "1bd1dbb18b9be42fbcbca3d144531fe0db9bfdaae8b6bc5fbd930cc7ea396b90",
+      "candidate_tree": "03-empty-value.CandidateTree.json",
+      "candidate_tree_sha256": "8265a4d036109ae2b79293a91ca2c535b610cc082a1625f6dd57771e6989edbd",
+      "api_records": 5,
+      "attributes": 1,
+      "typed_candidate_payload_bytes": 137,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 0,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "04-two-names",
+      "sha256": "def77cc6a54bbe1c5a9131cace07a5991a3a2c266e35e7cf00e92a53d53efda3",
+      "candidate_tree": "04-two-names.CandidateTree.json",
+      "candidate_tree_sha256": "212acc2790b5bb9a19095d72e8c170193fb47bd8a21f74c2181fbac57a9b3f72",
+      "api_records": 6,
+      "attributes": 2,
+      "typed_candidate_payload_bytes": 235,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 2,
+          "decoded_count": 2
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 2,
+          "decoded_count": 2
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 0,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "05-two-groups",
+      "sha256": "ddc3e7420fc4203cc79e22e24b00cb7e12ef864c85adcb918c80ddfd83540e8d",
+      "candidate_tree": "05-two-groups.CandidateTree.json",
+      "candidate_tree_sha256": "b413128d1d906c3e49f7b45b761d33d6236b862d9fb22b18cccc45b45d348247",
+      "api_records": 6,
+      "attributes": 2,
+      "typed_candidate_payload_bytes": 217,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 2,
+          "decoded_count": 2
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 2,
+          "decoded_count": 2
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 0,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "06-delete",
+      "sha256": "9c9c1e7398953122c97ff6ee44554a488a977e10c9ea2a23c917c2f9999e4b11",
+      "candidate_tree": "06-delete.CandidateTree.json",
+      "candidate_tree_sha256": "d53e2a773dddb65b183ffb069d3687db77914733b70860a41b96a17032c43ea4",
+      "api_records": 5,
+      "attributes": 1,
+      "typed_candidate_payload_bytes": 158,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 0,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "07-component",
+      "sha256": "3ee6908f9a99dc02bd03cac9ddaa89fbf955b10131b65455a67b1d856047bad4",
+      "candidate_tree": "07-component.CandidateTree.json",
+      "candidate_tree_sha256": "4edae9c5fcfdae5cdcd2387f0dfc3f9448e02e8feb143e514711f4c984ca4536",
+      "api_records": 4,
+      "attributes": 1,
+      "typed_candidate_payload_bytes": 207,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 1,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "08-body",
+      "sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17",
+      "candidate_tree": "08-body.CandidateTree.json",
+      "candidate_tree_sha256": "0b97dd7553fb1eb7942ef08a2f5bda91a2f78589bc7ea69509bb5d13ac593caa",
+      "api_records": 4,
+      "attributes": 1,
+      "typed_candidate_payload_bytes": 216,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 137,
+      "unresolved_other_records": [
+        {
+          "segment": 0,
+          "object_id": 343,
+          "class_guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "unknown_payload_length": 15,
+          "sha256": "11b55f77c19c2452543b6b236bad90756d98134ddb44004d6e83d9559ba69b3d",
+          "unknown_payload_hex": "000001580100000000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        },
+        {
+          "segment": 0,
+          "object_id": 344,
+          "class_guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "unknown_payload_length": 22,
+          "sha256": "65ad12730a358bac6da19f4d4d7bc4ec95af24018d22d92e273bdf4ac64bcedd",
+          "unknown_payload_hex": "015c0100000000000000000159010000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        },
+        {
+          "segment": 0,
+          "object_id": 345,
+          "class_guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "unknown_payload_length": 100,
+          "sha256": "9fbfb18379324d212c911644c3b2922a475146bedffed3436fe830106457c878",
+          "unknown_payload_hex": "24000000300030003000300030003000300030002d0030003000300030002d0030003000300030002d0030003000300030002d00300030003000300030003000300030003000300030003000000000000100000000000000015b01000000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        }
+      ],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 1,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "09-feature",
+      "sha256": "7d76fbaaa5d07bb587a9036016f36ade6ff02785d7079051870cc239c61b834d",
+      "candidate_tree": "09-feature.CandidateTree.json",
+      "candidate_tree_sha256": "e3361d2a7b712c802b18e69322a91ae2ec6d1aae3763cfc6fa2b2071b05e48b4",
+      "api_records": 4,
+      "attributes": 1,
+      "typed_candidate_payload_bytes": 212,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 1,
+          "decoded_count": 1
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 1,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "10-mixed-owners",
+      "sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f",
+      "candidate_tree": "10-mixed-owners.CandidateTree.json",
+      "candidate_tree_sha256": "d4a1b21b3227fe15b18c815b029669a96620cad36ca365e685dda87041acb234",
+      "api_records": 17,
+      "attributes": 8,
+      "typed_candidate_payload_bytes": 1098,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 137,
+      "unresolved_other_records": [
+        {
+          "segment": 0,
+          "object_id": 340,
+          "class_guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "unknown_payload_length": 15,
+          "sha256": "33763d18d2fbe7176bb289422678370941529ad690db9e5de705376f93808d0b",
+          "unknown_payload_hex": "000001550100000000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        },
+        {
+          "segment": 0,
+          "object_id": 341,
+          "class_guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "unknown_payload_length": 22,
+          "sha256": "075b22d59e2b52b2f501278a2f91a003d38f1de6d12324ff98b2994ea9a6457c",
+          "unknown_payload_hex": "01590100000000000000000156010000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        },
+        {
+          "segment": 0,
+          "object_id": 342,
+          "class_guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "unknown_payload_length": 100,
+          "sha256": "30ed9fcd30c7ccf3a15456d9cbbd9f02eb43e66c803ceba7113e13c030420405",
+          "unknown_payload_hex": "24000000300030003000300030003000300030002d0030003000300030002d0030003000300030002d0030003000300030002d00300030003000300030003000300030003000300030003000000000000100000000000000015801000000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        }
+      ],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 8,
+          "decoded_count": 8
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 8,
+          "decoded_count": 8
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 6,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "11-mixed-delete-all",
+      "sha256": "7343f47fe17ae05cdbd8352f802523811ecf623783da18fe401b41c3e0268c72",
+      "candidate_tree": "11-mixed-delete-all.CandidateTree.json",
+      "candidate_tree_sha256": "3f95ea1d2abd38269ece2b73377fbd408d5793c3ea9a7e494baf525f466c0f63",
+      "api_records": 2,
+      "attributes": 0,
+      "typed_candidate_payload_bytes": 4,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 0,
+      "unresolved_other_records": [],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 0,
+          "decoded_count": 0
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 0,
+          "decoded_count": 0
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 0,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "12-independent-unicode",
+      "sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+      "candidate_tree": "12-independent-unicode.CandidateTree.json",
+      "candidate_tree_sha256": "7539cee40956ff4943ec561440b905152676ff3f34cc20f4732490a574714b81",
+      "api_records": 17,
+      "attributes": 8,
+      "typed_candidate_payload_bytes": 1373,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 137,
+      "unresolved_other_records": [
+        {
+          "segment": 0,
+          "object_id": 301,
+          "class_guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "unknown_payload_length": 15,
+          "sha256": "b086f684f5e4fa77e14d7df0cc558b0b2ba90974de375505c9d92081b1da77b3",
+          "unknown_payload_hex": "0000012e0100000000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        },
+        {
+          "segment": 0,
+          "object_id": 302,
+          "class_guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "unknown_payload_length": 22,
+          "sha256": "a60666c0b5d9961f7766ec75ec70bc3e9907312fb55dd2111272e96e54795313",
+          "unknown_payload_hex": "0132010000000000000000012f010000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        },
+        {
+          "segment": 0,
+          "object_id": 303,
+          "class_guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "unknown_payload_length": 100,
+          "sha256": "4632f395f43a21c4618eaaf3f0425356c81fa82a2f4e3c0532c8fac0c7c6bfe9",
+          "unknown_payload_hex": "24000000300030003000300030003000300030002d0030003000300030002d0030003000300030002d0030003000300030002d00300030003000300030003000300030003000300030003000000000000100000000000000013101000000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        }
+      ],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 8,
+          "decoded_count": 8
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 8,
+          "decoded_count": 8
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 6,
+      "strict_decode_qualified": false
+    },
+    {
+      "case": "13-independent-repeated-key",
+      "sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3",
+      "candidate_tree": "13-independent-repeated-key.CandidateTree.json",
+      "candidate_tree_sha256": "6ba0f0572a7ad72074a24172c54315029ec3947d144b5b53dbbf51b388cad665",
+      "api_records": 17,
+      "attributes": 8,
+      "typed_candidate_payload_bytes": 1126,
+      "unexplained_api_payload_bytes": 0,
+      "unresolved_other_payload_bytes": 137,
+      "unresolved_other_records": [
+        {
+          "segment": 0,
+          "object_id": 301,
+          "class_guid": "77102857-FEA3-4B85-8608-3AEF9C8ABF37",
+          "unknown_payload_length": 15,
+          "sha256": "b086f684f5e4fa77e14d7df0cc558b0b2ba90974de375505c9d92081b1da77b3",
+          "unknown_payload_hex": "0000012e0100000000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        },
+        {
+          "segment": 0,
+          "object_id": 302,
+          "class_guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+          "unknown_payload_length": 22,
+          "sha256": "a60666c0b5d9961f7766ec75ec70bc3e9907312fb55dd2111272e96e54795313",
+          "unknown_payload_hex": "0132010000000000000000012f010000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        },
+        {
+          "segment": 0,
+          "object_id": 303,
+          "class_guid": "7CAA6A9D-984D-487B-8C3D-D45A2448431F",
+          "unknown_payload_length": 100,
+          "sha256": "4632f395f43a21c4618eaaf3f0425356c81fa82a2f4e3c0532c8fac0c7c6bfe9",
+          "unknown_payload_hex": "24000000300030003000300030003000300030002d0030003000300030002d0030003000300030002d0030003000300030002d00300030003000300030003000300030003000300030003000000000000100000000000000013101000000000000000000",
+          "reason": "outside API attribute candidate grammar; explicit unresolved tracking/other class"
+        }
+      ],
+      "preserved_stream_slack": [],
+      "exact_candidate_reemission": true,
+      "native_public_value_checks": {
+        "attributes_authored": {
+          "equal": true,
+          "expected_count": 8,
+          "decoded_count": 8
+        },
+        "attributes_reopened": {
+          "equal": true,
+          "expected_count": 8,
+          "decoded_count": 8
+        }
+      },
+      "native_property_equalities": 0,
+      "native_property_parse_errors": [],
+      "lookup_targets_verified": 6,
+      "strict_decode_qualified": false
+    }
+  ],
+  "unresolved_obligations": [
+    "formal initialized own member descriptors/version options and inherited boundaries",
+    "APIAttributes owners count>1 on same parent container",
+    "lookup duplicate group/name across different owners and group count>1",
+    "isCopied false domain and API copy behavior",
+    "Unicode/nonBMP group and name strings plus nonBMP attribute value",
+    "empty-after-final-delete owner/lookup lifecycle",
+    "complete owningObjectPath tracking classes for body attributes",
+    "reserved unrelated holdout parse prediction and native readback equivalence",
+    "hole/chamfer feature projection separate from attribute metadata"
+  ],
+  "totals": {
+    "files": 14,
+    "api_records": 97,
+    "attributes": 35,
+    "typed_candidate_api_payload_bytes": 5282,
+    "unexplained_api_payload_bytes": 0,
+    "unresolved_other_payload_bytes": 548,
+    "native_property_equalities": 0,
+    "preserved_stream_slack_bytes": 0,
+    "strict_decoded_features": 0,
+    "holdout_files": 2
+  }
+}

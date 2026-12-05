@@ -1,0 +1,53 @@
+{
+  "observed_utc": "2026-12-04T19:38:13.333339+00:00",
+  "all27_source_pins_unchanged": true,
+  "solidworks_processes": [],
+  "status": "all_native_stopped_after_forced_owned_cleanup",
+  "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+  "failure": "Point specific interface unavailable",
+  "reason": "ref-com shares IRefPoint cast with ordinary ref-point; actual runtime interface not recorded",
+  "files": {
+    "first-owner.json": {
+      "sha256": "d7d7f0f725dfdc5867d495073734f5a29593c7dbbcbfa057a7142818a326c157",
+      "size_bytes": 461,
+      "value": {
+        "phase": "first",
+        "pid": 40196,
+        "created": 134408865443903522,
+        "owned_process_exit_observed": false,
+        "forced_owned_cleanup": true,
+        "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+        "source_receipt_sha256": "137316aedff254688a94a4e425596adf226043a6dd2025154dce5c32191f6bb9",
+        "manifest_sha256": "9aba603cffd2f05114d420da562af53bb0a61474ad3d7ac78a45ff7f6f57b00e",
+        "unrelated_processes_before": [],
+        "unrelated_processes_after": [],
+        "unrelated_processes_unchanged": true
+      }
+    },
+    "first-native.json": {
+      "sha256": "68b5f07e72ae516335d76c7499f2e603f873c868f794c2107216a626aad9008a",
+      "size_bytes": 716,
+      "value": {
+        "pid": 40196,
+        "phase": "first",
+        "initial_documents": 0,
+        "background_control": true,
+        "normal_exit_requested": true,
+        "cleanup_errors": [],
+        "failure": "System.InvalidOperationException: Point specific interface unavailable\r\n   at SolidWorksCapture.ReadReference(IModelDoc2 Document, String Recipe)\r\n   at SolidWorksCapture.MeasureReference(IModelDoc2 Document, String Recipe, String Label)\r\n   at SolidWorksCapture.ReferenceFirst(Dictionary`2 Case, String ManifestPin)\r\n   at SolidWorksCapture.RunReference(Object Application, String Repository, String Output, String Manifest, String Phase)\r\n   at ReferenceOwner.Run(Process Process, String Executable, String Repository, String Output, String Manifest, String Phase)"
+      }
+    },
+    "first-failure.json": {
+      "sha256": "9193dade395f09ca1b0c4a5c32a0279c891fd1e15cec24f2485190de2ac393f1",
+      "size_bytes": 589,
+      "value": {
+        "case_id": "ref-com-discovery-0",
+        "manifest_sha256": "9aba603cffd2f05114d420da562af53bb0a61474ad3d7ac78a45ff7f6f57b00e",
+        "pid": 40196,
+        "error": "System.InvalidOperationException: Point specific interface unavailable\r\n   at SolidWorksCapture.ReadReference(IModelDoc2 Document, String Recipe)\r\n   at SolidWorksCapture.MeasureReference(IModelDoc2 Document, String Recipe, String Label)\r\n   at SolidWorksCapture.ReferenceFirst(Dictionary`2 Case, String ManifestPin)\r\n   at SolidWorksCapture.RunReference(Object Application, String Repository, String Output, String Manifest, String Phase)"
+      }
+    }
+  },
+  "fully_decoded_features": 0,
+  "raw_cad_published": false
+}

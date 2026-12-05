@@ -28,7 +28,7 @@ def CheckProfileRef(
     DatumNormal: tuple[float, ...],
 ) -> KSavedBasis:
     AxisCode = Reference.AxisCode
-    RequireArch(AxisCode in (1, 3), True, "witnessed principal support axes")
+    RequireArch(AxisCode in (1, 2, 3), True, "witnessed principal support axes")
     RequireArch(
         DatumNormal[AxisCode - 1], 1.0, "principal support axis agrees with its plane"
     )

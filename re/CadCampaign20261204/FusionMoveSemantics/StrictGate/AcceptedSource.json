@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "029dbe3f86e97beb93b8738665a12aa3baf2e695",
+  "root_independent_report_sha256": "4dc7164004da4184453550c7e386b2b03ffbaf68acf9a133ad696d08f0f639da",
+  "matches_recorded_report": true,
+  "owned_files_index_sha256": "7f95bad8d9a25896d8fb49d08278de83806e14a91d85b41ef23ab12a5577a29b",
+  "strict_archives_admitted": 1,
+  "native_comparisons": 64,
+  "edited_archive_refused": true,
+  "complete_json_and_native_state_roundtrip": true,
+  "fully_decoded_features": 0
+}
