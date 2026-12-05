@@ -1,0 +1,59 @@
+{
+  "observed_at": "2026-12-05T14:19:02.207723+00:00",
+  "pr": 513,
+  "items": [
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhOrs9A",
+      "scope": {
+        "text": "CadHoleStrict20261205"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "Codex /root/hole_strict under /root"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL_srE",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    },
+    {
+      "id": "PVTI_lADOFJcHKs4BtfoKzhMciHs",
+      "scope": {
+        "text": "fusion:api:adsk.fusion.HoleFeature"
+      },
+      "status": {
+        "name": "In Progress"
+      },
+      "agent": {
+        "text": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high"
+      },
+      "content": {
+        "id": "DI_lADOFJcHKs4BtfoKzgL40YI",
+        "assignees": {
+          "nodes": [
+            {
+              "login": "jdharcourt"
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": false
+          }
+        }
+      }
+    }
+  ],
+  "feature_done_updates": 0,
+  "stephen_item_updates": 0,
+  "native_calls": 0
+}

@@ -26,9 +26,20 @@ def CheckHoleAux(
     Model: DocumentModel, Graph: NativeGraph, Proof: HoleGraphProof, Stock: RectGeometry
 ) -> dict[str, object]:
     Snapshot = ReadMoveSnap(Model)
-    if Snapshot.Header != BrepHeader(
-        23200, 7, 2, 10, 1e-6, 1e-10, Snapshot.Header.IntWidth
-    ) or Snapshot.Header.IntWidth not in (4, 8):
+    if (
+        Snapshot.Header.RootCount not in (7, 8)
+        or Snapshot.Header
+        != BrepHeader(
+            23200,
+            Snapshot.Header.RootCount,
+            2,
+            10,
+            1e-6,
+            1e-10,
+            Snapshot.Header.IntWidth,
+        )
+        or Snapshot.Header.IntWidth not in (4, 8)
+    ):
         raise ValueError(
             "Native Hole snapshot is outside the measured six role profile"
         )
@@ -51,7 +62,13 @@ def CheckHoleAux(
     _ = CheckCuboid(Table, Original, Lower, Upper)
     _ = CheckHoleSheet(Table, 5, Shape, Shape.Origin.z, True)
     _ = CheckHoleSheet(Table, 6, Shape, Shape.Origin.z, False)
-    CheckEdgeTags(Table, SelectedCurves(Stock, Native=True), Shape.Height / 10, 6)
+    CheckEdgeTags(
+        Table,
+        SelectedCurves(Stock, Native=True),
+        Shape.Height / 10,
+        6,
+        SectionIds=Roles[6] if len(Roles) == 7 else None,
+    )
     CheckEdgeTags(
         Proof.Source.Table, SelectedCurves(Stock, Native=True), Shape.Height / 10, 2
     )

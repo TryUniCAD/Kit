@@ -20,6 +20,7 @@ from convert.Formats.Fusion.BrepCodec.Journal.Snapshot.GeometryState import (
 )
 from convert.Formats.Fusion.DocumentCodec.Model.DocumentModel import DocumentModel
 from convert.adapters.Fusion.Native.Holes.Snapshot.ReadCacheSlots import ReadCacheSlots
+from convert.adapters.Fusion.Native.Holes.Snapshot.ReadCacheGraph import CheckCacheClone
 
 
 # each saved passive root must be selected by the exact live cache or sketch owner before geometric interpretation
@@ -44,11 +45,12 @@ def ReadHoleCache(
         IntegerValue(Value) for Value in SeriesItems(Generator.Fields["scanOrderIndex"])
     )
     if (
-        len(ScanOrder) != 6
-        or len(set(ScanOrder)) != 6
+        len(ScanOrder) not in (6, 7)
+        or len(ScanOrder) != Snapshot.Header.RootCount - 1
+        or len(set(ScanOrder)) != len(ScanOrder)
         or min(ScanOrder) <= 0
         or IntegerValue(Generator.Fields["nextId"]) <= max(ScanOrder)
-        or len(SeriesItems(Generator.Fields["addressOfTopEntities"])) != 6
+        or len(SeriesItems(Generator.Fields["addressOfTopEntities"])) != len(ScanOrder)
     ):
         raise ValueError("Hole snapshot passive allocation differs from its six roles")
     ToolValue = ResolveField(Graph, Source.Feature, "rHoleToolBody", "DcHoleToolBody")
@@ -85,11 +87,15 @@ def ReadHoleCache(
             raise ValueError("Hole snapshot cache targets another component")
     if IntegerValue(Context.Sketch.Fields["bodyId"]) != ScanOrder[5]:
         raise ValueError("Hole snapshot sketch has another passive root")
-    Roles = tuple(ReadCacheSlots(Snapshot, RootRef) for RootRef in range(1, 7))
+    Roles = tuple(
+        ReadCacheSlots(Snapshot, RootRef)
+        for RootRef in range(1, Snapshot.Header.RootCount)
+    )
     if any(
         First.intersection(Second)
         for Index, First in enumerate(Roles)
         for Second in Roles[Index + 1 :]
     ) or set().union(*Roles, {0}) != set(range(len(Snapshot.Entities))):
         raise ValueError("Hole snapshot roles share records or leave unowned records")
+    CheckCacheClone(Snapshot)
     return Roles

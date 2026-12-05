@@ -72,3 +72,9 @@ These checks reject framed contradictions that previously passed because local g
 [The combined replay](../../../../re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json) records the actual integrated SDK source, deterministic neutral repeats and byte-exact Design, ACT and Browser re-emission.
 [The pinned decoded document](../../../../re/CadHoleStrict20261205/Evidence/Composed/document.json.xz) retains its unqualified research marker; its [separate receipt](../../../../re/CadHoleStrict20261205/Evidence/Composed/receipt.json.xz) remains byte-exact under compression.
 The original child replay and copied-SDK pins remain preserved as historical evidence.
+
+## Retained duplicate sketch
+
+The [retained-sketch extension](FusionRetainedHoleSketch.md) checks an optional seventh passive root through complete typed graph equality to the checked current sketch.
+The six active roles and their source-label census remain unchanged.
+Both edited sources still retain their unqualified ACT-tail refusal.
