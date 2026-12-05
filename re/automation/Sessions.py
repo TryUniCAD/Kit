@@ -8,7 +8,9 @@ import sys
 import time
 from pathlib import Path
 
-from CaptureTools.Catalogue.SolidWorks.SolidRecovery import RPC_LOST, SHUTDOWN_TIMEOUT
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import (
+    CAPTURE_CONTRACT_FAILURE, RPC_LOST, SHUTDOWN_TIMEOUT, UNSAFE_NATIVE_EXIT,
+)
 from LogCapture import LogCapture
 from LinuxOomProof import verified_oom
 from OutputManifest import InvalidOutput
@@ -265,6 +267,13 @@ class Session:
                         outcome, reason = "rejected", "SOLIDWORKS COM/RPC session lost; recovery attempt exhausted"
                 elif status == SHUTDOWN_TIMEOUT:
                     reason = "SOLIDWORKS native deadline expired; retry after owned process cleanup"
+                elif status in (UNSAFE_NATIVE_EXIT, CAPTURE_CONTRACT_FAILURE):
+                    outcome = "rejected"
+                    reason = (
+                        "SOLIDWORKS owned exit could not be confirmed; operator recovery required"
+                        if status == UNSAFE_NATIVE_EXIT else
+                        "SOLIDWORKS capture contract failed; inspect retained primary and cleanup diagnostics"
+                    )
         else:
             try:
                 result = read_bounded(self.directory / "result.json")

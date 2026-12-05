@@ -11,6 +11,13 @@ from time import monotonic, sleep, time
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
 from CaptureTools.Catalogue.SolidWorks.DesktopRecovery import DesktopGroup, DesktopPhaseFailure, DesktopGroupFailure
 from CaptureTools.Catalogue.SolidWorks.DesktopRetryKind import DesktopRetryKind
+from CaptureTools.Catalogue.SolidWorks.CatalogueReliability import (
+    DesktopCaseFailure, blocked_rows, circuit, cohort, phase_failure, retain_canary,
+    retained_canaries, split_canaries,
+)
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import (
+    CAPTURE_CONTRACT_FAILURE, SolidRecovery, UNSAFE_NATIVE_EXIT,
+)
 from Records import digest, read_record
 from Sessions import write_private
 
@@ -153,23 +160,55 @@ class CatalogueDesktop:
                         life['resource_monitor_error']=str(error)
                         result=None
                     StopCatalogueWorker(worker,self.capacity)
+                except Exception as cleanup:
+                    life["worker_cleanup_failure"] = f"{type(cleanup).__name__}: {cleanup}"[:2048]
+                    self.capacity.block_launches(cleanup)
+                    result = None
                 finally:
-                    stop_owned(cad,folder,life,self.capacity,representative=result is not None,
-                        on_unconfirmed=self.capacity.block_launches)
+                    try:
+                        stop_owned(cad,folder,life,self.capacity,representative=result is not None,
+                            on_unconfirmed=self.capacity.block_launches)
+                    except Exception as cleanup:
+                        life["native_cleanup_failure"] = f"{type(cleanup).__name__}: {cleanup}"[:2048]
+                        self.capacity.block_launches(cleanup)
+                    if failure is not None:
+                        try:
+                            primary = phase_failure(manifest, phase, life["pid"])
+                            if primary is not None:
+                                life["primary_case_failure"] = primary
+                        except (OSError, ValueError, KeyError, TypeError) as diagnostic:
+                            life["primary_timing_error"] = f"{type(diagnostic).__name__}: {diagnostic}"[:2048]
+                        write_private(folder/"Lifetime.json",life)
+                    if "worker_cleanup_failure" in life or "native_cleanup_failure" in life:
+                        write_private(folder/"Lifetime.json",life)
+                        raise SolidRecovery(UNSAFE_NATIVE_EXIT,
+                            f"catalogue owned cleanup could not be established; inspect {folder}") from failure
             self.capacity.phase_finished(manifest,phase,failure is None and result is not None)
         if failure is not None:
             if isinstance(failure,(KeyboardInterrupt,SystemExit,ValueError)):
                 raise failure
-            log=(folder/'Worker.log').read_text(errors='replace') if (folder/'Worker.log').exists() else ''
+            primary = life.get("primary_case_failure")
+            log = ""
+            if (folder/"Worker.log").is_file():
+                with (folder/"Worker.log").open("rb") as stream:
+                    log = stream.read(1024 * 1024).decode("utf-8", errors="replace")
+            if "primary_timing_error" in life:
+                raise SolidRecovery(CAPTURE_CONTRACT_FAILURE,
+                    f"invalid catalogue primary failure evidence; inspect {folder}") from failure
+            retry_evidence = primary["primary"] if primary is not None else log
             kind=(life['resource_stop']['reason'] if life.get('resource_stop') is not None and life.get('exit_observed') is True
-                else DesktopRetryKind(life,log))
+                else DesktopRetryKind(life,retry_evidence))
             if kind is not None:
                 from CaptureTools.Catalogue.SolidWorks.CatalogueBackoff import record_backoff
                 life['retry_kind']=kind
                 record_backoff(self.capacity,life)
                 write_private(folder/'Lifetime.json',life)
                 raise DesktopPhaseFailure(folder,life) from failure
-            raise RuntimeError(str(failure)) from failure
+            write_private(folder/"Lifetime.json",life)
+            if primary is not None and life.get("exit_observed") is True:
+                raise DesktopCaseFailure(folder, primary) from failure
+            raise SolidRecovery(CAPTURE_CONTRACT_FAILURE,
+                f"unclassified catalogue native failure; inspect {folder}") from failure
         if not life.get("forced_stop") or life.get("exit_observed") is not True:
             raise ValueError("retained catalogue phase lacks confirmed owned force-stop")
         for item in result["retained_documents"]:
@@ -194,7 +233,7 @@ def RetainedCount(rows,phase):
     return count
 
 
-def PlanDesktopGroups(root,manifest,size):
+def PlanDesktopGroups(root,manifest,size,canaries=()):
     from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,memory_status,startup_estimates,workload_key
     memory=memory_status()
     def fits(rows):
@@ -204,9 +243,11 @@ def PlanDesktopGroups(root,manifest,size):
                 return False
         return True
     partitions=[]
-    for row in manifest["cases"]:
+    isolated = {row["configuration"] for row in canaries}
+    for row in [*canaries, *(row for row in manifest["cases"] if row["configuration"] not in isolated)]:
         recipe=read_record(Path(row["configuration"]))["recipe"]
-        for rows,recipes in partitions:
+        candidates = () if row["configuration"] in isolated else partitions[len(canaries):]
+        for rows,recipes in candidates:
             if len(rows)<size and recipe not in recipes and fits([*rows,row]):
                 rows.append(row)
                 recipes.add(recipe)
@@ -224,6 +265,7 @@ def PlanDesktopGroups(root,manifest,size):
         groups.append((path,rows))
     write_private(root/"DesktopGroupPlan.json",{"status":"planned","headroom":memory,"reserve_bytes":MEMORY_RESERVE,
         "requested_group_size":size,"groups":[{"manifest":path.name,"cases":len(rows),
+            "is_canary": rows[0]["configuration"] in isolated,
             "author_documents":RetainedCount(rows,"first"),"verifier_documents":RetainedCount(rows,"second")} for path,rows in groups]})
     return groups
 
@@ -242,10 +284,22 @@ def RunDesktopPhases(prepared,host,*,checkpoints=None):
             if digest(read_record(row["configuration"])) not in checkpoints.reused
         ],
     }
-    groups = PlanDesktopGroups(root, pending, size) if pending["cases"] else []
+    known = set()
+    if checkpoints is not None:
+        known = {
+            cohort(row) for row in manifest["cases"]
+            if (report := checkpoints.reports.get(digest(read_record(row["configuration"]))))
+            and "native_rejection" not in report
+        }
+    rejected = {}
+    circuits = retained_canaries(checkpoints, manifest["cases"], rejected)
+    pending = {**pending, "cases": blocked_rows(pending["cases"], circuits, rejected)}
+    canaries, _ = split_canaries(pending["cases"], known)
+    groups = PlanDesktopGroups(root, pending, size, canaries) if pending["cases"] else []
+    probe_paths = {path for path, _ in groups[:len(canaries)]}
     capacity=None
     completed=False
-    rejected = {}
+    admitted = []
     if checkpoints is not None:
         for row in manifest["cases"]:
             case = digest(read_record(row["configuration"]))
@@ -285,25 +339,68 @@ def RunDesktopPhases(prepared,host,*,checkpoints=None):
                     for future,group in futures:
                         try:
                             future.result()
-                        except DesktopGroupFailure as error:
+                        except (DesktopGroupFailure, DesktopCaseFailure) as error:
+                            if isinstance(error, DesktopCaseFailure) and group.path in probe_paths:
+                                retain_canary(checkpoints, error)
                             for row in group.rows:
-                                rejected[row['configuration']]=str(error)
+                                reason = str(error)
+                                if isinstance(error, DesktopCaseFailure):
+                                    if digest(read_record(row["configuration"])) != error.primary["case_pin"]:
+                                        reason = "native group stopped before its case could qualify: " + reason
+                                rejected[row["configuration"]] = reason
                         except Exception as error:
                             errors.append(error)
                     if errors:
                         raise errors[0]
                 with ThreadPoolExecutor(max_workers=workers) as pool:
+                    probes = recoveries[:len(canaries)]
+                    remainder = recoveries[len(canaries):]
+                    admitted.extend(group.path.name for group in probes)
+                    collect([(pool.submit(chain, group), group) for group in probes])
+                    circuits.update(retained_canaries(checkpoints, manifest["cases"], rejected))
+                    for group in probes:
+                        row = group.rows[0]
+                        case = read_record(row["configuration"])
+                        pin = digest(case)
+                        if checkpoints is None and row["configuration"] not in rejected:
+                            from CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints import verify_case
+
+                            proof = verify_case(case, Path(row["output"]))
+                        else:
+                            proof = {} if checkpoints is None else checkpoints.reports.get(pin, {})
+                        failure = rejected.get(row["configuration"], proof.get("native_rejection"))
+                        if failure is not None:
+                            key = cohort(row)
+                            witness = proof.get("desktop_checkpoint", {}).get("sha256", group.path.name)
+                            circuits.setdefault(key, circuit(pin, key, failure, witness))
+                            rejected[row["configuration"]] = failure
+                        elif not proof:
+                            raise ValueError("catalogue canary lacks canonical qualification evidence")
+                    if circuits:
+                        ready = []
+                        for group in remainder:
+                            rows = blocked_rows(group.rows, circuits, rejected)
+                            if rows:
+                                if len(rows) != len(group.rows):
+                                    path = group.path.with_name(group.path.stem + "Admitted.json")
+                                    write_private(path, {"schema": 1, "cases": rows})
+                                    ready.append(DesktopGroup(session, (path, rows), RetainedCount))
+                                else:
+                                    ready.append(group)
+                        remainder = ready
+                    admitted.extend(group.path.name for group in remainder)
                     if schedule=="staggered":
-                        collect([(pool.submit(chain,group),group) for group in recoveries])
+                        collect([(pool.submit(chain,group),group) for group in remainder])
                     else:
-                        collect([(pool.submit(run_phase,group,"first"),group) for group in recoveries])
-                        collect([(pool.submit(run_phase,group,"second"),group) for group in recoveries
+                        collect([(pool.submit(run_phase,group,"first"),group) for group in remainder])
+                        collect([(pool.submit(run_phase,group,"second"),group) for group in remainder
                             if not any(row['configuration'] in rejected for row in group.rows)])
         completed=True
         return rejected
     finally:
         write_private(root/"DesktopSchedule.json",{"started":began,"ended":time(),"wall_seconds":time()-began,
         "status":("partial" if rejected else "completed") if completed else "failed","rejected_cases":rejected,
+        "cohort_circuits":circuits,"admitted_group_manifests":admitted,
         "walltime_scope":"group preparation, admission, startup, native work and owned cleanup",
             "workers":workers,"group_size":size,"schedule":schedule,"cases":len(manifest["cases"]),
             "checkpoint_cases_reused": len(checkpoints.reused) if checkpoints is not None else 0,

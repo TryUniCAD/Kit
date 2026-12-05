@@ -71,12 +71,12 @@ def RunSolidBatch(Cases, OutputDirectory, HostConfig, Revision=None, *, Checkpoi
                     ReceiptFile.write(Evidence)
     Reports = []
     for CaseValue, CaseOutput in zip(Normal, CasePaths, strict=True):
+        if str(CaseOutput / "ConfiguredCase.json") in DesktopRejected:
+            Reports.append({"case": CaseValue, "native_rejection": DesktopRejected[str(CaseOutput / "ConfiguredCase.json")]})
+            continue
         if Desktop is not None and Checkpoints is not None:
             Report = Checkpoints.reports[digest(CaseValue)]
         else:
-            if str(CaseOutput / "ConfiguredCase.json") in DesktopRejected:
-                Reports.append({"case": CaseValue, "native_rejection": DesktopRejected[str(CaseOutput / "ConfiguredCase.json")]})
-                continue
             try:
                 Report = VerifySolid(CaseValue, CaseOutput, Routine=Routine)
             except ValueError as Error:
