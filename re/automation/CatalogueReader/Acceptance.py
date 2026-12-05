@@ -31,10 +31,22 @@ def main():
     (directory / "Stderr.log").write_text(result.stderr, encoding="utf-8")
     if result.returncode not in (0, 2):
         raise ValueError(f"catalogue command failed: {result.returncode}: {result.stderr[-8192:]} {result.stdout[-2048:]}")
-    report = json.loads((run / "CatalogueResult.json").read_bytes())
+    programme = json.loads(result.stdout)
+    if programme != json.loads((run / "ProgrammeCatalogueResult.json").read_bytes()):
+        raise ValueError("catalogue programme output differs from its published result")
+    snapshot_name = f"CatalogueChunk{programme['chunk']:06}.json"
+    if programme["catalogue_result"] != snapshot_name:
+        raise ValueError("catalogue programme did not publish its final chunk snapshot")
+    snapshot = (run / snapshot_name).read_bytes()
+    if hashlib.sha256(snapshot).hexdigest() != programme["catalogue_result_sha256"]:
+        raise ValueError("catalogue programme snapshot differs from its receipt")
+    catalogue_run = run / "Catalogue"
+    if snapshot != (catalogue_run / "CatalogueResult.json").read_bytes():
+        raise ValueError("catalogue programme snapshot differs from its final child report")
+    report = json.loads(snapshot)
     if report["supervisor_failures"] or report["scopes"]["p03-blind-boss.solidworks"]["status"] != "completed":
         raise ValueError("real catalogue controller did not finish its P03 jobs")
-    reader = json.loads((run / "SolidworksReaderSession.json").read_bytes())
+    reader = json.loads((catalogue_run / "SolidworksReaderSession.json").read_bytes())
     if reader["reader_initializations"] != 1 or reader["returncode"] != 0 or reader["failures"]:
         raise ValueError("catalogue did not retain and close one healthy SDK reader")
     if reader["reader_peak_memory_bytes"] <= 0 or reader["memory_failure"] is not None:
@@ -44,7 +56,7 @@ def main():
     from convert import open_document
 
     completed = []
-    with Ledger(run / "Store") as state:
+    with Ledger(catalogue_run / "Store") as state:
         for row in state.db.execute("SELECT definition,snapshot,result,state FROM jobs ORDER BY id"):
             definition = json.loads(row["definition"])
             if definition["kind"] != "inference.rescan":
