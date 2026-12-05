@@ -20,3 +20,7 @@ Source inspection confirms retained interface casts, finite-number rejection, ex
 No scanner query, classification, permission, or gate changed.
 No native application or unit test ran for this repair.
 Fresh C# analysis, compiler-process coverage, current-head CI, configured approval, and queue acceptance remain required.
+
+The [next C# analysis](https://github.com/TryUniCAD/Kit/actions/runs/47557977383/job/145792649938) cleared all eighteen original results.
+It identified two redundant parameter null conditions made always true by the explicit entry guard.
+Those conditions are removed while the guard remains mandatory for every configuration path.

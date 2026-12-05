@@ -39,7 +39,7 @@ public sealed partial class SolidWorksCapture
             string written=value["recipe"] as string;
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
                 "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","fillet-constant"}.Contains(written),"Unsupported written native recipe");
-            Check(parameters!=null && options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
+            Check(options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
                 && options.ContainsKey("variant"),"Invalid written native case options");
             Check(new[]{"XY","YZ","XZ"}.Contains(options["basis"] as string),"Invalid written native basis");
             Check(options["direction"] is int && ((int)options["direction"]==1 || (int)options["direction"]==-1),"Invalid written native direction");
@@ -59,7 +59,7 @@ public sealed partial class SolidWorksCapture
             {"P05",new[]{"inner_radius_mm","outer_radius_mm","height_mm","angle_deg"}}
         };
         string recipe=value["recipe"] as string;
-        Check(recipe != null && names.ContainsKey(recipe) && parameters != null
+        Check(recipe != null && names.ContainsKey(recipe)
             && parameters.Keys.OrderBy(name=>name).SequenceEqual(names[recipe].OrderBy(name=>name)),
             "Configured parameters differ from the reviewed recipe");
         foreach(var parameter in parameters.Values)
