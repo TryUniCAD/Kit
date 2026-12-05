@@ -1072,6 +1072,6 @@
     "Evidence": "re/CadCampaign20261205/TrackingGrammar/DecodedOwners.json",
     "FeaturesCompleted": 0,
     "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/508",
-    "DeliveryState": "draft; no full feature completion"
+    "DeliveryState": "open bounded tracking/reporting delivery; configured review pending; no full feature completion"
   }
 }

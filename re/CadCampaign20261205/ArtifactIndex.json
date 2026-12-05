@@ -11,6 +11,11 @@
       "bytes": 39117
     },
     {
+      "file": "OwnershipRefresh.json",
+      "sha256": "9069208fce7b018ea5ef1666a17e46c6b5371c1f7b199fe59ec651ec45c0fe2e",
+      "bytes": 19202
+    },
+    {
       "file": "PlaneGraph/BrowserDiscovery.json",
       "sha256": "47eb8165b69357a591d15f5dc9387187d315472c3b2ba47dd32705dfcb2d2082",
       "bytes": 1213
@@ -112,8 +117,8 @@
     },
     {
       "file": "PublicationProjectReadback.json",
-      "sha256": "861e58d523ca2ee42c9b3c48e1cc1a6da02d22fe06d6ce6125f84667e9d7ae41",
-      "bytes": 4223
+      "sha256": "392bc3f56fac60496e40bd6ea842c3f1083a55a8d571eeac1691ac90056053f1",
+      "bytes": 6394
     },
     {
       "file": "README.md",
@@ -122,8 +127,8 @@
     },
     {
       "file": "Register.json",
-      "sha256": "d3f53c40894c0a6ea5e9c426d16a8ab678f49a96e36954980ad31d2b7ff33613",
-      "bytes": 7549
+      "sha256": "4c02d1dca51106d0289ecb07b609b3941640e71d8b86432cbcf0b769bf5dc2bc",
+      "bytes": 8609
     },
     {
       "file": "SemanticExitAudit.json",
