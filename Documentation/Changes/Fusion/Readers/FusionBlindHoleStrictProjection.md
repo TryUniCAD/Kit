@@ -57,3 +57,11 @@ The combined archive, SDK, CLI and existing partial-intent slice passed 55 cases
 Mypy and Python steering passed for all 36 new Python files.
 Pyright reported zero errors and zero warnings with the pinned Python environment.
 The local `pnpm` executable was unavailable; Markdown formatting remains assigned to root.
+
+## Ownership review repairs
+
+The cache serializer, component cache collection and passive generator now require complete reciprocal ownership.
+Each selected face root also requires a reciprocal body, lump and shell chain with identity placement.
+The final body must retain the physical handle selected by the serializer and predecessor.
+These checks reject framed contradictions that previously passed because local geometry and aggregate measurements remained consistent.
+[The ownership gotcha](../../../Gotchas/Conversion/Fusion/Geometry/Holes/HoleCacheClosureNeedsReciprocalOwners.md) records the failed assumption and public archive checks.

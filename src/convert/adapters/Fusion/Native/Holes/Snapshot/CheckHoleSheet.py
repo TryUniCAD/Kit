@@ -1,3 +1,4 @@
+from convert.adapters.Fusion.Native.Holes.Snapshot.CheckSheetRoot import CheckSheetRoot
 from itertools import product as CrossValues
 
 from convert.adapters.Fusion.Native.Graph.GraphChecks import SameNumbers
@@ -6,13 +7,10 @@ from convert.adapters.Fusion.Native.Holes.Geometry.ReadHoleWalk import (
     ReadHoleLoops,
     ReadHoleUses,
 )
-from convert.Formats.Fusion.BrepCodec.Journal.Geometry.BodyNode import BodyNode
 from convert.Formats.Fusion.BrepCodec.Journal.Geometry.CoedgeNode import CoedgeNode
 from convert.Formats.Fusion.BrepCodec.Journal.Geometry.EdgeNode import EdgeNode
 from convert.Formats.Fusion.BrepCodec.Journal.Geometry.FaceNode import FaceNode
-from convert.Formats.Fusion.BrepCodec.Journal.Geometry.LumpNode import LumpNode
 from convert.Formats.Fusion.BrepCodec.Journal.Geometry.PlaneNode import PlaneNode
-from convert.Formats.Fusion.BrepCodec.Journal.Geometry.ShellNode import ShellNode
 from convert.Formats.Fusion.BrepCodec.Journal.Planar.CheckLineEdge import CheckLineEdge
 from convert.Formats.Fusion.BrepCodec.Journal.Planar.LiveTable import LiveTable
 from convert.Formats.Fusion.BrepCodec.Journal.Planar.ReadVertexPoint import (
@@ -25,20 +23,7 @@ from convert.Formats.Fusion.BrepCodec.Journal.Planar.RequireLive import RequireL
 def CheckHoleSheet(
     Table: LiveTable, RootRef: int, Shape: HoleShape, Height: float, Sided: bool
 ) -> int:
-    RootValue = Table.Entities[RootRef]
-    if isinstance(RootValue, BodyNode):
-        LumpValue = RequireLive(Table, RootValue.FirstLump, LumpNode)
-        ShellValue = RequireLive(Table, LumpValue.FirstShell, ShellNode)
-        FaceRef = ShellValue.FirstFace
-        if (
-            RootValue.TransformRef != -1
-            or LumpValue.NextLump != -1
-            or ShellValue.NextShell != -1
-            or ShellValue.FirstWire != -1
-        ):
-            raise ValueError("Hole sheet has an unqualified body or shell layout")
-    else:
-        FaceRef = RootRef
+    FaceRef = CheckSheetRoot(Table, RootRef)
     FaceValue = RequireLive(Table, FaceRef, FaceNode)
     Surface = RequireLive(Table, FaceValue.Surface, PlaneNode)
     if (

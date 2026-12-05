@@ -1,3 +1,6 @@
+from convert.adapters.Fusion.Native.Holes.Snapshot.CheckCacheOwner import (
+    CheckCacheOwner,
+)
 from convert.adapters.Fusion.Native.Graph.GraphChecks import (
     LinkedNodes,
     RequireFields,
@@ -29,6 +32,7 @@ def ReadHoleCache(
     Source = Proof.Source
     Context = Source.Context
     Serializer = Graph.OneClass("BRepSerializer")
+    CheckCacheOwner(Graph, Proof, Serializer)
     if Model.Snapshots[0].Name != "Breps.BlobParts/" + TextValue(
         Serializer.Fields["partName"]
     ):

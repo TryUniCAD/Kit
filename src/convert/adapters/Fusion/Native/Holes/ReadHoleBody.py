@@ -1,3 +1,5 @@
+from convert.Formats.Fusion.BrepCodec.Journal.Geometry.BodyNode import BodyNode
+from convert.Formats.Fusion.BrepCodec.Journal.Planar.RequireLive import RequireLive
 from convert.adapters.Fusion.Native.Holes.Geometry.CheckHoleCensus import (
     CheckHoleCensus,
 )
@@ -21,6 +23,13 @@ def ReadHoleBody(Proof: HoleGraphProof) -> tuple[BrepModel, HoleBodyState]:
             "Hole strict projection requires the terminal saved journal state"
         )
     Table = MakeLiveTable(Source.History, Source.History.Stream.CurrentStateId)
+    if (
+        RequireLive(Table, Source.BodySlot, BodyNode).Prefix.EntityTag
+        != RequireLive(Source.Table, Source.BodySlot, BodyNode).Prefix.EntityTag
+    ):
+        raise ValueError(
+            "Hole final body handle differs from its owned serializer and predecessor"
+        )
     State = ReadHoleState(Table, Source.BodySlot)
     CheckHoleCensus(State)
     BodyId = Source.Context.BodyNode.Identity
