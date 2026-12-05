@@ -10,7 +10,7 @@ from InferenceGrid.Authoring.NativePending import HasNativeWork
 
 
 def probe(directory):
-    for line in sys.stdin:
+    for _ in sys.stdin:
         try:
             result = {"pending": HasNativeWork(directory)}
         except (sqlite3.Error, ValueError) as error:
