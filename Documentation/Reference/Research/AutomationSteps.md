@@ -1699,7 +1699,7 @@ These generated-part figures are separate from catalogue timings.
 
 Status: checking. Owner: Codex `/root/resume_native`, account `Stephen316`, branch `codex/catalogue-open-telemetry`.
 Scope: serialize complete shared native open-attempt telemetry records across owned processes with a bounded path-specific mutex.
-Dependency: PR 488 and existing native capture ownership. Delivery: separate PR pending publication.
+Dependency: PR 488 and existing native capture ownership. Delivery: [PR 490](https://github.com/TryUniCAD/Kit/pull/490), stacked on PR 488. Project item: `PVTI_lADOFJcHKs4BtfoKzhOnD_g`, In Progress, assigned to `Stephen316`.
 Exit: real concurrent-process line conservation, per-writer order and surfaced external-lock failures, current-head CI and configured review.
 Live capture stays pinned to its original source. No native crash prevention or conversion qualification is claimed.
 This repairs telemetry within the existing part-document research scope linked to `A08-Retry`; it adds no CAD feature scope.
