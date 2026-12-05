@@ -1169,12 +1169,12 @@
       "Stages": {
         "decode": {
           "Status": "checking",
-          "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
-          "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json"
+          "Revision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
+          "Evidence": "re/CadHoleStrict20261205/EditedSnapshots/Report.json"
         },
         "semantics": {
           "Status": "checking",
-          "Revision": "e92c173601c4e213017ba7adadc5e1712e222d68",
+          "Revision": "679974d4ada8bed9d6b0bcde0a427c53871e3762",
           "Evidence": "re/CadHoleStrict20261205/Register.json"
         }
       }
@@ -2877,7 +2877,7 @@
       "Name": "Strict bounded Fusion blind-hole reader",
       "Status": "active",
       "Owner": "jdharcourt",
-      "Agent": "Codex /root; implementation /root/hole_strict",
+      "Agent": "Codex /root/hole_strict under /root",
       "Runner": "OpenAI",
       "Area": "Research",
       "Source": "re/CadHoleStrict20261205/Register.json",
@@ -2885,9 +2885,9 @@
         "CadCampaignCompletion20261205",
         "CadOffsetFaceStrict20261205"
       ],
-      "Scope": "Strict blind flat-tip hole projection; existing claimed family remains open",
+      "Scope": "Strict blind flat-tip hole projection with complete optional duplicate sketch proof; existing claimed family remains open",
       "Exit": "Complete checked source intent/current-body/auxiliary projection; unused native holdouts tracked separately",
-      "Evidence": "re/CadHoleStrict20261205/Evidence/Composed/ReplayReport.json",
+      "Evidence": "re/CadHoleStrict20261205/EditedSnapshots/Report.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513"
     }
   ],
