@@ -149,8 +149,8 @@ It does not query GitHub or run CAD software. Agents must refresh remote evidenc
 The existing merge-queue test suite owns process-level regression execution.
 Generated-review fixtures compact the real catalogue into an isolated baseline with identical decoded data.
 An explicit oversized-input case retains the production source-limit refusal.
-See the [fixture change](../Changes/Review/PlanningSourceBudgetFixture.md) and
-[source-limit gotcha](../Gotchas/Review/PlanningCatalogueSourceLimit.md).
+See the [fixture change](../Changes/Review/Planning/PlanningSourceBudgetFixture.md) and
+[source-limit gotcha](../Gotchas/Review/Planning/PlanningCatalogueSourceLimit.md).
 
 ## Agent assignment and runtime dispatch
 

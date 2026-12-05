@@ -18,4 +18,4 @@ The collector correctly omitted that source and rejected generated reconstructio
 
 The corrected fixture is included in the existing reviewer process compatibility job and complete merge-queue suite.
 Current-revision remote execution and configured review remain pending at publication.
-See the [source-limit gotcha](../../Gotchas/Review/PlanningCatalogueSourceLimit.md).
+See the [source-limit gotcha](../../../Gotchas/Review/Planning/PlanningCatalogueSourceLimit.md).
