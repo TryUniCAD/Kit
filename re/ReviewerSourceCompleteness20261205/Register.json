@@ -1,0 +1,97 @@
+{
+  "Id": "ReviewerSourceCompleteness20261205",
+  "Name": "Complete immutable review source coverage within existing runtime limits",
+  "Status": "checking",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
+  "Runner": "OpenAI",
+  "Branch": "fix/reviewer-source-completeness-20261205",
+  "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
+  "Area": "Infrastructure",
+  "Dependencies": [],
+  "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
+  "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
+  "Blocker": "Canonical policy aligned after the prior trusted-policy conflict; current-head process checks, CI, configured complete review/deployment and root-owned queue orchestration remain required",
+  "BaseRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516",
+  "RelatedDelivery": "https://github.com/TryUniCAD/Kit/pull/508",
+  "Scope": [
+    "Existing adaptive review source delivery and supported continuation",
+    "Mandatory policy access through existing source reader",
+    "Approval retains actual complete immutable source coverage requirement",
+    "Real subprocess source/read/turn/report integration checks",
+    "Canonical complete-coverage policy and directly dependent guidance match current user instructions"
+  ],
+  "Limits": {
+    "ReviewBudgetCents": 120,
+    "AdaptiveDiffBytes": 36000,
+    "SourceReadBytes": 160000,
+    "InlinePolicyBytes": 200000,
+    "ConfigurationChanges": false,
+    "LocalNativeOrModelCalls": 0
+  },
+  "Evidence": {
+    "OwnershipAudit": {
+      "Path": "/private/tmp/KitReviewRuntimeOwnershipAudit20261205.json",
+      "Sha256": "be39bb04a7651813c9c0ed2bfa91b0166e6c93a40b2587384f356df075d5cd5d",
+      "Items": 5009,
+      "ExactCollisions": 0
+    },
+    "OpenPullRequests": {
+      "Count": 72,
+      "ExactRuntimeOrScopedSourceChanges": 0,
+      "AllLargeFileListsPaginated": true
+    },
+    "ProjectReadback": "re/ReviewerSourceCompleteness20261205/ProjectReadback.json",
+    "SourcePins": "re/ReviewerSourceCompleteness20261205/SourcePins.json",
+    "PreparationChecks": "re/ReviewerSourceCompleteness20261205/PreparationChecks.json",
+    "ProcessChecks": "re/ReviewerSourceCompleteness20261205/Evidence/ProcessChecks.json",
+    "SourceCases": "re/ReviewerSourceCompleteness20261205/Evidence/SourceCases.json",
+    "UnchangedLimits": "re/ReviewerSourceCompleteness20261205/UnchangedLimits.json",
+    "PublicationReadback": "re/ReviewerSourceCompleteness20261205/PublicationReadback.json",
+    "ProjectPublicationReadback": "re/ReviewerSourceCompleteness20261205/ProjectPublicationReadback.json",
+    "ContinuationRecheck": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/IndependentRecheck.json",
+    "ContinuationSourcePins": "re/ReviewerSourceCompleteness20261205/ContinuationSourcePins.json",
+    "ContinuationChecks": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/ProcessChecks.json",
+    "ContinuationCases": "re/ReviewerSourceCompleteness20261205/Evidence/Continuation/Cases.json",
+    "PathSourcePins": "re/ReviewerSourceCompleteness20261205/PathSourcePins.json",
+    "PathBoundaryChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PathBoundary/ProcessChecks.json",
+    "PreviousConfiguredReview": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/PreviousReview.json",
+    "PolicySourcePins": "re/ReviewerSourceCompleteness20261205/PolicySourcePins.json",
+    "PolicyAlignmentChecks": "re/ReviewerSourceCompleteness20261205/Evidence/PolicyAlignment/ProcessChecks.json"
+  },
+  "Unfinished": [
+    "Protected runtime deployment and actual complete configured review",
+    "Current-head remote CI and native queue acceptance",
+    "PR508 opaque artifact semantic review coverage"
+  ],
+  "CompletedFeatures": 0,
+  "SourceRevision": "950eccd3ac7cbe9be6d227a7ea5d8cc6ca0c8b3e",
+  "Verification": "42 process checks passed73.88s with4workers; full10020-test collection passed7.26s; sole-skill smoke, pinned Prettier and planning freshness pass; current-head configured review and CI pending",
+  "Handoff": "PR516 open for review; root owns stack and native project/queue orchestration; this task repairs current-main conflicts and aligns canonical complete-coverage policy",
+  "InitialPublicationHead": "58dd5ef2ffb159a3eb57b639ebd09b1b35c760fe",
+  "ConfiguredReviewRequests": 1,
+  "LinksDetails": {
+    "Pr508StackMetadata": {
+      "OriginalTask": {
+        "Id": "ReviewerSourceCompleteness20261205",
+        "Name": "Complete immutable review source coverage within existing runtime limits",
+        "Status": "checking",
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex /root/offset_face_strict delegated review-runtime followup 2026-12-05",
+        "Runner": "OpenAI",
+        "Branch": "fix/reviewer-source-completeness-20261205",
+        "Source": "re/ReviewerSourceCompleteness20261205/Register.json",
+        "Area": "Infrastructure",
+        "Dependencies": [],
+        "ExternalResource": "No native CAD or model execution; existing configured review runtime only after verification",
+        "Exit": "Existing source MCP and bounded continuation account for all required source and mandatory policy bytes; approval refuses incomplete coverage; unchanged configured budget caps and real process integration evidence",
+        "Blocker": "Prior trusted-policy conflict addressed by canonical complete-coverage alignment; current-head verification, configured approval, deployment and root-owned queue orchestration remain pending",
+        "Verification": "42 process checks and9913-test collection passed at 79b07b99b651f7ddec0373f016977230a0d2405a",
+        "EvidenceRevision": "79b07b99b651f7ddec0373f016977230a0d2405a",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/516"
+      },
+      "Reason": "Preserve complete task metadata under unchanged160000-byte crosslink input cap"
+    }
+  }
+}

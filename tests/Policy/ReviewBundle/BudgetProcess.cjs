@@ -25,7 +25,7 @@ function CheckBudget(root, scripts) {
   const usage = JSON.parse(
     fs.readFileSync(path.join(root, "ReviewUsage/Usage.json")),
   );
-  assert.equal(report.complete, true);
+  assert.equal(report.complete, false);
   assert.equal(report.scope_matches, false);
   assert.equal(usage.status, "completed");
   assert.equal(usage.completion_reason, "context_bound");

@@ -1,0 +1,209 @@
+{
+  "phase": "precommit_source_check",
+  "head": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
+  "checkout_dirty": true,
+  "source_pins_sha256": "e3c0dec3e65fbcf37ecaa6d21f765a6115bec36f877f732c6d82865db5eea47b",
+  "process_checks": [
+    {
+      "nodeid": "tests/Policy/ReviewBundle/BundleTests.py::CheckBundle",
+      "outcome": "passed",
+      "duration": 4.304973499965854
+    },
+    {
+      "nodeid": "tests/Policy/ReviewBundle/BundleTests.py::CheckScoped",
+      "outcome": "passed",
+      "duration": 19.242805875022896
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[success]",
+      "outcome": "passed",
+      "duration": 0.467288332991302
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[progress]",
+      "outcome": "passed",
+      "duration": 0.4637588749756105
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[failure]",
+      "outcome": "passed",
+      "duration": 0.3202196669881232
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[timeout]",
+      "outcome": "passed",
+      "duration": 0.7036064579733647
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[malformed]",
+      "outcome": "passed",
+      "duration": 0.3214533330174163
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[oversized]",
+      "outcome": "passed",
+      "duration": 0.3434742080280557
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/DiagnosticsTests.py::CheckDiagnostic[mismatch]",
+      "outcome": "passed",
+      "duration": 0.5299995000241324
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[success]",
+      "outcome": "passed",
+      "duration": 2.886219958018046
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[progress]",
+      "outcome": "passed",
+      "duration": 2.884656584006734
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[missing]",
+      "outcome": "passed",
+      "duration": 2.371610291011166
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[binary]",
+      "outcome": "passed",
+      "duration": 2.1519826249568723
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[budget]",
+      "outcome": "passed",
+      "duration": 1.56337650003843
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[exhausted]",
+      "outcome": "passed",
+      "duration": 1.6136728340061381
+    },
+    {
+      "nodeid": "tests/Policy/ReviewRuntime/SourceCoverageTests.py::CheckSources[overrun]",
+      "outcome": "passed",
+      "duration": 2.0978176659555174
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[clean]",
+      "outcome": "passed",
+      "duration": 0.04610458295792341
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[P1]",
+      "outcome": "passed",
+      "duration": 0.042441833997145295
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[P2]",
+      "outcome": "passed",
+      "duration": 0.04347833403153345
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[P3]",
+      "outcome": "passed",
+      "duration": 0.045589416986331344
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[partial]",
+      "outcome": "passed",
+      "duration": 0.04427274997578934
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[scope]",
+      "outcome": "passed",
+      "duration": 0.046072542027104646
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[score]",
+      "outcome": "passed",
+      "duration": 0.045131249993573874
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[pending]",
+      "outcome": "passed",
+      "duration": 0.04377220798050985
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[late]",
+      "outcome": "passed",
+      "duration": 0.044275541964452714
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[late-blocking]",
+      "outcome": "passed",
+      "duration": 0.04153566702734679
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[added]",
+      "outcome": "passed",
+      "duration": 0.04168245801702142
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[removed]",
+      "outcome": "passed",
+      "duration": 0.042462791956495494
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[renamed]",
+      "outcome": "passed",
+      "duration": 0.043375291978009045
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[outside]",
+      "outcome": "passed",
+      "duration": 0.04196274996502325
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[missing]",
+      "outcome": "passed",
+      "duration": 0.04264491703361273
+    },
+    {
+      "nodeid": "tests/Policy/ReviewPublication/ReviewPublicationTests.py::CheckPublisher[truncated]",
+      "outcome": "passed",
+      "duration": 0.04347529198275879
+    }
+  ],
+  "reported_total_passed": 32,
+  "reported_seconds": 43.24,
+  "report_log_sha256": "bf77d7c96f11e4a0e394f1317d2fb2ff293a3ba0fb418355e5df8bd423930116",
+  "mypy": {
+    "passed": true,
+    "sources": 20
+  },
+  "steering": {
+    "passed": true,
+    "sources": 20
+  },
+  "pyright": {
+    "errors": 0,
+    "modules": 7,
+    "existing_config_messages": [
+      "reportImplicitAbstractClass",
+      "reportIncompleteStubValue",
+      "reportUnsafeMultipleInheritance"
+    ]
+  },
+  "prior_preflights": [
+    {
+      "failed": 4,
+      "passed": 21,
+      "causes": [
+        "unreadable git submodule must remain explicit rather than abort packet",
+        "generic diagnostic report retention changed during initial refactor"
+      ],
+      "resolved": true
+    },
+    {
+      "failed": 1,
+      "passed": 30,
+      "cause": "planning compatibility fixture expected approval before source receipts",
+      "resolved": true
+    }
+  ],
+  "native_calls": 0,
+  "model_calls": 0,
+  "publication_calls": 0,
+  "source_pins_file": "re/ReviewerSourceCompleteness20261205/PreparationSourcePins.json"
+}

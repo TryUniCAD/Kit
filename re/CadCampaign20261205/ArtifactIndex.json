@@ -1,6 +1,71 @@
 {
   "artifacts": [
     {
+      "file": "ActStorage/Attempt1Outcome.json",
+      "sha256": "33120c2c7e3651ae1a981ef697a455d2aa14dbf277064f557655faf223d37e43",
+      "bytes": 478
+    },
+    {
+      "file": "ActStorage/IdleAfter.json",
+      "sha256": "cff03db7634a2a37ebf5c5e3d3d21cad7f98739a6f4ff86cd1aa7af9b7c056ff",
+      "bytes": 1869
+    },
+    {
+      "file": "ActStorage/LoaderFacts.json",
+      "sha256": "c74654afae56afa631d09a2fb7c111a0796fc432c86786bc2fdf6259ba07664a",
+      "bytes": 2685
+    },
+    {
+      "file": "ActStorage/NativeOutcome.json",
+      "sha256": "bf5351feb79c3a42eae2960aa56a7ebad8ff3f420aff8eb3ce29bbeffda87189",
+      "bytes": 1430
+    },
+    {
+      "file": "ActStorage/NativePlan.json",
+      "sha256": "5a428e1a4f03d49bfa63e12a61abe441000d4309780ee48a2fb33031c0c7c455",
+      "bytes": 2476
+    },
+    {
+      "file": "ActStorage/NativePlanAttempt1.json",
+      "sha256": "adb7ac7984800fbc2ed56dcdada951e2cda3862955f26333c020efca70337156",
+      "bytes": 2085
+    },
+    {
+      "file": "ActStorage/NativeReport.json",
+      "sha256": "6559fc521957bbc8169ba00484e55b4b474229e539357874e13ce7b7bb80a4ce",
+      "bytes": 149537
+    },
+    {
+      "file": "ActStorage/NativeReport.json.xz",
+      "sha256": "a83119739f9db99153c0e8e913c0f334b9d6bd084125d6e54c08934a500693fa",
+      "bytes": 2564
+    },
+    {
+      "file": "ActStorage/ProbeTail.py",
+      "sha256": "f957bda53f7f006b2ab7b29b0236484df974ef5913fe979c0ecff19c33e6b1c7",
+      "bytes": 9205
+    },
+    {
+      "file": "ActStorage/ProbeTailAttempt1.py",
+      "sha256": "95b274082e9022da23ed61437a2d552c6f1eb39ecefee2f3d8968b88b413cf10",
+      "bytes": 9068
+    },
+    {
+      "file": "ActStorage/ProjectReadback.json",
+      "sha256": "4b1ad13c3c952e2b81022faa2a4d90ecaac6aaa63e5f3fd5127f58bb625eaf84",
+      "bytes": 1454
+    },
+    {
+      "file": "ActStorage/SessionReadback.json",
+      "sha256": "ced67583bb45128995cc346cc36cbabc02db45c8b0abffe6345a8f9905a36685",
+      "bytes": 133
+    },
+    {
+      "file": "ActStorage/SourceCustody.json",
+      "sha256": "6e90115e24a58d0bd3906194ec25e2a49be61acae2b493ca8b65f411874bb300",
+      "bytes": 1097
+    },
+    {
       "file": "FinalProjectReadback.json",
       "sha256": "4cbc1cc7a527ec69a9a2f23c3a9cb6969fd484ce2c2c8a11f395f876b0cda493",
       "bytes": 3342
@@ -127,13 +192,13 @@
     },
     {
       "file": "README.md",
-      "sha256": "9e143e1c3f44055ecfea8f7c34acfecea70bf923a06ebe527850574706af51c0",
-      "bytes": 4283
+      "sha256": "3cb26e0340134d6a2738ab69b36d81eb35d72d6245bb2b1e14e80dabf0100831",
+      "bytes": 5167
     },
     {
       "file": "Register.json",
-      "sha256": "2b7dc12de54489f116ab9e7b1ae05e5bbe82c14ce3c6af0f7bd59a4de695b620",
-      "bytes": 10685
+      "sha256": "52ccd178698f1c6d26ffb290a95293e126e60d9487921932e4b1df381e931387",
+      "bytes": 21584
     },
     {
       "file": "ReviewCoverageReadback.json",
@@ -144,6 +209,11 @@
       "file": "SemanticExitAudit.json",
       "sha256": "18d6722a84b4d7aad47b29613a3dcd1ab928184fcbd2a9bae5649797cbd177e9",
       "bytes": 211419
+    },
+    {
+      "file": "Stack.json",
+      "sha256": "d28459abc248a34f98e19794fff73e0dd55445bed8d85cc96d10f879b3344a24",
+      "bytes": 1083
     },
     {
       "file": "TrackingGrammar/ActOwnerClosure.json",

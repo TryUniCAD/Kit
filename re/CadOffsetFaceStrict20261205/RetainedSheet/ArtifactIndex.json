@@ -1,0 +1,112 @@
+[
+  {
+    "path": "Documentation/Changes/Fusion/History/FusionOffsetRetainedSheetClosure.md",
+    "bytes": 1690,
+    "sha256": "c7a4b1b6ef379ea5661b9d7715a81c1374da983b3e4b39c6b3a3beed3188ca48"
+  },
+  {
+    "path": "Documentation/Gotchas/Conversion/Fusion/Geometry/Offsets/OffsetRetainedSheetsNeedFullGraphEquality.md",
+    "bytes": 1349,
+    "sha256": "e4ab77a108d85b38300a704350174e71cf85630d52134cd4d8dee450b5a920b9"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/README.md",
+    "bytes": 3183,
+    "sha256": "e4aba51075a66c90ea3870e56e3a3ea0dce22823a1458abd39312939e497fc62"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/Register.json",
+    "bytes": 3401,
+    "sha256": "ce5c90dcf126cf361c6b3ed0b61ad7887b6c6870ba313159f58980e0ba0d6361"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/CommittedChecks.json",
+    "bytes": 1497,
+    "sha256": "7e13af45b030f33d706c99df5c8822764644332334d4fc269263fa01feab2c27"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/CommittedIntegrationResults.xml",
+    "bytes": 5747,
+    "sha256": "78f6e3ad4f6701d4581b39bba012b4dee361aa96a0abf5b8f7227d501edefc97"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/DiagnoseOriginal.py",
+    "bytes": 7393,
+    "sha256": "88cf0a2f20b38485f743031121e0eab3efda9fe4e646ccdb56c1cebb0b2c0c15"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/FramedRetainedOffset.DecodedDocument.json.xz",
+    "bytes": 117888,
+    "sha256": "138d4048d6f69d008212256e3bc3b432067a99577d1f2a33ba83336e8339040b"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/IntegrationResults.xml",
+    "bytes": 5747,
+    "sha256": "afbca8072ba0ea5c03f07d70013dddd804d4a035d96aeede6f2a814ba79228c3"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/OriginalDiagnostic.json",
+    "bytes": 12037,
+    "sha256": "fb315a1376122d67e46403a087aee6f7ffbc536a22e181927b70e573ff7e738d"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/PrecommitChecks.json",
+    "bytes": 1503,
+    "sha256": "c5b1360e32bc7f02bf2546e0b270d990900797b17e771f5c2e9413d8ab11864c"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/ProjectHandoff.json",
+    "bytes": 1302,
+    "sha256": "ebc9acac22e00a295bc22e73e61580bbb1d91191773c2955cc6ca4a2302aa18c"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/Replay.py",
+    "bytes": 5407,
+    "sha256": "e9b06fee4399c76783f3ce4840717abed140c485f202f8698674e3db7f78e10d"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/ReplayReport.json",
+    "bytes": 3456,
+    "sha256": "09556e5041c627ad6f077775179487d12257cda12f234d8a98d321d1ddc32c51"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/Rules.json",
+    "bytes": 2191,
+    "sha256": "58965289b5c1e5d289862a728e1c00f6b88c9b78a917893aee693d9fa728e0b9"
+  },
+  {
+    "path": "re/CadOffsetFaceStrict20261205/RetainedSheet/SourcePins.json.xz",
+    "bytes": 198980,
+    "sha256": "a0db8074cccadb53d8a345e73cf7c5135bf9b644d70f0c262bba60b3f61fb6fc"
+  },
+  {
+    "path": "src/convert/adapters/Fusion/Native/Offsets/CheckOffsetSnap.py",
+    "bytes": 10664,
+    "sha256": "124931627199dd397232b18d55e7c2d47de80e993f933ced279ab47da4489887"
+  },
+  {
+    "path": "src/convert/adapters/Fusion/Native/Offsets/ReadOffsetClone.py",
+    "bytes": 1839,
+    "sha256": "f5b84cfcf9ddf855342814a556b6f97e4ec09db686a795de309f6f7b1f9f29a9"
+  },
+  {
+    "path": "tests/Convert/Integration/Fusion/Offset/OffsetCloneArchive.py",
+    "bytes": 2997,
+    "sha256": "2271f3a263c2bef2c8a53d3f60f27f0ed259cde619daa95a254e133661f4ba03"
+  },
+  {
+    "path": "tests/Convert/Integration/Fusion/Offset/OffsetCloneCliTests.py",
+    "bytes": 2259,
+    "sha256": "c1c36ca5db52c4ab55161ed34516340cf64b5ad74f5d36c9605ec6035c4de936"
+  },
+  {
+    "path": "tests/Convert/Integration/Fusion/Offset/OffsetCloneFault.py",
+    "bytes": 4352,
+    "sha256": "778baf5a1945e1bae4edc201e32270f5f5bbe9b04279bad55250c1bd3c330342"
+  },
+  {
+    "path": "tests/Convert/Integration/Fusion/Offset/OffsetCloneTests.py",
+    "bytes": 2217,
+    "sha256": "c031c57345f72d45b472cbeb3f866f4657fcc9bec6a92a7ed3c37d736f874bf2"
+  }
+]

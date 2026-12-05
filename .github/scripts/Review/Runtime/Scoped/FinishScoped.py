@@ -2,37 +2,26 @@ import json as JsonTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
-from Validate import ValidateReport
+from Runtime.Scoped.ReadScopeReport import ReadScopeReport
 
 
 # completion preserves valid verdicts and findings without inventing approval after a transport failure
 def FinishScoped(Context: dict[str, object], Reason: str) -> None:
     ReportPath = Path("ReviewOutput/Report.json")
-    Report = None
-    if ReportPath.exists():
-        try:
-            Report = ValidateReport(JsonTools.loads(ReportPath.read_text()), Context)
-        except Exception:
-            Report = None
-    if Report is not None and not Report["complete"]:
-        Report = {
-            **Report,
-            "complete": True,
-            "scope_matches": False,
-            "summary": "Completed declared assessment; the model did not establish the claimed delivery. "
-            + str(Report["summary"])[:5000],
-        }
+    Report = ReadScopeReport(Context, Reason, ReportPath)
     if Report is None:
         Evidence = ObjectMap(Context["evidence"])
         Report = {
             "head": Evidence["head_sha"],
             "base": Evidence["base_sha"],
-            "complete": True,
+            "complete": False,
             "scope_matches": False,
             "score": 3,
-            "summary": "Completed automation assessment of the declared scope. No reliable semantic verdict was returned; no absence of defects or code approval is claimed. Scope, usage and completion receipts retain the exact outcome.",
+            "summary": "Automation finished without a complete verified source assessment. No reliable semantic verdict or code approval is claimed; scope usage and completion receipts retain the exact outcome.",
             "findings": [],
         }
+    if not Report["complete"]:
+        Report["scope_matches"] = False
     ReportPath.write_text(JsonTools.dumps(Report))
     UsagePath = Path("ReviewUsage/Usage.json")
     Usage = ObjectMap(JsonTools.loads(UsagePath.read_text()))

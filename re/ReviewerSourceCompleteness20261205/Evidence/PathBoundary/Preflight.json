@@ -1,0 +1,16 @@
+{
+  "failed_head": "a7d5f2931c88fc78294fdb73bc536aabcc84f429",
+  "artifact_id": 15936674235,
+  "run_id": 47530096505,
+  "job_id": 145705259412,
+  "blocking": 1,
+  "rule": "py/path-injection",
+  "file": "tests/Policy/ReviewRuntime/ScopedTransport.py",
+  "source_line": 75,
+  "sink_line": 78,
+  "sarif_sha256": "908d8aed41a98c4c04763827401541f4e6ab7bff581b2bfff249da4c2258f5be",
+  "repair": "Validate fixed attempt output at entry; corrupt only literal Report-1 path",
+  "configuration_changes": false,
+  "suppression_changes": false,
+  "native_or_model_calls": 0
+}

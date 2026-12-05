@@ -166,5 +166,37 @@
   "HistoricalTestedCodeRevisions": [
     "8f6895d12306f86527d4c4a3dd02de7b09401ed0",
     "e92c173601c4e213017ba7adadc5e1712e222d68"
-  ]
+  ],
+  "LinksDetails": {
+    "TaskBeforeStackCompaction": {
+      "Id": "CadHoleStrict20261205",
+      "Name": "Strict bounded Fusion blind-hole reader",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/hole_strict under /root",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadHoleStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "CadOffsetFaceStrict20261205"
+      ],
+      "Scope": "Strict blind flat-tip hole projection with complete optional duplicate sketch proof; existing claimed family remains open",
+      "Exit": "Complete checked source intent/current-body/auxiliary projection; unused native holdouts tracked separately",
+      "Evidence": "re/CadHoleStrict20261205/EditedSnapshots/Report.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513"
+    },
+    "ScopeBeforeStackCompaction": {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadHoleStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        },
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    }
+  }
 }
