@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "expected": "independent admission repeats; tail refusals retained",
+      "name": "PinnedRepeat",
+      "output_created": true,
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": [],
+      "stdout": "{\"facts_sha256\": \"90ae8365361d826a4af6cbafa68e5f6df6d5a3126e1dc9f5c4c8f57696b83bda\", \"source_pins_sha256\": \"8776fedf5609308e194678697f10d6a77ed8e3ce13e2368aba6a1a74437a6e74\", \"privacy_passed\": true, \"native_research_files_admitted\": 5, \"raw_failures_preserved\": true, \"tail_grammar_qualified\": false, \"strict_move_edit_qualified\": false, \"completed_features\": 0}"
+    },
+    {
+      "expected": "accepted admission source/data pins differ",
+      "name": "WrongSourcePin",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: accepted admission source/data pins differ"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "evidence hash differs: area_report",
+      "name": "ChangedRawAreaReport",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: evidence hash differs: area_report"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "evidence hash differs: initial_assessment",
+      "name": "ChangedHistoricalFailure",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: evidence hash differs: initial_assessment"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "actual exported archive differs",
+      "name": "ChangedExport",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: actual exported archive differs"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "evidence hash differs: remote_preservation",
+      "name": "ChangedRemoteProof",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: evidence hash differs: remote_preservation"
+      ],
+      "stdout": ""
+    }
+  ],
+  "kind": "real process independent native-measurement admission and immutable-failure/source/export refusals",
+  "native_calls": 0,
+  "negative_copies": "private external temporary copies only",
+  "passed": 6,
+  "raw_CAD_published": false,
+  "schema": 1,
+  "source_pins_sha256": "8776fedf5609308e194678697f10d6a77ed8e3ce13e2368aba6a1a74437a6e74",
+  "tail_grammar_qualified": false,
+  "tool_sha256": "79992221bbe0f24409bdafdca0b29457c10288f866cee7187886d694ed0a8969",
+  "total": 6
+}

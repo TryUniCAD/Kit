@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "result": "passed",
+  "owned_source_and_test_files_verified": 25,
+  "previous_three_stage_indexes_unchanged": true,
+  "document_links_checked": 10,
+  "json_python_parse_and_metadata_privacy_check": "passed",
+  "sanitized_decoded_data_matches_public_proof": 40,
+  "raw_native_bytes_or_private_property_values_published": false,
+  "native_calls": 0,
+  "writer_outputs": 0,
+  "fully_decoded_features": 0
+}

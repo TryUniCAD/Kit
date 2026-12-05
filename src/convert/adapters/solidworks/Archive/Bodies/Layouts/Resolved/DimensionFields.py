@@ -64,6 +64,10 @@ KDimensionFields = MappingProxyType(
         "ParallelPlaneDistanceDim_c": (
             NativeField("Base", "moFeatureDim_c.FUN_4c833f00"),
         ),
+        "ThreeDRadiusDim_c": SavedBodyRules(
+            (NativeField("Base", "moFeatureDim_c.FUN_4c833f00"),),
+            (NativeField("Fail", "source radius dimension requires saved context"),),
+        ),
         "dm.FUN_4bd03960": (
             NativeField("Scalar", "elem", "u32"),
             NativeField(

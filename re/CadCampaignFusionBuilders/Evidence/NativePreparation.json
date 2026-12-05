@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "native_calls": 0,
+  "status": "passed",
+  "runs": [
+    {
+      "mode": "discovery",
+      "case_count": 2,
+      "returncode": 0,
+      "stderr": "",
+      "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+      "plan_sha256": "95f6f70dc01fa807017ef7c94e2a6f4667cae4da5aaeb207376c1a96bb9e3564",
+      "scope": "catalogue-parametric-fusion",
+      "plan": "/private/tmp/KitFusionBuildersNativePrepare/Discovery0/plan.json"
+    },
+    {
+      "mode": "discovery",
+      "case_count": 2,
+      "returncode": 0,
+      "stderr": "",
+      "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+      "plan_sha256": "b15f4cecbff7314ee6fa398f1620b13c07d43fba72395f4d40b1230f8a99bb22",
+      "scope": "catalogue-parametric-fusion",
+      "plan": "/private/tmp/KitFusionBuildersNativePrepare/Discovery2/plan.json"
+    },
+    {
+      "mode": "discovery",
+      "case_count": 2,
+      "returncode": 0,
+      "stderr": "",
+      "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+      "plan_sha256": "b4f90c2bbe374ee8b75a8d694d0a11105b15f94c8c390f7abe2e20e1418a60bc",
+      "scope": "catalogue-parametric-fusion",
+      "plan": "/private/tmp/KitFusionBuildersNativePrepare/Discovery4/plan.json"
+    },
+    {
+      "mode": "qualification",
+      "case_count": 2,
+      "returncode": 0,
+      "stderr": "",
+      "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+      "plan_sha256": "655de57a0cbecf8d4b73223d9d06be7aa0b76f7c5d82858f655d568753ff7821",
+      "scope": "catalogue-parametric-fusion",
+      "plan": "/private/tmp/KitFusionBuildersNativePrepare/Qualification0/plan.json"
+    },
+    {
+      "mode": "qualification",
+      "case_count": 2,
+      "returncode": 0,
+      "stderr": "",
+      "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+      "plan_sha256": "47b1d9fb78d68c434d3445df879d66fbc5241e3729ecfee9252b1dcad85daa6c",
+      "scope": "catalogue-parametric-fusion",
+      "plan": "/private/tmp/KitFusionBuildersNativePrepare/Qualification2/plan.json"
+    },
+    {
+      "mode": "qualification",
+      "case_count": 2,
+      "returncode": 0,
+      "stderr": "",
+      "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+      "plan_sha256": "d2749cda21cea770213e51879f746c62978f42dafa7e0f2ce303c5e6bcc0031b",
+      "scope": "catalogue-parametric-fusion",
+      "plan": "/private/tmp/KitFusionBuildersNativePrepare/Qualification4/plan.json"
+    },
+    {
+      "mode": "holdout",
+      "case_count": 2,
+      "returncode": 0,
+      "stderr": "",
+      "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+      "plan_sha256": "e4dcd929b90070aa02839d6559d82b51941d81f5241d1dfd89e39d92ead2678a",
+      "scope": "catalogue-parametric-fusion",
+      "plan": "/private/tmp/KitFusionBuildersNativePrepare/Holdout0/plan.json"
+    },
+    {
+      "mode": "holdout",
+      "case_count": 1,
+      "returncode": 0,
+      "stderr": "",
+      "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+      "plan_sha256": "b7e71291bf00ba7f04824e63528e05534775d1216d3ef8413e07b4eaf1a546d7",
+      "scope": "catalogue-parametric-fusion",
+      "plan": "/private/tmp/KitFusionBuildersNativePrepare/Holdout2/plan.json"
+    }
+  ]
+}
