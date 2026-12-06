@@ -1,0 +1,76 @@
+{
+  "repair_parent": "6dab6bb490a378a9f4e51ff1cd9a0c8204709f31",
+  "base": "679457827236f2ed79ebfb46614cc16e20149c8f",
+  "failed_candidate": "d34e07793437c1545c5095890722eb6611b8f38c",
+  "run": 47717763236,
+  "job": 146298479204,
+  "artifact": 16015822911,
+  "artifact_sha256": "a5da7b3354a24f8d220685286dee1c6606c9ca90d98e3cf77ea27050814750b0",
+  "outcome": {
+    "passed": 419,
+    "skipped": 21,
+    "teardown_errors": 1,
+    "failed_test_bodies": 0
+  },
+  "attribution": "fixture and cleanup unchanged from main6794578; last fixture changeb79d6c388eedba7a005e743310a7faa042802b10 via PR253",
+  "failure": "directory became nonempty at .git/objects/info/commit-graphs during owned clone teardown; maintenance process identity was not logged on failed runner",
+  "mechanism": "real Git foreground positive control launches maintenance and commit-graph under forced host settings; repaired actual fixture launches neither",
+  "repair": "clone-local maintenance.auto=false and gc.auto=0 before source hydration and commit; no global/source configuration changes",
+  "source_sha256": "fb605bcf1d647569c30555d815e00726ed17f9a2862d968e12dbf1cc36ee06e2",
+  "reports": [
+    {
+      "path": "re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownProcessReport.xml",
+      "sha256": "f43af51658efd09d808864ef2b748b91cc6f5c4dff967f1638ca31ad81468357",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "7",
+      "time": "64.055",
+      "timestamp": "2026-12-06T23:49:54.078203+00:00",
+      "hostname": "thy-pc"
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueBuilderIntegration/ForcedMaintenanceProcessReport.xml",
+      "sha256": "51834f756d9ba9669683f356598f068df491546da1068772b351e7011e097a1d",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "1",
+      "time": "8.465",
+      "timestamp": "2026-12-06T23:50:29.676248+00:00",
+      "hostname": "thy-pc"
+    }
+  ],
+  "traces": {
+    "repaired_fixture": {
+      "sha256": "6c2907252609ffc74b02321cf4dea0d2499f4a508952bf37470d8084ae5e139f",
+      "child_start": [
+        [
+          "git-upload-pack 'C:/Users/jdhar/Desktop/Kit-main/.git/worktrees/Kit-main41'"
+        ]
+      ]
+    },
+    "foreground_positive_control": {
+      "sha256": "f26a9612a06cc49cfac5ab28e69dff360bd22955bc2b865dbc5fc57cdd8001d6",
+      "child_start": [
+        ["git", "maintenance", "run", "--auto", "--quiet", "--no-detach"],
+        [
+          "git",
+          "commit-graph",
+          "write",
+          "--split",
+          "--reachable",
+          "--no-progress"
+        ]
+      ]
+    }
+  },
+  "native_oracle_run": false,
+  "unit_tests_run": false,
+  "acceptance_assertions_changed": false,
+  "cleanup_confinement_changed": false,
+  "gates_changed": false,
+  "fresh_ci_review_and_queue_acceptance_pending": true
+}

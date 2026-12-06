@@ -139,3 +139,13 @@ The [campaign repair receipt](../../../../re/automation/Acceptance/CatalogueBuil
 No production code, queue assertion or test selection changes.
 
 All eight campaign repetition, unsupported recipe, disabled-mode and registry process cases passed in 34.65 seconds without native application execution.
+
+## Disposable admission checkout teardown
+
+Candidate `d34e07793437c1545c5095890722eb6611b8f38c` passed 419 Linux shard-15 cases but failed one teardown while Git commit-graph data appeared in its temporary clone.
+The affected admission fixture and cleanup were unchanged from main; the failed runner did not record the writer identity.
+The fixture now disables automatic maintenance only in its disposable clone before hydration and commit, preserving all admission assertions, strict cleanup confinement and error propagation.
+Seven real admission process cases passed in 64.09 seconds; the escape case also passed in 8.54 seconds with forced host maintenance settings.
+A real foreground positive control launched maintenance and commit-graph writing, while the repaired fixture trace contained neither child.
+The [teardown gotcha](../../../Gotchas/Git/DisposableCloneMaintenanceOutlivesCommit.md) and [revision-bound receipt](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) record attribution and limitations.
+No native application, unit test, gate relaxation or production behavior change is involved; fresh CI, actual approval and complete native queue acceptance remain required.
