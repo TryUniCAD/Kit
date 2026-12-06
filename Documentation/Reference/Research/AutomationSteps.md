@@ -1807,6 +1807,6 @@ Delivery: [PR #529](https://github.com/TryUniCAD/Kit/pull/529), initially publis
 Task `A08d-ReaderWriterFailureCorrection` is active, owned by Codex on `codex/reader-writer-correction`.
 Scope: dispatch approved reader and writer promotion contracts after failed round trips and preserve diagnostics and candidate patches.
 Dependencies: current inference receipts, tracked format rules, independently measured held-out contracts, and the pinned offline qualification image.
-Delivery PR is pending publication. PR #524 retains its separate catalogue reader repair scope.
+Delivery is [PR #532](https://github.com/TryUniCAD/Kit/pull/532). PR #524 retains its separate catalogue reader repair scope.
 Exit requires process regression evidence, current-head CI and configured review, followed by separate native acceptance before candidate deployment.
 The [change record](../../Changes/Research/Encoder/ReaderWriterFailureCorrection.md) records the current verification limits.
