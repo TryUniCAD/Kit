@@ -1018,6 +1018,11 @@
           "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A08-Retry",
+      "Stages": {}
     }
   ],
   "Schedules": [],

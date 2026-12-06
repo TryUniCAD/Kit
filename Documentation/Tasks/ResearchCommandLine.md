@@ -320,6 +320,7 @@ The status does not authorize a mode change or start native work.
 Qualification and holdout cases retain their execution guards.
 These entries keep full catalogue coverage incomplete.
 See [reserved recipe modes](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) for the measured boundary.
+
 ## Keep the interfaces distinct
 
 ### Author new catalogue samples
@@ -327,6 +328,8 @@ See [reserved recipe modes](../Changes/Research/Supervisor/Catalogue/Planning/Re
 New SOLIDWORKS runs keep an owned application session open across batches.
 Document close and reopen checks release completed bundles to the separate decoder pool.
 Set `verification_mode` to `fresh_process` in the private host configuration for independent-process evidence.
+For optional CPU/RAM-admitted catalogue groups and overlapping fresh verification, see [catalogue desktop batching](../Changes/Research/Supervisor/Catalogue/CatalogueDesktopBatching.md).
+A resumed desktop capture can reuse already verified groups from an earlier worker attempt. Keep `NativeCheckpoints` and the referenced `NativeAttempts` folders together. See [catalogue group checkpoints](../Changes/Research/Supervisor/Catalogue/Checkpoints/CatalogueGroupCheckpoints.md).
 See [continuous SOLIDWORKS capture](../Changes/Research/Supervisor/Catalogue/ContinuousSolidWorksSession.md) for lifecycle and evidence limits.
 Startup and part opens retry up to three times.
 Inspect the startup receipts, open-attempt log and separate [capture stage timings](../Changes/Research/Supervisor/Catalogue/SolidWorksOpenRetriesAndTiming.md) when a run is slow or cannot open.
@@ -619,3 +622,21 @@ radii and curvature-continuous profile fail before native scheduling.
 See [the scoped contract](../../re/automation/Acceptance/CatalogueFillet/README.md)
 for the measured composed-source desktop scope and remaining limits. Compiler success does not admit
 this family into discovery or establish conversion acceptance.
+
+Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
+
+For explicitly authorized memory experiments only, a desktop host may set `"desktop_learned_commit_margin": 1.10`. This changes mature same-bucket commit estimates, adds held-process allocation limits and owned pressure cleanup, and falls back conservatively for an affected group. The [experiment entry](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md) describes the exact unchanged reserves, sampling prerequisite, receipts and descendant-containment limits. Omit the option for the conservative default.
+
+## Wait for an occupied desktop oracle
+
+For desktop SOLIDWORKS catalogue runs, the host JSON can set `desktop_oracle_wait_seconds` to an integer from zero to 1800. Omission or zero preserves immediate refusal. Waiting requires `desktop_workers` and fresh-process verification. Pause and deadline cancellation preserve controller records; resume a cancelled run with its existing command and `--native-ready` after the oracle owner releases the application. See [oracle admission behavior and evidence limits](../Changes/Research/Supervisor/Catalogue/Admission/CatalogueOracleWait.md).
+
+### Inspect catalogue native retries
+
+Read failed phase `Lifetime.json` together with each `DesktopGroup*.Recovery.json` before interpreting resource summaries.
+The [catalogue retry repair](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueRetryBackoff.md) records cooldown decisions and separates author and reopen failure counters.
+A completed retry does not remove the failed attempt or qualify unresolved decoding.
+
+Parallel native workers share `open-attempts.jsonl` within their capture.
+The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
+Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
