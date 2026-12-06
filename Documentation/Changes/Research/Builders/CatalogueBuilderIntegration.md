@@ -129,3 +129,13 @@ Fresh current-head CI and configured approval, then complete queue acceptance, r
 
 All seven disabled-mode, registry and enabled prepare/resume subprocess cases passed from clean committed source `3641c27373f3ba50e3ddd8a513e2145a25813440` in 27.84 seconds.
 The raw initial local failure reports remain losslessly archived; no unit tests or native application ran.
+
+## Written campaign repeatability coverage
+
+Candidate `4cb5b03f891c133974df945d94572e144031e03a` exposed the same obsolete cardinality in the separate written-campaign subprocess fixture on both Linux shard 10 and Windows shard 6.
+The public prepare command succeeded; the count-only assertion still required 17 after the independent recipe roster expanded to 24.
+The fixture now requires the exact independent registered and legacy/unsupported recipe identities while retaining written-spec equality, one entry per recipe, stable repeated entries, next-recipe fingerprints and no native verification.
+The [campaign repair receipt](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/CampaignCoverageRepair.json) pins both failed jobs and fresh process evidence.
+No production code, queue assertion or test selection changes.
+
+All eight campaign repetition, unsupported recipe, disabled-mode and registry process cases passed in 34.65 seconds without native application execution.

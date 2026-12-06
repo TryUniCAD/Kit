@@ -1,0 +1,54 @@
+{
+  "repair_parent": "5decc55b383b49227c5fb4c523342f54c3a872a9",
+  "base": "679457827236f2ed79ebfb46614cc16e20149c8f",
+  "failed_candidate": "4cb5b03f891c133974df945d94572e144031e03a",
+  "run": 47674684438,
+  "failure": "CheckWritten retained count17 after independent fixture expanded to24; public prepare succeeded on both platforms",
+  "jobs": [
+    {
+      "id": 146162281268,
+      "platform": "Linux shard10",
+      "passed": 425,
+      "failed": 1,
+      "skipped": 15,
+      "artifact": 15998278806,
+      "artifact_sha256": "5af4428214cf7bfd9584b6c310eba9bebd6bcd87aa47a0280c71ec7760019881"
+    },
+    {
+      "id": 146162280900,
+      "platform": "Windows shard6",
+      "passed": 84,
+      "failed": 1,
+      "skipped": 6,
+      "artifact": 15998436752,
+      "artifact_sha256": "d97972b1b4fa9cfbecb76acb33e3012e72e7a021548d9dfa5b1644a476d94e87"
+    }
+  ],
+  "independent_registered_recipe_ids": 17,
+  "explicit_legacy_and_unsupported_ids": 7,
+  "production_files_changed": false,
+  "gates_changed": false,
+  "native_oracle_run": false,
+  "unit_tests_run": false,
+  "source_sha256": {
+    "tests/Research/Inference/Authoring/Recipes/Campaign/CampaignProcessTests.py": "8270b9998280abdbf6d8d41b9b95270dc281d81f370bc401514f987eee5de056",
+    "tests/Research/Inference/Authoring/Recipes/RecipeTargets.py": "388ec01a91dbfbaab61f945e4f4c7c193cb282e1daeb9b8373827fb24f33d95f",
+    "tests/Research/Inference/Authoring/Recipes/WriteRecipes.py": "e183a981aff3a211d44fc623e3b4b0bfea8a36520caba47562bac913f41f427f",
+    "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py": "33975eca476e29ba31ab2da69e8ab1382c4d9b041c7a3749f4e1166678b47e09"
+  },
+  "process_report": {
+    "path": "re/automation/Acceptance/CatalogueBuilderIntegration/CampaignCoverageProcessReport.xml",
+    "sha256": "c920982a3a66de879fb27ee1c9994f9e60b8dc3781410b247b75f5993b9cd107",
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "8",
+    "time": "34.603",
+    "timestamp": "2026-12-06T23:33:41.283428+00:00",
+    "hostname": "thy-pc"
+  },
+  "audit": "all Research/Inference catalogue count17 assertions reviewed; remaining literal17 is unrelated Fusion depth input",
+  "current_head_ci_and_review_pending": true,
+  "merge_group_acceptance_pending": true
+}
