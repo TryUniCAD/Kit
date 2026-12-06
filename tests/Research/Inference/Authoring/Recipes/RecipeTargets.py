@@ -8,6 +8,13 @@
 
 # independent catalogue identities prevent registry expansion from silently broadening executable coverage
 KRecipeTargets = {
+    "mirror-body": "family:bodytransform:mirror-body",
+    "draft-neutral": "family:prismatic:neutral-plane-draft",
+    "scale-body": "family:bodytransform:scale",
+    "move-body": "family:bodytransform:move-bodies",
+    "shell": "family:prismatic:shell",
+    "hole-simple": "family:holes:simple-hole",
+    "chamfer-angle-distance": "family:chamfer:angle-distance-chamfer",
     "fillet-constant": "family:fillet:constant-radius-fillet",
     "extrude-two-direction": "family:extrude:two-direction-extrude",
     "extrude-midplane": "family:extrude:midplane-extrude",

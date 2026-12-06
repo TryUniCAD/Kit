@@ -879,6 +879,49 @@ The [scope and evidence](../../re/automation/Acceptance/CatalogueFillet/README.m
 record the compiler/process pass and composed-source four-case native audit
 (20 archives, 48 witnesses, eight planned force stops and zero graceful exits). Discovery admission, decoder semantics and production acceptance remain open.
 
+## Bounded angle-distance chamfer authoring
+
+Task `A08c-ChamferAngleDistance` is active, owned by Codex on `codex/catalogue-chamfer-builder`.
+Its separate delivery PR is pending, stacked on ready PR #492's selector/seed.
+The [scope, dependencies and evidence](../../re/automation/Acceptance/CatalogueChamfer/README.md)
+record the written 45-degree distance-only contract and 94-check process pass.
+Native measurement, discovery admission and all product CAD acceptance remain open.
+PR #240's cold SDK equal-/two-distance modes retain separate ownership.
+
+Delivery update: `A08c-ChamferAngleDistance` is owned by Codex in [draft PR #495](https://github.com/TryUniCAD/Kit/pull/495), stacked on PR #492. The actual compiler/refusal/planner/selector boundary passed 94 checks; exclusive native author/save/edit/restore/reopen/readback remains pending, so qualification-only routing and the provisional domain remain unchanged.
+
+Evidence update: `A08c-ChamferAngleDistance`, owned by Codex in PR #495, now retains exact-source0309 research desktop proof for 4 native-verified cases, 16 archives and 40 typed witnesses; all 4 decodes remain unresolved. All 8 exits were planned owned force stops, with no graceful exits. Discovery/portable/product acceptance remains open; current-head CI and configured review are still required. [Native evidence](../../re/automation/Acceptance/CatalogueChamfer/NativeEvidence.md).
+
+Task claim: `A08c-SimpleHole`, owned by Codex on `codex/catalogue-simple-hole-builder`, implements the missing qualification-only typed simple-hole catalogue builder in [draft PR #498](https://github.com/TryUniCAD/Kit/pull/498), based on PR #495. Dependencies: written hole-simple, generated block/unique top-face selector, driving hole placement, pinned interop, exclusive native owner. Exit requires real compiler/refusal/compatibility and author/save/edit/restore/reopen receipts plus current CI/configured approval. The 118-degree drill-point variation, discovery and product CAD acceptance remain unfinished.
+
+Repair update: `A08c-SimpleHole`/PR #498 remains active. Original source823 stays native_verified0/all4 rejected. The strict profile/type/explicit-body-scope repair has113 passing process checks plus a separate integer-count refusal proof. Fresh composed ed830 qualifies four bounded native cases/20 archives/48 witnesses; independent audit has zero findings and259 source pins. All20 decoder outcomes remain unresolved, eight accepted owners used planned forced exits (zero graceful), and two failed readback attempts are retained. Current-head CI/configured approval, discovery, unsupported hole variants and portable/product acceptance remain open. [Source-bound evidence](../../re/automation/Acceptance/CatalogueSimpleHole/NativeEvidence.md).
+
+Task claim: `A08c-InwardShell`, owner Codex on `codex/catalogue-inward-shell-builder`, adds a separate qualification-only written shell catalogue builder based on PR #498 `4ce3123081e39790a0d4ac098aeb236d9d4b3d4f`. Delivery is [draft PR #506](https://github.com/TryUniCAD/Kit/pull/506). Dependencies: generated SeedBody40×20×10, unique semantic top face, typed inward IShellFeatureData, licensed pinned interop, shared research pipeline and exclusive native owner. Proposed thickness0.5–3mm remains provisional; outward and multiple-thickness variants are explicitly unsupported. Exit requires real compiler/selector/refusal/planner compatibility and controlled author/save/edit/restore/fresh-reopen readback plus current CI/configured approval. PR #250/#255/#262 retain separate source/SDK ownership and undisclosed sealed cases are untouched. Discovery, broad shell domains, portable/product and queue acceptance remain open.
+
+## A08c-ScaleBody
+
+Owner: Stephen316 / Codex `/root/resume_native/diagnose_cf3_native`, runner OpenAI, 2026-12-05.
+Status: checking. Measured source8e verified four native scale controls; all four decodes remain unresolved. Draft PR512 is published. Current-head CI, configured actual approval and project synchronization remain pending.
+Scope: qualification-only uniform origin scale of generated 40 x 20 x 10 mm SeedBody. Four factor controls are 1.25, 2, 2.375 inch and 3, with independent edits, restoration and fresh owner reopen. Nonuniform scaling and other origins remain unsupported.
+Dependencies: published PR509 at `4acbf49b88947667327976f9784ec179d3464f54`, existing typed block/recipe/native-comparison code, and the parent-owned licensed oracle. No new unimplemented task prerequisite is inferred beyond the supplied base. Delivery ancestry and external-resource requirements remain explicit in the full task record.
+Delivery: branch `codex/catalogue-scale-body-delivery`, [draft PR512](https://github.com/TryUniCAD/Kit/pull/512). The frozen original967 rejection and native8e producer remain immutable. No earlier blocked shell publication was retried.
+Exit: revision-bound native creation/scope/factor edits/restoration/fresh saved reopen with healthy controls, process refusal/compatibility evidence, current delivery CI and configured actual approval. Merge-group acceptance and portable conversion remain separate.
+Evidence: native8e verified 4 controls, 15 archives, 38 measurements and 273 pins; 8 planned forced owners, 0 graceful, 9 total exited. Raw selection0/[] remains intact, with independent actual rollback identity. Original967 still has 0 native verifications. Narrow delivery process selection passed 11 checks in 63.80 seconds; no new native qualification of that delivery revision is claimed.
+
+[Owning register](../Reference/Research/AutomationSteps.md#a08c-scalebody) and [native evidence](../../re/automation/Acceptance/CatalogueScaleBody/NativeEvidence.md).
+
+## Catalogue builder integration delivery
+
+Task `A08c-CatalogueIntegration`, owned by Codex in [draft PR #530](https://github.com/TryUniCAD/Kit/pull/530) on `codex/catalogue-builder-integration`, combines PRs #495, #498, #506, #509, #512, #517, #520 and #521.
+The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) retains scope, dependencies and exit conditions.
+The [change entry](../Changes/Research/Builders/CatalogueBuilderIntegration.md) maps the exact source heads and preserved limitations.
+Status remains checking until current integration CI, actual configured approval and native merge-group acceptance pass.
+Original PRs are closed unmerged as superseded; historical native receipts do not qualify the integrated revision.
+The production support snapshot and roadmap milestones remain unchanged.
+
+The eight original catalogue PRs were closed unmerged after verified inclusion in PR #530; their source branches remain retained.
+The integration remains checking, with current-head C# source repairs and fresh CI/review pending.
+
 ## Native build failure diagnostics
 
 Task `A08c-SolidWorksPrimaryFailure` is active under the [automation register](../Reference/Research/AutomationSteps.md).
@@ -888,3 +931,6 @@ Exit requires compiler/process evidence, receipt inspection, current-head CI and
 Owner-controlled native reproduction remains pending while the separate continuous programme owns the oracle.
 The [change entry](../Changes/Research/Encoder/Desktop/SolidWorksBuildFailurePreservation.md) preserves the evidence and limits.
 B02, B03, B05 and the production support boundary remain unchanged.
+
+PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
+The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.

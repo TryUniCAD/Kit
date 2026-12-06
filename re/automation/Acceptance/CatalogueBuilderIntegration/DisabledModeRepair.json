@@ -1,0 +1,39 @@
+{
+  "repair_parent": "790768912f22831de5e60644450bfd86806d0036",
+  "base": "679457827236f2ed79ebfb46614cc16e20149c8f",
+  "failed_candidate": "84f95d95b3ef699e1a7ee7b41bc14e82c7674224",
+  "failed_job": 146155739340,
+  "failure": "CheckDisabled hardcoded 17 despite independent fixture expansion by seven qualification builders; public prepare exited zero",
+  "input_aliases": 26,
+  "exact_entry_groups": 24,
+  "legacy_shared_groups": 2,
+  "production_files_changed": false,
+  "gates_changed": false,
+  "native_oracle_run": false,
+  "unit_tests_run": false,
+  "source_sha256": {
+    "tests/Research/Inference/BuilderDevelopment/DefaultModeTests.py": "47bb88401041849cd7121ddbe78c1cf4f8ec8eee6a726b6f248803dedfcc75e0",
+    "tests/Research/Inference/Authoring/Recipes/RecipeTargets.py": "388ec01a91dbfbaab61f945e4f4c7c193cb282e1daeb9b8373827fb24f33d95f",
+    "tests/Research/Inference/Authoring/Recipes/WriteRecipes.py": "e183a981aff3a211d44fc623e3b4b0bfea8a36520caba47562bac913f41f427f",
+    "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py": "33975eca476e29ba31ab2da69e8ab1382c4d9b041c7a3749f4e1166678b47e09"
+  },
+  "process_report": {
+    "path": "re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeProcessReport.xml",
+    "sha256": "e0dd3bdf4ff17194288710a752a97fc1817646dcc888201838556b5b05053f36",
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "7",
+    "time": "27.801",
+    "timestamp": "2026-12-06T16:34:42.484117+00:00",
+    "hostname": "thy-pc"
+  },
+  "initial_assertion_correction": "new unmapped assertion corrected to documented application-keyed mapping before passing run",
+  "current_head_ci_and_review_pending": true,
+  "merge_group_acceptance_pending": true,
+  "failed_job_url": "https://github.com/TryUniCAD/Kit/actions/runs/47672673511/job/146155739340",
+  "process_note": "all seven existing public-command subprocess integrations passed from clean committed sources; no native application started",
+  "verified_source_commit": "3641c27373f3ba50e3ddd8a513e2145a25813440",
+  "failed_local_reports_archive": "DisabledModeFailedReports.json"
+}
