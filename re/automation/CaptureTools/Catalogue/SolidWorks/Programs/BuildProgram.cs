@@ -27,6 +27,41 @@ public sealed partial class SolidWorksCapture
                 Rebuild(Document);
                 return Document;
             }
+            if(TextValue(Operation,"kind")=="mirror_body") {
+                MirrorProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
+            if(TextValue(Operation,"kind")=="draft_neutral") {
+                DraftProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
+            if(TextValue(Operation,"kind")=="scale_body") {
+                ScaleProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
+            if(TextValue(Operation,"kind")=="move_body") {
+                MoveProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
+            if(TextValue(Operation,"kind")=="shell") {
+                ShellProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
+            if(TextValue(Operation,"kind")=="simple_hole") {
+                HoleProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
+            if(TextValue(Operation,"kind")=="chamfer") {
+                ChamferProgram(Document,Program);
+                Rebuild(Document);
+                return Document;
+            }
             var Profile=ProgramProfile(Document,MapValue(Program["profile"]),BasisName,"RecipeProfile",Revolving);
             if(Revolving) RevolveProgram(Document,Profile,Operation,Reverse);
             else ExtrudeProgram(Document,Profile,Operation,BasisName,Reverse);

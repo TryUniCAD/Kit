@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "scope_id": "A08c-ScaleBody",
+  "owner": "/root/resume_native/diagnose_cf3_native",
+  "base_revision": "00e5c6bb28b1586252e5272580ba0fb146def35e",
+  "source_state": "task-owned working bytes verified unchanged across compiler and compatibility; commit follows",
+  "recipe_sha256": "8303177223ed48d7fa113c88ebbb9f41d93db95947cde3ec8d3798cbadf425b3",
+  "cases_sha256": "eca78d54172bd4c66de53bc697e78e4b28919f41e4b8d3e1ad4d1844eb276d45",
+  "runtime_sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "d7aeaff47a1f3b2ae91763e5362bf3c29465904c063ca7a2300b5d5414a9f922"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedScale.py",
+      "sha256": "084020aa63436609010c272c880b219a16d104613373e3740c15bc57e34b1cbe"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "bdcdff2ea90de4042a556f1e5b7a9053208f7b7553f18e77ec4b82e34ddfb4bb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "befeb170b48295a21476afa945910dab9734f50abca86926e13ffa5755454916"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "sha256": "30bd00fdc78b29336d3c390a54913e7d4226a2f2398660e1123a4e3764eb9f66"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "sha256": "b7593dd675b11dcb53a943b9b205bf21a6129c23a18fbba8b43c1ca33b0fd1e9"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "c6017f7873cd40c28527ffb6ad04df6466654da895768b484c5a14c758d07b7a"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckScale.py",
+      "sha256": "fd66214318e18d081c93578787cdaf33bac367144aefef606cb1fefe853cca71"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "e9afe061c9a3ed1119cce94974b6b5fb3f585a60fe37e682966378f46c70b414"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "83f2219ac593f99de637e05c55ff88e190543f47028ef7131fd6e11c3a00903f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "7181b535bd4043a91f2bef0a9f56f51f3df4ec60fdf700bee1b9541e79623e41"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "dbe51e2181070d6fb2b4caa3dc08a5998ae0919e8f777eed82ede76c0942162a"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "76ae0d85f873656bc2847ee6f8d6c938640b87f8b46bb2cf50aae6af9d261577"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+      "sha256": "e23addbee37727696a1f4f945eda0451687c4b830af4721eeb4b06a6295d37a1"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ScaleSelectorProbe.ps1",
+      "sha256": "5b9323a4f022ed7b33f6207c2d6c29e537fe92c76558831fed2c8c75e05e81cb"
+    }
+  ],
+  "process_proofs": [
+    {
+      "name": "InitialSetup",
+      "junit_sha256": "cbff68340532558778b662d2c27237d001726b3b2efabfd052db702eb22d26d9",
+      "tests": 3,
+      "failures": 0,
+      "errors": 3,
+      "seconds": 0.272
+    },
+    {
+      "name": "CompilerSelector",
+      "junit_sha256": "acb72aeb2b46afa43cbb0fa7e3bfafaf0544cc6580292a07fec89ba8a71e9b56",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 10.136
+    },
+    {
+      "name": "SharedCompatibility",
+      "junit_sha256": "51a0fbd9b38ef696b171d38efe82bc7b165e47fb601844470f6dd639f3e77e27",
+      "tests": 212,
+      "failures": 2,
+      "errors": 0,
+      "seconds": 323.113,
+      "receipt_sha256": "29848f339ed51e307bd869cac24ed348bf78ff561b9d5c5547eba73551104abb",
+      "exit_code": 1,
+      "wall_seconds": 323.7524831999981,
+      "artifacts": [
+        {
+          "name": "stdout.txt",
+          "sha256": "26274e5cc6e2db7faa78eae796a2c4364a527d25eec92d00be3420d2cea68428"
+        },
+        {
+          "name": "stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Proof.xml",
+          "sha256": "51a0fbd9b38ef696b171d38efe82bc7b165e47fb601844470f6dd639f3e77e27"
+        }
+      ]
+    },
+    {
+      "name": "BatchEnvironmentCorrection",
+      "junit_sha256": "f4960639abb9d76a9dd589baad8ae5e44bbc0d6e321d7575cd2297690342a82a",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 12.978,
+      "receipt_sha256": "0c8b2378a127f0108dee028bde4473ff55d0717fd9327ed5b321f3cbceb73ac0",
+      "exit_code": 0,
+      "wall_seconds": 13.528091000000131,
+      "artifacts": [
+        {
+          "name": "stdout.txt",
+          "sha256": "cdb37a53a8a54ccc25800b966c4168253ad158e48cad8381a4f9754f2f996aec"
+        },
+        {
+          "name": "stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Proof.xml",
+          "sha256": "f4960639abb9d76a9dd589baad8ae5e44bbc0d6e321d7575cd2297690342a82a"
+        }
+      ]
+    }
+  ],
+  "selected_shared_cases": 212,
+  "original_shared_passes": 210,
+  "targeted_environment_correction_passes": 2,
+  "native_launched": false,
+  "sdk_decoder_executed": false,
+  "vendor_files_copied": false,
+  "compiler_references_unchanged": [
+    "SolidWorks.Interop.sldworks.dll",
+    "System.Core.dll",
+    "System.Web.Extensions.dll"
+  ],
+  "compiler_wrapper_sha256": "fec230a393265a942624a83d848799a41f01d7a593c3674dd15dcfe6614b7383",
+  "setup_failures_retained": [
+    "Initial basetemp parent absent:3 setup errors before compiler execution",
+    "Shared D basetemp with unchanged C TEMP/TMP:2 existing batch fixture path-boundary refusals; only those2 rerun with matching process-local D TEMP/TMP/TMPDIR"
+  ],
+  "remaining": [
+    "source-bound native creation/scope/factor edit/restore/fresh reopen/healthy controls",
+    "current-head remote CI/configured actual approval",
+    "merge-group acceptance",
+    "nonuniform/alternate origins/shrinking/arbitrary seeds",
+    "portable semantics and product acceptance"
+  ],
+  "compiler": {
+    "registered_build": "34.4.1.1011",
+    "interop_sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+    "executable_sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f",
+    "vendor_files_copied": false
+  }
+}

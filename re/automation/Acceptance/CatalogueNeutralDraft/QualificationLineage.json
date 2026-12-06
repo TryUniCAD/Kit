@@ -1,0 +1,767 @@
+{
+  "schema": 1,
+  "scope": "A08c-NeutralDraft",
+  "original_run": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue",
+  "original_status_preserved": "failed",
+  "producer_revision": "0bcffa883fa56e3f01ef48b04733392a78e88ce2",
+  "verifier_revision": "e0b920986d97ba585cdf80f030a1086c53142e77",
+  "recovery": {
+    "path": "D:\\KitRuns\\NeutralDraftRosterRecovery01\\Recovery.json",
+    "sha256": "aef307eb718cc27fa6dc02d2ec703de23d9df9bc51a91848736d5ae07304d487"
+  },
+  "provenance": {
+    "path": "D:\\KitRuns\\NeutralDraftRosterRecovery01\\Provenance.json",
+    "sha256": "77a42f25240e86f5c0c41994784d43e4306bee75a2dcfc67a12d5b7e954b06cc"
+  },
+  "qualification_only": true,
+  "native_recaptured": false,
+  "portable_complete": false,
+  "controller_imported": false,
+  "samples": {
+    "solidworks:0e8349ca11051273": {
+      "case": {
+        "options": {
+          "basis": "XY",
+          "direction": 1,
+          "program": {
+            "bindings": {
+              "angle_deg": {
+                "field": "operation.angle_deg",
+                "owner": "RecipeFeature"
+              }
+            },
+            "edits": [
+              {
+                "parameter": "angle_deg",
+                "parameters": {
+                  "angle_deg": 9.5
+                },
+                "program": {
+                  "bindings": {
+                    "angle_deg": {
+                      "field": "operation.angle_deg",
+                      "owner": "RecipeFeature"
+                    }
+                  },
+                  "operation": {
+                    "allow_reduced_angle": false,
+                    "angle1_deg": 9.5,
+                    "angle2_deg": 0.0,
+                    "angle_deg": 9.5,
+                    "effect": "removes",
+                    "end": {
+                      "depth1_mm": 0.0,
+                      "depth2_mm": 0.0,
+                      "kind": "neutral_plane",
+                      "target_z_mm": 0.0
+                    },
+                    "feature_name": "RecipeFeature",
+                    "flip_direction": true,
+                    "inward": true,
+                    "kind": "draft_neutral",
+                    "selector": {
+                      "kind": "seed_bottom_and_four_sides",
+                      "seed_owner": "SeedFeature"
+                    },
+                    "start": {
+                      "kind": "sketch_plane",
+                      "offset_mm": 0.0,
+                      "reverse": false
+                    },
+                    "tangent_propagation": false,
+                    "thin": null
+                  },
+                  "profile": {
+                    "height_mm": 20.0,
+                    "kind": "rectangle",
+                    "origin_mm": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "support": "plane",
+                    "width_mm": 40.0
+                  },
+                  "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+                  "schema": 1,
+                  "seed": {
+                    "depth_mm": 20.0,
+                    "height_mm": 10.0,
+                    "kind": "block",
+                    "width_mm": 40.0
+                  }
+                },
+                "value": 9.5
+              }
+            ],
+            "operation": {
+              "allow_reduced_angle": false,
+              "angle1_deg": 10.0,
+              "angle2_deg": 0.0,
+              "angle_deg": 10.0,
+              "effect": "removes",
+              "end": {
+                "depth1_mm": 0.0,
+                "depth2_mm": 0.0,
+                "kind": "neutral_plane",
+                "target_z_mm": 0.0
+              },
+              "feature_name": "RecipeFeature",
+              "flip_direction": true,
+              "inward": true,
+              "kind": "draft_neutral",
+              "selector": {
+                "kind": "seed_bottom_and_four_sides",
+                "seed_owner": "SeedFeature"
+              },
+              "start": {
+                "kind": "sketch_plane",
+                "offset_mm": 0.0,
+                "reverse": false
+              },
+              "tangent_propagation": false,
+              "thin": null
+            },
+            "profile": {
+              "height_mm": 20.0,
+              "kind": "rectangle",
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "support": "plane",
+              "width_mm": 40.0
+            },
+            "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+            "schema": 1,
+            "seed": {
+              "depth_mm": 20.0,
+              "height_mm": 10.0,
+              "kind": "block",
+              "width_mm": 40.0
+            },
+            "variants": [
+              {
+                "name": "units-inch",
+                "options": {
+                  "basis": "XY",
+                  "direction": 1,
+                  "variant": "units-inch"
+                },
+                "parameters": {
+                  "angle_deg": 10.0
+                },
+                "program": {
+                  "bindings": {
+                    "angle_deg": {
+                      "field": "operation.angle_deg",
+                      "owner": "RecipeFeature"
+                    }
+                  },
+                  "operation": {
+                    "allow_reduced_angle": false,
+                    "angle1_deg": 10.0,
+                    "angle2_deg": 0.0,
+                    "angle_deg": 10.0,
+                    "effect": "removes",
+                    "end": {
+                      "depth1_mm": 0.0,
+                      "depth2_mm": 0.0,
+                      "kind": "neutral_plane",
+                      "target_z_mm": 0.0
+                    },
+                    "feature_name": "RecipeFeature",
+                    "flip_direction": true,
+                    "inward": true,
+                    "kind": "draft_neutral",
+                    "selector": {
+                      "kind": "seed_bottom_and_four_sides",
+                      "seed_owner": "SeedFeature"
+                    },
+                    "start": {
+                      "kind": "sketch_plane",
+                      "offset_mm": 0.0,
+                      "reverse": false
+                    },
+                    "tangent_propagation": false,
+                    "thin": null
+                  },
+                  "profile": {
+                    "height_mm": 20.0,
+                    "kind": "rectangle",
+                    "origin_mm": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "support": "plane",
+                    "width_mm": 40.0
+                  },
+                  "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+                  "schema": 1,
+                  "seed": {
+                    "depth_mm": 20.0,
+                    "height_mm": 10.0,
+                    "kind": "block",
+                    "width_mm": 40.0
+                  }
+                }
+              }
+            ]
+          },
+          "variant": "baseline"
+        },
+        "parameters": {
+          "angle_deg": 10.0
+        },
+        "recipe": "draft-neutral"
+      },
+      "recovered_native_qualification": true,
+      "original_native_verified": false,
+      "decoder_status": "not_run"
+    },
+    "solidworks:2544e8fb102bd7fc": {
+      "case": {
+        "options": {
+          "basis": "XY",
+          "direction": 1,
+          "program": {
+            "bindings": {
+              "angle_deg": {
+                "field": "operation.angle_deg",
+                "owner": "RecipeFeature"
+              }
+            },
+            "edits": [
+              {
+                "parameter": "angle_deg",
+                "parameters": {
+                  "angle_deg": 7.6125
+                },
+                "program": {
+                  "bindings": {
+                    "angle_deg": {
+                      "field": "operation.angle_deg",
+                      "owner": "RecipeFeature"
+                    }
+                  },
+                  "operation": {
+                    "allow_reduced_angle": false,
+                    "angle1_deg": 7.6125,
+                    "angle2_deg": 0.0,
+                    "angle_deg": 7.6125,
+                    "effect": "removes",
+                    "end": {
+                      "depth1_mm": 0.0,
+                      "depth2_mm": 0.0,
+                      "kind": "neutral_plane",
+                      "target_z_mm": 0.0
+                    },
+                    "feature_name": "RecipeFeature",
+                    "flip_direction": true,
+                    "inward": true,
+                    "kind": "draft_neutral",
+                    "selector": {
+                      "kind": "seed_bottom_and_four_sides",
+                      "seed_owner": "SeedFeature"
+                    },
+                    "start": {
+                      "kind": "sketch_plane",
+                      "offset_mm": 0.0,
+                      "reverse": false
+                    },
+                    "tangent_propagation": false,
+                    "thin": null
+                  },
+                  "profile": {
+                    "height_mm": 20.0,
+                    "kind": "rectangle",
+                    "origin_mm": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "support": "plane",
+                    "width_mm": 40.0
+                  },
+                  "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+                  "schema": 1,
+                  "seed": {
+                    "depth_mm": 20.0,
+                    "height_mm": 10.0,
+                    "kind": "block",
+                    "width_mm": 40.0
+                  }
+                },
+                "value": 7.6125
+              }
+            ],
+            "operation": {
+              "allow_reduced_angle": false,
+              "angle1_deg": 7.25,
+              "angle2_deg": 0.0,
+              "angle_deg": 7.25,
+              "effect": "removes",
+              "end": {
+                "depth1_mm": 0.0,
+                "depth2_mm": 0.0,
+                "kind": "neutral_plane",
+                "target_z_mm": 0.0
+              },
+              "feature_name": "RecipeFeature",
+              "flip_direction": true,
+              "inward": true,
+              "kind": "draft_neutral",
+              "selector": {
+                "kind": "seed_bottom_and_four_sides",
+                "seed_owner": "SeedFeature"
+              },
+              "start": {
+                "kind": "sketch_plane",
+                "offset_mm": 0.0,
+                "reverse": false
+              },
+              "tangent_propagation": false,
+              "thin": null
+            },
+            "profile": {
+              "height_mm": 20.0,
+              "kind": "rectangle",
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "support": "plane",
+              "width_mm": 40.0
+            },
+            "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+            "schema": 1,
+            "seed": {
+              "depth_mm": 20.0,
+              "height_mm": 10.0,
+              "kind": "block",
+              "width_mm": 40.0
+            },
+            "variants": []
+          },
+          "variant": "units-inch"
+        },
+        "parameters": {
+          "angle_deg": 7.25
+        },
+        "recipe": "draft-neutral"
+      },
+      "recovered_native_qualification": true,
+      "original_native_verified": false,
+      "decoder_status": "not_run"
+    },
+    "solidworks:26dbdd21ed3f1436": {
+      "case": {
+        "options": {
+          "basis": "XY",
+          "direction": 1,
+          "program": {
+            "bindings": {
+              "angle_deg": {
+                "field": "operation.angle_deg",
+                "owner": "RecipeFeature"
+              }
+            },
+            "edits": [
+              {
+                "parameter": "angle_deg",
+                "parameters": {
+                  "angle_deg": 5.25
+                },
+                "program": {
+                  "bindings": {
+                    "angle_deg": {
+                      "field": "operation.angle_deg",
+                      "owner": "RecipeFeature"
+                    }
+                  },
+                  "operation": {
+                    "allow_reduced_angle": false,
+                    "angle1_deg": 5.25,
+                    "angle2_deg": 0.0,
+                    "angle_deg": 5.25,
+                    "effect": "removes",
+                    "end": {
+                      "depth1_mm": 0.0,
+                      "depth2_mm": 0.0,
+                      "kind": "neutral_plane",
+                      "target_z_mm": 0.0
+                    },
+                    "feature_name": "RecipeFeature",
+                    "flip_direction": true,
+                    "inward": true,
+                    "kind": "draft_neutral",
+                    "selector": {
+                      "kind": "seed_bottom_and_four_sides",
+                      "seed_owner": "SeedFeature"
+                    },
+                    "start": {
+                      "kind": "sketch_plane",
+                      "offset_mm": 0.0,
+                      "reverse": false
+                    },
+                    "tangent_propagation": false,
+                    "thin": null
+                  },
+                  "profile": {
+                    "height_mm": 20.0,
+                    "kind": "rectangle",
+                    "origin_mm": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "support": "plane",
+                    "width_mm": 40.0
+                  },
+                  "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+                  "schema": 1,
+                  "seed": {
+                    "depth_mm": 20.0,
+                    "height_mm": 10.0,
+                    "kind": "block",
+                    "width_mm": 40.0
+                  }
+                },
+                "value": 5.25
+              }
+            ],
+            "operation": {
+              "allow_reduced_angle": false,
+              "angle1_deg": 5.0,
+              "angle2_deg": 0.0,
+              "angle_deg": 5.0,
+              "effect": "removes",
+              "end": {
+                "depth1_mm": 0.0,
+                "depth2_mm": 0.0,
+                "kind": "neutral_plane",
+                "target_z_mm": 0.0
+              },
+              "feature_name": "RecipeFeature",
+              "flip_direction": true,
+              "inward": true,
+              "kind": "draft_neutral",
+              "selector": {
+                "kind": "seed_bottom_and_four_sides",
+                "seed_owner": "SeedFeature"
+              },
+              "start": {
+                "kind": "sketch_plane",
+                "offset_mm": 0.0,
+                "reverse": false
+              },
+              "tangent_propagation": false,
+              "thin": null
+            },
+            "profile": {
+              "height_mm": 20.0,
+              "kind": "rectangle",
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "support": "plane",
+              "width_mm": 40.0
+            },
+            "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+            "schema": 1,
+            "seed": {
+              "depth_mm": 20.0,
+              "height_mm": 10.0,
+              "kind": "block",
+              "width_mm": 40.0
+            },
+            "variants": [
+              {
+                "name": "units-inch",
+                "options": {
+                  "basis": "XY",
+                  "direction": 1,
+                  "variant": "units-inch"
+                },
+                "parameters": {
+                  "angle_deg": 5.0
+                },
+                "program": {
+                  "bindings": {
+                    "angle_deg": {
+                      "field": "operation.angle_deg",
+                      "owner": "RecipeFeature"
+                    }
+                  },
+                  "operation": {
+                    "allow_reduced_angle": false,
+                    "angle1_deg": 5.0,
+                    "angle2_deg": 0.0,
+                    "angle_deg": 5.0,
+                    "effect": "removes",
+                    "end": {
+                      "depth1_mm": 0.0,
+                      "depth2_mm": 0.0,
+                      "kind": "neutral_plane",
+                      "target_z_mm": 0.0
+                    },
+                    "feature_name": "RecipeFeature",
+                    "flip_direction": true,
+                    "inward": true,
+                    "kind": "draft_neutral",
+                    "selector": {
+                      "kind": "seed_bottom_and_four_sides",
+                      "seed_owner": "SeedFeature"
+                    },
+                    "start": {
+                      "kind": "sketch_plane",
+                      "offset_mm": 0.0,
+                      "reverse": false
+                    },
+                    "tangent_propagation": false,
+                    "thin": null
+                  },
+                  "profile": {
+                    "height_mm": 20.0,
+                    "kind": "rectangle",
+                    "origin_mm": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "support": "plane",
+                    "width_mm": 40.0
+                  },
+                  "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+                  "schema": 1,
+                  "seed": {
+                    "depth_mm": 20.0,
+                    "height_mm": 10.0,
+                    "kind": "block",
+                    "width_mm": 40.0
+                  }
+                }
+              }
+            ]
+          },
+          "variant": "baseline"
+        },
+        "parameters": {
+          "angle_deg": 5.0
+        },
+        "recipe": "draft-neutral"
+      },
+      "recovered_native_qualification": true,
+      "original_native_verified": false,
+      "decoder_status": "not_run"
+    },
+    "solidworks:ce70efb8fb81baa8": {
+      "case": {
+        "options": {
+          "basis": "XY",
+          "direction": 1,
+          "program": {
+            "bindings": {
+              "angle_deg": {
+                "field": "operation.angle_deg",
+                "owner": "RecipeFeature"
+              }
+            },
+            "edits": [
+              {
+                "parameter": "angle_deg",
+                "parameters": {
+                  "angle_deg": 1.05
+                },
+                "program": {
+                  "bindings": {
+                    "angle_deg": {
+                      "field": "operation.angle_deg",
+                      "owner": "RecipeFeature"
+                    }
+                  },
+                  "operation": {
+                    "allow_reduced_angle": false,
+                    "angle1_deg": 1.05,
+                    "angle2_deg": 0.0,
+                    "angle_deg": 1.05,
+                    "effect": "removes",
+                    "end": {
+                      "depth1_mm": 0.0,
+                      "depth2_mm": 0.0,
+                      "kind": "neutral_plane",
+                      "target_z_mm": 0.0
+                    },
+                    "feature_name": "RecipeFeature",
+                    "flip_direction": true,
+                    "inward": true,
+                    "kind": "draft_neutral",
+                    "selector": {
+                      "kind": "seed_bottom_and_four_sides",
+                      "seed_owner": "SeedFeature"
+                    },
+                    "start": {
+                      "kind": "sketch_plane",
+                      "offset_mm": 0.0,
+                      "reverse": false
+                    },
+                    "tangent_propagation": false,
+                    "thin": null
+                  },
+                  "profile": {
+                    "height_mm": 20.0,
+                    "kind": "rectangle",
+                    "origin_mm": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "support": "plane",
+                    "width_mm": 40.0
+                  },
+                  "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+                  "schema": 1,
+                  "seed": {
+                    "depth_mm": 20.0,
+                    "height_mm": 10.0,
+                    "kind": "block",
+                    "width_mm": 40.0
+                  }
+                },
+                "value": 1.05
+              }
+            ],
+            "operation": {
+              "allow_reduced_angle": false,
+              "angle1_deg": 1.0,
+              "angle2_deg": 0.0,
+              "angle_deg": 1.0,
+              "effect": "removes",
+              "end": {
+                "depth1_mm": 0.0,
+                "depth2_mm": 0.0,
+                "kind": "neutral_plane",
+                "target_z_mm": 0.0
+              },
+              "feature_name": "RecipeFeature",
+              "flip_direction": true,
+              "inward": true,
+              "kind": "draft_neutral",
+              "selector": {
+                "kind": "seed_bottom_and_four_sides",
+                "seed_owner": "SeedFeature"
+              },
+              "start": {
+                "kind": "sketch_plane",
+                "offset_mm": 0.0,
+                "reverse": false
+              },
+              "tangent_propagation": false,
+              "thin": null
+            },
+            "profile": {
+              "height_mm": 20.0,
+              "kind": "rectangle",
+              "origin_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "support": "plane",
+              "width_mm": 40.0
+            },
+            "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+            "schema": 1,
+            "seed": {
+              "depth_mm": 20.0,
+              "height_mm": 10.0,
+              "kind": "block",
+              "width_mm": 40.0
+            },
+            "variants": [
+              {
+                "name": "units-inch",
+                "options": {
+                  "basis": "XY",
+                  "direction": 1,
+                  "variant": "units-inch"
+                },
+                "parameters": {
+                  "angle_deg": 1.0
+                },
+                "program": {
+                  "bindings": {
+                    "angle_deg": {
+                      "field": "operation.angle_deg",
+                      "owner": "RecipeFeature"
+                    }
+                  },
+                  "operation": {
+                    "allow_reduced_angle": false,
+                    "angle1_deg": 1.0,
+                    "angle2_deg": 0.0,
+                    "angle_deg": 1.0,
+                    "effect": "removes",
+                    "end": {
+                      "depth1_mm": 0.0,
+                      "depth2_mm": 0.0,
+                      "kind": "neutral_plane",
+                      "target_z_mm": 0.0
+                    },
+                    "feature_name": "RecipeFeature",
+                    "flip_direction": true,
+                    "inward": true,
+                    "kind": "draft_neutral",
+                    "selector": {
+                      "kind": "seed_bottom_and_four_sides",
+                      "seed_owner": "SeedFeature"
+                    },
+                    "start": {
+                      "kind": "sketch_plane",
+                      "offset_mm": 0.0,
+                      "reverse": false
+                    },
+                    "tangent_propagation": false,
+                    "thin": null
+                  },
+                  "profile": {
+                    "height_mm": 20.0,
+                    "kind": "rectangle",
+                    "origin_mm": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "support": "plane",
+                    "width_mm": 40.0
+                  },
+                  "recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+                  "schema": 1,
+                  "seed": {
+                    "depth_mm": 20.0,
+                    "height_mm": 10.0,
+                    "kind": "block",
+                    "width_mm": 40.0
+                  }
+                }
+              }
+            ]
+          },
+          "variant": "baseline"
+        },
+        "parameters": {
+          "angle_deg": 1.0
+        },
+        "recipe": "draft-neutral"
+      },
+      "recovered_native_qualification": true,
+      "original_native_verified": false,
+      "decoder_status": "not_run"
+    }
+  }
+}

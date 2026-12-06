@@ -25,7 +25,17 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
     Samples = [Entry["case"] for Entry in PlanValue["samples"].values()]
     Expected = {
         "discovery": {"P01", "P03", "P04"},
-        "qualification": {"P02", "fillet-constant"},
+        "qualification": {
+            "P02",
+            "fillet-constant",
+            "chamfer-angle-distance",
+            "hole-simple",
+            "shell",
+            "move-body",
+            "scale-body",
+            "draft-neutral",
+            "mirror-body",
+        },
         "holdout": {"P05"},
     }[ModeValue]
     Prefix = {
@@ -46,7 +56,17 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
                 "available_capture_modes": [
                     (
                         "qualification"
-                        if RecipeKey == "fillet-constant"
+                        if RecipeKey
+                        in {
+                            "fillet-constant",
+                            "chamfer-angle-distance",
+                            "hole-simple",
+                            "shell",
+                            "move-body",
+                            "scale-body",
+                            "draft-neutral",
+                            "mirror-body",
+                        }
                         else (
                             "discovery"
                             if RecipeKey.startswith("extrude-")
@@ -118,6 +138,12 @@ def CheckPlanCases(TmpPath: FilePath) -> None:
         ("family:extrude:surface-extrude", "discovery"),
         (KRecipeTargets["revolve-thin"], "discovery"),
         (KRecipeTargets["extrude-midplane"], "holdout"),
+        (KRecipeTargets["shell"], "discovery"),
+        (KRecipeTargets["shell"], "holdout"),
+        (KRecipeTargets["move-body"], "discovery"),
+        (KRecipeTargets["move-body"], "holdout"),
+        (KRecipeTargets["scale-body"], "discovery"),
+        (KRecipeTargets["scale-body"], "holdout"),
         ("family:extrude:invented", "discovery"),
     ),
 )

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="26.061" timestamp="2026-12-05T23:12:55.984191+00:00" hostname="thy-pc"><testcase classname="tests.Research.Planning.PlanningTests" name="CheckPlanning" time="6.414" /><testcase classname="tests.Research.Planning.PlanningTests" name="CheckStableIds" time="4.022" /><testcase classname="tests.Research.Planning.PlanningTests" name="CheckPlanClaims" time="6.580" /><testcase classname="tests.Research.Planning.PlanningTests" name="CheckPlanCycle" time="1.689" /><testcase classname="tests.Policy.GeneratedCoverage.GeneratedBudgetTests" name="CheckPlanBudget" time="7.123"><failure message="assert False is True">TmpPath = WindowsPath('USER_HOME/AppData/Local/Temp/pytest-of-jdhar/pytest-185/CheckPlanBudget0')
+
+    def CheckPlanBudget(TmpPath: Path) -&gt; None:
+        BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, "budget")
+        Request = MakePlanRequest(TmpPath, BeforeSha, HeadValue, EnvState)
+        Baseline = RunPlanContext(TmpPath, Request, EnvState)
+        Initial = JsonTools.loads(Baseline)
+&gt;       assert Initial["input_complete"] is True
+E       assert False is True
+
+tests\Policy\GeneratedCoverage\GeneratedBudgetTests.py:16: AssertionError</failure></testcase></testsuite></testsuites>

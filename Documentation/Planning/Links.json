@@ -1020,6 +1020,26 @@
       }
     },
     {
+      "ScopeId": "sw:family:bodytransform:move-bodies",
+      "TaskId": "A08c-MoveBody",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:bodytransform:scale",
+      "TaskId": "A08c-ScaleBody",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:prismatic:neutral-plane-draft",
+      "TaskId": "A08c-NeutralDraft",
+      "Stages": {}
+    },
+    {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A08-Retry",
       "Stages": {}
@@ -1836,21 +1856,8 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/437",
       "PublicationPolicy": "Three consolidated package PRs; larger coherent follow-up commits; push authorized; no merge/queue/auto-merge authorization; further automated review requests only when necessary under the user's later instruction",
       "Verification": {
-        "Initial": "re/automation/Acceptance/ReaderWriterSwarm20261201/Compatibility.json",
-        "Refresh": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityRefresh.json",
-        "Expansion": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityExpansion.json",
-        "Result": "137 and 152 selected checks passed on their pinned compositions; expanded188-case run passed187 initially and the missing-dependency case passed after two retained sparse-checkout retries; later17 preparation SDK/CLI checks passed on the repaired tree; later205-case intake composition passed192 initially and all13 fixture-dependent cases after persistent sparse selection restoration; publication admission composition verified38 selected cases across36 initial passes and two receipt-fixture retries, with qualification set still empty; later27 SDK/CLI cases passed on the exact measured composition and independent audits retained native discrepancies and unfinished source defects; later35 direct-finish/alias cases and38 handle-alias cases passed on their pinned trees; source-bound140-case run passed138 with two retained first-body assertion failures, followed by12 targeted passes on a newer tree;16 annular full/design/JSON/CLI reads passed; blue8-lifetime native evidence remains blocked from publication by alias/texture and linked material identity differences",
-        "LatestPreparationTree": "170a541e759996bd69422cdbf1ee167f9435431c",
-        "Qualification": "Selected process evidence only; no full-source, public native publication or merged revision acceptance",
-        "Intake": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityIntake.json",
-        "LatestIntakeTree": "499195b6cf7e64c0aa196eab1b91ded000cdf150",
-        "PublicationAdmission": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityPublication.json",
-        "PublicationAdmissionTree": "fe29c7fe9b4bd92eaa2c5829d51a2fd67efc83c9",
-        "Measured": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json",
-        "MeasuredTree": "d095937b294738be2b803d6cd978e68c5e621753",
-        "LinkedReaders": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityLinkedReaders.json",
-        "LinkedReaderTree": "252e72637fe74794887c2dca76b80e5bc659d42c",
-        "TargetedFollowupTree": "eed4b33856c3fa3e05d5aaf6afff57046eae7e63"
+        "Details": "re/automation/Acceptance/CatalogueBuilderIntegration/PreservedPlanningClaim.json",
+        "Qualification": "Historical process evidence only; full acceptance remains unfinished"
       },
       "SupersededDeliveries": [
         {
@@ -1875,7 +1882,8 @@
         "Repository": "independent D: Git object and linked-worktree metadata storage",
         "OriginalRepositoryAndWorktrees": "preserved",
         "Source": "re/automation/Acceptance/ReaderWriterSwarm20261201/CompatibilityMeasured.json"
-      }
+      },
+      "History": "re/automation/Acceptance/CatalogueBuilderIntegration/PreservedPlanningClaim.json"
     },
     {
       "Id": "SwarmSolidworksClosure",
@@ -2647,6 +2655,16 @@
       "MergedChildPR": "https://github.com/TryUniCAD/Kit/pull/514",
       "Exit": "Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification",
       "Blocker": "Activation and PR466 merge history are preserved in Source. PR499 whole-workflow query-repair verification and native project sync remain pending; project access lacks read:project"
+    },
+    {
+      "Id": "A08c-MoveBody",
+      "Name": "Move",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
+      "Exit": "See source"
     }
   ],
   "Dependencies": {
@@ -2679,7 +2697,9 @@
     "A13": ["A04", "A05", "A08", "A11", "A12"],
     "A14": ["A03"],
     "A15": ["A07", "A08", "A14"],
-    "A16": ["A13", "A15"]
+    "A16": ["A13", "A15"],
+    "A08c-ScaleBody": [],
+    "A08c-NeutralDraft": []
   },
   "DependencyPolicy": "These are parent-level prerequisite edges only; all detailed source dependency cells and external/native gates remain binding. A missing graph edge never makes a task runnable. B12 and B14 may qualify narrow subsets before all routes are complete.",
   "SchedulePolicy": {

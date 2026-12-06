@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:mirror-body",
+      "parameters": {
+        "seed_width_mm": 32
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:mirror-body",
+      "parameters": {
+        "seed_width_mm": 40
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:mirror-body",
+      "parameters": {
+        "seed_width_mm": 43.5
+      },
+      "options": {
+        "variant": "units-inch"
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:mirror-body",
+      "parameters": {
+        "seed_width_mm": 48
+      }
+    }
+  ]
+}
