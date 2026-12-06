@@ -19,20 +19,21 @@
   },
   "process_report": {
     "path": "re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeProcessReport.xml",
-    "sha256": "7ed8813e74b29e15e4acd818a1f624992c9990e1134d46856e94f0be30027ced",
+    "sha256": "e0dd3bdf4ff17194288710a752a97fc1817646dcc888201838556b5b05053f36",
     "name": "pytest",
     "errors": "0",
-    "failures": "1",
+    "failures": "0",
     "skipped": "0",
     "tests": "7",
-    "time": "22.008",
-    "timestamp": "2026-12-06T16:33:04.228096+00:00",
+    "time": "27.801",
+    "timestamp": "2026-12-06T16:34:42.484117+00:00",
     "hostname": "thy-pc"
   },
-  "initial_report": "DisabledModeInitialReport.xml",
   "initial_assertion_correction": "new unmapped assertion corrected to documented application-keyed mapping before passing run",
   "current_head_ci_and_review_pending": true,
   "merge_group_acceptance_pending": true,
   "failed_job_url": "https://github.com/TryUniCAD/Kit/actions/runs/47672673511/job/146155739340",
-  "process_note": "6 disabled/registry process cases passed; neighboring enabled resume boundary refused dirty research report output; committed clean rerun pending"
+  "process_note": "all seven existing public-command subprocess integrations passed from clean committed sources; no native application started",
+  "verified_source_commit": "3641c27373f3ba50e3ddd8a513e2145a25813440",
+  "failed_local_reports_archive": "DisabledModeFailedReports.json"
 }

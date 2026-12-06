@@ -126,3 +126,6 @@ It also requires untouched pending/unsupported states, zero attempts, no native 
 No production registry, command behavior, assertion gate or queue policy changes.
 The [fixture coverage gotcha](../../../Gotchas/Research/Planning/DisabledCampaignFixtureCoverage.md) and [repair receipt](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeRepair.json) preserve the cause and exact process evidence.
 Fresh current-head CI and configured approval, then complete queue acceptance, remain required.
+
+All seven disabled-mode, registry and enabled prepare/resume subprocess cases passed from clean committed source `3641c27373f3ba50e3ddd8a513e2145a25813440` in 27.84 seconds.
+The raw initial local failure reports remain losslessly archived; no unit tests or native application ran.
