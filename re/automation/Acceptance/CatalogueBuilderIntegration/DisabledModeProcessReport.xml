@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="22.008" timestamp="2026-12-06T16:33:04.228096+00:00" hostname="thy-pc"><testcase classname="tests.Research.Inference.BuilderDevelopment.DefaultModeTests" name="CheckDisabled" time="6.435" /><testcase classname="tests.Research.Inference.Authoring.Recipes.RegistryProcessTests" name="CheckRegistry" time="0.486" /><testcase classname="tests.Research.Inference.Authoring.Recipes.RegistryProcessTests" name="CheckLegacyIds" time="0.479" /><testcase classname="tests.Research.Inference.Authoring.Recipes.RegistryProcessTests" name="CheckAppGate[fusion-family:extrude:midplane-extrude-discovery]" time="0.488" /><testcase classname="tests.Research.Inference.Authoring.Recipes.RegistryProcessTests" name="CheckAppGate[solidworks-api:adsk.fusion.ExtrudeFeature-discovery]" time="0.493" /><testcase classname="tests.Research.Inference.Authoring.Recipes.RegistryProcessTests" name="CheckAppGate[fusion-family:sketchlines:corner-rectangle-discovery]" time="0.498" /><testcase classname="tests.Research.Inference.BuilderDevelopment.PrepareResumeTests" name="CheckProvision" time="12.911"><failure message="AssertionError: recipe campaign refused: scope provisioning requires clean research and reader sources&#10;  &#10;assert 1 == 3&#10; +  where 1 = CompletedProcess(args=['C:\\Users\\jdhar\\Desktop\\Kit-main\\.venv\\Scripts\\python.exe', '-B', 'C:\\Users\\jdhar\\.co...rncode=1, stdout='', stderr='recipe campaign refused: scope provisioning requires clean research and reader sources\n').returncode">TmpPath = WindowsPath('C:/Users/jdhar/AppData/Local/Temp/pytest-of-jdhar/pytest-193/CheckProvision0')
+
+    def CheckProvision(TmpPath: FilePath) -&gt; None:
+        WriteInputs(TmpPath)
+        Prepared = RunBuilder(TmpPath)
+        assert Prepared.returncode == 0, Prepared.stdout + Prepared.stderr
+        JobPath = TmpPath / "Run/BuilderJob.json"
+        JobBytes = JobPath.read_bytes()
+        StatePath = TmpPath / "Run/BuilderState.json"
+        BeforeState = DecodeJson(StatePath.read_bytes())
+        MissingHost = RunBuilder(TmpPath, "--builder-resume", IsPrepare=False)
+&gt;       assert MissingHost.returncode == 3, MissingHost.stdout + MissingHost.stderr
+E       AssertionError: recipe campaign refused: scope provisioning requires clean research and reader sources
+E         
+E       assert 1 == 3
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\jdhar\\Desktop\\Kit-main\\.venv\\Scripts\\python.exe', '-B', 'C:\\Users\\jdhar\\.co...rncode=1, stdout='', stderr='recipe campaign refused: scope provisioning requires clean research and reader sources\n').returncode
+
+tests\Research\Inference\BuilderDevelopment\PrepareResumeTests.py:25: AssertionError</failure></testcase></testsuite></testsuites>

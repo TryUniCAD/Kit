@@ -116,3 +116,13 @@ The [conflict integration proof](../../../../re/automation/Acceptance/CatalogueB
 The 61 original evidence files remain unchanged.
 Fresh exact-head CI, actual configured approval and native merge-group acceptance remain required.
 No native or product CAD qualification is transferred to this composition.
+
+## Disabled campaign coverage repair
+
+The first merge-group candidate `84f95d95b3ef699e1a7ee7b41bc14e82c7674224` failed the disabled-mode subprocess fixture after its public prepare command succeeded.
+Its count of 17 predated seven integrated qualification builders.
+The fixture now checks all 26 independently authored aliases as exactly 24 groups, including the two shared legacy groups and both unsupported surface entries.
+It also requires untouched pending/unsupported states, zero attempts, no native verification and no builder-job or model-budget file.
+No production registry, command behavior, assertion gate or queue policy changes.
+The [fixture coverage gotcha](../../../Gotchas/Research/Planning/DisabledCampaignFixtureCoverage.md) and [repair receipt](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeRepair.json) preserve the cause and exact process evidence.
+Fresh current-head CI and configured approval, then complete queue acceptance, remain required.
