@@ -286,7 +286,7 @@ public sealed partial class SolidWorksCapture
             Rebuild(doc);
             return doc;
         }
-        catch { Close(doc); throw; }
+        catch(Exception failure) { CloseAfterFailure(doc,failure); throw; }
     }
 
     static void SetEquation(IEquationMgr manager, IDimension dimension, string parent, string width)
@@ -297,11 +297,62 @@ public sealed partial class SolidWorksCapture
     static void Rebuild(IModelDoc2 doc) { Check(doc.ForceRebuild3(false),"Rebuild " + doc.GetTitle()); }
     void Close(IModelDoc2 doc) {
         string path=doc.GetPathName();
+        if(DesktopRetain && (DesktopAuthorPhase || doc.IsOpenedReadOnly() || StageName=="saved_file_verification")) {
+            Check(!String.IsNullOrEmpty(path),"Retained native document must have a saved identity");
+            DesktopRetained.Add(Path.GetFullPath(path));
+            return;
+        }
         app.CloseDoc(doc.GetTitle());
         if(RoutineReadback) {
             Check(app.GetDocumentCount()==0,"Routine document close retained an open document");
             Check(String.IsNullOrEmpty(path) || app.GetOpenDocumentByName(path)==null,
                 "Routine document close retained the saved model in memory");
+        }
+    }
+    void CloseFailedOpen(IModelDoc2 document,string expected,int initialDocuments)
+    {
+        string path=Path.GetFullPath(document.GetPathName());
+        Check(String.Equals(path,Path.GetFullPath(expected),StringComparison.OrdinalIgnoreCase),
+            "Refuse failed-open cleanup of a different document "+expected);
+        app.CloseDoc(document.GetTitle());
+        Check(app.GetOpenDocumentByName(expected)==null && app.GetDocumentCount()==initialDocuments,
+            "Failed-open cleanup retained a native document "+expected);
+        DesktopRetained.Remove(path);
+    }
+    static void AppendOpenRecord(string directory, string line)
+    {
+        string root=Path.GetFullPath(directory);
+        string path=root.TrimEnd(Path.DirectorySeparatorChar,Path.AltDirectorySeparatorChar)+Path.DirectorySeparatorChar+"open-attempts.jsonl";
+        string key;
+        using(var hash=SHA256.Create())
+            key=BitConverter.ToString(hash.ComputeHash(Utf8.GetBytes(path.ToUpperInvariant()))).Replace("-","");
+        using(var mutex=new System.Threading.Mutex(false,"Local\\KitSolidOpenLog-"+key)) {
+            bool held=false;
+            try {
+                try { held=mutex.WaitOne(45000); }
+                catch(System.Threading.AbandonedMutexException) { held=true; }
+                if(!held) throw new TimeoutException("Open-attempt telemetry mutex timed out");
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                if(File.Exists(path)) using(var previous=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read)) {
+                    if(previous.Length>0) {
+                        previous.Seek(-1,SeekOrigin.End);
+                        if(previous.ReadByte()!=10) throw new IOException("Open-attempt telemetry has an incomplete trailing record");
+                    }
+                }
+                File.AppendAllText(path,line,Utf8);
+            } finally {
+                if(held) mutex.ReleaseMutex();
+            }
+        }
+    }
+    static void EmitOpenRecord(string directory, Func<string> serialize, Exception primary, Action closeOpened)
+    {
+        try { AppendOpenRecord(directory,serialize()); }
+        catch(Exception telemetry) {
+            if(primary!=null) throw new AggregateException("Open attempt and telemetry both failed",primary,telemetry);
+            RunDocumentCleanup(()=> { if(closeOpened!=null) closeOpened(); },
+                cleanup=> { throw new AggregateException("Open telemetry and document cleanup both failed",telemetry,cleanup); });
+            throw;
         }
     }
     IModelDoc2 Open(string path, out object status, bool readOnly = false)
@@ -315,6 +366,7 @@ public sealed partial class SolidWorksCapture
             IModelDoc2 doc=null;
             var record=Row("attempt",attempt);
             var clock=System.Diagnostics.Stopwatch.StartNew();
+            Exception operationFailure=null;
             try {
                 doc=app.OpenDoc6(path,1,readOnly ? 3 : 1,"",ref errors,ref warnings);
                 Check(doc!=null && errors==0 && (warnings==0 || (readOnly && warnings==2)),
@@ -326,12 +378,15 @@ public sealed partial class SolidWorksCapture
                 record["opened"]=true;
                 return doc;
             } catch(Exception failure) {
+                operationFailure=failure;
                 record["opened"]=false;
                 record["failure"]=failure.ToString();
                 if(doc!=null) {
-                    Check(String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
-                        "Refuse cleanup of a different document "+path);
-                    Close(doc);
+                    RunDocumentCleanup(()=>CloseFailedOpen(doc,path,initialDocuments),cleanup=> {
+                        var combined=new AggregateException("Open attempt and document cleanup both failed",failure,cleanup);
+                        operationFailure=combined;
+                        throw combined;
+                    });
                 }
                 Check(Hash(path)==pin && app.GetDocumentCount()==initialDocuments,
                     "Cannot safely retry open after document or saved bytes changed "+path);
@@ -341,15 +396,33 @@ public sealed partial class SolidWorksCapture
                 record["warnings"]=warnings;
                 record["seconds"]=clock.Elapsed.TotalSeconds;
                 record["total_seconds"]=elapsed.Elapsed.TotalSeconds;
-                Directory.CreateDirectory(output);
-                File.AppendAllText(Path.Combine(output,"open-attempts.jsonl"),
-                    Json.Serialize(Row("file",Path.GetFullPath(path),"pid",app.GetProcessID(),"attempt",record))+"\n",Utf8);
+                EmitOpenRecord(output,
+                    ()=>Json.Serialize(Row("file",Path.GetFullPath(path),"pid",app.GetProcessID(),"attempt",record))+"\n",operationFailure,()=>{
+                        if(doc!=null) CloseFailedOpen(doc,path,initialDocuments);
+                    });
             }
             System.Threading.Thread.Sleep(1000);
         }
         throw new InvalidOperationException("Open attempts exhausted "+path);
     }
     Dictionary<string,object> Save(IModelDoc2 doc, string path, bool copy)
+    {
+        if(!DesktopRetain) return SaveUnlocked(doc,path,copy);
+        var elapsed=System.Diagnostics.Stopwatch.StartNew();
+        using(var mutex=new System.Threading.Mutex(false,"Local\\KitDesktopAuthorSave-"+DesktopSaveCampaign)) {
+            bool held=false;
+            try {
+                try { held=mutex.WaitOne(45000); }
+                catch(System.Threading.AbandonedMutexException) { held=true; }
+                Check(held,"Desktop catalogue save mutex timed out");
+                double seconds=elapsed.Elapsed.TotalSeconds;
+                var saved=SaveUnlocked(doc,path,copy);
+                saved["save_mutex_wait_seconds"]=seconds;
+                return saved;
+            } finally { if(held) mutex.ReleaseMutex(); }
+        }
+    }
+    Dictionary<string,object> SaveUnlocked(IModelDoc2 doc, string path, bool copy)
     {
         Check(!File.Exists(path),"Capture file already exists " + path);
         int errors=0,warnings=0;
@@ -484,13 +557,22 @@ public sealed partial class SolidWorksCapture
     {
         var path=Path.Combine(repo,"re","solidworks","examples",".SLDPRT","example.SLDPRT");
         object status;
-        var doc=Open(path,out status,true);
+        string pin=Hash(path);
+        object retained=DesktopRetain ? app.GetOpenDocumentByName(path) : null;
+        var doc=retained as IModelDoc2;
+        if(doc!=null) {
+            Check(DesktopRetained.Contains(Path.GetFullPath(path)) && doc.IsOpenedReadOnly()
+                && String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
+                "Retained control identity differs");
+            status=Row("basis","retained_readonly_control","open_call_performed",false);
+        } else doc=Open(path,out status,true);
         try
         {
             Rebuild(doc);
             var row=Measure(doc,label,false);
             Check((int)row["body_count"]>0 && (double)row["volume_mm3"]>0,"Healthy control " + label);
             row["native_sha256"]=Hash(path);
+            Check((string)row["native_sha256"]==pin,"Control bytes changed during measurement");
             row["open_status"]=status;
             Console.WriteLine("Control " + label + " volume " + row["volume_mm3"]);
             return row;
@@ -498,7 +580,7 @@ public sealed partial class SolidWorksCapture
         finally
         {
             // the sole read-only stock control can close without entering the save path
-            if (discard && doc.IsOpenedReadOnly() && app.GetDocumentCount() == 1
+            if (!DesktopRetain && discard && doc.IsOpenedReadOnly() && app.GetDocumentCount() == 1
                 && string.Equals(doc.GetPathName(), path, StringComparison.OrdinalIgnoreCase))
             {
                 app.QuitDoc(doc.GetTitle());

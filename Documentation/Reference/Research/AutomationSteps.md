@@ -2,6 +2,31 @@
 
 ## Status and ownership
 
+Catalogue replacement status, 2026-12-05: PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490 are closed as superseded by [PR #529](https://github.com/TryUniCAD/Kit/pull/529). Their exact original base/head scopes were audited in combined source `6ce8b2a6d54edd7c10a788933709da852d2a7028`; all original branches and evidence remain intact. The [source union and closure readback](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) records each retained branch, closure time and overlapping feature resolution. This current replacement status supersedes historical open-PR observations below for those delivery scopes. Original owners, native qualification limits and unfinished requirements carry forward; closure is not merge or feature completion.
+
+The recorded combined source passed all applicable PR checks and received a 5/5 scoped code assessment without findings; draft status prevented actual approval. PR #529 is now ready for review. Fresh checks and actual configured approval on its final metadata head, complete merge-queue acceptance, and the separately recorded native acceptance obligations remain required. PRs #484, #485 and #486 remain separate with their unmerged prerequisites; the builder stack remains separate.
+
+Task `A08c-SolidWorksPrimaryFailure` is active, owned by Codex on `codex/catalogue-primary-failure`.
+Scope: preserve build and units failures through document cleanup, with separate cleanup diagnostics.
+It depends on the configured capture and diagnostic recorder in PR #478 at `7348c47b6b4d5e359f9dda5ed78a5c4e94723a8c`.
+Delivery is [PR #489](https://github.com/TryUniCAD/Kit/pull/489), based on that diagnostic branch.
+Exit requires compiler/process evidence, receipt inspection, current-head CI and configured review.
+The complete capture compiled and the existing diagnostic process check passed in 3.70 seconds at `f492f728d54eed1654a4b4318cd30d9dd3f52e1e`.
+The parent native owner retains the active oracle. Native reproduction remains pending until its workload drains.
+The [change entry](../../Changes/Research/Encoder/Desktop/SolidWorksBuildFailurePreservation.md) links the hashed CF3 diagnosis.
+Native crash prevention and conversion acceptance remain open.
+
+Task `A08c-SolidWorksFailureDiagnostics` is complete at its bounded diagnostic scope, owned by Codex on `codex/catalogue-failure-diagnostics`.
+Scope: failed-phase receipt publication and preservation of original exceptions through native preference cleanup.
+It depends on the desktop batching delivery in PR #474.
+Delivery is [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
+Exit requires compiler-bound failure receipts, current-revision CI and configured review.
+The compiler-bound process check passed without starting SOLIDWORKS at `099467b6e4f1448599c8991129f7311945348122`.
+That revision passed all applicable PR checks and received configured approval [6197925730](https://github.com/TryUniCAD/Kit/pull/478#pullrequestreview-6197925730).
+Native diagnosis remains open. This diagnostic result does not establish a repaired native API failure or conversion acceptance.
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
+See [failed-phase diagnostics](../../Changes/Research/Encoder/Desktop/SolidWorksFailureDiagnostics.md).
+
 Task `A08c-SolidworksContinuousProgramme` is checking, owned by Stephen316 through Codex.
 Delivery is [PR #468](https://github.com/TryUniCAD/Kit/pull/468), depending on the desktop batching delivery in PR #466.
 Scope: continuous catalogue dispatch, at most 60 cases per chunk, automatic continuation, draining, durable controls and sealed receipts.
@@ -1694,6 +1719,14 @@ The [integration record](../../Changes/Research/Catalogue/ConstantFilletAuthorin
 
 ## SOLIDWORKS desktop batch trials
 
+### A08h-CatalogueOracleWait
+
+Status: active implementation. Owner: Codex oracle wait agent on `codex/catalogue-oracle-wait`. Scope: optional bounded cancellable same-attempt admission at the existing desktop oracle mutex, pinned input rechecks and group planning after acquisition. Dependencies: PR 480 at `7a435d6cdc624122a6a791a805a68698c6582e62`, the controller pause and resource recovery contracts, and the parent-owned exclusive native oracle. Delivery: [PR 487](https://github.com/TryUniCAD/Kit/pull/487), stacked on PR 480. Implementation source: `bc9ed43102148602b87f409850c41fb55a421f9f`; all eleven actual Windows mutex/filesystem scenarios passed in 11.27 seconds at `06f2b6623c73d1570ef6ad66f57f210e2ba3bb17`. Current-head readiness remains pending. Exit: real Windows mutex and filesystem process evidence, unchanged qualification guards, current-head CI and configured approval. Native timing and broader conversion qualification remain open. See [the change entry](../../Changes/Research/Supervisor/Catalogue/Admission/CatalogueOracleWait.md).
+
+### A08c-CatalogueGroupRecovery
+
+Owner: Codex catalogue recovery agent, branch `codex/catalogue-group-recovery`. Status: complete for this bounded leaf. Scope: bounded per-group/per-phase infrastructure retry, failed-output retention and hash-bound verifier recapture. Dependencies: PR 474 at `367e5f2000cc506ac3871aab7e569337c2f74e9e`, its desktop ownership/admission controls, and the parent-owned exclusive native oracle. Delivery: [PR 475](https://github.com/TryUniCAD/Kit/pull/475), stacked on PR 474. Exit evidence: implementation `6981e73ec2060905b4ee0ec480a4dc477ece97a4`, seven passing real-process scenarios in 8.21 seconds, eleven canonical CD6 native revalidations including the actual RPC-recovered group with all 486 original files unchanged, and twelve CD7 native-verified publications at combined source `afe218a4acfb8d41648e53cae29eb596457fc7af`. Head `650c1bc76882811d55642bcf7a36bb57b6b061ad` passed PR CI and received the configured app's current-head [APPROVED review](https://github.com/TryUniCAD/Kit/pull/475#pullrequestreview-6198105574) with a successful native report and no findings. The [change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueGroupRecovery.md) binds source and receipt hashes. CD6 remains stopped with zero programme-accepted cases; all twelve CD7 decodes remain unresolved. Wider decoding, conversion, optimal-throughput work and merge-queue acceptance remain open; the documentation-only completion record retains current-head delivery gates.
+
 Use the [desktop batch command](../../Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md) to time native control builds, generation, independent edit-and-reopen checks, and handle-scoped force stops on the local Windows oracle.
 
 Use `--source-cache on` when trials decode identical input bytes in the same campaign. Use `--preparation-schedule streamed` to release each trial after both controls and both writer files are ready. The separate `--native-schedule` option controls editor and fresh-verifier overlap. [Cache measurements](../../Changes/Research/Encoder/Desktop/CampaignSourceDecodeReuse.md) · [Streamed preparation](../../Changes/Research/Encoder/Desktop/StreamedDesktopPreparation.md) · [Native scheduling results](../../Changes/Research/Encoder/Desktop/StaggeredDesktopVerification.md)
@@ -1781,3 +1814,78 @@ Integration update: `A08c-CatalogueIntegration` remains checking in [PR #530](ht
 The parent coordinator closed all eight originals unmerged after verifying their source inclusion; branches and historical evidence remain retained.
 Current delivery adds the explicit source repairs in the [C# repair receipt](../../../re/automation/Acceptance/CatalogueBuilderIntegration/Ci/CsharpRepair.json).
 Fresh CI, actual configured current-head approval and native merge-group acceptance remain required; no merged or native-qualified outcome is claimed.
+
+## A08-CATALOGUE-DESKTOP-BATCHING
+
+Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
+Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), retargeted to main after PR 468 merged. Main-retarget maintenance: Codex `/root/repair_review_context` on `codex/merge-repair-pr474-main` integrates accepted base `3dda0a44c5cda9dd731fa678c80cfecea1d98c85` into head `2a6a14f37e50657d94acbd2228f18306e6213619`. Accepted PR 468 source `65dde6f02f5363c7f5833e55358e0cb518ac2953` and squash `6640bfcaf8c7f70333c3d3a7a0a31a376d1baf89` have identical trees; the 31-path catalogue delta retains its existing scope. The fresh C# scan on `1f1c0d5b1b111bf9b8ae0a05585d7cd8f12856d2` reported one unresolved-vendor-type cast finding; its retained SARIF identifies executed query pack 1.9.1 despite the declared 1.9.2 suite. The follow-up names the API's documented object return before retaining the required interface conversion; fresh scanning remains pending, with no rule suppression or native acceptance claim. Both owning registers and current recipe guards are preserved; generated views are rebuilt. No native oracle or local unit test was run. Conflict maintenance owner: T3 Code Codex /root on `fix/pr474-conflicts-20261205`, integrating parent `b181a90394c8e73e124e8c7ae34ae5d25e7fd02f`; generated sources reconciled and cancellation propagation repaired. Native project synchronization remains unavailable without `read:project`. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
+
+## A08-CATALOGUE-PHASE-COORDINATION
+
+Task `A08-CATALOGUE-PHASE-COORDINATION` is complete at its bounded scheduling scope.
+Owner: Stephen316 through Codex on `codex/catalogue-phase-coordination`.
+Dependencies: PR #474 desktop admission and PR #475 group recovery.
+Delivery is [PR #479](https://github.com/TryUniCAD/Kit/pull/479).
+Scope: atomic verifier intent, bounded verifier priority, author opportunities, cancellation, retry and changed-baseline recapture.
+The exit requires real process ordering, native qualification, matched-case timing/resource evidence, current PR CI and configured review.
+Six actual Windows peer-process scenarios pass. CD7 records four author and four verifier grants, seven bounded waits and no remaining intents.
+Combined source `afe218a4acfb8d41648e53cae29eb596457fc7af` completes all 12 fresh-native samples and 106 archives in 740.32137 seconds.
+The matched ceiling-one reference completes the same 12 cases and 106 archives in 840.1841254 seconds.
+Its source `e5f8533b83800f9ffaef38648a9c275c27f0fe58` adds diagnostic cleanup only; case grouping and reader semantics are unchanged.
+Both commands retain unresolved decodes, blocked outcomes, confirmed owned exits and zero supervisor failures.
+One observation per configuration establishes neither an isolated priority speedup nor a median, optimum or automatic default.
+The [change entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueReadyPhaseCoordination.md) records exact receipts and limitations.
+Source `626a0c0cedec2c41d7f438d37cec6fb937d9d1f8` passed applicable PR checks and configured approval [6198338779](https://github.com/TryUniCAD/Kit/pull/479#pullrequestreview-6198338779).
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
+Broad PR #474 optimization, default integration, portable semantics and native conversion acceptance remain open.
+
+## A08-CATALOGUE-COMMIT-EXPERIMENT
+
+Status: active. Owner: Codex catalogue memory-experiment agent on `codex/catalogue-commit-margin`. Scope: explicitly enabled learned commit margin of 1.10 after three successful same-bucket samples, cumulative observed peaks, held-process commit caps, owned pressure cleanup and conservative group retry. Dependencies: PR 474, PR 475, PR 479 and exclusive native oracle handoff from the parent; current two GiB pagefile is unchanged. Delivery: [PR 480](https://github.com/TryUniCAD/Kit/pull/480). Exit: real Windows owned-process limit/pressure/default compatibility evidence, current-head CI and configured review, then complete identical-case native timing including failures and cleanup. Three expanded process checks passed without CAD in 6.86 seconds; native experiment and throughput benefit remain unverified. RSS/default/generic admission and all qualification guards remain conservative. See [the experiment entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md).
+
+## A08-CATALOGUE-RETRY-BACKOFF
+
+Status: active. Owner: Codex native-resume agent `/root/resume_native` on `codex/catalogue-retry-backoff`. Scope: route confirmed owned catalogue infrastructure failures through the existing capacity retry cooldown and counters, preserving failure kinds, phase identity, three-attempt group limits, source pins and fresh verification. Dependency: PR 480 and existing catalogue recovery. Delivery: [PR 488](https://github.com/TryUniCAD/Kit/pull/488), stacked on PR 480. Project item: `PVTI_lADOFJcHKs4BtfoKzhOmsPE`, In Progress, assigned to `Stephen316`. Exit: real Windows process-boundary cooldown, counters and ownership checks, current-head CI and configured review. Native crash and registration root causes remain unproven; fresh native measurement remains separate. The other chat owns the licensed oracle during this repair. The real Windows controlled-process proof passed in 4.74 seconds without CAD; [source hashes and boundaries](../../../re/automation/Acceptance/CatalogueRetryBackoff20261205/ProcessProof.json) are retained.
+
+| Child ID  | Deliverable                       | Status   | Owner                                   | Exit condition                                                                                 |
+| --------- | --------------------------------- | -------- | --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| A08-Retry | Catalogue retry admission backoff | checking | Stephen316; Codex `/root/resume_native` | Controlled process proof, current-head CI and configured review; native cause remains unproven |
+
+The bounded planning alias `A08-Retry` refers to `A08-CATALOGUE-RETRY-BACKOFF`.
+The owning register retains its complete scope and project identity.
+
+The desktop batch parent retains this historical verification summary, moved from its duplicate planning field to stay within the fixed reviewer budget:
+
+`147.7/h (24/24), 48/64 retained, 4/4 retry; re/automation/Acceptance/DesktopReaderWriter20261204`
+
+These generated-part figures are separate from catalogue timings.
+
+## A08-CATALOGUE-OPEN-LOG
+
+Status: checking. Owner: Codex `/root/resume_native`, account `Stephen316`, branch `codex/catalogue-open-telemetry`.
+Scope: serialize complete shared native open-attempt telemetry records across owned processes with a bounded path-specific mutex.
+Dependency: PR 488 and existing native capture ownership. Delivery: [PR 490](https://github.com/TryUniCAD/Kit/pull/490), stacked on PR 488. Project item: `PVTI_lADOFJcHKs4BtfoKzhOnD_g`, In Progress, assigned to `Stephen316`.
+Exit: real concurrent-process line conservation, per-writer order and surfaced external-lock failures, current-head CI and configured review.
+Live capture stays pinned to its original source. No native crash prevention or conversion qualification is claimed.
+This repairs telemetry within the existing part-document research scope linked to `A08-Retry`; it adds no CAD feature scope.
+
+| Child ID    | Deliverable                                | Status | Owner                                   | Exit condition                                                                         |
+| ----------- | ------------------------------------------ | ------ | --------------------------------------- | -------------------------------------------------------------------------------------- |
+| A08-OpenLog | Shared open-attempt append synchronization | active | Stephen316; Codex `/root/resume_native` | Concurrent process line conservation, explicit failure evidence, current CI and review |
+
+The whole-source compiled Windows process proof passed in 22.39 seconds without CAD.
+Eight concurrent writers conserved 640 records and their per-writer order. External locks and combined operation/logging failures remained explicit.
+The proof refused an unchanged incomplete trailing record. [Exact source hashes and checked boundaries](../../../re/automation/Acceptance/CatalogueOpenLog20261205/ProcessProof.json) are retained.
+
+## A08-CATALOGUE-LIFECYCLE-INTEGRATION
+
+Task `A08-CATALOGUE-LIFECYCLE-INTEGRATION` is active. Owner: Codex `/root/repair_review_context` on `codex/catalogue-lifecycle-integration-20261205`.
+Scope: one coherent delivery of retained catalogue groups, bounded recovery, phase coordination, experimental commit margins, sealed checkpoints, oracle admission, retry backoff and primary-failure/open telemetry from PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490. Dependencies: accepted PRs #466 and #468, existing typed recipes, source-pinned evidence, shared candidate acceptance and the separately owned licensed oracle. The original task owners, source revisions and evidence obligations remain intact. The user authorizes closing an original PR as superseded only after its complete selected source scope is verified in the published replacement; branches and worktrees remain intact.
+The [source union](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) pins every original base/head range against main `3dda0a44c5cda9dd731fa678c80cfecea1d98c85`. PRs #484, #485 and #486 remain separate because unmerged #471, #481 and #473 are prerequisites. The builder stack remains separate.
+Delivery: [PR #529](https://github.com/TryUniCAD/Kit/pull/529), initially published at `9508bc8fbe3b89f609bb9e2e02e7559cbe03e550`. The `9cf50c4b3fcb9e9b6ab10e1cf30ed6ea9bf917d0` C# scan reported three generic cleanup catches and fixed-name telemetry path composition. The scoped follow-up bounds ordinary cleanup recovery to explicit native, validation and filesystem errors while preserving primary/secondary evidence and lets unexpected failures propagate; normalized root plus fixed-name telemetry keeps its existing mutex and append contract. No scanner gate changes; fresh exact-head checks and review remain required. Configured review `6206673723` identified retention-aware close in the failed-open telemetry callback. The failure-only open helper now directly closes the exact owned document, verifies restored count/path absence and updates the retained roster; rejected open attempts use the same path. Known primary/cleanup failures remain separately retained. Native cleanup acceptance is unmeasured on the combined revision. Follow-up advisory `6206839880` identified loss of the cleanup cause when telemetry also failed; the combined error is now retained in the outer operation state before throwing. The complete eight-writer/640-record process proof also verifies all three failure causes and no double cleanup, passing in 15.2768711 seconds without CAD. Fresh exact-head CI and actual approval remain required. Exit: coherent source union, exact-head PR CI and configured approval, followed by complete merge-queue acceptance. No native oracle or local unit test ran during assembly. Historical measurements qualify only their original revisions. Current native, throughput, portable semantic and conversion acceptance remain open. Native project synchronization remains unavailable without `read:project`.
+
+Conflict repair update: `A08c-CatalogueIntegration`, owned by Codex `/root/integration_builder`, integrates accepted lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` into prior builder head `de1354da96625964b64f925b3a9d98b4c100697a` for [PR #530](https://github.com/TryUniCAD/Kit/pull/530).
+All eight source heads and historical evidence remain retained.
+Four complete compiler checks and two lifecycle/telemetry process checks passed without CAD startup; [exact proof](../../../re/automation/Acceptance/CatalogueBuilderIntegration/MainConflictIntegration.json).
+Native project item `PVTI_lADOFJcHKs4BtfoKzhOzIEI` is In Progress, assigned to `Stephen316`, with Agent and OpenAI Runner read back.
+Status remains checking until fresh exact-head CI, actual configured approval and native queue acceptance pass.

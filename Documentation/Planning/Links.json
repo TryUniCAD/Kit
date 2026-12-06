@@ -1038,6 +1038,11 @@
       "ScopeId": "sw:family:prismatic:neutral-plane-draft",
       "TaskId": "A08c-NeutralDraft",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A08-Retry",
+      "Stages": {}
     }
   ],
   "Schedules": [],

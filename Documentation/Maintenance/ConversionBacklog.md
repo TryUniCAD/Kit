@@ -1,5 +1,9 @@
 # Conversion completion backlog
 
+`A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
+The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
+The production conversion boundary is unchanged.
+
 `A08c-SolidWorksOpenRetry` is checking in the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 It adds bounded native startup recovery and stage measurements to the continuous capture dependency in PR #288.
 
@@ -912,8 +916,21 @@ Task `A08c-CatalogueIntegration`, owned by Codex in [draft PR #530](https://gith
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) retains scope, dependencies and exit conditions.
 The [change entry](../Changes/Research/Builders/CatalogueBuilderIntegration.md) maps the exact source heads and preserved limitations.
 Status remains checking until current integration CI, actual configured approval and native merge-group acceptance pass.
-Original PR records remain open; historical native receipts do not qualify the integrated revision.
+Original PRs are closed unmerged as superseded; historical native receipts do not qualify the integrated revision.
 The production support snapshot and roadmap milestones remain unchanged.
 
 The eight original catalogue PRs were closed unmerged after verified inclusion in PR #530; their source branches remain retained.
 The integration remains checking, with current-head C# source repairs and fresh CI/review pending.
+
+## Native build failure diagnostics
+
+Task `A08c-SolidWorksPrimaryFailure` is active under the [automation register](../Reference/Research/AutomationSteps.md).
+Codex owns [PR #489](https://github.com/TryUniCAD/Kit/pull/489) on `codex/catalogue-primary-failure`, depending on PR #478's configured failure recorder.
+Scope is original build/units exceptions and separate document-cleanup diagnostics.
+Exit requires compiler/process evidence, receipt inspection, current-head CI and configured review.
+Owner-controlled native reproduction remains pending while the separate continuous programme owns the oracle.
+The [change entry](../Changes/Research/Encoder/Desktop/SolidWorksBuildFailurePreservation.md) preserves the evidence and limits.
+B02, B03, B05 and the production support boundary remain unchanged.
+
+PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
+The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.

@@ -1,0 +1,82 @@
+{
+  "application_build": "34.4.1",
+  "archive_counts": {
+    "0ab2893ae7bcf8b2ca03bd9cf275793988c9ca7f77c515ca7f7c0c68f7aca936": 6,
+    "23b0523dde429f45da41de8fe545caf3e14e7ea4b71ceb6f43da82f1369029cc": 6
+  },
+  "benchmark_sha256": "074eed340eae8ee2c4fc5e54a21fcaef5d968cdafd442bb5dddb2653576bb0f3",
+  "capture_attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 134.251,
+      "outcome": "retry"
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 84.383,
+      "outcome": "completed"
+    }
+  ],
+  "cases_sha256": "b04ab33a024e723b0f983980b117c6cb4cca8d4de6f32294386be9f338fa9a27",
+  "catalogue_result_sha256": "9b545ba04646bf0eefa2218ac0062cd08a0838c203f9a6d1eb827d19244b5791",
+  "decoder_unresolved_cases": 2,
+  "first_checkpoint_seconds": 180.951,
+  "host_sha256": "b1c0aef343511d8c23e4baa32b7936bee3db406e37de85a6754f648a71b8fd6f",
+  "interruption_sha256": "6ac0c54778575ef1705e5207d880bcbc7cd08d8744e138b687450613df25eb3d",
+  "native_phases_by_attempt": [
+    [
+      {
+        "exit_observed": true,
+        "lifetime_sha256": "e8bbf7306439781e7ff9c6f96fbc39abaca4039ddd6a4780516f4d0ba7a46c16",
+        "phase": "first",
+        "retry_kind": null,
+        "wall_seconds": 37.321
+      },
+      {
+        "exit_observed": true,
+        "lifetime_sha256": "7fd85e5ee2bf28fea2b0f345b697b48473e761a198d64182df05d3ae14e604cc",
+        "phase": "second",
+        "retry_kind": null,
+        "wall_seconds": 49.5
+      },
+      {
+        "exit_observed": true,
+        "lifetime_sha256": "642decacd184094725a1a637c177623070171d01e7e3a7a32e6e829a6b752a7a",
+        "phase": "second",
+        "retry_kind": "native_exit",
+        "wall_seconds": 34.095
+      }
+    ],
+    [
+      {
+        "exit_observed": true,
+        "lifetime_sha256": "b82fd69c0ee16f34dd7ca608f8fbae33ca9bd03aa83365ec352cbf0657854e92",
+        "phase": "first",
+        "retry_kind": null,
+        "wall_seconds": 28.876
+      },
+      {
+        "exit_observed": true,
+        "lifetime_sha256": "96aebeaaa69b7e4d80ab69b8c05b4fc1f2f35b30d730aa34f2c510511d887d7b",
+        "phase": "second",
+        "retry_kind": null,
+        "wall_seconds": 43.569
+      }
+    ]
+  ],
+  "native_verified_cases": 2,
+  "owned_interruption_confirmed": true,
+  "pending_cases_launched_during_retry": 1,
+  "qualification_scope": "native catalogue workflow with retained baseline and independent verification; decoder remains unresolved",
+  "requested_cases": 2,
+  "resume_schedule_seconds": 74.881,
+  "reused_cases": 1,
+  "schema": 1,
+  "seal_files": {
+    "4cd6ebf06faa22e8cc125f3e87e1ded1b81cf9e379966fa5002d4c56df2cf63e": "f7fa2741889ef997abf700ae0fdd1dabdbed075a37edf9b362eba1d30af6b96a",
+    "93b41dcdb22d9d44cd692bdb774d7e1ade98ce3c31529651d4ade172f14cc422": "1c96f2435344e8c17baf5664954769689610c1ae6b1abe2b23e5372cc2385e49"
+  },
+  "source_revision": "faea42be4b610ba5ab29a4ce8a4c8df91ec04b50",
+  "status": "verified_resume",
+  "whole_command_seconds": 291.166
+}

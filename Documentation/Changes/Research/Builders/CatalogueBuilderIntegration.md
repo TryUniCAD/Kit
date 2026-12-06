@@ -99,3 +99,20 @@ The [finally rethrow gotcha](../../../Gotchas/Research/Workers/SolidWorks/Compil
 
 The repaired composition passed all 227 selected process checks in 273.54 seconds.
 The [repaired report](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/RepairedProcessReport.xml) and source hashes bind this execution; no CAD application started.
+
+## Accepted lifecycle integration conflict repair
+
+Main `679457827236f2ed79ebfb46614cc16e20149c8f` merged lifecycle PR #529 after builder head `de1354da96625964b64f925b3a9d98b4c100697a` passed its earlier gates.
+This repair preserves both histories and all eight original builder heads.
+The accepted bounded cleanup dispatcher remains byte-identical to main.
+The first-phase owner retains its original-primary stack protection while both phase document-count guards recognize the accepted retained-document roster.
+Automatic builder admission, stage process identity and failure-finalization composition retain both deliveries.
+Both planning/register contributions are combined and generated views rebuilt.
+
+Four complete capture compiler processes passed in 9.05 seconds.
+Both real failure-diagnostic and concurrent telemetry process checks passed in 16.99 seconds.
+These checks started no CAD application.
+The [conflict integration proof](../../../../re/automation/Acceptance/CatalogueBuilderIntegration/MainConflictIntegration.json) records exact parent revisions, source hashes and reports.
+The 61 original evidence files remain unchanged.
+Fresh exact-head CI, actual configured approval and native merge-group acceptance remain required.
+No native or product CAD qualification is transferred to this composition.
