@@ -24,6 +24,7 @@ def main(argv=None):
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--depth-mm", type=float, required=True)
     run.add_argument("--native-locator-directory")
+    run.add_argument("--codec-repair-plan", type=Path)
     batch = commands.add_parser("solidworks-batch", allow_abbrev=False)
     batch.add_argument("--source", type=Path, required=True)
     batch.add_argument("--output", type=Path, required=True)
@@ -62,6 +63,7 @@ def main(argv=None):
         "--no-standby", action="store_true", help="release the desktop between owned work sessions"
     )
     batch.add_argument("--attempts", type=int, default=2)
+    batch.add_argument("--codec-repair-plan", type=Path)
     attach = commands.add_parser("attach-receipt", allow_abbrev=False)
     attach.add_argument("--output", type=Path, required=True)
     attach.add_argument("--role", choices=ROLES, required=True)
@@ -110,6 +112,17 @@ def main(argv=None):
                 {"dimension": "depth", "value_mm": args.depth_mm},
                 native_locator_directory=args.native_locator_directory,
             )
+        if args.command in {"run", "solidworks-batch"}:
+            repair_plan = args.codec_repair_plan
+            if repair_plan is None:
+                standing = Path.home() / ".kit/desktop/ReaderWriterRepair.json"
+                repair_plan = standing if standing.is_file() else None
+            if repair_plan is not None:
+                from EncoderRoundTrip.CodecCorrection import repair_failed_round_trip
+
+                result["codec_correction"] = repair_failed_round_trip(
+                    ROOT, args.output, result, repair_plan
+                )
         print(json.dumps(result, sort_keys=True, allow_nan=False))
         return 3 if result["status"] in {"incomplete", "failed"} else 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:

@@ -640,3 +640,10 @@ A completed retry does not remove the failed attempt or qualify unresolved decod
 Parallel native workers share `open-attempts.jsonl` within their capture.
 The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
 Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
+
+## Correct failed reader and writer runs
+
+Pass `--codec-repair-plan` to the round-trip command, or configure `~/.kit/desktop/ReaderWriterRepair.json`.
+The plan authorizes reader and writer modules through existing independent promotion contracts.
+See [reader and writer failure correction](../Changes/Research/Encoder/ReaderWriterFailureCorrection.md) for its fields and acceptance limits.
+A qualified offline patch requires native acceptance and PR review before deployment.

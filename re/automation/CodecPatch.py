@@ -87,6 +87,13 @@ def produce(args):
         raise ValueError("cite a tracked format research note from the pinned revision")
     if finding["scope"] != spec["scope"]:
         raise ValueError("finding and request scopes differ")
+    discovery_finding = finding
+    failure_report = getattr(args, "failure_report", None)
+    if failure_report is not None:
+        failure = parse_metadata(read_file(failure_report, 4 * 1024 * 1024))
+        if failure.get("status") not in {"failed", "incomplete"}:
+            raise ValueError("codec correction requires a failed round trip")
+        finding = {**finding, "round_trip_failure": failure}
     contract = spec["contract"]
     validate(contract, sources)
     modules = spec["modules"]
@@ -161,7 +168,7 @@ def produce(args):
             target.write_text(text, encoding="utf-8")
         git(tree, "add", "--", *modules, *additions)
         patch = git(tree, "diff", "--no-ext-diff", "--cached", "--full-index", base_tree, stdout=subprocess.PIPE).stdout
-        if revision() != base or evidence(args.store, args.job, args.receipt) != (finding, sources):
+        if revision() != base or evidence(args.store, args.job, args.receipt) != (discovery_finding, sources):
             raise ValueError("checkout or receipt changed during qualification")
         with TemporaryDirectory(dir=args.output.parent) as publish:
             staged = Path(publish) / "candidate.patch"
