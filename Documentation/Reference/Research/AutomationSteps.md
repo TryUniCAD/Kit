@@ -1809,4 +1809,4 @@ Scope: dispatch approved reader and writer promotion contracts after failed roun
 Dependencies: current inference receipts, tracked format rules, independently measured held-out contracts, and the pinned offline qualification image.
 Delivery is [PR #532](https://github.com/TryUniCAD/Kit/pull/532). PR #524 retains its separate catalogue reader repair scope.
 Exit requires process regression evidence, current-head CI and configured review, followed by separate native acceptance before candidate deployment.
-The [change record](../../Changes/Research/Encoder/ReaderWriterFailureCorrection.md) records the current verification limits.
+The [change record](../../Changes/Research/Encoder/Correction/ReaderWriterFailureCorrection.md) records the current verification limits.

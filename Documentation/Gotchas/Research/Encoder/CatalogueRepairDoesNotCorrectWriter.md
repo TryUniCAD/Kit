@@ -16,4 +16,4 @@ That result does not establish a failed writer or an approved writer correction 
 Configure the separate reader-writer correction plan with independently evidenced reader and writer contracts.
 Preserve the catalogue repair profile and original receipts.
 Require native acceptance before deploying an offline candidate.
-See the [correction change](../../../Changes/Research/Encoder/ReaderWriterFailureCorrection.md).
+See the [correction change](../../../Changes/Research/Encoder/Correction/ReaderWriterFailureCorrection.md).

@@ -6,7 +6,7 @@ from sys import executable as PythonExec
 
 
 # saved failure intake must reject stale authorization before any model or native process can start
-def TestStaleCorrectionPlan(TmpPath: FilePath) -> None:
+def CheckStale(TmpPath: FilePath) -> None:
     RootPath = FilePath(__file__).resolve().parents[3]
     ResultPath = TmpPath / "Failure.json"
     PlanPath = TmpPath / "Plan.json"
@@ -38,7 +38,7 @@ def TestStaleCorrectionPlan(TmpPath: FilePath) -> None:
 
 
 # successful round trips must never consume correction authorization or spend a model request
-def TestSuccessfulCorrectionIntake(TmpPath: FilePath) -> None:
+def CheckSuccess(TmpPath: FilePath) -> None:
     RootPath = FilePath(__file__).resolve().parents[3]
     ResultPath = TmpPath / "Success.json"
     ResultPath.write_text(DumpJson({"status": "passed"}), encoding="utf-8")

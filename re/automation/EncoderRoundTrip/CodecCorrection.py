@@ -45,7 +45,7 @@ def repair_failed_round_trip(root, output, result, plan_path):
     if Path(output).resolve().is_relative_to(Path(root).resolve()):
         raise ValueError("codec correction output must stay outside the source checkout")
     directory = Path(output).resolve() / "CodecCorrection"
-    directory.mkdir(mode=0o700, exist_ok=False)
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     failure = directory / "Failure.json"
     write_private(failure, result)
     state = {
