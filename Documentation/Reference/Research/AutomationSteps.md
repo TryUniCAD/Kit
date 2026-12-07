@@ -1900,3 +1900,7 @@ Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #53
 
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
+
+### A04-SavedEditTypedIntent: shared carrier dispatch
+
+Owner: Codex on `codex/saved-edit-typed-intent`. Scope: independently edited saved-prism readback through existing traced 133/141 declarations, preserving independently qualified typed intent. Dependencies: saved trim and geometric-owner loader traces, current typed pointer validator, existing native semantic comparator. Delivery PR: pending. Exit: strict public-reader replay of the retained one discovery and seven held-out native saves, followed by repaired-revision fresh native acceptance and current CI/review. Offline prototype passes 184 comparisons; native acceptance remains pending. This is separate from PR #472's primary dimension ownership work and does not close the parent A04 programme. See [change entry](../../Changes/Research/Readers/SavedEditCarrierReadback.md).

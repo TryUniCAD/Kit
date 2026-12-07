@@ -934,3 +934,5 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+Saved-edit readback repair is active under [A04-SavedEditTypedIntent](../Reference/Research/AutomationSteps.md#a04-savededittypedintent-shared-carrier-dispatch), owned by Codex on `codex/saved-edit-typed-intent`. Its eight-case offline replay does not establish fresh native acceptance or broaden the supported production conversion boundary.
