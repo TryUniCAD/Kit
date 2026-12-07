@@ -16,8 +16,9 @@ Claude API only when a deterministic stage cannot explain something, and it
 accepts nothing the API proposes until the same proofs pass. Anything still
 unexplained is parked with its evidence, and the pipeline moves on.
 
-The plan covers SOLIDWORKS and Fusion, in both directions. It is a design; none
-of the new stages below exist yet. It builds on [the methodology](Methodology.md),
+The plan covers SOLIDWORKS and Fusion, in both directions. The end-to-end live oracle pipeline remains a design. Offline optimisation
+tools and shared SDK decoding indexes are implemented as described below;
+these do not establish new format coverage or vendor application proof. It builds on [the methodology](Methodology.md),
 [the SOLIDWORKS findings](solidworks/README.md) and
 [the Fusion study](Fusion/README.md).
 
@@ -50,7 +51,7 @@ flowchart LR
   E -->|no proof| K[Park with evidence]
   W --> R[Round trip and oracle gate]
   R -->|pass| Q[Regression and commit]
-  R -->|fail| B[Bisect and failure protocol]
+  R -->|fail| B[Minimise and failure protocol]
   B --> F
 ```
 
@@ -68,20 +69,29 @@ The work runs in three roles:
   scripts and checks through the existing dispatcher described in
   [the study workflow](Fusion/Notes/StudyWorkflow.md). Serial only.
 
-Every stage reads and writes one run ledger (one JSON record per job, kept under
-the ignored `tmp/` tree), so every run can resume and repeating a stage changes
-nothing.
+The future scheduler records job state in a resumable ledger. Deterministic
+stages can already use the SQLite artifact and timing store under
+`tools/Decoding/Cache`. Keys include stage identity, tool and decoder versions,
+settings, source hashes and upstream artifact hashes. Changed dependencies
+invalidate downstream keys. Cached bytes are checksum-verified; failed stages
+are recorded and never cached. Oracle health controls and final vendor proofs
+must execute fresh with caching disabled. Concurrent cache misses may duplicate
+work; publication is transactional.
 
 ## Scripted stages
 
-1. **Plan.** Score each feature family by the failing corpus documents it would
-   unlock, weighted by source format. Respect a dependency graph, for example
+1. **Plan.** Score each ready feature family by the weighted failing corpus documents
+   it and its downstream dependencies would unlock, divided by estimated
+   remaining experiment cost. Count each document once and validate the
+   dependency graph and positive costs. Respect a dependency graph, for example
    sketch profiles before revolves. Pick the highest-scoring family that is not
    blocked. Break ties by fewest open flags.
 2. **Grid.** Read a family specification: parameters and their levels, such as
-   plane × direction × end condition × feature index. Generate a full or
-   orthogonal factorial grid, plus two control pairs and a held-back set of 20%
-   of the samples.
+   plane × direction × end condition × feature index. Start with control pairs and a small coverage grid. Reserve independent
+   holdout samples before fitting. Select subsequent experiments where surviving
+   hypotheses disagree most, using deterministic ties and explicit budgets.
+   Expand factorial slices when confounding requires them; do not use holdouts
+   to choose experiments or fit coefficients.
 3. **Author.** Submit the grid to the oracle runner. Take COM argument counts
    from `sldworks.tlb`, never guess them. Each sample saves its ground truth:
    the parameters, bodies, volume and centre of mass the API reports.
@@ -92,10 +102,14 @@ nothing.
 5. **Segment.** Trace each new sample with a breakpoint on
    `su_CArchive::ReadObject`, logging object spans and the map counter. Gate: a
    symbolic re-emit is byte-identical to the input.
-6. **Align.** Diff the two object lists by class and size, like a text diff.
-   Output: changed objects, inserted objects and shifted indices.
-7. **Explain fields.** For each changed byte range, test a fixed formula
-   library in order: authored parameter; unit scale (mm to m, degrees to
+6. **Align.** Align objects using class, size, ownership, references and structural
+   neighbourhoods. Report inserted and removed objects, shifted indices and
+   ambiguous matches. Never silently choose between indistinguishable repeated
+   objects or use ambiguous pairs as formula evidence.
+7. **Explain fields.** Constrain each changed range by width, signedness,
+   endianness and physical units before searching. Reject a candidate on its
+   first counterexample and reuse equivalent variation patterns. Test the
+   deterministic formula library: authored parameter; unit scale (mm to m, degrees to
    radians); linear `a·x + b`; sum or product of two inputs; trigonometric
    functions; B-rep facts (bounds, volume, face and edge counts from
    [the Parasolid codec](../src/convert/geometry/Parasolid.py)); copies of other
@@ -114,8 +128,82 @@ nothing.
     programs and the reader's neutral mapping. Format with the project
     formatter.
 11. **Prove.** Run the round-trip tests and the oracle gate below.
-12. **Keep.** Rerun every family's regression set. When it passes, commit (one
+12. **Keep.** Run dependency-preserving failure reduction when needed, retaining the
+    failure signature and ownership links. Parameter reductions must preserve
+    the same failure. Report budget exhaustion separately from minimality.
+    Rerun every family's regression set. When it passes, commit (one
     commit per family), update the matching `re/` note and close the family.
+
+## Implemented offline optimisations
+
+The tools below execute locally without a vendor installation or network.
+They operate on supplied evidence; authoring, debugger capture, native writer
+code generation and vendor proof remain separate integration work.
+
+| Optimisation                          | Implementation                                                                                         | Current boundary                                                                                                                                                                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Adaptive experiments                  | [SelectSamples](../tools/Decoding/Experiments/SelectSamples.py)                                        | Disagreement selection with explicit budgets and reserved holdout identities; rerun after observations arrive.                                                                                                                                    |
+| Content addressed caching and timings | [StageStore](../tools/Decoding/Cache/StageStore.py), [RunStages](../tools/Decoding/Cache/RunStages.py) | Validated stage DAG, transactional byte artifacts, checksum checks, failure records and per-stage hit/time reports.                                                                                                                               |
+| Constrained formula search            | [SearchFormulas](../tools/Decoding/Experiments/SearchFormulas.py)                                      | Exact integer/rational evidence, declared widths and units, finite identity/scale/affine/sum/product grammar, early rejection and independent holdouts. Trigonometry, inferred type discovery and B-rep facts remain planned.                     |
+| Structural alignment                  | [AlignGraphs](../tools/Decoding/Structure/AlignGraphs.py)                                              | Ownership, reference and neighbourhood scores with bounded mapping search; unresolved ambiguity and incomplete searches are explicit. Incoming references and shape candidates are indexed once; safe cardinality bounds prune inferior mappings. |
+| Dependency priorities                 | [RankFeatures](../tools/Decoding/Experiments/RankFeatures.py)                                          | Weighted potential downstream document benefit divided by the ready family's cost; this does not claim that one family completes every document.                                                                                                  |
+| Failure minimisation                  | [ReduceHistory](../tools/Decoding/Structure/ReduceHistory.py)                                          | Dependency-closed removals and supplied ordered parameter simplifications preserve an exact failure signature. Minimality is local to these operations; exhaustion reports unknown minimality.                                                    |
+| Shared runtime indexes                | [RecordIndex](../src/convert/formats/Fusion/ArchiveRead/RecordIndex.py)                                | The Fusion document read constructs one ownership map reused by 15 consumers, retaining legacy tuple lookup semantics and per-document isolation.                                                                                                 |
+
+Use the cached public entry point for `select`, `formulas`, `prioritize` and
+`align` requests:
+
+```sh
+.venv/bin/python -m tools.Decoding.RunDecoding \
+  --input Input.json --output Output.json \
+  --cache tmp/Decoding.sqlite --decoder-version local-development \
+  --report tmp/DecodingReport.json
+```
+
+The tool fingerprints its Python implementation automatically. The caller must
+also change `--decoder-version` when upstream decoder semantics change. The
+input, output, cache and report must have distinct paths. Input bytes are retained
+as key evidence; outputs never replace the source. Reports contain calls, cache
+hits, failures and elapsed seconds for each stage. Timings are observations,
+not speedup guarantees. `RunStages` propagates dependency outputs through a
+validated DAG, so changed upstream artifact hashes invalidate downstream entries.
+
+See the [experiment input schemas](../tools/Decoding/Experiments/Readme.md).
+An `align` request adds `operation: "align"`, `left` and `right` arrays of
+`{id, class, size, owner?, refs?}` records, and optional `max_states`.
+The standalone alignment command accepts two JSON files:
+
+```sh
+.venv/bin/python -m tools.Decoding.Structure.RunStructure align \
+  --left Left.json --right Right.json --output Aligned.json --max-states 100000
+```
+
+Failure reduction always invokes its explicitly supplied predicate afresh for
+each uncached candidate within the reduction run; it does not use the persistent
+stage cache. Supply a JSON object with `history` records containing `id`, optional
+`owner`, `refs` and `params`, and optional `simplifications` records containing
+`feature`, `parameter` and ordered `values` from simplest to most complex:
+
+```sh
+.venv/bin/python -m tools.Decoding.Structure.RunStructure reduce \
+  --input History.json --output Reduced.json --signature FAILURE \
+  --max-evals 1000 --timeout 30 --predicate /absolute/path/to/research-predicate
+```
+
+The executable receives `{"history": [...]}` on stdin. Exit zero means pass;
+exit one requires stdout `{"signature": "FAILURE"}`. Other exits, malformed
+failure output and timeouts are infrastructure errors. The command uses an
+argument vector without a shell. Only invoke trusted research executables;
+this command is outside the shipped SDK runtime.
+
+The combined focused verification run passed 419 tests. Verification covers
+public CLI execution, exact arithmetic and holdout isolation,
+invalid graphs, cycles, repeated objects, reduction signatures and budgets,
+cache invalidation and corruption, and public Fusion SDK equality against the
+legacy tuple path. No new vendor application coverage is asserted. Full CodeQL
+analysis requires the CodeQL CLI, which was unavailable in the implementation
+environment. Bandit flags the deliberate predicate subprocess import and call;
+both were reviewed as explicit local research execution without shell expansion.
 
 ## Escalation to the Claude API
 
@@ -260,12 +348,16 @@ closed, flags opened and parked, API spend and oracle health.
 
 ## Build order
 
-1. Orchestrator skeleton: ledger, job runner, stage interfaces, morning report.
+1. Integrate the implemented cache, timings and stage DAG into the live
+   orchestrator ledger, job runner and morning report.
 2. SOLIDWORKS drop-folder runner with snapshot restore and controls (F1).
 3. Normaliser with the control-pair gate (stage 4, F3).
-4. Automated tracing and object alignment (stages 5 and 6).
-5. Formula library with B-rep facts from the Parasolid codec (stage 7).
-6. Grid planner, confounding and coupling checks (stages 2 and 8).
+4. Automated tracing and integration with implemented structural alignment
+   (stages 5 and 6).
+5. Extend implemented exact formula search with B-rep facts and additional
+   proven formula families (stage 7).
+6. Integrate implemented adaptive selection and dependency priorities with
+   live authoring, confounding and coupling checks (stages 2 and 8).
 7. Strict-mode reading and neutral equality (round-trip steps 1 to 3).
 8. Field map to `ProgramDecomposition` code generation (stage 10).
 9. Claude API escalation tiers 1 to 3, with caching, batches, fallbacks and

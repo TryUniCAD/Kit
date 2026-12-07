@@ -11,7 +11,7 @@ from tools.Decoding.Experiments.ReadSamples import ReadSamples
 from tools.Decoding.Experiments.HasVariation import HasVariation
 from tools.Decoding.Experiments.FieldTypes import FieldType
 from tools.Decoding.Experiments.FormulaLibrary import GenerateForms
-from tools.Decoding.Experiments.EvalFormula import EvalFormula
+from tools.Decoding.Experiments.IsFormulaMatch import IsFormulaMatch
 
 
 # finite exact search reports research candidates without claiming vendor proof
@@ -38,18 +38,10 @@ def SearchFormulas(Request):
         if not HasVariation(Formula, Training):
             Rejected += 1
             continue
-        if not all(
-            Target.IsValid(EvalFormula(Formula, Values))
-            and EvalFormula(Formula, Values) == Output
-            for Ident, Values, Output in Training
-        ):
+        if not IsFormulaMatch(Formula, Training, Target):
             Rejected += 1
             continue
-        if all(
-            Target.IsValid(EvalFormula(Formula, Values))
-            and EvalFormula(Formula, Values) == Output
-            for Ident, Values, Output in Holdout
-        ):
+        if IsFormulaMatch(Formula, Holdout, Target):
             Accepted.append(Formula)
         else:
             Rejected += 1

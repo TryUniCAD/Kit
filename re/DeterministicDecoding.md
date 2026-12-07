@@ -27,7 +27,8 @@ and feedback paths together.
 
 This is an architectural map, not a function-level call graph or a claim that
 every format is fully decoded. Existing tools are not an implemented automated
-orchestrator: the plan explicitly describes its new stages as unimplemented.
+orchestrator. The plan distinguishes implemented offline optimisation tools and
+shared Fusion ownership indexes from the remaining live orchestration stages.
 
 ## Scope and boundaries
 

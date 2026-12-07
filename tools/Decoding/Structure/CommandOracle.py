@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from json import dumps, loads
+from math import isfinite as IsFinite
 from subprocess import run, TimeoutExpired
 
 
@@ -15,7 +16,16 @@ class CommandOracle:
 
     # command arguments are passed directly so research executables need no shell interpolation
     def __init__(Instance, Command, Timeout=30):
-        if not Command or Timeout <= 0:
+        if (
+            not isinstance(Command, (list, tuple))
+            or not Command
+            or any(
+                not isinstance(Argument, str) or not Argument for Argument in Command
+            )
+            or not isinstance(Timeout, (int, float))
+            or not IsFinite(Timeout)
+            or Timeout <= 0
+        ):
             raise ValueError("predicate command and positive timeout required")
         Instance.Command = list(Command)
         Instance.Timeout = Timeout

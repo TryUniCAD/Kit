@@ -8,6 +8,7 @@
 
 from sys import executable
 from unittest import TestCase
+from pytest import raises as Raises
 from tools.Decoding.Structure.CommandOracle import CommandOracle
 
 
@@ -34,3 +35,13 @@ class OracleTests(TestCase):
         ):
             with Self.assertRaises(ValueError):
                 CommandOracle([executable, "-c", Script], Timeout=0.1)([])
+
+
+# invalid commands and unbounded timeouts must fail before launching any process
+def TestOracleArgs():
+    for Command in ("python", [], [""], [None]):
+        with Raises(ValueError):
+            CommandOracle(Command)
+    for Timeout in (0, -1, float("nan"), float("inf")):
+        with Raises(ValueError):
+            CommandOracle([executable], Timeout)

@@ -16,16 +16,15 @@ def GraphColors(Lookup):
         Ident: dumps([Record["class"], Record["size"]])
         for Ident, Record in Lookup.items()
     }
+    IncomingRefs = {Ident: [] for Ident in Lookup}
+    for Ident, Record in Lookup.items():
+        for Target in Record.get("refs", []):
+            IncomingRefs[Target].append(Ident)
     for Round in range(4):
         NextColors = {}
         for Ident, Record in Lookup.items():
             Owner = Record.get("owner")
-            Incoming = sorted(
-                Colors[Other]
-                for Other, Entry in Lookup.items()
-                for Target in Entry.get("refs", [])
-                if Target == Ident
-            )
+            Incoming = sorted(Colors[Other] for Other in IncomingRefs[Ident])
             Payload = [
                 Colors[Ident],
                 Colors.get(Owner),

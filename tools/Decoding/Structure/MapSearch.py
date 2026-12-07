@@ -17,6 +17,7 @@ class MapSearch:
         Instance.MaxStates = MaxStates
         Instance.States = 0
         Instance.Complete = False
+        Instance.BestCount = 0
 
     # bounded deterministic enumeration supports inserted objects and ambiguous partial mappings
     def __iter__(Instance):
@@ -24,7 +25,10 @@ class MapSearch:
         while Pending and Instance.States < Instance.MaxStates:
             Index, Mapping = Pending.pop()
             Instance.States += 1
+            if len(Mapping) + len(Instance.Order) - Index < Instance.BestCount:
+                continue
             if Index == len(Instance.Order):
+                Instance.BestCount = max(Instance.BestCount, len(Mapping))
                 yield Mapping
                 continue
             Ident = Instance.Order[Index]

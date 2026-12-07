@@ -9,11 +9,10 @@
 
 # storage shapes constrain the search without overriding richer relational evidence
 def MatchChoices(LeftGraph, RightGraph):
+    ByShape = {}
+    for Target, Entry in RightGraph.items():
+        ByShape.setdefault((Entry["class"], Entry["size"]), []).append(Target)
     return {
-        Ident: sorted(
-            Target
-            for Target, Entry in RightGraph.items()
-            if (Record["class"], Record["size"]) == (Entry["class"], Entry["size"])
-        )
+        Ident: sorted(ByShape.get((Record["class"], Record["size"]), []))
         for Ident, Record in LeftGraph.items()
     }
