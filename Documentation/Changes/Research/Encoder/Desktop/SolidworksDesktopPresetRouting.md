@@ -21,3 +21,17 @@ Explicit `--root` continues to use the chosen checkout directly.
 The shortcut requires a trusted checkout exposing the continuous SOLIDWORKS
 programme. Existing catalogue invocation, programme controls and the legacy
 catalogue path retain their argument rules. See the [programme command](ContinuousSolidworksProgramme.md).
+
+## Delivery and verification
+
+Task `A08h-DesktopPresetRouting` is owned by Codex on
+`codex/trial-desktop-handoff` and delivered by [PR #486](https://github.com/TryUniCAD/Kit/pull/486).
+The dependency is the continuous programme in [PR #473](https://github.com/TryUniCAD/Kit/pull/473).
+Its exit requires the installed shortcut and retry routes, compatibility coverage,
+passing revision-bound CI and configured approval.
+
+Installed CLI smoke checks reproduced the prior catalogue-argument rejection.
+Both desktop and retry requests then reached the real invalid-worker validator
+without creating output or launching CAD. Catalogue and pause requests retained
+their validation. Python steering and Black passed on the code revision.
+The compatibility cases use the existing complete-suite execution path.
