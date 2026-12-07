@@ -32,3 +32,6 @@ Native project synchronization is blocked because the available credential lacks
 Automatic approval review rejected requesting an expanded project token; no native project update succeeded.
 Remote CI, configured review and merge-queue acceptance remain separate gates.
 Preserved source notices follow the user's explicit instruction; existing upstream license and notices remain unchanged.
+
+Delivery: [PR #537](https://github.com/TryUniCAD/Kit/pull/537).
+The 58 distinct integration checks passed on implementation `72b1ec4` against upstream base `218701b09`.
