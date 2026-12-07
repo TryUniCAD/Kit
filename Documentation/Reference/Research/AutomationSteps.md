@@ -1737,6 +1737,18 @@ After PR #468 merged at `6640bfcaf8c7f70333c3d3a7a0a31a376d1baf89`, Codex integr
 Only the generated manifest conflicted; source records remain combined and planning outputs are regenerated.
 The [integration record](../../Changes/Research/Catalogue/ConstantFilletAuthoring.md#continuous-programme-base-integration) retains the prior passing evidence separately from required fresh head review, CI and queue acceptance.
 
+## A08-NativePendingContention
+
+Owner: Codex supervisor-native-pending-lock task, 2026-12-05.
+Scope: tolerate only SQLite BUSY/LOCKED in the authoring idle observer.
+Dependencies: existing controller ledger and authoring supervisor; no native capture is needed.
+Delivery: [PR #507](https://github.com/TryUniCAD/Kit/pull/507), branch `codex/supervisor-native-pending-lock`.
+Exit condition: real concurrent-process contention and release checks, preserved non-contention errors, and current-revision remote gates.
+The Windows process fixture passed; remote acceptance remains pending.
+The [change entry](../../Changes/Research/Supervisor/Idle/NativePendingContention.md) records the exact verification boundary.
+A08, A13 and A15 parent acceptance remain open.
+Merge follow-up on 2026-12-05 preserves this task and accepted desktop, catalogue and CodeQL register entries from main. The pending-work observer retains catalogue claim membership inside its SQLite contention guard. Deterministic planning views are regenerated from combined source records. Current-head CI, configured review and native queue acceptance remain pending.
+
 ## SOLIDWORKS desktop batch trials
 
 ### A08h-CatalogueOracleWait
