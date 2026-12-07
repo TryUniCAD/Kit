@@ -13,6 +13,7 @@ from convert.formats.Fusion.ConstructionPlane.PlaneControls import ReadPlaneCont
 from convert.formats.Fusion.Extrudes.ExtParamLinks import BindExtRoles
 from convert.formats.Fusion.HistoryPart import HistoryPart
 from convert.formats.Fusion.NativePlane import KPlaneFeature
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from convert.formats.Fusion.Topology.BodyScope import FindBodyScope
 from interchange.enums.EnumFeatures import FeatureKind
@@ -93,7 +94,7 @@ def ProjectConstructionPlanes(
     ByFeature = {
         str(Plane.attributes.get("fusion.feature_object_id")): Plane for Plane in Planes
     }
-    Owners = {Span.ObjectId: Span for Span in Spans if Span.IsPrimary}
+    Owners = PrimarySpans(Spans)
     Params = {Value.id: Value for Value in Parameters}
     Result = []
     for StepValue in Steps:

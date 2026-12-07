@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from convert.formats.Fusion.Revolves.BuildRevBody import BuildRevBody
 from convert.formats.Fusion.Revolves.JoinRevModels import JoinRevModels
@@ -36,7 +37,7 @@ def ProjectRevBody(
         isinstance(Value.definition, (AngularRevolve, PlaneRevolve)) for Value in Steps
     ):
         return (), None, ()
-    Owners = {Value.ObjectId: Value for Value in Spans if Value.IsPrimary}
+    Owners = PrimarySpans(Spans)
     try:
         Creators = FindRevCreators(Steps)
         Links, CollectionId, ComponentId = ReadRevBodies(BulkData, Owners, Creators)

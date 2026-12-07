@@ -10,6 +10,7 @@ from dataclasses import replace as Replace
 
 from convert.formats.Fusion.HistoryPart import HistoryPart
 from convert.formats.Fusion.ParamProjection import ParamOrigin as RecordOrigin
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from convert.formats.Fusion.Sketches.SketchGeometry import GroupGeometry, ProjectGeom
 from convert.formats.Fusion.Sketches.SketchPlacement import (
@@ -33,9 +34,7 @@ def ProjectSketches(
     tuple[FeatureStep, ...],
     tuple[Diagnostic, ...],
 ]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Bases: dict[int, list[RecordSpan]] = {}
     for SpanValue in Spans:
         if not SpanValue.IsPrimary and SpanValue.ClassGuid == KSketchBase:

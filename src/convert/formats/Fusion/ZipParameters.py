@@ -16,6 +16,7 @@ from convert.formats.Fusion.ParamProjection import (
     ParamOrigin,
     ProjectParam,
 )
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from interchange.records.RecordDiagnostic import Diagnostic
 from interchange.records.RecordParameter import Parameter
@@ -33,9 +34,7 @@ def ReadZipParams(
 def ReadBulkParams(
     BulkData: bytes, Spans: tuple[RecordSpan, ...]
 ) -> tuple[tuple[Parameter, ...], tuple[Diagnostic, ...]]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Parameters: list[Parameter] = []
     Diagnostics: list[Diagnostic] = []
     for SpanValue in Spans:

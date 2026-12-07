@@ -12,6 +12,7 @@ from convert.formats.Fusion.HistoryPart import HistoryPart
 from convert.formats.Fusion.HistoryRef import ReadNativeRef
 from convert.formats.Fusion.MetaCursor import MetaCursor
 from convert.formats.Fusion.NativeHistory import KHistoryGuid
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 
 # history containers bridge component definitions to reciprocal history sequences
@@ -33,7 +34,7 @@ def ResolveAssemblyHistories(
     Assembly: NativeAssembly,
     Parts: tuple[HistoryPart, ...],
 ) -> dict[int, HistoryPart]:
-    Primary = {Span.ObjectId: Span for Span in Spans if Span.IsPrimary}
+    Primary = PrimarySpans(Spans)
     Indexed = {
         Span.ObjectId for Span in Primary.values() if Span.ClassGuid == KHistoryGuid
     }

@@ -13,6 +13,7 @@ from convert.formats.Fusion.Assembly.Solids.CreatorScopes import (
     ReadAsmScopes,
 )
 from convert.formats.Fusion.HistoryPart import HistoryPart
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from convert.formats.Fusion.Topology.BodyScope import FindBodyScope
 from interchange.features.FeatureStep import FeatureStep
@@ -38,7 +39,7 @@ def ReadInputScope(
     ComponentId = FindBodyScope(BulkData, Spans, History)
     if ComponentId is None:
         raise ValueError("Fusion historical body component is missing")
-    Owners = {Value.ObjectId: Value for Value in Spans if Value.IsPrimary}
+    Owners = PrimarySpans(Spans)
     ById = {
         int(StepValue.provenance.native_id): StepValue
         for StepValue in Steps

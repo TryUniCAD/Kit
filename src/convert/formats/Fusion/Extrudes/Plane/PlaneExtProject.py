@@ -11,6 +11,7 @@ from convert.formats.Fusion.Extrudes.Plane.PlaneExtAttach import AttachPlaneExt
 from convert.formats.Fusion.Extrudes.Plane.PlaneExtRead import ReadPlaneExt
 from convert.formats.Fusion.Extrudes.Plane.PlaneExtScope import CheckPlaneScope
 from convert.formats.Fusion.NativePlane import KPlaneObject
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from interchange.enums.EnumFeatures import FeatureKind
 from interchange.features.FeaturePlaneExt import PlaneExtrude
@@ -38,7 +39,7 @@ def ProjectPlaneExts(
         for Step in Steps
     ):
         return Steps, (), ()
-    Owners = {Span.ObjectId: Span for Span in Spans if Span.IsPrimary}
+    Owners = PrimarySpans(Spans)
     ByNative = {
         int(Step.provenance.native_id): Step
         for Step in Steps

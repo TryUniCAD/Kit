@@ -10,6 +10,7 @@ from dataclasses import replace as Replace
 
 from convert.formats.Fusion.Profiles.ProfileFeature import AttachProfile
 from convert.formats.Fusion.Profiles.ProfileRef import DescOwner, KProfileGuid
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from interchange.enums.EnumFeatures import FeatureKind
 from interchange.features.FeatureStep import FeatureStep
@@ -42,9 +43,7 @@ def ProjectProfiles(
     Steps: tuple[FeatureStep, ...],
     Sketches: tuple[Sketch, ...],
 ) -> tuple[tuple[FeatureStep, ...], tuple[Sketch, ...], tuple[Diagnostic, ...]]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Profiles = IndexProfiles(BulkData, Spans)
     BySketch = {
         StepValue.sketch_id: StepValue

@@ -12,6 +12,7 @@ from hashlib import sha256 as ShaDigest
 from pathlib import Path as FilePath
 
 from convert.formats.Fusion.ArchiveRead.IndexedArchive import OpenFusionArchive
+from convert.formats.Fusion.ArchiveRead.RecordIndex import RecordIndex
 from convert.formats.Fusion.Assembly.AssemblyRead import ReadAssemblyProjection
 from convert.formats.Fusion.BodyInputs.BodyInputProject import ProjectBodyPicks
 from convert.formats.Fusion.ConstructionPlane.ProjectConstruction import (
@@ -82,6 +83,7 @@ def ProjectFusionDoc(
     HistoryId: int | None,
     LoadBlob: Callable[[str], bytes],
 ) -> CadDocument:
+    Spans = RecordIndex(Spans)
     Parts, Params, Diagnostics = ReadBulkHistory(BulkData, Spans)
     Assembly, History, AssemblyIssues = (
         ReadAssemblyProjection(BulkData, Spans, Parts)

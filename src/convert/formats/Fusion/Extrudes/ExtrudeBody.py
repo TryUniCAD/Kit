@@ -10,6 +10,7 @@ from dataclasses import replace as Replace
 
 from convert.formats.Fusion.Extrudes.SavedSolidSets import BuildSolidSets
 from convert.formats.Fusion.Extrudes.SolidCreators import FindExtCreators
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from convert.formats.Fusion.Topology.NativeBody import NativeBody
 from interchange.document.models.DocumentModel import CadDocument
@@ -31,7 +32,7 @@ def ProjectExtBody(
         for StepValue in Document.feature_timeline
     ):
         return Document
-    Owners = {Span.ObjectId: Span for Span in Spans if Span.IsPrimary}
+    Owners = PrimarySpans(Spans)
     try:
         Creators = FindExtCreators(Document.feature_timeline)
         Solids = BuildSolidSets(Document, BulkData, Owners, Creators, Members)

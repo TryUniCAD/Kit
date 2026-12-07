@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from convert.formats.Fusion.Extrudes.ExtrudeAttach import AttachDistExt
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from interchange.enums.EnumFeatures import FeatureKind
 from interchange.features.FeatureStep import FeatureStep
@@ -25,7 +26,7 @@ def ProjectExtrudes(
     Frames: tuple[SupportPlane, ...],
     Sketches: tuple[Sketch, ...],
 ) -> tuple[tuple[FeatureStep, ...], tuple[Diagnostic, ...]]:
-    Owners = {Span.ObjectId: Span for Span in Spans if Span.IsPrimary}
+    Owners = PrimarySpans(Spans)
     ByParam = {Param.id: Param for Param in Params}
     ByFrame = {Frame.id: Frame for Frame in Frames}
     SketchFrames = {

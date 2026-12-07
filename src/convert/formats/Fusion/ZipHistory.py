@@ -15,6 +15,7 @@ from convert.formats.Fusion.HistoryProjection import ProjectHistory
 from convert.formats.Fusion.NativeHistory import KHistoryGuid
 from convert.formats.Fusion.ParamProjection import ParamOrigin
 from convert.formats.Fusion.ZipParameters import ReadBulkParams
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from interchange.records.RecordDiagnostic import Diagnostic
 from interchange.records.RecordParameter import Parameter
@@ -32,9 +33,7 @@ def ReadZipHistory(
 def ReadBulkHistory(
     BulkData: bytes, Spans: tuple[RecordSpan, ...]
 ) -> tuple[tuple[HistoryPart, ...], tuple[Parameter, ...], tuple[Diagnostic, ...]]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Params, ParamIssues = ReadBulkParams(BulkData, Spans)
     ParamIds: dict[int, list[str]] = {}
     for ParamValue in Params:

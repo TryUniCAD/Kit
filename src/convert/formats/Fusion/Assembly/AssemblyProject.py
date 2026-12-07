@@ -12,6 +12,7 @@ from convert.formats.Fusion.Assembly.AssemblyModel import NativeAssembly
 from convert.formats.Fusion.Assembly.ComponentRead import KComponentBase
 from convert.formats.Fusion.HistoryPart import HistoryPart
 from convert.formats.Fusion.ParamProjection import ParamOrigin
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from interchange.assembly.AssemblyEnums import ComponentKind
 from interchange.assembly.ComponentDefinition import ComponentDef
@@ -34,7 +35,7 @@ def ProjectAssembly(
     Spans: tuple[RecordSpan, ...],
     Histories: dict[int, HistoryPart],
 ) -> AssemblyData:
-    Primary = {Span.ObjectId: Span for Span in Spans if Span.IsPrimary}
+    Primary = PrimarySpans(Spans)
     BaseSpans = {
         Span.ObjectId: Span for Span in Spans if Span.ClassGuid == KComponentBase
     }

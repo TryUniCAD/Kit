@@ -12,6 +12,7 @@ from convert.formats.Fusion.Assembly.Edits.AssemblyEdits import ReadAsmEdits
 from convert.formats.Fusion.Assembly.ComponentSolids import AttachAsmSolids
 from convert.formats.Fusion.Assembly.Solids.ScopedExtrudes import ReadScopedExts
 from convert.formats.Fusion.Extrudes.SavedSolidSets import BuildSolidSets
+from convert.formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.formats.Fusion.RecordSpan import RecordSpan
 from convert.formats.Fusion.Topology.NativeBody import NativeBody
 from interchange.document.models.DocumentModel import CadDocument
@@ -44,7 +45,7 @@ def BuildAsmSolids(
             or set(Edits.values()) != OccurrenceIds
         ):
             raise ValueError("Fusion assembly occurrence history is incomplete")
-        Owners = {Span.ObjectId: Span for Span in Spans if Span.IsPrimary}
+        Owners = PrimarySpans(Spans)
         Scoped, Creators = ReadScopedExts(
             Document, Assembly, BulkData, Owners, OwnerId, Edits
         )
