@@ -641,6 +641,18 @@ Paused runs do not start a native batch.
 Later scopes remain dependent on every predecessor job; a memory reserve can therefore leave the first scope queued and later scopes waiting for evidence.
 See [native verification queue repairs](../Changes/Research/Automation/NativeVerificationQueueRepairs.md) for file-boundary behavior and verification evidence.
 
+## Replay clustered catalogue failures
+
+Use the existing research controller store to inspect unresolved groups with `failure-status`.
+After a decoder or comparison change, use `failure-replay --cluster CLUSTER_SHA256` to schedule affected retained bundles.
+Run the existing supervisor to execute those reader jobs.
+Unchanged requests deduplicate, and replay does not request another native capture.
+
+The original canonical capture, source pins and saved-file evidence must remain available and unchanged.
+Partial neutral exports remain research envelopes with unresolved qualification flags.
+No model repair provider is configured.
+See [cache usage and verified limits](../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueFailureCache.md) for commands, layout requirements and process evidence.
+
 ## Related information
 
 - [Queue Fusion diagnostic repairs](../Changes/Research/Inference/Validation/QueueFusionDiagnosticRepairs.md)

@@ -2851,6 +2851,23 @@
       "Blocker": "Current-head CI/configured approval remain required; native/portable semantics and merge-group acceptance remain open",
       "Verification": "12 planning checks; installed CLI28.3657s; strict old-source refusal; controller178.1993s preserves5archives/290issues and original hashes/nondecode counts, no native jobs",
       "Evidence": "re/acceptance/FinalProgrammeCandidate20261205/ProcessProof.json"
+    },
+    {
+      "Id": "A08-CATALOGUE-FAILURE-CACHE",
+      "Name": "Cache unresolved catalogue stages and batch sealed decode replay",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex failure-cache agent",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A03"
+      ],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Recovery/CatalogueFailureCache.md",
+      "Branch": "codex/batched-failure-recovery",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/482",
+      "Exit": "Canonical retained-capture/controller process cache invalidation and refusal; current CI and configured approval",
+      "Blocker": "Bounded schema2 process evidence complete; current-head CI and configured approval pending; general native failure taxonomy and model repair remain open"
     }
   ],
   "Dependencies": {
