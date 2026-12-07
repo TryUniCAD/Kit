@@ -9,7 +9,7 @@
 import json
 from pathlib import Path
 import subprocess
-from threading import Timer
+from threading import Thread, Timer
 from uuid import uuid4
 
 from CodecPromotion.Contract import matches
@@ -30,7 +30,18 @@ def observe(tree, sample, contract, case, image, reference):
         "--volume", f"{probe}:/probe.py:ro", "--entrypoint", "python", image,
         "/probe.py", source, contract["mode"], contract["target_suffix"], json.dumps(list(case["expect"])), contract.get("writer_stage", "public"),
     ]
-    with subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+    with subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
+        diagnostic = bytearray()
+
+        def drain_errors():
+            while True:
+                chunk = process.stderr.read(4096)
+                if not chunk:
+                    return
+                diagnostic.extend(chunk[:max(0, 8192 - len(diagnostic))])
+
+        reader = Thread(target=drain_errors, daemon=True)
+        reader.start()
         timer = Timer(120, process.kill)
         timer.start()
         try:
@@ -38,9 +49,11 @@ def observe(tree, sample, contract, case, image, reference):
             if len(output) > 65536:
                 raise ValueError("qualification response exceeds 64 KiB")
             if process.wait(timeout=120):
-                raise ValueError("qualification container failed")
+                reader.join(timeout=1)
+                raise ValueError("qualification container failed: " + diagnostic.decode("utf-8", errors="replace")[:2048])
         finally:
             timer.cancel()
             process.kill()
             subprocess.run(["docker", "rm", "-f", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+            reader.join(timeout=1)
     return matches(json.loads(output), case["expect"].values())
