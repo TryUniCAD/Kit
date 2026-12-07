@@ -8,6 +8,8 @@
 
 import json
 import re
+import sys
+from pathlib import Path
 from collections import Counter
 
 from InferenceInputs import read_input, read_json_input, sha256
@@ -21,6 +23,11 @@ AUTHORITIES = {
 
 
 def evaluate(session, inputs, scope):
+    sdk = Path(__file__).resolve().parents[2] / "src"
+    sys.path.insert(0, str(sdk))
+    import convert
+    if not Path(convert.__file__).resolve().is_relative_to(sdk.resolve()):
+        raise ValueError("native layout inference requires this pinned checkout SDK")
     from convert.Geometry.Parasolid import ParaHeaderData
     from convert.adapters.solidworks.Container.Container import SldprtArchive
     from convert.adapters.solidworks.Container.Parasolid import DecodePartition
