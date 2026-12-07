@@ -95,3 +95,10 @@ The research writer stage also accepts pinned prepared-neutral JSON inputs throu
 The validator rejects retained byte payloads and binds the complete typed model identity.
 This preserves the native cold-source reconstruction guard while permitting independently measured neutral models to qualify a constructor.
 Prepared inputs are qualification data, not vendor corpus samples for inference.
+
+Qualification stages each candidate and its unchanged reference into a disposable local image before execution.
+This avoids repeated Windows-mounted source metadata operations during Python imports.
+The image starts from the exact pinned runtime and contains only the two source snapshots.
+It remains read-only during qualification, preserving the reference decoder against candidate writes.
+Source preparation and execution share the existing 120-second deadline.
+The helper removes only its own stopped preparation container and temporary image after execution.
