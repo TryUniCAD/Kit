@@ -34,10 +34,19 @@ def candidate_writer(source, target):
     root = Path(configured) if configured is not None else Path(__file__).resolve().parents[3]
     sys.path[:0] = [str(root / "re"), str(root / "re/automation")]
     from convert import open_document
-    from EncoderRoundTrip.Solidworks import generate_candidate
+    from EncoderRoundTrip.Solidworks import generate_candidate, generate_prepared_candidate
 
-    document = open_document(source, strict=True)
-    payload = generate_candidate(document, native_locator=r"C:\KitCodecQualification\converted.SLDPRT", written_at=1767225600)
+    if source.suffix.casefold() == ".json":
+        from EncoderRoundTrip.Source import decode_writer_input
+
+        raw = source.read_bytes()
+        identity = json.loads(raw)["source"]
+        document = decode_writer_input(raw, identity["format_id"], identity["sha256"])
+        locator = "C:\\KitCodecQualification\\" + str(document.metadata["name"]) + ".SLDPRT"
+        payload = generate_prepared_candidate(document, native_locator=locator, written_at=1767225600)
+    else:
+        document = open_document(source, strict=True)
+        payload = generate_candidate(document, native_locator=r"C:\KitCodecQualification\converted.SLDPRT", written_at=1767225600)
     target.write_bytes(payload)
 
 

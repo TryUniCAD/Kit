@@ -13,5 +13,5 @@ The real container failure is retained in `D:/KitRuns/ReaderWriterProbeDebug2026
 ## Workaround
 
 Keep ordinary production snapshot exports unchanged.
-Read the two approved research helper blobs directly from the pinned Git object and place them at their exact snapshot paths.
+Read the approved constructor and prepared-input helper blobs directly from the pinned Git object and place them at their exact snapshot paths.
 Do not export the research tree or its capture data wholesale.

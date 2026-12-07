@@ -44,7 +44,8 @@ def snapshot(tree, base, *, research=False):
                     raise ValueError("codec snapshot must contain only regular source files")
                 archive.extract(member, tree, filter="data")
     if research:
-        for path in ("re/automation/EncoderRoundTrip/Solidworks.py", "re/tooling/sw2026/PreparePlainPartEvidence.py"):
+        for path in ("re/automation/EncoderRoundTrip/Solidworks.py", "re/automation/EncoderRoundTrip/Source.py",
+                     "re/automation/EncoderRoundTrip/Artifacts.py", "re/tooling/sw2026/PreparePlainPartEvidence.py"):
             data = git(ROOT, "cat-file", "blob", f"{base}:{path}", stdout=subprocess.PIPE).stdout
             target = tree / path
             target.parent.mkdir(parents=True, exist_ok=True)

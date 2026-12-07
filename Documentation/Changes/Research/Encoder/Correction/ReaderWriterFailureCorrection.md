@@ -77,7 +77,7 @@ This is exercised refusal evidence, not completed writer correction or native ac
 
 A bounded SOLIDWORKS writer contract can set `writer_stage: research_candidate`.
 This uses the existing research constructor inside the same isolated, network-disabled qualification container.
-Only the pinned constructor wrapper and audit helper accompany the production source snapshot.
+Only the four pinned constructor and prepared-input helpers accompany the production source snapshot.
 The constructor derives the candidate from its source model and retains the existing no-external-input synthesis audit.
 An unchanged reference decoder then checks the held-out semantic expectations.
 The public writer's exact native publication guard remains unchanged.
@@ -90,3 +90,8 @@ Candidate worktrees use sparse runtime selection rather than checking out the fu
 The selection includes production code, the CLI, trusted automation, the approved source and each generated patch path.
 Preparation measures tracked runtime bytes and requires an additional 64 MiB free-space reserve before creating the candidate.
 A disk shortfall blocks preparation without deleting existing worktrees or evidence.
+
+The research writer stage also accepts pinned prepared-neutral JSON inputs through the existing canonical writer-input validator.
+The validator rejects retained byte payloads and binds the complete typed model identity.
+This preserves the native cold-source reconstruction guard while permitting independently measured neutral models to qualify a constructor.
+Prepared inputs are qualification data, not vendor corpus samples for inference.
