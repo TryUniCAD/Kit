@@ -4,6 +4,7 @@ KResearchScripts = {
     "fusion": "FusionReader.py",
     "codec-patch": "CodecPatch.py",
     "compare": "CompareDecoded.py",
+    "catalogue-replay": "CatalogueReplay.py",
     "corpus": "Corpus.py",
     "encoder-round-trip": "EncoderRoundTrip/Command.py",
     "controller": "Controller.py",

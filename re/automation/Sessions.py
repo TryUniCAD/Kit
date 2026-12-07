@@ -9,6 +9,9 @@ import time
 from pathlib import Path
 
 from CaptureTools.Catalogue.SolidWorks.SolidRecovery import ORACLE_BUSY, ORACLE_BUSY_REASON, RPC_LOST, SHUTDOWN_TIMEOUT
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import (
+    CAPTURE_CONTRACT_FAILURE, RPC_LOST, SHUTDOWN_TIMEOUT, UNSAFE_NATIVE_EXIT,
+)
 from LogCapture import LogCapture
 from LinuxOomProof import verified_oom
 from OutputManifest import InvalidOutput
@@ -80,6 +83,7 @@ class Session:
             "generation": self.claim["generation"], "attempt": self.claim["attempt"],
             "fingerprint": self.claim["fingerprint"], "inputs": inputs,
             "dependencies": self.claim["snapshot"].get("dependencies", {}),
+            **({"failure_store": str(self.supervisor.adapter.store)} if self.spec["kind"] == "catalogue.decode" and hasattr(self.supervisor.adapter, "store") and self.supervisor.adapter.store == self.directory.parents[2] / "Store" else {}),
             "stop_at": self.stop_at, "result": "result.json", "work": "work",
         })
 
@@ -266,6 +270,17 @@ class Session:
                         outcome, reason = "rejected", "SOLIDWORKS COM/RPC session lost; recovery attempt exhausted"
                 elif status == SHUTDOWN_TIMEOUT:
                     reason = "SOLIDWORKS native deadline expired; retry after owned process cleanup"
+                elif status in (UNSAFE_NATIVE_EXIT, CAPTURE_CONTRACT_FAILURE):
+                    outcome = "rejected"
+                    reason = (
+                        "SOLIDWORKS owned exit could not be confirmed; operator recovery required"
+                        if status == UNSAFE_NATIVE_EXIT else
+                        "SOLIDWORKS capture contract failed; inspect retained primary and cleanup diagnostics"
+                    )
+                elif self.spec["kind"] == "capture.catalogue.solidworks.batch":
+                    outcome, reason = "rejected", (
+                        f"unclassified SOLIDWORKS capture worker exit {status}; inspect retained diagnostics"
+                    )
         else:
             try:
                 result = read_bounded(self.directory / "result.json")
@@ -277,7 +292,8 @@ class Session:
             if error is None:
                 outcome, reason = result["outcome"], result["reason"]
             else:
-                outcome, reason, result = "retry", f"invalid result: {error}"[:2048], None
+                outcome = "rejected" if self.spec["kind"] == "capture.catalogue.solidworks.batch" else "retry"
+                reason, result = f"invalid result: {error}"[:2048], None
         return outcome, reason, {"session_version": 1, "receipt": receipt, "result": result, "error": error, "stderr_tail": tail}
 
     def complete(self, exit_info):
@@ -286,7 +302,8 @@ class Session:
             return self.supervisor.settle(self, outcome, reason, payload)
         except InvalidOutput as problem:
             error = f"invalid output artifacts: {problem}"[:2048]
-            return self.supervisor.settle(self, "retry", error, {**payload, "result": None, "error": error})
+            outcome = "rejected" if self.spec["kind"] == "capture.catalogue.solidworks.batch" else "retry"
+            return self.supervisor.settle(self, outcome, error, {**payload, "result": None, "error": error})
 
     def remove(self):
         if sys.platform == "win32" and self.process is not None:

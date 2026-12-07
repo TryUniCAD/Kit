@@ -209,10 +209,32 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
+  A08-NativePendingContention["A08-NativePendingContention: Retain pending native work during sqlite contention"]
   PR491ConflictRepair["PR491ConflictRepair: Integrate reserved recipe status planning with main"]
   A08 --> PR491ConflictRepair
+  PR472ConflictRepair["PR472ConflictRepair: Integrate selected extrusion dimension with current main"]
+  A04 --> PR472ConflictRepair
   SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
+  A10-CatalogueGapReplay["A10-CatalogueGapReplay: Group SOLIDWORKS reader gaps for Codex and offline replay"]
+  A10 --> A10-CatalogueGapReplay
+  A08-FinalProgrammeCandidate --> A10-CatalogueGapReplay
+  A04-MidplaneTermination["A04-MidplaneTermination: Preserve midplane reader intent"]
+  A04 --> A04-MidplaneTermination
+  A08-ProgrammeRecoveryComposition["A08-ProgrammeRecoveryComposition: Integrate checkpoint-safe programme recovery"]
+  A03 --> A08-ProgrammeRecoveryComposition
+  A08-FinalProgrammeCandidate["A08-FinalProgrammeCandidate: Compose final explicitly rooted programme runtime"]
+  A03 --> A08-FinalProgrammeCandidate
+  A08-ProgrammeRecoveryComposition --> A08-FinalProgrammeCandidate
+  A08-CATALOGUE-FAILURE-CACHE["A08-CATALOGUE-FAILURE-CACHE: Cache unresolved catalogue stages and batch sealed decode replay"]
+  A03 --> A08-CATALOGUE-FAILURE-CACHE
+  A08-DecoderRootCauses["A08-DecoderRootCauses: Repair fabricated chamfer termination metadata"]
+  A08-FinalProgrammeCandidate --> A08-DecoderRootCauses
+  A08-SimpleHoleDecoder["A08-SimpleHoleDecoder: Investigate preserved simple-hole decoder findings"]
+  A08-DecoderRootCauses --> A08-SimpleHoleDecoder
+  A08c-MoveBodyDecode["A08c-MoveBodyDecode: Recover exact rounded metric move coordinate binding"]
+  A08-RemainingResearch["A08-RemainingResearch: Consolidate remaining SOLIDWORKS research deliveries"]
+  A08 --> A08-RemainingResearch
