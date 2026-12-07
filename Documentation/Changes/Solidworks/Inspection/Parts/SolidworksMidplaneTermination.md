@@ -34,3 +34,15 @@ The [evidence record](../../../../../re/solidworks/CatalogueEndModes/README.md)
 contains source hashes, replay commands, and remaining qualification limits.
 The [owning register](../../../../Reference/Research/AutomationSteps.md)
 tracks `A04-MidplaneTermination`.
+
+## Bounded completion record
+
+The owning automation register records the satisfied bounded exit and exact approved implementation revision.
+The completion audit preserves broader semantic, native conversion and queue acceptance requirements.
+Final documentation-head CI and configured review precede project closure.
+
+Integration with main `67b81dd9fd19eef4486f3d67e381efb38a5b3d75` retains
+the newer offset and second-direction metadata. The feature definition and
+operation attributes share the established termination vocabulary. The four
+source-bound archive cases remain part of candidate acceptance; previous native
+measurements do not establish native conversion acceptance.

@@ -1,3 +1,5 @@
+from convert.adapters.solidworks.Core.Extrusion.ReadEndMode import ReadEndMode
+from interchange.Features.FeatureExtrude import ExtrudeEnd
 from convert.adapters.solidworks.Core.Native import NativeOperation
 
 
@@ -5,6 +7,7 @@ from convert.adapters.solidworks.Core.Native import NativeOperation
 def LengthAttrs(Operation: NativeOperation, IsReversed: bool) -> dict[str, object]:
     Result: dict[str, object] = {}
     if Operation.length_mm is not None:
+        EndMode = ReadEndMode(Operation.termination_code)
         Result.update(
             {
                 "length_mm": Operation.length_mm,
@@ -14,13 +17,7 @@ def LengthAttrs(Operation: NativeOperation, IsReversed: bool) -> dict[str, objec
                     else 1
                 ),
                 "end_condition": (
-                    "blind"
-                    if Operation.termination_code == 0
-                    else (
-                        "mid_plane"
-                        if Operation.termination_code == 6
-                        else f"native:{Operation.termination_code}"
-                    )
+                    EndMode.value if isinstance(EndMode, ExtrudeEnd) else EndMode
                 ),
             }
         )

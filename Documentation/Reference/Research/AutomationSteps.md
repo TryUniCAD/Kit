@@ -1837,7 +1837,7 @@ Fresh CI, actual configured current-head approval and native merge-group accepta
 
 ## A04-MidplaneTermination: established midplane projection
 
-Task `A04-MidplaneTermination` is checking, owned by Codex on
+Task `A04-MidplaneTermination` is complete at its bounded reader scope, owned by Codex on
 `codex/solidworks-catalogue-gap-repair`.
 Scope: normalize the established extrusion termination code 6 as `mid_plane`
 and retain symmetric intent in the public reader and operation attributes.
@@ -1856,6 +1856,13 @@ conversion remain open. No production writer boundary changes.
 The [midplane family project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhMcXs4)
 remains owned by the existing CadCampaign20261204 agent.
 The separate reader child is [in progress](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhOhlFU).
+
+The separate reader child is [complete at bounded scope](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhOhlFU).
+
+Completion evidence: source `475863acce58a3da862291cf2bb52e046179f1f4` passed all applicable PR checks and configured approval [6194893830](https://github.com/TryUniCAD/Kit/pull/469#pullrequestreview-6194893830).
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
+
+## SOLIDWORKS desktop batch trials
 
 ## A04-CatalogueNativeEvidence — bound catalogue source observations
 
@@ -2045,3 +2052,5 @@ Codex owns the unattended follow-up on `codex/solidworks-auto-repair`, dependent
 Codex owns the [saved failure comparisons](../../Changes/Research/Readers/Catalogue/SavedFailureComparisons.md) follow-up on `codex/solidworks-failure-details`, delivered in [PR #526](https://github.com/TryUniCAD/Kit/pull/526) and dependent on [PR #524](https://github.com/TryUniCAD/Kit/pull/524). Its exit requires exact saved expectations, actuals, recorded provider routing, and replay evidence for the same field.
 
 Codex owns A10-CatalogueReplaySpeed, delivered in [PR #527](https://github.com/TryUniCAD/Kit/pull/527) on codex/solidworks-replay-speed, dependent on [PR #526](https://github.com/TryUniCAD/Kit/pull/526). The scope is shared baseline caching, batched isolated replay, early refutation and two-worker repair scheduling with the existing budget. Exit requires real process evidence of baseline reuse, one proposal container, early rejection and durable call limits. See [cached batch replay](../../Changes/Research/Readers/Catalogue/CachedBatchReplay.md).
+
+Use `--record-recovery` on the original campaign to retain the evidence needed for a selective retry. A closed partial campaign can retry eligible transient failures in a fresh output directory. Each retried trial earns new native observations and both writer receipts. [Retained groups](../../Changes/Research/Encoder/Desktop/RetainedDesktopVerificationGroups.md) · [Retry command](../../Changes/Research/Encoder/Desktop/TargetedDesktopVerificationRetries.md)
