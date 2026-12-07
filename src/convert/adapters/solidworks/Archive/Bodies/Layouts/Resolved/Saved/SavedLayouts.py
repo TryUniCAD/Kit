@@ -9,6 +9,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.ContainerFields import (
 from convert.adapters.solidworks.Archive.Bodies.Layouts.FileRefFields import (
     KFileRefFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PointDistances.Fields import (
+    KSavedPointDistances,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedAnchor import (
     KSavedAnchor,
 )
@@ -47,6 +50,7 @@ KSavedLayouts = MappingProxyType(
         **KSavedDimFields,
         **KSavedPickFields,
         **KSavedPlaneFields,
+        **KSavedPointDistances,
         **KSavedRefFields,
         **KFileRefFields,
         "moExtruThin_c": (
@@ -103,12 +107,14 @@ KSavedSchemas = MappingProxyType(
         "moSegmRightTrimEdgeIdRep_c": (1,),
         "moSimpleSurfIdRep_c": (1,),
         "moSkDimHandleRadial_c": (1,),
+        "moSkDimHandleValG2_c": (1,),
         "moSketchChain_c": (1,),
         "moSketchExtRef_w": (1,),
         "moSketchRegion_c": (1,),
         "sgArcHandle": (1,),
         "sgCircleDim": (1,),
         "sgEntHandle": (1,),
+        "sgPntPntDist": (1,),
         "sgExtEnt_c": (1,),
     }
 )
