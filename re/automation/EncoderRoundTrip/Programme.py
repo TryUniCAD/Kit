@@ -58,6 +58,8 @@ def main(argv=None):
         root = options.root.resolve(strict=True)
         if root != ROOT:
             raise ValueError("root must identify this programme checkout")
+        if options.offline and options.resume:
+            raise ValueError("--offline cannot be used with --resume; resume uses the saved programme mode")
         supplied = {value.partition("=")[0] for value in arguments}
         catalogue_mode = not supplied.intersection({"--source", "--template", "--depth-mm", "--retry-from"})
         repair = None

@@ -2726,7 +2726,9 @@
       "Agent": "T3 Code Codex /root fix/pr472-merge-conflicts-20261205",
       "Runner": "OpenAI",
       "Area": "SOLIDWORKS",
-      "Dependencies": ["A04"],
+      "Dependencies": [
+        "A04"
+      ],
       "Source": "Documentation/Changes/Solidworks/Inspection/Model/SolidworksPrimaryExtrusionDimension.md",
       "Branch": "codex/native-depth-mismatch",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/472",
