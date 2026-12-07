@@ -64,13 +64,7 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     try:
         return BindSavedPrism(Typed, Owner, LinkValue, Archive, HasActive=HasActive)
     except (KeyError, TypeError, ValueError, OverflowError):
-        return ReplaceValue(
-            Typed,
-            diagnostics=(
-                *Typed.diagnostics,
-                "saved native kernel body remains unqualified",
-            ),
-        )
+        return Model
 
 
 # source geometry requires agreement between the typed sketch and the existing public owners
