@@ -1,3 +1,6 @@
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchSchemas import (
+    KSavedSketchSchemas,
+)
 from types import MappingProxyType
 
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartLayouts import (
@@ -88,6 +91,7 @@ KSavedLayouts = MappingProxyType(
 # only schema versions measured on this saved source path are admitted
 KSavedSchemas = MappingProxyType(
     {
+        **KSavedSketchSchemas,
         **KThinSchemas,
         **KSavedPlaneSchemas,
         "moBBoxCenterData_c": (1,),
@@ -106,15 +110,9 @@ KSavedSchemas = MappingProxyType(
         "moSegmLeftTrimEdgeIdRep_c": (1,),
         "moSegmRightTrimEdgeIdRep_c": (1,),
         "moSimpleSurfIdRep_c": (1,),
-        "moSkDimHandleRadial_c": (1,),
-        "moSkDimHandleValG2_c": (1,),
         "moSketchChain_c": (1,),
         "moSketchExtRef_w": (1,),
         "moSketchRegion_c": (1,),
-        "sgArcHandle": (1,),
-        "sgCircleDim": (1,),
-        "sgEntHandle": (1,),
-        "sgPntPntDist": (1,),
         "sgExtEnt_c": (1,),
     }
 )

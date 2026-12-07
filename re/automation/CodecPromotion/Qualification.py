@@ -139,4 +139,3 @@ def run_probe(tree, sample, image, reference, probe, arguments, limit):
             process.kill()
             subprocess.run(["docker", "rm", "-f", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
     return output
-

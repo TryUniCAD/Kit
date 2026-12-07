@@ -2769,7 +2769,7 @@
     {
       "Id": "A08-RemainingResearch",
       "Name": "Consolidate remaining SOLIDWORKS research deliveries",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "Stephen316",
       "Agent": "Codex /root",
       "Runner": "OpenAI",
@@ -2777,7 +2777,8 @@
       "Dependencies": ["A08"],
       "Source": "Documentation/Changes/Research/Integration/RemainingResearchUnion.md",
       "Branch": "codex/remaining-research-consolidation",
-      "Exit": "Verified source inclusion and supersession; combined CI and review remain required"
+      "Exit": "Verified source inclusion and supersession; combined CI and review remain required",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/536"
     }
   ],
   "Dependencies": {

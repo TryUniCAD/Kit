@@ -1353,3 +1353,530 @@ These complete records preserve ownership, dependencies, limits and evidence mov
 Initial combined run: 61 passed, 12 capability skips, 19 failures and 5 collection errors. Required checkout setup, collection repairs and clean-source verification were subsequently applied. Follow-up run: 69 passed, 12 capability skips and 14 failures; a separate matching research checkout and historical commit were then provisioned. Neither failed attempt establishes acceptance. Final process and policy results are recorded in the change entry.
 
 Live project sync was attempted and refused for insufficient project scope. Automatic approval review rejected requesting a broader token as outside authorized scope; no remote project update succeeded.
+
+## Published supersession readback
+
+Replacement: [PR #536](https://github.com/TryUniCAD/Kit/pull/536). Each original was closed only after the pinned head matched fresh GitHub metadata and the published replacement retained it. Source branches remain intact. This is supersession into a pending delivery, not 26 original merges into main.
+
+```json
+{
+  "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f",
+  "closed": [
+    {
+      "number": 469,
+      "head": "d43502f6970529b786d89791b4acaa0f527af798",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 471,
+      "head": "e933fc09abe21ef15384cecf3c44ac7003569311",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 472,
+      "head": "4d4e495c64fbbf33081bc25cbc68e4814d45547a",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 473,
+      "head": "86b3ed1a2aef513c70585378c0cf3fea8cbd3e49",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 481,
+      "head": "6caccb0a22556ccfed0c48337b72e4a420288e36",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 482,
+      "head": "1eab2f81096dabfb57b2cd505fc85ca08a9b7795",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 484,
+      "head": "64120e39ca29ad062d8fc189ee8dde0153ec7651",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 485,
+      "head": "ad4208f406969fbdfbcb47a5a76772c0f73a9f94",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 486,
+      "head": "a9888cd197b80ed9e66aa9a753efcfb3272a9cca",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 497,
+      "head": "fef053f7d7ff3f09fb457c9d734ae4b937fe6042",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 499,
+      "head": "9d6b4da900b28f7aad90d79024fdbac05b885311",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 500,
+      "head": "3628906b6abbf599d50a1b120ea89660a3f9ff69",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 504,
+      "head": "5a06d57a1cecb0c8261e3bb448b527a232b333d3",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 505,
+      "head": "01acbe0e049d920ee772630088c31a6297317a3a",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 507,
+      "head": "3b47a663607fa529fae051490aa1f7329f4c931a",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 511,
+      "head": "c622e43c300007e378ff980758ba1fd1598e12e2",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 518,
+      "head": "99b6ceab704050590b8754207d85307c05732a6d",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 522,
+      "head": "16f18fb452d7e37f0aa219bbe7aac99de85d26f1",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 523,
+      "head": "655d04093e72710091c0d1a34d46e2d41934bee8",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 524,
+      "head": "1b45383eb289d04798e5a1c5440ea29244e59024",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 526,
+      "head": "d2f9e04eecd66b01f557d7d4192c288759db57fc",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 527,
+      "head": "95b8841d2b36a9759bbcd7bdb8fe40fa5c70b0af",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 532,
+      "head": "1f0af340429af727f9e3ef18b197140644ed2c91",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 533,
+      "head": "3596f0e12090994844727b595f4eceff41346f71",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 534,
+      "head": "e2e75042e0159636822726ecd6dca6b62aa2a7de",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 535,
+      "head": "008baec24fa6c418eb12c71f690e871ccb839089",
+      "replacement": 536,
+      "incorporatedAt": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    }
+  ],
+  "readback": [
+    {
+      "number": 535,
+      "title": "fix(research): retry confirmed owned heap exits after COM worker failure",
+      "url": "https://github.com/TryUniCAD/Kit/pull/535",
+      "author": "Stephen316",
+      "headBranch": "codex/native-crash-retry",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-12-07T11:15:34Z"
+    },
+    {
+      "number": 534,
+      "title": "fix(solidworks): preserve typed intent after independent saved edits",
+      "url": "https://github.com/TryUniCAD/Kit/pull/534",
+      "author": "Stephen316",
+      "headBranch": "codex/saved-edit-typed-intent",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "passing",
+      "updatedAt": "2026-12-07T11:15:29Z"
+    },
+    {
+      "number": 533,
+      "title": "feat(research): retain continuous reader writer batches",
+      "url": "https://github.com/TryUniCAD/Kit/pull/533",
+      "author": "Stephen316",
+      "headBranch": "codex/continuous-reader-writer",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:15:24Z"
+    },
+    {
+      "number": 532,
+      "title": "feat(research): qualify corrections after reader writer failures",
+      "url": "https://github.com/TryUniCAD/Kit/pull/532",
+      "author": "Stephen316",
+      "headBranch": "codex/reader-writer-correction",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "changes-requested",
+      "checksState": "passing",
+      "updatedAt": "2026-12-07T11:15:19Z"
+    },
+    {
+      "number": 527,
+      "title": "perf: cache and batch saved SOLIDWORKS repair checks",
+      "url": "https://github.com/TryUniCAD/Kit/pull/527",
+      "author": "Stephen316",
+      "headBranch": "codex/solidworks-replay-speed",
+      "baseBranch": "codex/solidworks-failure-details",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-07T11:15:14Z"
+    },
+    {
+      "number": 526,
+      "title": "feat: show expected and actual saved SOLIDWORKS failures to Codex",
+      "url": "https://github.com/TryUniCAD/Kit/pull/526",
+      "author": "Stephen316",
+      "headBranch": "codex/solidworks-failure-details",
+      "baseBranch": "codex/solidworks-auto-repair",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-07T11:15:09Z"
+    },
+    {
+      "number": 524,
+      "title": "feat: run saved SOLIDWORKS repairs in the automated programme",
+      "url": "https://github.com/TryUniCAD/Kit/pull/524",
+      "author": "Stephen316",
+      "headBranch": "codex/solidworks-auto-repair",
+      "baseBranch": "feat/solidworks-codex-gap-replay",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-07T11:15:03Z"
+    },
+    {
+      "number": 523,
+      "title": "fix(research): prevent repeated SOLIDWORKS desktop trial failures",
+      "url": "https://github.com/TryUniCAD/Kit/pull/523",
+      "author": "Stephen316",
+      "headBranch": "codex/trial-pipeline-redesign",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:58Z"
+    },
+    {
+      "number": 522,
+      "title": "feat(research): group unresolved rules for Codex and offline replay",
+      "url": "https://github.com/TryUniCAD/Kit/pull/522",
+      "author": "Stephen316",
+      "headBranch": "feat/solidworks-codex-gap-replay",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:53Z"
+    },
+    {
+      "number": 518,
+      "title": "fix(solidworks): read saved point-distance records and handles",
+      "url": "https://github.com/TryUniCAD/Kit/pull/518",
+      "author": "Stephen316",
+      "headBranch": "codex/catalogue-sketch-g2-decoder",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:48Z"
+    },
+    {
+      "number": 511,
+      "title": "fix(solidworks): preserve exact metric move coordinates",
+      "url": "https://github.com/TryUniCAD/Kit/pull/511",
+      "author": "Stephen316",
+      "headBranch": "codex/catalogue-move-metric-delivery",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:41Z"
+    },
+    {
+      "number": 507,
+      "title": "fix(research): retain pending work during sqlite contention",
+      "url": "https://github.com/TryUniCAD/Kit/pull/507",
+      "author": "Stephen316",
+      "headBranch": "codex/supervisor-native-pending-lock",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-07T11:14:33Z"
+    },
+    {
+      "number": 505,
+      "title": "research(solidworks): preserve grouped simple-hole decoder findings",
+      "url": "https://github.com/TryUniCAD/Kit/pull/505",
+      "author": "Stephen316",
+      "headBranch": "codex/simple-hole-decoder",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:28Z"
+    },
+    {
+      "number": 504,
+      "title": "docs: record matched solidworks desktop timing",
+      "url": "https://github.com/TryUniCAD/Kit/pull/504",
+      "author": "Stephen316",
+      "headBranch": "codex/fair-trial-comparison",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:23Z"
+    },
+    {
+      "number": 500,
+      "title": "docs(research): prepare bounded chamfer semantic controls",
+      "url": "https://github.com/TryUniCAD/Kit/pull/500",
+      "author": "Stephen316",
+      "headBranch": "codex/chamfer-semantic-controls",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:17Z"
+    },
+    {
+      "number": 499,
+      "title": "feat(research): retain measured chamfer qualification composition",
+      "url": "https://github.com/TryUniCAD/Kit/pull/499",
+      "author": "Stephen316",
+      "headBranch": "codex/programme-chamfer-qualification",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:12Z"
+    },
+    {
+      "number": 497,
+      "title": "fix(solidworks): omit fabricated chamfer termination metadata",
+      "url": "https://github.com/TryUniCAD/Kit/pull/497",
+      "author": "Stephen316",
+      "headBranch": "codex/catalogue-decoder-root-causes",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:07Z"
+    },
+    {
+      "number": 486,
+      "title": "fix(cli): route desktop trials before catalogue preset defaults",
+      "url": "https://github.com/TryUniCAD/Kit/pull/486",
+      "author": "Stephen316",
+      "headBranch": "codex/trial-desktop-handoff",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:14:02Z"
+    },
+    {
+      "number": 485,
+      "title": "perf(research): reuse native edge measurements and pinned writer decodes",
+      "url": "https://github.com/TryUniCAD/Kit/pull/485",
+      "author": "Stephen316",
+      "headBranch": "codex/trial-measurement-reuse",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:13:56Z"
+    },
+    {
+      "number": 484,
+      "title": "feat(research): replay retained SOLIDWORKS catalogue archives offline",
+      "url": "https://github.com/TryUniCAD/Kit/pull/484",
+      "author": "Stephen316",
+      "headBranch": "codex/catalogue-offline-replay",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:13:52Z"
+    },
+    {
+      "number": 482,
+      "title": "Cache unresolved catalogue stages and batch sealed reader replay",
+      "url": "https://github.com/TryUniCAD/Kit/pull/482",
+      "author": "Stephen316",
+      "headBranch": "codex/batched-failure-recovery",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:13:47Z"
+    },
+    {
+      "number": 481,
+      "title": "Group fresh SOLIDWORKS reopens by desktop trial",
+      "url": "https://github.com/TryUniCAD/Kit/pull/481",
+      "author": "Stephen316",
+      "headBranch": "codex/trial-first-reopens",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-07T11:13:41Z"
+    },
+    {
+      "number": 473,
+      "title": "fix(research): enable native defaults for modern solidworks programmes",
+      "url": "https://github.com/TryUniCAD/Kit/pull/473",
+      "author": "Stephen316",
+      "headBranch": "codex/explicit-root-run-defaults",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "review-required",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:13:36Z"
+    },
+    {
+      "number": 472,
+      "title": "fix(solidworks): consume selected primary extrusion dimension",
+      "url": "https://github.com/TryUniCAD/Kit/pull/472",
+      "author": "Stephen316",
+      "headBranch": "codex/native-depth-mismatch",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:13:31Z"
+    },
+    {
+      "number": 471,
+      "title": "fix(research): bind catalogue native source evidence",
+      "url": "https://github.com/TryUniCAD/Kit/pull/471",
+      "author": "Stephen316",
+      "headBranch": "codex/native-capture-evidence-binding",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "passing",
+      "updatedAt": "2026-12-07T11:13:26Z"
+    },
+    {
+      "number": 469,
+      "title": "fix(solidworks): preserve midplane extrusion intent",
+      "url": "https://github.com/TryUniCAD/Kit/pull/469",
+      "author": "Stephen316",
+      "headBranch": "codex/solidworks-catalogue-gap-repair",
+      "baseBranch": "main",
+      "state": "closed",
+      "isDraft": false,
+      "reviewDecision": "approved",
+      "checksState": "failing",
+      "updatedAt": "2026-12-07T11:13:18Z"
+    }
+  ]
+}
+```
+
+## Final process and policy evidence
+
+- Combined clean candidate `a1844563571a27c18f20f100c713a1c32c526967`: 81 passed, 12 capability skips, two failures. macOS output-path alias repaired at `1c3425da856f708a7633cb43d25f29dd909ab11f`; saved-file repair plus planning-budget selection: six passed. The one remaining inference admission failure retains its actual supervisor observation: 3,769,401,344 available bytes versus unchanged 4,294,967,296 reserve bytes.
+- Final saved-schema factoring preserves all 32 registry entries exactly. Affected public-reader/capture selection: 10 passed. No CAD or model process was launched.
+- Black 26.10.1, Prettier 3.10.2, Pyright 1.1.414 and scoped steering used the repository baseline. Pyright has zero errors/warnings and reports three existing unrecognized configuration keys.
+- Full-range whitespace inspection identifies original CRLF evidence and unified-patch blank context markers. These are retained byte-identical; they are not rewritten to manufacture a whitespace-clean historical artifact. Authored source and documentation are checked separately. No CI rule is changed.
+- Hosted checks do not yet establish applicable PR CI or actual configured approval. Actions-permission readback returns HTTP 403; previous source reports say Actions is disabled, but this task does not independently verify the current setting or change it.
+
+Local receipt hashes:
+
+| Receipt                   | SHA-256                                                            |
+| ------------------------- | ------------------------------------------------------------------ |
+| ResearchPytest.xml        | `9fa76106c18c799739b9c2e0dd41f5668d046c523c8512e55e4258b1aa4f4145` |
+| ResearchPytestRetry.xml   | `be2477db841668235bd65d9aead7152b3fc92ae0d2302a426ac8116aecb6119d` |
+| ResearchCombined.xml      | `f729c3407df2a2a30c9d69f65103f69370be7167676a40366ae28fcdcf3626b7` |
+| ResearchFocused.xml       | `66e3658e33a7a86e84e0cae6b6a0378ea865d3a15e70de156be417a0b89cba3f` |
+| ResearchSdkFinal.xml      | `ad4b7cb132e7128adb55fc82de148d1fc733ee124a2a583dcbbd064b2a75e57d` |
+| ResearchPinnedPyright.log | `e50177d01143872a3e924d5460638c2433cce88e4595c7bc4bd0a0e4d92f99f0` |

@@ -76,12 +76,9 @@ def RunCapture() -> int:
     Input = ReadInput(SessionPath, Packet["inputs"]["case"])
     assert Input == b"capture inputs"
     JobInfo = Packet["job"]
-    if JobInfo["options"]["mode"] == "batch-unsafe":
-        return 75
-    if JobInfo["options"]["mode"] == "batch-contract":
-        return 74
-    if JobInfo["options"]["mode"] == "batch-unclassified":
-        return 42
+    ExitCodes = {"batch-unsafe": 75, "batch-contract": 74, "batch-unclassified": 42}
+    if JobInfo["options"]["mode"] in ExitCodes:
+        return ExitCodes[JobInfo["options"]["mode"]]
     ModeName = SelectMode(JobInfo["options"]["mode"], Packet["attempt"])
     if ModeName is None:
         return 42

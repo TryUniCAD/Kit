@@ -132,7 +132,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | A08-DecoderRootCauses | Repair fabricated chamfer termination metadata | active | Stephen316 | A08-FinalProgrammeCandidate; See source | Original exit and evidence remain in Details ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 | A08-SimpleHoleDecoder | Investigate preserved simple-hole decoder findings | active | Stephen316 | A08-DecoderRootCauses; See source | Original exit and evidence remain in Details ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 | A08c-MoveBodyDecode | Recover exact rounded metric move coordinate binding | checking | Stephen316 | ; See source | Original exit and evidence remain in Details ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
-| A08-RemainingResearch | Consolidate remaining SOLIDWORKS research deliveries | active | Stephen316 | A08; See source | Verified source inclusion and supersession; combined CI and review remain required ([source](../../../Documentation/Changes/Research/Integration/RemainingResearchUnion.md)) |
+| A08-RemainingResearch | Consolidate remaining SOLIDWORKS research deliveries | checking | Stephen316 | A08; See source | Verified source inclusion and supersession; combined CI and review remain required ([source](../../../Documentation/Changes/Research/Integration/RemainingResearchUnion.md)) |
 
 ## Detailed research rows
 
