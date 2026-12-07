@@ -2719,6 +2719,21 @@
       "Blocker": "Current-head verification pending; original implementation owner retained; native project synchronization unavailable without read:project"
     },
     {
+      "Id": "PR472ConflictRepair",
+      "Name": "Integrate selected extrusion dimension with current main",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root fix/pr472-merge-conflicts-20261205",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A04"],
+      "Source": "Documentation/Changes/Solidworks/Inspection/Model/SolidworksPrimaryExtrusionDimension.md",
+      "Branch": "codex/native-depth-mismatch",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/472",
+      "Exit": "Current main integration preserves both reader scopes with rebuilt planning, current-head CI and configured review; native acceptance remains separate",
+      "Blocker": "Current-head verification pending; original scope ownership retained; native project synchronization unavailable without read:project"
+    },
+    {
       "Id": "SolidWorksDesktopReaderWriterBatch",
       "Name": "Batch native builds and fresh reopens",
       "Status": "active",
