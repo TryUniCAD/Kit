@@ -23,6 +23,7 @@ from InferenceInputs import (
 )
 from ReaderEvidence import reader_evidence
 from Records import canonical, digest, label
+from NativeLayoutInference import KIND as LAYOUT_KIND, evaluate as evaluate_layout
 from InferenceSession import read_session
 from InferenceGroup import run_rescans
 from Sessions import write_private
@@ -172,6 +173,9 @@ def run_member(session, packet, execution, *, resident=None, result_path=None):
     if job["kind"] == FIELD_KIND and set(options) == {"scope"}:
         records = evaluate(*read_plan(session, inputs, scope))
         reason = "recorded the frozen discovery hypotheses and distinguishing evidence"
+    elif job["kind"] == LAYOUT_KIND and set(options) == {"scope"}:
+        records = evaluate_layout(session, inputs, scope)
+        reason = "compared native saved carrier records to pinned loader declarations"
     elif job["kind"] == GAP_KIND:
         from InferenceGrid.Evidence import KScopeGap, ObserveGrid
 
@@ -266,7 +270,7 @@ def result_schema():
         ],
         "properties": {
             "inference_version": {"type": "integer", "const": 1},
-            "kind": {"enum": [FIELD_KIND, GAP_KIND, RESCAN_KIND]},
+            "kind": {"enum": [FIELD_KIND, GAP_KIND, RESCAN_KIND, LAYOUT_KIND]},
             "scope": {"type": "string", "minLength": 1, "maxLength": 128},
             "source_sha256": {
                 "type": ["array", "string"],

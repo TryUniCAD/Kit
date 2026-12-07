@@ -777,3 +777,26 @@ Keep failed logs and their checkpoint receipts. Never edit a log to qualify a ca
 Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
 
 For explicitly authorized memory experiments only, a desktop host may set `"desktop_learned_commit_margin": 1.10`. This changes mature same-bucket commit estimates, adds held-process allocation limits and owned pressure cleanup, and falls back conservatively for an affected group. The [experiment entry](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md) describes the exact unchanged reserves, sampling prerequisite, receipts and descendant-containment limits. Omit the option for the conservative default.
+
+## Correct failed reader and writer runs
+
+Pass `--codec-repair-plan` to the round-trip command, or configure `~/.kit/desktop/ReaderWriterRepair.json`.
+The plan authorizes reader and writer modules through existing independent promotion contracts.
+See [reader and writer failure correction](../Changes/Research/Encoder/Correction/ReaderWriterFailureCorrection.md) for its fields and acceptance limits.
+A qualified offline patch requires native acceptance and PR review before deployment.
+
+For an authorized isolated native trial, add the change record's `deployment` object to the correction plan.
+Set `native_ready` only after coordinating the exclusive native oracle.
+Use `ActiveCandidate.json` only when the correction result records completed native acceptance for the exact checkout revision.
+
+Use the existing research CLI route to execute saved failure inference:
+
+```sh
+kit research --root CHECKOUT encoder-round-trip infer-failure --failure FAILED_RESULT --feature family:extrude:boss-base-extrude --scope p03-blind-boss.solidworks --output NEW_DIRECTORY
+kit research --root CHECKOUT encoder-round-trip repair-failure --result FAILED_RESULT --plan APPROVED_PLAN --output NEW_DIRECTORY
+```
+
+The inference route runs deterministic workers against its reviewed pinned corpus.
+Its receipt does not establish a new writer rule or replace independent held-out measurements.
+
+The reader-writer inference feature `solidworks:saved-carrier-dispatch` selects scope `solidworks-saved-carrier-dispatch` and the existing loader-traced current-partition carriers. It uses a separate `inference.native-layout` receipt, starts no CAD process, and refuses already mapped/no-op dispatch. See [the assessment contract](../Changes/Research/Encoder/Correction/NativeCarrierFailureAssessment.md).

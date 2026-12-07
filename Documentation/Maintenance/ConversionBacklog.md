@@ -1032,3 +1032,5 @@ The [comparison](../Changes/Research/Encoder/Desktop/FairDesktopTrialComparison.
 The report is in review.
 
 Task `A08-SimpleHoleDecoder`, owned by Stephen316/Codex, groups the preserved retest findings through the [diagnostic entry](../Changes/Research/Readers/Holes/SimpleHoleDecoderCensus.md). All twenty decodes remain unresolved; no production decoder repair is proven. Loader ownership evidence and current-head delivery gates remain separate requirements.
+
+[A08d reader-writer correction](../Reference/Research/AutomationSteps.md#reader-and-writer-correction-dispatch), owned by Codex in PR #532 with controller PR #533, now has bounded live failure-to-candidate-to-next-passing-batch evidence for the saved-carrier reader defect. The [live proof](../../re/automation/Acceptance/ReaderWriterLiveCorrection20261207/Proof.json) does not close catalogue coverage, arbitrary writer repair, full format conversion, current PR gates or the still-running overnight duration.

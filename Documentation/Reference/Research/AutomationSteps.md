@@ -2140,3 +2140,21 @@ Exit: deterministic archived replay preserves exact binary translation and sourc
 Status: bounded archived replay and process controls passed; candidate awaits narrow publication/remote gates. Sixteen archived replays retained unresolved status, with only the exact rounded-coordinate document changing and 15 byte-identical neutral controls. The 13 native-stream positive/refusal scenarios passed in 2.37 seconds. No native recapture, original receipt changes, portable-completeness promotion or product acceptance is authorized.
 
 Delivery integration: `codex/catalogue-move-metric-delivery` applies only this task onto its existing remote dependency. Original measured source and process receipts remain distinct from delivery source. Current delivery checks/publication/review remain pending.
+
+## Reader and writer correction dispatch
+
+Task `A08d-ReaderWriterFailureCorrection` is active, owned by Codex on `codex/reader-writer-correction`.
+Scope: dispatch approved reader and writer promotion contracts after failed round trips and preserve diagnostics and candidate patches.
+Dependencies: current inference receipts, tracked format rules, independently measured held-out contracts, and the pinned offline qualification image.
+Delivery is [PR #532](https://github.com/TryUniCAD/Kit/pull/532). PR #524 retains its separate catalogue reader repair scope.
+Exit requires process regression evidence, current-head CI and configured review, followed by separate native acceptance before candidate deployment.
+The [change record](../../Changes/Research/Encoder/Correction/ReaderWriterFailureCorrection.md) records the current verification limits.
+
+
+The same A08d correction owner and PR #532 add the bounded single-format native carrier assessment, reusing PR #534's unchanged retained research files. Dependencies are the two existing traced loader descriptors and the complete native discovery graph. Exit additionally requires a durable assessment receipt, independently measured held-out codec qualification and separate native acceptance. It is not a new layout guess or a cross-format P01 receipt.
+
+A08d saved-carrier correction now has a durable actual-failure assessment and generated patch at base `2a0aff194d1b6332d410282c24038788c91d0244`: baseline 0/7, candidate 7/7 independently measured held-out contracts. The prepared candidate `b3718b7166beae44dce5a1cdd518ce6df2d9e557` additionally passes 184 complete offline native snapshot comparisons. Scope and owner remain PR #532; separate native acceptance, current CI/review and controller handoff qualification remain open. No already repaired live programme base is substituted.
+
+A08d bounded generated candidate native acceptance is established at `b3718b7166beae44dce5a1cdd518ce6df2d9e557`: two trials, eight cases, complete measured semantics, healthy controls, unchanged sources and exact native detail hashes. The separately owned oracle supplied the fresh batch; [retained verifier evidence](../../../re/automation/Acceptance/ReaderWriterCorrection20261207/NativeAccepted/Verification.json) records the outcome. A separate completed correction artifact preserves the original failed and pending records. The repaired live ba58 programme is not switched to this different-base candidate. Current PR CI and configured approval remain blocked by disabled repository Actions; broader format, queue and production completion remain open.
+
+A08d live automatic integration is verified for the known saved-carrier scope: a383's first actual failed batch automatically produced and independently qualified a patch, passed fresh native acceptance, and authenticated handoff to a6ac5b3. The next batch passed on that generated candidate with no manual source repair. [Bounded live proof](../../../re/automation/Acceptance/ReaderWriterLiveCorrection20261207/Proof.json) retains the immutable plan, failed and repaired records, proposal, native detail hashes and subsequent passing receipt. The eight-hour run continues; unsupported future failures, wider coverage, current PR CI/review and queue acceptance remain unfinished.
