@@ -1,3 +1,4 @@
+from convert.adapters.solidworks.Core.Extrusion.ReadLengthAttrs import ReadLengthAttrs
 from convert.adapters.solidworks.Core.Extrusion.ReadEndMode import ReadEndMode
 from interchange.Features.FeatureExtrude import ExtrudeEnd
 from convert.adapters.solidworks.Core.Native import NativeOperation
@@ -5,22 +6,9 @@ from convert.adapters.solidworks.Core.Native import NativeOperation
 
 # owned extent metadata must keep primary secondary and start lengths distinct from unrelated feature radii
 def LengthAttrs(Operation: NativeOperation, IsReversed: bool) -> dict[str, object]:
-    Result: dict[str, object] = {}
-    if Operation.length_mm is not None:
-        EndMode = ReadEndMode(Operation.termination_code)
-        Result.update(
-            {
-                "length_mm": Operation.length_mm,
-                "direction_multiplier": (
-                    -1
-                    if Operation.kind in {"cut", "revolve_cut", "hole"} or IsReversed
-                    else 1
-                ),
-                "end_condition": (
-                    EndMode.value if isinstance(EndMode, ExtrudeEnd) else EndMode
-                ),
-            }
-        )
+    Result = ReadLengthAttrs(
+        Operation.kind, Operation.length_mm, Operation.termination_code, IsReversed
+    )
     if Operation.start_offset_mm is not None:
         Result["start_offset_mm"] = Operation.start_offset_mm
         Result["start_condition"] = "offset"

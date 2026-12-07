@@ -3806,7 +3806,7 @@ def IsBossReversed(Operation: NativeOperation) -> bool:
     )
 
 
-# this definition exists because focused behavior needs one stable owner
+# native feature metadata must preserve source values without inventing fields for unrelated operations
 def OperationAttrs(Operation: NativeOperation) -> dict[str, object]:
     Result: dict[str, object] = {
         "profile_native_id": Operation.profile_id,

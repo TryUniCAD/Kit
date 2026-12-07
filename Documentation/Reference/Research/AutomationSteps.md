@@ -2064,3 +2064,14 @@ Codex owns the [saved failure comparisons](../../Changes/Research/Readers/Catalo
 Codex owns A10-CatalogueReplaySpeed, delivered in [PR #527](https://github.com/TryUniCAD/Kit/pull/527) on codex/solidworks-replay-speed, dependent on [PR #526](https://github.com/TryUniCAD/Kit/pull/526). The scope is shared baseline caching, batched isolated replay, early refutation and two-worker repair scheduling with the existing budget. Exit requires real process evidence of baseline reuse, one proposal container, early rejection and durable call limits. See [cached batch replay](../../Changes/Research/Readers/Catalogue/CachedBatchReplay.md).
 
 Use `--record-recovery` on the original campaign to retain the evidence needed for a selective retry. A closed partial campaign can retry eligible transient failures in a fresh output directory. Each retried trial earns new native observations and both writer receipts. [Retained groups](../../Changes/Research/Encoder/Desktop/RetainedDesktopVerificationGroups.md) · [Retry command](../../Changes/Research/Encoder/Desktop/TargetedDesktopVerificationRetries.md)
+
+## A08-DecoderRootCauses
+
+Owner: Stephen316; Codex /root/resume_cache on `codex/catalogue-decoder-root-causes`.
+Status: final conservative shared-boundary proof passed; publication gates active.
+Scope: preserved catalogue root-cause census and removal of manufactured absent termination metadata for chamfer operations only.
+Dependencies: approved PR496 `024a053702ec3cbeb8a2f10a6baa28fef8f81148`, existing research pipeline, immutable accepted native source evidence and coordination with active PR476.
+Delivery: [PR497](https://github.com/TryUniCAD/Kit/pull/497).
+Exit: actual SDK/archive before-after controls, genuine unknown-code and required extrusion evidence preserved, all other unresolved findings retained, complete-suite process coverage, current-head CI/configured approval.
+No native oracle is used. Historical source roots, plans, stores and captures remain immutable. Broader source semantics and conversion acceptance remain unfinished.
+Evidence: 606-archive census; 38 authenticated SDK controls, 16 bounded repairs and 22 identical controls; shared suite passed in 63.57 pytest-reported seconds on `2653059c3939d03c0bc05d89f06f26617592a7bc`. All other findings and original store hashes are retained.
