@@ -40,7 +40,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="SOLIDWORKS reader/writer batches with automatic native scheduling", allow_abbrev=False)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--programme", action="store_true", help="advance catalogue pending cases in automatic hour-sized chunks")
+    parser.add_argument("--offline", action="store_true", help="run catalogue research without automatic native authoring")
     parser.add_argument("--directory", type=Path)
+    parser.add_argument("--codex-repair", type=Path, help="authorize grouped Codex proposals and offline saved-file checks using this profile")
+    parser.add_argument("--repair-saved", type=Path, help="repair an existing CatalogueResult.json without starting SOLIDWORKS")
     parser.add_argument("--chunk-seconds", type=int, default=3600)
     parser.add_argument("--chunk-cases", type=int, default=60, help="maximum catalogue cases admitted per chunk")
     parser.add_argument("--max-seconds", type=int, help="legacy budget cap applied to the chunk target")
@@ -57,6 +60,44 @@ def main(argv=None):
             raise ValueError("root must identify this programme checkout")
         supplied = {value.partition("=")[0] for value in arguments}
         catalogue_mode = not supplied.intersection({"--source", "--template", "--depth-mm", "--retry-from"})
+        repair = None
+        saved = None
+        if options.codex_repair:
+            from GapRepair.Run import read_profile
+            repair = read_profile(options.codex_repair)
+            if not catalogue_mode or options.pause or options.stop:
+                raise ValueError("specify the repair profile when starting a catalogue or replaying saved results")
+        elif catalogue_mode and not (options.pause or options.stop) and (options.repair_saved or not options.resume):
+            from GapRepair.Host import standing_profile
+            repair, saved = standing_profile()
+        if options.repair_saved:
+            if repair is None or options.directory is None or options.pause or options.stop or arguments:
+                raise ValueError("--repair-saved requires --codex-repair and a new --directory")
+            from CatalogueReplay import METADATA_LIMIT, json_bytes, read_file, sha256
+            from GapRepair.Run import process
+            from ApplicationWorkers.ApplicationProtocol import write_new
+            catalogue = options.repair_saved.resolve(strict=True)
+            directory = options.directory.resolve()
+            if directory.is_relative_to(catalogue.parent) or directory.is_relative_to(root):
+                raise ValueError("repair output must be outside the saved catalogue and source checkout")
+            catalogue_hash = sha256(read_file(catalogue, METADATA_LIMIT))
+            base = revision(root)
+            key = {"source": str(catalogue), "catalogue_sha256": catalogue_hash,
+                   "base": base, "profile": {k: v for k, v in repair.items() if k != "max_calls"}}
+            receipt = directory / "SavedPlan.json"
+            if options.resume:
+                if json.loads(read_file(receipt, 128 * 1024)) != key:
+                    raise ValueError("saved repair source or profile differs from its original plan")
+            else:
+                directory.mkdir(mode=0o700)
+                write_new(receipt, json_bytes(key))
+            result = process(root, catalogue, catalogue_hash, repair, directory, base, lambda: False)
+            print(json.dumps(result, sort_keys=True))
+            return 0 if result["offline_finished"] else 2
+        if options.offline and not catalogue_mode and not options.programme:
+            raise ValueError("--offline selects catalogue research and cannot run a native desktop batch")
+        if options.offline and supplied.intersection({"--author-samples", "--native-ready", "--solidworks-host", "--native-config"}):
+            raise ValueError("--offline cannot request native authoring or native hosts")
         if options.programme or options.resume or options.pause or options.stop or catalogue_mode:
             if not 1 <= options.chunk_seconds <= 3600:
                 raise ValueError("a programme requires a 1-3600 second chunk target, leaving time for native work to drain")
@@ -71,11 +112,12 @@ def main(argv=None):
             from EncoderRoundTrip.CatalogueProgramme import main as catalogue_programme
             result = catalogue_programme(root, options.directory, options.chunk_seconds, arguments,
                                          options.resume, options.pause, options.stop,
-                                         chunk_cases=options.chunk_cases)
+                                         chunk_cases=options.chunk_cases, native_defaults=not options.offline,
+                                         repair=repair, saved_catalogue=saved)
             print(json.dumps(result, sort_keys=True))
             return 1 if result["status"] == "failed" else 2 if result["status"] == "blocked" else 0
         return invoke(root, arguments)
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+    except (OSError, KeyError, TypeError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(json.dumps({"error": str(error)}), file=sys.stderr)
         return 1
 

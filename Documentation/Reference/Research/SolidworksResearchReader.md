@@ -46,6 +46,11 @@ It always reports `portable_complete: false`.
 Its `document.json` also carries `kit.research_read_status = unqualified` in document metadata. The public reader can open that file for inspection. Public writing and conversion reject it before staging a destination, even when the side receipt is absent. Regenerate older research artifacts to attach the marker.
 Complete semantic qualification and native acceptance remain unavailable. Bounded source-owned meanings can be independently measured without qualifying the complete feature or document.
 
+The reader preserves established midplane extrusion intent as `mid_plane` with
+`symmetric: true`. This bounded mapping does not resolve other native records.
+See [midplane termination](../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md)
+for the source-bound verification and limits.
+
 | File            | Content                                                                                          |
 | --------------- | ------------------------------------------------------------------------------------------------ |
 | `document.json` | Unchanged SDK `CadDocument` serialization, including retained native evidence                    |
@@ -89,7 +94,7 @@ Consequently, the receipt reports byte accounting as unavailable and never claim
 
 Retained native bytes are research evidence and can contain the source design.
 They are not portable design semantics or an authorized writer template.
-See [the replay-evidence gotcha](../../Gotchas/Research/ReaderReplayIsNotPortableSemantics.md).
+See [the replay-evidence gotcha](../../Gotchas/Research/Readers/Qualification/ReaderReplayIsNotPortableSemantics.md).
 
 ## If the command fails
 

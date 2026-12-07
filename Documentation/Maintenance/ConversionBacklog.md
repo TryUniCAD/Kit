@@ -4,6 +4,16 @@
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
 The production conversion boundary is unchanged.
 
+Codex owns A10-CatalogueReplaySpeed on codex/solidworks-replay-speed. It depends on PR #526 and requires shared baseline caching, isolated batch replay and bounded request reservations. See [the change](../Changes/Research/Readers/Catalogue/CachedBatchReplay.md).
+
+Codex owns [A10-CatalogueGapReplay](../Reference/Research/AutomationSteps.md#a10-cataloguegapreplay) on `feat/solidworks-codex-gap-replay`.
+The active scope groups SOLIDWORKS reader gaps, requests opt-in Codex proposals and replays retained files before further native work.
+Delivery is [PR #522](https://github.com/TryUniCAD/Kit/pull/522).
+The [unattended follow-up](../Changes/Research/Readers/Catalogue/UnattendedCatalogueRepairs.md) connects a standing host profile and saved-case intake to the same programme.
+The [saved comparison follow-up](../Changes/Research/Readers/Catalogue/SavedFailureComparisons.md) supplies deterministic expected and actual values to the local report, authorized Codex requests and offline replay.
+It depends on the catalogue programme, sealed replay receipts and the pinned offline codec qualification image.
+Exit requires grouped requests, saved-file comparison and durable resume evidence for the delivered revision.
+
 `A08c-SolidWorksOpenRetry` is checking in the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 It adds bounded native startup recovery and stage measurements to the continuous capture dependency in PR #288.
 
@@ -934,3 +944,67 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+## Catalogue source evidence transport
+
+Task `A04-CatalogueNativeEvidence` is active in the [owning register](../Reference/Research/AutomationSteps.md#a04-cataloguenativeevidence--bound-catalogue-source-observations).
+Codex owns the offline report binding repair on `codex/native-capture-evidence-binding`; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
+Accepted capture receipts, selected native bundles and hash-bound reports are prerequisites.
+Exit requires real worker transport coverage, revision-bound capture replay and current PR readiness.
+This scope preserves native-only and output acceptance gaps and does not change the production snapshot.
+
+### B02-SW-EXTRUSION-PRIMARY-CONSUMPTION
+
+Task `A04-ExtrusionPrimaryConsumption` is checking, owned by Codex on
+`codex/native-depth-mismatch`. It depends on accepted native catalogue evidence
+and PR #471's binding transport. Scope: consume the existing selected primary
+length and its native-copy offset together. Delivery is [PR #472](https://github.com/TryUniCAD/Kit/pull/472).
+Exit: revision-bound worker replay, public-reader regressions, current PR CI and
+configured review. The 223-source replay changed 24 primary-depth mismatches to
+matches while retaining all qualification gaps. The existing native-offset
+selection policy remains unproven as a general ownership rule.
+[Evidence and remaining requirements](../../re/solidworks/DepthPrimary/Findings.md).
+
+### A08h-TrialGroupedFreshReopens
+
+Task `A08h-TrialGroupedFreshReopens` is checking. Codex owns the
+`codex/trial-first-reopens` branch and groups saved edits by desktop trial.
+It depends on [PR #466](https://github.com/TryUniCAD/Kit/pull/466) for paired
+writer receipts, streamed readiness and fresh verification worker ownership.
+Delivery is [PR #481](https://github.com/TryUniCAD/Kit/pull/481), tracked through
+the [organization project](https://github.com/orgs/TryUniCAD/projects/1).
+The parent agent owns the licensed Windows desktop. Exit requires real process
+validation of grouping, index preservation, no early receipts and a matched
+native timing run. See [trial-grouped verification](../Changes/Research/Encoder/Desktop/TrialGroupedFreshReopens.md).
+
+The combined source completed 24 native trials in 742.026 seconds. Provisional
+results appeared 139.365 seconds apart, with final results gated by the healthy
+closing control and exact receipts. Current-revision CI and review are pending.
+
+### A08h-DesktopMeasurementReuse
+
+Codex owns campaign-scoped writer input and body-scoped native edge reuse on
+`codex/trial-measurement-reuse`. Delivery is [PR #485](https://github.com/TryUniCAD/Kit/pull/485),
+dependent on [PR #481](https://github.com/TryUniCAD/Kit/pull/481). Verification
+uses the licensed Windows desktop. All 24 trials at `4b62d9eed` passed native
+reopen and receipt verification. The [measurement record](../Changes/Research/Encoder/Desktop/DesktopMeasurementReuse.md)
+gives direct writer parity, tamper refusal, exact geometry and campaign timings.
+The bounded task is checking pending current-head CI and configured review.
+
+## A08-ProgrammeRecoveryComposition
+
+Codex owns the bounded programme recovery integration on `codex/programme-cache-delivery`, delivered through [PR 493](https://github.com/TryUniCAD/Kit/pull/493).
+It depends on frozen programme `bdc44435` and source PRs 482, 488, 489 and 490.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-programmerecoverycomposition) retains its scope and exit.
+The [composition entry](../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md) links source-bound controller and process evidence.
+Runtime `45c43f58d` passed current, recovered-checkpoint and legacy replay while preserving all unresolved flags and original hashes.
+Shared-suite coverage requires the original configured corpus.
+Current-head CI, configured approval and independent fresh native acceptance remain separate gates.
+This integration does not change the production support boundary or complete B13.
+
+### Bounded fillet research qualification
+
+Task `A08c-FilletQualification`, owned by Codex `/root/resume_native`, delivers [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493 and depending on PR492's builder. Four source427 qualification cases passed the declared desktop-group native contract; all eight owners used planned observed force stops and all four decodes remain unresolved. The [composition entry](../Changes/Research/Catalogue/FilletQualificationComposition.md) links the immutable 20-archive/48-witness audit and acceptance limits. Current delivery CI/configured review remain pending. Discovery promotion, portable conversion and production format support remain unfinished.
+
+
+The bounded [final programme candidate](../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md) is delivered in [PR496](https://github.com/TryUniCAD/Kit/pull/496), owned by Stephen316/Codex. It composes approved reserved-mode planning onto PR494 and retains existing native sources. Its planning, strict source refusal and immutable reader replay evidence do not qualify portable semantics or new native outputs; future source-pinned cases remain native-owner work.

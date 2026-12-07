@@ -142,6 +142,7 @@ from convert.adapters.solidworks.Container.Format import (
     SOLID_BODY_FEATURE_TYPES as SolidBodyFeatureTypes,
     SUFFIX_BY_FORMAT_ID as SuffixByFormatId,
 )
+from convert.adapters.solidworks.Core.Extrusion.ReadEndMode import ReadEndMode
 from convert.adapters.solidworks.Core.FeatureKindByNative import KFeatureKindByNative
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BuildRevolve import BuildRevolve as BuildRevolve

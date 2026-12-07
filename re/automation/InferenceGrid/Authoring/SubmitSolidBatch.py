@@ -71,7 +71,9 @@ def SubmitBatch(Directory, PlanValue, Resource):
                 }
             ]
             for IndexValue, Sample in enumerate(Batch):
-                DecodeJob = "catalogue-decode:" + digest([CaptureJob, Sample["sample"]])
+                DecodeJob = "catalogue-decode:" + digest(
+                    [CaptureJob, Sample["sample"], "native-evidence@1"]
+                )
                 Jobs.append(
                     {
                         **Common,
@@ -80,6 +82,10 @@ def SubmitBatch(Directory, PlanValue, Resource):
                         "depends_on": [CaptureJob],
                         "inputs": {
                             "native.accepted": {"dependency": CaptureJob},
+                            "native.report": {
+                                "dependency": CaptureJob,
+                                "artifact": "report",
+                            },
                             "bundle": {
                                 "dependency": CaptureJob,
                                 "artifact": f"bundle.{IndexValue}",

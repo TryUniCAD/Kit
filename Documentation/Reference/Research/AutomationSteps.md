@@ -25,6 +25,26 @@ The compiler-bound process check passed without starting SOLIDWORKS at `099467b6
 That revision passed all applicable PR checks and received configured approval [6197925730](https://github.com/TryUniCAD/Kit/pull/478#pullrequestreview-6197925730).
 Native diagnosis remains open. This diagnostic result does not establish a repaired native API failure or conversion acceptance.
 The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
+
+Task `A08c-SolidworksProgrammeDefaults` is active, owned by Codex on `codex/explicit-root-run-defaults`.
+It depends on PR #468 and changes only modern programme startup defaults.
+The scope preserves explicit-root preset bypass, legacy routing, source batches and durable controls.
+Automatic desktop authoring uses a private fresh-process host copy; explicit hosts retain precedence.
+Four disposable catalogue process checks and ten installed CLI cases passed at `c307264803814e45d9a15dff4157aff83c42b21b`.
+The installed cases include real offline chunk continuation and durable stop.
+No native application was launched for these checks.
+The exit requires installed-command process evidence, current-head CI and configured approval.
+The live project draft `A08c-SolidworksProgrammeDefaults` records Codex and Local Codex with In Progress status.
+Delivery is [PR #473](https://github.com/TryUniCAD/Kit/pull/473), stacked on PR #468.
+Current-head CI and configured approval remain pending; merge-group acceptance is deferred.
+See [the change entry](../../Changes/Research/Encoder/Desktop/SolidworksProgrammeNativeDefaults.md).
+
+Task `A08c-SolidWorksFailureDiagnostics` is checking, owned by Codex on `codex/catalogue-failure-diagnostics`.
+Scope: failed-phase receipt publication and preservation of original exceptions through native preference cleanup.
+It depends on the desktop batching delivery in PR #474.
+Delivery PR is pending publication.
+Exit requires compiler-bound failure receipts, current-revision CI and configured review.
+The local process check passed without starting SOLIDWORKS. Native diagnosis remains open.
 See [failed-phase diagnostics](../../Changes/Research/Encoder/Desktop/SolidWorksFailureDiagnostics.md).
 
 Task `A08c-SolidworksContinuousProgramme` is checking, owned by Stephen316 through Codex.
@@ -1815,6 +1835,67 @@ The parent coordinator closed all eight originals unmerged after verifying their
 Current delivery adds the explicit source repairs in the [C# repair receipt](../../../re/automation/Acceptance/CatalogueBuilderIntegration/Ci/CsharpRepair.json).
 Fresh CI, actual configured current-head approval and native merge-group acceptance remain required; no merged or native-qualified outcome is claimed.
 
+## A04-MidplaneTermination: established midplane projection
+
+Task `A04-MidplaneTermination` is checking, owned by Codex on
+`codex/solidworks-catalogue-gap-repair`.
+Scope: normalize the established extrusion termination code 6 as `mid_plane`
+and retain symmetric intent in the public reader and operation attributes.
+Dependencies: the existing native end-condition map and two independent
+fresh-process catalogue captures from 2026-12-04.
+Delivery is [PR #469](https://github.com/TryUniCAD/Kit/pull/469).
+The bounded exit requires source-bound held-out comparisons, public-reader
+integration coverage, current-revision CI and configured review.
+Sixteen native archive observations match the candidate termination and depth.
+The four archived integration cases pass with the candidate source path.
+The baseline reports `native:6` and `symmetric: false` for all sixteen.
+See the [change entry](../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md)
+and [research evidence](../../../re/solidworks/CatalogueEndModes/README.md).
+Full portable semantics, independent acceptance wiring, and native target
+conversion remain open. No production writer boundary changes.
+The [midplane family project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhMcXs4)
+remains owned by the existing CadCampaign20261204 agent.
+The separate reader child is [in progress](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhOhlFU).
+
+## A04-CatalogueNativeEvidence — bound catalogue source observations
+
+Codex `/root/fix_native_evidence_binding` owns the bounded research transport repair on `codex/native-capture-evidence-binding`.
+Status is complete at the bounded evidence-transport scope; delivery is [PR #471](https://github.com/TryUniCAD/Kit/pull/471).
+Dependencies are the accepted native capture receipt, published report, selected bundle and source hashes.
+The root task owns the desktop oracle; this child performs offline replay only.
+Project item `PVTI_lADOFJcHKs4BtfoKzhOh_zs` records this bounded child with the assigned agent and OpenAI runner.
+Scope: stage the report, bind case and archive identities, expose bounded name/depth comparisons and retain every unproven acceptance requirement.
+The exit requires revision-bound real worker process coverage, fresh capture artifact replay, current PR CI and configured review.
+The [change entry](../../Changes/Research/Readers/Catalogue/CatalogueNativeEvidenceBinding.md) and [evidence record](../../../re/solidworks/CatalogueEvidence/Findings.md) retain the limits.
+B02–B05 and all unsupported native semantics remain open; no production support boundary changes.
+
+The source-fingerprinted replay covers 24 bundles and 223 archives, preserving all discrepancies and qualification gaps.
+Source `e87ffc717d1a39bd720fd67977883f240fa8e178` passed all applicable PR checks and configured approval [6195371472](https://github.com/TryUniCAD/Kit/pull/471#pullrequestreview-6195371472).
+The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
+
+### A08h-CatalogueOfflineReplay
+
+Codex `/root/replay` owns the offline SOLIDWORKS catalogue replay on `codex/catalogue-offline-replay`.
+Status is active in project item `PVTI_lADOFJcHKs4BtfoKzhOmFSc`.
+Replay runs offline through the existing public reader and needs no vendor oracle.
+It depends on [catalogue native evidence binding](https://github.com/TryUniCAD/Kit/pull/471).
+The scope is replay of independently verified archives and their pinned native reports through the public decoder.
+The exit requires a retained-corpus replay, CLI refusals for changed or non-independent evidence, and current PR checks and review.
+Candidate `e88b967500c88d7352facb1a8bb6c5a4767d025f` replayed all 62 cases and 570 archives in 97.676 seconds at the CLI boundary.
+Every replay retained its previously unresolved status, original document digest and bound independent native observation.
+Delivery is [PR #484](https://github.com/TryUniCAD/Kit/pull/484).
+See the [offline replay change](../../Changes/Research/Readers/Catalogue/CatalogueOfflineReplay.md).
+
+### A04-ExtrusionPrimaryConsumption
+
+Owner: Codex `codex/native-depth-mismatch`; status checking; delivery [PR #472](https://github.com/TryUniCAD/Kit/pull/472).
+Dependencies: accepted source captures, PR #471 evidence binding and public SDK.
+Scope: use the existing primary bound length consistently for extrusion depth
+and native-copy offsets. Exit: source-fingerprinted worker replay, public-reader
+regressions, current PR CI and configured review. The 223-source replay repairs
+24 scalar mismatches; no complete semantic ownership or conversion acceptance is
+claimed. [Evidence](../../../re/solidworks/DepthPrimary/Findings.md).
+
 ## A08-CATALOGUE-DESKTOP-BATCHING
 
 Owner: Codex catalogue native batching agent, branch `codex/catalogue-native-batching`.
@@ -1838,6 +1919,12 @@ The [change entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/Catalo
 Source `626a0c0cedec2c41d7f438d37cec6fb937d9d1f8` passed applicable PR checks and configured approval [6198338779](https://github.com/TryUniCAD/Kit/pull/479#pullrequestreview-6198338779).
 The PR remains open; final documentation-head CI and review precede project closure. Queue acceptance remains deferred.
 Broad PR #474 optimization, default integration, portable semantics and native conversion acceptance remain open.
+
+Scope: opt-in owned desktop scheduling inside actual SOLIDWORKS catalogue authoring and independent fresh verification. Dependencies: PR 466 desktop capacity/ownership tools, PR 468 programme routing, existing typed catalogue recipes and the parent-owned exclusive licensed oracle. Delivery: [PR 474](https://github.com/TryUniCAD/Kit/pull/474), stacked on PR 468. Exit: identical-case complete catalogue measurements with source/hash/report receipts, current-head CI and configured review. Python/C# compilation is static evidence only; native sampling and throughput remain unverified. No broader A08, recipe qualification or conversion acceptance is closed.
+
+## A08-CATALOGUE-PHASE-COORDINATION
+
+Status: active. Owner: Codex catalogue phase-coordination agent on `codex/catalogue-phase-coordination`. Scope: bounded ready-phase handoff inside staggered catalogue capture, without changing resource or native acceptance guards. Dependencies: PR 474 and PR 475, with the parent retaining exclusive licensed oracle ownership. Delivery: separate scoped stacked PR, pending publication. Exit: meaningful owned-process ordering checks, current-head CI and configured review, then complete matched-case native timing. Six real controlled-process checks passed without CAD, including verifier retry and recapture; native qualification and any throughput benefit remain unverified. Shared resource profiles and parked prewarming are deferred.
 
 ## A08-CATALOGUE-COMMIT-EXPERIMENT
 
@@ -1900,3 +1987,61 @@ Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #53
 
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
+
+
+### A08-ProgrammeRecoveryComposition
+
+Owner: Codex failure-cache integration worker on `codex/programme-cache-delivery`.
+Status: bounded runtime/process evidence complete; integration publication active.
+Scope: compose the frozen `bdc44435` programme with the bounded PR 482, 488, 489 and 490 runtime repairs.
+Dependencies: those exact source deliveries, the existing SDK/shared fixes and the single native-oracle owner.
+Delivery: [PR 493](https://github.com/TryUniCAD/Kit/pull/493) from `codex/programme-cache-delivery`, with each implementation retained in its own source PR.
+Exit: unchanged SDK/CLI and checkpoint behavior, canonical sealed-reader replay, source invalidation and real process proof on the composed revision.
+A fresh native plan and independent native acceptance remain required before broader qualification.
+[Composition entry](../../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md).
+
+The frozen runtime `45c43f58d` passed current, recovered and legacy controller replay without changing original evidence.
+The integration retains all unresolved flags and adds corpus-gated process coverage to the complete suite.
+Current-head CI and configured approval remain required.
+
+### A08c-FilletQualification
+
+Owner: Codex `/root/resume_native` on `codex/programme-fillet-qualification`.
+Status: checking; four research-native controls passed at source427, current delivery CI/review pending.
+Scope: narrow composition of recovery candidate45 and PR492's constant-radius fillet builder, followed by four fresh qualification cases only.
+Dependencies: PR482, PR488, PR489, PR490, PR492, the proven recovery candidate, the written fillet/block recipe and the exclusive licensed oracle.
+Delivery: [PR494](https://github.com/TryUniCAD/Kit/pull/494), stacked on PR493, with immutable source427 audit and independently repaired delivery source; no merge authorization.
+Exit: clean source-bound composition, unchanged shared recovery behavior, compiler/selector boundary proof, exact four-case input and host pins, controlled edit/fresh reopen/readback evidence and current-revision CI/configured review. Discovery promotion and broader CAD acceptance remain unfinished.
+[Composition entry](../../Changes/Research/Catalogue/FilletQualificationComposition.md).
+
+
+## A08-FinalProgrammeCandidate
+
+Owner: Stephen316; Codex /root/resume_cache on `codex/programme-final-runtime`.
+Status: bounded process proof complete; current-head publication gates active.
+Scope: approved PR494 integration plus approved PR491/492 reserved-mode classifier, retaining shared capture, SDK and CLI bytes.
+Dependencies: PR490 `00d5266314fc23f8184f90aae3d8639aab7395ba`, PR491 `d6ff475e69ce40e82c82d4dafaf6a6208da764b0`, PR492 `f91ee72f2e2eb3576ee28957d1f320ac93016c0b`, PR493 `c54f59fb1284ace8f0d90cd2e286c69a15a09be8`, PR494 `6008e242c0d3276163e62414de4a8e6eaccc76e0`.
+Delivery: [PR496](https://github.com/TryUniCAD/Kit/pull/496).
+Exit: clean explicitly rooted installed CLI source, planning/holdout safety, strict old-source refusal, immutable retained-fillet reader replay and current-head CI/configured approval before native-owner handoff for future new cases.
+Evidence: executed source `4c227cb0796aa022902766aead8187e03cbe72da`; installed CLI28.3657s; twelve planning checks53.14s; full controller proof178.1993s retains five archives/290 unresolved issues and original hashes/nondecode counts.
+Historical45/427, D trial source and old plans remain immutable. No settled62 cases repeat, promotion or native/conversion acceptance is claimed.
+[Change entry](../../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md).
+
+## A10-CatalogueGapReplay
+
+Codex owns this active scope on `feat/solidworks-codex-gap-replay`.
+Group unresolved SOLIDWORKS reader findings for an explicitly enabled Codex repair request.
+Replay the resulting candidate on the corresponding retained files before another native batch.
+Dependencies are the catalogue programme, sealed capture and decoder receipts, and the pinned offline codec qualification image.
+No native host reservation is assigned.
+
+Delivery is [PR #522](https://github.com/TryUniCAD/Kit/pull/522).
+Exit requires process evidence of grouped requests, saved-file replay, durable resume and native admission order.
+The current delivery revision must pass applicable CI and configured review.
+See the [change entry](../../Changes/Research/Readers/Catalogue/CatalogueCodexGapReplay.md) and [project claim](https://github.com/orgs/TryUniCAD/projects/1).
+
+Codex owns the unattended follow-up on `codex/solidworks-auto-repair`, dependent on PR #522. Its exit requires a standing host profile to admit the old saved cases before a new native chunk, preserve authorized calls on resume and qualify proposed changes in the pinned Linux runtime. See [unattended catalogue repair](../../Changes/Research/Readers/Catalogue/UnattendedCatalogueRepairs.md).
+
+Codex owns the [saved failure comparisons](../../Changes/Research/Readers/Catalogue/SavedFailureComparisons.md) follow-up on `codex/solidworks-failure-details`, delivered in [PR #526](https://github.com/TryUniCAD/Kit/pull/526) and dependent on [PR #524](https://github.com/TryUniCAD/Kit/pull/524). Its exit requires exact saved expectations, actuals, recorded provider routing, and replay evidence for the same field.
+
+Codex owns A10-CatalogueReplaySpeed, delivered in [PR #527](https://github.com/TryUniCAD/Kit/pull/527) on codex/solidworks-replay-speed, dependent on [PR #526](https://github.com/TryUniCAD/Kit/pull/526). The scope is shared baseline caching, batched isolated replay, early refutation and two-worker repair scheduling with the existing budget. Exit requires real process evidence of baseline reuse, one proposal container, early rejection and durable call limits. See [cached batch replay](../../Changes/Research/Readers/Catalogue/CachedBatchReplay.md).
