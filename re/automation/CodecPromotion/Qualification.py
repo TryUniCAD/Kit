@@ -28,7 +28,10 @@ def source_image(tree, reference, image, deadline):
         remaining = deadline - monotonic()
         if remaining <= 0:
             raise ValueError("qualification exhausted its source preparation deadline")
-        return subprocess.check_output(["docker", *arguments], stderr=subprocess.PIPE, timeout=remaining).decode().strip()
+        try:
+            return subprocess.check_output(["docker", *arguments], stderr=subprocess.PIPE, timeout=remaining).decode().strip()
+        except subprocess.CalledProcessError as error:
+            raise ValueError("qualification source " + arguments[0] + " failed: " + error.stderr.decode("utf-8", errors="replace")[-1536:]) from error
 
     try:
         command("create", "--pull=never", "--name", owner, image)
@@ -43,7 +46,7 @@ def source_image(tree, reference, image, deadline):
         if created:
             subprocess.run(["docker", "rm", owner], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
         if staged is not None and re.fullmatch(r"sha256:[0-9a-f]{64}", staged):
-            subprocess.run(["docker", "image", "rm", staged], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+            subprocess.run(["docker", "image", "rm", "--no-prune", staged], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
 
 
 def observe(tree, sample, contract, case, image, reference):
