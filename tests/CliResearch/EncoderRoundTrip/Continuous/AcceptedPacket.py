@@ -26,7 +26,7 @@ def AcceptedPacket(Checkout: Path, OutputPath: Path, PacketPath: Path) -> Path:
         dumps({"transport_only": True, "trials": [{"depth_mm": 12.31}]}),
         encoding="utf-8",
     )
-    Deployment = {
+    Deployment: dict[str, object] = {
         "status": "accepted",
         "native_acceptance": "established",
         "checkout": str(Checkout),
