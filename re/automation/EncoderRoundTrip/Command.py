@@ -90,7 +90,8 @@ def main(argv=None):
             from EncoderRoundTrip.CodecCorrection import repair_failed_round_trip
             from InferenceInputs import parse_metadata, read_file
 
-            result = repair_failed_round_trip(ROOT, args.output, parse_metadata(read_file(args.result, 4 * 1024 * 1024)), args.plan)
+            result = repair_failed_round_trip(ROOT, args.output, parse_metadata(read_file(args.result, 4 * 1024 * 1024)), args.plan,
+                                             input_directory=args.result.resolve().parent)
         elif args.command == "attach-receipt":
             result = attach_receipt(args.output, args.role, args.receipt)
         elif args.command == "solidworks-batch":

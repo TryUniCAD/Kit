@@ -12,7 +12,7 @@ from InferenceInputs import parse_metadata, read_file
 from Sessions import write_private
 
 
-def repair_failed_round_trip(root, output, result, plan_path):
+def repair_failed_round_trip(root, output, result, plan_path, *, input_directory=None):
     if result.get("status") not in {"failed", "incomplete"}:
         return {"status": "not_needed"}
     raw = read_file(plan_path, 128 * 1024)
@@ -50,7 +50,7 @@ def repair_failed_round_trip(root, output, result, plan_path):
     failure = directory / "Failure.json"
     write_private(failure, result)
     source_sha256 = result.get("source_sha256")
-    corpus = Path(output).resolve() / "Corpus.json"
+    corpus = Path(output if input_directory is None else input_directory).resolve() / "Corpus.json"
     if source_sha256 is None and corpus.is_file():
         captured = parse_metadata(read_file(corpus, 4 * 1024 * 1024))
         (asset,) = captured["assets"]
@@ -119,7 +119,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     result = parse_metadata(read_file(args.result, 4 * 1024 * 1024))
-    outcome = repair_failed_round_trip(Path(__file__).resolve().parents[3], args.output, result, args.plan)
+    outcome = repair_failed_round_trip(Path(__file__).resolve().parents[3], args.output, result, args.plan,
+                                      input_directory=args.result.resolve().parent)
     print(json.dumps(outcome, sort_keys=True))
     return 0 if outcome["status"] == "not_needed" else 2
 
