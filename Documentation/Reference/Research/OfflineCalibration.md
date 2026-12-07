@@ -112,3 +112,12 @@ Package-version inventory and source hashes do not establish native application 
 Review those conditions before using a local recommendation elsewhere.
 
 See [offline decoder calibration](../../Changes/Research/Supervisor/OfflineDecoderCalibration.md) and [Windows offline calibration](../../Changes/Research/Supervisor/WindowsOfflineCalibration.md).
+
+## Inspect a refused lease renewal
+
+A `lease_renewal_refused` supervisor event records the bounded controller refusal and renewal timing.
+The timing includes start, finish, elapsed seconds, previous lease expiry, and execution deadline.
+The process failure summary retains these fields within its existing report limit.
+Inspect them before classifying a stale lease as a transient timing failure.
+See the [diagnostic change](../../Changes/Ci/Diagnostics/CalibrationLeaseRefusalEvidence.md).
+The diagnostic does not change lease validity or establish that a failed sweep is repaired.

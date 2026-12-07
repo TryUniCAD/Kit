@@ -220,7 +220,19 @@ def ObserveMode(RootPath: FilePath, ModeName: str) -> dict[str, object]:
     )
     ClaimPath = SeedClaim(Invoke, RootPath)
     RefuseOutput(Invoke, RootPath, ClaimPath)
-    return FinishClaim(Invoke, RootPath, ClaimPath)
+    Finished = FinishClaim(Invoke, RootPath, ClaimPath)
+    if ModeName == "adapter":
+        Owner = getattr(Invoke, "__self__")
+        Renew = CastValue(
+            Callable[[FilePath], dict[str, object]], getattr(Owner, "RenewLease")
+        )
+        Refused = Renew(ClaimPath)
+        assert Refused["stale"] is True
+        assert "lease was replaced, revoked or finished" in str(
+            Refused["controller_refusal"]
+        )
+        assert len(str(Refused["controller_refusal"])) <= 512
+    return Finished
 
 
 # restrictive parent stdout must not turn a successful unicode controller operation into a lost acknowledgement
