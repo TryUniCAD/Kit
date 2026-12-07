@@ -93,3 +93,46 @@ def CheckNative(TmpPath: FilePath) -> None:
     assert Outcome.returncode != 0
     assert "complete native trial plan" in Outcome.stderr
     assert not (TmpPath / "ActiveCandidate.json").exists()
+
+
+# correction setup errors must preserve the real public round trip failure and its exit status
+def CheckFailure(TmpPath: FilePath) -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    SourcePath = TmpPath / "Invalid.SLDPRT"
+    PlanPath = TmpPath / "Stale.json"
+    _ = SourcePath.write_bytes(b"invalid native input")
+    _ = PlanPath.write_text(
+        DumpJson({"schema": 1, "base": "0" * 40, "repairs": []}), encoding="utf-8"
+    )
+    Outcome = RunProcess(
+        [
+            PythonExec,
+            "-I",
+            "-B",
+            str(RootPath / "re/automation/EncoderRoundTrip/Command.py"),
+            "--root",
+            str(RootPath),
+            "run",
+            "--application",
+            "solidworks",
+            "--source",
+            str(SourcePath),
+            "--output",
+            str(TmpPath / "RoundTrip"),
+            "--depth-mm",
+            "12.31",
+            "--codec-repair-plan",
+            str(PlanPath),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+    )
+    assert Outcome.returncode == 3, Outcome.stdout + Outcome.stderr
+    ReportValue = LoadJson(Outcome.stdout)
+    assert ReportValue["status"] == "incomplete"
+    assert ReportValue["source"]["status"] in {"rejected", "failed"}
+    assert ReportValue["codec_correction"]["status"] == "blocked"
+    assert "approved source revision" in ReportValue["codec_correction"]["error"]
+    assert (TmpPath / "RoundTrip" / "manifest.json").exists()
