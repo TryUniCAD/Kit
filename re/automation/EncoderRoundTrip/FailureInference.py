@@ -46,7 +46,14 @@ def infer_failure(root, directory, scope, feature, failure):
         (row,) = ledger.status(job)["jobs"]
     if row["state"] != "completed" or not row.get("receipt"):
         raise ValueError("deterministic failure inference did not complete its assessment")
-    finding, sources = evidence(store, job, row["receipt"])
+    try:
+        finding, sources = evidence(store, job, row["receipt"])
+    except ValueError as error:
+        write_private(directory / "Result.json", {"status": "blocked", "store": str(store), "job": job,
+                      "receipt": row["receipt"], "source_revision": revision, "scope": scope,
+                      "failure_sha256": hashlib.sha256(trigger).hexdigest(), "reason": str(error),
+                      "model_execution": False, "native_execution": False})
+        raise
     if finding["scope"] != scope or failure.read_bytes() != trigger:
         raise ValueError("inference scope or triggering failure changed during execution")
     outcome = {"status": "completed", "store": str(store), "job": job, "receipt": row["receipt"],

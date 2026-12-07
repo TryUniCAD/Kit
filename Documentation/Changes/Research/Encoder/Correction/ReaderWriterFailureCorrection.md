@@ -67,3 +67,8 @@ Unmapped scopes, missing pinned corpus objects, unsupported hypotheses and incom
 The supported routes currently cover the reviewed rectangle and blind-boss inference scopes.
 These routes analyze their pinned capture corpus. They do not automatically infer arbitrary new feature grammars from a failure message.
 Native candidate acceptance must still exercise the approved failed input family before activation.
+
+A live deterministic intake ran against the retained unresolved catalogue on 2026-12-07 at source `74570d6eec694bff862322d44a0fa62cd87a2171`.
+All nine P03 assessment/rescan jobs completed. Promotion refused the refuted signed-depth scalar hypothesis and missing independent holdouts.
+The [direction-owner gotcha](../../../../Gotchas/Research/Encoder/SignedDepthNeedsDirectionOwner.md) records the exact receipt and next evidence requirement.
+This is exercised refusal evidence, not completed writer correction or native acceptance.
