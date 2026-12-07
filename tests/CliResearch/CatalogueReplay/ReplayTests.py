@@ -10,17 +10,22 @@ from tests.Research.Inference.Authoring.Pipeline.RunPipeline import RunPipeline
 
 
 # the replay command must bind an unchanged native archive and refuse changed or unqualified inputs
-@CaseMark.parametrize("Fault", ("none", "bundle", "receipt", "catalogue", "routine"))
+@CaseMark.parametrize(
+    "Fault", ("none", "bundle", "receipt", "catalogue", "routine", "missing_mode")
+)
 def CheckReplay(TmpPath: FilePath, Fault: str) -> None:
     RootPath = ResearchRoot()
     CapturePath = TmpPath / "Capture"
     ReplayPath = TmpPath / "Replay"
     InputPath = CapturePath / "CatalogueResult.json"
+    FixtureMode = {"routine": "document_reopen", "missing_mode": "missing_mode"}.get(
+        Fault, "fresh_process"
+    )
     Setup = ReadJson(
         RunPipeline(
             RootPath / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py",
             CapturePath,
-            "document_reopen" if Fault == "routine" else "fresh_process",
+            FixtureMode,
         )
     )
     Original = InputPath.read_bytes()
@@ -45,6 +50,8 @@ def CheckReplay(TmpPath: FilePath, Fault: str) -> None:
     if Fault != "none":
         assert Result.returncode == 1, Result.stderr
         assert not ReplayPath.exists()
+        if Fault == "missing_mode":
+            assert "lacks independent fresh-process observations" in Result.stderr
         return
     assert Result.returncode == 2, Result.stderr
     AssertReceipt(ReplayPath, Digest, Setup["member"]["sha256"])

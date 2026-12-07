@@ -32,7 +32,7 @@ def capture(directory, mode, name, store):
     report = {
         "application": application,
         "case": case,
-        "verification_mode": mode,
+        "verification_mode": "fresh_process" if mode == "missing_mode" else mode,
         "archives": [original],
         "measurements": {"observations": {"reopened_files": {name: reopened}}},
     }
@@ -67,6 +67,8 @@ def capture(directory, mode, name, store):
             "bundle": {"sha256": bundle_pin, "size_bytes": len(bundle_raw)},
         },
     }
+    if mode == "missing_mode":
+        record["result"]["records"].pop("verification_mode")
     capture["result"] = store.put_record(record)
     capture["receipt"] = store.put_record({
         "receipt_version": 1, "outcome": "completed", "result_sha256": capture["result"],
