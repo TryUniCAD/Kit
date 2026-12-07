@@ -2086,3 +2086,13 @@ Conflict repair: jdharcourt, Codex `/root`, branch `fix/pr499-conflicts-20261205
 CI repair: current candidate changes three historical native source pins for equivalent finite-value comparisons, dictionary retrieval and short-circuit logic; CodeqlRepair.json retains exact before/after hashes. Native source0309 receipts remain historical, no new native acceptance is claimed, and current-head compiler/process checks, CodeQL, review and queue acceptance remain pending.
 Exit: clean exact source and four-case/host pins, meaningful composed process checks, zero old-case overlap, controlled typed edit/restore/fresh-reopen and independent moments, honest unresolved flags, current-revision CI and configured review. Discovery and portable conversion remain unfinished.
 [Composition entry](../../Changes/Research/Catalogue/ChamferQualificationComposition.md).
+
+### A08c-ChamferSemanticControls
+
+Owner: Codex /root/chamfer_semantics, branch codex/chamfer-semantic-controls
+Status: blocked capture extension; bounded eleven-slot preparation only, no native execution
+Scope: alternate-angle and chamfer-mode research controls for the demonstrated equal-distance projection mismatch
+Dependencies: A08c-ChamferQualification, reviewed compiler/native/readback/moment extensions and parent-coordinated exclusive desktop access
+Delivery: [PR #500](https://github.com/TryUniCAD/Kit/pull/500), stacked on PR #499; native preparation remains blocked
+Exit: executable reviewed cases, healthy retained controls, exact-source author/edit/restore/reopen receipts and loader-backed deterministic held-out comparison
+[Preparation and explicit gaps](../../../re/automation/Acceptance/ChamferSemanticControls/README.md); [change entry](../../Changes/Research/Catalogue/ChamferSemanticControlPreparation.md)
