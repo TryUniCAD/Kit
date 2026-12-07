@@ -3,6 +3,7 @@ import subprocess
 import sys
 import time
 
+from EncoderRoundTrip.DesktopRun.Handoff import next_runtime
 from EncoderRoundTrip.DesktopRun.Journal import action, digest, read, save
 
 
@@ -39,8 +40,14 @@ def run_batch(plan, directory, index):
     if correction.exists():
         status = 'blocked'
         reason = 'codec correction requires independent native acceptance'
+        try:
+            next_runtime(plan, output)
+            status, reason = 'repaired', 'original batch failed and a separate native candidate was accepted'
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as failure:
+            reason = str(failure)
     record = {'schema': 1, 'batch': index, 'plan_sha256': digest(directory / 'DesktopProgrammePlan.json'),
-              'status': status, 'reason': reason, 'exit_code': code, 'elapsed_seconds': round(time.monotonic() - started, 3),
+              'status': status, 'reason': reason, 'exit_code': code,
+              'runtime_root': plan['root'], 'runtime_revision': plan['revision'], 'elapsed_seconds': round(time.monotonic() - started, 3),
               'result_sha256': digest(result_path) if result_path.exists() else None,
               'log_sha256': digest(log), 'correction_sha256': digest(correction) if correction.exists() else None,
               'requested_action': action(directory)}

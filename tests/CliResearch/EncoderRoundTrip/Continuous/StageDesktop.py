@@ -12,6 +12,7 @@ def StageDesktop(TmpPath: Path) -> Path:
     for RelPath in (
         "DesktopProgramme.py",
         "DesktopRun/Journal.py",
+        "DesktopRun/Handoff.py",
         "DesktopRun/BatchRun.py",
     ):
         _ = copyfile(

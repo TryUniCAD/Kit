@@ -11,6 +11,7 @@ def MainWorker() -> int:
     Parser.add_argument("--contract-status", default="passed")
     Parser.add_argument("--contract-delay", type=float, default=0)
     Parser.add_argument("--contract-correction", action="store_true")
+    Parser.add_argument("--contract-accepted", action="store_true")
     Options, _ = Parser.parse_known_args()
     Options.output.mkdir()
     _ = (Options.output / "Started.json").write_text("{}", encoding="utf-8")
@@ -24,8 +25,16 @@ def MainWorker() -> int:
         _ = (RepairPath / "Result.json").write_text(
             dumps(
                 {
-                    "status": "awaiting_native_acceptance",
-                    "native_acceptance": "not_established",
+                    "status": (
+                        "completed"
+                        if Options.contract_accepted
+                        else "awaiting_native_acceptance"
+                    ),
+                    "native_acceptance": (
+                        "established"
+                        if Options.contract_accepted
+                        else "not_established"
+                    ),
                 }
             ),
             encoding="utf-8",

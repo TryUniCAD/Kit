@@ -9,6 +9,7 @@ import time
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 're' / 'automation'))
 
+from EncoderRoundTrip.DesktopRun.Handoff import runtime_for
 from EncoderRoundTrip.DesktopRun.BatchRun import recover, run_batch
 from EncoderRoundTrip.DesktopRun.Journal import action, check_pins, digest, hold, read, revision, save
 
@@ -20,7 +21,7 @@ def options(argv):
     parser.add_argument('--source', type=Path)
     parser.add_argument('--template', type=Path)
     parser.add_argument('--depth-mm', type=float, action='append')
-    parser.add_argument('--batches', type=int, help='total successful batch limit across resume')
+    parser.add_argument('--batches', type=int, help='total admitted batch limit across resume')
     parser.add_argument('--max-seconds', type=int, help='drain after this invocation duration without cancelling active native work')
     mode = parser.add_mutually_exclusive_group()
     for flag in ('resume', 'pause', 'stop', 'status'):
@@ -87,10 +88,11 @@ def execute(args, arguments):
         records = recover(directory)
         if (directory / 'DesktopProgrammeStop.json').exists():
             raise ValueError('stopped programme cannot be resumed')
-        if records and records[-1]['status'] != 'passed':
+        if records and records[-1]['status'] not in {'passed', 'repaired'}:
             return publish(directory, 'blocked', records, records[-1]['reason'])
         if args.resume:
             (directory / 'DesktopProgrammePause.json').unlink(missing_ok=True)
+        runtime = runtime_for(plan, directory, records)
         started = time.monotonic()
         while True:
             requested = action(directory)
@@ -100,12 +102,15 @@ def execute(args, arguments):
                 return publish(directory, 'completed', records)
             if plan['max_seconds'] is not None and time.monotonic() - started >= plan['max_seconds']:
                 return publish(directory, 'paused', records, 'invocation duration reached after draining active batch')
-            check_pins(plan)
+            check_pins(runtime)
+            save(directory / 'DesktopProgrammeRuntime.json', {'root': runtime['root'], 'revision': runtime['revision']})
             publish(directory, 'running', records)
-            record = run_batch(plan, directory, len(records) + 1)
+            record = run_batch(runtime, directory, len(records) + 1)
             records.append(record)
-            if record['status'] != 'passed':
+            if record['status'] not in {'passed', 'repaired'}:
                 return publish(directory, 'blocked', records, record['reason'])
+            if record['status'] == 'repaired':
+                runtime = runtime_for(plan, directory, records)
 
 
 def publish(directory, status, records, reason=None):

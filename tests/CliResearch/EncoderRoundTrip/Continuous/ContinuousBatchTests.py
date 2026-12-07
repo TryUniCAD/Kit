@@ -60,7 +60,12 @@ def CheckRepeated(TmpPath: Path) -> None:
 
 # transport success cannot hide failed batches or an offline correction awaiting native measurement
 @mark.parametrize(
-    "BatchArgs", (("--contract-status", "failed"), ("--contract-correction",))
+    "BatchArgs",
+    (
+        ("--contract-status", "failed"),
+        ("--contract-correction",),
+        ("--contract-correction", "--contract-accepted"),
+    ),
 )
 def CheckBlockers(TmpPath: Path, BatchArgs: tuple[str, ...]) -> None:
     Checkout = StageDesktop(TmpPath)
