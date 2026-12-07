@@ -17,11 +17,21 @@ Missing or ambiguous names and scalar mismatches remain unresolved findings.
 Each source permits at most 4,096 comparison witnesses; larger comparisons fail explicitly.
 
 Fresh-process observations require the selected accepted case's `native_verified` flag and matching recorded verification mode.
-Same-process document reopens remain observations without independent source qualification.
+New standalone captures record the verification mode returned by the native verifier in the accepted case.
+Earlier accepted cases without a recorded mode and same-process document reopens remain observations without independent source qualification.
 Body count, volume, centre of mass and bounds remain source measurements.
 The design-only reader's body placeholders do not establish matching measured geometry.
 All native-only records, missing definitions and other unproven acceptance requirements remain unresolved.
 `portable_complete` remains `false`; `native_acceptance` remains `not_established`.
+
+## Saved plan compatibility
+
+New SOLIDWORKS plans record native evidence version 1 and bind the report to
+each decode job. Plans saved before that field was introduced retain their
+original decoder job identifiers and input bindings on resubmission.
+
+The [queue compatibility finding](../../../../Gotchas/Research/Authoring/Catalogue/SavedPlanReportBindingVersion.md)
+records the failed candidate and the unchanged report-equality verification.
 
 ## Offline replay
 
@@ -41,10 +51,11 @@ This command does not change the original controller or qualify a converted outp
 
 ## Verification
 
-Eleven process cases exercise the actual decoder worker with retained native input.
-They cover observation attachment, wrong case, source digest, missing observations, duplicate cases, oversized reports, structural limits, artifact mismatch and conflicting verification mode.
-Two additional cases retain ambiguous names and contradictory primary depths as unresolved findings.
-The contract fixture explicitly has no independent native qualification.
+The process coverage exercises the actual decoder worker with retained native input.
+It covers observation attachment, wrong case, source digest, missing observations, duplicate cases, oversized reports, structural limits, artifact mismatch and conflicting verification mode.
+Additional cases retain ambiguous names and contradictory primary depths as unresolved findings.
+Both offline decoder invocations passed for a missing accepted mode and a matching recorded fresh-process mode. The former retained the independent inventory gap.
+These fixtures exercise qualification logic without measuring native acceptance.
 Actual capture replay results are recorded in the [research evidence](../../../../../re/solidworks/CatalogueEvidence/Findings.md).
 Remote PR CI, configured review and merge-group acceptance remain separate requirements.
 
