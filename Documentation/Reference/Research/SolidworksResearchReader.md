@@ -175,3 +175,12 @@ Rendered usability and full language conformance remain unverified.
 Unresolved equation and inch-dimension markers block public and direct interchange writes even after the source format is relabeled. See [retained semantic markers](../../Changes/Research/Qualification/ReidentifiedWriteMarkers.md).
 
 The bounded positive offset-plane refinement uses a dedicated live definition and the actual source-owned distance rather than a parameter-name heuristic. It reconciles the complete inverse transform in source metres before converting the world frame to millimetres. See [live offset-plane source intent](../../Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md) for the measured domain, native-principal producer limitation and pending qualification. Unsupported source branches retain native custody; writers refuse the dedicated definition.
+
+### Absent chamfer termination metadata
+
+The reader omits an inapplicable `end_condition` attribute when a chamfer has no termination code.
+It retains raw null termination metadata, required termination gaps in other families and every actual unsupported code.
+The [bounded repair](../../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records real SDK/archive controls.
+This removes a manufactured diagnostic and establishes no new chamfer semantics, native writing or conversion acceptance.
+
+The [simple-hole diagnostic](../../Changes/Research/Readers/Holes/SimpleHoleDecoderCensus.md) records unchanged twenty-archive evidence. Duplicate D1 inch dimensions, through-all fields and high-precision metric circle binding remain unresolved; the diagnostic changes no production rule.

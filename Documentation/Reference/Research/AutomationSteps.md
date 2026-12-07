@@ -2096,3 +2096,15 @@ Dependencies: A08c-ChamferQualification, reviewed compiler/native/readback/momen
 Delivery: [PR #500](https://github.com/TryUniCAD/Kit/pull/500), stacked on PR #499; native preparation remains blocked
 Exit: executable reviewed cases, healthy retained controls, exact-source author/edit/restore/reopen receipts and loader-backed deterministic held-out comparison
 [Preparation and explicit gaps](../../../re/automation/Acceptance/ChamferSemanticControls/README.md); [change entry](../../Changes/Research/Catalogue/ChamferSemanticControlPreparation.md)
+
+## A08-SimpleHoleDecoder
+
+Owner: Stephen316; Codex /root/resume_cache on `codex/simple-hole-decoder`.
+Status: bounded diagnostic passed; decoder fixes remain unproven and publication gates active.
+Scope: group preserved simple-hole unresolved findings without native recapture or ambiguity relaxation.
+Dependencies: approved PR497 `fef053f7d7ff3f09fb457c9d734ae4b937fe6042`, immutable retest source `ed83013c87bf275976ed322ebdebd0b246dad37e`, PR498 native qualification and existing artifact/SDK pipeline.
+Delivery: [PR505](https://github.com/TryUniCAD/Kit/pull/505).
+Exit: revision-bound grouped census and deterministic reproduction, explicit missing loader capability, unchanged original receipts and unresolved status, current-head CI and configured approval. Decoder ownership and portable semantics remain unfinished.
+Evidence: 20 authenticated archives reproduce original neutral hashes and complete comparisons in 27.897s; 1,266 unresolved occurrences retained, no native jobs.
+[Diagnostic entry](../../Changes/Research/Readers/Holes/SimpleHoleDecoderCensus.md).
+Related pending-circle receipt census: one verified case/five archives retains 275 unresolved occurrences, with no inch ambiguity marker and no new SDK replay or native recapture.

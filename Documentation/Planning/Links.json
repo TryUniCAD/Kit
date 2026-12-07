@@ -2887,6 +2887,25 @@
       "Blocker": "Publication gates pending; all broader semantics and portable acceptance remain unresolved",
       "Verification": "38 real archives:16 metadata repairs/22 identical controls; shared suite1passed63.57s; three original stores unchanged; no native jobs",
       "Evidence": "re/acceptance/CatalogueDecoderRootCauses/SharedSuiteProof.json"
+    },
+    {
+      "Id": "A08-SimpleHoleDecoder",
+      "Name": "Investigate preserved simple-hole decoder findings",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/resume_cache",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08-DecoderRootCauses"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/simple-hole-decoder",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/505",
+      "Exit": "Grouped source-bound diagnostic, original hashes and unresolved status preserved, current-head CI/configured approval; production fixes require structural proof",
+      "Blocker": "Native scalar ownership and termination grammar unproven; REA analysis engines/client registration unavailable",
+      "Verification": "20 public SDK double reads unchanged in27.897s;1266unresolved findings retained,0native jobs",
+      "Evidence": "re/acceptance/SimpleHoleDecoder/ProcessProof.json"
     }
   ],
   "Dependencies": {
