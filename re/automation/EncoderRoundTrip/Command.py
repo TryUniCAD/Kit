@@ -121,9 +121,15 @@ def main(argv=None):
             if repair_plan is not None:
                 from EncoderRoundTrip.CodecCorrection import repair_failed_round_trip
 
-                result["codec_correction"] = repair_failed_round_trip(
-                    ROOT, args.output, result, repair_plan
-                )
+                try:
+                    result["codec_correction"] = repair_failed_round_trip(
+                        ROOT, args.output, result, repair_plan
+                    )
+                except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
+                    result["codec_correction"] = {
+                        "status": "blocked", "native_acceptance": "not_established",
+                        "error": str(error)[:2048], "error_type": type(error).__name__,
+                    }
         print(json.dumps(result, sort_keys=True, allow_nan=False))
         return 3 if result["status"] in {"incomplete", "failed"} else 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:

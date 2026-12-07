@@ -43,6 +43,8 @@ def authorize(root, plan):
 
 
 def acceptance(directory, revision, count):
+    if type(count) is not int or not 2 <= count <= 16:
+        raise ValueError("native acceptance requires two to sixteen planned trials")
     report = parse_metadata(read_file(directory / "BatchResult.json", 4 * 1024 * 1024))
     trials = report.get("trials", [])
     if (report.get("status") != "passed" or report.get("error") or report.get("requested_trials") != count
