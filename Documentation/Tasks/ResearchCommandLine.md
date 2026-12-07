@@ -640,3 +640,5 @@ A completed retry does not remove the failed attempt or qualify unresolved decod
 Parallel native workers share `open-attempts.jsonl` within their capture.
 The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
 Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
+
+For repeated source/template reader-writer batches, use the [durable desktop controller](../Changes/Research/Encoder/Desktop/ContinuousReaderWriterBatches.md). It retains separate finite batch results, draining controls and sealed resume evidence. Catalogue continuation remains a separate command.
