@@ -7,27 +7,13 @@
       "status": "passed",
       "lifetimes": [
         {
-          "attached": 1796611031.9546542,
-          "attempt": 2,
-          "ended": 1796611032.0609567,
-          "exit_code": 1,
-          "exit_observed": true,
-          "exit_wait_budget_seconds": 90,
-          "exit_wait_seconds": 0.0009860000136541203,
-          "exit_wait_timeouts": 0,
-          "forced_stop": true,
-          "operation": "edit",
-          "pid": 26292,
-          "started": 1796611031.7345955
-        },
-        {
-          "attached": 1796611028.4409456,
+          "attached": 1796611322.0843048,
           "attempt": 1,
-          "ended": 1796611028.5549133,
+          "ended": 1796611322.2042606,
           "exit_code": -1073740940,
           "exit_observed": true,
           "exit_wait_budget_seconds": 90,
-          "exit_wait_seconds": 0.011749500001315027,
+          "exit_wait_seconds": 0.013474600011250004,
           "exit_wait_timeouts": 0,
           "native_exit_code": -1073740940,
           "native_retry_backoff": {
@@ -35,8 +21,8 @@
             "reason": "owned_native_heap_failure"
           },
           "operation": "edit",
-          "pid": 25896,
-          "started": 1796611028.2186747,
+          "pid": 21432,
+          "started": 1796611321.9623425,
           "timed_out": false,
           "unexpected_native_exit": true,
           "worker_exit_code": 1,
@@ -45,6 +31,20 @@
             "retryable": false,
             "type": "AttributeError"
           }
+        },
+        {
+          "attached": 1796611325.488339,
+          "attempt": 2,
+          "ended": 1796611325.595164,
+          "exit_code": 1,
+          "exit_observed": true,
+          "exit_wait_budget_seconds": 90,
+          "exit_wait_seconds": 0.0008513000066159293,
+          "exit_wait_timeouts": 0,
+          "forced_stop": true,
+          "operation": "edit",
+          "pid": 18352,
+          "started": 1796611325.3692095
         }
       ]
     },
@@ -53,13 +53,13 @@
       "status": "retry_exhausted",
       "lifetimes": [
         {
-          "attached": 1796611036.0021608,
+          "attached": 1796611329.73751,
           "attempt": 2,
-          "ended": 1796611036.1142251,
+          "ended": 1796611329.8503168,
           "exit_code": -1073740940,
           "exit_observed": true,
           "exit_wait_budget_seconds": 90,
-          "exit_wait_seconds": 0.009849299996858463,
+          "exit_wait_seconds": 0.010181299992837012,
           "exit_wait_timeouts": 0,
           "native_exit_code": -1073740940,
           "native_retry_backoff": {
@@ -67,8 +67,8 @@
             "reason": "owned_native_heap_failure"
           },
           "operation": "edit",
-          "pid": 35468,
-          "started": 1796611035.882808,
+          "pid": 12404,
+          "started": 1796611329.6181967,
           "timed_out": false,
           "unexpected_native_exit": true,
           "worker_exit_code": 1,
@@ -79,13 +79,13 @@
           }
         },
         {
-          "attached": 1796611032.2879643,
+          "attached": 1796611325.8454185,
           "attempt": 1,
-          "ended": 1796611032.3988686,
+          "ended": 1796611325.9611638,
           "exit_code": -1073740940,
           "exit_observed": true,
           "exit_wait_budget_seconds": 90,
-          "exit_wait_seconds": 0.008996799995657057,
+          "exit_wait_seconds": 0.013094999987515621,
           "exit_wait_timeouts": 0,
           "native_exit_code": -1073740940,
           "native_retry_backoff": {
@@ -93,8 +93,8 @@
             "reason": "owned_native_heap_failure"
           },
           "operation": "edit",
-          "pid": 30372,
-          "started": 1796611032.1678033,
+          "pid": 25572,
+          "started": 1796611325.7277343,
           "timed_out": false,
           "unexpected_native_exit": true,
           "worker_exit_code": 1,
@@ -111,18 +111,18 @@
       "status": "blocked",
       "lifetimes": [
         {
-          "attached": 1796611036.3934608,
+          "attached": 1796611330.2203147,
           "attempt": 1,
-          "ended": 1796611036.4966419,
+          "ended": 1796611330.3232923,
           "exit_code": 1,
           "exit_observed": true,
           "exit_wait_budget_seconds": 90,
-          "exit_wait_seconds": 0.0008230999956140295,
+          "exit_wait_seconds": 0.000789099998655729,
           "exit_wait_timeouts": 0,
           "forced_stop": true,
           "operation": "edit",
-          "pid": 23008,
-          "started": 1796611036.2745862,
+          "pid": 36368,
+          "started": 1796611330.001298,
           "timed_out": false,
           "worker_exit_code": 1,
           "worker_failure": {
@@ -138,17 +138,17 @@
       "status": "blocked",
       "lifetimes": [
         {
-          "attached": 1796611036.8393347,
+          "attached": 1796611330.6702392,
           "attempt": 1,
-          "ended": 1796611036.9553974,
+          "ended": 1796611330.7898107,
           "exit_code": -1073740940,
           "exit_observed": true,
           "exit_wait_budget_seconds": 90,
-          "exit_wait_seconds": 0.010072999997646548,
+          "exit_wait_seconds": 0.013445999997202307,
           "exit_wait_timeouts": 0,
           "operation": "edit",
-          "pid": 22088,
-          "started": 1796611036.6159172,
+          "pid": 26812,
+          "started": 1796611330.451542,
           "timed_out": false,
           "worker_exit_code": 1,
           "worker_failure": {

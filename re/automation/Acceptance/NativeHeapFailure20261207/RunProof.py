@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 import subprocess
 import sys
@@ -63,8 +64,11 @@ for name, modes, expected in [("retry", ["heap", "success"], "passed"), ("exhaus
     directory = out / name
     directory.mkdir()
     client = PeerSession(directory, modes)
+    payload = b"owned process protocol input; not a CAD document"
+    pin = hashlib.sha256(payload).hexdigest()
+    request = {"operation": "edit", "items": [{"source": "Part0000Source.SLDPRT", "source_sha256": pin, "role": "candidate", "configuration": None}]}
     try:
-        folder, result = client.run({"operation": "edit"})
+        folder, result = client.run(request, inputs=(payload,))
         assert expected == "passed" and result["peer_protocol"] is True
         status = "passed"
     except DesktopGroupFailure as error:
@@ -75,7 +79,8 @@ for name, modes, expected in [("retry", ["heap", "success"], "passed"), ("exhaus
         status = "blocked"
     lifetimes = [json.loads(p.read_text()) for p in directory.glob("session-*/Lifetime.json")]
     assert len(lifetimes) == len(modes)
-    assert len({r["pid"] for r in lifetimes}) == len(modes)
+    assert len({(r["pid"], r["started"]) for r in lifetimes}) == len(modes)
+    assert all(hashlib.sha256(p.read_bytes()).hexdigest() == pin for p in directory.glob("session-*/Part0000Source.SLDPRT"))
     assert all(r["exit_observed"] is True for r in lifetimes)
     if name in {"retry", "exhaust"}:
         assert all(r["native_retry_backoff"]["reason"] == "owned_native_heap_failure" for r in lifetimes if not r.get("forced_stop"))
