@@ -36,16 +36,19 @@ def revision():
 
 def snapshot(tree, base, *, research=False):
     with TemporaryFile() as buffer:
-        paths = ["src", "Cli"]
-        if research:
-            paths.extend(("re/automation/EncoderRoundTrip/Solidworks.py", "re/tooling/sw2026/PreparePlainPartEvidence.py"))
-        git(ROOT, "archive", base, "--", *paths, stdout=buffer)
+        git(ROOT, "archive", base, "--", "src", "Cli", stdout=buffer)
         buffer.seek(0)
         with tarfile.open(fileobj=buffer) as archive:
             for member in archive:
                 if not (member.isreg() or member.isdir()):
                     raise ValueError("codec snapshot must contain only regular source files")
                 archive.extract(member, tree, filter="data")
+    if research:
+        for path in ("re/automation/EncoderRoundTrip/Solidworks.py", "re/tooling/sw2026/PreparePlainPartEvidence.py"):
+            data = git(ROOT, "cat-file", "blob", f"{base}:{path}", stdout=subprocess.PIPE).stdout
+            target = tree / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
     tree.chmod(0o755)
 
 
