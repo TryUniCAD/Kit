@@ -30,7 +30,8 @@ def run_cli(args, env=None):
 
 
 def candidate_writer(source, target):
-    root = Path(os.environ.get("KIT_CODEC_CANDIDATE_ROOT", str(Path(__file__).resolve().parents[3])))
+    configured = os.environ.get("KIT_CODEC_CANDIDATE_ROOT")
+    root = Path(configured) if configured is not None else Path(__file__).resolve().parents[3]
     sys.path[:0] = [str(root / "re"), str(root / "re/automation")]
     from convert import open_document
     from EncoderRoundTrip.Solidworks import generate_candidate
