@@ -104,7 +104,36 @@
     475,
     476,
     477,
-    478
+    478,
+    481,
+    482,
+    484,
+    485,
+    486,
+    497,
+    499,
+    500,
+    504,
+    505,
+    507,
+    508,
+    510,
+    511,
+    513,
+    515,
+    516,
+    518,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    531,
+    532,
+    533,
+    534,
+    535
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -115,18 +144,6 @@
         "decode": {
           "Status": "active",
           "Evidence": "re/automation/Acceptance/MoveBodyDecode/EvidenceGroups.json",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:extrude:midplane-extrude",
-      "TaskId": "A04-MidplaneTermination",
-      "Boundary": "Code 6 and symmetry only; broader ownership unchanged",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a04-midplanetermination-established-midplane-projection",
           "Revision": ""
         }
       }
@@ -1171,6 +1188,18 @@
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A08-Retry",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:extrude:midplane-extrude",
+      "TaskId": "A04-MidplaneTermination",
+      "Boundary": "Code 6 and symmetry only; broader ownership unchanged",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a04-midplanetermination-established-midplane-projection",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

@@ -51,6 +51,7 @@ def RunRecovery(RootPath: FilePath) -> None:
             ("shutdown-always-rpc", KBatch),
             ("shutdown", KBatch),
             ("hung", KBatch),
+            ("batch-unsafe", KBatch),
             ("batch-contract", KBatch),
             ("batch-unclassified", KBatch),
             ("ok", KBatch),
@@ -59,8 +60,8 @@ def RunRecovery(RootPath: FilePath) -> None:
     Harness.SubmitJobs(JobList)
     Events = Harness.RunIdle(IdleSeconds=4)
     Summary = JsonCodec.loads(JsonCodec.dumps(Events[-1]))["summary"]
-    assert Summary["finished"] == {"completed": 6, "rejected": 4, "retry": 10}, Events
-    for JobName in ("batch-contract", "batch-unclassified"):
+    assert Summary["finished"] == {"completed": 6, "rejected": 5, "retry": 10}, Events
+    for JobName in ("batch-unsafe", "batch-contract", "batch-unclassified"):
         Rejected = Harness.ReadJob(JobName)
         assert Rejected["state"] == "rejected" and Rejected["attempts"] == 1, Rejected
     for JobName in ("rpc", "shutdown", "hung", "ok", "runner-rpc", "shutdown-rpc"):

@@ -76,6 +76,8 @@ def RunCapture() -> int:
     Input = ReadInput(SessionPath, Packet["inputs"]["case"])
     assert Input == b"capture inputs"
     JobInfo = Packet["job"]
+    if JobInfo["options"]["mode"] == "batch-unsafe":
+        return 75
     if JobInfo["options"]["mode"] == "batch-contract":
         return 74
     if JobInfo["options"]["mode"] == "batch-unclassified":

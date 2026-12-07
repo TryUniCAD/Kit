@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4343" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4739" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="4343" fill="#faf9f6"/>
+<rect width="1200" height="4739" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V4343" stroke="#dedbd5"/>
+<path d="M610.0 80V4739" stroke="#dedbd5"/>
 <text x="680.0" y="70">Tier 1</text>
-<path d="M680.0 80V4343" stroke="#dedbd5"/>
+<path d="M680.0 80V4739" stroke="#dedbd5"/>
 <text x="750.0" y="70">Tier 2</text>
-<path d="M750.0 80V4343" stroke="#dedbd5"/>
+<path d="M750.0 80V4739" stroke="#dedbd5"/>
 <text x="820.0" y="70">Tier 3</text>
-<path d="M820.0 80V4343" stroke="#dedbd5"/>
+<path d="M820.0 80V4739" stroke="#dedbd5"/>
 <text x="890.0" y="70">Tier 4</text>
-<path d="M890.0 80V4343" stroke="#dedbd5"/>
+<path d="M890.0 80V4739" stroke="#dedbd5"/>
 <text x="960.0" y="70">Tier 5</text>
-<path d="M960.0 80V4343" stroke="#dedbd5"/>
+<path d="M960.0 80V4739" stroke="#dedbd5"/>
 <text x="1030.0" y="70">Tier 6</text>
-<path d="M1030.0 80V4343" stroke="#dedbd5"/>
+<path d="M1030.0 80V4739" stroke="#dedbd5"/>
 <text x="1100.0" y="70">Tier 7</text>
-<path d="M1100.0 80V4343" stroke="#dedbd5"/>
+<path d="M1100.0 80V4739" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="62.0" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -260,16 +260,16 @@
 <rect x="750.0" y="2897" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewRuntimeScannerIntegration: Production isolation flags preserve direct MCP source/coverage mounts and model validation; real container and source delivery process checks pass; current-head configured approval, all PR CI and native queue acceptance pass</title></rect>
 <text x="16" y="2944">ReaderWriterSwarmDelivery · Coordinate complete reader and writer implement…</text>
 <text x="16" y="2958" fill="#66615b" font-size="10">active · Codex original session</text>
-<rect x="610.0" y="2933" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReaderWriterSwarmDelivery: Every assigned increment has source-owner and generative implementation, revision-bound process and native acceptance, current PR approval and applicable CI; full parent CAD requirements remain explicit</title></rect>
+<rect x="610.0" y="2933" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReaderWriterSwarmDelivery: Original exit and evidence remain in Details</title></rect>
 <text x="16" y="2980">SwarmSolidworksClosure · Implement SOLIDWORKS reader and writer semantic cl…</text>
 <text x="16" y="2994" fill="#66615b" font-size="10">active · Codex SOLIDWORKS worker</text>
-<rect x="1030.0" y="2969" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmSolidworksClosure: Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance</title></rect>
+<rect x="1030.0" y="2969" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmSolidworksClosure: Original exit and evidence remain in Details</title></rect>
 <text x="16" y="3016">SwarmFusionClosure · Implement Fusion reader and writer semantic closure</text>
 <text x="16" y="3030" fill="#66615b" font-size="10">active · Codex Fusion worker</text>
 <rect x="1030.0" y="3005" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmFusionClosure: Selected portable-reader and source-free writer increments pass complete semantic preservation, SDK/CLI compatibility and measured editable-native acceptance</title></rect>
 <text x="16" y="3052">SwarmSharedClosure · Implement shared conversion and independent native ver…</text>
 <text x="16" y="3066" fill="#66615b" font-size="10">active · Codex shared worker</text>
-<rect x="1100.0" y="3041" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmSharedClosure: Shared correspondence and SDK/CLI publication pass real-process checks; each claimed native result binds exact candidates and healthy control/edit/restore/rebuild/save/reopen evidence</title></rect>
+<rect x="1100.0" y="3041" width="62.0" height="22" rx="2" fill="#9b773f"><title>SwarmSharedClosure: Original exit and evidence remain in Details</title></rect>
 <text x="16" y="3088">A16-DecodedReadWrite20261127 · Decoded SOLIDWORKS and Fusion SDK/CLI read w…</text>
 <text x="16" y="3102" fill="#66615b" font-size="10">active · Codex root</text>
 <rect x="1100.0" y="3077" width="62.0" height="22" rx="2" fill="#9b773f"><title>A16-DecodedReadWrite20261127: Every evidenced decoded family has complete semantic reads and donor free generative writes through SDK and CLI with independent target acceptance; full writing and native acceptance remain unfinished</title></rect>
@@ -362,17 +362,50 @@
 <rect x="820.0" y="4121" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCampaignFusionBuilders: Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit</title></rect>
 <text x="16" y="4168">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and pl…</text>
 <text x="16" y="4182" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="820.0" y="4157" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCampaignReferenceBuilders: Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit</title></rect>
-<text x="16" y="4204">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
-<text x="16" y="4218" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="4193" width="62.0" height="22" rx="2" fill="#9b773f"><title>PR491ConflictRepair: Reconstructed planning and current-head CI and configured review preserve the bounded recipe classification; all native requirements remain separate</title></rect>
-<text x="16" y="4240">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
-<text x="16" y="4254" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="890.0" y="4229" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksDesktopReaderWriterBatch: Matched timings, edit receipts and owned exits</title></rect>
-<text x="16" y="4276">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<rect x="820.0" y="4157" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCampaignReferenceBuilders: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4204">A08-NativePendingContention · Retain pending native work during sqlite cont…</text>
+<text x="16" y="4218" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="610.0" y="4193" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-NativePendingContention: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4240">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
+<text x="16" y="4254" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="680.0" y="4229" width="62.0" height="22" rx="2" fill="#9b773f"><title>PR491ConflictRepair: Reconstructed planning and current-head CI and configured review preserve the bounded recipe classification; all native requirements remain separate</title></rect>
+<text x="16" y="4276">PR472ConflictRepair · Integrate selected extrusion dimension with current main</text>
 <text x="16" y="4290" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="4265" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingPrCodeql: Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification</title></rect>
-<text x="16" y="4312">A08c-MoveBody · Move</text>
-<text x="16" y="4326" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="610.0" y="4301" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
+<rect x="750.0" y="4265" width="62.0" height="22" rx="2" fill="#9b773f"><title>PR472ConflictRepair: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4312">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
+<text x="16" y="4326" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="890.0" y="4301" width="62.0" height="22" rx="2" fill="#9b773f"><title>SolidWorksDesktopReaderWriterBatch: Matched timings, edit receipts and owned exits</title></rect>
+<text x="16" y="4348">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<text x="16" y="4362" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="680.0" y="4337" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingPrCodeql: Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification</title></rect>
+<text x="16" y="4384">A08c-MoveBody · Move</text>
+<text x="16" y="4398" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="610.0" y="4373" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
+<text x="16" y="4420">A10-CatalogueGapReplay · Group SOLIDWORKS reader gaps for Codex and offline…</text>
+<text x="16" y="4434" fill="#66615b" font-size="10">active · Codex</text>
+<rect x="1030.0" y="4409" width="62.0" height="22" rx="2" fill="#9b773f"><title>A10-CatalogueGapReplay: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4456">A04-MidplaneTermination · Preserve midplane reader intent</text>
+<text x="16" y="4470" fill="#66615b" font-size="10">checking · Codex</text>
+<rect x="750.0" y="4445" width="62.0" height="22" rx="2" fill="#9b773f"><title>A04-MidplaneTermination: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4492">A08-ProgrammeRecoveryComposition · Integrate checkpoint-safe programme reco…</text>
+<text x="16" y="4506" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="750.0" y="4481" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-ProgrammeRecoveryComposition: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4528">A08-FinalProgrammeCandidate · Compose final explicitly rooted programme run…</text>
+<text x="16" y="4542" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="820.0" y="4517" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-FinalProgrammeCandidate: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4564">A08-CATALOGUE-FAILURE-CACHE · Cache unresolved catalogue stages and batch s…</text>
+<text x="16" y="4578" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="750.0" y="4553" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-CATALOGUE-FAILURE-CACHE: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4600">A08-DecoderRootCauses · Repair fabricated chamfer termination metadata</text>
+<text x="16" y="4614" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="890.0" y="4589" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-DecoderRootCauses: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4636">A08-SimpleHoleDecoder · Investigate preserved simple-hole decoder findings</text>
+<text x="16" y="4650" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="960.0" y="4625" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-SimpleHoleDecoder: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4672">A08c-MoveBodyDecode · Recover exact rounded metric move coordinate binding</text>
+<text x="16" y="4686" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="610.0" y="4661" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBodyDecode: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4708">A08-RemainingResearch · Consolidate remaining SOLIDWORKS research deliveries</text>
+<text x="16" y="4722" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="680.0" y="4697" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-RemainingResearch: Verified source inclusion and supersession; combined CI and review remain required</title></rect>
 </g></svg>

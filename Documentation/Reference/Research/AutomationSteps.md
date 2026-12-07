@@ -1767,7 +1767,6 @@ Delivery is [PR #523](https://github.com/TryUniCAD/Kit/pull/523), stacked on the
 Exit requires process-boundary failure and recovery evidence, hosted CI and configured review, and a matched native comparison with owned exits.
 The [reliability change](../../Changes/Research/Encoder/Desktop/DesktopTrialFailurePrevention.md) records the current boundaries and evidence.
 
-
 ### A08c-CatalogueGroupRecovery
 
 Owner: Codex catalogue recovery agent, branch `codex/catalogue-group-recovery`. Status: complete for this bounded leaf. Scope: bounded per-group/per-phase infrastructure retry, failed-output retention and hash-bound verifier recapture. Dependencies: PR 474 at `367e5f2000cc506ac3871aab7e569337c2f74e9e`, its desktop ownership/admission controls, and the parent-owned exclusive native oracle. Delivery: [PR 475](https://github.com/TryUniCAD/Kit/pull/475), stacked on PR 474. Exit evidence: implementation `6981e73ec2060905b4ee0ec480a4dc477ece97a4`, seven passing real-process scenarios in 8.21 seconds, eleven canonical CD6 native revalidations including the actual RPC-recovered group with all 486 original files unchanged, and twelve CD7 native-verified publications at combined source `afe218a4acfb8d41648e53cae29eb596457fc7af`. Head `650c1bc76882811d55642bcf7a36bb57b6b061ad` passed PR CI and received the configured app's current-head [APPROVED review](https://github.com/TryUniCAD/Kit/pull/475#pullrequestreview-6198105574) with a successful native report and no findings. The [change entry](../../Changes/Research/Supervisor/Catalogue/CatalogueGroupRecovery.md) binds source and receipt hashes. CD6 remains stopped with zero programme-accepted cases; all twelve CD7 decodes remain unresolved. Wider decoding, conversion, optimal-throughput work and merge-queue acceptance remain open; the documentation-only completion record retains current-head delivery gates.
@@ -2023,7 +2022,6 @@ Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #53
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
 
-
 ### A08-ProgrammeRecoveryComposition
 
 Owner: Codex failure-cache integration worker on `codex/programme-cache-delivery`.
@@ -2147,7 +2145,6 @@ Delivery is [PR #532](https://github.com/TryUniCAD/Kit/pull/532). PR #524 retain
 Exit requires process regression evidence, current-head CI and configured review, followed by separate native acceptance before candidate deployment.
 The [change record](../../Changes/Research/Encoder/Correction/ReaderWriterFailureCorrection.md) records the current verification limits.
 
-
 The same A08d correction owner and PR #532 add the bounded single-format native carrier assessment, reusing PR #534's unchanged retained research files. Dependencies are the two existing traced loader descriptors and the complete native discovery graph. Exit additionally requires a durable assessment receipt, independently measured held-out codec qualification and separate native acceptance. It is not a new layout guess or a cross-format P01 receipt.
 
 A08d saved-carrier correction now has a durable actual-failure assessment and generated patch at base `2a0aff194d1b6332d410282c24038788c91d0244`: baseline 0/7, candidate 7/7 independently measured held-out contracts. The prepared candidate `b3718b7166beae44dce5a1cdd518ce6df2d9e557` additionally passes 184 complete offline native snapshot comparisons. Scope and owner remain PR #532; separate native acceptance, current CI/review and controller handoff qualification remain open. No already repaired live programme base is substituted.
@@ -2169,3 +2166,7 @@ Owner: Codex on `codex/saved-edit-typed-intent`. Scope: independently edited sav
 Owner: Codex on `codex/native-crash-retry`. Scope: confirmed unforced owned native heap exit with the witnessed COM Name failure, deferred until cleanup and retried within the existing budget. Dependencies: native attachment identity, observed process exit, existing attempt ledger/backoff and full healthy-control acceptance. Delivery PR: [#535](https://github.com/TryUniCAD/Kit/pull/535). Exit: real process-boundary retry/refusal/exhaustion evidence, fresh native verification, current CI and configured review. The original batch 5 remains failed; no codec rejection or repaired measurement is claimed.
 
 A08-OwnedNativeHeapRetry also prepares explicit per-native-phase disk admission for the blocked restart. The reserve is opt-in and fails before launching on invalid configuration, same-drive temporary storage or insufficient free space. The native smoke proposal remains unexecuted and requires fresh automatic approval; neither the prior rejection nor acceptance gates are bypassed. See [disk reserve](../../Changes/Research/Encoder/Desktop/NativePhaseDiskReserve.md).
+
+## A08-RemainingResearch
+
+Owner Stephen316 / Codex /root, branch codex/remaining-research-consolidation, active. Scope: consolidate the 26 pinned remaining SOLIDWORKS research deliveries, preserving all accepted main behavior, original evidence and existing feature owners. Dependencies: merged lifecycle #529, merged builders #530 and the exact source pins in [the source union](../../../re/automation/Acceptance/RemainingResearch/SourceUnion.md). Exit: verified source inclusion, one published replacement and verified supersession closures; combined current-head CI and configured review remain required. Native, semantic, writer and portable qualification are not completed by supersession. The prior task claims remain historical source/evidence records; this task owns only integration and closure. Live project sync is blocked by missing project scope and automatic rejection of the broader credential request; no remote project update succeeded. [Change entry](../../Changes/Research/Integration/RemainingResearchUnion.md).
