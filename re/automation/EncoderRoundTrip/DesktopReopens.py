@@ -5,13 +5,15 @@ from dataclasses import dataclass
 import hashlib
 from itertools import count
 from pathlib import Path
+from threading import Event
 
 from EncoderRoundTrip.DesktopComparisons import ComparisonInputRejected, ComparisonQueue, observation_key
 from EncoderRoundTrip.DesktopSession import DesktopGroupFailure
+from EncoderRoundTrip.NativeAdmission import MAX_VERIFIER_BURST
 from NativeAcceptance.DesktopCaseRejected import DesktopCaseRejected
 from NativeAcceptance.DesktopProcessIdentity import OwnedDesktopProcesses, confirmed_lifetime
 from NativeAcceptance.Records import FileHash
-from NativeAcceptance.VerifyBatch import CheckMeasurement, DesktopLoadClean, ResolveDesktopSample
+from NativeAcceptance.VerifyBatch import CheckMeasurement, DesktopIdentity, DesktopLoadClean, ResolveDesktopSample
 
 
 def group_observations(session, operation, requests, inputs):
@@ -121,11 +123,10 @@ class TrialReopens:
 
 
 def verification_groups(
-    stack, initial, reopen, samples, workers, reopen_size, editor_size, comparisons, schedule, on_trial_reopened,
+    stack, initial, reopen, samples, workers, reopen_size, editor_size, comparisons, schedule, on_trial_reopened, capacity=None,
 ):
-    editor_pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
+    pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers))
     pipelined = schedule == "staggered" and workers > 1
-    reopen_pool = stack.enter_context(ThreadPoolExecutor(max_workers=workers)) if pipelined else editor_pool
     pending = dict(enumerate(samples))
     ready_editors = deque()
     ready = TrialReopens(samples, reopen_size, on_trial_reopened)
@@ -139,6 +140,14 @@ def verification_groups(
     processes = OwnedDesktopProcesses()
     group_ids = count()
     phased_ordered = False
+    verifier_burst = 0
+    cancelled = Event()
+
+    def run_group(action, group):
+        if capacity is None:
+            return action(group)
+        with capacity.cancel_on(cancelled):
+            return action(group)
 
     try:
         while pending or ready_editors or ready.ready or editing or reopening:
@@ -156,22 +165,27 @@ def verification_groups(
                     ready.editor_finished(idx)
                     continue
                 ready_editors.append(idx)
-            while ready_editors and len(editing) < workers:
-                if pending and editing and len(ready_editors) < editor_size:
-                    break
-                group = [ready_editors.popleft() for _ in range(min(editor_size, len(ready_editors)))]
-                editing[editor_pool.submit(initial, group)] = group, next(group_ids)
-            editors_remaining = bool(pending or ready_editors or editing)
-            if pipelined or not editors_remaining:
-                if not pipelined and not phased_ordered:
+            while len(editing) + len(reopening) < workers:
+                editor_ready = bool(ready_editors) and not (
+                    pending and editing and len(ready_editors) < editor_size
+                )
+                editors_remaining = bool(pending or ready_editors or editing)
+                if not pipelined and not editors_remaining and not phased_ordered:
                     ready.order_by_trial()
                     phased_ordered = True
-                while ready.ready and len(reopening) < workers:
-                    if pipelined and editors_remaining and reopening and ready.ready_files < reopen_size:
-                        break
+                verifier_ready = bool(ready.ready) and (pipelined or not editors_remaining)
+                if verifier_ready and pipelined and editors_remaining and reopening and ready.ready_files < reopen_size:
+                    verifier_ready = False
+                if verifier_ready and (not editor_ready or verifier_burst < MAX_VERIFIER_BURST):
                     group = ready.take_group()
-                    reopening[reopen_pool.submit(reopen, group)] = group, next(group_ids)
-
+                    reopening[pool.submit(run_group, reopen, group)] = group, next(group_ids)
+                    verifier_burst = verifier_burst + 1 if editor_ready else 0
+                elif editor_ready:
+                    group = [ready_editors.popleft() for _ in range(min(editor_size, len(ready_editors)))]
+                    editing[pool.submit(run_group, initial, group)] = group, next(group_ids)
+                    verifier_burst = 0
+                else:
+                    break
             done, _ = wait(
                 {*editing, *reopening, *waiting_sources}, timeout=1 if comparisons is not None else None,
                 return_when=FIRST_COMPLETED,
@@ -188,7 +202,10 @@ def verification_groups(
                         continue
                     for idx, pair in zip(indexes, observations, strict=True):
                         folder, record = pair
-                        processes.register("editor", group_id, record)
+                        new_lifetime = record["nonce"] not in processes.by_nonce
+                        life = processes.register("editor", group_id, record)
+                        if new_lifetime and capacity is not None:
+                            capacity.note_native_lifetime(life.get("operation", "edit"), life)
                         initial_by_index[idx] = pair
                         if record.get("status") != "measured" or record.get("load_errors"):
                             ready.editor_finished(idx)
@@ -206,7 +223,10 @@ def verification_groups(
                         reopen_failures.update({(edit.case_index, edit.edit_index): failure for edit in group})
                         continue
                     for idx, edit_index, folder, record in observations:
-                        processes.register("reopen", group_id, record)
+                        new_lifetime = record["nonce"] not in processes.by_nonce
+                        life = processes.register("reopen", group_id, record)
+                        if new_lifetime and capacity is not None:
+                            capacity.note_native_lifetime("reopen", life)
                         reopened[idx, edit_index] = folder, record
                         ready.reopen_finished(idx, edit_index, record)
                         if comparisons is not None and record.get("status") == "measured" and not record.get("load_errors"):
@@ -214,6 +234,8 @@ def verification_groups(
             if comparisons is not None:
                 comparisons.advance()
     finally:
+        if capacity is not None and (editing or reopening):
+            capacity.cancel_admissions(cancelled)
         for future in (*editing, *reopening):
             future.cancel()
     return initial_by_index, reopened, preparation_failures, editor_failures, reopen_failures
@@ -228,7 +250,7 @@ def reject_group(failure, stage):
 
 def prepare_reopens(
     session, samples, workers, reopen_group_size, editor_group_size=1, comparison_workers=1, *,
-    comparison_capacity=None, schedule="phased", on_trial_reopened=None,
+    comparison_capacity=None, schedule="phased", on_trial_reopened=None, on_native_complete=None,
 ):
     if schedule not in ("staggered", "phased"):
         raise ValueError("native verification schedule must be staggered or phased")
@@ -273,6 +295,12 @@ def prepare_reopens(
                         "solidworks", None, inputs[0], ".SLDPRT", "candidate", requests[0]["configuration"]
                     )
                 )
+            request = requests[0]
+            if (
+                result["source_sha256"] != request["source_sha256"]
+                or result.get("requested_configuration", request["configuration"]) != request["configuration"]
+            ):
+                raise ValueError("native editor returned a different case identity")
             return [(folder, {**result, "editor_source": "source.SLDPRT", "editor_session": result["nonce"]})]
         return [
             (folder, {**result, "editor_session": result["nonce"], "editor_source": result["group_source"]})
@@ -317,7 +345,27 @@ def prepare_reopens(
         initial_by_index, reopened, preparation_failures, editor_failures, reopen_failures = verification_groups(
             stack, initial, reopen, samples,
             workers, reopen_group_size, editor_group_size, comparisons, schedule, on_trial_reopened,
+            getattr(session, "capacity", None),
         )
+        if (
+            on_native_complete is not None
+            and samples
+            and not (preparation_failures or editor_failures or reopen_failures)
+            and len(initial_by_index) == len(samples)
+            and all(record.get("edits") for _, record in initial_by_index.values())
+            and all(record.get("status") == "measured" and not record.get("load_errors") for _, record in reopened.values())
+            and set(reopened) == {
+                (index, edit_index)
+                for index, (_, record) in initial_by_index.items()
+                for edit_index in range(len(record["edits"]))
+            }
+        ):
+            for index, (_, observed) in initial_by_index.items():
+                sample = samples[index]
+                DesktopIdentity(observed, sample["sha256"], sample.get("configuration"), ("measure", "edit"))
+            for (index, _), (_, observed) in reopened.items():
+                DesktopIdentity(observed, observed["source_sha256"], samples[index].get("configuration"), ("reopen",))
+            on_native_complete()
         comparison_results = comparisons.finish() if comparisons is not None else None
 
     def for_case(idx):

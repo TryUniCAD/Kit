@@ -1,15 +1,17 @@
 from concurrent.futures import Future, ThreadPoolExecutor
-from contextlib import closing
+from contextlib import closing, nullcontext
 import hashlib
 import json
 import math
 from statistics import median
+from threading import Event
 from pathlib import Path, PureWindowsPath
 import subprocess
 import sys
 import time
 
 from ApplicationWorkers.SolidWorksAvailability import HoldMutex, IsSolidWorksRunning, OracleMutex
+from EncoderRoundTrip.CampaignOfflinePool import CampaignOfflinePool
 from EncoderRoundTrip.DesktopSession import DesktopSession
 from EncoderRoundTrip.DesktopReopens import prepare_reopens
 from EncoderRoundTrip.Artifacts import write_artifact
@@ -146,7 +148,7 @@ def finalization_evidence(trials, report, wave):
     return observations, controls
 
 
-def complete_trial(trial, wave, observations, controls, indexes, points, original):
+def complete_trial(trial, wave, observations, controls, indexes, points, original, *, offline_pool=None):
     from ObserveEncoderRoundTrip import expected_profile
 
     written = trial["generated"]
@@ -210,11 +212,11 @@ def complete_trial(trial, wave, observations, controls, indexes, points, origina
                     "controls": controls,
                 },
             )
-        attach_desktop_receipts(directory)
+        attach_desktop_receipts(directory, offline_pool=offline_pool)
     return passed
 
 
-def finalize_trials(trials, report, wave, points, original, *, began, verify_seconds, eligible, workers):
+def finalize_trials(trials, report, wave, points, original, *, began, verify_seconds, eligible, workers, offline_pool=None):
     observations, controls = finalization_evidence(trials, report, wave) if eligible else ({}, {})
 
     def finalize(item):
@@ -233,7 +235,8 @@ def finalize_trials(trials, report, wave, points, original, *, began, verify_sec
                         for case in cases
                     )
                     if passed:
-                        passed = complete_trial(trial, wave, observations, controls, indexes, points, original)
+                        passed = complete_trial(trial, wave, observations, controls, indexes, points, original,
+                                                offline_pool=offline_pool)
                     outcome["status"] = "passed" if passed else "failed"
             except ReceiptReplayError as error:
                 outcome = {"status": "failed", "receipt_failure": str(error)}
@@ -305,6 +308,7 @@ def ready_sample(output, path, digest):
 
 def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, schedule, *, required_build=None):
     preparation = {}
+    stop_event = Event()
 
     def measure_stock(*args, **kwargs):
         with closing(session.measure(*args, **kwargs)) as measured:
@@ -319,7 +323,7 @@ def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, sch
             root, "solidworks", samples, wave / "NativeVerification.json",
             local_only=True, local_measure=session.measure if required_build is None else measure_stock,
             prepare_cases=case_preparation,
-            partial_desktop_cases=True,
+            partial_desktop_cases=True, overlap_closing_control=True,
         )
         return report, started, time.monotonic()
 
@@ -379,7 +383,7 @@ def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, sch
                 for index, trial_paths in enumerate(paths):
                     publish(index, trial_paths, None)
             else:
-                _, timings = prepare(prepare_streamed, on_trial=publish)
+                _, timings = prepare(prepare_streamed, on_trial=publish, stop_event=stop_event)
             if any(not futures[0].done() for futures in readiness):
                 raise error
             preparation["timings"] = timings
@@ -393,15 +397,22 @@ def verify_wave(root, output, wave, session, trials, prepare, prepare_cases, sch
             preparation["ended"] = time.monotonic()
             preparation["ended_epoch"] = time.time()
 
-    def streamed_cases(inputs):
+    def streamed_cases(inputs, *, on_native_complete=None):
         # VerifyBatch starts this callback only after its healthy before control.
         with ThreadPoolExecutor(max_workers=1, thread_name_prefix="desktop-preparation") as pool:
             job = pool.submit(producer)
-            if schedule == "wave":
+            try:
+                if schedule == "wave":
+                    job.result()
+                case_measures = prepare_cases(inputs, on_native_complete=on_native_complete)
                 job.result()
-            case_measures = prepare_cases(inputs)
-            job.result()
-            return case_measures
+                return case_measures
+            except BaseException:
+                if session.capacity is not None:
+                    session.capacity.cancel_admissions(stop_event)
+                else:
+                    stop_event.set()
+                raise
 
     report, started, ended = run_verification(samples, streamed_cases)
     overlap = max(
@@ -562,8 +573,14 @@ def run_batch(
         if record_recovery:
             summary["record_recovery"] = True
         WriteJson(output / "BatchResult.json", summary)
+        offline_pool = (
+            CampaignOfflinePool(root, source, writer_snapshot,
+                                writer_workers=min(writer_workers, batch_size),
+                                replay_workers=min(comparison_workers, batch_size))
+            if writer_snapshot is not None else nullcontext()
+        )
         try:
-            with capacity, session, SolidworksReadClient(root, manifest=output / "Corpus.json") as reader:
+            with capacity, session, SolidworksReadClient(root, manifest=output / "Corpus.json") as reader, offline_pool as offline:
                 cached_source = SourceDecodeCache(reader, source, rel) if source_cache_mode == "on" else None
                 for offset in range(0, len(depths), batch_size):
                     wave = output / f"Batch{offset//batch_size+1:03}"
@@ -597,7 +614,7 @@ def run_batch(
                         return run_preparation(
                             root, source, rel, reader, trials, items, template, session, builder_width,
                             author_group_size, capacity.offline_width(len(trials), writer_workers), wave,
-                            source_cache=cached_source, writer_snapshot=writer_snapshot, **kwargs,
+                            source_cache=cached_source, writer_snapshot=writer_snapshot, offline_pool=offline, **kwargs,
                         )
 
                     provisional = {}
@@ -613,7 +630,7 @@ def run_batch(
                         WriteJson(Path(trial["output"]) / "NativeReopensProvisional.json", record)
                         provisional[trial["trial"]] = record
 
-                    def prepare_cases(inputs):
+                    def prepare_cases(inputs, *, on_native_complete=None):
                         return prepare_reopens(
                             session,
                             inputs,
@@ -623,7 +640,7 @@ def run_batch(
                             comparison_workers,
                             comparison_capacity=lambda ready: capacity.offline_width(ready, comparison_workers),
                             schedule=native_schedule,
-                            on_trial_reopened=trial_reopened,
+                            on_trial_reopened=trial_reopened, on_native_complete=on_native_complete,
                         )
 
                     ledger = (
@@ -664,10 +681,12 @@ def run_batch(
                         for case in report["cases"]
                     )
                     finalization_workers = capacity.offline_width(len(trials), comparison_workers) if eligible else 1
+                    if offline is not None:
+                        offline.check_epoch()
                     outcomes = finalize_trials(
                         trials, report, wave,
                         points, original, began=began, verify_seconds=verify_s,
-                        eligible=eligible, workers=finalization_workers,
+                        eligible=eligible, workers=finalization_workers, offline_pool=offline,
                     )
                     for outcome in outcomes:
                         outcome["campaign_elapsed_seconds"] = began - start + outcome["total_seconds"]
@@ -687,9 +706,14 @@ def run_batch(
                         }
                     )
                     WriteJson(output / "BatchResult.json", summary)
+                if offline is not None:
+                    offline.check_epoch()
             summary["status"] = (
                 "passed" if all(t["status"] == "passed" for t in summary["trials"]) else "failed"
             )
+        except KeyboardInterrupt:
+            summary.update(status="failed", error="desktop campaign interrupted before completion")
+            raise
         except Exception as error:
             summary.update(status="failed", error=str(error))
             raise
@@ -697,5 +721,7 @@ def run_batch(
             summary["elapsed_seconds"] = time.monotonic() - start
             summary["timing_summary"] = campaign_timings(summary)
             summary["capacity"] = capacity.summary
+            if writer_snapshot is not None:
+                summary["offline_pipeline"] = offline_pool.telemetry()
             WriteJson(output / "BatchResult.json", summary)
     return summary

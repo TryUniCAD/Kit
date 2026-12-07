@@ -339,6 +339,7 @@ For optional CPU/RAM-admitted catalogue groups and overlapping fresh verificatio
 A resumed desktop capture can reuse already verified groups from an earlier worker attempt. Keep `NativeCheckpoints` and the referenced `NativeAttempts` folders together. See [catalogue group checkpoints](../Changes/Research/Supervisor/Catalogue/Checkpoints/CatalogueGroupCheckpoints.md).
 
 A resumed desktop capture can reuse already verified groups from an earlier worker attempt. Keep `NativeCheckpoints` and the referenced `NativeAttempts` folders together. See [catalogue group checkpoints](../Changes/Research/Supervisor/Catalogue/CatalogueGroupCheckpoints.md).
+Fresh desktop catalogue batches qualify a repeated builder cohort's canary before admitting its other cases. Inspect the cohort circuit and retained phase lifetime when a canary fails. See [desktop trial failure prevention](../Changes/Research/Encoder/Desktop/DesktopTrialFailurePrevention.md).
 See [continuous SOLIDWORKS capture](../Changes/Research/Supervisor/Catalogue/ContinuousSolidWorksSession.md) for lifecycle and evidence limits.
 Startup and part opens retry up to three times.
 Inspect the startup receipts, open-attempt log and separate [capture stage timings](../Changes/Research/Supervisor/Catalogue/SolidWorksOpenRetriesAndTiming.md) when a run is slow or cannot open.
