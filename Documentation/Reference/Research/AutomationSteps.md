@@ -1912,3 +1912,5 @@ The [change record](../../Changes/Research/Encoder/Correction/ReaderWriterFailur
 
 
 The same A08d correction owner and PR #532 add the bounded single-format native carrier assessment, reusing PR #534's unchanged retained research files. Dependencies are the two existing traced loader descriptors and the complete native discovery graph. Exit additionally requires a durable assessment receipt, independently measured held-out codec qualification and separate native acceptance. It is not a new layout guess or a cross-format P01 receipt.
+
+A08d saved-carrier correction now has a durable actual-failure assessment and generated patch at base `2a0aff194d1b6332d410282c24038788c91d0244`: baseline 0/7, candidate 7/7 independently measured held-out contracts. The prepared candidate `b3718b7166beae44dce5a1cdd518ce6df2d9e557` additionally passes 184 complete offline native snapshot comparisons. Scope and owner remain PR #532; separate native acceptance, current CI/review and controller handoff qualification remain open. No already repaired live programme base is substituted.

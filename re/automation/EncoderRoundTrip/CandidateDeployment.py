@@ -33,6 +33,13 @@ def authorize(root, plan):
         raise ValueError("deployment source must be tracked and template must be an absolute installed file")
     if digest(source) != plan["source_sha256"] or digest(template) != plan["template_sha256"]:
         raise ValueError("deployment source or installed template differs from authorization")
+    manifest_path = source.with_name("manifest.json")
+    manifest_relative = manifest_path.relative_to(root).as_posix()
+    if not git(root, "ls-tree", "HEAD", "--", manifest_relative):
+        raise ValueError("deployment source requires its tracked writer manifest")
+    manifest = parse_metadata(read_file(manifest_path, 16 * 1024 * 1024))
+    if manifest.get("application") != "solidworks" or manifest.get("candidate_sha256", {}).get(source.stem) != plan["source_sha256"]:
+        raise ValueError("deployment source differs from its pinned writer manifest")
     depths = plan["depths_mm"]
     if not isinstance(depths, list) or not 2 <= len(depths) <= 16 or len(set(depths)) != len(depths):
         raise ValueError("deployment requires two to sixteen distinct native trials")
@@ -97,7 +104,7 @@ def deploy_candidate(root, directory, state, plan):
         if digest(patch) != repair["sha256"]:
             raise ValueError("candidate patch differs from offline qualification")
         patches.append(patch.resolve())
-    runtime = ["src", "Cli", "re/automation", "re/tooling", "pyproject.toml", "uv.lock", plan["source"]]
+    runtime = ["src", "Cli", "re/automation", "re/tooling", "pyproject.toml", "uv.lock", plan["source"], Path(plan["source"]).with_name("manifest.json").as_posix()]
     changed = set()
     for patch in patches:
         for row in git(root, "apply", "--numstat", str(patch)).splitlines():
