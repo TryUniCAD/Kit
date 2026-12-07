@@ -116,6 +116,10 @@ def deploy_candidate(root, directory, state, plan):
     inventory = git(root, "ls-tree", "-r", "-l", state["base"], "--", *runtime)
     required = sum(int(row.split("\t", 1)[0].split()[-1]) for row in inventory.splitlines()
                    if row.split("\t", 1)[0].split()[-1].isdigit())
+    study = git(root, "ls-tree", "-r", "-l", state["base"], "--", "re/Fusion/Study")
+    required += sum(int(row.split("\t", 1)[0].split()[-1]) for row in study.splitlines()
+                    if row.endswith(".py") and row.split("\t", 1)[0].split()[-1].isdigit())
+    runtime.extend(("re/Fusion/Study/*.py", "re/Fusion/Study/**/*.py"))
     if shutil.disk_usage(Path.home()).free < required + 64 * 1024 * 1024:
         raise ValueError("insufficient disk space for the sparse candidate runtime and reserve")
     git(root, "worktree", "add", "--no-checkout", "-b", branch, str(checkout), state["base"])

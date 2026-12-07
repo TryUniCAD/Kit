@@ -11,3 +11,5 @@ The discovery probe consumed the real failed overnight batch's save, reached 319
 Candidate deployment also retains and validates the source sibling writer manifest in its sparse closure. Desktop import, exact cold regeneration and native snapshot comparison passed on the prepared clean candidate; this is preflight, not a native application run.
 
 The native-layout worker explicitly pins SDK imports to its own checkout and refuses a preloaded external SDK. Earlier discovery receipts used the interpreter's installed SDK path and remain historical; actual container candidate qualification separately exported and tested the pinned checkout. Current assessment receipts must use the corrected worker.
+
+Sparse candidate runtimes also retain the tracked Fusion Study Python helpers, including nested helpers, because the shared inference route registry imports those decoders before selecting a SOLIDWORKS-only route. The size preflight counts the selected Python files, while unrelated study assets remain excluded. This follows the existing [planner import gotcha](../../../../Gotchas/Git/SparseResearchPlannerImports.md).
