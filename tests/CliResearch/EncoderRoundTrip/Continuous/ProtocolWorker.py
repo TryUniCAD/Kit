@@ -1,0 +1,37 @@
+from argparse import ArgumentParser
+from json import dumps
+from pathlib import Path
+from time import sleep
+
+
+# controller coverage needs a real child process without launching a licensed application
+def MainWorker() -> int:
+    Parser = ArgumentParser()
+    Parser.add_argument("--output", type=Path, required=True)
+    Parser.add_argument("--contract-status", default="passed")
+    Parser.add_argument("--contract-delay", type=float, default=0)
+    Parser.add_argument("--contract-correction", action="store_true")
+    Options, _ = Parser.parse_known_args()
+    Options.output.mkdir()
+    _ = (Options.output / "Started.json").write_text("{}", encoding="utf-8")
+    sleep(Options.contract_delay)
+    _ = (Options.output / "BatchResult.json").write_text(
+        dumps({"status": Options.contract_status}), encoding="utf-8"
+    )
+    if Options.contract_correction:
+        RepairPath = Options.output / "CodecCorrection"
+        RepairPath.mkdir()
+        _ = (RepairPath / "Result.json").write_text(
+            dumps(
+                {
+                    "status": "awaiting_native_acceptance",
+                    "native_acceptance": "not_established",
+                }
+            ),
+            encoding="utf-8",
+        )
+    return 0 if Options.contract_status == "passed" else 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(MainWorker())
