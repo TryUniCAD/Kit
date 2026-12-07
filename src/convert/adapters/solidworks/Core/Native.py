@@ -23,6 +23,7 @@ from convert.adapters.solidworks.Core.NativeOperand import (
 from convert.adapters.solidworks.Core.Dimensions.BindCounts import BindCounts
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
+from convert.adapters.solidworks.Core.Dimensions.Move.ReadMoveDims import ReadMoveDims
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar as NativeScalar
 from convert.adapters.solidworks.Core.NativeDimension import (
     NativeDimension as NativeDimension,
@@ -1502,6 +1503,15 @@ def BuildNativeList(
                 for ItemValue in Semantic(Feature.kind, tuple(Feature.dimensions))
             )
         )
+        Dimensions = ReadMoveDims(
+            Dimensions,
+            Owned,
+            Display,
+            ResolvedStream,
+            Feature.kind.casefold() in KMoveBodyFeatureTypes
+            and Record is not None
+            and Record.name == Feature.name,
+        )
         if (
             Feature.kind == "Sketch"
             and Record
@@ -1966,7 +1976,7 @@ def ParseDimension(NameValue: str, TextValue: str) -> NativeDimension:
             if TextValue.lstrip().startswith("R")
             else (
                 "angle"
-                if "°" in TextValue or "deg" in TextValue.casefold()
+                if "Â°" in TextValue or "deg" in TextValue.casefold()
                 else "length"
             )
         )
