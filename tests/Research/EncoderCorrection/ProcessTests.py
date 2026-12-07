@@ -136,3 +136,41 @@ def CheckFailure(TmpPath: FilePath) -> None:
     assert ReportValue["codec_correction"]["status"] == "blocked"
     assert "approved source revision" in ReportValue["codec_correction"]["error"]
     assert (TmpPath / "RoundTrip" / "manifest.json").exists()
+
+
+# native schema evidence must traverse the actual supervisor and durable inference receipt gate
+def CheckCarriers(TmpPath: FilePath) -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    Outcome = RunProcess(
+        [
+            PythonExec,
+            "-B",
+            str(RootPath / "re/automation/EncoderRoundTrip/FailureInference.py"),
+            "--failure",
+            str(
+                RootPath
+                / "re/automation/Acceptance/ReaderWriterCorrection20261207/SavedEditFailure.json"
+            ),
+            "--feature",
+            "solidworks:saved-carrier-dispatch",
+            "--scope",
+            "solidworks-saved-carrier-dispatch",
+            "--directory",
+            str(TmpPath / "Inference"),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=180,
+        check=False,
+    )
+    ReportValue = LoadJson((TmpPath / "Inference" / "Result.json").read_text())
+    assert ReportValue["status"] in {"completed", "blocked"}, (
+        Outcome.stdout + Outcome.stderr
+    )
+    assert ReportValue["model_execution"] is False
+    assert ReportValue["native_execution"] is False
+    if ReportValue["status"] == "completed":
+        assert Outcome.returncode == 0, Outcome.stderr
+        assert ReportValue["scope"] == "solidworks-saved-carrier-dispatch"
+    else:
+        assert "no unresolved fully traced carrier dispatch" in ReportValue["reason"]

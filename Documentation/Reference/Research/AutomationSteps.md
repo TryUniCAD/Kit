@@ -1910,3 +1910,5 @@ Delivery is [PR #532](https://github.com/TryUniCAD/Kit/pull/532). PR #524 retain
 Exit requires process regression evidence, current-head CI and configured review, followed by separate native acceptance before candidate deployment.
 The [change record](../../Changes/Research/Encoder/Correction/ReaderWriterFailureCorrection.md) records the current verification limits.
 
+
+The same A08d correction owner and PR #532 add the bounded single-format native carrier assessment, reusing PR #534's unchanged retained research files. Dependencies are the two existing traced loader descriptors and the complete native discovery graph. Exit additionally requires a durable assessment receipt, independently measured held-out codec qualification and separate native acceptance. It is not a new layout guess or a cross-format P01 receipt.

@@ -685,3 +685,5 @@ kit research --root CHECKOUT encoder-round-trip repair-failure --result FAILED_R
 
 The inference route runs deterministic workers against its reviewed pinned corpus.
 Its receipt does not establish a new writer rule or replace independent held-out measurements.
+
+The reader-writer inference feature `solidworks:saved-carrier-dispatch` selects scope `solidworks-saved-carrier-dispatch` and the existing loader-traced current-partition carriers. It uses a separate `inference.native-layout` receipt, starts no CAD process, and refuses already mapped/no-op dispatch. See [the assessment contract](../Changes/Research/Encoder/Correction/NativeCarrierFailureAssessment.md).

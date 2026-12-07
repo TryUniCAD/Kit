@@ -1,0 +1,9 @@
+# Native saved carrier failure assessment
+
+The reader-writer correction pipeline now supports a deterministic, single-format `inference.native-layout` assessment for `solidworks:saved-carrier-dispatch`. It reads only the retained discovery save, its pinned capture manifest and the two existing loader descriptor receipts. The worker checks exact declaration fields, the complete transmit terminator, unique live world and object identities, every resolved pointer and the traced pointer-class roster. It does not start CAD or a model.
+
+Use `encoder-round-trip infer-failure --failure ABSOLUTE_FAILED_RESULT --feature solidworks:saved-carrier-dispatch --scope solidworks-saved-carrier-dispatch --output UNUSED_DIRECTORY` through the existing research command. A repair plan can select the same `inference_feature`. The ordinary ledger, supervisor and current receipt gate remain mandatory. Seven independent saved files stay outside discovery for the subsequent codec contract. The corpus bytes are identical to PR #534's retained capture; this PR does not include that production reader repair.
+
+A supported assessment reports only the bounded missing dispatch for the two already traced carriers. It does not infer a new wire layout or establish portable semantics. Already mapped, partially mapped, unknown, truncated, ambiguous or incorrectly typed graphs cannot qualify a proposal. Independently measured held-out contracts and later full native acceptance remain required before deployment.
+
+The discovery probe consumed the real failed overnight batch's save, reached 319 records and resolved 1,250 pointers, including 21 records each of classes 133 and 141. This is diagnostic evidence; a clean-revision durable ledger run and automatic correction qualification are pending. CI and configured review are externally blocked while repository Actions is disabled.
