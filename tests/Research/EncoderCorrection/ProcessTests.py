@@ -10,8 +10,8 @@ def CheckStale(TmpPath: FilePath) -> None:
     RootPath = FilePath(__file__).resolve().parents[3]
     ResultPath = TmpPath / "Failure.json"
     PlanPath = TmpPath / "Plan.json"
-    ResultPath.write_text(DumpJson({"status": "failed"}), encoding="utf-8")
-    PlanPath.write_text(
+    _ = ResultPath.write_text(DumpJson({"status": "failed"}), encoding="utf-8")
+    _ = PlanPath.write_text(
         DumpJson({"schema": 1, "base": "0" * 40, "repairs": []}), encoding="utf-8"
     )
     Outcome = RunProcess(
@@ -41,7 +41,7 @@ def CheckStale(TmpPath: FilePath) -> None:
 def CheckSuccess(TmpPath: FilePath) -> None:
     RootPath = FilePath(__file__).resolve().parents[3]
     ResultPath = TmpPath / "Success.json"
-    ResultPath.write_text(DumpJson({"status": "passed"}), encoding="utf-8")
+    _ = ResultPath.write_text(DumpJson({"status": "passed"}), encoding="utf-8")
     Outcome = RunProcess(
         [
             PythonExec,
@@ -63,3 +63,33 @@ def CheckSuccess(TmpPath: FilePath) -> None:
     assert Outcome.returncode == 0, Outcome.stdout + Outcome.stderr
     assert LoadJson(Outcome.stdout) == {"status": "not_needed"}
     assert not (TmpPath / "Correction").exists()
+
+
+# a failed native batch cannot activate any candidate through the deployment evidence gate
+def CheckNative(TmpPath: FilePath) -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    _ = (TmpPath / "BatchResult.json").write_text(
+        DumpJson({"status": "failed", "requested_trials": 2, "trials": []}),
+        encoding="utf-8",
+    )
+    Outcome = RunProcess(
+        [
+            PythonExec,
+            "-I",
+            "-B",
+            str(RootPath / "re/automation/EncoderRoundTrip/CandidateDeployment.py"),
+            "--check-native",
+            str(TmpPath),
+            "--revision",
+            "0" * 40,
+            "--trials",
+            "2",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert Outcome.returncode != 0
+    assert "complete native trial plan" in Outcome.stderr
+    assert not (TmpPath / "ActiveCandidate.json").exists()

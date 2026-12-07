@@ -17,7 +17,7 @@ def repair_failed_round_trip(root, output, result, plan_path):
         return {"status": "not_needed"}
     raw = read_file(plan_path, 128 * 1024)
     plan = parse_metadata(raw)
-    if not isinstance(plan, dict) or set(plan) != {"schema", "base", "repairs"} or plan["schema"] != 1:
+    if not isinstance(plan, dict) or set(plan) - {"deployment"} != {"schema", "base", "repairs"} or plan["schema"] != 1:
         raise ValueError("invalid round trip correction plan")
     if plan["base"] != revision():
         raise ValueError("round trip correction requires the approved source revision")
@@ -80,9 +80,22 @@ def repair_failed_round_trip(root, output, result, plan_path):
     state["status"] = "awaiting_native_acceptance" if all(
         item["status"] == "offline_candidate" for item in state["repairs"]
     ) else "blocked"
+    if state["status"] == "awaiting_native_acceptance" and "deployment" in plan:
+        from EncoderRoundTrip.CandidateDeployment import deploy_candidate
+
+        try:
+            deployment = deploy_candidate(root, directory, state, plan["deployment"])
+            state["deployment"] = deployment
+            if deployment["status"] == "accepted":
+                state["status"] = "completed"
+                state["native_acceptance"] = "established"
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
+            state["status"] = "blocked"
+            state["deployment_error"] = str(error)[:2048]
     write_private(directory / "Result.json", state)
     return {"status": state["status"], "report": str(directory / "Result.json"),
-            "native_acceptance": "not_established"}
+            "native_acceptance": state["native_acceptance"],
+            "deployment": state.get("deployment")}
 
 
 def main():

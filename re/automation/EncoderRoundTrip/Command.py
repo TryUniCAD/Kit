@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -112,7 +113,7 @@ def main(argv=None):
                 {"dimension": "depth", "value_mm": args.depth_mm},
                 native_locator_directory=args.native_locator_directory,
             )
-        if args.command in {"run", "solidworks-batch"}:
+        if args.command in {"run", "solidworks-batch"} and os.environ.get("KIT_CODEC_CORRECTION_ACTIVE") != "1":
             repair_plan = args.codec_repair_plan
             if repair_plan is None:
                 standing = Path.home() / ".kit/desktop/ReaderWriterRepair.json"

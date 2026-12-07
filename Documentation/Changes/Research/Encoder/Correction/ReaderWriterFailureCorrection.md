@@ -15,8 +15,8 @@ The failed result supplies diagnostic context only. It cannot replace independen
 
 Results live in `OUTPUT/CodecCorrection/Result.json` beside the generated patches and pinned request copies.
 A blocked correction keeps its reason. Successful offline qualification records `awaiting_native_acceptance`.
-The original failed batch remains failed. The dispatcher does not apply its patch or claim native acceptance.
-Native application measurement and ordinary PR review remain required before deployment.
+The original failed batch remains failed. Without an authorized deployment plan, the dispatcher retains its patch and awaits native acceptance.
+Native application measurement gates candidate activation. Ordinary PR review remains required before repository integration.
 
 For saved results, run `python re/automation/EncoderRoundTrip/CodecCorrection.py --result RESULT --plan PLAN --output OUTPUT`.
 Use output outside the checkout. Retained correction directories cannot be overwritten.
@@ -27,3 +27,30 @@ Source inspection confirms dispatch from both ordinary round trips and desktop b
 No model requests, CAD runs, offline qualification, or production acceptance were executed during implementation.
 Process regression coverage exercises the saved-result command and rejects unapproved source revisions before model execution.
 The repository formatter excludes the research tree by configuration.
+
+## Isolated candidate deployment
+
+The correction plan can include `deployment` with these fields:
+
+- `source`: a tracked relative source path
+- `source_sha256`: its approved digest
+- `template`: an absolute installed SOLIDWORKS template path
+- `template_sha256`: its approved digest
+- `depths_mm`: two to sixteen distinct positive trial depths
+- `native_ready`: explicit permission to use the available native oracle
+
+All offline corrections must pass before preparation. Patches retain their qualified digests.
+Preparation creates a separate `codex/reader-writer-candidate-*` worktree and commit under the host worktree directory.
+It preserves the deployed checkout. Existing candidate directories cannot be overwritten.
+With `native_ready: false`, the gate retains `Deployment.json` and awaits native acceptance.
+With `native_ready: true`, it runs the ordinary desktop acceptance batch with one worker and three infrastructure attempts.
+Nested correction is disabled within that acceptance process.
+
+Activation requires every planned trial to pass, healthy controls, unchanged sources, and complete native semantics without gaps.
+The candidate revision and clean worktree must remain unchanged throughout the run.
+Each native detail digest must match its report.
+Only then does `ActiveCandidate.json` identify an accepted checkout, revision, source and installed template.
+The correction result records `completed` and `native_acceptance: established` for that measured candidate.
+The original failed batch remains failed. The continuous controller must seal that failure before switching to the accepted checkout.
+
+This path has not yet been executed against a live candidate. Missing independent contracts or an unavailable oracle remain blockers.

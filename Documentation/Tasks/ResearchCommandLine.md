@@ -647,3 +647,7 @@ Pass `--codec-repair-plan` to the round-trip command, or configure `~/.kit/deskt
 The plan authorizes reader and writer modules through existing independent promotion contracts.
 See [reader and writer failure correction](../Changes/Research/Encoder/Correction/ReaderWriterFailureCorrection.md) for its fields and acceptance limits.
 A qualified offline patch requires native acceptance and PR review before deployment.
+
+For an authorized isolated native trial, add the change record's `deployment` object to the correction plan.
+Set `native_ready` only after coordinating the exclusive native oracle.
+Use `ActiveCandidate.json` only when the correction result records completed native acceptance for the exact checkout revision.
