@@ -178,6 +178,7 @@ class DesktopCapacity:
         self.sharing_violations = 0
         self.author_failures = 0
         self.clean_reopen_failures = 0
+        self.native_heap_failures = 0
         self.registration_timeouts = 0
         self.recent_registration_timeouts = deque()
         self.native_retry_resume_at = 0.0
@@ -240,6 +241,7 @@ class DesktopCapacity:
             "sharing_violations": self.sharing_violations,
             "author_infrastructure_failures": self.author_failures,
             "clean_reopen_failures": self.clean_reopen_failures,
+            "native_heap_failures": self.native_heap_failures,
             "registration_timeouts": self.registration_timeouts,
             "offline_worker_budget_bytes": OFFLINE_WORKER_BYTES,
             "offline_decision_count": self.offline_decision_count,
@@ -378,6 +380,8 @@ class DesktopCapacity:
                 self.recent_registration_timeouts.append(now)
                 if len(self.recent_registration_timeouts) < 2:
                     return {"delay_seconds": 0, "admitted_work": self.admitted}
+            elif reason == "owned_native_heap_failure":
+                self.native_heap_failures += 1
             elif operation == "author":
                 self.author_failures += 1
             else:
