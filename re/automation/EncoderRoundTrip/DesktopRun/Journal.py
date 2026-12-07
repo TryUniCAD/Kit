@@ -39,6 +39,9 @@ def revision(root):
 
 def check_pins(plan):
     root = Path(plan['root'])
+    expected = root / 're/automation/EncoderRoundTrip/Programme.py'
+    if Path(plan['programme']).resolve(strict=True) != expected.resolve(strict=True):
+        raise ValueError('reader writer entry point is outside its saved checkout')
     if revision(root) != plan['revision']:
         raise ValueError('reader writer checkout revision differs from saved plan')
     for key in ('source', 'template', 'programme'):
