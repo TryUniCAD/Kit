@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:holes:simple-hole",
+      "parameters": {
+        "diameter_mm": 4
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:holes:simple-hole",
+      "parameters": {
+        "diameter_mm": 6
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:holes:simple-hole",
+      "parameters": {
+        "diameter_mm": 7.25
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:holes:simple-hole",
+      "parameters": {
+        "diameter_mm": 8
+      }
+    }
+  ]
+}

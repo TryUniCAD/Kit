@@ -26,6 +26,8 @@ def ReplayRepo(TmpPath: FilePath) -> Iterator[FilePath]:
             "git",
             "clone",
             "--shared",
+            "--config=maintenance.auto=false",
+            "--config=gc.auto=0",
             "--no-checkout",
             "--quiet",
             str(SourceRoot),

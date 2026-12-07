@@ -34,7 +34,12 @@ public sealed partial class SolidWorksCapture
             Observed["baseline"]=ProgramMeasure(Document,"as built",Program);
             var Saved=Save(Document,Path.Combine(DirectoryName,Filename(Recipe,"baseline-a")),false);
             Write(Path.Combine(DirectoryName,"first.json"),Row("observations",Observed,"first_save",Saved,"authoring_process_id",app.GetProcessID()));
-        } finally { Close(Document); }
+        } catch(Exception failure) {
+            try { CloseAfterFailure(Document,failure); }
+            finally { System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw(); }
+            throw;
+        }
+        Close(Document);
         Check((DesktopRetain ? app.GetDocumentCount()==DesktopRetained.Count : app.GetDocumentCount()==0),"Recipe first phase retained a document");
     }
 

@@ -1,0 +1,7 @@
+# Redundant draft face-array setter faults before saving
+
+The first neutral draft pilot expected that assigning the original neutral face and four source faces after InsertMultiFaceDraft would preserve the already selected references. The frozen 0f446939 pilot instead exhausted three owned attempts for each of four cases. Recorded timing stacks localize the primary RPC_E_SERVERFAULT to IDraftFeatureData2.set_FacesToDraft before ModifyDefinition or saving. The vendor server-internal mechanism remains unknown. An unsaved-document cleanup error is secondary and remains in the original receipts.
+
+The repair retains creation selection marks 1 and 2, the typed angle/options update, and the complete original strict source-face ownership, corners, normals, roster, history and independent geometry checks. It omits the redundant postcreation NeutralPlane and FacesToDraft assignments. It does not replace the managed setter with the unsupported in-process ISetFacesToDraft API. Compiler success alone does not establish that the repair works; a newly pinned qualification pilot must verify it.
+
+Evidence: D:/KitRuns/NeutralDraftQualificationRun01, source 0f4469390edf956486a54b6bc8df8d24427b4b8a, actual CLI exit 1 in 359.9955798 seconds, zero native-verified cases, twelve owned lifetimes with observed exits. Original sources and receipts remain unchanged.

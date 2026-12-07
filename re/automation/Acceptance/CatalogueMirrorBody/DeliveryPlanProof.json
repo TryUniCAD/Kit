@@ -1,0 +1,9 @@
+{
+  "source_revision": "e48129a84475c96520b5803cbce68a6f1ca6d13b",
+  "selected_cases": 4,
+  "canonical_cases_equal_measured": true,
+  "native_started": false,
+  "store_created": false,
+  "seconds": 6.149805200002447,
+  "plan_sha256": "55ebe8021f0dcce1fd3ed2b2f0fd584e0c297a9eb110ddd720a0d20724265e55"
+}

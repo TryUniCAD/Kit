@@ -623,6 +623,30 @@ See [the scoped contract](../../re/automation/Acceptance/CatalogueFillet/README.
 for the measured composed-source desktop scope and remaining limits. Compiler success does not admit
 this family into discovery or establish conversion acceptance.
 
+## Bounded chamfer recipe qualification
+
+The research `chamfer-angle-distance` builder stays qualification-only. An explicit
+case supplies `distance_mm`; angle remains the written 45 degrees. Unknown angles,
+orientations, modes and selectors are refused before native dispatch.
+[The scoped contract](../../re/automation/Acceptance/CatalogueChamfer/README.md)
+retains provisional domain limits and pending native readback. A compiler pass
+does not establish native or portable CAD acceptance.
+
+## Bounded simple-hole qualification
+
+Select family:holes:simple-hole through an explicit authoring case with diameter_mm, --capture-mode qualification and --authoring-grid baseline. Blind flat-bottom and through-all programs have independent typed end-condition contracts; the 118-degree drill-point variation remains unsupported. [The scoped evidence](../../re/automation/Acceptance/CatalogueSimpleHole/README.md) retains process verification and pending native placement/readback. This does not admit discovery or establish portable CAD acceptance.
+
+## Qualification-only inward shell
+
+The bounded shell builder uses feature `family:prismatic:shell`, `thickness_mm`, `--capture-mode qualification` and `--authoring-grid baseline`. Pass the selected checkout's `re/automation/Acceptance/CatalogueInwardShell/Cases.json` through `--authoring-cases` to the existing `kit run --root CHECKOUT solidworks` programme, with an unused output directory and exclusively owned configured native host. The generated top face is removed inward; outward and alternate-thickness requests remain unsupported. The .5/1/1.75/3 mm cases remain research qualification inputs, without discovery or portable acceptance. [Contract and measured process evidence](../Changes/Research/Catalogue/InwardShellAuthoring.md) distinguishes compiler/planner proof from the pending native creation/edit/fresh-reopen boundary.
+
+## Combined catalogue builder delivery
+
+The [catalogue builder integration](../Changes/Research/Builders/CatalogueBuilderIntegration.md) combines the bounded chamfer, hole, shell, move, scale, draft and mirror research builders.
+Use the existing qualification mode, written recipe names and explicit case files.
+Existing unsupported-mode refusals remain required.
+Historical native evidence stays bound to its original source; the combined delivery does not establish portable or product CAD acceptance.
+
 Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
 
 For explicitly authorized memory experiments only, a desktop host may set `"desktop_learned_commit_margin": 1.10`. This changes mature same-bucket commit estimates, adds held-process allocation limits and owned pressure cleanup, and falls back conservatively for an affected group. The [experiment entry](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md) describes the exact unchanged reserves, sampling prerequisite, receipts and descendant-containment limits. Omit the option for the conservative default.

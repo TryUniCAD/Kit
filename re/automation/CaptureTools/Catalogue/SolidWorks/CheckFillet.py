@@ -43,8 +43,8 @@ def CheckFillet(Program, Feature):
 
 
 # the written seed requires editable named dimensions on a measured XY rectangle and positive height owner
-def CheckFilletSeed(Program, Observed):
-    if Observed["solid_body_names"] != ["SeedBody"]:
+def CheckFilletSeed(Program, Observed, ExpectedBodies=("SeedBody",)):
+    if sorted(Observed["solid_body_names"]) != sorted(ExpectedBodies):
         raise ValueError("SOLIDWORKS fillet seed body identity differs")
     Seed = Program["seed"]
     Owners = {Feature["name"]: Feature for Feature in Observed["feature_tree"]}

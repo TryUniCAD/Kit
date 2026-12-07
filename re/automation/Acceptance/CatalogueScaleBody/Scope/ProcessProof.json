@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "scope": "A08c-ScaleBody",
+  "repair": "independent rollback source-body identity",
+  "base_native_producer": "967081b68d1bb5b12f9165bca4f96ca70b81ec16",
+  "original_native_verified": 0,
+  "original_archives": 15,
+  "original_measurement_witnesses": 38,
+  "original_failure_audit_sha256": "8026cfe371d16b88408e40a72255726fed8162cd7e0a7dd8784de1183438f5c4",
+  "retained_observation_receipt_sha256": "00b5580aa52e279c99f883e2af134405e931854de0ea983a2357c225d8298440",
+  "runtime_sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckScale.py",
+      "sha256": "e7c9f45ad04567b051243142ff273f473037591f8d4f5522b5468d9e67de0790"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckScaleSource.py",
+      "sha256": "54cd8a17405358ad31e96cce5b31821acb54dff348c1ea3d1f5d34d313c057a0"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+      "sha256": "09cd4c9dee255ad3a56643be6b2e342f6130331fc8baa08c82403543057bcba9"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleSource.cs",
+      "sha256": "4d3453a6eed8c3ef6b0e153246ad3fc1b27f103d517308b61716174f9b3afe20"
+    }
+  ],
+  "compiler_references_unchanged": true,
+  "registered_interop_sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+  "registered_build": "34.4.1.1011",
+  "process_proof": {
+    "junit_sha256": "a19765bdb4119222c91ea92c11f7daf8463c16a7fd2e384fbacee42b07b7238d",
+    "passed": 4,
+    "seconds": 10.91,
+    "boundaries": [
+      "actual installed-interop compiler baseline/inch",
+      "compiled selector and8native-entrypoint refusals",
+      "whole native verifier on38authentic rejected observations"
+    ],
+    "old_whole_native_admitted": 0
+  },
+  "input_sha256": "449b929f80bcddeeac0dc0584c13f7d438295656d59a2e8976e7d85d81be2623",
+  "native_launched": false,
+  "new_source_witness_native_verified": false,
+  "original_verdicts_changed": false,
+  "remaining": [
+    "fresh source-bound native rollback identity witness",
+    "new native create/edit/restore/reopen verdict and controls",
+    "portable semantics/product acceptance",
+    "current-head remote CI/configured approval/merge-group acceptance"
+  ]
+}
