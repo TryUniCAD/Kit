@@ -651,3 +651,13 @@ A qualified offline patch requires native acceptance and PR review before deploy
 For an authorized isolated native trial, add the change record's `deployment` object to the correction plan.
 Set `native_ready` only after coordinating the exclusive native oracle.
 Use `ActiveCandidate.json` only when the correction result records completed native acceptance for the exact checkout revision.
+
+Use the existing research CLI route to execute saved failure inference:
+
+```sh
+kit research --root CHECKOUT encoder-round-trip infer-failure --failure FAILED_RESULT --feature family:extrude:boss-base-extrude --scope p03-blind-boss.solidworks --output NEW_DIRECTORY
+kit research --root CHECKOUT encoder-round-trip repair-failure --result FAILED_RESULT --plan APPROVED_PLAN --output NEW_DIRECTORY
+```
+
+The inference route runs deterministic workers against its reviewed pinned corpus.
+Its receipt does not establish a new writer rule or replace independent held-out measurements.

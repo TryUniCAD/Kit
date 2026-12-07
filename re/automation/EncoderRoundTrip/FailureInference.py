@@ -18,6 +18,8 @@ def infer_failure(root, directory, scope, feature, failure):
     recipe = FeatureRecipes.get(feature)
     if recipe is None or recipe.Scope != scope or recipe.Experiment is not None:
         raise ValueError("failure has no reviewed offline inference route for its approved scope")
+    if directory.resolve().is_relative_to(root.resolve()):
+        raise ValueError("failure inference output must stay outside the source checkout")
     directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     revision = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True, timeout=20).strip()
     trigger = failure.read_bytes()
@@ -47,7 +49,7 @@ def infer_failure(root, directory, scope, feature, failure):
     finding, sources = evidence(store, job, row["receipt"])
     if finding["scope"] != scope or failure.read_bytes() != trigger:
         raise ValueError("inference scope or triggering failure changed during execution")
-    outcome = {"store": str(store), "job": job, "receipt": row["receipt"],
+    outcome = {"status": "completed", "store": str(store), "job": job, "receipt": row["receipt"],
                "source_revision": revision, "failure_sha256": hashlib.sha256(trigger).hexdigest(),
                "discovery_sources": sorted(sources), "scope": scope,
                "model_execution": False, "native_execution": False}
