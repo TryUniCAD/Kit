@@ -21,6 +21,10 @@ def StageDesktop(TmpPath: Path) -> Path:
     _ = copyfile(
         Path(__file__).with_name("ProtocolWorker.py"), Package / "Programme.py"
     )
+    _ = copyfile(
+        Path(__file__).with_name("HandoffProtocol.py"),
+        Package / "CandidateDeployment.py",
+    )
     _ = (Checkout / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
     _ = (Checkout / "Source.sldprt").write_bytes(b"transport contract source")
     _ = (Checkout / "Template.prtdot").write_bytes(b"transport contract template")

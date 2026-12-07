@@ -9,7 +9,7 @@ import time
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 're' / 'automation'))
 
-from EncoderRoundTrip.DesktopRun.Handoff import runtime_for
+from EncoderRoundTrip.DesktopRun.Handoff import accept_handoff, handoff_path, runtime_for
 from EncoderRoundTrip.DesktopRun.BatchRun import recover, run_batch
 from EncoderRoundTrip.DesktopRun.Journal import action, check_pins, digest, hold, read, revision, save
 
@@ -18,6 +18,7 @@ def options(argv):
     parser = argparse.ArgumentParser(description='Durable repeated native reader writer batches with draining controls', allow_abbrev=False)
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--directory', type=Path, required=True)
+    parser.add_argument('--accept-correction', type=Path, help='resume a blocked batch using a separate immutable accepted native correction report')
     parser.add_argument('--source', type=Path)
     parser.add_argument('--template', type=Path)
     parser.add_argument('--depth-mm', type=float, action='append')
@@ -27,6 +28,8 @@ def options(argv):
     for flag in ('resume', 'pause', 'stop', 'status'):
         mode.add_argument('--' + flag, action='store_true')
     parsed, arguments = parser.parse_known_args(argv)
+    if parsed.accept_correction is not None and not parsed.resume:
+        parser.error('accept correction requires resume')
     if parsed.batches is not None and parsed.batches < 1 or parsed.max_seconds is not None and parsed.max_seconds < 1:
         parser.error('batch and duration limits must be positive')
     forbidden = {'--root', '--directory', '--output', '--source', '--template', '--depth-mm', '--retry-from', '--retry-sha256',
@@ -88,7 +91,9 @@ def execute(args, arguments):
         records = recover(directory)
         if (directory / 'DesktopProgrammeStop.json').exists():
             raise ValueError('stopped programme cannot be resumed')
-        if records and records[-1]['status'] not in {'passed', 'repaired'}:
+        if args.accept_correction is not None:
+            accept_handoff(plan, directory, records, args.accept_correction)
+        if records and records[-1]['status'] not in {'passed', 'repaired'} and not handoff_path(directory, records[-1]['batch']).exists():
             return publish(directory, 'blocked', records, records[-1]['reason'])
         if args.resume:
             (directory / 'DesktopProgrammePause.json').unlink(missing_ok=True)

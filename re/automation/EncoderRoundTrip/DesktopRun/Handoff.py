@@ -3,12 +3,12 @@ from pathlib import Path
 import subprocess
 import sys
 
-from EncoderRoundTrip.DesktopRun.Journal import check_pins, digest, read
+from EncoderRoundTrip.DesktopRun.Journal import check_pins, digest, read, save
 
 
-def next_runtime(plan, output):
+def next_runtime(plan, output, correction=None):
     check_pins(plan)
-    correction = output / 'CodecCorrection' / 'Result.json'
+    correction = Path(correction) if correction is not None else output / 'CodecCorrection' / 'Result.json'
     report = read(correction)
     deployment = report.get('deployment') or {}
     if report.get('status') != 'completed' or report.get('native_acceptance') != 'established':
@@ -42,11 +42,37 @@ def next_runtime(plan, output):
     return result
 
 
+def handoff_path(directory, index):
+    return directory / f'Batch{index:06}Handoff.json'
+
+
+def accept_handoff(plan, directory, records, report):
+    if not records or records[-1]['status'] != 'blocked':
+        raise ValueError('a supplemental correction requires the last sealed blocked batch')
+    index = records[-1]['batch']
+    runtime = runtime_for(plan, directory, records[:-1])
+    report = Path(report).resolve(strict=True)
+    candidate = next_runtime(runtime, directory / f'Batch{index:06}', report)
+    value = {'schema': 1, 'batch': index, 'report': str(report), 'report_sha256': digest(report),
+             'receipt_sha256': digest(directory / f'Batch{index:06}Receipt.json'),
+             'revision': candidate['revision'], 'root': candidate['root']}
+    save(handoff_path(directory, index), value, True)
+
+
 def runtime_for(plan, directory, records):
     runtime = plan
     for record in records:
         if record['runtime_root'] != runtime['root'] or record['runtime_revision'] != runtime['revision']:
             raise ValueError('sealed batch runtime does not match the candidate handoff chain')
+        index = record['batch']
+        output = directory / f'Batch{index:06}'
         if record['status'] == 'repaired':
-            runtime = next_runtime(runtime, directory / f"Batch{record['batch']:06}")
+            runtime = next_runtime(runtime, output)
+        elif handoff_path(directory, index).exists():
+            handoff = read(handoff_path(directory, index))
+            if handoff['batch'] != index or handoff['report_sha256'] != digest(handoff['report']) or handoff['receipt_sha256'] != digest(directory / f'Batch{index:06}Receipt.json'):
+                raise ValueError('supplemental candidate handoff evidence differs')
+            runtime = next_runtime(runtime, output, Path(handoff['report']))
+            if handoff['revision'] != runtime['revision'] or handoff['root'] != runtime['root']:
+                raise ValueError('supplemental candidate runtime differs')
     return runtime
