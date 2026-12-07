@@ -1,6 +1,4 @@
 from convert.adapters.solidworks.Core.Extrusion.ReadLengthAttrs import ReadLengthAttrs
-from convert.adapters.solidworks.Core.Extrusion.ReadEndMode import ReadEndMode
-from interchange.Features.FeatureExtrude import ExtrudeEnd
 from convert.adapters.solidworks.Core.Native import NativeOperation
 
 

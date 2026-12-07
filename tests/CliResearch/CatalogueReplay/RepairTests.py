@@ -47,11 +47,11 @@ def CheckGroup(TmpPath: FilePath) -> None:
     Output = TmpPath / "Repair"
     Result = RunRepair(TmpPath, RootPath, Catalogue, Output, Profile, EnvValue)
     assert Result.returncode in (0, 2), Result.stdout + Result.stderr
-    CheckCache(
+    InspectCache(
         TmpPath, RootPath, Catalogue, Output, Profile, EnvValue, Result.returncode
     )
-    CheckOutcome(Output, {Entry["member"]["sha256"] for Entry in Setup})
-    CheckSources(Catalogue, Originals, [FilePath(Entry["bundle"]) for Entry in Setup])
+    InspectOutcome(Output, {Entry["member"]["sha256"] for Entry in Setup})
+    InspectSources(Catalogue, Originals, [FilePath(Entry["bundle"]) for Entry in Setup])
     Calls = Trace.read_text(encoding="utf-8").splitlines()
     assert Calls[0] == "codex" and Calls.count("codex") == 1
     if Image is None:
@@ -59,7 +59,7 @@ def CheckGroup(TmpPath: FilePath) -> None:
 
 
 # the independent receipt must record early refutation and the precise tested source
-def CheckOutcome(Output: FilePath, SourceHashes: set[str]) -> None:
+def InspectOutcome(Output: FilePath, SourceHashes: set[str]) -> None:
     Receipts = list(Output.rglob("Offline-*.json"))
     assert len(Receipts) == 1
     Offline = LoadJson(Receipts[0].read_bytes())
@@ -85,7 +85,7 @@ def CheckOutcome(Output: FilePath, SourceHashes: set[str]) -> None:
 
 
 # a resumed process must reuse the validated baseline records without changing their bytes
-def CheckCache(
+def InspectCache(
     TmpPath: FilePath,
     RootPath: FilePath,
     Catalogue: FilePath,
@@ -110,7 +110,7 @@ def CheckCache(
 
 
 # offline qualification must leave both the programme report and stored captures intact
-def CheckSources(
+def InspectSources(
     Catalogue: FilePath, Originals: bytes, Bundles: list[FilePath]
 ) -> None:
     assert Catalogue.read_bytes() == Originals
@@ -249,11 +249,11 @@ def CheckResume(TmpPath: FilePath, AdoptSaved: bool, Concurrent: bool) -> None:
             assert len(Requests) == 2
             Requests[0].with_name("Proposal.json").unlink()
         Profile.unlink(missing_ok=True)
-    CheckTrace(Trace, Concurrent, AdoptSaved)
+    InspectTrace(Trace, Concurrent, AdoptSaved)
 
 
 # provider overlap and native admission are verified through the durable process trace
-def CheckTrace(Trace: FilePath, Concurrent: bool, AdoptSaved: bool) -> None:
+def InspectTrace(Trace: FilePath, Concurrent: bool, AdoptSaved: bool) -> None:
     if Concurrent:
         assert sorted(Trace.read_text(encoding="utf-8").splitlines()) == [
             "codex",
