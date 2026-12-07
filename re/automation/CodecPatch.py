@@ -34,9 +34,12 @@ def revision():
     return git(ROOT, "rev-parse", "HEAD", stdout=subprocess.PIPE).stdout.decode().strip()
 
 
-def snapshot(tree, base):
+def snapshot(tree, base, *, research=False):
     with TemporaryFile() as buffer:
-        git(ROOT, "archive", base, "--", "src", "Cli", stdout=buffer)
+        paths = ["src", "Cli"]
+        if research:
+            paths.extend(("re/automation/EncoderRoundTrip/Solidworks.py", "re/tooling/sw2026/PreparePlainPartEvidence.py"))
+        git(ROOT, "archive", base, "--", *paths, stdout=buffer)
         buffer.seek(0)
         with tarfile.open(fileobj=buffer) as archive:
             for member in archive:
@@ -105,7 +108,7 @@ def produce(args):
     with TemporaryDirectory() as folder:
         work = Path(folder)
         tree = work / "kit"
-        snapshot(tree, base)
+        snapshot(tree, base, research=contract.get("writer_stage") == "research_candidate")
         originals = {p: (read_file(tree / p, 128 * 1024).decode() if (tree / p).exists() else "") for p in modules}
         inputs = []
         for index, case in enumerate(contract["cases"]):
@@ -155,7 +158,7 @@ def produce(args):
             f"tests/Research/CodecPromotion/{name}Tests.py": regression(name),
             f"re/automation/CodecPromotion/Cases/{name}.json": json.dumps(contract, indent=2) + "\n",
             f"Documentation/Changes/Research/{category}/Promotion/{name}.md": (
-                f"# {name}\n\n{spec['rule']}\n\nPublic CLI {contract['mode']} qualification passed "
+                f"# {name}\n\n{spec['rule']}\n\n{contract.get('writer_stage', 'public')} {contract['mode']} qualification passed "
                 f"{len(inputs)} pinned cases. The original codec passed {sum(before)}. "
                 f"Format evidence: `{note}`. Base `{base}`, evidence receipt `{args.receipt}`, qualification image `{args.image}`.\n"
             ),

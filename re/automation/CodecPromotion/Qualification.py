@@ -24,11 +24,11 @@ def observe(tree, sample, contract, case, image, reference):
         "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
         "--user=65534:65534", "--pids-limit=64", "--memory=1g", "--cpus=1",
         "--log-driver=none", "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777",
-        "--env", "PYTHONDONTWRITEBYTECODE=1", "--env", "PYTHONPATH=/kit/src:/kit/Cli",
+        "--env", "PYTHONDONTWRITEBYTECODE=1", "--env", "PYTHONPATH=/kit/src:/kit/Cli", "--env", "KIT_CODEC_CANDIDATE_ROOT=/kit",
         "--volume", f"{reference}:/reference:ro", "--env", "KIT_CODEC_REFERENCE=/reference",
         "--volume", f"{tree}:/kit:ro", "--volume", f"{sample}:{source}:ro",
         "--volume", f"{probe}:/probe.py:ro", "--entrypoint", "python", image,
-        "/probe.py", source, contract["mode"], contract["target_suffix"], json.dumps(list(case["expect"])),
+        "/probe.py", source, contract["mode"], contract["target_suffix"], json.dumps(list(case["expect"])), contract.get("writer_stage", "public"),
     ]
     with subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
         timer = Timer(120, process.kill)

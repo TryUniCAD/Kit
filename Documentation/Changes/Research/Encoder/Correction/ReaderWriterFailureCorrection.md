@@ -72,3 +72,16 @@ A live deterministic intake ran against the retained unresolved catalogue on 202
 All nine P03 assessment/rescan jobs completed. Promotion refused the refuted signed-depth scalar hypothesis and missing independent holdouts.
 The [direction-owner gotcha](../../../../Gotchas/Research/Encoder/SignedDepthNeedsDirectionOwner.md) records the exact receipt and next evidence requirement.
 This is exercised refusal evidence, not completed writer correction or native acceptance.
+
+## Offline writer candidate qualification
+
+A bounded SOLIDWORKS writer contract can set `writer_stage: research_candidate`.
+This uses the existing research constructor inside the same isolated, network-disabled qualification container.
+Only the pinned constructor wrapper and audit helper accompany the production source snapshot.
+The constructor derives the candidate from its source model and retains the existing no-external-input synthesis audit.
+An unchanged reference decoder then checks the held-out semantic expectations.
+The public writer's exact native publication guard remains unchanged.
+
+This explicit research stage avoids requiring native publication evidence before an unmeasured candidate can reach its native qualification trial.
+Offline candidate agreement does not establish vendor loadability or usability.
+Candidate activation still requires the separate native gate for the original failed source.
