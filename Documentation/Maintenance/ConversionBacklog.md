@@ -1021,3 +1021,11 @@ Task `A08c-FilletQualification`, owned by Codex `/root/resume_native`, delivers 
 The bounded [final programme candidate](../Changes/Research/Supervisor/Catalogue/Recovery/FinalProgrammeCandidate.md) is delivered in [PR496](https://github.com/TryUniCAD/Kit/pull/496), owned by Stephen316/Codex. It composes approved reserved-mode planning onto PR494 and retains existing native sources. Its planning, strict source refusal and immutable reader replay evidence do not qualify portable semantics or new native outputs; future source-pinned cases remain native-owner work.
 
 Task `A08-DecoderRootCauses`, owned by Stephen316/Codex, repairs only fabricated chamfer termination metadata. The [measured entry](../Changes/Conversion/Solidworks/Readers/Metadata/AbsentTerminationMetadata.md) records 16 repairs and 22 unchanged archive controls. All broader semantics, including captured chamfer mode/angle disagreement, remain unresolved; current-head delivery gates are pending.
+
+### A08h-FairDesktopTrialComparison
+
+Codex owns the matched desktop trial report on `codex/fair-trial-comparison`.
+Delivery is [PR #504](https://github.com/TryUniCAD/Kit/pull/504), stacked on [PR #485](https://github.com/TryUniCAD/Kit/pull/485).
+The exit evidence is a four-run before/after series and an audit of every original, fresh reopen and writer receipt.
+The [comparison](../Changes/Research/Encoder/Desktop/FairDesktopTrialComparison.md) records 96 passing research trials and a 5.0% reduction in mean command time.
+The report is in review.
