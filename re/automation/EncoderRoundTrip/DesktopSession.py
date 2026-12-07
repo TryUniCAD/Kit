@@ -259,6 +259,8 @@ class DesktopSession:
             self.capacity.block_launches(error)
 
     def try_launch(self):
+        from EncoderRoundTrip.DesktopDiskFloor import check_disk_floor
+        check_disk_floor()
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
 
         with self.launch_lock:
