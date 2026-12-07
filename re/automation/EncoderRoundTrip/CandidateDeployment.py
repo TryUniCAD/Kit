@@ -104,7 +104,7 @@ def deploy_candidate(root, directory, state, plan):
         if digest(patch) != repair["sha256"]:
             raise ValueError("candidate patch differs from offline qualification")
         patches.append(patch.resolve())
-    runtime = ["src", "Cli", "re/automation", "re/tooling", "pyproject.toml", "uv.lock", plan["source"], Path(plan["source"]).with_name("manifest.json").as_posix()]
+    runtime = ["src", "Cli", "tools", "re/automation", "re/tooling", "pyproject.toml", "uv.lock", plan["source"], Path(plan["source"]).with_name("manifest.json").as_posix()]
     changed = set()
     for patch in patches:
         for row in git(root, "apply", "--numstat", str(patch)).splitlines():
@@ -125,7 +125,7 @@ def deploy_candidate(root, directory, state, plan):
     git(root, "worktree", "add", "--no-checkout", "-b", branch, str(checkout), state["base"])
     git(checkout, "sparse-checkout", "init", "--no-cone")
     subprocess.run(["git", "-C", str(checkout), "sparse-checkout", "set", "--no-cone", "--stdin"],
-                   input="\n".join("/" + path + ("/" if path in {"src", "Cli", "re/automation", "re/tooling"} else "")
+                   input="\n".join("/" + path + ("/" if path in {"src", "Cli", "tools", "re/automation", "re/tooling"} else "")
                                       for path in runtime) + "\n", text=True, check=True, timeout=180)
     git(checkout, "reset", "--hard", "HEAD")
     for patch in patches:
