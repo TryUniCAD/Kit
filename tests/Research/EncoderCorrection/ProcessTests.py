@@ -174,3 +174,35 @@ def CheckCarriers(TmpPath: FilePath) -> None:
         assert ReportValue["scope"] == "solidworks-saved-carrier-dispatch"
     else:
         assert "no unresolved fully traced carrier dispatch" in ReportValue["reason"]
+
+
+# accepted live continuation evidence must pass the native verifier in a fresh process
+def CheckLiveProof() -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    Outcome = RunProcess(
+        [
+            PythonExec,
+            "-I",
+            "-B",
+            str(RootPath / "re/automation/EncoderRoundTrip/CandidateDeployment.py"),
+            "--check-native",
+            str(
+                RootPath
+                / "re/automation/Acceptance/ReaderWriterLiveCorrection20261207/Batch000002"
+            ),
+            "--revision",
+            "a6ac5b3cbb930fcf7fb70325662e823e04ca99a6",
+            "--trials",
+            "2",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert Outcome.returncode == 0, Outcome.stdout + Outcome.stderr
+    ReportValue = LoadJson(Outcome.stdout)
+    assert (
+        ReportValue["batch_sha256"]
+        == "3789e62b754457ebcf89a2e895285f336f1554d32f203599f7dc4f217d73a354"
+    )

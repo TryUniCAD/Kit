@@ -934,3 +934,5 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+[A08d reader-writer correction](../Reference/Research/AutomationSteps.md#reader-and-writer-correction-dispatch), owned by Codex in PR #532 with controller PR #533, now has bounded live failure-to-candidate-to-next-passing-batch evidence for the saved-carrier reader defect. The [live proof](../../re/automation/Acceptance/ReaderWriterLiveCorrection20261207/Proof.json) does not close catalogue coverage, arbitrary writer repair, full format conversion, current PR gates or the still-running overnight duration.
