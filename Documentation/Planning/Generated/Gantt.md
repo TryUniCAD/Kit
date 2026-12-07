@@ -83,6 +83,8 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
+  A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
@@ -222,6 +224,7 @@ flowchart LR
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
+  A08c-MoveBody["A08c-MoveBody: Move"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

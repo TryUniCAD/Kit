@@ -1,0 +1,22 @@
+{
+  "Id": "A08c-ScaleBody",
+  "Owner": "Stephen316",
+  "Agent": "Codex /root/resume_native/diagnose_cf3_native",
+  "Runner": "OpenAI",
+  "Status": "checking",
+  "Scope": "Qualification-only uniform origin scale of generated40x20x10mm SeedBody; factors1.25,2,2.375inch,3 and deterministic edits/restores/reopens",
+  "Dependencies": [
+    "PR509@4acbf49b88947667327976f9784ec179d3464f54",
+    "typed block seed/recipe/native comparison pipeline"
+  ],
+  "TaskGraphPrerequisites": [],
+  "TaskGraphRationale": "All required code prerequisites are already supplied by the frozen delivery base; delivery ancestry and oracle dependencies remain explicit here and in the owning register.",
+  "Branch": "codex/catalogue-scale-body-delivery",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/512",
+  "NativeSource": "8e23248054d1d44ee20342bcd3a95982fde51061",
+  "NativeStatus": "4nativeverified/4decodeunresolved/15archives/38witnesses; no portable qualification",
+  "ExternalResource": "Parent alone owns native oracle; all native work terminal and lease released",
+  "Exit": "Source-bound native criteria and process controls, narrow delivery current-head CI and actual configured approval; merge-group acceptance remains separate",
+  "Blocker": "Draft512 current revision CI and configured actual approval remain pending; live project synchronization and portable semantics remain unfinished",
+  "Evidence": "re/automation/Acceptance/CatalogueScaleBody/NativeEvidence.md"
+}

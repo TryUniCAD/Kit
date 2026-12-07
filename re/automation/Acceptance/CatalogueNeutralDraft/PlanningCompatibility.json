@@ -1,0 +1,11 @@
+{
+  "base": "aab594b3aaf135b79b228274825258ad155e77f9",
+  "task": "A08c-MoveBody",
+  "reason": "Keep unchanged160000-byte planning source guard with new bounded draft claim; owning register and DeliveryTask retain full scope/exit, capture active status and evidence link unchanged",
+  "relocated_metadata": {
+    "Boundary": "Qualification +X only; rotation/copy/portable acceptance unsupported",
+    "EmptyActiveRevision": "",
+    "Name": "Bounded move controls",
+    "Exit": "Pinned edits/reopens and CI/review; see source"
+  }
+}

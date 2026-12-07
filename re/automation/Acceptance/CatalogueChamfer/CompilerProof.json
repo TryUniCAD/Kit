@@ -1,0 +1,50 @@
+{
+  "exit_code": 0,
+  "passed": 1,
+  "elapsed_seconds": 2.96,
+  "exec_wall_seconds": 3.7269468,
+  "command": "uv run --locked --no-sync --project C:/Users/jdhar/Desktop/Kit-main python -m pytest tests/Research/Inference/Authoring/Recipes/Chamfer/CompilerTests.py -q --basetemp C:/Users/jdhar/Desktop/Kit-main/.rescratch/CatalogueChamfer20261205/CompilerRetry",
+  "native_launched": false,
+  "sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs",
+      "sha256": "a32f1f59b61b6e2ee0fb4e0c33d1594550bc421a239bec700a0f87f0484d9212"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "1bc4ba6306507fe2aa351d5ed41b4077899e3e687d8c996156ecfe7ec9989aeb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "a45839ad73e98b9bbb0e4b2969c5df153d2295246e00daa3b7ac80a1a5b46ce9"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "4e020e4115f832848ce4b582577dc2af94ab9120d992f01ec6fce09aea074046"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "ca434c2002d703991dca3fa21c91dc391a27786b295c46a2734b7c43e0291937"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "366c389773cca6b473919c3ecaf646a2628ac68c928485b60dde540e70e81c2e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedChamfer.py",
+      "sha256": "7f23fcb496ecfc1f4c59d2afd12eb290c254e42211d62ee9853d2b1df4267773"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckChamfer.py",
+      "sha256": "a433c15f7ad36de1b3733bd780a3af9a5621ef93f2866f245b807c969b6e7a1d"
+    }
+  ],
+  "initial_failure": {
+    "exit_code": 1,
+    "elapsed_seconds": 2.56,
+    "directory": "Compiler",
+    "cause": "GetIsFlipped takes an Entity argument; confirmed exact installed public metadata and passed the selected edge"
+  },
+  "api_metadata_sha256": "1504700c20c50ecd78d5d6347fdb6ac27de076c3a511f5a2dbd6fa2c9039f2e3",
+  "actual_distance_side_semantics_verified": false
+}

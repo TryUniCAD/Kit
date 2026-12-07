@@ -384,3 +384,12 @@ Do not enroll, merge, or close a pull request under this handoff.
 - [Windows queue identities](../../Gotchas/Research/Workers/WindowsQueueClientIdentity.md)
 - [Step register](../../Reference/Research/AutomationSteps.md)
 - [Handoff source and verification record](../../Changes/Research/Workers/ProcessAudit/NativeTestHandoff.md)
+
+## Translation-only move-body controls
+
+The bounded `move-body` catalogue builder is available only in qualification mode.
+Use the fresh four-case requests in `re/automation/Acceptance/CatalogueMoveBody/Cases.json`.
+The baseline translates one editable 40 x 20 x 10 mm seed along +X by 10 mm and edits it to 15 mm.
+Rotation and copying remain unsupported.
+Retain native definition, source-body ownership, placement, edit/restore and fresh-reopen evidence with healthy controls.
+See [the bounded builder contract](../../Changes/Research/Builders/MoveBodyTranslation.md).
