@@ -78,6 +78,8 @@ def acceptance(directory, revision, count):
 
 def deploy_candidate(root, directory, state, plan):
     _, template = authorize(root, plan)
+    if not state.get("original_input_sha256") or state["original_input_sha256"] != plan["source_sha256"]:
+        raise ValueError("native activation must exercise the original failed source input")
     if git(root, "rev-parse", "HEAD") != state["base"]:
         raise ValueError("candidate deployment requires its original source revision")
     repairs = state["repairs"]

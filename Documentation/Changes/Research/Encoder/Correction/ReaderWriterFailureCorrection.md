@@ -54,3 +54,16 @@ The correction result records `completed` and `native_acceptance: established` f
 The original failed batch remains failed. The continuous controller must seal that failure before switching to the accepted checkout.
 
 This path has not yet been executed against a live candidate. Missing independent contracts or an unavailable oracle remain blockers.
+
+## Deterministic failure inference
+
+A repair entry can replace `store`, `job` and `receipt` with `inference_feature`.
+The selected reviewed feature route must match the request's approved scope and require no native experiment.
+The dispatcher records the actual failure digest, provisions a private A03 store, and runs the existing deterministic inference supervisor.
+The registry permits only offline inference and rescan workers. Model and application dispatch remain disabled during inference.
+Only a completed, independently supported assessment receipt can proceed to codec generation.
+Unmapped scopes, missing pinned corpus objects, unsupported hypotheses and incomplete assessments remain explicit failures.
+
+The supported routes currently cover the reviewed rectangle and blind-boss inference scopes.
+These routes analyze their pinned capture corpus. They do not automatically infer arbitrary new feature grammars from a failure message.
+Native candidate acceptance must still exercise the approved failed input family before activation.

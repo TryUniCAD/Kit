@@ -27,11 +27,12 @@ def repair_failed_round_trip(root, output, result, plan_path):
     modes = set()
     prepared = []
     for entry in entries:
-        if not isinstance(entry, dict) or set(entry) != {"request", "request_sha256", "store", "job", "receipt", "image"}:
+        common = {"request", "request_sha256", "image"}
+        if not isinstance(entry, dict) or set(entry) not in (common | {"store", "job", "receipt"}, common | {"inference_feature"}):
             raise ValueError("invalid codec repair authorization")
         request = Path(entry["request"])
-        store = Path(entry["store"])
-        if not request.is_absolute() or not store.is_absolute():
+        store = Path(entry["store"]) if "store" in entry else None
+        if not request.is_absolute() or store is not None and not store.is_absolute():
             raise ValueError("codec correction requires absolute request and store paths")
         request_bytes = read_file(request, 128 * 1024)
         if hashlib.sha256(request_bytes).hexdigest() != entry["request_sha256"]:
@@ -48,9 +49,16 @@ def repair_failed_round_trip(root, output, result, plan_path):
     directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     failure = directory / "Failure.json"
     write_private(failure, result)
+    source_sha256 = result.get("source_sha256")
+    corpus = Path(output).resolve() / "Corpus.json"
+    if source_sha256 is None and corpus.is_file():
+        captured = parse_metadata(read_file(corpus, 4 * 1024 * 1024))
+        (asset,) = captured["assets"]
+        source_sha256 = asset["sha256"]
     state = {
         "schema": 1,
         "base": plan["base"],
+        "original_input_sha256": source_sha256,
         "plan_sha256": hashlib.sha256(raw).hexdigest(),
         "failure_sha256": hashlib.sha256(failure.read_bytes()).hexdigest(),
         "status": "running",
@@ -63,6 +71,12 @@ def repair_failed_round_trip(root, output, result, plan_path):
         request = directory / (mode + "-request.json")
         request.write_bytes(request_bytes)
         try:
+            if "inference_feature" in entry:
+                from EncoderRoundTrip.FailureInference import infer_failure
+
+                inferred = infer_failure(Path(root), directory / (mode + "-inference"),
+                                         parse_metadata(request_bytes)["scope"], entry["inference_feature"], failure)
+                entry = {**entry, **{key: inferred[key] for key in ("store", "job", "receipt")}}
             outcome = produce(argparse.Namespace(
                 request=request,
                 image=entry["image"],
