@@ -85,3 +85,8 @@ The public writer's exact native publication guard remains unchanged.
 This explicit research stage avoids requiring native publication evidence before an unmeasured candidate can reach its native qualification trial.
 Offline candidate agreement does not establish vendor loadability or usability.
 Candidate activation still requires the separate native gate for the original failed source.
+
+Candidate worktrees use sparse runtime selection rather than checking out the full research corpus.
+The selection includes production code, the CLI, trusted automation, the approved source and each generated patch path.
+Preparation measures tracked runtime bytes and requires an additional 64 MiB free-space reserve before creating the candidate.
+A disk shortfall blocks preparation without deleting existing worktrees or evidence.
