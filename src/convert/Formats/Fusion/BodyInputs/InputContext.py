@@ -1,5 +1,6 @@
 from dataclasses import dataclass as Dataclass
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.Assembly.Solids.CreatorScopes import (
     CreatorScope,
     ReadAsmScopes,
@@ -30,7 +31,7 @@ def ReadInputScope(
     ComponentId = FindBodyScope(BulkData, Spans, History)
     if ComponentId is None:
         raise ValueError("Fusion historical body component is missing")
-    Owners = {Value.ObjectId: Value for Value in Spans if Value.IsPrimary}
+    Owners = PrimarySpans(Spans)
     ByIdentity = {
         int(StepValue.provenance.native_id): StepValue
         for StepValue in Steps

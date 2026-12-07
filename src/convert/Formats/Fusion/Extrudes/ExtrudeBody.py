@@ -1,5 +1,6 @@
 from dataclasses import replace as Replace
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.Extrudes.SavedSolidSets import BuildSolidSets
 from convert.Formats.Fusion.Extrudes.SolidCreators import FindExtCreators
 from convert.Formats.Fusion.RecordSpan import RecordSpan
@@ -23,9 +24,7 @@ def ProjectExtBody(
         for StepValue in Document.feature_timeline
     ):
         return Document
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     try:
         Creators = FindExtCreators(Document.feature_timeline)
         Solids = BuildSolidSets(Document, BulkData, Owners, Creators, Members)

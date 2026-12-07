@@ -1,5 +1,6 @@
 from dataclasses import replace as Replace
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.Assembly.AssemblyModel import NativeAssembly
 from convert.Formats.Fusion.Assembly.ComponentRead import KComponentBase
 from convert.Formats.Fusion.HistoryPart import HistoryPart
@@ -26,9 +27,7 @@ def ProjectAssembly(
     Spans: tuple[RecordSpan, ...],
     Histories: dict[int, HistoryPart],
 ) -> AssemblyData:
-    Primary = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Primary = PrimarySpans(Spans)
     BaseSpans = {
         SpanValue.ObjectId: SpanValue
         for SpanValue in Spans

@@ -320,7 +320,6 @@ Use the pilot measurements to change that size.
 The A03 controller already supplies the `waiting_ci` state, fingerprint resumption and dependent invalidation.
 The [paired discovery runner](../../Changes/Research/Controller/PairedDiscoveryReplay.md) implements stage 11 for P01, P03 and P04. The [pending CI roster](../../Changes/Research/Controller/PendingCiRoster.md) freezes parked attempts and their immutable evidence. The [paired batch release](../../Changes/Research/Controller/PairedCiBatchRelease.md) applies exact authenticated hosted evidence and resumes the same discoveries. Broader candidate-family coverage, per-member failures and failure isolation remain open.
 
-
 ### Proposed fast local checks
 
 This proposal is not in effect.
@@ -408,3 +407,74 @@ Use measured throughput, sample counts and the longest dependency chain to updat
 - [SOLIDWORKS measured coverage](../../../re/solidworks/CorpusCoverage.md)
 - [Fusion saved-file workflow](../../../re/Fusion/Notes/Workflow.md)
 - [Canonical repository workflow](../../../.agents/skills/standard-pr-practice/SKILL.md)
+
+## Offline decoding optimisations
+
+The tools below execute locally without a vendor installation or network.
+They operate on supplied evidence; authoring, debugger capture, native writer
+code generation and vendor proof remain separate integration work.
+
+| Optimisation                          | Implementation                                                                                                     | Current boundary                                                                                                                                                                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Adaptive experiments                  | [SelectSamples](../../../tools/Decoding/Experiments/SelectSamples.py)                                              | Disagreement selection with explicit budgets and reserved holdout identities; rerun after observations arrive.                                                                                                                                    |
+| Content addressed caching and timings | [StageStore](../../../tools/Decoding/Cache/StageStore.py), [RunStages](../../../tools/Decoding/Cache/RunStages.py) | Validated stage DAG, transactional byte artifacts, checksum checks, failure records and per-stage hit/time reports.                                                                                                                               |
+| Constrained formula search            | [SearchFormulas](../../../tools/Decoding/Experiments/SearchFormulas.py)                                            | Exact integer/rational evidence, declared widths and units, finite identity/scale/affine/sum/product grammar, early rejection and independent holdouts. Trigonometry, inferred type discovery and B-rep facts remain planned.                     |
+| Structural alignment                  | [AlignGraphs](../../../tools/Decoding/Structure/AlignGraphs.py)                                                    | Ownership, reference and neighbourhood scores with bounded mapping search; unresolved ambiguity and incomplete searches are explicit. Incoming references and shape candidates are indexed once; safe cardinality bounds prune inferior mappings. |
+| Dependency priorities                 | [RankFeatures](../../../tools/Decoding/Experiments/RankFeatures.py)                                                | Weighted potential downstream document benefit divided by the ready family's cost; this does not claim that one family completes every document.                                                                                                  |
+| Failure minimisation                  | [ReduceHistory](../../../tools/Decoding/Structure/ReduceHistory.py)                                                | Dependency-closed removals and supplied ordered parameter simplifications preserve an exact failure signature. Minimality is local to these operations; exhaustion reports unknown minimality.                                                    |
+| Shared runtime indexes                | [RecordIndex](../../../src/convert/Formats/Fusion/ArchiveRead/RecordIndex.py)                                      | The Fusion document read constructs one ownership map reused by 15 consumers, retaining legacy tuple lookup semantics and per-document isolation.                                                                                                 |
+
+Use the cached public entry point for `select`, `formulas`, `prioritize` and
+`align` requests:
+
+```sh
+uv run --locked python -m tools.Decoding.RunDecoding \
+  --input Input.json --output Output.json \
+  --cache tmp/Decoding.sqlite --decoder-version local-development \
+  --report tmp/DecodingReport.json
+```
+
+The tool fingerprints its Python implementation automatically. The caller must
+also change `--decoder-version` when upstream decoder semantics change. The
+input, output, cache and report must have distinct paths. Input bytes are retained
+as key evidence; outputs never replace the source. Reports contain calls, cache
+hits, failures and elapsed seconds for each stage. Timings are observations,
+not speedup guarantees. `RunStages` propagates dependency outputs through a
+validated DAG, so changed upstream artifact hashes invalidate downstream entries.
+
+See the [experiment input schemas](../../../tools/Decoding/Experiments/Readme.md).
+An `align` request adds `operation: "align"`, `left` and `right` arrays of
+`{id, class, size, owner?, refs?}` records, and optional `max_states`.
+The standalone alignment command accepts two JSON files:
+
+```sh
+uv run --locked python -m tools.Decoding.Structure.RunStructure align \
+  --left Left.json --right Right.json --output Aligned.json --max-states 100000
+```
+
+Failure reduction always invokes its explicitly supplied predicate afresh for
+each uncached candidate within the reduction run; it does not use the persistent
+stage cache. Supply a JSON object with `history` records containing `id`, optional
+`owner`, `refs` and `params`, and optional `simplifications` records containing
+`feature`, `parameter` and ordered `values` from simplest to most complex:
+
+```sh
+uv run --locked python -m tools.Decoding.Structure.RunStructure reduce \
+  --input History.json --output Reduced.json --signature FAILURE \
+  --max-evals 1000 --timeout 30 --predicate /absolute/path/to/research-predicate
+```
+
+The executable receives `{"history": [...]}` on stdin. Exit zero means pass;
+exit one requires stdout `{"signature": "FAILURE"}`. Other exits, malformed
+failure output and timeouts are infrastructure errors. The command uses an
+argument vector without a shell. Only invoke trusted research executables;
+this command is outside the shipped SDK runtime.
+
+The original development branch passed 419 focused tests. That result does not qualify this upstream port. Verification covers
+public CLI execution, exact arithmetic and holdout isolation,
+invalid graphs, cycles, repeated objects, reduction signatures and budgets,
+cache invalidation and corruption, and public Fusion SDK equality against the
+legacy tuple path. No new vendor application coverage is asserted. Full CodeQL
+analysis requires the CodeQL CLI, which was unavailable in the implementation
+environment. Bandit flags the deliberate predicate subprocess import and call;
+both were reviewed as explicit local research execution without shell expansion.
