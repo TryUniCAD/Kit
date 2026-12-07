@@ -7,11 +7,11 @@ from time import sleep
 # controller coverage needs a real child process without launching a licensed application
 def MainWorker() -> int:
     Parser = ArgumentParser()
-    Parser.add_argument("--output", type=Path, required=True)
-    Parser.add_argument("--contract-status", default="passed")
-    Parser.add_argument("--contract-delay", type=float, default=0)
-    Parser.add_argument("--contract-correction", action="store_true")
-    Parser.add_argument("--contract-accepted", action="store_true")
+    _ = Parser.add_argument("--output", type=Path, required=True)
+    _ = Parser.add_argument("--contract-status", default="passed")
+    _ = Parser.add_argument("--contract-delay", type=float, default=0)
+    _ = Parser.add_argument("--contract-correction", action="store_true")
+    _ = Parser.add_argument("--contract-accepted", action="store_true")
     Options, _ = Parser.parse_known_args()
     Options.output.mkdir()
     _ = (Options.output / "Started.json").write_text("{}", encoding="utf-8")
