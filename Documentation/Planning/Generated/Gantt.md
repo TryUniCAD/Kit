@@ -247,6 +247,8 @@ flowchart LR
   A08c-MoveBodyDecode["A08c-MoveBodyDecode: Recover exact rounded metric move coordinate binding"]
   A08-RemainingResearch["A08-RemainingResearch: Consolidate remaining SOLIDWORKS research deliveries"]
   A08 --> A08-RemainingResearch
+  A08-CapturePriority["A08-CapturePriority: Keep native evidence capture ahead of AI repairs"]
+  A08-RemainingResearch --> A08-CapturePriority
 ```
 
 Source gates and detailed child prerequisites remain binding.

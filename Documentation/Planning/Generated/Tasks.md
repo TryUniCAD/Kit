@@ -133,6 +133,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | A08-SimpleHoleDecoder | Investigate preserved simple-hole decoder findings | active | Stephen316 | A08-DecoderRootCauses; See source | Original exit and evidence remain in Details ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 | A08c-MoveBodyDecode | Recover exact rounded metric move coordinate binding | checking | Stephen316 | ; See source | Original exit and evidence remain in Details ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 | A08-RemainingResearch | Consolidate remaining SOLIDWORKS research deliveries | checking | Stephen316 | A08; See source | Verified source inclusion and supersession; combined CI and review remain required ([source](../../../Documentation/Changes/Research/Integration/RemainingResearchUnion.md)) |
+| A08-CapturePriority | Keep native evidence capture ahead of AI repairs | checking | Codex /root | A08-RemainingResearch; See source | Public process overlap, resume and cumulative budget evidence; current-head CI and configured review; honest native controller deployment evidence ([source](../../../Documentation/Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md)) |
 
 ## Detailed research rows
 

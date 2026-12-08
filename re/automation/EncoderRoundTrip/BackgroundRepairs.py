@@ -1,0 +1,120 @@
+import json
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from threading import Event, Lock
+
+from Sessions import write_private
+
+
+class BackgroundRepairs:
+    def __init__(self, root, directory, plan, plan_hash, context=None):
+        from EncoderRoundTrip.CatalogueProgramme import repair_directory
+
+        self.root = root
+        self.directory = directory
+        self.plan = plan
+        self.plan_hash = plan_hash
+        self.seed = (context or {}).get("source") or plan.get("saved_catalogue")
+        self.output = Path(context["state"]) if context and context.get("state") else repair_directory(directory, plan)
+        self.queue = directory / "RepairQueue"
+        self.queue.mkdir(mode=0o700, exist_ok=True)
+        self.stopping = Event()
+        self.blocked = Event()
+        self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="capture-repair")
+        self.futures = {}
+        self.guard = Lock()
+
+    def submit(self, record, *, seed=False):
+        from CatalogueReplay import pinned_file
+        from EncoderRoundTrip.CatalogueProgramme import sha256
+
+        if not self.plan.get("codex_repair") or not record.get("catalogue_result_sha256"):
+            return
+        source = (Path(self.seed["path"]) if seed
+                  else self.directory / record["catalogue_result"])
+        if not seed and (record.get("plan_sha256") != self.plan_hash or
+                         type(record.get("chunk")) is not int or
+                         record["catalogue_result"] != f"CatalogueChunk{record['chunk']:06}.json"):
+            raise ValueError("background repair requires a sealed catalogue chunk")
+        pinned_file(source, record["catalogue_result_sha256"])
+        store = source.parent / "Store" if seed else self.directory / "Catalogue/Store"
+        entry = {
+            "schema": 1, "plan_sha256": self.plan_hash,
+            "source": str(source), "store": str(store),
+            "catalogue_sha256": record["catalogue_result_sha256"], "seed": seed,
+            "repair_state": str(self.output),
+        }
+        key = sha256(json.dumps(entry, sort_keys=True).encode())
+        path = self.queue / (key + ".json")
+        if path.exists():
+            if json.loads(path.read_bytes()) != entry:
+                raise ValueError("repair queue binding changed")
+        else:
+            write_private(path, entry)
+        if key not in self.futures:
+            future = self.worker.submit(self.repair, key, entry)
+            with self.guard:
+                self.futures[key] = future
+            future.add_done_callback(self.publish)
+
+    def publish(self, future):
+        self.status()
+
+    def interrupted(self):
+        from EncoderRoundTrip.CatalogueProgramme import requested_action
+
+        return self.stopping.is_set() or bool(requested_action(self.directory))
+
+    def repair(self, key, entry):
+        from GapRepair.Run import process
+
+        path = self.queue / (key + ".Result.json")
+        if path.exists():
+            previous = json.loads(path.read_bytes())
+            if previous.get("entry") != entry:
+                raise ValueError("repair queue result does not bind its snapshot")
+            if previous.get("offline_finished"):
+                return previous
+        if self.interrupted():
+            return {"status": "paused", "offline_finished": False}
+        if self.blocked.is_set():
+            return {"status": "blocked_by_prior_repair", "offline_finished": False}
+        try:
+            result = process(
+                self.root, Path(entry["source"]), entry["catalogue_sha256"],
+                self.plan["codex_repair"], self.output,
+                self.plan["source_revision"], self.interrupted, store=Path(entry["store"]),
+            )
+            result = {**result, "status": "finished" if result["offline_finished"] else "blocked"}
+        except InterruptedError:
+            result = {"status": "paused", "offline_finished": False}
+        except Exception as error:
+            result = {"status": "blocked", "offline_finished": False,
+                      "error": f"{type(error).__name__}: {error}"[:2048]}
+        result = {**result, "entry": entry}
+        write_private(path, result)
+        if not result["offline_finished"]:
+            self.blocked.set()
+        return result
+
+    def status(self):
+        with self.guard:
+            futures = tuple(self.futures.values())
+        complete = sum(future.done() for future in futures)
+        status = {
+            "schema": 1, "plan_sha256": self.plan_hash,
+            "queued_snapshots": len(futures), "finished_snapshots": complete,
+            "pending_snapshots": len(futures) - complete,
+            "repair_blocked": self.blocked.is_set(),
+            "native_dispatch_waits_for_repairs": False,
+        }
+        write_private(self.queue / "Status.json", status)
+        return status
+
+    def close(self, *, interrupt=False):
+        if interrupt:
+            self.stopping.set()
+        self.worker.shutdown(wait=True)
+        for future in self.futures.values():
+            future.result()
+        return self.status()

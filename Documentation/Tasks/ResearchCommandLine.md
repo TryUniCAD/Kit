@@ -432,6 +432,36 @@ See the [offline replay change](../Changes/Research/Readers/Catalogue/CatalogueO
 
 ## Request Codex repairs for saved SOLIDWORKS cases
 
+### Keep native capture ahead of repairs
+
+Add `--capture-priority` to overlap independently ready native catalogue chunks with repairs from sealed snapshots.
+This mode also removes the historical saved-catalogue startup gate.
+It preserves the configured cumulative provider allowance and leaves proposed changes unapplied.
+
+```sh
+kit run --root CHECKOUT solidworks --capture-priority --directory NEW_RUN --codex-repair PROFILE.json
+```
+
+For an existing run, pause its controller and wait for native work to drain.
+Keep its original source checkout unchanged.
+Use a newer trusted controller checkout explicitly:
+
+```sh
+kit run --root CONTROLLER solidworks --capture-priority --native-root ORIGINAL_CHECKOUT --directory EXISTING_RUN --resume
+```
+
+Inspect `CapturePriorityController.json`, `CapturePriorityResult.json` and `RepairQueue/Status.json`.
+Use `--repair-source OLD/CatalogueResult.json` to queue a retained catalogue alongside capture.
+Use `--repair-state EXISTING_REPAIR_DIRECTORY` to retain its proposals and cumulative call reservations.
+Stop the previous repair owner before sharing its state.
+Keep the source report beside its original `Store`.
+Missing provider access or an exhausted model allowance stops repair dispatch while independent native work can continue.
+Native controls, application ownership, memory admission and finite recipe coverage remain required.
+The runner does not select work from the live GitHub Project or import historical native captures automatically.
+See [behavior and verification](../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md).
+
+### Use serial repairs
+
 Enable the optional repair step when running the SOLIDWORKS catalogue research programme.
 Use a trusted checkout, an authenticated Codex CLI and a Linux Docker engine. Use an immutable local qualification image ID or set `image` to `auto`. Automatic preparation uses uv, the checkout's locked Linux wheels and the digest-pinned base image on the first eligible gap. Package downloads need network access. The candidate itself runs offline. See [qualification image requirements](../Gotchas/Ci/Dependencies/CodecQualificationRuntime.md).
 

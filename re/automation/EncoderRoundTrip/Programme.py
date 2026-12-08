@@ -43,6 +43,10 @@ def main(argv=None):
     parser.add_argument("--offline", action="store_true", help="run catalogue research without automatic native authoring")
     parser.add_argument("--directory", type=Path)
     parser.add_argument("--codex-repair", type=Path, help="authorize grouped Codex proposals and offline saved-file checks using this profile")
+    parser.add_argument("--capture-priority", action="store_true", help="keep ready native chunks running while sealed failures are repaired independently")
+    parser.add_argument("--native-root", type=Path, help="explicit original native checkout when resuming under a newer capture-priority controller")
+    parser.add_argument("--repair-source", type=Path, help="retained catalogue to repair alongside native work")
+    parser.add_argument("--repair-state", type=Path, help="existing repair evidence and cumulative call reservations to retain")
     parser.add_argument("--repair-saved", type=Path, help="repair an existing CatalogueResult.json without starting SOLIDWORKS")
     parser.add_argument("--chunk-seconds", type=int, default=3600)
     parser.add_argument("--chunk-cases", type=int, default=60, help="maximum catalogue cases admitted per chunk")
@@ -58,10 +62,32 @@ def main(argv=None):
         root = options.root.resolve(strict=True)
         if root != ROOT:
             raise ValueError("root must identify this programme checkout")
+        native_root = root
+        if options.native_root is not None:
+            if not options.capture_priority or not (options.resume or options.pause or options.stop):
+                raise ValueError("--native-root requires capture priority and an existing programme control")
+            native_root = options.native_root.resolve(strict=True)
+        if options.capture_priority and (options.repair_saved or options.offline):
+            raise ValueError("capture priority requires the native catalogue programme")
+        repair_context = None
+        if options.repair_source is not None or options.repair_state is not None:
+            if not options.capture_priority:
+                raise ValueError("independent repair sources and state require --capture-priority")
+            from GapRepair.Host import pin_saved_catalogue
+            from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
+            repair_context = {}
+            if options.repair_source is not None:
+                repair_context["source"] = pin_saved_catalogue(str(options.repair_source.resolve(strict=True)))
+            if options.repair_state is not None:
+                repair_context["state"] = str(CheckComponents(options.repair_state.resolve(strict=True)))
+                if not Path(repair_context["state"]).is_dir():
+                    raise ValueError("repair state must identify the retained repair directory")
         if options.offline and options.resume:
             raise ValueError("--offline cannot be used with --resume; resume uses the saved programme mode")
         supplied = {value.partition("=")[0] for value in arguments}
         catalogue_mode = not supplied.intersection({"--source", "--template", "--depth-mm", "--retry-from"})
+        if options.capture_priority and not catalogue_mode:
+            raise ValueError("capture priority requires catalogue evidence work")
         repair = None
         saved = None
         if options.codex_repair:
@@ -112,10 +138,12 @@ def main(argv=None):
             if not (options.resume or options.pause or options.stop) and not supplied.intersection({"--catalogue", "--solidworks-catalogue"}):
                 arguments = ["--catalogue", str(root / "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"), *arguments]
             from EncoderRoundTrip.CatalogueProgramme import main as catalogue_programme
-            result = catalogue_programme(root, options.directory, options.chunk_seconds, arguments,
+            result = catalogue_programme(native_root, options.directory, options.chunk_seconds, arguments,
                                          options.resume, options.pause, options.stop,
                                          chunk_cases=options.chunk_cases, native_defaults=not options.offline,
-                                         repair=repair, saved_catalogue=saved)
+                                         repair=repair, saved_catalogue=saved,
+                                         capture_priority=options.capture_priority, controller_root=root,
+                                         repair_context=repair_context)
             print(json.dumps(result, sort_keys=True))
             return 1 if result["status"] == "failed" else 2 if result["status"] == "blocked" else 0
         return invoke(root, arguments)

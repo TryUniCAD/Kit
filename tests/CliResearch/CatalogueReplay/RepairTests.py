@@ -267,14 +267,19 @@ def InspectTrace(Trace: FilePath, Concurrent: bool, AdoptSaved: bool) -> None:
 
 
 # a separate pinned checkout lets the real scheduler control a deterministic child process
-def BuildCheckout(TmpPath: FilePath, RootPath: FilePath) -> FilePath:
+def BuildCheckout(
+    TmpPath: FilePath, RootPath: FilePath, CapturePriority: bool = False
+) -> FilePath:
     Checkout = TmpPath / "Checkout"
     Script = FilePath("re/automation/EncoderRoundTrip/Programme.py")
     (Checkout / Script.parent).mkdir(parents=True)
     _ = CopyFile(RootPath / Script, Checkout / Script)
     Child = Checkout / "re/automation/InferenceGrid/RunFeatureCatalogue.py"
     Child.parent.mkdir(parents=True)
-    _ = CopyFile(FilePath(__file__).with_name("RepairCataloguePeer.py"), Child)
+    PeerName = (
+        "ContinuousCataloguePeer.py" if CapturePriority else "RepairCataloguePeer.py"
+    )
+    _ = CopyFile(FilePath(__file__).with_name(PeerName), Child)
     Module = Checkout / "src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"
     Module.parent.mkdir(parents=True)
     _ = Module.write_text("MODE = 1\n", encoding="utf-8")

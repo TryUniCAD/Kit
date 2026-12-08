@@ -1,5 +1,21 @@
 # Research automation implementation steps
 
+## A08-CapturePriority
+
+Owner: Codex `/root` on `codex/solidworks-capture-priority`.
+Status: active implementation, tracked in the [UniCAD project](https://github.com/orgs/TryUniCAD/projects/1).
+Project item: `PVTI_lADOFJcHKs4BtfoKzhPoWt8`, native status In Progress with the current agent claim.
+Scope: overlap safe queued native capture with sealed-snapshot Codex repairs, preserving source pins, controls and cumulative call limits.
+Dependencies: the scheduler and repair contracts in unmerged [PR #536](https://github.com/TryUniCAD/Kit/pull/536).
+Delivery: [PR #538](https://github.com/TryUniCAD/Kit/pull/538), targeting that research branch.
+Exit: public process evidence of native/provider overlap, pause/resume and budget preservation; current-head CI and configured review; honest live deployment evidence.
+Production CAD acceptance and unrestricted experiment generation remain separate requirements.
+Verification: seven capture-priority and four serial-compatibility process cases pass at `bebc24d3fd90f6c10c9085bdf458c1447f8bd131` under the user's explicit local-test authorization.
+The original native checkout and repair reservations are preserved by the live controller handoff.
+GitHub rejected the remote audit because Actions is disabled; current-head CI and configured approval remain unavailable.
+See the [revision-bound process reports](../../../re/automation/Acceptance/CapturePriority/Evidence.json).
+See [behavior, usage and verification](../../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md).
+
 ## Status and ownership
 
 Catalogue replacement status, 2026-12-05: PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490 are closed as superseded by [PR #529](https://github.com/TryUniCAD/Kit/pull/529). Their exact original base/head scopes were audited in combined source `6ce8b2a6d54edd7c10a788933709da852d2a7028`; all original branches and evidence remain intact. The [source union and closure readback](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) records each retained branch, closure time and overlapping feature resolution. This current replacement status supersedes historical open-PR observations below for those delivery scopes. Original owners, native qualification limits and unfinished requirements carry forward; closure is not merge or feature completion.

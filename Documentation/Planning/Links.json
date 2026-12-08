@@ -2779,6 +2779,24 @@
       "Branch": "codex/remaining-research-consolidation",
       "Exit": "Verified source inclusion and supersession; combined CI and review remain required",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/536"
+    },
+    {
+      "Id": "A08-CapturePriority",
+      "Name": "Keep native evidence capture ahead of AI repairs",
+      "Status": "checking",
+      "Owner": "Codex /root",
+      "Agent": "T3 Code Codex /root, codex/solidworks-capture-priority",
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md",
+      "Branch": "codex/solidworks-capture-priority",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPoWt8",
+      "Exit": "Public process overlap, resume and cumulative budget evidence; current-head CI and configured review; honest native controller deployment evidence",
+      "Dependencies": ["A08-RemainingResearch"],
+      "Parent": "A08",
+      "Area": "SOLIDWORKS",
+      "Runner": "OpenAI",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/538",
+      "Evidence": "re/automation/Acceptance/CapturePriority/Evidence.json",
+      "Blocker": "GitHub Actions disabled; current-head CI and configured approval unavailable; native decoder metadata refusals remain unchanged"
     }
   ],
   "Dependencies": {
