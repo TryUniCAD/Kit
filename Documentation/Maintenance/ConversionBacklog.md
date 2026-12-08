@@ -1,6 +1,6 @@
 # Conversion completion backlog
 
-Task `A08-ReaderRecovery` is active, owned by Codex `/root` on `codex/solidworks-reader-recovery`.
+Task `A08-ReaderRecovery` is checking in [PR #539](https://github.com/TryUniCAD/Kit/pull/539), owned by Codex `/root` on `codex/solidworks-reader-recovery`.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-readerrecovery) records the bounded reader and automatic isolated tooling repair scope, depending on PR #538.
 Production support and native acceptance remain unchanged.
 

@@ -3,13 +3,20 @@
 ## A08-ReaderRecovery
 
 Owner: Codex `/root` on `codex/solidworks-reader-recovery`.
-Status: active implementation, dependent on [PR #538](https://github.com/TryUniCAD/Kit/pull/538).
+Status: checking, dependent on [PR #538](https://github.com/TryUniCAD/Kit/pull/538).
 Scope: validate native reports per bounded case, replay retained captures after reader tooling failures, and request restricted tooling proposals when automatic replay still fails.
 Native resource: none for verification; retained SOLIDWORKS captures stay local.
-Delivery: separate dependent PR, pending publication.
+Delivery: [PR #539](https://github.com/TryUniCAD/Kit/pull/539).
 Exit: process regression checks of oversized batches and unchanged rejection guards; saved-capture replay on the affected reports; isolated tooling proposal verification, shared call accounting and resume evidence; current-head CI and configured review.
 The original failed catalogue, receipts and native source revision remain unchanged.
 Automatic candidate execution is confined to a network-disabled qualification container; host source changes and native acceptance remain outside that recovery action.
+Verification: six provider/verifier process scenarios passed at `c59b4b215551e327dc245b20ca42a3aa08e7a06c` in 85.62 seconds; all fifteen parser guard checks passed.
+The retained replay at composed SDK/controller `2e3477e8ccf7ea3e0b5fa0f2ffd6dd18cb6f90bd` recovered all 50 verified cases and 464 archives without the metadata rejection; every archive remains semantically unresolved and native acceptance is not established.
+Independent review found one P2 for unrelated reader errors being mislabeled recovered; the correction and unknown-diagnostic regression are in the tested revision. No remaining P1/P2 was identified in the retained-recovery review scope.
+The user authorized applying the fix without waiting for the unavailable configured reviewer. Remote Actions dispatch still returns HTTP 422; CI and merge readiness remain unavailable.
+The next native batch uses composed runtime `418054187812fcd21d275d172081b2cc7ef10eaa`, retries only the twelve unverified native cases, excludes the fifty verified cases, and reserves only 41 remaining calls after the previous 59 charges.
+All eleven existing capture-priority/serial-compatibility process scenarios also pass at the corrected revision in 233.55 seconds.
+The broader qualification campaign is queued after healthy native completion of the retry batch: 27 cases across nine feature families, sharing the remaining 41-call ledger; P05 holdouts remain excluded.
 
 ## A08-CapturePriority
 

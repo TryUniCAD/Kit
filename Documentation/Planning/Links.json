@@ -2912,7 +2912,7 @@
     {
       "Id": "A08-ReaderRecovery",
       "Name": "Recover bounded native reports and route reader tooling failures",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "Codex /root",
       "Agent": "T3 Code Codex /root",
       "Runner": "OpenAI",
@@ -2924,9 +2924,10 @@
         "A08-CapturePriority"
       ],
       "Parent": "A08",
-      "DeliveryPR": "",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/539",
       "Exit": "Process guard and automatic repair verification plus retained capture replay and current head CI and review",
-      "Blocker": "Remote acceptance pending; Actions disabled on last dispatch"
+      "Blocker": "Configured reviewer unavailable and Actions disabled; user authorized local use after P1/P2 review; native batch active",
+      "Evidence": "re/automation/Acceptance/ReaderReportRecovery/Evidence.json"
     }
   ],
   "Dependencies": {

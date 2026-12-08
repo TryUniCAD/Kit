@@ -46,6 +46,12 @@ Historical chunk recovery requires its sealed reader sidecar; standalone recover
 
 ## Verification
 
-The process regression fixture exceeds the failed batch size and checks single-case and batch parsing alongside the rejection guards.
-Saved-report and automatic repair process evidence is recorded at the tested revision in the owning register.
+The process regression fixture exceeds the failed batch size and checks single-case and batch parsing alongside fifteen rejection/identity checks.
+Six separate provider/verifier process scenarios passed at `c59b4b215551e327dc245b20ca42a3aa08e7a06c`: baseline recovery, qualified candidate, refuted candidate, exhausted allowance, interrupted reservation, and unrelated reader failure.
+The retained replay under composed SDK/controller `2e3477e8ccf7ea3e0b5fa0f2ffd6dd18cb6f90bd` processed all 50 verified cases and 464 archives without the original metadata rejection; all remain semantically unresolved.
+The next native batch is using `418054187812fcd21d275d172081b2cc7ef10eaa` for twelve previously unverified cases, preserving both original unmerged research revisions and the corrected reader.
+The existing seven capture-priority and four serial-compatibility scenarios also pass at the corrected revision in 233.55 seconds, giving seventeen passing process scenarios overall.
+The broader 27-case qualification campaign is queued behind the healthy native completion of that retry batch, sharing the same 41 remaining calls and excluding P05 holdouts.
+See [capture-mode selection](../../../../Gotchas/Research/Authoring/DiscoveryModeOmitsQualificationBuilders.md) for why a discovery run omits those existing builders.
+The [owning register](../../../../Reference/Research/AutomationSteps.md#a08-readerrecovery) records the current review and acceptance limits.
 Remote CI, configured review and merge-group acceptance are separate gates.
