@@ -1,12 +1,12 @@
 import json
 import subprocess
 from contextlib import contextmanager
-from threading import Timer
+from threading import Event, Thread, Timer
 from uuid import uuid4
 
 
 @contextmanager
-def batch_probe(tree, image, probe):
+def batch_probe(tree, image, probe, *, stop=None):
     name = "kit-codec-" + uuid4().hex
     argv = [
         "docker", "run", "--rm", "-i", "--pull=never", "--name", name, "--network=none",
@@ -19,7 +19,17 @@ def batch_probe(tree, image, probe):
         "/probe.py", "--batch",
     ]
     with subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+        finished = Event()
+        def watch():
+            while not finished.wait(0.1):
+                if stop is not None and stop():
+                    process.kill()
+                    return
+        monitor = Thread(target=watch, daemon=True)
+        monitor.start()
         def replay(raw):
+            if stop is not None and stop():
+                raise InterruptedError("offline replay paused")
             timer = Timer(120, process.kill)
             timer.start()
             try:
@@ -48,6 +58,8 @@ def batch_probe(tree, image, probe):
                 timer.cancel()
                 timer.join()
         finally:
+            finished.set()
+            monitor.join()
             if not clean_exit:
                 if process.poll() is None:
                     process.kill()

@@ -1,5 +1,16 @@
 # Research automation implementation steps
 
+## A08-ReaderRecovery
+
+Owner: Codex `/root` on `codex/solidworks-reader-recovery`.
+Status: active implementation, dependent on [PR #538](https://github.com/TryUniCAD/Kit/pull/538).
+Scope: validate native reports per bounded case, replay retained captures after reader tooling failures, and request restricted tooling proposals when automatic replay still fails.
+Native resource: none for verification; retained SOLIDWORKS captures stay local.
+Delivery: separate dependent PR, pending publication.
+Exit: process regression checks of oversized batches and unchanged rejection guards; saved-capture replay on the affected reports; isolated tooling proposal verification, shared call accounting and resume evidence; current-head CI and configured review.
+The original failed catalogue, receipts and native source revision remain unchanged.
+Automatic candidate execution is confined to a network-disabled qualification container; host source changes and native acceptance remain outside that recovery action.
+
 ## A08-CapturePriority
 
 Owner: Codex `/root` on `codex/solidworks-capture-priority`.

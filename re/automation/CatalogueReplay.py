@@ -23,6 +23,7 @@ from Records import digest
 from InferenceGrid.Authoring.DecodeCapture import DecodeCapture, SolidworksDecodeOptions
 from InferenceGrid.Authoring.ReadNative import ReadBundle
 from InferenceGrid.Authoring.ReadNativeEvidence import BindNativeEvidence
+from InferenceGrid.Authoring.NativeReport import ParseNativeReport
 from InferenceInputs import checksum, parse_metadata, read_file, sha256
 
 
@@ -120,7 +121,7 @@ def previous_samples(store, job, capture_digest, bundle_digest, report_digest):
     return {"receipt_sha256": job["receipt"], "result_sha256": job["result"], **execution}, samples
 
 
-def capture_inputs(case, store_directory):
+def capture_inputs(case, store_directory, *, report_parser=ParseNativeReport):
     identity, capture_job, decode_job = case
     store = Artifacts(store_directory, create=False)
     accepted, records = completed_result(store, capture_job)
@@ -135,7 +136,7 @@ def capture_inputs(case, store_directory):
     pins = accepted["output_artifacts"]
     bundle = stored_file(store, pins[role], ARTIFACT_BYTES)
     sources = ReadBundle(bundle, original["archives"])
-    report = parse_metadata(stored_file(store, pins["report"], METADATA_LIMIT))
+    report = report_parser(stored_file(store, pins["report"], METADATA_LIMIT))
     bindings = BindNativeEvidence(
         accepted, capture_job["result"], report, pins["report"], role, sources,
     )
@@ -151,9 +152,9 @@ def capture_inputs(case, store_directory):
     return records["execution"]["tool_version"], pins, role, sources, bindings, previous, old
 
 
-def replay_case(case, store_directory, output):
+def replay_case(case, store_directory, output, *, report_parser=ParseNativeReport):
     identity, capture_job, decode_job = case
-    capture_revision, pins, role, sources, bindings, previous, old = capture_inputs(case, store_directory)
+    capture_revision, pins, role, sources, bindings, previous, old = capture_inputs(case, store_directory, report_parser=report_parser)
     folder_name = identity.split(":")[1]
     folder = output / folder_name
     folder.mkdir(mode=0o700)

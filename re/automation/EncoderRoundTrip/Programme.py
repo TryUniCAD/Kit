@@ -44,6 +44,7 @@ def main(argv=None):
     parser.add_argument("--directory", type=Path)
     parser.add_argument("--codex-repair", type=Path, help="authorize grouped Codex proposals and offline saved-file checks using this profile")
     parser.add_argument("--capture-priority", action="store_true", help="keep ready native chunks running while sealed failures are repaired independently")
+    parser.add_argument("--tooling-repair", action="store_true", help="authorize isolated reader-tooling repair and saved-evidence replay within the shared repair call limit")
     parser.add_argument("--native-root", type=Path, help="explicit original native checkout when resuming under a newer capture-priority controller")
     parser.add_argument("--repair-source", type=Path, help="retained catalogue to repair alongside native work")
     parser.add_argument("--repair-state", type=Path, help="existing repair evidence and cumulative call reservations to retain")
@@ -84,6 +85,10 @@ def main(argv=None):
                     raise ValueError("repair state must identify the retained repair directory")
         if options.offline and options.resume:
             raise ValueError("--offline cannot be used with --resume; resume uses the saved programme mode")
+        if options.tooling_repair:
+            if not options.capture_priority or options.pause or options.stop:
+                raise ValueError("tooling repair requires an active capture-priority programme")
+            repair_context = {**(repair_context or {}), "tooling": True}
         supplied = {value.partition("=")[0] for value in arguments}
         catalogue_mode = not supplied.intersection({"--source", "--template", "--depth-mm", "--retry-from"})
         if options.capture_priority and not catalogue_mode:

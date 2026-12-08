@@ -1,5 +1,9 @@
 # Conversion completion backlog
 
+Task `A08-ReaderRecovery` is active, owned by Codex `/root` on `codex/solidworks-reader-recovery`.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-readerrecovery) records the bounded reader and automatic isolated tooling repair scope, depending on PR #538.
+Production support and native acceptance remain unchanged.
+
 Task `A08-CapturePriority` is active, owned by Codex `/root` on `codex/solidworks-capture-priority`.
 It adds independent native capture and repair scheduling on unmerged PR #536 through [PR #538](https://github.com/TryUniCAD/Kit/pull/538).
 The [owning register](../Reference/Research/AutomationSteps.md#a08-capturepriority) records dependencies and exit conditions.

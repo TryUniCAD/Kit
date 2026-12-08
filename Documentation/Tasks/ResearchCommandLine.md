@@ -1,5 +1,8 @@
 # Run deterministic research with Kit
 
+For native reader failures during capture-priority operation, opt in to `--tooling-repair`.
+See [native report recovery](../Changes/Research/Readers/Catalogue/NativeReportRecovery.md) for source sharing, isolated verification, retained replay and cumulative call limits.
+
 ## Purpose
 
 Run PR #94's pinned readers, corpus, durable controller, and configured supervisor through the installed `kit` command.

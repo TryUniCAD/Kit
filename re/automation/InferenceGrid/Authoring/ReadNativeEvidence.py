@@ -1,6 +1,7 @@
 from hashlib import sha256
 
-from InferenceInputs import parse_metadata, read_input, read_json_input
+from InferenceInputs import read_input, read_json_input
+from InferenceGrid.Authoring.NativeReport import ParseNativeReport
 
 
 def ReadNativeEvidence(SessionPath, PacketValue, Sources):
@@ -26,7 +27,7 @@ def ReadNativeEvidence(SessionPath, PacketValue, Sources):
     if PacketValue["job"]["options"]["application"] != "solidworks":
         raise ValueError("native report comparison supports SOLIDWORKS captures only")
     return BindNativeEvidence(
-        Accepted, AcceptedDescriptor["sha256"], parse_metadata(Content), Pin,
+        Accepted, AcceptedDescriptor["sha256"], ParseNativeReport(Content), Pin,
         BundleDescriptor["binding"]["artifact"], Sources,
     )
 
