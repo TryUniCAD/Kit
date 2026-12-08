@@ -10,6 +10,10 @@ Dependencies: the scheduler and repair contracts in unmerged [PR #536](https://g
 Delivery: [PR #538](https://github.com/TryUniCAD/Kit/pull/538), targeting that research branch.
 Exit: public process evidence of native/provider overlap, pause/resume and budget preservation; current-head CI and configured review; honest live deployment evidence.
 Production CAD acceptance and unrestricted experiment generation remain separate requirements.
+Verification: seven capture-priority and four serial-compatibility process cases pass at `bebc24d3fd90f6c10c9085bdf458c1447f8bd131` under the user's explicit local-test authorization.
+The original native checkout and repair reservations are preserved by the live controller handoff.
+GitHub rejected the remote audit because Actions is disabled; current-head CI and configured approval remain unavailable.
+See the [revision-bound process reports](../../../re/automation/Acceptance/CapturePriority/Evidence.json).
 See [behavior, usage and verification](../../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md).
 
 ## Status and ownership

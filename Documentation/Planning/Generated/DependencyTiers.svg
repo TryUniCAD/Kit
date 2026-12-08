@@ -409,6 +409,6 @@
 <text x="16" y="4722" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="680.0" y="4697" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-RemainingResearch: Verified source inclusion and supersession; combined CI and review remain required</title></rect>
 <text x="16" y="4744">A08-CapturePriority · Keep native evidence capture ahead of AI repairs</text>
-<text x="16" y="4758" fill="#66615b" font-size="10">active · Codex /root</text>
+<text x="16" y="4758" fill="#66615b" font-size="10">checking · Codex /root</text>
 <rect x="750.0" y="4733" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-CapturePriority: Public process overlap, resume and cumulative budget evidence; current-head CI and configured review; honest native controller deployment evidence</title></rect>
 </g></svg>

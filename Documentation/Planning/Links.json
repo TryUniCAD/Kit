@@ -2783,7 +2783,7 @@
     {
       "Id": "A08-CapturePriority",
       "Name": "Keep native evidence capture ahead of AI repairs",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "Codex /root",
       "Agent": "T3 Code Codex /root, codex/solidworks-capture-priority",
       "Source": "Documentation/Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md",
@@ -2794,7 +2794,9 @@
       "Parent": "A08",
       "Area": "SOLIDWORKS",
       "Runner": "OpenAI",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/538"
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/538",
+      "Evidence": "re/automation/Acceptance/CapturePriority/Evidence.json",
+      "Blocker": "GitHub Actions disabled; current-head CI and configured approval unavailable; native decoder metadata refusals remain unchanged"
     }
   ],
   "Dependencies": {

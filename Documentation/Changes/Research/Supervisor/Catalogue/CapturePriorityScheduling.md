@@ -49,7 +49,13 @@ The provider waits for the second native child before responding, proving that r
 The scenarios cover a saved historical catalogue, fresh failures, provider failure, resume and a one-call cumulative budget.
 Additional process scenarios cover a legacy failed chunk and refusal to continue an unclassified reader failure.
 These checks use controlled protocol peers and establish scheduling behavior, not CAD semantics or vendor acceptance.
-Execution evidence and current-head CI remain pending until recorded by the delivery PR.
+All seven capture-priority scenarios passed at `bebc24d3fd90f6c10c9085bdf458c1447f8bd131` in 137.038 seconds.
+All four existing serial-repair process cases passed at that revision in 76.581 seconds.
+The user explicitly authorized local execution after GitHub rejected the shared audit because repository Actions were disabled.
+The network-disabled Linux image used Python 3.14.10 and Git 2.47.3.
+The [evidence record](../../../../../re/automation/Acceptance/CapturePriority/Evidence.json) retains the passing reports and initial fixture-state failures.
+These process runs made zero live model calls and launched no CAD application.
+Full current-head CI, configured approval and merge-group acceptance remain unavailable or pending.
 
 The motivating desktop run recorded 34 completed model calls and no patch proposals before native capture began.
 The retained profile had selected a historical catalogue as a synchronous prerequisite.
