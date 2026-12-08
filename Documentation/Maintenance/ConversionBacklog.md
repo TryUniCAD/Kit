@@ -1,7 +1,7 @@
 # Conversion completion backlog
 
 Task `A08-CapturePriority` is active, owned by Codex `/root` on `codex/solidworks-capture-priority`.
-It adds independent native capture and repair scheduling on unmerged PR #536; its scoped delivery PR is pending.
+It adds independent native capture and repair scheduling on unmerged PR #536 through [PR #538](https://github.com/TryUniCAD/Kit/pull/538).
 The [owning register](../Reference/Research/AutomationSteps.md#a08-capturepriority) records dependencies and exit conditions.
 The [change entry](../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md) describes the operational boundary.
 This work does not complete B13 or change the roadmap's production support boundary.

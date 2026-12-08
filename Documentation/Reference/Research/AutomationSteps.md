@@ -7,7 +7,7 @@ Status: active implementation, tracked in the [UniCAD project](https://github.co
 Project item: `PVTI_lADOFJcHKs4BtfoKzhPoWt8`, native status In Progress with the current agent claim.
 Scope: overlap safe queued native capture with sealed-snapshot Codex repairs, preserving source pins, controls and cumulative call limits.
 Dependencies: the scheduler and repair contracts in unmerged [PR #536](https://github.com/TryUniCAD/Kit/pull/536).
-Delivery: a separate PR targeting that research branch; publication pending.
+Delivery: [PR #538](https://github.com/TryUniCAD/Kit/pull/538), targeting that research branch.
 Exit: public process evidence of native/provider overlap, pause/resume and budget preservation; current-head CI and configured review; honest live deployment evidence.
 Production CAD acceptance and unrestricted experiment generation remain separate requirements.
 See [behavior, usage and verification](../../Changes/Research/Supervisor/Catalogue/CapturePriorityScheduling.md).

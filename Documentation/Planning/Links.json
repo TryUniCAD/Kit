@@ -2793,7 +2793,8 @@
       "Dependencies": ["A08-RemainingResearch"],
       "Parent": "A08",
       "Area": "SOLIDWORKS",
-      "Runner": "OpenAI"
+      "Runner": "OpenAI",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/538"
     }
   ],
   "Dependencies": {
