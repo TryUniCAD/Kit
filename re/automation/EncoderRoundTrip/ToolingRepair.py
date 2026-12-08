@@ -41,6 +41,10 @@ def repair_tooling(root, source, digest, store, profile, state, native_base, sto
             or "memory_failure" not in reader or reader["memory_failure"] is not None
             or "cancelled" not in reader or reader["cancelled"] is not None or not reader.get("failures")):
         return {"status": "blocked", "reason": "reader_infrastructure_or_cancellation"}
+    if not isinstance(reader["failures"], list) or any(
+        reason != "inference metadata exceeds its structural limit" for reason in reader["failures"]
+    ):
+        return {"status": "blocked", "reason": "outside_native_report_failure_scope"}
     state.mkdir(parents=True, exist_ok=True)
     descriptor = lock(state / "Repair.lock")
     try:

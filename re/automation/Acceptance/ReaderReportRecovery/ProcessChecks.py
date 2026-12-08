@@ -29,7 +29,8 @@ def main():
     digest = hashlib.sha256(original_report).hexdigest()
     (capture / "SolidworksReaderSession.json").write_text(json.dumps({
         "status": "ready", "returncode": 0, "memory_failure": None, "cancelled": None,
-        "failures": ["inference metadata exceeds its structural limit"]}), encoding="utf-8")
+        "failures": ["session claim validation failed" if mode == "unknown" else
+                     "inference metadata exceeds its structural limit"]}), encoding="utf-8")
     checkout = directory / "Checkout"
     command("git", "clone", "--shared", "--no-checkout", "--quiet", str(ROOT), str(checkout))
     command("git", "-C", str(checkout), "sparse-checkout", "set", "src", "Cli", "re/automation")
@@ -81,7 +82,7 @@ def main():
     assert results[0] == results[1]
     calls = (bindir / "Calls.txt").read_text().splitlines() if (bindir / "Calls.txt").exists() else []
     assert calls.count("codex") == (1 if mode in {"candidate", "refuted"} else 0)
-    assert len(list(scope.glob("*/Request.json"))) == (0 if mode == "baseline" else 1)
+    assert len(list(scope.glob("*/Request.json"))) == (0 if mode in {"baseline", "unknown"} else 1)
     assert source.read_bytes() == original_report
     assert (checkout / MODULE).read_text() == (fixed if mode == "baseline" else
         "from InferenceInputs import parse_metadata\ndef ParseNativeReport(raw):\n    return parse_metadata(raw)\n")

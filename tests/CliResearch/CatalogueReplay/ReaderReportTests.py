@@ -10,7 +10,7 @@ from tests.CliResearch.ResearchRoot import ResearchRoot
 # reader recovery must survive separate provider and verifier processes without resetting reservations
 @TestMark.skipif(Platform == "win32", reason="uses posix executable protocol peers")
 @TestMark.parametrize(
-    "Scenario", ("baseline", "candidate", "refuted", "limit", "interrupted")
+    "Scenario", ("baseline", "candidate", "refuted", "limit", "interrupted", "unknown")
 )
 def CheckRecovery(TmpPath: FilePath, Scenario: str) -> None:
     RootPath = ResearchRoot()
