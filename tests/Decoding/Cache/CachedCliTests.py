@@ -50,13 +50,23 @@ def TestCachedCli():
                 RunDecoding()
         assert JsonDecode(OutputPath.read_text())["matches"] == {"first": "other"}
         Report = JsonDecode(ReportPath.read_text())[0]
-        assert Report["calls"] == 2
+        assert Report["calls"] == 1
         assert Report["cache_hits"] == 1
         ArgValues[ArgValues.index("test")] = "changed"
         with PatchValue("sys.argv", ArgValues):
             RunDecoding()
-        assert JsonDecode(ReportPath.read_text())[0]["cache_hits"] == 1
-        assert JsonDecode(ReportPath.read_text())[0]["calls"] == 3
+        assert JsonDecode(ReportPath.read_text())[0]["cache_hits"] == 0
+        assert JsonDecode(ReportPath.read_text())[0]["calls"] == 1
+        Request = JsonDecode(InputPath.read_text())
+        Request["max_states"] = 2
+        InputPath.write_text(JsonEncode(Request))
+        with PatchValue("sys.argv", ArgValues):
+            RunDecoding()
+        Result = JsonDecode(OutputPath.read_text())
+        assert Result["states"] == 2
+        assert Result["complete"] is False
+        for FieldName in ("matches", "ambiguous", "unmatched_left", "unmatched_right"):
+            assert not Result[FieldName]
 
 
 # accidental path aliases must fail before destroying source evidence

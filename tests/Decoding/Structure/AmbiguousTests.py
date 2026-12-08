@@ -24,3 +24,12 @@ class AmbiguousTests(TestCase):
         Self.assertEqual(Result["matches"], {})
         Self.assertEqual(Result["ambiguous"], {"a": ["x", "y"], "b": ["x", "y"]})
         Self.assertEqual(Result, AlignGraphs(First[::-1], Second[::-1]))
+
+    # targets in any best tie remain possible regardless of traversal order
+    def TestUnusedTies(Self):
+        First = [MakeRecord("a")]
+        Second = [MakeRecord("x"), MakeRecord("y"), MakeRecord("z", "Other")]
+        Result = AlignGraphs(First, Second)
+        Self.assertEqual(Result["ambiguous"], {"a": ["x", "y"]})
+        Self.assertEqual(Result["unmatched_right"], ["z"])
+        Self.assertEqual(Result, AlignGraphs(First, Second[::-1]))

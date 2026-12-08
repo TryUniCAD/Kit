@@ -35,17 +35,17 @@ def AlignGraphs(LeftRecords, RightRecords, MaxStates=100000):
     Search = MapSearch(Order, Choices, MaxStates)
     BestScore = (-1, -1)
     Possible = {Ident: set() for Ident in Order}
-    RightUsed = set()
     for Mapping in Search:
         Score = ScoreMapping(LeftGraph, RightGraph, Mapping, LeftColors, RightColors)
         if Score > BestScore:
-            RightUsed = set(Mapping.values())
             BestScore = Score
             Possible = {Ident: {Mapping.get(Ident)} for Ident in Order}
         elif Score == BestScore:
-            RightUsed.update(Mapping.values())
             for Ident in Order:
                 Possible[Ident].add(Mapping.get(Ident))
+    RightUsed = {
+        Value for Values in Possible.values() for Value in Values if Value is not None
+    }
     Complete = Search.Complete
     Matches = {
         Ident: next(iter(Values))

@@ -20,5 +20,8 @@ def OpenLedger(StorePath: FilePath) -> Connection:
     Ledger.execute(
         "CREATE TABLE IF NOT EXISTS runs (identity TEXT NOT NULL, stage TEXT NOT NULL, cache_hit INTEGER NOT NULL, elapsed REAL NOT NULL, status TEXT NOT NULL)"
     )
+    Columns = {Record[1] for Record in Ledger.execute("PRAGMA table_info(runs)")}
+    if "invocation" not in Columns:
+        Ledger.execute("ALTER TABLE runs ADD COLUMN invocation TEXT")
     Ledger.commit()
     return Ledger

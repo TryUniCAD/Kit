@@ -21,3 +21,16 @@ class AlignLimits(TestCase):
         Result = AlignGraphs([MakeRecord("a")], [MakeRecord("b")], 1)
         Self.assertFalse(Result["complete"])
         Self.assertEqual(Result["matches"], {})
+
+    # budget exhaustion must never publish provisional correspondences
+    def TestExactBudget(Self):
+        First = [MakeRecord("a"), MakeRecord("b")]
+        Second = [MakeRecord("x"), MakeRecord("y"), MakeRecord("z")]
+        Result = AlignGraphs(First, Second)
+        StateCount = Result["states"]
+        Self.assertTrue(Result["complete"])
+        Self.assertEqual(AlignGraphs(First, Second, StateCount), Result)
+        Result = AlignGraphs(First, Second, StateCount - 1)
+        Self.assertFalse(Result["complete"])
+        for FieldName in ("matches", "ambiguous", "unmatched_left", "unmatched_right"):
+            Self.assertFalse(Result[FieldName])

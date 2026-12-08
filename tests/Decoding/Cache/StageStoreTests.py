@@ -75,8 +75,11 @@ def TestFailures(TempPath: FilePath):
         Store.RunStage(SpecValue, Recover)
         Store.Ledger.execute("UPDATE artifacts SET payload = ?", (b"corrupt",))
         Store.Ledger.commit()
+        with Raises(ValueError, match="decode failed"):
+            Store.RunStage(SpecValue, Compute)
+        assert Store.Ledger.execute("SELECT COUNT(*) FROM artifacts").fetchone()[0] == 0
         assert Store.RunStage(SpecValue, Recover) == b"recovered"
-        assert Store.ReadReport()[0]["failures"] == 1
+        assert Store.ReadReport()[0]["failures"] == 2
         assert Store.ReadReport()[0]["cache_hits"] == 0
     finally:
         Store.CloseStore()
@@ -102,6 +105,7 @@ def TestFreshStages(TempPath: FilePath):
         Store.RunStage(SpecValue, Compute, IsCacheable=False)
         Store.RunStage(SpecValue, Compute, IsCacheable=False)
         assert len(Calls) == 3
+        assert Store.ReadReport()[0]["calls"] == 3
         assert Store.ReadReport()[0]["cache_hits"] == 1
     finally:
         Store.CloseStore()
