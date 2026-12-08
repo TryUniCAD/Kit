@@ -12,9 +12,26 @@ from tests.Research.Inference.Authoring.Pipeline.RunPipeline import RunPipeline
 
 # provider latency and failure must not hold an independent native child behind the repair gate
 @TestMark.skipif(Platform == "win32", reason="uses posix executable protocol peers")
-@TestMark.parametrize("SeedSaved", (False, True))
-@TestMark.parametrize("PauseRun", (False, True))
-def CheckOverlap(TmpPath: FilePath, SeedSaved: bool, PauseRun: bool) -> None:
+@TestMark.parametrize(
+    ("SeedSaved", "PauseRun", "ReaderFailure", "LegacyStart", "UnknownFailure"),
+    (
+        (False, False, False, False, False),
+        (True, False, False, False, False),
+        (False, True, False, False, False),
+        (True, True, False, False, False),
+        (False, False, True, False, False),
+        (False, False, True, True, False),
+        (False, False, True, False, True),
+    ),
+)
+def CheckOverlap(
+    TmpPath: FilePath,
+    SeedSaved: bool,
+    PauseRun: bool,
+    ReaderFailure: bool,
+    LegacyStart: bool,
+    UnknownFailure: bool,
+) -> None:
     RootPath = ResearchRoot()
     Capture = TmpPath / "Capture"
     _ = RunPipeline(
@@ -46,6 +63,11 @@ def CheckOverlap(TmpPath: FilePath, SeedSaved: bool, PauseRun: bool) -> None:
     EnvValue.pop("KIT_SOLIDWORKS_REPAIR_PROFILE", None)
     if PauseRun:
         EnvValue["KIT_CAPTURE_PRIORITY_PAUSE"] = "1"
+    if ReaderFailure:
+        EnvValue["KIT_CAPTURE_PRIORITY_READER_FAILURE"] = "1"
+    if UnknownFailure:
+        EnvValue["KIT_CAPTURE_PRIORITY_UNKNOWN_FAILURE"] = "1"
+        EnvValue["KIT_CAPTURE_PRIORITY_FAIL_NOW"] = "1"
     Command = [
         PythonExe,
         "-m",
@@ -59,6 +81,9 @@ def CheckOverlap(TmpPath: FilePath, SeedSaved: bool, PauseRun: bool) -> None:
         str(TmpPath / "Programme"),
     ]
     if SeedSaved:
+        SharedState = TmpPath / "SharedRepairState"
+        SharedState.mkdir()
+        Command.extend(("--repair-state", str(SharedState)))
         ProfileValue = LoadJson(Profile.read_bytes())
         ProfileValue["saved_catalogue"] = str(Capture / "CatalogueResult.json")
         Standing = TmpPath / ".kit/desktop/SolidWorksRepair.json"
@@ -67,9 +92,29 @@ def CheckOverlap(TmpPath: FilePath, SeedSaved: bool, PauseRun: bool) -> None:
         EnvValue["KIT_SOLIDWORKS_REPAIR_PROFILE"] = str(Standing)
     else:
         Command.extend(("--codex-repair", str(Profile)))
+    StartArgs = [
+        "--catalogue",
+        "fixture",
+        "--solidworks-host",
+        str(TmpPath / "Host.json"),
+    ]
+    OriginalReceipt = None
+    if LegacyStart:
+        Legacy = RunProcess(
+            [Entry for Entry in Command if Entry != "--capture-priority"] + StartArgs,
+            cwd=TmpPath,
+            env=EnvValue,
+            check=False,
+            capture_output=True,
+            encoding="utf-8",
+            timeout=180,
+        )
+        assert Legacy.returncode == 1, Legacy.stdout + Legacy.stderr
+        OriginalReceipt = (
+            TmpPath / "Programme/CatalogueChunk000001Receipt.json"
+        ).read_bytes()
     for Extra in (
-        ["--catalogue", "fixture", "--solidworks-host", str(TmpPath / "Host.json")],
-        ["--resume"],
+        (["--resume"], ["--resume"]) if LegacyStart else (StartArgs, ["--resume"])
     ):
         Reply = RunProcess(
             [*Command, *Extra],
@@ -80,14 +125,28 @@ def CheckOverlap(TmpPath: FilePath, SeedSaved: bool, PauseRun: bool) -> None:
             encoding="utf-8",
             timeout=180,
         )
-        ExpectedCode = 0 if PauseRun and "--resume" not in Extra else 2
+        ExpectedCode = (
+            0 if PauseRun and "--resume" not in Extra else 1 if ReaderFailure else 2
+        )
         assert Reply.returncode == ExpectedCode, Reply.stdout + Reply.stderr
         Outcome = LoadJson(Reply.stdout)
         assert Outcome["capture_priority"] is True
         assert Outcome["repairs"]["repair_blocked"] is True
-        assert (TmpPath / "Programme/CatalogueChunk000002Receipt.json").is_file()
+        if UnknownFailure:
+            assert not (TmpPath / "Programme/CatalogueChunk000002Receipt.json").exists()
+        else:
+            assert (TmpPath / "Programme/CatalogueChunk000002Receipt.json").is_file()
     Trace = (TmpPath / "Calls.log").read_text(encoding="utf-8").splitlines()
-    assert Trace.count("catalogue-child") == (3 if PauseRun else 2)
+    assert Trace.count("catalogue-child") == (
+        1 if UnknownFailure else 3 if PauseRun else 2
+    )
     assert Trace.count("codex") == 1
-    assert Trace.count("native-repair-overlap") == 1
+    assert Trace.count("native-repair-overlap") == (0 if UnknownFailure else 1)
     assert "native-stalled-on-repair" not in Trace
+    if OriginalReceipt is not None:
+        assert (
+            TmpPath / "Programme/CatalogueChunk000001Receipt.json"
+        ).read_bytes() == OriginalReceipt
+        assert (TmpPath / "Programme/RecoveredCaptureChunk000001Receipt.json").is_file()
+    if SeedSaved:
+        assert len(list((TmpPath / "SharedRepairState").rglob("Request.json"))) == 1

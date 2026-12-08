@@ -30,6 +30,13 @@ Stop its previous repair owner first.
 The profile's cumulative limit includes calls already reserved in that same source-revision and profile scope.
 Changing only the numeric limit does not reset those reservations.
 
+A known resident-reader metadata-limit refusal can leave valid native captures and further native jobs queued.
+Capture priority preserves that failed report and can continue those independent native jobs.
+Recovery requires the matching observed child exit, original receipt, exact published report and clean reader exit.
+The original failed receipt stays unchanged; a separate recovery receipt binds the retained snapshot.
+The metadata limit and final failure status remain unchanged.
+Unknown reader failures, memory failures and missing source evidence stop this recovery path.
+
 Native capture remains finite and uses registered recipes, controls and resource admission.
 No ready safe work, failed controls, an unavailable application, pause or stop can leave SOLIDWORKS idle.
 The mode does not invent experiments, skip required controls, apply model patches or treat project-board status as native acceptance.
@@ -40,6 +47,7 @@ A fresh controller does not import historical captures automatically.
 Process coverage starts the public CLI with independent native and provider protocol processes.
 The provider waits for the second native child before responding, proving that repair latency does not hold capture.
 The scenarios cover a saved historical catalogue, fresh failures, provider failure, resume and a one-call cumulative budget.
+Additional process scenarios cover a legacy failed chunk and refusal to continue an unclassified reader failure.
 These checks use controlled protocol peers and establish scheduling behavior, not CAD semantics or vendor acceptance.
 Execution evidence and current-head CI remain pending until recorded by the delivery PR.
 

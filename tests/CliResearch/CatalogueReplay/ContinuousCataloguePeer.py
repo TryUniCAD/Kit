@@ -31,11 +31,49 @@ def PublishReport() -> None:
             )
         _ = (FixturePath / "NativeSecond.json").write_text("{}", encoding="utf-8")
     Report = LoadJson(ResultPath.read_bytes())
+    for SampleValue in Report["samples"].values():
+        for JobValue in SampleValue["jobs"]:
+            if JobValue["kind"] == "catalogue.decode":
+                JobValue["state"] = "failed"
     Report["samples"]["pending"] = {
         "status": "queued" if not IsResume else "rejected",
         "native_verified": False,
-        "jobs": [{"id": "future", "state": "queued" if not IsResume else "rejected"}],
+        "jobs": [
+            {
+                "id": "future",
+                "kind": "capture.catalogue.solidworks.batch",
+                "state": "queued" if not IsResume else "rejected",
+            }
+        ],
     }
+    if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_READER_FAILURE"):
+        Report["status"] = "failed"
+        Report["supervisor_failures"] = [
+            {
+                "stage": "Authoring",
+                "reason": "resident reader lifetime failed; inspect SolidworksReaderSession.json",
+            }
+        ]
+        _ = (Catalogue / "SolidworksReaderSession.json").write_text(
+            DumpJson(
+                {
+                    "status": "ready",
+                    "returncode": 0,
+                    "memory_failure": None,
+                    "cancelled": None,
+                    "failures": [
+                        (
+                            "unclassified reader failure"
+                            if ProcessEnvironment.get(
+                                "KIT_CAPTURE_PRIORITY_UNKNOWN_FAILURE"
+                            )
+                            else "inference metadata exceeds its structural limit"
+                        )
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
     _ = ResultPath.write_text(DumpJson(Report), encoding="utf-8")
     print(DumpJson({**Report, "result": str(ResultPath)}))
 
@@ -54,4 +92,6 @@ def WaitForModel(FixturePath: FilePath) -> None:
 
 if __name__ == "__main__":
     PublishReport()
-    raise SystemExit(2)
+    raise SystemExit(
+        1 if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_READER_FAILURE") else 2
+    )

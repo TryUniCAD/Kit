@@ -3,6 +3,7 @@ import sys
 
 from ApplicationWorkers.ApplicationProtocol import write_new
 from EncoderRoundTrip.BackgroundRepairs import BackgroundRepairs
+from EncoderRoundTrip.CaptureRecovery import native_capture_pending
 from Sessions import write_private
 
 
@@ -26,10 +27,13 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
     write_private(binding, controller)
     repairs = BackgroundRepairs(root, directory, plan, plan_hash, repair_context)
     record = previous
-    native_finished = bool(previous and previous["status"] in {"completed", "blocked", "failed"})
+    native_finished = bool(previous and previous["status"] in {"completed", "blocked", "failed"}
+                           and not previous.get("native_capture_pending"))
     try:
         if repairs.seed:
             repairs.submit({"catalogue_result_sha256": repairs.seed["sha256"]}, seed=True)
+        if previous:
+            repairs.submit(previous)
         for receipt in sorted(directory.glob("CatalogueChunk*Receipt.json")):
             repairs.submit(read(receipt))
         catalogue = directory / "Catalogue"
@@ -56,13 +60,15 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
                 "budget_reached": budget_reached,
             }, sort_keys=True) + "\n").encode()
             write_new(child_exit_path(directory, chunk), exit_data)
-            record = chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached)
+            record = chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached, preserve_failed=True)
+            if record["status"] == "failed" and record.get("catalogue_result"):
+                record["native_capture_pending"] = native_capture_pending(directory, read(directory / record["catalogue_result"]))
             record["child_exit_sha256"] = sha256(exit_data)
             seal_chunk(directory, record, previous)
             print(f"solidworks catalogue chunk {chunk} {record['status']}", file=sys.stderr, flush=True)
             if not requested_action(directory):
                 repairs.submit(record)
-            if record["status"] != "coverage_incomplete":
+            if record["status"] != "coverage_incomplete" and not record.get("native_capture_pending"):
                 native_finished = True
                 break
             previous = record
@@ -75,7 +81,7 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
               "capture_priority": True, "repairs": repair_status}
     if action:
         result["status"] = "stopped" if action == "stop" else "paused"
-    elif repair_status["repair_blocked"]:
+    elif repair_status["repair_blocked"] and result.get("status") != "failed":
         result["status"] = "blocked"
         result["blocked_reason"] = "native work settled; independent repairs remain blocked"
     write_private(directory / "CapturePriorityResult.json", result)

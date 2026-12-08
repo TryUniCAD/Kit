@@ -13,6 +13,8 @@ def Answer() -> None:
     Packet = LoadJson(Prompt.split("\n", 1)[1])
     assert "P03-solidworks-" not in Prompt
     Record("codex")
+    if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_FAIL_NOW"):
+        raise SystemExit(4)
     if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY"):
         FixturePath = FilePath(__file__).resolve().parents[1]
         Deadline = ClockTime() + 30
