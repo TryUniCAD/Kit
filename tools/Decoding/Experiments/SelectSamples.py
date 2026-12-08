@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+from itertools import combinations
+from tools.Decoding.Experiments.PrepareSelect import PrepareSelect
+from tools.Decoding.Experiments.ExactValues import ExactValue
+
+
+# disagreement directs limited experiments toward unresolved hypothesis pairs
+def SelectSamples(Request):
+    Survivors, Remaining = PrepareSelect(Request)
+    Limit = Request.get("limit", 1)
+    Budget = ExactValue(Request.get("budget", "1"))
+    if type(Limit) is not int or Limit < 0 or Budget < 0:
+        raise ValueError("invalid selection budget")
+    Pairs = list(combinations(Survivors, 2))
+    Selected = []
+    while Remaining and len(Selected) < Limit:
+        Ranked = []
+        for Ident, Expense in Remaining:
+            Score = sum(
+                First["predictions"][Ident] != Second["predictions"][Ident]
+                for First, Second in Pairs
+            )
+            if Expense <= Budget and Score:
+                Ranked.append((-Score, Ident, Expense))
+        if not Ranked:
+            break
+        Negative, Ident, Expense = min(Ranked)
+        Selected.append(
+            {"id": Ident, "disagreement_pairs": -Negative, "cost": str(Expense)}
+        )
+        Budget -= Expense
+        Remaining.remove((Ident, Expense))
+    return {
+        "selected": Selected,
+        "survivors": sorted(Entry["id"] for Entry in Survivors),
+        "remaining_budget": str(Budget),
+    }

@@ -1,3 +1,4 @@
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.Extrudes.ExtrudeAttach import AttachDistExt
 from convert.Formats.Fusion.RecordSpan import RecordSpan
 from interchange.Enums.EnumFeatures import FeatureKind
@@ -17,9 +18,7 @@ def ProjectExtrudes(
     Frames: tuple[SupportPlane, ...],
     Sketches: tuple[Sketch, ...],
 ) -> tuple[tuple[FeatureStep, ...], tuple[Diagnostic, ...]]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     ByParam = {Param.id: Param for Param in Params}
     ByFrame = {Frame.id: Frame for Frame in Frames}
     SketchFrames = {

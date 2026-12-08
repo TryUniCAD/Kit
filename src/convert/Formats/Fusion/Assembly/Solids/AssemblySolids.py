@@ -1,5 +1,6 @@
 from dataclasses import replace as Replace
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.Assembly.Edits.AssemblyEdits import ReadAsmEdits
 from convert.Formats.Fusion.Assembly.ComponentSolids import AttachAsmSolids
 from convert.Formats.Fusion.Assembly.Solids.ScopedExtrudes import ReadScopedExts
@@ -36,9 +37,7 @@ def BuildAsmSolids(
             or set(Edits.values()) != OccurrenceIds
         ):
             raise ValueError("Fusion assembly occurrence history is incomplete")
-        Owners = {
-            SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-        }
+        Owners = PrimarySpans(Spans)
         Scoped, Creators = ReadScopedExts(
             Document, Assembly, BulkData, Owners, OwnerId, Edits
         )

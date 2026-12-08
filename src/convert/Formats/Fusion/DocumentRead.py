@@ -3,6 +3,7 @@ from dataclasses import replace as Replace
 from hashlib import sha256 as ShaDigest
 from pathlib import Path as FilePath
 
+from convert.Formats.Fusion.ArchiveRead.RecordIndex import RecordIndex
 from convert.Formats.Fusion.ArchiveRead.IndexedArchive import OpenFusionZip
 from convert.Formats.Fusion.Assembly.AssemblyRead import ReadAsmProject
 from convert.Formats.Fusion.BodyInputs.BodyInputProject import ProjectPicks
@@ -85,6 +86,7 @@ def ProjectFusDoc(
     HistoryId: int | None,
     LoadBlob: Callable[[str], bytes],
 ) -> CadDocument:
+    Spans = RecordIndex(Spans)
     Parts, Params, Diagnostics = ReadBulkHistory(BulkData, Spans)
     Assembly, History, AssemblyIssues = (
         ReadAsmProject(BulkData, Spans, Parts)

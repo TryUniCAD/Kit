@@ -1,0 +1,37 @@
+<!--
+SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+
+This SPDX license identifier and copyright notice must not be
+removed, altered, or obscured. Doing so is a material breach of
+the PolyForm Strict License 1.0.0 and voids all licenses granted
+to you under it immediately and permanently.
+-->
+
+# Offline decoding optimisations
+
+The research commands now select experiments, search exact formulas, rank dependencies, align object graphs and reduce failing histories.
+A transactional cache records artifacts, failures, hits and elapsed time.
+The Fusion SDK reuses a document ownership index across fifteen existing consumers.
+
+Use the [maintained plan](../../Reference/Research/AutomationPlan.md#offline-decoding-optimisations) for commands, evidence schemas and boundaries.
+The original branch used lowercase package paths.
+This port uses upstream `convert.Formats.Fusion` and retains current reader behavior and maintained documentation.
+It excludes the 948 unrelated historical commits and the previous branch's unrelated documentation and skill changes.
+
+The delivery scope is `DecoderOptimisations` on `codex/decoding-optimisations`, owned by Stephen316 through T3 Code Codex `/root`.
+The user explicitly requested one PR against `TryUniCAD/Kit:main` for this bounded delivery.
+This instruction overrides the inherited programme placement rule for this delivery only.
+Broader programme stages, native authoring, semantic qualification, writer acceptance and vendor proof remain open.
+
+The upstream port passed 55 existing public Fusion SDK checks and four focused process or SDK checks.
+One SDK check appears in both selections, giving 58 distinct passing checks.
+Steering checks and deterministic planning regeneration also passed.
+The previous branch's 419-test result does not establish this port's acceptance.
+Native project synchronization is blocked because the available credential lacks `read:project`.
+Automatic approval review rejected requesting an expanded project token; no native project update succeeded.
+Remote CI, configured review and merge-queue acceptance remain separate gates.
+Preserved source notices follow the user's explicit instruction; existing upstream license and notices remain unchanged.
+
+Delivery: [PR #537](https://github.com/TryUniCAD/Kit/pull/537).
+The 58 distinct integration checks passed on implementation `72b1ec4` against upstream base `218701b09`.
