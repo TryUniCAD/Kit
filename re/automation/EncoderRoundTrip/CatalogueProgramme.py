@@ -338,7 +338,7 @@ def repair_saved_chunk(root, directory, plan, record, *, seed=False):
     return state
 
 
-def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None, saved_catalogue=None):
+def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None, saved_catalogue=None, capture_priority=False, controller_root=None, repair_context=None):
     root = Path(root).resolve(strict=True)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
@@ -408,7 +408,8 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
         if plan.get("source_revision") != revision(root):
             raise ValueError("catalogue programme requires its original pinned checkout")
         previous = latest_result(directory, plan_hash)
-        if previous is not None and previous.get("status") in {"completed", "stopped"}:
+        if previous is not None and (previous.get("status") == "stopped" or
+                                    previous.get("status") == "completed" and not capture_priority):
             return previous
         if requested_action(directory) == "stop":
             result = {**(previous or {}), "plan_sha256": plan_hash, "status": "stopped", "directory": str(directory)}
@@ -420,9 +421,14 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                 if "catalogue_result_sha256" not in recovered:
                     return recovered
                 previous = recovered
-                if previous["status"] in {"completed", "stopped"}:
+                if previous["status"] == "stopped" or previous["status"] == "completed" and not capture_priority:
                     return previous
         request_path.unlink(missing_ok=True)
+        if capture_priority:
+            from EncoderRoundTrip.CapturePriority import continue_capture
+            if repair_context and not plan.get("codex_repair"):
+                raise ValueError("repair context requires an authorized repair profile")
+            return continue_capture(root, directory, plan, plan_hash, previous, controller_root or root, repair_context)
         if plan.get("saved_catalogue"):
             seed_record = {"plan_sha256": plan_hash, "seed_waiting": True,
                            "catalogue_result_sha256": plan["saved_catalogue"]["sha256"]}

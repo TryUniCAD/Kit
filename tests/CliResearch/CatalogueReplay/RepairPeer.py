@@ -13,6 +13,16 @@ def Answer() -> None:
     Packet = LoadJson(Prompt.split("\n", 1)[1])
     assert "P03-solidworks-" not in Prompt
     Record("codex")
+    if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY"):
+        FixturePath = FilePath(__file__).resolve().parents[1]
+        Deadline = ClockTime() + 30
+        while not (FixturePath / "NativeSecond.json").exists():
+            if ClockTime() >= Deadline:
+                Record("native-stalled-on-repair")
+                raise SystemExit(4)
+            SleepFor(0.02)
+        Record("native-repair-overlap")
+        raise SystemExit(4)
     if ProcessEnvironment.get("KIT_GAP_REPAIR_WAIT_FOR_PAIR"):
         WaitForPair()
         raise SystemExit(4)
