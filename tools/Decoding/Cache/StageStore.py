@@ -10,6 +10,7 @@ from collections.abc import Callable
 from hashlib import sha256 as ShaDigest
 from pathlib import Path as FilePath
 from time import perf_counter as PerfCounter
+from uuid import uuid4 as NewIdentity
 
 from tools.Decoding.Cache.OpenLedger import OpenLedger
 from tools.Decoding.Cache.StageKey import StageKey
@@ -23,6 +24,7 @@ class StageStore:
     # explicit lifetime avoids leaking database handles during repeated research runs
     def __init__(Instance, StorePath: FilePath):
         Instance.Ledger = OpenLedger(StorePath)
+        Instance.Invocation = str(NewIdentity())
 
     # callers can release locks before replacing temporary research directories
     def CloseStore(Instance) -> None:
@@ -30,7 +32,7 @@ class StageStore:
 
     # public measurements make cache effectiveness inspectable by the scheduler
     def ReadReport(Instance) -> tuple[dict[str, object], ...]:
-        return StageReport(Instance.Ledger)
+        return StageReport(Instance.Ledger, Instance.Invocation)
 
     # verified bytes alone may bypass an expensive deterministic stage
     def RunStage(
@@ -57,6 +59,11 @@ class StageStore:
                 IsCacheHit = True
                 StatusText = "ok"
                 return Cached[1]
+            if Cached is not None:
+                with Instance.Ledger:
+                    Instance.Ledger.execute(
+                        "DELETE FROM artifacts WHERE identity = ?", (Identity,)
+                    )
             Payload = Compute()
             if not isinstance(Payload, bytes):
                 raise TypeError("stage output must be bytes")
@@ -71,12 +78,13 @@ class StageStore:
         finally:
             with Instance.Ledger:
                 Instance.Ledger.execute(
-                    "INSERT INTO runs VALUES (?, ?, ?, ?, ?)",
+                    "INSERT INTO runs (identity, stage, cache_hit, elapsed, status, invocation) VALUES (?, ?, ?, ?, ?, ?)",
                     (
                         Identity,
                         StageInfo.StageName,
                         int(IsCacheHit),
                         PerfCounter() - StartTime,
                         StatusText,
+                        Instance.Invocation,
                     ),
                 )
