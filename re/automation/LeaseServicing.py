@@ -9,7 +9,8 @@ def service_owned(supervisor, preparing=()):
     paused = supervisor.pauses()
     if supervisor.admission_run_end is not None and time.monotonic() >= supervisor.admission_run_end:
         supervisor.stopping = True
-    for session in (*tuple(supervisor.running.values()), *preparing):
+    owned={id(session):session for session in (*tuple(supervisor.running.values()), *preparing)}
+    for session in owned.values():
         for capture in session.logs.values():
             capture.drain()
         if session.stop_reason is None:
@@ -28,7 +29,10 @@ def service_owned(supervisor, preparing=()):
 
 def service_call(supervisor, operation, *arguments, preparing=(), renewing=()):
     prior=getattr(supervisor,'servicing_renewals',set())
+    prior_preparing=getattr(supervisor,'servicing_preparing',())
+    active_preparing={id(session):session for session in (*prior_preparing,*preparing)}
     supervisor.servicing_renewals=prior|{id(session) for session in renewing}
+    supervisor.servicing_preparing=tuple(active_preparing.values())
     try:
         with ThreadPoolExecutor(max_workers=1, thread_name_prefix='admission-exchange') as executor:
             future = executor.submit(operation, *arguments)
@@ -38,6 +42,7 @@ def service_call(supervisor, operation, *arguments, preparing=(), renewing=()):
                 except TimeoutError:
                     if future.done():
                         return future.result()
-                    service_owned(supervisor,preparing)
+                    service_owned(supervisor,supervisor.servicing_preparing)
     finally:
         supervisor.servicing_renewals=prior
+        supervisor.servicing_preparing=prior_preparing

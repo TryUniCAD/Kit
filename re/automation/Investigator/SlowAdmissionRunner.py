@@ -30,8 +30,9 @@ def fetch(self, sha256, target):
     rows=read(calls) if calls.exists() else []
     record(calls,[*rows,sha256])
     if (self.store.parent/'SlowFetchMode.json').exists() and not marker.exists():
-        record(marker,{'started':time.time(),'seconds':16})
-        time.sleep(16)
+        seconds=30 if (self.store.parent/'SlowPeerRenewMode.json').exists() else 16
+        record(marker,{'started':time.time(),'seconds':seconds})
+        time.sleep(seconds)
         record(self.store.parent/'SlowClaimEnded.json',{'ended':time.time()})
     return original_fetch(self,sha256,target)
 
@@ -43,9 +44,17 @@ def renew(self,path):
     from Investigator.Storage import read
     marker=self.store.parent/'SlowClaim.json'
     if (self.store.parent/'SlowRenewMode.json').exists() and not marker.exists() and read(path)['job']['id']=='slow-decoder':
-        record(marker,{'started':time.time(),'seconds':16})
-        time.sleep(16)
+        seconds=30 if (self.store.parent/'SlowPeerRenewMode.json').exists() else 16
+        record(marker,{'started':time.time(),'seconds':seconds})
+        time.sleep(seconds)
         record(self.store.parent/'SlowClaimEnded.json',{'ended':time.time()})
+    peer=self.store.parent/'PeerRenew.json'
+    if (self.store.parent/'SlowPeerRenewMode.json').exists() and marker.exists() and not peer.exists() and read(path)['job']['id']=='healthy-native':
+        result=original_renew(self,path)
+        record(peer,{'started':time.time()})
+        time.sleep(16)
+        record(self.store.parent/'PeerRenewEnded.json',{'ended':time.time()})
+        return result
     return original_renew(self,path)
 
 

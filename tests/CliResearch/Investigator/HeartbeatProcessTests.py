@@ -20,6 +20,8 @@ from tests.CliResearch.ResearchRoot import ResearchRoot
         "held_pause",
         "held_shutdown",
         "fetch_cancel",
+        "nested_held",
+        "nested_fetch",
     ),
 )
 def CheckHeartbeat(TmpPath: FilePath, CaseMode: str) -> None:

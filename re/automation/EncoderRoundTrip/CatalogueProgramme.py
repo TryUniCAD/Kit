@@ -434,7 +434,11 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             return result
         if resume and (plan.get("codex_repair") or (directory/'ActiveControllerAdmission.json').is_file()):
             recovered = None
-            if capture_priority:
+            newest_unsealed=any(path.name[14:-4].isdigit() and int(path.name[14:-4])>(previous.get('chunk',0) if previous else 0)
+                                for path in directory.glob('CatalogueChunk*.log'))
+            if newest_unsealed:
+                recovered=recover_unsealed_chunk(directory,plan_hash,previous)
+            elif capture_priority:
                 from EncoderRoundTrip.CaptureRecovery import recover_failed_capture
                 recovered = recover_failed_capture(directory, plan_hash, previous)
             if recovered is None:

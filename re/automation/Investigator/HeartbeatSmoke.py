@@ -2,6 +2,7 @@ import os
 import json
 import sys
 import time
+import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -22,16 +23,20 @@ def exercise(work, mode='healthy'):
     record(work/'Runners.json',registry)
     jobs = [FixtureJob('healthy-native','capture.fixture',lease_seconds=9,timeout_seconds=12 if mode=='deadline' else 120,max_attempts=1,options={'hold_seconds':35}),
             FixtureJob('slow-decoder','fixture.decode',lease_seconds=9,timeout_seconds=120,max_attempts=1)]
-    if mode in ('fetch','fetch_cancel'):
+    if mode in ('fetch','fetch_cancel','nested_fetch'):
         record(work/'SlowFetchMode.json',{})
         host.BindBytes('fixture-data',b'independently authored staging payload')
         jobs[1]['inputs']={'payload':'fixture-data'}
         if mode=='fetch_cancel':
             host.BindBytes('second-data',b'distinct second staging payload')
             jobs[1]['inputs']['second']='second-data'
-    if mode in ('held_pause','held_shutdown'):
+    if mode in ('held_pause','held_shutdown','nested_held'):
         record(work/'SlowRenewMode.json',{})
         jobs[1]['lease_seconds']=45
+    if mode in ('nested_held','nested_fetch'):
+        record(work/'SlowPeerRenewMode.json',{})
+        jobs[0]['lease_seconds']=45
+        jobs[0]['options']['hold_seconds']=45
     if mode in ('shutdown','held_shutdown'):
         jobs.append(FixtureJob('unused-decoder','fixture.decode',max_attempts=1))
     host.SubmitJobs(jobs)
@@ -44,20 +49,35 @@ def exercise(work, mode='healthy'):
             if child.poll() is not None or time.monotonic()>deadline:raise RuntimeError('slow exchange did not start')
             time.sleep(.05)
         owned=next(read(path) for path in (work/'SupervisorState/sessions').glob('*/session.json') if read(path)['job_id']=='healthy-native')
+        if mode in ('nested_held','nested_fetch'):
+            while not (work/'PeerRenew.json').exists():
+                if child.poll() is not None or time.monotonic()>deadline+30:raise RuntimeError('nested slow peer renewal did not start')
+                time.sleep(.05)
+            if mode=='nested_held':
+                record(work/'SupervisorState/pauses.json',{'pools':{'decoder':{'reason':'pause held worker during nested peer renewal','at':time.time()}}})
+                held=next(read(path) for path in (work/'SupervisorState/sessions').glob('*/session.json') if read(path)['job_id']=='slow-decoder')
+                while process_start(held['pid'],live=True)==held['process_start']:
+                    if (work/'PeerRenewEnded.json').exists():raise RuntimeError('nested peer renewal dropped held-owner cancellation')
+                    time.sleep(.05)
+            else:
+                time.sleep(8)
+                with sqlite3.connect(host.StorePath/'ledger.sqlite3') as db:
+                    until=db.execute("SELECT lease_until FROM jobs WHERE id='slow-decoder'").fetchone()[0]
+                if until is None or until<=time.time():raise RuntimeError('nested peer renewal dropped preparing-owner heartbeat')
         if mode in ('cancel','target_cancel','held_pause','fetch_cancel'):
             record(work/'SupervisorState/pauses.json',{'pools':{'native' if mode=='cancel' else 'decoder':{'reason':'explicit process fixture pause','at':time.time()}}})
-        if mode not in ('target_cancel','held_pause','fetch_cancel'):
+        if mode not in ('target_cancel','held_pause','fetch_cancel','nested_held','nested_fetch'):
             while process_start(owned['pid'],live=True)==owned['process_start']:
                 if (work/'SlowClaimEnded.json').exists():raise RuntimeError('native deadline or pause waited for the blocked claim')
                 time.sleep(.05)
         output,errors=child.communicate(timeout=120)
         if child.returncode:raise RuntimeError(errors[-2000:])
         events=[json.loads(line) for line in output.splitlines()]
-    if mode in ('healthy','fetch') and any(host.ReadJob(job['id'])['state']!='completed' or host.ReadJob(job['id'])['attempts']!=1 for job in jobs):
+    if mode in ('healthy','fetch','nested_fetch') and any(host.ReadJob(job['id'])['state']!='completed' or host.ReadJob(job['id'])['attempts']!=1 for job in jobs):
         raise RuntimeError('individual slow claim starved a healthy native lease')
     if mode in ('deadline','cancel','shutdown','held_shutdown') and (host.ReadJob('healthy-native')['state']=='completed' or host.ReadJob('healthy-native')['attempts']!=1):
         raise RuntimeError('deadline or cancellation lost native attempt custody')
-    if mode in ('target_cancel','shutdown','held_pause','held_shutdown','fetch_cancel') and any(row.get('event')=='started' and row.get('job')!='healthy-native' for row in events):
+    if mode in ('target_cancel','shutdown','held_pause','held_shutdown','fetch_cancel','nested_held') and any(row.get('event')=='started' and row.get('job')!='healthy-native' for row in events):
         raise RuntimeError('paused or stopping admission launched a new decoder')
     if mode in ('shutdown','held_shutdown') and host.ReadJob('unused-decoder')['attempts']:
         raise RuntimeError('shutdown consumed an additional queued attempt')
