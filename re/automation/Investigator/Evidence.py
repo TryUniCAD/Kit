@@ -86,6 +86,7 @@ class Evidence:
                 continue
             controls = {"parameters": {name: item for name, item in params.items() if name != quantity},
                         "recipe": selection["case"]["recipe"],
+                        "native_source_revision": entry["plan"].get("source_revision"),
                         "options": {name: item for name, item in selection["case"].get("options", {}).items() if name != "program"}}
             control_key = digest(controls)
             rows.append((control_key, value, entry, identity, selection))
