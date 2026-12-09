@@ -7,9 +7,9 @@ from pathlib import Path
 from time import sleep
 
 from InferenceGrid.Authoring.BuildAuthorPlan import BuildAuthorPlan
-from InferenceGrid.FeatureCatalogue import ReadCatalogue
 from InferenceGrid.FeatureSpecs import SpecFor
 from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+from CaptureTools.Catalogue.SolidWorks.ValidateSolid import KDefaultParams
 from Investigator.Storage import digest, record, read
 from Processes import process_start
 
@@ -19,7 +19,8 @@ class Native:
         self.root, self.directory, self.host = root, directory, host
         self.evidence, self.stop = evidence, stop
         self.catalogue_path = root / "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"
-        self.catalogue = ReadCatalogue(self.catalogue_path, None)
+        catalogue = read(self.catalogue_path)
+        self.features = {feature["id"] for family in catalogue["families"] for feature in family["subfeatures"]}
         self.processes = {}
         self.shared = shared or directory
         self.loaded = set()
@@ -31,7 +32,7 @@ class Native:
 
     def recipes(self, feature=None):
         rows = []
-        for key in sorted(self.catalogue["features"]):
+        for key in sorted(self.features):
             if feature is not None and key != feature:
                 continue
             written = SpecFor(key)
@@ -45,8 +46,10 @@ class Native:
             if modes:
                 rows.append({"feature": key, "modes": modes,
                              "parameters": descriptor["defaults"] if descriptor else
-                             {"width_mm": 40, "height_mm": 20, "depth_mm": 10},
-                             "domains": descriptor["domains"] if descriptor else {}})
+                             KDefaultParams[pair],
+                             "domains": descriptor["domains"] if descriptor else
+                             {parameter: (0.0001, 100000) for parameter in KDefaultParams[pair]},
+                             "domain_basis": "registered_builder" if descriptor else "positive_paired_parameters_with_bounded_capture_guard"})
         return {"recipes": rows, "holdout_campaign": "not authorized for agent dispatch"}
 
     def start(self, feature, quantity, values, mode="qualification", hypothesis=""):
@@ -75,7 +78,9 @@ class Native:
         folder.mkdir(parents=True, mode=0o700)
         cases = folder / "Cases.json"
         record(cases, {"schema_version": 1, "cases": rows})
-        plan = BuildAuthorPlan({"solidworks": self.catalogue}, "preflight", cases, mode, "baseline")
+        from InferenceGrid.FeatureCatalogue import ReadCatalogue
+        catalogue = ReadCatalogue(self.catalogue_path, None)
+        plan = BuildAuthorPlan({"solidworks": catalogue}, "preflight", cases, mode, "baseline")
         if len(plan["samples"]) != len(values) or any(row["case"]["recipe"] == "P05" for row in plan["samples"].values()):
             raise ValueError("targeted capture changed scope or selected reserved holdouts")
         output = folder / "Capture"
