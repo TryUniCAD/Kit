@@ -56,9 +56,11 @@ def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory, 
     if active.is_file() and read(active).get("supervisor_overlay"):
         admission = read(active)
         overlay = admission["supervisor_overlay"]
+        from EncoderRoundTrip.SupervisorRecovery import pending_recovery
+        recovery_args = ["--native-ready"] if pending_recovery(directory, admission) else []
         command = [sys.executable, "-B", str(Path(overlay["root"]) / "re/automation/EncoderRoundTrip/SupervisorOverlayWorker.py"),
                    "--native-root", str(root), "--admission", str(active), "--admission-sha256", sha256(active.read_bytes()),
-                   "--", *command[3:], "--native-ready"]
+                   "--", *command[3:], *recovery_args]
     log_path = directory / f"CatalogueChunk{chunk:06}.log"
     environment = {**os.environ}
     environment.pop(CHUNK_ENVIRONMENT, None)
@@ -441,13 +443,17 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             if not resume or not capture_priority or controller_root is None:
                 raise ValueError("controller admission requires an explicit capture-priority resume")
             from EncoderRoundTrip.ControllerAdmission import admit
-            admitted = admit(directory, root, controller_root, plan_hash, previous, *controller_admission)
-            if admitted.get("supervisor_overlay"):
-                previous = {**(previous or {}), "native_capture_pending": True,
-                            "supervisor_recovery_admission": admitted["admission_sha256"]}
+            admit(directory, root, controller_root, plan_hash, previous, *controller_admission)
         if capture_priority:
             from EncoderRoundTrip.ControllerAdmission import verify_committed
             verify_committed(directory, controller_root or root, plan_hash)
+            active_admission = directory / "ActiveControllerAdmission.json"
+            if active_admission.is_file():
+                from EncoderRoundTrip.SupervisorRecovery import pending_recovery
+                admitted = read(active_admission)
+                if pending_recovery(directory, admitted):
+                    previous = {**(previous or {}), "native_capture_pending": True,
+                                "supervisor_recovery_admission": admitted["admission_sha256"]}
         request_path.unlink(missing_ok=True)
         if capture_priority:
             from EncoderRoundTrip.CapturePriority import continue_capture

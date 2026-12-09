@@ -132,6 +132,10 @@ def admit(directory, root, controller_root, plan_hash, previous, descriptor_path
     descriptor = lock(shared / "Repair.lock")
     try:
         current = custody(directory, shared)
+        recovery = None
+        if overlay is not None:
+            from EncoderRoundTrip.SupervisorRecovery import admit_recovery
+            recovery = admit_recovery(directory, previous)
         before = read(folder / "Before.json") if prepared_path.exists() else current
         if not preserves(before, current):
             raise ValueError("prepared admission checkpoint changed before recovery")
@@ -153,6 +157,7 @@ def admit(directory, root, controller_root, plan_hash, previous, descriptor_path
         receipt["ledger_role"] = authority["ledger_role"]
         if overlay is not None:
             receipt["supervisor_overlay"] = overlay
+            receipt["supervisor_recovery"] = recovery
         receipt.update(native_before_sha256=digest(native_custody(before)), native_after_sha256=digest(native_custody(after)),
                        prior_requests_preserved=True,
                        appended_requests={path: pin for path, pin in after["requests"].items() if path not in before["requests"]})

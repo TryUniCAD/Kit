@@ -56,10 +56,13 @@ def publish(directory, plan_hash, controller, terminal_result=None):
     reason = "useful_native_work_active" if running else "no_eligible_native_jobs_in_current_checkpoint"
     resource_blockers = []
     if waiting and not running and database.is_file():
-        with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=1) as db:
-            resource_blockers = [{"job": job, "reason": why, "receipt": receipt} for job, why, receipt in db.execute(
-                "SELECT id,reason,receipt FROM jobs WHERE state='waiting_application' AND kind LIKE 'capture.%'")]
-        reason = "native_application_resource_withdrawn_requires_receipt_bound_recovery"
+        from EncoderRoundTrip.SupervisorRecovery import withdrawal
+        resource_blockers = withdrawal(directory)
+        reason = "native_application_wait_requires_recorded_outcome_review"
+        if any(row['withdrawn'] for row in resource_blockers):
+            reason = "native_application_resource_withdrawn_requires_receipt_bound_recovery"
+        if any(row['withdrawn'] and row['verified_expired_lease'] for row in resource_blockers):
+            reason = "expired_native_lease_requires_verified_supervisor_recovery"
     if pending and not running:
         reason = "native_batch_preparation_or_confirmed_owned_cleanup"
         for row in telemetry:

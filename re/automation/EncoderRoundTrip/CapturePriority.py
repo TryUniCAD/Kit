@@ -70,6 +70,9 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
                     record.update(native_capture_pending=False, quarantined_native_chunk=True,
                                   blocked_reason="exited native worker made no new job or attempt progress; unchanged work quarantined")
             record["child_exit_sha256"] = sha256(exit_data)
+            admission_path = directory / "ActiveControllerAdmission.json"
+            if admission_path.is_file() and read(admission_path).get("supervisor_overlay"):
+                record["supervisor_overlay_admission"] = read(admission_path)["admission_sha256"]
             reader_path = catalogue / "SolidworksReaderSession.json"
             if reader_path.is_file() and repairs.tooling:
                 from InferenceInputs import read_file

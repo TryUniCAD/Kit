@@ -23,7 +23,7 @@ from ApplicationRearmIntent import (
     rearm_timeout,
 )
 from GroupSessions import GroupSession, release_group
-from LeaseServicing import keep_leases
+from LeaseServicing import service_call
 from OutputManifest import InvalidOutput
 from Processes import KILL_SIGNAL, process_start, signal_group, stop_orphan
 from Records import bounded, canonical, digest, label, read_record, reason_text
@@ -902,18 +902,16 @@ class Supervisor:
                 )
                 if candidates:
                     group_path = self.claims / f"{name}.group"
-                    group = self.adapter.ClaimGroup(
-                        pool, self.config["worker"], group_path, candidates
-                    )
+                    group = service_call(self, self.adapter.ClaimGroup,
+                        pool, self.config["worker"], group_path, candidates)
                     if group:
                         claim_path = group_path
                 try:
                     claim = (
                         group[0]
                         if group
-                        else self.adapter.ClaimJob(
-                            pool, self.config["worker"], claim_path
-                        )
+                        else service_call(self, self.adapter.ClaimJob,
+                            pool, self.config["worker"], claim_path)
                     )
                 except ClaimExchangeLost as error:
                     self.claim_error = error
@@ -933,6 +931,8 @@ class Supervisor:
                 claimed = True
                 session = None
                 try:
+                    if self.stopping:
+                        raise ValueError("supervisor stopped during admission before runner publication")
                     if (
                         claim["job"]["kind"] not in self.registry.runners
                         or self.registry.runners[claim["job"]["kind"]]["pool"] != pool
@@ -1063,11 +1063,8 @@ class Supervisor:
             result = {"status": "failed", "error_type": type(error).__name__}
         self.report("decoder_advice", None, {"job": packet["job"], **result})
 
-    def fill_serviced(self, paused):
-        with keep_leases(self):
-            return self.fill(paused)
-
     def run(self, idle_seconds, max_seconds):
+        self.admission_run_end = None if max_seconds is None else time.monotonic() + max_seconds
         self.acknowledger = ThreadPoolExecutor(max_workers=1)
         if self.windows_claims:
             self.adapter.warm_claims = True
@@ -1112,8 +1109,7 @@ class Supervisor:
             self.capacity.begin_pass()
             paused = self.pauses()
             try:
-                with keep_leases(self):
-                    self.budget.refresh(self.running)
+                service_call(self, self.budget.refresh, dict(self.running))
             except (OSError, ValueError) as error:
                 self.measurement_error = str(error)[:2048]
                 self.report(
@@ -1156,7 +1152,7 @@ class Supervisor:
 
                 native_pending = native_pending or HasNativeWork(self.adapter.store)
             if (
-                (not catalogue_paused and self.fill_serviced(paused))
+                (not catalogue_paused and self.fill(paused))
                 or self.running
                 or self.application_acks
                 or self.application_ack_retries
