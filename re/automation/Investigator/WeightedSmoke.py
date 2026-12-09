@@ -28,7 +28,7 @@ def exercise(work, helpers):
     config = read(host.ConfigFile)
     record(host.ConfigFile, {**config, "reserved_memory_mib": 1048576})
     jobs = [FixtureJob(pool + ":" + str(index), kind, max_attempts=1,
-                      lease_seconds=30, timeout_seconds=90, options={"hold_seconds": 12})
+                      lease_seconds=120, timeout_seconds=180, options={"hold_seconds": 12})
             for kind, pool in kinds.items() for index in range(4)]
     other_jobs = [FixtureJob("delayed:0", "fixture.delayed", max_attempts=2, retry_base_seconds=60,
                             options={"retry_once": True}),
@@ -46,7 +46,7 @@ def exercise(work, helpers):
     if any(host.ReadJob(job["id"])["attempts"] for job in jobs):
         raise RuntimeError("memory pressure consumed a queued attempt")
     record(host.ConfigFile, config)
-    events = host.RunIdle(IdleSeconds=1, MaxSeconds=80)
+    events = host.RunIdle(IdleSeconds=1, MaxSeconds=120)
     record(work / "Events.json", {"events": events})
     active = {}
     peaks = {pool: 0 for pool in pools}

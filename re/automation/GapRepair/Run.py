@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+from pathlib import Path
 from time import monotonic
 from time import sleep
 from concurrent.futures import ThreadPoolExecutor
@@ -306,8 +307,8 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         requested = {key for key, status in counts.items() if status == "evidence_context_required"}
         covered = set()
         for supplement in supplements:
-            manifest = parse_metadata(read_file(supplement["manifest"], 16 * 1024 * 1024))
-            covered.update(parse_metadata(read_file(entry["request"], 65536))["rule"] for entry in manifest["pending"])
+            manifest = parse_metadata(read_file(Path(supplement["manifest"]), 16 * 1024 * 1024))
+            covered.update(parse_metadata(read_file(Path(entry["request"]), 65536))["rule"] for entry in manifest["pending"])
         missing = sorted(requested - covered)
         result["missing_supplemental_rules"] = missing
         if missing:

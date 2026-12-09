@@ -1033,7 +1033,8 @@ class Supervisor:
                         "launch_monotonic_ns": launch_monotonic_ns,
                     },
                 )
-                break
+                self.capacity.publish()
+                return claimed
             else:
                 self.capacity.block(pool, "pool_full")
         self.capacity.publish()

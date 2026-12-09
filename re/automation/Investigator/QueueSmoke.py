@@ -89,7 +89,7 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     from Ledger import Ledger
     from EncoderRoundTrip.NativeWorkPolicy import publish
     programme = work / "Programme"
-    with Ledger(programme / "Catalogue/Store") as ledger:
+    with Ledger(programme / "Catalogue/Store", create=True) as ledger:
         ledger.submit_many([{"id": "fixture:quarantined", "kind": "capture.catalogue.solidworks.batch",
             "tool_version": "fixture@1", "rule_version": "fixture@1", "inputs": {}, "options": {}}])
     publish(programme, result["plan_sha256"], read(programme / "CapturePriorityController.json"),
