@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "task": "A08-ResearchInvestigator",
-  "implementation_revision": "79d854f77f58efdbfeb60a9016abadd98c4fa191",
+  "implementation_revision": "2885135e3cdf4f3c042a63230050b5fbe4d38044",
   "base_revision": "3a88a45385fc63923bfa5610cf935baa3862dbe5",
   "native_executor_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
   "process_checks": {
     "status": "passed",
-    "scenarios": 8,
-    "seconds": 93.81,
+    "scenarios": 9,
+    "seconds": 103.08,
     "python": "3.14",
     "image": "sha256:dd5ef8c56677c7f88f426ff1437819754ceddfc0ec55d642441cf66cf242ae20",
-    "junit_sha256": "0adb8db2fb3243a7576b17975b643619b09ef582cd41ff6925fe43bf8d9ed8b0"
+    "junit_sha256": "681c20bbd451a9d6ec8486bd59ea1d0b585bde7fc264b89339af1154063cf02b"
   },
   "retained_preflight": {
     "native_verified_cases": 89,
@@ -68,7 +68,11 @@
     "started_at": "2026-12-09T01:54:27.849017+00:00",
     "pid": 33456,
     "process_start": "windows:134412548643630879",
-    "rollover": "initial_run_paused_for_metadata_revision_then_restart_on_final_head"
+    "rollover": "initial_run_stopped_no_progress; transport_repaired; final_head_live_restart_recorded_in_local_handoff_and_PR_body",
+    "initial_outcome": "no_progress_after_two_successful_tools_and_three_rejected_note_requests",
+    "transport_correction": "advertise_exact_argument_schemas_and_preserve_tool_before_arguments_output_schema_order",
+    "initial_successful_tools": 2,
+    "initial_rejected_tools": 3
   },
   "capability_gaps": [
     "target_bound_loader_adapter_and_authenticated_loader_evidence",
@@ -83,5 +87,30 @@
   },
   "raw_assets": "local_only",
   "portable_complete": false,
-  "native_acceptance": "not_established"
+  "native_acceptance": "not_established",
+  "cohort_check": {
+    "gap_handles": 100,
+    "semantic_keys": 50,
+    "multi_store_keys": 50,
+    "stores_preserved": true,
+    "restart_group_count": 100
+  },
+  "native_exit_process": {
+    "catalogue_exit_code": 2,
+    "catalogue_status": "coverage_incomplete",
+    "authenticated_native_cases": 2,
+    "native_stage": "complete",
+    "failure_grouping": "usable",
+    "recaptures": 0,
+    "tampered_report": "rejected_on_restart",
+    "protocol_fixture_only": true
+  },
+  "audit_repairs": [
+    "explicit_model_argument_schemas_and_discriminator_order",
+    "separate_store_cohort_identities_and_fresh_evidence_qualification_binding",
+    "native_readback_truth_and_option_controls",
+    "bounded_atomic_records_and_sharded_failure_indexes",
+    "owned_branch_repository_and_external_source_change_guards",
+    "authenticated_native_evidence_despite_decoder_exit_failure"
+  ]
 }

@@ -2844,11 +2844,11 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/research-investigator",
       "Exit": "Revision bound process checks and actual model tool execution with preserved cumulative ledger; current head CI and configured approval",
-      "Blocker": "Eight process scenarios passed and actual AI failure grouping executed; configured approval and CI unavailable; target bound loader adapter and broader scalar readbacks remain unavailable; native assignee mutation rejected by automatic approval review",
+      "Blocker": "Nine process scenarios passed including parent P2 native exit recovery and no recapture; 100 cohort handles survived restart; initial actual AI tools executed and transport repaired; final live restart recorded separately; configured approval CI external code owner gate and native assignee approval remain blocked",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPtEu4",
       "Evidence": "re/automation/Acceptance/ResearchInvestigator/Evidence.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/541",
-      "VerificationRevision": "79d854f77f58efdbfeb60a9016abadd98c4fa191"
+      "VerificationRevision": "2885135e3cdf4f3c042a63230050b5fbe4d38044"
     }
   ],
   "Dependencies": {

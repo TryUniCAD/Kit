@@ -11,7 +11,8 @@ Exit: revision-bound process checks and a real model decision with a completed h
 Native resource: one frozen capture executor under existing exclusive host ownership; no P05 dispatch.
 The prior 100 exhausted calls remain charged. New unlimited authorization requires a separate durable journal entry.
 Loader analysis and unsupported native scalar readbacks remain explicit capability gaps. No production support or conversion acceptance is claimed.
-Eight process scenarios passed at `79d854f77f58efdbfeb60a9016abadd98c4fa191` in 93.81 seconds. A real model decision executed the failure-group tool and returned 50 groups.
+Nine process scenarios passed at `2885135e3cdf4f3c042a63230050b5fbe4d38044` in 103.08 seconds, including authenticated native evidence after catalogue exit 2 and zero recaptures. The retained cohort check preserved 100 handles for 50 keys across two stores.
+The initial live run executed failure grouping and source search, then stopped on three rejected note actions. All 105 charges remain. Exact argument-schema transport was repaired; final-head runtime details remain in the local handoff and PR body.
 The [evidence receipt](../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json) preserves exact stage identities and limits.
 Configured approval and CI remain unavailable. Automatic approval rejected the native assignee mutation; no assignee was added.
 See [behavior and verification](../../Changes/Research/Investigator/TypedResearchInvestigator.md).

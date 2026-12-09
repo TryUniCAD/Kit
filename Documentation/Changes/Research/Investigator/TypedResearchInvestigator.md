@@ -41,14 +41,28 @@ The investigator lacks a target-bound loader adapter and authenticated loader ev
 Correlation does not confirm format rules or establish native conversion acceptance.
 Offline qualification does not establish full portable semantics.
 
-Eight process scenarios passed at `f8cd14609` in 96.06 seconds on the pinned Python 3.14 image.
+Nine process scenarios passed at `2885135e3cdf4f3c042a63230050b5fbe4d38044` in 103.08 seconds on the pinned Python 3.14 image.
 They cover real CLI transport, restart, cumulative charges, privacy, isolated edits, pause/resume, ancestor-link refusal, and no-progress stopping.
-The provider fixture is a separate process and does not establish a successful AI decision.
+The catalogue protocol regression retains two authenticated native cases after child exit 2.
+It preserves unresolved decoder status, exposes failure groups, avoids recapture, and rejects a tampered report on restart.
+This protocol fixture does not establish new native application acceptance.
+
 Retained evidence admitted 89 native-verified cases across 17 feature labels.
+The boss cohort check retained 100 gap handles for 50 semantic keys across two stores.
+All 100 handles survived persisted restart.
 The selected move-body replay produced 52 failure groups.
 Existing boss samples correctly refused correlation because three comparable native depth controls were unavailable.
-The final implementation revision `79d854f77f58efdbfeb60a9016abadd98c4fa191` passed the same process suite in 93.81 seconds.
-A live GPT-6.2-Sol decision executed the actual failure-group tool and returned 50 groups.
-Its charge, response and tool-result hashes are recorded in [the evidence receipt](../../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json).
-The initial run paused for the metadata revision; the local handoff records the final-head restart.
+
+The initial live GPT-6.2-Sol run executed failure grouping and source search.
+Three later note requests were rejected, and the no-progress guard stopped spending.
+All five charges remain beside the original 100 reservations.
+The transport now supplies exact argument schemas and preserves tool-before-arguments schema order.
+The final-head live restart is recorded in the local handoff and PR body.
+See [revision-bound evidence](../../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json).
+
+Native child exit, catalogue status, and evidence availability remain separate fields.
+Completed verified capture evidence remains usable after decoder failure.
+Failure groups retain separate store identities, and new evidence invalidates earlier qualification.
+Large failure indexes use bounded per-group records and an opaque handle index.
+
 Remote CI, configured approval, and merge-queue acceptance remain separate requirements.
