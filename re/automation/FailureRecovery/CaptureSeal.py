@@ -28,7 +28,7 @@ def TreePins(directory):
     return result
 
 
-def SealCapture(ledger, root, job):
+def PrepareCaptureSeal(ledger, root, job):
     bundle = job["inputs"]["bundle"]
     dependency = bundle["dependency"]
     row = ledger.db.execute(
@@ -114,17 +114,36 @@ def SealCapture(ledger, root, job):
         "decode_state": "unresolved",
     }
     artifact = ledger.objects.put_record(seal)
+    return artifact, seal
+
+
+def PublishCaptureSeal(ledger, artifact, seal):
+    row = ledger.db.execute(
+        "SELECT state,result,receipt,definition,fingerprint FROM jobs WHERE id=?",
+        (seal["capture_job"],),
+    ).fetchone()
+    if (row is None or row["state"] != "completed"
+            or row["result"] != seal["capture_result"]
+            or row["receipt"] != seal["capture_receipt"]
+            or digest(json.loads(row["definition"])) != seal["capture_definition"]
+            or row["fingerprint"] != seal["capture_fingerprint"]):
+        raise ValueError("native capture changed before replay admission")
     ledger.db.execute(
         "INSERT OR IGNORE INTO native_capture_seals VALUES (?,?,?,?,?)",
         (
             artifact,
-            dependency,
-            bundle["artifact"],
+            seal["capture_job"],
+            seal["bundle_role"],
             seal["validator"]["source_sha256"],
             artifact,
         ),
     )
     return artifact
+
+
+def SealCapture(ledger, root, job):
+    artifact, seal = PrepareCaptureSeal(ledger, root, job)
+    return PublishCaptureSeal(ledger, artifact, seal)
 
 
 def CheckSeal(root, store, pin, packet):

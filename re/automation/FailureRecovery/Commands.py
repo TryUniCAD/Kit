@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 from time import time
 
-from FailureRecovery.CaptureSeal import SealCapture
+from FailureRecovery.CaptureSeal import PrepareCaptureSeal, PublishCaptureSeal
 from FailureRecovery.Fingerprints import SourceFingerprint
-from Records import canonical, digest
+from FailureRecovery.Store import RecoveryStore
+from Records import canonical, digest, read_record
 
 
 def AddCommands(commands):
@@ -14,6 +15,7 @@ def AddCommands(commands):
     replay = commands.add_parser("failure-replay")
     replay.add_argument("--job")
     replay.add_argument("--cluster", required=True)
+    replay.add_argument("--retry-receipt")
     handled = commands.add_parser("failure-handled")
     handled.add_argument("--cluster", required=True)
 
@@ -80,10 +82,18 @@ def Dispatch(ledger, args):
             raise ValueError("cluster occurrence lacks its catalogue decode job")
         job = json.loads(row["definition"])
         selected.setdefault(canonical(job["inputs"]["bundle"]), job)
-    results = [
-        QueueOne(ledger, args.cluster, json.loads(cluster["signature"]), job)
-        for job in selected.values()
-    ]
+    retry = getattr(args, "retry_receipt", None)
+    if retry is not None and args.job is None:
+        raise ValueError("a failed replay receipt requires the exact original decode job")
+    ledger.db.execute("COMMIT")
+    try:
+        results = [
+            QueueOne(ledger.objects.root, args.cluster, json.loads(cluster["signature"]), job,
+                     owner=getattr(args, "owner", None), retry_receipt=retry)
+            for job in selected.values()
+        ]
+    finally:
+        ledger.db.execute("BEGIN")
     return {
         "cluster": args.cluster,
         "batches": results,
@@ -92,53 +102,102 @@ def Dispatch(ledger, args):
     }
 
 
-def QueueOne(ledger, cluster, signature, original):
-    root = Path(__file__).resolve().parents[3]
-    revision = digest(
-        [
-            SourceFingerprint(root, stage)
-            for stage in ("public_decode_document", "research_evidence")
-        ]
-    )
-    request = digest([cluster, original["inputs"]["bundle"], revision])
-    previous = ledger.db.execute(
-        "SELECT jobs FROM failure_replays WHERE request=?", (request,)
+def PriorReplay(db, request):
+    previous = db.execute(
+        "SELECT jobs FROM failure_replays WHERE request=?", (request,),
     ).fetchone()
     if previous is not None:
-        return {
-            "deduplicated": True,
-            "jobs": json.loads(previous["jobs"]),
-            "request": request,
-        }
+        return {"deduplicated": True, "jobs": json.loads(previous["jobs"]), "request": request}
+    return None
+
+
+def QueueOne(store, cluster, signature, original, *, owner=None, retry_receipt=None):
+    from Ledger import Ledger
+    from RecoveryFence import check_owner
+
+    root = Path(__file__).resolve().parents[3]
+    document = SourceFingerprint(root, "public_decode_document")
+    revision = digest([document, SourceFingerprint(root, "research_evidence")])
+    request = digest([cluster, original["inputs"]["bundle"], revision] if retry_receipt is None
+                     else ["replay_lock_recovery", cluster, original["id"], retry_receipt])
     current = (
         revision
         if signature["stage"] == "research_evidence"
-        else digest(SourceFingerprint(root, "public_decode_document"))
+        else digest(document)
     )
-    if current == signature["validator_revision"]:
+    if retry_receipt is None and current == signature["validator_revision"]:
         return {
             "deduplicated": True,
             "jobs": [],
             "reason": "unchanged known failure; decoder/specification fix required",
             "request": request,
         }
-    seal = SealCapture(ledger, root, original)
+    with RecoveryStore(store) as reader:
+        if owner is not None:
+            check_owner(reader.db, owner)
+        previous = PriorReplay(reader.db, request)
+        if previous is not None:
+            return previous
+        prior = FailedLockReplay(reader, cluster, original, retry_receipt, revision) if retry_receipt else None
+        seal, evidence = PrepareCaptureSeal(reader, root, original)
+        if prior is not None and seal != prior["seal"]:
+            raise ValueError("recovery requires the failed replay's exact native capture seal")
     job = {
         **original,
         "id": "failure-replay:" + request,
         "tool_version": "failure-replay:" + revision,
         "max_attempts": 1,
     }
-    result = ledger.submit(job)
-    ledger.db.execute("INSERT INTO failure_replay_jobs VALUES (?,?)", (job["id"], seal))
-    ledger.db.execute(
-        "INSERT INTO failure_replays VALUES (?,?,?,?,?)",
-        (request, cluster, revision, canonical([job["id"]]), time()),
-    )
+    with Ledger(store) as ledger:
+        if owner is not None:
+            check_owner(ledger.db, owner)
+        previous = PriorReplay(ledger.db, request)
+        if previous is not None:
+            return previous
+        saved = ledger.db.execute("SELECT definition FROM jobs WHERE id=?", (original["id"],)).fetchone()
+        if saved is None or json.loads(saved["definition"]) != original:
+            raise ValueError("original decode job changed before replay admission")
+        if prior is not None:
+            failed = ledger.db.execute("SELECT state,receipt,result FROM jobs WHERE id=?", (prior["id"],)).fetchone()
+            if failed is None or tuple(failed) != ("failed", retry_receipt, prior["result"]):
+                raise ValueError("failed replay receipt changed before recovery admission")
+        PublishCaptureSeal(ledger, seal, evidence)
+        result = ledger.submit(job)
+        ledger.db.execute("INSERT INTO failure_replay_jobs VALUES (?,?)", (job["id"], seal))
+        ledger.db.execute(
+            "INSERT INTO failure_replays VALUES (?,?,?,?,?)",
+            (request, cluster, revision, canonical([job["id"]]), time()),
+        )
     return {
         "request": request,
         "jobs": [job["id"]],
         "seal": seal,
         "submission": result,
         "native_jobs_enqueued": 0,
+        **({"recovered_failed_receipt": retry_receipt} if prior is not None else {}),
     }
+
+
+def FailedLockReplay(reader, cluster, original, receipt, revision):
+    row = reader.db.execute(
+        "SELECT j.id,j.definition,j.result,m.seal FROM jobs j "
+        "JOIN failure_replay_jobs m ON j.id=m.job WHERE j.receipt=? AND j.state='failed'", (receipt,),
+    ).fetchone()
+    if row is None:
+        raise ValueError("retry receipt does not identify a failed sealed replay")
+    request = row["id"].removeprefix("failure-replay:")
+    replay = reader.db.execute(
+        "SELECT cluster,revision FROM failure_replays WHERE request=?", (request,),
+    ).fetchone()
+    if (replay is None or replay["cluster"] != cluster or replay["revision"] == revision
+            or request != digest([cluster, original["inputs"]["bundle"], replay["revision"]])
+            or json.loads(row["definition"])["inputs"] != original["inputs"]):
+        raise ValueError("failed replay does not bind this input and a changed recovery source")
+    for pin in (receipt, row["result"]):
+        reader.objects.verify(pin)
+    prior = read_record(reader.objects.path(row["result"]))
+    detail = prior.get("stderr_tail") or ""
+    if not isinstance(detail, str) or not all(text in detail for text in
+            ("FailureRecovery", "sqlite3.OperationalError: database is locked")):
+        raise ValueError("failed replay has no recorded failure-recovery write-lock error")
+    return row

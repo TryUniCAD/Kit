@@ -41,7 +41,7 @@ def shape(case):
     }
 
 
-def seal_fixture(catalogue, case, host, execution, revision):
+def seal_fixture(catalogue, case, host, execution, revision, *, seal_checkpoint=True):
     capture = catalogue / "NativeAttempts/first-fixture/Capture"
     output = capture / "Case"
     corpus = ROOT / "re/automation/PairedCaptures/P03/solidworks-db1390476325"
@@ -100,10 +100,13 @@ def seal_fixture(catalogue, case, host, execution, revision):
             "retained_documents": [{"path": str(stock), "sha256": pin(stock)},
                                    *[{"path": str(recipe / row["file"]), "sha256": row["sha256"]} for row in archives]],
         })
+    archive = recipe / archives[0]["file"]
+    if not seal_checkpoint:
+        return None, archive
     checkpoints = CatalogueCheckpoints(catalogue, execution, host, native_source_pins(ROOT, revision))
     checkpoints.load([case])
     checkpoints.seal(SimpleNamespace(path=manifest))
-    return next(checkpoints.directory.glob("*.json")), recipe / archives[0]["file"]
+    return next(checkpoints.directory.glob("*.json")), archive
 
 
 def run_decoder(store, job, session):
