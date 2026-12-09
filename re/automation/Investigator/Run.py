@@ -158,7 +158,7 @@ def run(path, root, *, steps=None, upgrade_from=None):
             repeated[action_key] = repeated.get(action_key, 0) + 1
             history.append({"decision": consumed + 1, "reason": response["reason"], "action": response["action"], "result": result})
             consumed += 1
-            stalled = stalled + 1 if result.get("status") in {"tool_error", "capability_unavailable", "needs_evidence", "refuted"} else 0
+            stalled = stalled + 1 if result.get("status") in {"tool_error", "capability_unavailable"} else 0
             state.update(status="running", completed_decisions=consumed, last_tool=response["action"]["tool"],
                          last_result_sha256=digest(result), last_action_at=now())
             record(state_path, state)
