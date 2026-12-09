@@ -19,13 +19,10 @@ from Supervisor import lock
 def exercise(work):
     work.mkdir(parents=True)
     native=work/'Native'
-    for relative in git(ROOT,'ls-files','--','re/automation','src').splitlines():
-        path=Path(relative)
-        if path.parts[0]=='re' and (path.suffix!='.py' or {'Acceptance','Investigator'} & set(path.parts)):
-            continue
-        target=native/path
-        target.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(ROOT/path,target)
+    git(ROOT,'clone','--shared','--no-checkout',str(ROOT),str(native))
+    git(native,'sparse-checkout','set','--no-cone','/re/automation/','/src/','!/re/automation/Investigator/','!/re/automation/Acceptance/')
+    git(native,'checkout','--detach','HEAD')
+    if (native/'re/automation/Investigator').exists():raise RuntimeError('legacy closure unexpectedly exposes Investigator')
     script=native/'re/automation/InferenceGrid/RunFeatureCatalogue.py'
     script.parent.mkdir(parents=True,exist_ok=True)
     (script.parent/'CatalogueBatch.py').write_text('def RunSupervisor(*args,**kwargs):\n raise RuntimeError("original supervisor must be overlaid")\n')
@@ -50,7 +47,7 @@ else:
     peer=native/'re/automation/InferenceGrid/Authoring/DecodeWorker.py'
     peer.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(ROOT/'re/automation/Investigator/WeightedPeer.py',peer)
-    for args in (['init','-q','-b','fixture'],['add','.'],['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','authored native protocol source']):
+    for args in (['add',str(script.relative_to(native)),str(peer.relative_to(native)),str((script.parent/'CatalogueBatch.py').relative_to(native))],['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','authored native protocol source']):
         git(native,*args)
     revision=git(native,'rev-parse','HEAD')
     programme=work/'Programme'
