@@ -132,12 +132,15 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
         decisions = Path(spec["shared_ledger"]) / "Investigator" / identity
         decisions.mkdir(parents=True, mode=0o700, exist_ok=True)
         history = []
-        repeated = progress.repeats()
-        stalled = 0
+        repeated = progress.repeats(len(evidence.catalogues))
+        stalled = progress.failure_streak()
         consumed = 0
         state.update(status="running", decision_store=str(decisions), runtime=runtime)
         record(state_path, state)
         while not stop():
+            if stalled >= spec["no_progress_limit"]:
+                state.update(status="no_progress", retained_failure_streak=stalled)
+                break
             loader.check()
             folder = decisions / f"Decision{consumed + 1:06}"
             response_path, result_path = folder / "Response.json", folder / "ToolResult.json"

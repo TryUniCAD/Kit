@@ -118,6 +118,21 @@ class Progress:
             if old_tree == new_tree and not changed and captures == self.owned and all(previous.get(key) == self.spec.get(key) for key in ("catalogues", "native_revision", "host_sha256")):
                 return "same_pinned_evidence_and_decoder"
             return "evidence_or_decoder_changed_or_unpinned"
+        if tool in {"capture", "capture_status", "wait_capture", "native_recipes"}:
+            fields = ("native_root", "native_revision", "host", "host_sha256")
+            changed = git(self.root, "diff", "--name-only", previous["controller_revision"], self.spec["controller_revision"], "--",
+                "re/automation/Investigator/Native.py", "re/automation/Investigator/NativeWorker.py",
+                "re/automation/CaptureTools", "re/automation/InferenceGrid")
+            if changed or captures != self.owned or any(previous.get(key) != self.spec.get(key) for key in fields):
+                return "native_capability_changed_or_unpinned"
+            if result.get("status") == "capability_unavailable":
+                host = self.spec.get("host")
+                current = ("native_host" if host is None else
+                    "native_host_identity_changed" if self.spec.get("host_sha256") is not None and digest(Path(host).read_bytes()) != self.spec["host_sha256"] else
+                    "independent_native_host" if read(Path(host)).get("verification_mode") != "fresh_process" else None)
+                if current != result.get("capability"):
+                    return "native_capability_changed_or_unpinned"
+            return "same_native_capability"
         if tool in {"loader_query", "loader_follow", "loader_field_summary"}:
             if previous.get("loader") == self.spec.get("loader"):
                 return "same_loader_binding"
@@ -152,11 +167,23 @@ class Progress:
         return check_public({"rows": rows, "page": page, "total_receipts": len(self.rows),
                             "next_page": page + 1 if start + 4 < len(self.rows) else None})
 
-    def repeats(self):
+    def repeats(self, effective_catalogues):
         counts = {}
         for row in self.rows:
-            if row["applicability"] not in {"same_source_bytes", "same_pinned_evidence_and_decoder", "same_loader_binding"}:
+            if row["applicability"] not in {"same_source_bytes", "same_pinned_evidence_and_decoder", "same_loader_binding", "same_native_capability"}:
                 continue
-            key = digest([row["action"], {}, len(self.spec["catalogues"])])
+            key = digest([row["action"], {}, effective_catalogues])
             counts[key] = counts.get(key, 0) + 1
         return counts
+
+    def failure_streak(self):
+        count = 0
+        for row in reversed(self.rows):
+            if row["action"]["tool"] == "stop":
+                continue
+            if row["result"].get("status") not in {"tool_error", "capability_unavailable"}:
+                break
+            if row["applicability"] not in {"same_source_bytes", "same_pinned_evidence_and_decoder", "same_loader_binding", "same_native_capability"}:
+                break
+            count += 1
+        return count

@@ -75,3 +75,5 @@ All 174 existing charge records, the original manifest and original status remai
 No live model, analyzer or CAD call was made.
 This controller repair changes no SDK or native semantics and establishes no CAD acceptance.
 Current-head CI, configured approval and merge-group acceptance remain separate gates.
+
+Independent P1/P2 review found two restoration gaps. Restored action fingerprints now use the effective catalogue count after owned native evidence imports, matching live execution. Unchanged native capability inputs and source retain their failure/repetition evidence. A restored failure streak stops before another provider reservation; a demonstrated host/configuration/source change invalidates that capability history. New real CLI regressions use authenticated capture artifacts and preseeded decisions, with no native or model calls.
