@@ -109,10 +109,20 @@ def migrate(work, checkout, first, env):
     authority = {"schema": 1, "plan_sha256": plan_pin, "previous_controller_sha256": digest(binding.read_bytes()),
         "controller_root": str(ROOT), "controller_revision": git(ROOT, "rev-parse", "HEAD"),
         "native_root": str(checkout), "native_revision": original["native_revision"], "shared_ledger": str(shared),
+        "ledger_role": "programme_repair",
         "authorization": "explicit source-bound process fixture controller upgrade", "policy": {"always_keep_useful_native_work": True}}
     descriptor = work / "ControllerAdmission.json"
     record(descriptor, authority)
     pin = digest(descriptor.read_bytes())
+    wrong = work / "WrongLedger"
+    wrong.mkdir()
+    wrong_descriptor = work / "WrongAdmission.json"
+    record(wrong_descriptor, {**authority, "shared_ledger": str(wrong)})
+    refused = command([sys.executable, str(ROOT / "re/automation/EncoderRoundTrip/Programme.py"), "--root", str(ROOT),
+        "--native-root", str(checkout), "--directory", str(programme), "--resume", "--capture-priority",
+        "--admit-controller", str(wrong_descriptor), "--admission-sha256", digest(wrong_descriptor.read_bytes())], env, work)
+    if refused.returncode != 1 or read(binding) != original or (wrong / "Repair.lock").exists():
+        raise RuntimeError("wrong programme ledger was accepted or acquired")
     code = '''import sys
 from pathlib import Path
 from EncoderRoundTrip import ControllerAdmission as module
@@ -127,10 +137,13 @@ main(Path(sys.argv[1]),Path(sys.argv[2]),3600,[],True,False,False,capture_priori
     failed = subprocess.run([sys.executable, "-c", code, str(checkout), str(programme), str(ROOT), str(descriptor), pin],
                             cwd=ROOT, env=env, capture_output=True, timeout=60)
     if failed.returncode == 0 or read(binding)["controller_revision"] != authority["controller_revision"]:
-        raise RuntimeError("actual migration interruption boundary was not reached")
+        raise RuntimeError("actual migration interruption boundary was not reached: " + failed.stderr.decode(errors="replace")[-1800:])
     cli = [sys.executable, str(ROOT / "re/automation/EncoderRoundTrip/Programme.py"), "--root", str(ROOT),
            "--native-root", str(checkout), "--directory", str(programme), "--resume", "--capture-priority",
            "--admit-controller", str(descriptor), "--admission-sha256", pin]
+    plain = command(cli[:-4], env, work)
+    if plain.returncode != 1 or read(binding)["controller_revision"] != authority["controller_revision"]:
+        raise RuntimeError("plain resume bypassed prepared admission custody")
     resumed = command(cli, env, work)
     if resumed.returncode not in (0, 1, 2):
         raise RuntimeError("same-checkpoint admission could not recover and resume")
@@ -145,6 +158,8 @@ main(Path(sys.argv[1]),Path(sys.argv[2]),3600,[],True,False,False,capture_priori
         raise RuntimeError("admitted controller did not publish its applied native policy")
     record(work / "Proof.json", {"status": "passed", "real_cli": True, "graceful_pause_sealed": True,
         "same_checkpoint_resumed": True, "interrupted_admission_recovered": True,
+        "plain_resume_refused_partial_admission": True,
+        "wrong_programme_ledger_refused": True,
         "native_executor_changed": False, "original_plan_and_receipts_unchanged": True,
         "prior_charges_unchanged": True, "native_policy_published": True,
         "cloud_calls": 0, "native_acceptance": "not_established"})

@@ -29,6 +29,14 @@ class BackgroundRepairs:
         self.worker = ThreadPoolExecutor(max_workers=2, thread_name_prefix="capture-repair")
         self.futures = {}
         self.guard = Lock()
+        self.closing = Event()
+
+    def eligibility(self):
+        from CatalogueReplay import sha256
+        intakes = [[str(path.relative_to(self.output)), sha256(path.read_bytes())]
+                   for path in sorted(self.output.glob("*/EvidenceRequests.json"))]
+        return {"profile": self.plan["codex_repair"], "source_revision": self.plan["source_revision"],
+                "controller_revision": self.controller_revision, "intakes": intakes}
 
     def submit(self, record, *, seed=False):
         from CatalogueReplay import pinned_file
@@ -49,15 +57,17 @@ class BackgroundRepairs:
             "source": str(source), "store": str(store),
             "catalogue_sha256": record["catalogue_result_sha256"], "seed": seed,
             "repair_state": str(self.output),
-            "eligibility": {"profile": self.plan["codex_repair"],
-                            "source_revision": self.plan["source_revision"],
-                            "controller_revision": self.controller_revision},
+            "eligibility": self.eligibility(),
         }
         if self.tooling:
             entry["tooling"] = True
             if record.get("reader_report"):
                 entry["reader"] = {"path": str(self.directory / record["reader_report"]),
                                    "sha256": record["reader_report_sha256"]}
+        self.schedule(entry)
+
+    def schedule(self, entry):
+        from CatalogueReplay import sha256
         key = sha256(json.dumps(entry, sort_keys=True).encode())
         path = self.queue / (key + ".json")
         if path.exists():
@@ -65,14 +75,28 @@ class BackgroundRepairs:
                 raise ValueError("repair queue binding changed")
         else:
             write_private(path, entry)
-        if key not in self.futures:
-            future = self.worker.submit(self.repair, key, entry)
-            with self.guard:
+        future = None
+        with self.guard:
+            if key not in self.futures and not self.closing.is_set() and not self.stopping.is_set():
+                future = self.worker.submit(self.repair, key, entry)
                 self.futures[key] = future
+        if future is not None:
             future.add_done_callback(self.publish)
 
     def publish(self, future):
+        self.reconsider()
         self.status()
+
+    def reconsider(self):
+        if self.closing.is_set() or self.stopping.is_set() or not self.plan.get("codex_repair"):
+            return
+        eligible = self.eligibility()
+        for path in tuple(self.queue.glob("*.Result.json")):
+            result = json.loads(path.read_bytes())
+            entry = result.get("entry")
+            if (result.get("status") == "blocked" and result.get("supplemental_blocker") and entry
+                    and entry.get("eligibility") != eligible):
+                self.schedule({**entry, "eligibility": eligible})
 
     def interrupted(self):
         from EncoderRoundTrip.CatalogueProgramme import requested_action
@@ -171,6 +195,16 @@ class BackgroundRepairs:
     def close(self, *, interrupt=False):
         if interrupt:
             self.stopping.set()
+        while True:
+            with self.guard:
+                futures = tuple(self.futures.values())
+            for future in futures:
+                future.result()
+            self.reconsider()
+            with self.guard:
+                if all(future.done() for future in self.futures.values()):
+                    self.closing.set()
+                    break
         self.worker.shutdown(wait=True)
         for future in self.futures.values():
             future.result()

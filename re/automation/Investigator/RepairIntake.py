@@ -8,6 +8,7 @@ from CatalogueReplay import pinned_file
 from Investigator.Privacy import check_public
 from Investigator.Storage import authorize, digest, read, record
 from Supervisor import Busy, lock
+from GapRepair.CatalogueBinding import validate_catalogue
 
 
 def load_requests(binding, depth=0):
@@ -26,13 +27,7 @@ def load_requests(binding, depth=0):
     validate_profile(value["profile"])
     check_public(value["profile"])
     catalogue = value["catalogue"]
-    report_path = Path(catalogue["report"])
-    report = read(report_path)
-    pinned_file(report_path, catalogue["sha256"])
-    plan_path = report_path.parent / "AuthoringPlan.json"
-    pinned_file(plan_path, catalogue["plan_sha256"])
-    if report["plan_sha256"] != read(plan_path)["inputs_sha256"]:
-        raise ValueError("repair catalogue plan binding changed")
+    validate_catalogue(catalogue)
     if not isinstance(value["pending"], list) or not 0 <= len(value["pending"]) <= 100:
         raise ValueError("repair intake exceeds one hundred pending requests")
     if not isinstance(value["reservations"], list) or len(value["reservations"]) > 10000:

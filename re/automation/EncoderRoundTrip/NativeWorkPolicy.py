@@ -9,7 +9,7 @@ from Investigator.Storage import digest, now, read, record
 from Processes import process_start
 
 
-def publish(directory, plan_hash, controller):
+def publish(directory, plan_hash, controller, terminal_status=None):
     catalogue = directory / "Catalogue"
     counts = {}
     database = catalogue / "Store/ledger.sqlite3"
@@ -19,6 +19,13 @@ def publish(directory, plan_hash, controller):
                 stage = "native" if kind.startswith("capture.") else "decoder"
                 counts.setdefault(stage, {})[state] = counts.setdefault(stage, {}).get(state, 0) + count
     telemetry = []
+    attachments = {}
+    for attachment_path in catalogue.glob("NativeAttempts/*/Capture/*/Attached.json"):
+        try:
+            attachment = read(attachment_path)
+            attachments[(attachment["pid"], "windows:" + str(attachment["created"]))] = digest(attachment_path.read_bytes())
+        except (OSError, ValueError, KeyError):
+            continue
     for path in catalogue.glob("NativeAttempts/*/Capture/DesktopUtilization.jsonl"):
         try:
             with path.open("rb") as source:
@@ -27,8 +34,12 @@ def publish(directory, plan_hash, controller):
             if lines:
                 row = json.loads(lines[-1])
                 fresh = time.time() - path.stat().st_mtime <= 5
-                owned = [process for process in row.get("owned_processes", [])
-                         if fresh and process.get("kind") == "work" and process_start(process["pid"], live=True) is not None]
+                owned = []
+                for process in row.get("owned_processes", []):
+                    identity = process_start(process["pid"], live=True)
+                    key = (process["pid"], identity)
+                    if fresh and process.get("kind") == "work" and process.get("native_startup_state") == "attached" and key in attachments:
+                        owned.append({**process, "process_start": identity, "attachment_sha256": attachments[key]})
                 telemetry.append({"path": str(path.relative_to(directory)), "sha256": digest(lines[-1] + b"\n"),
                     "native_admission": row.get("native_admission"), "owned_processes": owned, "fresh": fresh,
                     "native_starting": row.get("native_starting"), "waiting_work": row.get("waiting_work"),
@@ -58,10 +69,15 @@ def publish(directory, plan_hash, controller):
                         reason = "physical_memory_headroom"
                     elif row["available_commit_bytes"] < 2 * 1024**3 + estimate["estimated_commit_bytes"]:
                         reason = "commit_headroom"
+    if terminal_status in {"paused", "stopped"}:
+        reason = "explicit_checkpoint_" + terminal_status
+    elif terminal_status == "failed" and pending:
+        reason = "exited_worker_requires_checkpoint_recovery"
     record(directory / "NativeWorkPolicy.json", {"schema": 1, "plan_sha256": plan_hash,
         "controller": controller, "updated_at": now(), "always_keep_useful_native_work": True,
         "native_waits_for_decoder_or_model": False, "stage_counts": counts,
         "native_activity": telemetry, "reason": reason,
+        "terminal_status": terminal_status,
         "recovery": "exited workers retain checkpoint receipts and resume pending jobs; unchanged stalled items remain quarantined"})
 
 

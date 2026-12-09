@@ -31,7 +31,7 @@ def custody(directory, shared):
             fixed[name] = digest(path.read_bytes())
     retained = {}
     for pattern in ("CatalogueChunk*Receipt.json", "CatalogueChunk*Exit.json", "RepairQueue/*.json",
-                    "Catalogue/NativeAttempts/*/Capture/DesktopCheckpoints/**/*.json"):
+                    "Catalogue/NativeCheckpoints/**/*"):
         for path in directory.glob(pattern):
             if path.is_file():
                 retained[str(path.relative_to(directory))] = digest(path.read_bytes())
@@ -46,13 +46,34 @@ def custody(directory, shared):
     return {"fixed": fixed, "retained": retained, "jobs": jobs, "requests": requests}
 
 
+def verify_committed(directory, controller_root, plan_hash):
+    binding_path = directory / "CapturePriorityController.json"
+    if not binding_path.is_file():
+        return
+    current = read(binding_path)
+    active = directory / "ActiveControllerAdmission.json"
+    for prepared_path in directory.glob("ControllerAdmissions/*/Prepared.json"):
+        prepared = read(prepared_path)
+        committed = prepared_path.parent / "Receipt.json"
+        if current == prepared["expected_controller"] and (not committed.is_file() or not active.is_file() or read(active) != read(committed)):
+            raise ValueError("prepared controller admission requires its exact descriptor replay before resume")
+    if not active.is_file():
+        return
+    receipt = read(active)
+    committed = directory / "ControllerAdmissions" / receipt["admission_sha256"] / "Receipt.json"
+    if (not committed.is_file() or read(committed) != receipt or receipt["controller_sha256"] != digest(binding_path.read_bytes())
+            or receipt["plan_sha256"] != plan_hash or receipt["before_sha256"] != receipt["after_sha256"]
+            or current["controller_root"] != str(controller_root) or current["controller_revision"] != git(controller_root, "rev-parse", "HEAD")):
+        raise ValueError("controller admission has no consistent committed custody receipt")
+
+
 def admit(directory, root, controller_root, plan_hash, previous, descriptor_path, descriptor_sha256):
     path = Path(descriptor_path).resolve(strict=True)
     if digest(path.read_bytes()) != descriptor_sha256:
         raise ValueError("controller admission descriptor changed")
     authority = read(path)
     required = {"schema", "plan_sha256", "previous_controller_sha256", "controller_root", "controller_revision",
-                "native_root", "native_revision", "shared_ledger", "authorization", "policy"}
+                "native_root", "native_revision", "shared_ledger", "ledger_role", "authorization", "policy"}
     if set(authority) != required or authority["schema"] != 1:
         raise ValueError("invalid controller admission fields")
     original_path = directory / "CapturePriorityController.json"
@@ -78,13 +99,26 @@ def admit(directory, root, controller_root, plan_hash, previous, descriptor_path
     if not control.is_file() or read(control).get("action") != "pause" or not previous or previous.get("status") != "paused":
         raise ValueError("controller admission requires a sealed graceful pause")
     shared = Path(authority["shared_ledger"]).resolve(strict=True)
+    plan = read(directory / "ProgrammeCataloguePlan.json")
+    if plan.get("codex_repair"):
+        from EncoderRoundTrip.CatalogueProgramme import repair_directory
+        context = original.get("repair_context") or {}
+        canonical = Path(context["state"]).resolve() if context.get("state") else repair_directory(directory, plan).resolve()
+        if shared != canonical or authority["ledger_role"] != "programme_repair":
+            raise ValueError("controller admission does not own the original programme repair ledger")
+        for entry_path in (directory / "RepairQueue").glob("*.json"):
+            entry = read(entry_path)
+            if "repair_state" in entry and Path(entry["repair_state"]).resolve() != canonical:
+                raise ValueError("repair queue differs from its original programme ledger")
+    elif authority["ledger_role"] != "investigator_only":
+        raise ValueError("a programme without repairs may bind only an explicitly labelled investigator ledger")
     descriptor = lock(shared / "Repair.lock")
     try:
         before = custody(directory, shared)
         if prepared_path.exists() and read(folder / "Before.json") != before:
             raise ValueError("prepared admission checkpoint changed before recovery")
-        record(folder / "Authority.json", authority)
         folder.mkdir(parents=True, mode=0o700, exist_ok=True)
+        publish_raw(folder / "Authority.json", path.read_bytes())
         publish_raw(folder / "PreviousController.json", original_raw)
         record(folder / "Before.json", before)
         record(prepared_path, {"expected_controller": expected, "previous_controller_hex": original_raw.hex()})
@@ -97,6 +131,7 @@ def admit(directory, root, controller_root, plan_hash, previous, descriptor_path
                    "controller_sha256": digest(original_path.read_bytes()), "before_sha256": digest(before),
                    "after_sha256": digest(after), "policy": authority["policy"], "admitted_at": now(),
                    "native_executor_changed": False, "completed_recaptures": 0}
+        receipt["ledger_role"] = authority["ledger_role"]
         record(folder / "Receipt.json", receipt)
         record(directory / "ActiveControllerAdmission.json", receipt)
         return receipt

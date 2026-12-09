@@ -98,4 +98,9 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
         result["status"] = "blocked"
         result["blocked_reason"] = "native work settled; independent repairs remain blocked"
     write_private(directory / "CapturePriorityResult.json", result)
+    from EncoderRoundTrip.NativeWorkPolicy import publish
+    try:
+        publish(directory, plan_hash, controller, result.get("status"))
+    except Exception as error:
+        write_private(directory / "NativeWorkPolicyError.json", {"error_class": type(error).__name__, "terminal_status": result.get("status")})
     return result

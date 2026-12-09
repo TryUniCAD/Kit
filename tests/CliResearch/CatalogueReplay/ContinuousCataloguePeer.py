@@ -94,6 +94,10 @@ def WaitForModel(FixturePath: FilePath) -> None:
 
 if __name__ == "__main__":
     PublishReport()
+    # a graceful protocol pause publishes its paused report through the normal nonfailure exit
+    KPaused = ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_PAUSE") and (
+        FilePath(__file__).resolve().parents[4] / "NativeSecond.json"
+    ).exists()
     raise SystemExit(
-        1 if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_READER_FAILURE") else 2
+        2 if KPaused else 1 if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_READER_FAILURE") else 2
     )

@@ -1,5 +1,7 @@
 # Weighted parallel research stages
 
+A later snapshot that arrives before the first intake publishes retains an explicit dependency blocker. Intake identity is part of queue eligibility; publication automatically reconsiders that affected snapshot without renewing a source-only call. Unchanged absence remains quarantined. Sealed programme chunks resolve their authoring plan through pinned programme, chunk-receipt and authoring-run bindings under `Catalogue/`; a plan beside the chunk is not assumed.
+
 Progress headroom applies only to currently claimable jobs; dependency waits, retry delays and unavailable resources do not reserve an idle stage share. Grouped and single-job admission use the same physical/commit balance after peer reservations. Later native snapshots for an existing repair rule publish a pinned supplemental intake linked to the earlier request and proposal, without another source-only provider charge. Replaying the same supplement retains the same intake identity.
 
 Catalogue execution reuses the parallel decoder process implementation from source `c9e29c5a53a661d199a9ae291dc500d30fa35aee`. Multiple claims therefore own distinct decoder processes, with process-group memory accounting. The serialized resident endpoint remains available for a one-worker configuration.

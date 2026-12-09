@@ -191,7 +191,9 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         folder = CheckComponents(scope / key)
         folder.mkdir(mode=0o700, exist_ok=True)
         if (folder / "Request.json").exists() and parse_metadata(read_file(folder / "Request.json", 65536))["catalogue_sha256"] != report_hash:
-            write_evidence(scope / "Supplemental" / report_hash / key / "Group.json", group)
+            supplemental_group = scope / "Supplemental" / report_hash / key / "Group.json"
+            supplemental_group.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
+            write_evidence(supplemental_group, group)
             return "evidence_context_required"
         # Whole-document acceptance gates have no decoder field to repair.
         write_evidence(folder / "Group.json", group)

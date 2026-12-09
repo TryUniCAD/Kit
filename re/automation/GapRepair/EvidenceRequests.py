@@ -3,14 +3,13 @@ from pathlib import Path
 
 from Investigator.Storage import digest, read, record
 from GapRepair.Run import validate_profile
+from GapRepair.CatalogueBinding import bind_catalogue
 
 
 def export_requests(scope, profile, catalogue, store, output):
     settings = validate_profile(read(profile))
+    catalogue_binding = bind_catalogue(catalogue, store)
     report = read(catalogue)
-    plan = catalogue.parent / "AuthoringPlan.json"
-    if report["plan_sha256"] != read(plan)["inputs_sha256"]:
-        raise ValueError("evidence request catalogue and plan disagree")
     pending = []
     reservations = []
     for request in sorted([*scope.glob("*/Request.json"), *scope.glob("*/Retry-*/Request.json")]):
@@ -64,8 +63,7 @@ def export_requests(scope, profile, catalogue, store, output):
                         "group": str(group.resolve()), "group_sha256": digest(group.read_bytes()),
                         **(outcome or {})})
     value = {"schema": 1, "profile": settings, "pending": pending, "reservations": reservations,
-             "catalogue": {"report": str(catalogue.resolve()), "sha256": digest(catalogue.read_bytes()),
-                           "plan_sha256": digest(plan.read_bytes()), "store": str(store.resolve())}}
+             "catalogue": catalogue_binding}
     record(output, value)
     record(scope / "Intakes" / digest(value) / "EvidenceRequests.json", value)
     return {"manifest": str(output.resolve()), "sha256": digest(output.read_bytes()), "requests": len(pending)}
@@ -97,12 +95,9 @@ def export_supplement(scope, profile, catalogue, store, output, prior_path=None)
                             "supplement": prior_binding})
     if not pending:
         return None
-    plan = catalogue.parent / "AuthoringPlan.json"
-    if read(catalogue)["plan_sha256"] != read(plan)["inputs_sha256"]:
-        raise ValueError("supplement catalogue and plan disagree")
+    catalogue_binding = bind_catalogue(catalogue, store)
     value = {"schema": 1, "profile": settings, "pending": pending, "reservations": prior["reservations"],
-             "catalogue": {"report": str(catalogue.resolve()), "sha256": identity,
-                           "plan_sha256": digest(plan.read_bytes()), "store": str(store.resolve())}}
+             "catalogue": catalogue_binding}
     record(output, value)
     return {"manifest": str(output.resolve()), "sha256": digest(output.read_bytes()), "requests": len(pending)}
 

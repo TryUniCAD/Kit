@@ -435,6 +435,9 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                 raise ValueError("controller admission requires an explicit capture-priority resume")
             from EncoderRoundTrip.ControllerAdmission import admit
             admit(directory, root, controller_root, plan_hash, previous, *controller_admission)
+        if capture_priority:
+            from EncoderRoundTrip.ControllerAdmission import verify_committed
+            verify_committed(directory, controller_root or root, plan_hash)
         request_path.unlink(missing_ok=True)
         if capture_priority:
             from EncoderRoundTrip.CapturePriority import continue_capture

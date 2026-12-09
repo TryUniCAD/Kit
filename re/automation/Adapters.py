@@ -220,10 +220,12 @@ class A03Adapter:
                 return {}
             with read_store(database, self.owner, (4,), timeout=0.05) as db:
                 result = {}
+                from SolidworksCatalogueChunk import claim_jobs
+                allowed = claim_jobs(self.store)
                 dirty = db.execute("SELECT EXISTS(SELECT 1 FROM dirty)").fetchone()[0]
                 for pool, state, count in db.execute("""
                         SELECT p.pool,CASE WHEN j.state='queued' AND (
-                            :dirty OR j.next_run>:now OR EXISTS (
+                            :dirty OR j.next_run>:now OR (:allowed IS NOT NULL AND j.id NOT IN (SELECT value FROM json_each(:allowed))) OR EXISTS (
                                 SELECT 1 FROM job_resources r LEFT JOIN resources a ON a.name=r.resource
                                 WHERE r.job_id=j.id AND (COALESCE(a.available,0)=0 OR (
                                     SELECT COUNT(*) FROM job_resources held JOIN jobs owner ON owner.id=held.job_id
@@ -234,7 +236,7 @@ class A03Adapter:
                                 WHERE d.job_id=j.id AND parent.state<>'completed'
                             )) THEN 'waiting_admission' ELSE j.state END AS effective_state,COUNT(*)
                         FROM jobs j JOIN pool_kinds p ON p.kind=j.kind GROUP BY p.pool,effective_state
-                        """, {"dirty": dirty, "now": time.time()}):
+                        """, {"dirty": dirty, "now": time.time(), "allowed": allowed}):
                     result.setdefault(pool, {})[state] = count
                 return result
         except (sqlite3.Error, OSError, ValueError):

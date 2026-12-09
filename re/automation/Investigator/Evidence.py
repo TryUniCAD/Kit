@@ -9,6 +9,7 @@ from convert.adapters.solidworks.Container.Container import SldprtArchive
 from math import isclose, isfinite
 from Records import digest as case_digest
 from Investigator.NativeScalar import native_scalar
+from GapRepair.CatalogueBinding import validate_catalogue
 
 
 class Evidence:
@@ -28,10 +29,7 @@ class Evidence:
             self.groups = {key: (value["key"], value["group"], value["cases"], Path(value["store"]))
                            for key, value in entries.items()}
         for descriptor in catalogues:
-            path = Path(descriptor["report"])
-            report = json.loads(pinned_file(path, descriptor["sha256"]))
-            plan_path = path.parent / "AuthoringPlan.json"
-            plan = json.loads(pinned_file(plan_path, descriptor["plan_sha256"]))
+            report, plan = validate_catalogue(descriptor)
             if report["plan_sha256"] != plan["inputs_sha256"]:
                 raise ValueError("capture result and authoring plan pins disagree")
             entry = {"report": report, "store": Path(descriptor["store"]), "plan": plan, "identity": descriptor["sha256"]}
