@@ -837,3 +837,14 @@ Its receipt does not establish a new writer rule or replace independent held-out
 The reader-writer inference feature `solidworks:saved-carrier-dispatch` selects scope `solidworks-saved-carrier-dispatch` and the existing loader-traced current-partition carriers. It uses a separate `inference.native-layout` receipt, starts no CAD process, and refuses already mapped/no-op dispatch. See [the assessment contract](../Changes/Research/Encoder/Correction/NativeCarrierFailureAssessment.md).
 
 For repeated source/template reader-writer batches, use the [durable desktop controller](../Changes/Research/Encoder/Desktop/ContinuousReaderWriterBatches.md). It retains separate finite batch results, draining controls and sealed resume evidence. Catalogue continuation remains a separate command.
+
+## Run the iterative investigator
+
+Use `kit research --root CHECKOUT investigator --config PROFILE run` for explicitly authorized iterative research.
+Use the same command with `status` or `pause` for durable process inspection and draining.
+The private profile pins controller source, native executor, evidence, shared charges and model authorization.
+See [configuration, host tools and acceptance limits](../Changes/Research/Investigator/TypedResearchInvestigator.md).
+
+Use `resume`, then `run --upgrade-from OLD_REVISION`, for an explicitly checked controller-only upgrade in the same private run.
+Change only `controller_revision`; keep decoder source, native pins, evidence, ledger and authorization unchanged.
+The controller retains earlier source proposals and the existing native owner.

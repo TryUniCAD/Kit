@@ -1,5 +1,26 @@
 # Research automation implementation steps
 
+## A08-ResearchInvestigator
+
+Owner: Codex implementation child on `codex/research-investigator`; verified publishing account Stephen316.
+Status: checking, dependent on [PR #540](https://github.com/TryUniCAD/Kit/pull/540).
+Scope: persistent iterative research decisions through typed host tools, private evidence, isolated source proposals and independently verified decoder repair PRs.
+Dependencies: retained native receipts, deterministic research pipeline, frozen native executor, existing controller ownership and explicit model authorization.
+Delivery: [PR #541](https://github.com/TryUniCAD/Kit/pull/541). Native project item `PVTI_lADOFJcHKs4BtfoKzhPtEu4` is In Progress with OpenAI runner and the bounded implementation claim.
+Exit: revision-bound process checks and a real model decision with a completed host tool receipt; current-head CI and configured approval remain required.
+Native resource: one frozen capture executor under existing exclusive host ownership; no P05 dispatch.
+The prior 100 exhausted calls remain charged. New unlimited authorization requires a separate durable journal entry.
+Loader analysis and unsupported native scalar readbacks remain explicit capability gaps. No production support or conversion acceptance is claimed.
+Eleven process scenarios passed at `0ffd110474376e42d4a9e91bf1407cc170ca510f` in 139.73 seconds, including both parent P2 repairs, checked upgrades, and controller drift rejection.
+The retained cohort check preserved 100 handles across two stores.
+The actual model dispatched and completed three authenticated 17/29/43 mm controls; existing native evidence was reused after pause.
+The recorded held-out correlation refuted four hypotheses. No confirmed format rule or native conversion acceptance is claimed.
+All 112 reservations remain charged before the final in-place upgrade.
+The [evidence receipt](../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json) binds exact tested revisions and separate research stages.
+Current runtime details remain in the local handoff and PR body.
+Configured approval and CI remain unavailable. Automatic approval rejected the native assignee mutation; no assignee was added.
+See [behavior and verification](../../Changes/Research/Investigator/TypedResearchInvestigator.md).
+
 ## A08-SharedRepairWait
 
 Owner: Codex `/root` on `codex/shared-repair-wait`.

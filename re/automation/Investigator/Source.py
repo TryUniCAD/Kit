@@ -1,0 +1,163 @@
+import ast
+import json
+import os
+import stat
+import re
+from pathlib import Path, PurePosixPath
+
+from Investigator.Privacy import public_source, public_text
+from Investigator.Storage import digest, git, record
+
+
+READ_ROOTS = ("src/convert/", "re/automation/", "re/solidworks/", "re/Playbook/", "Documentation/",
+              ".agents/skills/standard-pr-practice/", "AGENTS.md")
+WRITE_ROOTS = ("src/convert/adapters/solidworks/", "re/automation/CaptureTools/", "re/automation/InferenceGrid/",
+               "re/solidworks/", "Documentation/Changes/", "Documentation/Gotchas/")
+DENIED_PARTS = {"PairedCaptures", "Acceptance", "examples", "data", "corpus", "NativeAttempts"}
+
+
+def safe_path(root, target):
+    if not target.resolve().is_relative_to(root.resolve()):
+        raise ValueError("source escaped the isolated worktree")
+    current = target
+    while current != root:
+        if os.path.lexists(current):
+            attributes = current.lstat()
+            if stat.S_ISLNK(attributes.st_mode) or getattr(attributes, "st_file_attributes", 0) & 0x400:
+                raise ValueError("source ancestors must not be links or reparse points")
+        current = current.parent
+    return target
+
+
+class Sources:
+    def __init__(self, root, directory, revision):
+        self.root, self.directory, self.revision = root, directory, revision
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self.workspace = directory / "Worktree"
+        self.branch = "codex/research-agent-" + digest(str(directory))[:16]
+        if not self.workspace.exists():
+            git(root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), revision)
+            git(self.workspace, "sparse-checkout", "set", "--no-cone", "/src/", "/Cli/", "/Documentation/",
+                "/re/automation/", "/re/Playbook/", "/.agents/", "/AGENTS.md", "/re/solidworks/**/*.md", "/re/solidworks/**/*.py")
+            git(self.workspace, "checkout")
+        if git(self.workspace, "rev-parse", "HEAD") != revision:
+            raise ValueError("investigation worktree differs from its pinned base")
+        if git(self.workspace, "branch", "--show-current") != self.branch:
+            raise ValueError("proposal worktree no longer owns its expected task branch")
+        if Path(git(self.workspace, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve() != Path(
+                git(root, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve():
+            raise ValueError("proposal worktree belongs to another repository")
+        self.paths = set(git(root, "ls-tree", "-r", "--name-only", revision).splitlines())
+        self.edits = {}
+        for path in directory.glob("SourceEdits/*.json"):
+            value = json.loads(path.read_bytes())
+            self.edits[value["path"]] = value["sha256"]
+        self.paths.update(self.edits)
+
+    def allowed(self, path, *, write=False):
+        if (not isinstance(path, str) or PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts
+                or "\\" in path or ":" in path or path not in self.paths):
+            raise ValueError("source path is outside tracked repository vocabulary")
+        roots = WRITE_ROOTS if write else READ_ROOTS
+        if not any(path == prefix or path.startswith(prefix) for prefix in roots):
+            raise ValueError("source path is outside investigation scope")
+        if set(PurePosixPath(path).parts) & DENIED_PARTS or not path.endswith((".py", ".cs", ".md")):
+            raise ValueError("research assets and vendor data remain local")
+        target = self.workspace / path
+        return safe_path(self.workspace, target)
+
+    def search(self, query, prefix="src/convert/adapters/solidworks/", limit=24):
+        public_text(query)
+        public_text(prefix)
+        if not 1 <= len(query) <= 120 or type(limit) is not int or not 1 <= limit <= 40:
+            raise ValueError("source search request is not bounded")
+        rows = []
+        for path in sorted(self.paths):
+            if not path.startswith(prefix):
+                continue
+            try:
+                target = self.allowed(path)
+            except ValueError:
+                continue
+            if not target.is_file() or target.stat().st_size > 256 * 1024:
+                continue
+            text, hidden = public_source(target.read_text(encoding="utf-8"))
+            for index, line in enumerate(text.splitlines(), 1):
+                if query.casefold() in line.casefold():
+                    rows.append({"path": path, "line": index, "text": line[:400]})
+                    if len(rows) == limit:
+                        return {"matches": rows, "truncated": True}
+        return {"matches": rows, "truncated": False}
+
+    def read(self, path, start=1, lines=160):
+        target = self.allowed(path)
+        raw = target.read_bytes()
+        if len(raw) > 1024 * 1024 or type(start) is not int or start < 1 or type(lines) is not int or not 1 <= lines <= 240:
+            raise ValueError("source read exceeds its bounded window")
+        text, hidden = public_source(raw.decode("utf-8"))
+        content = text.splitlines()
+        return {"path": path, "sha256": digest(raw), "start": start, "total_lines": len(content),
+                "text": "\n".join(content[start - 1:start - 1 + lines]),
+                "local_only_lines": [line for line in hidden if start <= line < start + lines]}
+
+    def edit(self, path, sha256, edits):
+        target = self.allowed(path, write=True)
+        raw = target.read_bytes()
+        if digest(raw) != sha256:
+            raise ValueError("source edit requires its current content pin")
+        text = raw.decode("utf-8")
+        _, hidden = public_source(text)
+        rows = text.splitlines(keepends=True)
+        if not isinstance(edits, list) or not 1 <= len(edits) <= 12:
+            raise ValueError("source edit list is outside bounds")
+        occupied = set()
+        for edit in edits:
+            if set(edit) != {"start", "end", "text"}:
+                raise ValueError("source edits require exact start end and text")
+            start, end = edit["start"], edit["end"]
+            if type(start) is not int or type(end) is not int or not 1 <= start <= end <= len(rows) + 1:
+                raise ValueError("source edit span is invalid")
+            covered = set(range(start, end))
+            if covered & (occupied | set(hidden)):
+                raise ValueError("source edit overlaps another edit or local-only data")
+            occupied |= covered
+            public_text(edit["text"])
+            if len(edit["text"].encode()) > 128 * 1024:
+                raise ValueError("source edit is oversized")
+        for edit in sorted(edits, key=lambda value: value["start"], reverse=True):
+            rows[edit["start"] - 1:edit["end"] - 1] = [edit["text"]]
+        result = "".join(rows)
+        if not result.strip() or len(result.encode()) > 256 * 1024:
+            raise ValueError("source deletion or oversized replacement is not allowed")
+        if path.endswith(".py"):
+            ast.parse(result, filename=path)
+        target.write_text(result, encoding="utf-8", newline="\n")
+        self.edits[path] = digest(target.read_bytes())
+        record(self.directory / "SourceEdits" / (digest(path) + ".json"), {"path": path, "sha256": self.edits[path]})
+        return {"status": "staged", "path": path, "sha256": self.edits[path], "verification": "required"}
+
+    def replacements(self):
+        values = {}
+        for path, expected in self.edits.items():
+            raw = self.allowed(path, write=True).read_bytes()
+            if digest(raw) != expected:
+                raise ValueError("proposal contains an unrecorded external source change")
+            values[path] = raw.decode("utf-8")
+        return values
+
+    def create_note(self, path, text):
+        public_text(text)
+        if (not path.startswith(("Documentation/Changes/", "Documentation/Gotchas/")) or
+                not path.endswith(".md") or ".." in PurePosixPath(path).parts or "\\" in path or ":" in path
+                or not re.fullmatch(r"[A-Z][A-Za-z]*", PurePosixPath(path).stem)
+                or len(text.encode()) > 32768):
+            raise ValueError("new notes must be bounded maintained change or gotcha entries")
+        target = safe_path(self.workspace, self.workspace / path)
+        if target.exists() or not target.resolve().is_relative_to(self.workspace.resolve()):
+            raise ValueError("new note would overwrite an existing file or escape its worktree")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8", newline="\n")
+        self.paths.add(path)
+        self.edits[path] = digest(target.read_bytes())
+        record(self.directory / "SourceEdits" / (digest(path) + ".json"), {"path": path, "sha256": self.edits[path]})
+        return {"status": "created", "path": path, "sha256": self.edits[path]}

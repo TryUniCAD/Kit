@@ -253,6 +253,8 @@ flowchart LR
   A08-CapturePriority --> A08-ReaderRecovery
   A08-SharedRepairWait["A08-SharedRepairWait: Wait for shared repair state instead of failing independent capture"]
   A08-ReaderRecovery --> A08-SharedRepairWait
+  A08-ResearchInvestigator["A08-ResearchInvestigator: Persistent typed tool research investigator"]
+  A08-SharedRepairWait --> A08-ResearchInvestigator
 ```
 
 Source gates and detailed child prerequisites remain binding.
