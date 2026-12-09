@@ -82,5 +82,33 @@
     "correction": "canonical LF serialization of this task owned proof only; original receipts unchanged",
     "existing_gotcha": "Documentation/Gotchas/Research/Workers/Verification/GitTextNormalizationChangesReceiptHashes.md",
     "native_executed": false
+  },
+  "parent_review_delta": {
+    "reviewed_head": "3f1b55dec00d30159ca0593b5ab0a2324882f3b5",
+    "finding": "P2 one-sketch/list-position assumption rejected built-in OriginProfileFeature",
+    "fixed": "unique authored owner/ProfileFeature selection, separate complete origin validation, both inventory entries retained",
+    "tested_revision": "e74fbfff55a0dc9092c31fdc55c808dc5c68b582",
+    "process_checks_passed": 4,
+    "pytest_seconds": 72.79,
+    "completeness": "passed",
+    "planner": "tools.TestShards.PlanShards",
+    "report": "tools.TestShards.MergeReports",
+    "fixture_cases": [
+      "origin first",
+      "origin last",
+      "invalid origin point roster refused",
+      "wrong authored owner refused"
+    ],
+    "source_sha256": {
+      "VerifyPair.py": "ea6fcdf533cabbd664d16bdcb33aebb2ea85a4cb2f31ff4dae347f93866bb310",
+      "ProcessSmoke.py": "98a5b7878c918764387e134485d94228507d3cc73569e31e0f5b29d1ba78084d"
+    },
+    "report_sha256": {
+      "Collected.txt": "e0adaf6e7568a5b31721078d056893f16f20119ca4cb5deeba02dedd0255f66c",
+      "Plan.json": "5758b073260f52b993879bd32f0b58a28f7bfa1db9de9442fbcc571e851aa2a5",
+      "Durations.json": "4f3c91b54090433f6514da10cbc8a9b4bbb405ed7b26df273c004418f5d7c746",
+      "Reports/Shard1.jsonl": "6a7d1a7dbad5834740c089b6126511ba7f9bdc8f58c9e8c247a2812cfc8eda03"
+    },
+    "authority": "separate actual parent native547 inventories observed OriginProfileFeature plus authored ProfileFeature; no new native run in this delta"
   }
 }
