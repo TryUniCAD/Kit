@@ -135,7 +135,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
         catalogues = list(spec["catalogues"])
         if intake and intake["catalogue"] not in catalogues:
             catalogues.append(intake["catalogue"])
-        evidence = Evidence(catalogues, directory)
+        evidence = Evidence(catalogues, directory, holdout_store=Path(spec["shared_ledger"]))
         native = Native(Path(spec["native_root"]), directory, Path(spec["host"]) if spec["host"] else None,
                         evidence, stop, Path(spec["shared_ledger"]), spec.get("host_sha256"))
         verification = Verification(root, spec["controller_revision"], directory, sources, evidence, spec["image"], stop)
@@ -177,7 +177,9 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
                                             "decoder_verification": "network_isolated_container", "runtime": runtime},
                            "prior_repeated_results": [{"fingerprint": key, "count": count} for key, count in repeated.items() if count > 1]}
                 try:
-                    response = decide(folder, context, spec["model"], spec["effort"])
+                    response = decide(folder, evidence.provider_context(context,
+                        share_failure_evidence=bool(intake and intake["profile"].get("share_failure_evidence", False))),
+                        spec["model"], spec["effort"])
                 except BaseException as error:
                     record(folder / "ProviderFailure.json", {"error_class": type(error).__name__, "finished_at": now()})
                     state.update(status="provider_failed", decision=consumed + 1)

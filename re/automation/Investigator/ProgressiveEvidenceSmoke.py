@@ -43,13 +43,7 @@ def supervisor(work, store):
 
 def exercise(work):
     work.mkdir()
-    # Keep the existing decoder job queued for the actual supervisor process below.
-    original = CheckpointSmoke.run_decoder
-    CheckpointSmoke.run_decoder = lambda *args: None
-    try:
-        CheckpointSmoke.exercise(work)
-    finally:
-        CheckpointSmoke.run_decoder = original
+    original = CheckpointSmoke.exercise(work, prepare_only=True)
     programme = work / "Programme"
     store = programme / "Catalogue/Store"
     output = work / "Watch"
@@ -59,10 +53,31 @@ def exercise(work):
     record(admission, {"schema": 1, "programme": str(programme), "pins": pins,
                        "native_root": str(ROOT), "native_revision": revision,
                        "controller_revision": revision, "directory": str(output)})
-    before = watcher(admission, output)
-    assert before["pending_decoders"] == 1 and not before["catalogues"]
+    interruption = """
+import os
+import sys
+sys.path.insert(0, sys.argv[1])
+import CheckpointEvidence
+from EncoderRoundTrip.ProgressiveEvidence import main
+def interrupt(*args, **kwargs):
+    os._exit(79)
+CheckpointEvidence.snapshot_catalogue = interrupt
+main(sys.argv[2:])
+"""
+    crashed = subprocess.run(
+        [sys.executable, "-B", "-c", interruption, str(ROOT / "re/automation"),
+         "--authority", str(admission), "--sha256", digest(admission.read_bytes()), "--once"],
+        cwd=ROOT, timeout=180, check=False,
+    )
+    assert crashed.returncode == 79
+    assert not list((output / "Publications").glob("*/*/CatalogueResult.json"))
     preparations = len(list((output / "Publications").glob("*/Prepared-*")))
     assert preparations == 1
+    with Ledger(store) as ledger:
+        assert ledger.status("fixture:original")["jobs"][0]["state"] == "running"
+        ledger.finish("fixture:original", original["lease_token"], "completed", work / "OriginalFinish.json",
+                      "authored protocol fixture settled after interrupted publication",
+                      result_record={"result": {"outcome": "completed"}})
     supervisor(work, store)
     after = watcher(admission, output)
     current, = after["catalogues"]
@@ -73,13 +88,14 @@ def exercise(work):
     assert after["pending_decoders"] == 0 and after["decoder_counts"] == {"completed": 1}
     assert len(list((output / "Publications").glob("*/Prepared-*"))) == preparations
     with Ledger(store) as ledger:
-        assert ledger.status("fixture:original")["jobs"][0]["state"] == "running"
+        assert ledger.status("fixture:original")["jobs"][0]["state"] == "completed"
     again = watcher(admission, output)
     assert again["catalogues"] == after["catalogues"]
     record(work / "WatcherProof.json", {
         "status": "passed", "actual_watcher_process": True, "actual_decoder_supervisor": True,
         "completed_catalogue_discoverable": True, "no_repeat_packing_on_restart": True,
-        "original_batch_running": True, "native_cad_launches": 0,
+        "interrupted_after_intake_commit": True, "original_batch_completed_before_restart": True,
+        "native_cad_launches": 0,
     })
 
 

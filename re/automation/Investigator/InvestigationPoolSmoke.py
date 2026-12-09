@@ -11,9 +11,11 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
 
 from Artifacts import Artifacts
 from CatalogueReplay import completed_result
+from EncoderRoundTrip.InvestigationFeed import Feed
 from EncoderRoundTrip.InvestigationPool import InvestigationPool, PROGRAMME_FILES
 from GapRepair.CatalogueBinding import bind_catalogue
 from Investigator.Storage import digest, git, read, record
+from Ledger import Ledger
 from Processes import process_start
 
 
@@ -112,7 +114,9 @@ def exercise(work):
         "pins": {name: digest((programme / name).read_bytes()) for name in PROGRAMME_FILES},
         "native_root": str(native), "native_revision": native_revision, "controller_revision": revision,
         "shared_ledger": str(shared), "codex_home": str(auth), "authorization": authorization,
-        "model": "gpt-6.2-sol", "effort": "medium", "repair_profile": repair, "directory": str(folder)}
+        "model": "gpt-6.2-sol", "effort": "medium", "repair_profile": repair, "directory": str(folder),
+        "baseline_intake": {"manifest": str(intake), "sha256": digest(intake.read_bytes())},
+        "progressive_authority": None}
     record(authority_path, value)
     pool = InvestigationPool(ROOT, authority_path, digest(authority_path.read_bytes()))
     locations = {}
@@ -138,16 +142,52 @@ def exercise(work):
         pass
     else:
         raise RuntimeError("investigation admitted broadened failure consent")
+    record(invalid, {**read(path), "catalogues": [catalogue]})
+    try:
+        pool.submit(invalid, digest(invalid.read_bytes()), key)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("investigation admitted a caller-supplied catalogue")
+    foreign = work / "Foreign"
+    foreign.mkdir()
+    report_copy = foreign / "CatalogueResult.json"
+    report_copy.write_bytes(Path(catalogue["report"]).read_bytes())
+    (foreign / "AuthoringPlan.json").write_bytes(Path(catalogue["plan"]).read_bytes())
+    record(wrong, {**intake_data, "catalogue": bind_catalogue(report_copy, Path(catalogue["store"]))})
+    record(invalid, {**read(path), "repairs": {"manifest": str(wrong), "sha256": digest(wrong.read_bytes())}})
+    try:
+        pool.submit(invalid, digest(invalid.read_bytes()), key)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("investigation admitted a byte-identical catalogue from an unapproved path")
+    with Ledger(pool.store) as ledger:
+        ledger.submit_many([{"id": f"closed:{index:03}", "kind": "fixture",
+                             "tool_version": revision, "rule_version": "fixture@1", "inputs": {}}
+                            for index in range(101)])
+        for _ in range(101):
+            claim = ledger.claim("fixture")
+            ledger.finish(claim["job"]["id"], claim["lease_token"], "rejected",
+                          None, "fixture settled", result_record={"outcome": "rejected"})
     binary = work / "Bin"
     install_provider(binary)
-    env = {**os.environ, "PATH": str(binary) + os.pathsep + os.environ["PATH"]}
     jobs = {}
     for name, (key, path, _) in locations.items():
         jobs[name] = pool.submit(path, digest(path.read_bytes()), key)["job"]["id"]
         assert pool.submit(path, digest(path.read_bytes()), key)["job"]["id"] == jobs[name]
-    with (work / "Supervisor.log").open("wb") as output:
-        child = subprocess.Popen([*pool.command(), "--idle-seconds", "6", "--max-seconds", "260"],
-                                 cwd=ROOT, env=env, stdout=output, stderr=subprocess.STDOUT)
+    assert len(pool.status()["jobs"]) == 104
+    feed = Feed.__new__(Feed)
+    feed.output, feed.pool = work, pool
+    old_path = os.environ["PATH"]
+    os.environ["PATH"] = str(binary) + os.pathsep + old_path
+    try:
+        child = feed.start_supervisor()
+    finally:
+        os.environ["PATH"] = old_path
+    if child is None:
+        raise RuntimeError("feeder failed to launch eligible work beyond the first status page")
+    try:
         deadline = time.monotonic() + 85
         while not (auth / "interrupted.start").exists():
             if child.poll() is not None or time.monotonic() > deadline:
@@ -159,6 +199,10 @@ def exercise(work):
         os.kill(status["pid"], signal.SIGTERM if os.name == "nt" else signal.SIGKILL)
         if child.wait(timeout=270):
             raise RuntimeError("independent supervisor failed")
+    finally:
+        if child.poll() is None:
+            child.terminate()
+            child.wait(timeout=20)
     rows = {row["id"]: row for row in pool.status()["jobs"]}
     assert rows[jobs["interrupted"]]["state"] == "rejected" and rows[jobs["interrupted"]]["attempts"] == 2, rows
     assert all(rows[jobs[name]]["state"] == "completed" for name in ("first", "second")), rows
@@ -169,7 +213,8 @@ def exercise(work):
     assert max(started) < min(ended), (started, ended)
     record(work / "Proof.json", {"status": "passed", "concurrent_provider_processes": True,
            "same_question_idempotent": True, "interrupted_request_not_recharged": True,
-           "consent_widening_refused": True, "real_supervisor": True, "cloud_calls": 0, "native_cad_launches": 0})
+           "consent_widening_refused": True, "foreign_catalogue_refused": True,
+           "jobs_beyond_first_status_page": True, "real_supervisor": True, "cloud_calls": 0, "native_cad_launches": 0})
 
 
 if __name__ == "__main__":

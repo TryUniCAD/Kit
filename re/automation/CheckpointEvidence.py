@@ -281,13 +281,124 @@ def publish_case(state, row, prepared, plan, pins, staging, process):
     return intake, decoder
 
 
-def publish(programme, native_root, pins, checkpoint, output):
+def snapshot_catalogue(catalogue, plan, pins, output, samples, checkpoint, raw_pin):
     from ApplicationWorkers.ApplicationProtocol import write_new, write_record
-    from CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints import owned_path
     from GapRepair.CatalogueBinding import bind_catalogue
+    from Records import digest, read_record
+    from hashlib import sha256
+
+    report = {"schema_version": 1, "status": "coverage_incomplete", "plan_sha256": plan["inputs_sha256"],
+              "samples": samples, "native_verified_samples": len(samples), "portable_complete": False,
+              "checkpoint_sha256": checkpoint, "checkpoint_raw_sha256": raw_pin}
+    snapshot = output / digest(report)
+    snapshot.mkdir(parents=True, exist_ok=True)
+    plan_path = snapshot / "AuthoringPlan.json"
+    if not plan_path.exists():
+        raw = (catalogue / "AuthoringPlan.json").read_bytes()
+        if sha256(raw).hexdigest() != pins["Catalogue/AuthoringPlan.json"]:
+            raise ValueError("original plan bytes changed before snapshot publication")
+        write_new(plan_path, raw)
+    elif sha256(plan_path.read_bytes()).hexdigest() != pins["Catalogue/AuthoringPlan.json"]:
+        raise ValueError("progressive checkpoint author plan changed")
+    report_path = snapshot / "CatalogueResult.json"
+    if not report_path.exists():
+        write_record(report_path, report)
+    elif read_record(report_path) != report:
+        raise ValueError("progressive checkpoint publication journal changed")
+    return {"status": "published", "cases": len(samples),
+            "catalogue": bind_catalogue(report_path, catalogue / "Store")}
+
+
+def recover_catalogue(programme, native_root, pins, checkpoint, output, supplemental):
+    from Artifacts import Artifacts
+    from CatalogueReplay import completed_result
+    from CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints import owned_path
+    from InferenceInputs import parse_metadata, read_file, sha256
+    from Records import digest
+    from StoreRead import read_store
+    from Supervisor import lock
+
+    catalogue, plan, _, _ = validated_programme(programme, native_root, pins)
+    checkpoint_path = owned_path(catalogue, Path(checkpoint).absolute().relative_to(catalogue))
+    relative = checkpoint_path.relative_to(catalogue)
+    raw = read_file(checkpoint_path, 1024 * 1024)
+    seal = parse_metadata(raw)
+    seal_hash = digest(seal)
+    raw_pin = sha256(raw)
+    if (len(relative.parts) != 3 or relative.parts[0] != "NativeCheckpoints"
+            or checkpoint_path.stem != seal_hash or checkpoint_path.parent.name != seal["binding_sha256"]
+            or seal["schema"] != 1 or seal["exhausted"] is not None):
+        raise ValueError("committed recovery requires its authenticated successful checkpoint")
+    store = catalogue / "Store"
+    objects = Artifacts(store, create=False)
+    samples = {}
+    with read_store(owned_path(store, "ledger.sqlite3"), None, (4,), timeout=0.25) as db:
+        for case_hash, outcome in seal["outcomes"].items():
+            identity = "solidworks:" + case_hash[:16]
+            row = plan["samples"].get(identity)
+            if outcome is not None or not row or row.get("application") != "solidworks":
+                continue
+            case = {key: value for key, value in row["case"].items() if key != "id"}
+            if digest(case) != case_hash or case["recipe"] in {"P02", "P05"}:
+                raise ValueError("committed checkpoint case differs from its admitted discovery plan")
+            lineage = digest([pins["ProgrammeCataloguePlan.json"], identity])
+            intake, decoder = "checkpoint-intake:" + lineage, "checkpoint-decode:" + lineage
+            accepted = supplemental.get(intake)
+            decoded = supplemental.get(decoder)
+            if accepted is None:
+                continue
+            accepted_result, records = completed_result(objects, accepted)
+            custody = records["checkpoint_intake"]
+            if (custody["checkpoint_sha256"], custody["checkpoint_raw_sha256"]) != (seal_hash, raw_pin):
+                continue
+            inputs = records["execution"]["input_sha256"]
+            artifacts = accepted_result["output_artifacts"]
+            if (custody["sample"] != identity or custody["programme_pins"] != pins or records["case"] != case
+                    or records["application"] != "solidworks" or records["verification_mode"] != "fresh_process"
+                    or records["native_verified"] is not True or accepted["kind"] != "capture.catalogue.solidworks"
+                    or records["execution"]["rule_version"] != INTAKE_RULE
+                    or records["execution"]["tool_version"] != plan["source_revision"]
+                    or inputs != {"checkpoint": digest(custody)}
+                    or set(artifacts) != {"bundle", "report"} or any(
+                        artifacts[role] != {key: value for key, value in custody["artifacts"][role].items() if key != "path"}
+                        for role in artifacts
+                    )):
+                raise ValueError("committed checkpoint intake custody does not match the authorized seal")
+            expected_inputs = {
+                "native.accepted": {"dependency": intake}, "bundle": {"dependency": intake, "artifact": "bundle"},
+                "native.report": {"dependency": intake, "artifact": "report"},
+            }
+            definition = db.execute("SELECT definition FROM jobs WHERE id=?", (decoder,)).fetchone()
+            spec = json.loads(definition["definition"]) if definition is not None else {}
+            if (decoded is None or decoded["kind"] != "catalogue.decode" or spec.get("inputs") != expected_inputs
+                    or spec.get("rule_version") != INTAKE_RULE or spec.get("tool_version") != plan["source_revision"]
+                    or spec.get("options") != {"application": "solidworks"} or spec.get("depends_on") != [intake]):
+                raise ValueError("committed checkpoint decoder does not bind its accepted input")
+            if decoded["state"] == "completed":
+                _, decoder_records = completed_result(objects, decoded)
+                if decoder_records["execution"]["input_sha256"] != {
+                    "native.accepted": accepted["result"], "bundle": artifacts["bundle"]["sha256"],
+                    "native.report": artifacts["report"]["sha256"],
+                }:
+                    raise ValueError("committed checkpoint decode receipt does not bind its accepted artifacts")
+            samples[identity] = {"jobs": [accepted, decoded], "native_verified": True, "status": decoded["state"]}
+    if not samples:
+        return None
+    output = Path(output).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    descriptor = lock(output / "CheckpointPublication.lock")
+    try:
+        return snapshot_catalogue(catalogue, plan, pins, output, samples, seal_hash, raw_pin)
+    finally:
+        os.close(descriptor)
+
+
+def publish(programme, native_root, pins, checkpoint, output):
+    from ApplicationWorkers.ApplicationProtocol import write_record
+    from CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints import owned_path
     from Ledger import Ledger
     from Processes import process_start
-    from Records import digest, read_record
+    from Records import read_record
     from Supervisor import lock
 
     programme = Path(programme).resolve(strict=True)
@@ -329,27 +440,8 @@ def publish(programme, native_root, pins, checkpoint, output):
                 samples[row["sample"]] = {"jobs": states, "native_verified": True, "status": states[-1]["state"]}
         if not samples:
             return {"status": "checkpoint_not_admitted", "cases": 0, "catalogue": None}
-        report = {"schema_version": 1, "status": "coverage_incomplete", "plan_sha256": plan["inputs_sha256"],
-                  "samples": samples, "native_verified_samples": len(samples), "portable_complete": False,
-                  "checkpoint_sha256": prepared["checkpoint_sha256"],
-                  "checkpoint_raw_sha256": prepared["checkpoint_raw_sha256"]}
-        snapshot = output / digest(report)
-        snapshot.mkdir(exist_ok=True)
-        for name, value in (("AuthoringPlan.json", plan), ("CatalogueResult.json", report)):
-            path = snapshot / name
-            if not path.exists():
-                if name == "AuthoringPlan.json":
-                    raw = (catalogue / name).read_bytes()
-                    from hashlib import sha256
-                    if sha256(raw).hexdigest() != pins["Catalogue/AuthoringPlan.json"]:
-                        raise ValueError("original plan bytes changed before snapshot publication")
-                    write_new(path, raw)
-                else:
-                    write_record(path, value)
-            elif read_record(path) != value:
-                raise ValueError("progressive checkpoint publication journal changed")
-        return {"status": "published", "cases": len(samples),
-                "catalogue": bind_catalogue(snapshot / "CatalogueResult.json", store)}
+        return snapshot_catalogue(catalogue, plan, pins, output, samples,
+                                  prepared["checkpoint_sha256"], prepared["checkpoint_raw_sha256"])
     finally:
         os.close(descriptor)
 

@@ -41,6 +41,8 @@ def load(specification, sha):
     path, pin, _ = pinned(spec["admission"])
     approved = authority(ROOT, path, pin)
     _, _, baseline = pinned(spec["baseline_profile"])
+    if baseline["repairs"] != approved["baseline_intake"] or spec["progressive_authority"] != approved["progressive_authority"]:
+        raise ValueError("feeder intake or progressive authority differs from its admission")
     intake = load_requests(baseline["repairs"])
     if not intake or not intake["pending"] or intake["profile"] != approved["repair_profile"]:
         raise ValueError("baseline intake changes the approved repair scope")
@@ -99,7 +101,8 @@ class Feed:
             if not path.is_relative_to(Path(value["directory"])) or Path(row["store"]).resolve(strict=True) != catalogue / "Store":
                 raise ValueError("progressive report escapes the admitted output or store")
         evidence = Evidence([row], work / "Evidence")
-        features = set().union(*self.rules.values())
+        is_baseline = row["sha256"] == self.intake["catalogue"]["sha256"]
+        features = set().union(*self.rules.values()) if is_baseline else evidence.index.keys()
         for feature in sorted(features & evidence.index.keys()):
             evidence.failures(feature)
         groups = {}
@@ -108,7 +111,6 @@ class Feed:
                 groups[key] = gap, group
         if not groups:
             return []
-        is_baseline = row["sha256"] == self.intake["catalogue"]["sha256"]
         if is_baseline:
             binding = self.baseline["repairs"]
             intake = self.intake
@@ -119,8 +121,7 @@ class Feed:
                 write_evidence(path, group)
             settings = work / "RepairProfile.json"
             fixed(settings, self.intake["profile"])
-            prior = work / "InitialIntake.json"
-            fixed(prior, self.intake)
+            prior = Path(self.approved["baseline_intake"]["manifest"])
             binding = export_supplement(work, settings, Path(row["report"]), Path(row["store"]),
                                         work / "Intake.json", prior)
             if binding is None:
@@ -230,6 +231,7 @@ class Feed:
                                      creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
                                      start_new_session=os.name != "nt")
         record(state, {"pid": child.pid, "identity": process_start(child.pid), "started_at": now()})
+        return child
 
 
 def main(argv=None):

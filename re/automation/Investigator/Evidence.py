@@ -10,11 +10,13 @@ from math import isclose, isfinite
 from Records import digest as case_digest
 from Investigator.NativeScalar import native_scalar
 from GapRepair.CatalogueBinding import validate_catalogue
+from Investigator.HostHoldouts import HostHoldouts
 
 
 class Evidence:
-    def __init__(self, catalogues, directory):
+    def __init__(self, catalogues, directory, holdout_store=None):
         self.directory = directory
+        self.holdouts = HostHoldouts(holdout_store if holdout_store is not None else directory)
         self.reader_revision = git(Path(__file__).resolve().parents[3], "rev-parse", "HEAD")
         self.catalogues = []
         self.cases = {}
@@ -33,6 +35,7 @@ class Evidence:
             if report["plan_sha256"] != plan["inputs_sha256"]:
                 raise ValueError("capture result and authoring plan pins disagree")
             entry = {"report": report, "store": Path(descriptor["store"]), "plan": plan, "identity": descriptor["sha256"]}
+            self.holdouts.admit(plan)
             self.catalogues.append(entry)
             for identity, sample in report["samples"].items():
                 selection = plan["samples"].get(identity)
@@ -43,6 +46,70 @@ class Evidence:
                 if identity != "solidworks:" + case_digest(case)[:16] or case["recipe"] == "P05":
                     continue
                 self.index.setdefault(feature, []).append((entry, identity, selection))
+
+    def planned_holdout(self, entry, feature):
+        return self.holdouts.admit(entry["plan"]).get(feature)
+
+    def excluded_cases(self):
+        return self.holdouts.excluded() | {
+            dataset["samples"][-1]["case"] for dataset in self.datasets.values() if dataset.get("samples")
+        }
+
+    def discovery_cases(self, group, *, catalogue_sha256=None):
+        protected = self.excluded_cases()
+        allowed = {identity for indexes in self.index.values() for entry, identity, _ in indexes
+                   if (catalogue_sha256 is None or entry["identity"] == catalogue_sha256)
+                   and entry["plan"].get("mode") in (None, "discovery")}
+        return {identity: rows for identity, rows in group["cases"].items()
+                if identity in allowed and identity not in protected}
+
+    def provider_context(self, context, *, share_failure_evidence=False):
+        from Investigator.GuardDiagnostics import GUARDS
+
+        seal = digest(sorted(self.excluded_cases()))
+        approved_guards = set(GUARDS.values())
+        approved_types = {"ValueError", "TypeError", "KeyError", "SyntaxError", "EmptyPropOwner"}
+
+        def guard_summary(value):
+            output = []
+            for row in value.get("observations", []):
+                if (isinstance(row, dict) and row.get("guard") in approved_guards
+                    and row.get("exception_type") in approved_types):
+                    pin = row.get("source_sha256", "")
+                    if isinstance(pin, str) and len(pin) == 64 and all(char in "0123456789abcdef" for char in pin):
+                        output.append({key: row[key] for key in ("guard", "exception_type", "source_sha256")})
+            return {"observations": output}
+
+        def project(value, current=False, tool=None):
+            if isinstance(value, list):
+                return [project(item, current, tool) for item in value]
+            if not isinstance(value, dict):
+                return value
+            action = value.get("action")
+            if isinstance(action, dict):
+                tool = action.get("tool")
+            current = current or value.get("host_holdout_sha256") == seal
+            output = {}
+            for key, child in value.items():
+                if key == "host_holdout_sha256" or (key == "reason" and isinstance(action, dict)):
+                    continue
+                if key == "values" and ("capture_id" in value or tool == "capture"):
+                    continue
+                if key == "failures" and (not current or not share_failure_evidence):
+                    if share_failure_evidence and tool == "replay_rejection" and isinstance(child, dict):
+                        output[key] = guard_summary(child)
+                    continue
+                if key == "gaps" and tool == "failure_groups" and not current:
+                    continue
+                if key in {"examples", "discovery_values", "hypotheses"} and not current:
+                    continue
+                output[key] = project(child, current, tool)
+            return output
+
+        return project(context)
+
+    def public_projection(self, result):
+        return {**result, "host_holdout_sha256": digest(sorted(self.excluded_cases()))}
 
     def overview(self):
         return {"features": [{"feature": key, "native_verified_cases": len(value)}
@@ -64,7 +131,9 @@ class Evidence:
             for key, group in groups.items():
                 handle = "gap-" + digest([entry["identity"], key])[:16]
                 self.groups[handle] = (key, group, cases, entry["store"])
-                all_groups[handle] = public_finding(group["rule"], group["cases"])
+                public_cases = self.discovery_cases(group, catalogue_sha256=entry["identity"])
+                if public_cases:
+                    all_groups[handle] = public_finding(group["rule"], public_cases)
         for key, value in self.groups.items():
             record(self.directory / "FailureGroups" / self.reader_revision / (key + ".json"), {"key": value[0], "group": value[1],
                    "cases": value[2], "store": str(value[3])})
@@ -73,16 +142,26 @@ class Evidence:
             original = read(previous)
             record(self.directory / "FailureIndexes" / (digest(original) + ".json"), original)
         record(previous, {"schema": 1, "reader_revision": self.reader_revision, "groups": sorted(self.groups)})
-        return {"feature": feature, "gaps": [{"id": key, **value} for key, value in sorted(all_groups.items())]}
+        return self.public_projection({"feature": feature,
+                                       "gaps": [{"id": key, **value} for key, value in sorted(all_groups.items())]})
 
     def dataset(self, feature, quantity):
         key = digest([feature, quantity])
         if key in self.datasets:
-            return self.datasets[key]
+            cached = self.datasets[key]
+            if not any(row["case"] in self.excluded_cases() for row in cached["samples"][:-1]):
+                return cached
+            del self.datasets[key]
         available = self.index.get(feature, [])
+        protected = self.excluded_cases()
         rows = []
         seen = set()
         for entry, identity, selection in available:
+            if entry["plan"].get("mode") not in (None, "discovery"):
+                continue
+            withheld = identity == self.planned_holdout(entry, feature)
+            if identity in protected and not withheld:
+                continue
             params = selection["case"]["parameters"]
             value = params.get(quantity)
             if type(value) not in (int, float):
@@ -92,13 +171,18 @@ class Evidence:
                         "native_source_revision": entry["plan"].get("source_revision"),
                         "options": {name: item for name, item in selection["case"].get("options", {}).items() if name != "program"}}
             control_key = digest(controls)
-            rows.append((control_key, value, entry, identity, selection))
+            rows.append((control_key, value, entry, identity, withheld))
         if not rows:
             raise ValueError("quantity has no recorded native parameter controls")
-        common = Counter(row[0] for row in rows).most_common(1)[0][0]
+        with_holdout = {row[0] for row in rows if row[-1]}
+        usable = Counter(row[0] for row in rows if not row[-1] and row[0] in with_holdout)
+        if not usable:
+            raise ValueError("native controls lack their full-plan withheld comparison case")
+        common = usable.most_common(1)[0][0]
         samples = []
-        for control_key, value, entry, identity, selection in sorted(rows, key=lambda row: (row[0], row[1], row[3])):
-            if control_key != common or value in seen:
+        heldout = None
+        for control_key, value, entry, identity, withheld in sorted(rows, key=lambda row: (row[0], row[-1], row[1], row[3])):
+            if control_key != common or value in seen or (withheld and heldout is not None):
                 continue
             case = choose_cases(entry["report"], [identity])[0]
             _, _, _, sources, bounds, _, _ = capture_inputs(case, entry["store"])
@@ -114,13 +198,18 @@ class Evidence:
             if not isclose(value, actual, rel_tol=1e-10, abs_tol=1e-10):
                 continue
             streams = SldprtArchive.from_bytes(raw).Streams
-            samples.append({"case": identity, "value": actual, "raw_sha256": sha256(raw),
-                            "streams": streams, "native_report_sha256": bounds[names[0]]["report_sha256"]})
+            selected = {"case": identity, "value": actual, "raw_sha256": sha256(raw),
+                        "streams": streams, "native_report_sha256": bounds[names[0]]["report_sha256"]}
+            if withheld:
+                heldout = selected
+            else:
+                samples.append(selected)
             seen.add(value)
-        if len(samples) < 3:
+        if len(samples) < 2 or heldout is None:
             raise ValueError("need three independent native readback scalar controls from a supported unique feature operation")
-        samples = samples[:8]
+        samples = samples[:7]
         lanes = set.intersection(*(set(sample["streams"]) for sample in samples))
+        samples.append(heldout)
         streams = {"stream-" + digest(name)[:12]: name for name in sorted(lanes)}
         dataset = {"feature": feature, "quantity": quantity, "samples": samples,
                    "streams": streams, "discovery_count": len(samples) - 1}
@@ -129,7 +218,7 @@ class Evidence:
 
     def inventory(self, feature, quantity):
         data = self.dataset(feature, quantity)
-        return {"feature": feature, "quantity": quantity,
+        return self.public_projection({"feature": feature, "quantity": quantity,
                 "discovery_values": [sample["value"] for sample in data["samples"][:-1]],
                 "total_native_controls": len(data["samples"]),
                 "discovery_controls": len(data["samples"]) - 1,
@@ -137,8 +226,8 @@ class Evidence:
                 "withheld_policy": "one usable native control is intentionally omitted from discovery_values; its value and layout remain local for validation; omission is not missing capture or readback evidence and must not trigger recapture",
                 "streams": [{"id": key, "role": "resolved" if "ResolvedFeatures" in name else
                              "partition" if "Partition" in name else "other",
-                             "size_bytes": min(len(sample["streams"][name]) for sample in data["samples"])}
-                            for key, name in data["streams"].items()]}
+                            "size_bytes": min(len(sample["streams"][name]) for sample in data["samples"][:-1])}
+                            for key, name in data["streams"].items()]})
 
     def correlate(self, feature, quantity, stream_id, start=0, length=65536):
         try:
@@ -155,8 +244,10 @@ class Evidence:
                      for kind in ("f64", "f32", "i32") for endian in ("little", "big") for scale in scales]
         rows = []
         for index, sample in enumerate(data["samples"]):
-            raw = sample["streams"][name]
+            raw = sample["streams"].get(name, b"")
             if start >= len(raw):
+                if index == len(data["samples"]) - 1:
+                    return {"status": "withheld_validation_unavailable", "withheld_cases": 1}
                 raise ValueError("correlation span starts past a retained stream")
             rows.append({"id": f"sample-{index}", "lineage": f"lineage-{index}", "sha256": sample["raw_sha256"],
                          "stream": "selected-stream", "data": raw, "start": start,
@@ -169,13 +260,13 @@ class Evidence:
             return {"status": "ambiguous_span", "action": "narrow the span or request distinguishing native controls"}
         receipt = digest([feature, quantity, stream_id, start, length, result])
         record(self.directory / "Findings" / (receipt + ".json"), result)
-        return {"status": result["status"], "evidence_id": receipt, "confidence": "not found",
+        return self.public_projection({"status": result["status"], "evidence_id": receipt, "confidence": "not found",
                 "loader_analysis_required": True, "withheld_cases": 1,
                 "hypotheses": [{"id": row["id"], "relative_offset": row["relative_offset"], "width": row["width"],
                                 "encoding": row["encoding"], "validation": row["confidence"]}
                                for row in result["hypotheses"]],
                 "counterexample_count": len(result["counterexamples"]),
-                "warning": "correlation is not a confirmed format rule; loader evidence and independent qualification are still required"}
+                "warning": "correlation is not a confirmed format rule; loader evidence and independent qualification are still required"})
 
     def add_capture(self, directory):
         path = directory / "CatalogueResult.json"
@@ -198,6 +289,7 @@ class Evidence:
         for feature in list(self.index):
             self.index[feature] = [row for row in self.index[feature] if row[0]["store"] != entry["store"]]
         self.catalogues.append(entry)
+        self.holdouts.admit(entry["plan"])
         for identity, sample in entry["report"]["samples"].items():
             if sample.get("native_verified") is True:
                 selection = entry["plan"]["samples"][identity]

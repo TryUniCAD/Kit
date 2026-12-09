@@ -15,7 +15,7 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
 
 from ApplicationWorkers.ApplicationProtocol import write_new, write_record
 from CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints import owned_path
-from CheckpointEvidence import PIN_FILES, publish, validated_programme
+from CheckpointEvidence import PIN_FILES, publish, recover_catalogue, validated_programme
 from GapRepair.CatalogueBinding import bind_catalogue, validate_catalogue
 from InferenceInputs import checksum, parse_metadata, read_file
 from Investigator.Run import frozen
@@ -133,8 +133,14 @@ def completed_snapshot(directory, descriptor, supplemental):
                 or accepted["result"] != sample["jobs"][0]["result"]):
             raise ValueError("published intake custody changed during decoder refresh")
         if decoder["state"] == "completed":
+            from Artifacts import Artifacts
+            from CatalogueReplay import completed_result
+            _, result = completed_result(Artifacts(Path(descriptor["store"]), create=False), decoder)
+            status = result["status"]
+            if status not in {"read", "decode_unresolved", "decode_failed"}:
+                raise ValueError("progressive decoder has no canonical authoring status")
             samples[identity] = {"jobs": [accepted, decoder], "native_verified": True,
-                                 "status": "decode_settled"}
+                                 "status": status}
     if not samples:
         return None
     snapshot = {**report, "samples": samples, "native_verified_samples": len(samples)}
@@ -197,10 +203,29 @@ class Watcher:
                 self.save(key, {**updated, "state": "published" if result["cases"] == entry["expected"] else "deferred",
                                 "published": descriptors, "checked_at": now()})
 
-    def schedule(self, active, slots):
+    def recover(self, key, path, selected, old, supplemental):
+        lineage = {
+            "checkpoint-intake:" + record_digest([self.value["pins"]["ProgrammeCataloguePlan.json"], identity])
+            for identity in selected
+        }
+        receipts = sorted((name, supplemental[name]["result"]) for name in lineage & supplemental.keys())
+        recovery = digest(receipts)
+        if not receipts or old.get("recovery_sha256") == recovery:
+            return old
+        result = recover_catalogue(self.value["programme"], self.value["native_root"], self.value["pins"],
+                                   path, self.output / "Publications" / key, supplemental)
+        updated = {**old, "recovery_sha256": recovery}
+        if result is not None:
+            descriptors = list(old.get("published", []))
+            if result["catalogue"] not in descriptors:
+                descriptors.append(result["catalogue"])
+            updated.update(state="published" if result["cases"] == len(selected) else "deferred",
+                           checkpoint=path.stem, published=descriptors, checked_at=now())
+            self.save(key, updated)
+        return updated
+
+    def schedule(self, active, supplemental, slots):
         for path, raw in sealed_candidates(self.catalogue):
-            if len(self.pending) >= 2:
-                break
             key = digest([path.relative_to(self.catalogue).as_posix(), digest(raw)])
             old = self.load(key)
             if key in self.pending or old.get("state") in {"published", "quarantined"}:
@@ -215,6 +240,16 @@ class Watcher:
                 selected = expected_samples(checkpoint)
             except (ValueError, KeyError, TypeError) as error:
                 self.save(key, {"state": "quarantined", "reason": str(error)[-1000:], "checkpoint": path.stem})
+                continue
+            try:
+                old = self.recover(key, path, selected, old, supplemental)
+            except (OSError, sqlite3.Error, Busy):
+                continue
+            except (ValueError, KeyError, TypeError) as error:
+                self.save(key, {**old, "state": "quarantined", "reason": str(error)[-1000:],
+                                "checkpoint": path.stem})
+                continue
+            if old.get("state") == "published" or len(self.pending) >= 2:
                 continue
             available = {identity: active[identity] for identity in selected if identity in active}
             if not available or slots == 0:
@@ -265,7 +300,7 @@ class Watcher:
     def tick(self, once=False):
         self.collect()
         active, supplemental, slots = jobs(self.catalogue)
-        self.schedule(active, slots)
+        self.schedule(active, supplemental, slots)
         if once:
             self.collect(wait=True)
             active, supplemental, slots = jobs(self.catalogue)

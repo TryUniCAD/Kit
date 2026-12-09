@@ -102,13 +102,10 @@ def admitted_case(evidence, store, identity, case, catalogue_sha256, excluded_ca
             or entry["store"] != store or not sample or sample.get("native_verified") is not True):
             continue
         selection = entry["plan"]["samples"].get(identity)
-        cohort = [key for key, candidate in entry["plan"]["samples"].items()
-                  if selection and candidate["feature"] == selection["feature"]
-                  and candidate["case"]["recipe"] != "P05"
-                  and entry["report"]["samples"].get(key, {}).get("native_verified") is True]
-        if (len(cohort) >= 2 and identity != max(cohort) and identity not in excluded_cases
+        withheld = evidence.planned_holdout(entry, selection["feature"]) if selection else None
+        if (withheld is not None and identity not in excluded_cases
             and selection["case"]["recipe"] != "P05" and choose_cases(entry["report"], [identity]) == [case]):
-            return max(cohort)
+            return withheld
 
 
 def acquire(evidence, gap_id, *, catalogue_sha256, excluded_cases=(), catalogue=None):
@@ -119,7 +116,7 @@ def acquire(evidence, gap_id, *, catalogue_sha256, excluded_cases=(), catalogue=
         if catalogue["sha256"] != catalogue_sha256 or Path(catalogue["store"]) != store:
             raise ValueError("diagnostic catalogue differs from the requested failure group")
         validate_catalogue(catalogue)
-    excluded_cases = frozenset(excluded_cases)
+    excluded_cases = frozenset(excluded_cases) | evidence.excluded_cases()
     eligible = []
     for identity, witnesses in sorted(group["cases"].items()):
         withheld = admitted_case(evidence, store, identity, cases[identity], catalogue_sha256, excluded_cases)
@@ -151,6 +148,8 @@ def acquire(evidence, gap_id, *, catalogue_sha256, excluded_cases=(), catalogue=
         raise ValueError("diagnostic reader changed during replay")
     if catalogue is not None:
         validate_catalogue(catalogue)
+    if identity in evidence.excluded_cases():
+        return {"status": "no_guard_observed", "reason": "case_became_withheld_during_replay"}
     repeatable = control == first == second and first_trace == second_trace
     guarded = {(frame["guard"], event["exception_type"], frame["source_sha256"])
                for chain in first_trace for event in chain for frame in event["frames"] if frame["guard"]}

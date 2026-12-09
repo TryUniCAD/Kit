@@ -77,7 +77,9 @@ def exercise(work):
         admission = area / "Authority.json"
         record(admission, {**settings, "schema": 1, "scope": "independent_investigator",
             "programme": str(programme), "pins": {key: digest((programme / key).read_bytes()) for key in PROGRAMME_FILES},
-            "codex_home": str(auth), "repair_profile": repair, "directory": str(area / "Pool")})
+            "codex_home": str(auth), "repair_profile": repair, "directory": str(area / "Pool"),
+            "baseline_intake": {"manifest": str(intake), "sha256": digest(intake.read_bytes())},
+            "progressive_authority": None})
         baseline = area / "Baseline.json"
         record(baseline, {**settings, "no_progress_limit": 3,
                           "repairs": {"manifest": str(intake), "sha256": digest(intake.read_bytes())}})

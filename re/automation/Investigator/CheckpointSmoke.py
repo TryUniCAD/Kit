@@ -140,7 +140,7 @@ def assert_refused(programme, pins, checkpoint, output):
     raise RuntimeError("unqualified checkpoint entered the decoder queue")
 
 
-def exercise(work):
+def exercise(work, prepare_only=False):
     revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     programme = work / "Programme"
     catalogue = programme / "Catalogue"
@@ -185,6 +185,8 @@ def exercise(work):
     write_private(session / "job.json", packet)
     _, execution = check_session(packet)
     checkpoint, archive = seal_fixture(catalogue, case, host, execution, revision)
+    if prepare_only:
+        return claim
     output = work / "Published"
     result = publish(programme, ROOT, pins, checkpoint, output)
     report, admitted = validate_catalogue(result["catalogue"])

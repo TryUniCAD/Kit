@@ -3,11 +3,14 @@ import sys
 from pathlib import Path
 
 from GapRepair.Run import validate_profile
+from GapRepair.CatalogueBinding import validate_catalogue
+from EncoderRoundTrip.ProgressiveEvidence import authority as progressive_authority, jobs as progressive_jobs
 from InferenceInputs import checksum, parse_metadata, read_file
 from Investigator.RepairIntake import load_requests
 from Investigator.Run import frozen
 from Investigator.Storage import digest, read, record
 from Ledger import Ledger
+from Records import digest as record_digest
 from Supervisor import lock
 import os
 
@@ -33,7 +36,7 @@ def authority(root, path, pin):
     value = parse_metadata(raw)
     required = {"schema", "scope", "programme", "pins", "native_root", "native_revision",
                 "controller_revision", "shared_ledger", "codex_home", "authorization",
-                "model", "effort", "repair_profile", "directory"}
+                "model", "effort", "repair_profile", "directory", "baseline_intake", "progressive_authority"}
     if set(value) != required or value["schema"] != 1 or value["scope"] != "independent_investigator":
         raise ValueError("invalid independent investigator authority")
     if set(value["pins"]) != PROGRAMME_FILES:
@@ -64,7 +67,54 @@ def authority(root, path, pin):
             raise ValueError("investigation requires exact source revisions")
     frozen(root, value["controller_revision"])
     frozen(native, value["native_revision"])
+    baseline = load_requests(value["baseline_intake"])
+    if not baseline or not baseline["pending"] or baseline["profile"] != value["repair_profile"]:
+        raise ValueError("investigation authority requires its exact retained baseline intake")
+    progress = value["progressive_authority"]
+    if progress is not None:
+        progress_context(value)
     return value
+
+
+def progress_context(value):
+    binding = value["progressive_authority"]
+    if not isinstance(binding, dict) or set(binding) != {"path", "sha256"}:
+        raise ValueError("investigation requires exact progressive authority")
+    progress, catalogue = progressive_authority(binding["path"], binding["sha256"])
+    for key in ("programme", "native_root", "native_revision", "controller_revision", "pins"):
+        if progress[key] != value[key]:
+            raise ValueError("progressive authority differs from the admitted programme")
+    return progress, catalogue
+
+
+def verify_progressive(value, binding):
+    progress, catalogue = progress_context(value)
+    output = Path(progress["directory"])
+    report, _ = validate_catalogue(binding)
+    completed = output / "Completed" / record_digest(report)
+    store = catalogue / "Store"
+    if (binding["report"] != str(completed / "CatalogueResult.json")
+            or binding["plan"] != str(completed / "AuthoringPlan.json")
+            or binding["plan_sha256"] != value["pins"]["Catalogue/AuthoringPlan.json"]
+            or binding["store"] != str(store) or not report["samples"]):
+        raise ValueError("progressive intake differs from the original authoring plan or store")
+    directory(completed)
+    _, jobs, _ = progressive_jobs(catalogue)
+    for sample, row in report["samples"].items():
+        lineage = record_digest([value["pins"]["ProgrammeCataloguePlan.json"], sample])
+        expected = ["checkpoint-intake:" + lineage, "checkpoint-decode:" + lineage]
+        if ([job["id"] for job in row["jobs"]] != expected or row["native_verified"] is not True
+                or any(jobs.get(job["id"]) != job or job["state"] != "completed" for job in row["jobs"])):
+            raise ValueError("progressive sample lacks settled original-store receipts")
+        pin = checksum(jobs[expected[0]]["result"])
+        raw = read_file(store / "objects" / pin[:2] / pin, 16 * 1024 * 1024)
+        if digest(raw) != pin:
+            raise ValueError("progressive intake result changed")
+        custody = parse_metadata(raw)["result"]["records"]["checkpoint_intake"]
+        if (custody["programme_pins"] != value["pins"] or custody["sample"] != sample
+                or custody["checkpoint_sha256"] != report["checkpoint_sha256"]
+                or custody["checkpoint_raw_sha256"] != report["checkpoint_raw_sha256"]):
+            raise ValueError("progressive checkpoint custody differs from the admitted programme")
 
 
 def profile(value, raw, question):
@@ -78,11 +128,26 @@ def profile(value, raw, question):
         raise ValueError("investigation profile requires its durable question directory")
     if spec.get("host") is not None or any(key in spec for key in ("host_sha256", "loader")):
         raise ValueError("independent investigator cannot launch CAD or renew loader allowance")
+    if spec.get("catalogues") != []:
+        raise ValueError("independent investigator only accepts its admitted intake catalogue")
     intake = load_requests(spec.get("repairs"))
     if intake is None or not intake["pending"] or intake["profile"] != value["repair_profile"]:
         raise ValueError("investigation requires an active intake with its admitted repair profile and consent")
     if spec.get("image") != value["repair_profile"]["image"]:
         raise ValueError("investigation qualification image differs from its authority")
+    baseline = load_requests(value["baseline_intake"])
+    if intake["reservations"] != baseline["reservations"]:
+        raise ValueError("investigation cannot change its admitted baseline reservations")
+    if intake["catalogue"] == baseline["catalogue"]:
+        if any(entry not in baseline["pending"] for entry in intake["pending"]):
+            raise ValueError("investigation request is outside the admitted retained baseline")
+    else:
+        if value["progressive_authority"] is None or any(
+            entry.get("supplement", {}).get("sha256") != value["baseline_intake"]["sha256"]
+            for entry in intake["pending"]
+        ):
+            raise ValueError("supplement must descend from the exact admitted baseline intake")
+        verify_progressive(value, intake["catalogue"])
     return destination
 
 
@@ -150,7 +215,13 @@ class InvestigationPool:
 
     def status(self):
         with Ledger(self.store) as ledger:
-            return ledger.status()
+            status = ledger.status()
+            cursor = status["next_after"]
+            while cursor is not None:
+                page = ledger.status(after=cursor)
+                status["jobs"].extend(page["jobs"])
+                cursor = page["next_after"]
+            return {**status, "next_after": None}
 
     def command(self):
         return [sys.executable, "-B", str(self.root / "re/automation/Supervisor.py"),

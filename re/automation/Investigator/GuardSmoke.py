@@ -35,6 +35,7 @@ assert '--enable' in sys.argv and 'fast_mode' in sys.argv and 'service_tier="pri
 guard=next(row for row in request['finding']['acquired_evidence'] if row['action']['tool']=='replay_rejection')
 assert guard['result']['failures']['observations']
 assert 'local_only' not in guard['result'] and 'selected_case' not in guard['result']
+assert request['finding']['cases']==request['finding']['saved_files']==1
 path=Path(sys.argv[sys.argv.index('--output-last-message')+1])
 path.write_text(json.dumps(request['sources']))
 ''', encoding="utf-8")
@@ -120,6 +121,7 @@ def broker_replay(work, evidence, gap, catalogue):
     assert repeated["tool_receipt"] == receipt
     source_args = {"path": MODULE, "start": 30, "lines": 33}
     source = call(broker, "read_source", source_args)["tool_receipt"]
+    ancillary = call(broker, "failure_groups", {"feature": permitted.features[repair][0]})["tool_receipt"]
     catalogue_path = Path(catalogue["report"])
     report = read(catalogue_path)
     supplemental_report = catalogue_path.with_name("SupplementalCatalogueResult.json")
@@ -127,7 +129,7 @@ def broker_replay(work, evidence, gap, catalogue):
         row["native_verified"] for row in report["samples"].values()
     )})
     supplemental_binding = bind_catalogue(supplemental_report, Path(catalogue["store"]))
-    supplemental_evidence = Evidence([supplemental_binding], work / "SupplementalEvidence")
+    supplemental_evidence = Evidence([supplemental_binding], work / "SupplementalEvidence", holdout_store=work / "Reservations")
     supplemental_evidence.failures(permitted.features[repair][0])
     supplemental_gap = next(key for key, value in supplemental_evidence.groups.items() if value[0] == rule)
     supplemental_group = supplemental_evidence.groups[supplemental_gap][1]
@@ -156,6 +158,7 @@ def broker_replay(work, evidence, gap, catalogue):
         request = {"repair_id": repair, "evidence_ids": [source, receipt]}
         first = call(broker, "retry_repair", request)
         second = call(broker, "retry_repair", request)
+        ancillary_retry = call(broker, "retry_repair", {**request, "evidence_ids": [source, receipt, ancillary]})
         third = call(supplement_broker, "retry_repair", {"repair_id": repair,
                      "evidence_ids": [supplemental_source, supplemental_guard["tool_receipt"]]})
     finally:
@@ -167,11 +170,12 @@ def broker_replay(work, evidence, gap, catalogue):
     assert first["status"] == second["status"] == third["status"] == "needs_evidence"
     assert first["retry_id"] == second["retry_id"] == third["retry_id"]
     assert second["reused"] is True and third["reused"] is True
+    assert ancillary_retry["retry_id"] == first["retry_id"] and ancillary_retry["reused"] is True
     retries = Path(spec["shared_ledger"]) / "EvidenceRetries"
     assert len(list(retries.glob("*/Request.json"))) == len(list(retries.glob("*/ProviderDispatch.json"))) == 1
     return {"guard_receipt": receipt, "retry_id": first["retry_id"], "provider_charges": 1,
             "consent_off_refused_before_trace": True, "repeated_guard_reused": True,
-            "distinct_supplemental_custody_reused": True}
+            "distinct_supplemental_custody_reused": True, "ancillary_receipt_reused": True}
 
 
 def exercise(work):
@@ -194,13 +198,36 @@ def exercise(work):
     plan = {"inputs_sha256": report["plan_sha256"], "samples": samples, "mode": "discovery"}
     record(plan_path, plan)
     binding = bind_catalogue(report_path, capture / "Store")
-    evidence = Evidence([binding], work / "Evidence")
-    evidence.failures(feature)
+    evidence = Evidence([binding], work / "Evidence", holdout_store=work / "Reservations")
+    finding = evidence.failures(feature)
     withhold = max(samples)
     gap = next(key for key, (_, group, _, _) in evidence.groups.items() if any(
         detail["actual"].get("diagnostic", {}).get("code") == PROPERTY_DIAGNOSTIC
         for rows in group["cases"].values() for row in rows for detail in row["failures"]
     ))
+    group = evidence.groups[gap][1]
+    assert withhold in group["cases"]
+    assert withhold not in evidence.discovery_cases(group, catalogue_sha256=binding["sha256"])
+    public = next(item for item in finding["gaps"] if item["id"] == gap)
+    assert public["cases"] == public["saved_files"] == public["failures"]["total"] == 1
+    history = [
+        {"action": {"tool": "failure_groups"}, "reason": withhold,
+         "result": {"bounded_projection": {"projection": {"gaps": [{"failures": {"examples": [withhold]}}]}}}},
+        {"action": {"tool": "stream_inventory"}, "result": {"discovery_values": [withhold]}},
+        {"action": {"tool": "failure_groups"}, "result": finding},
+    ]
+    projection = evidence.provider_context({"prior_history": history, "owned_native_captures": [
+        {"capture_id": "test-owned-capture", "values": [withhold]}
+    ]}, share_failure_evidence=True)
+    assert withhold not in str(projection)
+    assert projection["prior_history"][2]["result"]["gaps"]
+    assert any("failures" in row for row in projection["prior_history"][2]["result"]["gaps"])
+    progressive_path = capture / "ProgressiveCatalogueResult.json"
+    record(progressive_path, {**report, "samples": {withhold: report["samples"][withhold]}})
+    progressive_binding = bind_catalogue(progressive_path, capture / "Store")
+    partial = Evidence([progressive_binding], work / "ProgressiveEvidence", holdout_store=work / "Reservations")
+    assert partial.failures(feature)["gaps"] == []
+    assert withhold in partial.excluded_cases()
     result = acquire(evidence, gap, catalogue_sha256=binding["sha256"], catalogue=binding)
     assert result["status"] == "guard_observed", result
     receipt = read(evidence.directory / "Findings" / (result["evidence_id"] + ".json"))

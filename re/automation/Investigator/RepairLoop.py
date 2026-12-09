@@ -41,6 +41,15 @@ class RepairLoop:
                 group = read(Path(entry["group"]))
                 self.features[handle] = sorted({plans[0]["samples"][case]["feature"] for case in group["cases"]})
 
+    def semantic_attempt(self, entry, rows):
+        guards = sorted({row["result"]["semantic_evidence_sha256"] for row in rows
+                         if row["action"]["tool"] == "replay_rejection"})
+        if not guards:
+            return canonical_rows(rows)
+        source = {path: digest(git(self.sources.root, "show", self.spec["controller_revision"] + ":" + path).encode())
+                  for path in sorted(self.intake["profile"]["modules"])}
+        return {"guard_semantics": guards, "approved_source_content": source}
+
     def applicable(self, row):
         import re
         previous = row.get("controller_revision")
@@ -63,7 +72,9 @@ class RepairLoop:
         rows = []
         for handle, entry in self.requests.items():
             request = read(Path(entry["request"]))
-            rows.append({"repair_id": handle, "status": "needs_evidence", "finding": consented(request["finding"], self.intake["profile"].get("share_failure_evidence", False)),
+            group = read(Path(entry["group"]))
+            cases = self.evidence.discovery_cases(group, catalogue_sha256=self.intake["catalogue"]["sha256"])
+            rows.append({"repair_id": handle, "status": "needs_evidence", "finding": consented(public_finding(group["rule"], cases), self.intake["profile"].get("share_failure_evidence", False)),
                          "required_features": self.features[handle],
                          "replayed_gap_ids": [key for key, value in self.evidence.groups.items() if value[0] == request["rule"]],
                          "original_request_sha256": entry["request_sha256"]})
@@ -135,7 +146,7 @@ class RepairLoop:
         if any(not isinstance(value, str) or not re.fullmatch("[0-9a-f]{64}", value) for value in evidence_ids):
             raise ValueError("invalid acquired evidence identity")
         rows = [read(self.directory / "Receipts" / (value + ".json")) for value in sorted(set(evidence_ids))]
-        scope = digest([self.requests[repair_id]["request_sha256"], canonical_rows(rows)])
+        scope = digest([self.requests[repair_id]["request_sha256"], self.semantic_attempt(self.requests[repair_id], rows)])
         directory = Path(self.spec["shared_ledger"]) / "EvidenceRetryOwners"
         directory.mkdir(parents=True, exist_ok=True)
         while True:
@@ -189,7 +200,7 @@ class RepairLoop:
         if not gap_ids:
             return {"status": "failure_replay_required", "required_features": self.features[repair_id],
                     "next": "run failure_groups for an owning feature or select a request with replayed_gap_ids; no provider call was reserved"}
-        canonical = canonical_rows(rows)
+        canonical = self.semantic_attempt(entry, rows)
         seal = digest([entry["request_sha256"], canonical])
         folder = Path(self.spec["shared_ledger"]) / "EvidenceRetries" / seal
         response = folder / "Proposal.json"
@@ -227,10 +238,17 @@ class RepairLoop:
             raise ValueError("repair source context is oversized")
         if self.stop():
             raise InterruptedError("repair paused")
-        reserve(Path(self.spec["shared_ledger"]), folder, self.spec["authorization"], self.stop)
-        finding = consented({**public_finding(group["rule"], group["cases"]), "acquired_evidence": rows},
+        discovery = self.evidence.discovery_cases(group, catalogue_sha256=self.intake["catalogue"]["sha256"])
+        if not discovery:
+            return {"status": "discovery_evidence_required", "native_acceptance": "not_established"}
+        provider_rows = [{**row, "result": self.evidence.failures(row["action"]["arguments"]["feature"])}
+                         if row["action"]["tool"] == "failure_groups" else row for row in rows]
+        finding = consented({**public_finding(group["rule"], discovery), "acquired_evidence": provider_rows},
                             self.intake["profile"].get("share_failure_evidence", False))
+        finding = self.evidence.provider_context(finding,
+            share_failure_evidence=self.intake["profile"].get("share_failure_evidence", False))
         check_public(finding)
+        reserve(Path(self.spec["shared_ledger"]), folder, self.spec["authorization"], self.stop)
         record(folder / "Evidence.json", {"repair_id": repair_id, "evidence_sha256": digest(canonical),
             "source_sha256": digest(originals), "controller_revision": self.spec["controller_revision"],
             "original_request_sha256": entry["request_sha256"]})
