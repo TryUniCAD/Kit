@@ -142,9 +142,27 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
         return read(folder / "ToolResult.json")
 
     source = invoke("read_source", {"path": module, "start": 1, "lines": 80})
+    unreplayed = invoke("repair_requests", {})
+    if unreplayed["requests"][0]["required_features"] != [feature] or unreplayed["requests"][0]["replayed_gap_ids"]:
+        raise RuntimeError("pending request lost its native feature ownership or manufactured a replay")
     failures = invoke("failure_groups", {"feature": feature})
     pending = invoke("repair_requests", {})
     repair_id = pending["requests"][0]["repair_id"]
+    if not pending["requests"][0]["replayed_gap_ids"] or not pending["acquired_receipts"]:
+        raise RuntimeError("pending request omitted its reproduced gap or retained acquisition ids")
+    outside = invoke("read_source", {"path": "src/convert/adapters/solidworks/Core/Native.py", "start": 1, "lines": 1})
+    wrong_source = invoke("retry_repair", {"repair_id": repair_id,
+        "evidence_ids": [outside["tool_receipt"], failures["tool_receipt"]]})
+    if wrong_source["status"] != "source_context_required" or module not in wrong_source["modules"]:
+        raise RuntimeError("unapproved source context did not return actionable bounded guidance")
+    index = run / "FailureIndex.json"
+    retained_index = run / "FailureIndexBeforeSelection.json"
+    index.rename(retained_index)
+    absent = invoke("retry_repair", {"repair_id": repair_id,
+        "evidence_ids": [source["tool_receipt"], failures["tool_receipt"]]})
+    retained_index.rename(index)
+    if absent["status"] != "failure_replay_required" or absent["required_features"] != [feature]:
+        raise RuntimeError("unreplayed request did not return its owning replay selection")
     for status in ("failed", "interrupted", "native_capture_incomplete"):
         handle = "capture-" + status
         record(run / "Native" / status / "State.json", {"handle": handle, "status": status,
@@ -227,6 +245,7 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
         "partial_staging_recovered": True, "consent_preserved": True,
         "pre_staging_recovered": True,
         "interrupted_tool_dispatch_recovered": True,
+        "feature_and_gap_selection": True, "source_context_guidance": True,
         "active_retry_and_offline_export": True, "empty_export": True, "unusable_captures_refused": True,
         "native_acceptance": "not_established"})
 

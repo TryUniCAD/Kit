@@ -13,6 +13,9 @@ from Investigator.Storage import record, read, digest
 INSTRUCTION = """You are an iterative CAD research investigator. Choose exactly one typed host tool action.
 pending_repairs contains actual needs_evidence requests from saved decoder repairs, not a generic source-only prompt.
 For a pending request inspect its approved source and deterministic failure_groups, then acquire relevant supported corpus or authenticated loader facts.
+Choose a request with nonempty replayed_gap_ids; required_features lists its owning native families. Replay an owning family first if necessary.
+Use the approved modules list for retry source context; broader source inspection does not expand the provider edit scope.
+pending_repairs.acquired_receipts lists reusable authenticated acquisition ids, including applicable older controller receipts. Reuse those facts instead of repeating unchanged correlations.
 Successful evidence tools return tool_receipt ids. Use retry_repair with the repair_id and relevant receipt ids to feed acquired facts into the real repair provider.
 Retries require a source receipt and a non-source research receipt. Candidate edits still require verify and maintained documentation before publish.
 The host journals retries in the same cumulative ledger. Repeated identical evidence returns its saved result and cannot spend again.

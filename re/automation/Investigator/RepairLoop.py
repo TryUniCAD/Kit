@@ -5,7 +5,7 @@ from GapRepair.Run import candidate
 from Investigator.Privacy import check_public, public_source
 from Investigator.RepairEvidence import consented, affirmative
 from Investigator.RepairStaging import stage_candidate
-from Investigator.Storage import digest, read, record, reserve
+from Investigator.Storage import digest, read, record, reserve, git
 
 
 class RepairLoop:
@@ -13,17 +13,51 @@ class RepairLoop:
         self.intake, self.spec, self.sources, self.evidence, self.stop = intake, spec, sources, evidence, stop
         self.directory = Path(spec["directory"]) / "RepairEvidence"
         self.requests = {}
+        self.features = {}
         if intake:
+            plans = [entry["plan"] for entry in evidence.catalogues if entry["identity"] == intake["catalogue"]["sha256"]]
+            if len(plans) != 1:
+                raise ValueError("repair intake requires its exact retained authoring plan")
             for entry in intake["pending"]:
-                self.requests["repair-" + entry["request_sha256"][:24]] = entry
+                handle = "repair-" + entry["request_sha256"][:24]
+                self.requests[handle] = entry
+                group = read(Path(entry["group"]))
+                self.features[handle] = sorted({plans[0]["samples"][case]["feature"] for case in group["cases"]})
+
+    def applicable(self, row):
+        import re
+        previous = row.get("controller_revision")
+        if not isinstance(previous, str) or not re.fullmatch("[0-9a-f]{40}", previous):
+            return False
+        if previous != self.spec["controller_revision"]:
+            git(self.sources.root, "merge-base", "--is-ancestor", previous, self.spec["controller_revision"])
+            changed = git(self.sources.root, "diff", "--name-only", previous, self.spec["controller_revision"], "--",
+                          "src", "Cli", "tools", "re/automation").splitlines()
+            harmless = {"re/automation/Investigator/RepairLoop.py", "re/automation/Investigator/Transport.py",
+                        "re/automation/Investigator/RepairSmoke.py", "re/automation/Investigator/EvidenceRepairAcceptance.json"}
+            if set(changed) - harmless:
+                return False
+        return row.get("intake_sha256") == digest(self.intake) and affirmative(row["action"], row["result"])
 
     def pending(self):
         rows = []
         for handle, entry in self.requests.items():
             request = read(Path(entry["request"]))
             rows.append({"repair_id": handle, "status": "needs_evidence", "finding": consented(request["finding"], self.intake["profile"].get("share_failure_evidence", False)),
+                         "required_features": self.features[handle],
+                         "replayed_gap_ids": [key for key, value in self.evidence.groups.items() if value[0] == request["rule"]],
                          "original_request_sha256": entry["request_sha256"]})
+        acquired = []
+        for path in sorted((self.directory / "Receipts").glob("*.json")):
+            row = read(path)
+            if digest(row) != path.stem or not self.applicable(row):
+                continue
+            args = row["action"]["arguments"]
+            acquired.append({"id": path.stem, "tool": row["action"]["tool"],
+                "arguments": args, "status": row["result"].get("status"),
+                "approved_module": args.get("path") in (self.intake["profile"]["modules"] if self.intake else [])})
         return check_public({"requests": rows, "modules": self.intake["profile"]["modules"] if self.intake else [],
+            "acquired_receipts": acquired[-64:], "omitted_receipts": max(0, len(acquired) - 64),
             "next": "inspect source and acquire deterministic corpus or authenticated loader evidence; then retry_repair with tool_receipt ids",
             "native_acceptance": "not_established"})
 
@@ -52,8 +86,7 @@ class RepairLoop:
             if not re.fullmatch("[0-9a-f]{64}", identity):
                 raise ValueError("invalid acquired evidence identity")
             row = read(self.directory / "Receipts" / (identity + ".json"))
-            if (digest(row) != identity or row["controller_revision"] != self.spec["controller_revision"]
-                    or row["intake_sha256"] != digest(self.intake)):
+            if digest(row) != identity or not self.applicable(row):
                 raise ValueError("acquired evidence is stale or changed")
             if not affirmative(row["action"], row["result"]):
                 raise ValueError("receipt contains no affirmative acquired evidence")
@@ -66,7 +99,8 @@ class RepairLoop:
         semantic_key = read(Path(entry["request"]))["rule"]
         gap_ids = [key for key, value in self.evidence.groups.items() if value[0] == semantic_key]
         if not gap_ids:
-            raise ValueError("replay the pending feature failure_groups before retrying its repair")
+            return {"status": "failure_replay_required", "required_features": self.features[repair_id],
+                    "next": "run failure_groups for an owning feature or select a request with replayed_gap_ids; no provider call was reserved"}
         canonical_rows = [{key: value for key, value in row.items() if key != "controller_revision"} for row in rows]
         seal = digest([entry["request_sha256"], canonical_rows])
         folder = Path(self.spec["shared_ledger"]) / "EvidenceRetries" / seal
@@ -90,7 +124,8 @@ class RepairLoop:
                        and row["action"]["arguments"]["path"] in approved]
         if not source_rows or any(row["result"].get("sha256") != digest(
                 self.sources.allowed(row["action"]["arguments"]["path"]).read_bytes()) for row in source_rows):
-            raise ValueError("retry requires a current approved module source receipt")
+            return {"status": "source_context_required", "modules": sorted(approved),
+                    "next": "read_source for a listed approved module and retry with that receipt plus acquired non-source evidence; no provider call was reserved"}
         originals = {}
         for path in self.intake["profile"]["modules"]:
             raw = self.sources.allowed(path, write=True).read_bytes()
