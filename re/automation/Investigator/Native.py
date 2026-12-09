@@ -16,7 +16,7 @@ from Processes import process_start
 
 
 class Native:
-    def __init__(self, root, directory, host, evidence, stop, shared=None):
+    def __init__(self, root, directory, host, evidence, stop, shared=None, host_sha256=None):
         self.root, self.directory, self.host = root, directory, host
         self.evidence, self.stop = evidence, stop
         self.catalogue_path = root / "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"
@@ -24,6 +24,7 @@ class Native:
         self.features = {feature["id"] for family in catalogue["families"] for feature in family["subfeatures"]}
         self.processes = {}
         self.shared = shared or directory
+        self.host_sha256 = host_sha256
         self.loaded = set()
         for path in (directory / "Native").glob("*/State.json"):
             state = read(path)
@@ -54,8 +55,9 @@ class Native:
         return {"recipes": rows, "holdout_campaign": "not authorized for agent dispatch"}
 
     def start(self, feature, quantity, values, mode="qualification", hypothesis=""):
-        if self.host is None:
-            return {"status": "capability_unavailable", "capability": "native_host"}
+        unavailable = self.host_status()
+        if unavailable is not None:
+            return unavailable
         if mode not in {"discovery", "qualification"} or not isinstance(values, list) or not 3 <= len(values) <= 7:
             raise ValueError("targeted capture needs three to seven controls in an approved mode")
         if len(set(values)) != len(values) or any(type(value) not in (int, float) for value in values):
@@ -115,6 +117,16 @@ class Native:
                 return path, state
         raise ValueError("capture id is not owned by this investigation")
 
+    def host_status(self):
+        if self.host is None:
+            return {"status": "capability_unavailable", "capability": "native_host"}
+        if self.host_sha256 is not None and digest(self.host.read_bytes()) != self.host_sha256:
+            return {"status": "capability_unavailable", "capability": "native_host_identity_changed"}
+        if read(self.host).get("verification_mode") != "fresh_process":
+            return {"status": "capability_unavailable", "capability": "independent_native_host",
+                    "reason": "native evidence requires the pinned trusted fresh process host profile"}
+        return None
+
     def status(self, capture_id):
         path, state = self.locate(capture_id)
         output = Path(state["output"])
@@ -145,6 +157,9 @@ class Native:
         if (current["status"] not in {"failed", "interrupted", "native_capture_incomplete"}
                 and not (current["status"] == "native_evidence_available" and current.get("native_stage") == "partial")):
             raise ValueError("only an exited or interrupted owned capture can resume")
+        unavailable = self.host_status()
+        if unavailable is not None:
+            return unavailable
         path, state = self.locate(capture_id)
         if not (Path(state["output"]) / "AuthoringRun.json").is_file():
             raise ValueError("native capture has no durable prepared run to resume")

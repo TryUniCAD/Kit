@@ -27,13 +27,15 @@ def configuration(path, root):
     spec = read(path, 1024 * 1024)
     required = {"schema", "directory", "shared_ledger", "controller_revision", "native_root", "native_revision",
                 "host", "catalogues", "authorization", "image", "model", "effort", "objective", "no_progress_limit"}
-    if set(spec) != required or spec["schema"] != 1 or type(spec["no_progress_limit"]) is not int or not 2 <= spec["no_progress_limit"] <= 12:
+    if set(spec) - {"host_sha256"} != required or spec["schema"] != 1 or type(spec["no_progress_limit"]) is not int or not 2 <= spec["no_progress_limit"] <= 12:
         raise ValueError("investigator configuration fields are invalid")
     if len(spec["controller_revision"]) != 40 or len(spec["native_revision"]) != 40:
         raise ValueError("full immutable source revisions are required")
     if (spec["model"], spec["effort"]) not in {("gpt-6.2-sol", "medium"), ("gpt-6.1-terra", "low")}:
         raise ValueError("unsupported authorized model routing")
     check_public(spec["objective"])
+    if spec["host"] is not None and digest(Path(spec["host"]).read_bytes()) != spec.get("host_sha256"):
+        raise ValueError("native host requires its exact private configuration byte pin")
     frozen(root, spec["controller_revision"])
     frozen(Path(spec["native_root"]), spec["native_revision"])
     return spec
@@ -73,7 +75,7 @@ def run(path, root, *, steps=None):
         sources = Sources(root, directory, spec["controller_revision"])
         evidence = Evidence(spec["catalogues"], directory)
         native = Native(Path(spec["native_root"]), directory, Path(spec["host"]) if spec["host"] else None,
-                        evidence, stop, Path(spec["shared_ledger"]))
+                        evidence, stop, Path(spec["shared_ledger"]), spec.get("host_sha256"))
         verification = Verification(root, spec["controller_revision"], directory, sources, evidence, spec["image"], stop)
         broker = Broker(sources, evidence, native, verification)
         decisions = Path(spec["shared_ledger"]) / "Investigator" / identity

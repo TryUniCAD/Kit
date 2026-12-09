@@ -83,6 +83,17 @@ raise SystemExit(2)
         pass
     else:
         raise RuntimeError("tampered native report was admitted on restart")
+    unused = directory / "Unused"
+    unused.mkdir()
+    host = directory / "Host.json"
+    record(host, {"verification_mode": "document_reopen"})
+    guarded = Native(ROOT, unused, host, Evidence([], unused), lambda: False, shared)
+    if guarded.start("family:extrude:boss-base-extrude", "depth_mm", [17, 29, 43], "discovery")["capability"] != "independent_native_host":
+        raise RuntimeError("nonindependent native host was scheduled")
+    record(host, {"verification_mode": "fresh_process"})
+    guarded = Native(ROOT, unused, host, Evidence([], unused), lambda: False, shared, "0" * 64)
+    if guarded.start("family:extrude:boss-base-extrude", "depth_mm", [17, 29, 43], "discovery")["capability"] != "native_host_identity_changed":
+        raise RuntimeError("changed native host configuration was scheduled")
     print(json.dumps({"status": "passed", "catalogue_exit": 2, "native_verified_cases": 2,
                       "failure_groups": len(groups["gaps"]), "recaptures": 0, "native_acceptance": "not_established"}))
 
