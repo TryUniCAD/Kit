@@ -1,5 +1,11 @@
 # Conversion completion backlog
 
+`A08c-SketchPromotion` tracks the constrained-line-ring qualification boundary in
+the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+Its separate diagnostic delivery preserves existing decoder refusals and registers
+missing dimension, relation and region identity experiments. It changes no supported
+production boundary. B04 and complete conversion acceptance remain unfinished.
+
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
 The production conversion boundary is unchanged.
