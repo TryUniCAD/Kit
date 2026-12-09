@@ -856,7 +856,8 @@ class Supervisor:
         controller_capacity = self.config["controller"].get("adapter") == "a03"
         if controller_capacity:
             self.capacity.sample_controller(self.adapter, self.running)
-        for pool, settings in sorted(self.config["pools"].items()):
+        queues = self.adapter.ReadPoolQueues() if controller_capacity else {}
+        for pool, settings in self.budget.ordered_pools(self.config["pools"], self.running, queues):
             if pool in paused:
                 self.controller_refusals.discard(pool)
                 self.capacity.block(pool, "paused")
@@ -1021,6 +1022,7 @@ class Supervisor:
                 self.running[name] = session
                 launch_monotonic_ns = time.monotonic_ns()
                 self.budget.adaptive.started(pool)
+                self.budget.admitted(pool)
                 self.counts["started"] += 1
                 self.report(
                     "started",
@@ -1031,6 +1033,7 @@ class Supervisor:
                         "launch_monotonic_ns": launch_monotonic_ns,
                     },
                 )
+                break
             else:
                 self.capacity.block(pool, "pool_full")
         self.capacity.publish()

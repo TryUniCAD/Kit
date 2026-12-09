@@ -213,6 +213,20 @@ class A03Adapter:
 
         return count_rpc_losses(self, claim)
 
+    def ReadPoolQueues(self):
+        database = self.store / "ledger.sqlite3"
+        try:
+            if self.owner is None or database.is_symlink() or not database.is_file():
+                return {}
+            with read_store(database, self.owner, (4,), timeout=0.05) as db:
+                result = {}
+                for pool, state, count in db.execute(
+                        "SELECT p.pool,j.state,COUNT(*) FROM jobs j JOIN pool_kinds p ON p.kind=j.kind GROUP BY p.pool,j.state"):
+                    result.setdefault(pool, {})[state] = count
+                return result
+        except (sqlite3.Error, OSError, ValueError):
+            return {}
+
     def ReadCapacity(self):
         database = self.store / "ledger.sqlite3"
         try:

@@ -26,7 +26,7 @@ class BackgroundRepairs:
         self.stopping = Event()
         self.blocked = Event()
         self.waiting = Event()
-        self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="capture-repair")
+        self.worker = ThreadPoolExecutor(max_workers=2, thread_name_prefix="capture-repair")
         self.futures = {}
         self.guard = Lock()
 
@@ -158,6 +158,8 @@ class BackgroundRepairs:
             "schema": 1, "plan_sha256": self.plan_hash,
             "queued_snapshots": len(futures), "finished_snapshots": complete,
             "pending_snapshots": len(futures) - complete,
+            "running_snapshots": sum(future.running() for future in futures),
+            "resolver_snapshot_ceiling": 2,
             "repair_blocked": self.blocked.is_set(),
             "waiting_for_shared_repair": self.waiting.is_set(),
             "native_dispatch_waits_for_repairs": False,

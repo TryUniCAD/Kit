@@ -4,6 +4,7 @@ import os
 import re
 import subprocess
 from time import monotonic
+from time import sleep
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event, Lock
 
@@ -20,7 +21,7 @@ from GapRepair.Routing import routes
 from InferenceInputs import parse_metadata, read_file
 from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
 from Sessions import write_private
-from Supervisor import lock
+from Supervisor import Busy, lock
 
 
 def read_profile(path):
@@ -83,12 +84,38 @@ def process(root, catalogue, report_hash, profile, directory, base, stop, *, sto
     validate_profile(profile)
     directory = CheckComponents(directory)
     directory.mkdir(mode=0o700, exist_ok=True)
-    descriptor = lock(CheckComponents(directory / "Repair.lock"))
+    ownership = directory / "ScopeOwners"
+    ownership.mkdir(mode=0o700, exist_ok=True)
+    owner_key = sha256(json_bytes([base, {key: value for key, value in profile.items() if key != "max_calls"}, report_hash]))
+    descriptor = lock(CheckComponents(ownership / (owner_key + ".lock")))
     try:
         if guard is not None:
             guard()
         return run_locked(root, catalogue, report_hash, profile, directory, base, stop,
                           catalogue.parent / "Store" if store is None else store)
+    finally:
+        os.close(descriptor)
+
+
+def reserve_profile(directory, scope, request, value, maximum, stop):
+    while True:
+        try:
+            descriptor = lock(directory / "Repair.lock")
+            break
+        except Busy:
+            if stop():
+                raise InterruptedError("repair paused before cumulative reservation")
+            sleep(0.25)
+    try:
+        if stop():
+            raise InterruptedError("repair paused before cumulative reservation")
+        calls = sum(1 for _ in scope.rglob("Request.json"))
+        if request.exists():
+            raise ValueError("provider reservation already exists")
+        if calls >= maximum:
+            return None
+        write_private(request, value)
+        return calls + 1
     finally:
         os.close(descriptor)
 
@@ -127,7 +154,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
     runtime = None
     runtime_error = None
     provider_failed = False
-    calls = sum(1 for pattern in ("*/Request.json", "*/Retry-*/Request.json") for _ in scope.glob(pattern))
+    calls = sum(1 for _ in scope.rglob("Request.json"))
     priority = {"native_source_comparison_mismatch": 0, "uninterpreted_native_code": 1,
                 "missing_feature_definition": 2, "reader_refusal": 2,
                 "native_only_record": 4, "retained_bytes_are_not_portable_semantics": 5}
@@ -140,7 +167,19 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
 
     def repair_group(item):
         try:
-            return evaluate_group(*item)
+            key, group = item
+            while True:
+                try:
+                    descriptor = lock(scope / (key + ".lock"))
+                    break
+                except Busy:
+                    if stop():
+                        raise InterruptedError("repair paused while waiting for its rule owner")
+                    sleep(0.25)
+            try:
+                return evaluate_group(key, group)
+            finally:
+                os.close(descriptor)
         except BaseException:
             cancelled.set()
             raise
@@ -151,6 +190,8 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             raise InterruptedError("repair paused before the next rule")
         folder = CheckComponents(scope / key)
         folder.mkdir(mode=0o700, exist_ok=True)
+        if (folder / "Request.json").exists() and parse_metadata(read_file(folder / "Request.json", 65536))["catalogue_sha256"] != report_hash:
+            return "evidence_context_required"
         # Whole-document acceptance gates have no decoder field to repair.
         write_evidence(folder / "Group.json", group)
         if not group["rule"]["field"] and group["rule"]["reason"] != "reader_refusal":
@@ -173,8 +214,6 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                     return "interrupted_provider_request"
                 if provider_failed:
                     return "provider_unavailable"
-                if calls >= profile["max_calls"]:
-                    return "call_budget_exhausted"
                 if runtime is None and runtime_error is None:
                     runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
                 if runtime_error:
@@ -185,10 +224,13 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 finding = public_finding(group["rule"], group["cases"])
                 if not profile.get("share_failure_evidence"):
                     finding.pop("failures", None)
-                write_private(request, {"base": base, "rule": key, "catalogue_sha256": report_hash,
-                                        "max_calls": profile["max_calls"], "model": model, "effort": effort,
-                                        "routing_reason": basis, "finding": finding})
-                calls += 1
+                reserved = reserve_profile(directory, scope, request,
+                    {"base": base, "rule": key, "catalogue_sha256": report_hash,
+                     "max_calls": profile["max_calls"], "model": model, "effort": effort,
+                     "routing_reason": basis, "finding": finding}, profile["max_calls"], stop)
+                if reserved is None:
+                    return "call_budget_exhausted"
+                calls = reserved
             started = monotonic()
             try:
                 proposal = candidate(originals, finding, profile, attempt, model, effort)

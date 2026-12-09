@@ -107,6 +107,8 @@ def RunCatalogueBatch(
         Config, _, _ = PilotConfig(
             Directory, SourceRoot, Workers, GroupMaxMembers=KCatalogueGroupSize
         )
+        from CatalogueReader.ParallelGroups import configure_groups
+        configure_groups(Config, Workers, KCatalogueGroupSize, Reserve)
         ClaimLimit = min(KMaxBatchWorkers, Workers * KCatalogueGroupSize)
         if Native is not None:
             ClaimLimit = KMaxBatchWorkers
