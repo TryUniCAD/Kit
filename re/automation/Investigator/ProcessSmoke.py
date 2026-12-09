@@ -2,6 +2,7 @@ import json
 import os
 import subprocess
 import sys
+import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -22,6 +23,10 @@ def exercise(root, work):
     import tarfile
     with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
         archive.extractall(fixture, filter="data")
+    shutil.copytree(root / "re/automation", fixture / "re/automation")
+    catalogue = Path("re/solidworks/PlannerCatalog/Sources/FeaturePlan.json")
+    (fixture / catalogue).parent.mkdir(parents=True)
+    shutil.copyfile(root / catalogue, fixture / catalogue)
     source = fixture / "src/convert/adapters/solidworks/InvestigatorFixture.py"
     secret = "ghp_" + "s" * 32
     source.write_text('Value = 1\nPrivate = "C:/Users/Example/private"\nToken = "' + secret + '"\n')
