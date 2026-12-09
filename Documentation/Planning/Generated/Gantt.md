@@ -259,6 +259,8 @@ flowchart LR
   A08-InvestigatorLoader["A08-InvestigatorLoader: Authenticated investigator loader query integration"]
   A08-ResearchInvestigator --> A08-InvestigatorLoader
   A08-LocalLoaderEvidence --> A08-InvestigatorLoader
+  A08-RetainedOwnerOperator["A08-RetainedOwnerOperator: Read only retained investigator owner evidence"]
+  A08-InvestigatorLoader --> A08-RetainedOwnerOperator
 ```
 
 Source gates and detailed child prerequisites remain binding.

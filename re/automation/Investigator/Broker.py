@@ -13,16 +13,6 @@ class Broker:
         validate(decision)
         action = decision["action"]
         name, args = action["tool"], action["arguments"]
-        methods = {
-            "overview": self.evidence.overview, "search_source": self.sources.search,
-            "read_source": self.sources.read, "failure_groups": self.evidence.failures,
-            "stream_inventory": self.evidence.inventory, "correlate": self.evidence.correlate,
-            "native_recipes": self.native.recipes, "capture": self.native.start,
-            "capture_status": self.native.status, "wait_capture": self.native.wait,
-            "resume_capture": self.native.resume,
-            "stage_edit": self.sources.edit, "create_note": self.sources.create_note,
-            "verify": self.verification.verify, "publish": self.verification.publish,
-        }
         if name == "stop":
             return check_public({"status": "stopped", **args})
         if name == "loader_capability":
@@ -41,4 +31,19 @@ class Broker:
             if self.loader is None:
                 return {"status": "capability_unavailable", "capability": "bound_loader_queries"}
             return self.loader.query(**args)
+        if name in ("loader_follow", "loader_field_summary"):
+            if self.loader is None:
+                return {"status": "capability_unavailable", "reason": "retained_operator_binding_missing"}
+            method = self.loader.follow if name == "loader_follow" else self.loader.field_summary
+            return check_public(method(**args))
+        methods = {
+            "overview": self.evidence.overview, "search_source": self.sources.search,
+            "read_source": self.sources.read, "failure_groups": self.evidence.failures,
+            "stream_inventory": self.evidence.inventory, "correlate": self.evidence.correlate,
+            "native_recipes": self.native.recipes, "capture": self.native.start,
+            "capture_status": self.native.status, "wait_capture": self.native.wait,
+            "resume_capture": self.native.resume,
+            "stage_edit": self.sources.edit, "create_note": self.sources.create_note,
+            "verify": self.verification.verify, "publish": self.verification.publish,
+        }
         return check_public(methods[name](**args))

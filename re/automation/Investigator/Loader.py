@@ -42,6 +42,11 @@ def private(path, directory=False):
 
 class Loader:
     def __init__(self, spec, directory):
+        from Investigator.Retained import Retained
+
+        self.retained = Retained(spec['retained']) if isinstance(spec, dict) and 'retained' in spec else None
+        if self.retained is not None:
+            spec = {key: value for key, value in spec.items() if key != 'retained'}
         self.spec, self.directory = spec, directory
         if spec is not None:
             if (not isinstance(spec, dict) or set(spec) != {"root", "revision", "binding", "binding_sha256"}
@@ -53,6 +58,8 @@ class Loader:
             self.check()
 
     def check(self):
+        if self.retained is not None:
+            self.retained.check()
         if self.spec is None:
             return
         if git(self.root, "rev-parse", "HEAD") != self.spec["revision"]:
@@ -85,6 +92,8 @@ class Loader:
 
     def capability(self):
         self.check()
+        if self.retained is not None:
+            return self.retained.capability()
         return {"status": "static_loader_available" if self.spec is not None else "capability_unavailable",
                 "queries": list(QUERIES) if self.spec is not None else [],
                 "field_tracing": "unavailable", "field_semantics": "unproven",
@@ -152,6 +161,9 @@ class Loader:
     def query(self, query):
         if query not in QUERIES:
             raise ValueError("unsupported fixed loader query")
+        if self.retained is not None:
+            self.check()
+            return {"status": "capability_unavailable", "reason": "original_combined_analysis_budget_exhausted", "actions": 24, "action_limit": 24}
         if self.spec is None:
             return self.capability()
         executor = self.executor()
@@ -171,3 +183,11 @@ class Loader:
         payload = self.authenticate(read(invocation / "Response.local.json", 1024 * 1024), query)
         record(invocation / "Verified.json", payload)
         return payload
+
+    def follow(self, handle, relation):
+        return self.retained.action('loader_follow', handle, relation=relation) if self.retained else {
+            'status': 'capability_unavailable', 'reason': 'retained_operator_binding_missing'}
+
+    def field_summary(self, handle, facet):
+        return self.retained.action('loader_field_summary', handle, facet=facet) if self.retained else {
+            'status': 'capability_unavailable', 'reason': 'retained_operator_binding_missing'}

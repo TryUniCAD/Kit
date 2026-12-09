@@ -751,6 +751,11 @@ Whole-source admission, writing, and measured native acceptance remain open.
 
 ## Shared research queue coordination
 
+Task `A08-RetainedOwnerOperator` owns the separately delivered read-only investigator boundary under the [automation register](../Reference/Research/AutomationSteps.md#a08-retainedowneroperator).
+It depends on PRs #541–#544 and preserves the exhausted original static attempt and existing production boundary.
+The [change entry](../Changes/Research/Investigator/RetainedOwnerEvidence.md) records process evidence and remaining qualification gaps.
+This delivery does not complete B02, B03, B05 or B13.
+
 Task `A08b-SharedQueue` is active in the [owning register](../Reference/Research/AutomationSteps.md#a08b-sharedqueue-shared-research-requests-and-advice-budgets).
 Codex owns `codex/shared-research-queue`; delivery is [PR #272](https://github.com/TryUniCAD/Kit/pull/272).
 Dependencies are the existing controller, supervisor, priority scheduler and optional advisor integration.

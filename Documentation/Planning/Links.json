@@ -2881,6 +2881,21 @@
       "Blocker": "29process scenarios and actual model-selected current34 loader query verified; current-head configured approval CI external code-owner gate and queue acceptance missing; field tracing and CAD acceptance unfinished",
       "VerificationRevision": "be866f686803eb19511ae4da044e1b4df9c49570",
       "Evidence": "re/automation/Acceptance/InvestigatorLoader/Evidence.json"
+    },
+    {
+      "Id": "A08-RetainedOwnerOperator",
+      "Name": "Read only retained investigator owner evidence",
+      "Status": "checking",
+      "Owner": "Codex implementation agent",
+      "Area": "Infrastructure",
+      "Dependencies": ["A08-InvestigatorLoader"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/investigator-operator-boundary",
+      "DeliveryPR": "",
+      "Exit": "Authenticated process evidence and unchanged original attempt plus current head CI and configured approval",
+      "Blocker": "Original static budget exhausted at24; historical receipts quarantined; native semantics and remote gates unqualified",
+      "VerificationRevision": "",
+      "Evidence": "re/automation/Investigator/RetainedAcceptance.json"
     }
   ],
   "Dependencies": {
