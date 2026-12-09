@@ -2,6 +2,21 @@
 
 ## Status and ownership
 
+Task `A08c-SketchIdentityCorrelation` is active and unqualified, owned by the Codex
+research worker on `codex/sketch-identity-correlation`. Scope: offline verification
+and sanitized comparison of parent-authenticated retained P03 identity inventories
+and typed archive nodes. Dependency: PR #547 at
+`fe1ac390845b1b192a026cd4dcf6b73e62f410e2`, which includes PR #546's findings;
+decoder `418054187812fcd21d275d172081b2cc7ef10eaa` remains separately pinned.
+Delivery: separate normal PR, pending publication. Exit: source-bound measured
+findings, process-boundary correlation checks through the existing suite, exact next
+falsifiable probe, current-head CI and configured review. See the
+[findings](../../../re/automation/Acceptance/SketchCorrelation/Findings.md) and
+[change entry](../../Changes/Research/Readers/Sketch/SketchIdentityCorrelation.md).
+Parent owns native execution and the project child; synchronization of this
+bounded sub-scope is requested, not claimed complete. Creation-order authoring is
+separately owned. No production support, ledger or OwnerTrace state changes.
+
 Task `A08c-SketchIdentityInventory` is active and unqualified, owned by the Codex
 implementation worker on `codex/sketch-identity-executable`; parent owns the native
 oracle. Scope: retained discovery native identity inventory through the existing

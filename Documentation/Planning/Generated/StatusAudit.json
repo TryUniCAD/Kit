@@ -110,7 +110,7 @@
     {
       "ScopeId": "sw:family:sketchdimensions:linear-dimension",
       "TaskId": "A08c-SketchIdentityInventory",
-      "Boundary": "Retained discovery native identity inventory only; no archive bijection or decoder promotion",
+      "Boundary": "Retained API inventory; no archive bijection",
       "Stages": {
         "semantics": {
           "Status": "active",
