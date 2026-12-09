@@ -20,7 +20,7 @@ def exercise(work):
     work.mkdir(parents=True)
     native=work/'Native'
     git(ROOT,'clone','--shared','--no-checkout',str(ROOT),str(native))
-    git(native,'sparse-checkout','set','--no-cone','/re/automation/','/src/','!/re/automation/Investigator/','!/re/automation/Acceptance/')
+    git(native,'sparse-checkout','set','--no-cone','/re/automation/','/src/','/re/Fusion/Study/*.py','!/re/automation/Investigator/','!/re/automation/Acceptance/')
     git(native,'checkout','--detach','HEAD')
     if (native/'re/automation/Investigator').exists():raise RuntimeError('legacy closure unexpectedly exposes Investigator')
     script=native/'re/automation/InferenceGrid/RunFeatureCatalogue.py'
