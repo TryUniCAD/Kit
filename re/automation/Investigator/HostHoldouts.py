@@ -1,12 +1,13 @@
 from collections import defaultdict
 from contextlib import contextmanager
+from hashlib import file_digest
 import os
 from pathlib import Path
 from time import sleep
 
 from Investigator.Storage import digest, read, record
 from Investigator.HostHistory import historical_cases, historical_investigations, historical_requests
-from Investigator.CaptureHistory import claims_in, cross_scope_witnesses, owned_controls, recover_owned
+from Investigator.CaptureHistory import HANDLE, claims_in, cross_scope_witnesses, owned_controls, recover_owned
 from Records import digest as case_digest
 from Supervisor import Busy, lock
 
@@ -47,6 +48,7 @@ class HostHoldouts:
         self.cases = set()
         self.protected = set()
         self.uncertain = set()
+        self.cross_scope_validation = None
 
     def recover_history(self, catalogues, intake=None, *, investigator_sources=None, investigator_fallback=(),
                         investigator_configurations=None):
@@ -79,6 +81,11 @@ class HostHoldouts:
             self.recover_investigators(investigator_sources or {}, investigator_fallback, investigator_configurations or {})
 
     def recover_investigators(self, sources, fallback, configurations):
+        for scope, configuration in configurations.items():
+            if scope == digest(configuration):
+                self.marker(self.directory / "CrossScopeSources" / (scope + ".json"), configuration)
+        admitted = self.cross_scope_sources()
+        scope_settings = {**admitted, **configurations}
         exposures = list(historical_investigations(self.directory.parent))
         capture_claims = defaultdict(set)
         capture_controls = {}
@@ -89,7 +96,8 @@ class HostHoldouts:
                     capture_claims[scope, handle].add(capture_pin)
                 if controls is not None:
                     capture_controls[scope, handle] = controls
-        cross_scope = cross_scope_witnesses(exposures, configurations, recovered)
+        witnesses = list(historical_investigations(self.directory.parent, include_tracked=True)) if admitted else []
+        cross_scope = cross_scope_witnesses(witnesses, admitted, recovered)
         for scope, pin, reason, context, _ in exposures:
             bindings = list(sources.get(scope, fallback))
             unresolved_captures = set()
@@ -101,19 +109,22 @@ class HostHoldouts:
                 for capture_pin in pins:
                     key = (scope, handle, capture_pin)
                     if key not in recovered:
-                        recovered[key] = recover_owned(configurations.get(scope), handle, capture_pin)
+                        recovered[key] = recover_owned(scope_settings.get(scope), handle, capture_pin)
                     bindings.append((capture_pin, recovered[key]))
                     verified |= recovered[key] is not None
                 if not verified:
                     unresolved_captures.add(handle)
                     attribution = "handle_bound_controls"
                     if controls is None:
-                        controls = capture_controls.get((scope, handle)) or owned_controls(configurations.get(scope), handle)
-                    if controls is None and not pins and scope not in configurations and handle in cross_scope:
+                        controls = capture_controls.get((scope, handle)) or owned_controls(scope_settings.get(scope), handle)
+                    if controls is None and not pins and scope not in admitted and handle in cross_scope:
                         controls, witness = cross_scope[handle]
                         attribution = "authenticated_cross_scope_control_pattern"
                         audit = {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
                                  "capture": handle, "basis": attribution, **witness}
+                        opened = self.path("UnattributedExposure/Open", [scope, pin, handle])
+                        self.marker(opened, {"schema": 1, "scope_sha256": scope,
+                                             "request_sha256": pin, "capture": handle})
                         self.marker(self.path("CrossScopeAttribution", audit), audit)
                     if controls is not None:
                         marker = self.directory / "CaptureExposurePatterns" / (digest(controls) + ".json")
@@ -139,6 +150,15 @@ class HostHoldouts:
             for handle in unbounded_captures:
                 marker = self.path("UnattributedExposure/Open", [scope, pin, handle])
                 self.marker(marker, {"schema": 1, "scope_sha256": scope, "request_sha256": pin, "capture": handle})
+                previous = self.path("UnattributedExposure/Resolved", [scope, pin, handle])
+                if previous.is_file() and read(previous)["basis"] == "authenticated_cross_scope_control_pattern":
+                    revoked = {"schema": 1, "scope_sha256": scope, "request_sha256": pin, "capture": handle,
+                               "reason": "authenticated_cross_scope_witnesses_no_longer_agree",
+                               "observed_inputs_sha256": digest(sorted((source, request, input_pin or "")
+                                                                        for source, request, _, _, input_pin in witnesses
+                                                                        if source in admitted)),
+                               "prior_resolved_sha256": digest(previous.read_bytes())}
+                    self.marker(self.path("CrossScopeRevocations", revoked), revoked)
             for handle, basis in attributions.items():
                 if handle in unbounded_captures:
                     continue
@@ -152,11 +172,70 @@ class HostHoldouts:
                              "unresolved_captures": sorted(unresolved_captures),
                              "unbounded_captures": sorted(unbounded_captures),
                              "reason": "historical_scope_has_no_bound_catalogue" if not catalogues else reason})
+        self.cross_scope_validation = None
+
+    def cross_scope_sources(self):
+        settings = {}
+        for path in (self.directory / "CrossScopeSources").glob("*.json"):
+            configuration = read(path)
+            if digest(configuration) != path.stem:
+                raise ValueError("cross-scope capture authority changed")
+            settings[path.stem] = configuration
+        return settings
+
+    def current_cross_scope(self, handles):
+        admitted = self.cross_scope_sources()
+        sources = self.directory.parent / "Investigator"
+        files = set()
+        for scope, configuration in admitted.items():
+            for path in (sources / scope).glob("Decision*/Request.json"):
+                files.update([path, path.with_name("Input.json")])
+            owner = Path(configuration["directory"])
+            for handle in handles:
+                if not HANDLE.fullmatch(handle):
+                    raise ValueError("invalid historical capture handle")
+                folder = owner / "Native" / handle.removeprefix("capture-")
+                files.update([folder / "State.json", folder / "Capture/AuthoringPlan.json",
+                              folder / "Capture/CatalogueResult.json"])
+                files.update(path for path in (folder / "Capture/Store/objects").rglob("*") if path.is_file())
+        changes = []
+        for path in sorted(files):
+            try:
+                with path.open("rb") as source:
+                    changes.append((str(path), file_digest(source, "sha256").hexdigest()))
+            except FileNotFoundError:
+                changes.append((str(path), None))
+        pin = digest([sorted(handles), sorted(admitted), changes])
+        if self.cross_scope_validation is None or self.cross_scope_validation[0] != pin:
+            exposures = historical_investigations(sources.parent, include_tracked=True)
+            current = cross_scope_witnesses(exposures, admitted, {}, handles)
+            self.cross_scope_validation = pin, current
+        return self.cross_scope_validation[1]
 
     def independence_status(self):
         state = self.directory / "UnattributedExposure"
-        count = sum(not (state / "Resolved" / marker.name).is_file()
-                    for marker in (state / "Open").glob("*.json"))
+        count = 0
+        cross = {}
+        for marker in (state / "Open").glob("*.json"):
+            resolved = state / "Resolved" / marker.name
+            if not resolved.is_file():
+                count += 1
+                continue
+            row = read(resolved)
+            if row["basis"] == "authenticated_cross_scope_control_pattern":
+                cross[(row["scope_sha256"], row["request_sha256"], row["capture"])] = row["capture"]
+        if cross:
+            current = self.current_cross_scope(set(cross.values()))
+            accepted = set()
+            for path in (self.directory / "CrossScopeAttribution").glob("*.json"):
+                audit = read(path)
+                key = (audit["scope_sha256"], audit["request_sha256"], audit["capture"])
+                if key not in cross or audit["capture"] not in current:
+                    continue
+                _, witness = current[audit["capture"]]
+                if all(audit.get(field) == value for field, value in witness.items()):
+                    accepted.add(key)
+            count += len(set(cross) - accepted)
         if count:
             return {"status": "independent_evidence_blocked", "reason": "historical_capture_exposure_unattributed",
                     "unresolved_captures": count}

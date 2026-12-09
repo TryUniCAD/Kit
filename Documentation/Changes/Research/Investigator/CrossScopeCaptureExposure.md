@@ -6,4 +6,6 @@ Attribution requires a hash-bound provider input, a canonical handle-bound captu
 
 Unknown, conflicting or unverifiable witnesses remain blocked. Existing requests and reservations are preserved. No additional configuration is required.
 
+Resolutions retain authenticated source configurations and depend on the current witness set and capture bytes. A later conflict blocks qualification and older affirmative receipts immediately. Recovery appends a revocation audit while preserving the original resolution and exposure history.
+
 The focused process regression checks an absent-lineage handle-only input, authenticated control attribution, preserved fresh controls, forged state refusal and conflicting control refusal. Full guard and feeder process verification remains recorded separately on the tested revision.

@@ -30,8 +30,9 @@ def claims_in(value, *, invalid_controls=None):
             yield from claims_in(child, invalid_controls=invalid_controls)
 
 
-def cross_scope_witnesses(exposures, configurations, recovered):
+def cross_scope_witnesses(exposures, configurations, recovered, handles=None):
     claims = defaultdict(set)
+    evidence = defaultdict(set)
     verified = defaultdict(list)
     invalid = set()
     for scope, request_pin, _, context, input_pin in exposures:
@@ -39,6 +40,10 @@ def cross_scope_witnesses(exposures, configurations, recovered):
             continue
         configuration = configurations[scope]
         for handle, report_pin, controls in claims_in(context, invalid_controls=invalid):
+            if handles is not None and handle not in handles:
+                continue
+            if report_pin is not None or controls is not None:
+                evidence[handle].add((scope, request_pin, input_pin, report_pin or "", digest(controls) if controls else ""))
             if controls is not None:
                 claims[handle].add(digest(controls))
             if report_pin is None:
@@ -67,7 +72,7 @@ def cross_scope_witnesses(exposures, configurations, recovered):
             or len({owner for owner, _, _ in witnesses}) != 1):
             continue
         _, controls, witness = min(witnesses, key=lambda row: (row[2]["source_scope_sha256"], row[2]["source_request_sha256"]))
-        result[handle] = controls, witness
+        result[handle] = controls, {**witness, "witness_set_sha256": digest(sorted(evidence[handle]))}
     return result
 
 

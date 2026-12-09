@@ -364,7 +364,8 @@ def verify_owned_history(work, capture, feature):
     row = {"capture_id": handle, **dict(zip(("feature", "quantity", "values", "mode"), controls))}
     record(folder / "State.json", {**row, "handle": handle, "output": str(output)})
     shared = work / "Shared"
-    scope = "f" * 64
+    settings = {"directory": str(owner), "native_revision": revision}
+    scope = digest(settings)
     decision = shared / "Investigator" / scope / "Decision000001"
     capture_pin = digest(report_path.read_bytes())
     record(decision / "Input.json", {"context": {
@@ -395,20 +396,34 @@ def verify_owned_history(work, capture, feature):
     assert audit["scope_sha256"] == unknown_scope and audit["source_scope_sha256"] == scope
     assert audit["source_input_sha256"] == digest((decision / "Input.json").read_bytes())
     assert audit["source_report_sha256"] == capture_pin and audit["controls_sha256"] == digest(controls)
+    assert audit["witness_set_sha256"]
     assert cross_history.counterparts(overlap, min(plan["samples"]), "depth_mm") == {fresh}
+    adopted = HostHoldouts(cross)
+    assert adopted.independence_status()["status"] == "independent_evidence_eligible"
+
+    independent, independent_action, independent_receipt = height_guard(work / "Independent", cross, feature)
+    assert independent.receipt_qualified(independent_action, independent_receipt)
+    competing = cross / "Investigator" / scope / "Decision000002"
+    record(competing / "Input.json", {"context": {"owned_native_captures": [{**row, "values": [77, 88]}]}})
+    record(competing / "Request.json", {"host_disclosure_schema": 1,
+                                       "input_sha256": digest((competing / "Input.json").read_bytes())})
+    assert adopted.independence_status()["status"] == "independent_evidence_blocked"
+    assert not independent.receipt_qualified(independent_action, independent_receipt)
+    assert not adopted.counterparts(overlap, fresh, "depth_mm", catalogue_sha256="b" * 64)
+    adopted.recover_history([])
+    assert len(list((cross / "HostHoldouts/CrossScopeRevocations").glob("*.json"))) == 1
+    assert len(list((cross / "HostHoldouts/UnattributedExposure/Resolved").glob("*.json"))) >= 1
 
     conflict = work / "ConflictingWitness"
     shutil.copytree(cross / "Investigator", conflict / "Investigator")
-    competing = conflict / "Investigator" / scope / "Decision000002"
-    record(competing / "Input.json", {"context": {"owned_native_captures": [{**row, "values": [77, 88]}]}})
-    record(competing / "Request.json", {"input_sha256": digest((competing / "Input.json").read_bytes())})
     refused = HostHoldouts(conflict)
     refused.recover_history([], investigator_configurations=configuration)
     assert refused.independence_status()["status"] == "independent_evidence_blocked"
     assert not list((conflict / "HostHoldouts/CrossScopeAttribution").glob("*.json"))
 
     forged = work / "ForgedOwner"
-    shutil.copytree(cross / "Investigator", forged / "Investigator")
+    shutil.copytree(decision.parent, forged / "Investigator" / scope)
+    shutil.copytree(unknown_request.parent, forged / "Investigator" / unknown_scope / unknown_request.name)
     saved_state = read(folder / "State.json")
     record(folder / "State.json", {**saved_state, "values": [77, 88]})
     bad_owner = HostHoldouts(forged)
@@ -506,6 +521,11 @@ def verify_receipt_requalification(work, evidence, gap, result, receipt, plan, f
     record(evidence.directory / "Findings" / (old_scalar["evidence_id"] + ".json"), ["legacy_scalar_result"])
     assert not evidence.receipt_qualified({"tool": "correlate", "arguments": {}}, old_scalar)
 
+    current, fresh_action, fresh = height_guard(work, shared, feature, {scope: {"directory": str(owner)}})
+    assert current.receipt_qualified(fresh_action, fresh), fresh
+
+
+def height_guard(work, shared, feature, historical_configurations=None):
     capture = work / "HeightControls"
     subprocess.run([sys.executable, str(ROOT / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py"),
                     str(capture), "fresh_process", "--height"], cwd=ROOT, timeout=120, check=True, capture_output=True)
@@ -515,14 +535,14 @@ def verify_receipt_requalification(work, evidence, gap, result, receipt, plan, f
                      if selection["case"]["parameters"]["height_mm"] == 20)
     assert HostHoldouts(shared).mark_disclosed({discovery}) == {discovery}
     current = Evidence([binding], work / "CurrentEvidence", holdout_store=shared,
-                       historical_configurations={scope: {"directory": str(owner)}})
+                       historical_configurations=historical_configurations)
     current.failures(feature)
     new_gap = next(key for key, (_, group, _, _) in current.groups.items() if any(
         detail["actual"].get("diagnostic", {}).get("code") == PROPERTY_DIAGNOSTIC
         for rows in group["cases"].values() for row in rows for detail in row["failures"]
     ))
     fresh = acquire(current, new_gap, catalogue_sha256=binding["sha256"], catalogue=binding)
-    assert current.receipt_qualified({"tool": "replay_rejection", "arguments": {"gap_id": new_gap}}, fresh), fresh
+    return current, {"tool": "replay_rejection", "arguments": {"gap_id": new_gap}}, fresh
 
 
 def exercise(work):
