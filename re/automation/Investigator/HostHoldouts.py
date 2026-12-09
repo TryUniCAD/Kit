@@ -103,7 +103,8 @@ class HostHoldouts:
             unresolved_captures = set()
             unbounded_captures = set()
             attributions = {}
-            for handle, claimed_pin, controls in claims_in(context):
+            claims = list(claims_in(context))
+            for handle, claimed_pin, controls in claims:
                 verified = False
                 pins = {claimed_pin} if claimed_pin is not None else capture_claims[scope, handle]
                 for capture_pin in pins:
@@ -139,6 +140,16 @@ class HostHoldouts:
             unresolved -= {identity for identity, report in bindings if report is not None}
             if unbounded_captures:
                 unresolved.update(catalogues)
+            scope_exposure = not claims and (not bindings or bool(unresolved))
+            if not claims:
+                marker = self.path("UnattributedScopeExposure/Open", [scope, pin])
+                if scope_exposure:
+                    self.marker(marker, {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+                                          "reason": "legacy_input_has_no_authenticated_scope_roster"})
+                elif marker.is_file():
+                    self.marker(self.path("UnattributedScopeExposure/Resolved", [scope, pin]),
+                                {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+                                 "catalogues": catalogues, "basis": "authenticated_scope_catalogues"})
             custody = self.directory / "InvestigatorExposureV2" / (digest([scope, pin, catalogues, sorted(unresolved),
                                                                           sorted(unresolved_captures), sorted(unbounded_captures),
                                                                           reason]) + ".json")
@@ -239,6 +250,12 @@ class HostHoldouts:
         if count:
             return {"status": "independent_evidence_blocked", "reason": "historical_capture_exposure_unattributed",
                     "unresolved_captures": count}
+        scopes = self.directory / "UnattributedScopeExposure"
+        count = sum(not (scopes / "Resolved" / marker.name).is_file()
+                    for marker in (scopes / "Open").glob("*.json"))
+        if count:
+            return {"status": "independent_evidence_blocked", "reason": "historical_scope_exposure_unattributed",
+                    "unresolved_scopes": count}
         return {"status": "independent_evidence_eligible"}
 
     def historical(self, identity):

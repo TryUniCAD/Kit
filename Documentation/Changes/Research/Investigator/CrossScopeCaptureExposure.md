@@ -10,4 +10,6 @@ Resolutions retain authenticated source configurations and depend on the current
 
 Unknown investigator scopes do not inherit an unrelated catalogue as their exposure roster. Current catalogues remain available for exact legacy request hash matching; prior provider contexts require their own authenticated scope roster or capture attribution. Existing conservative historical markers remain unchanged.
 
+An evidence-bearing legacy input without capture handles also creates a shared qualification blocker when its scope roster is unavailable. Reopening the host preserves the blocker. An explicitly authenticated historical scope roster can resolve it without treating new discovery cases as previously exposed.
+
 The focused process regression checks an absent-lineage handle-only input, authenticated control attribution, preserved fresh controls, forged state refusal and conflicting control refusal. Full guard and feeder process verification remains recorded separately on the tested revision.

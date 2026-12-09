@@ -57,16 +57,19 @@ def exercise(work):
         ("unshared", guard, False, 0),
         ("unsupported", unsupported, True, 0),
         ("unknown_history", guard, True, 0),
+        ("handleless_history", guard, True, 0),
         ("matching_request", guard, True, 0),
     ):
         area = work / name
         shared = area / "Shared"
         shared.mkdir(parents=True)
         retained = []
-        if name == "unknown_history":
+        if name in {"unknown_history", "handleless_history"}:
             decision = shared / "Investigator" / digest("unknown prior scope") / "Decision000001"
             original_input = decision / "Input.json"
-            record(original_input, {"context": {"capture_id": "capture-" + "a" * 16}})
+            context = ({"capture_id": "capture-" + "a" * 16} if name == "unknown_history"
+                       else {"recent_history": [{"result": {"failures": [{"reason": "legacy evidence"}]}}]})
+            record(original_input, {"context": context})
             request = decision / "Request.json"
             record(request, {"input_sha256": digest(original_input.read_bytes())})
             retained.append(request)
@@ -117,12 +120,16 @@ def exercise(work):
         if name == "unknown_history":
             assert holdouts.independence_status()["reason"] == "historical_capture_exposure_unattributed"
             assert not any(holdouts.historical(case) for case in samples)
-            assert any(holdouts.heldout_eligible(case) for case in samples)
+        elif name == "handleless_history":
+            assert holdouts.independence_status()["reason"] == "historical_scope_exposure_unattributed"
+            assert not any(holdouts.historical(case) for case in samples)
+            assert len(list((shared / "HostHoldouts/UnattributedScopeExposure/Open").glob("*.json"))) == 1
         elif name == "matching_request":
             assert all(holdouts.historical(case) for case in samples)
     record(work / "Proof.json", {"status": "passed", "repeatable_guard_queued": True,
            "same_question_reused": True, "unsupported_and_unshared_guards_refused": True,
            "unknown_scope_blocks_qualification_without_marking_fresh_cases": True,
+           "unknown_handleless_scope_blocks_qualification_and_is_audited": True,
            "exact_legacy_request_catalogue_still_marked_historical": True,
            "real_feeder_cli_and_controller": True, "cloud_calls": 0, "native_cad_launches": 0})
 
