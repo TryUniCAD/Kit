@@ -18,6 +18,9 @@ def obj(properties):
 
 
 TOOLS = {
+    "replay_rejection": ({"repair_id": text(40), "gap_id": text(80)}, "Replay an admitted discovery failure with bounded SDK guard tracing; preserve the neutral document and withhold controls; acquire an affirmative diagnostic receipt before source repair"),
+    "repair_requests": ({}, "List admitted needs_evidence repair requests and approved source modules"),
+    "retry_repair": ({"repair_id": text(40), "evidence_ids": array(text(64), 2, 12)}, "Retry an admitted repair using real acquired tool_receipt ids including source and deterministic or authenticated evidence; stage candidate for independent verification; unchanged evidence reuses its charged result"),
     "overview": ({}, "List retained verified features and investigation capabilities"),
     "search_source": ({"query": text(120), "prefix": text(160), "limit": integer(1, 40)}, "Search approved tracked source and documentation"),
     "read_source": ({"path": text(240), "start": integer(1, 100000), "lines": integer(1, 240)}, "Read sanitized source with current content pin"),

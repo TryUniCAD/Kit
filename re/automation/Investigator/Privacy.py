@@ -25,7 +25,7 @@ def public_text(text):
 
 def clean_error(error, tool=None):
     guidance = {
-        "stream_inventory": "request three distinct supported native readback controls through native_recipes and capture; only unique primary extrusion depth has a scalar adapter",
+        "stream_inventory": "reuse three distinct supported native readback controls; inspect pending repairs and registered native_recipes before requesting missing controls",
         "correlate": "inspect measured controls and select a valid opaque stream with a narrower bounded span",
         "capture": "inspect registered modes and domains and any previously owned capture before requesting controls",
         "resume_capture": "inspect the owned capture status; only a saved interrupted prepared run can resume",

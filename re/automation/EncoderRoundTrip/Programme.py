@@ -46,6 +46,8 @@ def main(argv=None):
     parser.add_argument("--capture-priority", action="store_true", help="keep ready native chunks running while sealed failures are repaired independently")
     parser.add_argument("--tooling-repair", action="store_true", help="authorize isolated reader-tooling repair and saved-evidence replay within the shared repair call limit")
     parser.add_argument("--native-root", type=Path, help="explicit original native checkout when resuming under a newer capture-priority controller")
+    parser.add_argument("--admit-controller", type=Path, help="private exact controller-only checkpoint admission descriptor")
+    parser.add_argument("--admission-sha256", help="exact admission descriptor byte digest")
     parser.add_argument("--repair-source", type=Path, help="retained catalogue to repair alongside native work")
     parser.add_argument("--repair-state", type=Path, help="existing repair evidence and cumulative call reservations to retain")
     parser.add_argument("--repair-saved", type=Path, help="repair an existing CatalogueResult.json without starting SOLIDWORKS")
@@ -57,9 +59,14 @@ def main(argv=None):
     mode.add_argument("--stop", action="store_true")
     mode.add_argument("--resume", action="store_true")
     options, arguments = parser.parse_known_args(argv)
+    supplied_modes = {value.partition("=")[0] for value in arguments}
+    if not options.offline and not options.repair_saved and not supplied_modes.intersection({"--source", "--template", "--depth-mm", "--retry-from"}):
+        options.capture_priority = True
     if options.max_seconds is not None:
         options.chunk_seconds = min(options.chunk_seconds, options.max_seconds)
     try:
+        if bool(options.admit_controller) != bool(options.admission_sha256):
+            raise ValueError("controller admission needs its descriptor and exact digest")
         root = options.root.resolve(strict=True)
         if root != ROOT:
             raise ValueError("root must identify this programme checkout")
@@ -148,7 +155,8 @@ def main(argv=None):
                                          chunk_cases=options.chunk_cases, native_defaults=not options.offline,
                                          repair=repair, saved_catalogue=saved,
                                          capture_priority=options.capture_priority, controller_root=root,
-                                         repair_context=repair_context)
+                                         repair_context=repair_context,
+                                         controller_admission=(options.admit_controller, options.admission_sha256) if options.admit_controller else None)
             print(json.dumps(result, sort_keys=True))
             return 1 if result["status"] == "failed" else 2 if result["status"] == "blocked" else 0
         return invoke(root, arguments)

@@ -21,9 +21,10 @@ def digest(value):
     return hashlib.sha256(value if isinstance(value, bytes) else encoded(value)).hexdigest()
 
 
-def git(root, *args):
+def git(root, *args, timeout=120, env=None):
     executable = "C:/Program Files/Git/cmd/git.exe" if os.name == "nt" else shutil.which("git")
-    return subprocess.check_output([executable, "-c", "core.longpaths=true", "-C", str(root), *args], timeout=120).decode("utf-8").strip()
+    return subprocess.check_output([executable, "-c", "core.longpaths=true", "-C", str(root), *args],
+                                   timeout=timeout, env=env).decode("utf-8").strip()
 
 
 def record(path, value):

@@ -52,8 +52,19 @@ def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory, 
         "--directory", str(catalogue), "--batch-format", "solidworks",
         "--max-seconds", "86400", *arguments,
     ]
+    active = directory / "ActiveControllerAdmission.json"
+    if active.is_file() and read(active).get("supervisor_overlay"):
+        admission = read(active)
+        overlay = admission["supervisor_overlay"]
+        from EncoderRoundTrip.SupervisorRecovery import pending_recovery
+        recovery_args = ["--native-ready"] if pending_recovery(directory, admission) else []
+        command = [sys.executable, "-B", str(Path(overlay["root"]) / "re/automation/EncoderRoundTrip/SupervisorOverlayWorker.py"),
+                   "--native-root", str(root), "--admission", str(active), "--admission-sha256", sha256(active.read_bytes()),
+                   "--", *command[3:], *recovery_args]
     log_path = directory / f"CatalogueChunk{chunk:06}.log"
     environment = {**os.environ}
+    if active.is_file() and read(active).get('supervisor_overlay'):
+        environment['KIT_SUPERVISOR_OVERLAY_CHUNK']=str(chunk)
     environment.pop(CHUNK_ENVIRONMENT, None)
     if case_limit is not None:
         gate = directory / f"CatalogueChunk{chunk:06}Cases.json"
@@ -87,7 +98,7 @@ def progress_signature(report):
         key: report.get(key)
         for key in ("plan_sha256", "features", "counts")
     } | {"native_verified_samples": report.get("native_verified_samples"), "scopes": {
-        scope: (value.get("status"), [(job.get("id"), job.get("state")) for job in value.get("jobs", [])])
+        scope: (value.get("status"), [(job.get("id"), job.get("state"), job.get("attempts"), job.get("generation")) for job in value.get("jobs", [])])
         for scope, value in (report.get("scopes") or report.get("samples") or {}).items()
     }}
 
@@ -281,10 +292,14 @@ def recover_unsealed_chunk(directory, plan_hash, previous):
         record = chunk_report(
             directory, plan_hash, chunk, exit_receipt["exit_code"],
             exit_receipt["elapsed_seconds"], exit_receipt["budget_reached"], recovery=True,
+            preserve_failed=(directory/'ActiveControllerAdmission.json').is_file(),
         )
-        if record["catalogue_result_sha256"] is None:
+        overlay_active=(directory/'ActiveControllerAdmission.json').is_file() and read(directory/'ActiveControllerAdmission.json').get('supervisor_overlay')
+        if record["catalogue_result_sha256"] is None and not (overlay_active and exit_receipt['exit_code']==1):
             raise ValueError(record.get("error", "child exit has no matching published result"))
         record["child_exit_sha256"] = sha256(exit_data)
+        from EncoderRoundTrip.SupervisorRecovery import annotate
+        annotate(directory,record)
     except (OSError, ValueError, TypeError, KeyError) as error:
         return {
             "status": "blocked", "directory": str(directory), "chunk": chunk,
@@ -340,7 +355,7 @@ def repair_saved_chunk(root, directory, plan, record, *, seed=False):
     return state
 
 
-def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None, saved_catalogue=None, capture_priority=False, controller_root=None, repair_context=None):
+def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None, saved_catalogue=None, capture_priority=False, controller_root=None, repair_context=None, controller_admission=None):
     root = Path(root).resolve(strict=True)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
@@ -417,9 +432,13 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             result = {**(previous or {}), "plan_sha256": plan_hash, "status": "stopped", "directory": str(directory)}
             write_private(result_path, result)
             return result
-        if resume and plan.get("codex_repair"):
+        if resume and (plan.get("codex_repair") or (directory/'ActiveControllerAdmission.json').is_file()):
             recovered = None
-            if capture_priority:
+            newest_unsealed=any(path.name[14:-4].isdigit() and int(path.name[14:-4])>(previous.get('chunk',0) if previous else 0)
+                                for path in directory.glob('CatalogueChunk*.log'))
+            if newest_unsealed:
+                recovered=recover_unsealed_chunk(directory,plan_hash,previous)
+            elif capture_priority and not (previous or {}).get('supervisor_overlay_bootstrap_failed'):
                 from EncoderRoundTrip.CaptureRecovery import recover_failed_capture
                 recovered = recover_failed_capture(directory, plan_hash, previous)
             if recovered is None:
@@ -430,6 +449,21 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                 previous = recovered
                 if previous["status"] == "stopped" or previous["status"] == "completed" and not capture_priority:
                     return previous
+        if controller_admission is not None:
+            if not resume or not capture_priority or controller_root is None:
+                raise ValueError("controller admission requires an explicit capture-priority resume")
+            from EncoderRoundTrip.ControllerAdmission import admit
+            admit(directory, root, controller_root, plan_hash, previous, *controller_admission)
+        if capture_priority:
+            from EncoderRoundTrip.ControllerAdmission import verify_committed
+            verify_committed(directory, controller_root or root, plan_hash)
+            active_admission = directory / "ActiveControllerAdmission.json"
+            if active_admission.is_file():
+                from EncoderRoundTrip.SupervisorRecovery import pending_recovery
+                admitted = read(active_admission)
+                if pending_recovery(directory, admitted):
+                    previous = {**(previous or {}), "native_capture_pending": True,
+                                "supervisor_recovery_admission": admitted["admission_sha256"]}
         request_path.unlink(missing_ok=True)
         if capture_priority:
             from EncoderRoundTrip.CapturePriority import continue_capture

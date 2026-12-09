@@ -284,7 +284,7 @@ def BuildCheckout(
     Module.parent.mkdir(parents=True)
     _ = Module.write_text("MODE = 1\n", encoding="utf-8")
     Commands = (
-        ("init", "-q"),
+        ("init", "-q", "-b", "fixture"),
         ("add", "."),
         (
             "-c",

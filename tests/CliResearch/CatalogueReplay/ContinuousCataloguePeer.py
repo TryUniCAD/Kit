@@ -47,35 +47,45 @@ def PublishReport() -> None:
         ],
     }
     if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_READER_FAILURE"):
-        Report["status"] = "failed"
-        Report["supervisor_failures"] = [
-            {
-                "stage": "Authoring",
-                "reason": "resident reader lifetime failed; inspect SolidworksReaderSession.json",
-            }
-        ]
-        _ = (Catalogue / "SolidworksReaderSession.json").write_text(
-            DumpJson(
-                {
-                    "status": "ready",
-                    "returncode": 0,
-                    "memory_failure": None,
-                    "cancelled": None,
-                    "failures": [
-                        (
-                            "unclassified reader failure"
-                            if ProcessEnvironment.get(
-                                "KIT_CAPTURE_PRIORITY_UNKNOWN_FAILURE"
-                            )
-                            else "inference metadata exceeds its structural limit"
-                        )
-                    ],
-                }
-            ),
-            encoding="utf-8",
-        )
+        Report.update(ReaderFailure(Catalogue))
+    if (
+        ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_PAUSE")
+        and (FixturePath / "NativeSecond.json").exists()
+    ):
+        Report["status"] = "paused"
     _ = ResultPath.write_text(DumpJson(Report), encoding="utf-8")
     print(DumpJson({**Report, "result": str(ResultPath)}))
+
+
+# reader lifetime failures must publish the same report through the actual native protocol child
+def ReaderFailure(Catalogue: FilePath) -> dict[str, object]:
+    Failures = [
+        {
+            "stage": "Authoring",
+            "reason": "resident reader lifetime failed; inspect SolidworksReaderSession.json",
+        }
+    ]
+    _ = (Catalogue / "SolidworksReaderSession.json").write_text(
+        DumpJson(
+            {
+                "status": "ready",
+                "returncode": 0,
+                "memory_failure": None,
+                "cancelled": None,
+                "failures": [
+                    (
+                        "unclassified reader failure"
+                        if ProcessEnvironment.get(
+                            "KIT_CAPTURE_PRIORITY_UNKNOWN_FAILURE"
+                        )
+                        else "inference metadata exceeds its structural limit"
+                    )
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    return {"status": "failed", "supervisor_failures": Failures}
 
 
 # the independent native process must observe a real provider invocation before releasing its control signal
@@ -92,6 +102,14 @@ def WaitForModel(FixturePath: FilePath) -> None:
 
 if __name__ == "__main__":
     PublishReport()
+
+    # a graceful protocol pause publishes its paused report through the normal nonfailure exit
+    KPaused = (
+        ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_PAUSE")
+        and (FilePath(__file__).resolve().parents[4] / "NativeSecond.json").exists()
+    )
     raise SystemExit(
-        1 if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_READER_FAILURE") else 2
+        2
+        if KPaused
+        else 1 if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_READER_FAILURE") else 2
     )

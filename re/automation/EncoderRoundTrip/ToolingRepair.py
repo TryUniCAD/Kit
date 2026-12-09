@@ -14,7 +14,7 @@ from CodecPatch import git, snapshot
 from CodecPromotion.Candidate import propose, replacements
 from CodexAdvice.AdviceOptions import AdviceOptions
 from CodexAdvice.ProviderEnv import provider_env
-from GapRepair.Run import qualification_image
+from GapRepair.Run import qualification_image, reserve_profile
 from InferenceInputs import parse_metadata, read_file
 from Sessions import write_private
 from Supervisor import lock
@@ -46,7 +46,9 @@ def repair_tooling(root, source, digest, store, profile, state, native_base, sto
     ):
         return {"status": "blocked", "reason": "outside_native_report_failure_scope"}
     state.mkdir(parents=True, exist_ok=True)
-    descriptor = lock(state / "Repair.lock")
+    owners = state / "ScopeOwners"
+    owners.mkdir(mode=0o700, exist_ok=True)
+    descriptor = lock(owners / ("Tooling-" + sha256(json_bytes([native_base, digest])) + ".lock"))
     try:
         if guard is not None:
             guard()
@@ -109,13 +111,14 @@ def repair_locked(root, source, digest, store, profile, state, native_base, stop
             if not response.exists():
                 if stop():
                     raise InterruptedError("tooling repair paused before model request")
-                if calls >= profile["max_calls"]:
-                    return {**result, "status": "blocked", "reason": "call_budget_exhausted"}
                 finding = {"kind": "research_reader_tooling_failure", "catalogue_sha256": digest,
                            "failure_class": baseline["failure_class"], "diagnostic_sha256": baseline["diagnostic_sha256"],
                            "frames": baseline.get("frames", [])}
-                write_private(request, {"base": base, "native_base": native_base, "max_calls": profile["max_calls"],
-                                        "modules": [MODULE], "finding": finding})
+                reserved = reserve_profile(state, scope, request,
+                    {"base": base, "native_base": native_base, "max_calls": profile["max_calls"],
+                     "modules": [MODULE], "finding": finding}, profile["max_calls"], stop)
+                if reserved is None:
+                    return {**result, "status": "blocked", "reason": "call_budget_exhausted"}
                 try:
                     answer = propose(finding,
                         "Repair only native report parsing. All pinned reports must remain semantically identical. "

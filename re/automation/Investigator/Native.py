@@ -8,7 +8,7 @@ from time import sleep
 from datetime import datetime, timezone
 
 from InferenceGrid.Authoring.BuildAuthorPlan import BuildAuthorPlan
-from InferenceGrid.FeatureSpecs import SpecFor
+from InferenceGrid.FeatureSpecs import ReadSpecs
 from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
 from CaptureTools.Catalogue.SolidWorks.ValidateSolid import KDefaultParams
 from Investigator.Storage import digest, record, read, now
@@ -34,10 +34,11 @@ class Native:
 
     def recipes(self, feature=None):
         rows = []
+        written_specs = ReadSpecs(ValidateRoutes=False)
         for key in sorted(self.features):
             if feature is not None and key != feature:
                 continue
-            written = SpecFor(key)
+            written = written_specs["recipes"].get(written_specs["index"].get(key))
             if written is None:
                 continue
             descriptor = KRecipeBuilders.get(written["id"])

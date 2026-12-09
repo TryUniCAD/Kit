@@ -24,7 +24,8 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
     }
     if binding.exists() and read(binding) != controller:
         raise ValueError("capture priority controller differs from its recorded revision")
-    write_private(binding, controller)
+    if not binding.exists():
+        write_private(binding, controller)
     repairs = BackgroundRepairs(root, directory, plan, plan_hash, repair_context, tooling_root=controller_root,
                                 controller_revision=controller["controller_revision"])
     record = previous
@@ -51,10 +52,12 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
                 raise ValueError("capture or controller checkout changed during execution")
             repairs.status()
             print(f"solidworks catalogue chunk {chunk} started while repairs run independently", file=sys.stderr, flush=True)
-            exit_code, elapsed, budget_reached = run_chunk(
-                root, directory, plan["chunk_seconds"], arguments, chunk,
-                plan["invocation_directory"], case_limit,
-            )
+            from EncoderRoundTrip.NativeWorkPolicy import observe
+            with observe(directory, plan_hash, controller):
+                exit_code, elapsed, budget_reached = run_chunk(
+                    root, directory, plan["chunk_seconds"], arguments, chunk,
+                    plan["invocation_directory"], case_limit,
+                )
             exit_data = (json.dumps({
                 "schema": 1, "plan_sha256": plan_hash, "chunk": chunk,
                 "exit_code": exit_code, "elapsed_seconds": elapsed,
@@ -64,7 +67,12 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
             record = chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached, preserve_failed=True)
             if record["status"] == "failed" and record.get("catalogue_result"):
                 record["native_capture_pending"] = native_capture_pending(directory, read(directory / record["catalogue_result"]))
+                if previous and record["progress_sha256"] == previous.get("progress_sha256"):
+                    record.update(native_capture_pending=False, quarantined_native_chunk=True,
+                                  blocked_reason="exited native worker made no new job or attempt progress; unchanged work quarantined")
             record["child_exit_sha256"] = sha256(exit_data)
+            from EncoderRoundTrip.SupervisorRecovery import annotate
+            annotate(directory,record)
             reader_path = catalogue / "SolidworksReaderSession.json"
             if reader_path.is_file() and repairs.tooling:
                 from InferenceInputs import read_file
@@ -93,4 +101,9 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
         result["status"] = "blocked"
         result["blocked_reason"] = "native work settled; independent repairs remain blocked"
     write_private(directory / "CapturePriorityResult.json", result)
+    from EncoderRoundTrip.NativeWorkPolicy import publish
+    try:
+        publish(directory, plan_hash, controller, result)
+    except Exception as error:
+        write_private(directory / "NativeWorkPolicyError.json", {"error_class": type(error).__name__, "terminal_status": result.get("status")})
     return result

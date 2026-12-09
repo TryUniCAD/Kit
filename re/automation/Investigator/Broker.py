@@ -5,15 +5,26 @@ import subprocess
 
 
 class Broker:
-    def __init__(self, sources, evidence, native, verification, loader=None, progress=None):
+    def __init__(self, sources, evidence, native, verification, loader=None, progress=None, repairs=None):
         self.sources, self.evidence, self.native, self.verification = sources, evidence, native, verification
         self.loader = loader
         self.progress = progress
+        self.repairs = repairs
 
     def execute(self, decision):
+        result = self.dispatch(decision)
+        return self.repairs.acquired(decision["action"], result) if self.repairs else result
+
+    def dispatch(self, decision):
         validate(decision)
         action = decision["action"]
         name, args = action["tool"], action["arguments"]
+        if name == "repair_requests":
+            return self.repairs.pending()
+        if name == "retry_repair":
+            return self.repairs.retry(**args)
+        if name == "replay_rejection":
+            return self.repairs.replay_rejection(**args)
         if name == "progress_history":
             return self.progress.page(**args)
         if name == "stop":

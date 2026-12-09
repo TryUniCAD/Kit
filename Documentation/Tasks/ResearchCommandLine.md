@@ -1,5 +1,9 @@
 # Run deterministic research with Kit
 
+## Resume repairs that need evidence
+
+Saved repair results publish a pinned evidence request handoff when a proposal needs more evidence. Admit its private descriptor into the persistent investigator, acquire source and non-source tool receipts, then use `retry_repair`. The same ledger retains prior reservations and charges new retries. See [configuration, process verification and limits](../Changes/Research/Investigator/AutomaticEvidenceRepairLoop.md).
+
 ## Bind local loader queries to an investigator
 
 Prepare the separate local loader capability and keep its binding, key and raw artifacts outside Git checkouts.
@@ -873,3 +877,5 @@ See [configuration, host tools and acceptance limits](../Changes/Research/Invest
 Use `resume`, then `run --upgrade-from OLD_REVISION`, for an explicitly checked controller-only upgrade in the same private run.
 Change only `controller_revision`; keep decoder source, native pins, evidence, ledger and authorization unchanged.
 The controller retains earlier source proposals and the existing native owner.
+
+Progressive execution now has separate, source-pinned checkpoint publication and investigator admissions. `EncoderRoundTrip/ProgressiveEvidence.py` publishes verified discovery groups to the existing decoder pool before a whole native batch finishes. `EncoderRoundTrip/InvestigationFeed.py` preflights the bounded caught-property guard and admits only a new semantic question to `InvestigationPool`; it preserves the original repair proposal, consent and cumulative ledger. `replay_rejection` exposes allowlisted guard facts only after unchanged neutral replay and independently verified discovery capture. Equivalent custody snapshots reuse one retry reservation. See [checkpoint publication](../Changes/Research/Investigator/ProgressiveCheckpointEvidence.md), [guard acquisition](../Changes/Research/Investigator/FirstGuardDiagnostics.md), and [independent pool](../Changes/Research/Investigator/IndependentInvestigationPool.md). These are research workflow contracts, not CAD format acceptance.
