@@ -2679,7 +2679,9 @@
       "Branch": "codex/readme-live-progress",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhP2ZVE",
       "Exit": "Project backed cyan progress images with complete awaiting verification and verified states refresh independently of README commits; process checks and current revision review",
-      "Blocker": "Unattended refresh requires PROGRESS_PROJECT_TOKEN; remote verification pending"
+      "Blocker": "Unattended refresh requires PROGRESS_PROJECT_TOKEN; PR CI and configured review have no current run yet; separate external code owner service reports failure",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/555",
+      "Evidence": "Documentation/Changes/Planning/ReadmeLiveProgress.md"
     }
   ],
   "Dependencies": {
