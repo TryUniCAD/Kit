@@ -1,4 +1,5 @@
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -257,12 +258,21 @@ def verify_cohorts(work, feature):
     target.mkdir(parents=True)
     (target / "Request.json").write_bytes(raw)
     record(target / "Origin.json", {"request": str(original_request), "sha256": request_pin})
+    group_path = original_request.parent.parent / "Group.json"
+    group_pin = digest(group_path.read_bytes())
+    record(group_path, {"rule": rule, "cases": dict.fromkeys(widths.keys() - {max(widths)}, [])})
     rebuilt = HostHoldouts(historical)
     rebuilt.recover_history([])
+    assert catalogue in rebuilt.uncertain
+    assert not any(rebuilt.historical(identity) for identity in widths)
+    record(group_path, {"rule": rule, "cases": dict.fromkeys(disclosed, [])})
+    rebuilt = HostHoldouts(historical)
+    intake = {"pending": [{"request_sha256": request_pin, "group": str(group_path), "group_sha256": group_pin}]}
+    rebuilt.recover_history([], intake)
     assert rebuilt.counterparts(overlap, min(disclosed), "depth_mm") == {fresh[0]}
     assert rebuilt.mark_disclosed(overlap["samples"]) == set(disclosed)
     assert original_request.read_bytes() == (target / "Request.json").read_bytes() == raw
-    exposure = read(historical / "HostHoldouts/ExposureHistory" / (request_pin + ".json"))
+    exposure = read(historical / "HostHoldouts/ExposureHistoryV2" / (request_pin + ".json"))
     assert exposure["basis"] == "original_rule_group" and set(exposure["cases"]) == set(disclosed)
 
     uncertain = "b" * 64
@@ -293,9 +303,51 @@ def verify_cohorts(work, feature):
     old_roster = {"samples": {identity: {"native_verified": True} for identity in disclosed}}
     admitted.recover_history([], investigator_sources={scope: [(catalogue, old_roster)]})
     assert admitted.counterparts(overlap, min(disclosed), "depth_mm") == {fresh[0]}
-    receipts = list((explorer / "HostHoldouts/InvestigatorExposure").glob("*.json"))
+    receipts = list((explorer / "HostHoldouts/InvestigatorExposureV2").glob("*.json"))
     assert len(receipts) == 1
     assert set(read(receipts[0])["cases"]) == set(disclosed)
+
+
+def verify_owned_history(work, capture, feature):
+    revision = git(ROOT, "rev-parse", "HEAD")
+    controls = [feature, "depth_mm", [10, 12], "discovery"]
+    handle = "capture-" + digest(controls)[:16]
+    owner = work / "OriginalRun"
+    folder = owner / "Native" / handle.removeprefix("capture-")
+    output = folder / "Capture"
+    shutil.copytree(capture, output)
+    report_path, plan_path = output / "CatalogueResult.json", output / "AuthoringPlan.json"
+    plan = {**read(plan_path), "source_revision": revision, "mode": "discovery"}
+    plan["inputs_sha256"] = case_digest([revision, "discovery", plan["samples"]])
+    record(plan_path, plan)
+    record(report_path, {**read(report_path), "plan_sha256": plan["inputs_sha256"]})
+    row = {"capture_id": handle, **dict(zip(("feature", "quantity", "values", "mode"), controls))}
+    record(folder / "State.json", {**row, "handle": handle, "output": str(output)})
+    shared = work / "Shared"
+    scope = "f" * 64
+    decision = shared / "Investigator" / scope / "Decision000001"
+    capture_pin = digest(report_path.read_bytes())
+    record(decision / "Input.json", {"context": {
+        "owned_native_captures": [row],
+        "recent_history": [{"result": {"capture_id": handle, "capture_receipt": capture_pin}}],
+    }})
+    record(decision / "Request.json", {"input_sha256": digest((decision / "Input.json").read_bytes())})
+    holdouts = HostHoldouts(shared)
+    holdouts.recover_history([], investigator_configurations={scope: {"directory": str(owner), "native_revision": revision}})
+    assert all(holdouts.historical(identity) for identity in plan["samples"])
+    fresh_case = {"recipe": "P03", "parameters": {"depth_mm": 55}}
+    fresh = "solidworks:" + case_digest(fresh_case)[:16]
+    overlap = {**plan, "samples": {**plan["samples"], fresh: {"feature": feature, "case": fresh_case}}}
+    assert holdouts.counterparts(overlap, min(plan["samples"]), "depth_mm") == {fresh}
+
+    record(plan_path, {**plan, "source_revision": "a" * 40})
+    missing = work / "Unresolved"
+    shutil.copytree(shared / "Investigator", missing / "Investigator")
+    blocked = HostHoldouts(missing)
+    blocked.recover_history([], investigator_configurations={scope: {"directory": str(owner), "native_revision": revision}})
+    assert capture_pin in blocked.uncertain
+    assert blocked.counterparts(overlap, min(plan["samples"]), "depth_mm") == {fresh}
+    assert all(blocked.historical(identity) for identity in plan["samples"])
 
 
 def exercise(work):
@@ -318,6 +370,7 @@ def exercise(work):
     plan_path = capture / "AuthoringPlan.json"
     plan = {"inputs_sha256": report["plan_sha256"], "samples": samples, "mode": "discovery"}
     record(plan_path, plan)
+    verify_owned_history(work / "OwnedHistory", capture, feature)
     binding = bind_catalogue(report_path, capture / "Store")
     evidence = Evidence([binding], work / "Evidence", holdout_store=work / "Reservations")
     finding = evidence.failures(feature)

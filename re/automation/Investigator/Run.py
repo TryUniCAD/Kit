@@ -138,11 +138,11 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
         from Investigator.HostHistory import admitted_rosters, historical_intake_catalogue
 
         historical_investigators = {}
-        for scope, configuration in configurations.items():
-            bindings = [*configuration["catalogues"], *historical_intake_catalogue(configuration.get("repairs"))]
+        for scope, prior_configuration in configurations.items():
+            bindings = [*prior_configuration["catalogues"], *historical_intake_catalogue(prior_configuration.get("repairs"))]
             historical_investigators[scope] = admitted_rosters(bindings)
         evidence = Evidence(catalogues, directory, holdout_store=Path(spec["shared_ledger"]), intake=intake,
-                            historical_investigators=historical_investigators)
+                            historical_investigators=historical_investigators, historical_configurations=configurations)
         native = Native(Path(spec["native_root"]), directory, Path(spec["host"]) if spec["host"] else None,
                         evidence, stop, Path(spec["shared_ledger"]), spec.get("host_sha256"))
         verification = Verification(root, spec["controller_revision"], directory, sources, evidence, spec["image"], stop)

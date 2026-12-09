@@ -15,7 +15,8 @@ from GapRepair.EvidenceRequests import export_supplement
 from GapRepair.FailureReport import write_evidence
 from InferenceInputs import checksum, parse_metadata, read_file
 from Investigator.Evidence import Evidence
-from Investigator.HostHistory import admitted_rosters
+from Investigator.HostHistory import admitted_rosters, historical_intake_catalogue
+from Investigator.Progress import lineage
 from Investigator.RepairIntake import load_requests
 from Investigator.RepairLoop import RepairLoop
 from Investigator.Storage import digest, now, read, record
@@ -74,6 +75,12 @@ class Feed:
         baseline_report, plan = validate_catalogue(intake["catalogue"])
         self.history_rosters = [*admitted_rosters(baseline["catalogues"]),
                                 (intake["catalogue"]["sha256"], baseline_report)]
+        original = Path(baseline["directory"])
+        manifest = original / "Manifest.json"
+        self.history_configurations = lineage(original, read(manifest)) if manifest.is_file() else {}
+        self.history_sources = {scope: admitted_rosters([*configuration["catalogues"],
+                                *historical_intake_catalogue(configuration.get("repairs"))])
+                                for scope, configuration in self.history_configurations.items()}
         self.rules = {}
         for entry in intake["pending"]:
             key = read(Path(entry["request"]))["rule"]
@@ -104,7 +111,8 @@ class Feed:
             if not path.is_relative_to(Path(value["directory"])) or Path(row["store"]).resolve(strict=True) != catalogue / "Store":
                 raise ValueError("progressive report escapes the admitted output or store")
         evidence = Evidence([row], work / "Evidence", holdout_store=Path(self.approved["shared_ledger"]),
-                            intake=self.intake, historical_catalogues=self.history_rosters)
+                            intake=self.intake, historical_catalogues=self.history_rosters,
+                            historical_investigators=self.history_sources, historical_configurations=self.history_configurations)
         is_baseline = row["sha256"] == self.intake["catalogue"]["sha256"]
         features = set().union(*self.rules.values()) if is_baseline else evidence.index.keys()
         for feature in sorted(features & evidence.index.keys()):

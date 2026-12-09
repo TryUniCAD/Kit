@@ -15,7 +15,7 @@ from Investigator.HostHoldouts import HostHoldouts
 
 class Evidence:
     def __init__(self, catalogues, directory, holdout_store=None, intake=None, historical_catalogues=(),
-                 historical_investigators=None):
+                 historical_investigators=None, historical_configurations=None):
         self.directory = directory
         self.holdouts = HostHoldouts(holdout_store if holdout_store is not None else directory)
         self.reader_revision = git(Path(__file__).resolve().parents[3], "rev-parse", "HEAD")
@@ -35,7 +35,8 @@ class Evidence:
         self.holdouts.recover_history([*historical_catalogues, *((descriptor["sha256"], report)
                                     for descriptor, report, _ in validated)], intake,
                                     investigator_sources=historical_investigators,
-                                    investigator_fallback=historical_catalogues)
+                                    investigator_fallback=historical_catalogues,
+                                    investigator_configurations=historical_configurations)
         for descriptor, report, plan in validated:
             if report["plan_sha256"] != plan["inputs_sha256"]:
                 raise ValueError("capture result and authoring plan pins disagree")

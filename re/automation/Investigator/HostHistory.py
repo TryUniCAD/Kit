@@ -6,12 +6,7 @@ from Investigator.Storage import digest, read
 
 CASE = re.compile(r"solidworks:[0-9a-f]{16}")
 PIN = re.compile(r"[0-9a-f]{64}")
-EVIDENCE_KEYS = {"failures", "examples", "discovery_values", "hypotheses", "values"}
-
-
-def original_group(request_path):
-    folder = request_path.parent
-    return (folder.parent if folder.name.startswith("Retry-") else folder) / "Group.json"
+EVIDENCE_KEYS = {"failures", "examples", "discovery_values", "hypotheses", "values", "capture_receipt"}
 
 
 def historical_requests(shared, intake):
@@ -37,25 +32,15 @@ def historical_requests(shared, intake):
         if group_pin is not None:
             yield request_pin, request, Path(group_pin["group"]), group_pin["group_sha256"]
             continue
-        if path.parent.parent.name == "ImportedGapRequests":
-            origin_path = path.with_name("Origin.json")
-            origin = read(origin_path) if origin_path.is_file() else {}
-            if origin.get("sha256") != request_pin or not isinstance(origin.get("request"), str):
-                yield request_pin, request, None, None
-                continue
-            path = Path(origin["request"])
-            if not path.is_file() or digest(path.read_bytes()) != request_pin:
-                yield request_pin, request, None, None
-                continue
-        yield request_pin, request, original_group(path), None
+        yield request_pin, request, None, None
 
 
 def historical_cases(request, path, pin):
-    if path is None or not path.is_file():
+    if path is None or pin is None or not path.is_file():
         return None
     try:
         group = read(path)
-        if pin is not None and digest(path.read_bytes()) != pin:
+        if digest(path.read_bytes()) != pin:
             return None
         cases = group["cases"]
         if (digest(group["rule"]) != request["rule"] or not isinstance(cases, dict)
@@ -88,13 +73,13 @@ def historical_investigations(shared):
         request_pin = digest(path.read_bytes())
         try:
             if digest(input_path.read_bytes()) != input_pin:
-                yield scope, request_pin, "provider_input_provenance_unavailable"
+                yield scope, request_pin, "provider_input_provenance_unavailable", {}
                 continue
             context = read(input_path)["context"]
             if not isinstance(context, dict) or has_exposure(context):
-                yield scope, request_pin, "prior_provider_input_contains_evidence"
+                yield scope, request_pin, "prior_provider_input_contains_evidence", context
         except (OSError, ValueError, TypeError, KeyError):
-            yield scope, request_pin, "provider_input_provenance_unavailable"
+            yield scope, request_pin, "provider_input_provenance_unavailable", {}
 
 
 def admitted_rosters(descriptors):
