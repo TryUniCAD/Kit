@@ -247,6 +247,10 @@ kit research --root /path/to/KitPr94 supervisor --config Supervisor.json pause d
 kit research --root /path/to/KitPr94 supervisor --config Supervisor.json resume decode
 ```
 
+Retain supervisor standard error together with its event output.
+The controller records recovered SQLite contention and terminal SQLite error text there.
+See [contention recovery](../Changes/Research/Controller/SqliteContentionRecovery.md) for transaction boundaries and retry limits.
+
 The supervisor owns pools, claims, leases, retries, restart fencing, and configured worker dispatch.
 On Linux and macOS the CLI starts a separate research session and owns signal handling before spawning it.
 Interrupt, termination, hangup, quit, and user signals are forwarded; terminal suspension stops both launcher and child, and continuation resumes the child.

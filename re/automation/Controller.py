@@ -14,6 +14,7 @@ from PrioritySchedule import schedule
 from Records import StaleLease, canonical, read_record
 from RecoveryFence import StaleOwner, check_owner, owner_digest, rotate_owner
 from SingleClaim import claim_to_file
+from SqliteControl import error_detail
 from SharedQueue.Commands import add_commands as add_shared_commands, dispatch as shared_dispatch
 
 
@@ -160,7 +161,10 @@ def main():
     except ValueError as error:
         sys.stderr.buffer.write((f"controller error: {error}\n").encode("utf-8"))
         return 1
-    except (OSError, TypeError, KeyError, RecursionError, sqlite3.Error) as error:
+    except sqlite3.Error as error:
+        sys.stderr.buffer.write((canonical({"event": "controller_sqlite_error", **error_detail(error)}) + "\n").encode("utf-8"))
+        return 1
+    except (OSError, TypeError, KeyError, RecursionError) as error:
         sys.stderr.buffer.write((f"controller error: {type(error).__name__}; request not committed\n").encode("utf-8"))
         return 1
 
