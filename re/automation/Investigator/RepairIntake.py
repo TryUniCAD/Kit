@@ -15,7 +15,7 @@ def load_requests(binding):
     if digest(path.read_bytes()) != binding["sha256"]:
         raise ValueError("repair intake manifest changed")
     value = read(path)
-    if set(value) != {"schema", "profile", "pending", "catalogue"} or value["schema"] != 1:
+    if set(value) != {"schema", "profile", "pending", "catalogue", "reservations"} or value["schema"] != 1:
         raise ValueError("invalid repair intake manifest")
     validate_profile(value["profile"])
     check_public(value["profile"])
@@ -27,17 +27,33 @@ def load_requests(binding):
     pinned_file(plan_path, catalogue["plan_sha256"])
     if report["plan_sha256"] != read(plan_path)["inputs_sha256"]:
         raise ValueError("repair catalogue plan binding changed")
-    if not isinstance(value["pending"], list) or not 1 <= len(value["pending"]) <= 100:
-        raise ValueError("repair intake requires one to one hundred pending requests")
+    if not isinstance(value["pending"], list) or not 0 <= len(value["pending"]) <= 100:
+        raise ValueError("repair intake exceeds one hundred pending requests")
+    if not isinstance(value["reservations"], list) or len(value["reservations"]) > 10000:
+        raise ValueError("repair reservation intake exceeds its limit")
+    reservations = set()
+    for entry in value["reservations"]:
+        if digest(Path(entry["request"]).read_bytes()) != entry["request_sha256"] or entry["request_sha256"] in reservations:
+            raise ValueError("prior repair reservation changed or was duplicated")
+        reservations.add(entry["request_sha256"])
     seen = set()
     for entry in value["pending"]:
         for name in ("request", "proposal", "group"):
             if digest(Path(entry[name]).read_bytes()) != entry[name + "_sha256"]:
                 raise ValueError("repair request evidence changed")
         request, proposal, group = (read(Path(entry[name])) for name in ("request", "proposal", "group"))
-        if (proposal.get("status") != "needs_evidence" or request["rule"] != digest(group["rule"])
+        if "outcome" in entry:
+            outcome_path = Path(entry["outcome"])
+            if digest(outcome_path.read_bytes()) != entry["outcome_sha256"]:
+                raise ValueError("repair outcome changed")
+            outcome = read(outcome_path)
+            if (outcome["status"] != "needs_evidence" or outcome["proposal_sha256"] != entry["proposal_sha256"]
+                    or digest(Path(outcome["offline"]).read_bytes()) != outcome["offline_sha256"]
+                    or read(Path(outcome["offline"]))["status"] != "needs_evidence"):
+                raise ValueError("offline evidence need is not bound to the active candidate")
+        if ((proposal.get("status") != "needs_evidence" and not (proposal.get("status") == "candidate" and "outcome" in entry)) or request["rule"] != digest(group["rule"])
                 or request["catalogue_sha256"] != value["catalogue"]["sha256"]
-                or entry["request_sha256"] in seen):
+                or entry["request_sha256"] in seen or entry["request_sha256"] not in reservations):
             raise ValueError("repair request is duplicate or has no bound evidence need")
         check_public(request["finding"])
         seen.add(entry["request_sha256"])
@@ -47,7 +63,7 @@ def load_requests(binding):
 def import_charges(shared, intake):
     if intake is None:
         return
-    for entry in intake["pending"]:
+    for entry in intake["reservations"]:
         request = Path(entry["request"])
         if request.resolve().is_relative_to(shared.resolve()):
             continue

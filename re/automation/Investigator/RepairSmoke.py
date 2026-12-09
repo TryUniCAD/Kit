@@ -14,6 +14,7 @@ from Investigator.Evidence import Evidence
 from Artifacts import Artifacts
 from CatalogueReplay import completed_result
 from GapRepair.EvidenceRequests import export_requests
+from Investigator.RepairIntake import load_requests
 
 
 def command(args, env=None):
@@ -52,9 +53,37 @@ def exercise(work):
     record(folder / "Group.json", group)
     module = "src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"
     profile = work / "RepairProfile.json"
-    record(profile, {"image": "auto", "modules": [module], "guidance": "protocol fixture only", "max_calls": 3})
+    second_module = "src/convert/adapters/solidworks/Core/Records/ReadPlaneOwner.py"
+    record(profile, {"image": "auto", "modules": [module, second_module], "guidance": "protocol fixture only", "max_calls": 3})
     binding = export_requests(scope, profile, capture / "CatalogueResult.json", capture / "Store", work / "Intake.json")
     binding.pop("requests")
+    retry_scope = work / "RetryExport"
+    retry_folder = retry_scope / key
+    record(retry_folder / "Group.json", group)
+    original_request = read(folder / "Request.json")
+    record(retry_folder / "Request.json", original_request)
+    record(retry_folder / "Proposal.json", {"status": "needs_evidence"})
+    record(retry_folder / "Retry-002/Request.json", {**original_request, "attempt": 2})
+    record(retry_folder / "Retry-002/Proposal.json", {"status": "needs_evidence"})
+    exported = export_requests(retry_scope, profile, capture / "CatalogueResult.json", capture / "Store", work / "RetryIntake.json")
+    exported.pop("requests")
+    loaded = load_requests(exported)
+    if len(loaded["pending"]) != 1 or "Retry-002" not in loaded["pending"][0]["request"] or len(loaded["reservations"]) != 2:
+        raise RuntimeError("active retry export lost the effective proposal or earlier reservation")
+    proposal = retry_folder / "Retry-002/Proposal.json"
+    record(proposal, {"status": "candidate", "sources": {module: "Value = 1\n"}})
+    offline = retry_folder / "Offline-fixture.json"
+    record(offline, {"status": "needs_evidence", "coverage_complete": True})
+    record(retry_folder / "Outcome.json", {"status": "needs_evidence", "proposal_sha256": digest(proposal.read_bytes()),
+        "offline": str(offline), "offline_sha256": digest(offline.read_bytes())})
+    exported = export_requests(retry_scope, profile, capture / "CatalogueResult.json", capture / "Store", work / "OfflineIntake.json")
+    exported.pop("requests")
+    if len(load_requests(exported)["pending"]) != 1:
+        raise RuntimeError("active offline evidence need was lost")
+    exported = export_requests(work / "Empty", profile, capture / "CatalogueResult.json", capture / "Store", work / "EmptyIntake.json")
+    exported.pop("requests")
+    if load_requests(exported)["pending"]:
+        raise RuntimeError("empty evidence handoff manufactured a request")
     shared, run = work / "Shared", work / "Run"
     revision = git(ROOT, "rev-parse", "HEAD")
     spec = {"schema": 1, "directory": str(run), "shared_ledger": str(shared),
@@ -77,10 +106,11 @@ def exercise(work):
     helper.write_text('''import json,os,sys
 from pathlib import Path
 request=json.loads(sys.stdin.read().split("\\n")[-1])
+assert '"failures"' not in json.dumps(request["finding"])
 assert len(request["finding"]["acquired_evidence"])>=2
 assert any(row["action"]["tool"]=="failure_groups" for row in request["finding"]["acquired_evidence"])
 sources=request["sources"]
-if os.environ.get("FIXTURE_CANDIDATE")=="1":sources[next(iter(sources))]+="\\n"
+if os.environ.get("FIXTURE_CANDIDATE")=="1":sources={path:text+"\\n" for path,text in sources.items()}
 Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(sources))
 ''')
     env = {**os.environ, "PATH": str(binary) + os.pathsep + os.environ["PATH"],
@@ -115,6 +145,21 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     failures = invoke("failure_groups", {"feature": feature})
     pending = invoke("repair_requests", {})
     repair_id = pending["requests"][0]["repair_id"]
+    for status in ("failed", "interrupted", "native_capture_incomplete"):
+        handle = "capture-" + status
+        record(run / "Native" / status / "State.json", {"handle": handle, "status": status,
+            "output": str(work / (status + "Output"))})
+        result = invoke("capture_status", {"capture_id": handle})
+        if "tool_receipt" in result:
+            raise RuntimeError("failed or zero-verified capture issued usable evidence")
+    unusable = {"action": {"tool": "capture_status", "arguments": {"capture_id": "capture-zero"}},
+        "result": {"status": "native_evidence_available", "native_verified_cases": 0, "native_stage": "no_verified_samples"},
+        "controller_revision": revision, "intake_sha256": digest(load_requests(binding))}
+    unusable_id = digest(unusable)
+    record(run / "RepairEvidence/Receipts" / (unusable_id + ".json"), unusable)
+    unusable_retry = invoke("retry_repair", {"repair_id": repair_id, "evidence_ids": [source["tool_receipt"], unusable_id]})
+    if unusable_retry["status"] != "tool_error":
+        raise RuntimeError("tool-name-only evidence reached the provider")
     extra_source = invoke("read_source", {"path": module, "start": 3, "lines": 80})
     only_sources = invoke("retry_repair", {"repair_id": repair_id,
         "evidence_ids": [source["tool_receipt"], extra_source["tool_receipt"]]})
@@ -145,6 +190,24 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     proposed = run / "Worktree" / module
     if proposed.read_bytes() == original_bytes:
         raise RuntimeError("fixture edit did not stay in its isolated proposal")
+    retry_folder = shared / "EvidenceRetries" / staged["retry_id"]
+    (retry_folder / "Staged.json").rename(retry_folder / "StagedBeforeInterruption.json")
+    second_path = run / "Worktree" / second_module
+    second_path.write_bytes((ROOT / second_module).read_bytes())
+    count_before = len(list((shared / "EvidenceRetries").glob("*/Request.json")))
+    recovered = invoke("retry_repair", request)
+    if not recovered["reused"] or not recovered["staged"] or second_path.read_bytes() == (ROOT / second_module).read_bytes():
+        raise RuntimeError("saved candidate did not recover partial per-module staging")
+    if len(list((shared / "EvidenceRetries").glob("*/Request.json"))) != count_before:
+        raise RuntimeError("partial staging recovery charged another provider call")
+    (retry_folder / "Staged.json").rename(retry_folder / "StagedBeforeWholeRecovery.json")
+    for path in (module, second_module):
+        (run / "Worktree" / path).write_bytes((ROOT / path).read_bytes())
+    recovered_whole = invoke("retry_repair", request)
+    if not recovered_whole["reused"] or not recovered_whole["staged"]:
+        raise RuntimeError("saved candidate before first edit did not recover")
+    if len(list((shared / "EvidenceRetries").glob("*/Request.json"))) != count_before:
+        raise RuntimeError("pre-staging recovery charged another provider call")
     original_request = folder / "Request.json"
     if digest(original_request.read_bytes()) != read(work / "Intake.json")["pending"][0]["request_sha256"]:
         raise RuntimeError("old reservation changed")
@@ -152,6 +215,9 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
         "provider_protocol_calls": 2, "unchanged_retry_reused": True, "candidate_staged": True,
         "prior_charge_preserved": True, "native_launches": 0, "real_model_calls": 0,
         "source_only_refused": True, "changed_receipt_refused": True,
+        "partial_staging_recovered": True, "consent_preserved": True,
+        "pre_staging_recovered": True,
+        "active_retry_and_offline_export": True, "empty_export": True, "unusable_captures_refused": True,
         "native_acceptance": "not_established"})
 
 

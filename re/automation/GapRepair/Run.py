@@ -220,6 +220,9 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             status = json.loads(receipt.read_bytes())["status"]
             if status not in {"offline_candidate", "needs_evidence", "refuted"}:
                 raise ValueError("unrecognized saved offline replay status")
+            write_evidence(folder / "Outcome.json", {"status": status,
+                "proposal_sha256": sha256(response.read_bytes()), "offline": str(receipt),
+                "offline_sha256": sha256(receipt.read_bytes())})
         return status
 
     with ThreadPoolExecutor(max_workers=2, thread_name_prefix="saved-repair") as workers:
