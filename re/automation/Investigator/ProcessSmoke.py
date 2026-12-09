@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import shutil
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -43,7 +44,7 @@ def exercise(root, work):
     binary.mkdir()
     provider = binary / "codex"
     provider.write_text('''#!/usr/local/bin/python
-import json,sys
+import json,sys,time
 from pathlib import Path
 request=json.load(sys.stdin)
 assert Path.cwd() == Path(Path.cwd().anchor)
@@ -52,7 +53,16 @@ assert list(schema["properties"]["action"]["anyOf"][2]["properties"]) == ["tool"
 assert set(request["tools"]["read_source"]["arguments"]["properties"]) == {"path","start","lines"}
 context=request["context"]
 history=context["recent_history"]
-if context["objective"] == "repeat":
+if context["objective"] == "controller drift":
+    if history:
+        folder=Path(sys.argv[sys.argv.index("--output-schema")+1]).parent
+        (folder/"ProviderReady.json").write_text("{}")
+        until=time.monotonic()+30
+        while not (folder/"Release.json").exists():
+            if time.monotonic()>until:raise RuntimeError("controller drift peer was not released")
+            time.sleep(.02)
+    action={"tool":"read_source","arguments":{"path":"src/convert/adapters/solidworks/InvestigatorFixture.py","start":1,"lines":1 if history else 20}}
+elif context["objective"] == "repeat":
     action={"tool":"overview","arguments":{}}
 elif context["objective"] == "provider failure":
     raise SystemExit(3)
@@ -154,8 +164,40 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     if len(list(shared.rglob("Request.json"))) != before:
         raise RuntimeError("cumulative model cap was evaded")
     command([sys.executable, str(fixture / "re/automation/Investigator/NativeExitCheck.py"), str(work / "NativeExit")], fixture, env)
-    print(json.dumps({"status": "passed", "process_cases": 10, "legacy_charges": 100,
-                      "actual_tool_receipts": 6, "privacy": "provider input checked", "native_acceptance": "not_established"}))
+    profile.update(directory=str(work / "Drift"), objective="controller drift", authorization={
+        "mode": "unlimited", "total_calls": None, "basis": "explicit process fixture authorization", "approved_at": "2026-12-09T00:00:00+00:00"})
+    config.write_text(json.dumps(profile))
+    drift = subprocess.Popen([*cli, "run"], cwd=fixture, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    changed = fixture / "re/automation/InferenceSearch.py"
+    original = changed.read_bytes()
+    try:
+        until = time.monotonic() + 60
+        ready = []
+        while not ready:
+            ready = list(shared.rglob("ProviderReady.json"))
+            if drift.poll() is not None or time.monotonic() > until:
+                raise RuntimeError("controller drift peer did not reach its second decision")
+            time.sleep(.02)
+        charged = len(list(shared.rglob("Request.json")))
+        changed.write_bytes(original + b"\nControllerDriftBinding = True\n")
+        (ready[0].parent / "Release.json").write_text("{}")
+        output, error = drift.communicate(timeout=30)
+        if drift.returncode != 1 or len(list(shared.rglob("Request.json"))) != charged:
+            raise RuntimeError("controller drift did not reject further execution or preserved charges")
+        drift_state = json.loads(command([*cli, "status"], fixture, env))
+        if drift_state["status"] != "failed" or drift_state["completed_decisions"] != 1 or (ready[0].parent / "ToolIntent.json").exists():
+            raise RuntimeError("a tool executed after trusted controller source changed")
+        command([*cli, "run"], fixture, env, expected=1)
+        if len(list(shared.rglob("Request.json"))) != charged:
+            raise RuntimeError("dirty controller restart reserved another model request")
+    finally:
+        changed.write_bytes(original)
+        if drift.poll() is None:
+            drift.kill()
+            drift.wait()
+    print(json.dumps({"status": "passed", "process_cases": 11, "legacy_charges": 100,
+                      "actual_tool_receipts": len(list(shared.rglob("ToolResult.json"))),
+                      "privacy": "provider input checked", "native_acceptance": "not_established"}))
 
 
 if __name__ == "__main__":

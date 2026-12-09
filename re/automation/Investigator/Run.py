@@ -112,6 +112,8 @@ def run(path, root, *, steps=None, upgrade_from=None):
                 if steps is not None and consumed >= steps:
                     state.update(status="step_boundary")
                     break
+                frozen(root, spec["controller_revision"])
+                frozen(Path(spec["native_root"]), spec["native_revision"])
                 reserve(Path(spec["shared_ledger"]), folder, spec["authorization"], stop)
                 state.update(status="model_running", decision=consumed + 1, updated_at=now())
                 record(state_path, state)
@@ -141,11 +143,12 @@ def run(path, root, *, steps=None, upgrade_from=None):
                 if repeated.get(action_key, 0) >= spec["no_progress_limit"]:
                     state.update(status="no_progress", decision=consumed + 1, action_fingerprint=action_key)
                     break
+                frozen(root, spec["controller_revision"])
+                frozen(Path(spec["native_root"]), spec["native_revision"])
                 record(folder / "ToolIntent.json", {"action_sha256": digest(response["action"]), "started_at": now()})
                 state.update(status="tool_running", tool=response["action"]["tool"], updated_at=now())
                 record(state_path, state)
                 try:
-                    frozen(Path(spec["native_root"]), spec["native_revision"])
                     result = broker.execute(response)
                 except InterruptedError:
                     state.update(status="paused_during_tool")
