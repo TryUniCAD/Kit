@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-04",
-  "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "ObservedOn": "2026-12-09",
+  "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2665,6 +2665,25 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
       "Exit": "See source"
+    },
+    {
+      "Id": "ProjectDecoderStatuses",
+      "Name": "Separate project categories and automatic decoder status synchronization",
+      "Status": "blocked",
+      "Owner": "Stephen316",
+      "Agent": "T3 Code Codex /root feat/project-decoder-statuses",
+      "Runner": "OpenAI",
+      "Area": "Project",
+      "Dependencies": [],
+      "Source": "Documentation/Planning/DecoderStatuses.md",
+      "Branch": "feat/project-decoder-statuses",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhP7Lps",
+      "Exit": "Live category migration preserves Done and ownership; actual decoder lifecycle publishes workflow states with retry receipts; process-boundary CI and configured current-head review",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/556",
+      "ImplementationRevision": "750bf957f8ef8096a6c4ffdc2751e5e944f4d379",
+      "Evidence": "re/automation/Acceptance/ProjectDecoderStatuses/LiveMigration.json",
+      "Remaining": "Current-head process CI and configured review; native merge-group acceptance remains deferred without merge authorization",
+      "Blocker": "GitHub rejected the authorized configured-review dispatch with HTTP 422: Actions has been disabled for this repository. No current-head Actions runs or approval exist; an administrator must restore Actions availability. Native category migration is applied; activation in an installed decoder requires the changed checkout."
     }
   ],
   "Dependencies": {
