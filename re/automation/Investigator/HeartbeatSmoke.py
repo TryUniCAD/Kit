@@ -81,7 +81,7 @@ def exercise(work, mode='healthy'):
         raise RuntimeError('paused or stopping admission launched a new decoder')
     if mode in ('shutdown','held_shutdown') and host.ReadJob('unused-decoder')['attempts']:
         raise RuntimeError('shutdown consumed an additional queued attempt')
-    if mode=='fetch_cancel' and len(read(work/'FetchCalls.json'))!=1:
+    if mode=='fetch_cancel' and len(read(work/'FetchCalls.json')['calls'])!=1:
         raise RuntimeError('cancelled preparation continued to another input fetch')
     started=read(work/'SlowClaim.json')['started']
     ended=read(work/'SlowClaimEnded.json')['ended']

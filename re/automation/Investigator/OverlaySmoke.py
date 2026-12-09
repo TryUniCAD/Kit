@@ -53,6 +53,7 @@ else:
     programme=work/'Programme'
     programme.mkdir()
     catalogue=programme/'Catalogue'
+    catalogue.mkdir()
     host=SessionHost(catalogue,{'native':1,'decoder':2},{'capture.fixture':'native','catalogue.decode':'decoder'})
     host.Environment['PYTHONPATH']=os.pathsep.join([str(ROOT/'re/automation'),str(ROOT/'src'),sys.argv[2]])
     registry=read(catalogue/'Runners.json')

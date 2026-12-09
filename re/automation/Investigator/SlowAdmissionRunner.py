@@ -27,8 +27,8 @@ def fetch(self, sha256, target):
     marker=self.store.parent/'SlowClaim.json'
     calls=self.store.parent/'FetchCalls.json'
     from Investigator.Storage import read
-    rows=read(calls) if calls.exists() else []
-    record(calls,[*rows,sha256])
+    rows=read(calls)['calls'] if calls.exists() else []
+    record(calls,{'calls':[*rows,sha256]})
     if (self.store.parent/'SlowFetchMode.json').exists() and not marker.exists():
         seconds=30 if (self.store.parent/'SlowPeerRenewMode.json').exists() else 16
         record(marker,{'started':time.time(),'seconds':seconds})
