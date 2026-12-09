@@ -12,4 +12,4 @@ Bind each archive to its independent native report before correlation.
 Use native readback as scalar truth.
 Refuse quantities without a supported readback adapter.
 
-See [investigator behavior and limitations](../../../../Changes/Research/Investigator/TypedResearchInvestigator.md).
+See [investigator behavior and limitations](../../../Changes/Research/Investigator/TypedResearchInvestigator.md).

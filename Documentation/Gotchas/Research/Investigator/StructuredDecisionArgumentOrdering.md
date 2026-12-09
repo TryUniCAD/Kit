@@ -14,4 +14,4 @@ Keep canonical hashing for the charge, input, response and result records.
 Retain rejected decisions and their charges.
 Verify actual model behavior separately from protocol-fixture success.
 
-See [investigator evidence](../../../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json).
+See [investigator evidence](../../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json).

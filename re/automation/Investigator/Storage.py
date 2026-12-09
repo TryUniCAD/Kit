@@ -3,13 +3,13 @@ import json
 import os
 import subprocess
 import shutil
+import secrets
 from datetime import datetime, timezone
 from pathlib import Path
 from time import sleep
 
 from InferenceInputs import read_file
 from InferenceInputs import parse_metadata
-from Sessions import write_private
 from Supervisor import Busy, lock
 
 
@@ -27,8 +27,18 @@ def git(root, *args):
 
 
 def record(path, value):
+    path = Path(path)
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    write_private(path, value)
+    content = encoded(value)
+    if len(content) > 16 * 1024 * 1024:
+        raise ValueError("investigator record exceeds 16 MiB")
+    staged = path.with_name("." + path.name + "." + secrets.token_hex(8))
+    descriptor = os.open(staged, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    with os.fdopen(descriptor, "wb") as output:
+        output.write(content)
+        output.flush()
+        os.fsync(output.fileno())
+    os.replace(staged, path)
 
 
 def read(path, limit=16 * 1024 * 1024):

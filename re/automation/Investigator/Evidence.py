@@ -20,8 +20,11 @@ class Evidence:
         self.index = {}
         saved = directory / "FailureIndex.json"
         if saved.is_file():
+            index = read(saved)
+            entries = ({key: read(directory / "FailureGroups" / (key + ".json")) for key in index["groups"]}
+                       if index.get("schema") == 1 else index)
             self.groups = {key: (value["key"], value["group"], value["cases"], Path(value["store"]))
-                           for key, value in read(saved).items()}
+                           for key, value in entries.items()}
         for descriptor in catalogues:
             path = Path(descriptor["report"])
             report = json.loads(pinned_file(path, descriptor["sha256"]))
@@ -62,8 +65,10 @@ class Evidence:
                 handle = "gap-" + digest([entry["identity"], key])[:16]
                 self.groups[handle] = (key, group, cases, entry["store"])
                 all_groups[handle] = public_finding(group["rule"], group["cases"])
-        record(self.directory / "FailureIndex.json", {key: {"key": value[0], "group": value[1],
-               "cases": value[2], "store": str(value[3])} for key, value in self.groups.items()})
+        for key, value in self.groups.items():
+            record(self.directory / "FailureGroups" / (key + ".json"), {"key": value[0], "group": value[1],
+                   "cases": value[2], "store": str(value[3])})
+        record(self.directory / "FailureIndex.json", {"schema": 1, "groups": sorted(self.groups)})
         return {"feature": feature, "gaps": [{"id": key, **value} for key, value in sorted(all_groups.items())]}
 
     def dataset(self, feature, quantity):
@@ -173,11 +178,26 @@ class Evidence:
         entry = {"report": json.loads(raw), "store": directory / "Store", "plan": json.loads(plan_bytes), "identity": sha256(raw)}
         if entry["report"]["plan_sha256"] != entry["plan"]["inputs_sha256"]:
             raise ValueError("fresh capture plan differs from its result pin")
+        selected = [identity for identity, sample in entry["report"]["samples"].items() if sample.get("native_verified") is True]
+        if entry["report"].get("native_verified_samples", len(selected)) != len(selected):
+            raise ValueError("declared native count differs from the verified sample roster")
+        for case in choose_cases(entry["report"], selected) if selected else []:
+            identity = case[0]
+            selection = entry["plan"]["samples"][identity]
+            expected = {key: value for key, value in selection["case"].items() if key != "id"}
+            if identity != "solidworks:" + case_digest(expected)[:16] or expected["recipe"] == "P05":
+                raise ValueError("fresh capture plan contains a mismatched or reserved case")
+            capture_inputs(case, entry["store"])
+        self.catalogues = [prior for prior in self.catalogues if prior["store"] != entry["store"]]
+        for feature in list(self.index):
+            self.index[feature] = [row for row in self.index[feature] if row[0]["store"] != entry["store"]]
         self.catalogues.append(entry)
         for identity, sample in entry["report"]["samples"].items():
             if sample.get("native_verified") is True:
                 selection = entry["plan"]["samples"][identity]
                 self.index.setdefault(selection["feature"], []).append((entry, identity, selection))
         self.datasets.clear()
-        return {"status": entry["report"]["status"], "native_verified_cases": entry["report"]["native_verified_samples"],
+        stage = "complete" if selected and len(selected) == len(entry["report"]["samples"]) else "partial" if selected else "no_verified_samples"
+        return {"status": "native_evidence_available" if selected else "native_capture_incomplete",
+                "catalogue_status": entry["report"]["status"], "native_stage": stage, "native_verified_cases": len(selected),
                 "capture_receipt": digest(raw), "portable_complete": False, "native_acceptance": "not_established"}

@@ -18,7 +18,10 @@ def main(path):
         state.update(status="running", pid=os.getpid(), process_start=process_start(os.getpid()), started_at=now())
         record(path, state)
         result = subprocess.run(state["command"], cwd=state["root"], stdin=subprocess.DEVNULL, check=False)
-        state.update(status="finished" if result.returncode == 0 else "failed", exit_code=result.returncode, finished_at=now())
+        state.update(status="exited", exit_code=result.returncode, finished_at=now())
+        report = Path(state["output"]) / "CatalogueResult.json"
+        if report.is_file():
+            state["catalogue_status"] = read(report).get("status")
     except BaseException as error:
         state.update(status="failed", error_class=type(error).__name__, finished_at=now())
         raise

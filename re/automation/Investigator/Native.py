@@ -27,7 +27,7 @@ class Native:
         self.loaded = set()
         for path in (directory / "Native").glob("*/State.json"):
             state = read(path)
-            if state["status"] == "finished":
+            if state["status"] in {"finished", "evidence_imported"}:
                 self.evidence.add_capture(Path(state["output"]))
                 self.loaded.add(state["handle"])
 
@@ -119,14 +119,19 @@ class Native:
         path, state = self.locate(capture_id)
         output = Path(state["output"])
         result = output / "CatalogueResult.json"
-        if state["status"] == "finished" and result.is_file():
+        if state["status"] in {"exited", "finished", "failed", "evidence_imported", "native_capture_incomplete"} and result.is_file():
             summary = self.evidence.add_capture(output) if capture_id not in self.loaded else state.get("result")
             if summary is None:
                 summary = self.evidence.add_capture(output)
             self.loaded.add(capture_id)
             state["result"] = summary
+            state["status"] = "evidence_imported" if summary["native_verified_cases"] else "native_capture_incomplete"
             record(path, state)
-            return {"capture_id": capture_id, **summary}
+            return {"capture_id": capture_id, "child_exit_code": state.get("exit_code"),
+                    "worker_error": state.get("error_class"), **summary}
+        if state["status"] == "exited":
+            state.update(status="failed")
+            record(path, state)
         if state["status"] == "running" and process_start(state["pid"], live=True) != state["process_start"]:
             state.update(status="interrupted")
             record(path, state)
@@ -137,13 +142,15 @@ class Native:
 
     def resume(self, capture_id):
         current = self.status(capture_id)
-        if current["status"] not in {"failed", "interrupted"}:
+        if (current["status"] not in {"failed", "interrupted", "native_capture_incomplete"}
+                and not (current["status"] == "native_evidence_available" and current.get("native_stage") == "partial")):
             raise ValueError("only an exited or interrupted owned capture can resume")
         path, state = self.locate(capture_id)
         if not (Path(state["output"]) / "AuthoringRun.json").is_file():
             raise ValueError("native capture has no durable prepared run to resume")
         record(path.with_name("Previous-" + digest(state) + ".json"), state)
-        state.update(status="launching", pid=None, launch_at=now(), command=[sys.executable, "-B",
+        self.loaded.discard(capture_id)
+        state.update(status="launching", pid=None, exit_code=None, result=None, launch_at=now(), command=[sys.executable, "-B",
             str(self.root / "re/automation/InferenceGrid/RunFeatureCatalogue.py"), "--directory", state["output"],
             "--resume", "--native-ready", "--max-seconds", "3600"])
         record(path, state)

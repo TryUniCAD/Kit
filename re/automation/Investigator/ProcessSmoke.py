@@ -27,6 +27,9 @@ def exercise(root, work):
     catalogue = Path("re/solidworks/PlannerCatalog/Sources/FeaturePlan.json")
     (fixture / catalogue).parent.mkdir(parents=True)
     shutil.copyfile(root / catalogue, fixture / catalogue)
+    helper = Path("re/solidworks/CatalogueEvidence/OfflineReplayFixture.py")
+    (fixture / helper).parent.mkdir(parents=True)
+    shutil.copyfile(root / helper, fixture / helper)
     source = fixture / "src/convert/adapters/solidworks/InvestigatorFixture.py"
     secret = "ghp_" + "s" * 32
     source.write_text('Value = 1\nPrivate = "C:/Users/Example/private"\nToken = "' + secret + '"\n')
@@ -131,7 +134,8 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     command([*cli, "run"], fixture, env, expected=1)
     if len(list(shared.rglob("Request.json"))) != before:
         raise RuntimeError("cumulative model cap was evaded")
-    print(json.dumps({"status": "passed", "process_cases": 8, "legacy_charges": 100,
+    command([sys.executable, str(fixture / "re/automation/Investigator/NativeExitCheck.py"), str(work / "NativeExit")], fixture, env)
+    print(json.dumps({"status": "passed", "process_cases": 9, "legacy_charges": 100,
                       "actual_tool_receipts": 6, "privacy": "provider input checked", "native_acceptance": "not_established"}))
 
 
