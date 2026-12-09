@@ -100,7 +100,7 @@ class Retained:
             original_sources = {Path(path).name: expected for path, expected in config['sources'].items()}
             repaired = all(original_sources.get(name) == profile['source_sha256'][name]
                 for name in ('Host.py', 'Pe.py', 'Process.py', 'Validate.py', 'OwnerTrace.java'))
-            current = dict(store=store, state=state, key=key, config=config, repaired=repaired, facts={})
+            current = dict(store=store, state=state, key=key, config=config, repaired=repaired, facts={}, roots=snapshot.get('roots', []))
             for address, item in state['dossiers'].items():
                 path = self.artifact(store, item['file'])
                 facts = json.loads(self.pinned(path, item['sha256'], 8 * 1024 * 1024))
@@ -148,11 +148,32 @@ class Retained:
             return False
         return value['provider'] == 'ghidra_direct' and evidence.startswith('direct-') and evidence[7:] in {v[1] for v in attempt['facts'].values()}
 
+    def subject(self, handle):
+        attempt, value = self.handles[handle]
+        identity = 'subject-' + hashlib.sha256(canonical([TARGET, value['kind'], value['address']])).hexdigest()[:24]
+        field = 'vtable' if value['kind'] == 'class' else 'address'
+        roots = sorted({row['class_name'] for row in attempt['roots']
+                        if row.get(field) == value['address']})
+        if any(not isinstance(name, str) or not re.fullmatch('[A-Za-z][A-Za-z0-9_:]{0,127}', name) for name in roots):
+            raise ValueError('retained_subject_identity')
+        relation = ('primary_class' if value['kind'] == 'class' else 'primary_vtable_slot5') if roots else 'unresolved'
+        fields = list(FACETS) if value['kind'] == 'procedure' and str(value['address']) in attempt['facts'] else []
+        follows = []
+        if attempt['repaired'] and value['hop'] < 3:
+            for choice in value['permitted_relations']:
+                request = dict(op='loader_follow', handle=handle, relation=choice)
+                key = hashlib.sha256(canonical([TARGET, value['snapshot_sha256'], request])).hexdigest()
+                if key in attempt['state']['cache']:
+                    follows.append(choice)
+        return dict(subject_id=identity, subject_label=', '.join(roots) if roots else value['kind'] + ' with unresolved root relationship',
+                    root_relationship=relation, root_class_names=roots, subject_provider=value['provider'], subject_evidence_id=value['evidence_id'],
+                    available_cached_operations=dict(loader_follow=follows, loader_field_summary=fields))
+
     def capability(self):
         self.check()
         return check_public(dict(status='retained_only_budget_exhausted', actions=24, action_limit=24,
             analyzer_actions_remaining=0, operations=['loader_follow', 'loader_field_summary'],
-            handles=[dict(handle=h, kind=v['kind'], hop=v['hop']) for h, (a, v) in self.handles.items() if self.provenance(a, v)],
+            handles=[dict(handle=h, kind=v['kind'], hop=v['hop'], **self.subject(h)) for h, (a, v) in self.handles.items() if self.provenance(a, v)],
             quarantined_receipts=sum(len(a['state']['cache']) for a in self.attempts if not a['repaired']),
             unknowns=['partial_static_only', 'active_display_to_driving_parameter_join_unproven', 'cad_acceptance_unmeasured']))
 
@@ -164,7 +185,7 @@ class Retained:
         if handle not in self.handles:
             raise ValueError('retained_unknown_handle')
         attempt, value = self.handles[handle]
-        base = dict(op=op, handle=handle, **selection, actions=24, action_limit=24, analyzer_launches=0,
+        base = dict(op=op, handle=handle, **selection, **self.subject(handle), actions=24, action_limit=24, analyzer_launches=0,
                     confidence='partial', complete=False, target_sha256=TARGET,
                     snapshot_sha256=attempt['state']['snapshot_sha256'],
                     source_revision=self.profile['source_revision'], original_state_sha256=next(
@@ -189,17 +210,24 @@ class Retained:
             payload = receipt['payload']
             if payload.get('op') != op or payload.get('confidence') != 'partial' or payload.get('complete') is not False:
                 raise ValueError('retained_receipt_contract')
-            rows = []
+            rows, omitted = [], 0
             for row in payload['rows']:
                 child = row.get('handle')
                 if child is None:
+                    offset = row.get('target_relative_offset')
+                    if (row.get('edge') == 'data_reference' and row.get('selectable') is False
+                            and type(offset) is int and 0 <= offset < 2 ** 64):
+                        rows.append(dict(edge='data_reference', target_relative_offset=offset, selectable=False))
+                    else:
+                        omitted += 1
                     continue
                 if child not in self.handles or not self.provenance(*self.handles[child]):
                     return missing('quarantined_returned_handle_provenance')
-                rows.append(dict(handle=child, edge=row['edge']))
+                rows.append(dict(handle=child, edge=row['edge'], **self.subject(child)))
             return check_public(dict(base, status='authenticated_retained_receipt', rows=rows,
                 receipt_sha256=item['sha256'], provider=payload['provider'],
-                total_candidates=payload['total_candidates'], truncated=payload['truncated'], unknowns=payload['unknowns']))
+                total_candidates=payload['total_candidates'], truncated=payload['truncated'] or omitted > 0,
+                omitted_rows=omitted, unknowns=payload['unknowns']))
         if value['kind'] != 'procedure':
             raise ValueError('retained_procedure_required')
         dossier = attempt['facts'].get(str(value['address']))

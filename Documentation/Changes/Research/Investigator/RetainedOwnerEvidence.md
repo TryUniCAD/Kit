@@ -81,3 +81,7 @@ There is no demonstrated decoder defect, passing retained boss control, new deco
 Current-head CI, configured approval and merge-group acceptance remain unavailable or pending.
 
 See the [receipt quarantine gotcha](../../../Gotchas/Research/Investigator/HistoricalOwnerReceiptsRequireQuarantine.md).
+
+Independent P1/P2 review found two selection/reporting gaps. Handles now expose a sanitized subject label, stable subject identity, authenticated primary-class or primary-vtable-slot relationship, and available cached operations. This metadata comes from the pinned root snapshot; an unresolved relationship stays explicit. Follow responses preserve nonselectable data-reference rows. Other omitted row shapes are counted and force truncation, so an empty response cannot silently claim complete cached evidence.
+
+The revised process fixture passed 11 retained scenarios plus the 12 inventory scenarios, including subject selection, alias identity, cached operations, nonselectable references and explicit omission. No model, analyzer or CAD process ran. See [subject identity](../../../Gotchas/Research/Investigator/RetainedHandlesNeedSubjectIdentity.md) and [nonselectable references](../../../Gotchas/Research/Investigator/RetainedDataReferencesAreNotHandles.md).

@@ -57,7 +57,8 @@ def exercise(directory):
     root = store / 'RootFixture'
     root.mkdir()
     record(root / 'Rea.local.json', dict(protocol_fixture=True))
-    snapshot = dict(target_sha256=target_digest, source_sha256=config['sources'],
+    snapshot = dict(roots=[dict(class_name='FixtureLengthParameter', address=4096, vtable=8192)],
+                    target_sha256=target_digest, source_sha256=config['sources'],
                     rea_result_sha256=digest((root / 'Rea.local.json').read_bytes()),
                     project_sha256=config['project_sha256'], binding_sha256=config['binding_sha256'])
     record(root / 'RootSnapshot.json', snapshot)
@@ -110,6 +111,12 @@ def exercise(directory):
     result = invoke('loader_capability', {})
     assert result['actions'] == 24 and result['quarantined_receipts'] == 1
     assert all(row['handle'] != bad_handle for row in result['handles'])
+    subject = next(row for row in result['handles'] if row['handle'] == handle)
+    assert subject['subject_label'] == 'FixtureLengthParameter'
+    assert subject['root_relationship'] == 'primary_vtable_slot5'
+    assert subject['available_cached_operations'] == dict(loader_follow=[], loader_field_summary=list(('archive_reads','member_access','version_gates','fixups')))
+    assert subject['subject_evidence_id'] == value['evidence_id']
+    outcomes.append('authenticated_subject_identity_and_cached_operations')
     outcomes.append('original_budget_and_pe_class_quarantine')
     result = invoke('loader_field_summary', dict(handle=handle, facet='archive_reads'))
     assert result['rows'][0]['member_candidates'] == [88, 96] and 'site' not in result['rows'][0]
@@ -144,8 +151,9 @@ def exercise(directory):
     request = dict(op='loader_follow', handle=handle, relation='containing_procedure')
     cache_key = hashlib.sha256(canonical([target_digest, snap_digest, request])).hexdigest()
     payload = dict(target_sha256=target_digest, snapshot_sha256=snap_digest, op='loader_follow',
-        confidence='partial', complete=False, provider='ghidra_direct', rows=[dict(handle=handle, edge='containing_procedure')],
-        total_candidates=1, truncated=False, unknowns=['static_only'])
+        confidence='partial', complete=False, provider='ghidra_direct', rows=[dict(handle=handle, edge='containing_procedure'),
+            dict(edge='data_reference', target_relative_offset=128, selectable=False), dict(edge='future_nonselectable_shape')],
+        total_candidates=3, truncated=False, unknowns=['static_only'])
     record(store / 'Receipt.json', dict(payload=payload, hmac_sha256=hmac.new(key, canonical(payload), hashlib.sha256).hexdigest()))
     state.update(config_sha256=digest(config_path.read_bytes()), snapshot_sha256=snap_digest, registry={handle:value},
         cache={cache_key:dict(file='Receipt.json', sha256=digest((store / 'Receipt.json').read_bytes()))})
@@ -157,7 +165,13 @@ def exercise(directory):
     profile['loader']['retained']['sha256'] = digest(descriptor.read_bytes())
     record(profile_path, profile)
     result = invoke('loader_follow', dict(handle=handle, relation='containing_procedure'))
-    assert result['status'] == 'authenticated_retained_receipt' and result['rows'] == [dict(handle=handle, edge='containing_procedure')]
+    assert result['status'] == 'authenticated_retained_receipt'
+    assert result['rows'][0]['subject_id'] == subject['subject_id']
+    assert result['rows'][0]['subject_label'] == subject['subject_label']
+    assert result['rows'][0]['available_cached_operations']['loader_follow'] == ['containing_procedure']
+    assert result['rows'][1] == dict(edge='data_reference', target_relative_offset=128, selectable=False)
+    assert result['omitted_rows'] == 1 and result['truncated'] is True and result['total_candidates'] == 3
+    outcomes.append('nonselectable_data_reference_and_explicit_omission')
     outcomes.append('separate_repaired_protocol_fixture_retained_edge')
     broken = read(store / 'Latest.json')
     broken['payload']['actions'] = 1
