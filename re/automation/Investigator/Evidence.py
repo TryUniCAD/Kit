@@ -4,7 +4,6 @@ from pathlib import Path
 
 from CatalogueReplay import capture_inputs, choose_cases, json_bytes, pinned_file, sha256
 from GapRepair.Groups import collect, public_finding
-from InferenceSearch import search_fields
 from Investigator.Storage import digest, record, read
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from math import isclose, isfinite
@@ -97,8 +96,8 @@ class Evidence:
             raw = sources[names[0]]
             observed = bounds[names[0]]["observations"]
             # requested parameters never stand in for native readback
-            measured = [node.get("operation", {}).get("depth1_m") for node in observed.get("feature_tree", [])
-                        if node.get("operation", {}).get("kind") == "extrude"] if quantity == "depth_mm" else []
+            measured = [(node.get("operation") or {}).get("depth1_m") for node in observed.get("feature_tree", [])
+                        if (node.get("operation") or {}).get("kind") == "extrude"] if quantity == "depth_mm" else []
             if len(measured) != 1 or type(measured[0]) not in (int, float) or not isfinite(measured[0]):
                 continue
             actual = measured[0] * 1000
@@ -129,6 +128,10 @@ class Evidence:
                             for key, name in data["streams"].items()]}
 
     def correlate(self, feature, quantity, stream_id, start=0, length=65536):
+        try:
+            from InferenceSearch import search_fields
+        except ImportError:
+            return {"status": "capability_unavailable", "capability": "numerical_inference_runtime"}
         data = self.dataset(feature, quantity)
         name = data["streams"].get(stream_id)
         if name is None or type(start) is not int or start < 0 or type(length) is not int or not 1 <= length <= 262144:
