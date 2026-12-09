@@ -30,6 +30,41 @@
   "merge_queue_acceptance": "not_executed",
   "native_acceptance": "not_established",
   "native_to_archive_bijection": false,
+  "parent_review_repairs": {
+    "completeness": "passed",
+    "fixed": [
+      "P1 single process startup bound without retry after failure",
+      "P2 native exit code retained before handle disposal and required zero"
+    ],
+    "lifecycle_cases": {
+      "model_calls": 0,
+      "real_native_launches": 0,
+      "startup_process_cases": 1,
+      "status": "passed",
+      "verifier_cases": 8
+    },
+    "lifecycle_protocol_proof_sha256": "3d1fe14201136651a636b2c9e33cc4860ac94649ab8085994bc4d6075aabcd36",
+    "native_executed": false,
+    "original_source_proofs": "retained separately; no relabelling",
+    "planner": "tools.TestShards.PlanShards",
+    "process_tests_passed": 3,
+    "reports_sha256": {
+      "Collected.txt": "2b95355aae2a533fa0a69bdfce7fec17e0f3c4d839ad5d31521a13c29df65ae3",
+      "Durations.json": "a7744abe3f136b52b2b9acd493ad1154b0fe7d307d01993b385879480b4aeada",
+      "Plan.json": "a164d9c8d0d8ea4d8772cdac30e3b196c2862b9886dbd0d05d64ecab652ba6d4",
+      "Reports/Shard1.jsonl": "1395c82d8e6e68bcd440fd0f3fb114a067f46fceca00547a50aecef6856f00da"
+    },
+    "reviewed_head": "3b5eb705de708603bcabda03ed67a38bd4c6bf2b",
+    "seconds": 28.04,
+    "source_sha256": {
+      "re/automation/Acceptance/SketchIdentity/LifecycleProcessSmoke.py": "908cea2a76627c75927f1f8ad15fd87b733f3bdfc4587560fd187ee104ba16a0",
+      "re/automation/Acceptance/SketchIdentity/Verify.py": "e486a5fa3a25cd71a6821513b9e49b755e5d3b5fb6c9777ec69e4f28021d6ce3",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1": "8859e989a1ed452819dd167f6096da75e8c30aafd25b13ad714b19a3796cb815",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/StartOwnedSolid.ps1": "3873212b00f183f1f00100b40ca84a16c2b15e450d304b01e7f50a8c0499e147",
+      "re/automation/InferenceGrid/Authoring/SketchIdentityWorker.py": "6ac1c4c1495d8e911f5cfee256ffdd26afe7a9f975f1a716a6252dce20b2c720"
+    },
+    "tested_revision": "6dccd0181f52e5538e337e9094403e62da19f541"
+  },
   "planning": {
     "check": "passed",
     "regeneration": "passed"
