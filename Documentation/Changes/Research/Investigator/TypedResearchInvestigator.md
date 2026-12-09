@@ -41,31 +41,37 @@ The investigator lacks a target-bound loader adapter and authenticated loader ev
 Correlation does not confirm format rules or establish native conversion acceptance.
 Offline qualification does not establish full portable semantics.
 
-Nine process scenarios passed at `5dc63402a3c6ca6a4f8a70c1d58efcdb12d60ec9` in 105.64 seconds on the pinned Python 3.14 image.
-They cover real CLI transport, restart, cumulative charges, privacy, isolated edits, pause/resume, ancestor-link refusal, and no-progress stopping.
-The catalogue protocol regression retains two authenticated native cases after child exit 2.
-It preserves unresolved decoder status, exposes failure groups, avoids recapture, and rejects a tampered report on restart.
-This protocol fixture does not establish new native application acceptance.
+Eleven process scenarios passed at `0ffd110474376e42d4a9e91bf1407cc170ca510f` in 139.73 seconds on the pinned Python 3.14 image.
+They cover real CLI transport, control-flow source reads, cumulative charges, privacy, isolated edits, restart, pause/resume, path boundaries, and no-progress stopping.
+They also cover native evidence after exit 2, tampered reports, exact native-host admission, checked controller upgrades, and mid-run controller drift.
+Controller and native roots are checked before each new reservation and real tool action.
+The drift regression rejects the next tool and later charges after a tracked source edit.
 
-Retained evidence admitted 89 native-verified cases across 17 feature labels.
-The boss cohort check retained 100 gap handles for 50 semantic keys across two stores.
-All 100 handles survived persisted restart.
-The selected move-body replay produced 52 failure groups.
-Existing boss samples correctly refused correlation because three comparable native depth controls were unavailable.
+Use `run --upgrade-from OLD_REVISION` after updating only the private profile's controller revision to a checked descendant.
+The upgrade requires unchanged decoder source and preserves the native root, host pin, evidence, ledger, and authorization.
+It retains earlier proposals in their source generation and reuses existing native state paths.
+Keep all other private profile fields unchanged.
 
-The initial live GPT-6.2-Sol run executed failure grouping and source search.
-Three later note requests were rejected, and the no-progress guard stopped spending.
-All five charges remain beside the original 100 reservations.
-The transport now supplies exact argument schemas and preserves tool-before-arguments schema order.
-The final-head live restart is recorded in the local handoff and PR body.
-The model CLI now uses a generic filesystem root and binds exact input bytes to each charge.
-The initial run used a private working directory; exclusion from its implicit CLI context remains unverified.
+The retained corpus contains 89 verified native cases across 17 feature labels.
+The boss cohort check preserved 100 gap handles for 50 semantic keys across two stores and persisted restart.
+The actual model dispatched a fresh 17/29/43 mm native ladder.
+All three cases were authenticated after the catalogue paused, with no recapture.
+The frozen getter schema and native authoring revision are explicit controls.
+The independent comparison now matches the real 17 mm reader value to native readback.
+
+The initial explicit-source adapter rejected the frozen getter shape.
+After correction, same-generation discovery values are 7, 10, 17, and 29 mm, with one control withheld.
+The recorded stream search found four discovery hypotheses and refuted them on the withheld control.
+Its confidence remains `not found`; no format rule or conversion acceptance is established.
+
+The first live run executed failure grouping and source search before three rejected note actions stopped spending.
+Exact argument schemas and discriminator ordering were repaired.
+A later run dispatched the real native ladder but exposed a JSON-escaping privacy false positive on source reads.
+Actual-string traversal now preserves ordinary Python control flow while rejecting private fixture data.
+All 112 reservations remain charged before the final in-place upgrade.
+The model CLI uses a generic filesystem root and binds exact input bytes and schema hashes to each charge.
+Exclusion of the first five calls' private working directory from implicit CLI context remains unverified.
+
 See [revision-bound evidence](../../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json).
-
-Native child exit, catalogue status, and evidence availability remain separate fields.
-Native scheduling requires the byte-pinned trusted host and explicit fresh-process mode.
-Completed verified capture evidence remains usable after decoder failure.
-Failure groups retain separate store identities, and new evidence invalidates earlier qualification.
-Large failure indexes use bounded per-group records and an opaque handle index.
-
-Remote CI, configured approval, and merge-queue acceptance remain separate requirements.
+Final runtime identity and actual tool receipts are recorded in the local handoff and PR body.
+The native inputs remain research evidence. Portable semantics, loader confirmation, configured approval, CI, and queue acceptance remain unfinished.

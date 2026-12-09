@@ -844,3 +844,7 @@ Use `kit research --root CHECKOUT investigator --config PROFILE run` for explici
 Use the same command with `status` or `pause` for durable process inspection and draining.
 The private profile pins controller source, native executor, evidence, shared charges and model authorization.
 See [configuration, host tools and acceptance limits](../Changes/Research/Investigator/TypedResearchInvestigator.md).
+
+Use `resume`, then `run --upgrade-from OLD_REVISION`, for an explicitly checked controller-only upgrade in the same private run.
+Change only `controller_revision`; keep decoder source, native pins, evidence, ledger and authorization unchanged.
+The controller retains earlier source proposals and the existing native owner.

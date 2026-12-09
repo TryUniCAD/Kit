@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "task": "A08-ResearchInvestigator",
-  "implementation_revision": "5dc63402a3c6ca6a4f8a70c1d58efcdb12d60ec9",
+  "implementation_revision": "0ffd110474376e42d4a9e91bf1407cc170ca510f",
   "base_revision": "3a88a45385fc63923bfa5610cf935baa3862dbe5",
   "native_executor_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
   "process_checks": {
     "status": "passed",
-    "scenarios": 9,
-    "seconds": 105.64,
+    "scenarios": 11,
+    "seconds": 139.73,
     "python": "3.14",
     "image": "sha256:dd5ef8c56677c7f88f426ff1437819754ceddfc0ec55d642441cf66cf242ae20",
-    "junit_sha256": "1cda6b9cd0182b5780da1629c1b959e185c5b7da6c2df820f8bfc914d7e4812b"
+    "junit_sha256": "eefd8128616f05fd2c1c75162d77283ccca2f584e26a3116fc25c9d2ee4411c4"
   },
   "retained_preflight": {
     "native_verified_cases": 89,
@@ -68,11 +68,18 @@
     "started_at": "2026-12-09T01:54:27.849017+00:00",
     "pid": 33456,
     "process_start": "windows:134412548643630879",
-    "rollover": "initial_run_stopped_no_progress; transport_repaired; final_head_live_restart_recorded_in_local_handoff_and_PR_body",
+    "rollover": "checked in-place controller upgrade preserves the completed native capture; final runtime identity is recorded in the local handoff and PR body",
     "initial_outcome": "no_progress_after_two_successful_tools_and_three_rejected_note_requests",
     "transport_correction": "advertise_exact_argument_schemas_and_preserve_tool_before_arguments_output_schema_order",
     "initial_successful_tools": 2,
-    "initial_rejected_tools": 3
+    "initial_rejected_tools": 3,
+    "second_run": {
+      "charged_decisions": 7,
+      "outcome": "paused_during_tool",
+      "successful_native_dispatch": true,
+      "source_read_privacy_false_positive": "repaired",
+      "all_reservations_retained": true
+    }
   },
   "capability_gaps": [
     "target_bound_loader_adapter_and_authenticated_loader_evidence",
@@ -126,5 +133,60 @@
     "requires_byte_pin": true,
     "nonindependent_host": "rejected_before_dispatch",
     "changed_host": "rejected_before_dispatch"
+  },
+  "controller_upgrade": {
+    "status": "process_verified",
+    "old_proposals": "preserved",
+    "native_inputs_and_authorization": "immutable",
+    "new_source_generation": true,
+    "ledger": "cumulative_preserved"
+  },
+  "controller_drift": {
+    "status": "process_verified",
+    "first_decision": "completed",
+    "next_tool": "rejected_before_intent",
+    "subsequent_reservations": "rejected"
+  },
+  "actual_native_capture": {
+    "capture_id": "capture-887e2c84c7cefd8f",
+    "child_exit_code": 0,
+    "worker_error": null,
+    "status": "native_evidence_available",
+    "catalogue_status": "paused",
+    "native_stage": "complete",
+    "native_verified_cases": 3,
+    "capture_receipt": "c7d877767c8a5522ccbbdfd668d90da3af51f1ad0786eff81c19845e486e994c",
+    "portable_complete": false,
+    "native_acceptance": "not_established",
+    "trigger_charge": 111,
+    "controller_revision": "b022fd164bd8cf1f4028939ac5b9e03c7c55196e",
+    "native_executor_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
+    "requested_depths_mm": [
+      17,
+      29,
+      43
+    ],
+    "raw_parts": "local_only"
+  },
+  "actual_correlation": {
+    "discovery_values_mm": [
+      7.0,
+      10.0,
+      17.0,
+      29.0
+    ],
+    "withheld_cases": 1,
+    "stream_count": 37,
+    "status": "refuted",
+    "hypotheses": 4,
+    "confidence": "not found",
+    "loader_evidence": "unavailable",
+    "format_rule_confirmed": false
+  },
+  "actual_numeric_comparison": {
+    "reader_mm": 17,
+    "native_mm": 17,
+    "status": "matched",
+    "scope": "primary_extrusion_depth_only"
   }
 }
