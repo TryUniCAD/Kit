@@ -8,7 +8,7 @@ and the existing authored-state guard remain binding.
 ## Task and source authority
 
 Task `A08c-SketchIdentityCorrelation`; owner: Codex research worker;
-branch `codex/sketch-identity-correlation`; delivery: separate normal PR.
+branch `codex/sketch-identity-correlation`; delivery: normal [PR #550](https://github.com/TryUniCAD/Kit/pull/550).
 The minimal dependency is PR #547 at
 `fe1ac390845b1b192a026cd4dcf6b73e62f410e2`, including PR #546 at
 `40b3b537d80a57d2f27f4e6d461ce172d082b450`.

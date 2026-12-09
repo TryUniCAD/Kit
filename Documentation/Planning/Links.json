@@ -1069,7 +1069,7 @@
       "Area": "SOLIDWORKS",
       "Dependencies": ["A08c-SketchIdentityInventory"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
-      "DeliveryPR": "",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/550",
       "Exit": "Source-bound diagnostic and review",
       "Blocker": "Owner scope not found"
     },
