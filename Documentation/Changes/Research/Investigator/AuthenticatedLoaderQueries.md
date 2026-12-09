@@ -58,6 +58,9 @@ The [source-bound evidence](../../../../re/automation/Acceptance/InvestigatorLoa
 
 ## Limits
 
+The additive [retained owner boundary](RetainedOwnerEvidence.md) exposes the two bounded owner contracts without new analyzer execution.
+Its source pins, quarantine policy and exhausted combined budget are separate from the original inventory capability.
+
 The current adapter returns static inventory addresses and counts.
 These observations establish neither field semantics nor a confirmed loader path.
 Bounded cross-reference analysis, procedure analysis, runtime confirmation and independent corpus qualification remain separate work.

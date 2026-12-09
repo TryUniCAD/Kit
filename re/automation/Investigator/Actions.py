@@ -30,6 +30,8 @@ TOOLS = {
     "resume_capture": ({"capture_id": text(80)}, "Resume an interrupted owned prepared native run through its frozen controller"),
     "wait_capture": ({"capture_id": text(80)}, "Wait for an owned capture with pause and process identity checks"),
     "loader_capability": ({}, "Report available loader analysis capability without inventing evidence"),
+    "loader_follow": ({"handle": text(38), "relation": {"type": "string", "enum": ["containing_procedure", "callers", "callees", "data_xrefs", "serializer_slot5"]}}, "Follow an authenticated opaque handle through retained evidence only; uncached or quarantined edges report the exhausted capability"),
+    "loader_field_summary": ({"handle": text(38), "facet": {"type": "string", "enum": ["archive_reads", "member_access", "version_gates", "fixups"]}}, "Project authenticated cached field facts without addresses or names; comparisons and stores remain partial"),
     "loader_query": ({"query": {"type": "string", "enum": ["read-object", "read-class", "serialize", "resolved-features"]}}, "Run an operator-bound local static inventory query and independently authenticate its sanitized receipt; field tracing remains unavailable"),
     "stage_edit": ({"path": text(240), "sha256": text(64), "edits": array(obj({"start": integer(1, 100000), "end": integer(1, 100000), "text": {"type": "string", "maxLength": 131072}}), 1, 12)}, "Apply pinned source edits only in the isolated proposal worktree"),
     "create_note": ({"path": text(240), "text": text(32768)}, "Create a maintained change or gotcha note for the repair"),

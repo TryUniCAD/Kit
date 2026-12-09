@@ -43,7 +43,7 @@ def configuration(path, root):
     return spec
 
 
-def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
+def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_retained=None):
     spec = configuration(path, root)
     runtime = inspect_runtime(spec)
     directory = Path(spec["directory"]).resolve()
@@ -81,6 +81,14 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
             if upgrade_from != previous["controller_revision"] or len(upgrade_from) != 40:
                 raise ValueError("saved investigation configuration is immutable without its exact controller upgrade authority")
             expected = {**previous, "controller_revision": spec["controller_revision"]}
+            if admit_retained is not None:
+                prior_loader = previous.get('loader')
+                next_loader = spec.get('loader')
+                if (not isinstance(prior_loader, dict) or 'retained' in prior_loader or not isinstance(next_loader, dict)
+                        or {k: v for k, v in next_loader.items() if k != 'retained'} != prior_loader
+                        or 'retained' not in next_loader or digest(next_loader['retained']) != admit_retained):
+                    raise ValueError('retained admission requires the exact additive operator binding')
+                expected['loader'] = next_loader
             if admit_loader is not None:
                 if previous.get("loader") is not None or spec.get("loader") is None or admit_loader != digest(spec["loader"]):
                     raise ValueError("loader admission requires the exact new operator binding digest")
@@ -96,7 +104,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
             source_relative = "SourceGenerations/" + spec["controller_revision"]
             state["upgraded_from"] = upgrade_from
             historical_scopes = list(dict.fromkeys([*historical_scopes, prior["configuration_sha256"]]))[-8:]
-        elif upgrade_from is not None or admit_loader is not None:
+        elif upgrade_from is not None or admit_loader is not None or admit_retained is not None:
             raise ValueError("upgrade authority requires a changed saved controller revision")
         historical = prior_history(Path(spec["shared_ledger"]), historical_scopes)
         admitted = True
