@@ -90,7 +90,10 @@ handle controls are explicitly deferred in the registration, without success stu
 
 The separate Python verifier requires quantitative healthy controls with unchanged
 control hash, matching native/owner PID, normal exit, no forced cleanup, unchanged
-source hashes and exact sample roster. A completed result means **inventory only**.
+source hashes and exact sample roster. Typed point/segment IDs must be unique in
+their domains; line endpoints and contour segments must belong to their native
+rosters. Missing membership refuses inventory publication, without coordinate repair.
+A completed result means **inventory only**.
 `native_to_archive_bijection` stays false; `native_acceptance` stays `not_established`.
 
 Raw CAD, inventories, tokens, private paths and logs stay local. Controller artifacts
@@ -114,3 +117,6 @@ Process tests in `tests/Research/SketchPromotion/` cover preparation, real contr
 intake and protocol refusal without CAD, using the existing full-suite collector,
 merge-queue shard planner and completeness report. Native qualification, current-head
 hosted CI, actual configured approval and queue acceptance remain separate gates.
+[ProcessProof.json](ProcessProof.json) records two passing planned process cases
+in 26.87 seconds at `c0c14b2d47ac785491e5058c08ece91737170b2b` and the separate
+compile/source inspection evidence. It does not establish native runtime behavior.

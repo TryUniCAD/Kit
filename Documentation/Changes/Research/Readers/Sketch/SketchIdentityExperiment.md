@@ -15,8 +15,11 @@ correspondence remains explicit. See the
 
 Verification: the full native collector source set compiled against the registered
 34.4.1.1011 interop without launching SOLIDWORKS. Process tests cover preparation,
-controller intake and receipt refusal. Revision-bound execution evidence belongs
-in the experiment proof. Native dispatch, hosted CI, configured current-head
+controller intake, supervisor registration and receipt refusal. Two cases passed
+in 26.87 seconds at `c0c14b2d47ac785491e5058c08ece91737170b2b`, with the shared
+planner and completeness report and no reused results. The
+[source-bound proof](../../../../../re/automation/Acceptance/SketchIdentity/ProcessProof.json)
+records actual scope and limitations. Native dispatch, hosted CI, configured current-head
 approval and merge-group acceptance remain required and are not claimed.
 
 Production decoding/projection/guards, conversion support, the original charge
