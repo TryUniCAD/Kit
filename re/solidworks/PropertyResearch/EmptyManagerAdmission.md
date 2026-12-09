@@ -2,6 +2,8 @@
 
 Task `B04-SW2026-PARTPROPS-EMPTY`, owned by the Sol 6.1 repair agent in the isolated `codex/solidworks-empty-property-owner` branch. This is a bounded decoder repair under `sw:family:document:document-properties`. The existing project item is `PVTI_lADOFJcHKs4BtfoKzhMcU2Q`. PR #554 owns investigator acquisition and retry behavior; this repair does not replace it. PR #121 owns the broader property grammar and native construction research.
 
+Delivery is [PR #560](https://github.com/TryUniCAD/Kit/pull/560). The exact tested implementation commit is `a1ae7d408802ad489126581c37453209d33cdebe`. A later documentation synchronization commit does not replace that rollout commit. Full requested-roster outcome remains `fix_unverified` because six reserved captures lack qualification.
+
 ## Caught guard — confirmed observation
 
 At runtime revision `81742db6f3a67087ad644d4d8f45a11f25377812`, `EmptyPropOwner` is thrown only after the modern scalar-only admission tuple fails and `CheckEmptyProps` succeeds. The parsed graph is not absent or empty because of a decode failure. It contains a root, a key-zero container, an actual file owner and an actual cut-list owner. The two file property pointers are null and both cut-list collections are empty. The keyed manager row counts an owner, not a text value.

@@ -3395,14 +3395,42 @@
       "updatedAt": "2026-12-09T20:43:07Z",
       "url": "https://github.com/TryUniCAD/Kit/pull/558",
       "observedOn": "2026-12-09"
+    },
+    {
+      "author": "Stephen316",
+      "baseBranch": "main",
+      "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+      "headBranch": "codex/solidworks-startup-observability",
+      "headSha": "f81fe928d31015eabf49fc58f9d992c75286d0d1",
+      "isDraft": false,
+      "number": 559,
+      "state": "open",
+      "title": "feat(research): retain solidworks startup diagnostics",
+      "updatedAt": "2026-12-09T21:21:31Z",
+      "url": "https://github.com/TryUniCAD/Kit/pull/559",
+      "observedOn": "2026-12-09"
+    },
+    {
+      "author": "Stephen316",
+      "baseBranch": "main",
+      "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+      "headBranch": "codex/solidworks-empty-property-owner",
+      "headSha": "a1ae7d408802ad489126581c37453209d33cdebe",
+      "isDraft": false,
+      "number": 560,
+      "state": "open",
+      "title": "fix(solidworks): admit structurally empty property owners",
+      "updatedAt": "2026-12-09T21:37:24Z",
+      "url": "https://github.com/TryUniCAD/Kit/pull/560",
+      "observedOn": "2026-12-09"
     }
   ],
-  "ObservedAt": "2026-12-09T21:18:53.249324+00:00",
+  "ObservedAt": "2026-12-09T21:38:09.937545+00:00",
   "CurrentOpenNumbers": [
     120, 121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246,
     247, 248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 508, 510, 513,
     515, 516, 525, 531, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546,
-    547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558
+    547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560
   ],
   "CurrentMainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
   "IntegrationBase": "218701b09e38ac8832d59273a0183dc17b3a5c55"

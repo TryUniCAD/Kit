@@ -2699,7 +2699,9 @@
       "Exit": "All eight sealed controls preserve independent native matches and unrelated source semantics; required CI and configured review",
       "Blocker": "Six reserved controls lack independently qualified captures; current-head CI and configured approval remain required",
       "Evidence": "re/solidworks/PropertyResearch/EmptyManagerReplay.json",
-      "Verification": "65 affected public cases pass; 23 isolated archives resolve the guard and preserve 649 native matches; two of eight reserved cases have qualified captures"
+      "Verification": "65 affected public cases pass; 23 isolated archives resolve the guard and preserve 649 native matches; two of eight reserved cases have qualified captures",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/560",
+      "ImplementationRevision": "a1ae7d408802ad489126581c37453209d33cdebe"
     }
   ],
   "Dependencies": {
