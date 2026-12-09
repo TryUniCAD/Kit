@@ -455,7 +455,7 @@ def run_batch(
         depths = list(depths or ())
         trial_numbers = list(range(1, len(depths) + 1))
     batch_size = min(len(depths), 64) if batch_size is None else batch_size
-    workers = min(32, max(2, batch_size)) if workers is None else workers
+    workers = 32 if workers is None else workers
     if not (1 <= len(depths) <= 128 and 1 <= batch_size <= 64 and 1 <= workers <= 32 and 1 <= attempts <= 3):
         raise ValueError("expected 1–128 trials, 1–64 per batch, 1–32 workers and 1–3 attempts")
     builder_width = workers if builder_workers is None else min(builder_workers, workers)
@@ -470,9 +470,9 @@ def run_batch(
         )
     reopen_group_size = max(4, editor_group_size) if reopen_group_size is None else reopen_group_size
     if writer_workers is None:
-        writer_workers = 1 if batch_size <= 2 else 32
+        writer_workers = 32
     if comparison_workers is None:
-        comparison_workers = 1 if batch_size <= 2 else 32
+        comparison_workers = 32
     if (
         not all(1 <= n <= 32 for n in (author_group_size, editor_group_size, reopen_group_size))
         or not 1 <= writer_workers <= 32

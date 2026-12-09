@@ -1890,13 +1890,25 @@ Four complete compiler checks and two lifecycle/telemetry process checks passed 
 Native project item `PVTI_lADOFJcHKs4BtfoKzhOzIEI` is In Progress, assigned to `Stephen316`, with Agent and OpenAI Runner read back.
 Status remains checking until fresh exact-head CI, actual configured approval and native queue acceptance pass.
 
-
 Queue repair update: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `84f95d95b3ef699e1a7ee7b41bc14e82c7674224` failed Windows shard 8 on the stale disabled-campaign fixture count.
 The scoped correction verifies the complete independent alias grouping and absence of execution, native verification, builder jobs and model spend; production behavior and queue gates remain unchanged.
 The [repair evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeRepair.json) records process results and revision pins; exact-head CI, actual configured approval and native candidate acceptance remain the exit condition.
 
-
 Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `4cb5b03f891c133974df945d94572e144031e03a` failed the same stale fixture count on Linux shard 10 and Windows shard 6. The independent exact recipe roster now complements alias-group verification while preserving repetition and fingerprint checks. The [campaign receipt](../../../re/automation/Acceptance/CatalogueBuilderIntegration/CampaignCoverageRepair.json) records the source and process evidence. Scope, owner, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
 
-
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
+
+## Maximum worker defaults
+
+### A08b-MaxWorkerDefaults
+
+Status: active.
+Codex `/root` owns maximum automatic worker defaults on `fix/max-default-workers`.
+The dependency is the existing catalogue supervisor and desktop resource scheduler on main.
+Scope: remove programme worker caps and default desktop and measurement ceilings to their supported maxima.
+Explicit overrides, resource admission, shared application ownership and saved runs remain authoritative.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhPzb_I)
+is In Progress; the delivery PR is pending publication.
+Exit requires installed-command compatibility evidence, current-head CI and configured approval.
+Merge-group acceptance remains separate; no native oracle is used by this task.
+See [maximum worker defaults](../../Changes/Research/Supervisor/MaximumWorkerDefaults.md).

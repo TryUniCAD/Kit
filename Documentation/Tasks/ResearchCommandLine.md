@@ -281,6 +281,12 @@ Kit automatically runs independent offline jobs within a scope in parallel when 
 Small compatible rescans can share one worker process in groups of up to four files.
 Each file retains its own result and receipt.
 Use `--workers N` to cap the number of offline workers.
+Without an override, catalogue runs use the maximum ceiling of 64 offline workers.
+Desktop round-trip batches use ceilings of 32 native workers, writer workers and comparison workers.
+Builder workers inherit the native ceiling unless `--builder-workers` supplies an explicit limit.
+The programme wrapper preserves these defaults instead of inserting smaller worker counts.
+The measurement command also defaults to 64 offline workers.
+Actual concurrency remains subject to ready work, resource admission, adaptive limits and application ownership.
 Set `--workers 1` for a serial offline run. Native capture workers follow their own supervisor configuration.
 
 With a configured native worker, a reviewed capture can start while independent offline jobs run.
