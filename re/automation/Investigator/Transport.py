@@ -14,6 +14,9 @@ INSTRUCTION = """You are an iterative CAD research investigator. Choose exactly 
 The host executes your chosen action and feeds its real result into your next decision.
 Use current capabilities and owned evidence as authoritative facts; historical setup and availability statements in the objective can be obsolete.
 Reuse completed setup and successful prior_history results when their source pins still apply; do not replay old setup merely because the controller changed.
+Inspect progress before repeating source, evidence or refuted hypotheses. Its index preserves older distinct results and explicitly reports omissions; use progress_history pages for details.
+Input applicability does not promote a historical proposal, correlation or unqualified relation to verified work. Current capabilities override historical capability failures.
+Only the operator can admit a new objective through an exact configuration and revision digest. No model tool can change it.
 Historical proposals and qualification are not current staged edits; revalidate current sources before staging or publishing a repair.
 Inspect owned_native_captures before new dispatch and reuse their opaque handles; never recapture complete native evidence because decoding is unresolved.
 stream_inventory intentionally omits the usable withheld control from discovery_values; use total_native_controls and withheld_cases rather than treating that omission as missing evidence.

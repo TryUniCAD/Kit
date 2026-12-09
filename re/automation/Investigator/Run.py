@@ -13,7 +13,8 @@ from Investigator.Storage import authorize, digest, git, now, read, record, rese
 from Investigator.Transport import decide
 from Investigator.Verify import Verification
 from Investigator.Loader import Loader
-from Investigator.Runtime import inspect_runtime, prior_history
+from Investigator.Runtime import inspect_runtime
+from Investigator.Progress import Progress, lineage, bounded_row
 from Processes import process_start
 from Supervisor import lock
 
@@ -43,7 +44,7 @@ def configuration(path, root):
     return spec
 
 
-def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_retained=None):
+def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_retained=None, admit_objective=None):
     spec = configuration(path, root)
     runtime = inspect_runtime(spec)
     directory = Path(spec["directory"]).resolve()
@@ -75,12 +76,19 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
         manifest_path = directory / "Manifest.json"
         prior = read(manifest_path) if manifest_path.exists() else None
         source_relative = prior.get("sources_relative", ".") if prior else "."
-        historical_scopes = list(prior.get("prior_scopes", [])) if prior else []
+        configurations = lineage(directory, prior)
+        historical_scopes = list(configurations)
         if prior and prior["configuration_sha256"] != identity:
             previous = prior["configuration"]
             if upgrade_from != previous["controller_revision"] or len(upgrade_from) != 40:
                 raise ValueError("saved investigation configuration is immutable without its exact controller upgrade authority")
             expected = {**previous, "controller_revision": spec["controller_revision"]}
+            if admit_objective is not None:
+                if spec["objective"] == previous["objective"] or admit_objective != digest({
+                        "previous_configuration_sha256": prior["configuration_sha256"],
+                        "controller_revision": spec["controller_revision"], "objective": spec["objective"]}):
+                    raise ValueError("objective admission requires the exact operator binding and checked revision")
+                expected["objective"] = spec["objective"]
             if admit_retained is not None:
                 prior_loader = previous.get('loader')
                 next_loader = spec.get('loader')
@@ -98,34 +106,41 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
             git(root, "merge-base", "--is-ancestor", upgrade_from, spec["controller_revision"])
             if git(root, "diff", "--name-only", upgrade_from, spec["controller_revision"], "--", "src/convert/adapters/solidworks"):
                 raise ValueError("controller upgrade requires unchanged pinned decoder source")
+            source_relative = "SourceGenerations/" + identity
+            state["upgraded_from"] = upgrade_from
+        elif upgrade_from is not None or admit_loader is not None or admit_retained is not None or admit_objective is not None:
+            raise ValueError("upgrade authority requires a changed saved controller revision")
+        historical_scopes = [scope for scope in historical_scopes if scope != identity]
+        progress = Progress(Path(spec["shared_ledger"]), historical_scopes, configurations, spec, root)
+        historical = progress.page(0)["rows"]
+        progress_index = progress.index()
+        if prior and prior["configuration_sha256"] != identity:
             record(directory / "Upgrades" / (prior["configuration_sha256"] + ".Manifest.json"), prior)
             if state_path.exists():
                 record(directory / "Upgrades" / (prior["configuration_sha256"] + ".Status.json"), read(state_path))
-            source_relative = "SourceGenerations/" + spec["controller_revision"]
-            state["upgraded_from"] = upgrade_from
-            historical_scopes = list(dict.fromkeys([*historical_scopes, prior["configuration_sha256"]]))[-8:]
-        elif upgrade_from is not None or admit_loader is not None or admit_retained is not None:
-            raise ValueError("upgrade authority requires a changed saved controller revision")
-        historical = prior_history(Path(spec["shared_ledger"]), historical_scopes)
         admitted = True
         record(manifest_path, {"configuration_sha256": identity, "configuration": spec, "sources_relative": source_relative,
                               "prior_scopes": historical_scopes})
+        record(directory / "Progress.json", progress_index)
         authorize(Path(spec["shared_ledger"]), spec["authorization"])
         sources = Sources(root, directory / source_relative, spec["controller_revision"])
         evidence = Evidence(spec["catalogues"], directory)
         native = Native(Path(spec["native_root"]), directory, Path(spec["host"]) if spec["host"] else None,
                         evidence, stop, Path(spec["shared_ledger"]), spec.get("host_sha256"))
         verification = Verification(root, spec["controller_revision"], directory, sources, evidence, spec["image"], stop)
-        broker = Broker(sources, evidence, native, verification, loader)
+        broker = Broker(sources, evidence, native, verification, loader, progress)
         decisions = Path(spec["shared_ledger"]) / "Investigator" / identity
         decisions.mkdir(parents=True, mode=0o700, exist_ok=True)
         history = []
-        repeated = {}
-        stalled = 0
+        repeated = progress.repeats(len(evidence.catalogues))
+        stalled = progress.failure_streak()
         consumed = 0
         state.update(status="running", decision_store=str(decisions), runtime=runtime)
         record(state_path, state)
         while not stop():
+            if stalled >= spec["no_progress_limit"]:
+                state.update(status="no_progress", retained_failure_streak=stalled)
+                break
             loader.check()
             folder = decisions / f"Decision{consumed + 1:06}"
             response_path, result_path = folder / "Response.json", folder / "ToolResult.json"
@@ -141,8 +156,9 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
                 reserve(Path(spec["shared_ledger"]), folder, spec["authorization"], stop)
                 state.update(status="model_running", decision=consumed + 1, updated_at=now())
                 record(state_path, state)
-                context = {"objective": spec["objective"], "overview": evidence.overview(), "recent_history": history[-12:],
+                context = {"objective": spec["objective"], "overview": evidence.overview(), "recent_history": [bounded_row(row) for row in history[-12:]],
                            "prior_history": historical,
+                           "progress": progress.index(),
                            "owned_native_captures": native.owned(),
                            "capabilities": {"loader_analysis": loader.capability(), "native_capture": spec["host"] is not None,
                                             "decoder_verification": "network_isolated_container", "runtime": runtime},
@@ -186,6 +202,10 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
             action_key = digest([response["action"], sources.edits, len(evidence.catalogues)])
             repeated[action_key] = repeated.get(action_key, 0) + 1
             history.append({"decision": consumed + 1, "reason": response["reason"], "action": response["action"], "result": result})
+            progress.rows.append(check_public({"scope": identity, "decision": folder.name,
+                "reason": response["reason"], "action": response["action"], "result": result,
+                "applicability": progress.applicability(spec, response["action"], result, native.owned())}))
+            record(directory / "Progress.json", progress.index())
             consumed += 1
             stalled = stalled + 1 if result.get("status") in {"tool_error", "capability_unavailable"} else 0
             state.update(status="running", completed_decisions=consumed, last_tool=response["action"]["tool"],
@@ -202,8 +222,8 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
         return state
     except BaseException as error:
         state.update(status="failed", error_class=type(error).__name__)
-        failure_path = directory / "LocalFailure.json" if admitted else directory / "RejectedAdmissions" / (digest([now(), type(error).__name__]) + ".json")
-        record(failure_path, {"error_class": type(error).__name__, "message": str(error)[:4096]})
+        if admitted:
+            record(directory / "LocalFailure.json", {"error_class": type(error).__name__, "message": str(error)[:4096]})
         raise
     finally:
         state["updated_at"] = now()

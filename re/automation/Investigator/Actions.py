@@ -38,6 +38,7 @@ TOOLS = {
     "verify": ({"gap_id": text(80)}, "Independently replay staged decoder edits in a network isolated container and scan donor patterns"),
     "publish": ({"gap_id": text(80), "title": text(160), "body": text(12000)}, "Publish a repair PR only after current independent decoder verification and a change entry"),
     "stop": ({"summary": text(2400)}, "Record an evidence limitation or completed investigation and stop spending"),
+    "progress_history": ({"page": integer(0, 100000000)}, "Read a bounded page of durable prior completed tool receipts with source and evidence applicability; no execution or verification is implied"),
 }
 
 

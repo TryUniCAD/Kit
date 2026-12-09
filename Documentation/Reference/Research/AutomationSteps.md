@@ -1,5 +1,26 @@
 # Research automation implementation steps
 
+## A08-InvestigatorLifecycle
+
+Owner: Codex implementation child on `codex/investigator-lifecycle-context`.
+Scope: durable bounded progress, additive operator objective admission and future proposal checkout materialization.
+Dependency: PR #545 at `b44ace1dea2fde577e0c48030ca620ad14020544`.
+Delivery: [PR #548](https://github.com/TryUniCAD/Kit/pull/548), against `codex/investigator-operator-boundary`.
+Status: checking; registered process verification passed, with no campaign admission or new live calls.
+Native project item `PVTI_lADOFJcHKs4BtfoKzhPxK2I` is In Progress with the Codex agent and local runner.
+Exit: real CLI migration, privacy, charge preservation, history and checkout evidence; current-head CI and actual configured approval.
+The stopped parent campaign, native executor and cumulative 174 charges remain unchanged.
+Read-only progress reconstruction recovered 41 completed receipts across five scopes and 30 distinct results, with zero index omissions.
+SDK semantics, native acceptance, broader sketch qualification and merge-group acceptance remain unfinished.
+Configured approval remains pending.
+A separate external service reports an expired trial and no credits, and its code-owner report fails.
+PR CI has not supplied an overall aggregate.
+Evidence: at `9f45286046edaf41cac342b905f046ee28a5d56f`, the shared planner/shard/report selection passed three process cases in 352.34 seconds.
+The existing POSIX-only case was skipped on Windows; the completeness report passed for all four selected nodes.
+Sixty retained fixture receipts survived ten upgrades, with seven rejected admissions, accepted migration, bounded tail paging and honest repeat stopping.
+The [sanitized proof](../../../re/automation/Investigator/LifecycleAcceptance.json) records source and report digests, P1/P2 inspection and unchanged original state.
+See [behavior and limits](../../Changes/Research/Investigator/DurableInvestigatorProgress.md).
+
 ## A08-RetainedOwnerOperator
 
 Owner: Codex implementation agent on `codex/investigator-operator-boundary`.
