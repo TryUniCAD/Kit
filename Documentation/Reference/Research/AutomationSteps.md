@@ -2311,6 +2311,6 @@ A08-RemainingResearch publication: [PR #536](https://github.com/TryUniCAD/Kit/pu
 Owner: Codex /root, Stephen316. Status: In Progress. Scope: reject missing decoder
 fingerprint metadata before programme dispatch and retain it in investigator sparse
 worktrees. Dependency: PR #554. Delivery: `fix/runtime-metadata-preflight`, separate
-PR pending. Exit: current-head process integration evidence and configured remote
+[PR #557](https://github.com/TryUniCAD/Kit/pull/557). Exit: current-head process integration evidence and configured remote
 checks/review. See [change](../../Changes/Research/Supervisor/RuntimeMetadataPreflight.md)
 and [gotcha](../../Gotchas/Research/Supervisor/SparseRuntimeFingerprintMetadata.md).
