@@ -62,7 +62,9 @@ def main():
         relations = [dict(type=kind) for kind in [1, 1, 4, 4, 5, 5, 9, 9, 9, 9, 17]]
         sketch = dict(name="RectangleSketch", fully_defined=True, constraint_status=3, entities=[dict(type=0, construction=False)] * 4, section_area_mm2=943, relations=relations)
         features = [dict(name="RectangleSketch", dimensions=[dict(name="width_mm", system_value=.041, driven_state=2), dict(name="height_mm", system_value=.023, driven_state=2)], suppressed=False, error_code=0, warning=False), dict(name="BlindBoss", dimensions=[dict(name="depth_mm", system_value=.012, driven_state=2)], suppressed=False, error_code=0, warning=False)]
-        identity = dict(schema="kit-sketch-identity/1", native_to_archive_bijection=False, native_acceptance="not_established", features=[{}], sketches=[dict(owner="RectangleSketch", points=points, segments=[dict(entity=segments[number], start=points[number], end=points[(number+1)%4], endpoint_status="observed") for number in range(4)], contours=[dict(segments=segments)], archive_handle_correspondence="not_established")])
+        identity = dict(schema="kit-sketch-identity/1", native_to_archive_bijection=False, native_acceptance="not_established", features=[dict(name="Origin",type="OriginProfileFeature"),dict(name="RectangleSketch",type="ProfileFeature"),dict(name="BlindBoss",type="Boss")], sketches=[dict(owner="RectangleSketch", points=points, segments=[dict(entity=segments[number], start=points[number], end=points[(number+1)%4], endpoint_status="observed") for number in range(4)], contours=[dict(segments=segments)], archive_handle_correspondence="not_established")])
+        origin = dict(owner="Origin", points=[dict(domain="point",id=[0,0])], segments=[], contours=[], relations=[], regions=[], archive_handle_correspondence="not_established")
+        identity["sketches"].insert(0 if index == 0 else 1, origin)
         plan = planned_sequence(index == 1, False)
         results.append(dict(sample="A" if index == 0 else "B", file=name, source_sha256=digest, planned_sequence=plan, author_returned_identity=[dict(logical_edge=row["logical_edge"], returned_entity=segments[row["logical_edge"]], returned_start=points[row["logical_edge"]], returned_end=points[(row["logical_edge"]+1)%4]) for row in plan], measurements=dict(body_count=1, volume_mm3=11316, center_of_mass_mm=[33.5, 28.5, 6], sketches=[sketch], equations=[], feature_tree=features), identity=identity))
     control = dict(native_sha256="a"*64, body_count=1, volume_mm3=1., center_of_mass_mm=[0.,0.,0.])
@@ -73,6 +75,16 @@ def main():
     verify = [*python, str(tool.parent.parent / "Verify.py"), "--output", str(folder), "--manifest", str(manifest)]
     write(folder / "SketchIdentity.json", report)
     invoke(verify)
+    origin = next(row for row in results[1]["identity"]["sketches"] if row["owner"] == "Origin")
+    origin["points"].append(dict(domain="point",id=[0,1]))
+    write(folder / "SketchIdentity.json", report)
+    invoke(verify, 1)
+    origin["points"].pop()
+    authored = next(row for row in results[1]["identity"]["sketches"] if row["owner"] == "RectangleSketch")
+    authored["owner"] = "WrongOwner"
+    write(folder / "SketchIdentity.json", report)
+    invoke(verify, 1)
+    authored["owner"] = "RectangleSketch"
     for field, altered in (("volume_mm3", 1), ("body_count", 0), ("center_of_mass_mm", [0,0,0])):
         prior = results[1]["measurements"][field]
         results[1]["measurements"][field] = altered

@@ -29,3 +29,5 @@ Production support and the conversion roadmap do not change.
 
 See the [inference and reversal gotcha](../../../../Gotchas/Research/Readers/Sketch/CreationOrderInference.md).
 Hosted CI, current-head configured approval and native queue acceptance remain required.
+
+Independent parent review found that native inventories include the built-in origin sketch. The pair verifier now selects RectangleSketch through its unique owner and ProfileFeature identity, verifies the separate OriginProfileFeature roster, and retains both entries without list-position selection. The protocol fixture includes the measured origin shape in opposite list positions and rejects malformed origins or incorrect authored owners.

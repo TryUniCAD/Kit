@@ -34,8 +34,20 @@ def verify_pair(output, request, results):
                 if entity["domain"] != domain or not isinstance(entity["id"], list) or len(entity["id"]) != 2 or any(type(value) is not int for value in entity["id"]):
                     raise ValueError("creation-order API return lacks typed native identity")
         identity = result["identity"]
-        if len(identity["sketches"]) != 1 or len(identity["sketches"][0]["segments"]) != 4:
-            raise ValueError("creation-order reopened native identity roster differs")
+        features = {}
+        for feature in identity["features"]:
+            if feature["name"] in features:
+                raise ValueError("creation-order feature identity is ambiguous")
+            features[feature["name"]] = feature
+        authored = [row for row in identity["sketches"] if row["owner"] == "RectangleSketch"
+                    and features.get(row["owner"], {}).get("type") == "ProfileFeature"]
+        origins = [row for row in identity["sketches"]
+                   if features.get(row["owner"], {}).get("type") == "OriginProfileFeature"]
+        if len(authored) != 1 or len(authored[0]["segments"]) != 4 or len(origins) != 1 or len(identity["sketches"]) != 2:
+            raise ValueError("creation-order reopened native owner identities differ")
+        origin = origins[0]
+        if len(origin["points"]) != 1 or origin["segments"] or origin["contours"] or origin["relations"] or origin["regions"]:
+            raise ValueError("creation-order built-in origin inventory differs")
         measured = result["measurements"]
         if measured["body_count"] != 1 or measured["equations"] != [] or len(measured["sketches"]) != 1:
             raise ValueError("creation-order unexpected body or sketch inventory")
