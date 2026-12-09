@@ -85,8 +85,9 @@ explicit API gap. Token bytes, coordinates and list positions never establish
 identity. Relation display dimensions provide a direct native parameter join when
 the API returns one; absent display dimensions remain explicit. Non-displayed
 parameters, cross-save stability and archive correspondence remain unqualified.
-Creation-order, shared/coincident-entity, origin and extended
-handle controls are explicitly deferred in the registration, without success stubs.
+[Creation-order authoring](CreationOrder/README.md) now has a separate executable
+registration and remains natively unqualified. Shared/coincident-entity, origin
+and extended handle controls remain deferred, without success stubs.
 
 The separate Python verifier requires quantitative healthy controls with unchanged
 control hash, matching native/owner PID, normal exit, no forced cleanup, unchanged

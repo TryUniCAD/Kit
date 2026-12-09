@@ -1,0 +1,28 @@
+# Independent sketch creation-order controls
+
+Task `A08c-SketchCreationOrder` registers a bounded API authoring probe under SketchIdentity.
+It depends on PR #547 at `fe1ac390845b1b192a026cd4dcf6b73e62f410e2`.
+Parent remains the sole native owner.
+
+The recipe creates two independent parts with equivalent intended geometry, dimensions and explicit relations.
+Their four line creation calls use different orders.
+An optional reversal changes the second member's directed endpoints as a separately declared factor.
+Planned calls, API-returned identities and reopened inventories have separate report fields.
+Coordinate equality and creation position do not establish native or archive identity.
+
+Use the [operator guide](../../../../../re/automation/Acceptance/SketchIdentity/CreationOrder/README.md)
+and [registration](../../../../../re/automation/Acceptance/SketchIdentity/CreationOrder/Registration.json).
+Preparation uses the existing authoring controller and supervisor path.
+The owned native phase retains one startup, one attempt, healthy controls and a zero exit-code requirement.
+Newly authored CAD and raw inventories remain local.
+
+The full native source compiled against installed interop 34.4.1.1011 without starting CAD.
+Process coverage uses the shared suite, planner and completeness report.
+Revision-bound execution evidence is recorded in the accompanying research proof after verification.
+Protocol fixtures do not establish native solver behavior.
+No native authoring execution, CAD acceptance or archive bijection is claimed.
+Shared-versus-distinct coincident controls, origin identity and extended handles remain deferred.
+Production support and the conversion roadmap do not change.
+
+See the [inference and reversal gotcha](../../../../Gotchas/Research/Readers/Sketch/CreationOrderInference.md).
+Hosted CI, current-head configured approval and native queue acceptance remain required.

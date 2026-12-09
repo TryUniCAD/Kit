@@ -109,6 +109,18 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-SketchCreationOrder",
+      "Boundary": "Independent API creation-order authoring pair only; native qualification and archive bijection pending",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/SketchIdentity/CreationOrder/Registration.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
       "TaskId": "A08c-SketchIdentityInventory",
       "Boundary": "Retained discovery native identity inventory only; no archive bijection or decoder promotion",
       "Stages": {

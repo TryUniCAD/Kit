@@ -10,6 +10,10 @@ public sealed partial class SolidWorksCapture
     public static void CheckSketchIdentity(string Manifest)
     {
         var Value=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Manifest));
+        if(TextValue(Value,"schema")=="kit-sketch-creation-order-request/1") {
+            CheckCreationOrder(Value);
+            return;
+        }
         Check(Value.Count==4 && TextValue(Value,"schema")=="kit-sketch-identity-request/1"
             && TextValue(Value,"role")=="discovery" && TextValue(Value,"split_receipt_sha256").Length==64,
             "Sketch identity requires a discovery selection receipt");
@@ -28,6 +32,11 @@ public sealed partial class SolidWorksCapture
     public static void RunSketchIdentity(object Application,string Repository,string Output,string Manifest)
     {
         CheckSketchIdentity(Manifest);
+        var Request=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Manifest));
+        if(TextValue(Request,"schema")=="kit-sketch-creation-order-request/1") {
+            RunCreationOrder(Application,Repository,Output,Manifest,Request);
+            return;
+        }
         var Owned=Application as ISldWorks;
         Check(Owned!=null && Owned.GetDocumentCount()==0,"Sketch identity requires an empty owned process");
         string Pin=Hash(Manifest), Target=Path.Combine(Output,"SketchIdentity.json");
@@ -35,7 +44,6 @@ public sealed partial class SolidWorksCapture
         var Run=new SolidWorksCapture(Owned,Repository,Output);
         var Before=Run.Control("before");
         var Results=new List<object>();
-        var Request=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Manifest));
         foreach(var Entry in Array(Request["samples"])) {
             var Sample=MapValue(Entry); string Source=TextValue(Sample,"path"); object Status;
             Check(Hash(Source)==TextValue(Sample,"sha256"),"Sketch identity source changed before open");
