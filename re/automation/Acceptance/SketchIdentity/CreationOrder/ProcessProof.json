@@ -76,5 +76,11 @@
     "re/automation/Acceptance/SketchIdentity/CreationOrder/Registration.json": "cf47076243e434fabf6cec0e2477212249f6d19ed1173ef31e529c3555a0c81d",
     "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchCreationOrder.cs": "1ceaea7c8ce496205e15f7daa1cef614d6c6144371939299623beacb38671ddd",
     "re/automation/InferenceGrid/Authoring/SketchIdentityWorker.py": "73382a7c4c19fb81c9cc0b10a3c9510e4ed0d3b0fbe0d71b5686747083a33a82"
+  },
+  "dispatch_preparation": {
+    "initial_refusal": "new task proof JSON had working CRLF versus committed LF; strict source pin check refused before output creation",
+    "correction": "canonical LF serialization of this task owned proof only; original receipts unchanged",
+    "existing_gotcha": "Documentation/Gotchas/Research/Workers/Verification/GitTextNormalizationChangesReceiptHashes.md",
+    "native_executed": false
   }
 }

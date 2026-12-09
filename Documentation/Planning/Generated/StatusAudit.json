@@ -114,7 +114,7 @@
       "Stages": {
         "semantics": {
           "Status": "active",
-          "Evidence": "re/automation/Acceptance/SketchIdentity/CreationOrder/Registration.json",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/549",
           "Revision": ""
         }
       }

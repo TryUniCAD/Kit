@@ -98,5 +98,10 @@ documents selected-entity constraints. Exact-build compilation does not prove so
 configuration, controller and independent verifier processes. It never invokes a native runner.
 Run it through the existing full-suite collector, shard planner and completeness report.
 Fixtures contain explicitly non-CAD bytes and establish protocol behavior only.
+Native source admission compares working bytes against committed blobs.
+Use explicit LF when writing new task-owned JSON proof files on Windows.
+The first final-packet preparation correctly refused one CRLF proof file after Git committed LF.
+Only that new task-owned proof serialization was normalized; no historical receipt or native bytes changed.
+See the existing [text-normalization gotcha](../../../../../Documentation/Gotchas/Research/Workers/Verification/GitTextNormalizationChangesReceiptHashes.md).
 Parent must independently review source, admit its pins and run the bounded native probe.
 Native qualification, archive bijection, configured approval, hosted CI and queue acceptance remain pending.

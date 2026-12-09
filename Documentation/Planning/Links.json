@@ -10,7 +10,7 @@
       "Stages": {
         "semantics": {
           "Status": "active",
-          "Evidence": "re/automation/Acceptance/SketchIdentity/CreationOrder/Registration.json",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/549",
           "Revision": ""
         }
       }
@@ -1082,7 +1082,7 @@
       "Dependencies": ["A08c-SketchIdentityInventory"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/sketch-creation-order-controls",
-      "DeliveryPR": "",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/549",
       "Exit": "Separate registered recipe with source pins compile and shared process evidence plus configured approval; native identity qualification remains separate",
       "Blocker": "Parent independent source admission and native dispatch pending; project synchronization remains parent owned"
     },

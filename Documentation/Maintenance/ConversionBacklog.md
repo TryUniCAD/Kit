@@ -679,7 +679,7 @@ Keep remaining gaps, parked tasks and limitations visible.
 
 `A08c-SketchCreationOrder` is active under the
 [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
-The Codex implementation worker owns a separate PR from `codex/sketch-creation-order-controls`.
+The Codex implementation worker owns [PR #549](https://github.com/TryUniCAD/Kit/pull/549) from `codex/sketch-creation-order-controls`.
 It depends on PR #547 at `fe1ac390845b1b192a026cd4dcf6b73e62f410e2`.
 Scope is independent creation-order authoring controls only.
 Parent owns native dispatch and the existing In Progress project child.
