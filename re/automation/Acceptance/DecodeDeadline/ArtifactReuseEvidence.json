@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "task": "A08-DecodeDeadlinePersistence",
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/562",
   "outcome": "fix_unverified",
   "scope": "verified duplicate Windows artifact reuse; historical deadline attribution and supervised deadline acceptance remain unverified",
   "incident_source": "c4978ddfe85e8b1dd61dfaa341481dee37b2cf54",
