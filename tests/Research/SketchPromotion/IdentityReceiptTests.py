@@ -63,3 +63,28 @@ def CheckReceipts() -> None:
         assert Result.returncode == 1
         assert JsonCodec.loads(Result.stderr) == {"error_class": "ValueError"}
         assert Result.stdout == ""
+
+
+# startup refusal and shutdown codes must be checked across real process boundaries before native dispatch
+def CheckLifecycle(TmpPath: FilePath) -> None:
+    # the fixture must execute the candidate checkout's launcher and verifier
+    RootPath = FilePath(__file__).resolve().parents[3]
+    # the child owns only authored protocol artifacts and a non-CAD startup process
+    Result = Subprocess.run(
+        [
+            System.executable,
+            "-B",
+            str(
+                RootPath
+                / "re/automation/Acceptance/SketchIdentity/LifecycleProcessSmoke.py"
+            ),
+            "--directory",
+            str(TmpPath),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+    )
+    assert Result.returncode == 0, Result.stderr
+    assert JsonCodec.loads(Result.stdout)["status"] == "passed"

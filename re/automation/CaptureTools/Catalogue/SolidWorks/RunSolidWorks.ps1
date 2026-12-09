@@ -72,6 +72,7 @@ $Mutex = [Threading.Mutex]::new($false, 'Local\KitResearchControllerOracle')
 $Acquired = $false
 $Native = $null
 $ExitObserved = $false
+$NativeExitCode = $null
 $ForcedCleanup = $false
 $Failure = $null
 $RpcLost = $false
@@ -136,10 +137,11 @@ try {
             Where-Object { $_.Id -ne $ProcessId } | Sort-Object Id |
             ForEach-Object { '{0}:{1}' -f $_.Id, $_.StartTime.ToUniversalTime().ToFileTimeUtc() })
         $UnrelatedUnchanged = ($ExistingProcesses -join ',') -ceq ($RemainingProcesses -join ',')
+        if ($Native.HasExited) { $NativeExitCode = $Native.ExitCode }
         $Native.Dispose()
         if (-not (Test-Path -LiteralPath $Destination)) { [IO.Directory]::CreateDirectory($Destination) | Out-Null }
         $OwnerPath = Join-Path $Destination ($Phase + '-owner.json')
-        $Owner = [ordered]@{ phase = $Phase; pid = $ProcessId; created = $Created; owned_process_exit_observed = $ExitObserved; forced_owned_cleanup = $ForcedCleanup }
+        $Owner = [ordered]@{ phase = $Phase; pid = $ProcessId; created = $Created; owned_process_exit_observed = $ExitObserved; forced_owned_cleanup = $ForcedCleanup; native_exit_code = $NativeExitCode }
         $Owner.existing_processes_before = $ExistingProcesses
         $Owner.existing_processes_after = $RemainingProcesses
         $Owner.unrelated_processes_preserved = $UnrelatedUnchanged
@@ -169,4 +171,8 @@ if (-not $ExitObserved) {
         exit 72
     }
     throw 'The owned SOLIDWORKS process did not exit normally.'
+}
+
+if ($Phase -eq 'sketch-identity' -and ($null -eq $NativeExitCode -or $NativeExitCode -ne 0)) {
+    throw 'Sketch identity requires an observed zero native exit code.'
 }

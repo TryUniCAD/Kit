@@ -25,3 +25,5 @@ approval and merge-group acceptance remain required and are not claimed.
 Production decoding/projection/guards, conversion support, the original charge
 ledger and the exhausted OwnerTrace attempt are unchanged. No native-to-archive
 bijection or CAD acceptance is established.
+
+Independent P1/P2 review required single-attempt startup and an observed zero native exit code. The identity phase now stops after its first startup failure. Its verifier requires exactly one successful matching startup record without forced cleanup or error, plus a typed zero native exit code. Startup evidence is retained with the accepted result. A non-CAD process fixture proves one failed startup only, and eight verifier scenarios cover healthy/missing/crash/retry/cleanup receipts. Native qualification remains pending.

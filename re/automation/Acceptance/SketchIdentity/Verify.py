@@ -56,11 +56,19 @@ def verify(output, manifest):
     report = read_record(report_path)
     owner = read_record(output / "sketch-identity-owner.json")
     native = read_record(output / "sketch-identity-native.json")
+    startup = read_record(output / "sketch-identity-startup.json")
+    attempts = startup.get("attempts")
+    if (startup.get("max_attempts") != 1 or not isinstance(attempts, list) or len(attempts) != 1
+        or attempts[0].get("attempt") != 1 or attempts[0].get("ready") is not True
+        or attempts[0].get("pid") != native.get("pid") or attempts[0].get("created") != owner.get("created")
+        or attempts[0].get("forced_owned_cleanup", False) is not False or "error" in attempts[0]):
+        raise ValueError("identity requires one successful startup without cleanup or retry")
     if report.get("schema") != "kit-sketch-identity-observation/1" or report.get("manifest_sha256") != sha256(manifest.read_bytes()).hexdigest():
         raise ValueError("identity observation belongs to another request")
     if report.get("native_to_archive_bijection") is not False or report.get("native_acceptance") != "not_established":
         raise ValueError("identity observation overclaims qualification")
-    if (owner.get("owned_process_exit_observed") is not True or owner.get("forced_owned_cleanup") is not False
+    if (type(owner.get("native_exit_code")) is not int or owner["native_exit_code"] != 0
+        or owner.get("owned_process_exit_observed") is not True or owner.get("forced_owned_cleanup") is not False
         or owner.get("unrelated_processes_preserved") is not True or owner.get("pid") != native.get("pid") or report.get("process_id") != native.get("pid")
         or native.get("initial_documents") != 0 or native.get("background_control") is not True or native.get("normal_exit_requested") is not True
         or native.get("cleanup_errors") != [] or "failure" in native):

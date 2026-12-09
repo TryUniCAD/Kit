@@ -58,7 +58,7 @@ def run_job(session, host):
     if native_pins != {key: hashlib.sha256(Path(configuration[key]).read_bytes()).hexdigest() for key in ("executable", "interop_assembly")}:
         raise ValueError("native installation changed during identity readback")
     artifacts = {}
-    for name in ("SketchIdentity.json", "SketchIdentityRequest.json", "sketch-identity-owner.json", "sketch-identity-native.json"):
+    for name in ("SketchIdentity.json", "SketchIdentityRequest.json", "sketch-identity-owner.json", "sketch-identity-native.json", "sketch-identity-startup.json"):
         target = session / "work" / name
         content = (output / name).read_bytes()
         with target.open("xb") as stream:
