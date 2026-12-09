@@ -4,12 +4,12 @@ import time
 from Processes import KILL_SIGNAL, signal_group
 
 
-def service_owned(supervisor):
+def service_owned(supervisor, preparing=()):
     now = time.time()
     paused = supervisor.pauses()
     if supervisor.admission_run_end is not None and time.monotonic() >= supervisor.admission_run_end:
         supervisor.stopping = True
-    for session in tuple(supervisor.running.values()):
+    for session in (*tuple(supervisor.running.values()), *preparing):
         for capture in session.logs.values():
             capture.drain()
         if session.stop_reason is None:
@@ -21,12 +21,12 @@ def service_owned(supervisor):
                 session.begin_stop('pool_paused', now)
             elif now >= session.next_renew:
                 session.renew(now)
-        if session.stop_reason is not None and not session.killed and now >= session.kill_at:
+        if session.pid is not None and session.stop_reason is not None and not session.killed and now >= session.kill_at:
             signal_group(session.pid, KILL_SIGNAL)
             session.killed = True
 
 
-def service_call(supervisor, operation, *arguments):
+def service_call(supervisor, operation, *arguments, preparing=()):
     with ThreadPoolExecutor(max_workers=1, thread_name_prefix='admission-exchange') as executor:
         future = executor.submit(operation, *arguments)
         while True:
@@ -35,4 +35,4 @@ def service_call(supervisor, operation, *arguments):
             except TimeoutError:
                 if future.done():
                     return future.result()
-                service_owned(supervisor)
+                service_owned(supervisor,preparing)

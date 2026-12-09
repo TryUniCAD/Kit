@@ -3,6 +3,7 @@ import functools
 import importlib.util
 import hashlib
 import json
+import os
 from pathlib import Path
 import runpy
 import subprocess
@@ -73,7 +74,11 @@ def main():
     spec=importlib.util.spec_from_file_location('AdmittedCatalogueBatch',ROOT/'re/automation/InferenceGrid/CatalogueBatch.py')
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    CatalogueBatch.RunSupervisor=functools.partial(module.RunSupervisor,SupervisorRoot=ROOT,OverlayAdmission=receipt)
+    chunk=int(os.environ['KIT_SUPERVISOR_OVERLAY_CHUNK'])
+    if chunk<=receipt['supervisor_recovery']['predecessor_chunk'] or not (programme/f'CatalogueChunk{chunk:06}.log').is_file():
+        raise ValueError('supervisor overlay lacks its active programme chunk')
+    CatalogueBatch.RunSupervisor=functools.partial(module.RunSupervisor,SupervisorRoot=ROOT,OverlayAdmission=receipt,
+                                                  OverlayChunk=chunk,OverlayReady='--native-ready' in values)
     script=options.native_root/'re/automation/InferenceGrid/RunFeatureCatalogue.py'
     sys.argv=[str(script),*values]
     runpy.run_path(str(script),run_name='__main__')

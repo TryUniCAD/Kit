@@ -22,27 +22,39 @@ def exercise(work, mode='healthy'):
     record(work/'Runners.json',registry)
     jobs = [FixtureJob('healthy-native','capture.fixture',lease_seconds=9,timeout_seconds=12 if mode=='deadline' else 120,max_attempts=1,options={'hold_seconds':35}),
             FixtureJob('slow-decoder','fixture.decode',lease_seconds=9,timeout_seconds=120,max_attempts=1)]
+    if mode=='fetch':
+        record(work/'SlowFetchMode.json',{})
+        host.BindBytes('fixture-data',b'independently authored staging payload')
+        jobs[1]['inputs']={'payload':'fixture-data'}
+    if mode=='shutdown':
+        jobs.append(FixtureJob('unused-decoder','fixture.decode',max_attempts=1))
     host.SubmitJobs(jobs)
-    if mode=='healthy':
+    if mode in ('healthy','fetch'):
         events = host.RunIdle(IdleSeconds=1,MaxSeconds=100)
     else:
-        child=host.StartRun('--idle-seconds','1','--max-seconds','100')
+        child=host.StartRun('--idle-seconds','1','--max-seconds','6' if mode=='shutdown' else '100')
         deadline=time.monotonic()+30
         while not (work/'SlowClaim.json').exists():
             if child.poll() is not None or time.monotonic()>deadline:raise RuntimeError('slow exchange did not start')
             time.sleep(.05)
         owned=next(read(path) for path in (work/'SupervisorState/sessions').glob('*/session.json') if read(path)['job_id']=='healthy-native')
-        if mode=='cancel':record(work/'SupervisorState/pauses.json',{'pools':{'native':{'reason':'explicit process fixture pause','at':time.time()}}})
-        while process_start(owned['pid'],live=True)==owned['process_start']:
-            if (work/'SlowClaimEnded.json').exists():raise RuntimeError('native deadline or pause waited for the blocked claim')
-            time.sleep(.05)
+        if mode in ('cancel','target_cancel'):
+            record(work/'SupervisorState/pauses.json',{'pools':{'decoder' if mode=='target_cancel' else 'native':{'reason':'explicit process fixture pause','at':time.time()}}})
+        if mode!='target_cancel':
+            while process_start(owned['pid'],live=True)==owned['process_start']:
+                if (work/'SlowClaimEnded.json').exists():raise RuntimeError('native deadline or pause waited for the blocked claim')
+                time.sleep(.05)
         output,errors=child.communicate(timeout=120)
         if child.returncode:raise RuntimeError(errors[-2000:])
         events=[json.loads(line) for line in output.splitlines()]
-    if mode=='healthy' and any(host.ReadJob(job['id'])['state']!='completed' or host.ReadJob(job['id'])['attempts']!=1 for job in jobs):
+    if mode in ('healthy','fetch') and any(host.ReadJob(job['id'])['state']!='completed' or host.ReadJob(job['id'])['attempts']!=1 for job in jobs):
         raise RuntimeError('individual slow claim starved a healthy native lease')
-    if mode!='healthy' and (host.ReadJob('healthy-native')['state']=='completed' or host.ReadJob('healthy-native')['attempts']!=1):
+    if mode in ('deadline','cancel','shutdown') and (host.ReadJob('healthy-native')['state']=='completed' or host.ReadJob('healthy-native')['attempts']!=1):
         raise RuntimeError('deadline or cancellation lost native attempt custody')
+    if mode in ('target_cancel','shutdown') and any(row.get('event')=='started' and row.get('job')!='healthy-native' for row in events):
+        raise RuntimeError('paused or stopping admission launched a new decoder')
+    if mode=='shutdown' and host.ReadJob('unused-decoder')['attempts']:
+        raise RuntimeError('shutdown consumed an additional queued attempt')
     started=read(work/'SlowClaim.json')['started']
     ended=read(work/'SlowClaimEnded.json')['ended']
     if ended-started<=9 or any(row.get('event')=='renew_error' for row in events):
@@ -52,5 +64,5 @@ def exercise(work, mode='healthy'):
 
 
 if __name__ == '__main__':
-    for mode in ('healthy','deadline','cancel'):
+    for mode in ([sys.argv[3]] if len(sys.argv)>3 else ('healthy','deadline','cancel','target_cancel','shutdown','fetch')):
         exercise(Path(sys.argv[1])/mode,mode)

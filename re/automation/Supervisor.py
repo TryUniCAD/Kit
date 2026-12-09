@@ -871,6 +871,8 @@ class Supervisor:
                 sum(1 for session in self.running.values() if session.pool == pool)
                 < settings["max_sessions"]
             ):
+                if not self.admission_allowed(pool):
+                    return claimed
                 admission = self.budget.admission(pool, settings, self.running)
                 previous = self.admission.get(pool)
                 self.admission[pool] = admission
@@ -931,7 +933,7 @@ class Supervisor:
                 claimed = True
                 session = None
                 try:
-                    if self.stopping:
+                    if not self.admission_allowed(pool):
                         raise ValueError("supervisor stopped during admission before runner publication")
                     if (
                         claim["job"]["kind"] not in self.registry.runners
@@ -1019,6 +1021,8 @@ class Supervisor:
                             "error": detail,
                         },
                     )
+                    if not self.admission_allowed(pool):
+                        return claimed
                     continue
                 self.running[name] = session
                 launch_monotonic_ns = time.monotonic_ns()
@@ -1040,6 +1044,12 @@ class Supervisor:
                 self.capacity.block(pool, "pool_full")
         self.capacity.publish()
         return claimed
+
+    def admission_allowed(self, pool):
+        if self.admission_run_end is not None and time.monotonic() >= self.admission_run_end:
+            self.stopping = True
+        return (not self.stopping and pool not in self.pauses()
+                and not (self.catalogue_pause_path is not None and self.catalogue_pause_path.is_file()))
 
     def shutdown(self, number, frame):
         self.stopping = True

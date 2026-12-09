@@ -63,6 +63,8 @@ def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory, 
                    "--", *command[3:], *recovery_args]
     log_path = directory / f"CatalogueChunk{chunk:06}.log"
     environment = {**os.environ}
+    if active.is_file() and read(active).get('supervisor_overlay'):
+        environment['KIT_SUPERVISOR_OVERLAY_CHUNK']=str(chunk)
     environment.pop(CHUNK_ENVIRONMENT, None)
     if case_limit is not None:
         gate = directory / f"CatalogueChunk{chunk:06}Cases.json"

@@ -19,12 +19,13 @@ from Supervisor import lock
 def exercise(work):
     work.mkdir(parents=True)
     native=work/'Native'
-    for path in (ROOT/'re/automation').rglob('*.py'):
-        if 'Acceptance' not in path.relative_to(ROOT).parts:
-            target=native/path.relative_to(ROOT)
-            target.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(path,target)
-    shutil.copytree(ROOT/'src',native/'src',ignore=shutil.ignore_patterns('__pycache__'))
+    for relative in git(ROOT,'ls-files','--','re/automation','src').splitlines():
+        path=Path(relative)
+        if path.parts[0]=='re' and (path.suffix!='.py' or {'Acceptance','Investigator'} & set(path.parts)):
+            continue
+        target=native/path
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(ROOT/path,target)
     script=native/'re/automation/InferenceGrid/RunFeatureCatalogue.py'
     script.parent.mkdir(parents=True,exist_ok=True)
     (script.parent/'CatalogueBatch.py').write_text('def RunSupervisor(*args,**kwargs):\n raise RuntimeError("original supervisor must be overlaid")\n')
@@ -62,7 +63,7 @@ else:
         entry.update(argv=[sys.executable,str(peer),'{session}'],initial_peak_memory_mib=64,max_memory_mib=1024)
     record(catalogue/'Runners.json',registry)
     record(catalogue/'AuthoringPlan.json',{'samples':{'s':{'application':'solidworks'}}})
-    jobs=[FixtureJob('recover-native','capture.fixture',lease_seconds=3,timeout_seconds=90,max_attempts=3,resources=['application:fixture'],options={'hold_seconds':1}),
+    jobs=[FixtureJob('recover-native','capture.fixture',lease_seconds=9,timeout_seconds=90,max_attempts=3,resources=['application:fixture'],options={'hold_seconds':1}),
           FixtureJob('pending-decoder','catalogue.decode',lease_seconds=30,timeout_seconds=90,max_attempts=1,options={'hold_seconds':1})]
     for job in jobs:job['tool_version']=revision
     host.SubmitJobs(jobs)
@@ -70,7 +71,7 @@ else:
         state.pool('native',['capture.fixture'])
         state.resource('application:fixture',available=True,capacity=1)
         first=state.claim('fixture:expired','native')
-    time.sleep(3.2)
+    time.sleep(9.2)
     with Ledger(host.StorePath) as state:state.refresh()
     arguments=['--catalogue','fixture','--author-samples']
     plan={'schema':1,'source_root':str(native),'source_revision':revision,'work_kind':'catalogue','chunk_seconds':3600,

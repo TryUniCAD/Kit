@@ -36,6 +36,7 @@ class GroupSession(Session):
             member.directory = self.directory / "jobs" / f"{index:02d}"
             member.stop_at = self.stop_at
             member.preparation_heartbeat = self.keep_leases
+            member.preparation_owner = self
             self.members.append(member)
 
     def keep_leases(self):

@@ -341,6 +341,8 @@ def RunSupervisor(
     CheckRunning=None,
     SupervisorRoot=None,
     OverlayAdmission=None,
+    OverlayChunk=None,
+    OverlayReady=False,
 ):
     AdviceArgs = Advice.arguments() if Advice else []
     MemoryArgs = [] if Reserve is None else ["--reserved-memory-mib", str(Reserve)]
@@ -369,16 +371,6 @@ def RunSupervisor(
                     *HandoffArgs,
                     *PauseArgs,
                 ]
-                if OverlayAdmission is not None:
-                    from Investigator.Storage import digest as OverlayDigest, record as OverlayRecord, now as OverlayNow
-                    import secrets
-                    OverlayRecord(Directory.parent / "ControllerAdmissions" / OverlayAdmission["admission_sha256"] /
-                                  ("SupervisorDispatch-" + secrets.token_hex(12) + ".json"), {
-                        "schema": 1, "at": OverlayNow(), "admission_sha256": OverlayAdmission["admission_sha256"],
-                        "supervisor_overlay": OverlayAdmission["supervisor_overlay"], "native_root": str(SourceRoot),
-                        "config": str(Reader.config), "config_sha256": OverlayDigest(Reader.config.read_bytes()),
-                        "registry_sha256": OverlayDigest(Path(read_record(Reader.config)["registry"]).read_bytes()),
-                        "command": Command, "original_reader_configuration": True})
                 if CheckRunning is not None:
                     from InferenceGrid.Authoring.WatchSupervisor import WatchSupervisor
 
@@ -398,6 +390,17 @@ def RunSupervisor(
                         timeout=MaxSeconds + AdviceSeconds + 90,
                         check=False,
                     )
+                if OverlayAdmission is not None:
+                    from hashlib import sha256 as OverlayHash
+                    import secrets
+                    write_private(Directory.parent / "ControllerAdmissions" / OverlayAdmission["admission_sha256"] /
+                                  ("SupervisorDispatch-" + secrets.token_hex(12) + ".json"), {
+                        "schema": 1, "admission_sha256": OverlayAdmission["admission_sha256"], "chunk": OverlayChunk,
+                        "supervisor_overlay": OverlayAdmission["supervisor_overlay"], "native_root": str(SourceRoot),
+                        "config": str(Reader.config), "config_sha256": OverlayHash(Reader.config.read_bytes()).hexdigest(),
+                        "registry_sha256": OverlayHash(Path(read_record(Reader.config)["registry"]).read_bytes()).hexdigest(),
+                        "command": Command, "original_reader_configuration": True,
+                        "native_resource_readmission": OverlayReady, "supervisor_returncode": Process.returncode})
         if Process.returncode:
             return {"stage": Stage, "exit_code": Process.returncode}
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as Error:

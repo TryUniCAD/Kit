@@ -76,7 +76,9 @@ class Session:
             if not target.exists():
                 if hasattr(self, "preparation_heartbeat"):
                     self.preparation_heartbeat()
-                self.supervisor.adapter.FetchInput(digest, target)
+                from LeaseServicing import service_call
+                service_call(self.supervisor,self.supervisor.adapter.FetchInput,digest,target,
+                             preparing=(getattr(self,'preparation_owner',self),))
             inputs[role] = {"binding": item["binding"], "sha256": digest, "path": f"inputs/{digest}"}
         write_private(self.directory / "job.json", {
             "session_version": 1, "session": self.name, "pool": self.pool, "job": self.spec,
@@ -88,6 +90,8 @@ class Session:
         })
 
     def start(self):
+        if self.stop_reason is not None or not self.supervisor.admission_allowed(self.pool) or time.time() >= self.stop_at:
+            raise OSError('runner admission cancelled before held process creation')
         argv = self.supervisor.registry.argv(self.spec["kind"], self.directory)
         work = str(self.directory / "work")
         environment = {name: os.environ[name] for name in ENVIRONMENT if name in os.environ}
@@ -122,6 +126,8 @@ class Session:
                     os.fsync(metadata)
                 finally:
                     os.close(metadata)
+            if self.stop_reason is not None or not self.supervisor.admission_allowed(self.pool) or time.time() >= self.stop_at:
+                raise OSError('runner admission cancelled before held process release')
             lease = self.supervisor.adapter.RenewGroup(self.claim_path) if hasattr(self, "members") else self.supervisor.adapter.RenewLease(self.claim_path)
             now = time.time()
             members = lease.get("members") if hasattr(self, "members") and isinstance(lease, dict) else [lease]
@@ -160,6 +166,8 @@ class Session:
         if self.stop_reason is not None:
             return
         self.stop_reason = reason
+        if self.pid is None:
+            return
         signal_group(self.pid, signal.SIGTERM)
         self.kill_at = now + max(0.1, min(self.supervisor.grace, self.deadline - now - 1))
 
