@@ -45,8 +45,14 @@ Only the sanitized payload enters model context. Keys, paths, raw listings and p
 Twelve local process scenarios passed against the adapter protocol fixture and real Git remotes during implementation.
 They cover isolated execution, forged receipts, artifact tampering, invalid queries, stale pins and preserved evidence after follow-up.
 Publication checks reject unpublished and changed remote controller branches while accepting the exact published integration branch.
-The same process coverage runs through the existing research test suite and merge-queue planning path.
-Real target-bound host verification and revision-bound suite evidence are recorded separately before publication.
+The existing research suite passed seventeen CLI scenarios and twelve loader/Git protocol scenarios at `be866f686803eb19511ae4da044e1b4df9c49570`.
+Its two pytest processes completed in 192.93 seconds.
+This coverage uses the existing merge-queue planning and execution path.
+
+A real model selected `loader_query` with `read-class` for the signed registered build 34.4.1.1011 archive module.
+The host authenticated its receipt and retained artifacts before returning one match and explicit residual unknowns.
+That verification stopped after two decisions. The shared pipeline ledger retained all 145 cumulative charges.
+The [source-bound evidence](../../../../re/automation/Acceptance/InvestigatorLoader/Evidence.json) separates the earlier build-33 capability demonstration from current-target verification.
 
 ## Limits
 

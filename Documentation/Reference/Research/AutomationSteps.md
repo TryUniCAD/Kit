@@ -10,6 +10,9 @@ Exit: source-bound host and CLI process checks, a verified real loader query and
 Current-head CI and configured approval remain separate delivery requirements.
 Field tracing, decoder rules, native acceptance and portable conversion remain unestablished.
 The [change entry](../../Changes/Research/Investigator/AuthenticatedLoaderQueries.md) records configuration and measured limits.
+Checking: all twenty-nine process scenarios passed at `be866f686803eb19511ae4da044e1b4df9c49570`.
+An actual model-selected current-build loader query passed independent host authentication, preserving all 145 pipeline charges.
+Current-head CI, configured approval and separate field-tracing work remain unfinished.
 
 ## A08-ResearchInvestigator
 

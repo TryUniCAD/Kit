@@ -1,5 +1,24 @@
 # Run deterministic research with Kit
 
+## Bind local loader queries to an investigator
+
+Prepare the separate local loader capability and keep its binding, key and raw artifacts outside Git checkouts.
+Choose the module from the intended capture application's registered release and verify its signing identity and digest.
+Add the private `loader` descriptor to the investigator profile: `root`, `revision`, `binding`, and `binding_sha256`.
+Use the prepared research environment with its locked numerical dependency group and Windows supervision extra.
+Catalogue-backed startup rejects missing numerical support before changing campaign state or reserving an AI call.
+
+For initial loader admission on an existing campaign, use a checked controller upgrade with `--upgrade-from` and `--admit-loader`.
+The admission value is the canonical SHA-256 digest of the complete descriptor, using `Investigator.Storage.digest`.
+Preserve the campaign directory, native executor, evidence descriptors, objective, authorization and shared model ledger.
+The CLI rejects invalid or unapproved admission while preserving the previous manifest, status and charges.
+Checked upgrades carry recent sanitized research history; current runtime facts override obsolete availability statements.
+
+The model's `loader_query` argument is a fixed query enum.
+The trusted host independently authenticates the result and hashes retained raw and snapshot artifacts before returning a public payload.
+The current query surface supplies static inventory facts. Field tracing, decoder qualification and native acceptance remain separate.
+See [configuration and measured evidence](../Changes/Research/Investigator/AuthenticatedLoaderQueries.md).
+
 For native reader failures during capture-priority operation, opt in to `--tooling-repair`.
 See [native report recovery](../Changes/Research/Readers/Catalogue/NativeReportRecovery.md) for source sharing, isolated verification, retained replay and cumulative call limits.
 

@@ -424,6 +424,6 @@
 <text x="16" y="4902" fill="#66615b" font-size="10">checking · Codex local loader implementation child</text>
 <rect x="610.0" y="4877" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-LocalLoaderEvidence: Real pinned loader queries and retained private snapshot/project; source-bound process evidence; independent P1/P2 check and normal scoped PR</title></rect>
 <text x="16" y="4924">A08-InvestigatorLoader · Authenticated investigator loader query integration</text>
-<text x="16" y="4938" fill="#66615b" font-size="10">active · Codex /root</text>
+<text x="16" y="4938" fill="#66615b" font-size="10">checking · Codex /root</text>
 <rect x="1030.0" y="4913" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-InvestigatorLoader: Revision-bound host and CLI process evidence, independently authenticated real loader query and actual model-selected tool; current-head CI and configured approval</title></rect>
 </g></svg>

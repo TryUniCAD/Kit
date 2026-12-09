@@ -2868,7 +2868,7 @@
     {
       "Id": "A08-InvestigatorLoader",
       "Name": "Authenticated investigator loader query integration",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "Codex /root",
       "Agent": "T3 Code Codex /root",
       "Runner": "OpenAI",
@@ -2878,7 +2878,9 @@
       "Branch": "codex/investigator-loader-integration",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/543",
       "Exit": "Revision-bound host and CLI process evidence, independently authenticated real loader query and actual model-selected tool; current-head CI and configured approval",
-      "Blocker": "Existing27 process scenarios passed; runtime preflight and cross-upgrade history are being verified after a lightweight environment omitted NumPy; bounded field tracing and CAD acceptance remain unestablished"
+      "Blocker": "29process scenarios and actual model-selected current34 loader query verified; current-head configured approval CI external code-owner gate and queue acceptance missing; field tracing and CAD acceptance unfinished",
+      "VerificationRevision": "be866f686803eb19511ae4da044e1b4df9c49570",
+      "Evidence": "re/automation/Acceptance/InvestigatorLoader/Evidence.json"
     }
   ],
   "Dependencies": {
