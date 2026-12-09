@@ -16,6 +16,15 @@ class Verification:
         self.sources, self.evidence, self.image, self.stop = sources, evidence, image, stop
         self.verified = {}
 
+    def cohorts(self, gap_id):
+        if gap_id not in self.evidence.groups:
+            raise ValueError("inspect the selected failure before qualification")
+        key = self.evidence.groups[gap_id][0]
+        groups = [value for _, value in sorted(self.evidence.groups.items()) if value[0] == key]
+        binding = digest([[entry["identity"] for entry in self.evidence.catalogues],
+                          [[item[0], item[1], item[2], str(item[3])] for item in groups]])
+        return groups, binding
+
     def verify(self, gap_id):
         if gap_id not in self.evidence.groups:
             raise ValueError("inspect the selected failure before qualification")
@@ -23,7 +32,7 @@ class Verification:
                    if path.startswith("src/convert/adapters/solidworks/")}
         if not sources:
             raise ValueError("qualification needs a staged decoder change")
-        key, group, cases, store = self.evidence.groups[gap_id]
+        groups, evidence_binding = self.cohorts(gap_id)
         image, error = qualification_image(self.root, self.base, self.image, self.directory)
         if error:
             return {"status": "capability_unavailable", "capability": error["status"]}
@@ -40,11 +49,19 @@ class Verification:
             record(self.directory / "DonorScan.json", {"exit_code": scan.returncode, "source_sha256": digest(sources)})
             if scan.returncode:
                 return {"status": "donor_scan_rejected", "native_acceptance": "not_established"}
-        seal = digest([gap_id, sources, image, self.base])
-        result = verify_group(key, group, cases, store, sources, image, self.base, self.stop)
+        seal = digest([gap_id, sources, image, self.base, evidence_binding])
+        outcomes = [verify_group(key, group, cases, store, sources, image, self.base, self.stop)
+                    for key, group, cases, store in groups]
+        complete = all(value["coverage_complete"] for value in outcomes)
+        status = ("refuted" if any(value["status"] == "refuted" for value in outcomes) else
+                  "offline_candidate" if complete and all(value["status"] == "offline_candidate" for value in outcomes)
+                  else "needs_evidence")
+        result = {"status": status, "cohorts": outcomes, "coverage_complete": complete,
+                  "archives": [row for value in outcomes for row in value["archives"]],
+                  "evidence_sha256": evidence_binding}
         record(self.directory / "Verification" / (seal + ".json"), result)
         if result["status"] == "offline_candidate" and result["coverage_complete"]:
-            self.verified[gap_id] = {"seal": seal, "source_sha256": digest(sources)}
+            self.verified[gap_id] = {"seal": seal, "source_sha256": digest(sources), "evidence_sha256": evidence_binding}
             record(self.directory / "Verified.json", self.verified)
         return {"status": result["status"], "verification_id": seal,
                 "archives_checked": len(result.get("archives", [])),
@@ -60,6 +77,8 @@ class Verification:
                    if path.startswith("src/convert/adapters/solidworks/")}
         if gap_id not in self.verified or self.verified[gap_id]["source_sha256"] != digest(sources):
             raise ValueError("publishing needs current successful isolated decoder verification")
+        if self.verified[gap_id]["evidence_sha256"] != self.cohorts(gap_id)[1]:
+            raise ValueError("new evidence requires fresh independent qualification")
         notes = [path for path in self.sources.edits if path.startswith("Documentation/Changes/")]
         if not notes:
             raise ValueError("repair PR requires a maintained change entry")

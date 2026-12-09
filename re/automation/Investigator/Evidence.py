@@ -29,7 +29,7 @@ class Evidence:
             plan = json.loads(pinned_file(plan_path, descriptor["plan_sha256"]))
             if report["plan_sha256"] != plan["inputs_sha256"]:
                 raise ValueError("capture result and authoring plan pins disagree")
-            entry = {"report": report, "store": Path(descriptor["store"]), "plan": plan}
+            entry = {"report": report, "store": Path(descriptor["store"]), "plan": plan, "identity": descriptor["sha256"]}
             self.catalogues.append(entry)
             for identity, sample in report["samples"].items():
                 selection = plan["samples"].get(identity)
@@ -59,7 +59,7 @@ class Evidence:
                         if key in identities}}
             groups, cases = collect(selected, entry["store"], self.directory / "Grouping" / digest([feature, sorted(identities)]))
             for key, group in groups.items():
-                handle = "gap-" + key[:16]
+                handle = "gap-" + digest([entry["identity"], key])[:16]
                 self.groups[handle] = (key, group, cases, entry["store"])
                 all_groups[handle] = public_finding(group["rule"], group["cases"])
         record(self.directory / "FailureIndex.json", {key: {"key": value[0], "group": value[1],
@@ -168,7 +168,7 @@ class Evidence:
         path = directory / "CatalogueResult.json"
         raw = path.read_bytes()
         plan_bytes = (directory / "AuthoringPlan.json").read_bytes()
-        entry = {"report": json.loads(raw), "store": directory / "Store", "plan": json.loads(plan_bytes)}
+        entry = {"report": json.loads(raw), "store": directory / "Store", "plan": json.loads(plan_bytes), "identity": sha256(raw)}
         if entry["report"]["plan_sha256"] != entry["plan"]["inputs_sha256"]:
             raise ValueError("fresh capture plan differs from its result pin")
         self.catalogues.append(entry)
