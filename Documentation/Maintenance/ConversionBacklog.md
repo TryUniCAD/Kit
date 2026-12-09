@@ -677,6 +677,15 @@ Keep remaining gaps, parked tasks and limitations visible.
 
 ## Immediate handoff
 
+`A08c-SketchCreationOrder` is active under the
+[owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+The Codex implementation worker owns [PR #549](https://github.com/TryUniCAD/Kit/pull/549) from `codex/sketch-creation-order-controls`.
+It depends on PR #547 at `fe1ac390845b1b192a026cd4dcf6b73e62f410e2`.
+Scope is independent creation-order authoring controls only.
+Parent owns native dispatch and the existing In Progress project child.
+Compile/process evidence and configured approval gate delivery.
+Native qualification, archive bijection and B02–B05 remain unfinished.
+
 `A06g-BulkDecodedComparison` delivered the standalone command in [PR #273](https://github.com/TryUniCAD/Kit/pull/273), merged as `12b98c78`.
 It depends on the existing semantic comparator and codec and reads decoded JSON without running either decoder.
 The [owning register](../Reference/Research/AutomationSteps.md#a06g-bulkdecodedcomparison-standalone-bulk-command) links the final process evidence and queue acceptance.

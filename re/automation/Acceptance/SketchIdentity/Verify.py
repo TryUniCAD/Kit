@@ -5,6 +5,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from Records import read_record
+from Acceptance.SketchIdentity.CreationOrder.VerifyPair import verify_pair
 
 
 def check_inventory(identity):
@@ -82,9 +83,13 @@ def verify(output, manifest):
     if before["volume_mm3"] <= 0 or len(before["center_of_mass_mm"]) != 3:
         raise ValueError("identity controls are not quantitative")
     request = read_record(manifest)
-    samples = request["samples"]
-    if request.get("role") != "discovery" or not 1 <= len(samples) <= 2 or any(sample["role"] != "discovery" or sample["recipe"] not in {"P01", "P03", "P04"} for sample in samples):
-        raise ValueError("identity manifest exceeds discovery admission")
+    authoring = request.get("schema") == "kit-sketch-creation-order-request/1"
+    if authoring:
+        samples = verify_pair(output, request, report["results"])
+    else:
+        samples = request["samples"]
+        if request.get("role") != "discovery" or not 1 <= len(samples) <= 2 or any(sample["role"] != "discovery" or sample["recipe"] not in {"P01", "P03", "P04"} for sample in samples):
+            raise ValueError("identity manifest exceeds discovery admission")
     if [row["source_sha256"] for row in report["results"]] != [row["sha256"] for row in samples]:
         raise ValueError("identity sample roster differs")
     for sample, result in zip(samples, report["results"], strict=True):

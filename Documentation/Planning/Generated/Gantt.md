@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  A08c-SketchCreationOrder["A08c-SketchCreationOrder: Independent sketch creation-order authoring controls"]
+  A08c-SketchIdentityInventory --> A08c-SketchCreationOrder
   A08c-SketchIdentityInventory["A08c-SketchIdentityInventory: Retained discovery native sketch identity inventory"]
   A08 --> A08c-SketchIdentityInventory
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]

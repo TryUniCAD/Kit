@@ -2,6 +2,22 @@
 
 ## Status and ownership
 
+Task `A08c-SketchCreationOrder` is active and natively unqualified.
+The Codex implementation worker owns `codex/sketch-creation-order-controls`.
+Parent retains the native oracle and project In Progress state.
+Scope is a separately registered pair of independently API-authored P03 line-loop parts.
+Their intended geometry, dimensions and explicit relations match while line creation order changes.
+Optional reversal is a declared additional factor.
+Dependency is PR #547 at `fe1ac390845b1b192a026cd4dcf6b73e62f410e2`.
+Delivery is the separate normal [PR #549](https://github.com/TryUniCAD/Kit/pull/549).
+Exit requires source pins, compile/process evidence, P1/P2 inspection and current-head CI and configured approval.
+Parent-only native dispatch, archive binding and all broader identity controls remain separate.
+See the [registration](../../../re/automation/Acceptance/SketchIdentity/CreationOrder/Registration.json),
+[operator guide](../../../re/automation/Acceptance/SketchIdentity/CreationOrder/README.md) and
+[change entry](../../Changes/Research/Readers/Sketch/SketchCreationOrderControls.md).
+No original campaign, ledger charge or exhausted OwnerTrace attempt changes.
+Remote project synchronization remains parent-owned and is not claimed by this implementation worker.
+
 Task `A08c-SketchIdentityInventory` is active and unqualified, owned by the Codex
 implementation worker on `codex/sketch-identity-executable`; parent owns the native
 oracle. Scope: retained discovery native identity inventory through the existing

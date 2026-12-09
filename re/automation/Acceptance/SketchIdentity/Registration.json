@@ -17,7 +17,7 @@
   "recipe_vocabulary": ["P01", "P03", "P04"],
   "supported": ["read-only retained discovery parts", "native point and segment ID pairs scoped by sketch and entity domain", "line endpoint membership", "relation operand API membership", "contour segment membership", "region edge references", "extrusion selected contour or region references", "feature parent references", "parameter native names and roles"],
   "deferred": {
-    "creation_order_permutations": "requires a separately registered authoring recipe",
+    "creation_order_permutations": "CreationOrder/Registration.json registers an unqualified independent API authoring pair; parent-only source admission and dispatch pending",
     "shared_endpoints": "inventory records actual memberships; authoring control not admitted",
     "distinct_coincident_entities": "no coordinate-based identity; authoring control not admitted",
     "origin": "no archive-origin correspondence established",
