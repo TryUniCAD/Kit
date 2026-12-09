@@ -77,3 +77,5 @@ This controller repair changes no SDK or native semantics and establishes no CAD
 Current-head CI, configured approval and merge-group acceptance remain separate gates.
 
 Independent P1/P2 review found two restoration gaps. Restored action fingerprints now use the effective catalogue count after owned native evidence imports, matching live execution. Unchanged native capability inputs and source retain their failure/repetition evidence. A restored failure streak stops before another provider reservation; a demonstrated host/configuration/source change invalidates that capability history. New real CLI regressions use authenticated capture artifacts and preseeded decisions, with no native or model calls.
+
+Full-candidate regression also exposed global sparse exclusions matching capitalized Data and Corpus documentation on Windows. Exclusions now target known research artifact roots; required SDK and documentation files remain materialized and checked. Failed setup artifacts were retained before a fresh regression output was selected.

@@ -39,7 +39,7 @@ class Sources:
             git(root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), revision)
             git(self.workspace, "sparse-checkout", "set", "--no-cone", "/src/", "/Cli/", "/Documentation/",
                 "/re/automation/", "/re/Playbook/", "/.agents/", "/AGENTS.md", "/re/solidworks/**/*.md", "/re/solidworks/**/*.py",
-                *["!/**/" + part + "/" for part in sorted(DENIED_PARTS)])
+                "!/re/automation/Acceptance/", "!/re/automation/NativeAttempts/")
             git(self.workspace, "checkout")
             self.check_materialized()
             record(directory / "Checkout.json", {"revision": revision, "branch": self.branch,

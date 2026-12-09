@@ -45,6 +45,10 @@ def exercise(root, work):
     catalogue = Path("re/solidworks/PlannerCatalog/Sources/FeaturePlan.json")
     (fixture / catalogue).parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / catalogue, fixture / catalogue)
+    for relative in ("Documentation/Reference/Data/Geometry.md", "Documentation/Gotchas/Fusion/Corpus/Scope.md"):
+        document = fixture / relative
+        document.parent.mkdir(parents=True, exist_ok=True)
+        document.write_text("required source documentation\n")
     source_path = "src/convert/adapters/solidworks/LifecycleFixture.py"
     source = fixture / source_path
     source.parent.mkdir(parents=True, exist_ok=True)
@@ -151,6 +155,8 @@ def exercise(root, work):
     workspace = directory / read(directory / "Manifest.json")["sources_relative"] / "Worktree"
     if (workspace / "re/automation/Acceptance").exists() or asset not in command(["git", "ls-tree", "-r", "--name-only", "HEAD"], workspace):
         raise RuntimeError("checkout exclusions changed required source identity or materialized denied assets")
+    if not (workspace / "Documentation/Reference/Data/Geometry.md").is_file() or not (workspace / "Documentation/Gotchas/Fusion/Corpus/Scope.md").is_file():
+        raise RuntimeError("global sparse exclusions removed required documentation")
     scope = read(directory / "Manifest.json")["configuration_sha256"]
     folder = shared / "Investigator" / scope / "Decision000001"
     record(folder / "Request.json", {"charge": 61})
