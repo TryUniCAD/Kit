@@ -118,7 +118,7 @@
 <text x="16" y="1230" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="610.0" y="1205" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-NeutralDraft: Source-bound recovery plus current CI/review; portable acceptance remains open</title></rect>
 <text x="16" y="1252">A08c-NativeSketchOwnerScope · Direct native sketch owner-feature metadata</text>
-<text x="16" y="1266" fill="#66615b" font-size="10">active · Stephen316</text>
+<text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="820.0" y="1241" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-NativeSketchOwnerScope: Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned</title></rect>
 <text x="16" y="1288">A08c-SketchCreationOrder · Independent sketch creation-order authoring cont…</text>
 <text x="16" y="1302" fill="#66615b" font-size="10">active · Stephen316</text>

@@ -2,11 +2,11 @@
 
 ## Status and ownership
 
-Task `A08c-NativeSketchOwnerScope` is active, owned by the Codex implementation worker
+Task `A08c-NativeSketchOwnerScope` is checking, owned by the Codex implementation worker
 on `codex/native-sketch-owner-scope`. Scope is direct native sketch owner-feature
 metadata and offline protocol validation. Dependency is PR #549 at
 `bc9eec2be1b45c5c8e16e6fc442034bb62e1c7e6`; its experiment and strict refusals remain intact.
-Delivery is a separate normal PR, pending publication. Exit requires exact installed
+Delivery is the separate normal [PR #551](https://github.com/TryUniCAD/Kit/pull/551). Exit requires exact installed
 interop compilation, shared-suite process coverage, final source pins and requested
 configured review. Parent alone owns native dispatch and project synchronization.
 No capture, model, analyzer or campaign ledger action is authorized for this child.

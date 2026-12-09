@@ -10,7 +10,7 @@
       "Stages": {
         "semantics": {
           "Status": "active",
-          "Evidence": "re/automation/Acceptance/SketchIdentity/OwnerScope.md",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/551",
           "Revision": ""
         }
       }
@@ -1086,7 +1086,7 @@
     {
       "Id": "A08c-NativeSketchOwnerScope",
       "Name": "Direct native sketch owner-feature metadata",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "Stephen316",
       "Agent": "Codex implementation worker",
       "Runner": "T3 Code local implementation; parent owns native dispatch",
@@ -1094,7 +1094,7 @@
       "Dependencies": ["A08c-SketchCreationOrder"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/native-sketch-owner-scope",
-      "DeliveryPR": "",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/551",
       "Exit": "Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned",
       "Blocker": "Hosted CI and actual configured approval unavailable; parent native admission and project synchronization pending"
     },
