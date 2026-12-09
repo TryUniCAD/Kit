@@ -9,6 +9,7 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
 
 from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
 from CaptureTools.Catalogue.SolidWorks.VerifySolid import VerifySolid
+from Artifacts import Artifacts
 from FailureRecovery import Commands
 from FailureRecovery.Fingerprints import SourceFingerprint
 from FailureRecovery.Store import RecoveryStore
@@ -81,32 +82,44 @@ def queue(store, cluster, original, marker):
     from Controller import main
 
     prepare = Commands.PrepareCaptureSeal
+    verify = Artifacts.verify
+    with RecoveryStore(store) as recovery:
+        occurrence = recovery.db.execute("SELECT artifact FROM failure_occurrences WHERE cluster=?", (cluster,)).fetchone()[0]
+
+    def held_verify(objects, pin):
+        if pin == occurrence:
+            marker.with_name(marker.name + "Occurrence").touch()
+            wait(marker.parent / "CacheWriteOccurrence")
+        return verify(objects, pin)
 
     def held_prepare(*args):
         prepared = prepare(*args)
         marker.touch()
-        wait(marker.parent / "CacheWriteFinished")
+        wait(marker.parent / "CacheWriteSeal")
         return prepared
 
     Commands.PrepareCaptureSeal = held_prepare
+    Artifacts.verify = held_verify
     sys.argv = ["Controller.py", "--store", str(store), "failure-replay", "--cluster", cluster, "--job", original]
     return main()
 
 
-def cache(store, work):
+def cache(store, work, phase):
     with RecoveryStore(store) as recovery:
         key = digest("fixture cache key")
         first = recovery.put(key, "public_decode_document", "fixture", "fixture",
                              {"payload": {"status": "observed"}})
         assert recovery.get(key) == first
-    (work / "CacheWriteFinished").touch()
+    (work / ("CacheWrite" + phase)).touch()
 
 
-def recover_failed(store, cluster, original, baseline_job):
+def recover_failed(store, cluster, original, baseline_job, proof):
     with Ledger(store) as ledger:
         definition = json.loads(ledger.db.execute("SELECT definition FROM jobs WHERE id=?", (original,)).fetchone()[0])
         seal = ledger.db.execute("SELECT seal FROM failure_replay_jobs WHERE job=?", (baseline_job,)).fetchone()[0]
-        old_revision = "b" * 64
+        document = SourceFingerprint(ROOT, "public_decode_document")
+        prior_source = SourceFingerprint(ROOT, "research_evidence")
+        old_revision = digest([document, {**prior_source, "fixture": "historical lock-failing candidate"}])
         prior = digest([cluster, definition["inputs"]["bundle"], old_revision])
         job = "failure-replay:" + prior
         ledger.submit({**definition, "id": job, "tool_version": "failure-replay:" + old_revision, "max_attempts": 1})
@@ -123,10 +136,28 @@ def recover_failed(store, cluster, original, baseline_job):
         ledger.finish(job, claim["lease_token"], "retry", None, "fixture write lock",
                       result_record={"stderr_tail": "FailureRecovery/Store.py\nsqlite3.OperationalError: database is locked"})
         failed = ledger.status(job)["jobs"][0]
+        alternate = "fixture:alternate"
+        changed = "fixture:changed"
+        ledger.submit({**definition, "id": alternate})
+        ledger.submit({**definition, "id": changed, "options": {"unapproved": True}})
     assert failed["state"] == "failed"
+    with RecoveryStore(store) as recovery:
+        signature = json.loads(recovery.db.execute("SELECT signature FROM failure_clusters WHERE cluster=?", (cluster,)).fetchone()[0])
+        recovery.occurrence(signature, {"job": alternate}, b"alternate occurrence", {}, 0)
+        recovery.occurrence(signature, {"job": changed}, b"changed occurrence", {}, 0)
+    authority = proof.with_name("RetryAuthority.json")
+    write_private(authority, {"schema": 1, "scope": "failure_replay_write_lock", "store": str(store),
+                              "cluster": cluster, "failed_receipt": failed["receipt"], "fixes": Commands.FixPins(ROOT),
+                              "proof": {"path": str(proof), "sha256": pin(proof)}})
     command = [sys.executable, "-B", str(ROOT / "re/automation/Controller.py"), "--store", str(store),
-               "failure-replay", "--cluster", cluster, "--job", original, "--retry-receipt", failed["receipt"]]
-    first, repeated = (json.loads(subprocess.check_output(command, timeout=30))["batches"][0] for _ in range(2))
+               "failure-replay", "--cluster", cluster, "--retry-receipt", failed["receipt"]]
+    authorized = [*command, "--retry-authority", str(authority), "--retry-authority-sha256", pin(authority)]
+    denied = subprocess.run([*command, "--job", original], capture_output=True, timeout=30)
+    assert denied.returncode != 0 and b"operator authority pin" in denied.stderr
+    first, repeated = (json.loads(subprocess.check_output([*authorized, "--job", target], timeout=30))["batches"][0]
+                       for target in (original, alternate))
+    changed_result = subprocess.run([*authorized, "--job", changed], capture_output=True, timeout=30)
+    assert changed_result.returncode != 0 and b"failed replay does not bind" in changed_result.stderr
     assert first["recovered_failed_receipt"] == failed["receipt"] and first["seal"] == seal
     assert repeated["deduplicated"] and first["jobs"] == repeated["jobs"] and first["jobs"][0] != job
     with Ledger(store) as ledger:
@@ -145,8 +176,11 @@ def exercise(work):
             peers.append(subprocess.Popen([*argv, "queue", str(store), cluster, original, str(marker)],
                                           stdout=subprocess.PIPE, stderr=subprocess.PIPE))
         for index in range(2):
+            wait(work / f"ReplayPrepared{index}Occurrence")
+        subprocess.run([*argv, "cache", str(store), str(work), "Occurrence"], check=True, timeout=12)
+        for index in range(2):
             wait(work / f"ReplayPrepared{index}")
-        subprocess.run([*argv, "cache", str(store), str(work)], check=True, timeout=12)
+        subprocess.run([*argv, "cache", str(store), str(work), "Seal"], check=True, timeout=12)
         receipts = []
         for peer in peers:
             stdout, stderr = peer.communicate(timeout=30)
@@ -165,10 +199,14 @@ def exercise(work):
         assert ledger.db.execute("SELECT COUNT(*) FROM native_capture_seals").fetchone()[0] == 1
         assert ledger.db.execute("SELECT COUNT(*) FROM failure_cache").fetchone()[0] == 1
         assert ledger.status(batches[0]["jobs"][0])["jobs"][0]["state"] == "queued"
-    recover_failed(store, cluster, original, batches[0]["jobs"][0])
-    write_private(work / "Proof.json", {"status": "passed", "concurrent_replay_processes": 2,
+    proof = work / "LockBoundaryProof.json"
+    proof_data = {"status": "passed", "concurrent_replay_processes": 2, "fixes": Commands.FixPins(ROOT),
+                  "cache_write_while_occurrence_verification_waited": True,
                   "cache_write_while_sealed_admissions_waited": True,
-                  "original_concurrent_replay_jobs": 1, "native_seals": 1, "native_cad_launches": 0,
+                  "original_concurrent_replay_jobs": 1, "native_seals": 1, "native_cad_launches": 0}
+    write_private(proof, proof_data)
+    recover_failed(store, cluster, original, batches[0]["jobs"][0], proof)
+    write_private(work / "Proof.json", {**proof_data,
                   "failed_receipt_preserved_and_additive_retry_deduplicated": True})
 
 
@@ -176,6 +214,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "queue":
         raise SystemExit(queue(Path(sys.argv[2]), sys.argv[3], sys.argv[4], Path(sys.argv[5])))
     if sys.argv[1] == "cache":
-        cache(Path(sys.argv[2]), Path(sys.argv[3]))
+        cache(Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4])
     else:
         exercise(Path(sys.argv[1]))

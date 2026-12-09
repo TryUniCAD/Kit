@@ -1,13 +1,18 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 import json
+from hashlib import sha256
 from pathlib import Path
 from time import time
 
 from FailureRecovery.CaptureSeal import PrepareCaptureSeal, PublishCaptureSeal
 from FailureRecovery.Fingerprints import SourceFingerprint
 from FailureRecovery.Store import RecoveryStore
+from InferenceInputs import checksum, parse_metadata, read_file
 from Records import canonical, digest, read_record
+
+
+FIX_PATHS = ("re/automation/FailureRecovery/Commands.py", "re/automation/FailureRecovery/CaptureSeal.py")
 
 
 def AddCommands(commands):
@@ -16,6 +21,8 @@ def AddCommands(commands):
     replay.add_argument("--job")
     replay.add_argument("--cluster", required=True)
     replay.add_argument("--retry-receipt")
+    replay.add_argument("--retry-authority", type=Path)
+    replay.add_argument("--retry-authority-sha256")
     handled = commands.add_parser("failure-handled")
     handled.add_argument("--cluster", required=True)
 
@@ -52,6 +59,14 @@ def Dispatch(ledger, args):
             "state": "handled",
             "acceptance": "unchanged_unresolved",
         }
+    ledger.db.execute("COMMIT")
+    try:
+        return ReplaySelection(ledger, args)
+    finally:
+        ledger.db.execute("BEGIN")
+
+
+def ReplaySelection(ledger, args):
     cluster = ledger.db.execute(
         "SELECT * FROM failure_clusters WHERE cluster=?", (args.cluster,)
     ).fetchone()
@@ -83,17 +98,20 @@ def Dispatch(ledger, args):
         job = json.loads(row["definition"])
         selected.setdefault(canonical(job["inputs"]["bundle"]), job)
     retry = getattr(args, "retry_receipt", None)
+    authority_path = getattr(args, "retry_authority", None)
+    authority_pin = getattr(args, "retry_authority_sha256", None)
     if retry is not None and args.job is None:
         raise ValueError("a failed replay receipt requires the exact original decode job")
-    ledger.db.execute("COMMIT")
-    try:
-        results = [
-            QueueOne(ledger.objects.root, args.cluster, json.loads(cluster["signature"]), job,
-                     owner=getattr(args, "owner", None), retry_receipt=retry)
-            for job in selected.values()
-        ]
-    finally:
-        ledger.db.execute("BEGIN")
+    if any(item is None for item in (retry, authority_path, authority_pin)) and any(
+        item is not None for item in (retry, authority_path, authority_pin)
+    ):
+        raise ValueError("lock recovery requires the failed receipt and exact operator authority pin")
+    authority = (authority_path, authority_pin) if retry is not None else None
+    results = [
+        QueueOne(ledger.objects.root, args.cluster, json.loads(cluster["signature"]), job,
+                 owner=getattr(args, "owner", None), retry_receipt=retry, retry_authority=authority)
+        for job in selected.values()
+    ]
     return {
         "cluster": args.cluster,
         "batches": results,
@@ -111,15 +129,49 @@ def PriorReplay(db, request):
     return None
 
 
-def QueueOne(store, cluster, signature, original, *, owner=None, retry_receipt=None):
+def FixPins(root):
+    return {name: sha256((root / name).read_bytes()).hexdigest() for name in FIX_PATHS}
+
+
+def BoundAuthority(root, store, cluster, receipt, binding):
+    path, pin = binding
+    raw = read_file(Path(path), 1024 * 1024)
+    if sha256(raw).hexdigest() != checksum(pin):
+        raise ValueError("lock recovery authority bytes changed")
+    value = parse_metadata(raw)
+    if set(value) != {"schema", "scope", "store", "cluster", "failed_receipt", "fixes", "proof"}:
+        raise ValueError("invalid lock recovery authority")
+    fixes = FixPins(root)
+    if (value["schema"], value["scope"], value["store"], value["cluster"], value["failed_receipt"], value["fixes"]) != (
+        1, "failure_replay_write_lock", str(Path(store).resolve(strict=True)), cluster, receipt, fixes
+    ):
+        raise ValueError("lock recovery authority differs from the original failure or current fixes")
+    proof = value["proof"]
+    if set(proof) != {"path", "sha256"}:
+        raise ValueError("lock recovery identity requires exact process proof")
+    proof_raw = read_file(Path(proof["path"]), 1024 * 1024)
+    if sha256(proof_raw).hexdigest() != checksum(proof["sha256"]):
+        raise ValueError("lock recovery process proof changed")
+    result = parse_metadata(proof_raw)
+    if (result.get("status") != "passed" or result.get("cache_write_while_sealed_admissions_waited") is not True
+            or result.get("cache_write_while_occurrence_verification_waited") is not True
+            or result.get("fixes") != fixes):
+        raise ValueError("lock recovery requires passing process proof for these exact fixes")
+    return {"authority_sha256": pin, "proof_sha256": proof["sha256"], "fixes": fixes}
+
+
+def QueueOne(store, cluster, signature, original, *, owner=None, retry_receipt=None, retry_authority=None):
     from Ledger import Ledger
     from RecoveryFence import check_owner
 
     root = Path(__file__).resolve().parents[3]
+    if (retry_receipt is None) != (retry_authority is None):
+        raise ValueError("failed replay recovery requires explicit pinned authority")
+    approval = BoundAuthority(root, store, cluster, checksum(retry_receipt), retry_authority) if retry_receipt else None
     document = SourceFingerprint(root, "public_decode_document")
     revision = digest([document, SourceFingerprint(root, "research_evidence")])
     request = digest([cluster, original["inputs"]["bundle"], revision] if retry_receipt is None
-                     else ["replay_lock_recovery", cluster, original["id"], retry_receipt])
+                     else ["replay_lock_recovery", cluster, retry_receipt])
     current = (
         revision
         if signature["stage"] == "research_evidence"
@@ -135,10 +187,10 @@ def QueueOne(store, cluster, signature, original, *, owner=None, retry_receipt=N
     with RecoveryStore(store) as reader:
         if owner is not None:
             check_owner(reader.db, owner)
+        prior = FailedLockReplay(reader, cluster, original, retry_receipt, revision) if retry_receipt else None
         previous = PriorReplay(reader.db, request)
         if previous is not None:
             return previous
-        prior = FailedLockReplay(reader, cluster, original, retry_receipt, revision) if retry_receipt else None
         seal, evidence = PrepareCaptureSeal(reader, root, original)
         if prior is not None and seal != prior["seal"]:
             raise ValueError("recovery requires the failed replay's exact native capture seal")
@@ -151,9 +203,6 @@ def QueueOne(store, cluster, signature, original, *, owner=None, retry_receipt=N
     with Ledger(store) as ledger:
         if owner is not None:
             check_owner(ledger.db, owner)
-        previous = PriorReplay(ledger.db, request)
-        if previous is not None:
-            return previous
         saved = ledger.db.execute("SELECT definition FROM jobs WHERE id=?", (original["id"],)).fetchone()
         if saved is None or json.loads(saved["definition"]) != original:
             raise ValueError("original decode job changed before replay admission")
@@ -161,6 +210,9 @@ def QueueOne(store, cluster, signature, original, *, owner=None, retry_receipt=N
             failed = ledger.db.execute("SELECT state,receipt,result FROM jobs WHERE id=?", (prior["id"],)).fetchone()
             if failed is None or tuple(failed) != ("failed", retry_receipt, prior["result"]):
                 raise ValueError("failed replay receipt changed before recovery admission")
+        previous = PriorReplay(ledger.db, request)
+        if previous is not None:
+            return previous
         PublishCaptureSeal(ledger, seal, evidence)
         result = ledger.submit(job)
         ledger.db.execute("INSERT INTO failure_replay_jobs VALUES (?,?)", (job["id"], seal))
@@ -168,6 +220,10 @@ def QueueOne(store, cluster, signature, original, *, owner=None, retry_receipt=N
             "INSERT INTO failure_replays VALUES (?,?,?,?,?)",
             (request, cluster, revision, canonical([job["id"]]), time()),
         )
+        if prior is not None:
+            ledger.event(job["id"], "failure_replay_lock_recovered", {
+                **approval, "failed_receipt": retry_receipt, "failed_job": prior["id"], "cluster": cluster,
+            })
     return {
         "request": request,
         "jobs": [job["id"]],
@@ -191,7 +247,8 @@ def FailedLockReplay(reader, cluster, original, receipt, revision):
     ).fetchone()
     if (replay is None or replay["cluster"] != cluster or replay["revision"] == revision
             or request != digest([cluster, original["inputs"]["bundle"], replay["revision"]])
-            or json.loads(row["definition"])["inputs"] != original["inputs"]):
+            or json.loads(row["definition"]) != {**original, "id": row["id"], "max_attempts": 1,
+                                                  "tool_version": "failure-replay:" + replay["revision"]}):
         raise ValueError("failed replay does not bind this input and a changed recovery source")
     for pin in (receipt, row["result"]):
         reader.objects.verify(pin)

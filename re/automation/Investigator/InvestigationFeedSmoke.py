@@ -81,7 +81,7 @@ def exercise(work):
             "baseline_intake": {"manifest": str(intake), "sha256": digest(intake.read_bytes())},
             "progressive_authority": None})
         baseline = area / "Baseline.json"
-        record(baseline, {**settings, "no_progress_limit": 3,
+        record(baseline, {**settings, "no_progress_limit": 3, "catalogues": [catalogue],
                           "repairs": {"manifest": str(intake), "sha256": digest(intake.read_bytes())}})
         output = area / "Feed"
         spec = area / "Feed.json"
