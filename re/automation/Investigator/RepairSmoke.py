@@ -115,6 +115,11 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     failures = invoke("failure_groups", {"feature": feature})
     pending = invoke("repair_requests", {})
     repair_id = pending["requests"][0]["repair_id"]
+    extra_source = invoke("read_source", {"path": module, "start": 3, "lines": 80})
+    only_sources = invoke("retry_repair", {"repair_id": repair_id,
+        "evidence_ids": [source["tool_receipt"], extra_source["tool_receipt"]]})
+    if only_sources["status"] != "tool_error" or list((shared / "EvidenceRetries").glob("*/Request.json")):
+        raise RuntimeError("source-only request reached the provider")
     request = {"repair_id": repair_id, "evidence_ids": [source["tool_receipt"], failures["tool_receipt"]]}
     before = len(list(shared.rglob("Request.json")))
     first = invoke("retry_repair", request)
@@ -123,6 +128,13 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
         raise RuntimeError("actual acquired evidence retry or duplicate suppression failed")
     if len(list(shared.rglob("Request.json"))) != before + 3:
         raise RuntimeError("retry did not charge exactly one provider reservation and two decisions")
+    receipt = run / "RepairEvidence/Receipts" / (failures["tool_receipt"] + ".json")
+    retained = receipt.read_bytes()
+    record(receipt, {"status": "forged"})
+    refused = invoke("retry_repair", {**request, "evidence_ids": [*request["evidence_ids"], extra_source["tool_receipt"]]})
+    receipt.write_bytes(retained)
+    if refused["status"] != "tool_error" or len(list((shared / "EvidenceRetries").glob("*/Request.json"))) != 1:
+        raise RuntimeError("changed acquisition receipt reached the provider")
     env["FIXTURE_CANDIDATE"] = "1"
     source2 = invoke("read_source", {"path": module, "start": 2, "lines": 80})
     request["evidence_ids"] = [source2["tool_receipt"], failures["tool_receipt"]]
@@ -139,6 +151,7 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     record(work / "Proof.json", {"status": "passed", "real_cli": True, "real_corpus_replay": True,
         "provider_protocol_calls": 2, "unchanged_retry_reused": True, "candidate_staged": True,
         "prior_charge_preserved": True, "native_launches": 0, "real_model_calls": 0,
+        "source_only_refused": True, "changed_receipt_refused": True,
         "native_acceptance": "not_established"})
 
 

@@ -2,7 +2,7 @@ from pathlib import Path
 
 from GapRepair.Groups import public_finding
 from GapRepair.Run import candidate
-from Investigator.Privacy import check_public, public_source
+from Investigator.Privacy import check_public, public_source, public_text
 from Investigator.Storage import digest, read, record, reserve
 
 
@@ -58,6 +58,12 @@ class RepairLoop:
         if "read_source" not in tools or not tools & {"failure_groups", "correlate", "stream_inventory",
                 "loader_follow", "loader_field_summary", "loader_query", "wait_capture", "capture_status"}:
             raise ValueError("source-only retry is prohibited; acquire real deterministic or authenticated research evidence")
+        approved = set(self.intake["profile"]["modules"])
+        source_rows = [row for row in rows if row["action"]["tool"] == "read_source"
+                       and row["action"]["arguments"]["path"] in approved]
+        if not source_rows or any(row["result"].get("sha256") != digest(
+                self.sources.allowed(row["action"]["arguments"]["path"]).read_bytes()) for row in source_rows):
+            raise ValueError("retry requires a current approved module source receipt")
         group = read(Path(entry["group"]))
         semantic_key = read(Path(entry["request"]))["rule"]
         gap_ids = [key for key, value in self.evidence.groups.items() if value[0] == semantic_key]
@@ -77,8 +83,12 @@ class RepairLoop:
         folder = Path(self.spec["shared_ledger"]) / "EvidenceRetries" / seal
         response = folder / "Proposal.json"
         if response.exists():
+            if not (folder / "Request.json").is_file() or not (folder / "Evidence.json").is_file():
+                raise ValueError("saved retry has no reservation or evidence binding")
             saved = read(response)
-            return {"status": saved["status"], "retry_id": seal, "reused": True,
+            status = ("interrupted_candidate_staging" if saved["status"] == "candidate"
+                      and not (folder / "Staged.json").exists() else saved["status"])
+            return {"status": status, "retry_id": seal, "reused": True,
                     "gap_ids": gap_ids, "native_acceptance": "not_established"}
         if (folder / "Request.json").exists():
             return {"status": "interrupted_provider_request", "retry_id": seal}
@@ -97,6 +107,10 @@ class RepairLoop:
             raise
         record(response, proposal)
         if proposal["status"] == "candidate":
+            for path, text in proposal["sources"].items():
+                public_text(text)
+                if digest(self.sources.allowed(path, write=True).read_bytes()) != digest(originals[path].encode()):
+                    raise ValueError("source changed while the provider was running")
             for path, text in proposal["sources"].items():
                 if text == originals[path]:
                     continue
