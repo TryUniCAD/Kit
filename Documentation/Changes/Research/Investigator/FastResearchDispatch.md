@@ -7,3 +7,5 @@ The installed Codex CLI 0.174.0 accepted the priority setting with strict config
 The provider protocol regression checks the actual repair subprocess arguments. Native Windows process verification and live dispatch receipts remain required. A controller-only update retains applicable acquisition receipts when its intake and decoder/research inputs match; it does not renew exhausted analysis allowances.
 
 Read-only native recipe inspection validates the written recipe data without importing unrelated Fusion executable routes. Native plan generation retains its existing executable-route validation. Recoverable tool import failures stay explicit and retain their pending decision and reservation for dispatch recovery.
+
+Live execution from immutable `8eae2eb09dab5f2a0d13af84f983a0ebd458218b` recorded priority dispatch for investigator decisions and actual evidence-bound repair proposals. The first live shared-definition retry consumed six authenticated acquisition receipts and two reproduced cohorts, then returned `needs_evidence`; no candidate was staged. The source-pinned journal retains this outcome and every earlier charge.
