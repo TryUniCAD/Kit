@@ -59,10 +59,14 @@ def native_source_evidence(document, bound):
             definition = row.get("definition") or {}
             length = definition.get("length") or {}
             depth = operation.get("depth1_m")
+            depth_contract = operation.get("kind") == "extrude" and operation.get("end1") in (0, 6)
+            if (native.get("type") == "Extrusion" and operation.get("end_condition") == 0
+                    and operation.get("both_directions") is False):
+                depth = operation.get("depth_m")
+                depth_contract = True
             value = length.get("value")
             if (
-                operation.get("kind") == "extrude"
-                and operation.get("end1") in (0, 6)
+                depth_contract
                 and definition.get("$type") == "ExtrusionFeature"
                 and length.get("$type") == "ParameterValue"
                 and length.get("unit") == "mm"

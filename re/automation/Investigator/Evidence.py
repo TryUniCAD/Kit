@@ -4,7 +4,7 @@ from pathlib import Path
 
 from CatalogueReplay import capture_inputs, choose_cases, json_bytes, pinned_file, sha256
 from GapRepair.Groups import collect, public_finding
-from Investigator.Storage import digest, record, read
+from Investigator.Storage import digest, record, read, git
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from math import isclose, isfinite
 from Records import digest as case_digest
@@ -14,15 +14,16 @@ from Investigator.NativeDepth import primary_depth
 class Evidence:
     def __init__(self, catalogues, directory):
         self.directory = directory
+        self.reader_revision = git(Path(__file__).resolve().parents[3], "rev-parse", "HEAD")
         self.catalogues = []
         self.cases = {}
         self.groups = {}
         self.datasets = {}
         self.index = {}
         saved = directory / "FailureIndex.json"
-        if saved.is_file():
+        if saved.is_file() and read(saved).get("reader_revision") == self.reader_revision:
             index = read(saved)
-            entries = ({key: read(directory / "FailureGroups" / (key + ".json")) for key in index["groups"]}
+            entries = ({key: read(directory / "FailureGroups" / self.reader_revision / (key + ".json")) for key in index["groups"]}
                        if index.get("schema") == 1 else index)
             self.groups = {key: (value["key"], value["group"], value["cases"], Path(value["store"]))
                            for key, value in entries.items()}
@@ -61,15 +62,19 @@ class Evidence:
                 continue
             selected = {**entry["report"], "samples": {key: value for key, value in entry["report"]["samples"].items()
                         if key in identities}}
-            groups, cases = collect(selected, entry["store"], self.directory / "Grouping" / digest([feature, sorted(identities)]))
+            groups, cases = collect(selected, entry["store"], self.directory / "Grouping" / self.reader_revision / digest([feature, sorted(identities)]))
             for key, group in groups.items():
                 handle = "gap-" + digest([entry["identity"], key])[:16]
                 self.groups[handle] = (key, group, cases, entry["store"])
                 all_groups[handle] = public_finding(group["rule"], group["cases"])
         for key, value in self.groups.items():
-            record(self.directory / "FailureGroups" / (key + ".json"), {"key": value[0], "group": value[1],
+            record(self.directory / "FailureGroups" / self.reader_revision / (key + ".json"), {"key": value[0], "group": value[1],
                    "cases": value[2], "store": str(value[3])})
-        record(self.directory / "FailureIndex.json", {"schema": 1, "groups": sorted(self.groups)})
+        previous = self.directory / "FailureIndex.json"
+        if previous.exists() and read(previous).get("reader_revision") != self.reader_revision:
+            original = read(previous)
+            record(self.directory / "FailureIndexes" / (digest(original) + ".json"), original)
+        record(previous, {"schema": 1, "reader_revision": self.reader_revision, "groups": sorted(self.groups)})
         return {"feature": feature, "gaps": [{"id": key, **value} for key, value in sorted(all_groups.items())]}
 
     def dataset(self, feature, quantity):
