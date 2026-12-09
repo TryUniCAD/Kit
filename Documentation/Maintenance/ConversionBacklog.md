@@ -232,6 +232,28 @@ foundation on main, current review and native queue acceptance.
 [Slice record](../../re/solidworks/records/LiteralPartTextReaderSlice2026.md)
 [Change entry](../Changes/Solidworks/Inspection/Properties/SolidworksLiteralPartTextReader.md)
 
+### B04-SW2026-PARTPROPS-EMPTY
+
+Task `B04-SW2026-PARTPROPS-EMPTY` is checking. Stephen316 owns the bounded repair.
+The Sol 6.1 repair session uses `codex/solidworks-empty-property-owner` in its isolated worktree.
+Scope: admit a complete empty advanced property graph while retaining save provenance and all unsupported-owner refusals.
+Dependencies: PR #121's recorded property grammar and [PR #554's guard acquisition](https://github.com/TryUniCAD/Kit/pull/554).
+PR #554 retains its independent investigator delivery.
+
+All 65 affected property and circle integration and process cases pass on the repair source.
+The requested sealed roster has eight reserved cases; only two have independently verified captures in its pinned catalogue.
+Six reserved cases remain unavailable for independent replay.
+The isolated runtime replay resolves the guard in eight discovery archives and 15 archives from two qualified withheld cases.
+It preserves all 649 native measurement matches and all unrelated source semantics.
+Byte-verified native Docker source copies avoid the Windows mount startup delay without changing worker limits.
+No native host or additional capture is owned by this child.
+
+Exit: revision-bound decoder replay on all eight controls, preserved native matches and unrelated source semantics, required CI and configured review.
+The existing document-properties project item remains In Progress.
+Broader property semantics, writing and native conversion acceptance remain unfinished.
+[Repair behavior and limits](../Changes/Solidworks/Inspection/Properties/SolidworksEmptyManagerAdmission.md)
+[Research and confidence record](../../re/solidworks/PropertyResearch/EmptyManagerAdmission.md)
+
 ### B03-SW2026-ARCHIVE
 
 The [archive evidence PR](https://github.com/TryUniCAD/Kit/pull/167) landed the

@@ -225,6 +225,8 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
+  B04-SW2026-PARTPROPS-EMPTY["B04-SW2026-PARTPROPS-EMPTY: Qualify empty advanced part property owners"]
+  B04 --> B04-SW2026-PARTPROPS-EMPTY
 ```
 
 Source gates and detailed child prerequisites remain binding.

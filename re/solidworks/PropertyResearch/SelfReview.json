@@ -1,0 +1,59 @@
+{
+  "schema": "kit.research.property-repair-self-review.v1",
+  "reviewer": "implementation agent independent P1/P2 source pass",
+  "base_revision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+  "reviewed_source_sha256": {
+    "src/convert/adapters/solidworks/Archive/Properties/CheckEmptyProps.py": "87753c24a1d288bd90d8ce0eed6c039f51c9b0e443700136c77fae559bdd8d29",
+    "src/convert/adapters/solidworks/Archive/Properties/ReadPropManager.py": "8a0ad990fc028baff7fcbd111e3936a81245553c4ffc9e15feddfbae90d54b3b",
+    "src/convert/adapters/solidworks/Core/Properties/KeepEmptyProps.py": "295b7aa4e653b571a73088ff20adc24b75e4ffce38f9a78e14b0609b4027b15c",
+    "src/convert/adapters/solidworks/Core/Properties/WithPartProps.py": "7991cb38b2c878bee501a7af795df85a0ed82bbc07df40c193198f31b8a02fb6"
+  },
+  "findings": {
+    "P1": [],
+    "P2": [],
+    "P3": []
+  },
+  "resolved_before_publication": [
+    {
+      "finding": "preserve existing unsupported-manager diagnostic for circle and publication workflows",
+      "verification": "65 affected integration and process cases passed"
+    },
+    {
+      "finding": "preserve independent save and configuration provenance after admitting the empty graph",
+      "verification": "public property suite and exact sealed neutral comparison passed"
+    },
+    {
+      "finding": "do not treat eight reserved identities as eight qualified captures",
+      "verification": "coverage_complete remains false with six unavailable controls"
+    }
+  ],
+  "verification": {
+    "affected_public_cases": 65,
+    "seconds": 180.49,
+    "sealed_replay": {
+      "discovery": {
+        "archives": 8,
+        "cases": 1,
+        "guard_resolved": 8,
+        "native_matches": 216,
+        "unchanged_other_documents": 0
+      },
+      "withheld": {
+        "archives": 15,
+        "cases": 2,
+        "guard_resolved": 15,
+        "native_matches": 433,
+        "unchanged_other_documents": 0
+      }
+    },
+    "donor_scan": "no recorded payloads in 4842 production files",
+    "black": "9 changed production and integration files pass",
+    "planning": "exact before and after reconstruction with unchanged trusted main generator and other dependencies"
+  },
+  "limitations": [
+    "six reserved controls lack independently qualified captures",
+    "configured current-head review and remote CI not yet run",
+    "merge-group acceptance and native CAD output acceptance not established"
+  ],
+  "cad_acceptance": "not_established"
+}

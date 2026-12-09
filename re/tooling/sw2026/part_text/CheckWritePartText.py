@@ -9,8 +9,10 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from PartTextProbe import (
-    PROPERTY_DIAGNOSTIC, PROPERTY_STATUS, check_model, model_state, read_part, refuse_write,
+    ROOT, PROPERTY_DIAGNOSTIC, PROPERTY_STATUS, check_model, model_state, read_part, refuse_write,
 )
+sys.path.insert(0, str(ROOT))
+from tests.Convert.Solidworks.Properties.RejectPartProps import RejectPartProps
 from convert import convert, open_document, write_document
 from convert.adapters.base.ReadOptions import ReadOptions
 from convert.api.ApiContext import GetRegistry
@@ -101,8 +103,9 @@ def check_filtered_copy(document):
 
 def inspect(source):
     raw = source.read_bytes()
-    document = read_part(source)
-    relaxed = read_part(source, strict=False)
+    asset = RejectPartProps(raw)
+    document = read_part(asset)
+    relaxed = read_part(asset, strict=False)
     check_model(document, relaxed)
     state = model_state(document)
     if state != model_state(relaxed):
@@ -116,15 +119,15 @@ def inspect(source):
         "include_tessellation": False,
     }
     operations = {
-        "strict": partial(convert, source, **options),
-        "nonstrict": partial(convert, source, strict=False, **options),
+        "strict": partial(convert, asset, **options),
+        "nonstrict": partial(convert, asset, strict=False, **options),
         "public_write": partial(
             write_document, relaxed, destination_format="interchange.json",
             validate=False, allow_carrier=True,
         ),
         "registry": partial(registry.write, relaxed, format_id="interchange.json"),
         "compatibility": partial(
-            legacy.ConvertData, source, SourceFormat="solidworks.sldprt",
+            legacy.ConvertData, asset, SourceFormat="solidworks.sldprt",
             DestFormat="interchange.json", ReadOpts=ReadOptions(
                 strict=False, include_tessellation=False,
             ),

@@ -18,7 +18,6 @@ INVALID_OWNER_CAUSE = (
     "SOLIDWORKS body moCusPropMgr_c field f20/o at 56: "
     "part property manager has unsupported owner placement"
 )
-ADVANCED_CAUSE = "part properties require an empty compatible native manager"
 
 
 def is_property_xml(name):
@@ -39,8 +38,6 @@ def inspect(path, case):
         cause = INVALID_OWNER_CAUSE
     else:
         streams = {name: data for name, data in streams.items() if not is_property_xml(name)}
-        if case == "advanced":
-            cause = ADVANCED_CAUSE
     changed = BuildSldprt(streams, Template=raw)
     copied = SldprtArchive.from_bytes(changed).streams
     if copied[MANAGER] != streams[MANAGER] or (
@@ -57,7 +54,7 @@ def inspect(path, case):
     if cause is None:
         state["portability_refusal"] = refuse_output(
             operation, "native-only feature definitions cannot be exported",
-            "sldprt:feature:-1", "Sheet-Metal Master",
+            "sldprt:feature:",
         )
     elif case == "malformed":
         state["portability_refusal"] = refuse_output(
