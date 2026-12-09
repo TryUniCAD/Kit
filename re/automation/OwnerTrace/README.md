@@ -45,17 +45,25 @@ Send one JSON object on standard input to `Host.py`, with the operator-bound con
 No other fields are accepted.
 
 ```json
-{"op":"loader_follow","handle":"RETURNED_HANDLE","relation":"serializer_slot5"}
+{
+  "op": "loader_follow",
+  "handle": "RETURNED_HANDLE",
+  "relation": "serializer_slot5"
+}
 ```
 
 ```json
-{"op":"loader_field_summary","handle":"RETURNED_PROCEDURE_HANDLE","facet":"member_access"}
+{
+  "op": "loader_field_summary",
+  "handle": "RETURNED_PROCEDURE_HANDLE",
+  "facet": "member_access"
+}
 ```
 
-| Action | Selectors | Result |
-| --- | --- | --- |
-| `loader_follow` | `containing_procedure`, `callers`, `callees`, `data_xrefs`, `serializer_slot5` | Authenticated bounded procedure handles and explicit unresolved edges |
-| `loader_field_summary` | `archive_reads`, `member_access`, `version_gates`, `fixups` | Imported archive primitive signatures, widths, direct owner-member accesses, numeric predicates or stores |
+| Action                 | Selectors                                                                      | Result                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `loader_follow`        | `containing_procedure`, `callers`, `callees`, `data_xrefs`, `serializer_slot5` | Authenticated bounded procedure handles and explicit unresolved edges                                     |
+| `loader_field_summary` | `archive_reads`, `member_access`, `version_gates`, `fixups`                    | Imported archive primitive signatures, widths, direct owner-member accesses, numeric predicates or stores |
 
 Class handles allow only `serializer_slot5`.
 Procedure handles allow summaries and their permitted graph relations.
@@ -93,7 +101,7 @@ It admits at most 12 distinct procedure addresses and three graph hops.
 Each response contains at most 64 rows and reports candidate count, truncation and unknowns.
 Three admitted actions without rows stop further work.
 Refused model inputs do not launch an analyzer.
-Provider failures preserve their already charged action.
+Initialization persists its signed charge before launching REA. A failed initialization remains signed and refuses another initialization in the same store. Preserve that failed store and its charge; do not prepare a replacement to evade the combined attempt limit. Other provider failures also preserve their already charged action.
 
 Requests deduplicate by target, root snapshot, operation, selector and handle.
 Procedure dossiers are also reused across facets after digest verification.
@@ -127,3 +135,5 @@ No separate CI execution path is added.
 The exact unresolved join is the active end-specification display reference to the driving length-parameter instance in the failing archive.
 Independent owner-chain replay across retained controls and a parent-owned archive-cursor/runtime trace remain necessary.
 No units, depth meaning, decoder rule, production support or CAD acceptance follows from static execution authenticity.
+
+The independent-review regression runs `ReviewSmoke.py CONFIG NEW_PROOF` against the retained final private configuration. It uses a rejecting Node protocol fixture and copied cached structured facts; it launches no analyzer, produces no new format finding, and verifies that the original attempt remains unchanged. Its source hashes are recorded separately from the earlier live proofs.

@@ -159,13 +159,21 @@ class Host:
         roots = self.image.roots()
         run = self.store / ('Root' + uuid.uuid4().hex)
         run.mkdir()
-        ev, raw_digest = self.rea_root(run, roots[0])
+        state = dict(schema=1, config_sha256=self.config_digest, snapshot_sha256=None,
+                     registry={}, actions=1, procedures=[], cache={}, dossiers={}, no_progress=1,
+                     root_id=run.name, initialization='pending')
+        self.save(state)
+        try:
+            ev, raw_digest = self.rea_root(run, roots[0])
+        except BaseException:
+            state['initialization'] = 'failed'
+            self.save(state)
+            raise
         snapshot = dict(schema=1, target_sha256=TARGET, roots=roots, rea_evidence_id=ev['evidence_id'],
                         rea_result_sha256=raw_digest, project_sha256=self.config['project_sha256'],
                         binding_sha256=self.config['binding_sha256'], source_sha256=self.config['sources'])
         write_new(run / 'RootSnapshot.json', snapshot)
-        state = dict(schema=1, config_sha256=self.config_digest, snapshot_sha256=digest(run / 'RootSnapshot.json'),
-                     registry={}, actions=1, procedures=[], cache={}, dossiers={}, no_progress=0, root_id=run.name)
+        state.update(snapshot_sha256=digest(run / 'RootSnapshot.json'), no_progress=0, initialization='complete')
         result = []
         for root in roots:
             fields = {k: v for k, v in root.items() if k != 'address'}
@@ -285,7 +293,8 @@ class Host:
                         if matches:
                             root = matches[0]
                             fields = {k:v for k,v in root.items() if k != 'address'}
-                            child = self.register(state, root['vtable'], 'class', h['hop'] + 1, evidence, **fields)
+                            child = self.register(state, root['vtable'], 'class', h['hop'] + 1,
+                                                  'pe-' + state['snapshot_sha256'], **fields)
                             rows.append(dict(handle=child, edge='data_xref_slot5', class_name=root['class_name'],
                                              provider='pe_rtti_unwind', root_evidence_id='pe-' + state['snapshot_sha256']))
                         else:

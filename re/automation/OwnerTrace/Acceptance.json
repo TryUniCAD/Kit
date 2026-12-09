@@ -1802,7 +1802,9 @@
     "fixed": [
       "direct Java system class loader",
       "IAT primitive signature resolution",
-      "typed data reference filtering with separate PE root provenance"
+      "typed data reference filtering with separate PE root provenance",
+      "persistent initialization charge before provider launch",
+      "PE-derived sealed handle and follow-up receipt provenance"
     ],
     "remaining": []
   },
@@ -1822,5 +1824,32 @@
     "direct Ghidra results are not native REA results",
     "static authenticity does not qualify field meaning",
     "formal configured approval, remote Actions and merge-group acceptance unavailable"
-  ]
+  ],
+  "independent_review_regression": {
+    "analyzer_launches": 0,
+    "limitations": [
+      "protocol_fixture_failure",
+      "cached_dossier_only",
+      "no_new_format_evidence"
+    ],
+    "model_calls": 0,
+    "original_attempt_actions": 24,
+    "scenarios": [
+      "failed_initialization_charged",
+      "initialization_retry_refused",
+      "pe_class_handle_provenance",
+      "pe_follow_receipt_provenance",
+      "original_attempt_unchanged"
+    ],
+    "schema": 1,
+    "source_sha256": {
+      "Host.py": "75171a52f5574c675c97a656ccd4d26640ecafc62f8d0f4e89718161ca638b73",
+      "OwnerTrace.java": "b343f2fe717586c630c73772811d6fb61eb708327552da0e688d4a65708e5a29",
+      "Pe.py": "50db93893828b2a985786210c8c18161355208f4150559f4172fa7dc72011da4",
+      "Process.py": "aff65eecdb0faf1dea0f7ea7690fce47f7c380487ac9e8c563bcf29cf2e3c7bc",
+      "Validate.py": "fdb79885d3b5a27964f87c076a8def3a83a564232cfd5c69b8fe006006f26e41"
+    },
+    "status": "passed",
+    "verification_source_sha256": "f272fc811ea7c2966329e5ff218b2c5a105d334d997ebe97cf6b5af60efc880b"
+  }
 }

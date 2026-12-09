@@ -29,3 +29,5 @@ The parent retains the original investigator journal and owns native CAD.
 No control was recaptured, no model call ran and no decoder rule was added.
 The unresolved active-display-to-driving-parameter join requires retained-control replay and parent-owned runtime evidence.
 See the [owning register](../../Reference/Research/AutomationSteps.md#a08c-ownertrace) and [launcher gotcha](../../Gotchas/Research/Workers/SolidWorks/ReadOnlySerializerQueries.md).
+
+Independent P1/P2 review found and corrected initialization charging before provider execution and PE-derived handle provenance. Five process regression scenarios passed using a rejecting provider fixture and retained cached facts, with no analyzer launch or new format evidence. Earlier live proof source hashes remain separate. See [the specific gotcha](../../Gotchas/Research/Workers/SolidWorks/InitializationChargesAndPeProvenance.md).
