@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2026-12-04; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2026-12-09; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -150,3 +150,30 @@ Observed 2026-12-04; contacts are PR authors, not inferred owners. Refresh live 
 | [#476](https://github.com/TryUniCAD/Kit/pull/476) | Decode measured SolidWorks and Fusion feature semantics with native evidence | jdharcourt | feat/cad-semantic-decoding-20261204 → main |
 | [#477](https://github.com/TryUniCAD/Kit/pull/477) | Repair owned CAD capture and controller recovery with PC compile evidence | jdharcourt | feat/cad-capture-controller-20261204 → main |
 | [#478](https://github.com/TryUniCAD/Kit/pull/478) | fix: preserve solidworks phase failure diagnostics | Stephen316 | codex/catalogue-failure-diagnostics → codex/catalogue-native-batching (stack parent #474) |
+| [#555](https://github.com/TryUniCAD/Kit/pull/555) | feat: add live progress and streamline README | Stephen316 | codex/readme-live-progress → main |
+| [#554](https://github.com/TryUniCAD/Kit/pull/554) | fix(research): acquire evidence before retrying saved repairs | Stephen316 | codex/automatic-evidence-retry → codex/investigator-lifecycle-context (stack parent #548) |
+| [#553](https://github.com/TryUniCAD/Kit/pull/553) | feat: run catalogue decoders in parallel by default | Stephen316 | feat/parallel-default-decoder → main |
+| [#552](https://github.com/TryUniCAD/Kit/pull/552) | fix: default research workers to maximum capacity | Stephen316 | fix/max-default-workers → main |
+| [#551](https://github.com/TryUniCAD/Kit/pull/551) | feat(research): capture explicit native sketch owner scope | Stephen316 | codex/native-sketch-owner-scope → codex/sketch-creation-order-controls (stack parent #549) |
+| [#550](https://github.com/TryUniCAD/Kit/pull/550) | feat(research): correlate measured sketch identity observations | Stephen316 | codex/sketch-identity-correlation → codex/sketch-identity-executable (stack parent #547) |
+| [#549](https://github.com/TryUniCAD/Kit/pull/549) | feat(research): register independent sketch creation order controls | Stephen316 | codex/sketch-creation-order-controls → codex/sketch-identity-executable (stack parent #547) |
+| [#548](https://github.com/TryUniCAD/Kit/pull/548) | fix(research): retain investigator progress across upgrades | Stephen316 | codex/investigator-lifecycle-context → codex/investigator-operator-boundary (stack parent #545) |
+| [#547](https://github.com/TryUniCAD/Kit/pull/547) | feat(research): register retained sketch identity readback | Stephen316 | codex/sketch-identity-executable → codex/sketch-state-contract (stack parent #546) |
+| [#546](https://github.com/TryUniCAD/Kit/pull/546) | feat(research): diagnose constrained sketch promotion boundary | Stephen316 | codex/sketch-state-contract → main |
+| [#545](https://github.com/TryUniCAD/Kit/pull/545) | feat(research): expose authenticated retained owner evidence | Stephen316 | codex/investigator-operator-boundary → codex/investigator-loader-integration (stack parent #543) |
+| [#544](https://github.com/TryUniCAD/Kit/pull/544) | feat(research): trace authenticated serializer owners | Stephen316 | codex/serializer-owner-chain → main |
+| [#543](https://github.com/TryUniCAD/Kit/pull/543) | feat(research): authenticate investigator loader queries | Stephen316 | codex/investigator-loader-integration → codex/research-investigator (stack parent #541) |
+| [#542](https://github.com/TryUniCAD/Kit/pull/542) | feat(research): expose authenticated local loader queries | Stephen316 | codex/local-loader-evidence → main |
+| [#541](https://github.com/TryUniCAD/Kit/pull/541) | feat(research): add a persistent typed tool investigator | Stephen316 | codex/research-investigator → codex/shared-repair-wait (stack parent #540) |
+| [#540](https://github.com/TryUniCAD/Kit/pull/540) | fix(research): wait for shared repair ownership | Stephen316 | codex/shared-repair-wait → codex/solidworks-reader-recovery (stack parent #539) |
+| [#539](https://github.com/TryUniCAD/Kit/pull/539) | fix(research): recover native batch reports and isolate tooling repairs | Stephen316 | codex/solidworks-reader-recovery → codex/solidworks-capture-priority (stack parent #538) |
+| [#538](https://github.com/TryUniCAD/Kit/pull/538) | feat(research): keep SOLIDWORKS capture ahead of AI repairs | Stephen316 | codex/solidworks-capture-priority → codex/remaining-research-consolidation (stack parent #536) |
+| [#537](https://github.com/TryUniCAD/Kit/pull/537) | feat: optimise decoding research and reuse Fusion indexes | Stephen316 | codex/decoding-optimisations → main |
+| [#536](https://github.com/TryUniCAD/Kit/pull/536) | feat(research): consolidate remaining SOLIDWORKS research deliveries | Stephen316 | codex/remaining-research-consolidation → main |
+| [#531](https://github.com/TryUniCAD/Kit/pull/531) | docs: clarify normal pull request handoffs | Stephen316 | codex/normal-pr-handoffs → main |
+| [#525](https://github.com/TryUniCAD/Kit/pull/525) | docs: accept explicit merges from users with merge permission | Stephen316 | codex/merge-permission-guidance → main |
+| [#516](https://github.com/TryUniCAD/Kit/pull/516) | fix(review): require complete source assessment within existing limits | jdharcourt | fix/reviewer-source-completeness-20261205 → main |
+| [#515](https://github.com/TryUniCAD/Kit/pull/515) | Decode checked Fusion body mirror semantics | jdharcourt | feat/fusion-mirror-strict-20261205 → feat/fusion-hole-strict-20261205 (stack parent #513) |
+| [#513](https://github.com/TryUniCAD/Kit/pull/513) | Decode checked blind-hole semantics and retained sketch snapshots | jdharcourt | feat/fusion-hole-strict-20261205 → feat/fusion-offset-face-strict-20261205 (stack parent #510) |
+| [#510](https://github.com/TryUniCAD/Kit/pull/510) | Decode checked Fusion top face offset semantics | jdharcourt | feat/fusion-offset-face-strict-20261205 → feat/cad-scope-completion-20261205 (stack parent #508) |
+| [#508](https://github.com/TryUniCAD/Kit/pull/508) | Decode Fusion tracking ownership and restore native form reports | jdharcourt | feat/cad-scope-completion-20261205 → fix/reviewer-source-completeness-20261205 (stack parent #516) |

@@ -31,6 +31,7 @@ from Records import bounded, read_record
 from Sessions import write_private
 from Supervisor import read_config
 from CatalogueReader.Service import CatalogueReader
+from Planning.Status.Observe import observed_run
 
 # the shared supervisor and ledger can admit at most this many workers
 KMaxBatchWorkers = 64
@@ -171,6 +172,7 @@ def ResumeCatalogue(Directory, SourceRoot, Format, MaxSeconds, NativeReady):
 
 
 # the latest report is replaceable while accepted receipts remain immutable
+@observed_run
 def FinishCatalogue(
     Directory,
     SourceRoot,

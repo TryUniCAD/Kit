@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-04",
-  "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "ObservedOn": "2026-12-09",
+  "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2665,6 +2665,21 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
       "Exit": "See source"
+    },
+    {
+      "Id": "ProjectDecoderStatuses",
+      "Name": "Separate project categories and automatic decoder status synchronization",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "T3 Code Codex /root feat/project-decoder-statuses",
+      "Runner": "OpenAI",
+      "Area": "Project",
+      "Dependencies": [],
+      "Source": "Documentation/Planning/DecoderStatuses.md",
+      "Branch": "feat/project-decoder-statuses",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhP7Lps",
+      "Exit": "Live category migration preserves Done and ownership; actual decoder lifecycle publishes workflow states with retry receipts; process-boundary CI and configured current-head review",
+      "DeliveryPR": "pending"
     }
   ],
   "Dependencies": {

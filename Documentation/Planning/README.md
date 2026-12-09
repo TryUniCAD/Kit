@@ -192,6 +192,10 @@ Project mutations use the supported GraphQL creation and bulk-field REST APIs.
 
 ## Coverage and status audit
 
+Use the [decoder category guide](DecoderStatuses.md) for native workflow categories and automatic catalogue publication.
+Planned inventory, blocked work, verification, review and parent tracking have separate statuses.
+Historical unconfirmed active claims require triage.
+
 [Coverage.json](Generated/Coverage.json) counts every saved catalogue row: 585
 SOLIDWORKS subfeatures, 2,037 Fusion API types and 1,958 native decoding domains.
 [NativeInventory.jsonl](Generated/NativeInventory.jsonl) preserves all 3,563 saved
@@ -202,14 +206,14 @@ not a claim of every vendor version or legal option combination.
 
 [StatusAudit.json](Generated/StatusAudit.json) separates source-recorded completed
 tasks, active tasks, open deliveries and explicitly linked feature contributions.
-A feature with bounded open work is In Progress while its qualification remains
+A feature with bounded open work retains its workflow category while qualification remains
 unverified. Completed task rows are Done at their recorded scope, not at the whole
 feature level. Use the source links to resolve stale or missing evidence.
 
 Use `Project.py --status-only` with the same private credential and progress-file
 arguments to initialize blank native project statuses from the recorded task state.
-Existing Done and In Progress states are preserved; Todo can be promoted when
-source records establish active or completed bounded work. Agents must set In Progress before
+Existing Done and newer manual categories are preserved. Legacy imported statuses use the
+shared categories when source and remote recorded states agree. Agents must set In Progress before
 starting and Done after acceptance, as required by the agent workflow.
 
 The repository currently reports issues disabled. GitHub issue-based agent launching
