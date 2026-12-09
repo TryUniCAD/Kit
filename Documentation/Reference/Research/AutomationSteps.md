@@ -6,11 +6,14 @@ Owner: Stephen316 bounded implementation, verified publishing account; T3 Code C
 Status: checking, dependent on [PR #540](https://github.com/TryUniCAD/Kit/pull/540).
 Scope: persistent iterative research decisions through typed host tools, private evidence, isolated source proposals and independently verified decoder repair PRs.
 Dependencies: retained native receipts, deterministic research pipeline, frozen native executor, existing controller ownership and explicit model authorization.
-Delivery: separate normal PR pending publication. Native project item `PVTI_lADOFJcHKs4BtfoKzhPtEu4` is In Progress with OpenAI runner and the bounded implementation claim.
+Delivery: [PR #541](https://github.com/TryUniCAD/Kit/pull/541). Native project item `PVTI_lADOFJcHKs4BtfoKzhPtEu4` is In Progress with OpenAI runner and the bounded implementation claim.
 Exit: revision-bound process checks and a real model decision with a completed host tool receipt; current-head CI and configured approval remain required.
 Native resource: one frozen capture executor under existing exclusive host ownership; no P05 dispatch.
 The prior 100 exhausted calls remain charged. New unlimited authorization requires a separate durable journal entry.
 Loader analysis and unsupported native scalar readbacks remain explicit capability gaps. No production support or conversion acceptance is claimed.
+Eight process scenarios passed at `79d854f77f58efdbfeb60a9016abadd98c4fa191` in 93.81 seconds. A real model decision executed the failure-group tool and returned 50 groups.
+The [evidence receipt](../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json) preserves exact stage identities and limits.
+Configured approval and CI remain unavailable. Automatic approval rejected the native assignee mutation; no assignee was added.
 See [behavior and verification](../../Changes/Research/Investigator/TypedResearchInvestigator.md).
 
 ## A08-SharedRepairWait

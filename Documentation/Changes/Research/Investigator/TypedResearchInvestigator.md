@@ -47,5 +47,8 @@ The provider fixture is a separate process and does not establish a successful A
 Retained evidence admitted 89 native-verified cases across 17 feature labels.
 The selected move-body replay produced 52 failure groups.
 Existing boss samples correctly refused correlation because three comparable native depth controls were unavailable.
-Live model execution and final-revision checks remain pending.
+The final implementation revision `79d854f77f58efdbfeb60a9016abadd98c4fa191` passed the same process suite in 93.81 seconds.
+A live GPT-6.2-Sol decision executed the actual failure-group tool and returned 50 groups.
+Its charge, response and tool-result hashes are recorded in [the evidence receipt](../../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json).
+The initial run paused for the metadata revision; the local handoff records the final-head restart.
 Remote CI, configured approval, and merge-queue acceptance remain separate requirements.

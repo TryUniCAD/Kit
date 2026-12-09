@@ -2837,16 +2837,18 @@
       "Id": "A08-ResearchInvestigator",
       "Name": "Persistent typed tool research investigator",
       "Status": "checking",
-      "Owner": "Stephen316 bounded implementation; verified publishing account",
+      "Owner": "Codex implementation child; verified publishing account Stephen316",
       "Agent": "T3 Code Codex delegated implementation session",
       "Runner": "OpenAI",
       "Dependencies": ["A08-SharedRepairWait"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/research-investigator",
       "Exit": "Revision bound process checks and actual model tool execution with preserved cumulative ledger; current head CI and configured approval",
-      "Blocker": "Eight process scenarios pass at f8cd14609; live model execution pending; configured approval and CI unavailable on prior stack; target bound loader adapter and broader scalar readbacks remain unavailable",
+      "Blocker": "Eight process scenarios passed and actual AI failure grouping executed; configured approval and CI unavailable; target bound loader adapter and broader scalar readbacks remain unavailable; native assignee mutation rejected by automatic approval review",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPtEu4",
-      "Evidence": "re/automation/Acceptance/ResearchInvestigator/Evidence.json"
+      "Evidence": "re/automation/Acceptance/ResearchInvestigator/Evidence.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/541",
+      "VerificationRevision": "79d854f77f58efdbfeb60a9016abadd98c4fa191"
     }
   ],
   "Dependencies": {
