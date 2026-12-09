@@ -1908,7 +1908,7 @@ The dependency is the existing catalogue supervisor and desktop resource schedul
 Scope: remove programme worker caps and default desktop and measurement ceilings to their supported maxima.
 Explicit overrides, resource admission, shared application ownership and saved runs remain authoritative.
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhPzb_I)
-is In Progress; the delivery PR is pending publication.
+is In Progress; delivery is [PR #552](https://github.com/TryUniCAD/Kit/pull/552).
 Exit requires installed-command compatibility evidence, current-head CI and configured approval.
 Merge-group acceptance remains separate; no native oracle is used by this task.
 See [maximum worker defaults](../../Changes/Research/Supervisor/MaximumWorkerDefaults.md).

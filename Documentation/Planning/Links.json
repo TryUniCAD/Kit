@@ -1058,8 +1058,9 @@
       "Dependencies": ["A08"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md#a08b-maxworkerdefaults",
       "Branch": "fix/max-default-workers",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/552",
       "Exit": "Installed command worker forwarding compatibility and current head CI and configured approval; native queue acceptance remains separate",
-      "Blocker": "Delivery PR and remote compatibility execution pending"
+      "Blocker": "Current head CI, installed command compatibility execution and configured approval pending"
     },
     {
       "Id": "CliAutomaticWorkflow",
