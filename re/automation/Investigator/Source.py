@@ -91,7 +91,14 @@ class Sources:
         if preparation.exists():
             saved = read(preparation)
             state = saved.get("state")
-            if state not in {"worktree_pending", "sparse_ready"} or saved != dict(identity, state=state):
+            custody = {}
+            if state == "install_pending":
+                previous = saved.get("inherited_sparse_sha256")
+                if previous is not None and (not isinstance(previous, str) or not re.fullmatch(r"[a-f0-9]{64}", previous)):
+                    raise ValueError("invalid inherited source sparsity pin")
+                custody["inherited_sparse_sha256"] = previous
+            if state not in {"worktree_pending", "install_pending", "sparse_ready"} or saved != dict(
+                    identity, state=state, **custody):
                 raise ValueError("unfinished source preparation differs from its ownership journal")
         else:
             if (os.path.lexists(self.workspace)
@@ -123,9 +130,19 @@ class Sources:
         with tempfile.TemporaryDirectory(prefix="SourceIndex-", dir=self.directory) as temporary:
             attempt = Path(temporary) / "index"
             environment = dict(git_environment(), GIT_INDEX_FILE=str(attempt.resolve()))
-            if state == "worktree_pending":
+            if state in {"worktree_pending", "install_pending"}:
                 if any(path.name != ".git" for path in self.workspace.iterdir()):
                     raise ValueError("source worktree contains unexpected files before sparse preparation")
+                sparse_file = safe_path(linked, linked / "info" / "sparse-checkout")
+                if state == "worktree_pending":
+                    inherited = sparse_file.read_bytes() if sparse_file.exists() else None
+                    if inherited is not None:
+                        origin_sparse = Path(git(self.root, "rev-parse", "--path-format=absolute",
+                                                 "--git-path", "info/sparse-checkout"))
+                        if not origin_sparse.is_file() or origin_sparse.read_bytes() != inherited:
+                            raise ValueError("linked source sparsity differs from its originating worktree")
+                    custody = {"inherited_sparse_sha256": digest(inherited) if inherited is not None else None}
+                    record(preparation, dict(identity, state="install_pending", **custody))
                 sparse_tree = Path(temporary) / "SparseWorktree"
                 sparse_tree.mkdir()
                 sparse_git = Path(temporary) / "SparseGit"
@@ -136,9 +153,9 @@ class Sources:
                 git(self.workspace, "read-tree", self.revision, timeout=600, env=sparse_environment)
                 git(self.workspace, "sparse-checkout", "set", "--no-cone", *SPARSE_PATTERNS,
                     timeout=600, env=sparse_environment)
-                sparse_file = safe_path(linked, linked / "info" / "sparse-checkout")
                 sparse_file.parent.mkdir(exist_ok=True)
-                self.install_prepared(sparse_git / "info" / "sparse-checkout", sparse_file)
+                self.install_prepared(sparse_git / "info" / "sparse-checkout", sparse_file,
+                                      inherited=custody["inherited_sparse_sha256"])
                 git(self.workspace, "config", "--worktree", "core.sparseCheckout", "true", timeout=600)
                 git(self.workspace, "config", "--worktree", "core.sparseCheckoutCone", "false", timeout=600)
                 if index.exists():
@@ -162,15 +179,21 @@ class Sources:
                           "sparse_patterns": git(self.workspace, "sparse-checkout", "list").splitlines(),
                           "status": "materialized"})
 
-    def install_prepared(self, source, target):
-        if target.exists():
-            if target.read_bytes() != source.read_bytes():
-                raise ValueError("uncommitted source metadata differs from prepared metadata")
+    def install_prepared(self, source, target, *, inherited=None):
+        current = target.read_bytes() if target.exists() else None
+        if current == source.read_bytes():
             return
+        if inherited != (digest(current) if current is not None else None):
+            raise ValueError("uncommitted source metadata differs from its inherited pin")
         with tempfile.TemporaryDirectory(prefix="SourceIndex-", dir=target.parent) as staging:
             staged = Path(staging) / target.name
             shutil.copyfile(source, staged)
-            os.link(staged, target)
+            if current is None:
+                os.link(staged, target)
+            else:
+                if target.read_bytes() != current:
+                    raise ValueError("inherited source metadata changed during preparation")
+                os.replace(staged, target)
 
     def check_materialized(self):
         for entry in git(self.workspace, "ls-files", "-t", "-z").split("\0"):

@@ -95,6 +95,9 @@ def exercise(work):
     git(origin, "add", ".")
     git(origin, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-m", "Fixture")
     revision = git(origin, "rev-parse", "HEAD")
+    git(origin, "sparse-checkout", "set", "--no-cone", "/Documentation/")
+    origin_patterns = Path(git(origin, "rev-parse", "--path-format=absolute", "--git-path", "info/sparse-checkout"))
+    prior_patterns = origin_patterns.read_bytes()
     record(work / "Fixture.json", {"revision": revision})
     (work / "ExternalIndex").write_bytes(b"untouchable external index sentinel")
     git(origin, "config", "filter.kit-delayed.smudge", shlex.join([
@@ -123,7 +126,8 @@ def exercise(work):
     recovered = host.ReadJob("same-source")
     assert (recovered["state"], recovered["attempts"]) == ("queued", 1), (recovered, output)
     def check_sparse_gap():
-        assert read(proposal / "SourcePreparation.json")["state"] == "worktree_pending"
+        preparation = read(proposal / "SourcePreparation.json")
+        assert preparation["state"] == "install_pending" and preparation["inherited_sparse_sha256"] is not None
         assert {path.name for path in (proposal / "Worktree").iterdir()} == {".git"}
         scratch_doc, = proposal.glob("SourceIndex-*/SparseWorktree/" + DOC)
         return scratch_doc, scratch_doc.read_bytes(), scratch_doc.stat().st_mtime_ns
@@ -172,6 +176,7 @@ def exercise(work):
     assert sparse_doc[0].read_bytes() == sparse_doc[1] and sparse_doc[0].stat().st_mtime_ns == sparse_doc[2]
     assert not list(work.rglob("Request.json"))
     assert (work / "ExternalIndex").read_bytes() == b"untouchable external index sentinel"
+    assert origin_patterns.read_bytes() == prior_patterns
     with ThreadPoolExecutor(max_workers=2) as pool:
         preparations = [pool.submit(Sources, origin, work / folder, revision) for folder in ("PeerOne", "PeerTwo")]
         peers = [future.result() for future in preparations]
@@ -180,7 +185,8 @@ def exercise(work):
     record(work / "Proof.json", {"status": "passed", "real_git": True, "real_supervisor": True,
                                  "branch_gap_recovered": True, "sparse_setup_interrupted": True,
                                  "checkout_interrupted": True, "completed_attempt": 4,
-                                 "parallel_preparations": 2, "external_index_unchanged": True, "model_requests": 0})
+                                 "parallel_preparations": 2, "external_index_unchanged": True,
+                                 "inherited_sparse_origin_unchanged": True, "model_requests": 0})
 
 
 if __name__ == "__main__":
