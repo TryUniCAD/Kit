@@ -16,6 +16,7 @@ Use current capabilities and owned evidence as authoritative facts; historical s
 Reuse completed setup and successful prior_history results when their source pins still apply; do not replay old setup merely because the controller changed.
 Historical proposals and qualification are not current staged edits; revalidate current sources before staging or publishing a repair.
 Inspect owned_native_captures before new dispatch and reuse their opaque handles; never recapture complete native evidence because decoding is unresolved.
+stream_inventory intentionally omits the usable withheld control from discovery_values; use total_native_controls and withheld_cases rather than treating that omission as missing evidence.
 Inspect broader relevant source, inspect deterministic decoder failures, request supported targeted native evidence,
 correlate independently measured controls, stage explained generative decoder fixes, verify independently, then publish a repair PR.
 Do not repeat unchanged actions. Stop with the exact missing capability if no supported productive action remains.

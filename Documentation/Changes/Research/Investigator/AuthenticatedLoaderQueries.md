@@ -28,6 +28,8 @@ Use the prepared project development environment, including its locked NumPy dep
 The host exposes measured runtime capabilities without interpreter paths.
 Checked controller upgrades retain recent sanitized tool history from earlier decision scopes.
 Historical qualification does not replace verification of the current proposal.
+Stream inventory states total, discovery and withheld control counts explicitly.
+Its withheld control is usable and intentionally hidden from discovery values; that omission must not cause another capture.
 
 ## Receipt boundary
 

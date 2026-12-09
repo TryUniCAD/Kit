@@ -134,7 +134,10 @@ class Evidence:
         data = self.dataset(feature, quantity)
         return {"feature": feature, "quantity": quantity,
                 "discovery_values": [sample["value"] for sample in data["samples"][:-1]],
+                "total_native_controls": len(data["samples"]),
+                "discovery_controls": len(data["samples"]) - 1,
                 "withheld_cases": 1,
+                "withheld_policy": "one usable native control is intentionally omitted from discovery_values; its value and layout remain local for validation; omission is not missing capture or readback evidence and must not trigger recapture",
                 "streams": [{"id": key, "role": "resolved" if "ResolvedFeatures" in name else
                              "partition" if "Partition" in name else "other",
                              "size_bytes": min(len(sample["streams"][name]) for sample in data["samples"])}
