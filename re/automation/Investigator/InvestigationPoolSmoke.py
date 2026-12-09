@@ -88,7 +88,7 @@ def exercise(work):
     programme = capture.parent
     record(programme / "ProgrammeCataloguePlan.json", {"source_root": str(native), "source_revision": native_revision})
     catalogue = bind_catalogue(report_path, capture / "Store")
-    rule = {"field": ["fixture"], "reason": "reader_gap"}
+    rule = {"field": ["fixture"], "reason": "reader_gap", "owners": [], "code": None}
     request, proposal, group = [work / "Original" / name for name in ("Request.json", "Proposal.json", "Group.json")]
     record(request, {"rule": digest(rule), "catalogue_sha256": catalogue["sha256"],
                      "finding": {"reason": "reader_gap", "failures": [{"fixture": True}]}})

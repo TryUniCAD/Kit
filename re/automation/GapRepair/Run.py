@@ -162,7 +162,26 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
     ordered = sorted(groups.items(), key=lambda item: (
         priority.get(item[1]["rule"]["reason"], 3), -len(item[1]["cases"]), item[0]))
     failures = publish_failures(scope / ("Failures-" + report_hash + ".jsonl"), ordered)
-    routing = routes(groups)
+    discovery = {}
+    if groups:
+        from GapRepair.CatalogueBinding import bind_catalogue, validate_catalogue
+        from Investigator.HostHoldouts import HostHoldouts
+
+        try:
+            binding = bind_catalogue(catalogue, store)
+            if binding["sha256"] != report_hash:
+                raise ValueError("catalogue changed before holdout admission")
+            _, plan = validate_catalogue(binding)
+            holdouts = HostHoldouts(directory)
+            holdouts.admit(plan)
+            excluded = holdouts.excluded()
+            discovery = {key: {**group, "cases": {
+                identity: rows for identity, rows in group["cases"].items()
+                if identity in holdouts.cases and identity not in excluded
+            }} for key, group in groups.items()}
+        except (OSError, ValueError, TypeError, KeyError):
+            pass
+    routing = routes(discovery)
     guard = Lock()
     cancelled = Event()
 
@@ -220,6 +239,11 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                     return "provider_unavailable"
                 if calls >= profile["max_calls"]:
                     return "call_budget_exhausted"
+                if key not in discovery:
+                    return "host_holdout_plan_required"
+                public_cases = discovery[key]["cases"]
+                if not public_cases:
+                    return "discovery_evidence_required"
                 if runtime is None and runtime_error is None:
                     runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
                 if runtime_error:
@@ -227,7 +251,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 model, effort = routing[key]
                 basis = ("reader_refusal" if group["rule"]["reason"] == "reader_refusal" else
                          "multiple_measured_fields_in_one_file" if model == "gpt-6.2-sol" else "routine_rule")
-                finding = public_finding(group["rule"], group["cases"])
+                finding = public_finding(group["rule"], public_cases)
                 if not profile.get("share_failure_evidence"):
                     finding.pop("failures", None)
                 reserved = reserve_profile(directory, scope, request,
@@ -280,7 +304,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
               "native_acceptance": "not_established",
               "offline_finished": not any(status in {"provider_failed", "provider_unavailable", "offline_runtime_unavailable",
                   "offline_runtime_provision_failed", "image_mismatch", "call_budget_exhausted",
-                  "interrupted_provider_request"} for status in counts.values())}
+                  "interrupted_provider_request", "host_holdout_plan_required"} for status in counts.values())}
     pinned_file(catalogue, report_hash)
     prior_intake = scope / "EvidenceRequests.json"
     if prior_intake.is_file():

@@ -102,10 +102,10 @@ def admitted_case(evidence, store, identity, case, catalogue_sha256, excluded_ca
             or entry["store"] != store or not sample or sample.get("native_verified") is not True):
             continue
         selection = entry["plan"]["samples"].get(identity)
-        withheld = evidence.planned_holdout(entry, selection["feature"]) if selection else None
-        if (withheld is not None and identity not in excluded_cases
+        withheld = evidence.planned_holdouts(entry, identity) if selection else set()
+        if (withheld and identity not in excluded_cases
             and selection["case"]["recipe"] != "P05" and choose_cases(entry["report"], [identity]) == [case]):
-            return withheld
+            return sorted(withheld)
 
 
 def acquire(evidence, gap_id, *, catalogue_sha256, excluded_cases=(), catalogue=None):
@@ -160,7 +160,7 @@ def acquire(evidence, gap_id, *, catalogue_sha256, excluded_cases=(), catalogue=
         "reader_revision": revision,
         "observations": observations,
         "diagnostic_count": first.get("property_diagnostic_count", 0) if observations else 0,
-        "withheld_cases": len(excluded_cases | {withheld}),
+        "withheld_cases": len(excluded_cases | set(withheld)),
         "confidence": "not found",
         "scope": "strict Kit SDK property diagnostic",
     }
@@ -169,7 +169,8 @@ def acquire(evidence, gap_id, *, catalogue_sha256, excluded_cases=(), catalogue=
         "untraced": control, "traced": [first, second], "frames": first_trace if repeatable else [],
         "reader_source_sha256": source["source_sha256"],
         "capture_revision": capture_revision, "catalogue_sha256": catalogue_sha256,
-        "selected_case": identity, "withheld_case": withheld, "operator_excluded_cases": sorted(excluded_cases),
+        "selected_case": identity, "withheld_case": withheld[0], "cohort_withheld_cases": withheld,
+        "operator_excluded_cases": sorted(excluded_cases),
         "capture_receipt_sha256": case[1]["receipt"],
         "capture_result_sha256": case[1]["result"],
         "report_sha256": pins["report"]["sha256"], "bundle_sha256": pins[role]["sha256"],

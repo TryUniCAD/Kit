@@ -47,8 +47,8 @@ class Evidence:
                     continue
                 self.index.setdefault(feature, []).append((entry, identity, selection))
 
-    def planned_holdout(self, entry, feature):
-        return self.holdouts.admit(entry["plan"]).get(feature)
+    def planned_holdouts(self, entry, identity, quantity=None):
+        return self.holdouts.counterparts(entry["plan"], identity, quantity)
 
     def excluded_cases(self):
         return self.holdouts.excluded() | {
@@ -159,7 +159,7 @@ class Evidence:
         for entry, identity, selection in available:
             if entry["plan"].get("mode") not in (None, "discovery"):
                 continue
-            withheld = identity == self.planned_holdout(entry, feature)
+            withheld = identity in self.planned_holdouts(entry, identity, quantity)
             if identity in protected and not withheld:
                 continue
             params = selection["case"]["parameters"]

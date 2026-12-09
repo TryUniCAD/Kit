@@ -17,7 +17,8 @@ def capture(directory, mode, name, store):
     evidence = json.loads((source / "receipt.json").read_bytes())
     original = next(row for row in evidence["native_files"] if row["file"] == name)
     member = {key: original[key] for key in ("sha256", "size_bytes")}
-    case = {"recipe": "P03", "fixture": name}
+    depth = 12 if name == "P03-solidworks-edit-depth_mm-12.SLDPRT" else 10
+    case = {"recipe": "P03", "parameters": {"depth_mm": depth}}
     identity = "solidworks:" + digest(case)[:16]
     application = "solidworks"
     payload = io.BytesIO()
@@ -81,7 +82,7 @@ def capture(directory, mode, name, store):
     sample = {"native_verified": True, "status": "decode_unresolved", "jobs": [capture, decode]}
     setup = {"sample": identity, "bundle": str(store.path(bundle_pin)),
              "receipt": str(store.path(capture["receipt"])), "member": member}
-    return identity, sample, setup
+    return identity, sample, setup, case
 
 
 def fixture(directory, mode, grouped=False):
@@ -91,10 +92,15 @@ def fixture(directory, mode, grouped=False):
     samples = [capture(directory, mode, name, store) for name in names]
     result = {
         "schema_version": 1, "plan_sha256": digest(names), "status": "coverage_incomplete",
-        "samples": {identity: sample for identity, sample, _ in samples},
+        "samples": {identity: sample for identity, sample, _, _ in samples},
     }
     (directory / "CatalogueResult.json").write_text(json.dumps(result), encoding="utf-8")
-    print(json.dumps([setup for _, _, setup in samples] if grouped else samples[0][2]))
+    plan = {"inputs_sha256": result["plan_sha256"], "mode": "discovery", "samples": {
+        identity: {"feature": "family:extrude:boss-base-extrude", "case": case}
+        for identity, _, _, case in samples
+    }}
+    (directory / "AuthoringPlan.json").write_text(json.dumps(plan), encoding="utf-8")
+    print(json.dumps([setup for _, _, setup, _ in samples] if grouped else samples[0][2]))
 
 
 if __name__ == "__main__":

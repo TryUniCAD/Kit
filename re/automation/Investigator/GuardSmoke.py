@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
@@ -10,15 +11,18 @@ from Artifacts import Artifacts
 from CatalogueReplay import completed_result
 from GapRepair.CatalogueBinding import bind_catalogue
 from GapRepair.EvidenceRequests import export_requests, export_supplement
+from GapRepair.Run import process as initial_repair
 from Investigator.Broker import Broker
 from Investigator.Evidence import Evidence
 from Investigator.GuardDiagnostics import PROPERTY_DIAGNOSTIC, acquire
+from Investigator.HostHoldouts import HostHoldouts
 from Investigator.Native import Native
 from Investigator.RepairIntake import import_charges, load_requests
 from Investigator.RepairLoop import RepairLoop
 from Investigator.Source import Sources
 from Investigator.Storage import git, read, record
 from Investigator.Verify import Verification
+from Records import digest as case_digest
 
 
 MODULE = "src/convert/adapters/solidworks/Archive/Properties/ReadPropManager.py"
@@ -32,9 +36,11 @@ def install_provider_fixture(work):
 from pathlib import Path
 request=json.loads(sys.stdin.read().splitlines()[-1])
 assert '--enable' in sys.argv and 'fast_mode' in sys.argv and 'service_tier="priority"' in sys.argv
-guard=next(row for row in request['finding']['acquired_evidence'] if row['action']['tool']=='replay_rejection')
-assert guard['result']['failures']['observations']
-assert 'local_only' not in guard['result'] and 'selected_case' not in guard['result']
+if 'acquired_evidence' in request['finding']:
+    guard=next(row for row in request['finding']['acquired_evidence'] if row['action']['tool']=='replay_rejection')
+    assert guard['result']['failures']['observations']
+    assert 'local_only' not in guard['result'] and 'selected_case' not in guard['result']
+assert request['finding']['failures']['total']==1
 assert request['finding']['cases']==request['finding']['saved_files']==1
 path=Path(sys.argv[sys.argv.index('--output-last-message')+1])
 path.write_text(json.dumps(request['sources']))
@@ -155,6 +161,22 @@ def broker_replay(work, evidence, gap, catalogue):
     os.environ["PATH"] = str(binary) + os.pathsep + previous_path
     os.environ["FIXTURE_PYTHON"] = sys.executable
     try:
+        initial = work / "InitialRepair"
+        image = "sha256:" + "a" * 64
+        initial_profile = {**profile, "image": image, "share_failure_evidence": True}
+        with patch("GapRepair.Run.qualification_image", return_value=(image, None)):
+            initial_result = initial_repair(
+                ROOT, Path(catalogue["report"]), catalogue["sha256"], initial_profile,
+                initial, spec["controller_revision"], lambda: False, store=Path(catalogue["store"]),
+            )
+        assert initial_result["reserved_calls"] == 1 and "needs_evidence" in initial_result["groups"].values(), initial_result
+        initial_requests = list(initial.rglob("Request.json"))
+        assert len(initial_requests) == 1
+        initial_request = read(initial_requests[0])
+        initial_group = read(initial_requests[0].with_name("Group.json"))
+        assert len(initial_group["cases"]) == 2 and initial_request["finding"]["cases"] == 1
+        assert next(iter(evidence.excluded_cases())) not in str(initial_request["finding"])
+        assert initial_requests[0].with_name("ProviderDispatch.json").is_file()
         request = {"repair_id": repair, "evidence_ids": [source, receipt]}
         first = call(broker, "retry_repair", request)
         second = call(broker, "retry_repair", request)
@@ -175,7 +197,31 @@ def broker_replay(work, evidence, gap, catalogue):
     assert len(list(retries.glob("*/Request.json"))) == len(list(retries.glob("*/ProviderDispatch.json"))) == 1
     return {"guard_receipt": receipt, "retry_id": first["retry_id"], "provider_charges": 1,
             "consent_off_refused_before_trace": True, "repeated_guard_reused": True,
-            "distinct_supplemental_custody_reused": True, "ancillary_receipt_reused": True}
+            "distinct_supplemental_custody_reused": True, "ancillary_receipt_reused": True,
+            "initial_provider_holdout_excluded": True}
+
+
+def verify_cohorts(work, feature):
+    def selection(depth, width):
+        case = {"recipe": "P03", "parameters": {"depth_mm": depth, "width_mm": width}}
+        return "solidworks:" + case_digest(case)[:16], {"feature": feature, "case": case}
+
+    depths = dict(selection(depth, 20) for depth in (50, 51, 52))
+    widths = dict(selection(70, width) for width in (30, 31, 32))
+    singleton = dict([selection(90, 90)])
+    plan = {"mode": "discovery", "samples": depths | widths | singleton}
+    holdouts = HostHoldouts(work)
+    holdouts.admit(plan)
+    original = {max(depths), max(widths), *singleton}
+    assert holdouts.excluded() == original
+    assert holdouts.counterparts(plan, min(depths), "depth_mm") == {max(depths)}
+    assert holdouts.counterparts(plan, min(widths), "width_mm") == {max(widths)}
+    additional = next(pair for depth in range(100, 1000)
+                      if (pair := selection(depth, 20))[0] > max(depths))
+    enriched = {"mode": "discovery", "samples": plan["samples"] | dict([additional])}
+    reopened = HostHoldouts(work)
+    reopened.admit(enriched)
+    assert reopened.excluded() == original | {additional[0]}
 
 
 def exercise(work):
@@ -189,6 +235,7 @@ def exercise(work):
     report = read(report_path)
     store = Artifacts(capture / "Store", create=False)
     feature = "family:extrude:boss-base-extrude"
+    verify_cohorts(work / "CohortLedger", feature)
     samples = {}
     for identity, sample in report["samples"].items():
         job = next(item for item in sample["jobs"] if item["kind"].startswith("capture."))
@@ -270,7 +317,8 @@ def exercise(work):
         raise RuntimeError("changed native bundle was accepted")
     record(work / "Proof.json", {"status": "passed", "diagnostic": result, "neutral_unchanged": True,
                                 "qualification_excluded": True, "unverified_excluded": True,
-                                "withheld_excluded": True, "mutation_rejected": True, "broker": broker_proof})
+                                "withheld_excluded": True, "mutation_rejected": True, "broker": broker_proof,
+                                "cohort_holdouts_persisted": True})
 
 
 if __name__ == "__main__":

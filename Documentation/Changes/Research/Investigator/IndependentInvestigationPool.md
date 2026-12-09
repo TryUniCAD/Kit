@@ -11,3 +11,5 @@ Run the command returned by `pool.command()` with the existing supervisor. It ad
 Status follows the controller's pagination. The feeder considers queued jobs beyond historical terminal jobs when deciding whether to start the supervisor.
 
 The registered process scenario passed locally on Windows with the existing supervisor and authored provider processes. The two successful provider calls overlapped for approximately ten seconds. An interrupted worker resolved to `interrupted_model_request` on its second claim with its original reservation, and the other questions completed. Duplicate submission kept one job and broadened consent was refused before dispatch. The local proof hash is `7548476090c52bb2f0fbc845c596c081ec1f03e6fa4254131f1487d65aafffbdc`. The process made zero cloud calls and zero native CAD launches.
+
+The authority explicitly pins a retained baseline intake and optional progressive publication authority. Progressive supplements must bind completed original-store jobs and checkpoint custody. Supervisor recovery scans every status page, including work beyond one hundred terminal jobs.
