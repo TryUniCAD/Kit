@@ -3736,6 +3736,66 @@
       "updatedAt": "2026-12-07T11:12:15Z",
       "observedOn": "2026-12-07",
       "headSha": "1c3425da856f708a7633cb43d25f29dd909ab11f"
+    },
+    {
+      "number": 545,
+      "title": "feat(research): expose authenticated retained owner evidence",
+      "url": "https://github.com/TryUniCAD/Kit/pull/545",
+      "author": "Stephen316",
+      "headBranch": "codex/investigator-operator-boundary",
+      "headSha": "648dbafbdc21530bbdeb482b102b501935c87ac3",
+      "baseBranch": "codex/investigator-loader-integration",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-09"
+    },
+    {
+      "number": 544,
+      "title": "feat(research): trace authenticated serializer owners",
+      "url": "https://github.com/TryUniCAD/Kit/pull/544",
+      "author": "Stephen316",
+      "headBranch": "codex/serializer-owner-chain",
+      "headSha": "2c9fe40b09ccdcee2284fca683a5590dee8ec431",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-09"
+    },
+    {
+      "number": 543,
+      "title": "feat(research): authenticate investigator loader queries",
+      "url": "https://github.com/TryUniCAD/Kit/pull/543",
+      "author": "Stephen316",
+      "headBranch": "codex/investigator-loader-integration",
+      "headSha": "dfa84cefaf778aecc6b678272c84816cbe642b94",
+      "baseBranch": "codex/research-investigator",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-09"
+    },
+    {
+      "number": 541,
+      "title": "feat(research): add a persistent typed tool investigator",
+      "url": "https://github.com/TryUniCAD/Kit/pull/541",
+      "author": "Stephen316",
+      "headBranch": "codex/research-investigator",
+      "headSha": "f8501360633bddacdc78becd75e7ef5b77941d0a",
+      "baseBranch": "codex/shared-repair-wait",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-09"
+    },
+    {
+      "number": 542,
+      "title": "feat(research): expose authenticated local loader queries",
+      "url": "https://github.com/TryUniCAD/Kit/pull/542",
+      "author": "Stephen316",
+      "headBranch": "codex/local-loader-evidence",
+      "headSha": "445c6db570163d7211cd3ececd5dbc35f7c5063c",
+      "baseBranch": "main",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-09"
     }
   ],
   "ObservedAt": "2026-12-03T21:35:43.903131+00:00",

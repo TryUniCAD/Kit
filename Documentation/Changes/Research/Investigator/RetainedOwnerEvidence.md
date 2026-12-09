@@ -61,7 +61,9 @@ Nine fresh interpreter scenarios passed through the actual typed broker and load
 They cover cached field projections, repaired fixture edges, old-receipt quarantine, independent HMAC verification, changed artifacts and invalid model requests.
 They verify that retained fixture files remain byte-identical across read operations.
 The existing inventory process fixture also passed its twelve scenarios.
-The test module participates in complete-suite collection, the existing merge-queue planner, shards and report.
+The registered process case passed in 31.71 seconds at `648dbafbdc21530bbdeb482b102b501935c87ac3`.
+The existing planner and report verified completeness for this one-case selection.
+Complete candidate acceptance remains unexecuted.
 
 The real retained-evidence check returned 20 field projections and quarantined 14 historical receipts.
 It reported 55 unavailable follow operations and preserved all 3,980 checked private files byte-for-byte.

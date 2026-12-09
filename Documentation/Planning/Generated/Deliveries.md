@@ -204,3 +204,8 @@ Observed 2026-12-07; contacts are PR authors, not inferred owners. Refresh live 
 | [#534](https://github.com/TryUniCAD/Kit/pull/534) | fix(solidworks): preserve typed intent after independent saved edits | Stephen316 | codex/saved-edit-typed-intent → main |
 | [#535](https://github.com/TryUniCAD/Kit/pull/535) | fix(research): retry confirmed owned heap exits after COM worker failure | Stephen316 | codex/native-crash-retry → main |
 | [#536](https://github.com/TryUniCAD/Kit/pull/536) | feat(research): consolidate remaining SOLIDWORKS research deliveries | Stephen316 | codex/remaining-research-consolidation → main |
+| [#545](https://github.com/TryUniCAD/Kit/pull/545) | feat(research): expose authenticated retained owner evidence | Stephen316 | codex/investigator-operator-boundary → codex/investigator-loader-integration (stack parent #543) |
+| [#544](https://github.com/TryUniCAD/Kit/pull/544) | feat(research): trace authenticated serializer owners | Stephen316 | codex/serializer-owner-chain → main |
+| [#543](https://github.com/TryUniCAD/Kit/pull/543) | feat(research): authenticate investigator loader queries | Stephen316 | codex/investigator-loader-integration → codex/research-investigator (stack parent #541) |
+| [#541](https://github.com/TryUniCAD/Kit/pull/541) | feat(research): add a persistent typed tool investigator | Stephen316 | codex/research-investigator → codex/shared-repair-wait |
+| [#542](https://github.com/TryUniCAD/Kit/pull/542) | feat(research): expose authenticated local loader queries | Stephen316 | codex/local-loader-evidence → main |

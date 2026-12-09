@@ -2891,10 +2891,10 @@
       "Dependencies": ["A08-InvestigatorLoader"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/investigator-operator-boundary",
-      "DeliveryPR": "",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/545",
       "Exit": "Authenticated process evidence and unchanged original attempt plus current head CI and configured approval",
       "Blocker": "Original static budget exhausted at24; historical receipts quarantined; native semantics and remote gates unqualified",
-      "VerificationRevision": "",
+      "VerificationRevision": "648dbafbdc21530bbdeb482b102b501935c87ac3",
       "Evidence": "re/automation/Investigator/RetainedAcceptance.json"
     }
   ],

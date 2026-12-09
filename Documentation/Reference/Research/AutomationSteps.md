@@ -5,10 +5,10 @@
 Owner: Codex implementation agent on `codex/investigator-operator-boundary`.
 Scope: source-pinned, authenticated retained owner evidence for the persistent investigator, with no new analyzer or model execution.
 Dependencies: PR #541, PR #542 `445c6db570163d7211cd3ececd5dbc35f7c5063c`, PR #543 `dfa84cefaf778aecc6b678272c84816cbe642b94`, and PR #544 `2c9fe40b09ccdcee2284fca683a5590dee8ec431`.
-Delivery: separate normal PR against the published PR #543 branch.
+Delivery: [PR #545](https://github.com/TryUniCAD/Kit/pull/545) against the published PR #543 branch.
 Status: local process evidence passed; current-head remote CI and configured approval remain unavailable or pending.
 Exit: authenticated read-only broker contracts, preserved original 24-action combined budget and private state, process-boundary integration checks, and current-head publication gates.
-Evidence: nine retained protocol scenarios and twelve existing inventory scenarios passed. The real retained check returned 20 field projections, quarantined 14 receipts and preserved 3,980 private files.
+Evidence: the registered process case passed in 31.71 seconds at `648dbafbdc21530bbdeb482b102b501935c87ac3`, with existing planner/report completeness. Nine retained protocol scenarios and twelve inventory scenarios passed. The real retained check returned 20 field projections, quarantined 14 receipts and preserved 3,980 private files.
 No CAD, analyzer or model launch occurred. Native CAD remains parent-owned.
 The native project records this child In Progress with its Codex agent and local runner. Remote approval and CI still block completion.
 The partial field candidates, active display-to-driving-parameter join, authored sketch relation state, native corroboration and broader conversion acceptance remain unfinished.
