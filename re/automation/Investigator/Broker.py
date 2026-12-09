@@ -16,6 +16,7 @@ class Broker:
             "stream_inventory": self.evidence.inventory, "correlate": self.evidence.correlate,
             "native_recipes": self.native.recipes, "capture": self.native.start,
             "capture_status": self.native.status, "wait_capture": self.native.wait,
+            "resume_capture": self.native.resume,
             "stage_edit": self.sources.edit, "create_note": self.sources.create_note,
             "verify": self.verification.verify, "publish": self.verification.publish,
         }

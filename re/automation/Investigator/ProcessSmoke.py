@@ -51,6 +51,8 @@ elif not history:
     action={"tool":"read_source","arguments":{"path":"src/convert/adapters/solidworks/InvestigatorFixture.py","start":1,"lines":20}}
 elif len(history)==1:
     action={"tool":"stage_edit","arguments":{"path":"src/convert/adapters/solidworks/InvestigatorFixture.py","sha256":history[-1]["result"]["sha256"],"edits":[{"start":1,"end":2,"text":"Value = 2\\n"}]}}
+elif len(history)==2:
+    action={"tool":"create_note","arguments":{"path":"Documentation/Changes/Escape/Leak.md","text":"must remain isolated"}}
 else:
     action={"tool":"stop","arguments":{"summary":"process fixture complete"}}
 Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps({"reason":"exercise the real host tool boundary","action":action}))
@@ -77,11 +79,23 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     status = json.loads(command([*cli, "status"], fixture, env))
     if status["status"] != "step_boundary" or status["completed_decisions"] != 1:
         raise RuntimeError("initial CLI decision did not execute its host tool")
+    escape = Path(profile["directory"]) / "Worktree/Documentation/Changes/Escape"
+    escape.parent.mkdir(parents=True, exist_ok=True)
+    outside = work / "Outside"
+    outside.mkdir()
+    escape.symlink_to(outside, target_is_directory=True)
+    command([*cli, "pause"], fixture, env)
+    command([*cli, "run"], fixture, env)
+    if json.loads(command([*cli, "status"], fixture, env))["status"] != "paused":
+        raise RuntimeError("pause did not stop the next model charge")
+    command([*cli, "resume"], fixture, env)
     command([*cli, "run"], fixture, env)
     status = json.loads(command([*cli, "status"], fixture, env))
     proposed = Path(profile["directory"]) / "Worktree" / source.relative_to(fixture)
-    if status["status"] != "stopped" or status["completed_decisions"] != 3 or not proposed.read_text().startswith("Value = 2\n"):
+    if status["status"] != "stopped" or status["completed_decisions"] != 4 or not proposed.read_text().startswith("Value = 2\n"):
         raise RuntimeError("restart did not replay receipts and execute a pinned isolated source edit")
+    if list(outside.iterdir()):
+        raise RuntimeError("source proposal followed an ancestor symlink outside its worktree")
     if not source.read_text().startswith("Value = 1\n"):
         raise RuntimeError("proposal modified trusted source")
     inputs = list(shared.rglob("Input.json"))
@@ -92,7 +106,7 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     for name, content in legacy.items():
         if Path(name).read_bytes() != content:
             raise RuntimeError("historical charge was modified")
-    if len(list(shared.rglob("Request.json"))) != 103:
+    if len(list(shared.rglob("Request.json"))) != 104:
         raise RuntimeError("restart double charged a saved response")
     profile.update(directory=str(work / "Repeat"), objective="repeat")
     config.write_text(json.dumps(profile))
@@ -114,8 +128,8 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     command([*cli, "run"], fixture, env, expected=1)
     if len(list(shared.rglob("Request.json"))) != before:
         raise RuntimeError("cumulative model cap was evaded")
-    print(json.dumps({"status": "passed", "process_cases": 6, "legacy_charges": 100,
-                      "actual_tool_receipts": 5, "privacy": "provider input checked", "native_acceptance": "not_established"}))
+    print(json.dumps({"status": "passed", "process_cases": 8, "legacy_charges": 100,
+                      "actual_tool_receipts": 6, "privacy": "provider input checked", "native_acceptance": "not_established"}))
 
 
 if __name__ == "__main__":

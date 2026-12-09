@@ -5,12 +5,13 @@ import math
 import os
 from pathlib import Path
 from time import sleep
+from datetime import datetime, timezone
 
 from InferenceGrid.Authoring.BuildAuthorPlan import BuildAuthorPlan
 from InferenceGrid.FeatureSpecs import SpecFor
 from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
 from CaptureTools.Catalogue.SolidWorks.ValidateSolid import KDefaultParams
-from Investigator.Storage import digest, record, read
+from Investigator.Storage import digest, record, read, now
 from Processes import process_start
 
 
@@ -63,10 +64,6 @@ class Native:
         if (recipe is None or quantity not in recipe["domains"] or
                 any(not math.isfinite(value) or not recipe["domains"][quantity][0] <= value <= recipe["domains"][quantity][1] for value in values)):
             raise ValueError("capture quantity or values are outside registered domains and modes")
-        for prior in (self.directory / "Native").glob("*/State.json"):
-            state = read(prior)
-            if state["status"] in {"launching", "running", "interrupted"}:
-                raise ValueError("resolve or drain the previously owned native capture first")
         rows = [{"application": "solidworks", "feature": feature, "parameters": {quantity: value}}
                 for value in values]
         key = digest([feature, quantity, values, mode])
@@ -75,6 +72,10 @@ class Native:
         state_path = folder / "State.json"
         if state_path.exists():
             return self.status(handle)
+        for prior in (self.directory / "Native").glob("*/State.json"):
+            state = read(prior)
+            if state["status"] in {"launching", "running", "interrupted"}:
+                raise ValueError("resolve or drain the previously owned native capture first")
         folder.mkdir(parents=True, mode=0o700)
         cases = folder / "Cases.json"
         record(cases, {"schema_version": 1, "cases": rows})
@@ -92,7 +93,7 @@ class Native:
         record(state_path, {"handle": handle, "status": "launching", "pid": None,
                             "feature": feature, "quantity": quantity, "values": values,
                             "mode": mode, "hypothesis": hypothesis, "output": str(output),
-                            "command": command, "root": str(self.root), "shared": str(self.shared)})
+                            "command": command, "root": str(self.root), "shared": str(self.shared), "launch_at": now()})
         log = (folder / "Native.log").open("xb")
         try:
             worker = Path(__file__).with_name("NativeWorker.py")
@@ -126,7 +127,27 @@ class Native:
         if state["status"] == "running" and process_start(state["pid"], live=True) != state["process_start"]:
             state.update(status="interrupted")
             record(path, state)
+        if state["status"] == "launching" and (datetime.now(timezone.utc) - datetime.fromisoformat(state["launch_at"])).total_seconds() > 60:
+            state.update(status="interrupted")
+            record(path, state)
         return {"status": state["status"], "capture_id": capture_id}
+
+    def resume(self, capture_id):
+        current = self.status(capture_id)
+        if current["status"] not in {"failed", "interrupted"}:
+            raise ValueError("only an exited or interrupted owned capture can resume")
+        path, state = self.locate(capture_id)
+        if not (Path(state["output"]) / "AuthoringRun.json").is_file():
+            raise ValueError("native capture has no durable prepared run to resume")
+        record(path.with_name("Previous-" + digest(state) + ".json"), state)
+        state.update(status="launching", pid=None, launch_at=now(), command=[sys.executable, "-B",
+            str(self.root / "re/automation/InferenceGrid/RunFeatureCatalogue.py"), "--directory", state["output"],
+            "--resume", "--native-ready", "--max-seconds", "3600"])
+        record(path, state)
+        with path.with_name("Native.log").open("ab") as log:
+            subprocess.Popen([sys.executable, "-B", str(Path(__file__).with_name("NativeWorker.py")), str(path)],
+                             cwd=self.root, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+        return {"status": "running", "capture_id": capture_id, "resumed": True}
 
     def wait(self, capture_id):
         while True:

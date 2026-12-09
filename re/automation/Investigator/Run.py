@@ -52,7 +52,9 @@ def run(path, root, *, steps=None):
         stopped = True
 
     def stop():
-        return stopped or (directory / "Pause.json").exists()
+        pause = directory / "Pause.json"
+        resume = directory / "Resume.json"
+        return stopped or (pause.exists() and (not resume.exists() or read(resume)["pause_sha256"] != digest(read(pause))))
 
     for number in (signal.SIGINT, signal.SIGTERM):
         previous_handlers[number] = signal.signal(number, interrupt)
@@ -111,7 +113,9 @@ def run(path, root, *, steps=None):
             if result_path.exists():
                 result = check_public(read(result_path))
             else:
-                if (folder / "ToolIntent.json").exists():
+                repeatable = {"overview", "read_source", "search_source", "failure_groups", "stream_inventory", "correlate",
+                              "native_recipes", "capture_status", "wait_capture", "loader_capability", "verify"}
+                if (folder / "ToolIntent.json").exists() and response["action"]["tool"] not in repeatable:
                     state.update(status="interrupted_tool_action", decision=consumed + 1)
                     break
                 action_key = digest([response["action"], sources.edits, len(evidence.catalogues)])

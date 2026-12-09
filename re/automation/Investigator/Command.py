@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src"), str(ROOT / "Cli")]
 
 from Investigator.Run import run
-from Investigator.Storage import read, record, now
+from Investigator.Storage import read, record, now, digest
 from Processes import process_start
 
 
@@ -19,6 +19,7 @@ def main():
     running.add_argument("--steps", type=int)
     commands.add_parser("status")
     commands.add_parser("pause")
+    commands.add_parser("resume")
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -30,6 +31,9 @@ def main():
             if args.command == "pause":
                 record(directory / "Pause.json", {"requested_at": now()})
                 result = {"status": "pause_requested"}
+            elif args.command == "resume":
+                record(directory / "Resume.json", {"pause_sha256": digest(read(directory / "Pause.json")), "requested_at": now()})
+                result = {"status": "resume_authorized", "action": "run again with the same configuration"}
             else:
                 result = read(directory / "Status.json")
                 result["process_alive"] = process_start(result["pid"], live=True) == result["process_start"]

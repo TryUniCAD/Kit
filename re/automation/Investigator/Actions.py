@@ -27,6 +27,7 @@ TOOLS = {
     "native_recipes": ({"feature": text(160)}, "List registered native capture modes domains and parameter defaults for a feature"),
     "capture": ({"feature": text(160), "quantity": text(80), "values": array({"type": "number"}, 3, 7), "mode": {"type": "string", "enum": ["discovery", "qualification"]}, "hypothesis": text(1600)}, "Request supported targeted controls from the frozen native executor excluding P05 holdouts"),
     "capture_status": ({"capture_id": text(80)}, "Inspect the durable owned native capture without revealing paths"),
+    "resume_capture": ({"capture_id": text(80)}, "Resume an interrupted owned prepared native run through its frozen controller"),
     "wait_capture": ({"capture_id": text(80)}, "Wait for an owned capture with pause and process identity checks"),
     "loader_capability": ({}, "Report available loader analysis capability without inventing evidence"),
     "stage_edit": ({"path": text(240), "sha256": text(64), "edits": array(obj({"start": integer(1, 100000), "end": integer(1, 100000), "text": {"type": "string", "maxLength": 131072}}), 1, 12)}, "Apply pinned source edits only in the isolated proposal worktree"),
