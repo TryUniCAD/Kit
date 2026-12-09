@@ -12,7 +12,7 @@ param(
     [Parameter(Mandatory)] [string]$OutputDirectory,
     [Parameter(Mandatory)] [string]$InteropAssembly,
     [Parameter(Mandatory)] [string]$ExecutablePath,
-    [Parameter(Mandatory)] [ValidateSet('first', 'second', 'annular-restore', 'annular-reopen')] [string]$Phase,
+    [Parameter(Mandatory)] [ValidateSet('first', 'second', 'annular-restore', 'annular-reopen', 'sketch-identity')] [string]$Phase,
     [switch]$CompileOnly,
     [switch]$Batch,
     [string]$QueueDirectory,
@@ -52,7 +52,11 @@ $Annular = $Phase -in @('annular-restore', 'annular-reopen')
 if ($Annular -and ($Batch -or $QueueDirectory)) {
     throw 'The annular continuation requires its own single-case native phases.'
 }
-if ($Annular) { [SolidWorksCapture]::CheckAnnularConfiguration($CaseFile) }
+if ($Phase -eq 'sketch-identity') {
+    if ($Batch -or $QueueDirectory) { throw 'Sketch identity requires its own fresh process.' }
+    [SolidWorksCapture]::CheckSketchIdentity($CaseFile)
+}
+elseif ($Annular) { [SolidWorksCapture]::CheckAnnularConfiguration($CaseFile) }
 elseif ($QueueDirectory) {
     if ($SourceRevision -cnotmatch '^[0-9a-f]{40}$' -or
         (Resolve-Path -LiteralPath $QueueDirectory).Path -cne $Destination) { throw 'Invalid routine queue identity.' }

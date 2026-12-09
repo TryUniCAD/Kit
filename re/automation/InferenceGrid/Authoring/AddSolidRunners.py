@@ -24,6 +24,7 @@ def AddSolidRunners(ConfigValue, SourceRoot, SchemaPath, HostFile):
     for KindValue, ScriptName in (
         ("capture.catalogue.solidworks", "SolidWorker.py"),
         ("capture.catalogue.solidworks.batch", "SolidBatchWorker.py"),
+        ("capture.sketch-identity.solidworks", "SketchIdentityWorker.py"),
     ):
         RegistryValue["runners"][KindValue] = {
             "pool": "authoring-solidworks",
