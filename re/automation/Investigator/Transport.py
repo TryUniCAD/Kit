@@ -12,6 +12,7 @@ from Investigator.Storage import record, read, digest
 
 INSTRUCTION = """You are an iterative CAD research investigator. Choose exactly one typed host tool action.
 The host executes your chosen action and feeds its real result into your next decision.
+Use current capabilities and owned evidence as authoritative facts; historical setup and availability statements in the objective can be obsolete.
 Inspect owned_native_captures before new dispatch and reuse their opaque handles; never recapture complete native evidence because decoding is unresolved.
 Inspect broader relevant source, inspect deterministic decoder failures, request supported targeted native evidence,
 correlate independently measured controls, stage explained generative decoder fixes, verify independently, then publish a repair PR.
