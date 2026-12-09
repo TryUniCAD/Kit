@@ -190,7 +190,8 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
                 result = check_public(read(result_path))
             else:
                 repeatable = {"overview", "read_source", "search_source", "failure_groups", "stream_inventory", "correlate",
-                              "native_recipes", "capture_status", "wait_capture", "loader_capability", "verify"}
+                              "native_recipes", "capture_status", "wait_capture", "loader_capability", "verify",
+                              "repair_requests", "retry_repair"}
                 if (folder / "ToolIntent.json").exists() and response["action"]["tool"] not in repeatable:
                     state.update(status="interrupted_tool_action", decision=consumed + 1)
                     break

@@ -186,6 +186,15 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     staged = invoke("retry_repair", request)
     if staged["status"] != "candidate" or staged["staged"] is not True:
         raise RuntimeError("protocol candidate was not staged in the isolated worktree")
+    interrupted_decision = decision_root / f"Decision{number:06}"
+    (interrupted_decision / "ToolResult.json").rename(interrupted_decision / "ToolResultBeforeInterruption.json")
+    partial_path = run / "Worktree" / second_module
+    partial_path.write_bytes((ROOT / second_module).read_bytes())
+    reserved_before = len(list(shared.rglob("Request.json")))
+    command([*cli, "run", "--steps", str(number)], env)
+    recovered_action = read(interrupted_decision / "ToolResult.json")
+    if not recovered_action["reused"] or not recovered_action["staged"] or len(list(shared.rglob("Request.json"))) != reserved_before:
+        raise RuntimeError("interrupted actual tool dispatch did not recover its saved candidate without a new charge")
     original_bytes = (ROOT / module).read_bytes()
     proposed = run / "Worktree" / module
     if proposed.read_bytes() == original_bytes:
@@ -217,6 +226,7 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
         "source_only_refused": True, "changed_receipt_refused": True,
         "partial_staging_recovered": True, "consent_preserved": True,
         "pre_staging_recovered": True,
+        "interrupted_tool_dispatch_recovered": True,
         "active_retry_and_offline_export": True, "empty_export": True, "unusable_captures_refused": True,
         "native_acceptance": "not_established"})
 
