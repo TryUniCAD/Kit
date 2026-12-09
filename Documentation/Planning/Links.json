@@ -2849,6 +2849,38 @@
       "Evidence": "re/automation/Acceptance/ResearchInvestigator/Evidence.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/541",
       "VerificationRevision": "0ffd110474376e42d4a9e91bf1407cc170ca510f"
+    },
+    {
+      "Id": "A08-LocalLoaderEvidence",
+      "Name": "Local authenticated loader capability",
+      "Status": "checking",
+      "Owner": "Codex local loader implementation child",
+      "Agent": "Codex",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/local-loader-evidence",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/542",
+      "Exit": "Real pinned loader queries and retained private snapshot/project; source-bound process evidence; independent P1/P2 check and normal scoped PR",
+      "Blocker": "Configured approval, CI, project synchronization and queue acceptance remain unavailable or pending; PR541 typed host integration remains separate"
+    },
+    {
+      "Id": "A08-InvestigatorLoader",
+      "Name": "Authenticated investigator loader query integration",
+      "Status": "checking",
+      "Owner": "Codex /root",
+      "Agent": "T3 Code Codex /root",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": ["A08-ResearchInvestigator", "A08-LocalLoaderEvidence"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/investigator-loader-integration",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/543",
+      "Exit": "Revision-bound host and CLI process evidence, independently authenticated real loader query and actual model-selected tool; current-head CI and configured approval",
+      "Blocker": "29process scenarios and actual model-selected current34 loader query verified; current-head configured approval CI external code-owner gate and queue acceptance missing; field tracing and CAD acceptance unfinished",
+      "VerificationRevision": "be866f686803eb19511ae4da044e1b4df9c49570",
+      "Evidence": "re/automation/Acceptance/InvestigatorLoader/Evidence.json"
     }
   ],
   "Dependencies": {

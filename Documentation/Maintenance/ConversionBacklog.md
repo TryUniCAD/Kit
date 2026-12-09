@@ -1,5 +1,10 @@
 # Conversion completion backlog
 
+Task `A08-InvestigatorLoader`, owned by Codex `/root`, connects PR #541's investigator to PR #542's separate local loader capability.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-investigatorloader) records dependencies, delivery and exit requirements.
+The [change entry](../Changes/Research/Investigator/AuthenticatedLoaderQueries.md) preserves the distinction between static evidence and unproven field semantics.
+This integration does not broaden production conversion support.
+
 Task `A08-ResearchInvestigator` is active on `codex/research-investigator`, owned by verified publishing account Stephen316 and the delegated Codex implementation session.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-researchinvestigator) records the iterative investigator scope, dependent on PR #540.
 This research controller does not change the production boundary.

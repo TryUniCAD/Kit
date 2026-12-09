@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src"), str(ROOT / "Cli")]
 
 from Investigator.Run import run
+from Investigator.Runtime import RuntimeNotReady
 from Investigator.Storage import read, record, now, digest
 from Processes import process_start
 
@@ -18,6 +19,7 @@ def main():
     running = commands.add_parser("run")
     running.add_argument("--steps", type=int)
     running.add_argument("--upgrade-from")
+    running.add_argument("--admit-loader")
     commands.add_parser("status")
     commands.add_parser("pause")
     commands.add_parser("resume")
@@ -26,7 +28,7 @@ def main():
         if args.command == "run":
             if args.steps is not None and args.steps < 1:
                 raise ValueError("steps must be positive")
-            result = run(args.config, ROOT, steps=args.steps, upgrade_from=args.upgrade_from)
+            result = run(args.config, ROOT, steps=args.steps, upgrade_from=args.upgrade_from, admit_loader=args.admit_loader)
         else:
             directory = Path(read(args.config)["directory"])
             if args.command == "pause":
@@ -40,6 +42,9 @@ def main():
                 result["process_alive"] = process_start(result["pid"], live=True) == result["process_start"]
         print(json.dumps(result), flush=True)
         return 0
+    except RuntimeNotReady as error:
+        print("investigator runtime unavailable: " + error.component, file=sys.stderr)
+        return 1
     except (OSError, ValueError, KeyError, TypeError) as error:
         print("investigator refused: " + type(error).__name__, file=sys.stderr)
         return 1
