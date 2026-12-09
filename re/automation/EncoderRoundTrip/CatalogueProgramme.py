@@ -438,7 +438,7 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                                 for path in directory.glob('CatalogueChunk*.log'))
             if newest_unsealed:
                 recovered=recover_unsealed_chunk(directory,plan_hash,previous)
-            elif capture_priority:
+            elif capture_priority and not (previous or {}).get('supervisor_overlay_bootstrap_failed'):
                 from EncoderRoundTrip.CaptureRecovery import recover_failed_capture
                 recovered = recover_failed_capture(directory, plan_hash, previous)
             if recovered is None:

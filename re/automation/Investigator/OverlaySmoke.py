@@ -82,6 +82,8 @@ else:
     record(programme/'ProgrammeCatalogueControl.json',{'action':'pause'})
     snapshot={'status':'paused','samples':{},'plan_sha256':'fixture'}
     record(programme/'CatalogueChunk000001.json',snapshot)
+    record(catalogue/'CatalogueResult.json',snapshot)
+    record(programme/'CatalogueChunk000001.log',{**snapshot,'result':str(catalogue/'CatalogueResult.json')})
     exit_row={'schema':1,'plan_sha256':plan_pin,'chunk':1,'exit_code':2}
     record(programme/'CatalogueChunk000001Exit.json',exit_row)
     prior={'schema':1,'plan_sha256':plan_pin,'chunk':1,'status':'paused','catalogue_result':'CatalogueChunk000001.json',
