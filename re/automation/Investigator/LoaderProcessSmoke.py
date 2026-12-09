@@ -11,6 +11,7 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src"), str(ROOT / "Cli"
 
 from Investigator.Loader import Loader
 from Investigator.Storage import digest, git, read, record
+from Investigator.Verify import publication_base
 
 
 ADAPTER = '''import argparse,hashlib,hmac,json,uuid
@@ -37,7 +38,9 @@ ADAPTER = "def main():\n" + "\n".join("    " + line for line in ADAPTER.splitlin
 def child(args):
     profile = read(args.profile)
     loader = Loader(profile["loader"], Path(profile["directory"]))
-    if args.operation == "query":
+    if args.operation == "publication-base":
+        value = {"base": publication_base(Path(profile["loader"]["root"]), profile["loader"]["revision"])}
+    elif args.operation == "query":
         value = loader.query(args.query)
     else:
         value = loader.authenticate(read(args.receipt), args.query)
@@ -54,12 +57,27 @@ def exercise(directory):
     git(adapter, "init", "-q")
     git(adapter, "add", ".")
     git(adapter, "-c", "user.name=Process", "-c", "user.email=process@example.invalid", "commit", "-qm", "fixture")
+    git(adapter, "branch", "-M", "fixture-controller-integration")
     revision = git(adapter, "rev-parse", "HEAD")
+    remote = directory / "Remote.git"
+    git(directory, "init", "--bare", "-q", str(remote))
+    git(adapter, "remote", "add", "origin", str(remote))
     store = directory / "Store"
     store.mkdir()
     (store / "Receipt.key").write_bytes(b"k" * 32)
+    target = store / "FixtureTarget.bin"
+    target.write_bytes(b"independently authored protocol fixture target")
+    node = store / "FixtureNode.bin"
+    node.write_bytes(b"independently authored protocol fixture executable")
     binding = store / "Binding.json"
-    record(binding, {"store": str(store), "target_sha256": "a" * 64, "target_version": "1.0.0.0"})
+    bound = {"schema": 1, "store": str(store), "target": str(target), "target_sha256": digest(target.read_bytes()),
+             "node": str(node), "node_sha256": digest(node.read_bytes()), "target_version": "1.0.0.0",
+             "dependencies_sha256": "a" * 64}
+    for name in ("rea", "ghidra", "java"):
+        tool = store / name
+        tool.mkdir()
+        bound[name], bound[name + "_sha256"] = str(tool), "a" * 64
+    record(binding, bound)
     spec = {"root": str(adapter), "revision": revision, "binding": str(binding), "binding_sha256": digest(binding.read_bytes())}
     profile = directory / "Profile.json"
     record(profile, {"loader": spec, "directory": str(directory / "Host")})
@@ -124,6 +142,18 @@ def exercise(directory):
         raise RuntimeError("followup query was not bound to its request")
     invoke("authenticate", receipt=response)
     outcomes.append("immutable_prior_evidence_valid_after_followup")
+    invoke("publication-base", 2)
+    outcomes.append("unpublished_controller_branch_refused")
+    git(adapter, "push", "--no-verify", "--quiet", "origin", "fixture-controller-integration")
+    if invoke("publication-base")["base"] != "fixture-controller-integration":
+        raise RuntimeError("repair publication ignored the published integration branch")
+    outcomes.append("exact_published_integration_branch_selected")
+    tree = git(adapter, "rev-parse", "HEAD^{tree}")
+    newer = git(remote, "-c", "user.name=Process", "-c", "user.email=process@example.invalid", "commit-tree", tree,
+                "-p", revision, "-m", "remote fixture advance")
+    git(remote, "update-ref", "refs/heads/fixture-controller-integration", newer)
+    invoke("publication-base", 2)
+    outcomes.append("changed_remote_controller_branch_refused")
     record(directory / "Proof.json", {"schema": 1, "status": "passed", "scenarios": outcomes,
            "provider": "protocol_fixture", "native_launches": 0, "model_calls": 0,
            "source_sha256": digest(Path(__file__).with_name("Loader.py").read_bytes())})
@@ -136,7 +166,7 @@ if __name__ == "__main__":
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--receipt", type=Path)
     parser.add_argument("--query", default="read-object")
-    parser.add_argument("--operation", choices=("query", "authenticate"))
+    parser.add_argument("--operation", choices=("query", "authenticate", "publication-base"))
     args = parser.parse_args()
     try:
         if args.directory is not None:

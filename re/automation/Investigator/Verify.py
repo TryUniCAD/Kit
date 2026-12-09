@@ -10,6 +10,17 @@ from Investigator.Storage import git as checked_git
 from CodecPatch import snapshot
 
 
+def publication_base(root, base):
+    if checked_git(root, "rev-parse", "HEAD") != base:
+        raise ValueError("controller revision changed before publication")
+    branch = checked_git(root, "symbolic-ref", "--quiet", "--short", "HEAD")
+    expected = "refs/heads/" + branch
+    remote = checked_git(root, "ls-remote", "origin", expected).split()
+    if remote != [base, expected]:
+        raise ValueError("publish the exact controller branch before publishing its repair child")
+    return branch
+
+
 class Verification:
     def __init__(self, root, base, directory, sources, evidence, image, stop):
         self.root, self.base, self.directory = root, base, directory
@@ -91,9 +102,7 @@ class Verification:
             raise ValueError("repair publication must remain on its owned task branch")
         if checked_git(self.sources.workspace, "diff", "--cached", "--name-only"):
             raise ValueError("repair index contains preexisting staged changes")
-        remote = checked_git(self.root, "ls-remote", "origin", "refs/heads/codex/research-investigator").split()
-        if not remote or remote[0] != self.base:
-            raise ValueError("publish the exact controller base before publishing its repair child")
+        controller_branch = publication_base(self.root, self.base)
         checked_git(self.sources.workspace, "add", "--", *paths)
         checked_git(self.sources.workspace, "diff", "--cached", "--check")
         checked_git(self.sources.workspace, "-c", "commit.gpgsign=false", "commit", "-m", "fix(solidworks): apply verified research candidate")
@@ -101,7 +110,7 @@ class Verification:
         description = self.directory / "PullRequest.md"
         description.write_text(body + "\n\nIsolated saved-file qualification passed. Native and portable conversion acceptance remain unestablished.\n", encoding="utf-8")
         reply = subprocess.check_output(["gh", "pr", "create", "--repo", "TryUniCAD/Kit", "--head", self.sources.branch,
-                                         "--base", "codex/research-investigator", "--title", title,
+                                         "--base", controller_branch, "--title", title,
                                          "--body-file", str(description)], cwd=self.sources.workspace, text=True, timeout=60)
         result = {"status": "pull_request_created", "url": reply.strip(),
                   "head": checked_git(self.sources.workspace, "rev-parse", "HEAD")}

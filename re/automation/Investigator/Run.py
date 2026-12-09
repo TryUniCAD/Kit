@@ -45,6 +45,7 @@ def configuration(path, root):
 def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
     spec = configuration(path, root)
     directory = Path(spec["directory"]).resolve()
+    loader = Loader(spec.get("loader"), directory)
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     owner = lock(directory / "Investigator.lock")
     stopped = False
@@ -99,7 +100,6 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
         native = Native(Path(spec["native_root"]), directory, Path(spec["host"]) if spec["host"] else None,
                         evidence, stop, Path(spec["shared_ledger"]), spec.get("host_sha256"))
         verification = Verification(root, spec["controller_revision"], directory, sources, evidence, spec["image"], stop)
-        loader = Loader(spec.get("loader"), directory)
         broker = Broker(sources, evidence, native, verification, loader)
         decisions = Path(spec["shared_ledger"]) / "Investigator" / identity
         decisions.mkdir(parents=True, mode=0o700, exist_ok=True)
@@ -153,7 +153,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
                     break
                 frozen(root, spec["controller_revision"])
                 frozen(Path(spec["native_root"]), spec["native_revision"])
-                    loader.check()
+                loader.check()
                 record(folder / "ToolIntent.json", {"action_sha256": digest(response["action"]), "started_at": now()})
                 state.update(status="tool_running", tool=response["action"]["tool"], updated_at=now())
                 record(state_path, state)

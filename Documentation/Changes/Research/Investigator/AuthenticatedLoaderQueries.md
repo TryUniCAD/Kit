@@ -20,6 +20,8 @@ Run the checked controller upgrade with `--upgrade-from` and `--admit-loader`.
 The admission value is the investigator's canonical SHA-256 digest of the complete new `loader` object.
 Only initial loader admission is permitted. Replacing an existing binding requires a separate reviewed migration.
 The old manifest and status remain retained. Historical model charges and native capture ownership remain unchanged.
+Invalid bindings are rejected before the campaign manifest or status changes.
+Repair PRs target the exact published controller branch, including a separately delivered integration branch.
 
 ## Receipt boundary
 
@@ -34,8 +36,9 @@ Only the sanitized payload enters model context. Keys, paths, raw listings and p
 
 ## Verification
 
-Nine local process scenarios passed against the adapter protocol fixture during implementation.
+Twelve local process scenarios passed against the adapter protocol fixture and real Git remotes during implementation.
 They cover isolated execution, forged receipts, artifact tampering, invalid queries, stale pins and preserved evidence after follow-up.
+Publication checks reject unpublished and changed remote controller branches while accepting the exact published integration branch.
 The same process coverage runs through the existing research test suite and merge-queue planning path.
 Real target-bound host verification and revision-bound suite evidence are recorded separately before publication.
 

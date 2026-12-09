@@ -31,6 +31,15 @@ def local(path):
     return value
 
 
+def private(path, directory=False):
+    value = local(path)
+    if not value.exists() or value.is_dir() != directory:
+        raise ValueError("loader private input kind is invalid")
+    if any((parent / ".git").exists() for parent in (value, *value.parents)):
+        raise ValueError("loader private artifacts must stay outside repository checkouts")
+    return value
+
+
 class Loader:
     def __init__(self, spec, directory):
         self.spec, self.directory = spec, directory
@@ -50,8 +59,29 @@ class Loader:
             raise ValueError("loader adapter revision changed")
         if git(self.root, "status", "--porcelain", "--untracked-files=no", "--", "re/automation/LoaderEvidence"):
             raise ValueError("loader adapter source changed")
+        for name in ("Query.py", "Identity.py"):
+            git(self.root, "cat-file", "-e", self.spec["revision"] + ":re/automation/LoaderEvidence/" + name)
         if digest(read_file(self.binding, 1024 * 1024)) != self.spec["binding_sha256"]:
             raise ValueError("loader binding changed")
+        binding = read(private(str(self.binding)), 1024 * 1024)
+        fields = {"schema", "target", "target_sha256", "target_version", "node", "node_sha256", "store",
+                  "rea", "rea_sha256", "ghidra", "ghidra_sha256", "java", "java_sha256", "dependencies_sha256"}
+        if (not isinstance(binding, dict) or set(binding) != fields or type(binding["schema"]) is not int
+                or binding["schema"] != 1 or not isinstance(binding["target_version"], str)
+                or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+", binding["target_version"])):
+            raise ValueError("invalid operator loader binding structure")
+        for field in ("target_sha256", "node_sha256", "rea_sha256", "ghidra_sha256", "java_sha256", "dependencies_sha256"):
+            if not isinstance(binding[field], str) or not re.fullmatch("[0-9a-f]{64}", binding[field]):
+                raise ValueError("invalid operator loader identity digest")
+        for name in ("target", "node"):
+            target = private(binding[name])
+            if digest(read_file(target, 256 * 1024 * 1024)) != binding[name + "_sha256"]:
+                raise ValueError("operator loader executable identity changed")
+        for name in ("store", "rea", "ghidra", "java"):
+            private(binding[name], directory=True)
+        key = read_file(private(str(Path(binding["store"]) / "Receipt.key")), 32)
+        if len(key) != 32:
+            raise ValueError("operator loader receipt key has invalid length")
 
     def capability(self):
         self.check()
