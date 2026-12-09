@@ -7,6 +7,19 @@ Production conversion runs without requiring CAD software.
 
 [Wiki](https://github.com/TryUniCAD/Kit/wiki)
 
+## Feature progress
+
+[![SOLIDWORKS feature progress](https://raw.githubusercontent.com/TryUniCAD/Kit/progress-live/Solidworks.svg)](https://github.com/TryUniCAD/Kit/blob/progress-live/Features.md#solidworks)
+
+[![Fusion feature progress](https://raw.githubusercontent.com/TryUniCAD/Kit/progress-live/Fusion.svg)](https://github.com/TryUniCAD/Kit/blob/progress-live/Features.md#fusion)
+
+**Not completed**: implementation remains unfinished. **Complete**: marked In Progress or complete in Projects, awaiting full verification. **Verified**: full feature qualification has revision-bound evidence.
+
+The images refresh from [GitHub Projects](https://github.com/orgs/TryUniCAD/projects/1) every 15 minutes, subject to scheduling and image caching.
+Each image shows its update time. Select a bar for the feature lists.
+Counts describe tracked feature scopes, not universal format or version support.
+See [progress tracking](Documentation/Planning/ReadmeProgress.md) for status rules and automation setup.
+
 ## Start here
 
 1. Read the [installation guide](Documentation/Tasks/Install.md).

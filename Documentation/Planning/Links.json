@@ -2665,6 +2665,21 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
       "Exit": "See source"
+    },
+    {
+      "Id": "ReadmeLiveProgress",
+      "Name": "Live README feature progress for SOLIDWORKS and Fusion",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "T3 Code Codex /root readme-live-progress 2026-12-09",
+      "Runner": "Local Codex",
+      "Area": "Project",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Planning/ReadmeLiveProgress.md",
+      "Branch": "codex/readme-live-progress",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhP2ZVE",
+      "Exit": "Project backed cyan progress images with complete awaiting verification and verified states refresh independently of README commits; process checks and current revision review",
+      "Blocker": "Unattended refresh requires PROGRESS_PROJECT_TOKEN; remote verification pending"
     }
   ],
   "Dependencies": {
