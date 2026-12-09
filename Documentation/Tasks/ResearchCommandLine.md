@@ -278,7 +278,14 @@ Kit still requires enough available memory for each worker's estimated demand.
 Kit runs mapped scopes sequentially in prerequisite order.
 Each scope's assessment depends on all jobs from the preceding scope.
 Kit automatically runs independent offline jobs within a scope in parallel when memory and CPU are available.
-Small compatible rescans can share one worker process in groups of up to four files.
+By default, SOLIDWORKS decode jobs execute the SDK in their own supervised worker processes.
+They do not forward concurrent work to a shared serial decoder.
+Compatible rescans run as parallel process groups, with CPU and memory reserved for every member.
+Group width is bounded by the worker ceiling, measured headroom and eight members.
+An explicit `--workers 1` retains shared-reader reuse and grouped rescans for serial operation.
+Each worker remains subject to its process-group memory limit, controller lease and deadline.
+The run records its mode in `SolidworksReaderPool.json` when it selects independent workers.
+Accepted decode records include process identifiers and monotonic SDK execution intervals in `decoder_execution`.
 Each file retains its own result and receipt.
 Use `--workers N` to cap the number of offline workers.
 Set `--workers 1` for a serial offline run. Native capture workers follow their own supervisor configuration.

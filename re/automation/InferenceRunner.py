@@ -8,7 +8,9 @@
 
 import argparse
 import json
+import os
 import sys
+from time import monotonic_ns
 from pathlib import Path
 from functools import partial
 
@@ -127,6 +129,7 @@ def scan_archive(scope, assessment, content, source_format):
         sys.path.insert(0, source)
     from convert import open_document
 
+    started = monotonic_ns()
     document = open_document(
         content,
         source_format=source_format,
@@ -135,6 +138,7 @@ def scan_archive(scope, assessment, content, source_format):
         include_tessellation=False,
     )
     neutral = document.to_json(indent=None)
+    finished = monotonic_ns()
     evidence = reader_evidence(json.loads(neutral))
     issues = sorted({(item["path"], item["reason"]) for item in evidence["unresolved"]})
     return {
@@ -144,16 +148,19 @@ def scan_archive(scope, assessment, content, source_format):
         "source_sha256": source_hash,
         "assessment_sha256": digest(assessment),
         "neutral_sha256": sha256(neutral.encode("utf-8")),
+        "decoder_execution": {"pid": os.getpid(), "started_monotonic_ns": started, "finished_monotonic_ns": finished},
         "counts": evidence["counts"],
         "unresolved": [{"path": path, "reason": reason} for path, reason in issues],
     }
 
 
-def run(session, resident=None):
+def run(session, resident=None, parallel=1):
     session = session.resolve()
     group = session / "group.json"
     if group.exists() or group.is_symlink():
-        run_rescans(session, RESCAN_KIND, partial(run_member, resident=resident))
+        if resident is not None and parallel > 1:
+            raise ValueError("parallel members require independent worker decoders")
+        run_rescans(session, RESCAN_KIND, partial(run_member, resident=resident), parallel)
     else:
         run_member(session, *read_session(session), resident=resident)
 
@@ -315,12 +322,13 @@ def main():
     mode.add_argument("--schema", action="store_true")
     mode.add_argument("session", nargs="?", type=Path)
     parser.add_argument("--resident-directory", type=Path)
+    parser.add_argument("--parallel-members", type=int, choices=range(1, 21), default=1)
     arguments = parser.parse_args()
     try:
         if arguments.schema:
             print(canonical(result_schema()))
         else:
-            run(arguments.session, arguments.resident_directory)
+            run(arguments.session, arguments.resident_directory, arguments.parallel_members)
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as error:
         parser.exit(1, f"inference refused: {error}\n")
 

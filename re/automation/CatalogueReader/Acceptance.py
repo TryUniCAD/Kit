@@ -23,7 +23,7 @@ def main():
     selected.write_text(json.dumps(catalogue), encoding="utf-8")
     run = directory / "Run"
     result = subprocess.run(
-        [str(args.launcher), "run", "--root", str(root), "solidworks", "--catalogue", str(selected), "--directory", str(run), "--max-seconds", "120", "--workers", "2", "--reserved-memory-mib", "0"],
+        [str(args.launcher), "run", "--root", str(root), "solidworks", "--catalogue", str(selected), "--directory", str(run), "--max-seconds", "120", "--workers", "1", "--reserved-memory-mib", "0"],
         cwd=directory, capture_output=True, text=True, timeout=600, check=False,
         env={**os.environ, "KIT_NATIVE_API_DIRECTORY": str(directory / "NativeApi")},
     )
