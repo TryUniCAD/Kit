@@ -41,6 +41,9 @@ def exercise(root, work):
 import json,sys
 from pathlib import Path
 request=json.load(sys.stdin)
+schema=json.loads(Path(sys.argv[sys.argv.index("--output-schema")+1]).read_text())
+assert list(schema["properties"]["action"]["anyOf"][2]["properties"]) == ["tool","arguments"]
+assert set(request["tools"]["read_source"]["arguments"]["properties"]) == {"path","start","lines"}
 context=request["context"]
 history=context["recent_history"]
 if context["objective"] == "repeat":

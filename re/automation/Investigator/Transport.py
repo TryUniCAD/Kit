@@ -5,7 +5,7 @@ from pathlib import Path
 
 from CodexAdvice.AdviceOptions import AdviceOptions
 from CodexAdvice.ProviderEnv import provider_env
-from Investigator.Actions import SCHEMA, TOOLS, validate
+from Investigator.Actions import SCHEMA, TOOLS, validate, obj
 from Investigator.Privacy import check_public
 from Investigator.Storage import record, read, digest
 
@@ -30,11 +30,16 @@ Builtin shell and MCP are disabled because all actions must pass through the typ
 def decide(folder, context, model, effort):
     if (model, effort) not in {("gpt-6.2-sol", "medium"), ("gpt-6.1-terra", "low")}:
         raise ValueError("unsupported authorized model routing")
-    request = {"instruction": INSTRUCTION, "tools": {name: description for name, (_, description) in TOOLS.items()},
+    request = {"instruction": INSTRUCTION, "tools": {name: {"description": description, "arguments": obj(fields)}
+                                                        for name, (fields, description) in TOOLS.items()},
                "context": check_public(context)}
     check_public(request)
     record(folder / "Input.json", request)
-    record(folder / "Schema.json", SCHEMA)
+    descriptor = os.open(folder / "Schema.json", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8") as output:
+        json.dump(SCHEMA, output, ensure_ascii=False)
+        output.flush()
+        os.fsync(output.fileno())
     options = AdviceOptions("codex", "login", model, 1)
     command = ["codex", "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
                "--sandbox", "read-only", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
