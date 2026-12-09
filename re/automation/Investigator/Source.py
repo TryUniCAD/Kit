@@ -5,12 +5,14 @@ import stat
 import re
 import shutil
 import tempfile
+import secrets
 from pathlib import Path, PurePosixPath
 from time import monotonic, sleep
 
 from Corpus import git_environment
 from Investigator.Privacy import public_source, public_text
 from Investigator.Storage import Busy, digest, git as run_git, lock, read, record
+from Processes import process_start
 
 
 READ_ROOTS = ("src/convert/", "re/automation/", "re/solidworks/", "re/Playbook/", "Documentation/",
@@ -41,6 +43,26 @@ def safe_path(root, target):
                 raise ValueError("source ancestors must not be links or reparse points")
         current = current.parent
     return target
+
+
+def _matches_sparse_lock(path, ticket):
+    identity = path.lstat()
+    return (stat.S_ISREG(identity.st_mode) and not getattr(identity, "st_file_attributes", 0) & 0x400
+            and (identity.st_dev, identity.st_ino) == (ticket.get("device"), ticket.get("inode"))
+            and identity.st_size <= 64 * 1024 and digest(path.read_bytes()) == ticket.get("bytes_sha256"))
+
+
+def _sparse_owner_exited(pid, started):
+    observed = process_start(pid, live=True)
+    if observed is not None or os.name == "nt":
+        return observed != started
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return True
+    except PermissionError:
+        return False
+    return False
 
 
 class Sources:
@@ -206,31 +228,68 @@ class Sources:
     def install_sparse(source, target, preparation, install_record):
         desired = source.read_bytes()
         marker = target.with_name(target.name + ".lock")
+        tickets = preparation.with_name(preparation.stem + "SparseLocks")
+        active = tickets / "Active.json"
+        binding = {"target": str(target), "journal_sha256": digest(install_record)}
+        if os.path.lexists(marker):
+            if not active.is_file():
+                raise ValueError("source sparsity has an existing Git lock; preserve it for inspection")
+            ticket = read(active)
+            nonce = ticket.get("nonce")
+            if not isinstance(nonce, str) or not re.fullmatch(r"[a-f0-9]{32}", nonce):
+                raise ValueError("source sparsity has an invalid Git lock journal")
+            stage = target.with_name(".kit-sparse-" + nonce)
+            owner, started = ticket.get("pid"), ticket.get("process_start")
+            if (not (tickets / (nonce + ".json")).is_file() or read(tickets / (nonce + ".json")) != ticket
+                    or ticket.get("binding") != binding or ticket.get("phase") != "prepared"
+                    or read(preparation) != install_record
+                    or type(owner) is not int or owner <= 1 or not isinstance(started, str)
+                    or not _sparse_owner_exited(owner, started) or not stage.is_file()
+                    or not _matches_sparse_lock(stage, ticket) or not _matches_sparse_lock(marker, ticket)):
+                raise ValueError("source sparsity has an existing Git lock; preserve it for inspection")
+            archived = target.with_name(".kit-sparse-abandoned-" + nonce)
+            if os.path.lexists(archived):
+                raise ValueError("source sparsity already has abandoned lock evidence")
+            os.rename(marker, archived)
+            record(tickets / (nonce + ".Abandoned.json"), {"ticket": ticket, "archive": str(archived)})
+        nonce = secrets.token_hex(16)
+        stage = target.with_name(".kit-sparse-" + nonce)
+        started = process_start(os.getpid(), live=True)
+        if started is None:
+            raise ValueError("cannot identify the source sparsity lock owner")
+        with stage.open("xb") as stream:
+            stream.write(desired)
+            stream.flush()
+            os.fsync(stream.fileno())
+        owned = stage.stat()
+        ticket = {"binding": binding, "phase": "prepared", "nonce": nonce, "pid": os.getpid(),
+                  "process_start": started, "device": owned.st_dev, "inode": owned.st_ino,
+                  "bytes_sha256": digest(desired)}
+        held = False
         try:
-            descriptor = os.open(marker, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-        except FileExistsError as error:
-            raise ValueError("source sparsity has an existing Git lock; preserve it for inspection") from error
-        owned = os.fstat(descriptor)
-        try:
-            with os.fdopen(descriptor, "wb") as stream:
-                if read(preparation) != install_record:
-                    raise ValueError("source sparsity journal changed during preparation")
-                current = target.read_bytes() if target.exists() else None
-                if current == desired:
-                    return
-                if install_record["inherited_sparse_sha256"] != (digest(current) if current is not None else None):
-                    raise ValueError("uncommitted source metadata differs from its inherited pin")
-                stream.write(desired)
-                stream.flush()
-                os.fsync(stream.fileno())
+            record(tickets / (nonce + ".json"), ticket)
+            record(active, ticket)
+            try:
+                os.link(stage, marker)
+            except FileExistsError as error:
+                raise ValueError("source sparsity has an existing Git lock; preserve it for inspection") from error
+            held = True
+            if read(preparation) != install_record:
+                raise ValueError("source sparsity journal changed during preparation")
+            current = target.read_bytes() if target.exists() else None
+            if current == desired:
+                return
+            if install_record["inherited_sparse_sha256"] != (digest(current) if current is not None else None):
+                raise ValueError("uncommitted source metadata differs from its inherited pin")
             os.replace(marker, target)
+            held = False
         finally:
             try:
-                if os.path.samestat(marker.lstat(), owned):
+                if held and os.path.samestat(marker.lstat(), owned):
                     marker.unlink()
             except FileNotFoundError:
                 pass
-
+            stage.unlink()
     def check_materialized(self):
         for entry in git(self.workspace, "ls-files", "-t", "-z").split("\0"):
             if not entry:

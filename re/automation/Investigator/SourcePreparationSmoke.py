@@ -57,6 +57,21 @@ def worker(work, session):
             return original_git(root, *args, **kwargs)
 
         Source.git = sparse_gap
+    elif packet["attempt"] == 3:
+        original_read = Source.read
+
+        def lock_gap(path, *args, **kwargs):
+            if path.name == "SourcePreparation.json":
+                ticket_path = path.with_name("SourcePreparationSparseLocks") / "Active.json"
+                if ticket_path.exists():
+                    ticket = original_read(ticket_path)
+                    marker = Path(ticket["binding"]["target"] + ".lock")
+                    if ticket["pid"] == os.getpid() and marker.exists():
+                        record(work / "SparseHeld.json", {"lock": str(marker), "ticket": ticket})
+                        time.sleep(120)
+            return original_read(path, *args, **kwargs)
+
+        Source.read = lock_gap
     sources = Sources(work / "Origin", work / "Proposal", read(work / "Fixture.json")["revision"])
     assert sources.read(SOURCE)["text"] == "value = 7"
     assert sources.read(DOC)["text"] == "fixture documentation"
@@ -159,7 +174,7 @@ def exercise(work):
     registry["runners"]["fixture.source"]["argv"] = [
         sys.executable, str(Path(__file__)), "--worker", str(work), "{session}"]
     record(work / "Runners.json", registry)
-    host.SubmitJobs([FixtureJob("same-source", "fixture.source", lease_seconds=20, max_attempts=4,
+    host.SubmitJobs([FixtureJob("same-source", "fixture.source", lease_seconds=20, max_attempts=5,
                                 retry_base_seconds=2)])
     proposal = work / "Proposal"
 
@@ -187,7 +202,21 @@ def exercise(work):
     assert second.returncode == 0, error
     recovered = host.ReadJob("same-source")
     assert (recovered["state"], recovered["attempts"]) == ("queued", 2), (recovered, output)
-    child = host.StartRun("--idle-seconds", "6", "--max-seconds", "105")
+
+    def check_owned_lock():
+        held = read(work / "SparseHeld.json")
+        marker, ticket = Path(held["lock"]), held["ticket"]
+        assert marker.stat().st_ino == ticket["inode"] and digest(marker.read_bytes()) == ticket["bytes_sha256"]
+        assert read(proposal / "SourcePreparation.json")["state"] == "install_pending"
+        return marker, ticket
+
+    (abandoned_lock, abandoned_ticket), third = interrupt(host, work, "SparseHeld.json", check_owned_lock, 6)
+    output, error = third.communicate(timeout=115)
+    assert third.returncode == 0, error
+    recovered = host.ReadJob("same-source")
+    assert (recovered["state"], recovered["attempts"]) == ("queued", 3), (recovered, output)
+    assert abandoned_lock.exists()
+    child = host.StartRun("--idle-seconds", "12", "--max-seconds", "105")
     try:
         owned = host.WaitSession("same-source", Timeout=45)
         until = time.monotonic() + 40
@@ -213,14 +242,19 @@ def exercise(work):
             (work / "Release").touch()
             child.communicate(timeout=115)
     interrupted = host.ReadJob("same-source")
-    assert (interrupted["state"], interrupted["attempts"]) == ("queued", 3), (interrupted, output)
+    assert (interrupted["state"], interrupted["attempts"]) == ("queued", 4), (interrupted, output)
     assert not (proposal / "Checkout.json").exists()
     assert process_start(filter_pid, live=True) != filter_start
     (work / "Release").touch()
-    events = host.RunIdle(IdleSeconds=12, MaxSeconds=60)
+    events = host.RunIdle(IdleSeconds=20, MaxSeconds=75)
     job = host.ReadJob("same-source")
-    assert (job["state"], job["attempts"]) == ("completed", 4), (job, events)
-    assert read(work / "Materialized.json")["attempt"] == 4
+    assert (job["state"], job["attempts"]) == ("completed", 5), (job, events)
+    assert read(work / "Materialized.json")["attempt"] == 5
+    archive_record = read(proposal / "SourcePreparationSparseLocks" / (abandoned_ticket["nonce"] + ".Abandoned.json"))
+    assert archive_record["ticket"] == abandoned_ticket and not abandoned_lock.exists()
+    archive = Path(archive_record["archive"])
+    assert archive.stat().st_ino == abandoned_ticket["inode"]
+    assert digest(archive.read_bytes()) == abandoned_ticket["bytes_sha256"]
     assert read(proposal / "Checkout.json")["revision"] == revision
     assert materialized_doc.read_bytes() == prior_doc and materialized_doc.stat().st_mtime_ns == prior_mtime
     assert sparse_doc[0].read_bytes() == sparse_doc[1] and sparse_doc[0].stat().st_mtime_ns == sparse_doc[2]
@@ -235,9 +269,10 @@ def exercise(work):
     operator_sparse_edit(work, peers[0])
     record(work / "Proof.json", {"status": "passed", "real_git": True, "real_supervisor": True,
                                  "branch_gap_recovered": True, "sparse_setup_interrupted": True,
-                                 "checkout_interrupted": True, "completed_attempt": 4,
+                                 "checkout_interrupted": True, "completed_attempt": 5,
                                  "parallel_preparations": 2, "external_index_unchanged": True,
                                  "inherited_sparse_origin_unchanged": True, "operator_sparse_edit_preserved": True,
+                                 "dead_owned_sparse_lock_recovered": True,
                                  "model_requests": 0})
 
 
