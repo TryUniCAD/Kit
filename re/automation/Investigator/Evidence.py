@@ -14,7 +14,8 @@ from Investigator.HostHoldouts import HostHoldouts
 
 
 class Evidence:
-    def __init__(self, catalogues, directory, holdout_store=None):
+    def __init__(self, catalogues, directory, holdout_store=None, intake=None, historical_catalogues=(),
+                 historical_investigators=None):
         self.directory = directory
         self.holdouts = HostHoldouts(holdout_store if holdout_store is not None else directory)
         self.reader_revision = git(Path(__file__).resolve().parents[3], "rev-parse", "HEAD")
@@ -30,12 +31,16 @@ class Evidence:
                        if index.get("schema") == 1 else index)
             self.groups = {key: (value["key"], value["group"], value["cases"], Path(value["store"]))
                            for key, value in entries.items()}
-        for descriptor in catalogues:
-            report, plan = validate_catalogue(descriptor)
+        validated = [(descriptor, *validate_catalogue(descriptor)) for descriptor in catalogues]
+        self.holdouts.recover_history([*historical_catalogues, *((descriptor["sha256"], report)
+                                    for descriptor, report, _ in validated)], intake,
+                                    investigator_sources=historical_investigators,
+                                    investigator_fallback=historical_catalogues)
+        for descriptor, report, plan in validated:
             if report["plan_sha256"] != plan["inputs_sha256"]:
                 raise ValueError("capture result and authoring plan pins disagree")
             entry = {"report": report, "store": Path(descriptor["store"]), "plan": plan, "identity": descriptor["sha256"]}
-            self.holdouts.admit(plan)
+            self.holdouts.admit(plan, entry["identity"])
             self.catalogues.append(entry)
             for identity, sample in report["samples"].items():
                 selection = plan["samples"].get(identity)
@@ -48,7 +53,7 @@ class Evidence:
                 self.index.setdefault(feature, []).append((entry, identity, selection))
 
     def planned_holdouts(self, entry, identity, quantity=None):
-        return self.holdouts.counterparts(entry["plan"], identity, quantity)
+        return self.holdouts.counterparts(entry["plan"], identity, quantity, catalogue_sha256=entry["identity"])
 
     def excluded_cases(self):
         return self.holdouts.excluded() | {
@@ -298,7 +303,8 @@ class Evidence:
         for feature in list(self.index):
             self.index[feature] = [row for row in self.index[feature] if row[0]["store"] != entry["store"]]
         self.catalogues.append(entry)
-        self.holdouts.admit(entry["plan"])
+        self.holdouts.recover_history([(entry["identity"], entry["report"])])
+        self.holdouts.admit(entry["plan"], entry["identity"])
         for identity, sample in entry["report"]["samples"].items():
             if sample.get("native_verified") is True:
                 selection = entry["plan"]["samples"][identity]

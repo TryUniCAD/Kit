@@ -173,7 +173,8 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 raise ValueError("catalogue changed before holdout admission")
             _, plan = validate_catalogue(binding)
             holdouts = HostHoldouts(directory)
-            holdouts.admit(plan)
+            holdouts.recover_history([(report_hash, report)])
+            holdouts.admit(plan, report_hash)
             excluded = holdouts.excluded()
             discovery = {key: {**group, "cases": {
                 identity: rows for identity, rows in group["cases"].items()
@@ -261,7 +262,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 reserved = reserve_profile(directory, scope, request,
                     {"base": base, "rule": key, "catalogue_sha256": report_hash,
                      "max_calls": profile["max_calls"], "model": model, "effort": effort,
-                     "routing_reason": basis, "finding": finding}, profile["max_calls"], stop)
+                     "routing_reason": basis, "finding": finding, "host_disclosure_schema": 1}, profile["max_calls"], stop)
                 if reserved is None:
                     return "call_budget_exhausted"
                 calls = reserved

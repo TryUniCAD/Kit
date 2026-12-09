@@ -5,6 +5,7 @@ from pathlib import Path
 from time import sleep
 
 from Investigator.Storage import digest, read, record
+from Investigator.HostHistory import historical_cases, historical_investigations, historical_requests
 from Records import digest as case_digest
 from Supervisor import Busy, lock
 
@@ -44,6 +45,56 @@ class HostHoldouts:
         self.plans = {}
         self.cases = set()
         self.protected = set()
+        self.uncertain = set()
+
+    def recover_history(self, catalogues, intake=None, *, investigator_sources=None, investigator_fallback=()):
+        rosters = {identity: {case for case, sample in report["samples"].items()
+                              if sample.get("native_verified") is True}
+                   for identity, report in catalogues if report is not None}
+        with self.ownership():
+            for pin, request, group, group_pin in historical_requests(self.directory.parent, intake):
+                custody = self.directory / "ExposureHistory" / (pin + ".json")
+                if custody.exists():
+                    continue
+                catalogue = request["catalogue_sha256"]
+                cases = historical_cases(request, group, group_pin)
+                basis = "original_rule_group"
+                if cases is None:
+                    cases = rosters.get(catalogue)
+                    basis = "entire_authenticated_catalogue"
+                if cases is None:
+                    self.uncertain.add(catalogue)
+                    self.marker(self.directory / "ExposureHistoryUnresolved" / (pin + ".json"),
+                                {"schema": 1, "request_sha256": pin, "catalogue_sha256": catalogue,
+                                 "reason": "original_case_roster_unavailable"})
+                    continue
+                for identity in sorted(cases):
+                    self.marker(self.path("Historical", identity), {"schema": 1, "case": identity})
+                record(custody, {"schema": 1, "request_sha256": pin, "catalogue_sha256": catalogue,
+                                 "basis": basis, "cases": sorted(cases)})
+            self.recover_investigators(investigator_sources or {}, investigator_fallback)
+
+    def recover_investigators(self, sources, fallback):
+        for scope, pin, reason in historical_investigations(self.directory.parent):
+            bindings = sources.get(scope, fallback)
+            catalogues = sorted({identity for identity, _ in bindings})
+            unresolved = {identity for identity, report in bindings if report is None}
+            custody = self.directory / "InvestigatorExposure" / (digest([scope, pin, catalogues, sorted(unresolved)]) + ".json")
+            if custody.exists():
+                self.uncertain.update(read(custody)["unresolved_catalogues"])
+                continue
+            cases = {identity for _, report in bindings if report is not None
+                     for identity, row in report["samples"].items() if row.get("native_verified") is True}
+            self.uncertain.update(unresolved)
+            for identity in sorted(cases):
+                self.marker(self.path("Historical", identity), {"schema": 1, "case": identity})
+            record(custody, {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+                             "catalogues": catalogues, "cases": sorted(cases),
+                             "unresolved_catalogues": sorted(unresolved),
+                             "reason": "historical_scope_has_no_bound_catalogue" if not catalogues else reason})
+
+    def historical(self, identity):
+        return self.path("Historical", identity).exists()
 
     @contextmanager
     def ownership(self):
@@ -91,10 +142,11 @@ class HostHoldouts:
                     self.write_disclosures(cohort["cases"])
             self.marker(migration, {"schema": 1})
 
-    def admit(self, plan):
+    def admit(self, plan, catalogue_sha256=None):
         pin = digest(plan)
-        if pin in self.plans:
-            return self.plans[pin]
+        scope = (pin, catalogue_sha256)
+        if scope in self.plans:
+            return self.plans[scope]
         discovery = []
         blocked = set()
         roster = set()
@@ -108,20 +160,24 @@ class HostHoldouts:
             else:
                 discovery.append((identity, selection["feature"], case))
         assignments = cohorts_for(discovery)
-        path = self.directory / "PlansV3" / (pin + ".json")
         with self.ownership():
             self.import_legacy(pin, roster)
+            historical = {identity for identity in roster if self.historical(identity)}
+            unknown = catalogue_sha256 in self.uncertain
+            admission = digest([pin, sorted(historical), unknown])
+            path = self.directory / "PlansV4" / (admission + ".json")
             if path.exists():
                 planned = read(path)
-                if (planned["schema"] != 3 or planned["plan_sha256"] != pin
+                if (planned["schema"] != 4 or planned["plan_sha256"] != pin
                     or {key: {k: v for k, v in row.items() if k != "withheld_case"}
                         for key, row in planned["assignments"].items()} != assignments):
                     raise ValueError("stored full-plan host holdouts changed")
             else:
-                quarantined = set(blocked)
+                quarantined = roster.copy() if unknown else set(blocked)
                 for key, row in sorted(assignments.items()):
                     candidates = [identity for identity in row["cases"]
-                                  if not self.path("Disclosed", identity).exists()]
+                                  if not unknown and identity not in historical
+                                  and not self.path("Disclosed", identity).exists()]
                     if not candidates:
                         quarantined.update(row["cases"])
                         row["withheld_case"] = None
@@ -133,19 +189,21 @@ class HostHoldouts:
                     self.marker(self.path("Cases", withheld), {"schema": 1, "case": withheld})
                     self.marker(self.path("Cohorts/" + key, withheld), {"schema": 1, "case": withheld})
                 for identity in sorted(blocked):
-                    if not self.path("Disclosed", identity).exists():
+                    if identity not in historical and not self.path("Disclosed", identity).exists():
                         self.marker(self.path("Cases", identity), {"schema": 1, "case": identity})
-                planned = {"schema": 3, "plan_sha256": pin, "assignments": assignments,
+                planned = {"schema": 4, "plan_sha256": pin, "assignments": assignments,
+                           "historical_exposure_unresolved": unknown,
                            "blocked_cases": sorted(quarantined)}
                 record(path, planned)
         self.cases.update(roster)
         self.protected.update(planned["blocked_cases"])
-        self.plans[pin] = planned["assignments"]
-        return self.plans[pin]
+        self.plans[scope] = planned["assignments"]
+        return self.plans[scope]
 
-    def counterparts(self, plan, identity, quantity=None):
-        return {row["withheld_case"] for row in self.admit(plan).values()
+    def counterparts(self, plan, identity, quantity=None, *, catalogue_sha256=None):
+        return {row["withheld_case"] for row in self.admit(plan, catalogue_sha256).values()
                 if row["withheld_case"] is not None and identity in row["cases"]
+                and not self.historical(row["withheld_case"])
                 and (quantity is None or row["quantity"] == quantity)}
 
     def excluded(self):

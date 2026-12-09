@@ -15,6 +15,7 @@ from GapRepair.EvidenceRequests import export_supplement
 from GapRepair.FailureReport import write_evidence
 from InferenceInputs import checksum, parse_metadata, read_file
 from Investigator.Evidence import Evidence
+from Investigator.HostHistory import admitted_rosters
 from Investigator.RepairIntake import load_requests
 from Investigator.RepairLoop import RepairLoop
 from Investigator.Storage import digest, now, read, record
@@ -70,7 +71,9 @@ class Feed:
         self.approved, self.baseline, self.intake, self.progress = approved, baseline, intake, progress
         self.pool = InvestigationPool(ROOT, path, pin)
         self.revision = approved["controller_revision"]
-        _, plan = validate_catalogue(intake["catalogue"])
+        baseline_report, plan = validate_catalogue(intake["catalogue"])
+        self.history_rosters = [*admitted_rosters(baseline["catalogues"]),
+                                (intake["catalogue"]["sha256"], baseline_report)]
         self.rules = {}
         for entry in intake["pending"]:
             key = read(Path(entry["request"]))["rule"]
@@ -100,7 +103,8 @@ class Feed:
             path = Path(row["report"]).resolve(strict=True)
             if not path.is_relative_to(Path(value["directory"])) or Path(row["store"]).resolve(strict=True) != catalogue / "Store":
                 raise ValueError("progressive report escapes the admitted output or store")
-        evidence = Evidence([row], work / "Evidence", holdout_store=Path(self.approved["shared_ledger"]))
+        evidence = Evidence([row], work / "Evidence", holdout_store=Path(self.approved["shared_ledger"]),
+                            intake=self.intake, historical_catalogues=self.history_rosters)
         is_baseline = row["sha256"] == self.intake["catalogue"]["sha256"]
         features = set().union(*self.rules.values()) if is_baseline else evidence.index.keys()
         for feature in sorted(features & evidence.index.keys()):

@@ -46,7 +46,7 @@ Builtin shell and MCP are disabled because all actions must pass through the typ
 """
 
 
-def decide(folder, context, model, effort):
+def decide(folder, context, model, effort, *, host_disclosure_tracked=False):
     if (model, effort) not in {("gpt-6.2-sol", "medium"), ("gpt-6.1-terra", "low")}:
         raise ValueError("unsupported authorized model routing")
     request = {"instruction": INSTRUCTION, "tools": {name: {"description": description, "arguments": obj(fields)}
@@ -63,6 +63,8 @@ def decide(folder, context, model, effort):
     reserved.update(input_sha256=digest((folder / "Input.json").read_bytes()),
                     schema_sha256=digest((folder / "Schema.json").read_bytes()), model=model, effort=effort,
                     service_tier="priority", fast_mode=True)
+    if host_disclosure_tracked:
+        reserved["host_disclosure_schema"] = 1
     record(folder / "Request.json", reserved)
     options = AdviceOptions("codex", "login", model, 1)
     command = ["codex", "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",

@@ -20,7 +20,7 @@ from Investigator.Native import Native
 from Investigator.RepairIntake import import_charges, load_requests
 from Investigator.RepairLoop import RepairLoop
 from Investigator.Source import Sources
-from Investigator.Storage import git, read, record
+from Investigator.Storage import digest, git, read, record
 from Investigator.Verify import Verification
 from Records import digest as case_digest
 
@@ -243,6 +243,59 @@ def verify_cohorts(work, feature):
     assert replacement.counterparts(overlap, min(disclosed), "depth_mm") == {fresh[0]}
     assert replacement.mark_disclosed(overlap["samples"]) == set(disclosed)
     assert holdouts.mark_disclosed(original) == set()
+
+    historical = work / "LegacyLedger"
+    catalogue = "a" * 64
+    rule = {"field": ["value"]}
+    original_request = work / "LegacyOriginal" / digest(rule) / "Retry-001" / "Request.json"
+    record(original_request, {"rule": digest(rule), "catalogue_sha256": catalogue,
+                             "finding": {"cases": len(disclosed), "failures": {"total": len(disclosed)}}})
+    record(original_request.parent.parent / "Group.json", {"rule": rule, "cases": dict.fromkeys(disclosed, [])})
+    raw = original_request.read_bytes()
+    request_pin = digest(raw)
+    target = historical / "ImportedGapRequests" / request_pin
+    target.mkdir(parents=True)
+    (target / "Request.json").write_bytes(raw)
+    record(target / "Origin.json", {"request": str(original_request), "sha256": request_pin})
+    rebuilt = HostHoldouts(historical)
+    rebuilt.recover_history([])
+    assert rebuilt.counterparts(overlap, min(disclosed), "depth_mm") == {fresh[0]}
+    assert rebuilt.mark_disclosed(overlap["samples"]) == set(disclosed)
+    assert original_request.read_bytes() == (target / "Request.json").read_bytes() == raw
+    exposure = read(historical / "HostHoldouts/ExposureHistory" / (request_pin + ".json"))
+    assert exposure["basis"] == "original_rule_group" and set(exposure["cases"]) == set(disclosed)
+
+    uncertain = "b" * 64
+    unresolved = historical / "ImportedGapRequests" / ("c" * 64) / "Request.json"
+    record(unresolved, {"rule": digest(rule), "catalogue_sha256": uncertain,
+                        "finding": {"cases": 1, "failures": {"total": 1}}})
+    rebuild = HostHoldouts(historical)
+    rebuild.recover_history([])
+    assert rebuild.counterparts({"mode": "discovery", "samples": widths}, min(widths),
+                                 "width_mm", catalogue_sha256=uncertain) == set()
+    assert rebuild.excluded() == set(widths)
+    assert rebuild.counterparts({"mode": "discovery", "samples": overlap["samples"]}, min(disclosed),
+                                 "depth_mm", catalogue_sha256="d" * 64) == {fresh[0]}
+
+    explorer = work / "LegacyInvestigator"
+    scope = "e" * 64
+    decisions = explorer / "Investigator" / scope
+    prior = decisions / "Decision000001"
+    record(prior / "Input.json", {"context": {"recent_history": [
+        {"result": {"discovery_values": [5, 6], "failures": {"examples": [{"kind": "comparison"}]}}}
+    ]}})
+    record(prior / "Request.json", {"input_sha256": digest((prior / "Input.json").read_bytes())})
+    current = decisions / "Decision000002"
+    record(current / "Input.json", {"context": {"owned_native_captures": [{"values": [7]}]}})
+    record(current / "Request.json", {"host_disclosure_schema": 1,
+                                     "input_sha256": digest((current / "Input.json").read_bytes())})
+    admitted = HostHoldouts(explorer)
+    old_roster = {"samples": {identity: {"native_verified": True} for identity in disclosed}}
+    admitted.recover_history([], investigator_sources={scope: [(catalogue, old_roster)]})
+    assert admitted.counterparts(overlap, min(disclosed), "depth_mm") == {fresh[0]}
+    receipts = list((explorer / "HostHoldouts/InvestigatorExposure").glob("*.json"))
+    assert len(receipts) == 1
+    assert set(read(receipts[0])["cases"]) == set(disclosed)
 
 
 def exercise(work):

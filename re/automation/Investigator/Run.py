@@ -135,7 +135,14 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
         catalogues = list(spec["catalogues"])
         if intake and intake["catalogue"] not in catalogues:
             catalogues.append(intake["catalogue"])
-        evidence = Evidence(catalogues, directory, holdout_store=Path(spec["shared_ledger"]))
+        from Investigator.HostHistory import admitted_rosters, historical_intake_catalogue
+
+        historical_investigators = {}
+        for scope, configuration in configurations.items():
+            bindings = [*configuration["catalogues"], *historical_intake_catalogue(configuration.get("repairs"))]
+            historical_investigators[scope] = admitted_rosters(bindings)
+        evidence = Evidence(catalogues, directory, holdout_store=Path(spec["shared_ledger"]), intake=intake,
+                            historical_investigators=historical_investigators)
         native = Native(Path(spec["native_root"]), directory, Path(spec["host"]) if spec["host"] else None,
                         evidence, stop, Path(spec["shared_ledger"]), spec.get("host_sha256"))
         verification = Verification(root, spec["controller_revision"], directory, sources, evidence, spec["image"], stop)
@@ -179,7 +186,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
                 try:
                     response = decide(folder, evidence.provider_context(context,
                         share_failure_evidence=bool(intake and intake["profile"].get("share_failure_evidence", False))),
-                        spec["model"], spec["effort"])
+                        spec["model"], spec["effort"], host_disclosure_tracked=True)
                 except BaseException as error:
                     record(folder / "ProviderFailure.json", {"error_class": type(error).__name__, "finished_at": now()})
                     state.update(status="provider_failed", decision=consumed + 1)
