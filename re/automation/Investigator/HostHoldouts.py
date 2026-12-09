@@ -6,7 +6,7 @@ from time import sleep
 
 from Investigator.Storage import digest, read, record
 from Investigator.HostHistory import historical_cases, historical_investigations, historical_requests
-from Investigator.CaptureHistory import claims_in, owned_controls, recover_owned
+from Investigator.CaptureHistory import claims_in, cross_scope_witnesses, owned_controls, recover_owned
 from Records import digest as case_digest
 from Supervisor import Busy, lock
 
@@ -83,13 +83,14 @@ class HostHoldouts:
         capture_claims = defaultdict(set)
         capture_controls = {}
         recovered = {}
-        for scope, _, _, context in exposures:
+        for scope, _, _, context, _ in exposures:
             for handle, capture_pin, controls in claims_in(context):
                 if capture_pin is not None:
                     capture_claims[scope, handle].add(capture_pin)
                 if controls is not None:
                     capture_controls[scope, handle] = controls
-        for scope, pin, reason, context in exposures:
+        cross_scope = cross_scope_witnesses(exposures, configurations, recovered)
+        for scope, pin, reason, context, _ in exposures:
             bindings = list(sources.get(scope, fallback))
             unresolved_captures = set()
             unbounded_captures = set()
@@ -105,12 +106,19 @@ class HostHoldouts:
                     verified |= recovered[key] is not None
                 if not verified:
                     unresolved_captures.add(handle)
+                    attribution = "handle_bound_controls"
                     if controls is None:
                         controls = capture_controls.get((scope, handle)) or owned_controls(configurations.get(scope), handle)
+                    if controls is None and not pins and scope not in configurations and handle in cross_scope:
+                        controls, witness = cross_scope[handle]
+                        attribution = "authenticated_cross_scope_control_pattern"
+                        audit = {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+                                 "capture": handle, "basis": attribution, **witness}
+                        self.marker(self.path("CrossScopeAttribution", audit), audit)
                     if controls is not None:
                         marker = self.directory / "CaptureExposurePatterns" / (digest(controls) + ".json")
                         self.marker(marker, {"schema": 1, "controls": controls})
-                        attributions[handle] = "handle_bound_controls"
+                        attributions[handle] = attribution
                     else:
                         unbounded_captures.add(handle)
                 else:

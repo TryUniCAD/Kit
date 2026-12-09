@@ -1,4 +1,5 @@
 import re
+from collections import defaultdict
 from pathlib import Path
 
 from Investigator.Storage import digest, read
@@ -9,7 +10,7 @@ HANDLE = re.compile(r"capture-[0-9a-f]{16}")
 PIN = re.compile(r"[0-9a-f]{64}")
 
 
-def claims_in(value):
+def claims_in(value, *, invalid_controls=None):
     if isinstance(value, dict):
         handle, pin = value.get("capture_id"), value.get("capture_receipt")
         if isinstance(handle, str) and HANDLE.fullmatch(handle):
@@ -19,12 +20,55 @@ def claims_in(value):
                 proposed = [value[key] for key in keys]
                 if "capture-" + digest(proposed)[:16] == handle:
                     controls = proposed
+                elif invalid_controls is not None:
+                    invalid_controls.add(handle)
             yield handle, pin if isinstance(pin, str) and PIN.fullmatch(pin) else None, controls
         for child in value.values():
-            yield from claims_in(child)
+            yield from claims_in(child, invalid_controls=invalid_controls)
     elif isinstance(value, list):
         for child in value:
-            yield from claims_in(child)
+            yield from claims_in(child, invalid_controls=invalid_controls)
+
+
+def cross_scope_witnesses(exposures, configurations, recovered):
+    claims = defaultdict(set)
+    verified = defaultdict(list)
+    invalid = set()
+    for scope, request_pin, _, context, input_pin in exposures:
+        if scope not in configurations or input_pin is None:
+            continue
+        configuration = configurations[scope]
+        for handle, report_pin, controls in claims_in(context, invalid_controls=invalid):
+            if controls is not None:
+                claims[handle].add(digest(controls))
+            if report_pin is None:
+                continue
+            key = (scope, handle, report_pin)
+            if key not in recovered:
+                recovered[key] = recover_owned(configuration, handle, report_pin)
+            if recovered[key] is None or not any(row["native_verified"] is True for row in recovered[key]["samples"].values()):
+                invalid.add(handle)
+                continue
+            try:
+                output, controls = owned_state(configuration, handle)
+            except (OSError, ValueError, TypeError, KeyError):
+                invalid.add(handle)
+                continue
+            seal = digest(controls)
+            claims[handle].add(seal)
+            owner = (output, configuration["native_revision"], report_pin)
+            witness = {"source_scope_sha256": scope, "source_request_sha256": request_pin,
+                       "source_input_sha256": input_pin, "source_report_sha256": report_pin,
+                       "controls_sha256": seal}
+            verified[handle].append((owner, controls, witness))
+    result = {}
+    for handle, witnesses in verified.items():
+        if (handle in invalid or len(claims[handle]) != 1
+            or len({owner for owner, _, _ in witnesses}) != 1):
+            continue
+        _, controls, witness = min(witnesses, key=lambda row: (row[2]["source_scope_sha256"], row[2]["source_request_sha256"]))
+        result[handle] = controls, witness
+    return result
 
 
 def owned_state(configuration, handle):

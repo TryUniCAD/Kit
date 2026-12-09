@@ -6,7 +6,7 @@ from Investigator.Storage import digest, read
 
 CASE = re.compile(r"solidworks:[0-9a-f]{16}")
 PIN = re.compile(r"[0-9a-f]{64}")
-EVIDENCE_KEYS = {"failures", "examples", "discovery_values", "hypotheses", "values", "capture_receipt"}
+EVIDENCE_KEYS = {"failures", "examples", "discovery_values", "hypotheses", "values", "capture_receipt", "capture_id"}
 
 
 def historical_requests(shared, intake):
@@ -73,13 +73,13 @@ def historical_investigations(shared):
         request_pin = digest(path.read_bytes())
         try:
             if digest(input_path.read_bytes()) != input_pin:
-                yield scope, request_pin, "provider_input_provenance_unavailable", {}
+                yield scope, request_pin, "provider_input_provenance_unavailable", {}, None
                 continue
             context = read(input_path)["context"]
             if not isinstance(context, dict) or has_exposure(context):
-                yield scope, request_pin, "prior_provider_input_contains_evidence", context
+                yield scope, request_pin, "prior_provider_input_contains_evidence", context, input_pin
         except (OSError, ValueError, TypeError, KeyError):
-            yield scope, request_pin, "provider_input_provenance_unavailable", {}
+            yield scope, request_pin, "provider_input_provenance_unavailable", {}, None
 
 
 def admitted_rosters(descriptors):

@@ -379,6 +379,44 @@ def verify_owned_history(work, capture, feature):
     overlap = {**plan, "samples": {**plan["samples"], fresh: {"feature": feature, "case": fresh_case}}}
     assert holdouts.counterparts(overlap, min(plan["samples"]), "depth_mm") == {fresh}
 
+    cross = work / "CrossScope"
+    unknown_scope = "d" * 64
+    unknown_request = cross / "Investigator" / unknown_scope / "Decision000001"
+    record(unknown_request / "Input.json", {"context": {"recent_history": [{"result": {"capture_id": handle}}]}})
+    record(unknown_request / "Request.json", {"input_sha256": digest((unknown_request / "Input.json").read_bytes())})
+    cross_history = HostHoldouts(cross)
+    cross_history.recover_history([])
+    assert cross_history.independence_status()["status"] == "independent_evidence_blocked"
+    shutil.copytree(decision.parent, cross / "Investigator" / scope)
+    configuration = {scope: {"directory": str(owner), "native_revision": revision}}
+    cross_history.recover_history([], investigator_configurations=configuration)
+    assert cross_history.independence_status()["status"] == "independent_evidence_eligible"
+    audit = read(next((cross / "HostHoldouts/CrossScopeAttribution").glob("*.json")))
+    assert audit["scope_sha256"] == unknown_scope and audit["source_scope_sha256"] == scope
+    assert audit["source_input_sha256"] == digest((decision / "Input.json").read_bytes())
+    assert audit["source_report_sha256"] == capture_pin and audit["controls_sha256"] == digest(controls)
+    assert cross_history.counterparts(overlap, min(plan["samples"]), "depth_mm") == {fresh}
+
+    conflict = work / "ConflictingWitness"
+    shutil.copytree(cross / "Investigator", conflict / "Investigator")
+    competing = conflict / "Investigator" / scope / "Decision000002"
+    record(competing / "Input.json", {"context": {"owned_native_captures": [{**row, "values": [77, 88]}]}})
+    record(competing / "Request.json", {"input_sha256": digest((competing / "Input.json").read_bytes())})
+    refused = HostHoldouts(conflict)
+    refused.recover_history([], investigator_configurations=configuration)
+    assert refused.independence_status()["status"] == "independent_evidence_blocked"
+    assert not list((conflict / "HostHoldouts/CrossScopeAttribution").glob("*.json"))
+
+    forged = work / "ForgedOwner"
+    shutil.copytree(cross / "Investigator", forged / "Investigator")
+    saved_state = read(folder / "State.json")
+    record(folder / "State.json", {**saved_state, "values": [77, 88]})
+    bad_owner = HostHoldouts(forged)
+    bad_owner.recover_history([], investigator_configurations=configuration)
+    assert bad_owner.independence_status()["status"] == "independent_evidence_blocked"
+    assert not list((forged / "HostHoldouts/CrossScopeAttribution").glob("*.json"))
+    record(folder / "State.json", saved_state)
+
     record(report_path, {**read(report_path), "status": "changed_after_provider_input"})
     missing = work / "Unresolved"
     shutil.copytree(shared / "Investigator", missing / "Investigator")
