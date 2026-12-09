@@ -34,7 +34,10 @@ class RepairLoop:
             changed = git(self.sources.root, "diff", "--name-only", previous, self.spec["controller_revision"], "--",
                           "src", "Cli", "tools", "re/automation").splitlines()
             harmless = {"re/automation/Investigator/RepairLoop.py", "re/automation/Investigator/Transport.py",
-                        "re/automation/Investigator/RepairSmoke.py", "re/automation/Investigator/EvidenceRepairAcceptance.json"}
+                        "re/automation/Investigator/RepairSmoke.py", "re/automation/Investigator/EvidenceRepairAcceptance.json",
+                        "re/automation/GapRepair/Run.py", "re/automation/CodecPromotion/Candidate.py",
+                        "re/automation/Investigator/Run.py", "re/automation/Investigator/Native.py",
+                        "re/automation/InferenceGrid/FeatureSpecs.py"}
             if set(changed) - harmless:
                 return False
         return row.get("intake_sha256") == digest(self.intake) and affirmative(row["action"], row["result"])

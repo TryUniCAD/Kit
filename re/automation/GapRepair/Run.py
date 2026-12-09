@@ -67,7 +67,7 @@ def approved_sources(root, base, profile):
 def candidate(originals, finding, profile, folder, model, effort):
     options = AdviceOptions("codex", "login", model, 1)
     answer = propose(finding, profile["guidance"], originals, environment=provider_env(options),
-                     model=model, effort=effort)
+                     model=model, effort=effort, dispatch_receipt=folder / "ProviderDispatch.json")
     if answer == originals:
         return {"status": "needs_evidence"}
     sources = replacements(answer, originals)

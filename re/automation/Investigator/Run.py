@@ -210,7 +210,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
                 except InterruptedError:
                     state.update(status="paused_during_tool")
                     break
-                except (OSError, ValueError, KeyError, TypeError, SyntaxError, subprocess.SubprocessError) as error:
+                except (OSError, ValueError, KeyError, TypeError, SyntaxError, ImportError, subprocess.SubprocessError) as error:
                     record(folder / "LocalToolError.json", {"error_class": type(error).__name__, "message": str(error)[:4096]})
                     result = clean_error(error, response["action"]["tool"])
                 record(result_path, check_public(result))

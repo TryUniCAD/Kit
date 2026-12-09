@@ -61,7 +61,8 @@ def decide(folder, context, model, effort):
         os.fsync(output.fileno())
     reserved = read(folder / "Request.json")
     reserved.update(input_sha256=digest((folder / "Input.json").read_bytes()),
-                    schema_sha256=digest((folder / "Schema.json").read_bytes()), model=model, effort=effort)
+                    schema_sha256=digest((folder / "Schema.json").read_bytes()), model=model, effort=effort,
+                    service_tier="priority", fast_mode=True)
     record(folder / "Request.json", reserved)
     options = AdviceOptions("codex", "login", model, 1)
     command = ["codex", "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
@@ -69,8 +70,11 @@ def decide(folder, context, model, effort):
                "--disable", "plugins", "--disable", "multi_agent", "--disable", "hooks", "--disable", "view_image",
                "-c", 'web_search="disabled"', "-c", "mcp_servers={}", "-c", "project_doc_max_bytes=0",
                "-c", "skills.include_instructions=false", "-c", "features.code_mode.enabled=false",
-               "-c", 'approval_policy="never"', "--model", model, "-c", f'model_reasoning_effort="{effort}"',
+               "-c", 'approval_policy="never"', "--enable", "fast_mode", "-c", 'service_tier="priority"',
+               "--model", model, "-c", f'model_reasoning_effort="{effort}"',
                "--output-schema", str(folder / "Schema.json"), "--output-last-message", str(folder / "RawResponse.json"), "-"]
+    record(folder / "ProviderDispatch.json", {"command": command, "model": model, "effort": effort,
+                                             "service_tier": "priority", "fast_mode": True})
     with (folder / "Provider.log").open("xb") as log:
         subprocess.run(command, input=(folder / "Input.json").read_text(encoding="utf-8"), encoding="utf-8",
                        cwd=Path(folder.anchor),

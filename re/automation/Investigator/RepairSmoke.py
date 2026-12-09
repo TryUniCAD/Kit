@@ -106,6 +106,7 @@ def exercise(work):
     helper.write_text('''import json,os,sys
 from pathlib import Path
 request=json.loads(sys.stdin.read().split("\\n")[-1])
+assert 'service_tier="priority"' in sys.argv and 'fast_mode' in sys.argv
 assert '"failures"' not in json.dumps(request["finding"])
 assert len(request["finding"]["acquired_evidence"])>=2
 assert any(row["action"]["tool"]=="failure_groups" for row in request["finding"]["acquired_evidence"])
@@ -159,7 +160,7 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     retained_index = run / "FailureIndexBeforeSelection.json"
     index.rename(retained_index)
     absent = invoke("retry_repair", {"repair_id": repair_id,
-        "evidence_ids": [source["tool_receipt"], failures["tool_receipt"]]})
+        "evidence_ids": [source["tool_receipt"], failures["tool_receipt"], outside["tool_receipt"]]})
     retained_index.rename(index)
     if absent["status"] != "failure_replay_required" or absent["required_features"] != [feature]:
         raise RuntimeError("unreplayed request did not return its owning replay selection")
