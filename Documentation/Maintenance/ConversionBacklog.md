@@ -3,6 +3,7 @@
 `A08-LocalLoaderEvidence` supplies a bounded local static-analysis capability under the
 [automation register](../Reference/Research/AutomationSteps.md#a08-localloaderevidence).
 It remains separate from PR #541 and the parent-owned native oracle.
+Delivery is [PR #542](https://github.com/TryUniCAD/Kit/pull/542), with current-head review and remote acceptance pending.
 The [source-bound proof](../../re/automation/Acceptance/LocalLoaderEvidence/CapabilityProof.json) records real loader queries and ten process scenarios.
 This changes research tooling only. Production support and B02–B05 acceptance remain unchanged.
 

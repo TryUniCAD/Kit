@@ -1902,7 +1902,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 Owner: Codex implementation child on `codex/local-loader-evidence`.
 Status: checking. Scope: a local, pinned REA 6.7.0/Ghidra loader-query capability and sanitized evidence contract.
-Base: main `218701b09`. Delivery: separate normal PR pending publication.
+Base: main `218701b09`. Delivery: separate normal [PR #542](https://github.com/TryUniCAD/Kit/pull/542).
 Dependencies: licensed external SOLIDWORKS modules, verified local Ghidra 12.1.2 and Java 21, existing research evidence machinery.
 PR #541 remains open at `f8501360633bddacdc78becd75e7ef5b77941d0a`, targeting its own parent branch.
 This task does not inherit that branch or edit its investigator checkout.
@@ -1913,3 +1913,4 @@ Decoder field rules, dynamic traces, model spending, new capture and CAD accepta
 The [source-bound proof](../../../re/automation/Acceptance/LocalLoaderEvidence/CapabilityProof.json) records ten real process scenarios and two target-bound loader queries.
 The persistent project was saved separately because REA's Windows analysis database is ephemeral.
 Independent P1/P2 review and delivery-state readback remain pending.
+Implementation `f77f90e761d40a0341535b89c4a7bbcc563bb11f` contains the exact source hashes in the capability proof.
