@@ -7,7 +7,7 @@
     "Documentation/Planning/SdkScopes.json": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
     "Documentation/Maintenance/ConversionBacklog.md": "6ec61d62ba4d5e9e67c7027b0c7c2d5950466b30da4b52a65245613ea4ae3a92",
-    "Documentation/Reference/Research/AutomationSteps.md": "ff0d9448854adc6726b55808a9261554f2a9285995abfef5e86fe4d9ef9c7984",
+    "Documentation/Reference/Research/AutomationSteps.md": "fe9a92ecf8e36ac58dd223249df31419be23e5c89a42bbf8f40a671d83053997",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
     "re/automation/Planning/Board/Board.jsx": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e",
@@ -25,5 +25,5 @@
   "Scopes": 4580,
   "OpenPullRequests": 45,
   "DeliveryRecords": 205,
-  "ProseClaims": 144
+  "ProseClaims": 145
 }
