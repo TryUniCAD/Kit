@@ -40,7 +40,9 @@ All eight neutral hashes matched independent serial SDK reads.
 All eight controller exits were clean, without stale receipts or orphaned workers.
 The [sanitized workload receipt](../../../../re/automation/Acceptance/ParallelDecoderDefault/Workload.json) retains intervals, source hashes and implementation hashes.
 The command omitted `--workers` and explicitly used `--reserved-memory-mib 0`.
-The registered scope completed; unselected catalogue coverage kept the programme incomplete.
+The registered decode scope completed.
+Automatic native verification refused to start a fresh control because another SOLIDWORKS session was open.
+That invalid native batch kept the programme incomplete; the existing application session was preserved.
 
 An earlier capture-only interpreter lacked NumPy; [the runtime gotcha](../../../Gotchas/Research/Supervisor/Runtime/InferenceWorkerNeedsNumpy.md) records the correction.
 Formatting, syntax and planning checks passed.

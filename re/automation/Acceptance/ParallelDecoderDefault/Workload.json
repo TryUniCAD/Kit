@@ -93,5 +93,13 @@
     "reserved_memory_mib": 0,
     "workers": "omitted"
   },
-  "programme_status": "blocked_after_all_registered_scope_jobs_completed_with_unselected_catalogue_coverage_remaining"
+  "programme_status": "blocked",
+  "decode_scope_status": "completed",
+  "native_verification": {
+    "status": "invalid_batch",
+    "controls_healthy": false,
+    "starting_control_status": "unavailable",
+    "reason": "existing solidworks session prevented a fresh owned control session",
+    "native_acceptance": "not_established"
+  }
 }

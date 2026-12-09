@@ -1912,3 +1912,6 @@ See [parallel decoding by default](../../Changes/Research/Supervisor/ParallelDec
 The [workload receipt](../../../re/automation/Acceptance/ParallelDecoderDefault/Workload.json) verifies eight simultaneous SDK decodes on `c39635e378e1032fdfaabdfc050915355a8b9fc5`.
 All eight neutral hashes matched independent serial reads, with clean exits and no stale or orphaned workers.
 Shared-suite execution, current-head CI and configured approval remain pending; external review service credits are exhausted.
+
+The decode scope completed, but automatic native verification refused a fresh control while another SOLIDWORKS session was open.
+The existing session was preserved; native acceptance remains unestablished.
