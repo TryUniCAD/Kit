@@ -3,11 +3,17 @@
 ## A08-SharedRepairWait
 
 Owner: Codex `/root` on `codex/shared-repair-wait`.
-Status: active implementation, dependent on [PR #539](https://github.com/TryUniCAD/Kit/pull/539).
+Status: checking, dependent on [PR #539](https://github.com/TryUniCAD/Kit/pull/539).
 Scope: wait for competing shared repair ownership while native capture remains independent; interrupt through existing pause/stop and retain cumulative model reservations.
-Delivery: separate dependent PR, pending publication.
+Delivery: [PR #540](https://github.com/TryUniCAD/Kit/pull/540).
 Exit: real-lock process evidence of native progress, zero calls while waiting, release/resume and pause behavior; current-head CI and configured review.
 No native resource is needed for verification, and no new model allowance is authorized.
+Ten process scenarios pass at `dd46a94004c33bdb909dc3b4e0a099151c21a108` in 207.17 seconds: three shared-lock scenarios and seven existing capture-priority scenarios.
+Independent P1/P2 review found one stale-revision P2, corrected before verification; no remaining scoped P1/P2 was identified.
+The original runtime completed all 27 qualification captures and reader requests without reader errors. Its saved repair snapshot was resumed after lock release without native recapture; it now records the distinct exhausted-call blocker.
+All 100 approved provider requests are charged and all responses are `needs_evidence`; no semantic fix or portable/native conversion acceptance is claimed.
+Remote Actions dispatch remains disabled and the configured reviewer unavailable; no merge readiness or extra AI allowance is claimed.
+See [revision-bound evidence](../../../re/automation/Acceptance/SharedRepairWait/Evidence.json).
 
 ## A08-ReaderRecovery
 

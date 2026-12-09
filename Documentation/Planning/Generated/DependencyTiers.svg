@@ -415,6 +415,6 @@
 <text x="16" y="4794" fill="#66615b" font-size="10">checking · Codex /root</text>
 <rect x="820.0" y="4769" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-ReaderRecovery: Process guard and automatic repair verification plus retained capture replay and current head CI and review</title></rect>
 <text x="16" y="4816">A08-SharedRepairWait · Wait for shared repair state instead of failing inde…</text>
-<text x="16" y="4830" fill="#66615b" font-size="10">active · Codex /root</text>
+<text x="16" y="4830" fill="#66615b" font-size="10">checking · Codex /root</text>
 <rect x="890.0" y="4805" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08-SharedRepairWait: Real lock process release and pause evidence plus current head CI and review</title></rect>
 </g></svg>

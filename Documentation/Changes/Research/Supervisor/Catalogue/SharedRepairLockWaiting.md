@@ -17,4 +17,8 @@ Waiting does not grant another model call when the shared allowance is exhausted
 Verification uses separate CLI/native/provider fixture processes and a real operating-system file lock.
 The scenarios require native progress while locked, zero model reservations before release, one reservation after release, and pause/resume while the competing owner still holds the lock.
 These are process integration checks with no real CAD launch or live AI call.
-Exact results are recorded in the owning register after execution; remote CI and configured review remain separate acceptance gates.
+All ten process scenarios passed at `dd46a94004c33bdb909dc3b4e0a099151c21a108` in 207.17 seconds: three real-lock scenarios and seven existing capture-priority scenarios.
+The stale-revision scenario requires no model reservation after a pinned checkout changes while waiting.
+Both repair lanes repeat the revision check after acquiring the lock.
+See [recorded evidence](../../../../../re/automation/Acceptance/SharedRepairWait/Evidence.json).
+Remote Actions dispatch remains disabled and configured review unavailable; those and merge-group acceptance remain separate gates.
