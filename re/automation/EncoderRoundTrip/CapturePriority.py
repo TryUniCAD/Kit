@@ -25,7 +25,7 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
     if binding.exists() and read(binding) != controller:
         raise ValueError("capture priority controller differs from its recorded revision")
     write_private(binding, controller)
-    repairs = BackgroundRepairs(root, directory, plan, plan_hash, repair_context)
+    repairs = BackgroundRepairs(root, directory, plan, plan_hash, repair_context, tooling_root=controller_root)
     record = previous
     native_finished = bool(previous and previous["status"] in {"completed", "blocked", "failed"}
                            and not previous.get("native_capture_pending"))
@@ -64,6 +64,13 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
             if record["status"] == "failed" and record.get("catalogue_result"):
                 record["native_capture_pending"] = native_capture_pending(directory, read(directory / record["catalogue_result"]))
             record["child_exit_sha256"] = sha256(exit_data)
+            reader_path = catalogue / "SolidworksReaderSession.json"
+            if reader_path.is_file() and repairs.tooling:
+                from InferenceInputs import read_file
+                reader_data = read_file(reader_path, 1024 * 1024)
+                reader_name = f"ReaderChunk{chunk:06}.json"
+                write_new(directory / reader_name, reader_data)
+                record.update(reader_report=reader_name, reader_report_sha256=sha256(reader_data))
             seal_chunk(directory, record, previous)
             print(f"solidworks catalogue chunk {chunk} {record['status']}", file=sys.stderr, flush=True)
             if not requested_action(directory):

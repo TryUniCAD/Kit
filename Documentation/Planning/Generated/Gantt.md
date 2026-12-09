@@ -249,6 +249,8 @@ flowchart LR
   A08 --> A08-RemainingResearch
   A08-CapturePriority["A08-CapturePriority: Keep native evidence capture ahead of AI repairs"]
   A08-RemainingResearch --> A08-CapturePriority
+  A08-ReaderRecovery["A08-ReaderRecovery: Recover bounded native reports and route reader tooling failures"]
+  A08-CapturePriority --> A08-ReaderRecovery
 ```
 
 Source gates and detailed child prerequisites remain binding.

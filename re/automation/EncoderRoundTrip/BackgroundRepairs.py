@@ -7,13 +7,15 @@ from Sessions import write_private
 
 
 class BackgroundRepairs:
-    def __init__(self, root, directory, plan, plan_hash, context=None):
+    def __init__(self, root, directory, plan, plan_hash, context=None, *, tooling_root=None):
         from EncoderRoundTrip.CatalogueProgramme import repair_directory
 
         self.root = root
         self.directory = directory
         self.plan = plan
         self.plan_hash = plan_hash
+        self.tooling = bool((context or {}).get("tooling"))
+        self.tooling_root = tooling_root or root
         self.seed = (context or {}).get("source") or plan.get("saved_catalogue")
         self.output = Path(context["state"]) if context and context.get("state") else repair_directory(directory, plan)
         self.queue = directory / "RepairQueue"
@@ -44,6 +46,11 @@ class BackgroundRepairs:
             "catalogue_sha256": record["catalogue_result_sha256"], "seed": seed,
             "repair_state": str(self.output),
         }
+        if self.tooling:
+            entry["tooling"] = True
+            if record.get("reader_report"):
+                entry["reader"] = {"path": str(self.directory / record["reader_report"]),
+                                   "sha256": record["reader_report_sha256"]}
         key = sha256(json.dumps(entry, sort_keys=True).encode())
         path = self.queue / (key + ".json")
         if path.exists():
@@ -80,11 +87,24 @@ class BackgroundRepairs:
         if self.blocked.is_set():
             return {"status": "blocked_by_prior_repair", "offline_finished": False}
         try:
-            result = process(
-                self.root, Path(entry["source"]), entry["catalogue_sha256"],
-                self.plan["codex_repair"], self.output,
-                self.plan["source_revision"], self.interrupted, store=Path(entry["store"]),
-            )
+            tooling = None
+            if entry.get("tooling"):
+                from EncoderRoundTrip.ToolingRepair import repair_tooling
+                tooling = repair_tooling(
+                    self.tooling_root, Path(entry["source"]), entry["catalogue_sha256"],
+                    Path(entry["store"]), self.plan["codex_repair"], self.output,
+                    self.plan["source_revision"], self.interrupted,
+                    reader=entry.get("reader"),
+                )
+            if tooling is not None:
+                result = {"offline_finished": tooling["status"] == "recovered_offline",
+                          "tooling_repair": tooling, "native_acceptance": "not_established"}
+            else:
+                result = process(
+                    self.root, Path(entry["source"]), entry["catalogue_sha256"],
+                    self.plan["codex_repair"], self.output,
+                    self.plan["source_revision"], self.interrupted, store=Path(entry["store"]),
+                )
             result = {**result, "status": "finished" if result["offline_finished"] else "blocked"}
         except InterruptedError:
             result = {"status": "paused", "offline_finished": False}
