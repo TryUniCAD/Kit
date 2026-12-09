@@ -11,6 +11,7 @@ from EncoderRoundTrip.InvestigationPool import PROGRAMME_FILES
 from GapRepair.CatalogueBinding import bind_catalogue
 from Investigator.Evidence import Evidence
 from Investigator.GuardDiagnostics import PROPERTY_DIAGNOSTIC
+from Investigator.HostHoldouts import HostHoldouts
 from Investigator.Storage import digest, git, read, record
 
 
@@ -47,8 +48,7 @@ def exercise(work):
         for rows in group["cases"].values() for row in rows for detail in row["failures"]
     ))
     unsupported = next((key, group) for key, group, _, _ in evidence.groups.values() if key != guard[0])
-    shared, auth = work / "Shared", work / "Auth"
-    shared.mkdir()
+    auth = work / "Auth"
     auth.mkdir()
     authorization = {"mode": "limited", "total_calls": 5, "basis": "isolated preparation fixture",
                      "approved_at": "2026-12-09T00:00:00+00:00"}
@@ -56,8 +56,25 @@ def exercise(work):
         ("supported", guard, True, 1),
         ("unshared", guard, False, 0),
         ("unsupported", unsupported, True, 0),
+        ("unknown_history", guard, True, 0),
+        ("matching_request", guard, True, 0),
     ):
         area = work / name
+        shared = area / "Shared"
+        shared.mkdir(parents=True)
+        retained = []
+        if name == "unknown_history":
+            decision = shared / "Investigator" / digest("unknown prior scope") / "Decision000001"
+            original_input = decision / "Input.json"
+            record(original_input, {"context": {"capture_id": "capture-" + "a" * 16}})
+            request = decision / "Request.json"
+            record(request, {"input_sha256": digest(original_input.read_bytes())})
+            retained.append(request)
+        if name == "matching_request":
+            request = shared / "Old" / "Scope" / "Request.json"
+            record(request, {"rule": rule, "catalogue_sha256": catalogue["sha256"],
+                             "finding": {"failures": [{"reason": "legacy shared failure"}]}})
+            retained.append(request)
         repair = {"image": "auto", "modules": ["src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"],
                   "guidance": "offline protocol fixture", "max_calls": 3, "share_failure_evidence": share}
         request, proposal, group_path = [area / "Original" / filename for filename in (
@@ -95,9 +112,18 @@ def exercise(work):
             rows = read(output / "Status.json")["pool"]["jobs"]
             assert len(rows) == count and all(row["attempts"] == 0 for row in rows), rows
             assert not (output / "SupervisorOwner.json").exists()
-        assert not list(shared.rglob("Request.json"))
+        assert sorted(shared.rglob("Request.json")) == retained
+        holdouts = HostHoldouts(shared)
+        if name == "unknown_history":
+            assert holdouts.independence_status()["reason"] == "historical_capture_exposure_unattributed"
+            assert not any(holdouts.historical(case) for case in samples)
+            assert any(holdouts.heldout_eligible(case) for case in samples)
+        elif name == "matching_request":
+            assert all(holdouts.historical(case) for case in samples)
     record(work / "Proof.json", {"status": "passed", "repeatable_guard_queued": True,
            "same_question_reused": True, "unsupported_and_unshared_guards_refused": True,
+           "unknown_scope_blocks_qualification_without_marking_fresh_cases": True,
+           "exact_legacy_request_catalogue_still_marked_historical": True,
            "real_feeder_cli_and_controller": True, "cloud_calls": 0, "native_cad_launches": 0})
 
 

@@ -50,7 +50,7 @@ class HostHoldouts:
         self.uncertain = set()
         self.cross_scope_validation = None
 
-    def recover_history(self, catalogues, intake=None, *, investigator_sources=None, investigator_fallback=(),
+    def recover_history(self, catalogues, intake=None, *, investigator_sources=None,
                         investigator_configurations=None):
         rosters = {identity: {case for case, sample in report["samples"].items()
                               if sample.get("native_verified") is True}
@@ -78,9 +78,9 @@ class HostHoldouts:
                     self.marker(self.path("Historical", identity), {"schema": 1, "case": identity})
                 record(custody, {"schema": 1, "request_sha256": pin, "catalogue_sha256": catalogue,
                                  "basis": basis, "cases": sorted(cases)})
-            self.recover_investigators(investigator_sources or {}, investigator_fallback, investigator_configurations or {})
+            self.recover_investigators(investigator_sources or {}, investigator_configurations or {})
 
-    def recover_investigators(self, sources, fallback, configurations):
+    def recover_investigators(self, sources, configurations):
         for scope, configuration in configurations.items():
             if scope == digest(configuration):
                 self.marker(self.directory / "CrossScopeSources" / (scope + ".json"), configuration)
@@ -99,7 +99,7 @@ class HostHoldouts:
         witnesses = list(historical_investigations(self.directory.parent, include_tracked=True)) if admitted else []
         cross_scope = cross_scope_witnesses(witnesses, admitted, recovered)
         for scope, pin, reason, context, _ in exposures:
-            bindings = list(sources.get(scope, fallback))
+            bindings = list(sources.get(scope, ()))
             unresolved_captures = set()
             unbounded_captures = set()
             attributions = {}

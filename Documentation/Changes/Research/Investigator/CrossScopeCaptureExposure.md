@@ -8,4 +8,6 @@ Unknown, conflicting or unverifiable witnesses remain blocked. Existing requests
 
 Resolutions retain authenticated source configurations and depend on the current witness set and capture bytes. A later conflict blocks qualification and older affirmative receipts immediately. Recovery appends a revocation audit while preserving the original resolution and exposure history.
 
+Unknown investigator scopes do not inherit an unrelated catalogue as their exposure roster. Current catalogues remain available for exact legacy request hash matching; prior provider contexts require their own authenticated scope roster or capture attribution. Existing conservative historical markers remain unchanged.
+
 The focused process regression checks an absent-lineage handle-only input, authenticated control attribution, preserved fresh controls, forged state refusal and conflicting control refusal. Full guard and feeder process verification remains recorded separately on the tested revision.
