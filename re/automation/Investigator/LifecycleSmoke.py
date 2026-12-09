@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from Investigator.Storage import digest, record, read
+from Investigator.Storage import digest, record, read, encoded
 
 
 def command(args, cwd, env=None, expected=0, input=None):
@@ -90,10 +90,12 @@ def exercise(root, work):
     manifest = read(directory / "Manifest.json")
     first_scope = manifest["configuration_sha256"]
     source_hash = digest(source.read_bytes())
-    for number in range(1, 24):
+    for number in range(1, 61):
         folder = shared / "Investigator" / first_scope / f"Decision{number:06}"
         action = {"tool": "read_source", "arguments": {"path": source_path, "start": number, "lines": 1}}
-        result = {"path": source_path, "sha256": source_hash, "text": "fixture retained source"}
+        result = {"path": source_path, "sha256": source_hash, "text": r"\x00 \x01 " * 2048}
+        if number == 60:
+            result["sha256"] = "0" * 64
         if number <= 3:
             action = {"tool": "correlate", "arguments": {"feature": "fixture-boss", "quantity": "depth_mm",
                 "stream_id": "fixture-stream", "start": 0, "length": 64}}
@@ -112,7 +114,7 @@ def exercise(root, work):
         invoke("run", "--upgrade-from", previous)
         previous = profile["controller_revision"]
     progress = read(directory / "Progress.json")
-    if progress["completed_receipts"] != 23 or "fixture-four-candidates" not in json.dumps(progress):
+    if progress["completed_receipts"] != 60 or "fixture-four-candidates" not in json.dumps(progress) or progress["omitted_entries"] < 1:
         raise RuntimeError("old refuted evidence was lost beyond twelve rows or eight upgrades")
     if first_scope not in read(directory / "Manifest.json")["prior_scopes"]:
         raise RuntimeError("old scope ancestry was lost")
@@ -151,18 +153,27 @@ def exercise(root, work):
         raise RuntimeError("checkout exclusions changed required source identity or materialized denied assets")
     scope = read(directory / "Manifest.json")["configuration_sha256"]
     folder = shared / "Investigator" / scope / "Decision000001"
-    record(folder / "Request.json", {"charge": 24})
+    record(folder / "Request.json", {"charge": 61})
     record(folder / "Response.json", {"reason": "inspect old refutation without repeating evidence work",
         "action": {"tool": "progress_history", "arguments": {"page": 0}}})
     invoke("resume")
     invoke("run", "--steps", "1")
     result = read(folder / "ToolResult.json")
-    if result["rows"][0]["result"]["status"] != "refuted" or len(list(shared.rglob("Request.json"))) != 24:
+    if (result["rows"][0]["result"]["status"] != "refuted" or len(list(shared.rglob("Request.json"))) != 61
+            or len(encoded(result)) > 65536 or not result["rows"][3]["result"]["bounded_projection"]["truncated"]):
         raise RuntimeError("history page tool lost refuted evidence or called a model")
-    repeated = folder.parent / "Decision000002"
-    record(repeated / "Request.json", {"charge": 25})
-    record(repeated / "Response.json", read(shared / "Investigator" / first_scope / "Decision000001/Response.json"))
+    tail = folder.parent / "Decision000002"
+    record(tail / "Request.json", {"charge": 62})
+    record(tail / "Response.json", {"reason": "inspect omitted tail and stale source applicability",
+        "action": {"tool": "progress_history", "arguments": {"page": 14}}})
     invoke("run", "--steps", "2")
+    tail_result = read(tail / "ToolResult.json")
+    if tail_result["rows"][-1]["applicability"] != "source_changed_or_unpinned" or tail_result["rows"][-1]["decision"] != "Decision000060":
+        raise RuntimeError("paged tail lost obsolete source applicability")
+    repeated = folder.parent / "Decision000003"
+    record(repeated / "Request.json", {"charge": 63})
+    record(repeated / "Response.json", read(shared / "Investigator" / first_scope / "Decision000001/Response.json"))
+    invoke("run", "--steps", "3")
     if read(directory / "Status.json")["status"] != "no_progress" or (repeated / "ToolIntent.json").exists():
         raise RuntimeError("controller upgrades reset applicable no-progress counts")
     invoke("pause")
@@ -193,7 +204,7 @@ def exercise(root, work):
         legacy_checkout = {"platform": os.name, "executed": True, "sparse_exit": attempt.returncode,
             "checkout_exit": checkout.returncode, "long_path_error": b"Filename too long" in attempt.stderr + checkout.stderr,
             "asset_materialized": (old / asset).exists()}
-    proof = {"status": "passed", "controller_upgrades": 10, "retained_completed_receipts": 23,
+    proof = {"status": "passed", "controller_upgrades": 10, "retained_completed_receipts": 60,
         "objective_rejections": 7, "model_calls": 0, "native_launches": 0, "analyzer_launches": 0,
         "original_charges_preserved": True, "denied_long_asset_excluded": True,
         "partial_checkout_refused": True, "git_failure_refused": True, "legacy_checkout": legacy_checkout,
