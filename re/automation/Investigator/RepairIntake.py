@@ -67,12 +67,12 @@ def load_requests(binding):
 def import_charges(shared, intake, authorization, stop):
     shared.mkdir(parents=True, mode=0o700, exist_ok=True)
     while True:
-        if stop():
-            raise InterruptedError("paused before admitting prior charges")
         try:
             descriptor = lock(shared / "Repair.lock")
             break
         except Busy:
+            if stop():
+                raise InterruptedError("paused while waiting to admit prior charges")
             sleep(0.25)
     try:
         import_locked(shared, intake)
