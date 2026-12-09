@@ -5,6 +5,18 @@
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-NativeSketchOwnerScope",
+      "Boundary": "Direct owner-feature collection only; native qualification and archive binding remain open",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/SketchIdentity/OwnerScope.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
       "TaskId": "A08c-SketchCreationOrder",
       "Boundary": "Independent API creation-order authoring pair only; native qualification and archive bijection pending",
       "Stages": {
@@ -1071,6 +1083,21 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "A08c-NativeSketchOwnerScope",
+      "Name": "Direct native sketch owner-feature metadata",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex implementation worker",
+      "Runner": "T3 Code local implementation; parent owns native dispatch",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["A08c-SketchCreationOrder"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/native-sketch-owner-scope",
+      "DeliveryPR": "",
+      "Exit": "Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned",
+      "Blocker": "Hosted CI and actual configured approval unavailable; parent native admission and project synchronization pending"
+    },
     {
       "Id": "A08c-SketchCreationOrder",
       "Name": "Independent sketch creation-order authoring controls",

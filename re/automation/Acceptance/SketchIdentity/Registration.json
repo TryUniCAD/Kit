@@ -2,6 +2,7 @@
   "schema": "kit-research-experiment/1",
   "id": "SketchIdentity",
   "stage": "retained-discovery-inventory",
+  "inventory_contract": "kit-sketch-identity/2; direct owner_scope metadata; legacy version1 verification without scope claims",
   "rule_version": "SketchIdentity@1",
   "job_kind": "capture.sketch-identity.solidworks",
   "runner": "re/automation/InferenceGrid/Authoring/SketchIdentityWorker.py",

@@ -6,10 +6,11 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from Records import read_record
 from Acceptance.SketchIdentity.CreationOrder.VerifyPair import verify_pair
+from Acceptance.SketchIdentity.OwnerScope import check_owners
 
 
 def check_inventory(identity):
-    if identity["schema"] != "kit-sketch-identity/1" or identity["native_to_archive_bijection"] is not False or identity["native_acceptance"] != "not_established" or not identity["sketches"]:
+    if identity["schema"] not in {"kit-sketch-identity/1", "kit-sketch-identity/2"} or identity["native_to_archive_bijection"] is not False or identity["native_acceptance"] != "not_established" or not identity["sketches"]:
         raise ValueError("identity inventory missing or overclaims qualification")
     owners = set()
     for sketch in identity["sketches"]:
@@ -95,6 +96,7 @@ def verify(output, manifest):
     for sample, result in zip(samples, report["results"], strict=True):
         if sha256(Path(sample["path"]).read_bytes()).hexdigest() != sample["sha256"]:
             raise ValueError("retained discovery source changed")
+        check_owners(result["identity"], result.get("author_returned_identity", []))
         check_inventory(result["identity"])
     return {"observation_sha256": sha256(report_path.read_bytes()).hexdigest(), "samples": len(samples),
         "native_inventory_recorded": True, "native_to_archive_bijection": False, "native_acceptance": "not_established"}

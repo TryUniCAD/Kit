@@ -21,9 +21,17 @@ public sealed partial class SolidWorksCapture
     {
         var Point=Entity as ISketchPoint;
         var Segment=Entity as ISketchSegment;
-        if(Point!=null) return Row("domain","point","id",Point.GetID(),"sketch_reference",IdentityRef(Document,Point.GetSketch()),"reference",IdentityRef(Document,Point));
-        if(Segment!=null) return Row("domain","segment","type",Segment.GetType(),"id",Segment.GetID(),"sketch_reference",IdentityRef(Document,Segment.GetSketch()),"reference",IdentityRef(Document,Segment));
-        return Row("domain","external_or_unsupported","reference",IdentityRef(Document,Entity));
+        if(Point!=null || Segment!=null) {
+            var Result=Point!=null ? IdentityOwner(Document,()=>Point.GetSketch(),"ISketchPoint.GetSketch/QueryInterface:IFeature")
+                : IdentityOwner(Document,()=>Segment.GetSketch(),"ISketchSegment.GetSketch/QueryInterface:IFeature");
+            Result["domain"]=Point!=null?"point":"segment";
+            Result["id"]=Point!=null?Point.GetID():Segment.GetID();
+            if(Segment!=null && Point==null) Result["type"]=Segment.GetType();
+            Result["reference"]=IdentityRef(Document,Entity);
+            return Result;
+        }
+        return Row("domain","external_or_unsupported","reference",IdentityRef(Document,Entity),
+            "owner_scope",Row("status","unsupported_entity","source","unsupported"));
     }
 
     object IdentitySketch(IModelDoc2 Document,IFeature Feature,ISketch Sketch)
@@ -37,6 +45,7 @@ public sealed partial class SolidWorksCapture
                 "endpoint_status",Line==null?"unsupported_segment_kind":"observed"));
         }
         return Row("owner",Feature.Name,"owner_reference",IdentityRef(Document,Feature),
+            "owner_scope",IdentityOwner(Document,()=>Sketch,"ISketch/QueryInterface:IFeature")["owner_scope"],
             "points",Array(Sketch.GetSketchPoints2()).Select(Point=>IdentityEntity(Document,Point)).ToArray(),
             "segments",Segments,
             "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=>
@@ -65,14 +74,16 @@ public sealed partial class SolidWorksCapture
 
     object IdentityContour(IModelDoc2 Document,ISketchContour Contour)
     {
-        return Row("kind","contour","reference",IdentityRef(Document,Contour),"sketch_reference",IdentityRef(Document,Contour.Sketch),
+        var Owner=IdentityOwner(Document,()=>Contour.Sketch,"ISketchContour.Sketch/QueryInterface:IFeature");
+        return Row("kind","contour","reference",IdentityRef(Document,Contour),"sketch_reference",Owner["sketch_reference"],"owner_scope",Owner["owner_scope"],
             "closed",Contour.IsClosed(),"segments",Array(Contour.GetSketchSegments()).Select(Entity=>IdentityEntity(Document,Entity)).ToArray(),
             "edges",Array(Contour.GetEdges()).Select(Entity=>IdentityRef(Document,Entity)).ToArray());
     }
 
     object IdentityRegion(IModelDoc2 Document,ISketchRegion Region)
     {
-        return Row("kind","region","reference",IdentityRef(Document,Region),"sketch_reference",IdentityRef(Document,Region.Sketch),
+        var Owner=IdentityOwner(Document,()=>Region.Sketch,"ISketchRegion.Sketch/QueryInterface:IFeature");
+        return Row("kind","region","reference",IdentityRef(Document,Region),"sketch_reference",Owner["sketch_reference"],"owner_scope",Owner["owner_scope"],
             "edges",Array(Region.GetEdges()).Select(Entity=>IdentityRef(Document,Entity)).ToArray(),
             "archive_region_correspondence","not_established");
     }
@@ -104,7 +115,8 @@ public sealed partial class SolidWorksCapture
                 "parameters",Dimensions(Feature).Select(Dimension=>IdentityParameter(Document,Dimension)).ToArray(),
                 "parameter_inventory_scope","display-backed native dimensions; non-displayed parameters not inventoried"));
         }
-        return Row("schema","kit-sketch-identity/1","sketches",Sketches,"features",FeaturesRead,
+        return Row("schema","kit-sketch-identity/2","sketches",Sketches,"features",FeaturesRead,
+            "document_scope","containing_result.source_sha256",
             "identity_basis","API IDs scoped by owning sketch and entity domain; persistent references only where returned",
             "persistent_reference_comparison","opaque tokens; byte equality and cross-save stability are not established",
             "native_to_archive_bijection",false,"native_acceptance","not_established");
