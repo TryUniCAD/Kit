@@ -19,6 +19,7 @@ from PriorityClaims import record_turn, runnable_jobs
 from Records import StaleLease, bounded, canonical, digest, label, read_record, reason_text, specification
 from SharedQueue.State import guard_spec, initialize as shared_initialize, installed as shared_installed
 from SharedQueue.Lifecycle import reconcile_cancelled, reconcile_members
+from SqliteControl import LOCK_WAIT_SECONDS, control
 
 
 def named_inputs(spec):
@@ -43,16 +44,17 @@ class Ledger:
             raise ValueError("store is not initialized")
         root.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.objects = Artifacts(root)
-        self.db = sqlite3.connect(database, timeout=30, isolation_level=None)
+        self.lock_deadline = time.monotonic() + LOCK_WAIT_SECONDS
+        self.db = sqlite3.connect(database, timeout=0.25, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         try:
-            version = self.db.execute("PRAGMA user_version").fetchone()[0]
+            version = control(self.db, "PRAGMA user_version", self.lock_deadline).fetchone()[0]
             if version not in (0, 1, 2, 3, 4):
                 raise ValueError("unsupported research store version")
             self.db.execute("PRAGMA foreign_keys=ON")
-            self.db.execute("PRAGMA journal_mode=DELETE")
+            control(self.db, "PRAGMA journal_mode=DELETE", self.lock_deadline)
             self.db.execute("PRAGMA synchronous=FULL")
-            self.db.execute("BEGIN IMMEDIATE")
+            control(self.db, "BEGIN IMMEDIATE", self.lock_deadline)
             version = self.db.execute("PRAGMA user_version").fetchone()[0]
             if version == 0:
                 if not create or self.db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchone():
@@ -77,7 +79,7 @@ class Ledger:
             if version in (0, 1, 2, 3):
                 self.upgrade_pools()
             InitializeRecovery(self.db)
-            self.db.execute("COMMIT")
+            control(self.db, "COMMIT", self.lock_deadline)
             os.chmod(database, 0o600)
         except BaseException:
             self.db.close()
@@ -95,7 +97,11 @@ class Ledger:
         self.db.execute("PRAGMA user_version=4")
 
     def __enter__(self):
-        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            control(self.db, "BEGIN IMMEDIATE", self.lock_deadline)
+        except BaseException:
+            self.db.close()
+            raise
         self.checked = {}
         self.checked_results = set()
         self.bytes_hashed = 0
@@ -105,7 +111,10 @@ class Ledger:
 
     def __exit__(self, kind, value, traceback):
         try:
-            self.db.execute("ROLLBACK" if kind else "COMMIT")
+            if kind:
+                self.db.execute("ROLLBACK")
+            else:
+                control(self.db, "COMMIT", self.lock_deadline)
         finally:
             self.db.close()
 

@@ -1,5 +1,22 @@
 # Research automation implementation steps
 
+## A03-SqliteContentionRecovery
+
+Owner: Codex Sol 6.1 implementation child, branch `codex/controller-ledger-contention`.
+Scope: retain SQLite transactions through transient contention and preserve the original error diagnosis.
+Dependencies: PR #554's asynchronous lease servicing and existing A03 ownership, lease, and accounting rules.
+Delivery: [PR #561](https://github.com/TryUniCAD/Kit/pull/561), against `codex/automatic-evidence-retry`.
+Status: In Progress. Live project synchronization failed with GitHub's GraphQL rate-limit error on both lookup attempts.
+No live project status change is claimed.
+Exit: real contention, commit, fencing, and slow-admission process evidence, current-head CI and configured review.
+The four new process scenarios passed on Windows in 192.55 seconds at executable revision `a9d68b35c`.
+The 33-second stress scenarios and installed CLI checks also passed.
+Three additional supervisor fencing fixtures failed on Windows as disclosed in the evidence record.
+The exact historical failure remains unverified because its error text was discarded.
+The disposable reproduction and the repaired process boundary are recorded in [the change entry](../../Changes/Research/Controller/SqliteContentionRecovery.md).
+PRs #557 and #559 retain their separate runtime-preflight and native-diagnostics scopes.
+This task does not deploy changes, alter native acceptance, or claim a CAD decoding repair.
+
 ## A08-AutomaticEvidenceRepair
 
 Owner: Codex implementation child on `codex/automatic-evidence-retry`. The current native checkpoint is separately owned by its metadata-wrapper coordinator; this task preserves that ownership and its store.

@@ -49,6 +49,11 @@ It adds bounded native startup recovery and stage measurements to the continuous
 
 ## Purpose and authority
 
+The active [A03 SQLite contention child](../Reference/Research/AutomationSteps.md#a03-sqlitecontentionrecovery)
+repairs controller transaction recovery in a separate PR based on #554.
+Its disposable process evidence does not close B13's operating pilot or establish the historical crash's exact SQLite cause.
+Live project synchronization and current-head remote gates remain pending as recorded in the owning register.
+
 `A08c-ContinuousSolidWorks` is checking under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 Codex owns persistent research capture and document reopening on `codex/solidworks-capture-batching`.
 Delivery is [PR #288](https://github.com/TryUniCAD/Kit/pull/288).
