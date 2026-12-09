@@ -381,7 +381,8 @@ def verify_owned_history(work, capture, feature):
     assert holdouts.counterparts(overlap, min(plan["samples"]), "depth_mm") == {fresh}
 
     cross = work / "CrossScope"
-    unknown_scope = "d" * 64
+    direct_settings = {**settings, "objective": "fixture direct historical capture attribution"}
+    unknown_scope = digest(direct_settings)
     unknown_request = cross / "Investigator" / unknown_scope / "Decision000001"
     record(unknown_request / "Input.json", {"context": {"recent_history": [{"result": {"capture_id": handle}}]}})
     record(unknown_request / "Request.json", {"input_sha256": digest((unknown_request / "Input.json").read_bytes())})
@@ -392,13 +393,45 @@ def verify_owned_history(work, capture, feature):
     configuration = {scope: {"directory": str(owner), "native_revision": revision}}
     cross_history.recover_history([], investigator_configurations=configuration)
     assert cross_history.independence_status()["status"] == "independent_evidence_eligible"
-    audit = read(next((cross / "HostHoldouts/CrossScopeAttribution").glob("*.json")))
+    attribution = cross / "HostHoldouts/CrossScopeAttribution"
+    original_audit = next(attribution.glob("*.json"))
+    audit = read(original_audit)
     assert audit["scope_sha256"] == unknown_scope and audit["source_scope_sha256"] == scope
     assert audit["source_input_sha256"] == digest((decision / "Input.json").read_bytes())
     assert audit["source_report_sha256"] == capture_pin and audit["controls_sha256"] == digest(controls)
     assert audit["witness_set_sha256"]
     assert cross_history.counterparts(overlap, min(plan["samples"]), "depth_mm") == {fresh}
     adopted = HostHoldouts(cross)
+    assert adopted.independence_status()["status"] == "independent_evidence_eligible"
+
+    resolution = next(path for path in (cross / "HostHoldouts/UnattributedExposure/Resolved").glob("*.json")
+                      if read(path)["scope_sha256"] == unknown_scope)
+    original_resolution = resolution.read_bytes()
+    original_audit_bytes = original_audit.read_bytes()
+    expanded = {scope: settings, unknown_scope: direct_settings}
+    for number in range(14):
+        extra = {**settings, "objective": f"fixture archived source {number}"}
+        expanded[digest(extra)] = extra
+        if number == 0:
+            shutil.copytree(decision.parent, cross / "Investigator" / digest(extra))
+    assert len(expanded) == 16
+    adopted.recover_history([], investigator_configurations=expanded)
+    refreshed = [read(path) for path in attribution.glob("*.json") if path != original_audit]
+    assert len(refreshed) == 1 and refreshed[0]["witness_set_sha256"] != audit["witness_set_sha256"]
+    assert refreshed[0]["controls_sha256"] == audit["controls_sha256"]
+    assert resolution.read_bytes() == original_resolution and original_audit.read_bytes() == original_audit_bytes
+    assert adopted.independence_status()["status"] == "independent_evidence_eligible"
+
+    direct_receipt = cross / "Investigator" / unknown_scope / "Decision000002"
+    record(direct_receipt / "Input.json", {"context": {
+        "recent_history": [{"result": {"capture_id": handle, "capture_receipt": capture_pin}}],
+    }})
+    record(direct_receipt / "Request.json", {"input_sha256": digest((direct_receipt / "Input.json").read_bytes())})
+    assert adopted.independence_status()["status"] == "independent_evidence_blocked"
+    adopted.recover_history([], investigator_configurations=expanded)
+    audits = [read(path) for path in attribution.glob("*.json")]
+    assert len({item["witness_set_sha256"] for item in audits}) == 3
+    assert resolution.read_bytes() == original_resolution and original_audit.read_bytes() == original_audit_bytes
     assert adopted.independence_status()["status"] == "independent_evidence_eligible"
 
     independent, independent_action, independent_receipt = height_guard(work / "Independent", cross, feature)

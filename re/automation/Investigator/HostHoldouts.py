@@ -103,6 +103,7 @@ class HostHoldouts:
             bindings = list(sources.get(scope, ()))
             unresolved_captures = set()
             unbounded_captures = set()
+            invalid_cross_attributions = set()
             attributions = {}
             claims = list(claims_in(context))
             for handle, claimed_pin, controls in claims:
@@ -114,28 +115,40 @@ class HostHoldouts:
                         recovered[key] = recover_owned(scope_settings.get(scope), handle, capture_pin)
                     bindings.append((capture_pin, recovered[key]))
                     verified |= recovered[key] is not None
+                attribution = "authenticated_capture_roster"
                 if not verified:
                     unresolved_captures.add(handle)
                     attribution = "handle_bound_controls"
                     if controls is None:
                         controls = capture_controls.get((scope, handle)) or owned_controls(scope_settings.get(scope), handle)
-                    if controls is None and not pins and scope not in admitted and handle in cross_scope:
-                        controls, witness = cross_scope[handle]
-                        attribution = "authenticated_cross_scope_control_pattern"
-                        audit = {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
-                                 "capture": handle, "basis": attribution, **witness}
-                        opened = self.path("UnattributedExposure/Open", [scope, pin, handle])
-                        self.marker(opened, {"schema": 1, "scope_sha256": scope,
-                                             "request_sha256": pin, "capture": handle})
-                        self.marker(self.path("CrossScopeAttribution", audit), audit)
+                resolution = self.path("UnattributedExposure/Resolved", [scope, pin, handle])
+                prior_cross = (resolution.is_file()
+                               and read(resolution)["basis"] == "authenticated_cross_scope_control_pattern")
+                cross = cross_scope.get(handle)
+                new_cross = controls is None and not pins and scope not in admitted
+                direct = owned_controls(admitted[scope], handle) if prior_cross and scope in admitted else None
+                refresh = (direct is not None and cross is not None and (verified or not pins)
+                           and digest(direct) == cross[1]["controls_sha256"]
+                           and (controls is None or digest(direct) == digest(controls)))
+                if cross is not None and (new_cross or refresh):
+                    controls, witness = cross
+                    attribution = "authenticated_cross_scope_control_pattern"
+                    audit = {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+                             "capture": handle, "basis": attribution, **witness}
+                    opened = self.path("UnattributedExposure/Open", [scope, pin, handle])
+                    self.marker(opened, {"schema": 1, "scope_sha256": scope,
+                                         "request_sha256": pin, "capture": handle})
+                    self.marker(self.path("CrossScopeAttribution", audit), audit)
+                elif prior_cross:
+                    invalid_cross_attributions.add(handle)
+                if not verified:
                     if controls is not None:
                         marker = self.directory / "CaptureExposurePatterns" / (digest(controls) + ".json")
                         self.marker(marker, {"schema": 1, "controls": controls})
-                        attributions[handle] = attribution
                     else:
                         unbounded_captures.add(handle)
-                else:
-                    attributions[handle] = "authenticated_capture_roster"
+                        continue
+                attributions[handle] = attribution
             catalogues = sorted({identity for identity, _ in bindings})
             unresolved = {identity for identity, report in bindings if report is None}
             unresolved -= {identity for identity, report in bindings if report is not None}
@@ -154,7 +167,7 @@ class HostHoldouts:
             self.uncertain.update(unresolved)
             for identity in sorted(cases):
                 self.marker(self.path("Historical", identity), {"schema": 1, "case": identity})
-            for handle in unbounded_captures:
+            for handle in unbounded_captures | invalid_cross_attributions:
                 marker = self.path("UnattributedExposure/Open", [scope, pin, handle])
                 self.marker(marker, {"schema": 1, "scope_sha256": scope, "request_sha256": pin, "capture": handle})
                 previous = self.path("UnattributedExposure/Resolved", [scope, pin, handle])
