@@ -5,7 +5,7 @@ from sys import executable as PythonExe
 from tests.CliResearch.ResearchRoot import ResearchRoot
 
 
-# interrupt an actual sparse Git checkout inside the supervised worker and retry its existing job
+# interrupt an actual sparse git checkout inside the supervised worker and retry its existing job
 def CheckSourcePrep(TmpPath: FilePath) -> None:
     RootPath = ResearchRoot()
     _ = RunProcess(

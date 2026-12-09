@@ -7,8 +7,9 @@ import shutil
 import tempfile
 from pathlib import Path, PurePosixPath
 
+from Corpus import git_environment
 from Investigator.Privacy import public_source, public_text
-from Investigator.Storage import digest, git, lock, read, record
+from Investigator.Storage import digest, git as run_git, lock, read, record
 
 
 READ_ROOTS = ("src/convert/", "re/automation/", "re/solidworks/", "re/Playbook/", "Documentation/",
@@ -21,6 +22,11 @@ SPARSE_PATTERNS = (
     "/re/solidworks/**/*.md", "/re/solidworks/**/*.py",
     "!/re/automation/Acceptance/", "!/re/automation/NativeAttempts/",
 )
+
+
+def git(root, *args, timeout=120, env=None):
+    return run_git(root, "--no-replace-objects", *args, timeout=timeout,
+                   env=git_environment() if env is None else env)
 
 
 def safe_path(root, target):
@@ -69,6 +75,7 @@ class Sources:
         checkout = self.directory / "Checkout.json"
         preparation = self.directory / "SourcePreparation.json"
         common = Path(git(self.root, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve()
+        ref = "refs/heads/" + self.branch
         identity = {"schema": 1, "revision": self.revision, "branch": self.branch,
                     "common_git_dir": str(common), "workspace": str(self.workspace.resolve())}
         if checkout.exists():
@@ -87,30 +94,59 @@ class Sources:
             if state not in {"worktree_pending", "sparse_ready"} or saved != dict(identity, state=state):
                 raise ValueError("unfinished source preparation differs from its ownership journal")
         else:
-            if os.path.lexists(self.workspace):
-                raise ValueError("unfinished source worktree has no ownership journal")
+            if (os.path.lexists(self.workspace)
+                    or git(self.root, "for-each-ref", "--format=%(refname)", ref)):
+                raise ValueError("unfinished source worktree or branch has no ownership journal")
             state = "worktree_pending"
             record(preparation, dict(identity, state=state))
         if not os.path.lexists(self.workspace):
             if state != "worktree_pending":
                 raise ValueError("prepared source worktree is missing")
-            git(self.root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), self.revision)
+            existing = git(self.root, "for-each-ref", "--format=%(refname) %(objectname)", ref).splitlines()
+            wanted = ref + " " + self.revision
+            if existing:
+                worktrees = git(self.root, "worktree", "list", "--porcelain").splitlines()
+                if existing != [wanted] or "branch " + ref in worktrees:
+                    raise ValueError("journaled source branch differs from its pin or belongs to another worktree")
+                git(self.root, "worktree", "add", "--no-checkout", str(self.workspace), self.branch)
+            else:
+                git(self.root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), self.revision)
         self.check_identity(common)
+        linked = Path(git(self.workspace, "rev-parse", "--absolute-git-dir"))
+        if linked.parent != common / "worktrees":
+            raise ValueError("proposal does not own a linked Git directory")
+        safe_path(common, linked)
         index = Path(git(self.workspace, "rev-parse", "--path-format=absolute", "--git-path", "index"))
+        if index != linked / "index":
+            raise ValueError("proposal index is outside its linked Git directory")
+        safe_path(linked, index)
         with tempfile.TemporaryDirectory(prefix="SourceIndex-", dir=self.directory) as temporary:
             attempt = Path(temporary) / "index"
-            environment = dict(os.environ, GIT_INDEX_FILE=str(attempt.resolve()))
+            environment = dict(git_environment(), GIT_INDEX_FILE=str(attempt.resolve()))
             if state == "worktree_pending":
                 if any(path.name != ".git" for path in self.workspace.iterdir()):
                     raise ValueError("source worktree contains unexpected files before sparse preparation")
-                git(self.workspace, "read-tree", self.revision, timeout=600, env=environment)
+                sparse_tree = Path(temporary) / "SparseWorktree"
+                sparse_tree.mkdir()
+                sparse_git = Path(temporary) / "SparseGit"
+                sparse_git.mkdir()
+                (sparse_git / "HEAD").write_text(self.revision + "\n", encoding="ascii")
+                sparse_environment = dict(environment, GIT_DIR=str(sparse_git), GIT_COMMON_DIR=str(common),
+                                          GIT_WORK_TREE=str(sparse_tree.resolve()))
+                git(self.workspace, "read-tree", self.revision, timeout=600, env=sparse_environment)
                 git(self.workspace, "sparse-checkout", "set", "--no-cone", *SPARSE_PATTERNS,
-                    timeout=600, env=environment)
-                if not index.exists():
-                    with tempfile.TemporaryDirectory(prefix="SourceIndex-", dir=index.parent) as staging:
-                        staged = Path(staging) / "index"
-                        shutil.copyfile(attempt, staged)
-                        os.link(staged, index)
+                    timeout=600, env=sparse_environment)
+                sparse_file = safe_path(linked, linked / "info" / "sparse-checkout")
+                sparse_file.parent.mkdir(exist_ok=True)
+                self.install_prepared(sparse_git / "info" / "sparse-checkout", sparse_file)
+                git(self.workspace, "config", "--worktree", "core.sparseCheckout", "true", timeout=600)
+                git(self.workspace, "config", "--worktree", "core.sparseCheckoutCone", "false", timeout=600)
+                if index.exists():
+                    if git(self.workspace, "ls-files", "--stage", "-t", "-z") != git(
+                            self.workspace, "ls-files", "--stage", "-t", "-z", env=environment):
+                        raise ValueError("uncommitted source index differs from prepared metadata")
+                else:
+                    self.install_prepared(attempt, index)
                 record(preparation, dict(identity, state="sparse_ready"))
             if index.with_name("index.lock").exists():
                 raise ValueError("source preparation index has an independent Git owner")
@@ -125,6 +161,16 @@ class Sources:
         record(checkout, {"revision": self.revision, "branch": self.branch,
                           "sparse_patterns": git(self.workspace, "sparse-checkout", "list").splitlines(),
                           "status": "materialized"})
+
+    def install_prepared(self, source, target):
+        if target.exists():
+            if target.read_bytes() != source.read_bytes():
+                raise ValueError("uncommitted source metadata differs from prepared metadata")
+            return
+        with tempfile.TemporaryDirectory(prefix="SourceIndex-", dir=target.parent) as staging:
+            staged = Path(staging) / target.name
+            shutil.copyfile(source, staged)
+            os.link(staged, target)
 
     def check_materialized(self):
         for entry in git(self.workspace, "ls-files", "-t", "-z").split("\0"):
