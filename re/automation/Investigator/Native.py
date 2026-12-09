@@ -67,10 +67,13 @@ class Native:
         rows = [{"application": "solidworks", "feature": feature, "parameters": {quantity: value}}
                 for value in values]
         key = digest([feature, quantity, values, mode])
-        folder = self.directory / "Native" / key
+        folder = self.directory / "Native" / key[:16]
         handle = "capture-" + key[:16]
         state_path = folder / "State.json"
         if state_path.exists():
+            state = read(state_path)
+            if digest([state["feature"], state["quantity"], state["values"], state["mode"]]) != key:
+                raise ValueError("capture identity prefix collision")
             return self.status(handle)
         for prior in (self.directory / "Native").glob("*/State.json"):
             state = read(prior)

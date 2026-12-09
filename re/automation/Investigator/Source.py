@@ -2,6 +2,7 @@ import ast
 import json
 import os
 import stat
+import re
 from pathlib import Path, PurePosixPath
 
 from Investigator.Privacy import public_source, public_text
@@ -136,6 +137,7 @@ class Sources:
         public_text(text)
         if (not path.startswith(("Documentation/Changes/", "Documentation/Gotchas/")) or
                 not path.endswith(".md") or ".." in PurePosixPath(path).parts or "\\" in path or ":" in path
+                or not re.fullmatch(r"[A-Z][A-Za-z]*", PurePosixPath(path).stem)
                 or len(text.encode()) > 32768):
             raise ValueError("new notes must be bounded maintained change or gotcha entries")
         target = safe_path(self.workspace, self.workspace / path)
