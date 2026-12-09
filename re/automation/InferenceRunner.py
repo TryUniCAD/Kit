@@ -8,7 +8,9 @@
 
 import argparse
 import json
+import os
 import sys
+from time import monotonic_ns
 from pathlib import Path
 from functools import partial
 
@@ -127,6 +129,7 @@ def scan_archive(scope, assessment, content, source_format):
         sys.path.insert(0, source)
     from convert import open_document
 
+    started = monotonic_ns()
     document = open_document(
         content,
         source_format=source_format,
@@ -135,6 +138,7 @@ def scan_archive(scope, assessment, content, source_format):
         include_tessellation=False,
     )
     neutral = document.to_json(indent=None)
+    finished = monotonic_ns()
     evidence = reader_evidence(json.loads(neutral))
     issues = sorted({(item["path"], item["reason"]) for item in evidence["unresolved"]})
     return {
@@ -144,6 +148,7 @@ def scan_archive(scope, assessment, content, source_format):
         "source_sha256": source_hash,
         "assessment_sha256": digest(assessment),
         "neutral_sha256": sha256(neutral.encode("utf-8")),
+        "decoder_execution": {"pid": os.getpid(), "started_monotonic_ns": started, "finished_monotonic_ns": finished},
         "counts": evidence["counts"],
         "unresolved": [{"path": path, "reason": reason} for path, reason in issues],
     }

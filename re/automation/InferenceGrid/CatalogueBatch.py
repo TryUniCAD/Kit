@@ -105,7 +105,8 @@ def RunCatalogueBatch(
         WriteRecord(Directory / "CataloguePlan.json", Plan)
         Store = Directory / "Store"
         Config, _, _ = PilotConfig(
-            Directory, SourceRoot, Workers, GroupMaxMembers=KCatalogueGroupSize
+            Directory, SourceRoot, Workers, GroupRescans=Workers == 1,
+            GroupMaxMembers=KCatalogueGroupSize
         )
         ClaimLimit = min(KMaxBatchWorkers, Workers * KCatalogueGroupSize)
         if Native is not None:

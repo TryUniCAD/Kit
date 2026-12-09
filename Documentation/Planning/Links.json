@@ -1048,6 +1048,20 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "A08b-ParallelDecoder",
+      "Name": "Parallel SOLIDWORKS decoder execution by default",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root 1a1d1bf4-e568-4f30-a138-b8a105e3833e",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Changes/Research/Supervisor/ParallelDecoderDefault.md",
+      "Branch": "feat/parallel-default-decoder",
+      "Exit": "Distinct SDK process identifiers and overlapping actual decode intervals with unchanged neutral hashes and clean claim exit receipts; current head CI and configured approval; queue acceptance remains separate",
+      "Blocker": "Live workload evidence, remote CI and configured approval pending"
+    },
+    {
       "Id": "CliAutomaticWorkflow",
       "Name": "Automatic catalogue workflow and cross platform native verification hosts",
       "Status": "checking",
