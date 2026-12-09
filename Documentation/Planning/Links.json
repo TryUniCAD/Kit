@@ -2928,6 +2928,24 @@
       "Exit": "Process guard and automatic repair verification plus retained capture replay and current head CI and review",
       "Blocker": "Configured reviewer unavailable and Actions disabled; user authorized local use after P1/P2 review; native batch active",
       "Evidence": "re/automation/Acceptance/ReaderReportRecovery/Evidence.json"
+    },
+    {
+      "Id": "A08-SharedRepairWait",
+      "Name": "Wait for shared repair state instead of failing independent capture",
+      "Status": "active",
+      "Owner": "Codex /root",
+      "Agent": "T3 Code Codex /root",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/SharedRepairLockWaiting.md",
+      "Branch": "codex/shared-repair-wait",
+      "Dependencies": [
+        "A08-ReaderRecovery"
+      ],
+      "Parent": "A08",
+      "DeliveryPR": "",
+      "Exit": "Real lock process release and pause evidence plus current head CI and review",
+      "Blocker": "Configured reviewer and remote CI unavailable; no additional AI call allowance"
     }
   ],
   "Dependencies": {

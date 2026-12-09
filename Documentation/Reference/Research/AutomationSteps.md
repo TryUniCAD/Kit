@@ -1,5 +1,14 @@
 # Research automation implementation steps
 
+## A08-SharedRepairWait
+
+Owner: Codex `/root` on `codex/shared-repair-wait`.
+Status: active implementation, dependent on [PR #539](https://github.com/TryUniCAD/Kit/pull/539).
+Scope: wait for competing shared repair ownership while native capture remains independent; interrupt through existing pause/stop and retain cumulative model reservations.
+Delivery: separate dependent PR, pending publication.
+Exit: real-lock process evidence of native progress, zero calls while waiting, release/resume and pause behavior; current-head CI and configured review.
+No native resource is needed for verification, and no new model allowance is authorized.
+
 ## A08-ReaderRecovery
 
 Owner: Codex `/root` on `codex/solidworks-reader-recovery`.

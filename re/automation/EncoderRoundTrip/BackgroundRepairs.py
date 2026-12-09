@@ -4,6 +4,7 @@ from pathlib import Path
 from threading import Event, Lock
 
 from Sessions import write_private
+from Supervisor import Busy
 
 
 class BackgroundRepairs:
@@ -22,6 +23,7 @@ class BackgroundRepairs:
         self.queue.mkdir(mode=0o700, exist_ok=True)
         self.stopping = Event()
         self.blocked = Event()
+        self.waiting = Event()
         self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="capture-repair")
         self.futures = {}
         self.guard = Lock()
@@ -73,8 +75,6 @@ class BackgroundRepairs:
         return self.stopping.is_set() or bool(requested_action(self.directory))
 
     def repair(self, key, entry):
-        from GapRepair.Run import process
-
         path = self.queue / (key + ".Result.json")
         if path.exists():
             previous = json.loads(path.read_bytes())
@@ -87,24 +87,18 @@ class BackgroundRepairs:
         if self.blocked.is_set():
             return {"status": "blocked_by_prior_repair", "offline_finished": False}
         try:
-            tooling = None
-            if entry.get("tooling"):
-                from EncoderRoundTrip.ToolingRepair import repair_tooling
-                tooling = repair_tooling(
-                    self.tooling_root, Path(entry["source"]), entry["catalogue_sha256"],
-                    Path(entry["store"]), self.plan["codex_repair"], self.output,
-                    self.plan["source_revision"], self.interrupted,
-                    reader=entry.get("reader"),
-                )
-            if tooling is not None:
-                result = {"offline_finished": tooling["status"] == "recovered_offline",
-                          "tooling_repair": tooling, "native_acceptance": "not_established"}
-            else:
-                result = process(
-                    self.root, Path(entry["source"]), entry["catalogue_sha256"],
-                    self.plan["codex_repair"], self.output,
-                    self.plan["source_revision"], self.interrupted, store=Path(entry["store"]),
-                )
+            while True:
+                try:
+                    result = self.run_entry(entry)
+                    break
+                except Busy:
+                    self.waiting.set()
+                    write_private(path, {"status": "waiting_for_shared_repair", "offline_finished": False, "entry": entry})
+                    self.status()
+                    if self.stopping.wait(0.5) or self.interrupted():
+                        raise InterruptedError("repair paused while waiting for shared state")
+                finally:
+                    self.waiting.clear()
             result = {**result, "status": "finished" if result["offline_finished"] else "blocked"}
         except InterruptedError:
             result = {"status": "paused", "offline_finished": False}
@@ -117,6 +111,29 @@ class BackgroundRepairs:
             self.blocked.set()
         return result
 
+    def run_entry(self, entry):
+        from GapRepair.Run import process
+
+        tooling = None
+        if entry.get("tooling"):
+            from EncoderRoundTrip.ToolingRepair import repair_tooling
+            tooling = repair_tooling(
+                self.tooling_root, Path(entry["source"]), entry["catalogue_sha256"],
+                Path(entry["store"]), self.plan["codex_repair"], self.output,
+                self.plan["source_revision"], self.interrupted,
+                reader=entry.get("reader"),
+            )
+        if tooling is not None:
+            result = {"offline_finished": tooling["status"] == "recovered_offline",
+                      "tooling_repair": tooling, "native_acceptance": "not_established"}
+        else:
+            result = process(
+                self.root, Path(entry["source"]), entry["catalogue_sha256"],
+                self.plan["codex_repair"], self.output,
+                self.plan["source_revision"], self.interrupted, store=Path(entry["store"]),
+            )
+        return result
+
     def status(self):
         with self.guard:
             futures = tuple(self.futures.values())
@@ -126,6 +143,7 @@ class BackgroundRepairs:
             "queued_snapshots": len(futures), "finished_snapshots": complete,
             "pending_snapshots": len(futures) - complete,
             "repair_blocked": self.blocked.is_set(),
+            "waiting_for_shared_repair": self.waiting.is_set(),
             "native_dispatch_waits_for_repairs": False,
         }
         write_private(self.queue / "Status.json", status)
