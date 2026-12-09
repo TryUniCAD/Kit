@@ -14,6 +14,15 @@ Explicit feature verification requires revision-pinned evidence. Bounded childre
 Counts cover tracked scopes, with equal weighting, and can change when the project inventory changes.
 GitHub scheduling and image caches can delay freshness; each bar displays its successful fetch time.
 
+## README navigation
+
+The README now groups installation, inspection, conversion, SDK use and research into one short entry point.
+It retains the registered-format table, bounded writer limits, measurement requirements and output-preservation caution.
+Repeated installation instructions, detailed research-tool tables, duplicate comparison procedures and the redundant architecture diagram were removed.
+Detailed options remain in their maintained guides. Existing command shortcuts and SDK carrier-policy requirements remain visible.
+Published SDK installation uses `uv add unicad-kit`, consistent with the getting-started guide.
+Progress wording describes a configured refresh interval and links to setup blockers instead of claiming unattended updates are already running.
+
 ## Verification
 
 Process coverage runs the generator and publisher as separate processes against project-response fixtures and a real local Git remote.
@@ -25,6 +34,8 @@ It counted Fusion as 655 Not completed, 11 Complete and zero Verified scopes.
 The initial assets were published at [data revision 5cea2b59618378f04f4842365292d37f9bcff648](https://github.com/TryUniCAD/Kit/tree/5cea2b59618378f04f4842365292d37f9bcff648).
 Both publicly fetched SVGs matched the generated SHA-256 hashes and were visually inspected.
 The planning rebuild and freshness check, Black, Prettier and whitespace checks passed.
+The README revision was checked against the CLI entry point, command guides, adapter references and existing API metadata assertions.
+Its relative links and retained README contract strings were checked without executing CAD examples.
 Process tests have not run locally, under the repository execution policy.
 Current-head CI and configured review remain pending on [PR #555](https://github.com/TryUniCAD/Kit/pull/555).
 The scheduled workflow requires the repository project-read secret before unattended refresh can succeed.

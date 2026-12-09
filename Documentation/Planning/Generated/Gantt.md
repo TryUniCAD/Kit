@@ -225,7 +225,7 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
-  ReadmeLiveProgress["ReadmeLiveProgress: Live README feature progress for SOLIDWORKS and Fusion"]
+  ReadmeLiveProgress["ReadmeLiveProgress: Live README feature progress and streamlined onboarding"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
