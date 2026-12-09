@@ -58,13 +58,13 @@ def has_exposure(value):
     return isinstance(value, list) and any(map(has_exposure, value))
 
 
-def historical_investigations(shared):
+def historical_investigations(shared, *, include_tracked=False):
     for path in sorted((shared / "Investigator").glob("*/Decision*/Request.json")):
         scope = path.parent.parent.name
         if not PIN.fullmatch(scope):
             continue
         request = read(path)
-        if request.get("host_disclosure_schema") == 1:
+        if not include_tracked and request.get("host_disclosure_schema") == 1:
             continue
         input_path = path.with_name("Input.json")
         input_pin = request.get("input_sha256")
