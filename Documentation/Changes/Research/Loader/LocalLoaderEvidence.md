@@ -47,6 +47,8 @@ The corrected real adapter execution and its receipt are recorded in the [capabi
 Ten process scenarios passed, including independent HMAC verification, stale target/tool refusals, snapshot/receipt tampering and concurrent access.
 A real follow-up `ReadClass` query passed after those refusals and preserved snapshot continuity.
 The proof pins every adapter source file and the retained project identity.
+Each accepted query also retains its exact snapshot bytes beside its raw result and signed receipt.
+Later queries cannot overwrite those retained snapshots.
 
 ## Limits
 
@@ -61,4 +63,5 @@ Those actions require a separately reviewed bounded contract.
 Remote CI, configured approval, project synchronization and merge-group acceptance remain unavailable or pending.
 The [snapshot gotcha](../../../Gotchas/Research/Loader/ReaSnapshotIsNotPersistentDatabase.md) explains the provider persistence limit.
 The [dependency-layout gotcha](../../../Gotchas/Research/Loader/ReaDependencyDirectoryIdentity.md) records the refused first attempt.
+The [snapshot-retention gotcha](../../../Gotchas/Research/Loader/PerQuerySnapshotRetention.md) records why per-query copies are required.
 Technical source review does not establish rendered accessibility or complete language-standard conformance.

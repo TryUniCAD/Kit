@@ -51,6 +51,7 @@ Verify this signature with the operator-held `Receipt.key` over UTF-8 JSON with 
 Also compare `binding_sha256`, `target_sha256`, query, tool versions and expected evidence ID before importing results.
 The HMAC authenticates local host custody to someone who already trusts the key. It is not a vendor signature or a public attestation.
 The payload binds the raw-result digest and snapshot digest. The raw artifacts remain local for an authorized human investigator.
+Each query keeps its exact snapshot bytes in its own `Snapshot.local.json`; later queries update only the shared working snapshot.
 The key cannot protect evidence from an actor who can rewrite the binding, adapter or trusted store.
 
 ## Investigator integration

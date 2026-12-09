@@ -86,12 +86,15 @@ def execute(config, config_digest, query):
         if not isinstance(address, str) or not re.fullmatch(r'0x[0-9a-f]{1,16}', address):
             raise ValueError('query_address_invalid')
         addresses.append(address)
+    retained_snapshot = run / 'Snapshot.local.json'
+    with retained_snapshot.open('xb') as stream:
+        stream.write(local_path(str(snapshot)).read_bytes())
     payload = {
         'schema': 1, 'status': 'static_query_observed', 'query': query, 'run_id': run.name,
         'binding_sha256': config_digest, 'target_sha256': config['target_sha256'],
         'target_version': config['target_version'], 'rea_version': '6.7.0', 'ghidra_version': '12.1.2',
         'evidence_id': identifier, 'match_count': len(normalized), 'addresses': addresses,
-        'raw_result_sha256': digest_file(output), 'snapshot_sha256': digest_file(local_path(str(snapshot))),
+        'raw_result_sha256': digest_file(output), 'snapshot_sha256': digest_file(retained_snapshot),
         'unknowns': ['field_semantics_unproven', 'runtime_path_untraced', 'defined_inventory_only',
                      'rea_database_ephemeral', 'cad_acceptance_unmeasured'],
     }

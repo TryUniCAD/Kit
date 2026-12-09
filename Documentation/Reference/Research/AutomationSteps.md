@@ -1912,5 +1912,6 @@ Remote CI, configured approval and native project synchronization remain unavail
 Decoder field rules, dynamic traces, model spending, new capture and CAD acceptance are outside this exit.
 The [source-bound proof](../../../re/automation/Acceptance/LocalLoaderEvidence/CapabilityProof.json) records ten real process scenarios and two target-bound loader queries.
 The persistent project was saved separately because REA's Windows analysis database is ephemeral.
-Independent P1/P2 review and delivery-state readback remain pending.
-Implementation `f77f90e761d40a0341535b89c4a7bbcc563bb11f` contains the exact source hashes in the capability proof.
+The parent independently checked implementation head `d93a9cac1aea9bae3049fce33275473b60334792` and reported no P1/P2 issue within the bounded static-query contract.
+The subsequent per-query snapshot-retention repair has refreshed source-bound process evidence.
+The capability proof records exact source hashes. Formal configured approval and remote acceptance remain pending.

@@ -16,7 +16,7 @@
     "schema": 1,
     "status": "static_query_observed",
     "query": "read-object",
-    "run_id": "Query8a586fe6ef4a4cce831d58ef2d8fb625",
+    "run_id": "Querye969bd8c609c4d8a8e58328701276d7e",
     "binding_sha256": "219940c77c357deb656447fd050e46130a245839d883eb43582f6b065af88c82",
     "target_sha256": "e655cafcc779be6bbae72ca185424e4cc273407f36948f2efc1cddce26e1db4b",
     "target_version": "33.0.0.5050",
@@ -28,8 +28,8 @@
       "0x30b2a560",
       "0x30b33440"
     ],
-    "raw_result_sha256": "551b36f855bf177423c21a8fe6d96c093ae8ec71fac874538b1e27ed8988dea3",
-    "snapshot_sha256": "022fec75606f8d5dacc3030e519d88bde77be494de17c41f27241e69228b08f2",
+    "raw_result_sha256": "5b5fcaf5080ea1a4cc4ea70eb524f1e5ca9cd02db384d8e92bf2f5781c6bd029",
+    "snapshot_sha256": "ff569dfc766feefda1251b98403242cba7294472e494744b736e893c197b9d2b",
     "unknowns": [
       "field_semantics_unproven",
       "runtime_path_untraced",
@@ -42,7 +42,7 @@
     "schema": 1,
     "status": "static_query_observed",
     "query": "read-class",
-    "run_id": "Query78e13dada67f41f1b8686122e3a4315c",
+    "run_id": "Query3751c4f504fe4c639fbe24d6d32956c2",
     "binding_sha256": "219940c77c357deb656447fd050e46130a245839d883eb43582f6b065af88c82",
     "target_sha256": "e655cafcc779be6bbae72ca185424e4cc273407f36948f2efc1cddce26e1db4b",
     "target_version": "33.0.0.5050",
@@ -53,7 +53,7 @@
     "addresses": [
       "0x30b2a2e0"
     ],
-    "raw_result_sha256": "cf1c8f20f432e3067a5f1c8f10791c52a24cb5351462ebc4a502b339fb575944",
+    "raw_result_sha256": "ee97ea70cc0307025b0bc9be4ce5cd294bddae8bc4be2dda10ac00ac4ac4885b",
     "snapshot_sha256": "ff569dfc766feefda1251b98403242cba7294472e494744b736e893c197b9d2b",
     "unknowns": [
       "field_semantics_unproven",
@@ -66,8 +66,8 @@
   "source_sha256": {
     "Bind.py": "868002f52355fe95be5bda0bd740ec9647d8e3e7c6abbf363bd4bc3624b50c3b",
     "Identity.py": "f8c6210854a30e488fa04436946d8956e1a8997e597c7a77cab385e320ef3a9a",
-    "Query.py": "0916afaf9c318a710f204ef15390a92c444bd078a58e69331abb519d03d0fddf",
-    "Smoke.py": "b0ca537438fece89ca8dd4d0e356b094b09d4ce328b4f5ec2cdf565fb768e63c"
+    "Query.py": "3ec5812a4480a32cb5e6092cd132b718303b16f34e8baef1680ff646625272e6",
+    "Smoke.py": "38a1735f4609873bffd6165dc2d607f6e0232ef20ab74638fe9560ea2b2da4af"
   },
   "limitations": [
     "operator_controlled_local_store",
@@ -128,5 +128,6 @@
     "signer_subject": "CN=Dassault Systemes SolidWorks Corp., O=Dassault Systemes SolidWorks Corp., L=Waltham, S=Massachusetts, C=US",
     "module_sha256": "e655cafcc779be6bbae72ca185424e4cc273407f36948f2efc1cddce26e1db4b",
     "signer_thumbprint": "DCBFBB4055B20974CBADAF823B98037E985026FB"
-  }
+  },
+  "snapshot_retention": "immutable per query copies verified before and after followup"
 }

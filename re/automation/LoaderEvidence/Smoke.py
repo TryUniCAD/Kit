@@ -5,6 +5,7 @@ import json
 import msvcrt
 import subprocess
 import sys
+import uuid
 from pathlib import Path
 
 
@@ -33,8 +34,11 @@ def main():
     run = store / initial['payload']['run_id']
     assert initial['payload']['raw_result_sha256'] == digest(run / 'Result.local.json')
     assert initial['payload']['snapshot_sha256'] == digest(store / 'Loader.snapshot')
+    assert initial['payload']['snapshot_sha256'] == digest(run / 'Snapshot.local.json')
     outcomes = ['independent_hmac_target_raw_snapshot_verification']
     script = Path(__file__).with_name('Query.py')
+    probe_root = store / ('Smoke' + uuid.uuid4().hex)
+    probe_root.mkdir()
 
     def invoke(binding, binding_hash, query, expected_code):
         result = subprocess.run([sys.executable, str(script), '--binding', str(binding),
@@ -56,7 +60,7 @@ def main():
     for field in ('target_sha256', 'node_sha256', 'dependencies_sha256'):
         changed = dict(config)
         changed[field] = '0' * 64
-        binding = store / ('Smoke' + field + '.json')
+        binding = probe_root / ('Smoke' + field + '.json')
         with binding.open('x') as stream:
             json.dump(changed, stream)
         before = {path.name for path in store.glob('Query*') if path.is_dir()}
@@ -84,6 +88,8 @@ def main():
     invoke(args.binding, digest(args.binding), '../shell', 2)
     outcomes.append('unknown_query_refused')
     followup = invoke(args.binding, digest(args.binding), 'read-class', 0)
+    assert initial['payload']['snapshot_sha256'] == digest(run / 'Snapshot.local.json')
+    assert followup['snapshot_sha256'] == digest(store / followup['run_id'] / 'Snapshot.local.json')
     outcomes.append('real_followup_query_snapshot_continuity')
     proof = {'schema': 1, 'outcomes': outcomes, 'first_query': initial['payload'], 'followup_query': followup,
              'source_sha256': {path.name: digest(path) for path in Path(__file__).parent.glob('*.py')},
