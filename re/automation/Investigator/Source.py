@@ -6,10 +6,11 @@ import re
 import shutil
 import tempfile
 from pathlib import Path, PurePosixPath
+from time import monotonic, sleep
 
 from Corpus import git_environment
 from Investigator.Privacy import public_source, public_text
-from Investigator.Storage import digest, git as run_git, lock, read, record
+from Investigator.Storage import Busy, digest, git as run_git, lock, read, record
 
 
 READ_ROOTS = ("src/convert/", "re/automation/", "re/solidworks/", "re/Playbook/", "Documentation/",
@@ -109,15 +110,7 @@ class Sources:
         if not os.path.lexists(self.workspace):
             if state != "worktree_pending":
                 raise ValueError("prepared source worktree is missing")
-            existing = git(self.root, "for-each-ref", "--format=%(refname) %(objectname)", ref).splitlines()
-            wanted = ref + " " + self.revision
-            if existing:
-                worktrees = git(self.root, "worktree", "list", "--porcelain").splitlines()
-                if existing != [wanted] or "branch " + ref in worktrees:
-                    raise ValueError("journaled source branch differs from its pin or belongs to another worktree")
-                git(self.root, "worktree", "add", "--no-checkout", str(self.workspace), self.branch)
-            else:
-                git(self.root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), self.revision)
+            self.attach_worktree(common, ref)
         self.check_identity(common)
         linked = Path(git(self.workspace, "rev-parse", "--absolute-git-dir"))
         if linked.parent != common / "worktrees":
@@ -143,6 +136,7 @@ class Sources:
                             raise ValueError("linked source sparsity differs from its originating worktree")
                     custody = {"inherited_sparse_sha256": digest(inherited) if inherited is not None else None}
                     record(preparation, dict(identity, state="install_pending", **custody))
+                install_record = dict(identity, state="install_pending", **custody)
                 sparse_tree = Path(temporary) / "SparseWorktree"
                 sparse_tree.mkdir()
                 sparse_git = Path(temporary) / "SparseGit"
@@ -154,8 +148,8 @@ class Sources:
                 git(self.workspace, "sparse-checkout", "set", "--no-cone", *SPARSE_PATTERNS,
                     timeout=600, env=sparse_environment)
                 sparse_file.parent.mkdir(exist_ok=True)
-                self.install_prepared(sparse_git / "info" / "sparse-checkout", sparse_file,
-                                      inherited=custody["inherited_sparse_sha256"])
+                self.install_sparse(sparse_git / "info" / "sparse-checkout", sparse_file,
+                                    preparation, install_record)
                 git(self.workspace, "config", "--worktree", "core.sparseCheckout", "true", timeout=600)
                 git(self.workspace, "config", "--worktree", "core.sparseCheckoutCone", "false", timeout=600)
                 if index.exists():
@@ -179,21 +173,63 @@ class Sources:
                           "sparse_patterns": git(self.workspace, "sparse-checkout", "list").splitlines(),
                           "status": "materialized"})
 
-    def install_prepared(self, source, target, *, inherited=None):
-        current = target.read_bytes() if target.exists() else None
-        if current == source.read_bytes():
-            return
-        if inherited != (digest(current) if current is not None else None):
-            raise ValueError("uncommitted source metadata differs from its inherited pin")
+    def attach_worktree(self, common, ref):
+        until = monotonic() + 30
+        while True:
+            try:
+                descriptor = lock(common / "kit-source-worktree.lock")
+                break
+            except Busy:
+                if monotonic() >= until:
+                    raise
+                sleep(0.1)
+        try:
+            existing = git(self.root, "for-each-ref", "--format=%(refname) %(objectname)", ref).splitlines()
+            wanted = ref + " " + self.revision
+            if existing:
+                worktrees = git(self.root, "worktree", "list", "--porcelain").splitlines()
+                if existing != [wanted] or "branch " + ref in worktrees:
+                    raise ValueError("journaled source branch differs from its pin or belongs to another worktree")
+                git(self.root, "worktree", "add", "--no-checkout", str(self.workspace), self.branch)
+            else:
+                git(self.root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), self.revision)
+        finally:
+            os.close(descriptor)
+
+    def install_prepared(self, source, target):
         with tempfile.TemporaryDirectory(prefix="SourceIndex-", dir=target.parent) as staging:
             staged = Path(staging) / target.name
             shutil.copyfile(source, staged)
-            if current is None:
-                os.link(staged, target)
-            else:
-                if target.read_bytes() != current:
-                    raise ValueError("inherited source metadata changed during preparation")
-                os.replace(staged, target)
+            os.link(staged, target)
+
+    @staticmethod
+    def install_sparse(source, target, preparation, install_record):
+        desired = source.read_bytes()
+        marker = target.with_name(target.name + ".lock")
+        try:
+            descriptor = os.open(marker, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        except FileExistsError as error:
+            raise ValueError("source sparsity has an existing Git lock; preserve it for inspection") from error
+        owned = os.fstat(descriptor)
+        try:
+            with os.fdopen(descriptor, "wb") as stream:
+                if read(preparation) != install_record:
+                    raise ValueError("source sparsity journal changed during preparation")
+                current = target.read_bytes() if target.exists() else None
+                if current == desired:
+                    return
+                if install_record["inherited_sparse_sha256"] != (digest(current) if current is not None else None):
+                    raise ValueError("uncommitted source metadata differs from its inherited pin")
+                stream.write(desired)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(marker, target)
+        finally:
+            try:
+                if os.path.samestat(marker.lstat(), owned):
+                    marker.unlink()
+            except FileNotFoundError:
+                pass
 
     def check_materialized(self):
         for entry in git(self.workspace, "ls-files", "-t", "-z").split("\0"):

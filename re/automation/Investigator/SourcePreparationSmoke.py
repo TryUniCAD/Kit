@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src"), str(ROOT)]
 from Investigator import Source
 from Investigator.Source import Sources
-from Investigator.Storage import git, read, record
+from Investigator.Storage import digest, git, read, record
 from Processes import process_start
 
 
@@ -20,11 +20,14 @@ DOC = "Documentation/Fixture.md"
 
 def smudge(work):
     data = sys.stdin.buffer.read()
-    if not (work / "Release").exists():
-        marker = "SparseSmudge.json" if os.environ.get("KIT_FIXTURE_SPARSE_GATE") else "Smudge.json"
+    operator = os.environ.get("KIT_OPERATOR_SPARSE_GATE")
+    release = work / ("OperatorRelease" if operator else "Release")
+    if not release.exists():
+        marker = "OperatorSmudge.json" if operator else (
+            "SparseSmudge.json" if os.environ.get("KIT_FIXTURE_SPARSE_GATE") else "Smudge.json")
         record(work / marker, {"pid": os.getpid()})
         until = time.monotonic() + 120
-        while not (work / "Release").exists() and time.monotonic() < until:
+        while not release.exists() and time.monotonic() < until:
             time.sleep(0.1)
     sys.stdout.buffer.write(data)
 
@@ -81,6 +84,52 @@ def interrupt(host, work, marker, check, idle):
         raise
 
 
+def operator_sparse_edit(work, peer):
+    target = Path(git(peer.workspace, "rev-parse", "--path-format=absolute", "--git-path", "info/sparse-checkout"))
+    git(peer.workspace, "update-index", "--refresh")
+    git(peer.workspace, "sparse-checkout", "set", "--no-cone", "/Documentation/")
+    original = target.read_bytes()
+    prepared = work / "PreparedSparse"
+    prepared.write_bytes(b"/Documentation/\n/AGENTS.md\n")
+    journal = work / "OperatorFixtureJournal.json"
+    expected = {"inherited_sparse_sha256": digest(original)}
+    record(journal, expected)
+
+    def refuses(message):
+        try:
+            peer.install_sparse(prepared, target, journal, expected)
+        except ValueError as error:
+            assert message in str(error), error
+        else:
+            raise RuntimeError("investigator replaced operator sparse metadata")
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        edit = pool.submit(git, peer.workspace, "sparse-checkout", "set", "--no-cone", "/src/",
+                           env=dict(os.environ, KIT_OPERATOR_SPARSE_GATE="1"))
+        try:
+            until = time.monotonic() + 15
+            while not (work / "OperatorSmudge.json").exists():
+                if edit.done() or time.monotonic() >= until:
+                    raise RuntimeError("operator Git did not hold a real sparse-checkout lock")
+                time.sleep(0.1)
+            held = target.with_name(target.name + ".lock")
+            before = held.stat()
+            refuses("existing Git lock")
+            assert os.path.samestat(held.stat(), before) and target.read_bytes() == original
+        finally:
+            (work / "OperatorRelease").touch()
+        edit.result()
+    operator_result = target.read_bytes()
+    assert operator_result == b"/src/\n"
+    refuses("differs from its inherited pin")
+    assert target.read_bytes() == operator_result
+    git(peer.workspace, "sparse-checkout", "set", "--no-cone", "/Documentation/")
+    peer.install_sparse(prepared, target, journal, expected)
+    mtime = target.stat().st_mtime_ns
+    peer.install_sparse(prepared, target, journal, expected)
+    assert target.read_bytes() == prepared.read_bytes() and target.stat().st_mtime_ns == mtime
+
+
 def exercise(work):
     from tests.Research.SupervisorClient import FixtureJob, SessionHost
 
@@ -103,6 +152,7 @@ def exercise(work):
     git(origin, "config", "filter.kit-delayed.smudge", shlex.join([
         Path(sys.executable).as_posix(), ROOT.joinpath("re/automation/Investigator/SourcePreparationSmoke.py").as_posix(),
         "--smudge", work.as_posix()]))
+    git(origin, "config", "filter.kit-delayed.clean", "cat")
     git(origin, "config", "filter.kit-delayed.required", "true")
     host = SessionHost(work, {"source": 1}, {"fixture.source": "source"})
     registry = read(work / "Runners.json")
@@ -182,11 +232,13 @@ def exercise(work):
         peers = [future.result() for future in preparations]
     assert len({peer.branch for peer in peers}) == 2
     assert all(peer.read(SOURCE)["text"] == "value = 7" for peer in peers)
+    operator_sparse_edit(work, peers[0])
     record(work / "Proof.json", {"status": "passed", "real_git": True, "real_supervisor": True,
                                  "branch_gap_recovered": True, "sparse_setup_interrupted": True,
                                  "checkout_interrupted": True, "completed_attempt": 4,
                                  "parallel_preparations": 2, "external_index_unchanged": True,
-                                 "inherited_sparse_origin_unchanged": True, "model_requests": 0})
+                                 "inherited_sparse_origin_unchanged": True, "operator_sparse_edit_preserved": True,
+                                 "model_requests": 0})
 
 
 if __name__ == "__main__":
