@@ -99,6 +99,7 @@ Remove an obsolete index to request a fresh project scan.
 
 Task `ProjectDecoderStatuses` is owned by Stephen316 through T3 Code Codex `/root`.
 The branch is `feat/project-decoder-statuses`.
+Delivery is [PR #556](https://github.com/TryUniCAD/Kit/pull/556).
 The project item is `PVTI_lADOFJcHKs4BtfoKzhP7Lps`.
 Dependencies are the existing planning importer, catalogue ledger and GitHub project access.
 The exit requires verified migration, preserved ownership, process coverage, and current-revision CI and review.

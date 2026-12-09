@@ -2669,7 +2669,7 @@
     {
       "Id": "ProjectDecoderStatuses",
       "Name": "Separate project categories and automatic decoder status synchronization",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "Stephen316",
       "Agent": "T3 Code Codex /root feat/project-decoder-statuses",
       "Runner": "OpenAI",
@@ -2679,7 +2679,10 @@
       "Branch": "feat/project-decoder-statuses",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhP7Lps",
       "Exit": "Live category migration preserves Done and ownership; actual decoder lifecycle publishes workflow states with retry receipts; process-boundary CI and configured current-head review",
-      "DeliveryPR": "pending"
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/556",
+      "ImplementationRevision": "750bf957f8ef8096a6c4ffdc2751e5e944f4d379",
+      "Evidence": "re/automation/Acceptance/ProjectDecoderStatuses/LiveMigration.json",
+      "Remaining": "Current-head process CI and configured review; native merge-group acceptance remains deferred without merge authorization"
     }
   ],
   "Dependencies": {

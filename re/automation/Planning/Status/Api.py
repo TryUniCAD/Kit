@@ -28,4 +28,4 @@ def graphql(query, variables, token=None):
 
 
 def credential(path):
-    return None if path is None else Path(path).read_text(encoding="utf-8").strip()
+    return None if path is None else Path(path).read_text(encoding="utf-8-sig").strip()

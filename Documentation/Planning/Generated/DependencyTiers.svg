@@ -376,6 +376,6 @@
 <text x="16" y="4326" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="610.0" y="4301" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
 <text x="16" y="4348">ProjectDecoderStatuses · Separate project categories and automatic decoder …</text>
-<text x="16" y="4362" fill="#66615b" font-size="10">active · Stephen316</text>
+<text x="16" y="4362" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="610.0" y="4337" width="62.0" height="22" rx="2" fill="#9b773f"><title>ProjectDecoderStatuses: Live category migration preserves Done and ownership; actual decoder lifecycle publishes workflow states with retry receipts; process-boundary CI and configured current-head review</title></rect>
 </g></svg>
