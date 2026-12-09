@@ -58,6 +58,8 @@ def verify(output, manifest):
     native = read_record(output / "sketch-identity-native.json")
     if report.get("schema") != "kit-sketch-identity-observation/1" or report.get("manifest_sha256") != sha256(manifest.read_bytes()).hexdigest():
         raise ValueError("identity observation belongs to another request")
+    if report.get("native_to_archive_bijection") is not False or report.get("native_acceptance") != "not_established":
+        raise ValueError("identity observation overclaims qualification")
     if (owner.get("owned_process_exit_observed") is not True or owner.get("forced_owned_cleanup") is not False
         or owner.get("unrelated_processes_preserved") is not True or owner.get("pid") != native.get("pid") or report.get("process_id") != native.get("pid")
         or native.get("initial_documents") != 0 or native.get("background_control") is not True or native.get("normal_exit_requested") is not True

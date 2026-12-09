@@ -23,7 +23,7 @@
     "origin": "no archive-origin correspondence established",
     "extended_handles": "no API-to-extended archive handle mapping established",
     "region_to_archive": "persistent reference availability is measured, not assumed",
-    "parameter_operands": "parameter names and native roles observed; dimension-to-relation join absent",
+    "parameter_operands": "relation display dimension identity observed where available; archive parameter correspondence and non-displayed parameters remain unqualified",
     "cross_save_stability": "requires independent repeat and native persistent-reference comparison",
     "heldout": "excluded from this stage"
   },

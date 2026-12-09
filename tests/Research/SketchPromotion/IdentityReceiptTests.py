@@ -17,6 +17,8 @@ def CheckReceipts() -> None:
             "schema": "kit-sketch-identity-observation/1",
             "manifest_sha256": Hashlib.sha256(Manifest.read_bytes()).hexdigest(),
             "process_id": 7,
+            "native_to_archive_bijection": False,
+            "native_acceptance": "not_established",
         }
         (OutputPath / "SketchIdentity.json").write_text(
             JsonCodec.dumps(Report), encoding="utf-8"

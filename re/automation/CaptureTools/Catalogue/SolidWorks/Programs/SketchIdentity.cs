@@ -41,11 +41,26 @@ public sealed partial class SolidWorksCapture
             "segments",Segments,
             "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=>
                 Row("type",Relation.GetRelationType(),"entity_types",Relation.GetEntitiesType(),
+                    "parameter",IdentityRelationParameter(Document,Relation),
                     "operands",Array(Relation.GetEntities()).Select(Entity=>IdentityEntity(Document,Entity)).ToArray())).ToArray(),
             "contours",Array(Sketch.GetSketchContours()).Cast<ISketchContour>().Select(Contour=>IdentityContour(Document,Contour)).ToArray(),
             "regions",Array(Sketch.GetSketchRegions()).Cast<ISketchRegion>().Select(Region=>IdentityRegion(Document,Region)).ToArray(),
             "archive_handle_correspondence","not_established",
             "origin_and_extended_handles","deferred");
+    }
+
+    object IdentityParameter(IModelDoc2 Document,IDimension Dimension)
+    {
+        return Dimension==null?Row("status","no_native_dimension"):
+            Row("status","observed","name",Dimension.Name,"full_name",Dimension.FullName,
+                "driven_state",Dimension.DrivenState,"reference",IdentityRef(Document,Dimension));
+    }
+
+    object IdentityRelationParameter(IModelDoc2 Document,ISketchRelation Relation)
+    {
+        var Display=Relation.GetDisplayDimension() as IDisplayDimension;
+        return Display==null?Row("status","no_display_dimension"):
+            IdentityParameter(Document,Display.GetDimension2(0) as IDimension);
     }
 
     object IdentityContour(IModelDoc2 Document,ISketchContour Contour)
@@ -86,9 +101,8 @@ public sealed partial class SolidWorksCapture
             FeaturesRead.Add(Row("name",Feature.Name,"type",Feature.GetTypeName2(),"reference",IdentityRef(Document,Feature),
                 "parents",Array(Feature.GetParents()).Select(Parent=>IdentityRef(Document,Parent)).ToArray(),
                 "selected_profile",Extrude==null?null:IdentityProfile(Document,Extrude),
-                "parameters",Dimensions(Feature).Select(Dimension=>Row("name",Dimension.Name,"full_name",Dimension.FullName,
-                    "driven_state",Dimension.DrivenState,"reference",IdentityRef(Document,Dimension),
-                    "operand_correspondence","not_established")).ToArray()));
+                "parameters",Dimensions(Feature).Select(Dimension=>IdentityParameter(Document,Dimension)).ToArray(),
+                "parameter_inventory_scope","display-backed native dimensions; non-displayed parameters not inventoried"));
         }
         return Row("schema","kit-sketch-identity/1","sketches",Sketches,"features",FeaturesRead,
             "identity_basis","API IDs scoped by owning sketch and entity domain; persistent references only where returned",

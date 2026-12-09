@@ -9,7 +9,7 @@ controller/capture protocol, without production decoder changes. Dependencies ar
 PR #546 at `40b3b537d80a57d2f27f4e6d461ce172d082b450`, PR #545 at
 `b44ace1dea2fde577e0c48030ca620ad14020544`, authenticated retained discovery
 selection and parent admission of a new source-pinned native executor. Delivery
-is a separate normal PR. Exit requires compile/process evidence, independent P1/P2
+is [PR #547](https://github.com/TryUniCAD/Kit/pull/547). Exit requires compile/process evidence, independent P1/P2
 inspection, current-head CI and configured approval. Native dispatch and the full
 identity bijection remain parent-owned and pending. See the
 [registration](../../../re/automation/Acceptance/SketchIdentity/Registration.json)

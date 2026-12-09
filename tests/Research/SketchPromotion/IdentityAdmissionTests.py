@@ -51,6 +51,41 @@ def CheckIdentity() -> None:
         assert JobValue["max_attempts"] == 1
         assert JobValue["tool_version"] == Revision
         assert JobValue["resources"] == ["application:solidworks:catalogue"]
+        HostPath = LocalRoot / "Host.json"
+        HostPath.write_text(
+            JsonCodec.dumps(
+                {
+                    "interop_assembly": str(AssetPath),
+                    "executable": str(AssetPath),
+                    "verification_mode": "fresh_process",
+                    "native_environment": {},
+                }
+            ),
+            encoding="utf-8",
+        )
+        ConfigPath = LocalRoot / "Run"
+        Result = Subprocess.run(
+            [
+                System.executable,
+                "-B",
+                str(ToolPath.with_name("Configure.py")),
+                "--host",
+                str(HostPath),
+                "--revision",
+                Revision,
+                "--output",
+                str(ConfigPath),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=90,
+        )
+        assert Result.returncode == 0, Result.stderr
+        ConfigValue = JsonCodec.loads((ConfigPath / "Supervisor.json").read_bytes())
+        Registry = JsonCodec.loads((ConfigPath / "Registry.json").read_bytes())
+        assert ConfigValue["pools"]["authoring-solidworks"]["max_sessions"] == 1
+        assert Registry["runners"][JobValue["kind"]]["pool"] == "authoring-solidworks"
+        assert JsonCodec.loads(Result.stdout)["native_executed"] is False
         assert (
             JsonCodec.loads((OutputPath / "SourceReceipt.json").read_bytes())[
                 "native_executed"

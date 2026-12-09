@@ -42,9 +42,20 @@ capacity one, owner token, native profile environment and pause/deadline control
 Host `verification_mode` must be `fresh_process`, with no desktop workers or
 routine queue and `phase_seconds` at most 600.
 
-After parent authenticates selection and prepares that isolated supervisor:
+Prepare the isolated supervisor from the admitted native source and trusted host:
 
 ```sh
+python re/automation/Acceptance/SketchIdentity/Configure.py \
+  --host /private/TrustedFreshHost.json --revision FULL_NEW_NATIVE_REVISION \
+  --output /private/NewRun
+```
+
+This calls the existing authoring configuration builder, never a native launcher.
+It does not initialize or alter the original controller. After parent authenticates
+selection, initialize and bind only this new store:
+
+```sh
+python re/automation/Controller.py --store /private/NewRun/Store init --max-running 1
 python re/automation/Controller.py --store /private/NewRun/Store bind-batch /private/NewIdentityPlan/Bindings.json
 python re/automation/Controller.py --store /private/NewRun/Store submit /private/NewIdentityPlan/Job.json
 python re/automation/Supervisor.py --config /private/NewRun/Supervisor.json run --idle-seconds 30
@@ -71,8 +82,10 @@ operands, contour segments, region edges, selected extrusion contours/regions,
 feature parents and native parameter names/roles. Empty explicit contour selection
 does not identify an archive region. Unavailable persistent references retain an
 explicit API gap. Token bytes, coordinates and list positions never establish
-identity. Cross-save stability, archive correspondence and parameter operand joins
-remain unqualified. Creation-order, shared/coincident-entity, origin and extended
+identity. Relation display dimensions provide a direct native parameter join when
+the API returns one; absent display dimensions remain explicit. Non-displayed
+parameters, cross-save stability and archive correspondence remain unqualified.
+Creation-order, shared/coincident-entity, origin and extended
 handle controls are explicitly deferred in the registration, without success stubs.
 
 The separate Python verifier requires quantitative healthy controls with unchanged
