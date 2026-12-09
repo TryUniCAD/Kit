@@ -7,7 +7,8 @@ change qualifies from this evidence. The existing refusal remains intact.
 ## Source and observations
 
 Task: `A08c-SketchPromotion`. Owner: Codex implementation worker. Native oracle:
-parent worker only. Decoder source: `418054187812fcd21d275d172081b2cc7ef10eaa`.
+parent worker only. Delivery: normal [PR #546](https://github.com/TryUniCAD/Kit/pull/546).
+Decoder source: `418054187812fcd21d275d172081b2cc7ef10eaa`.
 Controller source: PR #543 at `dfa84cefaf778aecc6b678272c84816cbe642b94`.
 Neither source was modified. The complete working decoder source fingerprint is
 `23a488914675a976203a279b33d157840102d6809effe414a5cd322fe1248e56`.

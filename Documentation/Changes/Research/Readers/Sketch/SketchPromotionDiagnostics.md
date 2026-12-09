@@ -23,6 +23,7 @@ The [process proof](../../../../../re/automation/Acceptance/SketchPromotion/Proc
 The [findings](../../../../../re/automation/Acceptance/SketchPromotion/Findings.md) identify exact unknown fields and the registered experiment plan.
 
 Two process cases join the complete test suite and existing merge-queue planner.
+Both cases passed the local plan and completeness check after the final code changes.
 Hosted execution, current-head configured approval and queue acceptance remain pending or unavailable.
 The [new gotcha](../../../../Gotchas/Research/Readers/Sketch/LinePromotionClearsAuthoredState.md) explains why widening admission would erase authored state.
 

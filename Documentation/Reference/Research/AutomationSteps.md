@@ -5,7 +5,7 @@
 Task `A08c-SketchPromotion` is active and unqualified, owned by Codex on
 `codex/sketch-state-contract`. Its scope is offline diagnostic automation and
 the complete constrained-line-ring semantic contract. Delivery is a separate
-normal PR, recorded in the [research findings](../../../re/automation/Acceptance/SketchPromotion/Findings.md).
+normal [PR #546](https://github.com/TryUniCAD/Kit/pull/546), with scope recorded in the [research findings](../../../re/automation/Acceptance/SketchPromotion/Findings.md).
 Dependencies are decoder `418054187812fcd21d275d172081b2cc7ef10eaa`, bounded
 SketchG2Decode evidence, retained discovery inputs and the parent-owned native oracle.
 The [experiment register](../../../re/automation/Acceptance/SketchPromotion/Experiments.json)
