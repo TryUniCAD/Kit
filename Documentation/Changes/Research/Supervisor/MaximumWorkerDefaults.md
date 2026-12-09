@@ -10,11 +10,14 @@ The programme wrapper no longer inserts six native workers, one builder or 24 wr
 
 Explicit worker options still override defaults, including the `--option=value` spelling.
 Resource admission, adaptive backoff, queued work and application ownership can reduce actual concurrency.
+The shared resident SOLIDWORKS reader still serves decode requests sequentially.
+Maximum worker ceilings do not make resident decoding parallel or guarantee full resource utilization.
 Existing plans retain their saved settings when resumed.
 The change does not restart an active run or change its pinned revision.
 
 See the [command guide](../../../Tasks/ResearchCommandLine.md) and
 [explicit launcher limits](../../../Gotchas/Research/Supervisor/ExplicitWorkerOverrides.md).
+See also [resident decoder serialization](../../../Gotchas/Research/Supervisor/ResidentReaderSerializesDecodes.md).
 
 ## Verification
 

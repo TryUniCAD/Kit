@@ -287,6 +287,8 @@ Builder workers inherit the native ceiling unless `--builder-workers` supplies a
 The programme wrapper preserves these defaults instead of inserting smaller worker counts.
 The measurement command also defaults to 64 offline workers.
 Actual concurrency remains subject to ready work, resource admission, adaptive limits and application ownership.
+The shared resident SOLIDWORKS reader serves decode requests sequentially, even when multiple supervised jobs await responses.
+See [resident decoder serialization](../Gotchas/Research/Supervisor/ResidentReaderSerializesDecodes.md).
 Set `--workers 1` for a serial offline run. Native capture workers follow their own supervisor configuration.
 
 With a configured native worker, a reviewed capture can start while independent offline jobs run.
