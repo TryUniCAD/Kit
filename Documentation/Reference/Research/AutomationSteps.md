@@ -1,5 +1,16 @@
 # Research automation implementation steps
 
+## A08-AutomaticEvidenceRepair
+
+Owner: Codex implementation child on `codex/automatic-evidence-retry`, sole native owner for this delegated task.
+Status: In Progress. Delivery: separate normal PR against PR #548's published branch; URL follows publication.
+Scope: pinned needs-evidence intake, existing broker acquisition receipts, cumulative-ledger repair retry, existing native scalar projections and verified programme resumption.
+Dependencies: PR #548 at `fef2d22e44b9d1efe4ea78956f1a641c45e6b6d4`, trusted native executor `418054187812fcd21d275d172081b2cc7ef10eaa`, existing registered capture/REA profiles and retained catalogues.
+Exit: shared process-planner evidence of request to acquisition to repair retry, actual new live investigator tool receipts, exact revision/process/ledger handoff, independent P1/P2 review and current-head publication gates.
+Preserve all old histories, minimum 229 cumulative reservations and the exhausted original 24-action static allowance.
+No feature-family completion, production semantics or CAD acceptance is established by this controller work.
+See [behavior and limitations](../../Changes/Research/Investigator/AutomaticEvidenceRepairLoop.md).
+
 ## A08-InvestigatorLifecycle
 
 Owner: Codex implementation child on `codex/investigator-lifecycle-context`.

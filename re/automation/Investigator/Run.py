@@ -15,6 +15,8 @@ from Investigator.Verify import Verification
 from Investigator.Loader import Loader
 from Investigator.Runtime import inspect_runtime
 from Investigator.Progress import Progress, lineage, bounded_row
+from Investigator.RepairIntake import load_requests, import_charges
+from Investigator.RepairLoop import RepairLoop
 from Processes import process_start
 from Supervisor import lock
 
@@ -30,7 +32,7 @@ def configuration(path, root):
     spec = read(path, 1024 * 1024)
     required = {"schema", "directory", "shared_ledger", "controller_revision", "native_root", "native_revision",
                 "host", "catalogues", "authorization", "image", "model", "effort", "objective", "no_progress_limit"}
-    if set(spec) - {"host_sha256", "loader"} != required or spec["schema"] != 1 or type(spec["no_progress_limit"]) is not int or not 2 <= spec["no_progress_limit"] <= 12:
+    if set(spec) - {"host_sha256", "loader", "repairs"} != required or spec["schema"] != 1 or type(spec["no_progress_limit"]) is not int or not 2 <= spec["no_progress_limit"] <= 12:
         raise ValueError("investigator configuration fields are invalid")
     if len(spec["controller_revision"]) != 40 or len(spec["native_revision"]) != 40:
         raise ValueError("full immutable source revisions are required")
@@ -44,8 +46,9 @@ def configuration(path, root):
     return spec
 
 
-def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_retained=None, admit_objective=None):
+def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_retained=None, admit_objective=None, admit_repairs=None):
     spec = configuration(path, root)
+    intake = load_requests(spec.get("repairs"))
     runtime = inspect_runtime(spec)
     directory = Path(spec["directory"]).resolve()
     loader = Loader(spec.get("loader"), directory)
@@ -83,6 +86,11 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
             if upgrade_from != previous["controller_revision"] or len(upgrade_from) != 40:
                 raise ValueError("saved investigation configuration is immutable without its exact controller upgrade authority")
             expected = {**previous, "controller_revision": spec["controller_revision"]}
+            if admit_repairs is not None:
+                if (previous.get("repairs") is not None or intake is None
+                        or admit_repairs != digest(spec["repairs"])):
+                    raise ValueError("repair admission requires the exact additive operator binding")
+                expected["repairs"] = spec["repairs"]
             if admit_objective is not None:
                 if spec["objective"] == previous["objective"] or admit_objective != digest({
                         "previous_configuration_sha256": prior["configuration_sha256"],
@@ -108,7 +116,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
                 raise ValueError("controller upgrade requires unchanged pinned decoder source")
             source_relative = "SourceGenerations/" + identity
             state["upgraded_from"] = upgrade_from
-        elif upgrade_from is not None or admit_loader is not None or admit_retained is not None or admit_objective is not None:
+        elif upgrade_from is not None or admit_loader is not None or admit_retained is not None or admit_objective is not None or admit_repairs is not None:
             raise ValueError("upgrade authority requires a changed saved controller revision")
         historical_scopes = [scope for scope in historical_scopes if scope != identity]
         progress = Progress(Path(spec["shared_ledger"]), historical_scopes, configurations, spec, root)
@@ -122,13 +130,18 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
         record(manifest_path, {"configuration_sha256": identity, "configuration": spec, "sources_relative": source_relative,
                               "prior_scopes": historical_scopes})
         record(directory / "Progress.json", progress_index)
+        import_charges(Path(spec["shared_ledger"]), intake)
         authorize(Path(spec["shared_ledger"]), spec["authorization"])
         sources = Sources(root, directory / source_relative, spec["controller_revision"])
-        evidence = Evidence(spec["catalogues"], directory)
+        catalogues = list(spec["catalogues"])
+        if intake and intake["catalogue"] not in catalogues:
+            catalogues.append(intake["catalogue"])
+        evidence = Evidence(catalogues, directory)
         native = Native(Path(spec["native_root"]), directory, Path(spec["host"]) if spec["host"] else None,
                         evidence, stop, Path(spec["shared_ledger"]), spec.get("host_sha256"))
         verification = Verification(root, spec["controller_revision"], directory, sources, evidence, spec["image"], stop)
-        broker = Broker(sources, evidence, native, verification, loader, progress)
+        repairs = RepairLoop(intake, spec, sources, evidence, stop)
+        broker = Broker(sources, evidence, native, verification, loader, progress, repairs)
         decisions = Path(spec["shared_ledger"]) / "Investigator" / identity
         decisions.mkdir(parents=True, mode=0o700, exist_ok=True)
         history = []
@@ -159,6 +172,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
                 context = {"objective": spec["objective"], "overview": evidence.overview(), "recent_history": [bounded_row(row) for row in history[-12:]],
                            "prior_history": historical,
                            "progress": progress.index(),
+                           "pending_repairs": repairs.pending(),
                            "owned_native_captures": native.owned(),
                            "capabilities": {"loader_analysis": loader.capability(), "native_capture": spec["host"] is not None,
                                             "decoder_verification": "network_isolated_container", "runtime": runtime},

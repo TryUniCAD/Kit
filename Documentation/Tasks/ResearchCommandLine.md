@@ -1,5 +1,9 @@
 # Run deterministic research with Kit
 
+## Resume repairs that need evidence
+
+Saved repair results publish a pinned evidence request handoff when a proposal needs more evidence. Admit its private descriptor into the persistent investigator, acquire source and non-source tool receipts, then use `retry_repair`. The same ledger retains prior reservations and charges new retries. See [configuration, process verification and limits](../Changes/Research/Investigator/AutomaticEvidenceRepairLoop.md).
+
 ## Bind local loader queries to an investigator
 
 Prepare the separate local loader capability and keep its binding, key and raw artifacts outside Git checkouts.

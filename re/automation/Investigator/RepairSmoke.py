@@ -1,0 +1,153 @@
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
+
+from Investigator.Storage import read, record, digest, git
+from Investigator.Evidence import Evidence
+from Artifacts import Artifacts
+from CatalogueReplay import completed_result
+from GapRepair.EvidenceRequests import export_requests
+
+
+def command(args, env=None):
+    result = subprocess.run(args, cwd=ROOT, env=env, capture_output=True, timeout=180)
+    if result.returncode:
+        raise RuntimeError(result.stderr.decode(errors="replace")[-1600:])
+    return result.stdout
+
+
+def exercise(work):
+    work.mkdir(parents=True, exist_ok=True)
+    capture = work / "Capture"
+    command([sys.executable, str(ROOT / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py"),
+             str(capture), "fresh_process", "--grouped"])
+    report = read(capture / "CatalogueResult.json")
+    store = Artifacts(capture / "Store", create=False)
+    samples = {}
+    feature = "family:extrude:boss-base-extrude"
+    for identity, sample in report["samples"].items():
+        job = next(item for item in sample["jobs"] if item["kind"].startswith("capture."))
+        _, records = completed_result(store, job)
+        samples[identity] = {"feature": feature, "case": records["case"]}
+    record(capture / "AuthoringPlan.json", {"inputs_sha256": report["plan_sha256"], "samples": samples})
+    descriptor = {"report": str(capture / "CatalogueResult.json"), "store": str(capture / "Store"),
+        "sha256": digest((capture / "CatalogueResult.json").read_bytes()),
+        "plan_sha256": digest((capture / "AuthoringPlan.json").read_bytes())}
+    original = work / "Original"
+    original.mkdir()
+    evidence = Evidence([descriptor], original)
+    evidence.failures(feature)
+    key, group, _, _ = next(value for value in evidence.groups.values() if value[1]["rule"]["field"])
+    scope = work / "OldRepair"
+    folder = scope / key
+    record(folder / "Request.json", {"rule": key, "catalogue_sha256": descriptor["sha256"], "finding": {"reason": "reader_gap"}})
+    record(folder / "Proposal.json", {"status": "needs_evidence"})
+    record(folder / "Group.json", group)
+    module = "src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"
+    profile = work / "RepairProfile.json"
+    record(profile, {"image": "auto", "modules": [module], "guidance": "protocol fixture only", "max_calls": 3})
+    binding = export_requests(scope, profile, capture / "CatalogueResult.json", capture / "Store", work / "Intake.json")
+    binding.pop("requests")
+    shared, run = work / "Shared", work / "Run"
+    revision = git(ROOT, "rev-parse", "HEAD")
+    spec = {"schema": 1, "directory": str(run), "shared_ledger": str(shared),
+        "controller_revision": revision, "native_root": str(ROOT), "native_revision": revision,
+        "host": None, "catalogues": [], "authorization": {"mode": "unlimited", "total_calls": None,
+        "basis": "independently authored process protocol fixture", "approved_at": "2026-12-09T00:00:00+00:00"},
+        "image": "sha256:" + "a" * 64, "model": "gpt-6.2-sol", "effort": "medium",
+        "objective": "process fixture", "no_progress_limit": 3, "repairs": binding}
+    config = work / "Profile.json"
+    record(config, spec)
+    record(run / "Pause.json", {"fixture": True})
+    cli = [sys.executable, str(ROOT / "re/automation/Investigator/Command.py"), "--config", str(config)]
+    command([*cli, "run"])
+    scope_id = read(run / "Manifest.json")["configuration_sha256"]
+    decision_root = shared / "Investigator" / scope_id
+    command([*cli, "resume"])
+    binary = work / "Bin"
+    binary.mkdir()
+    helper = binary / "Provider.py"
+    helper.write_text('''import json,os,sys
+from pathlib import Path
+request=json.loads(sys.stdin.read().split("\\n")[-1])
+assert len(request["finding"]["acquired_evidence"])>=2
+assert any(row["action"]["tool"]=="failure_groups" for row in request["finding"]["acquired_evidence"])
+sources=request["sources"]
+if os.environ.get("FIXTURE_CANDIDATE")=="1":sources[next(iter(sources))]+="\\n"
+Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(sources))
+''')
+    env = {**os.environ, "PATH": str(binary) + os.pathsep + os.environ["PATH"],
+           "FIXTURE_PYTHON": sys.executable, "FIXTURE_PROVIDER": str(helper)}
+    if os.name == "nt":
+        shim = binary / "Provider.cs"
+        shim.write_text('''using System; using System.Diagnostics;
+class Provider { static int Main(string[] args) {
+var info=new ProcessStartInfo(Environment.GetEnvironmentVariable("FIXTURE_PYTHON"));
+info.UseShellExecute=false; info.Arguments="\\\""+Environment.GetEnvironmentVariable("FIXTURE_PROVIDER")+"\\\"";
+foreach(var arg in args) info.Arguments+=" \\\""+arg.Replace("\\\"","\\\\\\\"")+"\\\"";
+using(var process=Process.Start(info)){process.WaitForExit();return process.ExitCode;}
+} }''')
+        command([str(Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"),
+                 "/nologo", "/out:" + str(binary / "codex.exe"), str(shim)])
+    else:
+        provider = binary / "codex"
+        provider.write_text("#!" + sys.executable + "\nimport os,sys\nos.execv(os.environ['FIXTURE_PYTHON'],[os.environ['FIXTURE_PYTHON'],os.environ['FIXTURE_PROVIDER'],*sys.argv[1:]])\n")
+        provider.chmod(0o755)
+    number = 0
+
+    def invoke(tool, arguments):
+        nonlocal number
+        number += 1
+        folder = decision_root / f"Decision{number:06}"
+        record(folder / "Request.json", {"charge": len(list(shared.rglob("Request.json"))) + 1})
+        record(folder / "Response.json", {"reason": "process protocol fixture", "action": {"tool": tool, "arguments": arguments}})
+        command([*cli, "run", "--steps", str(number)], env)
+        return read(folder / "ToolResult.json")
+
+    source = invoke("read_source", {"path": module, "start": 1, "lines": 80})
+    failures = invoke("failure_groups", {"feature": feature})
+    pending = invoke("repair_requests", {})
+    repair_id = pending["requests"][0]["repair_id"]
+    request = {"repair_id": repair_id, "evidence_ids": [source["tool_receipt"], failures["tool_receipt"]]}
+    before = len(list(shared.rglob("Request.json")))
+    first = invoke("retry_repair", request)
+    second = invoke("retry_repair", request)
+    if first["status"] != "needs_evidence" or not second["reused"]:
+        raise RuntimeError("actual acquired evidence retry or duplicate suppression failed")
+    if len(list(shared.rglob("Request.json"))) != before + 3:
+        raise RuntimeError("retry did not charge exactly one provider reservation and two decisions")
+    env["FIXTURE_CANDIDATE"] = "1"
+    source2 = invoke("read_source", {"path": module, "start": 2, "lines": 80})
+    request["evidence_ids"] = [source2["tool_receipt"], failures["tool_receipt"]]
+    staged = invoke("retry_repair", request)
+    if staged["status"] != "candidate" or staged["staged"] is not True:
+        raise RuntimeError("protocol candidate was not staged in the isolated worktree")
+    original_bytes = (ROOT / module).read_bytes()
+    proposed = run / "Worktree" / module
+    if proposed.read_bytes() == original_bytes:
+        raise RuntimeError("fixture edit did not stay in its isolated proposal")
+    original_request = folder / "Request.json"
+    if digest(original_request.read_bytes()) != read(work / "Intake.json")["pending"][0]["request_sha256"]:
+        raise RuntimeError("old reservation changed")
+    record(work / "Proof.json", {"status": "passed", "real_cli": True, "real_corpus_replay": True,
+        "provider_protocol_calls": 2, "unchanged_retry_reused": True, "candidate_staged": True,
+        "prior_charge_preserved": True, "native_launches": 0, "real_model_calls": 0,
+        "native_acceptance": "not_established"})
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("--directory", type=Path)
+    args = parser.parse_args()
+    if args.directory:
+        exercise(args.directory.resolve())
+    else:
+        with TemporaryDirectory() as temporary:
+            exercise(Path(temporary))

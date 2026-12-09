@@ -231,5 +231,11 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                   "offline_runtime_provision_failed", "image_mismatch", "call_budget_exhausted",
                   "interrupted_provider_request"} for status in counts.values())}
     pinned_file(catalogue, report_hash)
+    if any(status == "needs_evidence" for status in counts.values()):
+        from GapRepair.EvidenceRequests import export_requests
+        profile_path = scope / "EvidenceProfile.json"
+        write_private(profile_path, profile)
+        result["evidence_requests"] = export_requests(scope, profile_path, catalogue, store,
+                                                      scope / "EvidenceRequests.json")
     write_private(directory / "Result.json", result)
     return result

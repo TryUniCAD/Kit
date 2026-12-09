@@ -115,7 +115,7 @@ class Progress:
             changed = git(self.root, "diff", "--name-only", previous["controller_revision"], self.spec["controller_revision"], "--",
                 "re/automation/Investigator/Evidence.py", "re/automation/Investigator/NativeDepth.py", "re/automation/CatalogueReplay.py",
                 "re/automation/GapRepair", ":(glob)re/automation/Inference*.py")
-            if old_tree == new_tree and not changed and captures == self.owned and all(previous.get(key) == self.spec.get(key) for key in ("catalogues", "native_revision", "host_sha256")):
+            if old_tree == new_tree and not changed and captures == self.owned and all(previous.get(key) == self.spec.get(key) for key in ("catalogues", "native_revision", "host_sha256", "repairs")):
                 return "same_pinned_evidence_and_decoder"
             return "evidence_or_decoder_changed_or_unpinned"
         if tool in {"capture", "capture_status", "wait_capture", "native_recipes"}:

@@ -8,7 +8,7 @@ from Investigator.Storage import digest, record, read, git
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from math import isclose, isfinite
 from Records import digest as case_digest
-from Investigator.NativeDepth import primary_depth
+from Investigator.NativeScalar import native_scalar
 
 
 class Evidence:
@@ -110,10 +110,9 @@ class Evidence:
             raw = sources[names[0]]
             observed = bounds[names[0]]["observations"]
             # requested parameters never stand in for native readback
-            measured = primary_depth(observed) if quantity == "depth_mm" else None
-            if measured is None:
+            actual = native_scalar(observed, feature, quantity)
+            if actual is None:
                 continue
-            actual = measured * 1000
             if not isclose(value, actual, rel_tol=1e-10, abs_tol=1e-10):
                 continue
             streams = SldprtArchive.from_bytes(raw).Streams
@@ -121,7 +120,7 @@ class Evidence:
                             "streams": streams, "native_report_sha256": bounds[names[0]]["report_sha256"]})
             seen.add(value)
         if len(samples) < 3:
-            raise ValueError("need three native readback scalar controls; currently only unique primary extrusion depth is supported")
+            raise ValueError("need three independent native readback scalar controls from a supported unique feature operation")
         samples = samples[:8]
         lanes = set.intersection(*(set(sample["streams"]) for sample in samples))
         streams = {"stream-" + digest(name)[:12]: name for name in sorted(lanes)}
