@@ -59,3 +59,27 @@ def pending_recovery(directory, admission):
         return False
     with sqlite3.connect((directory/'Catalogue/Store/ledger.sqlite3').as_uri()+'?mode=ro',uri=True) as db:
         return db.execute("SELECT 1 FROM jobs WHERE kind LIKE 'capture.%' AND state IN ('queued','running','waiting_application') LIMIT 1").fetchone() is not None
+
+
+def annotate(directory, record):
+    active=directory/'ActiveControllerAdmission.json'
+    if not active.is_file():return
+    admission=read(active)
+    if not admission.get('supervisor_overlay'):return
+    folder=directory/'ControllerAdmissions'/admission['admission_sha256']
+    dispatches=[read(path) for path in folder.glob('SupervisorDispatch-*.json')]
+    valid=False
+    for row in dispatches:
+        if (row.get('chunk')!=record['chunk'] or row.get('admission_sha256')!=admission['admission_sha256']
+            or row.get('supervisor_overlay')!=admission['supervisor_overlay'] or not row.get('native_resource_readmission')
+            or row.get('supervisor_returncode')!=0):continue
+        config=Path(row['config'])
+        if not config.resolve().is_relative_to((directory/'Catalogue').resolve()):continue
+        if digest(config.read_bytes())!=row['config_sha256']:continue
+        registry=Path(read(config)['registry'])
+        if digest(registry.read_bytes())!=row['registry_sha256']:continue
+        valid=True
+    if valid and record.get('catalogue_result_sha256') and record.get('catalogue_exit_code') in (0,2):
+        record['supervisor_overlay_admission']=admission['admission_sha256']
+    elif record.get('status')=='failed' or record.get('catalogue_exit_code') not in (0,2):
+        record['supervisor_overlay_bootstrap_failed']=admission['admission_sha256']

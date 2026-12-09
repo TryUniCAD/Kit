@@ -9,7 +9,18 @@ from tests.CliResearch.ResearchRoot import ResearchRoot
 
 # native ownership must remain renewed during a single slow controller exchange
 @TestMark.parametrize(
-    "CaseMode", ("healthy", "deadline", "cancel", "target_cancel", "shutdown", "fetch")
+    "CaseMode",
+    (
+        "healthy",
+        "deadline",
+        "cancel",
+        "target_cancel",
+        "shutdown",
+        "fetch",
+        "held_pause",
+        "held_shutdown",
+        "fetch_cancel",
+    ),
 )
 def CheckHeartbeat(TmpPath: FilePath, CaseMode: str) -> None:
     RootPath = ResearchRoot()

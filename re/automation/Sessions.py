@@ -71,14 +71,21 @@ class Session:
         (self.directory / "work").mkdir(mode=0o700)
         inputs = {}
         for role, item in self.claim["snapshot"]["inputs"].items():
+            owner=getattr(self,'preparation_owner',self)
+            if owner.stop_reason is not None or not self.supervisor.admission_allowed(owner.pool) or time.time() >= owner.stop_at:
+                raise OSError('input preparation cancelled before fetch')
             digest = safe_name(item["sha256"])
             target = self.directory / "inputs" / digest
             if not target.exists():
                 if hasattr(self, "preparation_heartbeat"):
                     self.preparation_heartbeat()
+                if owner.stop_reason is not None or not self.supervisor.admission_allowed(owner.pool) or time.time() >= owner.stop_at:
+                    raise OSError('input preparation cancelled after lease service before fetch')
                 from LeaseServicing import service_call
                 service_call(self.supervisor,self.supervisor.adapter.FetchInput,digest,target,
-                             preparing=(getattr(self,'preparation_owner',self),))
+                             preparing=(owner,))
+                if owner.stop_reason is not None or not self.supervisor.admission_allowed(owner.pool) or time.time() >= owner.stop_at:
+                    raise OSError('input preparation cancelled after fetch')
             inputs[role] = {"binding": item["binding"], "sha256": digest, "path": f"inputs/{digest}"}
         write_private(self.directory / "job.json", {
             "session_version": 1, "session": self.name, "pool": self.pool, "job": self.spec,
@@ -128,7 +135,10 @@ class Session:
                     os.close(metadata)
             if self.stop_reason is not None or not self.supervisor.admission_allowed(self.pool) or time.time() >= self.stop_at:
                 raise OSError('runner admission cancelled before held process release')
-            lease = self.supervisor.adapter.RenewGroup(self.claim_path) if hasattr(self, "members") else self.supervisor.adapter.RenewLease(self.claim_path)
+            from LeaseServicing import service_call
+            lease = service_call(self.supervisor,
+                self.supervisor.adapter.RenewGroup if hasattr(self,'members') else self.supervisor.adapter.RenewLease,
+                self.claim_path,preparing=(self,),renewing=(self,))
             now = time.time()
             members = lease.get("members") if hasattr(self, "members") and isinstance(lease, dict) else [lease]
             expected = len(self.members) if hasattr(self, "members") else 1
@@ -137,6 +147,8 @@ class Session:
             if any(not isinstance(item, dict) or type(item.get("stale")) is not bool or item["stale"] or any(type(item.get(key)) not in (int, float) or not math.isfinite(item[key]) or item[key] <= now for key in ("deadline", "lease_until")) for item in members) or now >= self.stop_at:
                 raise OSError("lease or execution deadline expired before runner release")
             self.next_renew = now + self.renew_every
+            if self.stop_reason is not None or not self.supervisor.admission_allowed(self.pool) or time.time() >= self.stop_at:
+                raise OSError('runner admission cancelled after held renewal before release')
             if release is not None:
                 if os.write(release, b"x") != 1:
                     raise OSError("runner launch gate did not receive its release byte")
@@ -204,12 +216,16 @@ class Session:
     def renew(self, now):
         try:
             if hasattr(self, "members"):
-                lease = self.supervisor.adapter.RenewGroup(self.claim_path)
+                from LeaseServicing import service_call
+                lease = service_call(self.supervisor,self.supervisor.adapter.RenewGroup,self.claim_path,
+                                     preparing=() if self.pid is not None else (self,),renewing=(self,))
                 members = lease.get("members") if isinstance(lease, dict) else None
                 if not isinstance(members, list) or len(members) != len(self.members) or any(not isinstance(item, dict) or type(item.get("stale")) is not bool for item in members) or type(lease.get("stale")) is not bool or lease["stale"] != any(item["stale"] for item in members):
                     raise ValueError("group renewal response does not match member lease contract")
             else:
-                lease = self.supervisor.adapter.RenewLease(self.claim_path)
+                from LeaseServicing import service_call
+                lease = service_call(self.supervisor,self.supervisor.adapter.RenewLease,self.claim_path,
+                                     preparing=() if self.pid is not None else (self,),renewing=(self,))
         except Exception as error:
             self.supervisor.report("renew_error", self, {"error": f"{type(error).__name__}: {error}"[:2048]})
             self.next_renew = now + min(1, self.renew_every)

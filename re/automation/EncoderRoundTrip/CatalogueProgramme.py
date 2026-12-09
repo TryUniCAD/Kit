@@ -292,10 +292,14 @@ def recover_unsealed_chunk(directory, plan_hash, previous):
         record = chunk_report(
             directory, plan_hash, chunk, exit_receipt["exit_code"],
             exit_receipt["elapsed_seconds"], exit_receipt["budget_reached"], recovery=True,
+            preserve_failed=(directory/'ActiveControllerAdmission.json').is_file(),
         )
-        if record["catalogue_result_sha256"] is None:
+        overlay_active=(directory/'ActiveControllerAdmission.json').is_file() and read(directory/'ActiveControllerAdmission.json').get('supervisor_overlay')
+        if record["catalogue_result_sha256"] is None and not (overlay_active and exit_receipt['exit_code']==1):
             raise ValueError(record.get("error", "child exit has no matching published result"))
         record["child_exit_sha256"] = sha256(exit_data)
+        from EncoderRoundTrip.SupervisorRecovery import annotate
+        annotate(directory,record)
     except (OSError, ValueError, TypeError, KeyError) as error:
         return {
             "status": "blocked", "directory": str(directory), "chunk": chunk,
@@ -428,7 +432,7 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             result = {**(previous or {}), "plan_sha256": plan_hash, "status": "stopped", "directory": str(directory)}
             write_private(result_path, result)
             return result
-        if resume and plan.get("codex_repair"):
+        if resume and (plan.get("codex_repair") or (directory/'ActiveControllerAdmission.json').is_file()):
             recovered = None
             if capture_priority:
                 from EncoderRoundTrip.CaptureRecovery import recover_failed_capture

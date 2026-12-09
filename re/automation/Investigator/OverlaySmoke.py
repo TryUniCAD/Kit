@@ -104,6 +104,22 @@ else:
     command=[sys.executable,str(ROOT/'re/automation/EncoderRoundTrip/SupervisorOverlayWorker.py'),'--native-root',str(native),'--admission',str(active),'--admission-sha256',digest(active.read_bytes()),'--']
     refused=subprocess.run([*command,'--directory',str(other),'--batch-format','solidworks','--max-seconds','86400','--resume','--native-ready'],env=host.Environment,capture_output=True,timeout=30)
     if refused.returncode==0:raise RuntimeError('valid supervisor authority escaped its catalogue')
+    shadow=native/'re/automation/OwnedShadowProbe.py'
+    shadow.write_text('Value = 1\n')
+    rejected=main(native,programme,3600,[],True,False,False,capture_priority=True,controller_root=ROOT)
+    if rejected['status']!='failed' or not pending_recovery(programme,receipt):
+        raise RuntimeError('rejected bootstrap falsely consumed native recovery')
+    shadow.rename(work/'QuarantinedShadowProbe.py')
+    from EncoderRoundTrip import CatalogueProgramme as module
+    original_seal=module.seal_chunk
+    def interrupt_seal(*args,**kwargs):raise InterruptedError('actual process fixture after child exit and dispatch before sealing')
+    module.seal_chunk=interrupt_seal
+    try:
+        main(native,programme,3600,[],True,False,False,capture_priority=True,controller_root=ROOT)
+    except InterruptedError:
+        pass
+    else:raise RuntimeError('actual post-child sealing interruption was not reached')
+    finally:module.seal_chunk=original_seal
     result=main(native,programme,3600,[],True,False,False,capture_priority=True,controller_root=ROOT)
     if result['status']!='completed' or pending_recovery(programme,receipt):raise RuntimeError('plain resume failed to consume one sealed recovery')
     dispatches=list((programme/'ControllerAdmissions'/receipt['admission_sha256']).glob('SupervisorDispatch-*.json'))
@@ -119,6 +135,7 @@ else:
     record(work/'Proof.json',{'status':'passed','real_bootstrap_and_supervisor':True,'actual_reader_configuration_preserved':True,
        'native_worker_revision_unchanged':True,'prior_attempt_retained':True,'cross_catalogue_refused':True,
        'crash_before_dispatch_recovery':True,'crash_after_pause_removal_recovery':True,'normal_catalogue_outcome_sealed':True,
+       'bootstrap_rejection_not_consumed':True,'no_profile_post_exit_unsealed_recovery':True,'legacy_without_investigator':True,
        'consumed_recovery_not_repeated':True,'native_cad_launches':0,'cloud_calls':0})
 
 

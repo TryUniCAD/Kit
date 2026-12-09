@@ -46,7 +46,9 @@ class GroupSession(Session):
                 session.renew(now)
         if now < self.next_renew:
             return
-        renewed = self.supervisor.adapter.RenewGroup(self.claim_path)
+        from LeaseServicing import service_call
+        renewed = service_call(self.supervisor,self.supervisor.adapter.RenewGroup,self.claim_path,
+                               preparing=(self,),renewing=(self,))
         if renewed["stale"]:
             raise ValueError("group lease became stale during input preparation")
         self.next_renew = now + self.renew_every
