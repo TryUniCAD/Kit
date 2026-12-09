@@ -433,6 +433,8 @@ def verify_owned_history(work, capture, feature):
     assert len({item["witness_set_sha256"] for item in audits}) == 3
     assert resolution.read_bytes() == original_resolution and original_audit.read_bytes() == original_audit_bytes
     assert adopted.independence_status()["status"] == "independent_evidence_eligible"
+    assert all(item.get("direct_binding", {}).get("report_sha256") == capture_pin
+               for item in audits if item["witness_set_sha256"] != audit["witness_set_sha256"])
 
     independent, independent_action, independent_receipt = height_guard(work / "Independent", cross, feature)
     assert independent.receipt_qualified(independent_action, independent_receipt)
@@ -456,7 +458,7 @@ def verify_owned_history(work, capture, feature):
 
     forged = work / "ForgedOwner"
     shutil.copytree(decision.parent, forged / "Investigator" / scope)
-    shutil.copytree(unknown_request.parent, forged / "Investigator" / unknown_scope / unknown_request.name)
+    shutil.copytree(unknown_request, forged / "Investigator" / unknown_scope / unknown_request.name)
     saved_state = read(folder / "State.json")
     record(folder / "State.json", {**saved_state, "values": [77, 88]})
     bad_owner = HostHoldouts(forged)
@@ -464,6 +466,36 @@ def verify_owned_history(work, capture, feature):
     assert bad_owner.independence_status()["status"] == "independent_evidence_blocked"
     assert not list((forged / "HostHoldouts/CrossScopeAttribution").glob("*.json"))
     record(folder / "State.json", saved_state)
+
+    direct_custody = work / "DirectCustody"
+    direct_owner = work / "SeparateDirectOwner"
+    direct_folder = direct_owner / "Native" / handle.removeprefix("capture-")
+    shutil.copytree(output, direct_folder / "Capture")
+    direct_state = direct_folder / "State.json"
+    record(direct_state, {**saved_state, "output": str(direct_folder / "Capture")})
+    direct_config = {**settings, "directory": str(direct_owner)}
+    direct_scope = digest(direct_config)
+    shutil.copytree(decision.parent, direct_custody / "Investigator" / scope)
+    shutil.copytree(unknown_request, direct_custody / "Investigator" / direct_scope / unknown_request.name)
+    direct_history = HostHoldouts(direct_custody)
+    direct_history.recover_history([], investigator_configurations=configuration)
+    assert direct_history.independence_status()["status"] == "independent_evidence_eligible"
+    direct_history.recover_history([], investigator_configurations={**configuration, direct_scope: direct_config})
+    direct_audit = next(read(path) for path in (direct_custody / "HostHoldouts/CrossScopeAttribution").glob("*.json")
+                        if read(path).get("direct_binding"))
+    assert direct_audit["direct_binding"]["state_sha256"] == digest(direct_state.read_bytes())
+    fresh_evidence, fresh_action, fresh_receipt = height_guard(work / "DirectWitness", direct_custody, feature)
+    assert fresh_evidence.receipt_qualified(fresh_action, fresh_receipt)
+    witness = direct_history.current_cross_scope({handle})[handle][1]
+    record(direct_state, {**read(direct_state), "values": [77, 88]})
+    assert direct_history.current_cross_scope({handle})[handle][1] == witness
+    assert direct_history.independence_status()["status"] == "independent_evidence_blocked"
+    assert not direct_history.counterparts(overlap, fresh, "depth_mm", catalogue_sha256="b" * 64)
+    assert not fresh_evidence.receipt_qualified(fresh_action, fresh_receipt)
+    direct_history.recover_history([])
+    assert direct_history.independence_status()["status"] == "independent_evidence_blocked"
+    assert not fresh_evidence.receipt_qualified(fresh_action, fresh_receipt)
+    assert len(list((direct_custody / "HostHoldouts/CrossScopeRevocations").glob("*.json"))) == 1
 
     record(report_path, {**read(report_path), "status": "changed_after_provider_input"})
     missing = work / "Unresolved"

@@ -7,7 +7,7 @@ from time import sleep
 
 from Investigator.Storage import digest, read, record
 from Investigator.HostHistory import CASE, PIN, historical_cases, historical_investigations, historical_requests
-from Investigator.CaptureHistory import HANDLE, claims_in, cross_scope_witnesses, owned_controls, recover_owned
+from Investigator.CaptureHistory import HANDLE, claims_in, cross_scope_witnesses, owned_controls, owned_state, recover_owned
 from InferenceInputs import parse_metadata, read_file
 from Records import digest as case_digest
 from Supervisor import Busy, lock
@@ -104,6 +104,7 @@ class HostHoldouts:
             unresolved_captures = set()
             unbounded_captures = set()
             invalid_cross_attributions = set()
+            direct_checks = {}
             attributions = {}
             claims = list(claims_in(context))
             for handle, claimed_pin, controls in claims:
@@ -126,15 +127,20 @@ class HostHoldouts:
                                and read(resolution)["basis"] == "authenticated_cross_scope_control_pattern")
                 cross = cross_scope.get(handle)
                 new_cross = controls is None and not pins and scope not in admitted
-                direct = owned_controls(admitted[scope], handle) if prior_cross and scope in admitted else None
+                direct = self.direct_cross_scope_binding(scope, admitted[scope], handle) if prior_cross and scope in admitted else None
+                if prior_cross:
+                    direct_checks[handle] = direct
                 refresh = (direct is not None and cross is not None and (verified or not pins)
-                           and digest(direct) == cross[1]["controls_sha256"]
-                           and (controls is None or digest(direct) == digest(controls)))
+                           and direct["controls_sha256"] == cross[1]["controls_sha256"]
+                           and direct["report_sha256"] == cross[1]["source_report_sha256"]
+                           and (controls is None or direct["controls_sha256"] == digest(controls)))
                 if cross is not None and (new_cross or refresh):
                     controls, witness = cross
                     attribution = "authenticated_cross_scope_control_pattern"
                     audit = {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
                              "capture": handle, "basis": attribution, **witness}
+                    if refresh:
+                        audit["direct_binding"] = direct
                     opened = self.path("UnattributedExposure/Open", [scope, pin, handle])
                     self.marker(opened, {"schema": 1, "scope_sha256": scope,
                                          "request_sha256": pin, "capture": handle})
@@ -172,8 +178,12 @@ class HostHoldouts:
                 self.marker(marker, {"schema": 1, "scope_sha256": scope, "request_sha256": pin, "capture": handle})
                 previous = self.path("UnattributedExposure/Resolved", [scope, pin, handle])
                 if previous.is_file() and read(previous)["basis"] == "authenticated_cross_scope_control_pattern":
+                    direct = direct_checks.get(handle)
+                    cross = cross_scope.get(handle)
                     revoked = {"schema": 1, "scope_sha256": scope, "request_sha256": pin, "capture": handle,
                                "reason": "authenticated_cross_scope_witnesses_no_longer_agree",
+                               "direct_custody_sha256": digest(direct) if direct is not None else None,
+                               "witness_set_sha256": cross[1]["witness_set_sha256"] if cross is not None else None,
                                "observed_inputs_sha256": digest(sorted((source, request, input_pin or "")
                                                                         for source, request, _, _, input_pin in witnesses
                                                                         if source in admitted)),
@@ -207,6 +217,28 @@ class HostHoldouts:
                 raise ValueError("cross-scope capture authority changed")
             settings[path.stem] = configuration
         return settings
+
+    def direct_cross_scope_binding(self, scope, configuration, handle):
+        try:
+            owner = Path(configuration["directory"]).resolve(strict=True)
+            state = owner / "Native" / handle.removeprefix("capture-") / "State.json"
+            if state.resolve(strict=True) != state:
+                return None
+            state_pin = digest(state.read_bytes())
+            output, controls = owned_state(configuration, handle)
+            report, plan = output / "CatalogueResult.json", output / "AuthoringPlan.json"
+            if any(path.resolve(strict=True) != path for path in (report, plan)):
+                return None
+            report_bytes, plan_bytes = report.read_bytes(), plan.read_bytes()
+            authored = parse_metadata(plan_bytes)
+            if (authored["source_revision"] != configuration["native_revision"]
+                or authored["inputs_sha256"] != parse_metadata(report_bytes)["plan_sha256"]
+                or digest(state.read_bytes()) != state_pin):
+                return None
+            return {"scope_sha256": scope, "state_sha256": state_pin, "controls_sha256": digest(controls),
+                    "report_sha256": digest(report_bytes), "plan_sha256": digest(plan_bytes)}
+        except (OSError, ValueError, TypeError, KeyError):
+            return None
 
     def current_cross_scope(self, handles):
         admitted = self.cross_scope_sources()
@@ -251,6 +283,13 @@ class HostHoldouts:
                 cross[(row["scope_sha256"], row["request_sha256"], row["capture"])] = row["capture"]
         if cross:
             current = self.current_cross_scope(set(cross.values()))
+            admitted = self.cross_scope_sources()
+            direct_bindings = {}
+            revocations = set()
+            for path in (self.directory / "CrossScopeRevocations").glob("*.json"):
+                revoked = read(path)
+                revocations.add((revoked["scope_sha256"], revoked["request_sha256"], revoked["capture"],
+                                 revoked.get("direct_custody_sha256"), revoked.get("witness_set_sha256")))
             accepted = set()
             for path in (self.directory / "CrossScopeAttribution").glob("*.json"):
                 audit = read(path)
@@ -258,7 +297,18 @@ class HostHoldouts:
                 if key not in cross or audit["capture"] not in current:
                     continue
                 _, witness = current[audit["capture"]]
-                if all(audit.get(field) == value for field, value in witness.items()):
+                if not all(audit.get(field) == value for field, value in witness.items()):
+                    continue
+                scope, _, handle = key
+                direct = None
+                if scope in admitted:
+                    if (scope, handle) not in direct_bindings:
+                        direct_bindings[scope, handle] = self.direct_cross_scope_binding(scope, admitted[scope], handle)
+                    direct = direct_bindings[scope, handle]
+                    if direct is None or audit.get("direct_binding") != direct:
+                        continue
+                current_revocation = (*key, digest(direct) if direct is not None else None, witness["witness_set_sha256"])
+                if current_revocation not in revocations:
                     accepted.add(key)
             count += len(set(cross) - accepted)
         if count:
