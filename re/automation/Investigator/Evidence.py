@@ -78,7 +78,9 @@ class Evidence:
             value = params.get(quantity)
             if type(value) not in (int, float):
                 continue
-            controls = {name: item for name, item in params.items() if name != quantity}
+            controls = {"parameters": {name: item for name, item in params.items() if name != quantity},
+                        "recipe": selection["case"]["recipe"],
+                        "options": {name: item for name, item in selection["case"].get("options", {}).items() if name != "program"}}
             control_key = digest(controls)
             rows.append((control_key, value, entry, identity, selection))
         if not rows:
