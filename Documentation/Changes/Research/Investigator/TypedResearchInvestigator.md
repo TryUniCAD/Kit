@@ -12,7 +12,7 @@ Use `pause` to request draining without deleting evidence.
 Use `resume`, then `run`, to continue against the same immutable profile.
 `run --steps N` supplies an operator boundary for process checks.
 
-The private profile contains schema version 1, controller and native revisions, native root, host configuration, output directory, shared ledger, pinned catalogues, image, model, effort, objective, authorization, and no-progress limit.
+The private profile contains schema version 1, controller and native revisions, native root, host configuration and its `host_sha256` byte pin, output directory, shared ledger, pinned catalogues, image, model, effort, objective, authorization, and no-progress limit.
 Each catalogue descriptor supplies `report`, `sha256`, `store`, and `plan_sha256`.
 The latter pins the bytes of its adjacent `AuthoringPlan.json`.
 The result must also bind that plan's `inputs_sha256`.
@@ -41,7 +41,7 @@ The investigator lacks a target-bound loader adapter and authenticated loader ev
 Correlation does not confirm format rules or establish native conversion acceptance.
 Offline qualification does not establish full portable semantics.
 
-Nine process scenarios passed at `2885135e3cdf4f3c042a63230050b5fbe4d38044` in 103.08 seconds on the pinned Python 3.14 image.
+Nine process scenarios passed at `5dc63402a3c6ca6a4f8a70c1d58efcdb12d60ec9` in 105.64 seconds on the pinned Python 3.14 image.
 They cover real CLI transport, restart, cumulative charges, privacy, isolated edits, pause/resume, ancestor-link refusal, and no-progress stopping.
 The catalogue protocol regression retains two authenticated native cases after child exit 2.
 It preserves unresolved decoder status, exposes failure groups, avoids recapture, and rejects a tampered report on restart.
@@ -58,9 +58,12 @@ Three later note requests were rejected, and the no-progress guard stopped spend
 All five charges remain beside the original 100 reservations.
 The transport now supplies exact argument schemas and preserves tool-before-arguments schema order.
 The final-head live restart is recorded in the local handoff and PR body.
+The model CLI now uses a generic filesystem root and binds exact input bytes to each charge.
+The initial run used a private working directory; exclusion from its implicit CLI context remains unverified.
 See [revision-bound evidence](../../../../re/automation/Acceptance/ResearchInvestigator/Evidence.json).
 
 Native child exit, catalogue status, and evidence availability remain separate fields.
+Native scheduling requires the byte-pinned trusted host and explicit fresh-process mode.
 Completed verified capture evidence remains usable after decoder failure.
 Failure groups retain separate store identities, and new evidence invalidates earlier qualification.
 Large failure indexes use bounded per-group records and an opaque handle index.

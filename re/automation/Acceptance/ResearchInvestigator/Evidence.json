@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "task": "A08-ResearchInvestigator",
-  "implementation_revision": "2885135e3cdf4f3c042a63230050b5fbe4d38044",
+  "implementation_revision": "5dc63402a3c6ca6a4f8a70c1d58efcdb12d60ec9",
   "base_revision": "3a88a45385fc63923bfa5610cf935baa3862dbe5",
   "native_executor_revision": "418054187812fcd21d275d172081b2cc7ef10eaa",
   "process_checks": {
     "status": "passed",
     "scenarios": 9,
-    "seconds": 103.08,
+    "seconds": 105.64,
     "python": "3.14",
     "image": "sha256:dd5ef8c56677c7f88f426ff1437819754ceddfc0ec55d642441cf66cf242ae20",
-    "junit_sha256": "681c20bbd451a9d6ec8486bd59ea1d0b585bde7fc264b89339af1154063cf02b"
+    "junit_sha256": "1cda6b9cd0182b5780da1629c1b959e185c5b7da6c2df820f8bfc914d7e4812b"
   },
   "retained_preflight": {
     "native_verified_cases": 89,
@@ -112,5 +112,19 @@
     "bounded_atomic_records_and_sharded_failure_indexes",
     "owned_branch_repository_and_external_source_change_guards",
     "authenticated_native_evidence_despite_decoder_exit_failure"
-  ]
+  ],
+  "privacy": {
+    "explicit_inputs": "sanitized_and_process_checked",
+    "raw_cad_streams_vendor_binaries": "not_exposed_by_broker",
+    "initial_cli_working_directory": "private_run_directory",
+    "initial_implicit_directory_exclusion": "unverified",
+    "current_cli_working_directory": "generic_filesystem_root",
+    "stdin_binding": "exact_input_bytes_sha256_and_schema_sha256_before_transport"
+  },
+  "native_host_admission": {
+    "requires_mode": "fresh_process",
+    "requires_byte_pin": true,
+    "nonindependent_host": "rejected_before_dispatch",
+    "changed_host": "rejected_before_dispatch"
+  }
 }

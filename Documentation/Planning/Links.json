@@ -2848,7 +2848,7 @@
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPtEu4",
       "Evidence": "re/automation/Acceptance/ResearchInvestigator/Evidence.json",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/541",
-      "VerificationRevision": "2885135e3cdf4f3c042a63230050b5fbe4d38044"
+      "VerificationRevision": "5dc63402a3c6ca6a4f8a70c1d58efcdb12d60ec9"
     }
   ],
   "Dependencies": {
