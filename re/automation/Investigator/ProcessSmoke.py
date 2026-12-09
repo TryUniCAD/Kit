@@ -44,6 +44,7 @@ def exercise(root, work):
 import json,sys
 from pathlib import Path
 request=json.load(sys.stdin)
+assert Path.cwd() == Path(Path.cwd().anchor)
 schema=json.loads(Path(sys.argv[sys.argv.index("--output-schema")+1]).read_text())
 assert list(schema["properties"]["action"]["anyOf"][2]["properties"]) == ["tool","arguments"]
 assert set(request["tools"]["read_source"]["arguments"]["properties"]) == {"path","start","lines"}

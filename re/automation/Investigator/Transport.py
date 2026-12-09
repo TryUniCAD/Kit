@@ -40,6 +40,10 @@ def decide(folder, context, model, effort):
         json.dump(SCHEMA, output, ensure_ascii=False)
         output.flush()
         os.fsync(output.fileno())
+    reserved = read(folder / "Request.json")
+    reserved.update(input_sha256=digest((folder / "Input.json").read_bytes()),
+                    schema_sha256=digest((folder / "Schema.json").read_bytes()), model=model, effort=effort)
+    record(folder / "Request.json", reserved)
     options = AdviceOptions("codex", "login", model, 1)
     command = ["codex", "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
                "--sandbox", "read-only", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "apps",
@@ -49,7 +53,8 @@ def decide(folder, context, model, effort):
                "-c", 'approval_policy="never"', "--model", model, "-c", f'model_reasoning_effort="{effort}"',
                "--output-schema", str(folder / "Schema.json"), "--output-last-message", str(folder / "RawResponse.json"), "-"]
     with (folder / "Provider.log").open("xb") as log:
-        subprocess.run(command, input=json.dumps(request), encoding="utf-8", cwd=folder,
+        subprocess.run(command, input=(folder / "Input.json").read_text(encoding="utf-8"), encoding="utf-8",
+                       cwd=Path(folder.anchor),
                        env=provider_env(options), stdout=log, stderr=log, timeout=600, check=True)
     response = validate(read(folder / "RawResponse.json", 1024 * 1024))
     check_public(response)
