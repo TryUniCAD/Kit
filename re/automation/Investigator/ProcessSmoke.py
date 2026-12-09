@@ -134,7 +134,11 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     descriptor.update(binding=str(binding), binding_sha256=hashlib.sha256(binding.read_bytes()).hexdigest())
     config.write_text(json.dumps(profile))
     command([*cli, "run", "--steps", "1", "--upgrade-from", revision], fixture, env, expected=1)
+    if (Path(profile["directory"]) / "Status.json").read_bytes() != prior_status:
+        raise RuntimeError("missing loader admission replaced prior campaign status")
     command([*cli, "run", "--steps", "1", "--upgrade-from", revision, "--admit-loader", "0" * 64], fixture, env, expected=1)
+    if (Path(profile["directory"]) / "Status.json").read_bytes() != prior_status:
+        raise RuntimeError("incorrect loader admission replaced prior campaign status")
     if (Path(profile["directory"]) / "Manifest.json").read_bytes() != prior_manifest or len(list(shared.rglob("Request.json"))) != prior_charges:
         raise RuntimeError("unapproved loader changed campaign state or charges")
     admission = hashlib.sha256((json.dumps(descriptor, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode()).hexdigest()

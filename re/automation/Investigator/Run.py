@@ -67,6 +67,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
     state = {"status": "starting", "pid": os.getpid(), "process_start": process_start(os.getpid()),
              "started_at": now(), "revision": spec["controller_revision"], "native_revision": spec["native_revision"]}
     state_path = directory / "Status.json"
+    admitted = False
     try:
         identity = digest(spec)
         manifest_path = directory / "Manifest.json"
@@ -93,6 +94,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
             state["upgraded_from"] = upgrade_from
         elif upgrade_from is not None or admit_loader is not None:
             raise ValueError("upgrade authority requires a changed saved controller revision")
+        admitted = True
         record(manifest_path, {"configuration_sha256": identity, "configuration": spec, "sources_relative": source_relative})
         authorize(Path(spec["shared_ledger"]), spec["authorization"])
         sources = Sources(root, directory / source_relative, spec["controller_revision"])
@@ -185,11 +187,13 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
         return state
     except BaseException as error:
         state.update(status="failed", error_class=type(error).__name__)
-        record(directory / "LocalFailure.json", {"error_class": type(error).__name__, "message": str(error)[:4096]})
+        failure_path = directory / "LocalFailure.json" if admitted else directory / "RejectedAdmissions" / (digest([now(), type(error).__name__]) + ".json")
+        record(failure_path, {"error_class": type(error).__name__, "message": str(error)[:4096]})
         raise
     finally:
         state["updated_at"] = now()
-        record(state_path, state)
+        if admitted:
+            record(state_path, state)
         for number, handler in previous_handlers.items():
             signal.signal(number, handler)
         os.close(owner)
