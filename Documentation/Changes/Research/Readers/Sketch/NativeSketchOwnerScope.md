@@ -16,7 +16,10 @@ The [owning register](../../../../Reference/Research/AutomationSteps.md#status-a
 records task `A08c-NativeSketchOwnerScope` and dependency PR #549.
 The inherited creation-order experiment and strict refusals remain unchanged.
 
-Verification evidence is recorded in the protocol guide and delivery PR.
+The [sanitized proof](../../../../../re/automation/Acceptance/SketchIdentity/OwnerProcessProof.json)
+records exact interop compilation and five passing shared-suite process cases in 74.13 seconds.
+The final owner phase repair passed its process case in 3.26 seconds, covering 22 protocol outcomes.
+Both runs passed the existing shard completeness report without reused results.
 Compilation and sanitized verifier-process checks do not establish native runtime behavior.
 The implementation worker performed no native capture, model call or analyzer query.
 Parent-owned native qualification, archive bijection and decoder semantics remain open.

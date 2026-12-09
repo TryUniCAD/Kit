@@ -75,6 +75,12 @@ non-CAD fixture bytes. `tests/Research/SketchPromotion/OwnerScopeTests.py` joins
 the existing complete suite planner, shards and completeness report. Legacy
 creation-order and lifecycle process coverage remains in that same suite.
 No protocol fixture is native observation or acceptance evidence.
+The [sanitized proof](OwnerProcessProof.json) records five passing process cases
+at `561c56de85d5513b55aa15429af89c7d63eb8adf` in 74.13 seconds. The owner phase
+repair passed its selected process case at
+`56a8194e34e928d9372cb012a611f10e378d7a71` in 3.26 seconds with 22 protocol outcomes.
+Both shared completeness reports passed without reuse. The complete collector
+compiled against installed registered 34.4.1.1011 without launching CAD.
 
 ## Parent dispatch handoff
 
