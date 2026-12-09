@@ -18,7 +18,10 @@ Newly authored CAD and raw inventories remain local.
 
 The full native source compiled against installed interop 34.4.1.1011 without starting CAD.
 Process coverage uses the shared suite, planner and completeness report.
-Revision-bound execution evidence is recorded in the accompanying research proof after verification.
+[Process proof](../../../../../re/automation/Acceptance/SketchIdentity/CreationOrder/ProcessProof.json)
+records four passing cases in 70.76 seconds at `05b4a045131bde28af87a192e0c05da4bbe94944`.
+The shared completeness report passed with no reused results.
+Local per-part sidecar publication was added afterward and inspected at source only.
 Protocol fixtures do not establish native solver behavior.
 No native authoring execution, CAD acceptance or archive bijection is claimed.
 Shared-versus-distinct coincident controls, origin identity and extended handles remain deferred.

@@ -70,6 +70,16 @@ def run_job(session, host):
         artifacts[name] = {"path": name, "sha256": hashlib.sha256(content).hexdigest(), "size_bytes": len(content)}
     if authoring:
         verified["authored_cad_storage"] = "retained in durable local NativeAttempts; not copied to model artifacts"
+        observed = read_record(output / "SketchIdentity.json")
+        for sample in observed["results"]:
+            sidecar = output / (sample["file"] + ".manifest.json")
+            write_private(sidecar, {"schema": "kit-re-corpus-manifest/1", "producer": "vendor-api", "role": "authoring-control",
+                "file": sample["file"], "sha256": sample["source_sha256"], "family": "P03CreationOrder",
+                "generator": {"script": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/SketchCreationOrder.cs", "git_commit": job["tool_version"]},
+                "application": {"name": "SOLIDWORKS", "build": observed["exact_application_build"]},
+                "units": {"length": "m", "angle": "rad"}, "request": request,
+                "controls": {"before": observed["healthy_control_before"], "after": observed["healthy_control_after"]},
+                "observation": sample, "native_to_archive_bijection": False, "native_acceptance": "not_established"})
     write_private(session / "result.json", {"outcome": "completed", "reason": "recorded independent native identity inventory; correspondence remains unqualified",
         "records": {**verified, "execution": execution, "source_pins": pins, "native_binary_sha256": native_pins}, "artifacts": artifacts})
 

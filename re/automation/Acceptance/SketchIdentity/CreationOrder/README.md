@@ -74,6 +74,8 @@ An independent process per member remains deferred and must not be inferred from
 
 `CreationOrderA.SLDPRT` and `CreationOrderB.SLDPRT` remain in the durable local `NativeAttempts` directory.
 The worker retains their final hashes in the inventory artifact and verifies the files after closure.
+Each part receives a local `.manifest.json` sidecar with generator revision, intended calls,
+application build, measurements, inventory and bracketing controls.
 Raw CAD, inventories, private paths, opaque tokens and logs stay local.
 No source campaign, original ledger, model charge, or exhausted 24-action OwnerTrace state is changed.
 The historical 174+ charges remain retained history; the parent's live ledger owns the current total.
