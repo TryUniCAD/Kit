@@ -50,6 +50,7 @@ public sealed partial class SolidWorksCapture
         var After=Run.Control("after");
         Check(Hash(Manifest)==Pin && Owned.GetDocumentCount()==0,"Sketch identity input or document ownership changed");
         Write(Target,Row("schema","kit-sketch-identity-observation/1","manifest_sha256",Pin,
+            "exact_application_build",Owned.RevisionNumber(),
             "process_id",Owned.GetProcessID(),"healthy_control_before",Before,"healthy_control_after",After,
             "results",Results,"native_to_archive_bijection",false,"native_acceptance","not_established"));
     }

@@ -35,6 +35,7 @@ def run_job(session, host):
         raise ValueError("SketchIdentity phase exceeds the bounded initial dispatch")
     check = OracleSession(session, host, packet, configuration)
     check()
+    native_pins = {key: hashlib.sha256(Path(configuration[key]).read_bytes()).hexdigest() for key in ("executable", "interop_assembly")}
     output = MakeNativePath(session, host)
     output.mkdir(parents=True, mode=0o700)
     samples = []
@@ -54,6 +55,8 @@ def run_job(session, host):
     check()
     ReadSolidPins(job["tool_version"])
     verified = verify(output, manifest)
+    if native_pins != {key: hashlib.sha256(Path(configuration[key]).read_bytes()).hexdigest() for key in ("executable", "interop_assembly")}:
+        raise ValueError("native installation changed during identity readback")
     artifacts = {}
     for name in ("SketchIdentity.json", "SketchIdentityRequest.json", "sketch-identity-owner.json", "sketch-identity-native.json"):
         target = session / "work" / name
@@ -62,7 +65,7 @@ def run_job(session, host):
             stream.write(content)
         artifacts[name] = {"path": name, "sha256": hashlib.sha256(content).hexdigest(), "size_bytes": len(content)}
     write_private(session / "result.json", {"outcome": "completed", "reason": "recorded independent native identity inventory; correspondence remains unqualified",
-        "records": {**verified, "execution": execution, "source_pins": pins}, "artifacts": artifacts})
+        "records": {**verified, "execution": execution, "source_pins": pins, "native_binary_sha256": native_pins}, "artifacts": artifacts})
 
 
 if __name__ == "__main__":
