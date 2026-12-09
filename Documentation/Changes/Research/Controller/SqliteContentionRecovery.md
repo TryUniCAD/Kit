@@ -1,5 +1,7 @@
 # SQLite contention recovery
 
+Delivery: [PR #561](https://github.com/TryUniCAD/Kit/pull/561), dependent on PR #554.
+
 ## Behavior
 
 Controller requests retain their transaction while SQLite reports `SQLITE_BUSY` at admission or commit.
@@ -51,6 +53,8 @@ Two failed at worker phase PID assertions; the third imported the POSIX-only `fc
 No pass is claimed for those three fixtures.
 See [the evidence record](../../../../re/automation/LedgerContentionEvidence.json) for final results and revision boundaries.
 Hosted CI, configured approval, merge-group acceptance, and the original live failure remain separate gates.
+The privately installed Python 3.14 CLI also passed controller initialization, status, and an idle supervisor run.
+Executable revision: `a9d68b35c`; later task commits change documentation and evidence only.
 
 ## Related information
 

@@ -3,6 +3,8 @@
   "owner": "Codex Sol 6.1 implementation child",
   "baseline_revision": "e6589dd994ba8f89aeec211fc4af4720383ca033",
   "incident_revision": "c4978ddfe85e8b1dd61dfaa341481dee37b2cf54",
+  "executable_revision": "a9d68b35c",
+  "delivery_pr": "https://github.com/TryUniCAD/Kit/pull/561",
   "revision_note": "Ledger.py and Controller.py are identical at these two original revisions. Patched executions used the task working tree; source digests accompany the external handoff report.",
   "claims": [
     {
@@ -78,7 +80,9 @@
     "syntax": "passed for all changed Python files",
     "test_black": "passed",
     "new_process_cases": "4 passed in 192.55 seconds through the actual process integration wrapper; collected through the existing complete-suite planner",
-    "steering": "passed for the new integration wrapper"
+    "steering": "passed for the new integration wrapper",
+    "installed_cli": "private Python 3.14 CLI controller init/status and idle supervisor run passed",
+    "shared_planner": "all four collected cases planned; existing Windows and macOS selections verified"
   },
   "remote_gates": {
     "project_sync": "GraphQL rate limited on lookup and retry; live status unchanged",
