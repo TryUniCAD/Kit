@@ -1,0 +1,1282 @@
+# Kit feature progress
+
+Updated 2026-12-09 12:36 UTC
+
+Source: https://github.com/orgs/TryUniCAD/projects/1
+
+Complete means implemented but awaiting full verification. Verified requires explicit feature-level qualification and revision-pinned evidence.
+
+Counts cover tracked project feature scopes, not every vendor version or universal conversion support.
+
+## SOLIDWORKS
+
+### Not completed (539)
+
+- sw:family:advancedmate:limit-angle-mate · Advanced mates / Limit angle mate
+- sw:family:advancedmate:limit-distance-mate · Advanced mates / Limit distance mate
+- sw:family:advancedmate:linear-coupler-mate · Advanced mates / Linear coupler mate
+- sw:family:advancedmate:path-mate · Advanced mates / Path mate
+- sw:family:advancedmate:profile-center-mate · Advanced mates / Profile center mate
+- sw:family:advancedmate:symmetric-mate · Advanced mates / Symmetric mate
+- sw:family:advancedmate:width-mate · Advanced mates / Width mate
+- sw:family:annotation:angular-drawing-dimension · Dimensions and annotations / Angular drawing dimension
+- sw:family:annotation:balloon · Dimensions and annotations / Balloon
+- sw:family:annotation:center-mark · Dimensions and annotations / Center mark
+- sw:family:annotation:centerline · Dimensions and annotations / Centerline
+- sw:family:annotation:chamfer-dimension · Dimensions and annotations / Chamfer dimension
+- sw:family:annotation:hole-callout · Dimensions and annotations / Hole callout
+- sw:family:annotation:linear-drawing-dimension · Dimensions and annotations / Linear drawing dimension
+- sw:family:annotation:model-items · Dimensions and annotations / Model items
+- sw:family:annotation:note · Dimensions and annotations / Note
+- sw:family:annotation:ordinate-dimension · Dimensions and annotations / Ordinate dimension
+- sw:family:annotation:stacked-balloon · Dimensions and annotations / Stacked balloon
+- sw:family:annotation:virtual-sharp · Dimensions and annotations / Virtual sharp
+- sw:family:appearance:appearance · Presentation state / Appearance
+- sw:family:appearance:camera · Presentation state / Camera
+- sw:family:appearance:color · Presentation state / Color
+- sw:family:appearance:decal · Presentation state / Decal
+- sw:family:appearance:display-mode · Presentation state / Display mode
+- sw:family:appearance:light · Presentation state / Light
+- sw:family:appearance:named-view · Presentation state / Named view
+- sw:family:appearance:scene · Presentation state / Scene
+- sw:family:appearance:texture · Presentation state / Texture
+- sw:family:appearance:transparency · Presentation state / Transparency
+- sw:family:assembly:component-instance · Assembly hierarchy / Component instance
+- sw:family:assembly:component-transform · Assembly hierarchy / Component transform
+- sw:family:assembly:envelope-component · Assembly hierarchy / Envelope component
+- sw:family:assembly:fixed-component · Assembly hierarchy / Fixed component
+- sw:family:assembly:flexible-subassembly · Assembly hierarchy / Flexible subassembly
+- sw:family:assembly:floating-component · Assembly hierarchy / Floating component
+- sw:family:assembly:referenced-configuration · Assembly hierarchy / Referenced configuration
+- sw:family:assembly:virtual-component · Assembly hierarchy / Virtual component
+- sw:family:assemblyfeatures:assembly-chamfer · Assembly features and evaluation / Assembly chamfer
+- sw:family:assemblyfeatures:assembly-cut · Assembly features and evaluation / Assembly cut
+- sw:family:assemblyfeatures:assembly-fillet · Assembly features and evaluation / Assembly fillet
+- sw:family:assemblyfeatures:assembly-hole · Assembly features and evaluation / Assembly hole
+- sw:family:assemblyfeatures:assembly-hole-series · Assembly features and evaluation / Assembly Hole Series
+- sw:family:assemblyfeatures:assembly-weld-bead · Assembly features and evaluation / Assembly weld bead
+- sw:family:assemblyfeatures:clearance-verification · Assembly features and evaluation / Clearance verification
+- sw:family:assemblyfeatures:explode-line-sketch · Assembly features and evaluation / Explode line sketch
+- sw:family:assemblyfeatures:exploded-view · Assembly features and evaluation / Exploded view
+- sw:family:assemblyfeatures:interference-detection · Assembly features and evaluation / Interference detection
+- sw:family:assemblypattern:chain-component-pattern · Assembly repetition / Chain component pattern
+- sw:family:assemblypattern:circular-component-pattern · Assembly repetition / Circular component pattern
+- sw:family:assemblypattern:curve-component-pattern · Assembly repetition / Curve component pattern
+- sw:family:assemblypattern:linear-component-pattern · Assembly repetition / Linear component pattern
+- sw:family:assemblypattern:mirror-components · Assembly repetition / Mirror components
+- sw:family:assemblypattern:pattern-driven-component-pattern · Assembly repetition / Pattern driven component pattern
+- sw:family:assemblypattern:sketch-component-pattern · Assembly repetition / Sketch component pattern
+- sw:family:assemblyrefs:assembly-layout · Assembly context and references / Assembly layout
+- sw:family:assemblyrefs:derived-assembly · Assembly context and references / Derived assembly
+- sw:family:assemblyrefs:external-reference · Assembly context and references / External reference
+- sw:family:assemblyrefs:in-context-feature · Assembly context and references / In context feature
+- sw:family:assemblyrefs:layout-sketch · Assembly context and references / Layout sketch
+- sw:family:assemblyrefs:mate-reference · Assembly context and references / Mate reference
+- sw:family:assemblyrefs:smart-component · Assembly context and references / Smart component
+- sw:family:assemblyrepresentation:alternate-position · Assembly representations / Alternate position
+- sw:family:assemblyrepresentation:display-state · Assembly representations / Display state
+- sw:family:assemblyrepresentation:large-design-review · Assembly representations / Large design review
+- sw:family:assemblyrepresentation:lightweight-component · Assembly representations / Lightweight component
+- sw:family:assemblyrepresentation:resolved-component · Assembly representations / Resolved component
+- sw:family:assemblyrepresentation:simplified-configuration · Assembly representations / Simplified configuration
+- sw:family:assemblyrepresentation:speedpak · Assembly representations / SpeedPak
+- sw:family:baseview:empty-view · Drawing base views / Empty view
+- sw:family:baseview:flat-pattern-view · Drawing base views / Flat pattern view
+- sw:family:baseview:model-view · Drawing base views / Model view
+- sw:family:baseview:named-orientation-view · Drawing base views / Named orientation view
+- sw:family:baseview:predefined-view · Drawing base views / Predefined view
+- sw:family:baseview:relative-view · Drawing base views / Relative view
+- sw:family:baseview:standard-three-view · Drawing base views / Standard three view
+- sw:family:bodyboolean:combine-add · Multibody operations / Combine add
+- sw:family:bodyboolean:combine-common · Multibody operations / Combine common
+- sw:family:bodyboolean:combine-subtract · Multibody operations / Combine subtract
+- sw:family:bodyboolean:delete-body · Multibody operations / Delete body
+- sw:family:bodyboolean:intersect · Multibody operations / Intersect
+- sw:family:bodyboolean:join · Multibody operations / Join
+- sw:family:bodyboolean:keep-body · Multibody operations / Keep body
+- sw:family:bodyboolean:save-bodies · Multibody operations / Save bodies
+- sw:family:bodyboolean:split · Multibody operations / Split
+- sw:family:bodytransform:copy-bodies · Body transforms and derivation / Copy bodies
+- sw:family:bodytransform:create-derived-parts · Body transforms and derivation / Create derived parts
+- sw:family:bodytransform:derived-part · Body transforms and derivation / Derived part
+- sw:family:bodytransform:insert-part · Body transforms and derivation / Insert part
+- sw:family:bodytransform:mirror-body · Body transforms and derivation / Mirror body
+- sw:family:bodytransform:mirror-part · Body transforms and derivation / Mirror part
+- sw:family:boundary:boundary-boss-base · Boundary family / Boundary boss base
+- sw:family:boundary:boundary-cut · Boundary family / Boundary cut
+- sw:family:boundary:boundary-surface · Boundary family / Boundary surface
+- sw:family:chamfer:face-face-chamfer · Chamfer family / Face face chamfer
+- sw:family:chamfer:offset-face-chamfer · Chamfer family / Offset face chamfer
+- sw:family:chamfer:vertex-chamfer · Chamfer family / Vertex chamfer
+- sw:family:configuration:configuration-specific-parameter · Configurations and equations / Configuration specific parameter
+- sw:family:configuration:configuration-specific-suppression · Configurations and equations / Configuration specific suppression
+- sw:family:configuration:configuration-table · Configurations and equations / Configuration table
+- sw:family:configuration:derived-configuration · Configurations and equations / Derived configuration
+- sw:family:configuration:design-study · Configurations and equations / Design study
+- sw:family:configuration:design-table · Configurations and equations / Design table
+- sw:family:configuration:dimension-link · Configurations and equations / Dimension link
+- sw:family:configuration:global-variable · Configurations and equations / Global variable
+- sw:family:curves:composite-curve · Reference curves / Composite curve
+- sw:family:curves:curve-through-reference-points · Reference curves / Curve through reference points
+- sw:family:curves:curve-through-xyz-points · Reference curves / Curve through XYZ points
+- sw:family:curves:helix · Reference curves / Helix
+- sw:family:curves:intersection-curve · Reference curves / Intersection curve
+- sw:family:curves:projected-curve · Reference curves / Projected curve
+- sw:family:curves:spiral · Reference curves / Spiral
+- sw:family:curves:split-line · Reference curves / Split line
+- sw:family:custom:add-in-command · Custom and extensible features / Add in command
+- sw:family:custom:custom-attribute · Custom and extensible features / Custom attribute
+- sw:family:custom:custom-property-page · Custom and extensible features / Custom property page
+- sw:family:custom:embedded-object · Custom and extensible features / Embedded object
+- sw:family:custom:library-feature · Custom and extensible features / Library feature
+- sw:family:custom:macro-feature · Custom and extensible features / Macro feature
+- sw:family:custom:third-party-feature · Custom and extensible features / Third party feature
+- sw:family:custom:third-party-storage · Custom and extensible features / Third party storage
+- sw:family:cutlist:as-machined-configuration · Weldment cut lists / As machined configuration
+- sw:family:cutlist:as-welded-configuration · Weldment cut lists / As welded configuration
+- sw:family:cutlist:bounding-box-properties · Weldment cut lists / Bounding box properties
+- sw:family:cutlist:cut-list-folder · Weldment cut lists / Cut list folder
+- sw:family:cutlist:cut-list-item · Weldment cut lists / Cut list item
+- sw:family:cutlist:cut-list-sorting · Weldment cut lists / Cut list sorting
+- sw:family:document:assembly-document · Document foundations / Assembly document
+- sw:family:document:document-properties · Document foundations / Document properties
+- sw:family:document:document-tolerances · Document foundations / Document tolerances
+- sw:family:document:document-units · Document foundations / Document units
+- sw:family:document:drawing-document · Document foundations / Drawing document
+- sw:family:document:origin-and-primary-planes · Document foundations / Origin and primary planes
+- sw:family:document:persistent-identity · Document foundations / Persistent identity
+- sw:family:drawing:detached-drawing · Drawing document and sheets / Detached drawing
+- sw:family:drawing:detailing-mode · Drawing document and sheets / Detailing mode
+- sw:family:drawing:drawing-blocks · Drawing document and sheets / Drawing blocks
+- sw:family:drawing:drawing-sheet · Drawing document and sheets / Drawing sheet
+- sw:family:drawing:layers · Drawing document and sheets / Layers
+- sw:family:drawing:projection-convention · Drawing document and sheets / Projection convention
+- sw:family:drawing:sheet-format · Drawing document and sheets / Sheet format
+- sw:family:drawing:sheet-properties · Drawing document and sheets / Sheet properties
+- sw:family:drawing:sheet-scale · Drawing document and sheets / Sheet scale
+- sw:family:drawing:sheet-size · Drawing document and sheets / Sheet size
+- sw:family:extended:circuitworks · Extended product and add in boundaries / CircuitWorks
+- sw:family:extended:costing · Extended product and add in boundaries / Costing
+- sw:family:extended:design-checker · Extended product and add in boundaries / Design Checker
+- sw:family:extended:flow-simulation · Extended product and add in boundaries / Flow Simulation
+- sw:family:extended:inspection · Extended product and add in boundaries / Inspection
+- sw:family:extended:pdm-integration · Extended product and add in boundaries / PDM integration
+- sw:family:extended:plastics · Extended product and add in boundaries / Plastics
+- sw:family:extended:render-tooling · Extended product and add in boundaries / Render tooling
+- sw:family:extended:sustainability · Extended product and add in boundaries / Sustainability
+- sw:family:extended:toolbox · Extended product and add in boundaries / Toolbox
+- sw:family:extended:utilities · Extended product and add in boundaries / Utilities
+- sw:family:extrude:surface-extrude · Extrusion family / Surface extrude
+- sw:family:faceedit:delete-and-fill-face · Direct face editing / Delete and fill face
+- sw:family:faceedit:delete-and-patch-face · Direct face editing / Delete and patch face
+- sw:family:faceedit:delete-face · Direct face editing / Delete face
+- sw:family:faceedit:delete-hole · Direct face editing / Delete hole
+- sw:family:faceedit:heal-edges · Direct face editing / Heal edges
+- sw:family:faceedit:move-face · Direct face editing / Move face
+- sw:family:faceedit:offset-face · Direct face editing / Offset face
+- sw:family:faceedit:replace-face · Direct face editing / Replace face
+- sw:family:faceedit:rotate-face · Direct face editing / Rotate face
+- sw:family:fillet:asymmetric-fillet · Fillet family / Asymmetric fillet
+- sw:family:fillet:face-fillet · Fillet family / Face fillet
+- sw:family:fillet:filletxpert · Fillet family / FilletXpert
+- sw:family:fillet:full-round-fillet · Fillet family / Full round fillet
+- sw:family:fillet:partial-edge-fillet · Fillet family / Partial edge fillet
+- sw:family:fillet:setback-corner · Fillet family / Setback corner
+- sw:family:fillet:variable-radius-fillet · Fillet family / Variable radius fillet
+- sw:family:holes:advanced-hole · Holes and threads / Advanced hole
+- sw:family:holes:cosmetic-thread · Holes and threads / Cosmetic thread
+- sw:family:holes:hole-series · Holes and threads / Hole Series
+- sw:family:holes:hole-wizard · Holes and threads / Hole Wizard
+- sw:family:holes:simple-hole · Holes and threads / Simple hole
+- sw:family:holes:stud-wizard · Holes and threads / Stud Wizard
+- sw:family:holes:thread · Holes and threads / Thread
+- sw:family:interchange:acis-import-export · Import export and interoperability / ACIS import export
+- sw:family:interchange:dxf-dwg-import-export · Import export and interoperability / DXF DWG import export
+- sw:family:interchange:edrawings-publication · Import export and interoperability / eDrawings publication
+- sw:family:interchange:external-import-link · Import export and interoperability / External import link
+- sw:family:interchange:foreign-cad-import · Import export and interoperability / Foreign CAD import
+- sw:family:interchange:ifc-export · Import export and interoperability / IFC export
+- sw:family:interchange:iges-import-export · Import export and interoperability / IGES import export
+- sw:family:interchange:imported-feature · Import export and interoperability / Imported feature
+- sw:family:interchange:obj-import · Import export and interoperability / OBJ import
+- sw:family:interchange:parasolid-import-export · Import export and interoperability / Parasolid import export
+- sw:family:interchange:pdf-export · Import export and interoperability / PDF export
+- sw:family:interchange:ply-import-export · Import export and interoperability / PLY import export
+- sw:family:interchange:step-import-export · Import export and interoperability / STEP import export
+- sw:family:interchange:stl-import-export · Import export and interoperability / STL import export
+- sw:family:interchange:three-dimensional-interconnect · Import export and interoperability / Three dimensional Interconnect
+- sw:family:interchange:three-mf-import-export · Import export and interoperability / Three MF import export
+- sw:family:loft:boss-base-loft · Loft family / Boss base loft
+- sw:family:loft:centerline-loft · Loft family / Centerline loft
+- sw:family:loft:cut-loft · Loft family / Cut loft
+- sw:family:loft:loft-to-point · Loft family / Loft to point
+- sw:family:loft:surface-loft · Loft family / Surface loft
+- sw:family:loft:thin-loft · Loft family / Thin loft
+- sw:family:mbd:annotation-view · Model based definition / Annotation view
+- sw:family:mbd:datum-system · Model based definition / Datum system
+- sw:family:mbd:dimxpert-feature · Model based definition / DimXpert feature
+- sw:family:mbd:dimxpert-location-dimension · Model based definition / DimXpert location dimension
+- sw:family:mbd:dimxpert-size-dimension · Model based definition / DimXpert size dimension
+- sw:family:mbd:geometric-tolerance · Model based definition / Geometric tolerance
+- sw:family:mbd:three-dimensional-pdf-publication · Model based definition / Three dimensional PDF publication
+- sw:family:mbd:three-dimensional-view · Model based definition / Three dimensional view
+- sw:family:mbd:tolanalyst · Model based definition / TolAnalyst
+- sw:family:mbd:tolerance-pattern · Model based definition / Tolerance pattern
+- sw:family:mechanicalmate:belt-chain-feature · Mechanical mates / Belt chain feature
+- sw:family:mechanicalmate:cam-mate · Mechanical mates / Cam mate
+- sw:family:mechanicalmate:gear-mate · Mechanical mates / Gear mate
+- sw:family:mechanicalmate:hinge-mate · Mechanical mates / Hinge mate
+- sw:family:mechanicalmate:rack-and-pinion-mate · Mechanical mates / Rack and pinion mate
+- sw:family:mechanicalmate:screw-mate · Mechanical mates / Screw mate
+- sw:family:mechanicalmate:slot-mate · Mechanical mates / Slot mate
+- sw:family:mechanicalmate:universal-joint-mate · Mechanical mates / Universal joint mate
+- sw:family:mesh:convert-mesh-to-standard-brep · Mesh and scan geometry / Convert mesh to standard BREP
+- sw:family:mesh:convert-to-mesh-body · Mesh and scan geometry / Convert to mesh body
+- sw:family:mesh:decimate-mesh · Mesh and scan geometry / Decimate mesh
+- sw:family:mesh:graphics-body · Mesh and scan geometry / Graphics body
+- sw:family:mesh:hybrid-body · Mesh and scan geometry / Hybrid body
+- sw:family:mesh:imported-mesh-body · Mesh and scan geometry / Imported mesh body
+- sw:family:mesh:mesh-brep-body · Mesh and scan geometry / Mesh BREP body
+- sw:family:mesh:segment-mesh · Mesh and scan geometry / Segment mesh
+- sw:family:mesh:surface-from-mesh · Mesh and scan geometry / Surface from mesh
+- sw:family:mesh:three-dimensional-texture · Mesh and scan geometry / Three dimensional texture
+- sw:family:mold:cavity · Mold tooling / Cavity
+- sw:family:mold:core · Mold tooling / Core
+- sw:family:mold:interlock-surface · Mold tooling / Interlock surface
+- sw:family:mold:mold-folders · Mold tooling / Mold folders
+- sw:family:mold:parting-line · Mold tooling / Parting line
+- sw:family:mold:parting-surface · Mold tooling / Parting surface
+- sw:family:mold:shut-off-surface · Mold tooling / Shut off surface
+- sw:family:mold:tooling-split · Mold tooling / Tooling split
+- sw:family:motion:animation · Motion studies / Animation
+- sw:family:motion:basic-motion · Motion studies / Basic motion
+- sw:family:motion:contact · Motion studies / Contact
+- sw:family:motion:damper · Motion studies / Damper
+- sw:family:motion:force · Motion studies / Force
+- sw:family:motion:gravity · Motion studies / Gravity
+- sw:family:motion:mate-controller · Motion studies / Mate controller
+- sw:family:motion:motion-analysis · Motion studies / Motion analysis
+- sw:family:motion:motion-plot · Motion studies / Motion plot
+- sw:family:motion:motor · Motion studies / Motor
+- sw:family:motion:spring · Motion studies / Spring
+- sw:family:motion:torque · Motion studies / Torque
+- sw:family:pattern:circular-pattern · Part feature and body patterns / Circular pattern
+- sw:family:pattern:curve-driven-pattern · Part feature and body patterns / Curve driven pattern
+- sw:family:pattern:fill-pattern · Part feature and body patterns / Fill pattern
+- sw:family:pattern:mirror-feature · Part feature and body patterns / Mirror feature
+- sw:family:pattern:sketch-driven-pattern · Part feature and body patterns / Sketch driven pattern
+- sw:family:pattern:table-driven-pattern · Part feature and body patterns / Table driven pattern
+- sw:family:pattern:variable-pattern · Part feature and body patterns / Variable pattern
+- sw:family:prismatic:draftxpert · Rib shell and draft / DraftXpert
+- sw:family:prismatic:neutral-plane-draft · Rib shell and draft / Neutral plane draft
+- sw:family:prismatic:parting-line-draft · Rib shell and draft / Parting line draft
+- sw:family:prismatic:rib · Rib shell and draft / Rib
+- sw:family:prismatic:step-draft · Rib shell and draft / Step draft
+- sw:family:properties:attribute · Materials and document data / Attribute
+- sw:family:properties:body-material · Materials and document data / Body material
+- sw:family:properties:configuration-property · Materials and document data / Configuration property
+- sw:family:properties:custom-property · Materials and document data / Custom property
+- sw:family:properties:density · Materials and document data / Density
+- sw:family:properties:linked-property · Materials and document data / Linked property
+- sw:family:properties:mass-override · Materials and document data / Mass override
+- sw:family:properties:sensor · Materials and document data / Sensor
+- sw:family:revolve:surface-revolve · Revolution family / Surface revolve
+- sw:family:routing:cable-route · Routing / Cable route
+- sw:family:routing:cable-tray-route · Routing / Cable tray route
+- sw:family:routing:conduit-route · Routing / Conduit route
+- sw:family:routing:connection-point · Routing / Connection point
+- sw:family:routing:ducting-route · Routing / Ducting route
+- sw:family:routing:electrical-wire-route · Routing / Electrical wire route
+- sw:family:routing:flex-cable-route · Routing / Flex cable route
+- sw:family:routing:flexible-tubing-route · Routing / Flexible tubing route
+- sw:family:routing:piping-route · Routing / Piping route
+- sw:family:routing:ribbon-cable-route · Routing / Ribbon cable route
+- sw:family:routing:route-fitting · Routing / Route fitting
+- sw:family:routing:route-flattening · Routing / Route flattening
+- sw:family:routing:route-point · Routing / Route point
+- sw:family:routing:trunking-route · Routing / Trunking route
+- sw:family:routing:user-defined-route · Routing / User defined route
+- sw:family:scantothree:featureworks-recognition · Scan and recognition tools / FeatureWorks recognition
+- sw:family:scantothree:recognition-diagnostics · Scan and recognition tools / Recognition diagnostics
+- sw:family:scantothree:scanto3d-curve-generation · Scan and recognition tools / ScanTo3D curve generation
+- sw:family:scantothree:scanto3d-mesh-preparation · Scan and recognition tools / ScanTo3D mesh preparation
+- sw:family:scantothree:scanto3d-surface-generation · Scan and recognition tools / ScanTo3D surface generation
+- sw:family:selection:body-identity · Selection and topology / Body identity
+- sw:family:selection:edge-references · Selection and topology / Edge references
+- sw:family:selection:face-references · Selection and topology / Face references
+- sw:family:selection:loop-and-coedge-orientation · Selection and topology / Loop and coedge orientation
+- sw:family:selection:persistent-reference-rebinding · Selection and topology / Persistent reference rebinding
+- sw:family:selection:selection-marks · Selection and topology / Selection marks
+- sw:family:selection:selection-sets · Selection and topology / Selection sets
+- sw:family:selection:vertex-references · Selection and topology / Vertex references
+- sw:family:shapedeform:deform · Shape deformation / Deform
+- sw:family:shapedeform:dome · Shape deformation / Dome
+- sw:family:shapedeform:flex · Shape deformation / Flex
+- sw:family:shapedeform:freeform · Shape deformation / Freeform
+- sw:family:shapedeform:indent · Shape deformation / Indent
+- sw:family:shapedeform:wrap · Shape deformation / Wrap
+- sw:family:sheetbase:base-flange · Sheet metal foundations / Base flange
+- sw:family:sheetbase:convert-to-sheet-metal · Sheet metal foundations / Convert to sheet metal
+- sw:family:sheetbase:insert-bends · Sheet metal foundations / Insert bends
+- sw:family:sheetbase:rip · Sheet metal foundations / Rip
+- sw:family:sheetbase:sheet-metal-parameters · Sheet metal foundations / Sheet metal parameters
+- sw:family:sheetbase:tab · Sheet metal foundations / Tab
+- sw:family:sheetcorner:bend-notch · Sheet metal corners and forming / Bend notch
+- sw:family:sheetcorner:break-corner · Sheet metal corners and forming / Break corner
+- sw:family:sheetcorner:closed-corner · Sheet metal corners and forming / Closed corner
+- sw:family:sheetcorner:corner-relief · Sheet metal corners and forming / Corner relief
+- sw:family:sheetcorner:corner-trim · Sheet metal corners and forming / Corner trim
+- sw:family:sheetcorner:forming-tool · Sheet metal corners and forming / Forming tool
+- sw:family:sheetcorner:normal-cut · Sheet metal corners and forming / Normal cut
+- sw:family:sheetcorner:sheet-metal-gusset · Sheet metal corners and forming / Sheet metal gusset
+- sw:family:sheetcorner:stamp · Sheet metal corners and forming / Stamp
+- sw:family:sheetcorner:tab-and-slot · Sheet metal corners and forming / Tab and slot
+- sw:family:sheetcorner:welded-corner · Sheet metal corners and forming / Welded corner
+- sw:family:sheetflange:cross-break · Sheet metal flanges and bends / Cross break
+- sw:family:sheetflange:edge-flange · Sheet metal flanges and bends / Edge flange
+- sw:family:sheetflange:hem · Sheet metal flanges and bends / Hem
+- sw:family:sheetflange:jog · Sheet metal flanges and bends / Jog
+- sw:family:sheetflange:lofted-bend · Sheet metal flanges and bends / Lofted bend
+- sw:family:sheetflange:miter-flange · Sheet metal flanges and bends / Miter flange
+- sw:family:sheetflange:sketched-bend · Sheet metal flanges and bends / Sketched bend
+- sw:family:sheetflange:swept-flange · Sheet metal flanges and bends / Swept flange
+- sw:family:sheetflatten:bend-lines · Sheet metal fold state / Bend lines
+- sw:family:sheetflatten:bend-notes · Sheet metal fold state / Bend notes
+- sw:family:sheetflatten:flat-pattern · Sheet metal fold state / Flat pattern
+- sw:family:sheetflatten:flat-pattern-configuration · Sheet metal fold state / Flat pattern configuration
+- sw:family:sheetflatten:flatten · Sheet metal fold state / Flatten
+- sw:family:sheetflatten:fold · Sheet metal fold state / Fold
+- sw:family:sheetflatten:no-bends · Sheet metal fold state / No bends
+- sw:family:sheetflatten:unfold · Sheet metal fold state / Unfold
+- sw:family:simulation:buckling-study · Simulation studies and inputs / Buckling study
+- sw:family:simulation:connector · Simulation studies and inputs / Connector
+- sw:family:simulation:contact-set · Simulation studies and inputs / Contact set
+- sw:family:simulation:design-study · Simulation studies and inputs / Design study
+- sw:family:simulation:drop-test-study · Simulation studies and inputs / Drop test study
+- sw:family:simulation:dynamic-study · Simulation studies and inputs / Dynamic study
+- sw:family:simulation:fatigue-study · Simulation studies and inputs / Fatigue study
+- sw:family:simulation:fixture · Simulation studies and inputs / Fixture
+- sw:family:simulation:frequency-study · Simulation studies and inputs / Frequency study
+- sw:family:simulation:load · Simulation studies and inputs / Load
+- sw:family:simulation:mesh-definition · Simulation studies and inputs / Mesh definition
+- sw:family:simulation:nonlinear-study · Simulation studies and inputs / Nonlinear study
+- sw:family:simulation:result-plot · Simulation studies and inputs / Result plot
+- sw:family:simulation:static-study · Simulation studies and inputs / Static study
+- sw:family:simulation:thermal-study · Simulation studies and inputs / Thermal study
+- sw:family:simulation:topology-study · Simulation studies and inputs / Topology study
+- sw:family:sketch:closed-contour · Sketch ownership and support / Closed contour
+- sw:family:sketch:construction-geometry · Sketch ownership and support / Construction geometry
+- sw:family:sketch:multiple-contours · Sketch ownership and support / Multiple contours
+- sw:family:sketch:open-contour · Sketch ownership and support / Open contour
+- sw:family:sketch:planar-sketch · Sketch ownership and support / Planar sketch
+- sw:family:sketch:sketch-support · Sketch ownership and support / Sketch support
+- sw:family:sketch:sketch-transform · Sketch ownership and support / Sketch transform
+- sw:family:sketch:three-dimensional-sketch · Sketch ownership and support / Three dimensional sketch
+- sw:family:sketch:three-dimensional-sketch-on-plane · Sketch ownership and support / Three dimensional sketch on plane
+- sw:family:sketchconics:centerpoint-arc · Sketch conics / Centerpoint arc
+- sw:family:sketchconics:conic · Sketch conics / Conic
+- sw:family:sketchconics:ellipse · Sketch conics / Ellipse
+- sw:family:sketchconics:parabola · Sketch conics / Parabola
+- sw:family:sketchconics:partial-ellipse · Sketch conics / Partial ellipse
+- sw:family:sketchconics:perimeter-circle · Sketch conics / Perimeter circle
+- sw:family:sketchconics:tangent-arc · Sketch conics / Tangent arc
+- sw:family:sketchconics:three-point-arc · Sketch conics / Three point arc
+- sw:family:sketchdimensions:angular-dimension · Sketch dimensions / Angular dimension
+- sw:family:sketchdimensions:arc-length-dimension · Sketch dimensions / Arc length dimension
+- sw:family:sketchdimensions:dimension-tolerance · Sketch dimensions / Dimension tolerance
+- sw:family:sketchdimensions:driven-reference-dimension · Sketch dimensions / Driven reference dimension
+- sw:family:sketchdimensions:linked-dimension · Sketch dimensions / Linked dimension
+- sw:family:sketchdimensions:ordinate-dimension · Sketch dimensions / Ordinate dimension
+- sw:family:sketchdimensions:radius-dimension · Sketch dimensions / Radius dimension
+- sw:family:sketchedit:convert-entities · Sketch transformations and tools / Convert entities
+- sw:family:sketchedit:copy-entities · Sketch transformations and tools / Copy entities
+- sw:family:sketchedit:extend-entities · Sketch transformations and tools / Extend entities
+- sw:family:sketchedit:face-curves · Sketch transformations and tools / Face curves
+- sw:family:sketchedit:intersection-curve · Sketch transformations and tools / Intersection curve
+- sw:family:sketchedit:make-path · Sketch transformations and tools / Make path
+- sw:family:sketchedit:move-entities · Sketch transformations and tools / Move entities
+- sw:family:sketchedit:offset-entities · Sketch transformations and tools / Offset entities
+- sw:family:sketchedit:offset-on-surface · Sketch transformations and tools / Offset on surface
+- sw:family:sketchedit:replace-entity · Sketch transformations and tools / Replace entity
+- sw:family:sketchedit:rotate-entities · Sketch transformations and tools / Rotate entities
+- sw:family:sketchedit:scale-entities · Sketch transformations and tools / Scale entities
+- sw:family:sketchedit:segment-entities · Sketch transformations and tools / Segment entities
+- sw:family:sketchedit:silhouette-entities · Sketch transformations and tools / Silhouette entities
+- sw:family:sketchedit:sketch-chamfer · Sketch transformations and tools / Sketch chamfer
+- sw:family:sketchedit:sketch-fillet · Sketch transformations and tools / Sketch fillet
+- sw:family:sketchedit:split-entities · Sketch transformations and tools / Split entities
+- sw:family:sketchedit:stretch-entities · Sketch transformations and tools / Stretch entities
+- sw:family:sketchedit:trim-entities · Sketch transformations and tools / Trim entities
+- sw:family:sketchlines:center-rectangle · Sketch linear geometry / Center rectangle
+- sw:family:sketchlines:centerline · Sketch linear geometry / Centerline
+- sw:family:sketchlines:line · Sketch linear geometry / Line
+- sw:family:sketchlines:midpoint-line · Sketch linear geometry / Midpoint line
+- sw:family:sketchlines:parallelogram · Sketch linear geometry / Parallelogram
+- sw:family:sketchlines:point · Sketch linear geometry / Point
+- sw:family:sketchlines:polygon · Sketch linear geometry / Polygon
+- sw:family:sketchlines:three-point-center-rectangle · Sketch linear geometry / Three point center rectangle
+- sw:family:sketchlines:three-point-corner-rectangle · Sketch linear geometry / Three point corner rectangle
+- sw:family:sketchpattern:circular-sketch-pattern · Sketch patterns and blocks / Circular sketch pattern
+- sw:family:sketchpattern:dynamic-mirror · Sketch patterns and blocks / Dynamic mirror
+- sw:family:sketchpattern:linear-sketch-pattern · Sketch patterns and blocks / Linear sketch pattern
+- sw:family:sketchpattern:mirror-entities · Sketch patterns and blocks / Mirror entities
+- sw:family:sketchpattern:sketch-block-definition · Sketch patterns and blocks / Sketch block definition
+- sw:family:sketchpattern:sketch-block-instance · Sketch patterns and blocks / Sketch block instance
+- sw:family:sketchpattern:sketch-picture · Sketch patterns and blocks / Sketch picture
+- sw:family:sketchpattern:sketch-text · Sketch patterns and blocks / Sketch text
+- sw:family:sketchrelations:along-axis-relation · Sketch constraints / Along axis relation
+- sw:family:sketchrelations:coincident-relation · Sketch constraints / Coincident relation
+- sw:family:sketchrelations:collinear-relation · Sketch constraints / Collinear relation
+- sw:family:sketchrelations:concentric-relation · Sketch constraints / Concentric relation
+- sw:family:sketchrelations:equal-curvature-relation · Sketch constraints / Equal curvature relation
+- sw:family:sketchrelations:equal-relation · Sketch constraints / Equal relation
+- sw:family:sketchrelations:fixed-relation · Sketch constraints / Fixed relation
+- sw:family:sketchrelations:horizontal-relation · Sketch constraints / Horizontal relation
+- sw:family:sketchrelations:midpoint-relation · Sketch constraints / Midpoint relation
+- sw:family:sketchrelations:normal-relation · Sketch constraints / Normal relation
+- sw:family:sketchrelations:parallel-relation · Sketch constraints / Parallel relation
+- sw:family:sketchrelations:perpendicular-relation · Sketch constraints / Perpendicular relation
+- sw:family:sketchrelations:pierce-relation · Sketch constraints / Pierce relation
+- sw:family:sketchrelations:symmetric-relation · Sketch constraints / Symmetric relation
+- sw:family:sketchrelations:tangent-relation · Sketch constraints / Tangent relation
+- sw:family:sketchrelations:vertical-relation · Sketch constraints / Vertical relation
+- sw:family:sketchslots:centerpoint-arc-slot · Sketch slots / Centerpoint arc slot
+- sw:family:sketchslots:centerpoint-straight-slot · Sketch slots / Centerpoint straight slot
+- sw:family:sketchslots:straight-slot · Sketch slots / Straight slot
+- sw:family:sketchslots:three-point-arc-slot · Sketch slots / Three point arc slot
+- sw:family:sketchsplines:equation-driven-sketch-curve · Sketch splines and curves / Equation driven sketch curve
+- sw:family:sketchsplines:spline · Sketch splines and curves / Spline
+- sw:family:sketchsplines:spline-curvature-control · Sketch splines and curves / Spline curvature control
+- sw:family:sketchsplines:spline-handles · Sketch splines and curves / Spline handles
+- sw:family:sketchsplines:spline-on-surface · Sketch splines and curves / Spline on surface
+- sw:family:sketchsplines:style-spline · Sketch splines and curves / Style spline
+- sw:family:standardmate:angle-mate · Standard mates / Angle mate
+- sw:family:standardmate:coincident-mate · Standard mates / Coincident mate
+- sw:family:standardmate:concentric-mate · Standard mates / Concentric mate
+- sw:family:standardmate:distance-mate · Standard mates / Distance mate
+- sw:family:standardmate:lock-mate · Standard mates / Lock mate
+- sw:family:standardmate:parallel-mate · Standard mates / Parallel mate
+- sw:family:standardmate:perpendicular-mate · Standard mates / Perpendicular mate
+- sw:family:standardmate:tangent-mate · Standard mates / Tangent mate
+- sw:family:state:feature-errors-and-warnings · History and execution state / Feature errors and warnings
+- sw:family:state:feature-folders · History and execution state / Feature folders
+- sw:family:state:feature-order · History and execution state / Feature order
+- sw:family:state:frozen-features · History and execution state / Frozen features
+- sw:family:state:parent-child-dependencies · History and execution state / Parent child dependencies
+- sw:family:state:rebuild-state · History and execution state / Rebuild state
+- sw:family:state:rollback · History and execution state / Rollback
+- sw:family:state:suppression · History and execution state / Suppression
+- sw:family:strictdata:alternate-configuration-cache · Strict fidelity beyond editable alpha / Alternate configuration cache
+- sw:family:strictdata:annotation-layout · Strict fidelity beyond editable alpha / Annotation layout
+- sw:family:strictdata:display-tessellation · Strict fidelity beyond editable alpha / Display tessellation
+- sw:family:strictdata:external-embedded-data · Strict fidelity beyond editable alpha / External embedded data
+- sw:family:strictdata:font-and-arrow-settings · Strict fidelity beyond editable alpha / Font and arrow settings
+- sw:family:strictdata:native-metadata · Strict fidelity beyond editable alpha / Native metadata
+- sw:family:strictdata:precision-and-formatting · Strict fidelity beyond editable alpha / Precision and formatting
+- sw:family:strictdata:save-history · Strict fidelity beyond editable alpha / Save history
+- sw:family:strictdata:thumbnail · Strict fidelity beyond editable alpha / Thumbnail
+- sw:family:strictdata:unknown-record-retention · Strict fidelity beyond editable alpha / Unknown record retention
+- sw:family:structure:connection-element · Structure system / Connection element
+- sw:family:structure:corner-management · Structure system / Corner management
+- sw:family:structure:member-pattern · Structure system / Member pattern
+- sw:family:structure:member-split · Structure system / Member split
+- sw:family:structure:primary-member · Structure system / Primary member
+- sw:family:structure:secondary-member · Structure system / Secondary member
+- sw:family:structure:structure-system-folder · Structure system / Structure system folder
+- sw:family:surfaceedit:extend-surface · Surface modification / Extend surface
+- sw:family:surfaceedit:knit-surface · Surface modification / Knit surface
+- sw:family:surfaceedit:mutual-trim · Surface modification / Mutual trim
+- sw:family:surfaceedit:parting-surface · Surface modification / Parting surface
+- sw:family:surfaceedit:surface-flatten · Surface modification / Surface flatten
+- sw:family:surfaceedit:trim-surface · Surface modification / Trim surface
+- sw:family:surfaceedit:untrim-surface · Surface modification / Untrim surface
+- sw:family:surfaces:filled-surface · Surface creation / Filled surface
+- sw:family:surfaces:mid-surface · Surface creation / Mid surface
+- sw:family:surfaces:offset-surface · Surface creation / Offset surface
+- sw:family:surfaces:planar-surface · Surface creation / Planar surface
+- sw:family:surfaces:radiate-surface · Surface creation / Radiate surface
+- sw:family:surfaces:ruled-surface · Surface creation / Ruled surface
+- sw:family:surfaces:surface-from-mesh · Surface creation / Surface from mesh
+- sw:family:sweep:circular-profile-sweep · Sweep family / Circular profile sweep
+- sw:family:sweep:cut-sweep · Sweep family / Cut sweep
+- sw:family:sweep:solid-profile-sweep · Sweep family / Solid profile sweep
+- sw:family:sweep:surface-sweep · Sweep family / Surface sweep
+- sw:family:sweep:thin-sweep · Sweep family / Thin sweep
+- sw:family:symbols:area-hatch · Manufacturing symbols / Area hatch
+- sw:family:symbols:datum-feature-symbol · Manufacturing symbols / Datum feature symbol
+- sw:family:symbols:datum-target · Manufacturing symbols / Datum target
+- sw:family:symbols:dowel-symbol · Manufacturing symbols / Dowel symbol
+- sw:family:symbols:geometric-tolerance · Manufacturing symbols / Geometric tolerance
+- sw:family:symbols:location-label · Manufacturing symbols / Location label
+- sw:family:symbols:revision-cloud · Manufacturing symbols / Revision cloud
+- sw:family:symbols:surface-finish · Manufacturing symbols / Surface finish
+- sw:family:symbols:weld-symbol · Manufacturing symbols / Weld symbol
+- sw:family:tables:bend-table · Drawing and model tables / Bend table
+- sw:family:tables:bill-of-materials · Drawing and model tables / Bill of materials
+- sw:family:tables:design-table-display · Drawing and model tables / Design table display
+- sw:family:tables:general-table · Drawing and model tables / General table
+- sw:family:tables:hole-table · Drawing and model tables / Hole table
+- sw:family:tables:punch-table · Drawing and model tables / Punch table
+- sw:family:tables:revision-table · Drawing and model tables / Revision table
+- sw:family:tables:title-block-table · Drawing and model tables / Title block table
+- sw:family:tables:weld-table · Drawing and model tables / Weld table
+- sw:family:tables:weldment-cut-list-table · Drawing and model tables / Weldment cut list table
+- sw:family:thicken:cut-with-surface · Surface to solid operations / Cut with surface
+- sw:family:thicken:thicken · Surface to solid operations / Thicken
+- sw:family:thicken:thickened-cut · Surface to solid operations / Thickened cut
+- sw:family:viewderived:aligned-section-view · Drawing derived views / Aligned section view
+- sw:family:viewderived:alternate-position-view · Drawing derived views / Alternate position view
+- sw:family:viewderived:auxiliary-view · Drawing derived views / Auxiliary view
+- sw:family:viewderived:break-view · Drawing derived views / Break view
+- sw:family:viewderived:broken-out-section · Drawing derived views / Broken out section
+- sw:family:viewderived:crop-view · Drawing derived views / Crop view
+- sw:family:viewderived:detail-view · Drawing derived views / Detail view
+- sw:family:viewderived:projected-view · Drawing derived views / Projected view
+- sw:family:viewderived:section-view · Drawing derived views / Section view
+- sw:family:viewdisplay:hidden-lines-removed-view · Drawing view display / Hidden lines removed view
+- sw:family:viewdisplay:hidden-lines-visible-view · Drawing view display / Hidden lines visible view
+- sw:family:viewdisplay:model-break-view · Drawing view display / Model break view
+- sw:family:viewdisplay:shaded-view · Drawing view display / Shaded view
+- sw:family:viewdisplay:tangent-edges · Drawing view display / Tangent edges
+- sw:family:viewdisplay:view-alignment · Drawing view display / View alignment
+- sw:family:viewdisplay:view-focus · Drawing view display / View focus
+- sw:family:viewdisplay:view-labels · Drawing view display / View labels
+- sw:family:viewdisplay:view-lock · Drawing view display / View lock
+- sw:family:weldment:end-cap · Weldment framework / End cap
+- sw:family:weldment:fillet-bead · Weldment framework / Fillet bead
+- sw:family:weldment:groove-bead · Weldment framework / Groove bead
+- sw:family:weldment:gusset · Weldment framework / Gusset
+- sw:family:weldment:structural-member · Weldment framework / Structural member
+- sw:family:weldment:structural-member-group · Weldment framework / Structural member group
+- sw:family:weldment:trim-extend · Weldment framework / Trim extend
+- sw:family:weldment:weld-bead · Weldment framework / Weld bead
+- sw:family:weldment:weldment-feature · Weldment framework / Weldment feature
+
+### Complete (46)
+
+- sw:family:assembly:subassembly · Assembly hierarchy / Subassembly
+- sw:family:bodytransform:move-bodies · Body transforms and derivation / Move bodies
+- sw:family:bodytransform:scale · Body transforms and derivation / Scale
+- sw:family:chamfer:angle-distance-chamfer · Chamfer family / Angle distance chamfer
+- sw:family:chamfer:distance-distance-chamfer · Chamfer family / Distance distance chamfer
+- sw:family:configuration:configuration · Configurations and equations / Configuration
+- sw:family:configuration:equation · Configurations and equations / Equation
+- sw:family:document:part-document · Document foundations / Part document
+- sw:family:extrude:boss-base-extrude · Extrusion family / Boss base extrude
+- sw:family:extrude:cut-extrude · Extrusion family / Cut extrude
+- sw:family:extrude:midplane-extrude · Extrusion family / Midplane extrude
+- sw:family:extrude:offset-start-extrude · Extrusion family / Offset start extrude
+- sw:family:extrude:thin-extrude · Extrusion family / Thin extrude
+- sw:family:extrude:two-direction-extrude · Extrusion family / Two direction extrude
+- sw:family:extrude:up-to-geometry-extrude · Extrusion family / Up to geometry extrude
+- sw:family:fillet:constant-radius-fillet · Fillet family / Constant radius fillet
+- sw:family:pattern:linear-pattern · Part feature and body patterns / Linear pattern
+- sw:family:planes:angled-plane · Plane definitions / Angled plane
+- sw:family:planes:coincident-plane · Plane definitions / Coincident plane
+- sw:family:planes:mid-plane · Plane definitions / Mid plane
+- sw:family:planes:offset-plane · Plane definitions / Offset plane
+- sw:family:planes:parallel-plane · Plane definitions / Parallel plane
+- sw:family:planes:perpendicular-plane · Plane definitions / Perpendicular plane
+- sw:family:planes:projected-plane · Plane definitions / Projected plane
+- sw:family:planes:tangent-plane · Plane definitions / Tangent plane
+- sw:family:planes:view-parallel-plane · Plane definitions / View parallel plane
+- sw:family:prismatic:shell · Rib shell and draft / Shell
+- sw:family:properties:part-material · Materials and document data / Part material
+- sw:family:reference:bounding-box · Reference geometry / Bounding box
+- sw:family:reference:center-of-mass-reference · Reference geometry / Center of mass reference
+- sw:family:reference:coordinate-system · Reference geometry / Coordinate system
+- sw:family:reference:mate-reference · Reference geometry / Mate reference
+- sw:family:reference:reference-axis · Reference geometry / Reference axis
+- sw:family:reference:reference-plane · Reference geometry / Reference plane
+- sw:family:reference:reference-point · Reference geometry / Reference point
+- sw:family:revolve:boss-base-revolve · Revolution family / Boss base revolve
+- sw:family:revolve:cut-revolve · Revolution family / Cut revolve
+- sw:family:revolve:midplane-revolve · Revolution family / Midplane revolve
+- sw:family:revolve:thin-revolve · Revolution family / Thin revolve
+- sw:family:revolve:two-direction-revolve · Revolution family / Two direction revolve
+- sw:family:sketchconics:circle · Sketch conics / Circle
+- sw:family:sketchdimensions:diameter-dimension · Sketch dimensions / Diameter dimension
+- sw:family:sketchdimensions:driving-dimension · Sketch dimensions / Driving dimension
+- sw:family:sketchdimensions:linear-dimension · Sketch dimensions / Linear dimension
+- sw:family:sketchlines:corner-rectangle · Sketch linear geometry / Corner rectangle
+- sw:family:sweep:boss-base-sweep · Sweep family / Boss base sweep
+
+### Verified (0)
+
+
+## Fusion
+
+### Not completed (655)
+
+- fusion:api:adsk.cam.AdditiveFEAAnalysisType · API feature declarations / AdditiveFEAAnalysisType
+- fusion:api:adsk.cam.AdditiveFEACard · API feature declarations / AdditiveFEACard
+- fusion:api:adsk.cam.AdditiveFEAConvection · API feature declarations / AdditiveFEAConvection
+- fusion:api:adsk.cam.AdditiveFEADeckBuilder · API feature declarations / AdditiveFEADeckBuilder
+- fusion:api:adsk.cam.AdditiveFEADeckBuilderCard · API feature declarations / AdditiveFEADeckBuilderCard
+- fusion:api:adsk.cam.AdditiveFEAGenerationType · API feature declarations / AdditiveFEAGenerationType
+- fusion:api:adsk.cam.AdditiveFEAMaterial · API feature declarations / AdditiveFEAMaterial
+- fusion:api:adsk.cam.AdditiveFEAOperation · API feature declarations / AdditiveFEAOperation
+- fusion:api:adsk.cam.AdditiveFEAOperationInput · API feature declarations / AdditiveFEAOperationInput
+- fusion:api:adsk.cam.AdditiveFEAPowderType · API feature declarations / AdditiveFEAPowderType
+- fusion:api:adsk.cam.AdditiveFEASTLConfiguration · API feature declarations / AdditiveFEASTLConfiguration
+- fusion:api:adsk.cam.AdditiveFEASTLMap · API feature declarations / AdditiveFEASTLMap
+- fusion:api:adsk.cam.AdditiveFEAUtility · API feature declarations / AdditiveFEAUtility
+- fusion:api:adsk.cam.AdditiveFFFLimitsMachineElement · API feature declarations / AdditiveFFFLimitsMachineElement
+- fusion:api:adsk.cam.AdditiveInterferenceAnalysisResult · API feature declarations / AdditiveInterferenceAnalysisResult
+- fusion:api:adsk.cam.AdditivePlatformMachineElement · API feature declarations / AdditivePlatformMachineElement
+- fusion:api:adsk.cam.AdditiveSetupUtility · API feature declarations / AdditiveSetupUtility
+- fusion:api:adsk.cam.AdditiveSubNestFuture · API feature declarations / AdditiveSubNestFuture
+- fusion:api:adsk.cam.AdditiveSubNestInput · API feature declarations / AdditiveSubNestInput
+- fusion:api:adsk.cam.AdditiveTechnologies · API feature declarations / AdditiveTechnologies
+- fusion:api:adsk.cam.ArrangePriorityTypes · API feature declarations / ArrangePriorityTypes
+- fusion:api:adsk.cam.ArrangeSelection · API feature declarations / ArrangeSelection
+- fusion:api:adsk.cam.ArrangeSelections · API feature declarations / ArrangeSelections
+- fusion:api:adsk.cam.AssemblyComponentGeometry · API feature declarations / AssemblyComponentGeometry
+- fusion:api:adsk.cam.AutomaticGenerationModes · API feature declarations / AutomaticGenerationModes
+- fusion:api:adsk.cam.BooleanParameterValue · API feature declarations / BooleanParameterValue
+- fusion:api:adsk.cam.CAM · API feature declarations / CAM
+- fusion:api:adsk.cam.CAM3MFExportMetadataOptions · API feature declarations / CAM3MFExportMetadataOptions
+- fusion:api:adsk.cam.CAM3MFExportOptions · API feature declarations / CAM3MFExportOptions
+- fusion:api:adsk.cam.CAM3MFExportStructure · API feature declarations / CAM3MFExportStructure
+- fusion:api:adsk.cam.CAM3MFSupportInclusionType · API feature declarations / CAM3MFSupportInclusionType
+- fusion:api:adsk.cam.CAMAdditiveBuildExportFilter · API feature declarations / CAMAdditiveBuildExportFilter
+- fusion:api:adsk.cam.CAMAdditiveBuildExportOptions · API feature declarations / CAMAdditiveBuildExportOptions
+- fusion:api:adsk.cam.CAMAdditiveContainer · API feature declarations / CAMAdditiveContainer
+- fusion:api:adsk.cam.CAMAdditiveContainerTypes · API feature declarations / CAMAdditiveContainerTypes
+- fusion:api:adsk.cam.CAMArrangeParameterValue · API feature declarations / CAMArrangeParameterValue
+- fusion:api:adsk.cam.CAMExportFuture · API feature declarations / CAMExportFuture
+- fusion:api:adsk.cam.CAMExportManager · API feature declarations / CAMExportManager
+- fusion:api:adsk.cam.CAMExportOptions · API feature declarations / CAMExportOptions
+- fusion:api:adsk.cam.CAMFolder · API feature declarations / CAMFolder
+- fusion:api:adsk.cam.CAMFolders · API feature declarations / CAMFolders
+- fusion:api:adsk.cam.CAMFutureBase · API feature declarations / CAMFutureBase
+- fusion:api:adsk.cam.CAMHoleRecognition · API feature declarations / CAMHoleRecognition
+- fusion:api:adsk.cam.CAMLibrary · API feature declarations / CAMLibrary
+- fusion:api:adsk.cam.CAMLibraryManager · API feature declarations / CAMLibraryManager
+- fusion:api:adsk.cam.CAMManager · API feature declarations / CAMManager
+- fusion:api:adsk.cam.CAMParameter · API feature declarations / CAMParameter
+- fusion:api:adsk.cam.CAMParameters · API feature declarations / CAMParameters
+- fusion:api:adsk.cam.CAMPattern · API feature declarations / CAMPattern
+- fusion:api:adsk.cam.CAMPatterns · API feature declarations / CAMPatterns
+- fusion:api:adsk.cam.CAMTemplate · API feature declarations / CAMTemplate
+- fusion:api:adsk.cam.CAMTemplateLibrary · API feature declarations / CAMTemplateLibrary
+- fusion:api:adsk.cam.CAMTemplateOperationInput · API feature declarations / CAMTemplateOperationInput
+- fusion:api:adsk.cam.CAMTemplateOperations · API feature declarations / CAMTemplateOperations
+- fusion:api:adsk.cam.CadContours2dParameterValue · API feature declarations / CadContours2dParameterValue
+- fusion:api:adsk.cam.CadMachineAvoidGroupsParameterValue · API feature declarations / CadMachineAvoidGroupsParameterValue
+- fusion:api:adsk.cam.CadMultiPointOnSurfaceParameterValue · API feature declarations / CadMultiPointOnSurfaceParameterValue
+- fusion:api:adsk.cam.CadObjectParameterValue · API feature declarations / CadObjectParameterValue
+- fusion:api:adsk.cam.CadScratchPolygonsParameterValue · API feature declarations / CadScratchPolygonsParameterValue
+- fusion:api:adsk.cam.CadStockProbeParameterValue · API feature declarations / CadStockProbeParameterValue
+- fusion:api:adsk.cam.ChainSelection · API feature declarations / ChainSelection
+- fusion:api:adsk.cam.ChildOperationList · API feature declarations / ChildOperationList
+- fusion:api:adsk.cam.ChoiceParameterValue · API feature declarations / ChoiceParameterValue
+- fusion:api:adsk.cam.ControllerConfigurationMachineElement · API feature declarations / ControllerConfigurationMachineElement
+- fusion:api:adsk.cam.CreateFromCAMTemplateInput · API feature declarations / CreateFromCAMTemplateInput
+- fusion:api:adsk.cam.CurveSelection · API feature declarations / CurveSelection
+- fusion:api:adsk.cam.CurveSelections · API feature declarations / CurveSelections
+- fusion:api:adsk.cam.DefaultGroupType · API feature declarations / DefaultGroupType
+- fusion:api:adsk.cam.DocumentStockMaterialLibrary · API feature declarations / DocumentStockMaterialLibrary
+- fusion:api:adsk.cam.DocumentToolLibrary · API feature declarations / DocumentToolLibrary
+- fusion:api:adsk.cam.ExtensionMethods · API feature declarations / ExtensionMethods
+- fusion:api:adsk.cam.ExtensionTypes · API feature declarations / ExtensionTypes
+- fusion:api:adsk.cam.ExtruderMachineElement · API feature declarations / ExtruderMachineElement
+- fusion:api:adsk.cam.ExtruderMachineElementInput · API feature declarations / ExtruderMachineElementInput
+- fusion:api:adsk.cam.FaceContourSelection · API feature declarations / FaceContourSelection
+- fusion:api:adsk.cam.FloatParameterValue · API feature declarations / FloatParameterValue
+- fusion:api:adsk.cam.FloatParameterValueTypes · API feature declarations / FloatParameterValueTypes
+- fusion:api:adsk.cam.FusionHubExecutionBehaviors · API feature declarations / FusionHubExecutionBehaviors
+- fusion:api:adsk.cam.GenerateToolpathFuture · API feature declarations / GenerateToolpathFuture
+- fusion:api:adsk.cam.GeneratedData · API feature declarations / GeneratedData
+- fusion:api:adsk.cam.GeneratedDataCollection · API feature declarations / GeneratedDataCollection
+- fusion:api:adsk.cam.GeneratedDataType · API feature declarations / GeneratedDataType
+- fusion:api:adsk.cam.GeometrySelection · API feature declarations / GeometrySelection
+- fusion:api:adsk.cam.HoleSegmentType · API feature declarations / HoleSegmentType
+- fusion:api:adsk.cam.IntegerParameterValue · API feature declarations / IntegerParameterValue
+- fusion:api:adsk.cam.InteractionsMachineElement · API feature declarations / InteractionsMachineElement
+- fusion:api:adsk.cam.KinematicsMachineElement · API feature declarations / KinematicsMachineElement
+- fusion:api:adsk.cam.LibraryLocations · API feature declarations / LibraryLocations
+- fusion:api:adsk.cam.LinearMachineAxis · API feature declarations / LinearMachineAxis
+- fusion:api:adsk.cam.LinearMachineAxisConfiguration · API feature declarations / LinearMachineAxisConfiguration
+- fusion:api:adsk.cam.LinearMachineAxisInput · API feature declarations / LinearMachineAxisInput
+- fusion:api:adsk.cam.LoopTypes · API feature declarations / LoopTypes
+- fusion:api:adsk.cam.Machine · API feature declarations / Machine
+- fusion:api:adsk.cam.MachineAnglePreferences · API feature declarations / MachineAnglePreferences
+- fusion:api:adsk.cam.MachineAvoidDefaultSelection · API feature declarations / MachineAvoidDefaultSelection
+- fusion:api:adsk.cam.MachineAvoidDirectSelection · API feature declarations / MachineAvoidDirectSelection
+- fusion:api:adsk.cam.MachineAvoidGroups · API feature declarations / MachineAvoidGroups
+- fusion:api:adsk.cam.MachineAvoidSelectionBase · API feature declarations / MachineAvoidSelectionBase
+- fusion:api:adsk.cam.MachineAxis · API feature declarations / MachineAxis
+- fusion:api:adsk.cam.MachineAxisConfiguration · API feature declarations / MachineAxisConfiguration
+- fusion:api:adsk.cam.MachineAxisConfigurations · API feature declarations / MachineAxisConfigurations
+- fusion:api:adsk.cam.MachineAxisCoordinates · API feature declarations / MachineAxisCoordinates
+- fusion:api:adsk.cam.MachineAxisInput · API feature declarations / MachineAxisInput
+- fusion:api:adsk.cam.MachineAxisRange · API feature declarations / MachineAxisRange
+- fusion:api:adsk.cam.MachineAxisTypes · API feature declarations / MachineAxisTypes
+- fusion:api:adsk.cam.MachineCapabilities · API feature declarations / MachineCapabilities
+- fusion:api:adsk.cam.MachineCoolant · API feature declarations / MachineCoolant
+- fusion:api:adsk.cam.MachineElement · API feature declarations / MachineElement
+- fusion:api:adsk.cam.MachineElementInput · API feature declarations / MachineElementInput
+- fusion:api:adsk.cam.MachineElementInputType · API feature declarations / MachineElementInputType
+- fusion:api:adsk.cam.MachineElements · API feature declarations / MachineElements
+- fusion:api:adsk.cam.MachineFromFileInput · API feature declarations / MachineFromFileInput
+- fusion:api:adsk.cam.MachineFromLibraryInput · API feature declarations / MachineFromLibraryInput
+- fusion:api:adsk.cam.MachineFromTemplateInput · API feature declarations / MachineFromTemplateInput
+- fusion:api:adsk.cam.MachineInput · API feature declarations / MachineInput
+- fusion:api:adsk.cam.MachineInteractionPair · API feature declarations / MachineInteractionPair
+- fusion:api:adsk.cam.MachineItem · API feature declarations / MachineItem
+- fusion:api:adsk.cam.MachineItemType · API feature declarations / MachineItemType
+- fusion:api:adsk.cam.MachineLibrary · API feature declarations / MachineLibrary
+- fusion:api:adsk.cam.MachineNonTCPInterpolationMode · API feature declarations / MachineNonTCPInterpolationMode
+- fusion:api:adsk.cam.MachinePart · API feature declarations / MachinePart
+- fusion:api:adsk.cam.MachinePartInput · API feature declarations / MachinePartInput
+- fusion:api:adsk.cam.MachinePartTypes · API feature declarations / MachinePartTypes
+- fusion:api:adsk.cam.MachineParts · API feature declarations / MachineParts
+- fusion:api:adsk.cam.MachineQuery · API feature declarations / MachineQuery
+- fusion:api:adsk.cam.MachineResetOptions · API feature declarations / MachineResetOptions
+- fusion:api:adsk.cam.MachineSpindle · API feature declarations / MachineSpindle
+- fusion:api:adsk.cam.MachineSpindleInput · API feature declarations / MachineSpindleInput
+- fusion:api:adsk.cam.MachineTCPInterpolationMode · API feature declarations / MachineTCPInterpolationMode
+- fusion:api:adsk.cam.MachineTemplate · API feature declarations / MachineTemplate
+- fusion:api:adsk.cam.MachineToolStation · API feature declarations / MachineToolStation
+- fusion:api:adsk.cam.MachineToolStationInput · API feature declarations / MachineToolStationInput
+- fusion:api:adsk.cam.MachiningMode · API feature declarations / MachiningMode
+- fusion:api:adsk.cam.MachiningPlan · API feature declarations / MachiningPlan
+- fusion:api:adsk.cam.MachiningPlanFeature · API feature declarations / MachiningPlanFeature
+- fusion:api:adsk.cam.MachiningPlanFeatureTypes · API feature declarations / MachiningPlanFeatureTypes
+- fusion:api:adsk.cam.MachiningPlanFeatures · API feature declarations / MachiningPlanFeatures
+- fusion:api:adsk.cam.MachiningPlanGenerationMethod · API feature declarations / MachiningPlanGenerationMethod
+- fusion:api:adsk.cam.MachiningPlanHoleGroupFeature · API feature declarations / MachiningPlanHoleGroupFeature
+- fusion:api:adsk.cam.MachiningPlanInputs · API feature declarations / MachiningPlanInputs
+- fusion:api:adsk.cam.MachiningPlanPlannedToolpath · API feature declarations / MachiningPlanPlannedToolpath
+- fusion:api:adsk.cam.MachiningPlanPlannedToolpaths · API feature declarations / MachiningPlanPlannedToolpaths
+- fusion:api:adsk.cam.MachiningPlanPocketFeature · API feature declarations / MachiningPlanPocketFeature
+- fusion:api:adsk.cam.MachiningPlanProcessStep · API feature declarations / MachiningPlanProcessStep
+- fusion:api:adsk.cam.MachiningPlanProcessSteps · API feature declarations / MachiningPlanProcessSteps
+- fusion:api:adsk.cam.MachiningTime · API feature declarations / MachiningTime
+- fusion:api:adsk.cam.ManufacturingModel · API feature declarations / ManufacturingModel
+- fusion:api:adsk.cam.ManufacturingModelInput · API feature declarations / ManufacturingModelInput
+- fusion:api:adsk.cam.ManufacturingModels · API feature declarations / ManufacturingModels
+- fusion:api:adsk.cam.ModifyUtility · API feature declarations / ModifyUtility
+- fusion:api:adsk.cam.ModifyUtilityTypes · API feature declarations / ModifyUtilityTypes
+- fusion:api:adsk.cam.MultiAxisCombinationDPMFeedrateSettings · API feature declarations / MultiAxisCombinationDPMFeedrateSettings
+- fusion:api:adsk.cam.MultiAxisDPMFeedrateSettings · API feature declarations / MultiAxisDPMFeedrateSettings
+- fusion:api:adsk.cam.MultiAxisDegreesPerMinuteType · API feature declarations / MultiAxisDegreesPerMinuteType
+- fusion:api:adsk.cam.MultiAxisFeedMode · API feature declarations / MultiAxisFeedMode
+- fusion:api:adsk.cam.MultiAxisFeedrateSettings · API feature declarations / MultiAxisFeedrateSettings
+- fusion:api:adsk.cam.MultiAxisFeedrateSettingsInput · API feature declarations / MultiAxisFeedrateSettingsInput
+- fusion:api:adsk.cam.MultiAxisInverseTimeFeedrateSettings · API feature declarations / MultiAxisInverseTimeFeedrateSettings
+- fusion:api:adsk.cam.MultiAxisInverseTimeUnit · API feature declarations / MultiAxisInverseTimeUnit
+- fusion:api:adsk.cam.MultiAxisMachineElement · API feature declarations / MultiAxisMachineElement
+- fusion:api:adsk.cam.MultiAxisMachineElementInput · API feature declarations / MultiAxisMachineElementInput
+- fusion:api:adsk.cam.MultiAxisProgrammedFeedrateSettings · API feature declarations / MultiAxisProgrammedFeedrateSettings
+- fusion:api:adsk.cam.MultiAxisRetractAndReconfigureSettings · API feature declarations / MultiAxisRetractAndReconfigureSettings
+- fusion:api:adsk.cam.MultiAxisRetractPreference · API feature declarations / MultiAxisRetractPreference
+- fusion:api:adsk.cam.MultiAxisRewindPreference · API feature declarations / MultiAxisRewindPreference
+- fusion:api:adsk.cam.MultiAxisRotationTypes · API feature declarations / MultiAxisRotationTypes
+- fusion:api:adsk.cam.MultiAxisSingularityLinearizationSettings · API feature declarations / MultiAxisSingularityLinearizationSettings
+- fusion:api:adsk.cam.MultiAxisSingularityLinearizeMethod · API feature declarations / MultiAxisSingularityLinearizeMethod
+- fusion:api:adsk.cam.MultiAxisSingularitySettings · API feature declarations / MultiAxisSingularitySettings
+- fusion:api:adsk.cam.NCProgram · API feature declarations / NCProgram
+- fusion:api:adsk.cam.NCProgramInput · API feature declarations / NCProgramInput
+- fusion:api:adsk.cam.NCProgramPostProcessOptions · API feature declarations / NCProgramPostProcessOptions
+- fusion:api:adsk.cam.NCPrograms · API feature declarations / NCPrograms
+- fusion:api:adsk.cam.NoteIconColors · API feature declarations / NoteIconColors
+- fusion:api:adsk.cam.Operation · API feature declarations / Operation
+- fusion:api:adsk.cam.OperationBase · API feature declarations / OperationBase
+- fusion:api:adsk.cam.OperationInput · API feature declarations / OperationInput
+- fusion:api:adsk.cam.OperationStates · API feature declarations / OperationStates
+- fusion:api:adsk.cam.OperationStrategy · API feature declarations / OperationStrategy
+- fusion:api:adsk.cam.OperationTypes · API feature declarations / OperationTypes
+- fusion:api:adsk.cam.Operations · API feature declarations / Operations
+- fusion:api:adsk.cam.OptimizedOrientationResult · API feature declarations / OptimizedOrientationResult
+- fusion:api:adsk.cam.OptimizedOrientationResults · API feature declarations / OptimizedOrientationResults
+- fusion:api:adsk.cam.PRMExportOptions · API feature declarations / PRMExportOptions
+- fusion:api:adsk.cam.ParameterValue · API feature declarations / ParameterValue
+- fusion:api:adsk.cam.PlannedOperationTypes · API feature declarations / PlannedOperationTypes
+- fusion:api:adsk.cam.PocketRecognitionSelection · API feature declarations / PocketRecognitionSelection
+- fusion:api:adsk.cam.PocketSelection · API feature declarations / PocketSelection
+- fusion:api:adsk.cam.PostCapabilities · API feature declarations / PostCapabilities
+- fusion:api:adsk.cam.PostConfiguration · API feature declarations / PostConfiguration
+- fusion:api:adsk.cam.PostConfigurationQuery · API feature declarations / PostConfigurationQuery
+- fusion:api:adsk.cam.PostLibrary · API feature declarations / PostLibrary
+- fusion:api:adsk.cam.PostOutputUnitOptions · API feature declarations / PostOutputUnitOptions
+- fusion:api:adsk.cam.PostProcessExecutionBehaviors · API feature declarations / PostProcessExecutionBehaviors
+- fusion:api:adsk.cam.PostProcessingMachineElement · API feature declarations / PostProcessingMachineElement
+- fusion:api:adsk.cam.PowerMillImportedToolLibrary · API feature declarations / PowerMillImportedToolLibrary
+- fusion:api:adsk.cam.PrintSetting · API feature declarations / PrintSetting
+- fusion:api:adsk.cam.PrintSettingItem · API feature declarations / PrintSettingItem
+- fusion:api:adsk.cam.PrintSettingItemTypes · API feature declarations / PrintSettingItemTypes
+- fusion:api:adsk.cam.PrintSettingLibrary · API feature declarations / PrintSettingLibrary
+- fusion:api:adsk.cam.PrintSettingQuery · API feature declarations / PrintSettingQuery
+- fusion:api:adsk.cam.ProcessPlanStepTypes · API feature declarations / ProcessPlanStepTypes
+- fusion:api:adsk.cam.RecognizedHole · API feature declarations / RecognizedHole
+- fusion:api:adsk.cam.RecognizedHoleGroup · API feature declarations / RecognizedHoleGroup
+- fusion:api:adsk.cam.RecognizedHoleGroups · API feature declarations / RecognizedHoleGroups
+- fusion:api:adsk.cam.RecognizedHoleSegment · API feature declarations / RecognizedHoleSegment
+- fusion:api:adsk.cam.RecognizedHoles · API feature declarations / RecognizedHoles
+- fusion:api:adsk.cam.RecognizedHolesInput · API feature declarations / RecognizedHolesInput
+- fusion:api:adsk.cam.RecognizedPocket · API feature declarations / RecognizedPocket
+- fusion:api:adsk.cam.RecognizedPocketBottomType · API feature declarations / RecognizedPocketBottomType
+- fusion:api:adsk.cam.RecognizedPocketInput · API feature declarations / RecognizedPocketInput
+- fusion:api:adsk.cam.RecognizedPockets · API feature declarations / RecognizedPockets
+- fusion:api:adsk.cam.RotaryMachineAxis · API feature declarations / RotaryMachineAxis
+- fusion:api:adsk.cam.RotaryMachineAxisConfiguration · API feature declarations / RotaryMachineAxisConfiguration
+- fusion:api:adsk.cam.RotaryMachineAxisInput · API feature declarations / RotaryMachineAxisInput
+- fusion:api:adsk.cam.ScratchPolygonSelection · API feature declarations / ScratchPolygonSelection
+- fusion:api:adsk.cam.ScratchPolygonSelections · API feature declarations / ScratchPolygonSelections
+- fusion:api:adsk.cam.Setup · API feature declarations / Setup
+- fusion:api:adsk.cam.SetupChangeEvent · API feature declarations / SetupChangeEvent
+- fusion:api:adsk.cam.SetupChangeEventArgs · API feature declarations / SetupChangeEventArgs
+- fusion:api:adsk.cam.SetupChangeEventHandler · API feature declarations / SetupChangeEventHandler
+- fusion:api:adsk.cam.SetupChangeEventType · API feature declarations / SetupChangeEventType
+- fusion:api:adsk.cam.SetupEvent · API feature declarations / SetupEvent
+- fusion:api:adsk.cam.SetupEventArgs · API feature declarations / SetupEventArgs
+- fusion:api:adsk.cam.SetupEventHandler · API feature declarations / SetupEventHandler
+- fusion:api:adsk.cam.SetupInput · API feature declarations / SetupInput
+- fusion:api:adsk.cam.SetupSheetFormats · API feature declarations / SetupSheetFormats
+- fusion:api:adsk.cam.SetupStockModes · API feature declarations / SetupStockModes
+- fusion:api:adsk.cam.SetupVisibilityManager · API feature declarations / SetupVisibilityManager
+- fusion:api:adsk.cam.Setups · API feature declarations / Setups
+- fusion:api:adsk.cam.SideTypes · API feature declarations / SideTypes
+- fusion:api:adsk.cam.SilhouetteSelection · API feature declarations / SilhouetteSelection
+- fusion:api:adsk.cam.SketchSelection · API feature declarations / SketchSelection
+- fusion:api:adsk.cam.SplitSupportTypes · API feature declarations / SplitSupportTypes
+- fusion:api:adsk.cam.StockMaterial · API feature declarations / StockMaterial
+- fusion:api:adsk.cam.StockMaterialLibrary · API feature declarations / StockMaterialLibrary
+- fusion:api:adsk.cam.StringParameterValue · API feature declarations / StringParameterValue
+- fusion:api:adsk.cam.Tool · API feature declarations / Tool
+- fusion:api:adsk.cam.ToolBlock · API feature declarations / ToolBlock
+- fusion:api:adsk.cam.ToolJointType · API feature declarations / ToolJointType
+- fusion:api:adsk.cam.ToolLibraries · API feature declarations / ToolLibraries
+- fusion:api:adsk.cam.ToolLibrary · API feature declarations / ToolLibrary
+- fusion:api:adsk.cam.ToolPreset · API feature declarations / ToolPreset
+- fusion:api:adsk.cam.ToolPresets · API feature declarations / ToolPresets
+- fusion:api:adsk.cam.ToolQuery · API feature declarations / ToolQuery
+- fusion:api:adsk.cam.ToolQueryResult · API feature declarations / ToolQueryResult
+- fusion:api:adsk.cam.ToolingCapabilitiesMachineElement · API feature declarations / ToolingCapabilitiesMachineElement
+- fusion:api:adsk.cam.ToolingCapabilitiesMachineElementInput · API feature declarations / ToolingCapabilitiesMachineElementInput
+- fusion:api:adsk.cam.TurningTool · API feature declarations / TurningTool
+- fusion:api:adsk.core.APIPreferences · API feature declarations / APIPreferences
+- fusion:api:adsk.core.ActiveSelectionEvent · API feature declarations / ActiveSelectionEvent
+- fusion:api:adsk.core.ActiveSelectionEventArgs · API feature declarations / ActiveSelectionEventArgs
+- fusion:api:adsk.core.ActiveSelectionEventHandler · API feature declarations / ActiveSelectionEventHandler
+- fusion:api:adsk.core.AngleValueCommandInput · API feature declarations / AngleValueCommandInput
+- fusion:api:adsk.core.AppearanceSourceTypes · API feature declarations / AppearanceSourceTypes
+- fusion:api:adsk.core.AppearanceSurfaceTypes · API feature declarations / AppearanceSurfaceTypes
+- fusion:api:adsk.core.AppearanceTexture · API feature declarations / AppearanceTexture
+- fusion:api:adsk.core.AppearanceTextureProperty · API feature declarations / AppearanceTextureProperty
+- fusion:api:adsk.core.Appearances · API feature declarations / Appearances
+- fusion:api:adsk.core.Application · API feature declarations / Application
+- fusion:api:adsk.core.ApplicationCommandEvent · API feature declarations / ApplicationCommandEvent
+- fusion:api:adsk.core.ApplicationCommandEventArgs · API feature declarations / ApplicationCommandEventArgs
+- fusion:api:adsk.core.ApplicationCommandEventHandler · API feature declarations / ApplicationCommandEventHandler
+- fusion:api:adsk.core.ApplicationEvent · API feature declarations / ApplicationEvent
+- fusion:api:adsk.core.ApplicationEventArgs · API feature declarations / ApplicationEventArgs
+- fusion:api:adsk.core.ApplicationEventHandler · API feature declarations / ApplicationEventHandler
+- fusion:api:adsk.core.ApplicationFolders · API feature declarations / ApplicationFolders
+- fusion:api:adsk.core.Arc2D · API feature declarations / Arc2D
+- fusion:api:adsk.core.Arc3D · API feature declarations / Arc3D
+- fusion:api:adsk.core.Attribute · API feature declarations / Attribute
+- fusion:api:adsk.core.Attributes · API feature declarations / Attributes
+- fusion:api:adsk.core.Base · API feature declarations / Base
+- fusion:api:adsk.core.BoolValueCommandInput · API feature declarations / BoolValueCommandInput
+- fusion:api:adsk.core.BooleanOptions · API feature declarations / BooleanOptions
+- fusion:api:adsk.core.BooleanProperty · API feature declarations / BooleanProperty
+- fusion:api:adsk.core.BoundingBox2D · API feature declarations / BoundingBox2D
+- fusion:api:adsk.core.BoundingBox3D · API feature declarations / BoundingBox3D
+- fusion:api:adsk.core.BrowserCommandInput · API feature declarations / BrowserCommandInput
+- fusion:api:adsk.core.ButtonControlDefinition · API feature declarations / ButtonControlDefinition
+- fusion:api:adsk.core.ButtonRowCommandInput · API feature declarations / ButtonRowCommandInput
+- fusion:api:adsk.core.Camera · API feature declarations / Camera
+- fusion:api:adsk.core.CameraEvent · API feature declarations / CameraEvent
+- fusion:api:adsk.core.CameraEventArgs · API feature declarations / CameraEventArgs
+- fusion:api:adsk.core.CameraEventHandler · API feature declarations / CameraEventHandler
+- fusion:api:adsk.core.CameraTypes · API feature declarations / CameraTypes
+- fusion:api:adsk.core.CanvasEffects · API feature declarations / CanvasEffects
+- fusion:api:adsk.core.CheckBoxControlDefinition · API feature declarations / CheckBoxControlDefinition
+- fusion:api:adsk.core.ChoiceProperty · API feature declarations / ChoiceProperty
+- fusion:api:adsk.core.Circle2D · API feature declarations / Circle2D
+- fusion:api:adsk.core.Circle3D · API feature declarations / Circle3D
+- fusion:api:adsk.core.CloseError · API feature declarations / CloseError
+- fusion:api:adsk.core.CloudFileDialog · API feature declarations / CloudFileDialog
+- fusion:api:adsk.core.CloudFolderDialog · API feature declarations / CloudFolderDialog
+- fusion:api:adsk.core.Color · API feature declarations / Color
+- fusion:api:adsk.core.ColorProperty · API feature declarations / ColorProperty
+- fusion:api:adsk.core.Command · API feature declarations / Command
+- fusion:api:adsk.core.CommandControl · API feature declarations / CommandControl
+- fusion:api:adsk.core.CommandCreatedEvent · API feature declarations / CommandCreatedEvent
+- fusion:api:adsk.core.CommandCreatedEventArgs · API feature declarations / CommandCreatedEventArgs
+- fusion:api:adsk.core.CommandCreatedEventHandler · API feature declarations / CommandCreatedEventHandler
+- fusion:api:adsk.core.CommandDefinition · API feature declarations / CommandDefinition
+- fusion:api:adsk.core.CommandDefinitions · API feature declarations / CommandDefinitions
+- fusion:api:adsk.core.CommandEvent · API feature declarations / CommandEvent
+- fusion:api:adsk.core.CommandEventArgs · API feature declarations / CommandEventArgs
+- fusion:api:adsk.core.CommandEventHandler · API feature declarations / CommandEventHandler
+- fusion:api:adsk.core.CommandInput · API feature declarations / CommandInput
+- fusion:api:adsk.core.CommandInputs · API feature declarations / CommandInputs
+- fusion:api:adsk.core.CommandTerminationReason · API feature declarations / CommandTerminationReason
+- fusion:api:adsk.core.CompatibilityPreferences · API feature declarations / CompatibilityPreferences
+- fusion:api:adsk.core.Cone · API feature declarations / Cone
+- fusion:api:adsk.core.ControlDefinition · API feature declarations / ControlDefinition
+- fusion:api:adsk.core.CopyDesignFileInput · API feature declarations / CopyDesignFileInput
+- fusion:api:adsk.core.CopyFileInput · API feature declarations / CopyFileInput
+- fusion:api:adsk.core.Curve2D · API feature declarations / Curve2D
+- fusion:api:adsk.core.Curve2DTypes · API feature declarations / Curve2DTypes
+- fusion:api:adsk.core.Curve3D · API feature declarations / Curve3D
+- fusion:api:adsk.core.Curve3DPath · API feature declarations / Curve3DPath
+- fusion:api:adsk.core.Curve3DTypes · API feature declarations / Curve3DTypes
+- fusion:api:adsk.core.CurveEvaluator2D · API feature declarations / CurveEvaluator2D
+- fusion:api:adsk.core.CurveEvaluator3D · API feature declarations / CurveEvaluator3D
+- fusion:api:adsk.core.CustomEvent · API feature declarations / CustomEvent
+- fusion:api:adsk.core.CustomEventArgs · API feature declarations / CustomEventArgs
+- fusion:api:adsk.core.CustomEventHandler · API feature declarations / CustomEventHandler
+- fusion:api:adsk.core.Cylinder · API feature declarations / Cylinder
+- fusion:api:adsk.core.DXF2DImportOptions · API feature declarations / DXF2DImportOptions
+- fusion:api:adsk.core.Data · API feature declarations / Data
+- fusion:api:adsk.core.DataComponent · API feature declarations / DataComponent
+- fusion:api:adsk.core.DataEvent · API feature declarations / DataEvent
+- fusion:api:adsk.core.DataEventArgs · API feature declarations / DataEventArgs
+- fusion:api:adsk.core.DataEventHandler · API feature declarations / DataEventHandler
+- fusion:api:adsk.core.DataFile · API feature declarations / DataFile
+- fusion:api:adsk.core.DataFileFuture · API feature declarations / DataFileFuture
+- fusion:api:adsk.core.DataFiles · API feature declarations / DataFiles
+- fusion:api:adsk.core.DataFolder · API feature declarations / DataFolder
+- fusion:api:adsk.core.DataFolders · API feature declarations / DataFolders
+- fusion:api:adsk.core.DataHub · API feature declarations / DataHub
+- fusion:api:adsk.core.DataHubs · API feature declarations / DataHubs
+- fusion:api:adsk.core.DataObject · API feature declarations / DataObject
+- fusion:api:adsk.core.DataObjectFuture · API feature declarations / DataObjectFuture
+- fusion:api:adsk.core.DataProject · API feature declarations / DataProject
+- fusion:api:adsk.core.DataProjects · API feature declarations / DataProjects
+- fusion:api:adsk.core.DefaultModelingOrientations · API feature declarations / DefaultModelingOrientations
+- fusion:api:adsk.core.DefaultOrbits · API feature declarations / DefaultOrbits
+- fusion:api:adsk.core.DefaultUnitsPreferences · API feature declarations / DefaultUnitsPreferences
+- fusion:api:adsk.core.DefaultUnitsPreferencesCollection · API feature declarations / DefaultUnitsPreferencesCollection
+- fusion:api:adsk.core.DegradedSelectionDisplayStyles · API feature declarations / DegradedSelectionDisplayStyles
+- fusion:api:adsk.core.DegreeDisplayFormats · API feature declarations / DegreeDisplayFormats
+- fusion:api:adsk.core.DialogResults · API feature declarations / DialogResults
+- fusion:api:adsk.core.DirectionCommandInput · API feature declarations / DirectionCommandInput
+- fusion:api:adsk.core.DistanceValueCommandInput · API feature declarations / DistanceValueCommandInput
+- fusion:api:adsk.core.Document · API feature declarations / Document
+- fusion:api:adsk.core.DocumentEvent · API feature declarations / DocumentEvent
+- fusion:api:adsk.core.DocumentEventArgs · API feature declarations / DocumentEventArgs
+- fusion:api:adsk.core.DocumentEventHandler · API feature declarations / DocumentEventHandler
+- fusion:api:adsk.core.DocumentReference · API feature declarations / DocumentReference
+- fusion:api:adsk.core.DocumentReferences · API feature declarations / DocumentReferences
+- fusion:api:adsk.core.DocumentTypes · API type declarations / DocumentTypes
+- fusion:api:adsk.core.Documents · API type declarations / Documents
+- fusion:api:adsk.core.DropDownCommandInput · API type declarations / DropDownCommandInput
+- fusion:api:adsk.core.DropDownControl · API type declarations / DropDownControl
+- fusion:api:adsk.core.DropDownStyles · API type declarations / DropDownStyles
+- fusion:api:adsk.core.Ellipse2D · API type declarations / Ellipse2D
+- fusion:api:adsk.core.Ellipse3D · API type declarations / Ellipse3D
+- fusion:api:adsk.core.EllipticalArc2D · API type declarations / EllipticalArc2D
+- fusion:api:adsk.core.EllipticalArc3D · API type declarations / EllipticalArc3D
+- fusion:api:adsk.core.EllipticalCone · API type declarations / EllipticalCone
+- fusion:api:adsk.core.EllipticalCylinder · API type declarations / EllipticalCylinder
+- fusion:api:adsk.core.Event · API type declarations / Event
+- fusion:api:adsk.core.EventArgs · API type declarations / EventArgs
+- fusion:api:adsk.core.EventHandler · API type declarations / EventHandler
+- fusion:api:adsk.core.FavoriteAppearances · API type declarations / FavoriteAppearances
+- fusion:api:adsk.core.FavoriteMaterials · API type declarations / FavoriteMaterials
+- fusion:api:adsk.core.FileDialog · API type declarations / FileDialog
+- fusion:api:adsk.core.FileOpenContext · API type declarations / FileOpenContext
+- fusion:api:adsk.core.FilenameProperty · API type declarations / FilenameProperty
+- fusion:api:adsk.core.FloatProperty · API type declarations / FloatProperty
+- fusion:api:adsk.core.FloatSliderCommandInput · API type declarations / FloatSliderCommandInput
+- fusion:api:adsk.core.FloatSpinnerCommandInput · API type declarations / FloatSpinnerCommandInput
+- fusion:api:adsk.core.FolderDialog · API type declarations / FolderDialog
+- fusion:api:adsk.core.FootAndInchDisplayFormats · API type declarations / FootAndInchDisplayFormats
+- fusion:api:adsk.core.FusionArchiveImportOptions · API type declarations / FusionArchiveImportOptions
+- fusion:api:adsk.core.Future · API type declarations / Future
+- fusion:api:adsk.core.FutureStates · API type declarations / FutureStates
+- fusion:api:adsk.core.GeneralPreferences · API type declarations / GeneralPreferences
+- fusion:api:adsk.core.GenericErrors · API type declarations / GenericErrors
+- fusion:api:adsk.core.GraphicsDrivers · API type declarations / GraphicsDrivers
+- fusion:api:adsk.core.GraphicsPreferences · API type declarations / GraphicsPreferences
+- fusion:api:adsk.core.GraphicsPresets · API type declarations / GraphicsPresets
+- fusion:api:adsk.core.GridPreferences · API type declarations / GridPreferences
+- fusion:api:adsk.core.GroupCommandInput · API type declarations / GroupCommandInput
+- fusion:api:adsk.core.HTMLEvent · API type declarations / HTMLEvent
+- fusion:api:adsk.core.HTMLEventArgs · API type declarations / HTMLEventArgs
+- fusion:api:adsk.core.HTMLEventHandler · API type declarations / HTMLEventHandler
+- fusion:api:adsk.core.HorizontalAlignments · API type declarations / HorizontalAlignments
+- fusion:api:adsk.core.HttpEvent · API type declarations / HttpEvent
+- fusion:api:adsk.core.HttpEventArgs · API type declarations / HttpEventArgs
+- fusion:api:adsk.core.HttpEventHandler · API type declarations / HttpEventHandler
+- fusion:api:adsk.core.HttpMethods · API type declarations / HttpMethods
+- fusion:api:adsk.core.HttpRequest · API type declarations / HttpRequest
+- fusion:api:adsk.core.HttpResponse · API type declarations / HttpResponse
+- fusion:api:adsk.core.HubTypes · API type declarations / HubTypes
+- fusion:api:adsk.core.IGESImportOptions · API type declarations / IGESImportOptions
+- fusion:api:adsk.core.ImageCommandInput · API type declarations / ImageCommandInput
+- fusion:api:adsk.core.ImportManager · API type declarations / ImportManager
+- fusion:api:adsk.core.ImportOptions · API type declarations / ImportOptions
+- fusion:api:adsk.core.InfiniteLine3D · API type declarations / InfiniteLine3D
+- fusion:api:adsk.core.InputChangedEvent · API type declarations / InputChangedEvent
+- fusion:api:adsk.core.InputChangedEventArgs · API type declarations / InputChangedEventArgs
+- fusion:api:adsk.core.InputChangedEventHandler · API type declarations / InputChangedEventHandler
+- fusion:api:adsk.core.IntegerProperty · API type declarations / IntegerProperty
+- fusion:api:adsk.core.IntegerSliderCommandInput · API type declarations / IntegerSliderCommandInput
+- fusion:api:adsk.core.IntegerSpinnerCommandInput · API type declarations / IntegerSpinnerCommandInput
+- fusion:api:adsk.core.Job · API type declarations / Job
+- fusion:api:adsk.core.JobStatus · API type declarations / JobStatus
+- fusion:api:adsk.core.KeyCodes · API type declarations / KeyCodes
+- fusion:api:adsk.core.KeyboardEvent · API type declarations / KeyboardEvent
+- fusion:api:adsk.core.KeyboardEventArgs · API type declarations / KeyboardEventArgs
+- fusion:api:adsk.core.KeyboardEventHandler · API type declarations / KeyboardEventHandler
+- fusion:api:adsk.core.KeyboardModifiers · API type declarations / KeyboardModifiers
+- fusion:api:adsk.core.LightingEnvironments · API type declarations / LightingEnvironments
+- fusion:api:adsk.core.Line2D · API type declarations / Line2D
+- fusion:api:adsk.core.Line3D · API type declarations / Line3D
+- fusion:api:adsk.core.LinearMarkingMenu · API type declarations / LinearMarkingMenu
+- fusion:api:adsk.core.ListControlDefinition · API type declarations / ListControlDefinition
+- fusion:api:adsk.core.ListControlDisplayTypes · API type declarations / ListControlDisplayTypes
+- fusion:api:adsk.core.ListItem · API type declarations / ListItem
+- fusion:api:adsk.core.ListItems · API type declarations / ListItems
+- fusion:api:adsk.core.LogLevels · API type declarations / LogLevels
+- fusion:api:adsk.core.LogTypes · API type declarations / LogTypes
+- fusion:api:adsk.core.MFGDMDataEvent · API type declarations / MFGDMDataEvent
+- fusion:api:adsk.core.MFGDMDataEventArgs · API type declarations / MFGDMDataEventArgs
+- fusion:api:adsk.core.MFGDMDataEventHandler · API type declarations / MFGDMDataEventHandler
+- fusion:api:adsk.core.MarkingMenuEvent · API type declarations / MarkingMenuEvent
+- fusion:api:adsk.core.MarkingMenuEventArgs · API type declarations / MarkingMenuEventArgs
+- fusion:api:adsk.core.MarkingMenuEventHandler · API type declarations / MarkingMenuEventHandler
+- fusion:api:adsk.core.Material · API type declarations / Material
+- fusion:api:adsk.core.MaterialDisplayUnits · API type declarations / MaterialDisplayUnits
+- fusion:api:adsk.core.MaterialLibraries · API type declarations / MaterialLibraries
+- fusion:api:adsk.core.MaterialLibrary · API type declarations / MaterialLibrary
+- fusion:api:adsk.core.MaterialPreferences · API type declarations / MaterialPreferences
+- fusion:api:adsk.core.Materials · API type declarations / Materials
+- fusion:api:adsk.core.Matrix2D · API type declarations / Matrix2D
+- fusion:api:adsk.core.Matrix3D · API type declarations / Matrix3D
+- fusion:api:adsk.core.MeasureManager · API type declarations / MeasureManager
+- fusion:api:adsk.core.MeasureResults · API type declarations / MeasureResults
+- fusion:api:adsk.core.MessageBoxButtonTypes · API type declarations / MessageBoxButtonTypes
+- fusion:api:adsk.core.MessageBoxIconTypes · API type declarations / MessageBoxIconTypes
+- fusion:api:adsk.core.Milestone · API type declarations / Milestone
+- fusion:api:adsk.core.Milestones · API type declarations / Milestones
+- fusion:api:adsk.core.MouseButtons · API type declarations / MouseButtons
+- fusion:api:adsk.core.MouseEvent · API type declarations / MouseEvent
+- fusion:api:adsk.core.MouseEventArgs · API type declarations / MouseEventArgs
+- fusion:api:adsk.core.MouseEventHandler · API type declarations / MouseEventHandler
+- fusion:api:adsk.core.NamedValues · API type declarations / NamedValues
+- fusion:api:adsk.core.NamedView · API type declarations / NamedView
+- fusion:api:adsk.core.NamedViews · API type declarations / NamedViews
+- fusion:api:adsk.core.NavigationEvent · API type declarations / NavigationEvent
+- fusion:api:adsk.core.NavigationEventArgs · API type declarations / NavigationEventArgs
+- fusion:api:adsk.core.NavigationEventHandler · API type declarations / NavigationEventHandler
+- fusion:api:adsk.core.NetworkPreferences · API type declarations / NetworkPreferences
+- fusion:api:adsk.core.NetworkProxySettings · API type declarations / NetworkProxySettings
+- fusion:api:adsk.core.NurbsCurve2D · API type declarations / NurbsCurve2D
+- fusion:api:adsk.core.NurbsCurve3D · API type declarations / NurbsCurve3D
+- fusion:api:adsk.core.NurbsSurface · API type declarations / NurbsSurface
+- fusion:api:adsk.core.NurbsSurfaceProperties · API type declarations / NurbsSurfaceProperties
+- fusion:api:adsk.core.ObjectCollection · API type declarations / ObjectCollection
+- fusion:api:adsk.core.OpenDocumentError · API type declarations / OpenDocumentError
+- fusion:api:adsk.core.OperatingSystems · API type declarations / OperatingSystems
+- fusion:api:adsk.core.OrientedBoundingBox3D · API feature declarations / OrientedBoundingBox3D
+- fusion:api:adsk.core.Palette · API type declarations / Palette
+- fusion:api:adsk.core.PaletteDockingOptions · API type declarations / PaletteDockingOptions
+- fusion:api:adsk.core.PaletteDockingStates · API type declarations / PaletteDockingStates
+- fusion:api:adsk.core.PaletteSnapOptions · API feature declarations / PaletteSnapOptions
+- fusion:api:adsk.core.Palettes · API feature declarations / Palettes
+- fusion:api:adsk.core.PanZoomOrbitShortcuts · API feature declarations / PanZoomOrbitShortcuts
+- fusion:api:adsk.core.PersonalUseLimits · API feature declarations / PersonalUseLimits
+- fusion:api:adsk.core.Plane · API feature declarations / Plane
+- fusion:api:adsk.core.Point2D · API feature declarations / Point2D
+- fusion:api:adsk.core.Point3D · API feature declarations / Point3D
+- fusion:api:adsk.core.Polyline2D · API feature declarations / Polyline2D
+- fusion:api:adsk.core.Polyline3D · API feature declarations / Polyline3D
+- fusion:api:adsk.core.Preferences · API feature declarations / Preferences
+- fusion:api:adsk.core.Product · API feature declarations / Product
+- fusion:api:adsk.core.ProductPreferences · API feature declarations / ProductPreferences
+- fusion:api:adsk.core.ProductPreferencesCollection · API feature declarations / ProductPreferencesCollection
+- fusion:api:adsk.core.ProductUsageData · API feature declarations / ProductUsageData
+- fusion:api:adsk.core.Products · API feature declarations / Products
+- fusion:api:adsk.core.ProgrammingLanguages · API feature declarations / ProgrammingLanguages
+- fusion:api:adsk.core.ProgressBar · API feature declarations / ProgressBar
+- fusion:api:adsk.core.ProgressDialog · API feature declarations / ProgressDialog
+- fusion:api:adsk.core.ProjectedTextureMapControl · API feature declarations / ProjectedTextureMapControl
+- fusion:api:adsk.core.ProjectedTextureMapTypes · API feature declarations / ProjectedTextureMapTypes
+- fusion:api:adsk.core.Properties · API feature declarations / Properties
+- fusion:api:adsk.core.Property · API feature declarations / Property
+- fusion:api:adsk.core.PropertyGroup · API feature declarations / PropertyGroup
+- fusion:api:adsk.core.PropertyGroups · API feature declarations / PropertyGroups
+- fusion:api:adsk.core.RadialMarkingMenu · API feature declarations / RadialMarkingMenu
+- fusion:api:adsk.core.RadioButtonGroupCommandInput · API feature declarations / RadioButtonGroupCommandInput
+- fusion:api:adsk.core.SATImportOptions · API feature declarations / SATImportOptions
+- fusion:api:adsk.core.SMTImportOptions · API feature declarations / SMTImportOptions
+- fusion:api:adsk.core.STEPImportOptions · API feature declarations / STEPImportOptions
+- fusion:api:adsk.core.SVGImportOptions · API feature declarations / SVGImportOptions
+- fusion:api:adsk.core.SaveImageFileOptions · API feature declarations / SaveImageFileOptions
+- fusion:api:adsk.core.SaveLocalErrors · API feature declarations / SaveLocalErrors
+- fusion:api:adsk.core.Script · API feature declarations / Script
+- fusion:api:adsk.core.ScriptInput · API feature declarations / ScriptInput
+- fusion:api:adsk.core.ScriptSourceLocations · API feature declarations / ScriptSourceLocations
+- fusion:api:adsk.core.Scripts · API feature declarations / Scripts
+- fusion:api:adsk.core.Selection · API feature declarations / Selection
+- fusion:api:adsk.core.SelectionCommandInput · API feature declarations / SelectionCommandInput
+- fusion:api:adsk.core.SelectionDisplayStyles · API feature declarations / SelectionDisplayStyles
+- fusion:api:adsk.core.SelectionEvent · API feature declarations / SelectionEvent
+- fusion:api:adsk.core.SelectionEventArgs · API feature declarations / SelectionEventArgs
+- fusion:api:adsk.core.SelectionEventHandler · API feature declarations / SelectionEventHandler
+- fusion:api:adsk.core.SelectionFilterSettings · API feature declarations / SelectionFilterSettings
+- fusion:api:adsk.core.SelectionFilters · API feature declarations / SelectionFilters
+- fusion:api:adsk.core.SelectionSet · API feature declarations / SelectionSet
+- fusion:api:adsk.core.SelectionSets · API feature declarations / SelectionSets
+- fusion:api:adsk.core.Selections · API feature declarations / Selections
+- fusion:api:adsk.core.SeparatorCommandInput · API feature declarations / SeparatorCommandInput
+- fusion:api:adsk.core.SeparatorControl · API feature declarations / SeparatorControl
+- fusion:api:adsk.core.SharedLink · API feature declarations / SharedLink
+- fusion:api:adsk.core.SliderCommandInput · API feature declarations / SliderCommandInput
+- fusion:api:adsk.core.Sphere · API feature declarations / Sphere
+- fusion:api:adsk.core.SplitButtonControl · API feature declarations / SplitButtonControl
+- fusion:api:adsk.core.Status · API feature declarations / Status
+- fusion:api:adsk.core.StatusMessage · API feature declarations / StatusMessage
+- fusion:api:adsk.core.StatusMessageTypes · API feature declarations / StatusMessageTypes
+- fusion:api:adsk.core.StatusMessages · API feature declarations / StatusMessages
+- fusion:api:adsk.core.StringProperty · API feature declarations / StringProperty
+- fusion:api:adsk.core.StringValueCommandInput · API feature declarations / StringValueCommandInput
+- fusion:api:adsk.core.Surface · API feature declarations / Surface
+- fusion:api:adsk.core.SurfaceEvaluator · API feature declarations / SurfaceEvaluator
+- fusion:api:adsk.core.SurfaceTypes · API feature declarations / SurfaceTypes
+- fusion:api:adsk.core.TabCommandInput · API feature declarations / TabCommandInput
+- fusion:api:adsk.core.TableCommandInput · API feature declarations / TableCommandInput
+- fusion:api:adsk.core.TablePresentationStyles · API feature declarations / TablePresentationStyles
+- fusion:api:adsk.core.TextBoxCommandInput · API feature declarations / TextBoxCommandInput
+- fusion:api:adsk.core.TextCommandPalette · API feature declarations / TextCommandPalette
+- fusion:api:adsk.core.TextureMapControl · API feature declarations / TextureMapControl
+- fusion:api:adsk.core.TextureMapControl3D · API feature declarations / TextureMapControl3D
+- fusion:api:adsk.core.TextureTypes · API feature declarations / TextureTypes
+- fusion:api:adsk.core.Toolbar · API feature declarations / Toolbar
+- fusion:api:adsk.core.ToolbarControl · API feature declarations / ToolbarControl
+- fusion:api:adsk.core.ToolbarControlList · API feature declarations / ToolbarControlList
+- fusion:api:adsk.core.ToolbarControls · API feature declarations / ToolbarControls
+- fusion:api:adsk.core.ToolbarPanel · API feature declarations / ToolbarPanel
+- fusion:api:adsk.core.ToolbarPanelList · API feature declarations / ToolbarPanelList
+- fusion:api:adsk.core.ToolbarPanels · API feature declarations / ToolbarPanels
+- fusion:api:adsk.core.ToolbarTab · API feature declarations / ToolbarTab
+- fusion:api:adsk.core.ToolbarTabList · API feature declarations / ToolbarTabList
+- fusion:api:adsk.core.ToolbarTabs · API feature declarations / ToolbarTabs
+- fusion:api:adsk.core.Toolbars · API feature declarations / Toolbars
+- fusion:api:adsk.core.Torus · API feature declarations / Torus
+- fusion:api:adsk.core.TransparencyDisplayEffects · API feature declarations / TransparencyDisplayEffects
+- fusion:api:adsk.core.TriadChanges · API feature declarations / TriadChanges
+- fusion:api:adsk.core.TriadCommandInput · API feature declarations / TriadCommandInput
+- fusion:api:adsk.core.URL · API feature declarations / URL
+- fusion:api:adsk.core.UnitAndValuePreferences · API feature declarations / UnitAndValuePreferences
+- fusion:api:adsk.core.UnitsManager · API feature declarations / UnitsManager
+- fusion:api:adsk.core.UploadStates · API feature declarations / UploadStates
+- fusion:api:adsk.core.User · API feature declarations / User
+- fusion:api:adsk.core.UserInterface · API feature declarations / UserInterface
+- fusion:api:adsk.core.UserInterfaceGeneralEvent · API feature declarations / UserInterfaceGeneralEvent
+- fusion:api:adsk.core.UserInterfaceGeneralEventArgs · API feature declarations / UserInterfaceGeneralEventArgs
+- fusion:api:adsk.core.UserInterfaceGeneralEventHandler · API feature declarations / UserInterfaceGeneralEventHandler
+- fusion:api:adsk.core.UserInterfaceThemes · API feature declarations / UserInterfaceThemes
+- fusion:api:adsk.core.UserLanguages · API feature declarations / UserLanguages
+- fusion:api:adsk.core.ValidateInputsEvent · API feature declarations / ValidateInputsEvent
+- fusion:api:adsk.core.ValidateInputsEventArgs · API feature declarations / ValidateInputsEventArgs
+- fusion:api:adsk.core.ValidateInputsEventHandler · API feature declarations / ValidateInputsEventHandler
+- fusion:api:adsk.core.ValueCommandInput · API feature declarations / ValueCommandInput
+- fusion:api:adsk.core.ValueInput · API feature declarations / ValueInput
+- fusion:api:adsk.core.ValueInputError · API feature declarations / ValueInputError
+- fusion:api:adsk.core.ValueTypes · API feature declarations / ValueTypes
+- fusion:api:adsk.core.Vector2D · API feature declarations / Vector2D
+- fusion:api:adsk.core.Vector3D · API feature declarations / Vector3D
+- fusion:api:adsk.core.VectorError · API feature declarations / VectorError
+- fusion:api:adsk.core.VerticalAlignments · API feature declarations / VerticalAlignments
+- fusion:api:adsk.core.ViewOrientations · API feature declarations / ViewOrientations
+- fusion:api:adsk.core.Viewport · API feature declarations / Viewport
+- fusion:api:adsk.fusion.ArrangeFeature · API feature declarations / ArrangeFeature
+- fusion:api:adsk.fusion.BaseFeature · API feature declarations / BaseFeature
+- fusion:api:adsk.fusion.BossFeature · API feature declarations / BossFeature
+- fusion:api:adsk.fusion.BoundaryFillFeature · API feature declarations / BoundaryFillFeature
+- fusion:api:adsk.fusion.BoxFeature · API feature declarations / BoxFeature
+- fusion:api:adsk.fusion.CoilFeature · API feature declarations / CoilFeature
+- fusion:api:adsk.fusion.CombineFeature · API feature declarations / CombineFeature
+- fusion:api:adsk.fusion.CopyPasteBody · API feature declarations / CopyPasteBody
+- fusion:api:adsk.fusion.CornerClosureFeature · API feature declarations / CornerClosureFeature
+- fusion:api:adsk.fusion.CosmeticBendFeature · API feature declarations / CosmeticBendFeature
+- fusion:api:adsk.fusion.CustomFeature · API feature declarations / CustomFeature
+- fusion:api:adsk.fusion.CutPasteBody · API feature declarations / CutPasteBody
+- fusion:api:adsk.fusion.CylinderFeature · API feature declarations / CylinderFeature
+- fusion:api:adsk.fusion.DeleteFaceFeature · API feature declarations / DeleteFaceFeature
+- fusion:api:adsk.fusion.DeriveFeature · API feature declarations / DeriveFeature
+- fusion:api:adsk.fusion.DraftFeature · API feature declarations / DraftFeature
+- fusion:api:adsk.fusion.EmbossFeature · API feature declarations / EmbossFeature
+- fusion:api:adsk.fusion.ExtendFeature · API type declarations / ExtendFeature
+- fusion:api:adsk.fusion.Feature · API type declarations / Feature
+- fusion:api:adsk.fusion.FilletFeature · API type declarations / FilletFeature
+- fusion:api:adsk.fusion.FlangeFeature · API type declarations / FlangeFeature
+- fusion:api:adsk.fusion.FlatPattern · API type declarations / FlatPattern
+- fusion:api:adsk.fusion.FoldFeature · API type declarations / FoldFeature
+- fusion:api:adsk.fusion.FormFeature · API type declarations / FormFeature
+- fusion:api:adsk.fusion.HemFeature · API type declarations / HemFeature
+- fusion:api:adsk.fusion.JoinByBendFeature · API type declarations / JoinByBendFeature
+- fusion:api:adsk.fusion.LoftFeature · API type declarations / LoftFeature
+- fusion:api:adsk.fusion.LoftedFlangeFeature · API type declarations / LoftedFlangeFeature
+- fusion:api:adsk.fusion.MeshCombineFaceGroupsFeature · API type declarations / MeshCombineFaceGroupsFeature
+- fusion:api:adsk.fusion.MeshCombineFeature · API type declarations / MeshCombineFeature
+- fusion:api:adsk.fusion.MeshConvertFeature · API type declarations / MeshConvertFeature
+- fusion:api:adsk.fusion.MeshFeature · API type declarations / MeshFeature
+- fusion:api:adsk.fusion.MeshGenerateFaceGroupsFeature · API type declarations / MeshGenerateFaceGroupsFeature
+- fusion:api:adsk.fusion.MeshReduceFeature · API type declarations / MeshReduceFeature
+- fusion:api:adsk.fusion.MeshRemeshFeature · API type declarations / MeshRemeshFeature
+- fusion:api:adsk.fusion.MeshRemoveFeature · API type declarations / MeshRemoveFeature
+- fusion:api:adsk.fusion.MeshRepairFeature · API type declarations / MeshRepairFeature
+- fusion:api:adsk.fusion.MeshReverseNormalFeature · API type declarations / MeshReverseNormalFeature
+- fusion:api:adsk.fusion.MeshSeparateFeature · API type declarations / MeshSeparateFeature
+- fusion:api:adsk.fusion.MeshShellFeature · API type declarations / MeshShellFeature
+- fusion:api:adsk.fusion.MeshSmoothFeature · API type declarations / MeshSmoothFeature
+- fusion:api:adsk.fusion.OffsetFeature · API type declarations / OffsetFeature
+- fusion:api:adsk.fusion.PatchFeature · API type declarations / PatchFeature
+- fusion:api:adsk.fusion.PathPatternFeature · API type declarations / PathPatternFeature
+- fusion:api:adsk.fusion.PipeFeature · API type declarations / PipeFeature
+- fusion:api:adsk.fusion.RefoldFeature · API type declarations / RefoldFeature
+- fusion:api:adsk.fusion.RemoveFeature · API type declarations / RemoveFeature
+- fusion:api:adsk.fusion.ReplaceFaceFeature · API type declarations / ReplaceFaceFeature
+- fusion:api:adsk.fusion.ReverseNormalFeature · API type declarations / ReverseNormalFeature
+- fusion:api:adsk.fusion.RibFeature · API type declarations / RibFeature
+- fusion:api:adsk.fusion.RipFeature · API type declarations / RipFeature
+- fusion:api:adsk.fusion.RuledSurfaceFeature · API type declarations / RuledSurfaceFeature
+- fusion:api:adsk.fusion.SheetMetalChamferFeature · API type declarations / SheetMetalChamferFeature
+- fusion:api:adsk.fusion.SheetMetalFilletFeature · API type declarations / SheetMetalFilletFeature
+- fusion:api:adsk.fusion.ShellFeature · API type declarations / ShellFeature
+- fusion:api:adsk.fusion.SilhouetteSplitFeature · API type declarations / SilhouetteSplitFeature
+- fusion:api:adsk.fusion.SphereFeature · API type declarations / SphereFeature
+- fusion:api:adsk.fusion.SplitBodyFeature · API type declarations / SplitBodyFeature
+- fusion:api:adsk.fusion.SplitFaceFeature · API type declarations / SplitFaceFeature
+- fusion:api:adsk.fusion.StitchFeature · API type declarations / StitchFeature
+- fusion:api:adsk.fusion.SurfaceDeleteFaceFeature · API type declarations / SurfaceDeleteFaceFeature
+- fusion:api:adsk.fusion.SweepFeature · API type declarations / SweepFeature
+- fusion:api:adsk.fusion.TessellateFeature · API type declarations / TessellateFeature
+- fusion:api:adsk.fusion.ThickenFeature · API type declarations / ThickenFeature
+- fusion:api:adsk.fusion.ThreadFeature · API type declarations / ThreadFeature
+- fusion:api:adsk.fusion.TorusFeature · API type declarations / TorusFeature
+- fusion:api:adsk.fusion.TrimFeature · API type declarations / TrimFeature
+- fusion:api:adsk.fusion.UnfoldFeature · API type declarations / UnfoldFeature
+- fusion:api:adsk.fusion.UnstitchFeature · API type declarations / UnstitchFeature
+- fusion:api:adsk.fusion.UntrimFeature · API type declarations / UntrimFeature
+- fusion:api:adsk.fusion.VolumetricCustomFeature · API type declarations / VolumetricCustomFeature
+- fusion:api:adsk.fusion.VolumetricModelFeature · API type declarations / VolumetricModelFeature
+- fusion:api:adsk.fusion.VolumetricModelToMeshFeature · API type declarations / VolumetricModelToMeshFeature
+- fusion:api:adsk.fusion.WebFeature · API type declarations / WebFeature
+
+### Complete (11)
+
+- fusion:api:adsk.core.Appearance · API feature declarations / Appearance
+- fusion:api:adsk.fusion.ChamferFeature · API feature declarations / ChamferFeature
+- fusion:api:adsk.fusion.CircularPatternFeature · API feature declarations / CircularPatternFeature
+- fusion:api:adsk.fusion.ExtrudeFeature · API type declarations / ExtrudeFeature
+- fusion:api:adsk.fusion.HoleFeature · API type declarations / HoleFeature
+- fusion:api:adsk.fusion.MirrorFeature · API type declarations / MirrorFeature
+- fusion:api:adsk.fusion.MoveFeature · API type declarations / MoveFeature
+- fusion:api:adsk.fusion.OffsetFacesFeature · API type declarations / OffsetFacesFeature
+- fusion:api:adsk.fusion.RectangularPatternFeature · API type declarations / RectangularPatternFeature
+- fusion:api:adsk.fusion.RevolveFeature · API type declarations / RevolveFeature
+- fusion:api:adsk.fusion.ScaleFeature · API type declarations / ScaleFeature
+
+### Verified (0)
+
