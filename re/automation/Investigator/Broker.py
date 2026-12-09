@@ -5,8 +5,9 @@ import subprocess
 
 
 class Broker:
-    def __init__(self, sources, evidence, native, verification):
+    def __init__(self, sources, evidence, native, verification, loader=None):
         self.sources, self.evidence, self.native, self.verification = sources, evidence, native, verification
+        self.loader = loader
 
     def execute(self, decision):
         validate(decision)
@@ -25,6 +26,8 @@ class Broker:
         if name == "stop":
             return check_public({"status": "stopped", **args})
         if name == "loader_capability":
+            if self.loader is not None:
+                return self.loader.capability()
             try:
                 result = subprocess.run(["npx.cmd" if os.name == "nt" else "npx", "--offline", "rea-agents@6.7.0", "--version"],
                                         capture_output=True, timeout=30, text=True)
@@ -34,4 +37,8 @@ class Broker:
             return {"status": "capability_unavailable", "capability": "rea_loader_analysis",
                     "cli": cli, "requested_cli_version": "6.7.0",
                     "reason": "investigator lacks a target-bound loader adapter and authenticated loader evidence; correlation cannot confirm format rules"}
+        if name == "loader_query":
+            if self.loader is None:
+                return {"status": "capability_unavailable", "capability": "bound_loader_queries"}
+            return self.loader.query(**args)
         return check_public(methods[name](**args))

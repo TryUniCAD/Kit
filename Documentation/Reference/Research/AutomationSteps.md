@@ -1,5 +1,16 @@
 # Research automation implementation steps
 
+## A08-InvestigatorLoader
+
+Owner: Codex `/root` on `codex/investigator-loader-integration`.
+Scope: connect the persistent investigator to independently authenticated, operator-bound local loader queries.
+Dependencies: PR #541's investigator and PR #542's separate local loader capability.
+Delivery: a separate integration PR, pending publication.
+Exit: source-bound host and CLI process checks, a verified real loader query and actual model-selected tool execution.
+Current-head CI and configured approval remain separate delivery requirements.
+Field tracing, decoder rules, native acceptance and portable conversion remain unestablished.
+The [change entry](../../Changes/Research/Investigator/AuthenticatedLoaderQueries.md) records configuration and measured limits.
+
 ## A08-ResearchInvestigator
 
 Owner: Codex implementation child on `codex/research-investigator`; verified publishing account Stephen316.

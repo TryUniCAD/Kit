@@ -246,3 +246,7 @@ flowchart LR
   A08-ReaderRecovery --> A08-SharedRepairWait
   A08-ResearchInvestigator["A08-ResearchInvestigator: Persistent typed tool research investigator"]
   A08-SharedRepairWait --> A08-ResearchInvestigator
+  A08-LocalLoaderEvidence["A08-LocalLoaderEvidence: Local authenticated loader capability"]
+  A08-InvestigatorLoader["A08-InvestigatorLoader: Authenticated investigator loader query integration"]
+  A08-ResearchInvestigator --> A08-InvestigatorLoader
+  A08-LocalLoaderEvidence --> A08-InvestigatorLoader

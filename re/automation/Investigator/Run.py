@@ -12,6 +12,7 @@ from Investigator.Source import Sources
 from Investigator.Storage import authorize, digest, git, now, read, record, reserve
 from Investigator.Transport import decide
 from Investigator.Verify import Verification
+from Investigator.Loader import Loader
 from Processes import process_start
 from Supervisor import lock
 
@@ -27,7 +28,7 @@ def configuration(path, root):
     spec = read(path, 1024 * 1024)
     required = {"schema", "directory", "shared_ledger", "controller_revision", "native_root", "native_revision",
                 "host", "catalogues", "authorization", "image", "model", "effort", "objective", "no_progress_limit"}
-    if set(spec) - {"host_sha256"} != required or spec["schema"] != 1 or type(spec["no_progress_limit"]) is not int or not 2 <= spec["no_progress_limit"] <= 12:
+    if set(spec) - {"host_sha256", "loader"} != required or spec["schema"] != 1 or type(spec["no_progress_limit"]) is not int or not 2 <= spec["no_progress_limit"] <= 12:
         raise ValueError("investigator configuration fields are invalid")
     if len(spec["controller_revision"]) != 40 or len(spec["native_revision"]) != 40:
         raise ValueError("full immutable source revisions are required")
@@ -41,7 +42,7 @@ def configuration(path, root):
     return spec
 
 
-def run(path, root, *, steps=None, upgrade_from=None):
+def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
     spec = configuration(path, root)
     directory = Path(spec["directory"]).resolve()
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -74,7 +75,12 @@ def run(path, root, *, steps=None, upgrade_from=None):
             previous = prior["configuration"]
             if upgrade_from != previous["controller_revision"] or len(upgrade_from) != 40:
                 raise ValueError("saved investigation configuration is immutable without its exact controller upgrade authority")
-            if {**previous, "controller_revision": spec["controller_revision"]} != spec:
+            expected = {**previous, "controller_revision": spec["controller_revision"]}
+            if admit_loader is not None:
+                if previous.get("loader") is not None or spec.get("loader") is None or admit_loader != digest(spec["loader"]):
+                    raise ValueError("loader admission requires the exact new operator binding digest")
+                expected["loader"] = spec["loader"]
+            if expected != spec:
                 raise ValueError("controller upgrades cannot change native host evidence ledger or authorization inputs")
             git(root, "merge-base", "--is-ancestor", upgrade_from, spec["controller_revision"])
             if git(root, "diff", "--name-only", upgrade_from, spec["controller_revision"], "--", "src/convert/adapters/solidworks"):
@@ -84,7 +90,7 @@ def run(path, root, *, steps=None, upgrade_from=None):
                 record(directory / "Upgrades" / (prior["configuration_sha256"] + ".Status.json"), read(state_path))
             source_relative = "SourceGenerations/" + spec["controller_revision"]
             state["upgraded_from"] = upgrade_from
-        elif upgrade_from is not None:
+        elif upgrade_from is not None or admit_loader is not None:
             raise ValueError("upgrade authority requires a changed saved controller revision")
         record(manifest_path, {"configuration_sha256": identity, "configuration": spec, "sources_relative": source_relative})
         authorize(Path(spec["shared_ledger"]), spec["authorization"])
@@ -93,7 +99,8 @@ def run(path, root, *, steps=None, upgrade_from=None):
         native = Native(Path(spec["native_root"]), directory, Path(spec["host"]) if spec["host"] else None,
                         evidence, stop, Path(spec["shared_ledger"]), spec.get("host_sha256"))
         verification = Verification(root, spec["controller_revision"], directory, sources, evidence, spec["image"], stop)
-        broker = Broker(sources, evidence, native, verification)
+        loader = Loader(spec.get("loader"), directory)
+        broker = Broker(sources, evidence, native, verification, loader)
         decisions = Path(spec["shared_ledger"]) / "Investigator" / identity
         decisions.mkdir(parents=True, mode=0o700, exist_ok=True)
         history = []
@@ -103,6 +110,7 @@ def run(path, root, *, steps=None, upgrade_from=None):
         state.update(status="running", decision_store=str(decisions))
         record(state_path, state)
         while not stop():
+            loader.check()
             folder = decisions / f"Decision{consumed + 1:06}"
             response_path, result_path = folder / "Response.json", folder / "ToolResult.json"
             if (folder / "Request.json").exists() and not response_path.exists():
@@ -119,7 +127,7 @@ def run(path, root, *, steps=None, upgrade_from=None):
                 record(state_path, state)
                 context = {"objective": spec["objective"], "overview": evidence.overview(), "recent_history": history[-12:],
                            "owned_native_captures": native.owned(),
-                           "capabilities": {"loader_analysis": "unavailable", "native_capture": spec["host"] is not None,
+                           "capabilities": {"loader_analysis": loader.capability(), "native_capture": spec["host"] is not None,
                                             "decoder_verification": "network_isolated_container"},
                            "prior_repeated_results": [{"fingerprint": key, "count": count} for key, count in repeated.items() if count > 1]}
                 try:
@@ -145,6 +153,7 @@ def run(path, root, *, steps=None, upgrade_from=None):
                     break
                 frozen(root, spec["controller_revision"])
                 frozen(Path(spec["native_root"]), spec["native_revision"])
+                    loader.check()
                 record(folder / "ToolIntent.json", {"action_sha256": digest(response["action"]), "started_at": now()})
                 state.update(status="tool_running", tool=response["action"]["tool"], updated_at=now())
                 record(state_path, state)
