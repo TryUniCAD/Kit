@@ -1050,7 +1050,7 @@
     {
       "Id": "A08b-ParallelDecoder",
       "Name": "Parallel SOLIDWORKS decoder execution by default",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "Stephen316",
       "Agent": "Codex /root 1a1d1bf4-e568-4f30-a138-b8a105e3833e",
       "Runner": "OpenAI",
@@ -1058,8 +1058,10 @@
       "Dependencies": ["A08"],
       "Source": "Documentation/Changes/Research/Supervisor/ParallelDecoderDefault.md",
       "Branch": "feat/parallel-default-decoder",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/553",
+      "Evidence": "re/automation/Acceptance/ParallelDecoderDefault/Workload.json",
       "Exit": "Distinct SDK process identifiers and overlapping actual decode intervals with unchanged neutral hashes and clean claim exit receipts; current head CI and configured approval; queue acceptance remains separate",
-      "Blocker": "Live workload evidence, remote CI and configured approval pending"
+      "Blocker": "Eight simultaneous SDK decodes verified on c39635e378e1032fdfaabdfc050915355a8b9fc5 with serial equivalent hashes and clean exits; remote suite execution, CI and configured approval pending; external code owner service has exhausted credits"
     },
     {
       "Id": "CliAutomaticWorkflow",

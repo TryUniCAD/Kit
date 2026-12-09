@@ -33,6 +33,16 @@ Its process scenario uses the installed command with no worker override and the 
 It requires distinct SDK process identifiers, overlapping decode intervals, serial-equivalent neutral hashes and clean current-claim exit receipts.
 The scenario also checks the default ceiling, parallel member reservations and absence of a shared reader.
 
-Formatting, syntax and planning verification are recorded before publication.
-The actual workload result and remote revision-bound evidence remain pending.
-No throughput improvement, vendor acceptance or conversion qualification is claimed from configuration alone.
+The installed workload ran on `c39635e378e1032fdfaabdfc050915355a8b9fc5`, with Python 3.14.6 and locked NumPy 2.4.6.
+All eight registered P03 rescans completed in eight distinct SDK processes.
+Actual SDK intervals reached eight simultaneous decodes, with a maximum pair overlap of 304,789,100 nanoseconds.
+All eight neutral hashes matched independent serial SDK reads.
+All eight controller exits were clean, without stale receipts or orphaned workers.
+The [sanitized workload receipt](../../../../re/automation/Acceptance/ParallelDecoderDefault/Workload.json) retains intervals, source hashes and implementation hashes.
+The command omitted `--workers` and explicitly used `--reserved-memory-mib 0`.
+The registered scope completed; unselected catalogue coverage kept the programme incomplete.
+
+An earlier capture-only interpreter lacked NumPy; [the runtime gotcha](../../../Gotchas/Research/Supervisor/Runtime/InferenceWorkerNeedsNumpy.md) records the correction.
+Formatting, syntax and planning checks passed.
+The shared complete-suite execution, current-head CI and actual configured approval remain pending.
+This process evidence does not establish vendor acceptance, portable semantics or broad throughput improvement.
