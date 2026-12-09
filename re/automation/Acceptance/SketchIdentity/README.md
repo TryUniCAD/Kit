@@ -1,5 +1,8 @@
 # SketchIdentity retained discovery inventory
 
+New source emits [version 2 owner scope metadata](OwnerScope.md).
+Legacy version 1 verification remains available without owner scope claims.
+
 This is the first executable inventory stage, not a decoder repair or identity
 bijection. [Registration.json](Registration.json) lists observations and deferred
 controls. Parent remains the sole native oracle owner. No native experiment ran

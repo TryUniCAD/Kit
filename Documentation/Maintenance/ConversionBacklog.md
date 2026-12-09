@@ -1,5 +1,9 @@
 # Conversion completion backlog
 
+`A08c-NativeSketchOwnerScope` adds direct owner-feature metadata under the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+It depends on PR #549 and preserves its strict experiment refusals.
+Parent-only native qualification and the production support boundary remain unchanged.
+
 `A08c-SketchIdentityInventory` implements the first retained-discovery native
 inventory stage in the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 The [procedure](../../re/automation/Acceptance/SketchIdentity/README.md) defines
