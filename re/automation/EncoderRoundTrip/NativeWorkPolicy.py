@@ -52,7 +52,14 @@ def publish(directory, plan_hash, controller, terminal_result=None):
             continue
     running = sum(row.get("admitted_work", 0) for row in telemetry)
     pending = counts.get("native", {}).get("queued", 0) + counts.get("native", {}).get("running", 0)
+    waiting = counts.get("native", {}).get("waiting_application", 0)
     reason = "useful_native_work_active" if running else "no_eligible_native_jobs_in_current_checkpoint"
+    resource_blockers = []
+    if waiting and not running and database.is_file():
+        with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=1) as db:
+            resource_blockers = [{"job": job, "reason": why, "receipt": receipt} for job, why, receipt in db.execute(
+                "SELECT id,reason,receipt FROM jobs WHERE state='waiting_application' AND kind LIKE 'capture.%'")]
+        reason = "native_application_resource_withdrawn_requires_receipt_bound_recovery"
     if pending and not running:
         reason = "native_batch_preparation_or_confirmed_owned_cleanup"
         for row in telemetry:
@@ -82,6 +89,7 @@ def publish(directory, plan_hash, controller, terminal_result=None):
         "native_waits_for_decoder_or_model": False, "stage_counts": counts,
         "native_activity": telemetry, "reason": reason,
         "terminal_status": terminal_status,
+        "native_resource_blockers": resource_blockers,
         "quarantined_native_chunk": bool(terminal_result.get("quarantined_native_chunk")),
         "sealed_blocked_reason": terminal_result.get("blocked_reason"),
         "recovery": "exited workers retain checkpoint receipts and resume pending jobs; unchanged stalled items remain quarantined"})

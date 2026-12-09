@@ -23,6 +23,7 @@ from ApplicationRearmIntent import (
     rearm_timeout,
 )
 from GroupSessions import GroupSession, release_group
+from LeaseServicing import keep_leases
 from OutputManifest import InvalidOutput
 from Processes import KILL_SIGNAL, process_start, signal_group, stop_orphan
 from Records import bounded, canonical, digest, label, read_record, reason_text
@@ -1062,6 +1063,10 @@ class Supervisor:
             result = {"status": "failed", "error_type": type(error).__name__}
         self.report("decoder_advice", None, {"job": packet["job"], **result})
 
+    def fill_serviced(self, paused):
+        with keep_leases(self):
+            return self.fill(paused)
+
     def run(self, idle_seconds, max_seconds):
         self.acknowledger = ThreadPoolExecutor(max_workers=1)
         if self.windows_claims:
@@ -1107,7 +1112,8 @@ class Supervisor:
             self.capacity.begin_pass()
             paused = self.pauses()
             try:
-                self.budget.refresh(self.running)
+                with keep_leases(self):
+                    self.budget.refresh(self.running)
             except (OSError, ValueError) as error:
                 self.measurement_error = str(error)[:2048]
                 self.report(
@@ -1150,7 +1156,7 @@ class Supervisor:
 
                 native_pending = native_pending or HasNativeWork(self.adapter.store)
             if (
-                (not catalogue_paused and self.fill(paused))
+                (not catalogue_paused and self.fill_serviced(paused))
                 or self.running
                 or self.application_acks
                 or self.application_ack_retries

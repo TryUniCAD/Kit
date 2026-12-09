@@ -52,6 +52,13 @@ def run_chunk(root, directory, seconds, arguments, chunk, invocation_directory, 
         "--directory", str(catalogue), "--batch-format", "solidworks",
         "--max-seconds", "86400", *arguments,
     ]
+    active = directory / "ActiveControllerAdmission.json"
+    if active.is_file() and read(active).get("supervisor_overlay"):
+        admission = read(active)
+        overlay = admission["supervisor_overlay"]
+        command = [sys.executable, "-B", str(Path(overlay["root"]) / "re/automation/EncoderRoundTrip/SupervisorOverlayWorker.py"),
+                   "--native-root", str(root), "--admission", str(active), "--admission-sha256", sha256(active.read_bytes()),
+                   "--", *command[3:], "--native-ready"]
     log_path = directory / f"CatalogueChunk{chunk:06}.log"
     environment = {**os.environ}
     environment.pop(CHUNK_ENVIRONMENT, None)
@@ -434,7 +441,10 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
             if not resume or not capture_priority or controller_root is None:
                 raise ValueError("controller admission requires an explicit capture-priority resume")
             from EncoderRoundTrip.ControllerAdmission import admit
-            admit(directory, root, controller_root, plan_hash, previous, *controller_admission)
+            admitted = admit(directory, root, controller_root, plan_hash, previous, *controller_admission)
+            if admitted.get("supervisor_overlay"):
+                previous = {**(previous or {}), "native_capture_pending": True,
+                            "supervisor_recovery_admission": admitted["admission_sha256"]}
         if capture_priority:
             from EncoderRoundTrip.ControllerAdmission import verify_committed
             verify_committed(directory, controller_root or root, plan_hash)

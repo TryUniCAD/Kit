@@ -1,0 +1,9 @@
+# Supervisor lease servicing
+
+Existing native leases are renewed while the supervisor waits inside an individual admission exchange or measures capacity. The servicing context snapshots the already owned sessions and joins before the main thread resumes settlement, finalization or shutdown. Claims, session publication and finalization remain on the coordinating thread. This closes the live failure where one decoder admission took longer than a healthy native lease.
+
+A controller admission may explicitly include `supervisor_overlay` with the exact admitted controller root/revision and unchanged native worker revision. At a drained, sealed pause or terminal checkpoint, the descriptor authorizes a supervisor-only dispatch overlay. The original catalogue entry point, authoring plan, runtime configurations, actual generated reader configuration, native/decoder worker registry and tool versions remain pinned. The original authoring routine and final outcome contract still execute. Each supervisor dispatch records its actual reader configuration and registry hashes and exact command under the versioned admission.
+
+The overlay resumes pending jobs through the existing native-resource admission; earlier attempts and completed checkpoints remain retained. It does not replace native capture or verification programs, increase attempt limits, or reset model reservations. Without explicit overlay authority the original native supervisor remains selected. `NativeWorkPolicy.json` reports withdrawn application resources with the affected job reasons and receipts rather than calling that exhausted work.
+
+Verification uses a real supervisor/controller process with a healthy native protocol peer and an individual delayed decoder claim longer than the native lease. Authenticated overlay process verification and live recovery must be recorded separately from CAD acceptance. No native format rule or production acceptance is established by heartbeat recovery.

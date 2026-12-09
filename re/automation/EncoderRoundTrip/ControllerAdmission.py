@@ -84,7 +84,7 @@ def admit(directory, root, controller_root, plan_hash, previous, descriptor_path
     authority = read(path)
     required = {"schema", "plan_sha256", "previous_controller_sha256", "controller_root", "controller_revision",
                 "native_root", "native_revision", "shared_ledger", "ledger_role", "authorization", "policy"}
-    if set(authority) != required or authority["schema"] != 1:
+    if set(authority) - {"supervisor_overlay"} != required or authority["schema"] != 1:
         raise ValueError("invalid controller admission fields")
     original_path = directory / "CapturePriorityController.json"
     folder = directory / "ControllerAdmissions" / descriptor_sha256
@@ -106,8 +106,15 @@ def admit(directory, root, controller_root, plan_hash, previous, descriptor_path
             or not isinstance(authority["authorization"], str) or not authority["authorization"].strip()):
         raise ValueError("controller admission does not bind this checkpoint and exact source")
     control = directory / "ProgrammeCatalogueControl.json"
-    if not control.is_file() or read(control).get("action") != "pause" or not previous or previous.get("status") != "paused":
+    settled = previous and (previous.get("status") == "paused" or (
+        previous.get("status") in {"blocked", "failed", "completed"} and previous.get("catalogue_result_sha256")
+        and previous.get("child_exit_sha256")))
+    if not control.is_file() or read(control).get("action") != "pause" or not settled:
         raise ValueError("controller admission requires a sealed graceful pause")
+    overlay = authority.get("supervisor_overlay")
+    if overlay is not None and overlay != {"root": str(controller_root), "revision": expected["controller_revision"],
+                                          "native_worker_revision": expected["native_revision"]}:
+        raise ValueError("supervisor overlay must bind this exact controller source and unchanged native workers")
     shared = Path(authority["shared_ledger"]).resolve(strict=True)
     plan = read(directory / "ProgrammeCataloguePlan.json")
     if plan.get("codex_repair"):
@@ -144,6 +151,8 @@ def admit(directory, root, controller_root, plan_hash, previous, descriptor_path
                    "after_sha256": digest(after), "policy": authority["policy"], "admitted_at": now(),
                    "native_executor_changed": False, "completed_recaptures": 0}
         receipt["ledger_role"] = authority["ledger_role"]
+        if overlay is not None:
+            receipt["supervisor_overlay"] = overlay
         receipt.update(native_before_sha256=digest(native_custody(before)), native_after_sha256=digest(native_custody(after)),
                        prior_requests_preserved=True,
                        appended_requests={path: pin for path, pin in after["requests"].items() if path not in before["requests"]})

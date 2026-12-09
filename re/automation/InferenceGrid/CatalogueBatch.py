@@ -339,6 +339,8 @@ def RunSupervisor(
     Handoffs=None,
     Resume=False,
     CheckRunning=None,
+    SupervisorRoot=None,
+    OverlayAdmission=None,
 ):
     AdviceArgs = Advice.arguments() if Advice else []
     MemoryArgs = [] if Reserve is None else ["--reserved-memory-mib", str(Reserve)]
@@ -354,7 +356,7 @@ def RunSupervisor(
                 Command = [
                     sys.executable,
                     "-B",
-                    str(SourceRoot / "re/automation/Supervisor.py"),
+                    str((SupervisorRoot or SourceRoot) / "re/automation/Supervisor.py"),
                     "--config",
                     str(Reader.config),
                     "run",
@@ -367,6 +369,16 @@ def RunSupervisor(
                     *HandoffArgs,
                     *PauseArgs,
                 ]
+                if OverlayAdmission is not None:
+                    from Investigator.Storage import digest as OverlayDigest, record as OverlayRecord, now as OverlayNow
+                    import secrets
+                    OverlayRecord(Directory.parent / "ControllerAdmissions" / OverlayAdmission["admission_sha256"] /
+                                  ("SupervisorDispatch-" + secrets.token_hex(12) + ".json"), {
+                        "schema": 1, "at": OverlayNow(), "admission_sha256": OverlayAdmission["admission_sha256"],
+                        "supervisor_overlay": OverlayAdmission["supervisor_overlay"], "native_root": str(SourceRoot),
+                        "config": str(Reader.config), "config_sha256": OverlayDigest(Reader.config.read_bytes()),
+                        "registry_sha256": OverlayDigest(Path(read_record(Reader.config)["registry"]).read_bytes()),
+                        "command": Command, "original_reader_configuration": True})
                 if CheckRunning is not None:
                     from InferenceGrid.Authoring.WatchSupervisor import WatchSupervisor
 
