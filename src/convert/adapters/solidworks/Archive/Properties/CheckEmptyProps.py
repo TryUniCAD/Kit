@@ -14,7 +14,7 @@ def RequireOwner(NodeValue: object, ClassName: str) -> Mapping[str, object]:
     return NodeValue.FieldsValue
 
 
-# all advanced file and cut list scopes must be empty before a legacy text absence proof
+# actual file and cut list scopes must be empty before projecting literal text
 def CheckEmptyProps(RootValue: ArchiveNode) -> None:
     FieldsValue = RootValue.FieldsValue
     StateValue = (FieldsValue["f0c"], FieldsValue["f08"], FieldsValue["f54"])
