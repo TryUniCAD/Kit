@@ -103,6 +103,8 @@ Delivery is [PR #556](https://github.com/TryUniCAD/Kit/pull/556).
 The project item is `PVTI_lADOFJcHKs4BtfoKzhP7Lps`.
 Dependencies are the existing planning importer, catalogue ledger and GitHub project access.
 The exit requires verified migration, preserved ownership, process coverage, and current-revision CI and review.
+Live migration is applied. CI and configured review are blocked because repository Actions is disabled.
+The changed checkout must be used for subsequent decoder invocations after delivery is accepted.
 No native CAD acceptance or production support boundary changes.
 
 ## Related information

@@ -2669,7 +2669,7 @@
     {
       "Id": "ProjectDecoderStatuses",
       "Name": "Separate project categories and automatic decoder status synchronization",
-      "Status": "checking",
+      "Status": "blocked",
       "Owner": "Stephen316",
       "Agent": "T3 Code Codex /root feat/project-decoder-statuses",
       "Runner": "OpenAI",
@@ -2682,7 +2682,8 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/556",
       "ImplementationRevision": "750bf957f8ef8096a6c4ffdc2751e5e944f4d379",
       "Evidence": "re/automation/Acceptance/ProjectDecoderStatuses/LiveMigration.json",
-      "Remaining": "Current-head process CI and configured review; native merge-group acceptance remains deferred without merge authorization"
+      "Remaining": "Current-head process CI and configured review; native merge-group acceptance remains deferred without merge authorization",
+      "Blocker": "GitHub rejected the authorized configured-review dispatch with HTTP 422: Actions has been disabled for this repository. No current-head Actions runs or approval exist; an administrator must restore Actions availability. Native category migration is applied; activation in an installed decoder requires the changed checkout."
     }
   ],
   "Dependencies": {
