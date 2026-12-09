@@ -40,7 +40,7 @@ def exercise(work, helpers):
         shim = binary / "Provider.cs"
         shim.write_text('''using System; using System.Diagnostics; using System.IO;
 class Provider { static int Main(string[] args) {
-var own=Environment.GetCommandLineArgs()[0];
+var own=Process.GetCurrentProcess().MainModule.FileName;
 var script=Path.Combine(Path.GetDirectoryName(own),Path.GetFileNameWithoutExtension(own));
 var info=new ProcessStartInfo(Environment.GetEnvironmentVariable("FIXTURE_PYTHON"));
 info.UseShellExecute=false; info.Arguments="\\\""+script+"\\\"";
