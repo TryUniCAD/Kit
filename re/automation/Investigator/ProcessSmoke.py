@@ -144,6 +144,20 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     if (Path(profile["directory"]) / "Manifest.json").read_bytes() != prior_manifest or len(list(shared.rglob("Request.json"))) != prior_charges:
         raise RuntimeError("unapproved loader changed campaign state or charges")
     admission = hashlib.sha256((json.dumps(descriptor, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode()).hexdigest()
+    prior_scope = json.loads(prior_manifest)["configuration_sha256"]
+    historical_response = shared / "Investigator" / prior_scope / "Decision000001/Response.json"
+    retained_response = historical_response.read_bytes()
+    try:
+        altered = json.loads(retained_response)
+        altered["action"]["arguments"]["path"] = "C:/Users/Example/private"
+        historical_response.write_text(json.dumps(altered))
+        command([*cli, "run", "--steps", "1", "--upgrade-from", revision, "--admit-loader", admission], fixture, env, expected=1)
+        if ((Path(profile["directory"]) / "Status.json").read_bytes() != prior_status
+                or (Path(profile["directory"]) / "Manifest.json").read_bytes() != prior_manifest
+                or len(list(shared.rglob("Request.json"))) != prior_charges):
+            raise RuntimeError("private historical action changed campaign or charged a model")
+    finally:
+        historical_response.write_bytes(retained_response)
     command([*cli, "run", "--steps", "1", "--upgrade-from", revision, "--admit-loader", admission], fixture, env)
     admitted_manifest = json.loads((Path(profile["directory"]) / "Manifest.json").read_bytes())
     if not admitted_manifest.get("prior_scopes"):
@@ -260,7 +274,7 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     command([*cli, "run"], fixture, env, expected=1)
     if len(list(shared.rglob("Request.json"))) != before or (Path(profile["directory"]) / "Manifest.json").exists():
         raise RuntimeError("missing numerical runtime changed campaign or charged a model")
-    print(json.dumps({"status": "passed", "process_cases": 16, "legacy_charges": 100,
+    print(json.dumps({"status": "passed", "process_cases": 17, "legacy_charges": 100,
                       "actual_tool_receipts": len(list(shared.rglob("ToolResult.json"))),
                       "privacy": "provider input checked", "native_acceptance": "not_established"}))
 

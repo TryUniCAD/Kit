@@ -50,6 +50,6 @@ def prior_history(shared, scopes):
                 continue
             response = validate(read(entry / "Response.json", 1024 * 1024))
             result = check_public(read(entry / "ToolResult.json"))
-            rows.append({"historical_scope": scope, "action": response["action"], "result": result})
+            rows.append(check_public({"historical_scope": scope, "action": response["action"], "result": result}))
             rows = rows[-12:]
     return rows
