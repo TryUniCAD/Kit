@@ -87,6 +87,10 @@ class Verification:
             raise ValueError("publication only qualifies decoder edits and their documentation")
         if checked_git(self.sources.workspace, "rev-parse", "HEAD") != self.base:
             raise ValueError("repair worktree has changed since its pinned base")
+        if checked_git(self.sources.workspace, "branch", "--show-current") != self.sources.branch:
+            raise ValueError("repair publication must remain on its owned task branch")
+        if checked_git(self.sources.workspace, "diff", "--cached", "--name-only"):
+            raise ValueError("repair index contains preexisting staged changes")
         remote = checked_git(self.root, "ls-remote", "origin", "refs/heads/codex/research-investigator").split()
         if not remote or remote[0] != self.base:
             raise ValueError("publish the exact controller base before publishing its repair child")

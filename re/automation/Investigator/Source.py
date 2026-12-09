@@ -41,6 +41,11 @@ class Sources:
             git(self.workspace, "checkout")
         if git(self.workspace, "rev-parse", "HEAD") != revision:
             raise ValueError("investigation worktree differs from its pinned base")
+        if git(self.workspace, "branch", "--show-current") != self.branch:
+            raise ValueError("proposal worktree no longer owns its expected task branch")
+        if Path(git(self.workspace, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve() != Path(
+                git(root, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve():
+            raise ValueError("proposal worktree belongs to another repository")
         self.paths = set(git(root, "ls-tree", "-r", "--name-only", revision).splitlines())
         self.edits = {}
         for path in directory.glob("SourceEdits/*.json"):
@@ -131,7 +136,13 @@ class Sources:
         return {"status": "staged", "path": path, "sha256": self.edits[path], "verification": "required"}
 
     def replacements(self):
-        return {path: self.allowed(path, write=True).read_text(encoding="utf-8") for path in self.edits}
+        values = {}
+        for path, expected in self.edits.items():
+            raw = self.allowed(path, write=True).read_bytes()
+            if digest(raw) != expected:
+                raise ValueError("proposal contains an unrecorded external source change")
+            values[path] = raw.decode("utf-8")
+        return values
 
     def create_note(self, path, text):
         public_text(text)
