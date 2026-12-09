@@ -168,7 +168,7 @@ class ResourceBudget:
             "protected_peer_bytes": protected_memory, "eligible_peer_progress": count_ready_peers,
             "additional_sessions": max(0, slots), "reason": reason}
         self.publish_stages()
-        return {"additional_sessions": max(0, slots), "running": count, "reason": reason, "threads_per_session": threads, "estimated_memory_bytes": estimate, "host_measured_at": self.measured_at, "host": self.host, "reserved_cpus": self.reserved_cpus, "reserved_memory_bytes": self.reserved_memory, "unreserved_memory_bytes": max(0, self.host["available_memory_bytes"] - self.reserved_memory - pending_memory), "limiting_factors": [factor for factor, limit in limits.items() if limit == slots], "memory_estimate_bytes_by_kind": estimates, **policy}
+        return {"additional_sessions": max(0, slots), "running": count, "reason": reason, "threads_per_session": threads, "estimated_memory_bytes": estimate, "host_measured_at": self.measured_at, "host": self.host, "reserved_cpus": self.reserved_cpus, "reserved_memory_bytes": self.reserved_memory, "unreserved_memory_bytes": max(0, available - self.reserved_memory - pending_memory - protected_memory), "limiting_factors": [factor for factor, limit in limits.items() if limit == slots], "memory_estimate_bytes_by_kind": estimates, **policy}
 
     def group_candidates(self, pool, admission):
         candidates = {}

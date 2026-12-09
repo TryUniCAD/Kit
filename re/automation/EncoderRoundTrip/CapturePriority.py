@@ -51,10 +51,12 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
                 raise ValueError("capture or controller checkout changed during execution")
             repairs.status()
             print(f"solidworks catalogue chunk {chunk} started while repairs run independently", file=sys.stderr, flush=True)
-            exit_code, elapsed, budget_reached = run_chunk(
-                root, directory, plan["chunk_seconds"], arguments, chunk,
-                plan["invocation_directory"], case_limit,
-            )
+            from EncoderRoundTrip.NativeWorkPolicy import observe
+            with observe(directory, plan_hash, controller):
+                exit_code, elapsed, budget_reached = run_chunk(
+                    root, directory, plan["chunk_seconds"], arguments, chunk,
+                    plan["invocation_directory"], case_limit,
+                )
             exit_data = (json.dumps({
                 "schema": 1, "plan_sha256": plan_hash, "chunk": chunk,
                 "exit_code": exit_code, "elapsed_seconds": elapsed,

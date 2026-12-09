@@ -58,13 +58,50 @@ def export_requests(scope, profile, catalogue, store, output):
             continue
         original = read(request)
         if original["catalogue_sha256"] != digest(catalogue.read_bytes()):
-            raise ValueError("request catalogue binding changed")
+            continue
         pending.append({"request": str(request.resolve()), "request_sha256": digest(request.read_bytes()),
                         "proposal": str(proposal.resolve()), "proposal_sha256": digest(proposal.read_bytes()),
                         "group": str(group.resolve()), "group_sha256": digest(group.read_bytes()),
                         **(outcome or {})})
     value = {"schema": 1, "profile": settings, "pending": pending, "reservations": reservations,
              "catalogue": {"report": str(catalogue.resolve()), "sha256": digest(catalogue.read_bytes()),
+                           "plan_sha256": digest(plan.read_bytes()), "store": str(store.resolve())}}
+    record(output, value)
+    record(scope / "Intakes" / digest(value) / "EvidenceRequests.json", value)
+    return {"manifest": str(output.resolve()), "sha256": digest(output.read_bytes()), "requests": len(pending)}
+
+
+def export_supplement(scope, profile, catalogue, store, output, prior_path=None):
+    prior_path = prior_path or scope / "EvidenceRequests.json"
+    if not prior_path.is_file():
+        return None
+    from Investigator.RepairIntake import load_requests
+    original = read(prior_path)
+    archive = scope / "Intakes" / digest(original) / "EvidenceRequests.json"
+    record(archive, original)
+    prior_binding = {"manifest": str(archive.resolve()), "sha256": digest(archive.read_bytes())}
+    prior = load_requests(prior_binding)
+    identity = digest(catalogue.read_bytes())
+    if identity == prior["catalogue"]["sha256"]:
+        return None
+    settings = validate_profile(read(profile))
+    if {key: value for key, value in settings.items() if key != "max_calls"} != {key: value for key, value in prior["profile"].items() if key != "max_calls"}:
+        raise ValueError("supplement changed the approved repair scope")
+    groups = scope / "Supplemental" / identity
+    pending = []
+    for entry in prior["pending"]:
+        key = read(Path(entry["request"]))["rule"]
+        group = groups / key / "Group.json"
+        if group.is_file():
+            pending.append({**entry, "group": str(group.resolve()), "group_sha256": digest(group.read_bytes()),
+                            "supplement": prior_binding})
+    if not pending:
+        return None
+    plan = catalogue.parent / "AuthoringPlan.json"
+    if read(catalogue)["plan_sha256"] != read(plan)["inputs_sha256"]:
+        raise ValueError("supplement catalogue and plan disagree")
+    value = {"schema": 1, "profile": settings, "pending": pending, "reservations": prior["reservations"],
+             "catalogue": {"report": str(catalogue.resolve()), "sha256": identity,
                            "plan_sha256": digest(plan.read_bytes()), "store": str(store.resolve())}}
     record(output, value)
     return {"manifest": str(output.resolve()), "sha256": digest(output.read_bytes()), "requests": len(pending)}

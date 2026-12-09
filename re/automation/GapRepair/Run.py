@@ -191,6 +191,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         folder = CheckComponents(scope / key)
         folder.mkdir(mode=0o700, exist_ok=True)
         if (folder / "Request.json").exists() and parse_metadata(read_file(folder / "Request.json", 65536))["catalogue_sha256"] != report_hash:
+            write_evidence(scope / "Supplemental" / report_hash / key / "Group.json", group)
             return "evidence_context_required"
         # Whole-document acceptance gates have no decoder field to repair.
         write_evidence(folder / "Group.json", group)
@@ -214,6 +215,8 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                     return "interrupted_provider_request"
                 if provider_failed:
                     return "provider_unavailable"
+                if calls >= profile["max_calls"]:
+                    return "call_budget_exhausted"
                 if runtime is None and runtime_error is None:
                     runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
                 if runtime_error:
@@ -276,11 +279,30 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                   "offline_runtime_provision_failed", "image_mismatch", "call_budget_exhausted",
                   "interrupted_provider_request"} for status in counts.values())}
     pinned_file(catalogue, report_hash)
+    prior_intake = scope / "EvidenceRequests.json"
+    if prior_intake.is_file():
+        from GapRepair.EvidenceRequests import read as read_intake, digest as intake_digest, record as record_intake
+        previous_intake = read_intake(prior_intake)
+        record_intake(scope / "Intakes" / intake_digest(previous_intake) / "EvidenceRequests.json", previous_intake)
     if any(status == "needs_evidence" for status in counts.values()):
         from GapRepair.EvidenceRequests import export_requests
         profile_path = scope / "EvidenceProfile.json"
         write_private(profile_path, profile)
         result["evidence_requests"] = export_requests(scope, profile_path, catalogue, store,
                                                       scope / "EvidenceRequests.json")
+    if any(status == "evidence_context_required" for status in counts.values()):
+        from GapRepair.EvidenceRequests import export_supplement
+        profile_path = scope / "EvidenceProfile.json"
+        write_private(profile_path, profile)
+        supplements = []
+        for previous in sorted((scope / "Intakes").glob("*/EvidenceRequests.json")):
+            supplement = export_supplement(scope, profile_path, catalogue, store,
+                scope / "Supplemental" / report_hash / (previous.parent.name + ".Intake.json"), previous)
+            if supplement:
+                supplements.append(supplement)
+        result["supplemental_evidence_requests"] = supplements
+        if not supplements:
+            result["offline_finished"] = False
+            result["supplemental_blocker"] = "original pinned evidence handoff unavailable; preserve request and acquire its catalogue binding"
     write_private(directory / "Result.json", result)
     return result

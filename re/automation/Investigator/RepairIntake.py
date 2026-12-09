@@ -10,9 +10,11 @@ from Investigator.Storage import authorize, digest, read, record
 from Supervisor import Busy, lock
 
 
-def load_requests(binding):
+def load_requests(binding, depth=0):
     if binding is None:
         return None
+    if depth > 8:
+        raise ValueError("repair supplement lineage exceeds eight admissions")
     if set(binding) != {"manifest", "sha256"}:
         raise ValueError("repair intake requires an exact manifest pin")
     path = Path(binding["manifest"])
@@ -46,6 +48,19 @@ def load_requests(binding):
             if digest(Path(entry[name]).read_bytes()) != entry[name + "_sha256"]:
                 raise ValueError("repair request evidence changed")
         request, proposal, group = (read(Path(entry[name])) for name in ("request", "proposal", "group"))
+        expected_catalogue = value["catalogue"]["sha256"]
+        if "supplement" in entry:
+            prior = load_requests(entry["supplement"], depth + 1)
+            if ({key: item for key, item in prior["profile"].items() if key != "max_calls"} !=
+                    {key: item for key, item in value["profile"].items() if key != "max_calls"}):
+                raise ValueError("supplement changed the original approved profile")
+            previous = [row for row in prior["pending"] if row["request_sha256"] == entry["request_sha256"]
+                        and row["proposal_sha256"] == entry["proposal_sha256"]]
+            if len(previous) != 1 or prior["catalogue"]["sha256"] == expected_catalogue:
+                raise ValueError("supplement has no distinct snapshot and original proposal")
+            if digest(read(Path(previous[0]["group"]))["rule"]) != digest(group["rule"]):
+                raise ValueError("supplement changed the original repair rule")
+            expected_catalogue = request["catalogue_sha256"]
         if "outcome" in entry:
             outcome_path = Path(entry["outcome"])
             if digest(outcome_path.read_bytes()) != entry["outcome_sha256"]:
@@ -56,7 +71,7 @@ def load_requests(binding):
                     or read(Path(outcome["offline"]))["status"] != "needs_evidence"):
                 raise ValueError("offline evidence need is not bound to the active candidate")
         if ((proposal.get("status") != "needs_evidence" and not (proposal.get("status") == "candidate" and "outcome" in entry)) or request["rule"] != digest(group["rule"])
-                or request["catalogue_sha256"] != value["catalogue"]["sha256"]
+                or request["catalogue_sha256"] != expected_catalogue
                 or entry["request_sha256"] in seen or entry["request_sha256"] not in reservations):
             raise ValueError("repair request is duplicate or has no bound evidence need")
         check_public(request["finding"])

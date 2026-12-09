@@ -74,6 +74,8 @@ def PublishReport() -> None:
             ),
             encoding="utf-8",
         )
+    if ProcessEnvironment.get("KIT_CAPTURE_PRIORITY_PAUSE") and (FixturePath / "NativeSecond.json").exists():
+        Report["status"] = "paused"
     _ = ResultPath.write_text(DumpJson(Report), encoding="utf-8")
     print(DumpJson({**Report, "result": str(ResultPath)}))
 

@@ -1,0 +1,9 @@
+# Native checkpoint policy admission
+
+The capture-priority controller always advances useful eligible native work independently of decoder or model completion. Ready native groups retain their existing staggered admission, canary checks, fresh-process verification, memory/commit headroom, output ownership and no-progress guards. `NativeWorkPolicy.json` records current stage counts, fresh owned native activity and a concrete gate or exhausted-work reason. Keeping an unused application open is not useful work.
+
+A controller-only upgrade can be explicitly admitted at a sealed graceful pause with `--resume --capture-priority --native-root ORIGINAL_ROOT --admit-controller DESCRIPTOR --admission-sha256 DIGEST`. The private descriptor binds the original programme plan, prior controller bytes, exact new controller path/revision, unchanged native root/revision, cumulative ledger and explicit authorization. Its policy is `{"always_keep_useful_native_work": true}`.
+
+Admission runs under programme ownership and the short ledger lock after native/decoder leases drain and owned native exits are confirmed. It retains the original plan, inner authoring/runtime/configuration pins, job definitions/generations/results, sealed receipts, checkpoints and request bytes. A prepared journal recovers a crash after the controller switch without manufacturing a new checkpoint. Versioned before/after custody and admission receipts remain local. The native executable is unchanged; this admission cannot apply a different native worker or scheduler implementation.
+
+The registered migration process scenario exercises a real CLI pause, interrupted admission, same-checkpoint resume and retained custody using authored native protocol peers. Live adoption still requires exact source-bound process evidence and actual resumed native/decoder/provider receipts. Native CAD acceptance and production semantics remain separate requirements.

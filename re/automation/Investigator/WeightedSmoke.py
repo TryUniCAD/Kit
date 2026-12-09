@@ -20,7 +20,7 @@ def exercise(work, helpers):
     host.Command = [sys.executable, str(ROOT / "re/automation/Supervisor.py"), "--config", str(host.ConfigFile)]
     registry = read(work / "Runners.json")
     for kind, entry in registry["runners"].items():
-        entry.update(argv=[sys.executable, "-m", "tests.Research.Supervisor.AdaptiveRunner", "{session}"],
+        entry.update(argv=[sys.executable, str(ROOT / "re/automation/Investigator/WeightedPeer.py"), "{session}"],
                      initial_peak_memory_mib=512 if kind.startswith("capture.") else 64,
                      max_memory_mib=1024)
     record(work / "Runners.json", registry)
@@ -37,6 +37,7 @@ def exercise(work, helpers):
         raise RuntimeError("memory pressure consumed a queued attempt")
     record(host.ConfigFile, config)
     events = host.RunIdle(IdleSeconds=1, MaxSeconds=80)
+    record(work / "Events.json", {"events": events})
     active = {}
     peaks = {pool: 0 for pool in pools}
     overlap = False

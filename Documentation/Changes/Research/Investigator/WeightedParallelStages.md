@@ -1,5 +1,7 @@
 # Weighted parallel research stages
 
+Progress headroom applies only to currently claimable jobs; dependency waits, retry delays and unavailable resources do not reserve an idle stage share. Grouped and single-job admission use the same physical/commit balance after peer reservations. Later native snapshots for an existing repair rule publish a pinned supplemental intake linked to the earlier request and proposal, without another source-only provider charge. Replaying the same supplement retains the same intake identity.
+
 Catalogue execution reuses the parallel decoder process implementation from source `c9e29c5a53a661d199a9ae291dc500d30fa35aee`. Multiple claims therefore own distinct decoder processes, with process-group memory accounting. The serialized resident endpoint remains available for a one-worker configuration.
 
 The existing supervisor admits one child per eligible pool per pass, ordered by importance, observed duration, current occupancy and waiting age. Native capture receives importance three; other pools receive one. Duration history retains up to 32 successful measured lifetimes per pool. Ready pools without a running worker receive a progress opportunity before additional workers consume their minimum memory and CPU headroom. Idle capacity is lent to ready work. Admission retains configured ceilings, learned memory estimates, adaptive pressure/backoff and OS headroom; Windows checks available commit as well as physical memory. The policy does not launch work merely to occupy memory.

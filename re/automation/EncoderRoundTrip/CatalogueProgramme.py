@@ -340,7 +340,7 @@ def repair_saved_chunk(root, directory, plan, record, *, seed=False):
     return state
 
 
-def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None, saved_catalogue=None, capture_priority=False, controller_root=None, repair_context=None):
+def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None, saved_catalogue=None, capture_priority=False, controller_root=None, repair_context=None, controller_admission=None):
     root = Path(root).resolve(strict=True)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
@@ -430,6 +430,11 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                 previous = recovered
                 if previous["status"] == "stopped" or previous["status"] == "completed" and not capture_priority:
                     return previous
+        if controller_admission is not None:
+            if not resume or not capture_priority or controller_root is None:
+                raise ValueError("controller admission requires an explicit capture-priority resume")
+            from EncoderRoundTrip.ControllerAdmission import admit
+            admit(directory, root, controller_root, plan_hash, previous, *controller_admission)
         request_path.unlink(missing_ok=True)
         if capture_priority:
             from EncoderRoundTrip.CapturePriority import continue_capture
