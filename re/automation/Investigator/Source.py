@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 
 from Investigator.Privacy import public_source, public_text
 from Investigator.Storage import digest, git, record
+from RuntimeMetadata import REQUIRED_METADATA, require_metadata
 
 
 READ_ROOTS = ("src/convert/", "re/automation/", "re/solidworks/", "re/Playbook/", "Documentation/",
@@ -39,7 +40,7 @@ class Sources:
             git(root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), revision)
             git(self.workspace, "sparse-checkout", "set", "--no-cone", "/src/", "/Cli/", "/Documentation/",
                 "/re/automation/", "/re/Playbook/", "/.agents/", "/AGENTS.md", "/re/solidworks/**/*.md", "/re/solidworks/**/*.py",
-                "!/re/automation/Acceptance/", "!/re/automation/NativeAttempts/")
+                "!/re/automation/Acceptance/", "!/re/automation/NativeAttempts/", *("/" + name for name in REQUIRED_METADATA))
             git(self.workspace, "checkout")
             self.check_materialized()
             record(directory / "Checkout.json", {"revision": revision, "branch": self.branch,
@@ -61,6 +62,7 @@ class Sources:
         self.paths.update(self.edits)
 
     def check_materialized(self):
+        require_metadata(self.workspace)
         for entry in git(self.workspace, "ls-files", "-t", "-z").split("\0"):
             if not entry:
                 continue
