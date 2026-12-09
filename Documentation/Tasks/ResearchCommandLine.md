@@ -280,7 +280,8 @@ Each scope's assessment depends on all jobs from the preceding scope.
 Kit automatically runs independent offline jobs within a scope in parallel when memory and CPU are available.
 By default, SOLIDWORKS decode jobs execute the SDK in their own supervised worker processes.
 They do not forward concurrent work to a shared serial decoder.
-Multi-worker catalogue runs submit individual rescans so one group cannot absorb all available decode work.
+Compatible rescans run as parallel process groups, with CPU and memory reserved for every member.
+Group width is bounded by the worker ceiling, measured headroom and eight members.
 An explicit `--workers 1` retains shared-reader reuse and grouped rescans for serial operation.
 Each worker remains subject to its process-group memory limit, controller lease and deadline.
 The run records its mode in `SolidworksReaderPool.json` when it selects independent workers.

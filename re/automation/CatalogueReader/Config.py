@@ -14,7 +14,10 @@ def parallel_workers(config_path):
             continue
         if not any(Path(argument).name == script for argument in entry["argv"]):
             raise ValueError("resident catalogue registry requires its fixed decoder entry point")
-        widths.append(config["pools"][entry["pool"]]["max_sessions"])
+        parallel = 1
+        if "--parallel-members" in entry["argv"]:
+            parallel = int(entry["argv"][entry["argv"].index("--parallel-members") + 1])
+        widths.append(config["pools"][entry["pool"]]["max_sessions"] * parallel)
     if not widths:
         raise ValueError("catalogue registry has no resident decoder runner")
     return max(widths)

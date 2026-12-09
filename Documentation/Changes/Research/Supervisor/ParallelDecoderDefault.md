@@ -9,7 +9,11 @@ Runtime registry copies initially reserve each decoder's full memory limit befor
 Saved supervisor and registry files retain their original bytes.
 Worker shutdown, deadlines, cancellation and result acceptance retain their existing supervisor ownership.
 
-The default multi-worker catalogue configuration also disables serial rescan grouping.
+Compatible rescans dispatch concurrently through spawned child processes inside their supervised group.
+Group width respects the requested worker ceiling, CPU headroom, memory headroom and the existing eight-member bound.
+Each group reserves one CPU slot and a full decoder memory budget per member.
+Its descendants share the existing owned process group and aggregate memory limit.
+This amortizes serial controller dispatch without forwarding SDK work to one shared reader.
 An explicit `--workers 1` retains the shared resident reader and grouped small rescans.
 Native application capture ownership and qualification requirements are unchanged.
 Paused runs retain their saved worker ceilings and grouping settings.
@@ -27,7 +31,7 @@ The existing serial catalogue acceptance now explicitly requests one worker.
 The shared complete suite includes `tests/CliResearch/ReaderSession/ParallelTests.py`.
 Its process scenario uses the installed command with no worker override and the registered P03 scope.
 It requires distinct SDK process identifiers, overlapping decode intervals, serial-equivalent neutral hashes and clean current-claim exit receipts.
-The scenario also checks the maximum default ceiling and absence of a shared reader or serial group configuration.
+The scenario also checks the default ceiling, parallel member reservations and absence of a shared reader.
 
 Formatting, syntax and planning verification are recorded before publication.
 The actual workload result and remote revision-bound evidence remain pending.

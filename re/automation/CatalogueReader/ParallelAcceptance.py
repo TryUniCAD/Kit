@@ -43,7 +43,7 @@ def main():
     if report["supervisor_failures"] or report["scopes"]["p03-blind-boss.solidworks"]["status"] != "completed":
         raise ValueError("parallel catalogue did not complete its registered scope")
     pool = json.loads((scope / "SolidworksReaderPool.json").read_bytes())
-    if {key: value for key, value in pool.items() if key != "configuration"} != {"mode": "worker_processes", "worker_ceiling": 64, "memory_accounting": "supervisor_session_process_group", "shared_reader": False}:
+    if pool["mode"] != "worker_processes" or pool["shared_reader"] or not 2 <= pool["worker_ceiling"] <= 64 or pool["memory_accounting"] != "supervisor_session_process_group":
         raise ValueError("default catalogue did not select independent decoder workers")
     effective = json.loads(Path(pool["configuration"]).read_bytes())
     effective_registry = json.loads(Path(effective["registry"]).read_bytes())
@@ -53,8 +53,13 @@ def main():
     config = json.loads((scope / "Supervisor.json").read_bytes())
     registry = json.loads((scope / "Registry.json").read_bytes())
     runner = registry["runners"]["inference.rescan"]
-    if config["pools"][runner["pool"]]["max_sessions"] != 64 or "group_protocol" in runner:
-        raise ValueError("default rescans were capped or combined into one serial group")
+    width = 1
+    if runner.get("group_protocol") == 1:
+        width = int(runner["argv"][runner["argv"].index("--parallel-members") + 1])
+        if width != runner["threads"] or width != runner["group_max_members"] or runner["max_memory_mib"] != width * 768:
+            raise ValueError("parallel member CPU and memory reservations differ from decoder width")
+    if config["pools"][runner["pool"]]["max_sessions"] * width != pool["worker_ceiling"]:
+        raise ValueError("parallel decoder ceiling differs from its owned process capacity")
     if (scope / "ReaderSessions").exists():
         raise ValueError("parallel catalogue unexpectedly started a shared SDK reader")
     sys.path[:0] = [str(root / "re/automation"), str(root / "src")]

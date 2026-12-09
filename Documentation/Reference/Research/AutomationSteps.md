@@ -1901,7 +1901,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 ## A08b-ParallelDecoder
 
 Status: active. Owner: Stephen316; Codex `/root` session `1a1d1bf4-e568-4f30-a138-b8a105e3833e`.
-Scope: default independent SDK decoder processes for concurrent catalogue jobs, with individual multi-worker rescans and measured process execution intervals.
+Scope: default independent SDK decoder processes for concurrent catalogue jobs, with concurrent rescan group members and measured process execution intervals.
 Dependencies: the existing supervisor, controller and worker SDK entry points on main.
 Branch: `feat/parallel-default-decoder`; delivery PR pending publication, separate from PR #552.
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhP0RVE) is In Progress.

@@ -154,11 +154,13 @@ def scan_archive(scope, assessment, content, source_format):
     }
 
 
-def run(session, resident=None):
+def run(session, resident=None, parallel=1):
     session = session.resolve()
     group = session / "group.json"
     if group.exists() or group.is_symlink():
-        run_rescans(session, RESCAN_KIND, partial(run_member, resident=resident))
+        if resident is not None and parallel > 1:
+            raise ValueError("parallel members require independent worker decoders")
+        run_rescans(session, RESCAN_KIND, partial(run_member, resident=resident), parallel)
     else:
         run_member(session, *read_session(session), resident=resident)
 
@@ -320,12 +322,13 @@ def main():
     mode.add_argument("--schema", action="store_true")
     mode.add_argument("session", nargs="?", type=Path)
     parser.add_argument("--resident-directory", type=Path)
+    parser.add_argument("--parallel-members", type=int, choices=range(1, 21), default=1)
     arguments = parser.parse_args()
     try:
         if arguments.schema:
             print(canonical(result_schema()))
         else:
-            run(arguments.session, arguments.resident_directory)
+            run(arguments.session, arguments.resident_directory, arguments.parallel_members)
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as error:
         parser.exit(1, f"inference refused: {error}\n")
 
