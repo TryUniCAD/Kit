@@ -41,7 +41,7 @@ def configuration(path, root):
     return spec
 
 
-def run(path, root, *, steps=None):
+def run(path, root, *, steps=None, upgrade_from=None):
     spec = configuration(path, root)
     directory = Path(spec["directory"]).resolve()
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -68,11 +68,27 @@ def run(path, root, *, steps=None):
     try:
         identity = digest(spec)
         manifest_path = directory / "Manifest.json"
-        if manifest_path.exists() and read(manifest_path)["configuration_sha256"] != identity:
-            raise ValueError("saved investigation configuration is immutable")
-        record(manifest_path, {"configuration_sha256": identity, "configuration": spec})
+        prior = read(manifest_path) if manifest_path.exists() else None
+        source_relative = prior.get("sources_relative", ".") if prior else "."
+        if prior and prior["configuration_sha256"] != identity:
+            previous = prior["configuration"]
+            if upgrade_from != previous["controller_revision"] or len(upgrade_from) != 40:
+                raise ValueError("saved investigation configuration is immutable without its exact controller upgrade authority")
+            if {**previous, "controller_revision": spec["controller_revision"]} != spec:
+                raise ValueError("controller upgrades cannot change native host evidence ledger or authorization inputs")
+            git(root, "merge-base", "--is-ancestor", upgrade_from, spec["controller_revision"])
+            if git(root, "diff", "--name-only", upgrade_from, spec["controller_revision"], "--", "src/convert/adapters/solidworks"):
+                raise ValueError("controller upgrade requires unchanged pinned decoder source")
+            record(directory / "Upgrades" / (prior["configuration_sha256"] + ".Manifest.json"), prior)
+            if state_path.exists():
+                record(directory / "Upgrades" / (prior["configuration_sha256"] + ".Status.json"), read(state_path))
+            source_relative = "SourceGenerations/" + spec["controller_revision"]
+            state["upgraded_from"] = upgrade_from
+        elif upgrade_from is not None:
+            raise ValueError("upgrade authority requires a changed saved controller revision")
+        record(manifest_path, {"configuration_sha256": identity, "configuration": spec, "sources_relative": source_relative})
         authorize(Path(spec["shared_ledger"]), spec["authorization"])
-        sources = Sources(root, directory, spec["controller_revision"])
+        sources = Sources(root, directory / source_relative, spec["controller_revision"])
         evidence = Evidence(spec["catalogues"], directory)
         native = Native(Path(spec["native_root"]), directory, Path(spec["host"]) if spec["host"] else None,
                         evidence, stop, Path(spec["shared_ledger"]), spec.get("host_sha256"))
@@ -100,6 +116,7 @@ def run(path, root, *, steps=None):
                 state.update(status="model_running", decision=consumed + 1, updated_at=now())
                 record(state_path, state)
                 context = {"objective": spec["objective"], "overview": evidence.overview(), "recent_history": history[-12:],
+                           "owned_native_captures": native.owned(),
                            "capabilities": {"loader_analysis": "unavailable", "native_capture": spec["host"] is not None,
                                             "decoder_verification": "network_isolated_container"},
                            "prior_repeated_results": [{"fingerprint": key, "count": count} for key, count in repeated.items() if count > 1]}

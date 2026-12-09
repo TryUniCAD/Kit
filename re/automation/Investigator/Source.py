@@ -32,6 +32,7 @@ def safe_path(root, target):
 class Sources:
     def __init__(self, root, directory, revision):
         self.root, self.directory, self.revision = root, directory, revision
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.workspace = directory / "Worktree"
         self.branch = "codex/research-agent-" + digest(str(directory))[:16]
         if not self.workspace.exists():

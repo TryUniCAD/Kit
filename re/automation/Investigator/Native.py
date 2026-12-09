@@ -54,6 +54,14 @@ class Native:
                              "domain_basis": "registered_builder" if descriptor else "positive_paired_parameters_with_bounded_capture_guard"})
         return {"recipes": rows, "holdout_campaign": "not authorized for agent dispatch"}
 
+    def owned(self):
+        rows = []
+        for path in sorted((self.directory / "Native").glob("*/State.json")):
+            state = read(path)
+            rows.append({"capture_id": state["handle"], "status": state["status"],
+                         **{key: state.get(key) for key in ("feature", "quantity", "values", "mode")}})
+        return rows
+
     def start(self, feature, quantity, values, mode="qualification", hypothesis=""):
         unavailable = self.host_status()
         if unavailable is not None:
@@ -68,6 +76,10 @@ class Native:
             raise ValueError("capture quantity or values are outside registered domains and modes")
         rows = [{"application": "solidworks", "feature": feature, "parameters": {quantity: value}}
                 for value in values]
+        for prior in (self.directory / "Native").glob("*/State.json"):
+            state = read(prior)
+            if (state.get("feature"), state.get("quantity"), state.get("values"), state.get("mode")) == (feature, quantity, values, mode):
+                return self.status(state["handle"])
         key = digest([feature, quantity, values, mode])
         folder = self.directory / "Native" / key[:16]
         handle = "capture-" + key[:16]

@@ -17,6 +17,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     running = commands.add_parser("run")
     running.add_argument("--steps", type=int)
+    running.add_argument("--upgrade-from")
     commands.add_parser("status")
     commands.add_parser("pause")
     commands.add_parser("resume")
@@ -25,7 +26,7 @@ def main():
         if args.command == "run":
             if args.steps is not None and args.steps < 1:
                 raise ValueError("steps must be positive")
-            result = run(args.config, ROOT, steps=args.steps)
+            result = run(args.config, ROOT, steps=args.steps, upgrade_from=args.upgrade_from)
         else:
             directory = Path(read(args.config)["directory"])
             if args.command == "pause":

@@ -37,6 +37,8 @@ def exercise(root, work):
     command(["git", "add", "."], fixture)
     command(["git", "-c", "user.name=Process", "-c", "user.email=process@example.invalid", "commit", "-qm", "fixture"], fixture)
     revision = command(["git", "rev-parse", "HEAD"], fixture).strip()
+    native_root = work / "NativePinned"
+    command(["git", "clone", "--shared", "--quiet", str(fixture), str(native_root)], work)
     binary = work / "bin"
     binary.mkdir()
     provider = binary / "codex"
@@ -75,7 +77,7 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
         (prior / "Request.json").write_text(json.dumps({"charge": index + 1}))
     legacy = {str(path): path.read_bytes() for path in shared.rglob("Request.json")}
     profile = {"schema": 1, "directory": str(work / "Run"), "shared_ledger": str(shared),
-               "controller_revision": revision, "native_root": str(fixture), "native_revision": revision,
+               "controller_revision": revision, "native_root": str(native_root), "native_revision": revision,
                "host": None, "catalogues": [], "authorization": {"mode": "unlimited", "total_calls": None,
                "basis": "explicit process fixture authorization", "approved_at": "2026-12-09T00:00:00+00:00"},
                "image": "sha256:" + "a" * 64, "model": "gpt-6.2-sol", "effort": "medium",
@@ -116,6 +118,21 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
             raise RuntimeError("historical charge was modified")
     if len(list(shared.rglob("Request.json"))) != 104:
         raise RuntimeError("restart double charged a saved response")
+    marker = fixture / "ControllerRevision.md"
+    marker.write_text("Controller upgrade fixture\n")
+    command(["git", "add", "ControllerRevision.md"], fixture)
+    command(["git", "-c", "user.name=Process", "-c", "user.email=process@example.invalid", "commit", "-qm", "controller upgrade"], fixture)
+    newer = command(["git", "rev-parse", "HEAD"], fixture).strip()
+    profile["controller_revision"] = newer
+    config.write_text(json.dumps(profile))
+    command([*cli, "run", "--steps", "1"], fixture, env, expected=1)
+    command([*cli, "run", "--steps", "1", "--upgrade-from", revision], fixture, env)
+    upgraded = json.loads(command([*cli, "status"], fixture, env))
+    generation = Path(profile["directory"]) / "SourceGenerations" / newer / "Worktree"
+    if (upgraded.get("upgraded_from") != revision or not proposed.read_text().startswith("Value = 2\n")
+            or not (generation / source.relative_to(fixture)).read_text().startswith("Value = 1\n")
+            or len(list(shared.rglob("Request.json"))) != 105):
+        raise RuntimeError("checked controller upgrade lost prior proposals or reservations")
     profile.update(directory=str(work / "Repeat"), objective="repeat")
     config.write_text(json.dumps(profile))
     command([*cli, "run"], fixture, env)
@@ -137,7 +154,7 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     if len(list(shared.rglob("Request.json"))) != before:
         raise RuntimeError("cumulative model cap was evaded")
     command([sys.executable, str(fixture / "re/automation/Investigator/NativeExitCheck.py"), str(work / "NativeExit")], fixture, env)
-    print(json.dumps({"status": "passed", "process_cases": 9, "legacy_charges": 100,
+    print(json.dumps({"status": "passed", "process_cases": 10, "legacy_charges": 100,
                       "actual_tool_receipts": 6, "privacy": "provider input checked", "native_acceptance": "not_established"}))
 
 
