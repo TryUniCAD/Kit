@@ -56,8 +56,19 @@ The controller does not repair or remove an incomplete worktree automatically.
 The registered lifecycle process case exercises the real CLI and Git processes with independently authored fixtures.
 It covers ten upgrades, history beyond twelve decisions, accepted and rejected objective migration, old private history rejection and long-path asset exclusion.
 It also checks retained charge bytes, history paging, repetition stopping and incomplete-checkout refusal.
-The complete suite uses the existing merge-queue planner, shards and report.
-Execution evidence is recorded in the PR and owning register when available.
+The registered selection passed at `9f45286046edaf41cac342b905f046ee28a5d56f` through the existing planner, shard and completeness report.
+Three process tests passed in 352.34 seconds; the existing POSIX-only transport case was skipped on Windows.
+The extended fixture preserved 60 completed receipts across ten upgrades, exercised seven rejected admissions and checked both first and omitted tail pages.
+It verified accepted admission, obsolete source labels, bounded structured projections, repeat stopping, real Git failure and partial-checkout refusal.
+Retained-loader and inventory process regressions also passed.
+The [sanitized proof](../../../../re/automation/Investigator/LifecycleAcceptance.json) binds the tested revision and report digests.
+
+The Windows legacy reproduction measured sparse-checkout exit 0 despite a long-path error, followed by checkout exit 128.
+The existing Git helper already rejected nonzero exits.
+The repair additionally checks reused worktrees, where directory existence previously bypassed materialization.
+This measurement does not establish every command status from the original campaign's first attempt.
+Early suite attempts encountered an inaccessible existing pytest directory and correctly refused private fixtures beneath a Git checkout.
+The passing run used a fresh external temporary directory; those earlier failures remain recorded locally.
 
 A read-only projection recovered 41 receipts across five real scopes and 30 distinct results, without index omissions.
 All 174 existing charge records, the original manifest and original status remained byte-identical.

@@ -5,6 +5,9 @@ Expected: successful startup means every required proposal source file was mater
 Observed: an initial proposal checkout reported a long filename under an `Acceptance` asset subtree.
 The earlier controller subsequently completed read-only decisions.
 Checking a later Git command alone does not prove that an existing partial worktree is usable.
+The Windows process reproduction measured sparse-checkout exit 0 with a long-path error and a later checkout exit of 128.
+The existing helper rejects nonzero exits; the missing boundary was validation when reusing an existing directory.
+The original campaign's complete command status sequence remains unverified.
 
 New investigator worktrees exclude broker-denied asset subtrees and use command-scoped long-path support.
 Startup checks non-sparse index entries and refuses missing files before reserving a model call.

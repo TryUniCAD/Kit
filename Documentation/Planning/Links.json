@@ -2896,6 +2896,25 @@
       "Blocker": "Original static budget exhausted at24; historical receipts quarantined; native semantics and remote gates unqualified",
       "VerificationRevision": "648dbafbdc21530bbdeb482b102b501935c87ac3",
       "Evidence": "re/automation/Investigator/RetainedAcceptance.json"
+    },
+    {
+      "Id": "A08-InvestigatorLifecycle",
+      "Name": "Durable investigator progress and checked objective admission",
+      "Status": "checking",
+      "Owner": "Codex implementation child",
+      "Agent": "Codex",
+      "Runner": "Local Codex",
+      "Area": "Infrastructure",
+      "Parent": "A08",
+      "Dependencies": ["A08-RetainedOwnerOperator"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/investigator-lifecycle-context",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/548",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPxK2I",
+      "Exit": "Real CLI migration and history privacy plus checkout and charge preservation evidence; current head CI and actual configured approval",
+      "Blocker": "Three registered process tests and completeness passed; existing POSIX transport case skipped on Windows; configured actual approval and overall CI pending or unavailable; separate external review trial expired; no campaign admission or live calls",
+      "VerificationRevision": "9f45286046edaf41cac342b905f046ee28a5d56f",
+      "Evidence": "re/automation/Investigator/LifecycleAcceptance.json"
     }
   ],
   "Dependencies": {

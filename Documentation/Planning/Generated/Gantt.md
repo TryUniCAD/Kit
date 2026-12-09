@@ -261,6 +261,8 @@ flowchart LR
   A08-LocalLoaderEvidence --> A08-InvestigatorLoader
   A08-RetainedOwnerOperator["A08-RetainedOwnerOperator: Read only retained investigator owner evidence"]
   A08-InvestigatorLoader --> A08-RetainedOwnerOperator
+  A08-InvestigatorLifecycle["A08-InvestigatorLifecycle: Durable investigator progress and checked objective admission"]
+  A08-RetainedOwnerOperator --> A08-InvestigatorLifecycle
 ```
 
 Source gates and detailed child prerequisites remain binding.
