@@ -87,7 +87,7 @@ def progress_signature(report):
         key: report.get(key)
         for key in ("plan_sha256", "features", "counts")
     } | {"native_verified_samples": report.get("native_verified_samples"), "scopes": {
-        scope: (value.get("status"), [(job.get("id"), job.get("state")) for job in value.get("jobs", [])])
+        scope: (value.get("status"), [(job.get("id"), job.get("state"), job.get("attempts"), job.get("generation")) for job in value.get("jobs", [])])
         for scope, value in (report.get("scopes") or report.get("samples") or {}).items()
     }}
 

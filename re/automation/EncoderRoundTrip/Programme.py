@@ -57,6 +57,9 @@ def main(argv=None):
     mode.add_argument("--stop", action="store_true")
     mode.add_argument("--resume", action="store_true")
     options, arguments = parser.parse_known_args(argv)
+    supplied_modes = {value.partition("=")[0] for value in arguments}
+    if not options.offline and not options.repair_saved and not supplied_modes.intersection({"--source", "--template", "--depth-mm", "--retry-from"}):
+        options.capture_priority = True
     if options.max_seconds is not None:
         options.chunk_seconds = min(options.chunk_seconds, options.max_seconds)
     try:

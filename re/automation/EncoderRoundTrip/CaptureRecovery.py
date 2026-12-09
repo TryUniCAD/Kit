@@ -5,6 +5,11 @@ from Sessions import read_bounded, write_private
 
 
 def native_capture_pending(directory, report):
+    pending = any(job.get("kind", "").startswith("capture.catalogue.solidworks") and
+                  job.get("state") in {"queued", "running", "ready"}
+                  for sample in report.get("samples", {}).values() for job in sample.get("jobs", []))
+    if report.get("status") == "failed" and pending:
+        return True
     failures = report.get("supervisor_failures")
     if report.get("status") != "failed" or not failures or any(
         failure != {"stage": "Authoring", "reason": "resident reader lifetime failed; inspect SolidworksReaderSession.json"}

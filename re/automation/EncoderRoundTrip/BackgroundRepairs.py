@@ -82,12 +82,12 @@ class BackgroundRepairs:
             previous = json.loads(path.read_bytes())
             if previous.get("entry") != entry:
                 raise ValueError("repair queue result does not bind its snapshot")
-            if previous.get("offline_finished"):
+            if previous.get("offline_finished") or previous.get("status") == "blocked":
+                if not previous.get("offline_finished"):
+                    self.blocked.set()
                 return previous
         if self.interrupted():
             return {"status": "paused", "offline_finished": False}
-        if self.blocked.is_set():
-            return {"status": "blocked_by_prior_repair", "offline_finished": False}
         try:
             while True:
                 try:
@@ -158,6 +158,7 @@ class BackgroundRepairs:
             "repair_blocked": self.blocked.is_set(),
             "waiting_for_shared_repair": self.waiting.is_set(),
             "native_dispatch_waits_for_repairs": False,
+            "blocked_entries_quarantined": True,
         }
         write_private(self.queue / "Status.json", status)
         return status

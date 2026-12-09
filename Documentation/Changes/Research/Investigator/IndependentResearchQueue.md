@@ -1,0 +1,7 @@
+# Independent research queue continuation
+
+Normal native catalogue programmes now select the existing capture-priority controller by default. Offline and saved-result repair commands keep their existing modes. Native chunks run while a slow repair is pending. A blocked repair snapshot retains its own queue result and does not block a different eligible snapshot. Restart reuses an unchanged quarantined result rather than running the same stalled repair again.
+
+An observed catalogue worker exit can resume remaining queued capture jobs through the existing ledger and supervisor. Sealed failure reports and exit receipts remain retained. Progress signatures include job attempts and generations as well as state, so bounded worker recovery is distinguished from unchanged failure. Repeated failure with no job or attempt progress quarantines that native chunk. It does not reset a model allowance, manufacture completed work, or establish native acceptance.
+
+The registered portable process fixture exercises the normal CLI default, a slow provider overlapping a second native protocol child, actual child exit and resume, a blocked repair followed by another eligible snapshot, and restart without re-running unchanged exhausted work. Its native children are independently authored protocol peers, not a CAD application. Source-bound process evidence is recorded after execution. Hosted checks, configured approval, native measurements and production CAD acceptance remain separate requirements.

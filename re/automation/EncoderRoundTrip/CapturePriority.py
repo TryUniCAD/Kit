@@ -64,6 +64,9 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
             record = chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached, preserve_failed=True)
             if record["status"] == "failed" and record.get("catalogue_result"):
                 record["native_capture_pending"] = native_capture_pending(directory, read(directory / record["catalogue_result"]))
+                if previous and record["progress_sha256"] == previous.get("progress_sha256"):
+                    record.update(native_capture_pending=False, quarantined_native_chunk=True,
+                                  blocked_reason="exited native worker made no new job or attempt progress; unchanged work quarantined")
             record["child_exit_sha256"] = sha256(exit_data)
             reader_path = catalogue / "SolidworksReaderSession.json"
             if reader_path.is_file() and repairs.tooling:
