@@ -1,5 +1,12 @@
 # Conversion completion backlog
 
+`A08c-SketchIdentityInventory` implements the first retained-discovery native
+inventory stage in the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+The [procedure](../../re/automation/Acceptance/SketchIdentity/README.md) defines
+parent-only admission and the one-process initial plan. Native dispatch, identity
+bijection and full sketch promotion remain unqualified; the production snapshot
+and B04 boundary do not change.
+
 `A08c-SketchPromotion` tracks the constrained-line-ring qualification boundary in
 the [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 Its separate diagnostic delivery preserves existing decoder refusals and registers

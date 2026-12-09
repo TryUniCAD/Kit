@@ -108,6 +108,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-SketchIdentityInventory",
+      "Boundary": "Retained discovery native identity inventory only; no archive bijection or decoder promotion",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/547",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
