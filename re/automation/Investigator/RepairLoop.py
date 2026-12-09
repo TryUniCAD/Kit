@@ -116,10 +116,12 @@ class RepairLoop:
             if binding["evidence_sha256"] != digest(canonical_rows) or binding["source_sha256"] != digest(originals):
                 raise ValueError("saved retry input identity changed")
             saved = read(response)
+            staging = None
             if saved["status"] == "candidate":
-                stage_candidate(folder, saved, originals, self.sources)
+                staging = stage_candidate(folder, saved, originals, self.sources)
             return {"status": saved["status"], "retry_id": seal, "reused": True,
-                    "staged": saved["status"] == "candidate", "gap_ids": gap_ids, "native_acceptance": "not_established"}
+                    "staged": saved["status"] == "candidate", "staging": staging,
+                    "gap_ids": gap_ids, "native_acceptance": "not_established"}
         if (folder / "Request.json").exists():
             return {"status": "interrupted_provider_request", "retry_id": seal}
         approved = set(self.intake["profile"]["modules"])
@@ -154,10 +156,9 @@ class RepairLoop:
             record(folder / "Failure.json", {"error_class": type(error).__name__})
             raise
         record(response, proposal)
-        if proposal["status"] == "candidate":
-            stage_candidate(folder, proposal, originals, self.sources)
+        staging = stage_candidate(folder, proposal, originals, self.sources) if proposal["status"] == "candidate" else None
         return {"status": proposal["status"], "retry_id": seal, "gap_ids": gap_ids,
-                "acquired_receipts": len(rows), "staged": proposal["status"] == "candidate",
+                "acquired_receipts": len(rows), "staged": proposal["status"] == "candidate", "staging": staging,
                 "next": "verify every affected gap before publication" if proposal["status"] == "candidate" else
                         "acquire an independently different scoped fact; do not retry unchanged evidence",
                 "native_acceptance": "not_established"}

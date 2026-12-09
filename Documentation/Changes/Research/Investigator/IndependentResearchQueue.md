@@ -1,5 +1,7 @@
 # Independent research queue continuation
 
+Queue eligibility includes the effective repair profile, call allowance and pinned source/controller revisions. A permitted allowance increase reconsiders exhausted work in its original cumulative scope. The previous blocked result remains retained; an unchanged profile does not restart it.
+
 Normal native catalogue programmes now select the existing capture-priority controller by default. Offline and saved-result repair commands keep their existing modes. Native chunks run while a slow repair is pending. A blocked repair snapshot retains its own queue result and does not block a different eligible snapshot. Restart reuses an unchanged quarantined result rather than running the same stalled repair again.
 
 An observed catalogue worker exit can resume remaining queued capture jobs through the existing ledger and supervisor. Sealed failure reports and exit receipts remain retained. Progress signatures include job attempts and generations as well as state, so bounded worker recovery is distinguished from unchanged failure. Repeated failure with no job or attempt progress quarantines that native chunk. It does not reset a model allowance, manufacture completed work, or establish native acceptance.

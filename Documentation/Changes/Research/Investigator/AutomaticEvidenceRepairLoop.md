@@ -1,5 +1,7 @@
 # Automatic evidence acquisition for saved repairs
 
+Concurrent admission serializes prior-charge imports and initial authorization under the cumulative ledger's short reservation lock. Imported bytes are digest-checked and atomically published. Shared proposals stage separately in each pinned worktree lineage, with independent ownership and staging receipts. These rules preserve proposal reuse without sharing mutable worktree journals.
+
 Saved decoder repairs that return `needs_evidence` now publish a pinned `EvidenceRequests.json` handoff. The handoff retains the original request, proposal, group, catalogue and authoring-plan identities. Existing repair scopes can export the same handoff through `GapRepair.EvidenceRequests` with explicit scope, profile, catalogue, store and output arguments.
 
 An investigator profile can admit a private `repairs` descriptor with `manifest` and `sha256`. For a saved campaign, use `run --upgrade-from OLD_REVISION --admit-repairs DESCRIPTOR_DIGEST`. This admission is additive and does not change the native executor, authorization or shared ledger. An objective change still needs its separate exact admission digest. Original reservations outside the shared ledger are copied byte for byte into a provenance-marked imported-charge directory, once per request digest. Original stores remain unchanged.

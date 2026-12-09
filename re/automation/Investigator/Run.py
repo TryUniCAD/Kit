@@ -130,8 +130,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None, admit_r
         record(manifest_path, {"configuration_sha256": identity, "configuration": spec, "sources_relative": source_relative,
                               "prior_scopes": historical_scopes})
         record(directory / "Progress.json", progress_index)
-        import_charges(Path(spec["shared_ledger"]), intake)
-        authorize(Path(spec["shared_ledger"]), spec["authorization"])
+        import_charges(Path(spec["shared_ledger"]), intake, spec["authorization"], stop)
         sources = Sources(root, directory / source_relative, spec["controller_revision"])
         catalogues = list(spec["catalogues"])
         if intake and intake["catalogue"] not in catalogues:

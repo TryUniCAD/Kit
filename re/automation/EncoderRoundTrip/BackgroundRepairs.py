@@ -49,6 +49,9 @@ class BackgroundRepairs:
             "source": str(source), "store": str(store),
             "catalogue_sha256": record["catalogue_result_sha256"], "seed": seed,
             "repair_state": str(self.output),
+            "eligibility": {"profile": self.plan["codex_repair"],
+                            "source_revision": self.plan["source_revision"],
+                            "controller_revision": self.controller_revision},
         }
         if self.tooling:
             entry["tooling"] = True

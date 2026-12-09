@@ -1,9 +1,13 @@
 from pathlib import Path
+import os
+import secrets
+from time import sleep
 
 from GapRepair.Run import validate_profile
 from CatalogueReplay import pinned_file
 from Investigator.Privacy import check_public
-from Investigator.Storage import digest, read, record
+from Investigator.Storage import authorize, digest, read, record
+from Supervisor import Busy, lock
 
 
 def load_requests(binding):
@@ -60,7 +64,24 @@ def load_requests(binding):
     return value
 
 
-def import_charges(shared, intake):
+def import_charges(shared, intake, authorization, stop):
+    shared.mkdir(parents=True, mode=0o700, exist_ok=True)
+    while True:
+        if stop():
+            raise InterruptedError("paused before admitting prior charges")
+        try:
+            descriptor = lock(shared / "Repair.lock")
+            break
+        except Busy:
+            sleep(0.25)
+    try:
+        import_locked(shared, intake)
+        authorize(shared, authorization)
+    finally:
+        os.close(descriptor)
+
+
+def import_locked(shared, intake):
     if intake is None:
         return
     for entry in intake["reservations"]:
@@ -72,8 +93,15 @@ def import_charges(shared, intake):
             if digest(target.read_bytes()) != entry["request_sha256"]:
                 raise ValueError("imported prior charge changed")
         else:
+            raw = request.read_bytes()
+            if digest(raw) != entry["request_sha256"]:
+                raise ValueError("prior charge changed during admission")
             target.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
-            with target.open("xb") as output:
-                output.write(request.read_bytes())
+            staged = target.with_name(".Import-" + secrets.token_hex(16))
+            with staged.open("xb") as output:
+                output.write(raw)
+                output.flush()
+                os.fsync(output.fileno())
+            os.replace(staged, target)
         record(target.parent / "Origin.json", {"request": str(request), "sha256": entry["request_sha256"],
                                               "meaning": "prior reservation only; no new model call"})

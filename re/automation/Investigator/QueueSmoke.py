@@ -73,9 +73,19 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     trace = before.decode().splitlines()
     if trace.count("catalogue-child") != 2 or trace.count("codex") != 1 or trace.count("native-repair-overlap") != 1:
         raise RuntimeError("actual provider and resumed native worker did not overlap independently")
+    settings = read(profile)
+    record(profile, {**settings, "max_calls": 2})
+    increased = command([*cli, "--resume"], env, work)
+    after_increase = (work / "Calls.log").read_bytes()
+    if after_increase.decode().splitlines().count("codex") != 2:
+        raise RuntimeError("authorized budget increase did not admit exactly one newly eligible repair")
+    command([*cli, "--resume"], env, work)
+    if (work / "Calls.log").read_bytes() != after_increase:
+        raise RuntimeError("unchanged increased budget restarted quarantined work")
     record(work / "Proof.json", {"status": "passed", "default_capture_priority": True,
         "actual_exited_worker_recovered": True, "slow_repair_overlap": True,
         "blocked_item_did_not_block_next": True, "unchanged_stalled_items_not_restarted": True,
+        "authorized_budget_increase_reconsidered": True,
         "sealed_history_preserved": True, "native_protocol_children": 2, "cloud_calls": 0,
         "native_acceptance": "not_established"})
 

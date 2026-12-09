@@ -219,7 +219,8 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     if proposed.read_bytes() == original_bytes:
         raise RuntimeError("fixture edit did not stay in its isolated proposal")
     retry_folder = shared / "EvidenceRetries" / staged["retry_id"]
-    (retry_folder / "Staged.json").rename(retry_folder / "StagedBeforeInterruption.json")
+    stage_folder = retry_folder / "StageOwners" / staged["staging"]["stage_owner"]
+    (stage_folder / "Staged.json").rename(stage_folder / "StagedBeforeInterruption.json")
     second_path = run / "Worktree" / second_module
     second_path.write_bytes((ROOT / second_module).read_bytes())
     count_before = len(list((shared / "EvidenceRetries").glob("*/Request.json")))
@@ -228,7 +229,7 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
         raise RuntimeError("saved candidate did not recover partial per-module staging")
     if len(list((shared / "EvidenceRetries").glob("*/Request.json"))) != count_before:
         raise RuntimeError("partial staging recovery charged another provider call")
-    (retry_folder / "Staged.json").rename(retry_folder / "StagedBeforeWholeRecovery.json")
+    (stage_folder / "Staged.json").rename(stage_folder / "StagedBeforeWholeRecovery.json")
     for path in (module, second_module):
         (run / "Worktree" / path).write_bytes((ROOT / path).read_bytes())
     recovered_whole = invoke("retry_repair", request)
@@ -236,6 +237,8 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
         raise RuntimeError("saved candidate before first edit did not recover")
     if len(list((shared / "EvidenceRetries").glob("*/Request.json"))) != count_before:
         raise RuntimeError("pre-staging recovery charged another provider call")
+    command([sys.executable, str(ROOT / "re/automation/Investigator/ConcurrencySmoke.py"),
+             str(work / "Concurrent"), str(work / "Intake.json"), str(retry_folder)])
     original_request = folder / "Request.json"
     if digest(original_request.read_bytes()) != read(work / "Intake.json")["pending"][0]["request_sha256"]:
         raise RuntimeError("old reservation changed")
@@ -247,6 +250,7 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
         "pre_staging_recovered": True,
         "interrupted_tool_dispatch_recovered": True,
         "feature_and_gap_selection": True, "source_context_guidance": True,
+        "concurrent_import_and_worktree_staging": True,
         "active_retry_and_offline_export": True, "empty_export": True, "unusable_captures_refused": True,
         "native_acceptance": "not_established"})
 
