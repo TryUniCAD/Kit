@@ -2669,7 +2669,7 @@
     {
       "Id": "ReadmeLiveProgress",
       "Name": "Live README feature progress for SOLIDWORKS and Fusion",
-      "Status": "active",
+      "Status": "blocked",
       "Owner": "Stephen316",
       "Agent": "T3 Code Codex /root readme-live-progress 2026-12-09",
       "Runner": "Local Codex",
@@ -2679,7 +2679,7 @@
       "Branch": "codex/readme-live-progress",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhP2ZVE",
       "Exit": "Project backed cyan progress images with complete awaiting verification and verified states refresh independently of README commits; process checks and current revision review",
-      "Blocker": "Unattended refresh requires PROGRESS_PROJECT_TOKEN; PR CI and configured review have no current run yet; separate external code owner service reports failure",
+      "Blocker": "GitHub rejected authorized review dispatch with HTTP 422 because Actions is disabled for the repository; CI review and unattended refresh cannot run; PROGRESS_PROJECT_TOKEN also required; initial live images published and hash verified",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/555",
       "Evidence": "Documentation/Changes/Planning/ReadmeLiveProgress.md"
     }

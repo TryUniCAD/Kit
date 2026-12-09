@@ -376,6 +376,6 @@
 <text x="16" y="4326" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="610.0" y="4301" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
 <text x="16" y="4348">ReadmeLiveProgress · Live README feature progress for SOLIDWORKS and Fusion</text>
-<text x="16" y="4362" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="610.0" y="4337" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReadmeLiveProgress: Project backed cyan progress images with complete awaiting verification and verified states refresh independently of README commits; process checks and current revision review</title></rect>
+<text x="16" y="4362" fill="#66615b" font-size="10">blocked · Stephen316</text>
+<rect x="610.0" y="4337" width="62.0" height="22" rx="2" fill="#8b554e"><title>ReadmeLiveProgress: Project backed cyan progress images with complete awaiting verification and verified states refresh independently of README commits; process checks and current revision review</title></rect>
 </g></svg>

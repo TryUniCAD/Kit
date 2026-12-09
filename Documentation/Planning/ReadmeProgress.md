@@ -48,6 +48,10 @@ Each scope has equal weight. Percentages do not measure implementation effort or
 
 ## Configure automation
 
+GitHub Actions must be enabled for the repository.
+The initial delivery found Actions disabled; workflow dispatch returned HTTP 422.
+A repository administrator must restore availability before the schedule, CI or configured review can execute.
+
 Add the repository Actions secret `PROGRESS_PROJECT_TOKEN` with read access to the organization project.
 A classic token needs `read:project`; grant only additional permissions needed for the project's visibility.
 The workflow's normal repository token writes the data branch; the project credential does not publish code.
@@ -65,4 +69,4 @@ uv run --no-project --python 3.14 python re/automation/Planning/Progress/Build.p
 Choose a new output directory. `--snapshot FILE` accepts an exported project response for process verification.
 Snapshot images are labeled Preview snapshot. The publisher rejects preview output.
 
-See the [change record](../Changes/Planning/ReadmeLiveProgress.md) and [credential gotcha](../Gotchas/Planning/ReadmeProgressCredentials.md).
+See the [change record](../Changes/Planning/ReadmeLiveProgress.md), [credential gotcha](../Gotchas/Planning/ReadmeProgressCredentials.md), and [disabled Actions finding](../Gotchas/Planning/DisabledProgressActions.md).

@@ -28,3 +28,6 @@ The planning rebuild and freshness check, Black, Prettier and whitespace checks 
 Process tests have not run locally, under the repository execution policy.
 Current-head CI and configured review remain pending on [PR #555](https://github.com/TryUniCAD/Kit/pull/555).
 The scheduled workflow requires the repository project-read secret before unattended refresh can succeed.
+The review dispatch returned HTTP 422 because Actions is disabled for the repository.
+This external restriction blocks remote CI, configured review and scheduled refresh until an administrator restores availability.
+See the [disabled Actions finding](../../Gotchas/Planning/DisabledProgressActions.md).
