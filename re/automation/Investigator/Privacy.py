@@ -55,5 +55,18 @@ def project_numbers(value, *, depth=0):
 
 
 def check_public(value):
-    public_text(json.dumps(value, ensure_ascii=False, allow_nan=False))
+    json.dumps(value, ensure_ascii=False, allow_nan=False)
+    pending = [(value, 0)]
+    visited = 0
+    while pending:
+        item, depth = pending.pop()
+        visited += 1
+        if depth > 64 or visited + len(pending) > 200000:
+            raise ValueError("public research projection exceeds its structural limit")
+        if isinstance(item, str):
+            public_text(item)
+        elif isinstance(item, dict):
+            pending.extend((child, depth + 1) for pair in item.items() for child in pair)
+        elif isinstance(item, (list, tuple)):
+            pending.extend((child, depth + 1) for child in item)
     return value

@@ -32,7 +32,7 @@ def exercise(root, work):
     shutil.copyfile(root / helper, fixture / helper)
     source = fixture / "src/convert/adapters/solidworks/InvestigatorFixture.py"
     secret = "ghp_" + "s" * 32
-    source.write_text('Value = 1\nPrivate = "C:/Users/Example/private"\nToken = "' + secret + '"\n')
+    source.write_text('Value = 1\nPrivate = "C:/Users/Example/private"\nToken = "' + secret + '"\nif Value:\n    Value = Value\nelse:\n    Value = 0\n')
     command(["git", "init", "-q", "-b", "fixture"], fixture)
     command(["git", "add", "."], fixture)
     command(["git", "-c", "user.name=Process", "-c", "user.email=process@example.invalid", "commit", "-qm", "fixture"], fixture)
@@ -57,6 +57,7 @@ elif context["objective"] == "provider failure":
 elif not history:
     action={"tool":"read_source","arguments":{"path":"src/convert/adapters/solidworks/InvestigatorFixture.py","start":1,"lines":20}}
 elif len(history)==1:
+    assert "if Value:\\n" in history[-1]["result"]["text"]
     action={"tool":"stage_edit","arguments":{"path":"src/convert/adapters/solidworks/InvestigatorFixture.py","sha256":history[-1]["result"]["sha256"],"edits":[{"start":1,"end":2,"text":"Value = 2\\n"}]}}
 elif len(history)==2:
     action={"tool":"create_note","arguments":{"path":"Documentation/Changes/Escape/Leak.md","text":"must remain isolated"}}
