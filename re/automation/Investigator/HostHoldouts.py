@@ -6,7 +6,7 @@ from time import sleep
 
 from Investigator.Storage import digest, read, record
 from Investigator.HostHistory import historical_cases, historical_investigations, historical_requests
-from Investigator.CaptureHistory import claims_in, recover_owned
+from Investigator.CaptureHistory import claims_in, owned_controls, recover_owned
 from Records import digest as case_digest
 from Supervisor import Busy, lock
 
@@ -79,14 +79,18 @@ class HostHoldouts:
     def recover_investigators(self, sources, fallback, configurations):
         exposures = list(historical_investigations(self.directory.parent))
         capture_claims = defaultdict(set)
+        capture_controls = {}
         recovered = {}
         for scope, _, _, context in exposures:
-            for handle, capture_pin, _ in claims_in(context):
+            for handle, capture_pin, controls in claims_in(context):
                 if capture_pin is not None:
                     capture_claims[scope, handle].add(capture_pin)
+                if controls is not None:
+                    capture_controls[scope, handle] = controls
         for scope, pin, reason, context in exposures:
             bindings = list(sources.get(scope, fallback))
             unresolved_captures = set()
+            unbounded_captures = set()
             for handle, _, controls in claims_in(context):
                 verified = False
                 for capture_pin in capture_claims[scope, handle]:
@@ -97,14 +101,20 @@ class HostHoldouts:
                     verified |= recovered[key] is not None
                 if not verified:
                     unresolved_captures.add(handle)
+                    if controls is None:
+                        controls = capture_controls.get((scope, handle)) or owned_controls(configurations.get(scope), handle)
                     if controls is not None:
                         marker = self.directory / "CaptureExposurePatterns" / (digest(controls) + ".json")
                         self.marker(marker, {"schema": 1, "controls": controls})
+                    else:
+                        unbounded_captures.add(handle)
             catalogues = sorted({identity for identity, _ in bindings})
             unresolved = {identity for identity, report in bindings if report is None}
             unresolved -= {identity for identity, report in bindings if report is not None}
+            if unbounded_captures:
+                unresolved.update(catalogues)
             custody = self.directory / "InvestigatorExposureV2" / (digest([scope, pin, catalogues, sorted(unresolved),
-                                                                          sorted(unresolved_captures)]) + ".json")
+                                                                          sorted(unresolved_captures), sorted(unbounded_captures)]) + ".json")
             if custody.exists():
                 self.uncertain.update(read(custody)["unresolved_catalogues"])
                 continue
@@ -117,6 +127,7 @@ class HostHoldouts:
                              "catalogues": catalogues, "cases": sorted(cases),
                              "unresolved_catalogues": sorted(unresolved),
                              "unresolved_captures": sorted(unresolved_captures),
+                             "unbounded_captures": sorted(unbounded_captures),
                              "reason": "historical_scope_has_no_bound_catalogue" if not catalogues else reason})
 
     def historical(self, identity):

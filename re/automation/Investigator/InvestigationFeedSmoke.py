@@ -82,6 +82,7 @@ def exercise(work):
             "progressive_authority": None})
         baseline = area / "Baseline.json"
         record(baseline, {**settings, "no_progress_limit": 3, "catalogues": [catalogue],
+                          "directory": str(area / "PriorInvestigator"),
                           "repairs": {"manifest": str(intake), "sha256": digest(intake.read_bytes())}})
         output = area / "Feed"
         spec = area / "Feed.json"

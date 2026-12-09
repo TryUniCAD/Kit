@@ -310,7 +310,7 @@ def verify_cohorts(work, feature):
 
 def verify_owned_history(work, capture, feature):
     revision = git(ROOT, "rev-parse", "HEAD")
-    controls = [feature, "depth_mm", [10, 12], "discovery"]
+    controls = [feature, "depth_mm", [12, 10], "discovery"]
     handle = "capture-" + digest(controls)[:16]
     owner = work / "OriginalRun"
     folder = owner / "Native" / handle.removeprefix("capture-")
@@ -318,7 +318,11 @@ def verify_owned_history(work, capture, feature):
     shutil.copytree(capture, output)
     report_path, plan_path = output / "CatalogueResult.json", output / "AuthoringPlan.json"
     plan = {**read(plan_path), "source_revision": revision, "mode": "discovery"}
-    plan["inputs_sha256"] = case_digest([revision, "discovery", plan["samples"]])
+    plan["samples"] = {identity: {**selection, "application": "solidworks",
+                        "case": {"id": identity.split(":")[-1], **selection["case"]}}
+                       for identity, selection in plan["samples"].items()}
+    by_value = {selection["case"]["parameters"]["depth_mm"]: selection for selection in plan["samples"].values()}
+    plan["inputs_sha256"] = case_digest([revision, "discovery", [by_value[value] for value in controls[2]]])
     record(plan_path, plan)
     record(report_path, {**read(report_path), "plan_sha256": plan["inputs_sha256"]})
     row = {"capture_id": handle, **dict(zip(("feature", "quantity", "values", "mode"), controls))}
@@ -328,7 +332,6 @@ def verify_owned_history(work, capture, feature):
     decision = shared / "Investigator" / scope / "Decision000001"
     capture_pin = digest(report_path.read_bytes())
     record(decision / "Input.json", {"context": {
-        "owned_native_captures": [row],
         "recent_history": [{"result": {"capture_id": handle, "capture_receipt": capture_pin}}],
     }})
     record(decision / "Request.json", {"input_sha256": digest((decision / "Input.json").read_bytes())})
@@ -340,7 +343,7 @@ def verify_owned_history(work, capture, feature):
     overlap = {**plan, "samples": {**plan["samples"], fresh: {"feature": feature, "case": fresh_case}}}
     assert holdouts.counterparts(overlap, min(plan["samples"]), "depth_mm") == {fresh}
 
-    record(plan_path, {**plan, "source_revision": "a" * 40})
+    record(report_path, {**read(report_path), "status": "changed_after_provider_input"})
     missing = work / "Unresolved"
     shutil.copytree(shared / "Investigator", missing / "Investigator")
     blocked = HostHoldouts(missing)
@@ -348,6 +351,14 @@ def verify_owned_history(work, capture, feature):
     assert capture_pin in blocked.uncertain
     assert blocked.counterparts(overlap, min(plan["samples"]), "depth_mm") == {fresh}
     assert all(blocked.historical(identity) for identity in plan["samples"])
+    unknown = work / "MissingOwner"
+    shutil.copytree(shared / "Investigator", unknown / "Investigator")
+    unbound = HostHoldouts(unknown)
+    old_catalogue = "a" * 64
+    unbound.recover_history([], investigator_sources={scope: [(old_catalogue, {"samples": {}})]})
+    assert old_catalogue in unbound.uncertain
+    assert not unbound.counterparts(overlap, fresh, "depth_mm", catalogue_sha256=old_catalogue)
+    assert unbound.counterparts(overlap, fresh, "depth_mm", catalogue_sha256="b" * 64)
 
 
 def exercise(work):
