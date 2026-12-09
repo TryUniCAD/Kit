@@ -8,6 +8,7 @@ from Investigator.Storage import digest, record, read
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from math import isclose, isfinite
 from Records import digest as case_digest
+from Investigator.NativeDepth import primary_depth
 
 
 class Evidence:
@@ -103,11 +104,10 @@ class Evidence:
             raw = sources[names[0]]
             observed = bounds[names[0]]["observations"]
             # requested parameters never stand in for native readback
-            measured = [(node.get("operation") or {}).get("depth1_m") for node in observed.get("feature_tree", [])
-                        if (node.get("operation") or {}).get("kind") == "extrude"] if quantity == "depth_mm" else []
-            if len(measured) != 1 or type(measured[0]) not in (int, float) or not isfinite(measured[0]):
+            measured = primary_depth(observed) if quantity == "depth_mm" else None
+            if measured is None:
                 continue
-            actual = measured[0] * 1000
+            actual = measured * 1000
             if not isclose(value, actual, rel_tol=1e-10, abs_tol=1e-10):
                 continue
             streams = SldprtArchive.from_bytes(raw).Streams

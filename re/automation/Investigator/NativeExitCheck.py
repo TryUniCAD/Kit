@@ -10,6 +10,8 @@ from Artifacts import Artifacts
 from Investigator.Evidence import Evidence
 from Investigator.Native import Native
 from Investigator.Storage import read, record
+from Investigator.NativeDepth import primary_depth
+from CatalogueReplay import capture_inputs, choose_cases
 
 
 def exercise(directory):
@@ -59,6 +61,12 @@ raise SystemExit(2)
     groups = evidence.failures("family:extrude:boss-base-extrude")
     if not groups["gaps"]:
         raise RuntimeError("retained decoder failure evidence is not usable")
+    measured = []
+    for case in choose_cases(read(capture / "CatalogueResult.json"), []):
+        _, _, _, _, bounds, _, _ = capture_inputs(case, capture / "Store")
+        measured.extend(primary_depth(bound["observations"]) for bound in bounds.values())
+    if set(measured) != {0.01, 0.012}:
+        raise RuntimeError("the authenticated native getter schema did not retain both measured depths")
     native.status("capture-protocol")
     restarted_evidence = Evidence([], run)
     restarted = Native(ROOT, run, None, restarted_evidence, lambda: False, shared)
