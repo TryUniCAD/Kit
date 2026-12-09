@@ -16,7 +16,7 @@ Independent review found one P2 for unrelated reader errors being mislabeled rec
 The user authorized applying the fix without waiting for the unavailable configured reviewer. Remote Actions dispatch still returns HTTP 422; CI and merge readiness remain unavailable.
 The next native batch uses composed runtime `418054187812fcd21d275d172081b2cc7ef10eaa`, retries only the twelve unverified native cases, excludes the fifty verified cases, and reserves only 41 remaining calls after the previous 59 charges.
 All eleven existing capture-priority/serial-compatibility process scenarios also pass at the corrected revision in 233.55 seconds.
-The broader qualification campaign is queued after healthy native completion of the retry batch: 27 cases across nine feature families, sharing the remaining 41-call ledger; P05 holdouts remain excluded.
+The broader qualification campaign is now active: all twelve predecessor cases passed native capture, and its 27 cases across nine feature families overlap the predecessor offline decoding. Both runs share the remaining 41-call ledger; P05 holdouts remain excluded.
 
 ## A08-CapturePriority
 

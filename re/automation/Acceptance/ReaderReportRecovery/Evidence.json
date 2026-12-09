@@ -71,7 +71,12 @@
     ],
     "shares_remaining_call_cap": 41,
     "p05_holdout_cases": 0,
-    "condition": "predecessor native child sealed healthy with 12 verified cases"
+    "condition": "predecessor native child sealed healthy with 12 verified cases",
+    "status": "running",
+    "previous_native_verified_cases": 12,
+    "overlaps_previous_offline_decode": true,
+    "native_handoff_result_sha256": "522371b328b64d957dbe058969860de348f2105672428934b28f6368aa4c2f84",
+    "native_handoff_receipt_sha256": "682e941eab22327bf3fb3406799dc6e59bd4a5369f9e787c4a442c4f8a2ce399"
   },
   "source_blob_sha256": {
     "re/automation/InferenceInputs.py": "78ea399c05447547e8044cf59d4ef6d9ddeac68c779ccc32fb8e67a7b9224d8a",
