@@ -67,7 +67,7 @@ def main():
         raise ValueError("correlation sources changed during run")
     report["limitations"] = ["parent must authenticate discovery lineage; declarations and hashes alone do not authenticate a split", "native numeric operand membership is a candidate until GetSketch owner is independently identified; token bytes never supply ownership", "archive pairs are candidates without API getter to loader member authority", "region references have no native entity ID join", "parameter scalar expression flags and authored versus derived classification remain unqualified", "no heldout inference or evaluation; no native launches or model charges"]
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x", encoding="utf-8") as target:
+    with args.output.open("x", encoding="utf-8", newline="\n") as target:
         json.dump(report, target, indent=2, sort_keys=True)
         target.write("\n")
     print(json.dumps({"status": "recorded", "inventories": len(observed), "native_to_archive_bijection": False}))

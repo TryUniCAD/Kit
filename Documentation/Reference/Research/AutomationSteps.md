@@ -25,12 +25,13 @@ PR #546 at `40b3b537d80a57d2f27f4e6d461ce172d082b450`, PR #545 at
 `b44ace1dea2fde577e0c48030ca620ad14020544`, authenticated retained discovery
 selection and parent admission of a new source-pinned native executor. Delivery
 is [PR #547](https://github.com/TryUniCAD/Kit/pull/547). Exit requires compile/process evidence, independent P1/P2
-inspection, current-head CI and configured approval. Native dispatch and the full
-identity bijection remain parent-owned and pending. See the
+inspection, current-head CI and configured approval. Parent independently measured
+the retained inventory, a fresh-process repeat and a saved parameter-edit pair at
+the source above. The full identity bijection remains unqualified. See the
 [registration](../../../re/automation/Acceptance/SketchIdentity/Registration.json)
 and [change entry](../../Changes/Research/Readers/Sketch/SketchIdentityExperiment.md).
 The parent native project child remains In Progress; no separate remote project
-state change or native qualification is claimed here.
+state change or native conversion acceptance is claimed here.
 
 Task `A08c-SketchPromotion` is active and unqualified, owned by Codex on
 `codex/sketch-state-contract`. Its scope is offline diagnostic automation and

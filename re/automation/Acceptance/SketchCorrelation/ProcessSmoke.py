@@ -48,6 +48,7 @@ def main():
     assert result.returncode == 0, result.stderr
     contents = output.read_text(encoding="utf-8")
     published = json.loads(contents)
+    assert b"\r" not in output.read_bytes()
     assert all(value not in contents for value in ("PRIVATE_", str(root), str(directory), '"id":', '"token":', '"full_name":'))
     assert published["native_to_archive_bijection"] is False
     assert published["runs"][0]["results"][0]["native_counts"]["out_of_roster_relation_operands"] == 1
