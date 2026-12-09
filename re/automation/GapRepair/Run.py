@@ -248,6 +248,10 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                     runtime, runtime_error = qualification_image(root, base, profile["image"], scope)
                 if runtime_error:
                     return runtime_error["status"]
+                disclosed = holdouts.mark_disclosed(public_cases)
+                public_cases = {identity: rows for identity, rows in public_cases.items() if identity in disclosed}
+                if not public_cases:
+                    return "discovery_evidence_required"
                 model, effort = routing[key]
                 basis = ("reader_refusal" if group["rule"]["reason"] == "reader_refusal" else
                          "multiple_measured_fields_in_one_file" if model == "gpt-6.2-sol" else "routine_rule")

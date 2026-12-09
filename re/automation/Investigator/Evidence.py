@@ -55,13 +55,15 @@ class Evidence:
             dataset["samples"][-1]["case"] for dataset in self.datasets.values() if dataset.get("samples")
         }
 
-    def discovery_cases(self, group, *, catalogue_sha256=None):
+    def discovery_cases(self, group, *, catalogue_sha256=None, disclose=False):
         protected = self.excluded_cases()
         allowed = {identity for indexes in self.index.values() for entry, identity, _ in indexes
                    if (catalogue_sha256 is None or entry["identity"] == catalogue_sha256)
                    and entry["plan"].get("mode") in (None, "discovery")}
-        return {identity: rows for identity, rows in group["cases"].items()
-                if identity in allowed and identity not in protected}
+        candidates = set(group["cases"]) & (allowed - protected)
+        if disclose:
+            candidates = self.holdouts.mark_disclosed(candidates)
+        return {identity: rows for identity, rows in group["cases"].items() if identity in candidates}
 
     def provider_context(self, context, *, share_failure_evidence=False):
         from Investigator.GuardDiagnostics import GUARDS
@@ -131,7 +133,7 @@ class Evidence:
             for key, group in groups.items():
                 handle = "gap-" + digest([entry["identity"], key])[:16]
                 self.groups[handle] = (key, group, cases, entry["store"])
-                public_cases = self.discovery_cases(group, catalogue_sha256=entry["identity"])
+                public_cases = self.discovery_cases(group, catalogue_sha256=entry["identity"], disclose=True)
                 if public_cases:
                     all_groups[handle] = public_finding(group["rule"], public_cases)
         for key, value in self.groups.items():
@@ -218,6 +220,7 @@ class Evidence:
 
     def inventory(self, feature, quantity):
         data = self.dataset(feature, quantity)
+        self.mark_dataset_disclosed(data)
         return self.public_projection({"feature": feature, "quantity": quantity,
                 "discovery_values": [sample["value"] for sample in data["samples"][:-1]],
                 "total_native_controls": len(data["samples"]),
@@ -259,6 +262,7 @@ class Evidence:
                 raise
             return {"status": "ambiguous_span", "action": "narrow the span or request distinguishing native controls"}
         receipt = digest([feature, quantity, stream_id, start, length, result])
+        self.mark_dataset_disclosed(data)
         record(self.directory / "Findings" / (receipt + ".json"), result)
         return self.public_projection({"status": result["status"], "evidence_id": receipt, "confidence": "not found",
                 "loader_analysis_required": True, "withheld_cases": 1,
@@ -267,6 +271,11 @@ class Evidence:
                                for row in result["hypotheses"]],
                 "counterexample_count": len(result["counterexamples"]),
                 "warning": "correlation is not a confirmed format rule; loader evidence and independent qualification are still required"})
+
+    def mark_dataset_disclosed(self, dataset):
+        cases = {sample["case"] for sample in dataset["samples"][:-1]}
+        if self.holdouts.mark_disclosed(cases) != cases:
+            raise ValueError("native discovery controls changed during analysis")
 
     def add_capture(self, directory):
         path = directory / "CatalogueResult.json"

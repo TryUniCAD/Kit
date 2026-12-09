@@ -73,8 +73,8 @@ class RepairLoop:
         for handle, entry in self.requests.items():
             request = read(Path(entry["request"]))
             group = read(Path(entry["group"]))
-            cases = self.evidence.discovery_cases(group, catalogue_sha256=self.intake["catalogue"]["sha256"])
-            rows.append({"repair_id": handle, "status": "needs_evidence", "finding": consented(public_finding(group["rule"], cases), self.intake["profile"].get("share_failure_evidence", False)),
+            cases = self.evidence.discovery_cases(group, catalogue_sha256=self.intake["catalogue"]["sha256"], disclose=True)
+            rows.append({"repair_id": handle, "status": "needs_evidence", "finding": self.evidence.public_projection(consented(public_finding(group["rule"], cases), self.intake["profile"].get("share_failure_evidence", False))),
                          "required_features": self.features[handle],
                          "replayed_gap_ids": [key for key, value in self.evidence.groups.items() if value[0] == request["rule"]],
                          "original_request_sha256": entry["request_sha256"]})
@@ -238,14 +238,14 @@ class RepairLoop:
             raise ValueError("repair source context is oversized")
         if self.stop():
             raise InterruptedError("repair paused")
-        discovery = self.evidence.discovery_cases(group, catalogue_sha256=self.intake["catalogue"]["sha256"])
+        discovery = self.evidence.discovery_cases(group, catalogue_sha256=self.intake["catalogue"]["sha256"], disclose=True)
         if not discovery:
             return {"status": "discovery_evidence_required", "native_acceptance": "not_established"}
         provider_rows = [{**row, "result": self.evidence.failures(row["action"]["arguments"]["feature"])}
                          if row["action"]["tool"] == "failure_groups" else row for row in rows]
         finding = consented({**public_finding(group["rule"], discovery), "acquired_evidence": provider_rows},
                             self.intake["profile"].get("share_failure_evidence", False))
-        finding = self.evidence.provider_context(finding,
+        finding = self.evidence.provider_context(self.evidence.public_projection(finding),
             share_failure_evidence=self.intake["profile"].get("share_failure_evidence", False))
         check_public(finding)
         reserve(Path(self.spec["shared_ledger"]), folder, self.spec["authorization"], self.stop)

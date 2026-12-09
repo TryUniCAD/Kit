@@ -40,7 +40,8 @@ if 'acquired_evidence' in request['finding']:
     guard=next(row for row in request['finding']['acquired_evidence'] if row['action']['tool']=='replay_rejection')
     assert guard['result']['failures']['observations']
     assert 'local_only' not in guard['result'] and 'selected_case' not in guard['result']
-assert request['finding']['failures']['total']==1
+else:
+    assert request['finding']['failures']['total']==1
 assert request['finding']['cases']==request['finding']['saved_files']==1
 path=Path(sys.argv[sys.argv.index('--output-last-message')+1])
 path.write_text(json.dumps(request['sources']))
@@ -216,12 +217,32 @@ def verify_cohorts(work, feature):
     assert holdouts.excluded() == original
     assert holdouts.counterparts(plan, min(depths), "depth_mm") == {max(depths)}
     assert holdouts.counterparts(plan, min(widths), "width_mm") == {max(widths)}
+    public = set(plan["samples"]) - original
+    assert holdouts.mark_disclosed(plan["samples"]) == public
     additional = next(pair for depth in range(100, 1000)
                       if (pair := selection(depth, 20))[0] > max(depths))
     enriched = {"mode": "discovery", "samples": plan["samples"] | dict([additional])}
     reopened = HostHoldouts(work)
     reopened.admit(enriched)
-    assert reopened.excluded() == original | {additional[0]}
+    assert reopened.excluded() == original
+    assert reopened.counterparts(enriched, additional[0], "depth_mm") == {max(depths)}
+
+    disclosed = {identity: row for identity, row in depths.items() if identity in public}
+    no_fresh = {"mode": "discovery", "samples": disclosed}
+    exhausted = HostHoldouts(work)
+    exhausted.admit(no_fresh)
+    assert exhausted.excluded() == set(disclosed)
+    assert exhausted.counterparts(no_fresh, min(disclosed), "depth_mm") == set()
+    assert exhausted.mark_disclosed(disclosed) == set()
+    fresh = next(pair for depth in range(1000, 2000)
+                 if (pair := selection(depth, 20))[0] < max(disclosed))
+    overlap = {"mode": "discovery", "samples": disclosed | dict([fresh])}
+    replacement = HostHoldouts(work)
+    replacement.admit(overlap)
+    assert max(overlap["samples"]) in disclosed
+    assert replacement.counterparts(overlap, min(disclosed), "depth_mm") == {fresh[0]}
+    assert replacement.mark_disclosed(overlap["samples"]) == set(disclosed)
+    assert holdouts.mark_disclosed(original) == set()
 
 
 def exercise(work):

@@ -148,7 +148,7 @@ def acquire(evidence, gap_id, *, catalogue_sha256, excluded_cases=(), catalogue=
         raise ValueError("diagnostic reader changed during replay")
     if catalogue is not None:
         validate_catalogue(catalogue)
-    if identity in evidence.excluded_cases():
+    if identity in evidence.excluded_cases() or not evidence.holdouts.mark_disclosed({identity}):
         return {"status": "no_guard_observed", "reason": "case_became_withheld_during_replay"}
     repeatable = control == first == second and first_trace == second_trace
     guarded = {(frame["guard"], event["exception_type"], frame["source_sha256"])

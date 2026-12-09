@@ -100,7 +100,7 @@ class Feed:
             path = Path(row["report"]).resolve(strict=True)
             if not path.is_relative_to(Path(value["directory"])) or Path(row["store"]).resolve(strict=True) != catalogue / "Store":
                 raise ValueError("progressive report escapes the admitted output or store")
-        evidence = Evidence([row], work / "Evidence")
+        evidence = Evidence([row], work / "Evidence", holdout_store=Path(self.approved["shared_ledger"]))
         is_baseline = row["sha256"] == self.intake["catalogue"]["sha256"]
         features = set().union(*self.rules.values()) if is_baseline else evidence.index.keys()
         for feature in sorted(features & evidence.index.keys()):
