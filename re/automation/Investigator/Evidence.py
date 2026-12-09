@@ -154,6 +154,7 @@ class Evidence:
                                        "gaps": [{"id": key, **value} for key, value in sorted(all_groups.items())]})
 
     def dataset(self, feature, quantity):
+        self.require_independence()
         key = digest([feature, quantity])
         if key in self.datasets:
             cached = self.datasets[key]
@@ -225,6 +226,9 @@ class Evidence:
         return dataset
 
     def inventory(self, feature, quantity):
+        status = self.holdouts.independence_status()
+        if status["status"] == "independent_evidence_blocked":
+            return status
         data = self.dataset(feature, quantity)
         self.mark_dataset_disclosed(data)
         return self.public_projection({"feature": feature, "quantity": quantity,
@@ -239,6 +243,9 @@ class Evidence:
                             for key, name in data["streams"].items()]})
 
     def correlate(self, feature, quantity, stream_id, start=0, length=65536):
+        status = self.holdouts.independence_status()
+        if status["status"] == "independent_evidence_blocked":
+            return status
         try:
             from InferenceSearch import search_fields
         except ImportError:
@@ -279,9 +286,14 @@ class Evidence:
                 "warning": "correlation is not a confirmed format rule; loader evidence and independent qualification are still required"})
 
     def mark_dataset_disclosed(self, dataset):
+        self.require_independence()
         cases = {sample["case"] for sample in dataset["samples"][:-1]}
         if self.holdouts.mark_disclosed(cases) != cases:
             raise ValueError("native discovery controls changed during analysis")
+
+    def require_independence(self):
+        if self.holdouts.independence_status()["status"] == "independent_evidence_blocked":
+            raise ValueError("independent evidence blocked by unattributed historical capture exposure")
 
     def add_capture(self, directory):
         path = directory / "CatalogueResult.json"

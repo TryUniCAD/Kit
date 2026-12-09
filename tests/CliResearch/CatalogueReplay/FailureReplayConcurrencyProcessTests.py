@@ -6,7 +6,7 @@ from tests.CliResearch.ResearchRoot import ResearchRoot
 
 
 # verify sealed replay admission can coexist with a decoder writing to the same controller
-def CheckFailureReplayConcurrency(TmpPath: FilePath) -> None:
+def CheckReplaySync(TmpPath: FilePath) -> None:
     RootPath = ResearchRoot()
     _ = RunProcess(
         [

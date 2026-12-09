@@ -2,6 +2,8 @@ import os
 import shutil
 import subprocess
 import sys
+import time
+import faulthandler
 from pathlib import Path
 from unittest.mock import patch
 
@@ -27,6 +29,10 @@ from Records import digest as case_digest
 
 
 MODULE = "src/convert/adapters/solidworks/Archive/Properties/ReadPropManager.py"
+
+
+def phase(work, name):
+    record(work / "Progress.json", {"phase": name, "at": time.time()})
 
 
 def install_provider_fixture(work):
@@ -113,9 +119,12 @@ def broker_replay(work, evidence, gap, catalogue):
         assert before == {path.name: path.stat().st_mtime_ns for path in findings.glob("*.json")}
         assert not list(Path(spec["shared_ledger"]).rglob("Request.json"))
 
+    phase(work, "preparing_isolated_source_repository")
     source_root = work / "SourceRepo"
     git(ROOT, "clone", "--shared", "--no-checkout", str(ROOT), str(source_root))
+    phase(work, "materializing_isolated_source_worktree")
     sources = Sources(source_root, Path(spec["directory"]), spec["controller_revision"])
+    phase(work, "isolated_source_worktree_ready")
     permitted = loop("AllowedConsent", {**profile, "share_failure_evidence": True}, sources)
     broker = broker_for(permitted, evidence)
     repair = next(iter(permitted.requests))
@@ -197,10 +206,16 @@ def broker_replay(work, evidence, gap, catalogue):
     assert ancillary_retry["retry_id"] == first["retry_id"] and ancillary_retry["reused"] is True
     retries = Path(spec["shared_ledger"]) / "EvidenceRetries"
     assert len(list(retries.glob("*/Request.json"))) == len(list(retries.glob("*/ProviderDispatch.json"))) == 1
+    marker = permitted.evidence.holdouts.directory / "UnattributedExposure" / "Open" / (case_digest("lost legacy capture") + ".json")
+    record(marker, {"schema": 1, "reason": "historical_capture_exposure_unattributed"})
+    blocked = call(broker, "retry_repair", request)
+    assert blocked["status"] == "independent_evidence_blocked"
+    assert len(list(retries.glob("*/Request.json"))) == 1
+    record(marker.parent.parent / "Resolved" / marker.name, {"schema": 1, "basis": "authenticated fixture attribution"})
     return {"guard_receipt": receipt, "retry_id": first["retry_id"], "provider_charges": 1,
             "consent_off_refused_before_trace": True, "repeated_guard_reused": True,
             "distinct_supplemental_custody_reused": True, "ancillary_receipt_reused": True,
-            "initial_provider_holdout_excluded": True}
+            "initial_provider_holdout_excluded": True, "stale_retry_blocked_current_scope": True}
 
 
 def verify_cohorts(work, feature):
@@ -358,7 +373,22 @@ def verify_owned_history(work, capture, feature):
     unbound.recover_history([], investigator_sources={scope: [(old_catalogue, {"samples": {}})]})
     assert old_catalogue in unbound.uncertain
     assert not unbound.counterparts(overlap, fresh, "depth_mm", catalogue_sha256=old_catalogue)
-    assert unbound.counterparts(overlap, fresh, "depth_mm", catalogue_sha256="b" * 64)
+    assert not unbound.counterparts(overlap, fresh, "depth_mm", catalogue_sha256="b" * 64)
+    binding = bind_catalogue(report_path, output / "Store")
+    discovery = Evidence([binding], work / "Discovery", holdout_store=unknown)
+    assert discovery.failures(feature)["gaps"]
+    gap = next(iter(discovery.groups))
+    for result in (acquire(discovery, gap, catalogue_sha256=binding["sha256"]),
+                   discovery.inventory(feature, "depth_mm"), discovery.correlate(feature, "depth_mm", "stream-unused")):
+        assert result["status"] == "independent_evidence_blocked"
+    assert not list((discovery.directory / "Findings").glob("*.json"))
+
+    attributed = HostHoldouts(unknown)
+    attributed.recover_history([], investigator_configurations={scope: {"directory": str(owner), "native_revision": revision}})
+    assert attributed.independence_status()["status"] == "independent_evidence_eligible"
+    assert attributed.counterparts(overlap, min(plan["samples"]), "depth_mm", catalogue_sha256="b" * 64) == {fresh}
+    for role in ("Open", "Resolved"):
+        assert len(list((unknown / "HostHoldouts/UnattributedExposure" / role).glob("*.json"))) == 1
 
 
 def exercise(work):
@@ -372,6 +402,7 @@ def exercise(work):
     report = read(report_path)
     store = Artifacts(capture / "Store", create=False)
     feature = "family:extrude:boss-base-extrude"
+    phase(work, "checking_cohort_history")
     verify_cohorts(work / "CohortLedger", feature)
     samples = {}
     for identity, sample in report["samples"].items():
@@ -381,7 +412,9 @@ def exercise(work):
     plan_path = capture / "AuthoringPlan.json"
     plan = {"inputs_sha256": report["plan_sha256"], "samples": samples, "mode": "discovery"}
     record(plan_path, plan)
+    phase(work, "checking_owned_capture_history")
     verify_owned_history(work / "OwnedHistory", capture, feature)
+    phase(work, "replaying_guard_and_provider_projection")
     binding = bind_catalogue(report_path, capture / "Store")
     evidence = Evidence([binding], work / "Evidence", holdout_store=work / "Reservations")
     finding = evidence.failures(feature)
@@ -424,7 +457,9 @@ def exercise(work):
     assert acquire(evidence, gap, catalogue_sha256=binding["sha256"], excluded_cases=samples)["status"] == "no_guard_observed"
     unrelated = next(key for key in evidence.groups if key != gap)
     assert acquire(evidence, unrelated, catalogue_sha256=binding["sha256"])["status"] == "no_guard_observed"
+    phase(work, "checking_broker_provider_roundtrip")
     broker_proof = broker_replay(work, evidence, gap, binding)
+    phase(work, "checking_changed_input_refusals")
 
     record(plan_path, {**plan, "mode": "qualification"})
     qualification = bind_catalogue(report_path, capture / "Store")
@@ -460,4 +495,6 @@ def exercise(work):
 
 
 if __name__ == "__main__":
+    faulthandler.dump_traceback_later(60, repeat=True)
     exercise(Path(sys.argv[1]))
+    faulthandler.cancel_dump_traceback_later()

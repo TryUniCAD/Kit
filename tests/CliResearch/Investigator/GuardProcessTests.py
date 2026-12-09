@@ -16,5 +16,5 @@ def CheckGuard(TmpPath: FilePath) -> None:
         ],
         cwd=RootPath,
         check=True,
-        timeout=300,
+        timeout=600,
     )

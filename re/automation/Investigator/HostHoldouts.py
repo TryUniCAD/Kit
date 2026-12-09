@@ -54,6 +54,8 @@ class HostHoldouts:
                               if sample.get("native_verified") is True}
                    for identity, report in catalogues if report is not None}
         with self.ownership():
+            self.uncertain.clear()
+            self.plans.clear()
             for pin, request, group, group_pin in historical_requests(self.directory.parent, intake):
                 custody = self.directory / "ExposureHistoryV2" / (pin + ".json")
                 if custody.exists():
@@ -91,9 +93,11 @@ class HostHoldouts:
             bindings = list(sources.get(scope, fallback))
             unresolved_captures = set()
             unbounded_captures = set()
-            for handle, _, controls in claims_in(context):
+            attributions = {}
+            for handle, claimed_pin, controls in claims_in(context):
                 verified = False
-                for capture_pin in capture_claims[scope, handle]:
+                pins = {claimed_pin} if claimed_pin is not None else capture_claims[scope, handle]
+                for capture_pin in pins:
                     key = (scope, handle, capture_pin)
                     if key not in recovered:
                         recovered[key] = recover_owned(configurations.get(scope), handle, capture_pin)
@@ -106,29 +110,49 @@ class HostHoldouts:
                     if controls is not None:
                         marker = self.directory / "CaptureExposurePatterns" / (digest(controls) + ".json")
                         self.marker(marker, {"schema": 1, "controls": controls})
+                        attributions[handle] = "handle_bound_controls"
                     else:
                         unbounded_captures.add(handle)
+                else:
+                    attributions[handle] = "authenticated_capture_roster"
             catalogues = sorted({identity for identity, _ in bindings})
             unresolved = {identity for identity, report in bindings if report is None}
             unresolved -= {identity for identity, report in bindings if report is not None}
             if unbounded_captures:
                 unresolved.update(catalogues)
             custody = self.directory / "InvestigatorExposureV2" / (digest([scope, pin, catalogues, sorted(unresolved),
-                                                                          sorted(unresolved_captures), sorted(unbounded_captures)]) + ".json")
-            if custody.exists():
-                self.uncertain.update(read(custody)["unresolved_catalogues"])
-                continue
+                                                                          sorted(unresolved_captures), sorted(unbounded_captures),
+                                                                          reason]) + ".json")
             cases = {identity for _, report in bindings if report is not None
                      for identity, row in report["samples"].items() if row.get("native_verified") is True}
             self.uncertain.update(unresolved)
             for identity in sorted(cases):
                 self.marker(self.path("Historical", identity), {"schema": 1, "case": identity})
-            record(custody, {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+            for handle in unbounded_captures:
+                marker = self.path("UnattributedExposure/Open", [scope, pin, handle])
+                self.marker(marker, {"schema": 1, "scope_sha256": scope, "request_sha256": pin, "capture": handle})
+            for handle, basis in attributions.items():
+                if handle in unbounded_captures:
+                    continue
+                marker = self.path("UnattributedExposure/Resolved", [scope, pin, handle])
+                if not marker.exists():
+                    self.marker(marker, {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+                                         "capture": handle, "basis": basis})
+            self.marker(custody, {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
                              "catalogues": catalogues, "cases": sorted(cases),
                              "unresolved_catalogues": sorted(unresolved),
                              "unresolved_captures": sorted(unresolved_captures),
                              "unbounded_captures": sorted(unbounded_captures),
                              "reason": "historical_scope_has_no_bound_catalogue" if not catalogues else reason})
+
+    def independence_status(self):
+        state = self.directory / "UnattributedExposure"
+        count = sum(not (state / "Resolved" / marker.name).is_file()
+                    for marker in (state / "Open").glob("*.json"))
+        if count:
+            return {"status": "independent_evidence_blocked", "reason": "historical_capture_exposure_unattributed",
+                    "unresolved_captures": count}
+        return {"status": "independent_evidence_eligible"}
 
     def historical(self, identity):
         return self.path("Historical", identity).exists()
@@ -181,7 +205,8 @@ class HostHoldouts:
 
     def admit(self, plan, catalogue_sha256=None):
         pin = digest(plan)
-        scope = (pin, catalogue_sha256)
+        scope_blocked = self.independence_status()["status"] == "independent_evidence_blocked"
+        scope = (pin, catalogue_sha256, scope_blocked)
         if scope in self.plans:
             return self.plans[scope]
         discovery = []
@@ -206,7 +231,9 @@ class HostHoldouts:
                         self.marker(self.path("Historical", identity), {"schema": 1, "case": identity})
             historical = {identity for identity in roster if self.historical(identity)}
             unknown = catalogue_sha256 in self.uncertain
-            admission = digest([pin, sorted(historical), unknown])
+            scope_blocked = self.independence_status()["status"] == "independent_evidence_blocked"
+            scope = (pin, catalogue_sha256, scope_blocked)
+            admission = digest([pin, sorted(historical), unknown, scope_blocked])
             path = self.directory / "PlansV4" / (admission + ".json")
             if path.exists():
                 planned = read(path)
@@ -218,10 +245,11 @@ class HostHoldouts:
                 quarantined = roster.copy() if unknown else set(blocked)
                 for key, row in sorted(assignments.items()):
                     candidates = [identity for identity in row["cases"]
-                                  if not unknown and identity not in historical
+                                  if not unknown and not scope_blocked and identity not in historical
                                   and not self.path("Disclosed", identity).exists()]
                     if not candidates:
-                        quarantined.update(row["cases"])
+                        if not scope_blocked or unknown:
+                            quarantined.update(row["cases"])
                         row["withheld_case"] = None
                         continue
                     previous = [identity for identity in candidates if self.path("Cohorts/" + key, identity).exists()]

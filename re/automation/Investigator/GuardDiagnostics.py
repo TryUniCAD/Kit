@@ -109,6 +109,9 @@ def admitted_case(evidence, store, identity, case, catalogue_sha256, excluded_ca
 
 
 def acquire(evidence, gap_id, *, catalogue_sha256, excluded_cases=(), catalogue=None):
+    status = evidence.holdouts.independence_status()
+    if status["status"] == "independent_evidence_blocked":
+        return status
     if gap_id not in evidence.groups:
         raise ValueError("diagnostic requires an admitted failure group")
     _, group, cases, store = evidence.groups[gap_id]
@@ -148,6 +151,9 @@ def acquire(evidence, gap_id, *, catalogue_sha256, excluded_cases=(), catalogue=
         raise ValueError("diagnostic reader changed during replay")
     if catalogue is not None:
         validate_catalogue(catalogue)
+    status = evidence.holdouts.independence_status()
+    if status["status"] == "independent_evidence_blocked":
+        return status
     if identity in evidence.excluded_cases() or not evidence.holdouts.mark_disclosed({identity}):
         return {"status": "no_guard_observed", "reason": "case_became_withheld_during_replay"}
     repeatable = control == first == second and first_trace == second_trace

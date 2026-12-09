@@ -52,6 +52,9 @@ class RepairLoop:
 
     def applicable(self, row):
         import re
+        if (row["action"]["tool"] in {"replay_rejection", "correlate", "stream_inventory"}
+                and self.evidence.holdouts.independence_status()["status"] == "independent_evidence_blocked"):
+            return False
         previous = row.get("controller_revision")
         if not isinstance(previous, str) or not re.fullmatch("[0-9a-f]{40}", previous):
             return False
@@ -169,6 +172,9 @@ class RepairLoop:
         for name in ("request", "proposal", "group"):
             if digest(Path(entry[name]).read_bytes()) != entry[name + "_sha256"]:
                 raise ValueError("original repair evidence changed")
+        independence = self.evidence.holdouts.independence_status()
+        if independence["status"] == "independent_evidence_blocked":
+            return independence
         rows = []
         for identity in sorted(set(evidence_ids)):
             import re

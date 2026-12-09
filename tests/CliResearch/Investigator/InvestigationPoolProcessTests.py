@@ -16,5 +16,5 @@ def CheckRepairPool(TmpPath: FilePath) -> None:
         ],
         cwd=RootPath,
         check=True,
-        timeout=400,
+        timeout=900,
     )

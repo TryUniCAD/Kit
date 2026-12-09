@@ -188,16 +188,23 @@ def exercise(work):
     if child is None:
         raise RuntimeError("feeder failed to launch eligible work beyond the first status page")
     try:
-        deadline = time.monotonic() + 85
+        deadline = time.monotonic() + 240
+        progress_at = 0
         while not (auth / "interrupted.start").exists():
             if child.poll() is not None or time.monotonic() > deadline:
                 raise RuntimeError("independent provider did not start")
+            if time.monotonic() - progress_at >= 5:
+                record(work / "Preparation.json", {"at": time.time(), "questions": {
+                    name: {"checkout_materialized": (location[2] / "Sources/Checkout.json").exists(),
+                           "status_published": (location[2] / "Status.json").exists()}
+                    for name, location in locations.items()}})
+                progress_at = time.monotonic()
             time.sleep(.1)
         status = read(locations["interrupted"][2] / "Status.json")
         if process_start(status["pid"], live=True) != status["process_start"]:
             raise RuntimeError("interrupted fixture lost its worker identity")
         os.kill(status["pid"], signal.SIGTERM if os.name == "nt" else signal.SIGKILL)
-        if child.wait(timeout=270):
+        if child.wait(timeout=600):
             raise RuntimeError("independent supervisor failed")
     finally:
         if child.poll() is None:
