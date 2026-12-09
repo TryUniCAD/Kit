@@ -100,7 +100,7 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
     write_private(directory / "CapturePriorityResult.json", result)
     from EncoderRoundTrip.NativeWorkPolicy import publish
     try:
-        publish(directory, plan_hash, controller, result.get("status"))
+        publish(directory, plan_hash, controller, result)
     except Exception as error:
         write_private(directory / "NativeWorkPolicyError.json", {"error_class": type(error).__name__, "terminal_status": result.get("status")})
     return result

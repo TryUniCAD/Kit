@@ -303,8 +303,15 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             if supplement:
                 supplements.append(supplement)
         result["supplemental_evidence_requests"] = supplements
-        if not supplements:
+        requested = {key for key, status in counts.items() if status == "evidence_context_required"}
+        covered = set()
+        for supplement in supplements:
+            manifest = parse_metadata(read_file(supplement["manifest"], 16 * 1024 * 1024))
+            covered.update(parse_metadata(read_file(entry["request"], 65536))["rule"] for entry in manifest["pending"])
+        missing = sorted(requested - covered)
+        result["missing_supplemental_rules"] = missing
+        if missing:
             result["offline_finished"] = False
-            result["supplemental_blocker"] = "original pinned evidence handoff unavailable; preserve request and acquire its catalogue binding"
+            result["supplemental_blocker"] = "original pinned evidence handoff unavailable for some rules; preserve requests and await their original catalogue bindings"
     write_private(directory / "Result.json", result)
     return result

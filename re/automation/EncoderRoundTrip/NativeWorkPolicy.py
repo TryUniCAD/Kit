@@ -9,7 +9,7 @@ from Investigator.Storage import digest, now, read, record
 from Processes import process_start
 
 
-def publish(directory, plan_hash, controller, terminal_status=None):
+def publish(directory, plan_hash, controller, terminal_result=None):
     catalogue = directory / "Catalogue"
     counts = {}
     database = catalogue / "Store/ledger.sqlite3"
@@ -69,7 +69,11 @@ def publish(directory, plan_hash, controller, terminal_status=None):
                         reason = "physical_memory_headroom"
                     elif row["available_commit_bytes"] < 2 * 1024**3 + estimate["estimated_commit_bytes"]:
                         reason = "commit_headroom"
-    if terminal_status in {"paused", "stopped"}:
+    terminal_result = terminal_result or {}
+    terminal_status = terminal_result.get("status")
+    if terminal_result.get("quarantined_native_chunk"):
+        reason = "unchanged_native_no_progress_quarantined"
+    elif terminal_status in {"paused", "stopped"}:
         reason = "explicit_checkpoint_" + terminal_status
     elif terminal_status == "failed" and pending:
         reason = "exited_worker_requires_checkpoint_recovery"
@@ -78,6 +82,8 @@ def publish(directory, plan_hash, controller, terminal_status=None):
         "native_waits_for_decoder_or_model": False, "stage_counts": counts,
         "native_activity": telemetry, "reason": reason,
         "terminal_status": terminal_status,
+        "quarantined_native_chunk": bool(terminal_result.get("quarantined_native_chunk")),
+        "sealed_blocked_reason": terminal_result.get("blocked_reason"),
         "recovery": "exited workers retain checkpoint receipts and resume pending jobs; unchanged stalled items remain quarantined"})
 
 

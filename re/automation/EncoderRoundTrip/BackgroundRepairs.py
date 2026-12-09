@@ -33,8 +33,8 @@ class BackgroundRepairs:
 
     def eligibility(self):
         from CatalogueReplay import sha256
-        intakes = [[str(path.relative_to(self.output)), sha256(path.read_bytes())]
-                   for path in sorted(self.output.glob("*/EvidenceRequests.json"))]
+        paths = [*self.output.glob("*/EvidenceRequests.json"), *self.output.glob("*/Intakes/*/EvidenceRequests.json")]
+        intakes = sorted({sha256(path.read_bytes()) for path in paths})
         return {"profile": self.plan["codex_repair"], "source_revision": self.plan["source_revision"],
                 "controller_revision": self.controller_revision, "intakes": intakes}
 
@@ -70,13 +70,17 @@ class BackgroundRepairs:
         from CatalogueReplay import sha256
         key = sha256(json.dumps(entry, sort_keys=True).encode())
         path = self.queue / (key + ".json")
-        if path.exists():
-            if json.loads(path.read_bytes()) != entry:
-                raise ValueError("repair queue binding changed")
-        else:
-            write_private(path, entry)
         future = None
         with self.guard:
+            if path.exists():
+                if json.loads(path.read_bytes()) != entry:
+                    raise ValueError("repair queue binding changed")
+            else:
+                write_private(path, entry)
+            order = self.queue / (key + ".Schedule.json")
+            if not order.is_file():
+                sequence = 1 + max((json.loads(row.read_bytes())["sequence"] for row in self.queue.glob("*.Schedule.json")), default=0)
+                write_private(order, {"sequence": sequence})
             if key not in self.futures and not self.closing.is_set() and not self.stopping.is_set():
                 future = self.worker.submit(self.repair, key, entry)
                 self.futures[key] = future
@@ -110,8 +114,6 @@ class BackgroundRepairs:
             if previous.get("entry") != entry:
                 raise ValueError("repair queue result does not bind its snapshot")
             if previous.get("offline_finished") or previous.get("status") == "blocked":
-                if not previous.get("offline_finished"):
-                    self.blocked.set()
                 return previous
         if self.interrupted():
             return {"status": "paused", "offline_finished": False}
@@ -139,8 +141,6 @@ class BackgroundRepairs:
                       "error": f"{type(error).__name__}: {error}"[:2048]}
         result = {**result, "entry": entry}
         write_private(path, result)
-        if not result["offline_finished"]:
-            self.blocked.set()
         return result
 
     def run_entry(self, entry):
@@ -177,6 +177,23 @@ class BackgroundRepairs:
     def status(self):
         with self.guard:
             futures = tuple(self.futures.values())
+            latest = {}
+            for entry_path in self.queue.glob("*.json"):
+                entry = json.loads(entry_path.read_bytes())
+                if "eligibility" not in entry or "catalogue_sha256" not in entry:
+                    continue
+                stable = json.dumps({key: value for key, value in entry.items() if key != "eligibility"}, sort_keys=True)
+                key = entry_path.stem
+                order = self.queue / (key + ".Schedule.json")
+                sequence = json.loads(order.read_bytes())["sequence"] if order.is_file() else 0
+                if stable not in latest or sequence > latest[stable][0]:
+                    result_path = self.queue / (key + ".Result.json")
+                    result = json.loads(result_path.read_bytes()) if result_path.is_file() else None
+                    latest[stable] = (sequence, key, result)
+            active_blocked = [key for _, key, result in latest.values() if result and result.get("status") == "blocked"]
+            self.blocked.clear()
+            if active_blocked:
+                self.blocked.set()
         complete = sum(future.done() for future in futures)
         status = {
             "schema": 1, "plan_sha256": self.plan_hash,
@@ -184,7 +201,8 @@ class BackgroundRepairs:
             "pending_snapshots": len(futures) - complete,
             "running_snapshots": sum(future.running() for future in futures),
             "resolver_snapshot_ceiling": 2,
-            "repair_blocked": self.blocked.is_set(),
+            "repair_blocked": bool(active_blocked),
+            "active_blocked_entries": active_blocked,
             "waiting_for_shared_repair": self.waiting.is_set(),
             "native_dispatch_waits_for_repairs": False,
             "blocked_entries_quarantined": True,

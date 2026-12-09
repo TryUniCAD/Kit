@@ -86,10 +86,21 @@ using(var process=Process.Start(info)){process.WaitForExit();return process.Exit
     command([*cli, "--resume"], env, work)
     if (work / "Calls.log").read_bytes() != after_increase:
         raise RuntimeError("unchanged increased budget restarted quarantined work")
+    from Ledger import Ledger
+    from EncoderRoundTrip.NativeWorkPolicy import publish
+    programme = work / "Programme"
+    with Ledger(programme / "Catalogue/Store") as ledger:
+        ledger.submit_many([{"id": "fixture:quarantined", "kind": "capture.catalogue.solidworks.batch",
+            "tool_version": "fixture@1", "rule_version": "fixture@1", "inputs": {}, "options": {}}])
+    publish(programme, result["plan_sha256"], read(programme / "CapturePriorityController.json"),
+            {"status": "failed", "quarantined_native_chunk": True, "blocked_reason": "unchanged native no-progress fixture"})
+    if read(programme / "NativeWorkPolicy.json")["reason"] != "unchanged_native_no_progress_quarantined":
+        raise RuntimeError("terminal policy instructed recovery of an unchanged quarantined native item")
     record(work / "Proof.json", {"status": "passed", "default_capture_priority": True,
         "actual_exited_worker_recovered": True, "slow_repair_overlap": True,
         "blocked_item_did_not_block_next": True, "unchanged_stalled_items_not_restarted": True,
         "authorized_budget_increase_reconsidered": True,
+        "terminal_quarantine_reason_preserved": True,
         "sealed_history_preserved": True, "native_protocol_children": 2, "cloud_calls": 0,
         "native_acceptance": "not_established"})
 
@@ -144,11 +155,27 @@ main(Path(sys.argv[1]),Path(sys.argv[2]),3600,[],True,False,False,capture_priori
     plain = command(cli[:-4], env, work)
     if plain.returncode != 1 or read(binding)["controller_revision"] != authority["controller_revision"]:
         raise RuntimeError("plain resume bypassed prepared admission custody")
+    original_request_path = Path(next(iter(old_requests)))
+    original_request_bytes = original_request_path.read_bytes()
+    record(original_request_path, {"tampered": True})
+    tampered = command(cli, env, work)
+    original_request_path.write_bytes(original_request_bytes)
+    if tampered.returncode != 1 or (programme / "ActiveControllerAdmission.json").exists():
+        raise RuntimeError("tampered prior charge passed interrupted admission recovery")
+    reservation = '''from pathlib import Path
+from Investigator.Storage import reserve
+import sys
+shared=Path(sys.argv[1])
+reserve(shared,shared/"Independent"/"Decision1",{"mode":"unlimited","total_calls":None,"basis":"actual independent process reservation after admission interruption","approved_at":"2026-12-09T00:00:00+00:00"},lambda:False)
+'''
+    added = subprocess.run([sys.executable, "-c", reservation, str(shared)], cwd=ROOT, env=env, capture_output=True, timeout=30)
+    if added.returncode:
+        raise RuntimeError(added.stderr.decode(errors="replace"))
     resumed = command(cli, env, work)
     if resumed.returncode not in (0, 1, 2):
         raise RuntimeError("same-checkpoint admission could not recover and resume")
     receipt = read(programme / "ActiveControllerAdmission.json")
-    if receipt["before_sha256"] != receipt["after_sha256"] or receipt["native_executor_changed"]:
+    if receipt["native_before_sha256"] != receipt["native_after_sha256"] or receipt["native_executor_changed"] or not receipt["appended_requests"]:
         raise RuntimeError("controller-only migration changed native checkpoint custody")
     if digest(plan.read_bytes()) != plan_pin or not all(digest(Path(path).read_bytes()) == value for path, value in snapshot.items()):
         raise RuntimeError("migration rewrote original plan or sealed history")
@@ -160,6 +187,7 @@ main(Path(sys.argv[1]),Path(sys.argv[2]),3600,[],True,False,False,capture_priori
         "same_checkpoint_resumed": True, "interrupted_admission_recovered": True,
         "plain_resume_refused_partial_admission": True,
         "wrong_programme_ledger_refused": True,
+        "independent_append_after_crash_retained": True, "prior_charge_tampering_refused": True,
         "native_executor_changed": False, "original_plan_and_receipts_unchanged": True,
         "prior_charges_unchanged": True, "native_policy_published": True,
         "cloud_calls": 0, "native_acceptance": "not_established"})

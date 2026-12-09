@@ -1,5 +1,7 @@
 # Weighted parallel research stages
 
+Blocked status is derived from the newest scheduled eligibility for each stable snapshot. Superseded dependency failures remain in history but do not keep the aggregate blocked after successful reconsideration. Supplemental coverage tracks every requested semantic key across distinct original intakes; partial publication leaves only the missing keys blocked. Intake availability uses retained immutable identities, so publication can advance a waiting snapshot without hash churn from the mutable current-intake pointer.
+
 A later snapshot that arrives before the first intake publishes retains an explicit dependency blocker. Intake identity is part of queue eligibility; publication automatically reconsiders that affected snapshot without renewing a source-only call. Unchanged absence remains quarantined. Sealed programme chunks resolve their authoring plan through pinned programme, chunk-receipt and authoring-run bindings under `Catalogue/`; a plan beside the chunk is not assumed.
 
 Progress headroom applies only to currently claimable jobs; dependency waits, retry delays and unavailable resources do not reserve an idle stage share. Grouped and single-job admission use the same physical/commit balance after peer reservations. Later native snapshots for an existing repair rule publish a pinned supplemental intake linked to the earlier request and proposal, without another source-only provider charge. Replaying the same supplement retains the same intake identity.

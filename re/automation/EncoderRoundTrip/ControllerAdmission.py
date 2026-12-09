@@ -62,9 +62,19 @@ def verify_committed(directory, controller_root, plan_hash):
     receipt = read(active)
     committed = directory / "ControllerAdmissions" / receipt["admission_sha256"] / "Receipt.json"
     if (not committed.is_file() or read(committed) != receipt or receipt["controller_sha256"] != digest(binding_path.read_bytes())
-            or receipt["plan_sha256"] != plan_hash or receipt["before_sha256"] != receipt["after_sha256"]
+            or receipt["plan_sha256"] != plan_hash or not receipt.get("prior_requests_preserved")
+            or receipt.get("native_before_sha256") != receipt.get("native_after_sha256")
             or current["controller_root"] != str(controller_root) or current["controller_revision"] != git(controller_root, "rev-parse", "HEAD")):
         raise ValueError("controller admission has no consistent committed custody receipt")
+
+
+def native_custody(value):
+    return {key: value[key] for key in ("fixed", "retained", "jobs")}
+
+
+def preserves(before, after):
+    return native_custody(before) == native_custody(after) and all(
+        after["requests"].get(path) == pin for path, pin in before["requests"].items())
 
 
 def admit(directory, root, controller_root, plan_hash, previous, descriptor_path, descriptor_sha256):
@@ -114,17 +124,19 @@ def admit(directory, root, controller_root, plan_hash, previous, descriptor_path
         raise ValueError("a programme without repairs may bind only an explicitly labelled investigator ledger")
     descriptor = lock(shared / "Repair.lock")
     try:
-        before = custody(directory, shared)
-        if prepared_path.exists() and read(folder / "Before.json") != before:
+        current = custody(directory, shared)
+        before = read(folder / "Before.json") if prepared_path.exists() else current
+        if not preserves(before, current):
             raise ValueError("prepared admission checkpoint changed before recovery")
         folder.mkdir(parents=True, mode=0o700, exist_ok=True)
         publish_raw(folder / "Authority.json", path.read_bytes())
         publish_raw(folder / "PreviousController.json", original_raw)
-        record(folder / "Before.json", before)
-        record(prepared_path, {"expected_controller": expected, "previous_controller_hex": original_raw.hex()})
+        if not prepared_path.exists():
+            record(folder / "Before.json", before)
+            record(prepared_path, {"expected_controller": expected, "previous_controller_hex": original_raw.hex()})
         record(original_path, expected)
         after = custody(directory, shared)
-        if after != before:
+        if not preserves(current, after):
             publish_raw(original_path, original_raw)
             raise ValueError("checkpoint custody changed during controller admission")
         receipt = {"schema": 1, "admission_sha256": descriptor_sha256, "plan_sha256": plan_hash,
@@ -132,6 +144,10 @@ def admit(directory, root, controller_root, plan_hash, previous, descriptor_path
                    "after_sha256": digest(after), "policy": authority["policy"], "admitted_at": now(),
                    "native_executor_changed": False, "completed_recaptures": 0}
         receipt["ledger_role"] = authority["ledger_role"]
+        receipt.update(native_before_sha256=digest(native_custody(before)), native_after_sha256=digest(native_custody(after)),
+                       prior_requests_preserved=True,
+                       appended_requests={path: pin for path, pin in after["requests"].items() if path not in before["requests"]})
+        record(folder / ("RecoveryAdditions-" + digest(receipt["appended_requests"]) + ".json"), receipt["appended_requests"])
         record(folder / "Receipt.json", receipt)
         record(directory / "ActiveControllerAdmission.json", receipt)
         return receipt

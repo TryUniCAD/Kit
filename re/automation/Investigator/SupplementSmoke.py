@@ -96,48 +96,85 @@ def exercise(work):
 def late_publication(work, old, new, profile, base, key, old_group, original_folder):
     directory = work / "LateProgramme"
     copytree(work / "Programme/Catalogue", directory / "Catalogue")
-    chunk = directory / "CatalogueChunk000001.json"
-    chunk.write_bytes(Path(new["report"]).read_bytes())
-    plan = {"schema": 1, "source_revision": base, "source_root": str(ROOT), "codex_repair": profile}
+    richer = read(Path(new["report"]))
+    partial = {**richer, "samples": {identity: sample for identity, sample in richer["samples"].items()
+                                     if identity not in read(Path(old["report"]))["samples"]}}
+    chunks = [directory / "CatalogueChunk000001.json", directory / "CatalogueChunk000002.json"]
+    record(chunks[0], partial)
+    record(chunks[1], richer)
+    late_profile = {**profile, "max_calls": 100}
+    plan = {"schema": 1, "source_revision": base, "source_root": str(ROOT), "codex_repair": late_profile}
     record(directory / "ProgrammeCataloguePlan.json", plan)
     plan_hash = digest((directory / "ProgrammeCataloguePlan.json").read_bytes())
-    chunk_receipt = {"plan_sha256": plan_hash, "catalogue_result": chunk.name,
-                     "catalogue_result_sha256": digest(chunk.read_bytes()), "chunk": 1}
-    record(directory / "CatalogueChunk000001Receipt.json", chunk_receipt)
+    receipts = []
+    for index, chunk in enumerate(chunks, 1):
+        receipt = {"plan_sha256": plan_hash, "catalogue_result": chunk.name,
+                   "catalogue_result_sha256": digest(chunk.read_bytes()), "chunk": index}
+        record(chunk.with_name(chunk.stem + "Receipt.json"), receipt)
+        receipts.append(receipt)
+    partial_binding = bind_catalogue(chunks[0], directory / "Catalogue/Store")
+    evidence_a = Evidence([old], work / "LateEvidenceA")
+    evidence_b = Evidence([partial_binding], work / "LateEvidenceB")
+    feature = "family:extrude:boss-base-extrude"
+    evidence_a.failures(feature)
+    evidence_b.failures(feature)
+    rules_a = {row[0]: row[1] for row in evidence_a.groups.values() if row[1]["rule"]["field"] or row[1]["rule"]["reason"] == "reader_refusal"}
+    rules_b = {row[0]: row[1] for row in evidence_b.groups.values()}
+    delayed_rule = next(iter(set(rules_a) & set(rules_b)))
     shared = work / "LateShared"
-    scope = shared / sha256(json_bytes([base, {name: value for name, value in profile.items() if name != "max_calls"}]))
-    for name in ("Request.json", "Proposal.json", "Group.json"):
-        target = scope / key / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes((original_folder / name).read_bytes())
+    scope = shared / sha256(json_bytes([base, {name: value for name, value in late_profile.items() if name != "max_calls"}]))
+    for semantic, group in rules_a.items():
+        owner = partial_binding if semantic == delayed_rule else old
+        group = rules_b[semantic] if semantic == delayed_rule else group
+        folder = scope / semantic
+        record(folder / "Group.json", group)
+        record(folder / "Request.json", {"rule": semantic, "catalogue_sha256": owner["sha256"],
+            "finding": public_finding(group["rule"], group["cases"])})
+        record(folder / "Proposal.json", {"status": "needs_evidence"})
+    prior = {str(path): digest(path.read_bytes()) for path in shared.rglob("Request.json")}
     context = {"source": {"path": old["report"], "sha256": old["sha256"]}, "state": str(shared)}
     repairs = BackgroundRepairs(ROOT, directory, plan, plan_hash, context)
     original_run = repairs.run_entry
-    gate = Event()
+    first_gate, second_gate = Event(), Event()
     def delayed(entry):
-        if entry["seed"] and not gate.wait(60):
-            raise RuntimeError("late publication fixture did not release its first snapshot")
+        gate = first_gate if entry["seed"] else second_gate if Path(entry["source"]) == chunks[0] else None
+        if gate is not None and not gate.wait(90):
+            raise RuntimeError("staggered original-intake publisher was not released")
         return original_run(entry)
     repairs.run_entry = delayed
-    try:
-        repairs.submit({"catalogue_result_sha256": old["sha256"]}, seed=True)
-        repairs.submit(chunk_receipt)
-        deadline = monotonic() + 45
-        while not any(read(path).get("supplemental_blocker") for path in repairs.queue.glob("*.Result.json")):
+    def await_result(predicate):
+        deadline = monotonic() + 60
+        while True:
+            if any(predicate(read(path)) for path in repairs.queue.glob("*.Result.json")):
+                return
             if monotonic() >= deadline:
-                raise RuntimeError("later snapshot did not reach its real missing-intake dependency")
+                raise RuntimeError("supplement dependency did not reach its expected real process boundary")
             sleep(0.05)
+    try:
+        repairs.submit(receipts[1])
+        repairs.submit({"catalogue_result_sha256": old["sha256"]}, seed=True)
+        repairs.submit(receipts[0])
+        await_result(lambda value: value.get("supplemental_blocker"))
+        first_gate.set()
+        await_result(lambda value: value.get("supplemental_evidence_requests") and value.get("missing_supplemental_rules") == [delayed_rule])
+        if not repairs.status()["repair_blocked"]:
+            raise RuntimeError("partial supplemental coverage was treated as complete")
     finally:
-        gate.set()
-        repairs.close()
-    supplemented = [read(path) for path in repairs.queue.glob("*.Result.json") if read(path).get("supplemental_evidence_requests")]
-    if not supplemented or len(list(shared.rglob("Request.json"))) != 1:
-        raise RuntimeError("published first intake did not automatically advance the waiting supplement without a model call")
+        first_gate.set()
+        second_gate.set()
+        final = repairs.close()
+    if final["repair_blocked"]:
+        raise RuntimeError("superseded dependency blockers still blocked the aggregate queue")
+    complete = [read(path) for path in repairs.queue.glob("*.Result.json")
+                if read(path).get("supplemental_evidence_requests") and not read(path).get("missing_supplemental_rules")]
+    if not complete or not any(len(row["supplemental_evidence_requests"]) >= 2 for row in complete):
+        raise RuntimeError("staggered originals did not hand off every requested semantic rule")
     resumed = BackgroundRepairs(ROOT, directory, plan, plan_hash, context)
-    resumed.submit(chunk_receipt)
-    resumed.close()
-    if len(list(shared.rglob("Request.json"))) != 1:
-        raise RuntimeError("unchanged resumed supplement duplicated a provider reservation")
+    resumed.submit(receipts[1])
+    if resumed.close()["repair_blocked"]:
+        raise RuntimeError("unchanged resumed queue resurrected a superseded blocker")
+    if len(list(shared.rglob("Request.json"))) != len(prior) or not all(digest(Path(path).read_bytes()) == pin for path, pin in prior.items()):
+        raise RuntimeError("staggered supplement publication changed prior charges or duplicated a provider reservation")
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ def exercise(work, helpers):
     jobs = [FixtureJob(pool + ":" + str(index), kind, max_attempts=1,
                       lease_seconds=30, timeout_seconds=90, options={"hold_seconds": 12})
             for kind, pool in kinds.items() for index in range(4)]
-    other_jobs = [FixtureJob("delayed:0", "fixture.delayed", max_attempts=2, retry_base_seconds=3600,
+    other_jobs = [FixtureJob("delayed:0", "fixture.delayed", max_attempts=2, retry_base_seconds=60,
                             options={"retry_once": True}),
                   FixtureJob("blocked:parent", "fixture.blocked", inputs={"missing": "missing-binding"}),
                   FixtureJob("blocked:child", "fixture.blocked", depends_on=["blocked:parent"]),
