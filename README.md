@@ -1,3 +1,5 @@
+![UniCAD with file icons for SOLIDWORKS, Fusion, CATIA, NX, Rhino, Creo, and AutoCAD](Documentation/Banner.png)
+
 # Kit
 
 Kit is a Python SDK for CAD interchange.
