@@ -9,7 +9,7 @@ from tests.CliResearch.ResearchRoot import ResearchRoot
 
 # shared ownership must delay model work while preserving native progress and operator controls
 @TestMark.skipif(Platform == "win32", reason="uses posix executable protocol peers")
-@TestMark.parametrize("Scenario", ("release", "pause"))
+@TestMark.parametrize("Scenario", ("release", "pause", "changed"))
 def CheckSharedLock(TmpPath: FilePath, Scenario: str) -> None:
     RootPath = ResearchRoot()
     _ = RunProcess(

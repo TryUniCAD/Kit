@@ -59,6 +59,12 @@ def main():
         wait_for(waiting, child)
         assert not list(state.rglob("Request.json"))
         assert json.loads(status_path.read_bytes())["repair_blocked"] is False
+        if mode == "changed":
+            target = checkout / "src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"
+            target.write_text("MODE = 2\n")
+            subprocess.run(["git", "-C", str(checkout), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(checkout), "-c", "user.name=Shared repair fixture", "-c",
+                            "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", "commit", "-qm", "Move pinned source while waiting"], check=True)
         if mode == "pause":
             reply = subprocess.run([*prefix, "--pause"], cwd=directory, env=environment,
                                    capture_output=True, text=True, timeout=30)
@@ -78,9 +84,12 @@ def main():
         assert outcome["repairs"]["waiting_for_shared_repair"] is False
         results = [json.loads(path.read_bytes()) for path in (programme / "RepairQueue").glob("*.Result.json")]
         assert all(not row.get("error", "").startswith("Busy:") for row in results)
-        assert len(list(state.rglob("Request.json"))) == 1
-        assert (directory / "Calls.log").read_text().splitlines().count("codex") == 1
-        print(json.dumps({"status": "passed", "scenario": mode, "calls": 1,
+        expected = 0 if mode == "changed" else 1
+        assert len(list(state.rglob("Request.json"))) == expected
+        assert (directory / "Calls.log").read_text().splitlines().count("codex") == expected
+        if mode == "changed":
+            assert any("checkout changed" in row.get("error", "") for row in results)
+        print(json.dumps({"status": "passed", "scenario": mode, "calls": expected,
                           "native_advanced_while_locked": True}))
     finally:
         if descriptor is not None:

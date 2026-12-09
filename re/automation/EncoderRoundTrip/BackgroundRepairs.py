@@ -8,7 +8,7 @@ from Supervisor import Busy
 
 
 class BackgroundRepairs:
-    def __init__(self, root, directory, plan, plan_hash, context=None, *, tooling_root=None):
+    def __init__(self, root, directory, plan, plan_hash, context=None, *, tooling_root=None, controller_revision=None):
         from EncoderRoundTrip.CatalogueProgramme import repair_directory
 
         self.root = root
@@ -17,6 +17,8 @@ class BackgroundRepairs:
         self.plan_hash = plan_hash
         self.tooling = bool((context or {}).get("tooling"))
         self.tooling_root = tooling_root or root
+        from EncoderRoundTrip.CatalogueProgramme import revision
+        self.controller_revision = controller_revision or revision(self.tooling_root)
         self.seed = (context or {}).get("source") or plan.get("saved_catalogue")
         self.output = Path(context["state"]) if context and context.get("state") else repair_directory(directory, plan)
         self.queue = directory / "RepairQueue"
@@ -89,6 +91,9 @@ class BackgroundRepairs:
         try:
             while True:
                 try:
+                    if self.interrupted():
+                        raise InterruptedError("repair paused before retrying shared ownership")
+                    self.check_revisions()
                     result = self.run_entry(entry)
                     break
                 except Busy:
@@ -122,6 +127,7 @@ class BackgroundRepairs:
                 Path(entry["store"]), self.plan["codex_repair"], self.output,
                 self.plan["source_revision"], self.interrupted,
                 reader=entry.get("reader"),
+                guard=self.check_revisions,
             )
         if tooling is not None:
             result = {"offline_finished": tooling["status"] == "recovered_offline",
@@ -131,8 +137,15 @@ class BackgroundRepairs:
                 self.root, Path(entry["source"]), entry["catalogue_sha256"],
                 self.plan["codex_repair"], self.output,
                 self.plan["source_revision"], self.interrupted, store=Path(entry["store"]),
+                guard=self.check_revisions,
             )
         return result
+
+    def check_revisions(self):
+        from EncoderRoundTrip.CatalogueProgramme import revision
+        if (revision(self.root) != self.plan["source_revision"] or
+                revision(self.tooling_root) != self.controller_revision):
+            raise ValueError("capture or controller checkout changed while repairs were pending")
 
     def status(self):
         with self.guard:
