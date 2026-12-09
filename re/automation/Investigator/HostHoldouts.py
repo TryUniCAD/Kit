@@ -157,6 +157,10 @@ class HostHoldouts:
     def historical(self, identity):
         return self.path("Historical", identity).exists()
 
+    def heldout_eligible(self, identity):
+        return (self.path("Cases", identity).is_file()
+                and not self.historical(identity) and not self.path("Disclosed", identity).exists())
+
     @contextmanager
     def ownership(self):
         self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -207,7 +211,8 @@ class HostHoldouts:
         pin = digest(plan)
         scope_blocked = self.independence_status()["status"] == "independent_evidence_blocked"
         scope = (pin, catalogue_sha256, scope_blocked)
-        if scope in self.plans:
+        if scope in self.plans and all(row["withheld_case"] is None or self.heldout_eligible(row["withheld_case"])
+                                       for row in self.plans[scope].values()):
             return self.plans[scope]
         discovery = []
         blocked = set()
@@ -273,7 +278,7 @@ class HostHoldouts:
     def counterparts(self, plan, identity, quantity=None, *, catalogue_sha256=None):
         return {row["withheld_case"] for row in self.admit(plan, catalogue_sha256).values()
                 if row["withheld_case"] is not None and identity in row["cases"]
-                and not self.historical(row["withheld_case"])
+                and self.heldout_eligible(row["withheld_case"])
                 and (quantity is None or row["quantity"] == quantity)}
 
     def excluded(self):

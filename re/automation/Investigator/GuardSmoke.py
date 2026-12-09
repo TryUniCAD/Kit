@@ -12,7 +12,7 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
 
 from Artifacts import Artifacts
 from CatalogueReplay import completed_result
-from GapRepair.CatalogueBinding import bind_catalogue
+from GapRepair.CatalogueBinding import bind_catalogue, validate_catalogue
 from GapRepair.EvidenceRequests import export_requests, export_supplement
 from GapRepair.Run import process as initial_repair
 from Investigator.Broker import Broker
@@ -212,10 +212,23 @@ def broker_replay(work, evidence, gap, catalogue):
     assert blocked["status"] == "independent_evidence_blocked"
     assert len(list(retries.glob("*/Request.json"))) == 1
     record(marker.parent.parent / "Resolved" / marker.name, {"schema": 1, "basis": "authenticated fixture attribution"})
+    stale_evidence = Evidence([catalogue], evidence.directory, holdout_store=work / "StaleReceiptLedger")
+    old_private = read(evidence.directory / "Findings" / (result["evidence_id"] + ".json"))
+    old_holdout = old_private["withheld_case"]
+    record(stale_evidence.holdouts.path("Historical", old_holdout), {"schema": 1, "case": old_holdout})
+    stale_loop = RepairLoop(permitted.intake, spec, sources, stale_evidence, lambda: False)
+    try:
+        call(broker_for(stale_loop, stale_evidence), "retry_repair", request)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("a resolved but disclosed old holdout reused its saved proposal")
+    assert len(list(retries.glob("*/Request.json"))) == 1
     return {"guard_receipt": receipt, "retry_id": first["retry_id"], "provider_charges": 1,
             "consent_off_refused_before_trace": True, "repeated_guard_reused": True,
             "distinct_supplemental_custody_reused": True, "ancillary_receipt_reused": True,
-            "initial_provider_holdout_excluded": True, "stale_retry_blocked_current_scope": True}
+            "initial_provider_holdout_excluded": True, "stale_retry_blocked_current_scope": True,
+            "disclosed_holdout_cannot_reuse_saved_retry": True}
 
 
 def verify_cohorts(work, feature):
@@ -391,6 +404,55 @@ def verify_owned_history(work, capture, feature):
         assert len(list((unknown / "HostHoldouts/UnattributedExposure" / role).glob("*.json"))) == 1
 
 
+def verify_receipt_requalification(work, evidence, gap, result, receipt, plan, feature):
+    action = {"tool": "replay_rejection", "arguments": {"gap_id": gap}}
+    assert evidence.receipt_qualified(action, result)
+    heldout = receipt["withheld_case"]
+    value = plan["samples"][heldout]["case"]["parameters"]["depth_mm"]
+    controls = [feature, "depth_mm", [value], "discovery"]
+    handle = "capture-" + digest(controls)[:16]
+    scope = "d" * 64
+    shared = evidence.holdouts.directory.parent
+    decision = shared / "Investigator" / scope / "Decision000001"
+    record(decision / "Input.json", {"context": {"recent_history": [
+        {"result": {"capture_id": handle, "capture_receipt": "a" * 64}}
+    ]}})
+    record(decision / "Request.json", {"input_sha256": digest((decision / "Input.json").read_bytes())})
+    evidence.holdouts.recover_history([])
+    assert not evidence.receipt_qualified(action, result)
+    assert evidence.holdouts.independence_status()["status"] == "independent_evidence_blocked"
+
+    owner = work / "OriginalRun"
+    state = owner / "Native" / handle.removeprefix("capture-") / "State.json"
+    record(state, {"handle": handle, "output": str(state.parent / "Capture"),
+                   **dict(zip(("feature", "quantity", "values", "mode"), controls))})
+    evidence.holdouts.recover_history([], investigator_configurations={scope: {"directory": str(owner)}})
+    assert evidence.holdouts.independence_status()["status"] == "independent_evidence_eligible"
+    assert not evidence.receipt_qualified(action, result)
+    assert evidence.holdouts.historical(heldout)
+    old_scalar = {"status": "hypothesis", "evidence_id": digest(["legacy_scalar_result"])}
+    record(evidence.directory / "Findings" / (old_scalar["evidence_id"] + ".json"), ["legacy_scalar_result"])
+    assert not evidence.receipt_qualified({"tool": "correlate", "arguments": {}}, old_scalar)
+
+    capture = work / "HeightControls"
+    subprocess.run([sys.executable, str(ROOT / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py"),
+                    str(capture), "fresh_process", "--height"], cwd=ROOT, timeout=120, check=True, capture_output=True)
+    binding = bind_catalogue(capture / "CatalogueResult.json", capture / "Store")
+    _, authored = validate_catalogue(binding)
+    discovery = next(identity for identity, selection in authored["samples"].items()
+                     if selection["case"]["parameters"]["height_mm"] == 20)
+    assert HostHoldouts(shared).mark_disclosed({discovery}) == {discovery}
+    current = Evidence([binding], work / "CurrentEvidence", holdout_store=shared,
+                       historical_configurations={scope: {"directory": str(owner)}})
+    current.failures(feature)
+    new_gap = next(key for key, (_, group, _, _) in current.groups.items() if any(
+        detail["actual"].get("diagnostic", {}).get("code") == PROPERTY_DIAGNOSTIC
+        for rows in group["cases"].values() for row in rows for detail in row["failures"]
+    ))
+    fresh = acquire(current, new_gap, catalogue_sha256=binding["sha256"], catalogue=binding)
+    assert current.receipt_qualified({"tool": "replay_rejection", "arguments": {"gap_id": new_gap}}, fresh), fresh
+
+
 def exercise(work):
     work = work.resolve()
     work.mkdir(parents=True)
@@ -459,6 +521,8 @@ def exercise(work):
     assert acquire(evidence, unrelated, catalogue_sha256=binding["sha256"])["status"] == "no_guard_observed"
     phase(work, "checking_broker_provider_roundtrip")
     broker_proof = broker_replay(work, evidence, gap, binding)
+    recheck = Evidence([binding], evidence.directory, holdout_store=work / "ReceiptHistory")
+    verify_receipt_requalification(work / "ReceiptRequalification", recheck, gap, result, receipt, plan, feature)
     phase(work, "checking_changed_input_refusals")
 
     record(plan_path, {**plan, "mode": "qualification"})

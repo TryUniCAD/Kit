@@ -52,6 +52,8 @@ class RepairLoop:
 
     def applicable(self, row):
         import re
+        if not self.evidence.receipt_qualified(row["action"], row["result"]):
+            return False
         if (row["action"]["tool"] in {"replay_rejection", "correlate", "stream_inventory"}
                 and self.evidence.holdouts.independence_status()["status"] == "independent_evidence_blocked"):
             return False
@@ -99,7 +101,7 @@ class RepairLoop:
         if not self.intake:
             return result
         result = consented(result, self.intake["profile"].get("share_failure_evidence", False))
-        if not affirmative(action, result):
+        if not affirmative(action, result) or not self.evidence.receipt_qualified(action, result):
             return result
         value = check_public({"action": action, "result": result, "controller_revision": self.spec["controller_revision"],
                               "intake_sha256": digest(self.intake)})
@@ -211,6 +213,8 @@ class RepairLoop:
         folder = Path(self.spec["shared_ledger"]) / "EvidenceRetries" / seal
         response = folder / "Proposal.json"
         if response.exists():
+            if not all(self.evidence.receipt_qualified(row["action"], row["result"]) for row in rows):
+                return {"status": "acquired_evidence_no_longer_qualified", "native_acceptance": "not_established"}
             if not (folder / "Request.json").is_file() or not (folder / "Evidence.json").is_file():
                 raise ValueError("saved retry has no reservation or evidence binding")
             originals = read(folder / "OriginalSources.json")
@@ -254,6 +258,8 @@ class RepairLoop:
         finding = self.evidence.provider_context(self.evidence.public_projection(finding),
             share_failure_evidence=self.intake["profile"].get("share_failure_evidence", False))
         check_public(finding)
+        if not all(self.evidence.receipt_qualified(row["action"], row["result"]) for row in rows):
+            return {"status": "acquired_evidence_no_longer_qualified", "native_acceptance": "not_established"}
         reserve(Path(self.spec["shared_ledger"]), folder, self.spec["authorization"], self.stop)
         record(folder / "Evidence.json", {"repair_id": repair_id, "evidence_sha256": digest(canonical),
             "source_sha256": digest(originals), "controller_revision": self.spec["controller_revision"],

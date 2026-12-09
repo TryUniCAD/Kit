@@ -12,13 +12,15 @@ from Artifacts import Artifacts
 from Records import digest
 
 
-def capture(directory, mode, name, store):
+def capture(directory, mode, name, store, height=False):
     source = ROOT / "re/automation/PairedCaptures/P03/solidworks-db1390476325"
     evidence = json.loads((source / "receipt.json").read_bytes())
     original = next(row for row in evidence["native_files"] if row["file"] == name)
     member = {key: original[key] for key in ("sha256", "size_bytes")}
     depth = 12 if name == "P03-solidworks-edit-depth_mm-12.SLDPRT" else 10
     case = {"recipe": "P03", "parameters": {"depth_mm": depth}}
+    if height:
+        case["parameters"] = {"height_mm": 23 if "-edit-height_mm-23." in name else 20}
     identity = "solidworks:" + digest(case)[:16]
     application = "solidworks"
     payload = io.BytesIO()
@@ -85,11 +87,13 @@ def capture(directory, mode, name, store):
     return identity, sample, setup, case
 
 
-def fixture(directory, mode, grouped=False):
+def fixture(directory, mode, grouped=False, height=False):
     store = Artifacts(directory / "Store")
     base = "P03-solidworks-baseline-a.SLDPRT"
     names = [base, "P03-solidworks-edit-depth_mm-12.SLDPRT"] if grouped else [base]
-    samples = [capture(directory, mode, name, store) for name in names]
+    if height:
+        names = ["P03-solidworks-baseline-b.SLDPRT", "P03-solidworks-edit-height_mm-23.SLDPRT"]
+    samples = [capture(directory, mode, name, store, height) for name in names]
     result = {
         "schema_version": 1, "plan_sha256": digest(names), "status": "coverage_incomplete",
         "samples": {identity: sample for identity, sample, _, _ in samples},
@@ -104,4 +108,4 @@ def fixture(directory, mode, grouped=False):
 
 
 if __name__ == "__main__":
-    fixture(Path(sys.argv[1]), sys.argv[2], grouped="--grouped" in sys.argv[3:])
+    fixture(Path(sys.argv[1]), sys.argv[2], grouped="--grouped" in sys.argv[3:], height="--height" in sys.argv[3:])
