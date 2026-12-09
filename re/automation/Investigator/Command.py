@@ -1,0 +1,44 @@
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src"), str(ROOT / "Cli")]
+
+from Investigator.Run import run
+from Investigator.Storage import read, record, now
+from Processes import process_start
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Persistent typed tool research investigator", allow_abbrev=False)
+    parser.add_argument("--config", required=True, type=Path)
+    commands = parser.add_subparsers(dest="command", required=True)
+    running = commands.add_parser("run")
+    running.add_argument("--steps", type=int)
+    commands.add_parser("status")
+    commands.add_parser("pause")
+    args = parser.parse_args()
+    try:
+        if args.command == "run":
+            if args.steps is not None and args.steps < 1:
+                raise ValueError("steps must be positive")
+            result = run(args.config, ROOT, steps=args.steps)
+        else:
+            directory = Path(read(args.config)["directory"])
+            if args.command == "pause":
+                record(directory / "Pause.json", {"requested_at": now()})
+                result = {"status": "pause_requested"}
+            else:
+                result = read(directory / "Status.json")
+                result["process_alive"] = process_start(result["pid"], live=True) == result["process_start"]
+        print(json.dumps(result), flush=True)
+        return 0
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print("investigator refused: " + type(error).__name__, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

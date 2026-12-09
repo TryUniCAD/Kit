@@ -1,0 +1,118 @@
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+def command(args, cwd, env=None, expected=0):
+    result = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True, timeout=180)
+    if result.returncode != expected:
+        raise RuntimeError(f"process boundary failed {args[0]}: {result.stderr[-2000:]}")
+    return result.stdout
+
+
+def exercise(root, work):
+    fixture = work / "Source"
+    fixture.mkdir()
+    raw = subprocess.check_output(["git", "-C", str(root), "archive", "HEAD", "--", "src", "Cli", "re/automation",
+                                   "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"])
+    import io
+    import tarfile
+    with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+        archive.extractall(fixture, filter="data")
+    source = fixture / "src/convert/adapters/solidworks/InvestigatorFixture.py"
+    secret = "ghp_" + "s" * 32
+    source.write_text('Value = 1\nPrivate = "C:/Users/Example/private"\nToken = "' + secret + '"\n')
+    command(["git", "init", "-q", "-b", "fixture"], fixture)
+    command(["git", "add", "."], fixture)
+    command(["git", "-c", "user.name=Process", "-c", "user.email=process@example.invalid", "commit", "-qm", "fixture"], fixture)
+    revision = command(["git", "rev-parse", "HEAD"], fixture).strip()
+    binary = work / "bin"
+    binary.mkdir()
+    provider = binary / "codex"
+    provider.write_text('''#!/usr/local/bin/python
+import json,sys
+from pathlib import Path
+request=json.load(sys.stdin)
+context=request["context"]
+history=context["recent_history"]
+if context["objective"] == "repeat":
+    action={"tool":"overview","arguments":{}}
+elif context["objective"] == "provider failure":
+    raise SystemExit(3)
+elif not history:
+    action={"tool":"read_source","arguments":{"path":"src/convert/adapters/solidworks/InvestigatorFixture.py","start":1,"lines":20}}
+elif len(history)==1:
+    action={"tool":"stage_edit","arguments":{"path":"src/convert/adapters/solidworks/InvestigatorFixture.py","sha256":history[-1]["result"]["sha256"],"edits":[{"start":1,"end":2,"text":"Value = 2\\n"}]}}
+else:
+    action={"tool":"stop","arguments":{"summary":"process fixture complete"}}
+Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps({"reason":"exercise the real host tool boundary","action":action}))
+''')
+    provider.chmod(0o755)
+    env = {**os.environ, "PATH": str(binary) + os.pathsep + os.environ["PATH"],
+           "PYTHONPATH": str(fixture / "src") + os.pathsep + str(fixture / "Cli"), "PYTHONDONTWRITEBYTECODE": "1"}
+    shared = work / "Shared"
+    for index in range(100):
+        prior = shared / "Legacy" / str(index)
+        prior.mkdir(parents=True)
+        (prior / "Request.json").write_text(json.dumps({"charge": index + 1}))
+    legacy = {str(path): path.read_bytes() for path in shared.rglob("Request.json")}
+    profile = {"schema": 1, "directory": str(work / "Run"), "shared_ledger": str(shared),
+               "controller_revision": revision, "native_root": str(fixture), "native_revision": revision,
+               "host": None, "catalogues": [], "authorization": {"mode": "unlimited", "total_calls": None,
+               "basis": "explicit process fixture authorization", "approved_at": "2026-12-09T00:00:00+00:00"},
+               "image": "sha256:" + "a" * 64, "model": "gpt-6.2-sol", "effort": "medium",
+               "objective": "exercise", "no_progress_limit": 2}
+    config = work / "Config.json"
+    config.write_text(json.dumps(profile))
+    cli = [sys.executable, "-m", "KitCli", "research", "--root", str(fixture), "investigator", "--config", str(config)]
+    command([*cli, "run", "--steps", "1"], fixture, env)
+    status = json.loads(command([*cli, "status"], fixture, env))
+    if status["status"] != "step_boundary" or status["completed_decisions"] != 1:
+        raise RuntimeError("initial CLI decision did not execute its host tool")
+    command([*cli, "run"], fixture, env)
+    status = json.loads(command([*cli, "status"], fixture, env))
+    proposed = Path(profile["directory"]) / "Worktree" / source.relative_to(fixture)
+    if status["status"] != "stopped" or status["completed_decisions"] != 3 or not proposed.read_text().startswith("Value = 2\n"):
+        raise RuntimeError("restart did not replay receipts and execute a pinned isolated source edit")
+    if not source.read_text().startswith("Value = 1\n"):
+        raise RuntimeError("proposal modified trusted source")
+    inputs = list(shared.rglob("Input.json"))
+    for path in inputs:
+        text = path.read_text()
+        if secret in text or "C:/Users/Example" in text or str(work) in text:
+            raise RuntimeError("private source reached a provider input")
+    for name, content in legacy.items():
+        if Path(name).read_bytes() != content:
+            raise RuntimeError("historical charge was modified")
+    if len(list(shared.rglob("Request.json"))) != 103:
+        raise RuntimeError("restart double charged a saved response")
+    profile.update(directory=str(work / "Repeat"), objective="repeat")
+    config.write_text(json.dumps(profile))
+    command([*cli, "run"], fixture, env)
+    repeat = json.loads(command([*cli, "status"], fixture, env))
+    if repeat["status"] != "no_progress" or repeat["completed_decisions"] != 2:
+        raise RuntimeError("unchanged tool actions did not stop spending")
+    profile.update(directory=str(work / "Interrupted"), objective="provider failure")
+    config.write_text(json.dumps(profile))
+    command([*cli, "run"], fixture, env)
+    before = len(list(shared.rglob("Request.json")))
+    command([*cli, "run"], fixture, env)
+    interrupted = json.loads(command([*cli, "status"], fixture, env))
+    if interrupted["status"] != "interrupted_model_request" or len(list(shared.rglob("Request.json"))) != before:
+        raise RuntimeError("interrupted provider was retried without a new authorization")
+    profile.update(directory=str(work / "Capped"), objective="exercise", authorization={
+        "mode": "limited", "total_calls": 100, "basis": "exhausted historical fixture", "approved_at": "2026-12-09T00:00:00+00:00"})
+    config.write_text(json.dumps(profile))
+    command([*cli, "run"], fixture, env, expected=1)
+    if len(list(shared.rglob("Request.json"))) != before:
+        raise RuntimeError("cumulative model cap was evaded")
+    print(json.dumps({"status": "passed", "process_cases": 6, "legacy_charges": 100,
+                      "actual_tool_receipts": 5, "privacy": "provider input checked", "native_acceptance": "not_established"}))
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory() as temporary:
+        exercise(Path(__file__).resolve().parents[3], Path(temporary))

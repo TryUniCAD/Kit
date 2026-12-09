@@ -2947,6 +2947,21 @@
       "Exit": "Real lock process release and pause evidence plus current head CI and review",
       "Blocker": "Configured reviewer and remote CI unavailable; no additional AI call allowance",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPsQSw"
+    },
+    {
+      "Id": "A08-ResearchInvestigator",
+      "Name": "Persistent typed tool research investigator",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex delegated implementation session",
+      "Runner": "OpenAI",
+      "Dependencies": [
+        "A08-SharedRepairWait"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/research-investigator",
+      "Exit": "Revision bound process checks and actual model tool execution with preserved cumulative ledger; current head CI and configured approval",
+      "Blocker": "Implementation verification pending; configured review and Actions unavailable on existing stack; loader provider absent; no production acceptance claimed"
     }
   ],
   "Dependencies": {

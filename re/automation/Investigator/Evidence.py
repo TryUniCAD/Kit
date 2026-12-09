@@ -1,0 +1,178 @@
+import json
+from collections import Counter
+from pathlib import Path
+
+from CatalogueReplay import capture_inputs, choose_cases, json_bytes, pinned_file, sha256
+from GapRepair.Groups import collect, public_finding
+from InferenceSearch import search_fields
+from Investigator.Storage import digest, record, read
+from convert.adapters.solidworks.Container.Container import SldprtArchive
+from math import isclose, isfinite
+from Records import digest as case_digest
+
+
+class Evidence:
+    def __init__(self, catalogues, directory):
+        self.directory = directory
+        self.catalogues = []
+        self.cases = {}
+        self.groups = {}
+        self.datasets = {}
+        self.index = {}
+        saved = directory / "FailureIndex.json"
+        if saved.is_file():
+            self.groups = {key: (value["key"], value["group"], value["cases"], Path(value["store"]))
+                           for key, value in read(saved).items()}
+        for descriptor in catalogues:
+            path = Path(descriptor["report"])
+            report = json.loads(pinned_file(path, descriptor["sha256"]))
+            plan_path = path.parent / "AuthoringPlan.json"
+            plan = json.loads(pinned_file(plan_path, descriptor["plan_sha256"]))
+            if report["plan_sha256"] != plan["inputs_sha256"]:
+                raise ValueError("capture result and authoring plan pins disagree")
+            entry = {"report": report, "store": Path(descriptor["store"]), "plan": plan}
+            self.catalogues.append(entry)
+            for identity, sample in report["samples"].items():
+                selection = plan["samples"].get(identity)
+                if sample.get("native_verified") is not True or selection is None:
+                    continue
+                feature = selection["feature"]
+                case = {key: value for key, value in selection["case"].items() if key != "id"}
+                if identity != "solidworks:" + case_digest(case)[:16] or case["recipe"] == "P05":
+                    continue
+                self.index.setdefault(feature, []).append((entry, identity, selection))
+
+    def overview(self):
+        return {"features": [{"feature": key, "native_verified_cases": len(value)}
+                             for key, value in sorted(self.index.items())],
+                "raw_assets": "local_only", "validation_samples": "withheld from agent"}
+
+    def failures(self, feature):
+        if feature not in self.index:
+            raise ValueError("feature has no retained independently verified captures")
+        wanted = self.index[feature]
+        all_groups = {}
+        for entry in self.catalogues:
+            identities = {identity for owner, identity, _ in wanted if owner is entry}
+            if not identities:
+                continue
+            selected = {**entry["report"], "samples": {key: value for key, value in entry["report"]["samples"].items()
+                        if key in identities}}
+            groups, cases = collect(selected, entry["store"], self.directory / "Grouping" / digest([feature, sorted(identities)]))
+            for key, group in groups.items():
+                handle = "gap-" + key[:16]
+                self.groups[handle] = (key, group, cases, entry["store"])
+                all_groups[handle] = public_finding(group["rule"], group["cases"])
+        record(self.directory / "FailureIndex.json", {key: {"key": value[0], "group": value[1],
+               "cases": value[2], "store": str(value[3])} for key, value in self.groups.items()})
+        return {"feature": feature, "gaps": [{"id": key, **value} for key, value in sorted(all_groups.items())]}
+
+    def dataset(self, feature, quantity):
+        key = digest([feature, quantity])
+        if key in self.datasets:
+            return self.datasets[key]
+        available = self.index.get(feature, [])
+        rows = []
+        seen = set()
+        for entry, identity, selection in available:
+            params = selection["case"]["parameters"]
+            value = params.get(quantity)
+            if type(value) not in (int, float):
+                continue
+            controls = {name: item for name, item in params.items() if name != quantity}
+            control_key = digest(controls)
+            rows.append((control_key, value, entry, identity, selection))
+        if not rows:
+            raise ValueError("quantity has no recorded native parameter controls")
+        common = Counter(row[0] for row in rows).most_common(1)[0][0]
+        samples = []
+        for control_key, value, entry, identity, selection in sorted(rows, key=lambda row: (row[0], row[1], row[3])):
+            if control_key != common or value in seen:
+                continue
+            case = choose_cases(entry["report"], [identity])[0]
+            _, _, _, sources, bounds, _, _ = capture_inputs(case, entry["store"])
+            names = [name for name in sources if "-baseline-a." in name]
+            if len(names) != 1 or bounds[names[0]]["independent"] is not True:
+                continue
+            raw = sources[names[0]]
+            observed = bounds[names[0]]["observations"]
+            # requested parameters never stand in for native readback
+            measured = [node.get("operation", {}).get("depth1_m") for node in observed.get("feature_tree", [])
+                        if node.get("operation", {}).get("kind") == "extrude"] if quantity == "depth_mm" else []
+            if len(measured) != 1 or type(measured[0]) not in (int, float) or not isfinite(measured[0]):
+                continue
+            actual = measured[0] * 1000
+            if not isclose(value, actual, rel_tol=1e-10, abs_tol=1e-10):
+                continue
+            streams = SldprtArchive.from_bytes(raw).Streams
+            samples.append({"case": identity, "value": actual, "raw_sha256": sha256(raw),
+                            "streams": streams, "native_report_sha256": bounds[names[0]]["report_sha256"]})
+            seen.add(value)
+        if len(samples) < 3:
+            raise ValueError("need three native readback scalar controls; currently only unique primary extrusion depth is supported")
+        samples = samples[:8]
+        lanes = set.intersection(*(set(sample["streams"]) for sample in samples))
+        streams = {"stream-" + digest(name)[:12]: name for name in sorted(lanes)}
+        dataset = {"feature": feature, "quantity": quantity, "samples": samples,
+                   "streams": streams, "discovery_count": len(samples) - 1}
+        self.datasets[key] = dataset
+        return dataset
+
+    def inventory(self, feature, quantity):
+        data = self.dataset(feature, quantity)
+        return {"feature": feature, "quantity": quantity,
+                "discovery_values": [sample["value"] for sample in data["samples"][:-1]],
+                "withheld_cases": 1,
+                "streams": [{"id": key, "role": "resolved" if "ResolvedFeatures" in name else
+                             "partition" if "Partition" in name else "other",
+                             "size_bytes": min(len(sample["streams"][name]) for sample in data["samples"])}
+                            for key, name in data["streams"].items()]}
+
+    def correlate(self, feature, quantity, stream_id, start=0, length=65536):
+        data = self.dataset(feature, quantity)
+        name = data["streams"].get(stream_id)
+        if name is None or type(start) is not int or start < 0 or type(length) is not int or not 1 <= length <= 262144:
+            raise ValueError("correlation needs an available opaque stream and bounded span")
+        unit = "mm" if quantity.endswith("_mm") else "deg" if quantity.endswith("_deg") else "ratio"
+        scales = [1, 0.001] if unit == "mm" else [1]
+        encodings = [{"type": kind, "endian": endian, "unit": unit, "scale": scale, "offset": 0}
+                     for kind in ("f64", "f32", "i32") for endian in ("little", "big") for scale in scales]
+        rows = []
+        for index, sample in enumerate(data["samples"]):
+            raw = sample["streams"][name]
+            if start >= len(raw):
+                raise ValueError("correlation span starts past a retained stream")
+            rows.append({"id": f"sample-{index}", "lineage": f"lineage-{index}", "sha256": sample["raw_sha256"],
+                         "stream": "selected-stream", "data": raw, "start": start,
+                         "length": min(length, len(raw) - start), "value": sample["value"], "controls": {}})
+        try:
+            result = search_fields(rows[:-1], rows[-1:], encodings=encodings)
+        except ValueError as error:
+            if "hypothesis limit" not in str(error):
+                raise
+            return {"status": "ambiguous_span", "action": "narrow the span or request distinguishing native controls"}
+        receipt = digest([feature, quantity, stream_id, start, length, result])
+        record(self.directory / "Findings" / (receipt + ".json"), result)
+        return {"status": result["status"], "evidence_id": receipt, "confidence": "not found",
+                "loader_analysis_required": True, "withheld_cases": 1,
+                "hypotheses": [{"id": row["id"], "relative_offset": row["relative_offset"], "width": row["width"],
+                                "encoding": row["encoding"], "validation": row["confidence"]}
+                               for row in result["hypotheses"]],
+                "counterexample_count": len(result["counterexamples"]),
+                "warning": "correlation is not a confirmed format rule; loader evidence and independent qualification are still required"}
+
+    def add_capture(self, directory):
+        path = directory / "CatalogueResult.json"
+        raw = path.read_bytes()
+        plan_bytes = (directory / "AuthoringPlan.json").read_bytes()
+        entry = {"report": json.loads(raw), "store": directory / "Store", "plan": json.loads(plan_bytes)}
+        if entry["report"]["plan_sha256"] != entry["plan"]["inputs_sha256"]:
+            raise ValueError("fresh capture plan differs from its result pin")
+        self.catalogues.append(entry)
+        for identity, sample in entry["report"]["samples"].items():
+            if sample.get("native_verified") is True:
+                selection = entry["plan"]["samples"][identity]
+                self.index.setdefault(selection["feature"], []).append((entry, identity, selection))
+        self.datasets.clear()
+        return {"status": entry["report"]["status"], "native_verified_cases": entry["report"]["native_verified_samples"],
+                "capture_receipt": digest(raw), "portable_complete": False, "native_acceptance": "not_established"}
