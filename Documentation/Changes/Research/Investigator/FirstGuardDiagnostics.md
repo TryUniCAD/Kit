@@ -1,0 +1,7 @@
+# First property guard diagnostics
+
+The investigator can replay an admitted SOLIDWORKS property diagnostic from a verified discovery capture. The diagnostic observes the exception caught by `WithPartProps` and requires the resulting document to contain the matching `solidworks.part_text_properties_unavailable` diagnostic. An untraced strict open and two traced strict opens must produce the same neutral document hash and diagnostic count. The two traces must also agree.
+
+The tool reserves the last verified case in the selected feature cohort, respects explicit exclusions, and excludes qualification and P05 cases. The local receipt includes the reader, archive, capture, report and bundle pins and observed SDK frame locations. The public projection contains allowlisted guard IDs and exception classes, source hashes and counts. Forwarding those observations for repair uses the existing failure evidence consent. The semantic evidence hash excludes incidental capture receipt and job identities.
+
+The retained P03 process fixture reproduced `property_qualified_empty_graph` with `EmptyPropOwner` at the SDK property manager. All three opens produced the same neutral hash. The process case also checks stable replay, the withheld case, refusal of qualification or unverified inputs, and rejection of changed capture bytes or changed catalogue receipts. This diagnostic identifies an observed SDK guard. Field semantics and native acceptance require their own evidence.

@@ -8,6 +8,13 @@ def consented(value, share):
 
 def affirmative(action, result):
     tool = action["tool"]
+    if tool == "replay_rejection":
+        return (result.get("status") == "guard_observed" and result.get("validated") is True
+                and result.get("unchanged_decoder_outcome") is True
+                and type(result.get("native_verified_cases")) is int and result["native_verified_cases"] > 0
+                and result.get("withheld_cases", 0) >= 1 and result.get("diagnostic_count", 0) > 0
+                and bool(result.get("failures", {}).get("observations"))
+                and bool(result.get("semantic_evidence_sha256")) and bool(result.get("evidence_id")))
     if tool == "read_source":
         return bool(result.get("sha256") and result.get("text") and result.get("path"))
     if tool == "search_source":

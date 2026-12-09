@@ -1,0 +1,102 @@
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
+
+from Artifacts import Artifacts
+from CatalogueReplay import completed_result
+from EncoderRoundTrip.InvestigationPool import PROGRAMME_FILES
+from GapRepair.CatalogueBinding import bind_catalogue
+from Investigator.Evidence import Evidence
+from Investigator.GuardDiagnostics import PROPERTY_DIAGNOSTIC
+from Investigator.Storage import digest, git, read, record
+
+
+def pin(path):
+    return {"path": str(path), "sha256": digest(path.read_bytes())}
+
+
+def exercise(work):
+    work.mkdir(parents=True)
+    programme = work / "Programme"
+    capture = programme / "Catalogue"
+    subprocess.run([sys.executable, "-B", str(ROOT / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py"),
+                    str(capture), "fresh_process", "--grouped"], cwd=ROOT, timeout=120, check=True,
+                   capture_output=True)
+    report_path = capture / "CatalogueResult.json"
+    report = read(report_path)
+    store = Artifacts(capture / "Store", create=False)
+    feature = "family:extrude:boss-base-extrude"
+    samples = {}
+    for identity, sample in report["samples"].items():
+        job = next(item for item in sample["jobs"] if item["kind"].startswith("capture."))
+        _, records = completed_result(store, job)
+        samples[identity] = {"feature": feature, "case": records["case"]}
+    record(capture / "AuthoringPlan.json", {"inputs_sha256": report["plan_sha256"], "samples": samples,
+                                          "mode": "discovery"})
+    record(capture / "AuthoringRun.json", {"fixture": True})
+    revision = git(ROOT, "rev-parse", "HEAD")
+    record(programme / "ProgrammeCataloguePlan.json", {"source_root": str(ROOT), "source_revision": revision})
+    catalogue = bind_catalogue(report_path, capture / "Store")
+    evidence = Evidence([catalogue], work / "SelectFixture")
+    evidence.failures(feature)
+    guard = next((key, group) for key, group, _, _ in evidence.groups.values() if any(
+        detail["actual"].get("diagnostic", {}).get("code") == PROPERTY_DIAGNOSTIC
+        for rows in group["cases"].values() for row in rows for detail in row["failures"]
+    ))
+    unsupported = next((key, group) for key, group, _, _ in evidence.groups.values() if key != guard[0])
+    shared, auth = work / "Shared", work / "Auth"
+    shared.mkdir()
+    auth.mkdir()
+    authorization = {"mode": "limited", "total_calls": 5, "basis": "isolated preparation fixture",
+                     "approved_at": "2026-12-09T00:00:00+00:00"}
+    for name, (rule, group), share, count in (
+        ("supported", guard, True, 1),
+        ("unshared", guard, False, 0),
+        ("unsupported", unsupported, True, 0),
+    ):
+        area = work / name
+        repair = {"image": "auto", "modules": ["src/convert/adapters/solidworks/Core/Extrusion/ReadEndMode.py"],
+                  "guidance": "offline protocol fixture", "max_calls": 3, "share_failure_evidence": share}
+        request, proposal, group_path = [area / "Original" / filename for filename in (
+            "Request.json", "Proposal.json", "Group.json")]
+        record(request, {"rule": rule, "catalogue_sha256": catalogue["sha256"], "finding": {"reason": "reader_gap"}})
+        record(proposal, {"status": "needs_evidence"})
+        record(group_path, group)
+        pending = {}
+        for key, path in zip(("request", "proposal", "group"), (request, proposal, group_path), strict=True):
+            pending.update({key: str(path), key + "_sha256": digest(path.read_bytes())})
+        intake = area / "InputIntake.json"
+        record(intake, {"schema": 1, "profile": repair, "pending": [pending], "catalogue": catalogue,
+                        "reservations": [{"request": str(request), "request_sha256": pending["request_sha256"]}]})
+        settings = {"native_root": str(ROOT), "native_revision": revision, "controller_revision": revision,
+                    "shared_ledger": str(shared), "authorization": authorization, "model": "gpt-6.2-sol",
+                    "effort": "medium"}
+        admission = area / "Authority.json"
+        record(admission, {**settings, "schema": 1, "scope": "independent_investigator",
+            "programme": str(programme), "pins": {key: digest((programme / key).read_bytes()) for key in PROGRAMME_FILES},
+            "codex_home": str(auth), "repair_profile": repair, "directory": str(area / "Pool")})
+        baseline = area / "Baseline.json"
+        record(baseline, {**settings, "no_progress_limit": 3,
+                          "repairs": {"manifest": str(intake), "sha256": digest(intake.read_bytes())}})
+        output = area / "Feed"
+        spec = area / "Feed.json"
+        record(spec, {"admission": pin(admission), "baseline_profile": pin(baseline),
+                      "progressive_authority": None, "directory": str(output)})
+        command = [sys.executable, "-B", str(ROOT / "re/automation/EncoderRoundTrip/InvestigationFeed.py"),
+                   "--spec", str(spec), "--sha256", digest(spec.read_bytes()), "--once", "--prepare-only"]
+        for _ in range(2):
+            subprocess.run(command, cwd=ROOT, timeout=120, check=True)
+            rows = read(output / "Status.json")["pool"]["jobs"]
+            assert len(rows) == count and all(row["attempts"] == 0 for row in rows), rows
+            assert not (output / "SupervisorOwner.json").exists()
+        assert not list(shared.rglob("Request.json"))
+    record(work / "Proof.json", {"status": "passed", "repeatable_guard_queued": True,
+           "same_question_reused": True, "unsupported_and_unshared_guards_refused": True,
+           "real_feeder_cli_and_controller": True, "cloud_calls": 0, "native_cad_launches": 0})
+
+
+if __name__ == "__main__":
+    exercise(Path(sys.argv[1]).resolve())

@@ -23,6 +23,8 @@ class Broker:
             return self.repairs.pending()
         if name == "retry_repair":
             return self.repairs.retry(**args)
+        if name == "replay_rejection":
+            return self.repairs.replay_rejection(**args)
         if name == "progress_history":
             return self.progress.page(**args)
         if name == "stop":

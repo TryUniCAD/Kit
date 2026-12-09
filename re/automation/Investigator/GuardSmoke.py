@@ -1,0 +1,250 @@
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
+
+from Artifacts import Artifacts
+from CatalogueReplay import completed_result
+from GapRepair.CatalogueBinding import bind_catalogue
+from GapRepair.EvidenceRequests import export_requests, export_supplement
+from Investigator.Broker import Broker
+from Investigator.Evidence import Evidence
+from Investigator.GuardDiagnostics import PROPERTY_DIAGNOSTIC, acquire
+from Investigator.Native import Native
+from Investigator.RepairIntake import import_charges, load_requests
+from Investigator.RepairLoop import RepairLoop
+from Investigator.Source import Sources
+from Investigator.Storage import git, read, record
+from Investigator.Verify import Verification
+
+
+MODULE = "src/convert/adapters/solidworks/Archive/Properties/ReadPropManager.py"
+
+
+def install_provider_fixture(work):
+    binary = work / "ProviderBin"
+    binary.mkdir()
+    helper = binary / "Provider.py"
+    helper.write_text('''import json,sys
+from pathlib import Path
+request=json.loads(sys.stdin.read().splitlines()[-1])
+assert '--enable' in sys.argv and 'fast_mode' in sys.argv and 'service_tier="priority"' in sys.argv
+guard=next(row for row in request['finding']['acquired_evidence'] if row['action']['tool']=='replay_rejection')
+assert guard['result']['failures']['observations']
+assert 'local_only' not in guard['result'] and 'selected_case' not in guard['result']
+path=Path(sys.argv[sys.argv.index('--output-last-message')+1])
+path.write_text(json.dumps(request['sources']))
+''', encoding="utf-8")
+    if os.name == "nt":
+        shim = binary / "Provider.cs"
+        shim.write_text('''using System; using System.Diagnostics; using System.IO;
+class Provider { static int Main(string[] args) {
+var binary=Process.GetCurrentProcess().MainModule.FileName;
+var info=new ProcessStartInfo(Environment.GetEnvironmentVariable("FIXTURE_PYTHON"));
+info.UseShellExecute=false;
+info.Arguments="\\\""+Path.Combine(Path.GetDirectoryName(binary),"Provider.py")+"\\\"";
+foreach(var arg in args) info.Arguments+=" \\\""+arg.Replace("\\\"","\\\\\\\"")+"\\\"";
+using(var process=Process.Start(info)){process.WaitForExit();return process.ExitCode;}
+} }''', encoding="utf-8")
+        compiler = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+        subprocess.run([str(compiler), "/nologo", "/out:" + str(binary / "codex.exe"), str(shim)],
+                       check=True, capture_output=True, timeout=30)
+    else:
+        shim = binary / "codex"
+        shim.write_text("#!" + sys.executable + "\nimport os,sys\nfrom pathlib import Path\n"
+                        "python=os.environ['FIXTURE_PYTHON']\n"
+                        "os.execv(python,[python,str(Path(__file__).with_name('Provider.py')),*sys.argv[1:]])\n",
+                        encoding="utf-8")
+        shim.chmod(0o755)
+    return binary
+
+
+def broker_replay(work, evidence, gap, catalogue):
+    rule, group, _, _ = evidence.groups[gap]
+    original = work / "PriorRepairs" / rule
+    record(original / "Request.json", {"rule": rule, "catalogue_sha256": catalogue["sha256"],
+                                       "finding": {"reason": "reader_diagnostic"}})
+    record(original / "Proposal.json", {"status": "needs_evidence"})
+    record(original / "Group.json", group)
+    profile = {"image": "auto", "modules": [MODULE], "guidance": "local process fixture", "max_calls": 1}
+    spec = {"directory": str(work / "Investigation"), "shared_ledger": str(work / "Charges"),
+            "controller_revision": git(ROOT, "rev-parse", "HEAD"), "model": "gpt-6.2-sol", "effort": "medium",
+            "authorization": {"mode": "unlimited", "total_calls": None, "basis": "local process fixture",
+                              "approved_at": "2026-12-09T00:00:00+00:00"}}
+    findings = evidence.directory / "Findings"
+
+    def loop(name, settings, sources=None):
+        config = work / (name + "Profile.json")
+        record(config, settings)
+        binding = export_requests(original.parent, config, Path(catalogue["report"]), Path(catalogue["store"]),
+                                  work / (name + "Intake.json"))
+        binding.pop("requests")
+        intake = load_requests(binding)
+        return RepairLoop(intake, spec, sources, evidence, lambda: False)
+
+    def call(broker, tool, arguments):
+        return broker.execute({"reason": "property guard process fixture", "action": {"tool": tool, "arguments": arguments}})
+
+    def broker_for(repair_loop, admitted_evidence):
+        run = Path(spec["directory"])
+        native = Native(ROOT, run, None, admitted_evidence, lambda: False)
+        verification = Verification(ROOT, spec["controller_revision"], run, repair_loop.sources,
+                                    admitted_evidence, None, lambda: False)
+        return Broker(repair_loop.sources, admitted_evidence, native, verification, repairs=repair_loop)
+
+    for name, settings in (("AbsentConsent", profile), ("DeniedConsent", {**profile, "share_failure_evidence": False})):
+        denied = loop(name, settings)
+        args = {"repair_id": next(iter(denied.requests)), "gap_id": gap}
+        before = {path.name: path.stat().st_mtime_ns for path in findings.glob("*.json")}
+        result = call(Broker(None, evidence, None, None, repairs=denied), "replay_rejection", args)
+        assert result["status"] == "failure_evidence_not_shared" and "tool_receipt" not in result, result
+        assert before == {path.name: path.stat().st_mtime_ns for path in findings.glob("*.json")}
+        assert not list(Path(spec["shared_ledger"]).rglob("Request.json"))
+
+    source_root = work / "SourceRepo"
+    git(ROOT, "clone", "--shared", "--no-checkout", str(ROOT), str(source_root))
+    sources = Sources(source_root, Path(spec["directory"]), spec["controller_revision"])
+    permitted = loop("AllowedConsent", {**profile, "share_failure_evidence": True}, sources)
+    broker = broker_for(permitted, evidence)
+    repair = next(iter(permitted.requests))
+    args = {"repair_id": repair, "gap_id": gap}
+    result = call(broker, "replay_rejection", args)
+    assert result["status"] == "guard_observed" and result["validated"] is True, result
+    assert result["native_verified_cases"] == 1 and result["unchanged_decoder_outcome"] is True
+    assert result["failures"]["observations"][0]["guard"] == "property_qualified_empty_graph"
+    receipt = result["tool_receipt"]
+    repeated = call(broker, "replay_rejection", args)
+    assert repeated["tool_receipt"] == receipt
+    source_args = {"path": MODULE, "start": 30, "lines": 33}
+    source = call(broker, "read_source", source_args)["tool_receipt"]
+    catalogue_path = Path(catalogue["report"])
+    report = read(catalogue_path)
+    supplemental_report = catalogue_path.with_name("SupplementalCatalogueResult.json")
+    record(supplemental_report, {**report, "native_verified_samples": sum(
+        row["native_verified"] for row in report["samples"].values()
+    )})
+    supplemental_binding = bind_catalogue(supplemental_report, Path(catalogue["store"]))
+    supplemental_evidence = Evidence([supplemental_binding], work / "SupplementalEvidence")
+    supplemental_evidence.failures(permitted.features[repair][0])
+    supplemental_gap = next(key for key, value in supplemental_evidence.groups.items() if value[0] == rule)
+    supplemental_group = supplemental_evidence.groups[supplemental_gap][1]
+    record(original.parent / "Supplemental" / supplemental_binding["sha256"] / rule / "Group.json",
+           supplemental_group)
+    supplemental = export_supplement(
+        original.parent, work / "AllowedConsentProfile.json", supplemental_report,
+        Path(catalogue["store"]), work / "SupplementalIntake.json", work / "AllowedConsentIntake.json",
+    )
+    assert supplemental and supplemental.pop("requests") == 1
+    supplemental_intake = load_requests(supplemental)
+    supplement_loop = RepairLoop(supplemental_intake, spec, sources, supplemental_evidence, lambda: False)
+    supplement_broker = broker_for(supplement_loop, supplemental_evidence)
+    supplemental_guard = call(supplement_broker, "replay_rejection", {"repair_id": repair, "gap_id": supplemental_gap})
+    supplemental_source = call(supplement_broker, "read_source", source_args)["tool_receipt"]
+    assert supplemental_gap != gap and supplemental_guard["evidence_id"] != result["evidence_id"]
+    assert supplemental_guard["semantic_evidence_sha256"] == result["semantic_evidence_sha256"]
+    assert supplemental_guard["tool_receipt"] != receipt and supplemental_source != source
+    import_charges(Path(spec["shared_ledger"]), permitted.intake, spec["authorization"], lambda: False)
+    binary = install_provider_fixture(work)
+    previous_path = os.environ["PATH"]
+    previous_python = os.environ.get("FIXTURE_PYTHON")
+    os.environ["PATH"] = str(binary) + os.pathsep + previous_path
+    os.environ["FIXTURE_PYTHON"] = sys.executable
+    try:
+        request = {"repair_id": repair, "evidence_ids": [source, receipt]}
+        first = call(broker, "retry_repair", request)
+        second = call(broker, "retry_repair", request)
+        third = call(supplement_broker, "retry_repair", {"repair_id": repair,
+                     "evidence_ids": [supplemental_source, supplemental_guard["tool_receipt"]]})
+    finally:
+        os.environ["PATH"] = previous_path
+        if previous_python is None:
+            os.environ.pop("FIXTURE_PYTHON", None)
+        else:
+            os.environ["FIXTURE_PYTHON"] = previous_python
+    assert first["status"] == second["status"] == third["status"] == "needs_evidence"
+    assert first["retry_id"] == second["retry_id"] == third["retry_id"]
+    assert second["reused"] is True and third["reused"] is True
+    retries = Path(spec["shared_ledger"]) / "EvidenceRetries"
+    assert len(list(retries.glob("*/Request.json"))) == len(list(retries.glob("*/ProviderDispatch.json"))) == 1
+    return {"guard_receipt": receipt, "retry_id": first["retry_id"], "provider_charges": 1,
+            "consent_off_refused_before_trace": True, "repeated_guard_reused": True,
+            "distinct_supplemental_custody_reused": True}
+
+
+def exercise(work):
+    work = work.resolve()
+    work.mkdir(parents=True)
+    capture = work / "Capture"
+    subprocess.run([sys.executable, str(ROOT / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py"),
+                    str(capture), "fresh_process", "--grouped"], cwd=ROOT, timeout=120, check=True,
+                   capture_output=True)
+    report_path = capture / "CatalogueResult.json"
+    report = read(report_path)
+    store = Artifacts(capture / "Store", create=False)
+    feature = "family:extrude:boss-base-extrude"
+    samples = {}
+    for identity, sample in report["samples"].items():
+        job = next(item for item in sample["jobs"] if item["kind"].startswith("capture."))
+        _, records = completed_result(store, job)
+        samples[identity] = {"feature": feature, "case": records["case"]}
+    plan_path = capture / "AuthoringPlan.json"
+    plan = {"inputs_sha256": report["plan_sha256"], "samples": samples, "mode": "discovery"}
+    record(plan_path, plan)
+    binding = bind_catalogue(report_path, capture / "Store")
+    evidence = Evidence([binding], work / "Evidence")
+    evidence.failures(feature)
+    withhold = max(samples)
+    gap = next(key for key, (_, group, _, _) in evidence.groups.items() if any(
+        detail["actual"].get("diagnostic", {}).get("code") == PROPERTY_DIAGNOSTIC
+        for rows in group["cases"].values() for row in rows for detail in row["failures"]
+    ))
+    result = acquire(evidence, gap, catalogue_sha256=binding["sha256"], catalogue=binding)
+    assert result["status"] == "guard_observed", result
+    receipt = read(evidence.directory / "Findings" / (result["evidence_id"] + ".json"))
+    assert receipt["repeatable"] and receipt["untraced"]["outcome"] == "parsed"
+    assert all(row == receipt["untraced"] for row in receipt["traced"])
+    assert receipt["selected_case"] != withhold and receipt["withheld_case"] == withhold
+    assert set(result["observations"][0]) == {"guard", "exception_type", "source_sha256"}
+    assert acquire(evidence, gap, catalogue_sha256=binding["sha256"], catalogue=binding) == result
+    assert acquire(evidence, gap, catalogue_sha256=binding["sha256"], excluded_cases=samples)["status"] == "no_guard_observed"
+    unrelated = next(key for key in evidence.groups if key != gap)
+    assert acquire(evidence, unrelated, catalogue_sha256=binding["sha256"])["status"] == "no_guard_observed"
+    broker_proof = broker_replay(work, evidence, gap, binding)
+
+    record(plan_path, {**plan, "mode": "qualification"})
+    qualification = bind_catalogue(report_path, capture / "Store")
+    refused = Evidence([qualification], evidence.directory)
+    assert acquire(refused, gap, catalogue_sha256=qualification["sha256"])["status"] == "no_guard_observed"
+
+    record(plan_path, plan)
+    sample = report["samples"][receipt["selected_case"]]
+    sample["native_verified"] = False
+    record(report_path, report)
+    unverified = bind_catalogue(report_path, capture / "Store")
+    refused = Evidence([unverified], evidence.directory)
+    assert acquire(refused, gap, catalogue_sha256=unverified["sha256"])["status"] == "no_guard_observed"
+    try:
+        acquire(evidence, gap, catalogue_sha256=binding["sha256"], catalogue=binding)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("changed catalogue report was accepted")
+
+    bundle_path = store.path(receipt["bundle_sha256"])
+    bundle_path.write_bytes(bundle_path.read_bytes() + b"changed")
+    try:
+        acquire(evidence, gap, catalogue_sha256=binding["sha256"])
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("changed native bundle was accepted")
+    record(work / "Proof.json", {"status": "passed", "diagnostic": result, "neutral_unchanged": True,
+                                "qualification_excluded": True, "unverified_excluded": True,
+                                "withheld_excluded": True, "mutation_rejected": True, "broker": broker_proof})
+
+
+if __name__ == "__main__":
+    exercise(Path(sys.argv[1]))

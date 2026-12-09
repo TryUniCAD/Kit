@@ -1,4 +1,6 @@
 from pathlib import Path
+import os
+import time
 
 from GapRepair.Groups import public_finding
 from GapRepair.Run import candidate
@@ -6,6 +8,21 @@ from Investigator.Privacy import check_public, public_source
 from Investigator.RepairEvidence import consented, affirmative
 from Investigator.RepairStaging import stage_candidate
 from Investigator.Storage import digest, read, record, reserve, git
+from Supervisor import Busy, lock
+
+
+def canonical_evidence(row):
+    action, result = row["action"], row["result"]
+    if action["tool"] == "replay_rejection":
+        return {"tool": "replay_rejection", "semantic_evidence_sha256": result["semantic_evidence_sha256"]}
+    if action["tool"] == "read_source":
+        return {"tool": "read_source", "arguments": action["arguments"], "result": result}
+    return {key: value for key, value in row.items() if key != "controller_revision"}
+
+
+def canonical_rows(rows):
+    values = {digest(canonical_evidence(row)): canonical_evidence(row) for row in rows}
+    return [values[key] for key in sorted(values)]
 
 
 class RepairLoop:
@@ -76,7 +93,65 @@ class RepairLoop:
         record(self.directory / "Receipts" / (identity + ".json"), value)
         return {**result, "tool_receipt": identity}
 
+    def replay_rejection(self, repair_id, gap_id):
+        from Investigator.GuardDiagnostics import acquire
+        if repair_id not in self.requests or gap_id not in self.evidence.groups:
+            raise ValueError("guard replay requires an admitted repair and replayed gap")
+        entry = self.requests[repair_id]
+        for name in ("request", "proposal", "group"):
+            if digest(Path(entry[name]).read_bytes()) != entry[name + "_sha256"]:
+                raise ValueError("original repair evidence changed")
+        request = read(Path(entry["request"]))
+        if self.evidence.groups[gap_id][0] != request["rule"]:
+            raise ValueError("guard replay differs from the admitted semantic repair")
+        if not self.intake["profile"].get("share_failure_evidence", False):
+            return {"status": "failure_evidence_not_shared", "validated": False}
+        excluded = {dataset["samples"][-1]["case"] for dataset in self.evidence.datasets.values()
+                    if dataset.get("samples")}
+        result = acquire(self.evidence, gap_id, catalogue_sha256=self.intake["catalogue"]["sha256"],
+                         catalogue=self.intake["catalogue"], excluded_cases=excluded)
+        if result["status"] != "guard_observed":
+            return result
+        receipt = read(self.evidence.directory / "Findings" / (result["evidence_id"] + ".json"))
+        if (digest(receipt) != result["evidence_id"] or not receipt["repeatable"]
+                or not receipt["untraced"] == receipt["traced"][0] == receipt["traced"][1]
+                or receipt["catalogue_sha256"] != self.intake["catalogue"]["sha256"]):
+            raise ValueError("guard replay has no unchanged authenticated decode")
+        observations = result.pop("observations")
+        semantic = digest({"rule": request["rule"], "observations": observations,
+                           "reader_source_sha256": receipt["reader_source_sha256"]})
+        bound = {"repair_id": repair_id, "gap_id": gap_id, "intake_sha256": digest(self.intake),
+                 "request_sha256": entry["request_sha256"], "guard_receipt_sha256": result["evidence_id"],
+                 "semantic_evidence_sha256": semantic}
+        record(self.directory / "GuardBindings" / (digest(bound) + ".json"), bound)
+        return {**result, "failures": {"observations": observations}, "validated": True,
+                "unchanged_decoder_outcome": True, "native_verified_cases": 1,
+                "semantic_evidence_sha256": semantic}
+
     def retry(self, repair_id, evidence_ids):
+        import re
+        if repair_id not in self.requests or not 2 <= len(set(evidence_ids)) <= 12:
+            raise ValueError("retry requires an admitted repair and two to twelve distinct acquired receipts")
+        if any(not isinstance(value, str) or not re.fullmatch("[0-9a-f]{64}", value) for value in evidence_ids):
+            raise ValueError("invalid acquired evidence identity")
+        rows = [read(self.directory / "Receipts" / (value + ".json")) for value in sorted(set(evidence_ids))]
+        scope = digest([self.requests[repair_id]["request_sha256"], canonical_rows(rows)])
+        directory = Path(self.spec["shared_ledger"]) / "EvidenceRetryOwners"
+        directory.mkdir(parents=True, exist_ok=True)
+        while True:
+            if self.stop():
+                raise InterruptedError("repair paused before question ownership")
+            try:
+                owner = lock(directory / (scope + ".lock"))
+                break
+            except Busy:
+                time.sleep(0.25)
+        try:
+            return self._retry(repair_id, evidence_ids)
+        finally:
+            os.close(owner)
+
+    def _retry(self, repair_id, evidence_ids):
         if repair_id not in self.requests or not 2 <= len(set(evidence_ids)) <= 12:
             raise ValueError("retry requires an admitted repair and two to twelve distinct acquired receipts")
         entry = self.requests[repair_id]
@@ -93,10 +168,20 @@ class RepairLoop:
                 raise ValueError("acquired evidence is stale or changed")
             if not affirmative(row["action"], row["result"]):
                 raise ValueError("receipt contains no affirmative acquired evidence")
+            if row["action"]["tool"] == "replay_rejection":
+                if row["action"]["arguments"]["repair_id"] != repair_id:
+                    raise ValueError("guard receipt belongs to a different admitted repair")
+                guard = row["result"]
+                bound = {"repair_id": repair_id, "gap_id": row["action"]["arguments"]["gap_id"],
+                         "intake_sha256": digest(self.intake), "request_sha256": entry["request_sha256"],
+                         "guard_receipt_sha256": guard["evidence_id"],
+                         "semantic_evidence_sha256": guard["semantic_evidence_sha256"]}
+                if read(self.directory / "GuardBindings" / (digest(bound) + ".json")) != bound:
+                    raise ValueError("guard receipt has no current repair custody binding")
             rows.append(check_public(row))
         tools = {row["action"]["tool"] for row in rows}
         if "read_source" not in tools or not tools & {"failure_groups", "correlate", "stream_inventory",
-                "loader_follow", "loader_field_summary", "loader_query", "wait_capture", "capture_status"}:
+                "loader_follow", "loader_field_summary", "loader_query", "wait_capture", "capture_status", "replay_rejection"}:
             raise ValueError("source-only retry is prohibited; acquire real deterministic or authenticated research evidence")
         group = read(Path(entry["group"]))
         semantic_key = read(Path(entry["request"]))["rule"]
@@ -104,8 +189,8 @@ class RepairLoop:
         if not gap_ids:
             return {"status": "failure_replay_required", "required_features": self.features[repair_id],
                     "next": "run failure_groups for an owning feature or select a request with replayed_gap_ids; no provider call was reserved"}
-        canonical_rows = [{key: value for key, value in row.items() if key != "controller_revision"} for row in rows]
-        seal = digest([entry["request_sha256"], canonical_rows])
+        canonical = canonical_rows(rows)
+        seal = digest([entry["request_sha256"], canonical])
         folder = Path(self.spec["shared_ledger"]) / "EvidenceRetries" / seal
         response = folder / "Proposal.json"
         if response.exists():
@@ -113,7 +198,7 @@ class RepairLoop:
                 raise ValueError("saved retry has no reservation or evidence binding")
             originals = read(folder / "OriginalSources.json")
             binding = read(folder / "Evidence.json")
-            if binding["evidence_sha256"] != digest(canonical_rows) or binding["source_sha256"] != digest(originals):
+            if binding["evidence_sha256"] != digest(canonical) or binding["source_sha256"] != digest(originals):
                 raise ValueError("saved retry input identity changed")
             saved = read(response)
             staging = None
@@ -146,7 +231,7 @@ class RepairLoop:
         finding = consented({**public_finding(group["rule"], group["cases"]), "acquired_evidence": rows},
                             self.intake["profile"].get("share_failure_evidence", False))
         check_public(finding)
-        record(folder / "Evidence.json", {"repair_id": repair_id, "evidence_sha256": digest(canonical_rows),
+        record(folder / "Evidence.json", {"repair_id": repair_id, "evidence_sha256": digest(canonical),
             "source_sha256": digest(originals), "controller_revision": self.spec["controller_revision"],
             "original_request_sha256": entry["request_sha256"]})
         record(folder / "OriginalSources.json", originals)
