@@ -93,6 +93,32 @@
       "Retained.py": "c7ead6a6e7bb5b56304e0ce8d852d331237e7bc23b9e107fde3f4d22e02cdc85",
       "RetainedProcessSmoke.py": "4d9313c28082c93c587142acba0ccab8bb418e4b8d913be80997457319bacef6"
     },
-    "limitations": "fixture process proof only; original live field proof and source hashes remain separate; no model/analyzer/native launch"
+    "limitations": "fixture process proof only; original live field proof and source hashes remain separate; no model/analyzer/native launch",
+    "registered_suite": {
+      "candidate": "8f359e7475e241c034f0d37bb2a0f02b06493424",
+      "passed": 1,
+      "seconds": 30.01,
+      "completeness": "passed",
+      "planner": "tools.TestShards.PlanShards",
+      "report": "tools.TestShards.MergeReports",
+      "artifact_sha256": {
+        "Collected.txt": "250896d4b48d036ba30715f7630e031984c17b76c331366a17e514a44ba4db20",
+        "Plan.json": "c932904bb8bea508d68f340cf0169689708d6bbafb64a34bb7aea3f1e39073ff",
+        "Durations.json": "54c870ec94112d97e3f5318b8bede5fbec91cb1de1a4eae8b508dd19dd0dead1",
+        "Reports/Shard1.jsonl": "4188cb832ebed6e74c8383f3a00a00d165b8f6318be5c3a40b37f8f51ef00040"
+      }
+    },
+    "real_projection_check": {
+      "proof_sha256": "139aac32ee070ddb72596c6bc7a160923aef917b110b3316f1badc2705384478",
+      "authenticated_handles": 23,
+      "archive_read_projections": 5,
+      "stable_root_aliases": true,
+      "manifest_status_unchanged": true,
+      "charges_before": 166,
+      "charges_after": 166,
+      "models": 0,
+      "analyzers": 0,
+      "native": 0
+    }
   }
 }
