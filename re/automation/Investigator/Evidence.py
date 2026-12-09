@@ -206,6 +206,10 @@ class Evidence:
             action = value.get("action")
             if isinstance(action, dict):
                 tool = action.get("tool")
+                if (tool in {"replay_rejection", "stream_inventory", "correlate"}
+                        and not self.receipt_qualified(action, value.get("result", {}))):
+                    value = {**value, "result": {"status": "historical_evidence_no_longer_qualified"},
+                             "applicability": "current_capture_or_holdout_custody_changed"}
             current = current or value.get("host_holdout_sha256") == seal
             output = {}
             for key, child in value.items():

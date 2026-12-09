@@ -43,6 +43,14 @@ def install_provider_fixture(work):
 from pathlib import Path
 request=json.loads(sys.stdin.read().splitlines()[-1])
 assert '--enable' in sys.argv and 'fast_mode' in sys.argv and 'service_tier="priority"' in sys.argv
+if 'context' in request:
+    row=request['context']['recent_history'][0]
+    assert row['result']=={'status':'historical_evidence_no_longer_qualified'}
+    assert row['applicability']=='current_capture_or_holdout_custody_changed'
+    path=Path(sys.argv[sys.argv.index('--output-last-message')+1])
+    path.write_text(json.dumps({'reason':'historical receipt is no longer qualified',
+        'action':{'tool':'stop','arguments':{'summary':'old independent evidence omitted'}}}))
+    sys.exit(0)
 if 'acquired_evidence' in request['finding']:
     guard=next(row for row in request['finding']['acquired_evidence'] if row['action']['tool']=='replay_rejection')
     assert guard['result']['failures']['observations']
@@ -405,8 +413,12 @@ def verify_owned_history(work, capture, feature):
 
 
 def verify_receipt_requalification(work, evidence, gap, result, receipt, plan, feature):
-    action = {"tool": "replay_rejection", "arguments": {"gap_id": gap}}
+    from Investigator.Transport import decide
+
+    action = {"tool": "replay_rejection", "arguments": {"gap_id": gap, "repair_id": "repair-history-fixture"}}
     assert evidence.receipt_qualified(action, result)
+    excluded_before = evidence.excluded_cases()
+    private_before = digest((evidence.directory / "Findings" / (result["evidence_id"] + ".json")).read_bytes())
     heldout = receipt["withheld_case"]
     value = plan["samples"][heldout]["case"]["parameters"]["depth_mm"]
     controls = [feature, "depth_mm", [value], "discovery"]
@@ -426,10 +438,32 @@ def verify_receipt_requalification(work, evidence, gap, result, receipt, plan, f
     state = owner / "Native" / handle.removeprefix("capture-") / "State.json"
     record(state, {"handle": handle, "output": str(state.parent / "Capture"),
                    **dict(zip(("feature", "quantity", "values", "mode"), controls))})
-    evidence.holdouts.recover_history([], investigator_configurations={scope: {"directory": str(owner)}})
+    original = next(row for row in evidence.catalogues if row["identity"] == receipt["catalogue_sha256"])
+    historical_report = Path(original["descriptor"]["report"]).with_name("HistoricalProviderCatalogueResult.json")
+    record(historical_report, {**original["report"], "native_verified_samples": 1,
+                               "samples": {heldout: original["report"]["samples"][heldout]}})
+    historical = bind_catalogue(historical_report, original["store"])
+    verified_report, _ = validate_catalogue(historical)
+    evidence.holdouts.recover_history([], investigator_sources={scope: [(historical["sha256"], verified_report)]},
+                                      investigator_configurations={scope: {"directory": str(owner)}})
     assert evidence.holdouts.independence_status()["status"] == "independent_evidence_eligible"
     assert not evidence.receipt_qualified(action, result)
     assert evidence.holdouts.historical(heldout)
+    assert evidence.excluded_cases() == excluded_before
+    projected = evidence.provider_context({"recent_history": [{"action": action, "result": result,
+        "applicability": "same_pinned_evidence_and_decoder"}]}, share_failure_evidence=True)
+    provider_work = work / "HistoryProvider"
+    provider_work.mkdir(parents=True)
+    binary = install_provider_fixture(provider_work)
+    next_decision = provider_work / "Decision"
+    record(next_decision / "Request.json", {"schema": 1, "kind": "fixture_reserved_decision"})
+    with patch.dict(os.environ, {"PATH": str(binary) + os.pathsep + os.environ["PATH"],
+                                 "FIXTURE_PYTHON": sys.executable}):
+        decision = decide(next_decision, projected, "gpt-6.2-sol", "medium")
+    assert decision["action"]["tool"] == "stop"
+    assert read(next_decision / "Input.json")["context"]["recent_history"][0]["result"] == {
+        "status": "historical_evidence_no_longer_qualified"}
+    assert digest((evidence.directory / "Findings" / (result["evidence_id"] + ".json")).read_bytes()) == private_before
     old_scalar = {"status": "hypothesis", "evidence_id": digest(["legacy_scalar_result"])}
     record(evidence.directory / "Findings" / (old_scalar["evidence_id"] + ".json"), ["legacy_scalar_result"])
     assert not evidence.receipt_qualified({"tool": "correlate", "arguments": {}}, old_scalar)

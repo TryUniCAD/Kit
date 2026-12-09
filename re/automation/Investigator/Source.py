@@ -3,10 +3,12 @@ import json
 import os
 import stat
 import re
+import shutil
+import tempfile
 from pathlib import Path, PurePosixPath
 
 from Investigator.Privacy import public_source, public_text
-from Investigator.Storage import digest, git, record
+from Investigator.Storage import digest, git, lock, read, record
 
 
 READ_ROOTS = ("src/convert/", "re/automation/", "re/solidworks/", "re/Playbook/", "Documentation/",
@@ -14,6 +16,11 @@ READ_ROOTS = ("src/convert/", "re/automation/", "re/solidworks/", "re/Playbook/"
 WRITE_ROOTS = ("src/convert/adapters/solidworks/", "re/automation/CaptureTools/", "re/automation/InferenceGrid/",
                "re/solidworks/", "Documentation/Changes/", "Documentation/Gotchas/")
 DENIED_PARTS = {"PairedCaptures", "Acceptance", "examples", "data", "corpus", "NativeAttempts"}
+SPARSE_PATTERNS = (
+    "/src/", "/Cli/", "/Documentation/", "/re/automation/", "/re/Playbook/", "/.agents/", "/AGENTS.md",
+    "/re/solidworks/**/*.md", "/re/solidworks/**/*.py",
+    "!/re/automation/Acceptance/", "!/re/automation/NativeAttempts/",
+)
 
 
 def safe_path(root, target):
@@ -35,30 +42,89 @@ class Sources:
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.workspace = directory / "Worktree"
         self.branch = "codex/research-agent-" + digest(str(directory))[:16]
-        if not self.workspace.exists():
-            git(root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), revision)
-            git(self.workspace, "sparse-checkout", "set", "--no-cone", "/src/", "/Cli/", "/Documentation/",
-                "/re/automation/", "/re/Playbook/", "/.agents/", "/AGENTS.md", "/re/solidworks/**/*.md", "/re/solidworks/**/*.py",
-                "!/re/automation/Acceptance/", "!/re/automation/NativeAttempts/")
-            git(self.workspace, "checkout")
-            self.check_materialized()
-            record(directory / "Checkout.json", {"revision": revision, "branch": self.branch,
-                   "sparse_patterns": git(self.workspace, "sparse-checkout", "list").splitlines(),
-                   "status": "materialized"})
-        self.check_materialized()
-        if git(self.workspace, "rev-parse", "HEAD") != revision:
-            raise ValueError("investigation worktree differs from its pinned base")
-        if git(self.workspace, "branch", "--show-current") != self.branch:
-            raise ValueError("proposal worktree no longer owns its expected task branch")
-        if Path(git(self.workspace, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve() != Path(
-                git(root, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve():
-            raise ValueError("proposal worktree belongs to another repository")
+        descriptor = lock(directory / "SourcePreparation.lock")
+        try:
+            self.materialize()
+        finally:
+            os.close(descriptor)
         self.paths = set(git(root, "ls-tree", "-r", "--name-only", revision).splitlines())
         self.edits = {}
         for path in directory.glob("SourceEdits/*.json"):
             value = json.loads(path.read_bytes())
             self.edits[value["path"]] = value["sha256"]
         self.paths.update(self.edits)
+
+    def check_identity(self, common):
+        safe_path(self.directory, self.workspace)
+        if Path(git(self.workspace, "rev-parse", "--show-toplevel")).resolve() != self.workspace.resolve():
+            raise ValueError("proposal path is not a linked source worktree")
+        if git(self.workspace, "rev-parse", "HEAD") != self.revision:
+            raise ValueError("investigation worktree differs from its pinned base")
+        if git(self.workspace, "branch", "--show-current") != self.branch:
+            raise ValueError("proposal worktree no longer owns its expected task branch")
+        if Path(git(self.workspace, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve() != common:
+            raise ValueError("proposal worktree belongs to another repository")
+
+    def materialize(self):
+        checkout = self.directory / "Checkout.json"
+        preparation = self.directory / "SourcePreparation.json"
+        common = Path(git(self.root, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve()
+        identity = {"schema": 1, "revision": self.revision, "branch": self.branch,
+                    "common_git_dir": str(common), "workspace": str(self.workspace.resolve())}
+        if checkout.exists():
+            saved = read(checkout)
+            if (saved.get("branch"), saved.get("revision"), saved.get("status")) != (
+                    self.branch, self.revision, "materialized"):
+                raise ValueError("proposal checkout receipt differs from its pinned source")
+            self.check_identity(common)
+            self.check_materialized()
+            return
+        if any(self.directory.glob("SourceEdits/*.json")):
+            raise ValueError("unfinished source preparation has recorded proposal edits")
+        if preparation.exists():
+            saved = read(preparation)
+            state = saved.get("state")
+            if state not in {"worktree_pending", "sparse_ready"} or saved != dict(identity, state=state):
+                raise ValueError("unfinished source preparation differs from its ownership journal")
+        else:
+            if os.path.lexists(self.workspace):
+                raise ValueError("unfinished source worktree has no ownership journal")
+            state = "worktree_pending"
+            record(preparation, dict(identity, state=state))
+        if not os.path.lexists(self.workspace):
+            if state != "worktree_pending":
+                raise ValueError("prepared source worktree is missing")
+            git(self.root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), self.revision)
+        self.check_identity(common)
+        index = Path(git(self.workspace, "rev-parse", "--path-format=absolute", "--git-path", "index"))
+        with tempfile.TemporaryDirectory(prefix="SourceIndex-", dir=self.directory) as temporary:
+            attempt = Path(temporary) / "index"
+            environment = dict(os.environ, GIT_INDEX_FILE=str(attempt.resolve()))
+            if state == "worktree_pending":
+                if any(path.name != ".git" for path in self.workspace.iterdir()):
+                    raise ValueError("source worktree contains unexpected files before sparse preparation")
+                git(self.workspace, "read-tree", self.revision, timeout=600, env=environment)
+                git(self.workspace, "sparse-checkout", "set", "--no-cone", *SPARSE_PATTERNS,
+                    timeout=600, env=environment)
+                if not index.exists():
+                    with tempfile.TemporaryDirectory(prefix="SourceIndex-", dir=index.parent) as staging:
+                        staged = Path(staging) / "index"
+                        shutil.copyfile(attempt, staged)
+                        os.link(staged, index)
+                record(preparation, dict(identity, state="sparse_ready"))
+            if index.with_name("index.lock").exists():
+                raise ValueError("source preparation index has an independent Git owner")
+            if (tuple(git(self.workspace, "sparse-checkout", "list").splitlines()) != SPARSE_PATTERNS
+                    or git(self.workspace, "diff", "--cached", "--name-only", self.revision)
+                    or git(self.workspace, "diff", "--name-only", "--diff-filter=MTU")
+                    or git(self.workspace, "ls-files", "--others")):
+                raise ValueError("unfinished source worktree contains unrecorded edits")
+            shutil.copyfile(index, attempt)
+            git(self.workspace, "checkout-index", "--all", "--quiet", timeout=600, env=environment)
+        self.check_materialized()
+        record(checkout, {"revision": self.revision, "branch": self.branch,
+                          "sparse_patterns": git(self.workspace, "sparse-checkout", "list").splitlines(),
+                          "status": "materialized"})
 
     def check_materialized(self):
         for entry in git(self.workspace, "ls-files", "-t", "-z").split("\0"):
