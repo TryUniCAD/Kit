@@ -6,8 +6,9 @@ from pathlib import Path
 from time import sleep
 
 from Investigator.Storage import digest, read, record
-from Investigator.HostHistory import historical_cases, historical_investigations, historical_requests
+from Investigator.HostHistory import CASE, PIN, historical_cases, historical_investigations, historical_requests
 from Investigator.CaptureHistory import HANDLE, claims_in, cross_scope_witnesses, owned_controls, recover_owned
+from InferenceInputs import parse_metadata, read_file
 from Records import digest as case_digest
 from Supervisor import Busy, lock
 
@@ -140,16 +141,11 @@ class HostHoldouts:
             unresolved -= {identity for identity, report in bindings if report is not None}
             if unbounded_captures:
                 unresolved.update(catalogues)
-            scope_exposure = not claims and (not bindings or bool(unresolved))
+            scope_marker = None
             if not claims:
-                marker = self.path("UnattributedScopeExposure/Open", [scope, pin])
-                if scope_exposure:
-                    self.marker(marker, {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
+                scope_marker = self.path("UnattributedScopeExposure/Open", [scope, pin])
+                self.marker(scope_marker, {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
                                           "reason": "legacy_input_has_no_authenticated_scope_roster"})
-                elif marker.is_file():
-                    self.marker(self.path("UnattributedScopeExposure/Resolved", [scope, pin]),
-                                {"schema": 1, "scope_sha256": scope, "request_sha256": pin,
-                                 "catalogues": catalogues, "basis": "authenticated_scope_catalogues"})
             custody = self.directory / "InvestigatorExposureV2" / (digest([scope, pin, catalogues, sorted(unresolved),
                                                                           sorted(unresolved_captures), sorted(unbounded_captures),
                                                                           reason]) + ".json")
@@ -183,6 +179,11 @@ class HostHoldouts:
                              "unresolved_captures": sorted(unresolved_captures),
                              "unbounded_captures": sorted(unbounded_captures),
                              "reason": "historical_scope_has_no_bound_catalogue" if not catalogues else reason})
+            if scope_marker is not None and bindings and not unresolved:
+                self.marker(scope_marker.parents[1] / "ResolvedV2" / scope_marker.name,
+                            {"schema": 2, "scope_sha256": scope, "request_sha256": pin,
+                             "catalogues": catalogues, "basis": "authenticated_scope_catalogues",
+                             "custody": custody.stem, "custody_sha256": digest(custody.read_bytes())})
         self.cross_scope_validation = None
 
     def cross_scope_sources(self):
@@ -251,12 +252,36 @@ class HostHoldouts:
             return {"status": "independent_evidence_blocked", "reason": "historical_capture_exposure_unattributed",
                     "unresolved_captures": count}
         scopes = self.directory / "UnattributedScopeExposure"
-        count = sum(not (scopes / "Resolved" / marker.name).is_file()
+        count = sum(not self.scope_exposure_resolved(marker)
                     for marker in (scopes / "Open").glob("*.json"))
         if count:
             return {"status": "independent_evidence_blocked", "reason": "historical_scope_exposure_unattributed",
                     "unresolved_scopes": count}
         return {"status": "independent_evidence_eligible"}
+
+    def scope_exposure_resolved(self, marker):
+        try:
+            opened = read(marker)
+            resolved = read(marker.parents[1] / "ResolvedV2" / marker.name)
+            if (resolved["schema"] != 2 or resolved["basis"] != "authenticated_scope_catalogues"
+                    or any(resolved[key] != opened[key] for key in ("scope_sha256", "request_sha256"))
+                    or marker.stem != digest([opened["scope_sha256"], opened["request_sha256"]])
+                    or not PIN.fullmatch(resolved["custody"])):
+                return False
+            path = self.directory / "InvestigatorExposureV2" / (resolved["custody"] + ".json")
+            raw = read_file(path, 16 * 1024 * 1024)
+            custody = parse_metadata(raw)
+            if (digest(raw) != resolved["custody_sha256"] or custody["schema"] != 1
+                    or any(resolved[key] != custody[key] for key in ("scope_sha256", "request_sha256", "catalogues"))
+                    or not custody["catalogues"] or not all(PIN.fullmatch(pin) for pin in custody["catalogues"])
+                    or any(custody[key] != [] for key in
+                           ("unresolved_catalogues", "unresolved_captures", "unbounded_captures"))):
+                return False
+            return isinstance(custody["cases"], list) and all(CASE.fullmatch(case) and
+                       read(self.path("Historical", case)) == {"schema": 1, "case": case}
+                       for case in custody["cases"])
+        except (OSError, ValueError, TypeError, KeyError):
+            return False
 
     def historical(self, identity):
         return self.path("Historical", identity).exists()

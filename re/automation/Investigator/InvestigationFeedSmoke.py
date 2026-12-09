@@ -1,6 +1,7 @@
 import subprocess
 import sys
 from pathlib import Path
+import time
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
@@ -19,8 +20,66 @@ def pin(path):
     return {"path": str(path), "sha256": digest(path.read_bytes())}
 
 
+def scope_publication(state, pause):
+    class PausingHoldouts(HostHoldouts):
+        def marker(self, path, value):
+            super().marker(path, value)
+            if pause and path.parent.name == "Historical":
+                record(state / "FirstProtection.json", {"case": value["case"]})
+                while True:
+                    time.sleep(1)
+
+    scope = digest("legacy handleless scope")
+    roster = {"samples": {"solidworks:" + digit * 16: {"native_verified": True} for digit in "ab"}}
+    PausingHoldouts(state).recover_history([], investigator_sources={scope: [(digest(roster), roster)]})
+
+
+def check_scope_publication(state):
+    scope = digest("legacy handleless scope")
+    decision = state / "Investigator" / scope / "Decision000001"
+    source, request = (decision / filename for filename in ("Input.json", "Request.json"))
+    record(source, {"context": {"recent_history": [{"result": {"failures": [{"reason": "legacy evidence"}]}}]}})
+    record(request, {"input_sha256": digest(source.read_bytes())})
+    request_sha = digest(request.read_bytes())
+    holdouts = HostHoldouts(state)
+    holdouts.recover_history([])
+    record(holdouts.path("UnattributedScopeExposure/Resolved", [scope, request_sha]), {
+        "schema": 1, "scope_sha256": scope, "request_sha256": request_sha,
+        "catalogues": [digest("old unproved record")], "basis": "authenticated_scope_catalogues",
+    })
+    assert holdouts.independence_status()["status"] == "independent_evidence_blocked"
+    command = [sys.executable, "-B", __file__, "--scope-publication-probe", str(state)]
+    child = subprocess.Popen([*command, "--pause"], cwd=ROOT)
+    try:
+        deadline = time.monotonic() + 30
+        while not (state / "FirstProtection.json").is_file():
+            if child.poll() is not None or time.monotonic() >= deadline:
+                raise RuntimeError("scope publication child never wrote its first protection")
+            time.sleep(.05)
+        assert HostHoldouts(state).independence_status()["status"] == "independent_evidence_blocked"
+        assert len(list((state / "HostHoldouts/Historical").glob("*.json"))) == 1
+    finally:
+        if child.poll() is None:
+            child.kill()
+        child.wait(timeout=10)
+    assert HostHoldouts(state).independence_status()["status"] == "independent_evidence_blocked"
+    subprocess.run(command, cwd=ROOT, timeout=30, check=True)
+    assert HostHoldouts(state).independence_status()["status"] == "independent_evidence_eligible"
+    proof = next((state / "HostHoldouts/UnattributedScopeExposure/ResolvedV2").glob("*.json"))
+    first = digest(proof.read_bytes())
+    protection = next((state / "HostHoldouts/Historical").glob("*.json"))
+    protection.unlink()
+    assert HostHoldouts(state).independence_status()["status"] == "independent_evidence_blocked"
+    subprocess.run(command, cwd=ROOT, timeout=30, check=True)
+    assert HostHoldouts(state).independence_status()["status"] == "independent_evidence_eligible"
+    assert digest(proof.read_bytes()) == first
+    assert len(list((state / "HostHoldouts/Historical").glob("*.json"))) == 2
+    assert list(state.rglob("Request.json")) == [request] and digest(request.read_bytes()) == request_sha
+
+
 def exercise(work):
     work.mkdir(parents=True)
+    check_scope_publication(work / "ScopePublication")
     programme = work / "Programme"
     capture = programme / "Catalogue"
     subprocess.run([sys.executable, "-B", str(ROOT / "re/solidworks/CatalogueEvidence/OfflineReplayFixture.py"),
@@ -130,9 +189,15 @@ def exercise(work):
            "same_question_reused": True, "unsupported_and_unshared_guards_refused": True,
            "unknown_scope_blocks_qualification_without_marking_fresh_cases": True,
            "unknown_handleless_scope_blocks_qualification_and_is_audited": True,
+           "interrupted_scope_protection_remained_blocked_then_resumed_idempotently": True,
            "exact_legacy_request_catalogue_still_marked_historical": True,
            "real_feeder_cli_and_controller": True, "cloud_calls": 0, "native_cad_launches": 0})
 
 
 if __name__ == "__main__":
-    exercise(Path(sys.argv[1]).resolve())
+    if sys.argv[1] == "--scope-publication-probe":
+        scope_publication(Path(sys.argv[2]).resolve(), "--pause" in sys.argv[3:])
+    elif sys.argv[1] == "--scope-publication-proof":
+        check_scope_publication(Path(sys.argv[2]).resolve())
+    else:
+        exercise(Path(sys.argv[1]).resolve())
