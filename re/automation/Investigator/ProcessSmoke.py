@@ -60,6 +60,8 @@ context=request["context"]
 assert "runtime" in context["capabilities"]
 assert isinstance(context["prior_history"],list)
 history=context["recent_history"]
+if context["objective"] == "exercise":
+    history=[*context["prior_history"], *history]
 if context["objective"] == "controller drift":
     if history:
         folder=Path(sys.argv[sys.argv.index("--output-schema")+1]).parent
@@ -180,7 +182,7 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     command([*cli, "run"], fixture, env)
     status = json.loads(command([*cli, "status"], fixture, env))
     proposed = active_workspace / source.relative_to(fixture)
-    if status["status"] != "stopped" or status["completed_decisions"] != 4 or not proposed.read_text().startswith("Value = 2\n"):
+    if status["status"] != "stopped" or status["completed_decisions"] != 3 or not proposed.read_text().startswith("Value = 2\n"):
         raise RuntimeError("restart did not replay receipts and execute a pinned isolated source edit")
     if list(outside.iterdir()):
         raise RuntimeError("source proposal followed an ancestor symlink outside its worktree")
@@ -194,7 +196,7 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     for name, content in legacy.items():
         if Path(name).read_bytes() != content:
             raise RuntimeError("historical charge was modified")
-    if len(list(shared.rglob("Request.json"))) != 105:
+    if len(list(shared.rglob("Request.json"))) != 104:
         raise RuntimeError("restart double charged a saved response")
     marker = fixture / "ControllerRevision.md"
     marker.write_text("Controller upgrade fixture\n")
@@ -206,10 +208,10 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
     command([*cli, "run", "--steps", "1"], fixture, env, expected=1)
     command([*cli, "run", "--steps", "1", "--upgrade-from", revision], fixture, env)
     upgraded = json.loads(command([*cli, "status"], fixture, env))
-    generation = Path(profile["directory"]) / "SourceGenerations" / newer / "Worktree"
+    generation = Path(profile["directory"]) / json.loads((Path(profile["directory"]) / "Manifest.json").read_bytes())["sources_relative"] / "Worktree"
     if (upgraded.get("upgraded_from") != revision or not proposed.read_text().startswith("Value = 2\n")
             or not (generation / source.relative_to(fixture)).read_text().startswith("Value = 1\n")
-            or len(list(shared.rglob("Request.json"))) != 106):
+            or len(list(shared.rglob("Request.json"))) != 105):
         raise RuntimeError("checked controller upgrade lost prior proposals or reservations")
     profile.update(directory=str(work / "Repeat"), objective="repeat")
     config.write_text(json.dumps(profile))

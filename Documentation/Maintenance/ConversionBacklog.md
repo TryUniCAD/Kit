@@ -1,5 +1,11 @@
 # Conversion completion backlog
 
+Task `A08-InvestigatorLifecycle` repairs bounded progress carry-over, operator objective admission and future proposal checkout materialization.
+Codex owns the separate repair, dependent on PR #545's exact final revision.
+The [owning register](../Reference/Research/AutomationSteps.md#a08-investigatorlifecycle) retains its scope, delivery and exit requirements.
+The original campaign remains stopped with all 174 cumulative charges intact.
+This work changes no production support boundary or SDK/native semantics.
+
 Task `A08-InvestigatorLoader`, owned by Codex `/root`, connects PR #541's investigator to PR #542's separate local loader capability.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-investigatorloader) records dependencies, delivery and exit requirements.
 The [change entry](../Changes/Research/Investigator/AuthenticatedLoaderQueries.md) preserves the distinction between static evidence and unproven field semantics.

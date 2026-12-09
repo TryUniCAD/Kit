@@ -1,5 +1,18 @@
 # Research automation implementation steps
 
+## A08-InvestigatorLifecycle
+
+Owner: Codex implementation child on `codex/investigator-lifecycle-context`.
+Scope: durable bounded progress, additive operator objective admission and future proposal checkout materialization.
+Dependency: PR #545 at `b44ace1dea2fde577e0c48030ca620ad14020544`.
+Delivery: separate normal PR against `codex/investigator-operator-boundary`; publication URL remains pending.
+Status: implementation and process verification in progress; no campaign admission or new live calls.
+Exit: real CLI migration, privacy, charge preservation, history and checkout evidence; current-head CI and actual configured approval.
+The stopped parent campaign, native executor and cumulative 174 charges remain unchanged.
+Read-only progress reconstruction recovered 41 completed receipts across five scopes and 30 distinct results, with zero index omissions.
+SDK semantics, native acceptance, broader sketch qualification and merge-group acceptance remain unfinished.
+See [behavior and limits](../../Changes/Research/Investigator/DurableInvestigatorProgress.md).
+
 ## A08-RetainedOwnerOperator
 
 Owner: Codex implementation agent on `codex/investigator-operator-boundary`.

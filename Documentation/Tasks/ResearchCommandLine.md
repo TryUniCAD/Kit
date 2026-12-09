@@ -859,6 +859,12 @@ For repeated source/template reader-writer batches, use the [durable desktop con
 
 ## Run the iterative investigator
 
+Checked upgrades retain a durable progress index and bounded `progress_history` pages across archived scopes.
+Use `--admit-objective DIGEST` with `--upgrade-from OLD_REVISION` only for an operator-prepared objective update.
+The digest binds the previous configuration, checked new revision and exact objective.
+Native pins, ledger, evidence and authorization remain immutable.
+See [objective admission and checkout verification](../Changes/Research/Investigator/DurableInvestigatorProgress.md).
+
 Use `kit research --root CHECKOUT investigator --config PROFILE run` for explicitly authorized iterative research.
 Use the same command with `status` or `pause` for durable process inspection and draining.
 The private profile pins controller source, native executor, evidence, shared charges and model authorization.

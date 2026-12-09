@@ -38,8 +38,14 @@ class Sources:
         if not self.workspace.exists():
             git(root, "worktree", "add", "--no-checkout", "-b", self.branch, str(self.workspace), revision)
             git(self.workspace, "sparse-checkout", "set", "--no-cone", "/src/", "/Cli/", "/Documentation/",
-                "/re/automation/", "/re/Playbook/", "/.agents/", "/AGENTS.md", "/re/solidworks/**/*.md", "/re/solidworks/**/*.py")
+                "/re/automation/", "/re/Playbook/", "/.agents/", "/AGENTS.md", "/re/solidworks/**/*.md", "/re/solidworks/**/*.py",
+                *["!/**/" + part + "/" for part in sorted(DENIED_PARTS)])
             git(self.workspace, "checkout")
+            self.check_materialized()
+            record(directory / "Checkout.json", {"revision": revision, "branch": self.branch,
+                   "sparse_patterns": git(self.workspace, "sparse-checkout", "list").splitlines(),
+                   "status": "materialized"})
+        self.check_materialized()
         if git(self.workspace, "rev-parse", "HEAD") != revision:
             raise ValueError("investigation worktree differs from its pinned base")
         if git(self.workspace, "branch", "--show-current") != self.branch:
@@ -53,6 +59,17 @@ class Sources:
             value = json.loads(path.read_bytes())
             self.edits[value["path"]] = value["sha256"]
         self.paths.update(self.edits)
+
+    def check_materialized(self):
+        for entry in git(self.workspace, "ls-files", "-t", "-z").split("\0"):
+            if not entry:
+                continue
+            path = entry[2:]
+            required = not (set(PurePosixPath(path).parts) & DENIED_PARTS) and (
+                path.startswith(("src/", "Cli/", "Documentation/", "re/automation/", "re/Playbook/", ".agents/"))
+                or path == "AGENTS.md" or (path.startswith("re/solidworks/") and path.endswith((".md", ".py"))))
+            if (required or not entry.startswith("S ")) and not os.path.lexists(self.workspace / path):
+                raise ValueError("proposal checkout has missing tracked files; preserve it and inspect locally")
 
     def allowed(self, path, *, write=False):
         if (not isinstance(path, str) or PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts

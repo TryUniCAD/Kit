@@ -23,7 +23,7 @@ def digest(value):
 
 def git(root, *args):
     executable = "C:/Program Files/Git/cmd/git.exe" if os.name == "nt" else shutil.which("git")
-    return subprocess.check_output([executable, "-C", str(root), *args], timeout=120).decode("utf-8").strip()
+    return subprocess.check_output([executable, "-c", "core.longpaths=true", "-C", str(root), *args], timeout=120).decode("utf-8").strip()
 
 
 def record(path, value):

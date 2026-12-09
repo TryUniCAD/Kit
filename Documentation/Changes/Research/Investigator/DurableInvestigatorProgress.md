@@ -1,0 +1,66 @@
+# Durable investigator progress and objective admission
+
+## Behavior
+
+Checked controller upgrades retain every reachable archived configuration scope.
+Completed tool receipts are reconstructed from the existing ledger without moving or rewriting charges.
+`Progress.json` indexes distinct actions and results, with receipt counts and explicit omissions.
+The model can request four retained receipts per `progress_history` page.
+Large results have structured projections, original digests and explicit truncation flags.
+The original records remain in their original scopes.
+
+Source applicability requires matching source bytes.
+Evidence applicability requires matching catalogue descriptors, decoder and evidence code, native pins and recorded owned-capture state.
+Loader applicability requires the same operator binding.
+Historical availability statements and proposals require current validation.
+Matching input identity does not qualify a correlation, decoder proposal or CAD output.
+Applicable prior actions contribute to the existing repetition limit.
+Upgrades do not erase old decisions or authorize additional calls.
+
+## Operator objective admission
+
+Prepare a separate private profile with the checked `controller_revision` and proposed `objective`.
+Keep the directory, ledger, native executor, evidence and authorization unchanged.
+Compute `Investigator.Storage.digest` over this exact object:
+
+```json
+{
+  "previous_configuration_sha256": "EXACT_SAVED_CONFIGURATION_DIGEST",
+  "controller_revision": "EXACT_CHECKED_NEW_REVISION",
+  "objective": "EXACT_NEW_OBJECTIVE"
+}
+```
+
+Use the digest with `run --upgrade-from OLD_REVISION --admit-objective DIGEST`.
+Existing ancestry and unchanged-decoder checks still apply.
+The digest authorizes only this additional objective change.
+Loader admissions still require their separate exact digests.
+No model tool can change the objective.
+Rejected admission saves no new manifest, status, progress index, upgrade archive or charge.
+The operator must verify the selected revision before running the command.
+Admission does not establish that remote CI passed.
+
+## Checkout materialization
+
+New proposal worktrees use command-scoped `core.longpaths=true`.
+Their sparse patterns exclude asset directory names that the source broker already denies, including `Acceptance`.
+The Git revision still identifies the complete repository tree.
+`Checkout.json` records the revision, branch and actual sparse patterns after successful materialization.
+Startup checks every materialized index entry before a model decision.
+Missing files or failed Git commands stop startup without reserving another call.
+Existing worktrees and user changes remain intact for local inspection.
+The controller does not repair or remove an incomplete worktree automatically.
+
+## Verification and limits
+
+The registered lifecycle process case exercises the real CLI and Git processes with independently authored fixtures.
+It covers ten upgrades, history beyond twelve decisions, accepted and rejected objective migration, old private history rejection and long-path asset exclusion.
+It also checks retained charge bytes, history paging, repetition stopping and incomplete-checkout refusal.
+The complete suite uses the existing merge-queue planner, shards and report.
+Execution evidence is recorded in the PR and owning register when available.
+
+A read-only projection recovered 41 receipts across five real scopes and 30 distinct results, without index omissions.
+All 174 existing charge records, the original manifest and original status remained byte-identical.
+No live model, analyzer or CAD call was made.
+This controller repair changes no SDK or native semantics and establishes no CAD acceptance.
+Current-head CI, configured approval and merge-group acceptance remain separate gates.

@@ -5,14 +5,17 @@ import subprocess
 
 
 class Broker:
-    def __init__(self, sources, evidence, native, verification, loader=None):
+    def __init__(self, sources, evidence, native, verification, loader=None, progress=None):
         self.sources, self.evidence, self.native, self.verification = sources, evidence, native, verification
         self.loader = loader
+        self.progress = progress
 
     def execute(self, decision):
         validate(decision)
         action = decision["action"]
         name, args = action["tool"], action["arguments"]
+        if name == "progress_history":
+            return self.progress.page(**args)
         if name == "stop":
             return check_public({"status": "stopped", **args})
         if name == "loader_capability":
