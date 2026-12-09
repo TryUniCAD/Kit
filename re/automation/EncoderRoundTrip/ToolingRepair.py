@@ -24,7 +24,7 @@ from EncoderRoundTrip.ToolingCheck import run_probe
 MODULE = "re/automation/InferenceGrid/Authoring/NativeReport.py"
 
 
-def repair_tooling(root, source, digest, store, profile, state, native_base, stop, *, reader=None):
+def repair_tooling(root, source, digest, store, profile, state, native_base, stop, *, reader=None, guard=None):
     report = parse_metadata(pinned_file(source, digest))
     if not report.get("supervisor_failures"):
         return None
@@ -48,6 +48,8 @@ def repair_tooling(root, source, digest, store, profile, state, native_base, sto
     state.mkdir(parents=True, exist_ok=True)
     descriptor = lock(state / "Repair.lock")
     try:
+        if guard is not None:
+            guard()
         return repair_locked(root, source, digest, store, profile, state, native_base, stop)
     finally:
         os.close(descriptor)

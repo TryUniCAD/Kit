@@ -251,6 +251,8 @@ flowchart LR
   A08-RemainingResearch --> A08-CapturePriority
   A08-ReaderRecovery["A08-ReaderRecovery: Recover bounded native reports and route reader tooling failures"]
   A08-CapturePriority --> A08-ReaderRecovery
+  A08-SharedRepairWait["A08-SharedRepairWait: Wait for shared repair state instead of failing independent capture"]
+  A08-ReaderRecovery --> A08-SharedRepairWait
 ```
 
 Source gates and detailed child prerequisites remain binding.

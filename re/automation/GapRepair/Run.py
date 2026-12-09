@@ -79,12 +79,14 @@ def candidate(originals, finding, profile, folder, model, effort):
     return {"status": "candidate", "sources": sources}
 
 
-def process(root, catalogue, report_hash, profile, directory, base, stop, *, store=None):
+def process(root, catalogue, report_hash, profile, directory, base, stop, *, store=None, guard=None):
     validate_profile(profile)
     directory = CheckComponents(directory)
     directory.mkdir(mode=0o700, exist_ok=True)
     descriptor = lock(CheckComponents(directory / "Repair.lock"))
     try:
+        if guard is not None:
+            guard()
         return run_locked(root, catalogue, report_hash, profile, directory, base, stop,
                           catalogue.parent / "Store" if store is None else store)
     finally:

@@ -25,7 +25,8 @@ def continue_capture(root, directory, plan, plan_hash, previous, controller_root
     if binding.exists() and read(binding) != controller:
         raise ValueError("capture priority controller differs from its recorded revision")
     write_private(binding, controller)
-    repairs = BackgroundRepairs(root, directory, plan, plan_hash, repair_context, tooling_root=controller_root)
+    repairs = BackgroundRepairs(root, directory, plan, plan_hash, repair_context, tooling_root=controller_root,
+                                controller_revision=controller["controller_revision"])
     record = previous
     native_finished = bool(previous and previous["status"] in {"completed", "blocked", "failed"}
                            and not previous.get("native_capture_pending"))
