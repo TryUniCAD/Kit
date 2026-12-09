@@ -13,6 +13,7 @@ from Investigator.Storage import authorize, digest, git, now, read, record, rese
 from Investigator.Transport import decide
 from Investigator.Verify import Verification
 from Investigator.Loader import Loader
+from Investigator.Runtime import inspect_runtime, prior_history
 from Processes import process_start
 from Supervisor import lock
 
@@ -44,6 +45,7 @@ def configuration(path, root):
 
 def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
     spec = configuration(path, root)
+    runtime = inspect_runtime(spec)
     directory = Path(spec["directory"]).resolve()
     loader = Loader(spec.get("loader"), directory)
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -73,6 +75,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
         manifest_path = directory / "Manifest.json"
         prior = read(manifest_path) if manifest_path.exists() else None
         source_relative = prior.get("sources_relative", ".") if prior else "."
+        historical_scopes = list(prior.get("prior_scopes", [])) if prior else []
         if prior and prior["configuration_sha256"] != identity:
             previous = prior["configuration"]
             if upgrade_from != previous["controller_revision"] or len(upgrade_from) != 40:
@@ -92,10 +95,13 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
                 record(directory / "Upgrades" / (prior["configuration_sha256"] + ".Status.json"), read(state_path))
             source_relative = "SourceGenerations/" + spec["controller_revision"]
             state["upgraded_from"] = upgrade_from
+            historical_scopes = list(dict.fromkeys([*historical_scopes, prior["configuration_sha256"]]))[-8:]
         elif upgrade_from is not None or admit_loader is not None:
             raise ValueError("upgrade authority requires a changed saved controller revision")
+        historical = prior_history(Path(spec["shared_ledger"]), historical_scopes)
         admitted = True
-        record(manifest_path, {"configuration_sha256": identity, "configuration": spec, "sources_relative": source_relative})
+        record(manifest_path, {"configuration_sha256": identity, "configuration": spec, "sources_relative": source_relative,
+                              "prior_scopes": historical_scopes})
         authorize(Path(spec["shared_ledger"]), spec["authorization"])
         sources = Sources(root, directory / source_relative, spec["controller_revision"])
         evidence = Evidence(spec["catalogues"], directory)
@@ -109,7 +115,7 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
         repeated = {}
         stalled = 0
         consumed = 0
-        state.update(status="running", decision_store=str(decisions))
+        state.update(status="running", decision_store=str(decisions), runtime=runtime)
         record(state_path, state)
         while not stop():
             loader.check()
@@ -128,9 +134,10 @@ def run(path, root, *, steps=None, upgrade_from=None, admit_loader=None):
                 state.update(status="model_running", decision=consumed + 1, updated_at=now())
                 record(state_path, state)
                 context = {"objective": spec["objective"], "overview": evidence.overview(), "recent_history": history[-12:],
+                           "prior_history": historical,
                            "owned_native_captures": native.owned(),
                            "capabilities": {"loader_analysis": loader.capability(), "native_capture": spec["host"] is not None,
-                                            "decoder_verification": "network_isolated_container"},
+                                            "decoder_verification": "network_isolated_container", "runtime": runtime},
                            "prior_repeated_results": [{"fingerprint": key, "count": count} for key, count in repeated.items() if count > 1]}
                 try:
                     response = decide(folder, context, spec["model"], spec["effort"])

@@ -2876,9 +2876,9 @@
       "Dependencies": ["A08-ResearchInvestigator", "A08-LocalLoaderEvidence"],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/investigator-loader-integration",
-      "DeliveryPR": "",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/543",
       "Exit": "Revision-bound host and CLI process evidence, independently authenticated real loader query and actual model-selected tool; current-head CI and configured approval",
-      "Blocker": "Implementation and verification in progress; bounded field tracing and CAD acceptance remain unestablished"
+      "Blocker": "Existing27 process scenarios passed; runtime preflight and cross-upgrade history are being verified after a lightweight environment omitted NumPy; bounded field tracing and CAD acceptance remain unestablished"
     }
   ],
   "Dependencies": {

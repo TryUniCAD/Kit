@@ -5,7 +5,7 @@
 Owner: Codex `/root` on `codex/investigator-loader-integration`.
 Scope: connect the persistent investigator to independently authenticated, operator-bound local loader queries.
 Dependencies: PR #541's investigator and PR #542's separate local loader capability.
-Delivery: a separate integration PR, pending publication.
+Delivery: [PR #543](https://github.com/TryUniCAD/Kit/pull/543), stacked on PR #541.
 Exit: source-bound host and CLI process checks, a verified real loader query and actual model-selected tool execution.
 Current-head CI and configured approval remain separate delivery requirements.
 Field tracing, decoder rules, native acceptance and portable conversion remain unestablished.

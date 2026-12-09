@@ -57,6 +57,8 @@ schema=json.loads(Path(sys.argv[sys.argv.index("--output-schema")+1]).read_text(
 assert list(schema["properties"]["action"]["anyOf"][2]["properties"]) == ["tool","arguments"]
 assert set(request["tools"]["read_source"]["arguments"]["properties"]) == {"path","start","lines"}
 context=request["context"]
+assert "runtime" in context["capabilities"]
+assert isinstance(context["prior_history"],list)
 history=context["recent_history"]
 if context["objective"] == "controller drift":
     if history:
@@ -143,6 +145,12 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
         raise RuntimeError("unapproved loader changed campaign state or charges")
     admission = hashlib.sha256((json.dumps(descriptor, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode()).hexdigest()
     command([*cli, "run", "--steps", "1", "--upgrade-from", revision, "--admit-loader", admission], fixture, env)
+    admitted_manifest = json.loads((Path(profile["directory"]) / "Manifest.json").read_bytes())
+    if not admitted_manifest.get("prior_scopes"):
+        raise RuntimeError("controller admission lost its prior decision scope")
+    admitted_inputs = [json.loads(path.read_bytes()) for path in shared.rglob("Input.json")]
+    if not any(item["context"].get("prior_history") for item in admitted_inputs):
+        raise RuntimeError("controller upgrade discarded completed research history")
     sources_relative = json.loads((Path(profile["directory"]) / "Manifest.json").read_bytes())["sources_relative"]
     active_workspace = Path(profile["directory"]) / sources_relative / "Worktree"
     escape = active_workspace / "Documentation/Changes/Escape"
@@ -241,7 +249,18 @@ Path(sys.argv[sys.argv.index("--output-last-message")+1]).write_text(json.dumps(
         if drift.poll() is None:
             drift.kill()
             drift.wait()
-    print(json.dumps({"status": "passed", "process_cases": 15, "legacy_charges": 100,
+    missing = fixture / "src/numpy.py"
+    missing.write_text("raise ImportError('protocol fixture numerical runtime absence')\n")
+    command(["git", "add", "src/numpy.py"], fixture)
+    command(["git", "-c", "user.name=Process", "-c", "user.email=process@example.invalid", "commit", "-qm", "runtime fixture"], fixture)
+    profile.update(directory=str(work / "RuntimeBlocked"), objective="exercise", catalogues=[{"report": "not_read"}],
+                   controller_revision=command(["git", "rev-parse", "HEAD"], fixture).strip())
+    config.write_text(json.dumps(profile))
+    before = len(list(shared.rglob("Request.json")))
+    command([*cli, "run"], fixture, env, expected=1)
+    if len(list(shared.rglob("Request.json"))) != before or (Path(profile["directory"]) / "Manifest.json").exists():
+        raise RuntimeError("missing numerical runtime changed campaign or charged a model")
+    print(json.dumps({"status": "passed", "process_cases": 16, "legacy_charges": 100,
                       "actual_tool_receipts": len(list(shared.rglob("ToolResult.json"))),
                       "privacy": "provider input checked", "native_acceptance": "not_established"}))
 

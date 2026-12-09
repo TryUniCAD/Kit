@@ -22,6 +22,12 @@ Only initial loader admission is permitted. Replacing an existing binding requir
 The old manifest and status remain retained. Historical model charges and native capture ownership remain unchanged.
 Invalid bindings are rejected before the campaign manifest or status changes.
 Repair PRs target the exact published controller branch, including a separately delivered integration branch.
+Catalogue-backed investigation requires the numerical research runtime before any model reservation.
+Windows native work additionally requires the locked supervision dependencies.
+Use the prepared project development environment, including its locked NumPy dependency group.
+The host exposes measured runtime capabilities without interpreter paths.
+Checked controller upgrades retain recent sanitized tool history from earlier decision scopes.
+Historical qualification does not replace verification of the current proposal.
 
 ## Receipt boundary
 
