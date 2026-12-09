@@ -43,15 +43,25 @@ def main():
         (folder / name).write_text(json.dumps(value))
     checks = 0
 
-    def invoke(value, expected=0):
+    def invoke(value, expected=0, returned=None):
         nonlocal checks
         report["results"][0]["identity"] = value
+        report["results"][0]["author_returned_identity"] = returned or []
         (folder / "SketchIdentity.json").write_text(json.dumps(report))
         result = subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("Verify.py")), "--output", str(folder), "--manifest", str(manifest)], capture_output=True, text=True, timeout=30)
         assert result.returncode == expected, (result.stdout, result.stderr)
         checks += 1
 
     invoke(identity)
+    early = point("InitialProfile", 1)
+    returned = [dict(returned_entity=deepcopy(segment), returned_start=early, returned_end=deepcopy(early))]
+    returned[0]["returned_entity"]["owner_scope"]["feature_name"] = "InitialProfile"
+    invoke(identity, returned=returned)
+    returned[0]["returned_start"]["owner_scope"]["status"] = "missing_sketch"
+    invoke(identity, 1, returned)
+    changed = deepcopy(identity)
+    changed["sketches"][0]["relations"][0]["operands"].append(dict(domain="external_or_unsupported", owner_scope=dict(status="unsupported_entity", source="unsupported")))
+    invoke(changed)
     for status in ("missing_sketch", "feature_interface_unavailable", "feature_metadata_unavailable", "api_error"):
         changed = deepcopy(identity)
         missing = dict(status=status, source="ISketchPoint.GetSketch/QueryInterface:IFeature")

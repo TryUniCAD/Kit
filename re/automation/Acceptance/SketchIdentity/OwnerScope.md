@@ -19,6 +19,10 @@ return identities. The returned sketch is queried for `IFeature`. No list,
 coordinate, token, ID or traversed parent supplies this owner. The feature's
 `Name` and `GetTypeName2()` are independently read. Sketch, contour and region
 records use the same direct feature read from their actual sketch object.
+Authoring return metadata belongs to the initial API-return phase, before owner
+renaming, constraints and save. Its names and IDs are never joined to the reopened
+inventory. The verifier checks its typed scope contract separately and does not
+require those earlier names in the reopened feature roster.
 
 `owner_scope` has `status` and `source`. Sources identify the exact interface chain:
 

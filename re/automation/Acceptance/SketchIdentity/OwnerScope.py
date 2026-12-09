@@ -6,7 +6,7 @@ def check_scope(scope, source, features):
     if status == "observed":
         expected |= {"feature_name", "feature_type"}
         name, kind = scope.get("feature_name"), scope.get("feature_type")
-        if not isinstance(name, str) or not name or not isinstance(kind, str) or not kind or features.get(name) != kind:
+        if not isinstance(name, str) or not name or not isinstance(kind, str) or not kind or (features is not None and features.get(name) != kind):
             raise ValueError("owner feature is absent or contradicts the document inventory")
     elif status == "api_error":
         expected |= {"stage", "error_class", "hresult"}
@@ -42,13 +42,13 @@ def check_owners(identity, returned=()):
             raise ValueError("owner feature inventory ambiguous")
         features[name] = kind
 
-    def entity(value, roster=None):
+    def entity(value, roster=None, feature_roster=features):
         domain = value["domain"]
         if domain not in {"point", "segment", "external_or_unsupported"}:
             raise ValueError("unknown scoped entity domain")
         source = "unsupported" if domain == "external_or_unsupported" else "ISketch" + ("Point" if domain == "point" else "Segment") + ".GetSketch/QueryInterface:IFeature"
         scope = value["owner_scope"]
-        check_scope(scope, source, features)
+        check_scope(scope, source, feature_roster)
         if roster is not None and (scope["status"] != "observed" or scope["feature_name"] != roster):
             raise ValueError("roster membership lacks directly observed owner")
         if domain != "external_or_unsupported":
@@ -93,4 +93,4 @@ def check_owners(identity, returned=()):
                 profile(value)
     for row in returned:
         for key in ("returned_entity", "returned_start", "returned_end"):
-            entity(row[key])
+            entity(row[key], feature_roster=None)
