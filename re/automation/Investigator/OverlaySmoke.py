@@ -61,6 +61,7 @@ else:
         entry.update(argv=[sys.executable,str(peer),'{session}'],initial_peak_memory_mib=64,max_memory_mib=1024)
     record(catalogue/'Runners.json',registry)
     record(catalogue/'AuthoringPlan.json',{'samples':{'s':{'application':'solidworks'}}})
+    record(catalogue/'AuthoringRun.json',{'fixture':'retained original authoring run'})
     jobs=[FixtureJob('recover-native','capture.fixture',lease_seconds=9,timeout_seconds=90,max_attempts=3,resources=['application:fixture'],options={'hold_seconds':1}),
           FixtureJob('pending-decoder','catalogue.decode',lease_seconds=30,timeout_seconds=90,max_attempts=1,options={'hold_seconds':1})]
     for job in jobs:job['tool_version']=revision
