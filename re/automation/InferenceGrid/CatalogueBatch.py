@@ -392,13 +392,14 @@ def RunSupervisor(
                     )
                 if OverlayAdmission is not None:
                     from hashlib import sha256 as OverlayHash
+                    from pathlib import Path as OverlayPath
                     import secrets
                     write_private(Directory.parent / "ControllerAdmissions" / OverlayAdmission["admission_sha256"] /
                                   ("SupervisorDispatch-" + secrets.token_hex(12) + ".json"), {
                         "schema": 1, "admission_sha256": OverlayAdmission["admission_sha256"], "chunk": OverlayChunk,
                         "supervisor_overlay": OverlayAdmission["supervisor_overlay"], "native_root": str(SourceRoot),
                         "config": str(Reader.config), "config_sha256": OverlayHash(Reader.config.read_bytes()).hexdigest(),
-                        "registry_sha256": OverlayHash(Path(read_record(Reader.config)["registry"]).read_bytes()).hexdigest(),
+                        "registry_sha256": OverlayHash(OverlayPath(read_record(Reader.config)["registry"]).read_bytes()).hexdigest(),
                         "command": Command, "original_reader_configuration": True,
                         "native_resource_readmission": OverlayReady, "supervisor_returncode": Process.returncode})
         if Process.returncode:

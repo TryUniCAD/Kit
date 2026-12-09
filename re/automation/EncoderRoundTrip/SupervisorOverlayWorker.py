@@ -60,7 +60,7 @@ def main():
     if git(options.native_root,'status','--porcelain','--untracked-files=no','--','re/automation','src','tools'):
         raise ValueError('original native executor has modified pinned bytes')
     for root in (ROOT,options.native_root):
-        if git(root,'ls-files','--others','--','re/automation/**/*.py','src/**/*.py'):
+        if any(path.endswith('.py') for path in git(root,'ls-files','--others','--','re/automation','src','re/Fusion/Study').splitlines()):
             raise ValueError('untracked Python cannot shadow a pinned supervisor or native import closure')
     bases=(Path(sys.base_prefix).resolve(),Path(sys.prefix).resolve())
     sys.path=[str(options.native_root/'re/automation'),str(options.native_root/'src'),
