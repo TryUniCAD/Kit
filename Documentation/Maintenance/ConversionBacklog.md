@@ -1,6 +1,6 @@
 # Conversion completion backlog
 
-Task `A08-ResearchInvestigator` is active on `codex/research-investigator`, owned by jdharcourt and the delegated Codex implementation session.
+Task `A08-ResearchInvestigator` is active on `codex/research-investigator`, owned by verified publishing account Stephen316 and the delegated Codex implementation session.
 The [owning register](../Reference/Research/AutomationSteps.md#a08-researchinvestigator) records the iterative investigator scope, dependent on PR #540.
 This research controller does not change the production boundary.
 

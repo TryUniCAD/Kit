@@ -23,9 +23,19 @@ def public_text(text):
     return text
 
 
-def clean_error(error):
+def clean_error(error, tool=None):
+    guidance = {
+        "stream_inventory": "request three distinct supported native readback controls through native_recipes and capture; only unique primary extrusion depth has a scalar adapter",
+        "correlate": "inspect measured controls and select a valid opaque stream with a narrower bounded span",
+        "capture": "inspect registered modes and domains and any previously owned capture before requesting controls",
+        "resume_capture": "inspect the owned capture status; only a saved interrupted prepared run can resume",
+        "stage_edit": "read the current source pin and check allowed spans and path boundaries",
+        "create_note": "choose a new maintained note path with no link ancestors or existing file",
+        "verify": "inspect the selected failure group and stage a decoder edit before isolated qualification",
+        "publish": "obtain current successful decoder qualification a maintained change note and the exact published controller base",
+    }
     return {"status": "tool_error", "error_class": type(error).__name__,
-            "action": "inspect source or choose a supported evidence tool; detailed error retained locally"}
+            "action": guidance.get(tool, "inspect source or choose a supported evidence tool; detailed error retained locally")}
 
 
 def project_numbers(value, *, depth=0):

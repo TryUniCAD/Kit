@@ -133,7 +133,7 @@ def run(path, root, *, steps=None):
                     break
                 except (OSError, ValueError, KeyError, TypeError, SyntaxError, subprocess.SubprocessError) as error:
                     record(folder / "LocalToolError.json", {"error_class": type(error).__name__, "message": str(error)[:4096]})
-                    result = clean_error(error)
+                    result = clean_error(error, response["action"]["tool"])
                 record(result_path, check_public(result))
             action_key = digest([response["action"], sources.edits, len(evidence.catalogues)])
             repeated[action_key] = repeated.get(action_key, 0) + 1

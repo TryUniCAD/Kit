@@ -9,6 +9,7 @@ Repair publication requires current verification and a maintained change entry.
 Use `kit research --root CHECKOUT investigator --config PROFILE run`.
 Use `status` to inspect the saved process identity and last completed action.
 Use `pause` to request draining without deleting evidence.
+Use `resume`, then `run`, to continue against the same immutable profile.
 `run --steps N` supplies an operator boundary for process checks.
 
 The private profile contains schema version 1, controller and native revisions, native root, host configuration, output directory, shared ledger, pinned catalogues, image, model, effort, objective, authorization, and no-progress limit.
@@ -35,9 +36,16 @@ Scalar correlation currently requires three independently measured primary extru
 One control is withheld from discovery.
 Other native scalar adapters remain explicit missing capabilities.
 P05 authoring is excluded.
-Loader analysis remains unavailable without a configured provider.
+REA CLI 6.7.0 is installed on the checked host.
+The investigator lacks a target-bound loader adapter and authenticated loader evidence.
 Correlation does not confirm format rules or establish native conversion acceptance.
 Offline qualification does not establish full portable semantics.
 
-Verification is pending the revision-bound process run.
+Eight process scenarios passed at `f8cd14609` in 96.06 seconds on the pinned Python 3.14 image.
+They cover real CLI transport, restart, cumulative charges, privacy, isolated edits, pause/resume, ancestor-link refusal, and no-progress stopping.
+The provider fixture is a separate process and does not establish a successful AI decision.
+Retained evidence admitted 89 native-verified cases across 17 feature labels.
+The selected move-body replay produced 52 failure groups.
+Existing boss samples correctly refused correlation because three comparable native depth controls were unavailable.
+Live model execution and final-revision checks remain pending.
 Remote CI, configured approval, and merge-queue acceptance remain separate requirements.

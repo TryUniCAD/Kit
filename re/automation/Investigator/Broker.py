@@ -1,5 +1,7 @@
 from Investigator.Actions import validate
 from Investigator.Privacy import check_public
+import os
+import subprocess
 
 
 class Broker:
@@ -23,6 +25,13 @@ class Broker:
         if name == "stop":
             return check_public({"status": "stopped", **args})
         if name == "loader_capability":
+            try:
+                result = subprocess.run(["npx.cmd" if os.name == "nt" else "npx", "--offline", "rea-agents@6.7.0", "--version"],
+                                        capture_output=True, timeout=30, text=True)
+                cli = "available" if result.returncode == 0 and "6.7.0" in result.stdout else "unavailable"
+            except (OSError, subprocess.SubprocessError):
+                cli = "unavailable"
             return {"status": "capability_unavailable", "capability": "rea_loader_analysis",
-                    "reason": "no configured loader provider; correlation cannot confirm format rules"}
+                    "cli": cli, "requested_cli_version": "6.7.0",
+                    "reason": "investigator lacks a target-bound loader adapter and authenticated loader evidence; correlation cannot confirm format rules"}
         return check_public(methods[name](**args))

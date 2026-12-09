@@ -2,17 +2,16 @@
 
 ## A08-ResearchInvestigator
 
-Owner: jdharcourt, T3 Code Codex implementation child on `codex/research-investigator`.
-Status: active implementation, dependent on [PR #540](https://github.com/TryUniCAD/Kit/pull/540).
+Owner: Stephen316 bounded implementation, verified publishing account; T3 Code Codex implementation child on `codex/research-investigator`.
+Status: checking, dependent on [PR #540](https://github.com/TryUniCAD/Kit/pull/540).
 Scope: persistent iterative research decisions through typed host tools, private evidence, isolated source proposals and independently verified decoder repair PRs.
 Dependencies: retained native receipts, deterministic research pipeline, frozen native executor, existing controller ownership and explicit model authorization.
-Delivery: separate normal PR pending publication.
+Delivery: separate normal PR pending publication. Native project item `PVTI_lADOFJcHKs4BtfoKzhPtEu4` is In Progress with OpenAI runner and the bounded implementation claim.
 Exit: revision-bound process checks and a real model decision with a completed host tool receipt; current-head CI and configured approval remain required.
 Native resource: one frozen capture executor under existing exclusive host ownership; no P05 dispatch.
 The prior 100 exhausted calls remain charged. New unlimited authorization requires a separate durable journal entry.
 Loader analysis and unsupported native scalar readbacks remain explicit capability gaps. No production support or conversion acceptance is claimed.
 See [behavior and verification](../../Changes/Research/Investigator/TypedResearchInvestigator.md).
-
 
 ## A08-SharedRepairWait
 
