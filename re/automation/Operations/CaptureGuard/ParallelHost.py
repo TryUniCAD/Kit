@@ -2,6 +2,7 @@ import datetime
 import hashlib
 import json
 import pathlib
+import math
 
 from MemoryAdmission import ProjectMemory
 
@@ -17,7 +18,7 @@ def ReadHost(record):
     return path, host
 
 
-def FailureEvidence(run):
+def FailureEvidence(run, observation_floor=None):
     run = pathlib.Path(run)
     for root in (run / 'NativeAttempts', run / 'Catalogue/NativeAttempts'):
         if not root.exists():
@@ -26,6 +27,12 @@ def FailureEvidence(run):
             if schedule.is_symlink() or not schedule.resolve().is_relative_to(root.resolve()):
                 raise ValueError('capture evidence escapes cohort')
             report = json.loads(schedule.read_bytes())
+            if observation_floor is not None:
+                ended = report.get('ended')
+                if type(ended) not in (int, float) or not math.isfinite(ended):
+                    raise ValueError('failure schedule lacks recovery ordering evidence')
+                if ended <= observation_floor:
+                    continue
             if report.get('status') not in ('failed', 'partial', 'rejected'):
                 continue
             for lifetime in sorted(schedule.parent.glob('*/Lifetime.json')):
@@ -58,6 +65,16 @@ class ParallelHost:
         self.policy = policy
         self.receipt = pathlib.Path(directory) / 'ParallelHostFallback.json'
         self.fallback = json.loads(self.receipt.read_bytes()) if self.receipt.exists() else None
+        if self.fallback is not None and self.fallback.get('kind') == 'measured_recovery':
+            raw = self.receipt.read_bytes()
+            archive = self.receipt.parent / 'ParallelHostTransitions'
+            transition = archive / (hashlib.sha256(raw).hexdigest() + '.json')
+            predecessor = archive / (self.fallback['previous_sha256'] + '.json')
+            if archive.is_symlink() or archive.is_junction() or transition.is_symlink() or predecessor.is_symlink():
+                raise ValueError('recovery history custody changed')
+            prior = predecessor.read_bytes()
+            if transition.read_bytes() != raw or hashlib.sha256(prior).hexdigest() != self.fallback['previous_sha256'] or json.loads(prior) != self.fallback['history'][0]:
+                raise ValueError('append-only recovery history changed')
         _, serial = ReadHost(policy['serial'])
         _, reduced = ReadHost(policy['reduced'])
         _, parallel = ReadHost(policy['parallel'])
@@ -86,12 +103,14 @@ class ParallelHost:
             matching = next((name for name in self.rungs if self.policy[name] == actual), None)
             if matching is None or self.rungs.index(matching) < next(index for index, name in enumerate(self.rungs) if self.policy[name] == current):
                 continue
-            evidence = FailureEvidence(entry['run'])
+            evidence = FailureEvidence(entry['run'], None if self.fallback is None else self.fallback.get('observation_floor'))
             if evidence is None:
                 continue
             index = min(self.rungs.index(matching) + 1, len(self.rungs) - 1)
             selected = self.policy[self.rungs[index]]
             receipt = dict(schema_version=3, cohort=entry['name'], at=datetime.datetime.now(datetime.timezone.utc).isoformat(), previous=current, failed_host=actual, selected=selected, evidence=evidence, incident_needs_repair=selected == self.policy['serial'], return_to_five='withheld until native recovery evidence exists', automatic_promotion='withheld until measured native recovery evidence exists', history=[] if self.fallback is None else [self.fallback])
+            if self.fallback is not None and 'observation_floor' in self.fallback:
+                receipt['observation_floor'] = self.fallback['observation_floor']
             if self.receipt.exists():
                 archive = self.receipt.with_name('ParallelHostFallback.' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.json')
                 with archive.open('x') as output:
