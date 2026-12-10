@@ -2,6 +2,7 @@
 
 For typed SOLIDWORKS revolution authoring, see [explicit axis selection](../Changes/Research/RevolveAxisSelection.md).
 The correction requires native acceptance before an incident can be reported as repaired.
+For capture guard host records, see [the five-to-three fallback policy](../Changes/Research/CaptureHostFallbackLadder.md).
 
 ## Purpose
 
