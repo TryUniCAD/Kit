@@ -44,3 +44,24 @@ def CheckSevenHost(TmpPath: FilePath) -> None:
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
     assert "seven five three incident one" in Process.stdout
+
+
+# completed native store evidence must constrain successors without changing capture or memory custody
+def CheckSuccessor(TmpPath: FilePath) -> None:
+    Process = RunProcess(
+        [
+            PythonExe,
+            "-B",
+            str(
+                KRepoRoot
+                / "re/automation/Operations/CaptureGuard/CheckSuccessorSelection.py"
+            ),
+            str(TmpPath / "Successor"),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert Process.returncode == 0, Process.stdout + Process.stderr
+    assert "completed evidence selection" in Process.stdout
