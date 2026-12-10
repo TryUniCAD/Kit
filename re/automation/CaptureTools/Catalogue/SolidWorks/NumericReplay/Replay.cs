@@ -19,6 +19,10 @@ public static class NumericReplay
         var Json = new CaptureJson();
 #endif
         var Input = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(Args[0]));
+        if (!Input.ContainsKey("values")) {
+            File.WriteAllText(Args[1], Json.Serialize(Json.Deserialize<Dictionary<string, object>>(Json.Serialize(Input))));
+            return;
+        }
         var Values = (System.Collections.IEnumerable)Input["values"];
         var Recorded = new List<object>();
         var Bits = new List<string>();

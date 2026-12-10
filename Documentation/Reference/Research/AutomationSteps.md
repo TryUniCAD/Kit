@@ -13,6 +13,7 @@ The local process replay passes 28 recorded mismatches, including all 14 origina
 No current capture, ledger, sealed configuration, receipt or pinned checkout is modified.
 The fix takes effect only for future cohorts on a new source pin.
 Implementation `fa293429863ee4c2c28a597c30efb75c7e91731c` passed the local replay and gates; current-head remote CI and review remain pending.
+The read-only Run12 archive replay preserves 128 complete measurement records, including 71 accepted and 57 rejected validator outcomes.
 See the [change and verification scope](../../Changes/Research/Capture/WrittenEditRoundTrip.md).
 
 ## Status and ownership

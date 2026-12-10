@@ -12,6 +12,11 @@
                       "recorded_regressions":  28,
                       "previously_matching":  532,
                       "full_capture_sources":  true,
+                      "archive_replay":  {
+                                             "accepted_unchanged":  71,
+                                             "rejected_unchanged":  57,
+                                             "records_bit_exact":  128
+                                         },
                       "failures":  [
 
                                    ],
