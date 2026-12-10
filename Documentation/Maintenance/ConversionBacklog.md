@@ -1,7 +1,7 @@
 # Conversion completion backlog
 
 `A08-RotAttachDiagnostics` is In Progress under the [automation register](../Reference/Research/AutomationSteps.md#a08-rotattachdiagnostics).
-The research diagnostic agent owns passive attach observations and Run11 evidence, stacked on PR #577.
+The research diagnostic agent owns passive attach observations and Run11 evidence in [PR #578](https://github.com/TryUniCAD/Kit/pull/578), stacked on PR #577.
 Five process checks passed without CAD. Native root cause, deployment, current-head CI and configured approval remain open.
 This diagnostic work does not change the production support snapshot or qualify higher worker counts.
 

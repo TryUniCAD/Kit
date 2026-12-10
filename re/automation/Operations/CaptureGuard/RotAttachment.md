@@ -4,7 +4,7 @@
 
 Task `A08-RotAttachDiagnostics` is In Progress, owned by the research diagnostic agent.
 The parent owns project item `PVTI_lADOFJcHKs4BtfoKzhQSl_w`.
-Delivery is stacked on PR #577, head `b2a9593c3cdec51fc93a3a9fcf4150d47b311395`.
+Delivery is [PR #578](https://github.com/TryUniCAD/Kit/pull/578), stacked on PR #577, head `b2a9593c3cdec51fc93a3a9fcf4150d47b311395`.
 Dependencies: existing owned-process admission, source pins, and the launcher/oracle owner.
 Exit: process evidence, current-head CI and configured approval, then separately measured successor deployment.
 The live capture owner retains the oracle. Higher worker counts and CAD support are not qualified here.

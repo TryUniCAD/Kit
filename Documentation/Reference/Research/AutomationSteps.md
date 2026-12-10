@@ -3,7 +3,7 @@
 ## A08-RotAttachDiagnostics
 
 Task `A08-RotAttachDiagnostics` is In Progress, owned by the research diagnostic agent.
-The parent owns project item `PVTI_lADOFJcHKs4BtfoKzhQSl_w` and links the delivery PR.
+The parent owns project item `PVTI_lADOFJcHKs4BtfoKzhQSl_w` and links [delivery PR #578](https://github.com/TryUniCAD/Kit/pull/578).
 Scope: passive retained-worker attachment diagnostics and evidence-based Run11 investigation, stacked on PR #577.
 Dependencies: owned-process admission, existing source pins, and the coordinating launcher/oracle owner.
 Exit: process checks, current-head CI and actual configured approval, followed by separately authorized successor deployment evidence.
