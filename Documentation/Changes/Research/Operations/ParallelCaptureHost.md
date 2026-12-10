@@ -30,6 +30,11 @@ It uses temporary hosts and recorded phase-shaped fixtures, without launching CA
 The focused checks cover selection, failure classification, durable fallback and
 host mutation refusal. Live handover and five-process native acceptance remain
 separate operating evidence; this entry does not claim either has passed.
+The focused smoke passed on native Windows with the guard's Python 3.14 interpreter.
+Patch compilation against the restored guard and repeated-patch refusal also passed.
+The historical attachment-failure detector matched retained evidence during a read-only check.
+Changed Markdown passed Prettier and the scoped diff passed whitespace validation.
+Delivery is [PR #568](https://github.com/TryUniCAD/Kit/pull/568).
 
 Install only after a custody-verified stopped-guard handover. Archive old evidence,
 verify every surviving launcher and descendant identity, preserve source/config

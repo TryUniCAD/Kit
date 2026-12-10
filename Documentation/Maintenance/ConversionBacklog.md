@@ -4,6 +4,7 @@
 
 Task `B13-SW-PARALLEL-CAPTURE` is owned by the parallel capture implementation agent.
 Branch `codex/parallel-capture-host` delivers future-cohort host selection and persistent startup-failure fallback.
+Delivery is [PR #568](https://github.com/TryUniCAD/Kit/pull/568), left open without merging.
 Dependencies are the pinned desktop scheduler and separate guard restoration PR #567.
 Existing sealed cohorts, source pins, native ownership and accounting remain unchanged.
 The [change entry](../Changes/Research/Operations/ParallelCaptureHost.md) records the bounded scope.
