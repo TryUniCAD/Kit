@@ -10,6 +10,7 @@ def PatchParallel(source):
         ('def prepare_next(total_completed):\n', 'def prepare_next(total_completed):\n    host_policy.observe(entries)\n    selected_host,host_receipt=host_policy.select()\n'),
         ("str(home/'HostFresh.json')", 'str(selected_host)'),
         ("entry={'name':name,'run':str(run),'cases':128", "entry={'generated_host':host_receipt,'name':name,'run':str(run),'cases':128"),
+        ("    prioritize(entry)\n    entries.append(entry)", "    prioritize(entry)\n    entry['counts']=counts(entry)\n    entries.append(entry)"),
         ("old=json.loads(status_path.read_bytes()) if status_path.exists() else {}", "old=ReadStatus(status_path) if status_path.exists() else {}"),
         ("        total=sum(entry['counts']['completed'] for entry in entries)", "        host_policy.observe(entries)\n        total=sum(entry['counts']['completed'] for entry in entries)"),
     ]

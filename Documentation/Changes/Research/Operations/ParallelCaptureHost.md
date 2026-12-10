@@ -49,3 +49,5 @@ admission floors, no-progress rules, refill thresholds and publisher retries rem
 unchanged. No conversion support boundary changes. Exit requires the local smoke,
 current-head review and custody-verified deployment evidence. Project synchronization
 and actual execution evidence are recorded with the delivery receipt.
+
+The [generated counts recovery](GuardGeneratedCountsRecovery.md) fixes the first-refill status failure and records the separate stopped-guard handover. Five-process acceptance remains pending.
