@@ -1,5 +1,22 @@
 # Research automation implementation steps
 
+## B13-CAPTURE-AUTOGATE-20261210
+
+Owner: Stephen316 / delegated Codex implementation on `t3/guard-auto-gate`. Status: checking.
+Scope: native per-variant batch acceptance, cooperative admission without stopping decoder pools,
+boundary supersession and serialized repair-canary scheduling. Delivery is stacked on PR #570;
+PR #571's separate thin/transport repair and its native canary retain their existing ownership.
+Dependencies: the pinned controller/native batch pipeline, three/five-worker host policy,
+fix-bearing canary pins, and natural draining of cohorts whose immutable source lacks the handshake.
+Project item `PVTI_lADOFJcHKs4BtfoKzhQM62Y` is In Progress; source pins and sealed active cohorts are unchanged.
+The subprocess/filesystem smoke passed admission, decoder continuity, batch token restart,
+zero-open-attempt/zero-native switching, canary acceptance/revocation and tamper refusal.
+Exit: current-head process checks, configured approval and CI evidence, with live deployment and
+native canary acceptance recorded separately. No live guard, native process or cohort was modified.
+See the [change](../../Changes/Research/CaptureVariantAcceptanceGate.md) and
+[stopped-guard deployment draft](../../../re/automation/Operations/CaptureGuard/README.md).
+The parent B13 pilot, CAD acceptance and production support boundary remain unfinished.
+
 ## B13-REVOLVE-AXIS-20261210
 
 Owner: Stephen316 / Codex implementation agent. Status: checking.
