@@ -1,5 +1,30 @@
 # Research automation implementation steps
 
+## B13-REVOLVE-AXIS-20261210
+
+Owner: Stephen316 / Codex implementation agent. Status: checking.
+Delivery: [PR #570](https://github.com/TryUniCAD/Kit/pull/570), on `codex/revolve-axis-selection`.
+Dependencies: the existing typed catalogue pipeline, the serialized licensed oracle, the deployed combined pin and [PR #569](https://github.com/TryUniCAD/Kit/pull/569).
+Scope: explicit revolution axis selection, a five-to-three fallback policy and an approved non-cut capture handover.
+The valid cut height domain remains accepted. Native causal sufficiency of the selection correction remains unproven.
+
+The read-only incident audit found cuts in all nine queued capture batches.
+The original batch exhausted three unsuccessful attempts.
+Its source, sealed files, definitions, hashes and accounting remain preserved.
+The successor contains 43 two-direction, 43 thin and 42 midplane cases on the original deployed source pin.
+The operator approved a boundary-only handover after the active native attempt drained.
+Five simultaneous native processes were observed after startup, with free memory above the requested 4 GB floor.
+The first successor capture batch completed on attempt one, followed by another capture and dependent decoder execution.
+The minimum sampled free memory was 10.37 GiB during the first batch.
+
+Local evidence: 202 process and registered-interop compilation checks passed, plus one subprocess/filesystem host-ladder check.
+The cut native canary is prepared and unlaunched. Current-head configured approval remains unavailable.
+Exit: controlled native cut authoring, geometry, feature history and independent edits pass on the delivered source.
+Publication still requires current-revision CI, configured approval and separate queue acceptance.
+The parent B13 pilot and production conversion acceptance remain unfinished.
+
+See [axis evidence](../../../re/solidworks/authoring/RevolveAxisSelection.md), [axis change](../../Changes/Research/RevolveAxisSelection.md) and [host policy](../../Changes/Research/CaptureHostFallbackLadder.md).
+
 ## Status and ownership
 
 Catalogue replacement status, 2026-12-05: PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490 are closed as superseded by [PR #529](https://github.com/TryUniCAD/Kit/pull/529). Their exact original base/head scopes were audited in combined source `6ce8b2a6d54edd7c10a788933709da852d2a7028`; all original branches and evidence remain intact. The [source union and closure readback](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) records each retained branch, closure time and overlapping feature resolution. This current replacement status supersedes historical open-PR observations below for those delivery scopes. Original owners, native qualification limits and unfinished requirements carry forward; closure is not merge or feature completion.
@@ -1890,13 +1915,10 @@ Four complete compiler checks and two lifecycle/telemetry process checks passed 
 Native project item `PVTI_lADOFJcHKs4BtfoKzhOzIEI` is In Progress, assigned to `Stephen316`, with Agent and OpenAI Runner read back.
 Status remains checking until fresh exact-head CI, actual configured approval and native queue acceptance pass.
 
-
 Queue repair update: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `84f95d95b3ef699e1a7ee7b41bc14e82c7674224` failed Windows shard 8 on the stale disabled-campaign fixture count.
 The scoped correction verifies the complete independent alias grouping and absence of execution, native verification, builder jobs and model spend; production behavior and queue gates remain unchanged.
 The [repair evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeRepair.json) records process results and revision pins; exact-head CI, actual configured approval and native candidate acceptance remain the exit condition.
 
-
 Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `4cb5b03f891c133974df945d94572e144031e03a` failed the same stale fixture count on Linux shard 10 and Windows shard 6. The independent exact recipe roster now complements alias-group verification while preserving repetition and fingerprint checks. The [campaign receipt](../../../re/automation/Acceptance/CatalogueBuilderIntegration/CampaignCoverageRepair.json) records the source and process evidence. Scope, owner, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
-
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
