@@ -36,4 +36,4 @@ An add-in, save, licence or student-edition prompt is not a proven cause.
 No unknown dialog or licence prompt is automatically dismissed.
 Closing dirty owned documents through the supported API prevents the ordinary save prompt without a generic dialog clicker.
 
-See [the routine background-lifetime gotcha](../../../../Gotchas/Research/Workers/SolidWorks/RoutineBackgroundShutdown.md).
+See [the routine background-lifetime gotcha](../../../../../Gotchas/Research/Workers/SolidWorks/Operations/RoutineBackgroundShutdown.md).

@@ -134,7 +134,7 @@ Exit requires the Windows process regression, relevant existing local tests and 
 The operator reports remote CI unavailable and authorizes deployment after those local checks.
 The 128-case queue and its six reserved property controls remain research work.
 No feature-semantic, writer or native conversion acceptance milestone is complete.
-[Change entry](../Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md)
+[Change entry](../Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md)
 
 ### B08-SW-ASSEMBLY-TESSELLATION
 
@@ -941,6 +941,15 @@ The eight original catalogue PRs were closed unmerged after verified inclusion i
 The integration remains checking, with current-head C# source repairs and fresh CI/review pending.
 
 ## Native build failure diagnostics
+
+### B13-SW-COMBINED-PIN-20261210
+
+The combined-pin implementation sub-agent owns [draft PR #566](https://github.com/TryUniCAD/Kit/pull/566).
+This child of B13-SW-CAPTURE-QUEUE-20261209 and A08c-CircleDriving combines the implementations from PRs #564 and #565.
+Dependencies are local Windows regression evidence, preserved Run04 ownership and the serialized native oracle.
+The [combined capture entry](../Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md) records the immutable source and prepared successor cohorts.
+Exit requires a tested immutable pin, supported successor replacement, a clean first native settlement, strict circle measurement and the sealed deployment receipt.
+Native acceptance remains pending while Run04 owns the oracle; broader programme requirements remain open.
 
 Task `A08c-SolidWorksPrimaryFailure` is active under the [automation register](../Reference/Research/AutomationSteps.md).
 Codex owns [PR #489](https://github.com/TryUniCAD/Kit/pull/489) on `codex/catalogue-primary-failure`, depending on PR #478's configured failure recorder.

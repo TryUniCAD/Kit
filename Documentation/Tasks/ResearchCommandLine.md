@@ -1,5 +1,8 @@
 # Run deterministic research with Kit
 
+For the scoped shutdown and circle-fix deployment, see the [combined capture pin](../Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md).
+Its receipts keep the active cohort on its original revision and select the combined revision only for fresh cohorts and refills.
+
 ## Purpose
 
 Run PR #94's pinned readers, corpus, durable controller, and configured supervisor through the installed `kit` command.
@@ -369,7 +372,7 @@ Native execution requires a Windows desktop context outside AppContainer.
 Native outputs persist under the run's `NativeAttempts` directory.
 Routine shutdown records document closure and owned-process exit separately.
 Proved forced cleanup selects bounded fresh-process recovery without accepting the forced exit as normal.
-See [routine shutdown recovery](../Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md).
+See [routine shutdown recovery](../Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md).
 New SOLIDWORKS authoring plans automatically share application startup across batches of up to three P01â€“P05 or written-recipe cases.
 Each batch uses one authoring process and a separate fresh verification process.
 Per-case decoder jobs start after native acceptance.

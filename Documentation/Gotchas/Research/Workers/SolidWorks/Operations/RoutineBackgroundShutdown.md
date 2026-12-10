@@ -24,4 +24,4 @@ Keep forced cleanup distinct from normal exit.
 After proved forced cleanup, seal the original receipts and use bounded fresh-process retries.
 Never dismiss an unknown licence, activation or add-in prompt.
 
-See [routine shutdown recovery](../../../../Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md).
+See [routine shutdown recovery](../../../../../Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md).
