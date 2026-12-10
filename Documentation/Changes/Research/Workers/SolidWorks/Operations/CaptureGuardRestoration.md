@@ -71,4 +71,6 @@ The native mutex, two-supervisor ceiling, memory and disk admission limits, and 
 No capture or supervisor was terminated. No live ledger was edited directly.
 Run08 completion and subsequent automatic refill execution remain future operating evidence.
 Current-head remote CI and configured approval remain separate delivery requirements.
+GitHub rejected the documented authorized-comment review dispatch with HTTP 422 because Actions is disabled for this repository.
+The requested report and actual approval are unavailable. The unrelated legacy credit failure is not configured-review evidence.
 Source review does not establish rendered documentation usability or full language-standard conformance.
