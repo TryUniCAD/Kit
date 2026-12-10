@@ -350,6 +350,9 @@ plans keep their recorded grouping. See
 [larger SOLIDWORKS batches](../Changes/Research/Supervisor/Catalogue/LargeSolidWorksVerificationBatches.md).
 Native execution requires a Windows desktop context outside AppContainer.
 Native outputs persist under the run's `NativeAttempts` directory.
+Routine shutdown records document closure and owned-process exit separately.
+Proved forced cleanup selects bounded fresh-process recovery without accepting the forced exit as normal.
+See [routine shutdown recovery](../Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md).
 New SOLIDWORKS authoring plans automatically share application startup across batches of up to three P01â€“P05 or written-recipe cases.
 Each batch uses one authoring process and a separate fresh verification process.
 Per-case decoder jobs start after native acceptance.
