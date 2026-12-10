@@ -1,6 +1,6 @@
 # Worker ceiling recovery
 
-Status: gate implementation only; native recovery and automatic boundary deployment are unproven.
+Status: gate implementation; [cooperative custody and automatic recovery service](CustodyHandshake.md) staged unarmed. Native recovery and live boundary deployment remain unproven.
 
 Task `A08-CeilingRecovery`, owner Stephen316 / implementation agent, depends on PRs #573 and #576.
 The coordinating owner holds project item `claim:A08-CeilingRecovery:eaa30840`, In Progress.
@@ -75,9 +75,9 @@ The trusted launcher must record actual execution provenance before producing th
 If the boundary changes, do not stop anything. Retain staged evidence and hand capture straight back.
 If a canary fails, retain its artifacts and ceiling, relaunch capture, and do not retry an unchanged failure.
 
-This PR does not implement steps 3–15 as an automatic service.
+The follow-up [custody handshake](CustodyHandshake.md) implements the operational service for these steps and its exact deployment and arming procedure.
 No fix-bearing source is established for the missing ROT registration.
-The running launcher has no installed recovery callback.
+The running launcher still has no installed recovery callback.
 Therefore this procedure is **not armed**, and this task has not started a canary or changed the ceiling.
 The older seven-policy service terminates its guard; it must not be copied without the boundary and relaunch guarantees above.
 
