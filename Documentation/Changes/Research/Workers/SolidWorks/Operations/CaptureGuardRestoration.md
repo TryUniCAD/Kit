@@ -4,6 +4,7 @@
 
 Task `B13-SW-GUARD-RESTORE-20261210` is a bounded operating child of B13.
 Stephen316 owns the capture programme. The guard restore implementation sub-agent owns this intervention on `codex/guard-restore-20261210`.
+Delivery: [PR #567](https://github.com/TryUniCAD/Kit/pull/567).
 It depends on the existing combined deployment, the serialized licensed oracle, and unchanged Run07 process custody.
 The [backlog](../../../../../Maintenance/ConversionBacklog.md#capture-guard-restoration) owns the delivery record.
 

@@ -2681,7 +2681,8 @@
       "ExternalResource": "Existing Run07 licensed serialized native owner",
       "Verification": "Guard 17948 adopted launcher 24960; reader-conflict smokes passed; Run08 queued; D:/KitRuns/RepairResults/GuardRestore-sol.json",
       "Exit": "Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate",
-      "Blocker": "Remote current-head CI and configured approval pending; broader B13 pilot, Run08 completion, and future refill execution remain open"
+      "Blocker": "Remote current-head CI and configured approval pending; broader B13 pilot, Run08 completion, and future refill execution remain open",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/567"
     }
   ],
   "Dependencies": {
