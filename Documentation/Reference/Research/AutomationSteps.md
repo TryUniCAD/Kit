@@ -4,7 +4,7 @@
 
 Owner: Stephen316 / operational implementation agent on `codex/future-seven-capture-20261210`.
 Status: In Progress, verified on native project item `PVTI_lADOFJcHKs4BtfoKzhQNiCQ`.
-Delivery: separate PR stacked on [PR #570](https://github.com/TryUniCAD/Kit/pull/570), pending publication.
+Delivery: [PR #573](https://github.com/TryUniCAD/Kit/pull/573), stacked on [PR #570](https://github.com/TryUniCAD/Kit/pull/570).
 Dependencies: the deployed combined capture pin, measured Run10 and Run11 group memory, serialized native ownership, and variant-gate compatibility.
 Scope: future seven-worker host selection, the 7-to-5-to-3-to-incident-one startup ladder, and a 6 GiB projected reserve.
 Run11 remains sealed at five workers.
