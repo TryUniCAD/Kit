@@ -1,5 +1,26 @@
 # Research automation implementation steps
 
+## B13-SW-PARALLEL-SEVEN-20261210
+
+Owner: Stephen316 / operational implementation agent on `codex/future-seven-capture-20261210`.
+Status: In Progress, verified on native project item `PVTI_lADOFJcHKs4BtfoKzhQNiCQ`.
+Delivery: [PR #573](https://github.com/TryUniCAD/Kit/pull/573), stacked on [PR #570](https://github.com/TryUniCAD/Kit/pull/570).
+Dependencies: the deployed combined capture pin, measured Run10 and Run11 group memory, serialized native ownership, and variant-gate compatibility.
+Scope: future seven-worker host selection, the 7-to-5-to-3-to-incident-one startup ladder, and a 6 GiB projected reserve.
+Run11 remains sealed at five workers.
+The operator-authorized host and memory change does not alter native safety code or existing hard-stop settings.
+
+Two local subprocess cases passed on native Windows with Python 3.14.
+The exact-source runtime guard patch compiled against the deployed source.
+Four hashed completed-batch utilization reports produce a conservative 1.021 GiB per-worker estimate with the 25 percent margin.
+Seven workers therefore require 13.147 GiB free before launch, including the 6 GiB reserve.
+Native seven-process concurrency and first-batch acceptance remain unmeasured.
+Exit: a verified idle-boundary handover, unchanged Run11 custody, seven concurrent native processes, free memory at least 6 GiB, and measured first-batch acceptance.
+Current-head review, CI, and merge-queue acceptance remain separate publication requirements.
+The parent B13 pilot and production conversion acceptance remain unfinished.
+
+See [seven-worker admission](../../Changes/Research/Operations/SevenWorkerAdmission.md).
+
 ## B13-REVOLVE-AXIS-20261210
 
 Owner: Stephen316 / Codex implementation agent. Status: checking.
