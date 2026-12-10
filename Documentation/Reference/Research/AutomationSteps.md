@@ -6,12 +6,13 @@ Task `A08-WrittenEditRoundTrip` is active, owned by the Codex implementation chi
 Scope: exact binary64 transport through SOLIDWORKS authoring JSON, with unchanged comparison and native measurement requirements.
 Dependencies: the existing recipe compiler, Windows Framework capture sources and source-pinned future cohorts.
 The parent owns project 1 card `claim:A08-WrittenEditRoundTrip:fdf9e64e`, read back as In Progress.
-Delivery: a separate normal PR against current `origin/main`; its URL will be recorded after publication.
+Delivery: [PR #581](https://github.com/TryUniCAD/Kit/pull/581), a separate normal PR against `origin/main`.
 Exit: recorded-case replay, random binary64 process coverage, current-head PR checks and configured approval.
 Merge-group acceptance remains deferred without an authorized merge request.
 The local process replay passes 28 recorded mismatches, including all 14 originally requested cases, and 532 previously matching values.
 No current capture, ledger, sealed configuration, receipt or pinned checkout is modified.
 The fix takes effect only for future cohorts on a new source pin.
+Implementation `fa293429863ee4c2c28a597c30efb75c7e91731c` passed the local replay and gates; current-head remote CI and review remain pending.
 See the [change and verification scope](../../Changes/Research/Capture/WrittenEditRoundTrip.md).
 
 ## Status and ownership
