@@ -11,3 +11,5 @@ Run `CheckRefill.py SOURCE` with the guard interpreter. It executes the actual p
 During recovery the former Run08 owner drained naturally. At sealing there were no surviving capture launchers or native owners to adopt. Run09 launched unchanged after the idle boundary. Its sealed serial configuration and reserved case identities were retained because no verified supersession protocol established safe replacement. Future generated cohorts select five workers with the persistent startup/attachment failure fallback from PR #568. Five-process memory and concurrency acceptance remains unmeasured; live recovery does not qualify CAD output.
 
 Exit requires the focused local gate, live advancing status, ordered successor execution, retained custody/pin evidence and current-head configured review. CI and review evidence are separate from deployment. The private operating receipt retains process identities, hashes and commands outside the repository.
+
+Delivery: [PR #569](https://github.com/TryUniCAD/Kit/pull/569), stacked on #568.
