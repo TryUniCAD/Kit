@@ -125,6 +125,17 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B13-SW-CAPTURE-QUEUE-20261209
+
+The Sol implementation session owns the separate `fix/solidworks-routine-shutdown` delivery.
+Its scope is owned routine shutdown, sealed forced-cleanup recovery and sustained native capture queue operation.
+It depends on the licensed serialized oracle and the pinned catalogue tools.
+Exit requires the Windows process regression, relevant existing local tests and a receipt for the deployed candidate pin.
+The operator reports remote CI unavailable and authorizes deployment after those local checks.
+The 128-case queue and its six reserved property controls remain research work.
+No feature-semantic, writer or native conversion acceptance milestone is complete.
+[Change entry](../Changes/Research/Workers/SolidWorks/RoutineShutdownRecovery.md)
+
 ### B08-SW-ASSEMBLY-TESSELLATION
 
 The reader verification swarm owns the SOLIDWORKS assembly inspection repair
