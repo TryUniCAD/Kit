@@ -4,7 +4,7 @@
 
 Codex owns the research thin-wall and exact edit-transport repair on `codex/revolve-thin-roundtrip`.
 The [owning register](../Reference/Research/AutomationSteps.md#b13-revolve-transport-20261210) records dependencies, live In Progress status and exit conditions.
-Delivery is a separate PR stacked on [PR #570](https://github.com/TryUniCAD/Kit/pull/570), pending publication.
+Delivery is [PR #571](https://github.com/TryUniCAD/Kit/pull/571), stacked on [PR #570](https://github.com/TryUniCAD/Kit/pull/570).
 Native acceptance remains pending an allocated oracle boundary. The live cohort and deployment remain unchanged.
 The [change entry](../Changes/Research/RevolveThinTransport.md) records the bounded behavior and remaining verification.
 No production milestone or supported conversion boundary changes.
