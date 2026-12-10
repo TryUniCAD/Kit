@@ -1,5 +1,20 @@
 # Conversion completion backlog
 
+## B13 generated capture concurrency follow-up
+
+Task `B13-SW-PARALLEL-CAPTURE` is owned by the parallel capture implementation agent.
+Branch `codex/parallel-capture-host` delivers future-cohort host selection and persistent startup-failure fallback.
+Dependencies are the pinned desktop scheduler and separate guard restoration PR #567.
+Existing sealed cohorts, source pins, native ownership and accounting remain unchanged.
+The [change entry](../Changes/Research/Operations/ParallelCaptureHost.md) records the bounded scope.
+Local process smoke passed for selection, attachment failure, restart persistence and changed-host refusal.
+Patch compilation against the restored guard passed and preserved admission and progress-control expressions.
+Live deployment remains blocked because the guard is running without a verified live handover mechanism.
+Five-process native concurrency and memory acceptance remain unmeasured.
+Exit requires a custody-verified stopped-guard handover, preserved cohort hashes, retained operating evidence and current-head review.
+Project card `PVTI_lADOFJcHKs4BtfoKzhQKLTU` records this bounded scope separately from the broader B13 milestone.
+The task remains unfinished and does not change any conversion milestone.
+
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
 The production conversion boundary is unchanged.
