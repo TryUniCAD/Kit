@@ -950,3 +950,5 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+Task B13-SW-GUARD-RECOVERY-PARALLEL-20261210, owner guard recovery implementation agent, repairs generated cohort counts before same-loop status publication on top of PR #568. Scope and exit evidence are in the [change entry](../Changes/Research/Operations/GuardGeneratedCountsRecovery.md). Run08 drained naturally before sealing; unchanged Run09 resumed at the idle boundary. Five-process concurrency/memory acceptance and current delivery review remain pending. Production milestones are unchanged.
