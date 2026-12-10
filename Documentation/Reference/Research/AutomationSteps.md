@@ -4,7 +4,7 @@
 
 Task `A08-ReaderClaimRecovery` is active, owned by the Codex implementation worker on `t3/reader-claim-recovery`.
 Scope: prevent one cancelled resident-reader claim from failing healthy queued decodes. Dependencies: the existing resident catalogue reader and supervisor claim gates. No native resource is claimed.
-Delivery PR is pending publication. Exit requires a failing-before process reproduction, passing native Windows claim/client/budget gates, and current-head configured review; lease-expiry diagnosis and CAD semantic qualification remain separate.
+Delivery is [PR #575](https://github.com/TryUniCAD/Kit/pull/575). Implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7` passed the failing-before process reproduction and native Windows claim/client/budget gates recorded below. Current-head configured review remains required; lease-expiry diagnosis and CAD semantic qualification remain separate.
 The project owner set canonical card `PVTI_lADOFJcHKs4BtfoKzhQPjzk` to In Progress; live readback hit the GraphQL rate limit and remains pending. Duplicate draft `PVTI_lADOFJcHKs4BtfoKzhQPhz8` was created concurrently; no deletion or ownership override was performed.
 The [change entry](../../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md) records the local process evidence. No live campaign, pinned checkout or settled ledger record is modified.
 
