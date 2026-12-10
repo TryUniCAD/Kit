@@ -62,12 +62,15 @@ must be unused. Each variant needs at least three fresh-process accepted cases.
 Each declared fix commit must be an ancestor of the pinned canary source.
 
 The guard holds every managed capture pool, waits for zero open attempts and no native
-process, then launches `CanaryWorker.py`. That worker calls the existing native batch
+process, checks the 7 GiB admission and 50 GiB free-disk floors, then launches
+`CanaryWorker.py`. That worker calls the existing native batch
 path, which acquires `Local\KitResearchControllerOracle` itself. The parent must not
 hold that mutex while waiting for the worker: that would deadlock the existing child
 admission. It checks case and host hashes, exact clean source, three/five workers,
 fresh-process mode and the bounded 1800-second oracle wait. It retains stdout, stderr
-and reports; acceptance and report digest are persisted. Failed canaries stay excluded.
+and reports; acceptance and report digest are persisted. The scheduler uses the
+guard's selected host rung; an incident-one host cannot pass the canary's three/five
+worker requirement. Failed canaries stay excluded.
 A crashed guard with a running canary receipt holds admission for manual custody
 reconciliation; it never duplicates the canary. Successful repair acceptance enables
 only the measured source pin. Three new cases with majority rejection revoke it.

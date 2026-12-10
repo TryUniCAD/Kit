@@ -94,6 +94,8 @@ def Main(directory):
     source_pin = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
     config = dict(id='refused-canary', source_root=str(root), source_pin=source_pin, fix_pins=[source_pin], host=str(directory / 'MissingHost.json'), host_sha256='0' * 64, cases=str(directory / 'MissingCases.json'), cases_sha256='0' * 64, variants=['thin'], output=str(directory / 'RefusedCanary'))
     gate.canaries = [config]
+    assert not gate.boundary([entry], False, False)
+    assert 'refused-canary' not in gate.canary_states
     assert not gate.boundary([entry], False)
     assert gate.canary_states['refused-canary']['status'] == 'completed'
     assert not gate.canary_states['refused-canary']['accepted']

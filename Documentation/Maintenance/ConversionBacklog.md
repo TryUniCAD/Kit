@@ -2,7 +2,7 @@
 
 ## B13-CAPTURE-AUTOGATE-20261210
 
-Stephen316 / delegated Codex owns the capture acceptance gate on `t3/guard-auto-gate`, stacked on PR #570.
+Stephen316 / delegated Codex owns the capture acceptance gate in [PR #572](https://github.com/TryUniCAD/Kit/pull/572) on `t3/guard-auto-gate`, stacked on PR #570.
 The [owning register](../Reference/Research/AutomationSteps.md#b13-capture-autogate-20261210)
 records scope, dependencies, project item and process evidence. PR #571's repair stays separate.
 The candidate requires a future handshake-compatible source pin and natural draining of older

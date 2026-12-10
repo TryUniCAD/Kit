@@ -4,7 +4,7 @@
 
 Owner: Stephen316 / delegated Codex implementation on `t3/guard-auto-gate`. Status: checking.
 Scope: native per-variant batch acceptance, cooperative admission without stopping decoder pools,
-boundary supersession and serialized repair-canary scheduling. Delivery is stacked on PR #570;
+boundary supersession and serialized repair-canary scheduling. Delivery is [PR #572](https://github.com/TryUniCAD/Kit/pull/572), stacked on PR #570;
 PR #571's separate thin/transport repair and its native canary retain their existing ownership.
 Dependencies: the pinned controller/native batch pipeline, three/five-worker host policy,
 fix-bearing canary pins, and natural draining of cohorts whose immutable source lacks the handshake.

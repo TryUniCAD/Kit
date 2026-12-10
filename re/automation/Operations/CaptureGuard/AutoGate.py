@@ -51,7 +51,7 @@ class AutoGate:
         rejected = sum(not self.eligible(variant, entry['source_pin']) for variant in variants)
         return bool(variants) and rejected * 2 > len(variants)
 
-    def boundary(self, entries, native_running):
+    def boundary(self, entries, native_running, admission_ready=True):
         managed = [entry for entry in entries if self.managed(entry)]
         snapshots = {entry['name']: Snapshot(entry['run']) for entry in managed}
         for entry in managed:
@@ -73,7 +73,7 @@ class AutoGate:
                 self.events.append(dict(kind='superseded', cohort=entry['name'], source=entry['source_pin']))
             self.save()
             return True
-        if due:
+        if due and admission_ready:
             self.run_canary(due[0])
         return False
 
