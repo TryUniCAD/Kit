@@ -1950,7 +1950,7 @@ Task `A08-CohortSelection` is In Progress. Owner: Stephen316 / implementation ag
 Project item `PVTI_lADOFJcHKs4BtfoKzhQR9qo` was created and verified In Progress by the coordinating owner.
 Scope: source-bound measured-passing successor recipe selection, exact guard candidate staging, and worker-ceiling diagnosis.
 Dependencies: PR #573 memory admission, PR #572 cooperative-boundary coordination, completed native reports, and the existing launcher/oracle owner.
-Delivery: separate PR pending publication; the [change entry](../../Changes/Research/Operations/PassingSuccessorSelection.md) records implementation evidence.
+Delivery: [PR #576](https://github.com/TryUniCAD/Kit/pull/576); the [change entry](../../Changes/Research/Operations/PassingSuccessorSelection.md) records implementation evidence.
 Exit: content-addressed completed-store process checks, unchanged memory/custody gates, current-head CI and actual configured approval, followed by separately measured boundary deployment and native successor acceptance.
 Three local shared-suite process cases passed. Live selection across the guard's source-pinned cohorts found P02 45/45 accepted and thin revolve 0/24.
 The persisted global Run11 startup-failure ceiling explains Run12's three workers; memory alone admitted five.
