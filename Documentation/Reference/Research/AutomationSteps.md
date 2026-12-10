@@ -1,5 +1,11 @@
 # Research automation implementation steps
 
+## A08a-StaleLeaseDiagnostics
+
+Owner: Codex research sub-agent. Scope: passive renewal timing and delayed-loop stack samples for two historical stale-lease incidents. Dependencies: existing A03 ownership and lease fencing and A08a supervision. Delivery: `codex/stale-lease-diagnostics`, separate PR pending. Exit: process-boundary diagnostics, current-head CI and configured review; historical blocking cause remains unproven. No live capture or pinned source was changed. Related SQLite contention work remains separate in [PR #561](https://github.com/TryUniCAD/Kit/pull/561).
+
+The [change entry](../../Changes/Research/Supervisor/PassiveLeaseTiming.md) describes the diagnostic limits. Initial project lookup failed because the GraphQL query was rejected. The corrected lookup located the organization project; diagnostic card `PVTI_lADOFJcHKs4BtfoKzhQUaoQ` was set to In Progress and its live status was verified.
+
 ## Status and ownership
 
 Catalogue replacement status, 2026-12-05: PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490 are closed as superseded by [PR #529](https://github.com/TryUniCAD/Kit/pull/529). Their exact original base/head scopes were audited in combined source `6ce8b2a6d54edd7c10a788933709da852d2a7028`; all original branches and evidence remain intact. The [source union and closure readback](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) records each retained branch, closure time and overlapping feature resolution. This current replacement status supersedes historical open-PR observations below for those delivery scopes. Original owners, native qualification limits and unfinished requirements carry forward; closure is not merge or feature completion.
@@ -1890,13 +1896,10 @@ Four complete compiler checks and two lifecycle/telemetry process checks passed 
 Native project item `PVTI_lADOFJcHKs4BtfoKzhOzIEI` is In Progress, assigned to `Stephen316`, with Agent and OpenAI Runner read back.
 Status remains checking until fresh exact-head CI, actual configured approval and native queue acceptance pass.
 
-
 Queue repair update: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `84f95d95b3ef699e1a7ee7b41bc14e82c7674224` failed Windows shard 8 on the stale disabled-campaign fixture count.
 The scoped correction verifies the complete independent alias grouping and absence of execution, native verification, builder jobs and model spend; production behavior and queue gates remain unchanged.
 The [repair evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeRepair.json) records process results and revision pins; exact-head CI, actual configured approval and native candidate acceptance remain the exit condition.
 
-
 Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `4cb5b03f891c133974df945d94572e144031e03a` failed the same stale fixture count on Linux shard 10 and Windows shard 6. The independent exact recipe roster now complements alias-group verification while preserving repetition and fingerprint checks. The [campaign receipt](../../../re/automation/Acceptance/CatalogueBuilderIntegration/CampaignCoverageRepair.json) records the source and process evidence. Scope, owner, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
-
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.

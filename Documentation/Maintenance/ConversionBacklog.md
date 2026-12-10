@@ -1,5 +1,7 @@
 # Conversion completion backlog
 
+Active diagnostic subtask [A08a-StaleLeaseDiagnostics](../Reference/Research/AutomationSteps.md#a08a-staleleasediagnostics) adds passive lease timing. Historical blocking attribution and the B13 pilot acceptance remain unfinished.
+
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
 The production conversion boundary is unchanged.
