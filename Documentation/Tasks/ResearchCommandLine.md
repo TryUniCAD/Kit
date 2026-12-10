@@ -1,5 +1,8 @@
 # Run deterministic research with Kit
 
+For typed SOLIDWORKS revolution authoring, see [explicit axis selection](../Changes/Research/RevolveAxisSelection.md).
+The correction requires native acceptance before an incident can be reported as repaired.
+
 ## Purpose
 
 Run PR #94's pinned readers, corpus, durable controller, and configured supervisor through the installed `kit` command.
