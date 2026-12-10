@@ -324,7 +324,7 @@ Keep one desktop batch per machine under `Local\KitResearchControllerOracle`.
 Preserve any existing SOLIDWORKS process and live capture directory.
 Inspect the requested and created diameter diagnostics, strict dimension checks, saved-file measurements, and both healthy controls.
 Process and compiler checks do not establish native geometry acceptance.
-See [fractional circle driving](../Changes/Research/Workers/SolidWorks/RecipeCircleDriving.md) for the defect and evidence limits.
+See [fractional circle driving](../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md) for the defect and evidence limits.
 
 ## Read recipe availability
 

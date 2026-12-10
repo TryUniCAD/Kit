@@ -2,6 +2,7 @@
 
 Task: `A08c-CircleDriving`. Owner: circle repair implementation agent.
 Branch: `fix/recipe-circle-driving-20261210`. Date: 2026-12-10.
+Delivery: [PR #565](https://github.com/TryUniCAD/Kit/pull/565).
 Source failure pin: `9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3`.
 Run: external `Run04`; original job `catalogue-capture-batch:961d09847d22b0baaba910823bf0c9cd51da32a778f1920a30c129430f83fecd`.
 
@@ -32,6 +33,7 @@ Consequently, a specific snap, relation or preference is not proven. The confirm
 Creation now restores the prior `AddToDB` value on all exits, measures the initial radius, then assigns the driving diameter and rebuilds.
 The `1e-8 m` strict comparison is unchanged. Diagnostics distinguish initial geometry from pre-drive dimension readback.
 The local process regression preserves fractional inputs and variants; installed interop compilation checks the actual C# source.
+All 209 selected Windows checks passed, and the three new cases passed through the shared shard planner and completeness report.
 Those checks do not execute the native geometry solver.
 The fresh two-case authoring plan remains held until no SOLIDWORKS process exists and the oracle owner releases the desktop batch.
 Native acceptance and precise mutation attribution remain open. No production conversion claim is made.

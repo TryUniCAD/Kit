@@ -21,4 +21,4 @@ Create the circle with `AddToDB` enabled and restore the previous value in `fina
 Verify its radius before adding constraints.
 Require a driving diameter dimension and set its system value explicitly.
 Rebuild and retain the original strict readback check.
-Run the [fresh native regression](../../../../Changes/Research/Workers/SolidWorks/RecipeCircleDriving.md) when the exclusive oracle is free.
+Run the [fresh native regression](../../../../../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md) when the exclusive oracle is free.

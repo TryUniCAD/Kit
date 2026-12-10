@@ -10,7 +10,7 @@
       "Stages": {
         "capture": {
           "Status": "active",
-          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/RecipeCircleDriving.md",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/565",
           "Revision": ""
         }
       }

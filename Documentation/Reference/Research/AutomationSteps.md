@@ -5,11 +5,12 @@
 Task `A08c-CircleDriving` is active, owned by the circle repair implementation agent on `fix/recipe-circle-driving-20261210`.
 Scope: guard typed circle creation and explicitly drive fractional diameters while retaining strict measurement.
 Dependencies: failure pin `9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3`, original Run04 receipts, and an exclusive native replay window.
-The [project card](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhQGBfY) records the scoped claim and In Progress status.
-Delivery: a separate normal PR; its link is added when published.
+The [project card](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=335939062) records its scoped owner and verified In Progress status.
+Delivery: [PR #565](https://github.com/TryUniCAD/Kit/pull/565).
 Exit: local Windows process and interop compilation checks, configured review, and fresh native replay of both failures with unchanged tolerance.
 Native replay is held while the live capture owns SOLIDWORKS. No live run or pinned checkout is changed.
-The [change entry](../../Changes/Research/Workers/SolidWorks/RecipeCircleDriving.md) records the evidence limits.
+The [change entry](../../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md) records the evidence limits.
+All 209 selected local Windows checks passed. The three decimal cases also passed the shared shard completeness check.
 The exact native snap or relation mechanism remains unproven; production conversion acceptance remains open.
 
 Catalogue replacement status, 2026-12-05: PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490 are closed as superseded by [PR #529](https://github.com/TryUniCAD/Kit/pull/529). Their exact original base/head scopes were audited in combined source `6ce8b2a6d54edd7c10a788933709da852d2a7028`; all original branches and evidence remain intact. The [source union and closure readback](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) records each retained branch, closure time and overlapping feature resolution. This current replacement status supersedes historical open-PR observations below for those delivery scopes. Original owners, native qualification limits and unfinished requirements carry forward; closure is not merge or feature completion.
