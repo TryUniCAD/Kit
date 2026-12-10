@@ -1,5 +1,13 @@
 # Conversion completion backlog
 
+## B13-REVOLVE-AXIS-20261210
+
+Stephen316 / Codex owns this active incident repair in [PR #570](https://github.com/TryUniCAD/Kit/pull/570).
+The [owning register](../Reference/Research/AutomationSteps.md#b13-revolve-axis-20261210) records dependencies, operational evidence and unfinished exits.
+Scope covers explicit typed revolution axis selection, the five-to-three host fallback and a non-cut successor cohort.
+Local compilation and process checks pass. Native cut repair acceptance and configured current-head approval remain pending.
+The research capture handover does not change the production support snapshot or complete the two-week B13 pilot.
+
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
 The production conversion boundary is unchanged.
