@@ -18,6 +18,7 @@ Fallback receipts retain prior transitions and survive a guard restart.
 The subprocess integration smoke passed against real filesystem host records, schedule receipts, and lifetime receipts.
 It checked 5-to-3-to-1 transitions, restart persistence, and refusal to reduce workers for an attached cut-feature failure.
 This smoke does not establish native concurrency or memory acceptance.
+For an observed process-stop wrapper error, see [WMI optional method dispatch](../../Gotchas/Research/WmiOptionalMethodDispatch.md).
 
 The [implementation](../../../re/automation/Operations/CaptureGuard/ParallelHost.py) is research tooling.
 The shared complete-suite planner discovers [HostLadderTests.py](../../../tests/Research/Inference/Authoring/Recipes/HostLadderTests.py).
