@@ -8,6 +8,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
@@ -19,6 +20,11 @@ public sealed partial class SolidWorksCapture
         var Thin=Operation["thin"]==null?null:MapValue(Operation["thin"]);
         Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select typed revolution profile");
+        var Sketch=(ISketch)Profile.GetSpecificFeature2();
+        var Axis=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Single(Segment=>Segment.ConstructionGeometry && Segment is ISketchLine);
+        var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
+        Selection.Mark=4;
+        Check(Axis.Select4(true,Selection),"Select typed revolution axis");
         var Feature=Document.FeatureManager.FeatureRevolve2(Ending!="two_direction",true,Thin!=null,
             TextValue(Operation,"effect")=="cut",Reverse,false,Ending=="midplane"?6:0,0,
             Radians(Operation,"angle1_deg"),Radians(Operation,"angle2_deg"),false,false,0,0,
