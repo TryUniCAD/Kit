@@ -245,6 +245,14 @@ Its 2 GiB reserve does not establish the guard's 6 GiB target.
 Native commit settings and existing hard-stop controls remain unchanged.
 See [seven-worker admission](../../Changes/Research/Operations/SevenWorkerAdmission.md) for configuration, verification, and limits.
 
+New successor cohorts can use the separate
+[passing-selection patch](../../../re/automation/Operations/CaptureGuard/SuccessorSelection.md).
+It requires three distinct accepted cases and zero rejections on the generation source pin.
+Thin and cut revolve remain held for separate fix-canary promotion.
+The patch preserves sealed cohorts and the global startup-failure ceiling.
+It does not provide active-cohort supersession or an automatic deployment service.
+See the [change entry](../../Changes/Research/Operations/PassingSuccessorSelection.md) for measured limits.
+
 ## Versioned memory learning
 
 Accepted completions with a positive sampled process-group peak enter private `state/memory-history.json`.
