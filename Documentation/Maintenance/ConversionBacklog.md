@@ -664,6 +664,13 @@ Keep remaining gaps, parked tasks and limitations visible.
 
 ## Immediate handoff
 
+Task `A08c-CircleDriving` repairs fractional SOLIDWORKS research circle authoring under the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
+The circle repair implementation agent owns `fix/recipe-circle-driving-20261210`, delivered in [PR #565](https://github.com/TryUniCAD/Kit/pull/565).
+Dependencies are the pinned Run04 evidence and an exclusive native replay window.
+Local Windows checks are the requested implementation gate because GitHub Actions is reported unavailable.
+Fresh native acceptance remains pending; B02, B03, B05 and the production snapshot remain unchanged.
+See [circle driving](../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md).
+
 `A06g-BulkDecodedComparison` delivered the standalone command in [PR #273](https://github.com/TryUniCAD/Kit/pull/273), merged as `12b98c78`.
 It depends on the existing semantic comparator and codec and reads decoded JSON without running either decoder.
 The [owning register](../Reference/Research/AutomationSteps.md#a06g-bulkdecodedcomparison-standalone-bulk-command) links the final process evidence and queue acceptance.
