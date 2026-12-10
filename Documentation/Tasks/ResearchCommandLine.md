@@ -309,6 +309,23 @@ kit run --root . fusion --directory /tmp/KitFusion --resume
 Resume from the same source revision. Kit reuses the original catalogue and worker settings.
 To retry a parked native job after its owner restores the application, add `--native-ready` to `--resume`.
 
+## Verify fractional circle authoring
+
+Use the [circle regression cases](../../re/automation/CaptureTools/Catalogue/SolidWorks/Regressions/CircleCases.json) with `--authoring-cases` and `--author-samples`.
+Select a fresh checkout pinned to the reviewed repair commit.
+Choose an unused directory outside the checkout.
+Pass the trusted SOLIDWORKS catalogue and host configuration.
+Add `--prepare-only` to write the plan without launching an application.
+The plan contains only the two selected cases and retains their edits, unit variant, principal-plane variants, and reopen checks.
+
+When SOLIDWORKS is free, run the same command without `--prepare-only` into another unused directory.
+An existing prepared-only directory cannot be resumed because it has no controller configuration.
+Keep one desktop batch per machine under `Local\KitResearchControllerOracle`.
+Preserve any existing SOLIDWORKS process and live capture directory.
+Inspect the requested and created diameter diagnostics, strict dimension checks, saved-file measurements, and both healthy controls.
+Process and compiler checks do not establish native geometry acceptance.
+See [fractional circle driving](../Changes/Research/Workers/SolidWorks/RecipeCircleDriving.md) for the defect and evidence limits.
+
 ## Read recipe availability
 
 `AuthoringPlan.json` reports `authoring_mode_unselected` when a registered recipe belongs to another capture mode.

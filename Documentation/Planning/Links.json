@@ -4,6 +4,18 @@
   "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
   "ScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "A08c-CircleDriving",
+      "Boundary": "Fractional circle authoring guard and explicit driver; fresh native replay pending",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/RecipeCircleDriving.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
