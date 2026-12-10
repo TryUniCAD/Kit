@@ -7,7 +7,7 @@ import pathlib
 from RecoveryEvidence import CheckRecovery
 
 
-def PromoteHost(host, recovery, *, owner, inspect_boundary, free_memory):
+def PromoteHost(host, recovery, *, owner, inspect_boundary, free_memory, publish_transition=None):
     raw = host.receipt.read_bytes()
     previous = json.loads(raw)
     if previous != host.fallback:
@@ -57,6 +57,9 @@ def PromoteHost(host, recovery, *, owner, inspect_boundary, free_memory):
     from RecoveryEvidence import CheckBoundary
     import time
     CheckBoundary(inspect_boundary(), owner, time.time())
-    pending.replace(host.receipt)
+    if publish_transition is None:
+        pending.replace(host.receipt)
+    else:
+        publish_transition(dict(previous_sha256=prior_pin, sha256=pin))
     host.fallback = transition
     return dict(path=str(path), sha256=pin, selected=target)
