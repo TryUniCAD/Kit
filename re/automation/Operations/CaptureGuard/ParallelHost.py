@@ -3,6 +3,8 @@ import hashlib
 import json
 import pathlib
 
+from MemoryAdmission import ProjectMemory
+
 
 def ReadHost(record):
     path = pathlib.Path(record['path'])
@@ -63,21 +65,33 @@ class ParallelHost:
             raise ValueError('host policy requires otherwise identical one three and five worker hosts')
         if serial.get('desktop_group_size') != 1 or serial.get('desktop_schedule') != 'staggered' or serial.get('desktop_oracle_wait_seconds') != 1800:
             raise ValueError('host policy must preserve group size and staggered bounded oracle admission')
+        self.rungs = ['parallel', 'reduced', 'serial']
+        if 'expanded' in policy:
+            _, expanded = ReadHost(policy['expanded'])
+            if expanded != dict(serial, desktop_workers=7):
+                raise ValueError('seven worker host must otherwise match the existing host ladder')
+            self.rungs.insert(0, 'expanded')
+        if set(policy) != set(self.rungs):
+            raise ValueError('unexpected host policy records')
+        self.last_admission = None
         if self.fallback is not None and self.fallback['selected'] not in policy.values():
             raise ValueError('fallback receipt belongs to a different host policy')
 
     def observe(self, entries):
-        current = self.policy['parallel'] if self.fallback is None else self.fallback['selected']
+        current = self.policy[self.rungs[0]] if self.fallback is None else self.fallback['selected']
         if current == self.policy['serial']:
             return
         for entry in entries:
-            if entry.get('generated_host') != current:
+            actual = entry.get('generated_host')
+            matching = next((name for name in self.rungs if self.policy[name] == actual), None)
+            if matching is None or self.rungs.index(matching) < next(index for index, name in enumerate(self.rungs) if self.policy[name] == current):
                 continue
             evidence = FailureEvidence(entry['run'])
             if evidence is None:
                 continue
-            selected = self.policy['reduced'] if current == self.policy['parallel'] else self.policy['serial']
-            receipt = dict(schema_version=2, cohort=entry['name'], at=datetime.datetime.now(datetime.timezone.utc).isoformat(), previous=current, selected=selected, evidence=evidence, incident_needs_repair=selected == self.policy['serial'], return_to_five='withheld until native recovery evidence exists', history=[] if self.fallback is None else [self.fallback])
+            index = min(self.rungs.index(matching) + 1, len(self.rungs) - 1)
+            selected = self.policy[self.rungs[index]]
+            receipt = dict(schema_version=3, cohort=entry['name'], at=datetime.datetime.now(datetime.timezone.utc).isoformat(), previous=current, failed_host=actual, selected=selected, evidence=evidence, incident_needs_repair=selected == self.policy['serial'], return_to_five='withheld until native recovery evidence exists', automatic_promotion='withheld until measured native recovery evidence exists', history=[] if self.fallback is None else [self.fallback])
             if self.receipt.exists():
                 archive = self.receipt.with_name('ParallelHostFallback.' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.json')
                 with archive.open('x') as output:
@@ -92,7 +106,25 @@ class ParallelHost:
             self.fallback = receipt
             return
 
-    def select(self):
-        record = self.policy['parallel'] if self.fallback is None else self.fallback['selected']
+    def select(self, *, free_memory_bytes=None, budget=None):
+        record = self.policy[self.rungs[0]] if self.fallback is None else self.fallback['selected']
+        if 'expanded' in self.policy:
+            if budget is None or free_memory_bytes is None:
+                raise ValueError('seven worker policy requires measured live memory admission')
+            start = next(index for index, name in enumerate(self.rungs) if self.policy[name] == record)
+            candidates = []
+            for name in self.rungs[start:]:
+                if name == 'serial' and record != self.policy['serial']:
+                    continue
+                _, host = ReadHost(self.policy[name])
+                decision = ProjectMemory(free_memory_bytes, host['desktop_workers'], budget)
+                candidates.append(dict(decision, host=self.policy[name]))
+                if decision['admitted']:
+                    self.last_admission = dict(decision, selected=self.policy[name], candidates=candidates,
+                                               failure_ceiling=record, reason='highest affordable rung within recorded startup failure ceiling')
+                    return ReadHost(self.policy[name])[0], dict(self.policy[name])
+            self.last_admission = dict(selected=None, candidates=candidates, failure_ceiling=record,
+                                       reason='no permitted rung preserves the six GiB reserve')
+            return None, None
         path, _ = ReadHost(record)
         return path, dict(record)
