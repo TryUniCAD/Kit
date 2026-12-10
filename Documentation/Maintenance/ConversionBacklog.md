@@ -37,6 +37,8 @@ Existing separate PRs retain their own delivery boundaries.
 
 ## Status and ownership rules
 
+Task `A08-ReaderClaimRecovery` is a bounded active research infrastructure repair owned by the Codex implementation worker on `t3/reader-claim-recovery`, with delivery PR pending. The [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership) records dependencies, project synchronization and exit conditions. It repairs queued claim isolation only; no conversion milestone or native acceptance boundary changes.
+
 | Status    | Meaning                                                                                      |
 | --------- | -------------------------------------------------------------------------------------------- |
 | Available | No matching implementation PR was identified. Prerequisites permit a scoped task claim.      |

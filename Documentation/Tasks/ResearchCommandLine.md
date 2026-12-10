@@ -80,6 +80,7 @@ The SOLIDWORKS reader supports a resident offline session. The feature inventory
 `kit run solidworks` also shares one reader across its scheduled SOLIDWORKS rescans and native-authoring decode jobs.
 Inspect `SolidworksReaderSession.json` in the run directory for process reuse and shutdown evidence.
 Pause closes the reader, and resume starts a new invocation at the same required source revision.
+An explicit supervisor pool pause or lost active worker stops that claim's reader. The same mailbox owner replaces it before executing another live claim; the lifetime report retains cancelled process identities. See [claim cancellation recovery](../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md).
 See [catalogue reader reuse](../Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md) for its receipt, deadline and coverage boundaries.
 
 ## Decode committed inputs
