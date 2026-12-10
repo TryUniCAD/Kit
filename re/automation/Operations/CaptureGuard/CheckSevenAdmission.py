@@ -82,4 +82,9 @@ pause = run / 'CataloguePause.json'
 pause.write_text('{"paused":true}')
 assert HasCapturePause([entry])
 assert not HasCapturePause([dict(entry, historical=True)])
+pool_run = directory / 'PoolPaused'
+(pool_run / 'State').mkdir(parents=True)
+(pool_run / 'State/pauses.json').write_text(json.dumps({'pools': {'authoring-solidworks': {'reason': 'native canary'}}}))
+assert HasCapturePause([dict(entry, run=str(pool_run))])
+assert not HasCapturePause([dict(entry, run=str(pool_run), historical=True)])
 print('passed filesystem seven five three incident one ladder memory projection sealed wait and operator pause controls')

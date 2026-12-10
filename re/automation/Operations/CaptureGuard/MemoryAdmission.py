@@ -84,8 +84,16 @@ def LaunchMemory(entry, state, free_bytes, budget, now):
 
 
 def HasCapturePause(entries):
-    return any(not entry.get('historical') and (pathlib.Path(entry['run']) / 'CataloguePause.json').is_file()
-               for entry in entries)
+    for entry in entries:
+        if entry.get('historical'):
+            continue
+        run = pathlib.Path(entry['run'])
+        if (run / 'CataloguePause.json').is_file():
+            return True
+        pools = run / 'State/pauses.json'
+        if pools.is_file() and 'authoring-solidworks' in json.loads(pools.read_bytes()).get('pools', {}):
+            return True
+    return False
 
 
 def GenerationMemory(state, decision, now):
