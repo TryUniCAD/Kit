@@ -85,6 +85,11 @@ class CustodyGuard:
         if self.active is None:
             return False
         if time.monotonic() >= self.deadline:
+            if self.phase == 'working' and self.native_alive():
+                state['admission_wait'] = 'cooperative custody working past its lease while its native run is alive'
+                if not (self.active / ('Overrun' + str(self.cycle) + '.json')).exists():
+                    self.event('Overrun' + str(self.cycle), reason='lease deadline reached while the native run is alive')
+                return True
             self.end('Expired', phase=self.phase)
             return False
         if (self.active / 'Finish.json').exists():
@@ -149,6 +154,18 @@ class CustodyGuard:
                 self.commit(read(path), state)
                 publish(result, dict(committed=True, at=time.time()))
         return True
+
+    def native_alive(self):
+        rows = self.processes()
+        if any(name.lower() == 'sldworks.exe' for _, name, _, _ in rows):
+            return True
+        path = self.active / ('Child' + str(self.cycle) + '.json')
+        if not path.exists():
+            return False
+        child = read(path)
+        if child.get('identity') != self.identity or child.get('token') != self.active.name:
+            return False
+        return any(pid == child['pid'] and command == child['command'] for pid, _, command, _ in rows)
 
     def commit(self, message, state):
         if self.commit_root is None or message['identity'] != self.identity or message['token'] != self.active.name:

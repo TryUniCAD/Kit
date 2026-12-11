@@ -1,3 +1,4 @@
+import ctypes
 import hashlib
 import json
 import pathlib
@@ -9,6 +10,24 @@ from CaptureAdmission import Publish, Reports, Snapshot, Token
 from VariantAcceptance import VariantAcceptance
 
 
+def ProcessCreation(pid):
+    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+    kernel.OpenProcess.restype=ctypes.c_void_p
+    handle=kernel.OpenProcess(0x1000,False,int(pid))
+    if not handle:
+        return None
+    try:
+        code=ctypes.c_ulong()
+        if not kernel.GetExitCodeProcess(ctypes.c_void_p(handle),ctypes.byref(code)) or code.value!=259:
+            return None
+        times=[ctypes.c_ulonglong() for _ in range(4)]
+        if not kernel.GetProcessTimes(ctypes.c_void_p(handle),*[ctypes.byref(value) for value in times]):
+            return None
+        return times[0].value
+    finally:
+        kernel.CloseHandle(ctypes.c_void_p(handle))
+
+
 class AutoGate:
     def __init__(self, directory, deployment, host_policy=None):
         self.directory = pathlib.Path(directory)
@@ -18,6 +37,28 @@ class AutoGate:
         self.host_policy = host_policy
         self.events = self.acceptance.record.setdefault('events', [])
         self.canary_states = self.acceptance.record.setdefault('canary_states', {})
+        self.recover_interrupted()
+
+    def recover_interrupted(self):
+        changed=False
+        for identity,state in sorted(self.canary_states.items()):
+            if state.get('status')!='running':
+                continue
+            worker=state.get('worker')
+            if worker is not None and ProcessCreation(worker['pid'])==worker['created']:
+                continue
+            receipt=dict(kind='canary_interrupted',id=identity,source=state.get('source'),output=state.get('output'),worker=worker,
+                variants=state.get('variants',[]),reason='canary worker is not alive with its recorded creation time; its variants stay held')
+            raw=json.dumps(receipt,sort_keys=True,indent=2).encode()
+            directory=self.directory/'CanaryInterruptions';directory.mkdir(exist_ok=True)
+            path=directory/(identity+'-'+hashlib.sha256(raw).hexdigest()+'.json')
+            if not path.exists():
+                with path.open('xb') as output:output.write(raw)
+            self.canary_states[identity]=dict(state,status='interrupted',accepted=False,receipt=str(path),receipt_sha256=hashlib.sha256(raw).hexdigest())
+            self.events.append(dict(kind='canary_interrupted',id=identity,receipt=str(path)))
+            changed=True
+        if changed:
+            self.save()
 
     def save(self):
         temporary = self.path.with_suffix('.next.json')
@@ -90,6 +131,7 @@ class AutoGate:
             if source is None or not self.eligible(variant,source)]
 
     def boundary(self, entries, native_running, admission_ready=True, *, free_memory_bytes=None, budget=None):
+        self.recover_interrupted()
         managed = [entry for entry in entries if self.managed(entry)]
         snapshots = {entry['name']: Snapshot(entry['run']) for entry in managed}
         for entry in managed:
@@ -146,10 +188,13 @@ class AutoGate:
         output.mkdir()
         config_path = output / 'Canary.json'
         config_path.write_text(json.dumps(configuration, indent=2))
-        self.canary_states[identity] = dict(status='running', source=configuration['source_pin'], output=str(output))
+        self.canary_states[identity] = dict(status='running', source=configuration['source_pin'], output=str(output), variants=configuration['variants'])
         self.save()
         with (output / 'stdout.log').open('xb') as stdout, (output / 'stderr.log').open('xb') as stderr:
-            result = subprocess.run([sys.executable, '-B', str(pathlib.Path(__file__).with_name('CanaryWorker.py')), str(config_path)], stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr)
+            result = subprocess.Popen([sys.executable, '-B', str(pathlib.Path(__file__).with_name('CanaryWorker.py')), str(config_path)], stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr)
+            self.canary_states[identity]['worker'] = dict(pid=result.pid, created=ProcessCreation(result.pid))
+            self.save()
+            result.wait()
         report_path = output / 'Reports.json'
         reports = json.loads(report_path.read_bytes()) if report_path.exists() else []
         evidence = dict(exit_code=result.returncode, report_sha256=hashlib.sha256(report_path.read_bytes()).hexdigest() if report_path.exists() else None)

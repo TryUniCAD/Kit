@@ -28,7 +28,8 @@ def fixture(folder):
     launcher = BoundaryMutex('Local\\KitCustodyLauncherTest' + folder.name)
     assert launcher.acquire()
     gate = CustodyGuard(folder / 'Gate', folder / 'Cohorts',
-                        lambda: [(1, 'sldworks.exe', '', '')] if (folder / 'Native.json').exists() else [],
+                        lambda: ([(1, 'sldworks.exe', '', '')] if (folder / 'Native.json').exists() else [])
+                        + ([tuple(json.loads((folder / 'ChildProcess.json').read_bytes()))] if (folder / 'ChildProcess.json').exists() else []),
                         oracle='Local\\KitCustodyTest' + folder.name, launcher=launcher,
                         commit_root=folder / 'Runtime')
     write(folder / 'Ready.json', dict(identity=gate.identity))
@@ -131,6 +132,25 @@ def check(folder):
             pass
         else:
             raise AssertionError('expired client retained custody')
+        from CustodyFiles import publish
+        for name, alive in (('Native', folder / 'Native.json'), ('Child', folder / 'ChildProcess.json')):
+            overrun = client.request(owner='process-check', after='Run12', before='Run13', lease_seconds=.3, wait_seconds=5)
+            wait(overrun / 'Held.json')
+            client.begin(overrun)
+            wait(overrun / 'Working0.json')
+            if name == 'Native':
+                write(alive, {})
+            else:
+                command = 'python.exe -B RecoveryCanary.py Packet.json'
+                publish(overrun / 'Child0.json', dict(identity=client.identity, token=overrun.name, pid=4242, command=command))
+                write(alive, [4242, 'python.exe', command, ''])
+            wait(overrun / 'Overrun0.json')
+            before = (folder / 'Launches.jsonl').read_bytes()
+            time.sleep(.5)
+            assert not (overrun / 'Expired.json').exists(), name + ' lease expired while its native run was alive'
+            assert (folder / 'Launches.jsonl').read_bytes() == before, name + ' admission resumed while its native run was alive'
+            alive.unlink()
+            wait(overrun / 'Expired.json')
         bad = client.request(owner='process-check', after='Run12', before='Run13', lease_seconds=-1, wait_seconds=5)
         wait(bad / 'Rejected.json')
         stale = client.request(owner='process-check', after='Run10', before='Run13', lease_seconds=1, wait_seconds=5)
@@ -145,7 +165,7 @@ def check(folder):
                 raise AssertionError('automatic preflight failure did not hand capture back')
             time.sleep(.02)
         assert not list(folder.rglob('*Pause*'))
-        print('custody process drain hold release expiry and fencing passed')
+        print('custody process drain hold release expiry overrun and fencing passed')
     finally:
         db.close()
         write(folder / 'Exit.json', {})

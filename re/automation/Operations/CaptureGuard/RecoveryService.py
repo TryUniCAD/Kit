@@ -78,9 +78,11 @@ def service(config_path, gate_path, request=None):
                           host=target, cases=config['rosters'][cycle], gate=str(gate_path), request=str(request))
             publish(folder / 'Packet.json', packet)
             with (folder / 'stdout.log').open('xb') as output, (folder / 'stderr.log').open('xb') as errors:
-                child = subprocess.Popen([sys.executable, '-B', str(pathlib.Path(__file__).with_name('RecoveryCanary.py')),
-                        str(folder / 'Packet.json')], stdin=subprocess.DEVNULL, stdout=output, stderr=errors,
+                arguments = [sys.executable, '-B', str(pathlib.Path(__file__).with_name('RecoveryCanary.py')), str(folder / 'Packet.json')]
+                child = subprocess.Popen(arguments, stdin=subprocess.DEVNULL, stdout=output, stderr=errors,
                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                publish(request / ('Child' + str(cycle) + '.json'), dict(identity=client.identity, token=request.name,
+                        pid=child.pid, command=subprocess.list2cmdline(arguments)))
                 end = time.monotonic() + 60
                 while not (folder / 'Ready.json').exists():
                     client.check(request)

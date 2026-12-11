@@ -1,6 +1,9 @@
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
 from sys import executable as PythonExe
+from sys import platform as KPlatform
+
+from pytest import mark as CaseMark
 
 from tests.Research.SupervisorClient import KRepoRoot
 
@@ -125,3 +128,22 @@ def CheckMixedGate(TmpPath: FilePath) -> None:
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
     assert "passed mixed cohort held native jobs" in Process.stdout
+
+
+# an interrupted running canary must hold only its own variant and never block admission forever
+@CaseMark.skipif(KPlatform != "win32", reason="Windows process creation time liveness")
+def CheckCanaryInterruption(TmpPath: FilePath) -> None:
+    Process = RunProcess(
+        [
+            PythonExe,
+            "-B",
+            str(KRepoRoot / "re/automation/Operations/CaptureGuard/CheckCanaryInterruption.py"),
+            str(TmpPath / "CanaryInterruption"),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+    assert Process.returncode == 0, Process.stdout + Process.stderr
+    assert "passed 4 canary interruption scenarios" in Process.stdout
