@@ -96,7 +96,9 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
             selected = host.policy[name]
             break
     if selected is None:
-        raise ValueError('historical reclassification has no memory admitted target')
+        selected = host.policy['serial']
+        decisions.append(dict(admitted=False, host=selected, fallback=True,
+            reason='no rung is memory admitted; the serial ceiling is recorded and launch admission re-evaluates fresh memory'))
     effective = selected
     receipt = dict(schema_version=3, kind='historical_host_reclassification', selected=effective,
         previous=host.fallback['selected'], incident_needs_repair=incident, reclassification_receipt=record,

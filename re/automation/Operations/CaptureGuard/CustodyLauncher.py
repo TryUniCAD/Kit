@@ -6,12 +6,14 @@ from CustodyBoundary import BoundaryMutex
 from CustodyFiles import safe_path
 import CustodyBoundary
 
+HANDOFF_MS = 120000
+
 
 def launch(folder):
     folder = safe_path(folder)
     mutex = BoundaryMutex('Local\\KitResearchGuardLauncher')
     try:
-        if not mutex.acquire():
+        if not mutex.acquire(HANDOFF_MS):
             raise RuntimeError('another guard launcher retains custody')
         CustodyBoundary.launcher = mutex
         sys.path.insert(0, str(folder))

@@ -1,0 +1,404 @@
+import argparse
+import contextlib
+import datetime
+import hashlib
+import json
+import pathlib
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import uuid
+
+STAGE = pathlib.Path(__file__).resolve().parent
+RUNTIME = STAGE.parent.parent
+HOME = RUNTIME.parent
+MANIFEST = json.loads((STAGE/'Manifest.json').read_bytes())
+SOURCE = STAGE/'Source'
+sys.path[:0] = [str(SOURCE/'re/automation/Operations/CaptureGuard'),str(SOURCE/'re/automation'),str(SOURCE/'src')]
+from CaptureAdmission import Snapshot
+from CustodyBoundary import BoundaryMutex, open_attempts
+from ParallelHost import ParallelHost
+from KnownWer import Record
+from MemoryAdmission import ProjectMemory
+import win32com.client
+
+DRAIN_REASON = 'reviewed combined candidate admission only drain'
+ROLLBACK_MODULES = ('ParallelHost.py','HostJournal.py','HostRecovery.py','HostReclassify.py','KnownWer.py','MemoryAdmission.py','WerEvents.ps1','PassingSuccessor.py')
+GUARD_SCRIPTS = ('RunGuardRestored.py','GuardCombined.py','CustodyLauncher.py')
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
+def stamp():
+    return now().strftime('%Y%m%dT%H%M%S%fZ')+'-'+uuid.uuid4().hex[:12]
+
+
+def write(path, value):
+    path=pathlib.Path(path)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open('x',encoding='utf-8') as output:
+        json.dump(value,output,indent=2)
+
+
+def sha256(path):
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+
+
+def status_copy():
+    target=STAGE/'StatusCopies'/('Status.'+stamp()+'.json')
+    target.parent.mkdir(exist_ok=True)
+    subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-File',str(STAGE/'CopyStatus.ps1'),str(RUNTIME/'Status.json'),str(target)],check=True)
+    return json.loads(target.read_bytes()),target
+
+
+def processes():
+    wmi=win32com.client.GetObject('winmgmts:root/cimv2')
+    return [dict(pid=int(p.ProcessId),name=str(p.Name).lower(),command=str(p.CommandLine or ''),created=str(p.CreationDate))
+        for p in wmi.ExecQuery("SELECT ProcessId,Name,CommandLine,CreationDate FROM Win32_Process WHERE Name='python.exe' OR Name='SLDWORKS.exe'")]
+
+
+def memory():
+    wmi=win32com.client.GetObject('winmgmts:root/cimv2')
+    return int(next(iter(wmi.ExecQuery('SELECT FreePhysicalMemory FROM Win32_OperatingSystem'))).FreePhysicalMemory)*1024
+
+
+def cim_time(value):
+    local=datetime.datetime.strptime(value[:21],'%Y%m%d%H%M%S.%f')
+    return (local-datetime.timedelta(minutes=int(value[21:]))).replace(tzinfo=datetime.timezone.utc)
+
+
+def create(command, directory):
+    wmi=win32com.client.GetObject('winmgmts:root/cimv2')
+    process=wmi.Get('Win32_Process')
+    parameters=process.Methods_('Create').InParameters.SpawnInstance_()
+    parameters.Properties_.Item('CommandLine').Value=command
+    parameters.Properties_.Item('CurrentDirectory').Value=str(directory)
+    before=now()
+    result=process.ExecMethod_('Create',parameters)
+    after=now()
+    code=int(result.Properties_.Item('ReturnValue').Value)
+    if code!=0:
+        raise RuntimeError('Win32_Process.Create returned '+str(code))
+    pid=int(result.Properties_.Item('ProcessId').Value)
+    rows=list(wmi.ExecQuery('SELECT ProcessId,CommandLine,CreationDate FROM Win32_Process WHERE ProcessId='+str(pid)))
+    if len(rows)!=1:
+        raise RuntimeError('created process '+str(pid)+' is not observable for identity verification')
+    created=cim_time(str(rows[0].CreationDate))
+    observed=str(rows[0].CommandLine or '')
+    if not before-datetime.timedelta(seconds=2)<=created<=after+datetime.timedelta(seconds=2):
+        raise RuntimeError('created process creation time does not match this launch')
+    if observed!=command:
+        raise RuntimeError('created process command line differs from the launch command')
+    return dict(return_value=code,pid=pid,created=str(rows[0].CreationDate),created_utc=created.isoformat(),command=observed,directory=str(directory))
+
+
+def verify_bundle():
+    assert subprocess.check_output(['git','-C',str(SOURCE),'rev-parse','HEAD'],text=True).strip()==MANIFEST['candidate_pin'],'candidate source pin changed'
+    assert not subprocess.check_output(['git','-C',str(SOURCE),'status','--porcelain','--untracked-files=no'],text=True).strip(),'candidate source changed'
+    for relative,pin in MANIFEST['bundle_files'].items():
+        assert sha256(STAGE/relative)==pin,'bundle artifact changed '+relative
+
+
+def deployment_state():
+    if any((STAGE/'Rollbacks').glob('*/Receipt.json')):return 'rolled_back'
+    if (STAGE/'InstallationReceipt.json').exists():return 'installed'
+    return 'staged'
+
+
+def expected_runtime(state):
+    expected={}
+    for name,item in MANIFEST['runtime_files'].items():
+        if state=='installed':expected[name]=item['new_sha256']
+        elif state=='staged':expected[name]=item['old_sha256']
+        elif name=='GuardCombined.py':expected[name]=sha256(STAGE/'RollbackGuard.py')
+        elif name in ROLLBACK_MODULES:expected[name]=item['new_sha256']
+        elif item['old_sha256'] is not None:expected[name]=item['old_sha256']
+    return expected
+
+
+def verify_runtime():
+    state=deployment_state()
+    for name,pin in expected_runtime(state).items():
+        path=RUNTIME/name
+        if pin is None:
+            assert not path.exists(),'unexpected live dependency '+name
+        else:
+            assert path.exists() and sha256(path)==pin,'live runtime drift '+name
+    if state=='staged':assert sha256(RUNTIME/'ParallelHostFallback.json')==MANIFEST['fallback_sha256'],'fallback changed since review'
+    if (RUNTIME/'Stop.json').exists():
+        stop=json.loads((RUNTIME/'Stop.json').read_bytes())
+        assert stop.get('candidate') in MANIFEST['accepted_stop_candidates'],'unreviewed stop sentinel owner'
+        assert stop.get('reason')==DRAIN_REASON,'stop sentinel reason changed'
+    return state
+
+
+def verify():
+    verify_bundle()
+    return verify_runtime()
+
+
+def cooperative(source):
+    source=pathlib.Path(source)
+    supervisor=source/'re/automation/Supervisor.py'
+    return (source/'re/automation/Operations/CaptureGuard/CaptureAdmission.py').is_file() and supervisor.is_file() and 'CaptureAdmission import Admission' in supervisor.read_text(encoding='utf-8')
+
+
+def boundary(*, candidate, settled=True):
+    status,snapshot=status_copy()
+    scripts=[str(RUNTIME/name).lower() for name in GUARD_SCRIPTS]
+    active=[p for p in processes() if p['name']=='sldworks.exe' or 'RunFeatureCatalogue.py' in p['command']
+        or any(script in p['command'].lower() for script in scripts)]
+    assert not active,'native process supervisor or guard still owns the boundary'
+    if settled:
+        assert status.get('status')=='settled' and 'operator stopped admission' in status.get('reason',''),'guard did not stop naturally through admission drain'
+    assert open_attempts(HOME,status['cohorts'])==0,'open attempts remain'
+    for entry in status['cohorts']:
+        for name,pin in entry['hashes'].items():
+            assert sha256(pathlib.Path(entry['run'])/name)==pin,'sealed bytes changed'
+    if candidate:
+        deployment=json.loads((RUNTIME/'CombinedDeployment.json').read_bytes())
+        roots={row['name']:row['source_root'] for row in deployment.get('cohorts',[]) if row.get('source_root')}
+        for entry in status['cohorts']:
+            if entry.get('historical') or cooperative(entry.get('source_root',roots.get(entry['name'],deployment['source_root']))):continue
+            pending=Snapshot(entry['run'])['pending']
+            assert not pending,'noncooperative cohort '+entry['name']+' retains '+str(len(pending))+' pending or queued capture batches; candidate startup would refuse it'
+    return status,snapshot
+
+
+@contextlib.contextmanager
+def custody(*, candidate, settled=True):
+    launcher=BoundaryMutex('Local\\KitResearchGuardLauncher')
+    oracle=BoundaryMutex('Local\\KitResearchControllerOracle')
+    try:
+        assert launcher.acquire(),'another launcher owns custody'
+        assert oracle.acquire(),'oracle is busy'
+        state,snapshot=boundary(candidate=candidate,settled=settled)
+        yield state,snapshot,oracle
+    finally:
+        oracle.close();launcher.close()
+
+
+def reclassify(policy, directory, budget):
+    record=Record(STAGE/'Reclassification.json')
+    current=json.loads((pathlib.Path(directory)/'ParallelHostFallback.json').read_bytes())
+    if current.get('kind')=='historical_host_reclassification' and current.get('reclassification_receipt')==record:
+        return current
+    return ParallelHost(policy,directory).reclassify(record,free_memory_bytes=memory(),budget=budget)
+
+
+def precheck_reclassification(policy, fallback, budget):
+    with tempfile.TemporaryDirectory(dir=STAGE) as scratch:
+        shutil.copyfile(fallback,pathlib.Path(scratch)/'ParallelHostFallback.json')
+        return reclassify(policy,scratch,budget)
+
+
+def canary():
+    from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
+    assert verify()=='staged','canary requires the staged runtime'
+    with custody(candidate=True) as (state,snapshot,oracle):
+        deployment=json.loads((RUNTIME/'CombinedDeployment.json').read_bytes())
+        working=STAGE/'CanaryHostState';working.mkdir()
+        shutil.copyfile(RUNTIME/'ParallelHostFallback.json',working/'ParallelHostFallback.json')
+        reclassify(deployment['generated_host_policy'],working,deployment['memory_admission'])
+        host=ParallelHost(deployment['generated_host_policy'],working)
+        host_path,host_record=host.select(free_memory_bytes=memory(),budget=deployment['memory_admission'])
+        assert host_path is not None,'canary memory admission refused'
+        cases=[ValidateSolid(case) if case['recipe']=='P02' else CompileRecipe(case) for case in json.loads((STAGE/'CanaryCases.json').read_bytes())]
+        output=HOME/('BoundaryCanary-'+MANIFEST['candidate_pin'][:9])
+        assert not output.exists(),'canary output already exists preserve and review it'
+        oracle.release()
+        reports=RunSolidBatch(cases,output,json.loads(host_path.read_bytes()),MANIFEST['candidate_pin'])
+        result=dict(source_pin=MANIFEST['candidate_pin'],host=host_record,report=reports,
+            accepted=sum('native_rejection' not in row for row in reports),rejected=sum('native_rejection' in row for row in reports))
+        write(STAGE/'CanaryResult.json',result)
+        assert len(reports)==12 and result['rejected']==0,'live passing variant regression requires rollback'
+        write(STAGE/'CanaryAccepted.json',dict(source_pin=MANIFEST['candidate_pin'],result=Record(STAGE/'CanaryResult.json'),host=host_record))
+
+
+def seed():
+    assert verify()=='staged','seed requires the staged runtime'
+    accepted=json.loads((STAGE/'CanaryAccepted.json').read_bytes())
+    assert accepted['source_pin']==MANIFEST['candidate_pin'] and Record(accepted['result']['path'])==accepted['result']
+    with custody(candidate=True) as (state,snapshot,oracle):
+        number=max(int(p.name[3:]) for p in HOME.glob('Run*') if p.is_dir() and p.name[3:].isdigit())+1
+        entries=[]
+        oracle.release()
+        for mode,filename in (('qualification','SeedQualification.json'),('holdout','SeedHoldout.json')):
+            current_deployment=json.loads((RUNTIME/'CombinedDeployment.json').read_bytes())
+            canary_host=json.loads(pathlib.Path(accepted['host']['path']).read_bytes())
+            decision=ProjectMemory(memory(),canary_host['desktop_workers'],current_deployment['memory_admission'])
+            write(STAGE/'SeedAdmission'/(stamp()+'-'+mode+'.json'),decision)
+            assert decision['admitted'],'seed host no longer preserves the installed measured reserve'
+            run=HOME/('Run'+str(number).zfill(2));number+=1
+            assert not run.exists(),'seed cohort already exists'
+            command=[sys.executable,'-B',str(SOURCE/'re/automation/InferenceGrid/RunFeatureCatalogue.py'),'--directory',str(run),
+                '--batch-format','solidworks','--catalogue',str(SOURCE/'re/solidworks/PlannerCatalog/Sources/FeaturePlan.json'),
+                '--author-samples','--capture-mode',mode,'--authoring-grid','baseline','--authoring-cases',str(STAGE/filename),
+                '--solidworks-host',accepted['host']['path'],'--native-ready','--workers','2','--reserved-memory-mib','6144','--max-seconds','86400']
+            result=subprocess.run(command,cwd=SOURCE,stdin=subprocess.DEVNULL,capture_output=True,text=True)
+            (STAGE/(run.name+'.stdout.log')).write_text(result.stdout)
+            (STAGE/(run.name+'.stderr.log')).write_text(result.stderr)
+            assert result.returncode==0,'source bound seed cohort did not pass preserve evidence and rollback'
+            conn=sqlite3.connect((run/'Store/ledger.sqlite3').as_uri()+'?mode=ro',uri=True,timeout=3)
+            try:
+                jobs=conn.execute('SELECT kind,state,result FROM jobs').fetchall()
+            finally:conn.close()
+            assert jobs and all(row[1]=='completed' for row in jobs),'seed has incomplete jobs'
+            for kind,_,pin in jobs:
+                if kind!='capture.catalogue.solidworks.batch':continue
+                value=json.loads((run/'Store/objects'/pin[:2]/pin).read_bytes())
+                report=value['output_artifacts']['report']['sha256']
+                rows=json.loads((run/'Store/objects'/report[:2]/report).read_bytes())['cases']
+                assert len(rows)==6 and all('native_rejection' not in row for row in rows),'seed variant regression requires rollback'
+            names=('AuthoringPlan.json','AuthoringRun.json','Supervisor.json','Registry.json','SolidWorksHost.json','AuthoringSubmissions.json')
+            entries.append(dict(name=run.name,run=str(run),source_root=str(SOURCE),source_pin=MANIFEST['candidate_pin'],
+                historical=True,acceptance_evidence=True,sealed=True,started=True,settled=True,launches=[],generated_host=accepted['host'],
+                hashes={name:sha256(run/name) for name in names}))
+        write(STAGE/'SeedEntries.json',entries)
+
+
+def install():
+    assert verify()=='staged','install requires the staged runtime'
+    assert (STAGE/'CanaryAccepted.json').exists() and (STAGE/'SeedEntries.json').exists(),'regression canary and source bound seeds must pass first'
+    with custody(candidate=True) as (state,snapshot,oracle):
+        deployment=json.loads((RUNTIME/'CombinedDeployment.json').read_bytes())
+        precheck_reclassification(deployment['generated_host_policy'],RUNTIME/'ParallelHostFallback.json',deployment['memory_admission'])
+        archive=STAGE/'InstalledArchive';archive.mkdir()
+        names=list(MANIFEST['runtime_files'])+['CombinedDeployment.json','ParallelHostFallback.json','Stop.json']
+        for name in names:
+            if (RUNTIME/name).exists():shutil.copyfile(RUNTIME/name,archive/name)
+        shutil.copyfile(snapshot,archive/'Status.json')
+        old_root,old_pin=deployment['source_root'],deployment['source_pin']
+        entries=[]
+        for original in state['cohorts']:
+            entry=dict(original);entry.setdefault('source_root',old_root);entry.setdefault('source_pin',old_pin)
+            entry.pop('adopt_process',None)
+            if entry.get('failed'):entry['historical']=True
+            entries.append(entry)
+        entries.extend(json.loads((STAGE/'SeedEntries.json').read_bytes()))
+        restored={key:value for key,value in state.items() if key not in ('cohorts','adopted_supervisors','custody','pid','started_at','updated_at','reason','status')}
+        restored.update(source_root=str(SOURCE),source_pin=MANIFEST['candidate_pin'],pr_url=MANIFEST['pr_url'],status='running')
+        deployment.update(source_root=str(SOURCE),source_pin=MANIFEST['candidate_pin'],pr_url=MANIFEST['pr_url'],cohorts=entries,restore_state=restored)
+        write(STAGE/'CombinedDeployment.install.json',deployment)
+        for name in MANIFEST['runtime_files']:
+            shutil.copyfile(STAGE/'Files'/name,RUNTIME/name)
+        shutil.copyfile(STAGE/'CombinedDeployment.install.json',RUNTIME/'CombinedDeployment.json')
+        reclassify(deployment['generated_host_policy'],RUNTIME,deployment['memory_admission'])
+        write(STAGE/'InstallationReceipt.json',dict(source_pin=MANIFEST['candidate_pin'],
+            files={name:Record(RUNTIME/name) for name in MANIFEST['runtime_files']},deployment=Record(RUNTIME/'CombinedDeployment.json'),fallback=Record(RUNTIME/'ParallelHostFallback.json')))
+        (RUNTIME/'Stop.json').rename(archive/'Stop.Drained.json')
+
+
+def start(rollback, snapshot, oracle):
+    script=RUNTIME/('RunGuardRestored.py' if rollback else 'CustodyLauncher.py')
+    command=subprocess.list2cmdline([sys.executable,'-u','-B',str(script),*([] if rollback else [str(RUNTIME)])])
+    oracle.release()
+    attempt=STAGE/'Launches'/(stamp()+('-rollback' if rollback else '-candidate'))
+    attempt.mkdir(parents=True)
+    write(attempt/'Intent.json',dict(command=command,directory=str(RUNTIME),state=deployment_state(),status=str(snapshot),at=now().isoformat()))
+    try:
+        result=create(command,RUNTIME)
+    except Exception as error:
+        write(attempt/'Result.json',dict(error=repr(error),at=now().isoformat()))
+        raise
+    write(attempt/'Result.json',dict(result,at=now().isoformat()))
+    return result
+
+
+def launch():
+    assert verify()=='installed','launch requires the installed candidate runtime'
+    with custody(candidate=True) as (state,snapshot,oracle):
+        return start(False,snapshot,oracle)
+
+
+def relaunch():
+    state=verify()
+    assert state in ('installed','rolled_back'),'relaunch requires an installed candidate or a completed rollback'
+    assert not (RUNTIME/'Stop.json').exists(),'relaunch refuses while an admission drain sentinel is present'
+    with custody(candidate=state=='installed',settled=False) as (status,snapshot,oracle):
+        return start(state=='rolled_back',snapshot,oracle)
+
+
+def archived_sentinels():
+    return [*(STAGE/'Rollbacks').glob('*/Stop.Drained.json'),*(STAGE/'InstalledArchive').glob('Stop.Drained.json')]
+
+
+def rollback_base(archive):
+    base=STAGE/'RollbackBase'
+    if base.exists():return base
+    draft=STAGE/('RollbackBase.'+stamp()+'.next')
+    draft.mkdir()
+    for name in ('CombinedDeployment.json','ParallelHostFallback.json'):
+        shutil.copyfile(archive/name if (archive/name).exists() else RUNTIME/name,draft/name)
+    draft.rename(base)
+    return base
+
+
+def rollback():
+    verify_bundle()
+    with custody(candidate=False) as (state,snapshot,oracle):
+        archive=STAGE/'InstalledArchive'
+        sentinel=RUNTIME/'Stop.json'
+        if sentinel.exists():
+            stop=json.loads(sentinel.read_bytes())
+            assert stop.get('candidate') in MANIFEST['accepted_stop_candidates'] and stop.get('reason')==DRAIN_REASON,'unreviewed stop sentinel owner'
+        else:
+            assert archived_sentinels(),'rollback lacks its reviewed drain sentinel and archive'
+        base=rollback_base(archive)
+        assert sha256(base/'ParallelHostFallback.json')==MANIFEST['fallback_sha256'],'rollback base fallback differs from the reviewed original'
+        prior=json.loads((base/'CombinedDeployment.json').read_bytes())
+        precheck_reclassification(prior['generated_host_policy'],base/'ParallelHostFallback.json',prior['memory_admission'])
+        sources={name:STAGE/'Old'/name for name,item in MANIFEST['runtime_files'].items() if item['old_sha256'] is not None}
+        sources.update({name:STAGE/'Files'/name for name in ROLLBACK_MODULES})
+        sources['GuardCombined.py']=STAGE/'RollbackGuard.py'
+        sources['ParallelHostFallback.json']=base/'ParallelHostFallback.json'
+        for name,path in sources.items():
+            assert path.is_file(),'rollback source missing '+name
+        entries=[]
+        for item in state['cohorts']:
+            entry=dict(item);entry.setdefault('source_root',prior['source_root']);entry.setdefault('source_pin',prior['source_pin'])
+            entry.pop('adopt_process',None)
+            if entry.get('failed'):entry['historical']=True
+            entries.append(entry)
+        restored={key:value for key,value in state.items() if key not in ('cohorts','adopted_supervisors','custody','pid','started_at','updated_at','reason','status')}
+        restored.update(source_root=prior['source_root'],source_pin=prior['source_pin'],status='running')
+        attempt=STAGE/'Rollbacks'/stamp()
+        retained=attempt/'Retained';retained.mkdir(parents=True)
+        for name in [*sources,'CombinedDeployment.json']:
+            if (RUNTIME/name).exists():shutil.copyfile(RUNTIME/name,retained/name)
+        write(attempt/'CombinedDeployment.json',dict(prior,cohorts=entries,restore_state=restored))
+        if sentinel.exists():sentinel.rename(attempt/'Stop.Drained.json')
+        for name,path in sources.items():
+            shutil.copyfile(path,RUNTIME/name)
+        shutil.copyfile(attempt/'CombinedDeployment.json',RUNTIME/'CombinedDeployment.json')
+        fallback=reclassify(prior['generated_host_policy'],RUNTIME,prior['memory_admission'])
+        write(attempt/'Receipt.json',dict(restored_pin=prior['source_pin'],deployment=Record(RUNTIME/'CombinedDeployment.json'),
+            guard=Record(RUNTIME/'GuardCombined.py'),fallback=Record(RUNTIME/'ParallelHostFallback.json'),selected=fallback['selected'],
+            reason='old source and operational bytes restored with reviewed pass-only successor selection and current counters'))
+        return start(True,snapshot,oracle)
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('action',choices=['verify','inspect','drain','canary','seed','install','launch','relaunch','rollback'])
+    parser.add_argument('--execute',action='store_true')
+    args=parser.parse_args()
+    if args.action not in ('verify','inspect') and not args.execute:parser.error('mutating operations require explicit --execute')
+    if args.action=='verify':print('verified unarmed bundle and unchanged live runtime: '+verify())
+    elif args.action=='inspect':
+        state,snapshot=status_copy();print(json.dumps(dict(status=state.get('status'),snapshot=str(snapshot),pending=state.get('pending_capture_batches'),deployment_state=deployment_state())))
+    elif args.action=='drain':
+        verify()
+        if (RUNTIME/'Stop.json').exists():print('retained existing approved core drain sentinel')
+        else:write(RUNTIME/'Stop.json',dict(reason=DRAIN_REASON,candidate=MANIFEST['candidate_pin']))
+    else:print(json.dumps(dict(action=args.action,result={'canary':canary,'seed':seed,'install':install,'launch':launch,'relaunch':relaunch,'rollback':rollback}[args.action]()),default=str))
+
+
+if __name__=='__main__':
+    main()

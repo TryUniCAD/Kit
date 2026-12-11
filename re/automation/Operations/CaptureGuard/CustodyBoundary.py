@@ -36,10 +36,10 @@ class BoundaryMutex:
         self.handle = win32event.CreateMutex(None, False, name)
         self.held = False
 
-    def acquire(self):
+    def acquire(self, timeout_ms=0):
         if self.held:
             return True
-        result = self.api.WaitForSingleObject(self.handle, 0)
+        result = self.api.WaitForSingleObject(self.handle, timeout_ms)
         if result == self.api.WAIT_ABANDONED:
             self.api.ReleaseMutex(self.handle)
             raise RuntimeError('abandoned custody mutex requires owner audit')

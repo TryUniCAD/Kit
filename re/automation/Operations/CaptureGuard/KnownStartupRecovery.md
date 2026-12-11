@@ -72,9 +72,9 @@ Duplicate observations bind both lifetime path and hash; distinct jobs cannot hi
 
 Run `CheckKnownRecovery.py UNUSED_DIRECTORY` with the pinned Python runtime.
 The shared complete suite discovers KnownRetryTests.CheckKnownRetry and launches the real filesystem probe.
-Twenty-eight scenarios cover exact signature and identity, missing WER, repeated and intermediate failures,
+Twenty-nine scenarios cover exact signature and identity, missing WER, repeated and intermediate failures,
 incident receipt creation, each recovery rung, twenty-four clean batches from three to seven,
-memory refusal and later admission without another batch, renewed fallback and historical classification.
+memory refusal and later admission without another batch, a serial ceiling when no rung is memory admitted, renewed fallback and historical classification.
 Optional arguments name a read-only fallback copy, deployment-policy copy and reclassification proposal.
 Those checks preserve the source copy and report its memory-admitted effective rung.
 

@@ -338,5 +338,21 @@ observe(host,entries+[entry])
 assert host.fallback['selected']==policy['parallel']
 assert host.fallback['evidence']['required_batches']==12
 passed.append('ExemptSuccessfulRetryCountsWithoutReset')
-assert len(passed)==28,passed
-print('passed 28 filesystem recovery scenarios: '+', '.join(passed))
+directory,policy,entry,host=fresh('NoAdmittedRung')
+capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
+life=json.loads((capture/'first/Lifetime.json').read_bytes())
+life.update(unexpected_native_exit=False,native_exit_code=None,forced_stop=True)
+life_record=write(capture/'first/Lifetime.json',life)
+drop=dict(schema_version=3,cohort='PriorAttachment',selected=policy['reduced'],failed_host=policy['parallel'],
+    incident_needs_repair=False,evidence=dict(lifetime=life_record['path'],lifetime_sha256=life_record['sha256'],
+    schedule=str(capture/'DesktopSchedule.json'),schedule_sha256=Record(capture/'DesktopSchedule.json')['sha256']),history=[])
+write(host.receipt,drop);host=reload(host)
+request=write(directory/'NoAdmittedRungReclassification.json',dict(kind='historical_host_reclassification',owner='test-owner',
+    reason='confirmed owned cleanup without unexpected native exit',previous_sha256=Record(host.receipt)['sha256'],
+    drops=[dict(classification='non_exit_startup_observation',lifetime=life_record,schedule=Record(capture/'DesktopSchedule.json'))]))
+host.reclassify(request,free_memory_bytes=1024**3,budget=budget_value())
+assert host.fallback['selected']==policy['serial'] and host.fallback['history'][0]==drop
+assert host.fallback['memory_admission'][-1]['fallback'] is True and not any(row['admitted'] for row in host.fallback['memory_admission'])
+passed.append('NoAdmittedRungRecordsSerialCeiling')
+assert len(passed)==29,passed
+print('passed 29 filesystem recovery scenarios: '+', '.join(passed))
