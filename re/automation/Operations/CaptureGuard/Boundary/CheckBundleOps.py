@@ -81,8 +81,10 @@ class Fixture:
         (self.runtime / 'CombinedDeployment.json').write_text(json.dumps(deployment))
         (self.runtime / 'Stop.json').write_text(json.dumps(dict(reason='reviewed combined candidate admission only drain', candidate='8' * 40)))
         runtime_files = {name: dict(old_sha256=digest(OLD[name]) if name in OLD else None, new_sha256=digest(raw)) for name, raw in NEW.items()}
-        manifest = dict(candidate_pin='f' * 40, pr_url='fixture', runtime_files=runtime_files, bundle_files={}, fallback_sha256=digest(fallback),
-            accepted_stop_candidates=['8' * 40, 'f' * 40])
+        from RoutineFixture import source_revision
+        pin = source_revision(self.stage)
+        manifest = dict(candidate_pin=pin, pr_url='fixture', runtime_files=runtime_files, bundle_files={}, fallback_sha256=digest(fallback),
+            accepted_stop_candidates=['8' * 40, pin])
         (self.stage / 'Manifest.json').write_text(json.dumps(manifest))
         self.status = dict(status='settled', reason='operator stopped admission', cohorts=[dict(name='Run15', run=str(self.run), hashes={})])
         self.free = 64 * GiB
@@ -386,12 +388,20 @@ def Main(directory, worktree):
     passed.append('RollbackAfterInstalledLaunchFailure')
 
     fixture = Fixture(directory, 'PrecheckRefusal')
+    populate(fixture)
     before = fixture.runtime_bytes()
     fixture.reclassify_error = 'reclassification evidence changed'
     try:
+        fixture.ops.install()
+    except ValueError as error:
+        assert str(error)==fixture.reclassify_error,error
+    else:
+        raise AssertionError('install accepted invalid reclassification evidence')
+    assert fixture.runtime_bytes()==before and not (fixture.stage/'InstalledArchive').exists()
+    try:
         fixture.ops.rollback()
-    except ValueError:
-        pass
+    except ValueError as error:
+        assert str(error)=='reclassification evidence changed', error
     else:
         raise AssertionError('reclassification failure was not raised')
     assert fixture.runtime_bytes() == before and not list((fixture.stage / 'Rollbacks').glob('*'))
@@ -417,8 +427,8 @@ def Main(directory, worktree):
     before = fixture.runtime_bytes()
     try:
         fixture.ops.rollback()
-    except AssertionError:
-        pass
+    except AssertionError as error:
+        assert 'lacks its reviewed drain sentinel' in str(error), error
     else:
         raise AssertionError('rollback without a reviewed sentinel was accepted')
     assert fixture.runtime_bytes() == before
@@ -454,6 +464,7 @@ def Main(directory, worktree):
         fixture.free = 7 * GiB
         return Completed()
 
+    before_seed = fixture.runtime_bytes()
     original_run = subprocess.run
     fixture.ops.subprocess.run = run
     try:
@@ -462,7 +473,9 @@ def Main(directory, worktree):
         assert 'measured reserve' in str(error), error
     else:
         raise AssertionError('second seed cohort ignored fresh memory refusal')
-    fixture.ops.subprocess.run = original_run
+    finally:
+        fixture.ops.subprocess.run = original_run
+    assert fixture.runtime_bytes()==before_seed and not (fixture.stage/'InstalledArchive').exists()
     decisions = [json.loads(path.read_bytes()) for path in sorted((fixture.stage / 'SeedAdmission').glob('*.json'))]
     assert len(commands) == 1 and [row['admitted'] for row in decisions] == [True, False]
     assert commands[0][commands[0].index('--reserved-memory-mib') + 1] == '6144'

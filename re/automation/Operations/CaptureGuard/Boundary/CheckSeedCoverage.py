@@ -149,7 +149,7 @@ def worker(run,mode,host,pin,scenario):
     db.close()
 
 
-def populate(fixture):
+def populate(fixture, *, routine=True):
     host=prepare(fixture)
     entries=[]
     receipt,record=fixture.ops.accepted_canary()
@@ -158,6 +158,9 @@ def populate(fixture):
         worker(run,mode,host,fixture.ops.MANIFEST['candidate_pin'],'valid')
         entries.append(fixture.ops.seed_entry(run,mode,filename,record,receipt))
     put(fixture.stage/'SeedEntries.json',entries)
+    if routine:
+        from RoutineFixture import populate_routine
+        populate_routine(fixture)
 
 
 def exercise(directory):
@@ -178,24 +181,38 @@ def exercise(directory):
                 raise AssertionError('host lock released before worker')
             mode=command[command.index('--capture-mode')+1]
             return invoke([sys.executable,'-B',__file__,command[command.index('--directory')+1],mode,str(host),ops.MANIFEST['candidate_pin'],scenario],capture_output=True,text=True,check=True)
+        before_seed=fixture.runtime_bytes()
         with patch.object(subprocess,'run',child):
             if scenario=='valid':
                 ops.seed()
             else:
                 try: ops.seed()
-                except ValueError: pass
+                except ValueError as error:
+                    expected={'fixture':'seed lacks exact completed capture coverage','missing':'seed lacks exact completed capture coverage',
+                              'duplicate':'seed bundle differs from its verified case archives',
+                              'substituted':'seed capture contains duplicate, substituted or unaccepted case',
+                              'unaccepted':'seed case lacks positive native acceptance'}
+                    assert str(error)==expected[scenario],error
                 else: raise AssertionError('seed accepted '+scenario)
                 assert not (fixture.stage/'SeedEntries.json').exists()
+                assert fixture.runtime_bytes()==before_seed and not (fixture.stage/'InstalledArchive').exists()
                 print('refused seed',scenario)
                 continue
         path=fixture.stage/'SeedEntries.json'
         entries=json.loads(path.read_bytes())
+        from RoutineFixture import populate_routine
+        populate_routine(fixture)
         before=fixture.runtime_bytes()
         for bad in ([],entries[::-1],[entries[0]]*2,[dict(entries[0],source_pin='bad'),entries[1]],
                     [dict(entries[0],generated_host={}),entries[1]],[entries[0],dict(entries[1],hashes={})]):
             put(path,bad)
             try: ops.install()
-            except ValueError: pass
+            except ValueError as error:
+                expected=('install requires qualification and holdout seeds' if not bad else
+                          'invalid or reused seed run' if bad==[entries[0]]*2 else
+                          'seed plan differs from intended six cases or source' if bad==entries[::-1] else
+                          'seed entry differs from sealed evidence')
+                assert str(error)==expected,error
             else: raise AssertionError('install accepted altered entries')
             assert fixture.runtime_bytes()==before and not (fixture.stage/'InstalledArchive').exists()
         put(path,entries)
@@ -204,7 +221,8 @@ def exercise(directory):
         original=blob.read_bytes()
         blob.write_bytes(b'{}')
         try: ops.install()
-        except ValueError: pass
+        except ValueError as error:
+            assert str(error)=='completed capture object changed',error
         else: raise AssertionError('install accepted altered report')
         assert fixture.runtime_bytes()==before and not (fixture.stage/'InstalledArchive').exists()
         blob.write_bytes(original)
@@ -216,7 +234,8 @@ def exercise(directory):
             saved=bundle.read_bytes()
             bundle.write_bytes(b'changed after seed')
             try: ops.install()
-            except ValueError: pass
+            except ValueError as error:
+                assert str(error)=='seed native bundle content differs from its descriptor',error
             else: raise AssertionError('install accepted changed native bundle')
             assert fixture.runtime_bytes()==before and not (fixture.stage/'InstalledArchive').exists()
             bundle.write_bytes(saved)
