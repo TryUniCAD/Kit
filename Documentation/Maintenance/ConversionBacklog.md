@@ -12,6 +12,7 @@ The [owning register](../Reference/Research/AutomationSteps.md#b13-revolve-axis-
 Scope covers explicit typed revolution axis selection, the five-to-three host fallback and a non-cut successor cohort.
 Local compilation and process checks pass. Native cut repair acceptance and configured current-head approval remain pending.
 The research capture handover does not change the production support snapshot or complete the two-week B13 pilot.
+Active diagnostic subtask [A08a-StaleLeaseDiagnostics](../Reference/Research/AutomationSteps.md#a08a-staleleasediagnostics) adds passive lease timing. Historical blocking attribution and the B13 pilot acceptance remain unfinished.
 
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
