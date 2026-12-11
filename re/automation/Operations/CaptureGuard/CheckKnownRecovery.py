@@ -325,5 +325,18 @@ write(capture/'failed-retry/Lifetime.json',life)
 observe(host,[entry])
 assert host.fallback['selected']==policy['serial']
 passed.append('FailedIntermediateRetryIsNotExempt')
-assert len(passed)==27,passed
-print('passed 27 filesystem recovery scenarios: '+', '.join(passed))
+directory,policy,host=serial_host('ExemptRetryProbation',incident=False)
+write(host.receipt,dict(schema_version=3,selected=policy['reduced'],incident_needs_repair=False,history=[]))
+host=reload(host);observe(host,[])
+entries=clean_batches(directory/'Clean',policy,11,rung='reduced')
+observe(host,entries)
+entry,roots,events=batch(directory/'KnownCompleted',policy,rung='reduced')
+host.wer_roots=roots;host.event_files=events
+schedule=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture/DesktopSchedule.json'
+value=json.loads(schedule.read_bytes());value['status']='completed';write(schedule,value)
+observe(host,entries+[entry])
+assert host.fallback['selected']==policy['parallel']
+assert host.fallback['evidence']['required_batches']==12
+passed.append('ExemptSuccessfulRetryCountsWithoutReset')
+assert len(passed)==28,passed
+print('passed 28 filesystem recovery scenarios: '+', '.join(passed))

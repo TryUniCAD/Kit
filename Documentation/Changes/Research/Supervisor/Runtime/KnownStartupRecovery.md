@@ -10,6 +10,7 @@ Every rung can recover through twelve fresh consecutive clean batches: one to th
 Each rise requires fresh measured memory and the existing six-GiB reserve plus the native batch estimate.
 A refusal records its decision and rechecks memory on the next observation, including a cohort boundary.
 It does not latch. Every rise and qualifying exit resets the probation counter.
+A proved exempt successful retry in a completed batch counts toward probation without resetting it.
 Serial probation first records a predecessor-bound incident-clearance receipt, then permits the rise.
 The incident flag blocks a rise until that receipt exists; no open-ended manual clearance is required.
 Historical receipts and exact predecessor bytes remain archived.
@@ -25,7 +26,7 @@ Run13 receives a known-signature retry reclassification.
 Run11 receives a separate non-exit observation reclassification: its lifetime records planned owned cleanup, not an unexpected native exit.
 A copied live-state test retains both original drops and admits seven workers with sufficient measured memory.
 Actual installation selection uses the memory available at that boundary.
-Local Windows Python 3.14 verification covers twenty-seven filesystem recovery scenarios, the legacy ladder probes, and copied live history.
+Local Windows Python 3.14 verification covers twenty-eight filesystem recovery scenarios, the legacy ladder probes, and copied live history.
 No running guard, sealed cohort, source pin, receipt, or counter was changed.
 Native acceptance, remote CI, configured approval, and merge-group acceptance remain separate gates.
 

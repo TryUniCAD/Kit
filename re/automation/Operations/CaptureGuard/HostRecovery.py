@@ -38,7 +38,17 @@ def KnownRetry(host, capture, path, life, counts, progress):
             or life.get('exit_observed') is not True or life.get('timed_out') or life.get('resource_stop')
             or not life.get('manifest_sha256') or not life.get('phase')):
         return None
-    successes = []
+    retry = SuccessfulRetry(capture,path,life)
+    if retry is None:
+        return None
+    match = MatchWer(life, host.receipt.parent, roots=host.wer_roots, event_files=host.event_files)
+    return None if match is None else dict(match, retry=retry)
+
+
+def SuccessfulRetry(capture,path,life):
+    if not life.get('manifest_sha256') or not life.get('phase'):
+        return None
+    successes=[]
     for retry in sorted(capture.glob('*/Lifetime.json')):
         other = json.loads(ReadRegular(retry))
         if (retry != path and other.get('manifest_sha256') == life['manifest_sha256']
@@ -47,10 +57,7 @@ def KnownRetry(host, capture, path, life, counts, progress):
                 and type(other.get('started')) in (int, float) and type(life.get('ended')) in (int, float)
                 and other['started'] > life['ended'] and other.get('pid') != life.get('pid')):
             successes.append(Record(retry))
-    if len(successes) != 1:
-        return None
-    match = MatchWer(life, host.receipt.parent, roots=host.wer_roots, event_files=host.event_files)
-    return None if match is None else dict(match, retry=successes[0])
+    return successes[0] if len(successes)==1 else None
 
 
 def Transition(host, entry, selected, evidence, kind, floor=None):
@@ -150,12 +157,14 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
             else:
                 evidence = dict(known[0], handled_lifetimes=pins, known_signature_retries=known)
                 Transition(host, entry, current, evidence, 'known_signature_retry')
-            progress['clean_batches'] = []
+            if qualified:
+                progress['clean_batches'] = []
+            progress.setdefault('known_lifetimes',[]).extend(item['lifetime']+'#'+item['lifetime_sha256'] for item in known)
             progress['crashed_jobs'].extend(JobKey(schedule.parent, life) for _, life, _ in fresh)
             handled.update(pins)
             progress['handled_lifetimes'] = sorted(handled)
             changed = True
-        if rows:
+        if any(evidence['lifetime']+'#'+evidence['lifetime_sha256'] not in progress.get('known_lifetimes',[]) for _,_,evidence in rows):
             continue
         if actual != current or not order or order <= progress['activated'] or order <= progress['last_ended']:
             continue
@@ -165,8 +174,16 @@ def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
                 or report.get('checkpoint_cases_reused', 0) != 0):
             progress['clean_batches'] = []
             continue
-        lives = [json.loads(ReadRegular(path)) for path in schedule.parent.glob('*/Lifetime.json')]
-        if not lives or any(life.get('failure') or life.get('attached') is None or life.get('exit_observed') is not True for life in lives):
+        lives = [(path,json.loads(ReadRegular(path))) for path in schedule.parent.glob('*/Lifetime.json')]
+        unhealthy=False
+        for path,life in lives:
+            if life.get('failure'):
+                identity=str(path)+'#'+Record(path)['sha256']
+                recovered=(identity in progress.get('known_lifetimes',[]) or life.get('unexpected_native_exit') is False) and life.get('exit_observed') is True and SuccessfulRetry(schedule.parent,path,life) is not None
+                unhealthy |= not recovered
+            else:
+                unhealthy |= life.get('attached') is None or life.get('exit_observed') is not True
+        if not lives or unhealthy:
             progress['clean_batches'] = []
             changed = True
             continue
