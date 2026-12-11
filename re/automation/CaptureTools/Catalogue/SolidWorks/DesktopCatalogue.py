@@ -79,32 +79,42 @@ class CatalogueDesktop:
 
     def observe_hang(self,cad,created):
         windows=HungWindows(cad.pid)
-        if not windows:
-            self.release_hang(cad.pid)
-            return None
         now=monotonic()
+        observed=time()
         with self.hang_lock:
-            if cad.pid not in self.hung:
-                self.hung[cad.pid]=now
-                self.hang_spans.append([cad.pid,time(),None])
-            first=self.hung[cad.pid]
-        return {'pid':cad.pid,'created':created,'seconds':now-first,'threshold_seconds':self.hung_seconds,
-            'hung_window_count':len(windows),'windows':sorted(windows,key=lambda w:(not w['visible'],not w['title']))[:8]}
+            previous=self.hung.pop(cad.pid,{})
+            current={}
+            for window in windows:
+                handle=window['handle']
+                span=previous.get(handle)
+                if span is None:
+                    span={'pid':cad.pid,'created':created,'handle':handle,'first':now,'hung_from':observed}
+                    self.hang_spans.append(span)
+                span['last']=observed
+                current[handle]=span
+                window['seconds']=now-span['first']
+            if current:
+                self.hung[cad.pid]=current
+            self.hang_spans=[span for span in self.hang_spans if observed-span['last']<900]
+        if not windows:
+            return None
+        windows.sort(key=lambda window:window['seconds'],reverse=True)
+        return {'pid':cad.pid,'created':created,'seconds':windows[0]['seconds'],'threshold_seconds':self.hung_seconds,
+            'hung_window_count':len(windows),'windows':windows[:8]}
 
     def release_hang(self,pid):
         with self.hang_lock:
-            if self.hung.pop(pid,None) is not None:
-                now=time()
-                for span in self.hang_spans:
-                    if span[0]==pid and span[2] is None:
-                        span[2]=now
-                self.hang_spans=[span for span in self.hang_spans if span[2] is None or now-span[2]<900]
+            self.hung.pop(pid,None)
 
-    def sibling_hangs(self,pid,since):
+    def sibling_hangs(self,pid,since,until):
+        blockers=[]
         with self.hang_lock:
-            now=time()
-            return [{'pid':other,'hung_from':start,'hung_until':end} for other,start,end in self.hang_spans
-                if other!=pid and (end is None or end>=since) and (end or now)-start>=30]
+            for span in self.hang_spans:
+                overlap=min(until,span['last'])-max(since,span['hung_from'])
+                if span['pid']!=pid and overlap>=30:
+                    blockers.append({'pid':span['pid'],'created':span['created'],'handle':span['handle'],
+                        'hung_from':span['hung_from'],'hung_until':span['last'],'overlap_seconds':overlap})
+        return blockers
 
     def launch(self):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
@@ -137,6 +147,7 @@ class CatalogueDesktop:
         with self.capacity.admit_phase(manifest,phase,self.launch,file_count=count) as (started,cad):
             life.update(pid=cad.pid,started=started,process_commit_limit_bytes=cad.commit_limit_bytes)
             worker=None
+            registration_end=None
             try:
                 created=int(creation_time(cad.handle).split(":",1)[1])
                 life["created"]=created
@@ -174,6 +185,7 @@ class CatalogueDesktop:
                                     self.capacity.phase_event('owned_hung_stop',str(manifest),pid=cad.pid,seconds=hang['seconds'])
                                 raise RuntimeError(f"catalogue {phase} owned SOLIDWORKS UI hung; inspect {folder}")
                         sleep(.1)
+                    registration_end=time()
                     resource=self.capacity.resource_failure(cad)
                     if resource is not None:
                         life['resource_stop']=resource
@@ -192,6 +204,8 @@ class CatalogueDesktop:
                     if result["pid"]!=cad.pid or result["nonce"]!=nonce or "attached" not in life or sha256(manifest.read_bytes()).hexdigest()!=pin or result["documents_at_stop"]>count:
                         raise ValueError("catalogue phase response identity differs")
             except Exception as error:
+                if registration_end is None:
+                    registration_end=time()
                 failure=error
                 result=None
                 life["failure"]=str(error)
@@ -219,7 +233,7 @@ class CatalogueDesktop:
                 finally:
                     try:
                         if "attached" not in life and failure is not None:
-                            blockers=self.sibling_hangs(cad.pid,started)
+                            blockers=self.sibling_hangs(cad.pid,started,registration_end)
                             if blockers:
                                 life['blocked_by_hung_owned']=blockers
                         stop_owned(cad,folder,life,self.capacity,representative=result is not None,

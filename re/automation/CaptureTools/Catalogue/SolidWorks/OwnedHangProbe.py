@@ -115,6 +115,50 @@ def detection(root):
         window.close()
 
 
+def handoff(root):
+    # Independent GUI threads allow the first HWND to recover while the second remains hung.
+    code = "import threading\n" + WINDOW.split("u.CreateWindowExW(0")[0] + """
+def window(title):
+    u.CreateWindowExW(0,'STATIC',title,0,0,0,10,10,None,None,None,None)
+    message=w.MSG()
+    while not __import__('os').path.exists(title):
+        time.sleep(.05)
+    while True:
+        while u.PeekMessageW(ctypes.byref(message),None,0,0,1):
+            u.DispatchMessageW(ctypes.byref(message))
+        time.sleep(.05)
+threading.Thread(target=window,args=('first',),daemon=True).start()
+while not __import__('os').path.exists('next'):
+    time.sleep(.05)
+window('second')
+"""
+    window = DesktopProcess([binary, "-c", code], root)
+    try:
+        desktop = session(root, None, [])
+        def wait_for(titles):
+            deadline = monotonic()+30
+            while monotonic()<deadline:
+                hang = desktop.observe_hang(window, 1)
+                if hang and {item['title'] for item in hang['windows']} == titles:
+                    return hang
+                sleep(.1)
+            raise AssertionError(titles)
+        wait_for({'first'})
+        sleep(31)
+        registration = time()
+        (root/'next').touch()
+        wait_for({'first','second'})
+        (root/'first').touch()
+        hang = wait_for({'second'})
+        assert hang['seconds'] < 10, hang
+        assert desktop.sibling_hangs(0, registration, time()) == []
+        assert desktop.sibling_hangs(0, registration-40, registration)
+    finally:
+        window.kill()
+        window.wait(timeout=10)
+        window.close()
+
+
 def long_build(root):
     with CatalogueCommitCapacity(root, 1, experimental=False) as capacity:
         desktop = session(root, capacity, ["slow"])
@@ -127,7 +171,8 @@ def long_build(root):
             if hang is not None:
                 if not observations:
                     with desktop.hang_lock:
-                        desktop.hung[cad.pid] -= 14 * 60
+                        for span in desktop.hung[cad.pid].values():
+                            span["first"] -= 14 * 60
                 elif hang["seconds"] >= 14 * 60:
                     (root/("Healthy-"+str(cad.pid))).touch()
                 observations.append(hang)
@@ -206,12 +251,10 @@ def blocked(root):
         def phase(self, manifest, phase, count):
             folder = root/("first-"+token_hex(4))
             folder.mkdir()
-            life = {"phase": phase, "operation": "author", "exit_observed": True, "attached": None, "worker_exit_code": 1,
-                "pid": 1, "blocked_by_hung_owned": [{"pid": 2, "hung_from": time()-60, "hung_until": None}]}
-            if len(sessions) >= BLOCKED_RETRIES:
-                life.pop("blocked_by_hung_owned")
-            life["retry_kind"] = DesktopRetryKind(life, "Owned SOLIDWORKS automation unavailable owned_rot=575 rejected_calls=0 process_exited=False")
-            (folder/"Lifetime.json").write_text(json.dumps(life))
+            from subprocess import run
+            process = run([sys.executable, "-B", __file__, "--blocked-worker", str(folder)], check=False)
+            assert process.returncode == 1
+            life = json.loads((folder/"Lifetime.json").read_text())
             sessions.append(life["retry_kind"])
             raise DesktopPhaseFailure(folder, life)
 
@@ -222,7 +265,7 @@ def blocked(root):
         pass
     else:
         raise AssertionError("counted registration timeouts must exhaust the group")
-    assert sessions == ["blocked_by_hung_owned"]*BLOCKED_RETRIES+["owned_registration_timeout"]*3, sessions
+    assert sessions == ["blocked_by_hung_owned"]*(BLOCKED_RETRIES+3), sessions
     receipt = json.loads((root/"DesktopGroup0.Recovery.json").read_text())
     assert receipt["status"] == "exhausted" and receipt["attempts"]["first"] == 3
     assert [row["attempt"] for row in receipt["failures"]] == [1, 2, 3]
@@ -241,12 +284,6 @@ def classification(root):
     assert DesktopRetryKind({**base, "blocked_by_hung_owned": [{"pid": 2}]}, wrapped) == "blocked_by_hung_owned"
     assert DesktopRetryKind({**base, "attached": time(), "owned_hung": {"seconds": 120}}, "0x800706BA") == "owned_ui_hung"
     assert DesktopRetryKind({**base, "exit_observed": False}, wrapped) is None
-    desktop = CatalogueDesktop.__new__(CatalogueDesktop)
-    desktop.hang_lock = Lock()
-    now = time()
-    desktop.hang_spans = [[2, now-100, now-50], [3, now-40, None], [4, now-20, now-15], [5, now-200, now-150]]
-    assert [row["pid"] for row in desktop.sibling_hangs(9, now-60)] == [2, 3]
-    assert [row["pid"] for row in desktop.sibling_hangs(3, now-60)] == [2]
     assert HungSeconds({}) == 1200 and HungSeconds({"owned_hung_seconds": 300}) == 300
     for value in (10, 2000, 120.0, True):
         try:
@@ -257,12 +294,19 @@ def classification(root):
 
 
 def main():
+    if sys.argv[1] == "--blocked-worker":
+        import os
+        life = {"phase":"first","operation":"author","exit_observed":True,"attached":None,"worker_exit_code":1,
+            "pid":os.getpid(),"blocked_by_hung_owned":[{"pid":os.getppid(),"overlap_seconds":40}]}
+        life["retry_kind"] = DesktopRetryKind(life, "Owned SOLIDWORKS automation unavailable owned_rot=575 rejected_calls=0 process_exited=False")
+        (Path(sys.argv[2])/"Lifetime.json").write_text(json.dumps(life))
+        sys.exit(1)
     base = Path(sys.argv[1])
     base.mkdir(parents=True)
     foreign = DesktopProcess([binary, "-c", "import time; time.sleep(300)"], base)
     try:
         scenarios = (("HungWindowDetection", detection), ("SiblingHangRealPhases", lambda root: watchdog(root, foreign)),
-            ("BlockedRetryBound", blocked), ("RetryClassification", classification), ("LongP02Build", long_build))
+            ("BlockedRetryBound", blocked), ("RetryClassification", classification), ("LongP02Build", long_build), ("WindowHandoffAndBriefOverlap", handoff))
         for name, check in scenarios:
             root = base/name
             root.mkdir()
