@@ -31,9 +31,9 @@ The pinned desktop scheduler already checks live physical memory, commit headroo
 Its existing reserve is 2 GiB, so those checks do not replace the new 6 GiB projection.
 This change leaves the native scheduler, native commit settings, and existing hard-stop controls unchanged.
 The observed deployment has experimental per-process commit caps disabled; no active cap is claimed.
-The [commit-cap setting gotcha](../../../Gotchas/Research/NativeCommitCapsNeedOptIn.md) explains the distinction.
-The [capture-pause gotcha](../../../Gotchas/Research/CapturePauseAbortsOpenAttempts.md) requires an idle boundary before an operator pause.
-The [waiting-application gotcha](../../../Gotchas/Research/WaitingApplicationCanExitIdle.md) requires a fresh launcher identity before adoption.
+The [commit-cap setting gotcha](../../../Gotchas/Research/Supervisor/Runtime/NativeCommitCapsNeedOptIn.md) explains the distinction.
+The [capture-pause gotcha](../../../Gotchas/Research/Supervisor/Runtime/CapturePauseAbortsOpenAttempts.md) requires an idle boundary before an operator pause.
+The [waiting-application gotcha](../../../Gotchas/Research/Supervisor/Runtime/WaitingApplicationCanExitIdle.md) requires a fresh launcher identity before adoption.
 
 The local filesystem and subprocess checks passed the old and expanded failure ladders.
 They also checked exact memory thresholds, restart persistence, immutable sealed hosts, bounded memory incidents, and operator pause detection.

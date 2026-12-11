@@ -12,5 +12,5 @@ Workaround: preserve the recorded ceiling until separately controlled native rec
 Do not delete the receipt or silently retry larger hosts.
 The current selector has no recovery-promotion API.
 A reviewed boundary recovery change must preserve the original failure evidence and bind any promotion to fresh source, host, process-lifetime, and native acceptance receipts.
-See the [selection and deployment guide](../../../re/automation/Operations/CaptureGuard/SuccessorSelection.md)
-and [change entry](../../Changes/Research/Operations/PassingSuccessorSelection.md).
+See the [selection and deployment guide](../../../../../re/automation/Operations/CaptureGuard/SuccessorSelection.md)
+and [change entry](../../../../Changes/Research/Operations/PassingSuccessorSelection.md).

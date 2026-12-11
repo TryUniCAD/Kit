@@ -21,5 +21,5 @@ Preserve the original per-launch completion baseline and controller attempt acco
 Honor the no-progress rule if a later launch exits without another completed job.
 Do not replay an earlier launcher identity or infer custody from waiting application counts.
 
-See [supervisor idle behavior](../../Reference/Research/ResearchSupervisor.md#commands)
+See [supervisor idle behavior](../../../../Reference/Research/ResearchSupervisor.md#commands)
 and [capture pause behavior](CapturePauseAbortsOpenAttempts.md).

@@ -21,7 +21,7 @@ This smoke does not establish native concurrency or memory acceptance.
 The separate operational successor completed its first capture batch on attempt one using the original deployed source pin.
 Five simultaneous native processes were observed, with a minimum sampled 10.37 GiB free memory.
 These observations qualify that operational handover, not the unrun cut-axis correction.
-For an observed process-stop wrapper error, see [WMI optional method dispatch](../../Gotchas/Research/WmiOptionalMethodDispatch.md).
+For an observed process-stop wrapper error, see [WMI optional method dispatch](../../../Gotchas/Research/Supervisor/Runtime/WmiOptionalMethodDispatch.md).
 
-The [implementation](../../../re/automation/Operations/CaptureGuard/ParallelHost.py) is research tooling.
-The shared complete-suite planner discovers [HostLadderTests.py](../../../tests/Research/Inference/Authoring/Recipes/HostLadderTests.py).
+The [implementation](../../../../re/automation/Operations/CaptureGuard/ParallelHost.py) is research tooling.
+The shared complete-suite planner discovers [HostLadderTests.py](../../../../tests/Research/Inference/Authoring/Recipes/HostLadderTests.py).

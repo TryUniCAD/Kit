@@ -24,4 +24,4 @@ A guard-only configuration handover can retain the catalogue process and adopt i
 It does not need a capture-pool pause or a catalogue-tree stop.
 Preserve the original retry and expiry accounting.
 
-See [supervisor stop and pause behavior](../../Reference/Research/ResearchSupervisor.md#stops-pauses-and-stale-leases).
+See [supervisor stop and pause behavior](../../../../Reference/Research/ResearchSupervisor.md#stops-pauses-and-stale-leases).

@@ -5,7 +5,7 @@ Each rung requires its own pinned native evidence and current launcher custody.
 The API preserves original fallback bytes and transition history before replacing the current view.
 Future startup failures retain the existing fallback behavior.
 
-Use the [recovery procedure](../../../../re/automation/Operations/CaptureGuard/CeilingRecovery.md) for the API, evidence schema and staged boundary requirements.
+Use the [recovery procedure](../../../../../re/automation/Operations/CaptureGuard/CeilingRecovery.md) for the API, evidence schema and staged boundary requirements.
 The coordinating owner tracks `A08-CeilingRecovery`; this change is stacked on PR #576.
 
 Local filesystem checks passed with the designated Windows interpreter.

@@ -24,7 +24,7 @@ $Revoke=[KitRotMarker]::Register()
 Add-Type -Path (Join-Path $Catalogue 'AttachDiagnostics.cs') -ReferencedAssemblies @('System.Core.dll',$Web)
 Add-Type -Path $InteropAssembly
 $Programs=@(Get-ChildItem (Join-Path $Catalogue 'Programs') -Filter '*.cs' -Recurse | ForEach-Object FullName)
-Add-Type -Path (@((Join-Path $Catalogue '../../SolidWorksAuthoring/SolidWorksCapture.cs'),(Join-Path $Catalogue 'ConfiguredCapture.cs'),(Join-Path $Catalogue 'SolidOwner.cs'))+$Programs) -ReferencedAssemblies @($InteropAssembly,'System.Core.dll',$Web)
+Add-Type -Path (@((Join-Path $Catalogue '../../SolidWorksAuthoring/SolidWorksCapture.cs'),(Join-Path $Catalogue 'ConfiguredCapture.cs'),(Join-Path $Catalogue 'SolidOwner.cs'))+$Programs) -ReferencedAssemblies @($InteropAssembly,'System.Core.dll',$Web,'System.Numerics.dll')
 $WindowScript=@'
 Add-Type -AssemblyName System.Windows.Forms
 $Window=[Windows.Forms.Form]::new()

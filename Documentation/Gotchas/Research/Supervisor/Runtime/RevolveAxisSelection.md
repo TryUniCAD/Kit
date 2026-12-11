@@ -9,4 +9,4 @@ These observations do not establish that every variant fails or prove the null r
 
 Select the sketch's unique construction line explicitly before feature creation.
 Keep native acceptance pending until measured controls, geometry, feature history, and dimension edits pass.
-See the [recorded analysis](../../../re/solidworks/authoring/RevolveAxisSelection.md).
+See the [recorded analysis](../../../../../re/solidworks/authoring/RevolveAxisSelection.md).

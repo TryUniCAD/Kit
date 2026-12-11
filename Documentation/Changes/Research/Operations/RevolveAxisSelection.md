@@ -13,4 +13,4 @@ The process and registered-interop checks verify compilation without starting SO
 The focused local run passed all 202 checks on Windows with Python 3.14.
 Native repair acceptance remains pending. Compilation does not prove that the incident is repaired.
 
-See the [source analysis and acceptance procedure](../../../re/solidworks/authoring/RevolveAxisSelection.md) and [axis selection gotcha](../../Gotchas/Research/RevolveAxisSelection.md).
+See the [source analysis and acceptance procedure](../../../../re/solidworks/authoring/RevolveAxisSelection.md) and [axis selection gotcha](../../../Gotchas/Research/Supervisor/Runtime/RevolveAxisSelection.md).

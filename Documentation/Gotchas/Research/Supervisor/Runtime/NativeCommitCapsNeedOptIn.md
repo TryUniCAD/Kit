@@ -21,5 +21,5 @@ Record the actual host setting and phase receipt before claiming that a native p
 Keep existing safety settings unchanged during a host-count-only rollout.
 Treat any experimental cap enablement as a separate configuration change requiring measured acceptance.
 
-See [catalogue capacity](../../../re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueCommitCapacity.py)
-and [desktop scheduling](../../../re/automation/CaptureTools/Catalogue/SolidWorks/DesktopCatalogue.py).
+See [catalogue capacity](../../../../../re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueCommitCapacity.py)
+and [desktop scheduling](../../../../../re/automation/CaptureTools/Catalogue/SolidWorks/DesktopCatalogue.py).
