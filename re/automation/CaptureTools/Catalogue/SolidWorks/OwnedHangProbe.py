@@ -120,6 +120,7 @@ def handoff(root):
     code = "import threading\n" + WINDOW.split("u.CreateWindowExW(0")[0] + """
 def window(title):
     u.CreateWindowExW(0,'STATIC',title,0,0,0,10,10,None,None,None,None)
+    open(title+'.ready','w').close()
     message=w.MSG()
     while not __import__('os').path.exists(title):
         time.sleep(.05)
@@ -143,6 +144,10 @@ window('second')
                     return hang
                 sleep(.1)
             raise AssertionError(titles)
+        deadline = monotonic()+15
+        while not (root/'first.ready').exists():
+            assert window.poll() is None and monotonic()<deadline
+            sleep(.05)
         wait_for({'first'})
         sleep(31)
         registration = time()
