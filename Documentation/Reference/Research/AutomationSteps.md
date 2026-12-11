@@ -1,5 +1,51 @@
 # Research automation implementation steps
 
+## B13-SW-PARALLEL-SEVEN-20261210
+
+Owner: Stephen316 / operational implementation agent on `codex/future-seven-capture-20261210`.
+Status: In Progress, verified on native project item `PVTI_lADOFJcHKs4BtfoKzhQNiCQ`.
+Delivery: [PR #573](https://github.com/TryUniCAD/Kit/pull/573), stacked on [PR #570](https://github.com/TryUniCAD/Kit/pull/570).
+Dependencies: the deployed combined capture pin, measured Run10 and Run11 group memory, serialized native ownership, and variant-gate compatibility.
+Scope: future seven-worker host selection, the 7-to-5-to-3-to-incident-one startup ladder, and a 6 GiB projected reserve.
+Run11 remains sealed at five workers.
+The operator-authorized host and memory change does not alter native safety code or existing hard-stop settings.
+
+Two local subprocess cases passed on native Windows with Python 3.14.
+The exact-source runtime guard patch compiled against the deployed source.
+Four hashed completed-batch utilization reports produce a conservative 1.021 GiB per-worker estimate with the 25 percent margin.
+Seven workers therefore require 13.147 GiB free before launch, including the 6 GiB reserve.
+Native seven-process concurrency and first-batch acceptance remain unmeasured.
+Exit: a verified idle-boundary handover, unchanged Run11 custody, seven concurrent native processes, free memory at least 6 GiB, and measured first-batch acceptance.
+Current-head review, CI, and merge-queue acceptance remain separate publication requirements.
+The parent B13 pilot and production conversion acceptance remain unfinished.
+
+See [seven-worker admission](../../Changes/Research/Operations/SevenWorkerAdmission.md).
+
+## B13-REVOLVE-AXIS-20261210
+
+Owner: Stephen316 / Codex implementation agent. Status: checking.
+Delivery: [PR #570](https://github.com/TryUniCAD/Kit/pull/570), on `codex/revolve-axis-selection`.
+Dependencies: the existing typed catalogue pipeline, the serialized licensed oracle, the deployed combined pin and [PR #569](https://github.com/TryUniCAD/Kit/pull/569).
+Scope: explicit revolution axis selection, a five-to-three fallback policy and an approved non-cut capture handover.
+The valid cut height domain remains accepted. Native causal sufficiency of the selection correction remains unproven.
+
+The read-only incident audit found cuts in all nine queued capture batches.
+The original batch exhausted three unsuccessful attempts.
+Its source, sealed files, definitions, hashes and accounting remain preserved.
+The successor contains 43 two-direction, 43 thin and 42 midplane cases on the original deployed source pin.
+The operator approved a boundary-only handover after the active native attempt drained.
+Five simultaneous native processes were observed after startup, with free memory above the requested 4 GB floor.
+The first successor capture batch completed on attempt one, followed by another capture and dependent decoder execution.
+The minimum sampled free memory was 10.37 GiB during the first batch.
+
+Local evidence: 202 process and registered-interop compilation checks passed, plus one subprocess/filesystem host-ladder check.
+The cut native canary is prepared and unlaunched. Current-head configured approval remains unavailable.
+Exit: controlled native cut authoring, geometry, feature history and independent edits pass on the delivered source.
+Publication still requires current-revision CI, configured approval and separate queue acceptance.
+The parent B13 pilot and production conversion acceptance remain unfinished.
+
+See [axis evidence](../../../re/solidworks/authoring/RevolveAxisSelection.md), [axis change](../../Changes/Research/RevolveAxisSelection.md) and [host policy](../../Changes/Research/CaptureHostFallbackLadder.md).
+
 ## Status and ownership
 
 Task `A08-ReaderClaimRecovery` is active, owned by the Codex implementation worker on `t3/reader-claim-recovery`.
@@ -1903,3 +1949,15 @@ The [repair evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegrat
 Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `4cb5b03f891c133974df945d94572e144031e03a` failed the same stale fixture count on Linux shard 10 and Windows shard 6. The independent exact recipe roster now complements alias-group verification while preserving repetition and fingerprint checks. The [campaign receipt](../../../re/automation/Acceptance/CatalogueBuilderIntegration/CampaignCoverageRepair.json) records the source and process evidence. Scope, owner, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
+
+## A08-CohortSelection
+
+Task `A08-CohortSelection` is In Progress. Owner: Stephen316 / implementation agent on `t3/guard-cohort-selection-fix`.
+Project item `PVTI_lADOFJcHKs4BtfoKzhQR9qo` was created and verified In Progress by the coordinating owner.
+Scope: source-bound measured-passing successor recipe selection, exact guard candidate staging, and worker-ceiling diagnosis.
+Dependencies: PR #573 memory admission, PR #572 cooperative-boundary coordination, completed native reports, and the existing launcher/oracle owner.
+Delivery: [PR #576](https://github.com/TryUniCAD/Kit/pull/576); the [change entry](../../Changes/Research/Operations/PassingSuccessorSelection.md) records implementation evidence.
+Exit: content-addressed completed-store process checks, unchanged memory/custody gates, current-head CI and actual configured approval, followed by separately measured boundary deployment and native successor acceptance.
+Three local shared-suite process cases passed. Live selection across the guard's source-pinned cohorts found P02 45/45 accepted and thin revolve 0/24.
+The persisted global Run11 startup-failure ceiling explains Run12's three workers; memory alone admitted five.
+No capture, guard, sealed cohort, pinned checkout, ledger or native process was modified. Live deployment, higher-rung recovery, successor acceptance and conversion qualification remain unproven.
