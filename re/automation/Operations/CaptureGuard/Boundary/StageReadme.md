@@ -80,3 +80,4 @@ If the boundary, predecessor hashes or launcher checks fail, preserve the curren
 The manifest records old/new runtime SHA-256 values, the predecessor manifest hash, the source pin and the validation counts.
 `Evidence/FixSuite/` retains predecessor receipts. The successor pin subdirectory contains its own process-check receipts.
 Native acceptance and deployment are unrun. Configured review and GitHub Actions remain separate unavailable evidence.
+Seed verifies the accepted canary host before each cohort and holds a read lock until its worker exits.

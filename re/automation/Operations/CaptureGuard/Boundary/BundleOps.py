@@ -224,25 +224,48 @@ def canary():
 
 def seed():
     assert verify()=='staged','seed requires the staged runtime'
-    accepted=json.loads((STAGE/'CanaryAccepted.json').read_bytes())
-    assert accepted['source_pin']==MANIFEST['candidate_pin'] and Record(accepted['result']['path'])==accepted['result']
     with custody(candidate=True) as (state,snapshot,oracle):
         number=max(int(p.name[3:]) for p in HOME.glob('Run*') if p.is_dir() and p.name[3:].isdigit())+1
         entries=[]
-        oracle.release()
+        first_result=None
         for mode,filename in (('qualification','SeedQualification.json'),('holdout','SeedHoldout.json')):
             current_deployment=json.loads((RUNTIME/'CombinedDeployment.json').read_bytes())
-            canary_host=json.loads(pathlib.Path(accepted['host']['path']).read_bytes())
-            decision=ProjectMemory(memory(),canary_host['desktop_workers'],current_deployment['memory_admission'])
-            write(STAGE/'SeedAdmission'/(stamp()+'-'+mode+'.json'),decision)
-            assert decision['admitted'],'seed host no longer preserves the installed measured reserve'
-            run=HOME/('Run'+str(number).zfill(2));number+=1
-            assert not run.exists(),'seed cohort already exists'
-            command=[sys.executable,'-B',str(SOURCE/'re/automation/InferenceGrid/RunFeatureCatalogue.py'),'--directory',str(run),
-                '--batch-format','solidworks','--catalogue',str(SOURCE/'re/solidworks/PlannerCatalog/Sources/FeaturePlan.json'),
-                '--author-samples','--capture-mode',mode,'--authoring-grid','baseline','--authoring-cases',str(STAGE/filename),
-                '--solidworks-host',accepted['host']['path'],'--native-ready','--workers','2','--reserved-memory-mib','6144','--max-seconds','86400']
-            result=subprocess.run(command,cwd=SOURCE,stdin=subprocess.DEVNULL,capture_output=True,text=True)
+            accepted=json.loads((STAGE/'CanaryAccepted.json').read_bytes())
+            result_path=STAGE/'CanaryResult.json'
+            raw=result_path.read_bytes()
+            result_record=dict(path=str(result_path.absolute()),sha256=hashlib.sha256(raw).hexdigest())
+            evidence=json.loads(raw)
+            host=evidence['host']
+            if accepted != dict(source_pin=MANIFEST['candidate_pin'],result=result_record,host=host) or evidence['source_pin'] != MANIFEST['candidate_pin']:
+                raise ValueError('canary acceptance receipt differs from the staged result')
+            reports=evidence['report']
+            if len(reports)!=12 or evidence['accepted']!=12 or evidence['rejected']!=0 or any('native_rejection' in row for row in reports):
+                raise ValueError('canary result failed acceptance')
+            import win32file
+            if first_result is None:
+                first_result=result_record
+            elif first_result != result_record:
+                raise ValueError('accepted canary result changed between cohorts')
+            locked=win32file.CreateFile(host['path'],win32file.GENERIC_READ,win32file.FILE_SHARE_READ,None,win32file.OPEN_EXISTING,0,None)
+            try:
+                host_bytes=pathlib.Path(host['path']).read_bytes()
+                if hashlib.sha256(host_bytes).hexdigest()!=host['sha256']:
+                    raise ValueError('accepted canary host changed')
+                canary_host=json.loads(host_bytes)
+                decision=ProjectMemory(memory(),canary_host['desktop_workers'],current_deployment['memory_admission'])
+                write(STAGE/'SeedAdmission'/(stamp()+'-'+mode+'.json'),decision)
+                assert decision['admitted'],'seed host no longer preserves the installed measured reserve'
+                run=HOME/('Run'+str(number).zfill(2));number+=1
+                assert not run.exists(),'seed cohort already exists'
+                command=[sys.executable,'-B',str(SOURCE/'re/automation/InferenceGrid/RunFeatureCatalogue.py'),'--directory',str(run),
+                    '--batch-format','solidworks','--catalogue',str(SOURCE/'re/solidworks/PlannerCatalog/Sources/FeaturePlan.json'),
+                    '--author-samples','--capture-mode',mode,'--authoring-grid','baseline','--authoring-cases',str(STAGE/filename),
+                    '--solidworks-host',host['path'],'--native-ready','--workers','2','--reserved-memory-mib','6144','--max-seconds','86400']
+                if not entries:
+                    oracle.release()
+                result=subprocess.run(command,cwd=SOURCE,stdin=subprocess.DEVNULL,capture_output=True,text=True)
+            finally:
+                locked.Close()
             (STAGE/(run.name+'.stdout.log')).write_text(result.stdout)
             (STAGE/(run.name+'.stderr.log')).write_text(result.stderr)
             assert result.returncode==0,'source bound seed cohort did not pass preserve evidence and rollback'
@@ -259,7 +282,7 @@ def seed():
                 assert len(rows)==6 and all('native_rejection' not in row for row in rows),'seed variant regression requires rollback'
             names=('AuthoringPlan.json','AuthoringRun.json','Supervisor.json','Registry.json','SolidWorksHost.json','AuthoringSubmissions.json')
             entries.append(dict(name=run.name,run=str(run),source_root=str(SOURCE),source_pin=MANIFEST['candidate_pin'],
-                historical=True,acceptance_evidence=True,sealed=True,started=True,settled=True,launches=[],generated_host=accepted['host'],
+                historical=True,acceptance_evidence=True,sealed=True,started=True,settled=True,launches=[],generated_host=host,
                 hashes={name:sha256(run/name) for name in names}))
         write(STAGE/'SeedEntries.json',entries)
 
