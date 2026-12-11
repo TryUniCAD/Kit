@@ -11,6 +11,7 @@ from time import monotonic, sleep, time
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
 from CaptureTools.Catalogue.SolidWorks.DesktopRecovery import DesktopGroup, DesktopPhaseFailure, DesktopGroupFailure
 from CaptureTools.Catalogue.SolidWorks.DesktopRetryKind import DesktopRetryKind
+from CaptureTools.Catalogue.SolidWorks.OwnedHang import HungWindows
 from Records import digest, read_record
 from Sessions import write_private
 
@@ -34,7 +35,15 @@ def DesktopOptions(host):
         raise ValueError('experimental catalogue learned commit margin must be 1.10')
     from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import WaitSeconds
     WaitSeconds(host)
+    HungSeconds(host)
     return workers,size,schedule
+
+
+def HungSeconds(host):
+    seconds=host.get('owned_hung_seconds',1200)
+    if type(seconds) is not int or not 30<=seconds<=1800:
+        raise ValueError('owned SOLIDWORKS hang watchdog must be 30..1800 seconds')
+    return seconds
 
 
 def StopCatalogueWorker(worker,capacity):
@@ -60,15 +69,69 @@ class CatalogueDesktop:
         self.launch_lock=Lock()
         self.next_launch=0.0
         self.campaign=token_hex(24)
+        self.hung_seconds=HungSeconds(host)
+        self.hang_lock=Lock()
+        self.hung={}
+        self.hang_spans=[]
+        self.held_for=()
+        self.native_command=[str(self.exe)]
+        self.worker_script=Path(__file__).with_name("RunRetainedSolid.ps1")
+
+    def observe_hang(self,cad,created):
+        windows=HungWindows(cad.pid)
+        now=monotonic()
+        observed=time()
+        with self.hang_lock:
+            previous=self.hung.pop(cad.pid,{})
+            current={}
+            for window in windows:
+                handle=window['handle']
+                span=previous.get(handle)
+                if span is None:
+                    span={'pid':cad.pid,'created':created,'handle':handle,'first':now,'hung_from':observed}
+                    self.hang_spans.append(span)
+                span['last']=observed
+                current[handle]=span
+                window['seconds']=now-span['first']
+            if current:
+                self.hung[cad.pid]=current
+            self.hang_spans=[span for span in self.hang_spans if observed-span['last']<900]
+        if not windows:
+            return None
+        windows.sort(key=lambda window:window['seconds'],reverse=True)
+        return {'pid':cad.pid,'created':created,'seconds':windows[0]['seconds'],'threshold_seconds':self.hung_seconds,
+            'hung_window_count':len(windows),'windows':windows[:8]}
+
+    def release_hang(self,pid):
+        with self.hang_lock:
+            self.hung.pop(pid,None)
+
+    def sibling_hangs(self,pid,since,until):
+        blockers={}
+        with self.hang_lock:
+            for span in self.hang_spans:
+                overlap=min(until,span['last'])-max(since,span['hung_from'])
+                owner=(span['pid'],span['created'])
+                if span['pid']!=pid and overlap>=30 and overlap>blockers.get(owner,{}).get('overlap_seconds',0):
+                    blockers[owner]={'pid':span['pid'],'created':span['created'],'handle':span['handle'],
+                        'hung_from':span['hung_from'],'hung_until':span['last'],'overlap_seconds':overlap}
+        return list(blockers.values())
 
     def launch(self):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
         with self.launch_lock:
+            with self.hang_lock:
+                hung=tuple(sorted(self.hung))
+            if hung!=self.held_for:
+                self.held_for=hung
+                self.capacity.phase_event('hung_owned_launch_hold' if hung else 'hung_owned_launch_release','',pids=list(hung))
+            if hung:
+                return None,1.0
             delay=self.next_launch-monotonic()
             if delay>0:
                 return None,delay
             self.next_launch=monotonic()+1.0
-            return (time(),DesktopProcess([str(self.exe)],self.exe.parent,allow_descendants=True,
+            return (time(),DesktopProcess(self.native_command,self.exe.parent,allow_descendants=True,
                 environment=NativeSolidEnv(self.host),commit_limit_bytes=self.capacity.native_commit_limit())),0
 
     def phase(self,manifest,phase,count):
@@ -85,13 +148,13 @@ class CatalogueDesktop:
         with self.capacity.admit_phase(manifest,phase,self.launch,file_count=count) as (started,cad):
             life.update(pid=cad.pid,started=started,process_commit_limit_bytes=cad.commit_limit_bytes)
             worker=None
+            registration_end=None
             try:
                 created=int(creation_time(cad.handle).split(":",1)[1])
                 life["created"]=created
                 self.capacity.track(cad,"work")
                 shell=Path(environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
-                script=Path(__file__).with_name("RunRetainedSolid.ps1")
-                command=[str(shell),"-NoProfile","-NonInteractive","-STA","-ExecutionPolicy","Bypass","-File",str(script),
+                command=[str(shell),"-NoProfile","-NonInteractive","-STA","-ExecutionPolicy","Bypass","-File",str(self.worker_script),
                     "-CasePath",str(manifest),"-OutputDirectory",str(manifest.parent),"-SessionDirectory",str(folder),
                     "-InteropAssembly",self.host["interop_assembly"],"-ExecutablePath",str(self.exe),
                     "-OwnedPid",str(cad.pid),"-OwnedCreated",str(created),"-Campaign",self.campaign,"-Nonce",nonce,"-Phase",phase]
@@ -101,6 +164,7 @@ class CatalogueDesktop:
                     self.capacity.track(worker,"worker")
                     deadline=monotonic()+self.host.get("phase_seconds",2400)
                     marker=folder/"Attached.json"
+                    next_hang_check=0.0
                     while worker.poll() is None and cad.poll() is None and monotonic()<deadline:
                         resource=self.capacity.resource_failure(cad)
                         if resource is not None:
@@ -112,7 +176,17 @@ class CatalogueDesktop:
                                 raise ValueError("catalogue phase attachment identity differs")
                             life.update(attached=time(),created=attached["created"])
                             self.capacity.attached(cad)
+                        if "attached" in life and monotonic()>=next_hang_check:
+                            next_hang_check=monotonic()+1.0
+                            hang=self.observe_hang(cad,created)
+                            if hang is not None and hang['seconds']>=self.hung_seconds:
+                                life.update(owned_hung=hang,unexpected_native_exit=False,native_exit_code=None,
+                                    worker_exit_code=worker.poll(),timed_out=False)
+                                with self.capacity.condition:
+                                    self.capacity.phase_event('owned_hung_stop',str(manifest),pid=cad.pid,seconds=hang['seconds'])
+                                raise RuntimeError(f"catalogue {phase} owned SOLIDWORKS UI hung; inspect {folder}")
                         sleep(.1)
+                    registration_end=time()
                     resource=self.capacity.resource_failure(cad)
                     if resource is not None:
                         life['resource_stop']=resource
@@ -131,6 +205,8 @@ class CatalogueDesktop:
                     if result["pid"]!=cad.pid or result["nonce"]!=nonce or "attached" not in life or sha256(manifest.read_bytes()).hexdigest()!=pin or result["documents_at_stop"]>count:
                         raise ValueError("catalogue phase response identity differs")
             except Exception as error:
+                if registration_end is None:
+                    registration_end=time()
                 failure=error
                 result=None
                 life["failure"]=str(error)
@@ -156,8 +232,15 @@ class CatalogueDesktop:
                         result=None
                     StopCatalogueWorker(worker,self.capacity)
                 finally:
-                    stop_owned(cad,folder,life,self.capacity,representative=result is not None,
-                        on_unconfirmed=self.capacity.block_launches)
+                    try:
+                        if "attached" not in life and failure is not None:
+                            blockers=self.sibling_hangs(cad.pid,started,registration_end)
+                            if blockers:
+                                life['blocked_by_hung_owned']=blockers
+                        stop_owned(cad,folder,life,self.capacity,representative=result is not None,
+                            on_unconfirmed=self.capacity.block_launches)
+                    finally:
+                        self.release_hang(cad.pid)
             self.capacity.phase_finished(manifest,phase,failure is None and result is not None)
         if failure is not None:
             if isinstance(failure,ValueError):
@@ -168,7 +251,11 @@ class CatalogueDesktop:
             if kind is not None:
                 from CaptureTools.Catalogue.SolidWorks.CatalogueBackoff import record_backoff
                 life['retry_kind']=kind
-                record_backoff(self.capacity,life)
+                if kind=='blocked_by_hung_owned':
+                    life['native_retry_backoff']={'reason':kind,'operation':operation,'delay_seconds':0,
+                        'held_by':'hung_owned_launch_hold'}
+                else:
+                    record_backoff(self.capacity,life)
                 write_private(folder/'Lifetime.json',life)
                 raise DesktopPhaseFailure(folder,life) from failure
             raise RuntimeError(str(failure)) from failure

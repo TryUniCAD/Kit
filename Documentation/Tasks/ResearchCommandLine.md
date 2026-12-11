@@ -1,5 +1,9 @@
 # Run deterministic research with Kit
 
+For typed SOLIDWORKS revolution authoring, see [explicit axis selection](../Changes/Research/Operations/RevolveAxisSelection.md).
+The correction requires native acceptance before an incident can be reported as repaired.
+For capture guard host records, see [the five-to-three fallback policy](../Changes/Research/Operations/CaptureHostFallbackLadder.md).
+
 ## Purpose
 
 Run PR #94's pinned readers, corpus, durable controller, and configured supervisor through the installed `kit` command.
@@ -19,6 +23,10 @@ See [unqualified candidate generation](../Changes/Research/Encoder/Generation/Fu
 Receipt attachment writes a separate bound receipt; the format's measured SDK publication gate remains a separate step.
 
 ## Before you start
+
+SOLIDWORKS written-edit captures require a source pin containing the [lossless numeric JSON correction](../Changes/Research/Capture/WrittenEditRoundTrip.md).
+The correction applies only to future cohorts on that new pin.
+Preserve existing capture configurations, checkpoints and receipts; offline numeric replay does not qualify their native geometry.
 
 Install a CLI revision from its source checkout with `uv tool install .`.
 Use `uv tool install --python 3.14 .` when Fusion research is required.
@@ -80,6 +88,7 @@ The SOLIDWORKS reader supports a resident offline session. The feature inventory
 `kit run solidworks` also shares one reader across its scheduled SOLIDWORKS rescans and native-authoring decode jobs.
 Inspect `SolidworksReaderSession.json` in the run directory for process reuse and shutdown evidence.
 Pause closes the reader, and resume starts a new invocation at the same required source revision.
+An explicit supervisor pool pause or lost active worker stops that claim's reader. The same mailbox owner replaces it before executing another live claim; the lifetime report retains cancelled process identities. See [claim cancellation recovery](../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md).
 See [catalogue reader reuse](../Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md) for its receipt, deadline and coverage boundaries.
 
 ## Decode committed inputs

@@ -31,6 +31,7 @@ from ResourceBudget import ResourceBudget
 from ResourceOccupancy import claim_occupancy
 from Runners import Registry
 from Sessions import Session, read_bounded, write_private
+from LeaseWatch import LeaseWatch
 from SingleClaim import clear_claim_stages
 
 # installed launchers must recognize graceful console cancellation before admitting windows supervisor commands
@@ -857,6 +858,12 @@ class Supervisor:
         if controller_capacity:
             self.capacity.sample_controller(self.adapter, self.running)
         for pool, settings in sorted(self.config["pools"].items()):
+            if pool == 'authoring-solidworks' and self.catalogue_pause_path is not None:
+                from Operations.CaptureGuard.CaptureAdmission import Admission
+
+                if Admission(self.catalogue_pause_path.parent) not in ('unmanaged', 'capture'):
+                    self.capacity.block(pool, 'capture_boundary')
+                    continue
             if pool in paused:
                 self.controller_refusals.discard(pool)
                 self.capacity.block(pool, "paused")
@@ -1065,6 +1072,11 @@ class Supervisor:
         try:
             return self.run_sessions(idle_seconds, max_seconds)
         finally:
+            watch = getattr(self, "lease_watch", None)
+            if watch is not None:
+                watch.close()
+                if watch.error is not None:
+                    self.report("lease_watch_unavailable", None, {"error_type": watch.error})
             if self.capacity is not None:
                 self.capacity.retire()
             try:
@@ -1084,6 +1096,8 @@ class Supervisor:
         if sys.platform == "win32" and KWindowsCliProtocol == 1:
             signal.signal(signal.SIGBREAK, self.shutdown)
         self.acquire()
+        self.lease_watch = LeaseWatch(self.state / "lease-watch.jsonl")
+        self.lease_watch.start()
         self.capacity = CapacitySnapshot(
             self.config, self.registry.configuration_sha256
         )
@@ -1099,6 +1113,7 @@ class Supervisor:
         catalogue_paused = False
         handoffs_started = False
         while True:
+            self.lease_watch.progress()
             now = time.time()
             self.capacity.begin_pass()
             paused = self.pauses()
@@ -1143,8 +1158,10 @@ class Supervisor:
             )
             if self.catalogue_authoring and not catalogue_paused:
                 from InferenceGrid.Authoring.NativePending import HasNativeWork
+                from Operations.CaptureGuard.CaptureAdmission import Admission
 
-                native_pending = native_pending or HasNativeWork(self.adapter.store)
+                capture_admission = Admission(self.catalogue_pause_path.parent) if self.catalogue_pause_path is not None else 'unmanaged'
+                native_pending = native_pending or (capture_admission != 'superseded' and HasNativeWork(self.adapter.store))
             if (
                 (not catalogue_paused and self.fill(paused))
                 or self.running
