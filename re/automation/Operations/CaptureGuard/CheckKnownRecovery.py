@@ -351,8 +351,13 @@ request=write(directory/'NoAdmittedRungReclassification.json',dict(kind='histori
     reason='confirmed owned cleanup without unexpected native exit',previous_sha256=Record(host.receipt)['sha256'],
     drops=[dict(classification='non_exit_startup_observation',lifetime=life_record,schedule=Record(capture/'DesktopSchedule.json'))]))
 host.reclassify(request,free_memory_bytes=1024**3,budget=budget_value())
-assert host.fallback['selected']==policy['serial'] and host.fallback['history'][0]==drop
-assert host.fallback['memory_admission'][-1]['fallback'] is True and not any(row['admitted'] for row in host.fallback['memory_admission'])
-passed.append('NoAdmittedRungRecordsSerialCeiling')
+assert host.fallback['selected']==policy['expanded'] and host.fallback['history'][0]==drop
+assert not any(row['admitted'] for row in host.fallback['memory_admission'])
+host=reload(host)
+assert host.select(free_memory_bytes=1024**3,budget=budget_value())==(None,None)
+assert host.select(free_memory_bytes=9*1024**3,budget=budget_value())[1]==policy['reduced']
+path,selected=host.select(free_memory_bytes=30*1024**3,budget=budget_value())
+assert selected==policy['expanded'] and host.fallback['selected']==policy['expanded']
+passed.append('LowMemoryReclassificationKeepsEvidenceCeiling')
 assert len(passed)==29,passed
 print('passed 29 filesystem recovery scenarios: '+', '.join(passed))

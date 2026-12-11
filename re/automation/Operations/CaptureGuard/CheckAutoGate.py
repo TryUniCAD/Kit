@@ -6,7 +6,8 @@ import sqlite3
 import subprocess
 import sys
 
-from AutoGate import AutoGate, ProcessCreation
+from AutoGate import AutoGate
+from CustodyFiles import ProcessCreation
 from CaptureAdmission import Admission, Publish, Reports, Snapshot
 from VariantAcceptance import VariantAcceptance
 

@@ -1,4 +1,3 @@
-import ctypes
 import hashlib
 import json
 import pathlib
@@ -7,25 +6,8 @@ import sys
 import sqlite3
 
 from CaptureAdmission import Publish, Reports, Snapshot, Token
+from CustodyFiles import ProcessCreation
 from VariantAcceptance import VariantAcceptance
-
-
-def ProcessCreation(pid):
-    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
-    kernel.OpenProcess.restype=ctypes.c_void_p
-    handle=kernel.OpenProcess(0x1000,False,int(pid))
-    if not handle:
-        return None
-    try:
-        code=ctypes.c_ulong()
-        if not kernel.GetExitCodeProcess(ctypes.c_void_p(handle),ctypes.byref(code)) or code.value!=259:
-            return None
-        times=[ctypes.c_ulonglong() for _ in range(4)]
-        if not kernel.GetProcessTimes(ctypes.c_void_p(handle),*[ctypes.byref(value) for value in times]):
-            return None
-        return times[0].value
-    finally:
-        kernel.CloseHandle(ctypes.c_void_p(handle))
 
 
 class AutoGate:
@@ -45,7 +27,7 @@ class AutoGate:
             if state.get('status')!='running':
                 continue
             worker=state.get('worker')
-            if worker is not None and ProcessCreation(worker['pid'])==worker['created']:
+            if worker is not None and worker.get('created') is not None and ProcessCreation(worker['pid'])==worker['created']:
                 continue
             receipt=dict(kind='canary_interrupted',id=identity,source=state.get('source'),output=state.get('output'),worker=worker,
                 variants=state.get('variants',[]),reason='canary worker is not alive with its recorded creation time; its variants stay held')

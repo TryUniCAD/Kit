@@ -6,7 +6,7 @@ import sys
 import time
 
 from CustodyClient import CustodyClient
-from CustodyFiles import publish, read, safe_path
+from CustodyFiles import ProcessCreation, publish, read, safe_path
 from RecoveryCanary import pinned
 
 
@@ -82,7 +82,7 @@ def service(config_path, gate_path, request=None):
                 child = subprocess.Popen(arguments, stdin=subprocess.DEVNULL, stdout=output, stderr=errors,
                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
                 publish(request / ('Child' + str(cycle) + '.json'), dict(identity=client.identity, token=request.name,
-                        pid=child.pid, command=subprocess.list2cmdline(arguments)))
+                        pid=child.pid, created=ProcessCreation(child.pid), command=subprocess.list2cmdline(arguments)))
                 end = time.monotonic() + 60
                 while not (folder / 'Ready.json').exists():
                     client.check(request)

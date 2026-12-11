@@ -86,26 +86,18 @@ def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
         incident |= effective == host.policy['serial']
     decisions = []
     start = next(i for i, name in enumerate(host.rungs) if host.policy[name] == effective)
-    selected = None
     for name in host.rungs[start:]:
         workers = json.loads(ReadRegular(host.policy[name]['path']))['desktop_workers']
         decision = (dict(admitted=False, reason='fresh measured memory and budget are required', workers=workers)
             if budget is None or free_memory_bytes is None else ProjectMemory(free_memory_bytes, workers, budget))
-        decisions.append(dict(decision, host=host.policy[name]))
-        if decision['admitted']:
-            selected = host.policy[name]
-            break
-    if selected is None:
-        selected = host.policy['serial']
-        decisions.append(dict(admitted=False, host=selected, fallback=True,
-            reason='no rung is memory admitted; the serial ceiling is recorded and launch admission re-evaluates fresh memory'))
-    effective = selected
+        decisions.append(dict(decision, host=host.policy[name], informational=True))
     receipt = dict(schema_version=3, kind='historical_host_reclassification', selected=effective,
         previous=host.fallback['selected'], incident_needs_repair=incident, reclassification_receipt=record,
         at=datetime.datetime.now(datetime.timezone.utc).isoformat(), reclassified_drops=validated,
         repair_receipt=record if not incident else None, history=[host.fallback],
         return_to_five='withheld until native recovery evidence exists',
         memory_admission=decisions,
+        ceiling='evidence derived; memory is applied only at each selection and never latches',
         observation_floor=time.time(),
         automatic_promotion='one rung per 12 clean batches through seven subject to measured memory')
     CommitHost(host, receipt)

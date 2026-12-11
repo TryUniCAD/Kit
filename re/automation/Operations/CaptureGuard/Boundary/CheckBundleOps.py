@@ -16,9 +16,21 @@ from CustodyBoundary import BoundaryMutex
 
 GiB = 1024**3
 OLD = {'GuardCombined.py': b'old guard\n', 'ParallelHost.py': b'old parallel host\n', 'MemoryAdmission.py': b'memory admission\n'}
+CANDIDATE = b'''import json, os, pathlib, sys, time
+runtime = pathlib.Path(sys.argv[1])
+end = json.loads((runtime / 'CandidateEnd.json').read_bytes())
+time.sleep(4)
+status = json.loads((runtime / 'Status.json').read_bytes())
+status.update(end, pid=os.getpid())
+(runtime / 'Status.json').write_text(json.dumps(status))
+'''
+RESTORED = b'''import json, os, pathlib, time
+time.sleep(4)
+(pathlib.Path(__file__).parent / 'Restored.json').write_text(json.dumps(dict(pid=os.getpid())))
+'''
 NEW = {'GuardCombined.py': b'import CustodyGuard\n', 'ParallelHost.py': b'new parallel host\n', 'MemoryAdmission.py': b'memory admission\n',
     'HostJournal.py': b'journal\n', 'HostRecovery.py': b'recovery\n', 'HostReclassify.py': b'reclassify\n', 'KnownWer.py': b'wer\n',
-    'WerEvents.ps1': b'events\n', 'PassingSuccessor.py': b'successor\n', 'CustodyLauncher.py': b'launcher\n', 'AutoGate.py': b'gate\n'}
+    'WerEvents.ps1': b'events\n', 'PassingSuccessor.py': b'successor\n', 'CustodyLauncher.py': CANDIDATE, 'AutoGate.py': b'gate\n'}
 ROLLBACK_GUARD = b'import json\nfrom ParallelHost import ParallelHost\nfrom PassingSuccessor import SelectBases\nfrom MemoryAdmission import ProjectMemory\n'
 
 
@@ -43,7 +55,7 @@ def budget():
 
 
 class Fixture:
-    def __init__(self, root, name, *, pending=0):
+    def __init__(self, root, name, *, pending=0, real=False):
         self.home = root / name
         self.runtime = self.home / 'RuntimeGuard'
         self.stage = self.runtime / 'CeilingRecoveryStage' / 'CombinedPin-fixture'
@@ -76,6 +88,10 @@ class Fixture:
         self.fail_creates = 0
         self.reclassify_error = None
         self.mutexes = {}
+        self.real = real
+        (self.runtime / 'RunGuardRestored.py').write_bytes(RESTORED)
+        (self.runtime / 'Status.json').write_text(json.dumps(self.status))
+        shutil.copyfile(here / 'CopyStatus.ps1', self.stage / 'CopyStatus.ps1')
         self.ops = self.load()
 
     def load(self):
@@ -115,6 +131,11 @@ class Fixture:
             path.write_text(json.dumps(receipt))
             return receipt
 
+        real_processes = ops.processes
+        if fixture.real:
+            ops.processes = lambda: [row for row in real_processes() if str(fixture.home).lower() in row['command'].lower()]
+            ops.BoundaryMutex = Mutex
+            return ops
         ops.status_copy = status_copy
         ops.processes = lambda: []
         ops.memory = lambda: fixture.free
@@ -164,6 +185,112 @@ def RealCreate(directory, worktree):
     exit_pid = int(exit_result.Properties_.Item('ProcessId').Value)
     assert exit_code == 0 and exit_pid > 0
     return dict(verified=result, exit_zero=dict(return_value=exit_code, pid=exit_pid, command='cmd.exe /c exit 0', directory=str(worktree)))
+
+
+def until(predicate, seconds=60):
+    end = time.monotonic() + seconds
+    while not predicate():
+        if time.monotonic() > end:
+            raise AssertionError('condition not reached')
+        time.sleep(.2)
+
+
+def RealCandidateFailure(directory, end):
+    fixture = Fixture(directory, 'RealCandidate' + end['status'].capitalize(), real=True)
+    ops = fixture.ops
+    ops.verify_bundle = lambda: None
+    ops.memory = lambda: 64 * GiB
+    reclassified = []
+    ops.reclassify = lambda policy, folder, budget: reclassified.append(folder) or dict(selected='fixture')
+    (fixture.stage / 'CanaryAccepted.json').write_text('{}')
+    (fixture.stage / 'SeedEntries.json').write_text('[]')
+    (fixture.runtime / 'CandidateEnd.json').write_text(json.dumps(end))
+    ops.install()
+    launched = ops.launch()
+    assert launched['return_value'] == 0 and 'CustodyLauncher.py' in launched['command']
+    before = fixture.runtime_bytes()
+    try:
+        ops.rollback()
+    except AssertionError as error:
+        assert 'still owns the boundary' in str(error), error
+    else:
+        raise AssertionError('rollback ignored a live candidate guard process')
+    assert fixture.runtime_bytes() == before
+    until(lambda: not ops.processes())
+    status = json.loads((fixture.runtime / 'Status.json').read_bytes())
+    assert status['status'] == end['status'] and status['reason'] == end['reason']
+    restored = ops.rollback()
+    assert restored['return_value'] == 0 and 'RunGuardRestored.py' in restored['command']
+    fixture.rolled_back()
+    until(lambda: (fixture.runtime / 'Restored.json').exists())
+    dummy = subprocess.Popen([sys.executable, '-B', '-c', 'import time;time.sleep(60)', str(fixture.runtime / 'GuardCombined.py')])
+    try:
+        until(lambda: any(row['pid'] == dummy.pid for row in ops.processes()))
+        try:
+            ops.relaunch()
+        except AssertionError as error:
+            assert 'still owns the boundary' in str(error), error
+        else:
+            raise AssertionError('relaunch ignored a live process naming GuardCombined.py')
+    finally:
+        dummy.terminate()
+        dummy.wait(timeout=30)
+
+
+def RealReclassify(directory):
+    from KnownWer import Record
+    from ParallelHost import ParallelHost
+    fixture = Fixture(directory, 'RealReclassify')
+    hosts = fixture.home / 'Hosts'
+    hosts.mkdir()
+    policy = {}
+    for name, count in (('serial', 1), ('reduced', 3), ('parallel', 5), ('expanded', 7)):
+        (hosts / (name + '.json')).write_text(json.dumps(dict(desktop_workers=count, desktop_group_size=1, desktop_schedule='staggered',
+            desktop_oracle_wait_seconds=1800, verification_mode='fresh_process')))
+        policy[name] = Record(hosts / (name + '.json'))
+    capture = fixture.home / 'Run11/NativeAttempts/job/Capture'
+    (capture / 'first').mkdir(parents=True)
+    (capture / 'DesktopSchedule.json').write_text(json.dumps(dict(status='failed')))
+    (capture / 'first/Lifetime.json').write_text(json.dumps(dict(unexpected_native_exit=False, exit_observed=True, forced_stop=True,
+        native_exit_code=None, failure='owned cleanup', manifest_sha256='0' * 64, phase='startup')))
+    lifetime, schedule = Record(capture / 'first/Lifetime.json'), Record(capture / 'DesktopSchedule.json')
+    drop = dict(schema_version=3, cohort='Run11', selected=policy['reduced'], failed_host=policy['parallel'], incident_needs_repair=False,
+        evidence=dict(lifetime=lifetime['path'], lifetime_sha256=lifetime['sha256'], schedule=schedule['path'], schedule_sha256=schedule['sha256']), history=[])
+    (fixture.runtime / 'ParallelHostFallback.json').write_text(json.dumps(drop, indent=2))
+    previous = digest((fixture.runtime / 'ParallelHostFallback.json').read_bytes())
+    (fixture.stage / 'Reclassification.json').write_text(json.dumps(dict(kind='historical_host_reclassification', owner='fixture',
+        reason='planned owned cleanup', previous_sha256=previous, drops=[dict(classification='non_exit_startup_observation', lifetime=lifetime, schedule=schedule)])))
+    deployment = json.loads((fixture.runtime / 'CombinedDeployment.json').read_bytes())
+    deployment['generated_host_policy'] = policy
+    (fixture.runtime / 'CombinedDeployment.json').write_text(json.dumps(deployment))
+    manifest = json.loads((fixture.stage / 'Manifest.json').read_bytes())
+    manifest['fallback_sha256'] = previous
+    (fixture.stage / 'Manifest.json').write_text(json.dumps(manifest))
+    ops = fixture.load()
+    spec = importlib.util.spec_from_file_location('BundleOpsReal' + uuid.uuid4().hex, fixture.stage / 'BundleOps.py')
+    real = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(real)
+    ops.reclassify = real.reclassify
+    real.memory = lambda: fixture.free
+    ops.memory = real.memory
+    (fixture.stage / 'CanaryAccepted.json').write_text('{}')
+    (fixture.stage / 'SeedEntries.json').write_text('[]')
+    before = fixture.runtime_bytes()
+    fixture.free = 8 * GiB
+    try:
+        ops.install()
+    except AssertionError as error:
+        assert 'even one native worker' in str(error), error
+    else:
+        raise AssertionError('install accepted memory below one worker')
+    assert fixture.runtime_bytes() == before and not (fixture.stage / 'InstalledArchive').exists()
+    fixture.free = 10 * GiB
+    ops.install()
+    host = ParallelHost(policy, fixture.runtime)
+    assert host.fallback['kind'] == 'historical_host_reclassification' and host.fallback['selected'] == policy['expanded']
+    assert host.select(free_memory_bytes=10 * GiB, budget=budget()) == (None, None)
+    assert host.select(free_memory_bytes=64 * GiB, budget=budget())[1] == policy['expanded']
+    assert host.fallback['selected'] == policy['expanded']
 
 
 def LauncherHandoff(directory):
@@ -250,7 +377,6 @@ def Main(directory, worktree):
     assert len(results) == 2 and 'error' in results[0] and results[1]['pid'] == 4242
     assert all('CustodyLauncher.py' in command for command in fixture.creates)
     passed.append('RelaunchAfterInstalledLaunchFailure')
-    fixture.status = dict(fixture.status, status='settled', reason='operator stopped admission')
     fixture.ops.rollback()
     fixture.rolled_back()
     assert (fixture.runtime / 'ParallelHost.py').read_bytes() == NEW['ParallelHost.py']
@@ -271,10 +397,18 @@ def Main(directory, worktree):
 
     fixture = Fixture(directory, 'NoAdmittedRung')
     fixture.free = 2 * GiB
+    before = fixture.runtime_bytes()
+    try:
+        fixture.ops.rollback()
+    except AssertionError as error:
+        assert 'even one native worker' in str(error), error
+    else:
+        raise AssertionError('rollback accepted memory below one worker')
+    assert fixture.runtime_bytes() == before and not list((fixture.stage / 'Rollbacks').glob('*'))
+    fixture.free = 64 * GiB
     fixture.ops.rollback()
     fixture.rolled_back()
-    assert json.loads((fixture.runtime / 'ParallelHostFallback.json').read_bytes())['selected'] == 'serial'
-    passed.append('RollbackWithoutAdmittedRungUsesSerial')
+    passed.append('RollbackRefusesBelowOneWorkerUntouched')
 
     fixture = Fixture(directory, 'MissingSentinel')
     (fixture.runtime / 'Stop.json').unlink()
@@ -327,6 +461,7 @@ def Main(directory, worktree):
         fixture.free = 7 * GiB
         return Completed()
 
+    original_run = subprocess.run
     fixture.ops.subprocess.run = run
     try:
         fixture.ops.seed()
@@ -334,20 +469,26 @@ def Main(directory, worktree):
         assert 'measured reserve' in str(error), error
     else:
         raise AssertionError('second seed cohort ignored fresh memory refusal')
-    fixture.ops.subprocess.run = subprocess.run
+    fixture.ops.subprocess.run = original_run
     decisions = [json.loads(path.read_bytes()) for path in sorted((fixture.stage / 'SeedAdmission').glob('*.json'))]
     assert len(commands) == 1 and [row['admitted'] for row in decisions] == [True, False]
     assert commands[0][commands[0].index('--reserved-memory-mib') + 1] == '6144'
     passed.append('SeedRechecksMemoryPerCohortWithSixGiBReserve')
 
+    for end in (dict(status='failed', reason='candidate startup refused'), dict(status='running', reason='candidate hard killed'),
+            dict(status='settled', reason='no eligible native work remains')):
+        RealCandidateFailure(directory, end)
+        passed.append('RealRollbackAfterCandidate' + end['status'].capitalize())
+    RealReclassify(directory)
+    passed.extend(['RealReclassifyKeepsEvidenceCeilingAtLowMemory', 'PrecheckRefusesBelowOneWorker'])
     LauncherHandoff(directory)
     passed.append('CustodyLauncherWaitsForLauncherHandoff')
     proof = RealCreate(directory, worktree)
     (directory / 'CreateProof.json').write_text(json.dumps(proof, indent=2))
     passed.append('RealWin32ProcessCreateVerifiesPid')
     print(json.dumps(proof))
-    assert len(passed) == 15, passed
-    print('passed 15 bundle deployment scenarios: ' + ', '.join(passed))
+    assert len(passed) == 20, passed
+    print('passed 20 bundle deployment scenarios: ' + ', '.join(passed))
 
 
 if __name__ == '__main__':

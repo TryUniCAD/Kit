@@ -146,4 +146,4 @@ def CheckCanaryInterruption(TmpPath: FilePath) -> None:
         timeout=120,
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
-    assert "passed 4 canary interruption scenarios" in Process.stdout
+    assert "passed 5 canary interruption scenarios" in Process.stdout

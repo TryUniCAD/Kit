@@ -13,11 +13,11 @@ Thin revolution remains disabled. The native regression risk, variant parking an
   It checks the sentinel, the original fallback and the reclassification before any mutation.
   It copies every live file that it will overwrite, including `GuardCombined.py`, to `Rollbacks/<UTC>-<id>/Retained/` first.
   It archives `Stop.json` into the same attempt directory, and installs only a rollback guard whose local imports are present.
-- Reclassification records the serial ceiling instead of raising when no rung is memory admitted. Launch admission re-evaluates fresh memory.
+- Reclassification records the evidence-derived ceiling, up to seven workers, independent of current memory. Memory applies only at each selection, so a brief dip never latches. Install and rollback refuse before any mutation when fresh memory does not admit even one worker.
 - `canary`, `seed`, `install` and `launch` refuse up front while a cohort on a source without cooperative capture admission has pending or queued capture batches. Run15 on `3d6f8f40a` is such a cohort.
 - `seed` records a fresh memory admission receipt before each seed cohort and passes `--reserved-memory-mib 6144`.
-- AutoGate records the canary worker PID and creation time. A running canary whose worker is not alive becomes `interrupted` with a receipt. It holds only its own variant.
-- The custody guard does not expire a working lease while SOLIDWORKS or the published recovery child is alive.
+- AutoGate records the canary worker PID and creation time. A running canary whose worker is not alive, or has no recorded creation time, becomes `interrupted` with a receipt. It holds only its own variant.
+- The custody guard honours `Finish` before any deadline handling. It extends a working lease only while the published recovery child is alive with its recorded PID, creation time and command line; an unowned SOLIDWORKS does not extend it. After one hour of overrun it records `OverrunIncident<cycle>` and keeps admission closed only while that owned child lives.
 
 ## Exact operator procedure
 
@@ -64,6 +64,7 @@ Before installation, run `rollback` directly from any partial state. After a suc
 ```
 
 Rollback requires the measured zero-attempt and zero-native boundary and launcher/oracle custody. It needs the reviewed `Stop.json` or one archived by an earlier attempt.
+It does not require a settled status, so it recovers after a candidate guard that failed, was hard killed with a stale `running` status, or settled for another reason, provided no guard, wrapper, launcher, catalogue supervisor or SLDWORKS process is alive.
 It restores the original source and deployment from `RollbackBase/`, installs the reviewed rollback guard with the tested host modules, reclassifies, and relaunches the old wrapper.
 Re-running it after any interruption repeats the same restoration in a new attempt directory. If only its launch failed, `relaunch --execute` is sufficient.
 If the boundary, predecessor hashes or launcher checks fail, preserve the current owner and stop; never force through custody.

@@ -6,11 +6,11 @@ import hashlib
 import json
 
 from CustodyBoundary import BoundaryMutex, open_attempts
-from CustodyFiles import publish, read, safe_path
+from CustodyFiles import CimFiletime, publish, read, safe_path
 
 
 class CustodyGuard:
-    def __init__(self, folder, home, processes, *, oracle='Local\\KitResearchControllerOracle', launcher=None, commit_root=None):
+    def __init__(self, folder, home, processes, *, oracle='Local\\KitResearchControllerOracle', launcher=None, commit_root=None, max_overrun_seconds=3600):
         if launcher is None:
             from CustodyBoundary import launcher
         if launcher is None or not launcher.held:
@@ -28,6 +28,8 @@ class CustodyGuard:
         self.deadline = 0
         self.phase = None
         self.cycle = 0
+        self.max_overrun = max_overrun_seconds
+        self.overrun_started = None
         publish(self.folder / 'Identity.json', self.identity)
 
     def event(self, name, **details):
@@ -42,6 +44,7 @@ class CustodyGuard:
             self.done.add(self.active.name)
             self.active = None
             self.phase = None
+            self.overrun_started = None
 
     def select(self, state):
         for path in sorted(self.folder.glob('*/Request.json')):
@@ -84,19 +87,26 @@ class CustodyGuard:
             self.select(state)
         if self.active is None:
             return False
-        if time.monotonic() >= self.deadline:
-            if self.phase == 'working' and self.native_alive():
-                state['admission_wait'] = 'cooperative custody working past its lease while its native run is alive'
-                if not (self.active / ('Overrun' + str(self.cycle) + '.json')).exists():
-                    self.event('Overrun' + str(self.cycle), reason='lease deadline reached while the native run is alive')
-                return True
-            self.end('Expired', phase=self.phase)
-            return False
         if (self.active / 'Finish.json').exists():
             message = read(self.active / 'Finish.json')
             if message == dict(identity=self.identity, token=self.active.name):
                 self.end('Released')
                 return False
+        if time.monotonic() >= self.deadline:
+            if self.phase == 'working' and self.child_alive():
+                state['admission_wait'] = 'cooperative custody working past its lease while its owned recovery child is alive'
+                if self.overrun_started is None:
+                    self.overrun_started = time.monotonic()
+                    self.event('Overrun' + str(self.cycle), reason='lease deadline reached while the owned recovery child is alive')
+                incident = self.active / ('OverrunIncident' + str(self.cycle) + '.json')
+                if time.monotonic() - self.overrun_started >= self.max_overrun and not incident.exists():
+                    self.event('OverrunIncident' + str(self.cycle), reason='maximum overrun reached; admission stays closed only while the owned recovery child is alive',
+                               max_overrun_seconds=self.max_overrun)
+                if incident.exists():
+                    state['custody_incident'] = str(incident)
+                return True
+            self.end('Expired', phase=self.phase)
+            return False
         state['admission_wait'] = 'cooperative custody ' + self.phase
         state['custody_token'] = self.active.name
         if self.phase == 'draining':
@@ -155,17 +165,18 @@ class CustodyGuard:
                 publish(result, dict(committed=True, at=time.time()))
         return True
 
-    def native_alive(self):
-        rows = self.processes()
-        if any(name.lower() == 'sldworks.exe' for _, name, _, _ in rows):
-            return True
+    def child_alive(self):
         path = self.active / ('Child' + str(self.cycle) + '.json')
         if not path.exists():
             return False
         child = read(path)
-        if child.get('identity') != self.identity or child.get('token') != self.active.name:
+        if child.get('identity') != self.identity or child.get('token') != self.active.name or type(child.get('created')) is not int:
             return False
-        return any(pid == child['pid'] and command == child['command'] for pid, _, command, _ in rows)
+        for pid, _, command, created in self.processes():
+            filetime = CimFiletime(created)
+            if pid == child['pid'] and command == child['command'] and filetime is not None and abs(filetime - child['created']) < 10000:
+                return True
+        return False
 
     def commit(self, message, state):
         if self.commit_root is None or message['identity'] != self.identity or message['token'] != self.active.name:

@@ -191,6 +191,7 @@ def reclassify(policy, directory, budget):
 
 
 def precheck_reclassification(policy, fallback, budget):
+    assert ProjectMemory(memory(),1,budget)['admitted'],'fresh memory does not admit even one native worker'
     with tempfile.TemporaryDirectory(dir=STAGE) as scratch:
         shutil.copyfile(fallback,pathlib.Path(scratch)/'ParallelHostFallback.json')
         return reclassify(policy,scratch,budget)
@@ -342,7 +343,7 @@ def rollback_base(archive):
 
 def rollback():
     verify_bundle()
-    with custody(candidate=False) as (state,snapshot,oracle):
+    with custody(candidate=False,settled=False) as (state,snapshot,oracle):
         archive=STAGE/'InstalledArchive'
         sentinel=RUNTIME/'Stop.json'
         if sentinel.exists():

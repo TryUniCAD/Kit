@@ -22,7 +22,7 @@ def CheckBundleOps(TmpPath: FilePath) -> None:
         capture_output=True,
         text=True,
         check=False,
-        timeout=120,
+        timeout=300,
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
-    assert "passed 15 bundle deployment scenarios" in Process.stdout
+    assert "passed 20 bundle deployment scenarios" in Process.stdout

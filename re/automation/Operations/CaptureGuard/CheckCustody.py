@@ -1,4 +1,6 @@
+import datetime
 import json
+import os
 import pathlib
 import sqlite3
 import subprocess
@@ -10,6 +12,16 @@ import hashlib
 
 def write(path, value):
     path.write_text(json.dumps(value))
+
+
+def remove(path):
+    for _ in range(100):
+        try:
+            path.unlink()
+            return
+        except PermissionError:
+            time.sleep(.02)
+    path.unlink()
 
 
 def wait(path):
@@ -31,7 +43,7 @@ def fixture(folder):
                         lambda: ([(1, 'sldworks.exe', '', '')] if (folder / 'Native.json').exists() else [])
                         + ([tuple(json.loads((folder / 'ChildProcess.json').read_bytes()))] if (folder / 'ChildProcess.json').exists() else []),
                         oracle='Local\\KitCustodyTest' + folder.name, launcher=launcher,
-                        commit_root=folder / 'Runtime')
+                        commit_root=folder / 'Runtime', max_overrun_seconds=1)
     write(folder / 'Ready.json', dict(identity=gate.identity))
     hook = RecoveryHook(folder / 'RecoveryService.json', gate)
     while not (folder / 'Exit.json').exists():
@@ -132,25 +144,48 @@ def check(folder):
             pass
         else:
             raise AssertionError('expired client retained custody')
-        from CustodyFiles import publish
-        for name, alive in (('Native', folder / 'Native.json'), ('Child', folder / 'ChildProcess.json')):
-            overrun = client.request(owner='process-check', after='Run12', before='Run13', lease_seconds=.3, wait_seconds=5)
-            wait(overrun / 'Held.json')
-            client.begin(overrun)
-            wait(overrun / 'Working0.json')
-            if name == 'Native':
-                write(alive, {})
-            else:
-                command = 'python.exe -B RecoveryCanary.py Packet.json'
-                publish(overrun / 'Child0.json', dict(identity=client.identity, token=overrun.name, pid=4242, command=command))
-                write(alive, [4242, 'python.exe', command, ''])
-            wait(overrun / 'Overrun0.json')
-            before = (folder / 'Launches.jsonl').read_bytes()
-            time.sleep(.5)
-            assert not (overrun / 'Expired.json').exists(), name + ' lease expired while its native run was alive'
-            assert (folder / 'Launches.jsonl').read_bytes() == before, name + ' admission resumed while its native run was alive'
-            alive.unlink()
-            wait(overrun / 'Expired.json')
+        from CustodyFiles import ProcessCreation, publish
+        command = 'python.exe -B RecoveryCanary.py Packet.json'
+        created = ProcessCreation(os.getpid())
+        cim = (datetime.datetime(1601, 1, 1) + datetime.timedelta(microseconds=created // 10)).strftime('%Y%m%d%H%M%S.%f') + '+000'
+        owned_child = folder / 'ChildProcess.json'
+
+        def working(identity_created):
+            request = client.request(owner='process-check', after='Run12', before='Run13', lease_seconds=.3, wait_seconds=5)
+            wait(request / 'Held.json')
+            client.begin(request)
+            wait(request / 'Working0.json')
+            if identity_created is not None:
+                publish(request / 'Child0.json', dict(identity=client.identity, token=request.name, pid=os.getpid(), created=identity_created, command=command))
+            return request
+
+        unowned = working(None)
+        write(folder / 'Native.json', {})
+        wait(unowned / 'Expired.json')
+        assert not (unowned / 'Overrun0.json').exists(), 'unowned SOLIDWORKS extended a lease'
+        remove(folder / 'Native.json')
+        reused = working(created + 10**7)
+        write(owned_child, [os.getpid(), 'python.exe', command, cim])
+        wait(reused / 'Expired.json')
+        assert not (reused / 'Overrun0.json').exists(), 'a different process creation time extended a lease'
+        owned = working(created)
+        wait(owned / 'Overrun0.json')
+        before = (folder / 'Launches.jsonl').read_bytes()
+        time.sleep(.5)
+        assert not (owned / 'Expired.json').exists(), 'lease expired while its owned child was alive'
+        assert (folder / 'Launches.jsonl').read_bytes() == before, 'admission resumed while its owned child was alive'
+        wait(owned / 'OverrunIncident0.json')
+        time.sleep(.2)
+        assert not (owned / 'Expired.json').exists() and (folder / 'Launches.jsonl').read_bytes() == before, 'maximum overrun released an owned child'
+        remove(owned_child)
+        wait(owned / 'Expired.json')
+        finished = working(created)
+        write(owned_child, [os.getpid(), 'python.exe', command, cim])
+        wait(finished / 'Overrun0.json')
+        client.finish(finished)
+        wait(finished / 'Released.json')
+        assert not (finished / 'Expired.json').exists(), 'finish during overrun was recorded as expiry'
+        remove(owned_child)
         bad = client.request(owner='process-check', after='Run12', before='Run13', lease_seconds=-1, wait_seconds=5)
         wait(bad / 'Rejected.json')
         stale = client.request(owner='process-check', after='Run10', before='Run13', lease_seconds=1, wait_seconds=5)

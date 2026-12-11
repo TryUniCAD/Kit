@@ -5,7 +5,8 @@ import sqlite3
 import subprocess
 import sys
 
-from AutoGate import AutoGate, ProcessCreation
+from AutoGate import AutoGate
+from CustodyFiles import ProcessCreation
 from CaptureAdmission import Admission
 
 PIN = 'c' * 40
@@ -36,7 +37,8 @@ def Main(directory):
     dead.wait()
     states = {
         'dead-worker': dict(status='running', source=PIN, output=str(directory / 'DeadOutput'), variants=['thin'], worker=dict(pid=dead.pid, created=1)),
-        'before-worker': dict(status='running', source=PIN, output=str(directory / 'BeforeOutput'), variants=['thin'])}
+        'before-worker': dict(status='running', source=PIN, output=str(directory / 'BeforeOutput'), variants=['thin']),
+        'unknown-creation': dict(status='running', source=PIN, output=str(directory / 'UnknownOutput'), variants=['thin'], worker=dict(pid=os.getpid(), created=None))}
     guard = directory / 'Guard'
     guard.mkdir()
     (guard / 'VariantAcceptance.json').write_text(json.dumps(Record(states)))
@@ -48,8 +50,9 @@ def Main(directory):
         assert receipt['kind'] == 'canary_interrupted' and receipt['id'] == identity
     saved = json.loads((guard / 'VariantAcceptance.json').read_bytes())
     assert all(row['status'] == 'interrupted' for row in saved['canary_states'].values())
-    assert len(list((guard / 'CanaryInterruptions').glob('*.json'))) == 2
+    assert len(list((guard / 'CanaryInterruptions').glob('*.json'))) == 3
     passed.append('DeadAndUnstartedWorkersBecomeInterrupted')
+    passed.append('MissingCreationTimeIsNotAlive')
     assert not gate.eligible('thin', PIN) and gate.eligible('passing', PIN)
     entry = Cohort(directory / 'Cohort')
     assert gate.boundary([entry], False) is False
@@ -57,7 +60,7 @@ def Main(directory):
     assert json.loads((pathlib.Path(entry['run']) / 'CaptureAdmission.json').read_bytes())['held_jobs'] == {}
     passed.append('InterruptedCanaryHoldsOnlyItsVariant')
     AutoGate(guard, dict(native_canaries=[]))
-    assert len(list((guard / 'CanaryInterruptions').glob('*.json'))) == 2
+    assert len(list((guard / 'CanaryInterruptions').glob('*.json'))) == 3
     passed.append('InterruptionReceiptIsWrittenOnce')
     live = directory / 'Live'
     live.mkdir()
@@ -69,8 +72,8 @@ def Main(directory):
     gate.boundary([entry], False)
     assert Admission(entry['run']) == 'verification'
     passed.append('LiveCanaryWorkerStillHoldsBoundary')
-    assert len(passed) == 4, passed
-    print('passed 4 canary interruption scenarios: ' + ', '.join(passed))
+    assert len(passed) == 5, passed
+    print('passed 5 canary interruption scenarios: ' + ', '.join(passed))
 
 
 if __name__ == '__main__':
