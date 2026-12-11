@@ -82,6 +82,24 @@ def prepare(fixture):
     return host
 
 
+def native_row(case):
+    import hashlib
+    data=canonical(case).encode()
+    return dict(case=case,verification_mode='fresh_process',archives=[dict(path='fixture.SLDPRT',size_bytes=len(data),sha256=hashlib.sha256(data).hexdigest())],
+                desktop_checkpoint=dict(sha256=digest(case),reused=False))
+
+
+def fixture_native(*args):
+    from unittest.mock import patch
+    from SeedNativeEvidence import verify_native
+    class Checkpoints:
+        def __init__(self,*args,**kwargs): pass
+        def load(self,cases):
+            self.reports={digest(case):native_row(case) for case in cases}
+    with patch('SeedNativeEvidence.CatalogueCheckpoints',Checkpoints):
+        verify_native(*args)
+
+
 def worker(run,mode,host,pin,scenario):
     from CheckBundleOps import ledger
     ledger(run)
@@ -103,13 +121,31 @@ def worker(run,mode,host,pin,scenario):
     if scenario=='duplicate':batch[-1]=batch[0]
     if scenario=='substituted':batch[-1]=dict(batch[-1],case=batch[0]['case'])
     case_pin=obj(dict(schema_version=1,samples=batch))
-    rows=[dict(case=x['case'],verification_mode='fresh_process') for x in batch]
-    proofs={x['sample']:dict(rows[i],native_verified=scenario!='unaccepted',bundle_artifact='bundle.'+str(i)) for i,x in enumerate(batch)}
-    artifacts={'report':dict(sha256=obj(dict(cases=rows))),**{'bundle.'+str(i):dict(sha256=obj({})) for i in range(len(batch))}}
-    records=dict(cases=proofs,application='solidworks',source_pins=[dict(path='fixture')])
+    import io,zipfile,hashlib
+    definition=dict(tool_version=pin,rule_version='fixture',options=dict(cases_sha256=case_pin))
+    execution=dict(tool_version=pin,rule_version='fixture',definition_sha256=digest(definition),input_sha256=dict(cases=case_pin))
+    rows=[native_row(x['case']) for x in batch]
+    artifacts={'report':dict(sha256=obj(dict(cases=rows)))}
+    proofs,bundles={},{}
+    for index,(sample,row) in enumerate(zip(batch,rows)):
+        role=f'bundle.{index}'
+        archive=row['archives'][0]
+        manifest={archive['path']:{k:archive[k] for k in ('sha256','size_bytes')}}
+        bundles[role]=manifest
+        proofs[sample['sample']]=dict(case=sample['case'],native_verified=scenario!='unaccepted',verification_mode='fresh_process',bundle_artifact=role,archives=manifest)
+        buf=io.BytesIO()
+        with zipfile.ZipFile(buf,'w') as bundle:
+            bundle.writestr(archive['path'],canonical(sample['case']).encode())
+        data=buf.getvalue()
+        key=hashlib.sha256(data).hexdigest()
+        path=run/'Store/objects'/key[:2]/key
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(data)
+        artifacts[role]=dict(sha256=key,size_bytes=len(data))
+    records=dict(cases=proofs,application='solidworks',source_pins=[dict(path='fixture')],execution=execution,bundles=bundles)
     result=obj(dict(output_artifacts=artifacts,result=dict(outcome='completed',artifacts=artifacts,records=records)))
     with sqlite3.connect(run/'Store/ledger.sqlite3') as db:
-        db.execute('insert into jobs values (?,?,?,?,?)',('catalogue-capture-batch:'+digest([inputs,case_pin]),'fixture' if scenario=='fixture' else 'capture.catalogue.solidworks.batch','completed',result,json.dumps(dict(tool_version=pin,options=dict(cases_sha256=case_pin)))))
+        db.execute('insert into jobs values (?,?,?,?,?)',('catalogue-capture-batch:'+digest([inputs,case_pin]),'fixture' if scenario=='fixture' else 'capture.catalogue.solidworks.batch','completed',result,json.dumps(definition)))
     db.close()
 
 
@@ -172,9 +208,21 @@ def exercise(directory):
         else: raise AssertionError('install accepted altered report')
         assert fixture.runtime_bytes()==before and not (fixture.stage/'InstalledArchive').exists()
         blob.write_bytes(original)
+        for entry in entries:
+            from PassingSuccessor import ReadObject
+            run=pathlib.Path(entry['run'])
+            key=ReadObject(run,entry['captures'][0]['result'])['output_artifacts']['bundle.5']['sha256']
+            bundle=run/'Store/objects'/key[:2]/key
+            saved=bundle.read_bytes()
+            bundle.write_bytes(b'changed after seed')
+            try: ops.install()
+            except ValueError: pass
+            else: raise AssertionError('install accepted changed native bundle')
+            assert fixture.runtime_bytes()==before and not (fixture.stage/'InstalledArchive').exists()
+            bundle.write_bytes(saved)
         ops.install()
         assert ops.verify_runtime()=='installed'
-        print('valid seed and install passed; seven invalid installs refused before archive or runtime mutation')
+        print('valid seed and install passed; nine invalid installs refused before archive or runtime mutation')
 
 
 if __name__=='__main__':

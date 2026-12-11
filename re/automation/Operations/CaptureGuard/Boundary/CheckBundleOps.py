@@ -100,6 +100,9 @@ class Fixture:
         spec = importlib.util.spec_from_file_location('BundleOps' + uuid.uuid4().hex, self.stage / 'BundleOps.py')
         ops = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(ops)
+        ops.ReadSolidPins=lambda pin,source: [dict(path="fixture")]
+        from CheckSeedCoverage import fixture_native
+        ops.verify_native=fixture_native
         fixture = self
         suffix = uuid.uuid4().hex
 

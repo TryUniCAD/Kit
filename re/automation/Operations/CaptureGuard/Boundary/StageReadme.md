@@ -83,3 +83,5 @@ Native acceptance and deployment are unrun. Configured review and GitHub Actions
 Seed verifies the accepted canary host before each cohort and holds a read lock until its worker exits.
 
 Seed checks each cohort against its six staged cases and completed, source-bound native capture reports. Install repeats those checks under custody and compares both entries with their sealed files before creating the archive.
+
+Seed and install require readable native checkpoints and content-addressed bundles for every case. Both commands replay the original native measurements and verify the bundle members offline. Preserve the seed runs and their original paths through installation.

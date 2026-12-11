@@ -17,6 +17,8 @@ HOME = RUNTIME.parent
 MANIFEST = json.loads((STAGE/'Manifest.json').read_bytes())
 SOURCE = STAGE/'Source'
 sys.path[:0] = [str(SOURCE/'re/automation/Operations/CaptureGuard'),str(SOURCE/'re/automation'),str(SOURCE/'src')]
+from InferenceGrid.Authoring.SolidSources import ReadSolidPins
+from SeedNativeEvidence import verify_native
 from CaptureAdmission import Snapshot
 from CustodyBoundary import BoundaryMutex, open_attempts
 from ParallelHost import ParallelHost
@@ -290,6 +292,7 @@ def seed_entry(run,mode,filename,host,receipt):
     cases={key:{k:v for k,v in row['case'].items() if k!='id'} for key,row in expected.items()}
     captured={}
     evidence=[]
+    source_pins=ReadSolidPins(pin,SOURCE)
     for job,result_pin,raw in CompletedRows(run):
         definition=json.loads(raw)
         case_pin=definition['options']['cases_sha256']
@@ -299,13 +302,14 @@ def seed_entry(run,mode,filename,host,receipt):
         result=ReadObject(run,result_pin)
         records=result['result']['records']
         if (result['result']['outcome']!='completed' or records['application']!='solidworks' or
-            not records['source_pins'] or result['result']['artifacts']!=result['output_artifacts'] or
+            records['source_pins']!=source_pins or result['result']['artifacts']!=result['output_artifacts'] or
             set(records['cases'])!={item['sample'] for item in batch}):
             raise ValueError('seed lacks accepted native result records')
         report_pin=result['output_artifacts']['report']['sha256']
         rows=ReadObject(run,report_pin)['cases']
         if not batch or len(batch)!=len(rows):
             raise ValueError('seed capture report differs from job inputs')
+        verify_native(run,SOURCE,configured,source_pins,definition,batch,rows,result)
         for sample,row in zip(batch,rows,strict=True):
             key=sample['sample']
             proof=records['cases'][key]
