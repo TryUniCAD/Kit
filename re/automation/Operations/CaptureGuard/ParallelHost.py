@@ -6,6 +6,7 @@ from HostRecovery import ObserveHost, RepairHost
 from HostReclassify import ReclassifyHost
 
 from MemoryAdmission import ProjectMemory
+from HostJournal import Archive
 
 
 def ReadHost(record):
@@ -17,6 +18,17 @@ def ReadHost(record):
     if host.get('verification_mode') != 'fresh_process':
         raise ValueError('generated cohort host must retain fresh_process')
     return path, host
+
+
+def RoutineHost(directory, selected):
+    _, host = ReadHost(selected)
+    routine = {key: value for key, value in host.items() if key not in {'desktop_workers', 'desktop_schedule', 'desktop_group_size',
+                                                               'desktop_oracle_wait_seconds', 'desktop_learned_commit_margin'}}
+    routine['verification_mode'] = 'document_reopen'
+    routine['routine_owner'] = 'batch'
+    raw = json.dumps(routine, sort_keys=True, indent=2, allow_nan=False).encode()
+    path = Archive(pathlib.Path(directory) / 'RoutineHosts', raw)
+    return path, {'path': str(path), 'sha256': hashlib.sha256(raw).hexdigest()}
 
 
 class ParallelHost:
