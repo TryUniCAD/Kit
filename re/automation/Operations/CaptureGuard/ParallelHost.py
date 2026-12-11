@@ -4,6 +4,9 @@ import json
 import pathlib
 import math
 
+from HostRecovery import ObserveHost, RepairHost
+from HostReclassify import ReclassifyHost
+
 from MemoryAdmission import ProjectMemory
 
 
@@ -61,8 +64,10 @@ def FailureEvidence(run, observation_floor=None):
 
 
 class ParallelHost:
-    def __init__(self, policy, directory):
+    def __init__(self, policy, directory, *, wer_roots=None, event_files=None):
         self.policy = policy
+        self.wer_roots = wer_roots
+        self.event_files = event_files
         self.receipt = pathlib.Path(directory) / 'ParallelHostFallback.json'
         self.fallback = json.loads(self.receipt.read_bytes()) if self.receipt.exists() else None
         if self.fallback is not None and self.fallback.get('kind') == 'measured_recovery':
@@ -95,35 +100,13 @@ class ParallelHost:
             raise ValueError('fallback receipt belongs to a different host policy')
 
     def observe(self, entries):
-        current = self.policy[self.rungs[0]] if self.fallback is None else self.fallback['selected']
-        if current == self.policy['serial']:
-            return
-        for entry in entries:
-            actual = entry.get('generated_host')
-            matching = next((name for name in self.rungs if self.policy[name] == actual), None)
-            if matching is None or self.rungs.index(matching) < next(index for index, name in enumerate(self.rungs) if self.policy[name] == current):
-                continue
-            evidence = FailureEvidence(entry['run'], None if self.fallback is None else self.fallback.get('observation_floor'))
-            if evidence is None:
-                continue
-            index = min(self.rungs.index(matching) + 1, len(self.rungs) - 1)
-            selected = self.policy[self.rungs[index]]
-            receipt = dict(schema_version=3, cohort=entry['name'], at=datetime.datetime.now(datetime.timezone.utc).isoformat(), previous=current, failed_host=actual, selected=selected, evidence=evidence, incident_needs_repair=selected == self.policy['serial'], return_to_five='withheld until native recovery evidence exists', automatic_promotion='withheld until measured native recovery evidence exists', history=[] if self.fallback is None else [self.fallback])
-            if self.fallback is not None and 'observation_floor' in self.fallback:
-                receipt['observation_floor'] = self.fallback['observation_floor']
-            if self.receipt.exists():
-                archive = self.receipt.with_name('ParallelHostFallback.' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.json')
-                with archive.open('x') as output:
-                    json.dump(self.fallback, output, indent=2)
-            temporary = self.receipt.with_name('ParallelHostFallback.next.json')
-            with temporary.open('x') as output:
-                json.dump(receipt, output, indent=2)
-                output.flush()
-                import os
-                os.fsync(output.fileno())
-            temporary.replace(self.receipt)
-            self.fallback = receipt
-            return
+        return ObserveHost(self, entries)
+
+    def repair(self, record):
+        return RepairHost(self, record)
+
+    def reclassify(self, record):
+        return ReclassifyHost(self, record)
 
     def select(self, *, free_memory_bytes=None, budget=None):
         record = self.policy[self.rungs[0]] if self.fallback is None else self.fallback['selected']

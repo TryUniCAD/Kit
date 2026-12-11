@@ -1994,3 +1994,20 @@ Exit: content-addressed completed-store process checks, unchanged memory/custody
 Three local shared-suite process cases passed. Live selection across the guard's source-pinned cohorts found P02 45/45 accepted and thin revolve 0/24.
 The persisted global Run11 startup-failure ceiling explains Run12's three workers; memory alone admitted five.
 No capture, guard, sealed cohort, pinned checkout, ledger or native process was modified. Live deployment, higher-rung recovery, successor acceptance and conversion qualification remain unproven.
+### A08-KnownSignatureRecovery
+
+Owner: implementation worker with programme coordination. Project 1 item `PVTI_lADOFJcHKs4BtfoKzhQZjP8` is verified In Progress.
+Scope: exact WER-bound startup retries, historical reclassification and bounded serial-to-three recovery.
+Dependencies: #573/#577 host ladder, copied incident evidence, reviewed installation boundary.
+Delivery: separate main-target PR on `codex/known-signature-recovery-20261210`; no live changes.
+Exit: process and copied-state evidence, current-head configured review, then separate deployment and native acceptance.
+See [the change record](../../Changes/Research/Supervisor/Runtime/KnownStartupRecovery.md).
+
+### A08-CombinedCandidate
+
+Owner: implementation worker with programme coordination. Project 1 item `PVTI_lADOFJcHKs4BtfoKzhQZjRo` is verified In Progress.
+Scope: local integration of main, #575 through #581 and the startup recovery delivery, with an unarmed deployment bundle.
+Dependencies: exact dependency heads, local full relevant suites, reviewed custody boundary and retained rollback bytes.
+Delivery: local integration branch only; no GitHub merge or main push.
+Exit: exact candidate pin, pass and fail counts, conflict dispositions and private bundle manifest.
+Native thin-revolve and written-edit recapture remain unproven until an authorized canary runs.
