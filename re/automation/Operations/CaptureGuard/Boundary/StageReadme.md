@@ -4,6 +4,10 @@ This bundle is staged only. The builder did not stop, install, arm or launch any
 Candidate pin: `{pin}`. It is the reviewed predecessor `{predecessor}` plus the exempt-retry probation correction and the deployment fixes below.
 Thin revolution remains disabled. The native regression risk, variant parking and recovery rules of the predecessor bundle are unchanged.
 
+## Bounded routine gate
+
+After the fresh canary, use `BundleOps.py routine --execute` only at a separately reserved native boundary. It prepares and resumes one routine case and retains the published capture and decoder results. Check the receipt with `BundleOps.py check-routine`. Installation requires that proof and both fresh seeds. Preserve failed attempt evidence for review. Staging runs preparation checks only.
+
 ## Changes from the predecessor bundle
 
 - `launch` and `relaunch` call `Win32_Process.Create` through an `InParameters` instance and `ExecMethod_`. They read `ReturnValue` and `ProcessId` by name, then verify the new PID's creation time and exact command line through WMI.

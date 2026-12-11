@@ -20,6 +20,20 @@ def ReadHost(record):
     return path, host
 
 
+def PrepareCommand(root, run, mode, case_file, selected_host):
+    import sys
+    return [sys.executable,'-B',str(root/'re/automation/InferenceGrid/RunFeatureCatalogue.py'),'--directory',str(run),
+            '--batch-format','solidworks','--catalogue',str(root/'re/solidworks/PlannerCatalog/Sources/FeaturePlan.json'),
+            '--author-samples','--capture-mode',mode,'--authoring-grid','baseline','--authoring-cases',str(case_file),
+            '--solidworks-host',str(selected_host),'--workers','2','--reserved-memory-mib','5120','--max-seconds','1']
+
+
+def ResumeCommand(root, run, seconds=86400):
+    import sys
+    return [sys.executable,'-B',str(root/'re/automation/InferenceGrid/RunFeatureCatalogue.py'),'--directory',str(run),
+            '--batch-format','solidworks','--resume','--native-ready','--max-seconds',str(seconds)]
+
+
 def RoutineHost(directory, selected):
     _, host = ReadHost(selected)
     routine = {key: value for key, value in host.items() if key not in {'desktop_workers', 'desktop_schedule', 'desktop_group_size',

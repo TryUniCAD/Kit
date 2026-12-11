@@ -41,7 +41,15 @@ def PatchAutoGuard(raw, expected_sha256):
     for before,after in changes:
         if source.count(before)!=1:raise ValueError('combined variant patch anchor absent or ambiguous: '+before[:80])
         source=source.replace(before,after)
+    source=source.replace('from ParallelHost import ParallelHost, RoutineHost\n',
+                          'from ParallelHost import ParallelHost, RoutineHost, PrepareCommand, ResumeCommand\n')
     lines=source.splitlines(keepends=True)
+    for marker, replacement in (("'--authoring-cases'", 'PrepareCommand(root,run,mode,case_file,selected_host)'),
+                                ("'--resume'", 'ResumeCommand(entry_root,run)')):
+        indices=[i for i,line in enumerate(lines) if line.startswith('    command=[sys.executable,') and marker in line]
+        if len(indices)!=1:
+            raise ValueError('guard cohort command missing or ambiguous: '+marker)
+        lines[indices[0]]='    command='+replacement+'\n'
     matches=[i for i,line in enumerate(lines) if line.startswith('        host_policy.observe(entries,')]
     if len(matches)!=1:raise ValueError('combined variant patch requires the unique loop observation')
     insertion=matches[0]+1

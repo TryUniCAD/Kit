@@ -60,6 +60,9 @@ def OwnSolidRoutine(Directory, SourceRoot, HostPath, Revision):
                     raise OracleWaitEnd("routine capture deferred because the oracle is occupied")
                 if status != 0:
                     raise RuntimeError(f"routine owner cleanup failed; inspect {Queue}")
+                ready = read_record(Queue / "ready.json")
+                write_private(Queue / "OwnerExit.json", dict(revision=Revision, pid=ready["pid"],
+                                                            created=ready["created"], exit_code=status))
             finally:
                 Owner.close()
 

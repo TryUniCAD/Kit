@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 import pathlib
@@ -9,10 +10,10 @@ from ParallelHost import RoutineHost
 from VariantAcceptance import VariantAcceptance
 
 
-def check():
+def check(directory):
     root = pathlib.Path(__file__).resolve().parents[4]
-    with tempfile.TemporaryDirectory() as temporary:
-        directory = pathlib.Path(temporary).resolve()
+    if directory:
+        directory = directory.resolve()
         source = directory / "Fresh.json"
         source.write_text(json.dumps(dict(
             verification_mode="fresh_process", executable=sys.executable,
@@ -30,11 +31,22 @@ def check():
         command = [sys.executable, "-B", str(root / "re/automation/InferenceGrid/RunFeatureCatalogue.py"),
                    "--batch-format", "solidworks", "--catalogue", str(root / "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"),
                    "--author-samples", "--capture-mode", "discovery", "--prepare-only"]
+        evidence = {}
         for name, path in (("Routine", host), ("Fresh", source)):
             run = directory / name
-            subprocess.run([*command, "--directory", str(run), "--solidworks-host", str(path)], cwd=root, check=True,
-                           stdout=subprocess.DEVNULL)
-            plan = json.loads((run / "AuthoringPlan.json").read_bytes())
+            argv = [*command, "--directory", str(run), "--solidworks-host", str(path)]
+            result = subprocess.run(argv, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            output = directory / (name + ".log")
+            output.write_bytes(result.stdout)
+            plan_path = run / "AuthoringPlan.json"
+            evidence[name] = dict(command=argv, exit_code=result.returncode, host=str(path),
+                                  host_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                                  stdout=str(output), stdout_sha256=hashlib.sha256(result.stdout).hexdigest(),
+                                  plan=str(plan_path), plan_sha256=hashlib.sha256(plan_path.read_bytes()).hexdigest()
+                                  if plan_path.is_file() else None)
+            (directory / "PreparationManifest.json").write_text(json.dumps(evidence, indent=2))
+            result.check_returncode()
+            plan = json.loads(plan_path.read_bytes())
             if name == "Routine":
                 assert plan["solidworks_verification_mode"] == "document_reopen" and plan["solidworks_batch_size"] == 1
             else:
@@ -48,4 +60,12 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=pathlib.Path)
+    output = parser.parse_args().output
+    if output is None:
+        with tempfile.TemporaryDirectory() as temporary:
+            check(pathlib.Path(temporary))
+    else:
+        output.mkdir(parents=True, exist_ok=False)
+        check(output)

@@ -78,6 +78,22 @@ if fix_evidence.exists():
 fix_evidence.mkdir()
 for path in evidence_logs:
     shutil.copyfile(path, fix_evidence / path.name)
+preparation = stage / 'Evidence' / ('RoutinePreparation-' + pin)
+preparation.mkdir()
+with tempfile.TemporaryDirectory(dir=stage) as scratch:
+    generated = pathlib.Path(scratch) / 'Plans'
+    subprocess.run([sys.executable,'-B',str(modules/'CheckRoutineCohort.py'),'--output',str(generated)],cwd=source,check=True)
+    metadata = json.loads((generated/'PreparationManifest.json').read_bytes())
+    for name,row in metadata.items():
+        for key in ('plan','host','stdout'):
+            original = pathlib.Path(row[key])
+            target = preparation / (name + '-' + original.name)
+            shutil.copyfile(original,target)
+            if Record(target)['sha256'] != row[key+'_sha256']:
+                raise ValueError('preparation evidence changed: ' + key)
+            row[key] = target.relative_to(stage).as_posix()
+    (preparation/'PreparationManifest.json').write_text(json.dumps(metadata,indent=2))
+validation['routine_preparation_manifest'] = Record(preparation/'PreparationManifest.json')
 rollback_modules = ('ParallelHost.py', 'HostJournal.py', 'HostRecovery.py', 'HostReclassify.py', 'KnownWer.py', 'MemoryAdmission.py', 'WerEvents.ps1', 'PassingSuccessor.py')
 for node in ast.walk(ast.parse(rollback)):
     for module in ([alias.name for alias in node.names] if isinstance(node, ast.Import) else [node.module] if isinstance(node, ast.ImportFrom) and node.module else []):

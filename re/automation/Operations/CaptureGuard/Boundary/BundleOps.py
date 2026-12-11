@@ -384,11 +384,79 @@ def seed():
         write(STAGE/'SeedEntries.json',entries)
 
 
+def routine_commands(fresh):
+    from ParallelHost import PrepareCommand, ResumeCommand, RoutineHost
+    directory=STAGE/'RoutineProof'
+    run=directory/'Run'
+    host,_=RoutineHost(directory,fresh)
+    return [('prepare',PrepareCommand(SOURCE,run,'qualification',directory/'Cases.json',host)),
+            ('resume',ResumeCommand(SOURCE,run,3600))]
+
+
+def routine_record(fresh):
+    from RoutineProof import evidence, read, require
+    directory=STAGE/'RoutineProof'
+    result=evidence(STAGE,SOURCE,MANIFEST['candidate_pin'],fresh)
+    processes=[]
+    for name,command in routine_commands(fresh):
+        item=read(directory/(name+'.json'))
+        expected=dict(command=command,exit_code=item['exit_code'],stdout=Record(directory/(name+'.stdout')),
+                      stderr=Record(directory/(name+'.stderr')))
+        require(item==expected and item['exit_code'] in ((0,1,2) if name=='prepare' else (0,2)),
+                'routine process evidence differs')
+        if name=='resume':
+            outcome=read(directory/(name+'.stdout'))
+            require(outcome['status'] in ('completed','coverage_incomplete'), 'routine resume failed')
+        processes.append(item)
+    return dict(result,processes=processes)
+
+
+def accepted_routine():
+    from RoutineProof import read, require
+    accepted=read(STAGE/'RoutineAccepted.json')
+    require(isinstance(accepted,dict) and accepted.get('candidate')==MANIFEST['candidate_pin'],
+            'routine receipt belongs to a different candidate')
+    _,fresh=accepted_canary()
+    require(accepted==routine_record(fresh),'routine acceptance differs from sealed evidence')
+    return Record(STAGE/'RoutineAccepted.json')
+
+
+def routine():
+    from CaptureAdmission import Publish
+    from RoutineProof import read, require
+    require(verify()=='staged','routine proof requires staged candidate')
+    with custody(candidate=True) as (_,snapshot,oracle):
+        _,fresh=accepted_canary()
+        directory=STAGE/'RoutineProof'
+        directory.mkdir()
+        run=directory/'Run'
+        write(directory/'Cases.json',dict(schema_version=1,cases=read(STAGE/'SeedQualification.json')['cases'][:1]))
+        for name,command in routine_commands(fresh):
+            if name=='resume':
+                plan=read(run/'AuthoringPlan.json')
+                require(plan['source_revision']==MANIFEST['candidate_pin'] and len(plan['samples'])==1 and
+                        plan['solidworks_batch_size']==1 and plan['solidworks_verification_mode']=='document_reopen',
+                        'unexpected routine plan before resume')
+                snapshot=Snapshot(run)
+                require(len(snapshot['pending'])==1 and not snapshot['open_attempts'],'routine admission requires one pending capture')
+                Publish(run,'capture',snapshot,'reserved bounded routine proof')
+                oracle.release()
+            with (directory/(name+'.stdout')).open('xb') as output,(directory/(name+'.stderr')).open('xb') as errors:
+                process=subprocess.run(command,cwd=SOURCE,stdin=subprocess.DEVNULL,stdout=output,stderr=errors)
+            write(directory/(name+'.json'),dict(command=command,exit_code=process.returncode,
+                  stdout=Record(directory/(name+'.stdout')),stderr=Record(directory/(name+'.stderr'))))
+            require(process.returncode in ((0,1,2) if name=='prepare' else (0,2)), 'routine command failed')
+        require(oracle.acquire(),'oracle busy after routine exit')
+        boundary(candidate=True)
+        write(STAGE/'RoutineAccepted.json',routine_record(fresh))
+
+
 def install():
     assert verify()=='staged','install requires the staged runtime'
     assert (STAGE/'CanaryAccepted.json').exists() and (STAGE/'SeedEntries.json').exists(),'regression canary and source bound seeds must pass first'
     with custody(candidate=True) as (state,snapshot,oracle):
         verify()
+        routine_receipt=accepted_routine()
         seeds=checked_entries(state)
         deployment=json.loads((RUNTIME/'CombinedDeployment.json').read_bytes())
         precheck_reclassification(deployment['generated_host_policy'],RUNTIME/'ParallelHostFallback.json',deployment['memory_admission'])
@@ -413,7 +481,7 @@ def install():
             shutil.copyfile(STAGE/'Files'/name,RUNTIME/name)
         shutil.copyfile(STAGE/'CombinedDeployment.install.json',RUNTIME/'CombinedDeployment.json')
         reclassify(deployment['generated_host_policy'],RUNTIME,deployment['memory_admission'])
-        write(STAGE/'InstallationReceipt.json',dict(source_pin=MANIFEST['candidate_pin'],
+        write(STAGE/'InstallationReceipt.json',dict(source_pin=MANIFEST['candidate_pin'],routine_proof=routine_receipt,
             files={name:Record(RUNTIME/name) for name in MANIFEST['runtime_files']},deployment=Record(RUNTIME/'CombinedDeployment.json'),fallback=Record(RUNTIME/'ParallelHostFallback.json')))
         (RUNTIME/'Stop.json').rename(archive/'Stop.Drained.json')
 
@@ -509,18 +577,21 @@ def rollback():
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['verify','inspect','drain','canary','seed','install','launch','relaunch','rollback'])
+    parser.add_argument('action',choices=['verify','inspect','drain','canary','seed','routine','check-routine','install','launch','relaunch','rollback'])
     parser.add_argument('--execute',action='store_true')
     args=parser.parse_args()
-    if args.action not in ('verify','inspect') and not args.execute:parser.error('mutating operations require explicit --execute')
+    if args.action not in ('verify','inspect','check-routine') and not args.execute:parser.error('mutating operations require explicit --execute')
     if args.action=='verify':print('verified unarmed bundle and unchanged live runtime: '+verify())
+    elif args.action=='check-routine':
+        verify_bundle()
+        print(json.dumps(accepted_routine()))
     elif args.action=='inspect':
         state,snapshot=status_copy();print(json.dumps(dict(status=state.get('status'),snapshot=str(snapshot),pending=state.get('pending_capture_batches'),deployment_state=deployment_state())))
     elif args.action=='drain':
         verify()
         if (RUNTIME/'Stop.json').exists():print('retained existing approved core drain sentinel')
         else:write(RUNTIME/'Stop.json',dict(reason=DRAIN_REASON,candidate=MANIFEST['candidate_pin']))
-    else:print(json.dumps(dict(action=args.action,result={'canary':canary,'seed':seed,'install':install,'launch':launch,'relaunch':relaunch,'rollback':rollback}[args.action]()),default=str))
+    else:print(json.dumps(dict(action=args.action,result={'canary':canary,'seed':seed,'routine':routine,'install':install,'launch':launch,'relaunch':relaunch,'rollback':rollback}[args.action]()),default=str))
 
 
 if __name__=='__main__':
