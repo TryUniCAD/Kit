@@ -47,7 +47,7 @@ The private bundle retains all original paths and SHA-256 values outside Git.
 
 Each rung needs twelve consecutive new clean completed batches at that rung before one rise.
 All lifetimes must show attachment and confirmed exit; rejected, failed, and checkpoint-reused batches break the streak.
-An exempt startup retry also breaks the clean streak conservatively.
+A completed batch with a proved exempt successful retry counts toward probation and does not reset it.
 Every qualifying exit and every rise resets the counter.
 The maximum rung is seven. Three-to-five and five-to-seven require independent fresh probation.
 
@@ -72,7 +72,7 @@ Duplicate observations bind both lifetime path and hash; distinct jobs cannot hi
 
 Run `CheckKnownRecovery.py UNUSED_DIRECTORY` with the pinned Python runtime.
 The shared complete suite discovers KnownRetryTests.CheckKnownRetry and launches the real filesystem probe.
-Twenty-seven scenarios cover exact signature and identity, missing WER, repeated and intermediate failures,
+Twenty-eight scenarios cover exact signature and identity, missing WER, repeated and intermediate failures,
 incident receipt creation, each recovery rung, twenty-four clean batches from three to seven,
 memory refusal and later admission without another batch, renewed fallback and historical classification.
 Optional arguments name a read-only fallback copy, deployment-policy copy and reclassification proposal.
