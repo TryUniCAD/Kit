@@ -25,6 +25,7 @@ def CheckOwnedHang(TmpPath: FilePath) -> None:
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
     assert (
-        "passed owned hang scenarios: HungWindowDetection, WatchdogStopsOwnedHang, BlockedStartsKeepAttempts, RetryClassification"
+        "passed owned hang scenarios: HungWindowDetection, SiblingHangRealPhases, "
+        "BlockedRetryBound, RetryClassification, LongP02Build"
         in Process.stdout
     )

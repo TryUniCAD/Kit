@@ -19,7 +19,7 @@ Thin revolution remains disabled. The native regression risk, variant parking an
 - AutoGate records the canary worker PID and creation time. A running canary whose worker is not alive, or has no recorded creation time, becomes `interrupted` with a receipt. It holds only its own variant.
 - The custody guard honours `Finish` before any deadline handling. It extends a working lease only while the published recovery child is alive with its recorded PID, creation time and command line; an unowned SOLIDWORKS does not extend it. After one hour of overrun it records `OverrunIncident<cycle>` and keeps admission closed only while that owned child lives.
 
-- The catalogue phase stops an attached owned SOLIDWORKS process when one of its windows has been hung for `owned_hung_seconds`. The default is 120 s. It records the windows in `Lifetime.json` as `owned_hung` and retries the group as `owned_ui_hung`.
+- The catalogue phase stops an attached owned SOLIDWORKS process when one of its windows has been hung for `owned_hung_seconds`. The default is 1200 s. It records the windows in `Lifetime.json` as `owned_hung` and retries the group as `owned_ui_hung`.
   While any owned instance is hung, no new SOLIDWORKS is launched, because every new start stalls at the splash window until the hung one exits. The worker ceiling is unchanged.
   A start that fails to register while a sibling was hung for at least 30 s is retried as `blocked_by_hung_owned` without using one of its group's three attempts, up to six such retries per phase.
 - The owned registration-timeout classifier matches the current `SolidOwner` message again. The previous pin required a `global_rot` field that the message no longer has, so each attach timeout failed its group outright.
@@ -77,5 +77,5 @@ If the boundary, predecessor hashes or launcher checks fail, preserve the curren
 ## Evidence and limits
 
 The manifest records old/new runtime SHA-256 values, the predecessor manifest hash, the source pin and the validation counts.
-`Evidence/FixSuite/` holds the outputs of the full suite and scenario checks run for this pin. The predecessor evidence is copied unchanged.
+`Evidence/FixSuite/` retains predecessor receipts. The successor pin subdirectory contains its own process-check receipts.
 Native acceptance and deployment are unrun. Configured review and GitHub Actions remain separate unavailable evidence.

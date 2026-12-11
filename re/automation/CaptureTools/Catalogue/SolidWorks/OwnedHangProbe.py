@@ -55,7 +55,7 @@ def session(root, capacity, modes):
     desktop.launch_lock = Lock()
     desktop.next_launch = 0.0
     desktop.campaign = "probe"
-    desktop.hung_seconds = 8
+    desktop.hung_seconds = 45
     desktop.hang_lock = Lock()
     desktop.hung = {}
     desktop.hang_spans = []
@@ -63,35 +63,37 @@ def session(root, capacity, modes):
     desktop.worker_script = Path(__file__).with_name("OwnedHangWorker.ps1")
     desktop.modes = list(modes)
     desktop.launched = []
+    desktop.modes_by_pid = {}
     real = CatalogueDesktop.launch
 
     def launch():
         mode = desktop.modes[0]
-        desktop.native_command = [binary, "-c", WINDOW, "2" if mode == "hang" else "600"]
+        desktop.native_command = [binary, "-c", WINDOW, "2" if mode in {"hang", "slow"} else "600"]
         started, delay = real(desktop)
         if started is None:
             return started, delay
         desktop.modes.pop(0)
         pid = started[1].pid
         desktop.launched.append(pid)
+        desktop.modes_by_pid[pid] = mode
+        if mode == "slow":
+            (root/("Slow-"+str(pid))).touch()
         if mode == "healthy":
             (root/("Healthy-"+str(pid))).write_text("")
-            recipe = root/"CaseA"/"P02"
-            recipe.mkdir()
-            (recipe/"P02-solidworks-baseline-a.SLDPRT").write_bytes(b"probe")
-            (recipe/"first.json").write_text("{}")
+        if mode == "unregistered":
+            (root/("Unregistered-"+str(pid))).write_text("")
         return started, delay
 
     desktop.launch = launch
     return desktop
 
 
-def group(root):
-    case = root/"CaseA"
+def group(root, index=0, recipe="P02"):
+    case = root/("Case"+"AB"[index])
     case.mkdir()
     configuration = case/"ConfiguredCase.json"
-    configuration.write_text(json.dumps({"recipe": "P02", "parameters": {}, "options": {}}))
-    manifest = root/"DesktopGroup0.json"
+    configuration.write_text(json.dumps({"recipe": recipe, "parameters": {}, "options": {}}))
+    manifest = root/("DesktopGroup"+str(index)+".json")
     rows = [{"output": str(case), "configuration": str(configuration)}]
     manifest.write_text(json.dumps({"schema": 1, "cases": rows}))
     return manifest, rows
@@ -113,36 +115,85 @@ def detection(root):
         window.close()
 
 
+def long_build(root):
+    with CatalogueCommitCapacity(root, 1, experimental=False) as capacity:
+        desktop = session(root, capacity, ["slow"])
+        desktop.hung_seconds = HungSeconds(desktop.host)
+        observe = desktop.observe_hang
+        observations = []
+
+        def observe_long_build(cad, created):
+            hang = observe(cad, created)
+            if hang is not None:
+                if not observations:
+                    with desktop.hang_lock:
+                        desktop.hung[cad.pid] -= 14 * 60
+                elif hang["seconds"] >= 14 * 60:
+                    (root/("Healthy-"+str(cad.pid))).touch()
+                observations.append(hang)
+            return hang
+
+        desktop.observe_hang = observe_long_build
+        manifest, rows = group(root)
+        desktop.phase(manifest, "first", RetainedCount(rows, "first"))
+        life = json.loads(next(root.glob("first-*/Lifetime.json")).read_text())
+        assert observations[-1]["seconds"] >= 840 and observations[-1]["threshold_seconds"] == 1200
+        assert life["pid"] == observations[-1]["pid"] and life["exit_observed"] and "failure" not in life
+        (root/"ObservedHang.json").write_text(json.dumps(observations[-1]))
+
+
 def watchdog(root, foreign):
     with CatalogueCommitCapacity(root, 4, experimental=False) as capacity:
-        desktop = session(root, capacity, ["hang", "healthy"])
-        recovery = DesktopGroup(desktop, group(root), RetainedCount)
+        desktop = session(root, capacity, ["hang", "unregistered", "healthy", "healthy"])
+        hung_group = DesktopGroup(desktop, group(root, 0, "P02"), RetainedCount)
+        blocked_group = DesktopGroup(desktop, group(root, 1, "P03"), RetainedCount)
         outcome = {}
-        runner = Thread(target=lambda: outcome.update(folder=recovery.run("first")))
-        runner.start()
+        first = Thread(target=lambda: outcome.update(hung=hung_group.run("first")))
+        second = Thread(target=lambda: outcome.update(blocked=blocked_group.run("first")))
+        first.start()
+        deadline = monotonic()+30
+        while not desktop.launched and monotonic() < deadline:
+            sleep(.05)
+        second.start()
         deadline = monotonic()+60
         while not desktop.hung and monotonic() < deadline:
             sleep(.2)
-        assert desktop.hung, "owned hang was not observed"
-        held = desktop.launch_lock.locked() or CatalogueDesktop.launch(desktop)
-        assert held is True or held == (None, 1.0), held
-        assert len(desktop.launched) == 1
-        runner.join(timeout=120)
-        assert not runner.is_alive() and "folder" in outcome
-    lives = [json.loads(path.read_text()) for path in sorted(root.glob("first-*/Lifetime.json"))]
-    hung = [life for life in lives if life.get("retry_kind") == "owned_ui_hung"]
-    assert len(hung) == 1, lives
-    life = hung[0]
-    assert life["owned_hung"]["pid"] == life["pid"] == desktop.launched[0] and life["owned_hung"]["created"] == life["created"]
-    assert life["owned_hung"]["seconds"] >= 8 and life["owned_hung"]["threshold_seconds"] == 8
+        assert desktop.hung and len(desktop.launched) == 2, (desktop.hung, desktop.launched)
+        hung_pid, blocked_pid = desktop.launched
+        assert desktop.modes_by_pid == {hung_pid: "hang", blocked_pid: "unregistered"}
+        first.join(timeout=240)
+        second.join(timeout=240)
+        assert not first.is_alive() and not second.is_alive() and {"hung", "blocked"} <= outcome.keys(), outcome
+    lives = {life["pid"]: life for life in (json.loads(path.read_text()) for path in root.glob("first-*/Lifetime.json"))}
+    life = lives[hung_pid]
+    assert life["retry_kind"] == "owned_ui_hung" and life["owned_hung"]["pid"] == hung_pid and life["owned_hung"]["created"] == life["created"]
+    assert life["owned_hung"]["seconds"] >= 45 and life["owned_hung"]["threshold_seconds"] == 45
     assert any(row["title"] == "KitHangProbe" for row in life["owned_hung"]["windows"])
     assert life["forced_stop"] is True and life["exit_observed"] is True and life["timed_out"] is False
-    assert recovery.attempts["first"] == 2 and recovery.blocked["first"] == []
+    victim = lives[blocked_pid]
+    assert "attached" not in victim and victim["retry_kind"] == "blocked_by_hung_owned", victim
+    assert [row["pid"] for row in victim["blocked_by_hung_owned"]] == [hung_pid]
+    assert victim["native_retry_backoff"] == {"reason": "blocked_by_hung_owned", "operation": "author", "delay_seconds": 0,
+        "held_by": "hung_owned_launch_hold"}
+    assert victim["forced_stop"] is True and victim["exit_observed"] is True
+    assert capacity.registration_timeouts == 0 and capacity.author_failures == 1
+    assert hung_group.attempts["first"] == 2 and hung_group.blocked["first"] == []
+    assert blocked_group.attempts["first"] == 1 and len(blocked_group.blocked["first"]) == 1
+    assert blocked_group.failures == [] and blocked_group.blocked["first"][0]["blockers"][0]["pid"] == hung_pid
+    retried = [pid for pid in desktop.launched[2:]]
+    assert len(retried) == 2 and all(desktop.modes_by_pid[pid] == "healthy" for pid in retried)
     assert not any(alive(pid) for pid in desktop.launched) and alive(foreign.pid)
-    assert desktop.hung == {} and desktop.hang_spans[0][0] == desktop.launched[0] and desktop.hang_spans[0][2] is not None
-    events = [json.loads(line)["event"] for line in (root/"PhaseScheduling.jsonl").read_text().splitlines()]
-    assert {"owned_hung_stop", "hung_owned_launch_hold", "hung_owned_launch_release"} <= set(events), events
-    assert json.loads((root/"DesktopGroup0.Recovery.json").read_text())["status"] == "first-completed"
+    assert desktop.hung == {}
+    events = [json.loads(line) for line in (root/"PhaseScheduling.jsonl").read_text().splitlines()]
+    names = [event["event"] for event in events]
+    hold = names.index("hung_owned_launch_hold")
+    stop = names.index("owned_hung_stop")
+    release = names.index("hung_owned_launch_release")
+    retry_admissions = [index for index, event in enumerate(events) if event["event"] == "admitted" and event["pid"] in retried]
+    assert hold < stop < release < min(retry_admissions), names
+    assert events[hold]["pids"] == [hung_pid] and events[release]["pids"] == []
+    for index in (0, 1):
+        assert json.loads((root/("DesktopGroup"+str(index)+".Recovery.json")).read_text())["status"] == "first-completed"
 
 
 def blocked(root):
@@ -196,7 +247,7 @@ def classification(root):
     desktop.hang_spans = [[2, now-100, now-50], [3, now-40, None], [4, now-20, now-15], [5, now-200, now-150]]
     assert [row["pid"] for row in desktop.sibling_hangs(9, now-60)] == [2, 3]
     assert [row["pid"] for row in desktop.sibling_hangs(3, now-60)] == [2]
-    assert HungSeconds({}) == 120 and HungSeconds({"owned_hung_seconds": 300}) == 300
+    assert HungSeconds({}) == 1200 and HungSeconds({"owned_hung_seconds": 300}) == 300
     for value in (10, 2000, 120.0, True):
         try:
             HungSeconds({"owned_hung_seconds": value})
@@ -210,8 +261,8 @@ def main():
     base.mkdir(parents=True)
     foreign = DesktopProcess([binary, "-c", "import time; time.sleep(300)"], base)
     try:
-        scenarios = (("HungWindowDetection", detection), ("WatchdogStopsOwnedHang", lambda root: watchdog(root, foreign)),
-            ("BlockedStartsKeepAttempts", blocked), ("RetryClassification", classification))
+        scenarios = (("HungWindowDetection", detection), ("SiblingHangRealPhases", lambda root: watchdog(root, foreign)),
+            ("BlockedRetryBound", blocked), ("RetryClassification", classification), ("LongP02Build", long_build))
         for name, check in scenarios:
             root = base/name
             root.mkdir()

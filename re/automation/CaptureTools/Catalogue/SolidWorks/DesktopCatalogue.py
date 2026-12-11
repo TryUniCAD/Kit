@@ -40,7 +40,7 @@ def DesktopOptions(host):
 
 
 def HungSeconds(host):
-    seconds=host.get('owned_hung_seconds',120)
+    seconds=host.get('owned_hung_seconds',1200)
     if type(seconds) is not int or not 30<=seconds<=1800:
         raise ValueError('owned SOLIDWORKS hang watchdog must be 30..1800 seconds')
     return seconds
@@ -170,7 +170,8 @@ class CatalogueDesktop:
                             if hang is not None and hang['seconds']>=self.hung_seconds:
                                 life.update(owned_hung=hang,unexpected_native_exit=False,native_exit_code=None,
                                     worker_exit_code=worker.poll(),timed_out=False)
-                                self.capacity.phase_event('owned_hung_stop',str(manifest),pid=cad.pid,seconds=hang['seconds'])
+                                with self.capacity.condition:
+                                    self.capacity.phase_event('owned_hung_stop',str(manifest),pid=cad.pid,seconds=hang['seconds'])
                                 raise RuntimeError(f"catalogue {phase} owned SOLIDWORKS UI hung; inspect {folder}")
                         sleep(.1)
                     resource=self.capacity.resource_failure(cad)

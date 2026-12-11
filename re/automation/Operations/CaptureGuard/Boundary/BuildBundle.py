@@ -73,6 +73,8 @@ for name in ('Reclassification.json', 'Run14RecaptureCases.json'):
     assert all(Record(row['path'])['sha256'] == row['sha256'] for row in found), 'rebased evidence record differs ' + name
     assert old_prefix not in (stage / name).read_text(encoding='utf-8'), 'evidence still binds the predecessor stage ' + name
 fix_evidence = stage / 'Evidence/FixSuite'
+if fix_evidence.exists():
+    fix_evidence = fix_evidence / pin
 fix_evidence.mkdir()
 for path in evidence_logs:
     shutil.copyfile(path, fix_evidence / path.name)
