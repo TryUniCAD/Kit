@@ -1,3 +1,4 @@
+from contextlib import closing
 import json
 import pathlib
 import sqlite3
@@ -43,7 +44,7 @@ def evidence(stage, source, pin, fresh):
     decode = 'catalogue-decode:' + digest([capture, sample])
     ledger = run / 'Store/ledger.sqlite3'
     require(ledger.resolve(strict=True) == ledger, 'redirected routine ledger')
-    with sqlite3.connect(ledger.as_uri()+'?mode=ro', uri=True) as db:
+    with closing(sqlite3.connect(ledger.as_uri()+'?mode=ro', uri=True)) as db:
         rows = db.execute('select id,state,result,definition from jobs').fetchall()
         require(not db.execute('select count(*) from attempts where ended is null').fetchone()[0], 'open routine attempt')
     jobs = {key:(result,json.loads(definition)) for key,state,result,definition in rows if state=='completed'}

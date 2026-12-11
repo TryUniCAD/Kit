@@ -141,6 +141,7 @@ def populate_routine(fixture):
     with sqlite3.connect(run/'Store/ledger.sqlite3') as db:
         db.executemany('insert into jobs values (?,?,?,?,?)',[(capture_job,'capture.catalogue.solidworks.batch','completed',result,json.dumps(definition)),
                     (decode_job,'catalogue.decode','completed',decoded,json.dumps(decoder))])
+    db.close()
     for name,command in commands:
         put(directory/(name+'.stdout'),dict(status='completed'))
         (directory/(name+'.stderr')).write_bytes(b'')
