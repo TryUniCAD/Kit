@@ -2040,3 +2040,5 @@ Dependencies: core candidate 89b9313db, PR #572 head c313e03561abf739243c9af50a4
 Delivery: local branch codex/combined-variant-gate-followup-20261211 and a separate unarmed bundle; the ready core remains unchanged.
 Exit: full relevant local suite, native regression controls and independently measured deployment; no native success is claimed from process fixtures.
 See [mixed admission](../../Changes/Research/Operations/MixedVariantAdmission.md).
+
+See [discovery research default](../../Changes/Research/Operations/DiscoveryResearchDefault.md) for the scoped offline-verified installer and its owner handoff.
