@@ -65,3 +65,24 @@ def CheckSuccessor(TmpPath: FilePath) -> None:
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
     assert "completed evidence selection" in Process.stdout
+
+
+# recovery journals must survive a process restart and deny unsafe ownership observations
+def CheckRecovery(TmpPath: FilePath) -> None:
+    Process = RunProcess(
+        [
+            PythonExe,
+            "-B",
+            str(
+                KRepoRoot
+                / "re/automation/Operations/CaptureGuard/CheckRecoveryPromotion.py"
+            ),
+            str(TmpPath / "Recovery"),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert Process.returncode == 0, Process.stdout + Process.stderr
+    assert "native acceptance not exercised" in Process.stdout
