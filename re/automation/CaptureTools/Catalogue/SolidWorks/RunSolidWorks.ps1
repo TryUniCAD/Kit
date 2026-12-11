@@ -84,6 +84,10 @@ try {
     }
     $ExistingProcesses = @(Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue |
         Sort-Object Id | ForEach-Object { '{0}:{1}' -f $_.Id, $_.StartTime.ToUniversalTime().ToFileTimeUtc() })
+    if ($QueueDirectory -and $ExistingProcesses.Count -gt 0) {
+        $OracleBusy = $true
+        throw 'Routine capture requires an idle SOLIDWORKS desktop.'
+    }
     $Native = Start-OwnedSolid -Executable $Executable -Destination $Destination -Phase $Phase
     $Created = $Native.StartTime.ToUniversalTime().ToFileTimeUtc()
     if ($Native.HasExited -or
