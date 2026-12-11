@@ -27,7 +27,7 @@ for index, rung in enumerate(('parallel', 'reduced')):
     entries.append(entry)
     host.observe(entries)
     assert host.select()[1] == policy[rung]
-    lifetime.write_text(json.dumps(dict(failure='startup rejected', attached=None, retry_kind='owned_registration_timeout')))
+    lifetime.write_text(json.dumps(dict(failure='startup rejected', attached=None, retry_kind='native_exit', unexpected_native_exit=True, exit_observed=True)))
     host.observe(entries)
     expected = policy['reduced' if rung == 'parallel' else 'serial']
     assert host.select()[1] == expected

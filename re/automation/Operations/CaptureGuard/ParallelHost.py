@@ -1,8 +1,6 @@
-import datetime
 import hashlib
 import json
 import pathlib
-import math
 
 from HostRecovery import ObserveHost, RepairHost
 from HostReclassify import ReclassifyHost
@@ -19,48 +17,6 @@ def ReadHost(record):
     if host.get('verification_mode') != 'fresh_process':
         raise ValueError('generated cohort host must retain fresh_process')
     return path, host
-
-
-def FailureEvidence(run, observation_floor=None):
-    run = pathlib.Path(run)
-    for root in (run / 'NativeAttempts', run / 'Catalogue/NativeAttempts'):
-        if not root.exists():
-            continue
-        for schedule in sorted(root.glob('*/Capture/DesktopSchedule.json')):
-            if schedule.is_symlink() or not schedule.resolve().is_relative_to(root.resolve()):
-                raise ValueError('capture evidence escapes cohort')
-            report = json.loads(schedule.read_bytes())
-            if observation_floor is not None:
-                ended = report.get('ended')
-                if type(ended) not in (int, float) or not math.isfinite(ended):
-                    raise ValueError('failure schedule lacks recovery ordering evidence')
-                if ended <= observation_floor:
-                    continue
-            if report.get('status') not in ('failed', 'partial', 'rejected'):
-                continue
-            for lifetime in sorted(schedule.parent.glob('*/Lifetime.json')):
-                if lifetime.is_symlink() or not lifetime.resolve().is_relative_to(root.resolve()):
-                    raise ValueError('phase evidence escapes cohort')
-                raw = lifetime.read_bytes()
-                life = json.loads(raw)
-                if not life.get('failure') or life.get('attached') is not None:
-                    continue
-                reason = None
-                if life.get('unexpected_native_exit'):
-                    reason = 'native exit before attachment'
-                elif life.get('retry_kind') == 'owned_registration_timeout':
-                    reason = 'owned registration timeout'
-                else:
-                    log = lifetime.parent / 'Worker.log'
-                    if log.exists():
-                        if log.is_symlink() or not log.resolve().is_relative_to(root.resolve()):
-                            raise ValueError('worker evidence escapes cohort')
-                        text = log.read_text(errors='replace')
-                        if 'Owned SOLIDWORKS automation unavailable' in text or 'attachment identity differs' in text:
-                            reason = 'owned startup or attachment failure'
-                if reason:
-                    return dict(reason=reason, lifetime=str(lifetime), lifetime_sha256=hashlib.sha256(raw).hexdigest(), schedule=str(schedule), schedule_sha256=hashlib.sha256(schedule.read_bytes()).hexdigest())
-    return None
 
 
 class ParallelHost:
@@ -99,14 +55,14 @@ class ParallelHost:
         if self.fallback is not None and self.fallback['selected'] not in policy.values():
             raise ValueError('fallback receipt belongs to a different host policy')
 
-    def observe(self, entries):
-        return ObserveHost(self, entries)
+    def observe(self, entries, *, free_memory_bytes=None, budget=None):
+        return ObserveHost(self, entries, free_memory_bytes=free_memory_bytes, budget=budget)
 
     def repair(self, record):
         return RepairHost(self, record)
 
-    def reclassify(self, record):
-        return ReclassifyHost(self, record)
+    def reclassify(self, record, *, free_memory_bytes=None, budget=None):
+        return ReclassifyHost(self, record, free_memory_bytes=free_memory_bytes, budget=budget)
 
     def select(self, *, free_memory_bytes=None, budget=None):
         record = self.policy[self.rungs[0]] if self.fallback is None else self.fallback['selected']

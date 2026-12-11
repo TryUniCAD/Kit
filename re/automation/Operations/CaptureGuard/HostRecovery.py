@@ -4,10 +4,13 @@ import hashlib
 import json
 import math
 import pathlib
+import os
+import secrets
 import time
 
 from HostJournal import CommitHost, Publish
 from KnownWer import MatchWer, ReadRegular, Record
+from MemoryAdmission import ProjectMemory
 
 
 def FailureRows(capture):
@@ -20,14 +23,6 @@ def FailureRows(capture):
         reason = None
         if life.get('unexpected_native_exit'):
             reason = 'native exit before attachment'
-        elif life.get('retry_kind') == 'owned_registration_timeout':
-            reason = 'owned registration timeout'
-        else:
-            log = path.parent / 'Worker.log'
-            if log.exists():
-                text = ReadRegular(log).decode(errors='replace')
-                if 'Owned SOLIDWORKS automation unavailable' in text or 'attachment identity differs' in text:
-                    reason = 'owned startup or attachment failure'
         if reason:
             rows.append((path, life, dict(reason=reason, lifetime=str(path), lifetime_sha256=hashlib.sha256(raw).hexdigest())))
     return rows
@@ -65,7 +60,7 @@ def Transition(host, entry, selected, evidence, kind, floor=None):
         failed_host=entry.get('generated_host'), selected=selected, evidence=evidence,
         incident_needs_repair=(host.fallback or {}).get('incident_needs_repair', False) or selected == host.policy['serial'] and kind == 'qualifying_exit',
         return_to_five='withheld until native recovery evidence exists',
-        automatic_promotion='bounded to three after repair receipt and 12 clean batches',
+        automatic_promotion='one rung per 12 clean batches through seven subject to measured memory',
         history=[] if host.fallback is None else [host.fallback])
     if host.fallback is not None and 'observation_floor' in host.fallback:
         receipt['observation_floor'] = host.fallback['observation_floor']
@@ -92,7 +87,7 @@ def PriorFailures(fallback):
     return found
 
 
-def ObserveHost(host, entries):
+def ObserveHost(host, entries, *, free_memory_bytes=None, budget=None):
     current = host.policy[host.rungs[0]] if host.fallback is None else host.fallback['selected']
     progress_path = host.receipt.with_name('ParallelHostProgress.json')
     if progress_path.exists():
@@ -129,7 +124,11 @@ def ObserveHost(host, entries):
         if floor is not None and (not order or order <= floor):
             continue
         rows = FailureRows(schedule.parent)
-        counts = collections.Counter(JobKey(schedule.parent, life) for _, life, _ in rows)
+        counts = collections.Counter()
+        for path in schedule.parent.glob('*/Lifetime.json'):
+            life = json.loads(ReadRegular(path))
+            if life.get('failure'):
+                counts[JobKey(schedule.parent, life)] += 1
         fresh = [(path, life, evidence) for path, life, evidence in rows
                  if evidence['lifetime'] + '#' + evidence['lifetime_sha256'] not in handled]
         if fresh:
@@ -174,24 +173,15 @@ def ObserveHost(host, entries):
         progress['clean_batches'].append(dict(path=str(schedule), sha256=hashlib.sha256(raw).hexdigest(), ended=order,
             lifetimes=[Record(path) for path in sorted(schedule.parent.glob('*/Lifetime.json'))]))
         changed = True
-        if (len(progress['clean_batches']) >= 12 and current == host.policy['serial']
-                and host.fallback is not None and host.fallback.get('incident_needs_repair') is False):
-            evidence = dict(required_batches=12, clean_batches=progress['clean_batches'],
-                            repair_receipt=host.fallback.get('repair_receipt'))
-            if evidence['repair_receipt'] is None:
-                continue
-            for batch in evidence['clean_batches']:
-                for item in [batch, *batch['lifetimes']]:
-                    if Record(item['path'])['sha256'] != item['sha256']:
-                        raise ValueError('clean recovery evidence changed')
-            Transition(host, entry, host.policy['reduced'], evidence, 'clean_batch_recovery', floor=order)
-            progress.update(selected=host.policy['reduced'], clean_batches=[], activated=time.time())
+        progress['clean_batches'] = progress['clean_batches'][-12:]
+        changed |= RecoverHost(host, progress, free_memory_bytes, budget)
+    changed |= RecoverHost(host, progress, free_memory_bytes, budget)
     if changed:
         Publish(progress_path, progress, expected=None if raw_progress is None else hashlib.sha256(raw_progress).hexdigest())
 
 
-def RepairHost(host, record):
-    if host.fallback is None or not host.fallback.get('incident_needs_repair'):
+def RepairHost(host, record, *, reset_progress=True):
+    if host.fallback is None or not host.fallback.get('incident_needs_repair') and host.fallback['selected'] != host.policy['serial']:
         raise ValueError('no serial incident awaits a repair receipt')
     if Record(record['path']) != record:
         raise ValueError('repair receipt changed')
@@ -208,9 +198,58 @@ def RepairHost(host, record):
                    at=datetime.datetime.now(datetime.timezone.utc).isoformat())
     CommitHost(host, receipt)
     progress_path = host.receipt.with_name('ParallelHostProgress.json')
-    if progress_path.exists():
+    if reset_progress and progress_path.exists():
         raw = ReadRegular(progress_path)
         progress = json.loads(raw)
         progress.update(clean_batches=[], activated=time.time())
         Publish(progress_path, progress, expected=hashlib.sha256(raw).hexdigest())
     return receipt
+
+
+def RecoverHost(host, progress, free_memory_bytes, budget):
+    if host.fallback is None or len(progress['clean_batches']) < 12:
+        return False
+    current = host.fallback['selected']
+    index = next(i for i, name in enumerate(host.rungs) if host.policy[name] == current)
+    if index == 0:
+        return False
+    batches = progress['clean_batches']
+    for batch in batches:
+        for item in [batch, *batch['lifetimes']]:
+            if Record(item['path'])['sha256'] != item['sha256']:
+                raise ValueError('clean recovery evidence changed')
+    if host.fallback.get('incident_needs_repair') or current == host.policy['serial'] and not host.fallback.get('repair_receipt'):
+        previous = hashlib.sha256(ReadRegular(host.receipt)).hexdigest()
+        repair = dict(kind='host_incident_repair', owner='clean_batch_probation',
+            reason='twelve consecutive source bound clean batches with no qualifying exit',
+            previous_sha256=previous, evidence=[item for batch in batches for item in [dict(path=batch['path'], sha256=batch['sha256']), *batch['lifetimes']]])
+        folder = host.receipt.parent / 'ParallelHostRepairReceipts'
+        folder.mkdir(exist_ok=True)
+        raw = json.dumps(repair, indent=2).encode()
+        path = folder / (hashlib.sha256(raw).hexdigest()+'.json')
+        if path.exists() and ReadRegular(path) != raw:
+            path = folder / (hashlib.sha256(raw).hexdigest()+'.'+secrets.token_hex(8)+'.json')
+        if not path.exists():
+            with path.open('xb') as output:
+                output.write(raw)
+                output.flush()
+                os.fsync(output.fileno())
+        RepairHost(host, Record(path), reset_progress=False)
+    selected = host.policy[host.rungs[index-1]]
+    workers = json.loads(ReadRegular(selected['path']))['desktop_workers']
+    if budget is None or free_memory_bytes is None:
+        decision = dict(admitted=False, reason='fresh measured memory and budget are required', workers=workers)
+    else:
+        decision = ProjectMemory(free_memory_bytes, workers, budget)
+    evidence = dict(required_batches=12, clean_batches=batches,
+        repair_receipt=host.fallback.get('repair_receipt'), memory_admission=decision, target=selected)
+    entry = dict(name='clean_batch_probation', generated_host=current)
+    if not decision['admitted']:
+        prior = host.fallback
+        if prior.get('kind') == 'recovery_memory_refusal' and prior['evidence'].get('target') == selected:
+            return False
+        Transition(host, entry, current, evidence, 'recovery_memory_refusal')
+        return True
+    Transition(host, entry, selected, evidence, 'clean_batch_recovery', floor=progress['last_ended'])
+    progress.update(selected=selected, clean_batches=[], activated=time.time())
+    return True

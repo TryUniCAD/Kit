@@ -54,7 +54,7 @@ for index, (rung, following) in enumerate((('expanded', 'parallel'), ('parallel'
     host.observe(entries)
     assert host.select(free_memory_bytes=30*1024**3, budget=budget)[1] == policy[rung]
     lifetime.write_text(json.dumps(dict(failure='startup rejected', attached=None,
-                                         retry_kind='owned_registration_timeout')))
+                                         retry_kind='native_exit', unexpected_native_exit=True, exit_observed=True)))
     host.observe(entries)
     assert host.select(free_memory_bytes=30*1024**3, budget=budget)[1] == policy[following]
     host = ParallelHost(policy, directory)

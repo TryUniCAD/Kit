@@ -1997,8 +1997,8 @@ No capture, guard, sealed cohort, pinned checkout, ledger or native process was 
 ### A08-KnownSignatureRecovery
 
 Owner: implementation worker with programme coordination. Project 1 item `PVTI_lADOFJcHKs4BtfoKzhQZjP8` is verified In Progress.
-Scope: exact WER-bound startup retries, historical reclassification and bounded serial-to-three recovery.
-Dependencies: #573/#577 host ladder, copied incident evidence, reviewed installation boundary.
+Scope: exact WER-bound startup retries, historical reclassification and memory-gated one-rung recovery through seven.
+Dependencies: #573/#577 host ladder, copied incident evidence, reviewed installation boundary and fresh memory admission.
 Delivery: separate main-target PR on `codex/known-signature-recovery-20261210`; no live changes.
 Exit: process and copied-state evidence, current-head configured review, then separate deployment and native acceptance.
 See [the change record](../../Changes/Research/Supervisor/Runtime/KnownStartupRecovery.md).
