@@ -24,6 +24,10 @@ Receipt attachment writes a separate bound receipt; the format's measured SDK pu
 
 ## Before you start
 
+SOLIDWORKS written-edit captures require a source pin containing the [lossless numeric JSON correction](../Changes/Research/Capture/WrittenEditRoundTrip.md).
+The correction applies only to future cohorts on that new pin.
+Preserve existing capture configurations, checkpoints and receipts; offline numeric replay does not qualify their native geometry.
+
 Install a CLI revision from its source checkout with `uv tool install .`.
 Use `uv tool install --python 3.14 .` when Fusion research is required.
 The launcher uses the interpreter running `kit` and does not silently select another environment.

@@ -10,7 +10,7 @@ using SolidWorks.Interop.sldworks;
 public sealed partial class SolidWorksCapture
 {
     [ThreadStatic] internal static bool RoutineReadback;
-    static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
+    static readonly CaptureJson Json = new CaptureJson();
     static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
     readonly ISldWorks app;
     readonly IMathUtility math;

@@ -25,7 +25,7 @@ Add-Type -Path (Join-Path $PSScriptRoot 'AttachDiagnostics.cs') -ReferencedAssem
 Add-Type -Path $Interop.FullName
 $ProgramSources=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorksCapture.cs'),
-    (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),(Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName,'System.Core.dll',$WebExtensions)
+    (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),(Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName,'System.Core.dll','System.Numerics.dll',$WebExtensions)
 $Application=$null
 try {
     if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed before attachment" }

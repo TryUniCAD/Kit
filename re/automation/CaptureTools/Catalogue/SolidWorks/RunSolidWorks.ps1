@@ -47,7 +47,7 @@ Add-Type -Path $Interop.FullName
 $ProgramSources = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorksCapture.cs'),
     (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),
-    (Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll', $WebExtensions)
+    (Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll','System.Numerics.dll', $WebExtensions)
 $Annular = $Phase -in @('annular-restore', 'annular-reopen')
 if ($Annular -and ($Batch -or $QueueDirectory)) {
     throw 'The annular continuation requires its own single-case native phases.'
