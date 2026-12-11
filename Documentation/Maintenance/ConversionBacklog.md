@@ -4,6 +4,14 @@
 The research diagnostic agent owns passive attach observations and Run11 evidence in [PR #578](https://github.com/TryUniCAD/Kit/pull/578), stacked on PR #577.
 Five process checks passed without CAD. Native root cause, deployment, current-head CI and configured approval remain open.
 This diagnostic work does not change the production support snapshot or qualify higher worker counts.
+## B13-CAPTURE-AUTOGATE-20261210
+
+Stephen316 / delegated Codex owns the capture acceptance gate in [PR #572](https://github.com/TryUniCAD/Kit/pull/572) on `t3/guard-auto-gate`, stacked on PR #570.
+The [owning register](../Reference/Research/AutomationSteps.md#b13-capture-autogate-20261210)
+records scope, dependencies, project item and process evidence. PR #571's repair stays separate.
+The candidate requires a future handshake-compatible source pin and natural draining of older
+immutable cohorts. No runtime deployment or native canary acceptance is claimed.
+Current-head CI, configured approval and operational verification remain open; the production snapshot is unchanged.
 
 ## B13-REVOLVE-AXIS-20261210
 

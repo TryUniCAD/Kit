@@ -27,6 +27,8 @@ def CheckHostLadder(TmpPath: FilePath) -> None:
 
 # measured group receipts must constrain future hosts without rewriting sealed capture settings
 def CheckSevenHost(TmpPath: FilePath) -> None:
+# capture admission must preserve decoder progress and stop native claims at durable batch boundaries
+def CheckCaptureAutoGate(TmpPath: FilePath) -> None:
     Process = RunProcess(
         [
             PythonExe,
@@ -36,6 +38,8 @@ def CheckSevenHost(TmpPath: FilePath) -> None:
                 / "re/automation/Operations/CaptureGuard/CheckSevenAdmission.py"
             ),
             str(TmpPath / "SevenHost"),
+            str(KRepoRoot / "re/automation/Operations/CaptureGuard/CheckAutoGate.py"),
+            str(TmpPath / "CaptureGate"),
         ],
         capture_output=True,
         text=True,
@@ -86,3 +90,7 @@ def CheckRecovery(TmpPath: FilePath) -> None:
     )
     assert Process.returncode == 0, Process.stdout + Process.stderr
     assert "native acceptance not exercised" in Process.stdout
+        timeout=120,
+    )
+    assert Process.returncode == 0, Process.stdout + Process.stderr
+    assert "passed subprocess/filesystem admission" in Process.stdout
