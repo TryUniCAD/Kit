@@ -90,7 +90,7 @@ with tempfile.TemporaryDirectory(dir=stage) as scratch:
     reclassified = ParallelHost(deployment['generated_host_policy'], scratch).reclassify(Record(stage / 'Reclassification.json'), free_memory_bytes=free, budget=deployment['memory_admission'])
 old = stage / 'Old'
 old.mkdir()
-manifest = dict(prior, candidate_pin=pin, integration_branch='codex/combined-deploy-fixes-20261211', predecessor_pin=prior['candidate_pin'],
+manifest = dict(prior, candidate_pin=pin, integration_branch=subprocess.check_output(['git', '-C', str(repo), 'rev-parse', '--abbrev-ref', 'HEAD'], text=True).strip(), predecessor_pin=prior['candidate_pin'],
     predecessor_manifest_sha256=hashlib.sha256((predecessor / 'Manifest.json').read_bytes()).hexdigest(),
     accepted_stop_candidates=sorted(set(prior['accepted_stop_candidates']) | {pin}), runtime_files={}, bundle_files={}, validation=validation,
     staging_reclassification=dict(selected=reclassified['selected'], free_memory_bytes=free))
