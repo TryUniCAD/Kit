@@ -258,6 +258,11 @@ SEEDS = (('qualification','SeedQualification.json'),('holdout','SeedHoldout.json
 SEALED = ('AuthoringPlan.json','AuthoringRun.json','Supervisor.json','Registry.json','SolidWorksHost.json','AuthoringSubmissions.json')
 
 
+def record_seed_exit(run,mode,exit_code):
+    write(run/'SeedWorkerExit.json',dict(run=run.name,mode=mode,source_pin=MANIFEST['candidate_pin'],
+        exit_code=exit_code,report=Record(run/'CatalogueResult.json')))
+
+
 def seed_entry(run,mode,filename,host,receipt):
     from InferenceGrid.Authoring.ReadCases import MakeCase
     from KnownWer import ReadRegular
@@ -276,6 +281,22 @@ def seed_entry(run,mode,filename,host,receipt):
     plan=json.loads(ReadRegular(run/'AuthoringPlan.json'))
     if len(inputs)!=6 or len(expected)!=6 or plan['samples']!=expected or plan['mode']!=mode or plan['source_revision']!=pin or plan['inputs_sha256']!=digest([pin,mode,selections]):
         raise ValueError('seed plan differs from intended six cases or source')
+    exit_bytes=ReadRegular(run/'SeedWorkerExit.json')
+    worker=json.loads(exit_bytes)
+    report_path=run/'CatalogueResult.json'
+    report_bytes=ReadRegular(report_path)
+    report_pin=hashlib.sha256(report_bytes).hexdigest()
+    exit_code=worker['exit_code']
+    if type(exit_code) is not int or worker!=dict(run=run.name,mode=mode,source_pin=pin,
+        exit_code=exit_code,report=dict(path=str(report_path.absolute()),sha256=report_pin)):
+        raise ValueError('seed worker receipt differs from cohort or catalogue report')
+    report=json.loads(report_bytes)
+    samples=report['samples']
+    if ((exit_code,report['status']) not in {(0,'completed'),(2,'coverage_incomplete')} or
+        report['plan_sha256']!=plan['inputs_sha256'] or report['supervisor_failures']!=[] or
+        set(samples)!=set(expected) or report['native_verified_samples']!=6 or
+        any(row['native_verified'] is not True or row['status'] not in {'read','decode_unresolved'} for row in samples.values())):
+        raise ValueError('seed requires settled catalogue results and six native verified samples')
     configured=json.loads(ReadRegular(run/'SolidWorksHost.json'))
     accepted_host=json.loads(ReadRegular(host['path']))
     if any(configured.get(key)!=value for key,value in accepted_host.items()) or set(configured)-set(accepted_host)-{'native_environment'}:
@@ -324,7 +345,9 @@ def seed_entry(run,mode,filename,host,receipt):
         raise ValueError('seed lacks exact completed capture coverage')
     return dict(name=run.name,run=str(run),source_root=str(SOURCE),source_pin=pin,historical=True,
         acceptance_evidence=True,sealed=True,started=True,settled=True,launches=[],generated_host=host,
-        seed_mode=mode,canary_result=receipt,captures=evidence,hashes={name:Record(run/name)['sha256'] for name in SEALED})
+        seed_mode=mode,canary_result=receipt,captures=evidence,worker_exit_code=exit_code,
+        hashes={**{name:Record(run/name)['sha256'] for name in SEALED},'CatalogueResult.json':report_pin,
+                'SeedWorkerExit.json':hashlib.sha256(exit_bytes).hexdigest()})
 
 
 def checked_entries(state):
@@ -379,14 +402,7 @@ def seed():
                 locked.Close()
             (STAGE/(run.name+'.stdout.log')).write_text(result.stdout)
             (STAGE/(run.name+'.stderr.log')).write_text(result.stderr)
-            report=json.loads((run/'CatalogueResult.json').read_bytes())
-            plan=json.loads((run/'AuthoringPlan.json').read_bytes())
-            samples=report['samples']
-            if ((result.returncode,report['status']) not in {(0,'completed'),(2,'coverage_incomplete')} or
-                report['plan_sha256']!=plan['inputs_sha256'] or report['supervisor_failures']!=[] or
-                set(samples)!=set(plan['samples']) or report['native_verified_samples']!=6 or
-                any(row['native_verified'] is not True or row['status'] not in {'read','decode_unresolved'} for row in samples.values())):
-                raise ValueError('seed requires settled catalogue results and six native verified samples')
+            record_seed_exit(run,mode,result.returncode)
             entries.append(seed_entry(run,mode,filename,host,result_record))
         write(STAGE/'SeedEntries.json',entries)
 

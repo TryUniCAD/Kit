@@ -161,6 +161,7 @@ def populate(fixture, *, routine=True):
     for i,(mode,filename) in enumerate(fixture.ops.SEEDS,16):
         run=fixture.home/('Run'+str(i))
         worker(run,mode,host,fixture.ops.MANIFEST['candidate_pin'],'valid')
+        fixture.ops.record_seed_exit(run,mode,2 if mode=='holdout' else 0)
         entries.append(fixture.ops.seed_entry(run,mode,filename,record,receipt))
     put(fixture.stage/'SeedEntries.json',entries)
     if routine:
@@ -234,6 +235,28 @@ def exercise(directory):
         for entry in entries:
             from PassingSuccessor import ReadObject
             run=pathlib.Path(entry['run'])
+            for filename in ('CatalogueResult.json','SeedWorkerExit.json'):
+                evidence=run/filename
+                original=evidence.read_bytes()
+                evidence.rename(run/(filename+'.retained'))
+                try: ops.install()
+                except FileNotFoundError: pass
+                else: raise AssertionError('install accepted missing '+filename)
+                assert fixture.runtime_bytes()==before and not (fixture.stage/'InstalledArchive').exists()
+                changed=json.loads(original)
+                if filename=='CatalogueResult.json':
+                    changed['supervisor_failures']=['post-seed change']
+                else:
+                    changed['exit_code']=0 if changed['exit_code']==2 else 2
+                put(evidence,changed)
+                try: ops.install()
+                except ValueError as error:
+                    assert str(error) in ('seed worker receipt differs from cohort or catalogue report',
+                        'seed requires settled catalogue results and six native verified samples'),error
+                else: raise AssertionError('install accepted modified '+filename)
+                assert fixture.runtime_bytes()==before and not (fixture.stage/'InstalledArchive').exists()
+                evidence.write_bytes(original)
+                print('refused missing and altered',entry['seed_mode'],filename)
             key=ReadObject(run,entry['captures'][0]['result'])['output_artifacts']['bundle.5']['sha256']
             bundle=run/'Store/objects'/key[:2]/key
             saved=bundle.read_bytes()
@@ -246,7 +269,7 @@ def exercise(directory):
             bundle.write_bytes(saved)
         ops.install()
         assert ops.verify_runtime()=='installed'
-        print('valid seed and install passed; nine invalid installs refused before archive or runtime mutation')
+        print('valid seed and install passed; invalid installs refused before archive or runtime mutation')
 
 
 if __name__=='__main__':

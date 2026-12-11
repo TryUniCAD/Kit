@@ -91,3 +91,5 @@ Seed checks each cohort against its six staged cases and completed, source-bound
 Seed and install require readable native checkpoints and content-addressed bundles for every case. Both commands replay the original native measurements and verify the bundle members offline. Preserve the seed runs and their original paths through installation.
 
 A seed may return catalogue exit 2 when portable decoding remains unresolved. Admission requires all six planned native cases and source-bound checkpoint and bundle replay.
+
+Retain each run's SeedWorkerExit.json and CatalogueResult.json through installation. Install revalidates both records under custody.
