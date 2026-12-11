@@ -107,7 +107,7 @@ capture = run/'NativeAttempts/attempt/Capture'
 worker = capture/'worker'
 worker.mkdir(parents=True)
 (capture/'DesktopSchedule.json').write_text(json.dumps(dict(status='failed', ended=1)))
-(worker/'Lifetime.json').write_text(json.dumps(dict(failure='startup rejected', attached=None, retry_kind='owned_registration_timeout')))
+(worker/'Lifetime.json').write_text(json.dumps(dict(failure='startup rejected', attached=None, retry_kind='native_exit', unexpected_native_exit=True, exit_observed=True)))
 entry = dict(name='Old', run=str(run), generated_host=policy['expanded'])
 host.observe([entry])
 assert host.fallback['selected'] == policy['expanded']

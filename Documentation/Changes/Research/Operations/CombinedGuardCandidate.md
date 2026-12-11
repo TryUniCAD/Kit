@@ -3,7 +3,7 @@
 This local candidate combines main with PRs #575 through #582.
 It does not merge any pull request or change a deployed source checkout.
 PRs #571 and #574 are excluded from the core candidate.
-The host branch includes append-only historical retry reclassification and bounded serial recovery.
+The host branch includes append-only historical retry reclassification and memory-gated recovery through seven.
 
 The attachment diagnostic process probe compiles the complete capture source.
 Its references now include `System.Numerics.dll`, required by the exact binary64 parser from PR #581.
