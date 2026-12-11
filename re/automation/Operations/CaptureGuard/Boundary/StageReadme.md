@@ -81,3 +81,5 @@ The manifest records old/new runtime SHA-256 values, the predecessor manifest ha
 `Evidence/FixSuite/` retains predecessor receipts. The successor pin subdirectory contains its own process-check receipts.
 Native acceptance and deployment are unrun. Configured review and GitHub Actions remain separate unavailable evidence.
 Seed verifies the accepted canary host before each cohort and holds a read lock until its worker exits.
+
+Seed checks each cohort against its six staged cases and completed, source-bound native capture reports. Install repeats those checks under custody and compares both entries with their sealed files before creating the archive.

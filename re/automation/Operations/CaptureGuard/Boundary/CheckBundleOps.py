@@ -14,6 +14,8 @@ here = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(here.parent), str(here.parents[2])]
 from CustodyBoundary import BoundaryMutex
 
+from CheckSeedCoverage import prepare, populate, worker
+
 GiB = 1024**3
 OLD = {'GuardCombined.py': b'old guard\n', 'ParallelHost.py': b'old parallel host\n', 'MemoryAdmission.py': b'memory admission\n'}
 CANDIDATE = b'''import json, os, pathlib, sys, time
@@ -202,8 +204,7 @@ def RealCandidateFailure(directory, end):
     ops.memory = lambda: 64 * GiB
     reclassified = []
     ops.reclassify = lambda policy, folder, budget: reclassified.append(folder) or dict(selected='fixture')
-    (fixture.stage / 'CanaryAccepted.json').write_text('{}')
-    (fixture.stage / 'SeedEntries.json').write_text('[]')
+    populate(fixture)
     (fixture.runtime / 'CandidateEnd.json').write_text(json.dumps(end))
     ops.install()
     launched = ops.launch()
@@ -273,8 +274,7 @@ def RealReclassify(directory):
     ops.reclassify = real.reclassify
     real.memory = lambda: fixture.free
     ops.memory = real.memory
-    (fixture.stage / 'CanaryAccepted.json').write_text('{}')
-    (fixture.stage / 'SeedEntries.json').write_text('[]')
+    populate(fixture)
     before = fixture.runtime_bytes()
     fixture.free = 8 * GiB
     try:
@@ -362,8 +362,7 @@ def Main(directory, worktree):
     passed.append('RollbackFromInstallPartWayRetainsLiveGuard')
 
     fixture = Fixture(directory, 'InstalledLaunchFailed')
-    (fixture.stage / 'CanaryAccepted.json').write_text('{}')
-    (fixture.stage / 'SeedEntries.json').write_text('[]')
+    populate(fixture)
     fixture.ops.install()
     assert fixture.ops.verify_runtime() == 'installed' and not (fixture.runtime / 'Stop.json').exists()
     fixture.fail_creates = 1
@@ -423,8 +422,7 @@ def Main(directory, worktree):
     passed.append('RollbackRefusesWithoutSentinel')
 
     fixture = Fixture(directory, 'NoncooperativePending', pending=3)
-    (fixture.stage / 'CanaryAccepted.json').write_text('{}')
-    (fixture.stage / 'SeedEntries.json').write_text('[]')
+    populate(fixture)
     before = fixture.runtime_bytes()
     try:
         fixture.ops.install()
@@ -438,10 +436,7 @@ def Main(directory, worktree):
     passed.append('InstallRefusesNoncooperativePendingCohort')
 
     fixture = Fixture(directory, 'SeedMemory')
-    host = fixture.home / 'CanaryHost.json'
-    host.write_text(json.dumps(dict(desktop_workers=3)))
-    (fixture.stage / 'CanaryResult.json').write_text('{}')
-    (fixture.stage / 'CanaryAccepted.json').write_text(json.dumps(dict(source_pin='f' * 40, result=fixture.ops.Record(fixture.stage / 'CanaryResult.json'), host=dict(path=str(host)))))
+    host = prepare(fixture)
     commands = []
 
     class Completed:
@@ -452,12 +447,7 @@ def Main(directory, worktree):
     def run(command, **kwargs):
         commands.append(command)
         run_dir = pathlib.Path(command[command.index('--directory') + 1])
-        ledger(run_dir)
-        with sqlite3.connect(run_dir / 'Store/ledger.sqlite3') as connection:
-            connection.execute('INSERT INTO jobs VALUES (?,?,?,?,?)', ('decode:0', 'catalogue.decode', 'completed', None, '{}'))
-        connection.close()
-        for name in ('AuthoringPlan.json', 'AuthoringRun.json', 'Supervisor.json', 'Registry.json', 'SolidWorksHost.json', 'AuthoringSubmissions.json'):
-            (run_dir / name).write_text('{}')
+        worker(run_dir,command[command.index('--capture-mode')+1],host,fixture.ops.MANIFEST['candidate_pin'],'valid')
         fixture.free = 7 * GiB
         return Completed()
 

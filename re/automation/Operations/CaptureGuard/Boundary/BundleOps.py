@@ -218,8 +218,125 @@ def canary():
         result=dict(source_pin=MANIFEST['candidate_pin'],host=host_record,report=reports,
             accepted=sum('native_rejection' not in row for row in reports),rejected=sum('native_rejection' in row for row in reports))
         write(STAGE/'CanaryResult.json',result)
-        assert len(reports)==12 and result['rejected']==0,'live passing variant regression requires rollback'
+        check_canary_reports(result)
         write(STAGE/'CanaryAccepted.json',dict(source_pin=MANIFEST['candidate_pin'],result=Record(STAGE/'CanaryResult.json'),host=host_record))
+
+
+def check_canary_reports(evidence):
+    reports=evidence['report']
+    from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    from Records import digest
+    intended=[ValidateSolid(item) if item['recipe']=='P02' else CompileRecipe(item)
+              for item in json.loads((STAGE/'CanaryCases.json').read_bytes())]
+    if (len({digest(case) for case in intended})!=12 or
+        sorted(digest(row['case']) for row in reports)!=sorted(digest(case) for case in intended) or
+        any(row.get('verification_mode')!='fresh_process' for row in reports)):
+        raise ValueError('canary lacks exact fresh-process case coverage')
+    if len(reports)!=12 or evidence['accepted']!=12 or evidence['rejected']!=0 or any('native_rejection' in row for row in reports):
+        raise ValueError('canary result failed acceptance')
+
+
+def accepted_canary():
+    accepted=json.loads((STAGE/'CanaryAccepted.json').read_bytes())
+    result_path=STAGE/'CanaryResult.json'
+    raw=result_path.read_bytes()
+    result_record=dict(path=str(result_path.absolute()),sha256=hashlib.sha256(raw).hexdigest())
+    evidence=json.loads(raw)
+    host=evidence['host']
+    if accepted != dict(source_pin=MANIFEST['candidate_pin'],result=result_record,host=host) or evidence['source_pin'] != MANIFEST['candidate_pin']:
+        raise ValueError('canary acceptance receipt differs from the staged result')
+    check_canary_reports(evidence)
+    if Record(host["path"]) != host:
+        raise ValueError("accepted canary host changed")
+    return result_record,host
+
+
+SEEDS = (('qualification','SeedQualification.json'),('holdout','SeedHoldout.json'))
+SEALED = ('AuthoringPlan.json','AuthoringRun.json','Supervisor.json','Registry.json','SolidWorksHost.json','AuthoringSubmissions.json')
+
+
+def seed_entry(run,mode,filename,host,receipt):
+    from InferenceGrid.Authoring.ReadCases import MakeCase
+    from KnownWer import ReadRegular
+    from PassingSuccessor import CompletedRows, ReadObject
+    from Records import digest
+
+    pin=MANIFEST['candidate_pin']
+    inputs=json.loads(ReadRegular(STAGE/filename))['cases']
+    expected={}
+    for item in inputs:
+        selection=MakeCase('solidworks',item['feature'],item,mode,Required=True)
+        if item['application']!='solidworks':
+            raise ValueError('seed requires solidworks cases')
+        expected['solidworks:'+selection['case']['id']]=selection
+    selections=list(expected.values())
+    plan=json.loads(ReadRegular(run/'AuthoringPlan.json'))
+    if len(inputs)!=6 or len(expected)!=6 or plan['samples']!=expected or plan['mode']!=mode or plan['source_revision']!=pin or plan['inputs_sha256']!=digest([pin,mode,selections]):
+        raise ValueError('seed plan differs from intended six cases or source')
+    configured=json.loads(ReadRegular(run/'SolidWorksHost.json'))
+    accepted_host=json.loads(ReadRegular(host['path']))
+    if any(configured.get(key)!=value for key,value in accepted_host.items()) or set(configured)-set(accepted_host)-{'native_environment'}:
+        raise ValueError('seed worker host differs from accepted host')
+    ledger=run/'Store/ledger.sqlite3'
+    if ledger.resolve(strict=True)!=ledger:
+        raise ValueError('redirected seed ledger')
+    conn=sqlite3.connect(ledger.as_uri()+'?mode=ro',uri=True,timeout=3)
+    try:
+        if conn.execute("SELECT COUNT(*) FROM jobs WHERE state IS NOT 'completed'").fetchone()[0]:
+            raise ValueError('seed has incomplete jobs')
+    finally:
+        conn.close()
+    cases={key:{k:v for k,v in row['case'].items() if k!='id'} for key,row in expected.items()}
+    captured={}
+    evidence=[]
+    for job,result_pin,raw in CompletedRows(run):
+        definition=json.loads(raw)
+        case_pin=definition['options']['cases_sha256']
+        batch=ReadObject(run,case_pin)['samples']
+        if definition['tool_version']!=pin or job!='catalogue-capture-batch:'+digest([plan['inputs_sha256'],case_pin]):
+            raise ValueError('seed capture job differs from plan or source')
+        result=ReadObject(run,result_pin)
+        records=result['result']['records']
+        if (result['result']['outcome']!='completed' or records['application']!='solidworks' or
+            not records['source_pins'] or result['result']['artifacts']!=result['output_artifacts'] or
+            set(records['cases'])!={item['sample'] for item in batch}):
+            raise ValueError('seed lacks accepted native result records')
+        report_pin=result['output_artifacts']['report']['sha256']
+        rows=ReadObject(run,report_pin)['cases']
+        if not batch or len(batch)!=len(rows):
+            raise ValueError('seed capture report differs from job inputs')
+        for sample,row in zip(batch,rows,strict=True):
+            key=sample['sample']
+            proof=records['cases'][key]
+            if (proof.get('native_verified') is not True or proof.get('verification_mode')!='fresh_process' or
+                'native_rejection' in proof or proof['case']!=sample['case'] or proof['bundle_artifact'] not in result['output_artifacts']):
+                raise ValueError('seed case lacks positive native acceptance')
+            if key in captured or sample['case']!=cases.get(key) or row['case']!=sample['case'] or row.get('verification_mode')!='fresh_process' or 'native_rejection' in row:
+                raise ValueError('seed capture contains duplicate, substituted or unaccepted case')
+            captured[key]=row['case']
+        evidence.append(dict(job=job,result=result_pin,report=report_pin))
+    if captured!=cases:
+        raise ValueError('seed lacks exact completed capture coverage')
+    return dict(name=run.name,run=str(run),source_root=str(SOURCE),source_pin=pin,historical=True,
+        acceptance_evidence=True,sealed=True,started=True,settled=True,launches=[],generated_host=host,
+        seed_mode=mode,canary_result=receipt,captures=evidence,hashes={name:Record(run/name)['sha256'] for name in SEALED})
+
+
+def checked_entries(state):
+    receipt,host=accepted_canary()
+    entries=json.loads((STAGE/'SeedEntries.json').read_bytes())
+    if not isinstance(entries,list) or len(entries)!=2:
+        raise ValueError('install requires qualification and holdout seeds')
+    used={entry['name'] for entry in state['cohorts']}
+    for entry,(mode,filename) in zip(entries,SEEDS,strict=True):
+        name=entry['name']
+        if not name.startswith('Run') or not name[3:].isascii() or not name[3:].isdigit() or name in used:
+            raise ValueError('invalid or reused seed run')
+        used.add(name)
+        if entry!=seed_entry(HOME/name,mode,filename,host,receipt):
+            raise ValueError('seed entry differs from sealed evidence')
+    return entries
 
 
 def seed():
@@ -228,19 +345,9 @@ def seed():
         number=max(int(p.name[3:]) for p in HOME.glob('Run*') if p.is_dir() and p.name[3:].isdigit())+1
         entries=[]
         first_result=None
-        for mode,filename in (('qualification','SeedQualification.json'),('holdout','SeedHoldout.json')):
+        for mode,filename in SEEDS:
             current_deployment=json.loads((RUNTIME/'CombinedDeployment.json').read_bytes())
-            accepted=json.loads((STAGE/'CanaryAccepted.json').read_bytes())
-            result_path=STAGE/'CanaryResult.json'
-            raw=result_path.read_bytes()
-            result_record=dict(path=str(result_path.absolute()),sha256=hashlib.sha256(raw).hexdigest())
-            evidence=json.loads(raw)
-            host=evidence['host']
-            if accepted != dict(source_pin=MANIFEST['candidate_pin'],result=result_record,host=host) or evidence['source_pin'] != MANIFEST['candidate_pin']:
-                raise ValueError('canary acceptance receipt differs from the staged result')
-            reports=evidence['report']
-            if len(reports)!=12 or evidence['accepted']!=12 or evidence['rejected']!=0 or any('native_rejection' in row for row in reports):
-                raise ValueError('canary result failed acceptance')
+            result_record,host=accepted_canary()
             import win32file
             if first_result is None:
                 first_result=result_record
@@ -269,21 +376,7 @@ def seed():
             (STAGE/(run.name+'.stdout.log')).write_text(result.stdout)
             (STAGE/(run.name+'.stderr.log')).write_text(result.stderr)
             assert result.returncode==0,'source bound seed cohort did not pass preserve evidence and rollback'
-            conn=sqlite3.connect((run/'Store/ledger.sqlite3').as_uri()+'?mode=ro',uri=True,timeout=3)
-            try:
-                jobs=conn.execute('SELECT kind,state,result FROM jobs').fetchall()
-            finally:conn.close()
-            assert jobs and all(row[1]=='completed' for row in jobs),'seed has incomplete jobs'
-            for kind,_,pin in jobs:
-                if kind!='capture.catalogue.solidworks.batch':continue
-                value=json.loads((run/'Store/objects'/pin[:2]/pin).read_bytes())
-                report=value['output_artifacts']['report']['sha256']
-                rows=json.loads((run/'Store/objects'/report[:2]/report).read_bytes())['cases']
-                assert len(rows)==6 and all('native_rejection' not in row for row in rows),'seed variant regression requires rollback'
-            names=('AuthoringPlan.json','AuthoringRun.json','Supervisor.json','Registry.json','SolidWorksHost.json','AuthoringSubmissions.json')
-            entries.append(dict(name=run.name,run=str(run),source_root=str(SOURCE),source_pin=MANIFEST['candidate_pin'],
-                historical=True,acceptance_evidence=True,sealed=True,started=True,settled=True,launches=[],generated_host=host,
-                hashes={name:sha256(run/name) for name in names}))
+            entries.append(seed_entry(run,mode,filename,host,result_record))
         write(STAGE/'SeedEntries.json',entries)
 
 
@@ -291,6 +384,8 @@ def install():
     assert verify()=='staged','install requires the staged runtime'
     assert (STAGE/'CanaryAccepted.json').exists() and (STAGE/'SeedEntries.json').exists(),'regression canary and source bound seeds must pass first'
     with custody(candidate=True) as (state,snapshot,oracle):
+        verify()
+        seeds=checked_entries(state)
         deployment=json.loads((RUNTIME/'CombinedDeployment.json').read_bytes())
         precheck_reclassification(deployment['generated_host_policy'],RUNTIME/'ParallelHostFallback.json',deployment['memory_admission'])
         archive=STAGE/'InstalledArchive';archive.mkdir()
@@ -305,7 +400,7 @@ def install():
             entry.pop('adopt_process',None)
             if entry.get('failed'):entry['historical']=True
             entries.append(entry)
-        entries.extend(json.loads((STAGE/'SeedEntries.json').read_bytes()))
+        entries.extend(seeds)
         restored={key:value for key,value in state.items() if key not in ('cohorts','adopted_supervisors','custody','pid','started_at','updated_at','reason','status')}
         restored.update(source_root=str(SOURCE),source_pin=MANIFEST['candidate_pin'],pr_url=MANIFEST['pr_url'],status='running')
         deployment.update(source_root=str(SOURCE),source_pin=MANIFEST['candidate_pin'],pr_url=MANIFEST['pr_url'],cohorts=entries,restore_state=restored)
