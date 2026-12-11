@@ -113,6 +113,11 @@ def worker(run,mode,host,pin,scenario):
     samples={'solidworks:'+item['case']['id']:item for item in selected}
     inputs=digest([pin,mode,selected])
     put(run/'AuthoringPlan.json',dict(mode=mode,samples=samples,inputs_sha256=inputs,source_revision=pin))
+    unresolved=scenario=='valid' and mode=='holdout'
+    status='decode_unresolved' if unresolved else 'read'
+    put(run/'CatalogueResult.json',dict(status='coverage_incomplete' if unresolved else 'completed',
+        plan_sha256=inputs,supervisor_failures=[],native_verified_samples=6,
+        samples={key:dict(native_verified=True,status=status) for key in samples}))
     for name in ('AuthoringRun','Supervisor','Registry','AuthoringSubmissions'):
         put(run/(name+'.json'),{})
     (run/'SolidWorksHost.json').write_bytes(host.read_bytes())
@@ -180,7 +185,7 @@ def exercise(directory):
             else:
                 raise AssertionError('host lock released before worker')
             mode=command[command.index('--capture-mode')+1]
-            return invoke([sys.executable,'-B',__file__,command[command.index('--directory')+1],mode,str(host),ops.MANIFEST['candidate_pin'],scenario],capture_output=True,text=True,check=True)
+            return invoke([sys.executable,'-B',__file__,command[command.index('--directory')+1],mode,str(host),ops.MANIFEST['candidate_pin'],scenario],capture_output=True,text=True)
         before_seed=fixture.runtime_bytes()
         with patch.object(subprocess,'run',child):
             if scenario=='valid':
@@ -249,3 +254,5 @@ if __name__=='__main__':
         exercise(pathlib.Path(sys.argv[1]))
     else:
         worker(pathlib.Path(sys.argv[1]),sys.argv[2],pathlib.Path(sys.argv[3]),sys.argv[4],sys.argv[5])
+        if sys.argv[5]=='valid' and sys.argv[2]=='holdout':
+            sys.exit(2)

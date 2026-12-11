@@ -89,3 +89,5 @@ Seed verifies the accepted canary host before each cohort and holds a read lock 
 Seed checks each cohort against its six staged cases and completed, source-bound native capture reports. Install repeats those checks under custody and compares both entries with their sealed files before creating the archive.
 
 Seed and install require readable native checkpoints and content-addressed bundles for every case. Both commands replay the original native measurements and verify the bundle members offline. Preserve the seed runs and their original paths through installation.
+
+A seed may return catalogue exit 2 when portable decoding remains unresolved. Admission requires all six planned native cases and source-bound checkpoint and bundle replay.

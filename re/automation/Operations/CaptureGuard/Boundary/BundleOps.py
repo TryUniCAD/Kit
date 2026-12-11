@@ -379,7 +379,14 @@ def seed():
                 locked.Close()
             (STAGE/(run.name+'.stdout.log')).write_text(result.stdout)
             (STAGE/(run.name+'.stderr.log')).write_text(result.stderr)
-            assert result.returncode==0,'source bound seed cohort did not pass preserve evidence and rollback'
+            report=json.loads((run/'CatalogueResult.json').read_bytes())
+            plan=json.loads((run/'AuthoringPlan.json').read_bytes())
+            samples=report['samples']
+            if ((result.returncode,report['status']) not in {(0,'completed'),(2,'coverage_incomplete')} or
+                report['plan_sha256']!=plan['inputs_sha256'] or report['supervisor_failures']!=[] or
+                set(samples)!=set(plan['samples']) or report['native_verified_samples']!=6 or
+                any(row['native_verified'] is not True or row['status'] not in {'read','decode_unresolved'} for row in samples.values())):
+                raise ValueError('seed requires settled catalogue results and six native verified samples')
             entries.append(seed_entry(run,mode,filename,host,result_record))
         write(STAGE/'SeedEntries.json',entries)
 
@@ -433,7 +440,7 @@ def routine():
         write(directory/'Cases.json',dict(schema_version=1,cases=read(STAGE/'SeedQualification.json')['cases'][:1]))
         for name,command in routine_commands(fresh):
             if name=='resume':
-                plan=read(run/'AuthoringPlan.json')
+                plan=json.loads((run/'AuthoringPlan.json').read_bytes())
                 require(plan['source_revision']==MANIFEST['candidate_pin'] and len(plan['samples'])==1 and
                         plan['solidworks_batch_size']==1 and plan['solidworks_verification_mode']=='document_reopen',
                         'unexpected routine plan before resume')
