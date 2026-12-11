@@ -1,11 +1,12 @@
 import hashlib
 import json
+import os
 import pathlib
 import sqlite3
 import subprocess
 import sys
 
-from AutoGate import AutoGate
+from AutoGate import AutoGate, ProcessCreation
 from CaptureAdmission import Admission, Publish, Reports, Snapshot
 from VariantAcceptance import VariantAcceptance
 
@@ -100,11 +101,16 @@ def Main(directory):
     assert gate.canary_states['refused-canary']['status'] == 'completed'
     assert not gate.canary_states['refused-canary']['accepted']
     assert gate.canary_states['refused-canary']['evidence']['exit_code'] != 0
-    gate.canary_states['interrupted'] = dict(status='running')
+    gate.canary_states['running'] = dict(status='running', worker=dict(pid=os.getpid(), created=ProcessCreation(os.getpid())))
     entry.pop('superseded')
     (run / 'AuthoringSubmissions.json').write_text(json.dumps(dict(submissions=[dict(capture=['queued'], samples=['sample:b'])])))
     assert not gate.boundary([entry], False)
     assert Admission(run) == 'verification'
+    gate.canary_states['running']['worker']['created'] += 1
+    gate.canary_states['interrupted'] = dict(status='running')
+    assert not gate.boundary([entry], False)
+    assert gate.canary_states['running']['status'] == gate.canary_states['interrupted']['status'] == 'interrupted'
+    assert Admission(run) == 'capture'
     report_path = run / 'Store/objects' / report_pin[:2] / report_pin
     report_path.write_bytes(b'changed')
     try:
