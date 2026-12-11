@@ -89,6 +89,10 @@ def trial(home):
         raise AssertionError("prepare boundary was not reached")
     assert (sentinel / "SolidWorksHost.json").read_bytes() == b"sealed control"
     host = pathlib.Path(installed["host"])
+    patched = (guard / "GuardCombined.py").read_bytes()
+    backup = home / "OriginalGuard.py"
+    original = baseline["GuardCombined.py"]
+    backup.write_bytes(original)
     host.write_bytes(b"drift")
     try:
         installer.apply(guard)
@@ -96,7 +100,31 @@ def trial(home):
         assert "bytes changed" in str(exc)
     else:
         raise AssertionError("host drift accepted")
-    return dict(plans=plans, checkpoint_cohorts=len(saved["cohorts"]), next_case_counter=saved["next_case_counter"], retry="idempotent", host_drift="rejected", sealed_control="unchanged",
+    restore_worker = "import sys,json; from pathlib import Path; import ResearchDefault as r; print(json.dumps(r.restore(Path(sys.argv[1]),Path(sys.argv[2]))))"
+    restore_cmd = [sys.executable, "-B", "-c", restore_worker, str(guard), str(backup)]
+    guard_path = guard / "GuardCombined.py"
+    outcomes = {}
+    for case in ("corrupt_host", "missing_host", "guard_drift", "backup_drift"):
+        guard_path.write_bytes(b"unrelated guard" if case == "guard_drift" else patched)
+        backup.write_bytes(b"untrusted backup" if case == "backup_drift" else original)
+        if case == "missing_host":
+            host.unlink()
+        before = guard_path.read_bytes()
+        result = subprocess.run(restore_cmd, cwd=pathlib.Path(__file__).parent, capture_output=True, timeout=30)
+        if case in ("guard_drift", "backup_drift"):
+            path = guard_path if case == "guard_drift" else backup
+            assert result.returncode and f"bytes changed: {path}" in result.stderr.decode()
+            assert guard_path.read_bytes() == before
+            outcomes[case] = "refused before replacement"
+        else:
+            assert result.returncode == 0, result.stderr
+            assert json.loads(result.stdout)["guard_sha256"] == installer.ORIGINAL
+            assert guard_path.read_bytes() == original
+            assert (host.read_bytes() == b"drift") if case == "corrupt_host" else not host.exists()
+            repeated = subprocess.check_output(restore_cmd, cwd=pathlib.Path(__file__).parent, timeout=30)
+            assert result.stdout == repeated
+            outcomes[case] = "restored and idempotent"
+    return dict(restore=outcomes, plans=plans, checkpoint_cohorts=len(saved["cohorts"]), next_case_counter=saved["next_case_counter"], retry="idempotent", host_drift="rejected", sealed_control="unchanged",
                 live=installer.report(installer.LIVE), native_dispatch=False)
 
 

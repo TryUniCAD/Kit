@@ -15,6 +15,8 @@ PIN = "c545150cf6c8a7cf98080f2e6f8b39481c708893"
 ORIGINAL = "f86b76044eace02da72f0ab2f968d264c07d6e19a22b311ae15edcc9e21fc78c"
 CONFIG = "524cf5d19887b0a952446246e148b4d8939963a96ffa6352c758393c8eb11d46"
 POLICY = "d97f9de4c650c1c67003c751a2451852647d2b436127aeddff4a61a033d32671"
+ROUTINE_HOST = "43a317b4a8396d9ac7b432d25a20066d2e20d9992e8b769c5913549bd6dd8b91"
+BACKUP = STAGE / "Old/GuardCombined.py"
 MODULES = SOURCE / "re/automation/Operations/CaptureGuard"
 
 
@@ -46,9 +48,8 @@ def replace_once(text, before, after):
     return text.replace(before, after)
 
 
-def render(runtime, host):
-    original = checked(STAGE / "Old/GuardCombined.py", ORIGINAL).decode()
-    text = original.replace("\r\n", "\n")
+def render(runtime, host, original):
+    text = original.decode().replace("\r\n", "\n")
     checkpoint = """
 def settled_deployment(deployment, previous):
     if (previous.get('status') != 'settled' or previous.get('source_pin') != deployment['source_pin']
@@ -111,7 +112,8 @@ def inspect(runtime):
     require(len(hosts) == 1, "fresh rungs generate different routine owners")
     raw = hosts.pop()
     host = runtime / (digest(raw) + ".json")
-    patched = render(runtime, host)
+    require(digest(raw) == ROUTINE_HOST, "routine host identity changed")
+    patched = render(runtime, host, checked(BACKUP, ORIGINAL))
     guard = runtime / "GuardCombined.py"
     require(guard.resolve(strict=True) == guard.absolute(), "guard path changed")
     current = digest(guard.read_bytes())
@@ -150,6 +152,22 @@ def apply(runtime):
     return report(runtime)
 
 
+def restored(runtime):
+    checked(runtime / "GuardCombined.py", ORIGINAL)
+    return dict(installed=False, guard_sha256=ORIGINAL)
+
+
+def restore(runtime, backup):
+    original = checked(backup, ORIGINAL)
+    guard = runtime / "GuardCombined.py"
+    patched = render(runtime, runtime / (ROUTINE_HOST + ".json"), original)
+    require(guard.resolve(strict=True) == guard.absolute(), "guard path changed")
+    if guard.read_bytes() != original:
+        checked(guard, digest(patched))
+        publish(guard, original, digest(patched))
+    return restored(runtime)
+
+
 def report(runtime):
     host, raw, patched, current = inspect(runtime)
     return dict(installed=current == digest(patched), guard_sha256=current, expected_sha256=digest(patched),
@@ -158,8 +176,11 @@ def report(runtime):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["verify", "activate", "restore"])
+    parser.add_argument("action", choices=["verify", "activate", "restore", "verify-restored"])
     args = parser.parse_args()
+    if args.action == "verify-restored":
+        print(json.dumps(restored(LIVE)))
+        return
     if args.action == "verify":
         print(json.dumps(report(LIVE)))
         return
@@ -175,10 +196,7 @@ def main():
         stop = json.loads((LIVE / "Stop.json").read_bytes())
         require(stop["reason"] == BundleOps.DRAIN_REASON and stop["candidate"] in BundleOps.MANIFEST["accepted_stop_candidates"], "stop ownership changed")
         if args.action == "restore":
-            _, _, patched, current = inspect(LIVE)
-            if current != ORIGINAL:
-                publish(LIVE / "GuardCombined.py", checked(STAGE / "Old/GuardCombined.py", ORIGINAL), digest(patched))
-            print(json.dumps(report(LIVE)))
+            print(json.dumps(restore(LIVE, BACKUP)))
         else:
             print(json.dumps(apply(LIVE)))
 

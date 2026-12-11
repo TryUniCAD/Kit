@@ -16,9 +16,24 @@ Before a later full-release install, use the same drained window and run the res
 
 ~~~powershell
 & $python -B $installer restore
-& $python -B $installer verify
+& $python -B $installer verify-restored
 ~~~
 
 The offline integration check copied the reviewed baseline into a disposable runtime, installed twice, and exercised its actual refill function for discovery, qualification and holdout. Each generated CLI invocation used prepare-only, which produced a plan without a store or native attempts. Discovery selected document_reopen and a batch owner. The two controls selected fresh_process. The installer rejected host hash drift and preserved the sealed control. The check did not run native acceptance, live activation or launch.
 
 At guard startup the settled status supplies the complete sealed cohort set and progress counters. The installed deployment snapshot lists eight cohorts, while the settled checkpoint lists twelve. A missing baseline cohort or a non-settled checkpoint stops startup.
+
+Restore checks the original backup against its reviewed SHA-256, reconstructs the exact installed guard in memory, and accepts only that guard or the original. It reads no routine host. The owner drain and both custody mutexes apply to restore. The verify-restored operation checks the original guard digest directly, including when a retired routine host is missing or damaged.
+
+## Reproduce the offline receipt
+
+Run in PowerShell as the Windows owner of both research source checkouts. The catalogue isolates its nested Git commands. The installer uses a command-scoped safe.directory for its own source check. This invocation bounds the disposable process test to 240 seconds. It only uses prepare-only catalogue commands.
+
+~~~powershell
+Set-Location 'C:/Users/jdhar/Desktop/Kit-main/.rescratch/OfflineRoutineDefault'
+$python = 'D:/Cg27A/Environment/Scripts/python.exe'
+$check = 're/automation/Operations/CaptureGuard/Boundary/CheckResearchDefault.py'
+& $python -B -c "import subprocess,sys; subprocess.run([sys.executable,'-B',sys.argv[1]],check=True,timeout=240)" $check
+~~~
+
+The receipt includes discovery and fresh control plan hashes, recovered checkpoint counters, retry results, successful restoration after host corruption or loss, and refusal before replacement for unrelated guard or backup bytes.
