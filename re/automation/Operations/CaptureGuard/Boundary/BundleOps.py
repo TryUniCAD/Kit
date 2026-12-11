@@ -204,7 +204,7 @@ def canary():
     assert verify()=='staged','canary requires the staged runtime'
     with custody(candidate=True) as (state,snapshot,oracle):
         deployment=json.loads((RUNTIME/'CombinedDeployment.json').read_bytes())
-        working=STAGE/'CanaryHostState';working.mkdir()
+        working=pathlib.Path(tempfile.mkdtemp(prefix='CanaryHostState-',dir=STAGE))
         shutil.copyfile(RUNTIME/'ParallelHostFallback.json',working/'ParallelHostFallback.json')
         reclassify(deployment['generated_host_policy'],working,deployment['memory_admission'])
         host=ParallelHost(deployment['generated_host_policy'],working)
