@@ -1,77 +1,85 @@
-# Startup retry classification and serial recovery
+# Startup retry classification and recoverable ceilings
 
-Task A08-KnownSignatureRecovery. Owner: implementation worker, coordinated by the programme owner.
-Project item `PVTI_lADOFJcHKs4BtfoKzhQZjP8` is verified In Progress.
-Dependencies: host ladder and measured recovery work in PRs #573 and #577.
-Delivery: this separate main-target PR. Exit: local process evidence and current-head configured review; native deployment acceptance remains separate.
+Task A08-KnownSignatureRecovery. Owner: implementation worker with programme coordination.
+Project item `PVTI_lADOFJcHKs4BtfoKzhQZjP8` is verified In Progress. Delivery: PR #582.
+Dependencies: #573/#577 host and memory ladder, retained WER/lifetime evidence, reviewed installation boundary.
+Exit: process evidence and current-head configured review; native deployment acceptance remains separate.
 
-## Purpose and prerequisites
+## Observation and memory API
 
-Use the operational `ParallelHost` with the existing hash-bound host policy.
-The main-target change explicitly carries `ParallelHost.py`, `MemoryAdmission.py`, and the two existing ladder process probes.
-These prerequisites preserve the seven/five/three/one ladder, memory reserve, and measured-recovery receipt compatibility.
-They do not deploy any runtime module.
+`ParallelHost.observe(entries, free_memory_bytes=measured_free, budget=installed_budget)` processes new completed schedule evidence.
+The caller must supply a fresh free-memory measurement and the unchanged installed budget for a rise.
+`PatchRecoveryGuard` binds both guard observation boundaries to those measurements.
+It patches reviewed source only and refuses absent or ambiguous anchors.
+The memory policy retains the six-GiB reserve and its hash-bound native group estimate.
 
-`observe(entries)` reads complete schedule and lifetime evidence, including retries in completed schedules.
-It records a known retry only when the exact WER report and linked event identify the failed process lifetime.
-Missing, unreadable, mismatched, repeated, or unsuccessful evidence retains the existing fallback.
-An exempt retry clears the clean-batch streak conservatively.
-
-The guard owns observations. Operators must retain its `ParallelHostFallbackJournal`, `ParallelHostProgressJournal`, and `ParallelHostWer` directories.
-Each pointer replacement archives exact predecessor bytes and new bytes under SHA-256 filenames.
-Timestamped legacy fallback archives and nested historical entries remain intact.
-Progress is separate from historical fallback entries and survives a restart.
-Duplicate observations cannot count a batch twice.
+A single successful same-manifest/phase retry is exempt only with an exact WER report and linked event-1000 identity.
+The event must match the failed PID and process creation time.
+The report must identify version 34.4.1.1011, sldappu.dll, code 0xC0000005, offset 0x651a84.
+Missing reports, failed intermediate retries, repeated failures, and other signatures retain fallback.
+Only an unexpected pre-attachment native exit qualifies for a crash drop.
+A live attachment failure followed by planned owned cleanup is a separate observation.
 
 ## Historical reclassification
 
-Prepare a JSON receipt with `kind: historical_host_reclassification`, `owner`, `reason`, and `previous_sha256`.
-The predecessor digest binds the unchanged fallback pointer.
-Each `drops` item contains pinned `lifetime`, `schedule`, `report`, and `event` records.
-Each pinned record has an absolute `path` and a `sha256`.
-The lifetime and schedule copies must have the hashes already present in the original fallback entry.
-Keep the complete sibling lifetime roster beside the copied schedule.
-The report must be below its retained `AppCrash_SLDWORKS.exe_*` directory.
-The event is the retained XML from the application log, not an exit-code assertion.
+Prepare a `historical_host_reclassification` JSON receipt with owner, reason, previous_sha256, and drops.
+Each drop pins its copied lifetime and schedule; their hashes must equal the original fallback evidence.
+Keep the complete sibling lifetime roster beside that schedule.
+Known-signature drops also pin the WER report and event XML.
+A `classification: non_exit_startup_observation` instead requires explicit false unexpected_native_exit,
+true exit_observed, true forced_stop, and a null native_exit_code.
+This preserves the distinction between an observed cleanup and an unexpected native exit.
 
-Call `ParallelHost.reclassify(record)` under the reviewed installation boundary.
-The method verifies the evidence again, appends a transition, and retains the original history.
-Only validated historical drops are exempted when recomputing the effective cap.
-An unclassified drop still lowers the cap and retains a serial incident if applicable.
-The result cannot exceed three workers.
-The method refuses another historical reclassification after a recovery or reclassification transition.
+Call `ParallelHost.reclassify(record, free_memory_bytes=measured_free, budget=installed_budget)` at the reviewed boundary.
+The method revalidates every proof and recomputes the original ladder with only the justified classifications removed.
+It chooses the highest memory-admitted rung and records every admission decision.
+If no rung is admitted, it refuses the transition rather than inventing memory.
+The new installation observation floor prevents older schedules from reapplying historical drops.
+Both original entries, their history and their exact byte archives remain intact.
 
-The local copied-state audit reclassifies the Run13 drop only.
-Run11 remains counted because its lifetime records `unexpected_native_exit: false`.
-The resulting effective cap is three. The original serial entry remains in nested history and its byte archive.
-The deployment bundle retains private evidence paths outside Git.
+The copied live audit classifies Run13 as a known-signature successful retry.
+Run11 explicitly records no unexpected exit, a null native exit code and confirmed forced owned cleanup.
+It receives a non-exit observation reclassification; it has no successful same-manifest retry and is not described as an exempt crash.
+With sufficient measured memory, the copied history selects seven. Installation uses current measured memory.
+The private bundle retains all original paths and SHA-256 values outside Git.
 
-## New serial incidents
+## Probation and incident clearance
 
-Prepare a separate `host_incident_repair` receipt with `previous_sha256`, `owner`, `reason`, and nonempty pinned `evidence`.
-Call `ParallelHost.repair(record)` after reviewing that repair.
-This records clearance without removing the incident history and starts a fresh clean streak.
-No receipt is created automatically merely because a retry succeeded.
+Each rung needs twelve consecutive new clean completed batches at that rung before one rise.
+All lifetimes must show attachment and confirmed exit; rejected, failed, and checkpoint-reused batches break the streak.
+An exempt startup retry also breaks the clean streak conservatively.
+Every qualifying exit and every rise resets the counter.
+The maximum rung is seven. Three-to-five and five-to-seven require independent fresh probation.
 
-Twelve consecutive new completed batches at the serial rung, with no rejected cases or failed lifetimes, permit one rise to three.
-Every lifetime must show attachment and confirmed exit; checkpoint-only batches do not qualify.
-The receipt binds each schedule and lifetime hash and revalidates them before the rise.
-Any new qualifying exit drops the cap again, including after a rise.
-Incidents, missing repair receipts, failed batches, and mismatched evidence block recovery.
-Selection still requires the existing memory budget and reserve.
-Higher-rung measured recovery remains owned by the separate native recovery gate.
+A serial incident blocks the rise until a recorded repair receipt exists.
+After twelve clean serial batches, the controller creates a predecessor-bound host_incident_repair receipt from their pinned evidence.
+It records that clearance before attempting the memory-gated rise. This is a concrete probation-only recovery path.
+Operators can also call `ParallelHost.repair(record)` with a reviewed predecessor-bound repair receipt and retained evidence.
+That manual path resets probation and never changes historical entries.
 
-## Verification and limits
+A memory refusal retains the rung and records its reason.
+Memory is re-evaluated at every observation and cohort boundary, even without another batch.
+A later admitted measurement consumes the completed probation and permits exactly one rise.
+Identical refusals do not append duplicate fallback receipts.
+The separate progress journal retains the current probation, without rewriting fallback history.
+
+## Evidence and verification
+
+Retain ParallelHostFallbackJournal, ParallelHostProgressJournal, ParallelHostRepairReceipts and ParallelHostWer.
+Pointer replacements archive exact old and new bytes under SHA-256 names.
+Legacy timestamped archives and nested historical entries remain intact.
+Duplicate observations bind both lifetime path and hash; distinct jobs cannot hide behind identical bytes.
 
 Run `CheckKnownRecovery.py UNUSED_DIRECTORY` with the pinned Python runtime.
-The shared complete suite discovers `KnownRetryTests.CheckKnownRetry`; it starts the actual filesystem process probe.
-The eighteen scenarios cover signature, failed retry, repeated crash, missing report, wrong creation time, exact version, restart,
-duplicate observation, threshold, upper cap, renewed fallback, incident blockage, repair requirement, broken streak, legacy load, and historical reclassification.
-Optional arguments name a read-only fallback copy, a deployment-policy copy, and a reclassification proposal.
-This extra process check confirms that the current live history would yield an effective three-worker cap without changing its source copy.
+The shared complete suite discovers KnownRetryTests.CheckKnownRetry and launches the real filesystem probe.
+Twenty-seven scenarios cover exact signature and identity, missing WER, repeated and intermediate failures,
+incident receipt creation, each recovery rung, twenty-four clean batches from three to seven,
+memory refusal and later admission without another batch, renewed fallback and historical classification.
+Optional arguments name a read-only fallback copy, deployment-policy copy and reclassification proposal.
+Those checks preserve the source copy and report its memory-admitted effective rung.
 
-Twelve batches are an operational probation, not a claim that the crash is repaired.
-Five of twelve recorded exits qualified for exemption; seven of 986 starts remain non-exempt.
-The probability of no event in twelve independent starts at that observed non-exempt rate is approximately 91.8%.
-This window provides weak statistical confidence and relies on immediate renewed fallback.
-Native canary acceptance remains mandatory for claims about repaired CAD behavior.
+The rate audit found five fully evidenced exemptions and seven non-exempt exits among 986 starts.
+Twelve batches are a short operational probation, not a statistical or native repair qualification.
+At the observed non-exempt rate, twelve independent starts have approximately 91.8% probability of no event.
+This weak confidence relies on immediate renewed fallback and continued measured admission.
+The native canary remains mandatory for claims about repaired CAD behavior.

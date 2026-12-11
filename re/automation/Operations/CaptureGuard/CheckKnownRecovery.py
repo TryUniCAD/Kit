@@ -10,6 +10,16 @@ from KnownWer import Record
 from ParallelHost import ParallelHost
 
 
+def budget_value():
+    return dict(schema_version=1,reserve_bytes=6*1024**3,per_worker_bytes=1024**3,
+        sealed_wait_seconds=600,safety_numerator=5,safety_denominator=4,
+        observations=[dict(group_peak_bytes=4*1024**3,concurrent_workers=5)])
+
+
+def observe(host, entries, free=30*1024**3):
+    return host.observe(entries,free_memory_bytes=free,budget=budget_value())
+
+
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value))
@@ -19,7 +29,7 @@ def write(path, value):
 def policy_at(directory):
     directory.mkdir(parents=True)
     policy = {}
-    for name, count in (('serial', 1), ('reduced', 3), ('parallel', 5)):
+    for name, count in (('serial', 1), ('reduced', 3), ('parallel', 5), ('expanded', 7)):
         path = directory / (name + '.json')
         policy[name] = write(path, dict(desktop_workers=count, desktop_group_size=1,
             desktop_schedule='staggered', desktop_oracle_wait_seconds=1800, verification_mode='fresh_process'))
@@ -94,10 +104,10 @@ def repair(host):
     return receipt
 
 
-def clean_batches(directory, policy, count):
+def clean_batches(directory, policy, count, rung='serial'):
     entries = []
     for index in range(count):
-        entry, _, _ = batch(directory/('Batch'+str(index)), policy, fail=False, retry=False, serial=True)
+        entry, _, _ = batch(directory/('Batch'+str(index)), policy, fail=False, retry=False, rung=rung)
         schedule = pathlib.Path(entry['run'])/'NativeAttempts/job/Capture/DesktopSchedule.json'
         value = json.loads(schedule.read_bytes())
         value['ended'] = time.time()
@@ -114,14 +124,14 @@ for name, options, expected in (
     ('Missing', dict(no_wer=True), 'serial'), ('Repeated', dict(repeated=True), 'serial'),
     ('FailedRetry', dict(retry=False), 'serial'), ('WrongCreation', dict(wrong_time=True), 'serial')):
     directory, policy, entry, host = fresh(name, **options)
-    host.observe([entry])
+    observe(host, [entry])
     assert host.fallback['selected'] == policy[expected], (name, host.fallback)
     if name == 'Known':
         assert host.fallback['kind'] == 'known_signature_retry'
         assert host.fallback['evidence']['wer']['report']['sha256']
         original = host.receipt.read_bytes()
         host = reload(host)
-        host.observe([entry])
+        observe(host, [entry])
         assert host.receipt.read_bytes() == original
     else:
         assert host.fallback['incident_needs_repair']
@@ -131,48 +141,49 @@ for name, options, expected in (
 directory, policy, host = serial_host('Promotion')
 prior = host.receipt.read_bytes()
 repair(host)
-host.observe([])
+observe(host, [])
 entries = clean_batches(directory/'Clean', policy, 12)
-host.observe(entries[:11])
+observe(host, entries[:11])
 assert host.fallback['selected'] == policy['serial']
 assert len(json.loads((directory/'ParallelHostProgress.json').read_bytes())['clean_batches']) == 11
 host = reload(host)
-host.observe(entries)
+observe(host, entries)
 assert host.fallback['selected'] == policy['reduced']
 assert host.fallback['kind'] == 'clean_batch_recovery'
 assert len(host.fallback['evidence']['clean_batches']) == 12
 assert any(p.read_bytes() == prior for p in (directory/'ParallelHostFallbackJournal').glob('*.json'))
-host.observe(entries)
+observe(host, entries)
 assert host.fallback['selected'] == policy['reduced']
-passed.extend(['CleanThreshold', 'RestartAndNoDoubleCount', 'NoRiseBeyondThree'])
+passed.extend(['CleanThreshold', 'RestartAndNoDoubleCount', 'FreshProbationPerRung'])
 entry, _, _ = batch(directory/'AfterRise', policy, known=False)
 schedule = pathlib.Path(entry['run'])/'NativeAttempts/job/Capture/DesktopSchedule.json'
 value=json.loads(schedule.read_bytes())
 value['ended'] = time.time()+4
 write(schedule,value)
-host.observe([entry])
+observe(host, [entry])
 assert host.fallback['selected'] == policy['serial'] and host.fallback['incident_needs_repair']
 passed.append('ExitAfterRise')
 
 directory, policy, host = serial_host('Incident')
-host.observe([])
+observe(host, [])
 entries = clean_batches(directory/'Clean', policy, 12)
-host.observe(entries)
-assert host.fallback['selected'] == policy['serial'] and host.fallback['incident_needs_repair']
-passed.append('IncidentBlocks')
+observe(host, entries)
+assert host.fallback['selected'] == policy['reduced'] and not host.fallback['incident_needs_repair']
+assert host.fallback['history'][0]['kind']=='recorded_incident_repair'
+passed.append('ProbationRecordsIncidentRepair')
 directory, policy, host = serial_host('NoReceipt', incident=False)
-host.observe([])
-host.observe(clean_batches(directory/'Clean', policy, 12))
-assert host.fallback['selected'] == policy['serial']
-passed.append('RepairReceiptRequired')
+observe(host, [])
+observe(host, clean_batches(directory/'Clean', policy, 12))
+assert host.fallback['selected'] == policy['reduced'] and host.fallback['repair_receipt']
+passed.append('ProbationCreatesRequiredReceipt')
 
 directory, policy, host = serial_host('BrokenStreak')
 repair(host)
-host.observe([])
+observe(host, [])
 entries = clean_batches(directory/'Clean', policy, 12)
 path=pathlib.Path(entries[5]['run'])/'NativeAttempts/job/Capture/DesktopSchedule.json'
 value=json.loads(path.read_bytes()); value['status']='rejected'; write(path,value)
-host.observe(entries)
+observe(host, entries)
 assert host.fallback['selected'] == policy['serial']
 assert len(json.loads((directory/'ParallelHostProgress.json').read_bytes())['clean_batches']) == 6
 passed.append('RejectedBatchBreaksStreak')
@@ -180,7 +191,7 @@ passed.append('RejectedBatchBreaksStreak')
 directory, policy, entry, host = fresh('TamperedReport')
 path=host.wer_roots[0]/'AppCrash_SLDWORKS.exe_fixture/Report.wer'
 path.write_text(path.read_text().replace('34.4.1.1011','34.4.1.1012'))
-host.observe([entry]); assert host.fallback['selected'] == policy['serial']
+observe(host, [entry]); assert host.fallback['selected'] == policy['serial']
 passed.append('ExactVersionRequired')
 
 if len(sys.argv)>2:
@@ -199,12 +210,12 @@ if len(sys.argv)>2:
         proposal=json.loads(pathlib.Path(sys.argv[4]).read_bytes())
         proposal['previous_sha256']=Record(live/'ParallelHostFallback.json')['sha256']
         request=write(live/'Reclassification.json',proposal)
-        host.reclassify(request)
-        assert host.fallback['selected'] == policy['reduced']
+        host.reclassify(request,free_memory_bytes=30*1024**3,budget=budget_value())
+        assert json.loads(pathlib.Path(host.fallback['selected']['path']).read_bytes())['desktop_workers']==proposal.get('expected_workers',3)
         assert host.fallback['incident_needs_repair'] is False
         assert host.fallback['history'][0] == value
         assert source.read_bytes() == original
-        print('passed current live read-only history reclassification effective workers three with original incident retained')
+        print('passed current live read-only history reclassification effective workers '+str(proposal.get('expected_workers',3))+' with original incident retained')
 else:
     directory, policy, host=serial_host('LegacyLoad')
     original=host.receipt.read_bytes()
@@ -212,7 +223,7 @@ else:
 passed.append('LegacyLoad')
 
 for name, repeated, missing, expected in (
-        ('Historical',False,False,'reduced'),('HistoricalRepeated',True,False,None),
+        ('Historical',False,False,'expanded'),('HistoricalRepeated',True,False,None),
         ('HistoricalMissing',False,True,None)):
     directory,policy,entry,host=fresh(name,repeated=repeated)
     capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
@@ -231,7 +242,7 @@ for name, repeated, missing, expected in (
     if missing:
         pathlib.Path(report['path']).write_text('missing signature')
     try:
-        host.reclassify(request)
+        host.reclassify(request,free_memory_bytes=30*1024**3,budget=budget_value())
     except ValueError:
         assert expected is None
         assert host.receipt.read_bytes()==original
@@ -241,5 +252,78 @@ for name, repeated, missing, expected in (
         assert any(p.read_bytes()==original for p in (directory/'ParallelHostFallbackJournal').glob('*.json'))
         assert not host.fallback['incident_needs_repair']
     passed.append(name)
-assert len(passed)==18,passed
-print('passed 18 filesystem recovery scenarios: '+', '.join(passed))
+directory, policy, host=serial_host('ClimbAllRungs', incident=False)
+write(host.receipt,dict(schema_version=3,selected=policy['reduced'],incident_needs_repair=False,history=[]))
+host=reload(host)
+observe(host,[])
+first=clean_batches(directory/'AtThree',policy,12,rung='reduced')
+observe(host,first)
+assert host.fallback['selected']==policy['parallel']
+assert not json.loads((directory/'ParallelHostProgress.json').read_bytes())['clean_batches']
+passed.append('ThreeToFive')
+second=clean_batches(directory/'AtFive',policy,12,rung='parallel')
+observe(host,first+second)
+assert host.fallback['selected']==policy['expanded']
+passed.append('FiveToSevenInTwentyFourBatches')
+third=clean_batches(directory/'AtSeven',policy,12,rung='expanded')
+observe(host,third)
+assert host.fallback['selected']==policy['expanded']
+passed.append('NoRiseAboveSeven')
+entry,_,_=batch(directory/'SevenExit',policy,rung='expanded',known=False)
+observe(host,[entry])
+assert host.fallback['selected']==policy['parallel']
+assert not json.loads((directory/'ParallelHostProgress.json').read_bytes())['clean_batches']
+passed.append('SevenExitDropsAndResets')
+entry,_,_=batch(directory/'FiveExit',policy,rung='parallel',known=False)
+observe(host,[entry])
+assert host.fallback['selected']==policy['reduced']
+assert not json.loads((directory/'ParallelHostProgress.json').read_bytes())['clean_batches']
+passed.append('FiveExitDropsAndResets')
+directory,policy,host=serial_host('MemoryRefusal',incident=False)
+write(host.receipt,dict(schema_version=3,selected=policy['reduced'],incident_needs_repair=False,history=[]))
+host=reload(host)
+observe(host,[])
+entries=clean_batches(directory/'Clean',policy,12,rung='reduced')
+observe(host,entries,free=10*1024**3)
+assert host.fallback['selected']==policy['reduced']
+assert host.fallback['kind']=='recovery_memory_refusal'
+original=host.receipt.read_bytes()
+observe(host,entries,free=10*1024**3)
+assert host.receipt.read_bytes()==original
+observe(host,entries,free=30*1024**3)
+assert host.fallback['selected']==policy['parallel']
+passed.append('MemoryRefusalReevaluatesWithoutNewBatch')
+directory,policy,entry,host=fresh('NonExitHistorical')
+capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
+life=json.loads((capture/'first/Lifetime.json').read_bytes())
+life.update(unexpected_native_exit=False,native_exit_code=None,forced_stop=True)
+life_record=write(capture/'first/Lifetime.json',life)
+drop=dict(schema_version=3,cohort='PriorAttachment',selected=policy['reduced'],failed_host=policy['parallel'],
+    incident_needs_repair=False,evidence=dict(lifetime=life_record['path'],lifetime_sha256=life_record['sha256'],
+    schedule=str(capture/'DesktopSchedule.json'),schedule_sha256=Record(capture/'DesktopSchedule.json')['sha256']),history=[])
+write(host.receipt,drop);host=reload(host)
+request=write(directory/'NonExitReclassification.json',dict(kind='historical_host_reclassification',owner='test-owner',
+    reason='confirmed owned cleanup without unexpected native exit',previous_sha256=Record(host.receipt)['sha256'],
+    drops=[dict(classification='non_exit_startup_observation',lifetime=life_record,schedule=Record(capture/'DesktopSchedule.json'))]))
+host.reclassify(request,free_memory_bytes=30*1024**3,budget=budget_value())
+assert host.fallback['selected']==policy['expanded'] and host.fallback['history'][0]==drop
+passed.append('NonExitHistoricalDropIsNotSticky')
+directory,policy,entry,host=fresh('NonExitDoesNotDrop')
+capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
+life=json.loads((capture/'first/Lifetime.json').read_bytes())
+life.update(unexpected_native_exit=False,native_exit_code=None,forced_stop=True)
+write(capture/'first/Lifetime.json',life)
+original=host.receipt.read_bytes()
+observe(host,[entry])
+assert host.receipt.read_bytes()==original and host.fallback['selected']==policy['reduced']
+passed.append('NonExitObservationDoesNotDrop')
+directory,policy,entry,host=fresh('FailedIntermediateRetry')
+capture=pathlib.Path(entry['run'])/'NativeAttempts/job/Capture'
+life=json.loads((capture/'first/Lifetime.json').read_bytes())
+life.update(pid=3333,unexpected_native_exit=False,native_exit_code=None,forced_stop=True)
+write(capture/'failed-retry/Lifetime.json',life)
+observe(host,[entry])
+assert host.fallback['selected']==policy['serial']
+passed.append('FailedIntermediateRetryIsNotExempt')
+assert len(passed)==27,passed
+print('passed 27 filesystem recovery scenarios: '+', '.join(passed))

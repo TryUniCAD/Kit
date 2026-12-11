@@ -3,13 +3,15 @@ import datetime
 import hashlib
 import json
 import pathlib
+import time
 
 from HostJournal import CommitHost
 from HostRecovery import JobKey, KnownRetry
 from KnownWer import ReadRegular, Record
+from MemoryAdmission import ProjectMemory
 
 
-def ReclassifyHost(host, record):
+def ReclassifyHost(host, record, *, free_memory_bytes=None, budget=None):
     if Record(record['path']) != record or host.fallback is None:
         raise ValueError('reclassification receipt changed or lacks a predecessor')
     request = json.loads(ReadRegular(record['path']))
@@ -36,7 +38,7 @@ def ReclassifyHost(host, record):
             raise ValueError('reclassification names an unknown or duplicate historical drop')
         seen.add(pin)
         original = drops[pin]['evidence']
-        for item in (candidate['lifetime'], candidate['schedule'], candidate['report'], candidate['event']):
+        for item in (candidate['lifetime'], candidate['schedule']):
             if Record(item['path']) != item:
                 raise ValueError('reclassification evidence changed')
         if candidate['schedule']['sha256'] != original['schedule_sha256']:
@@ -45,10 +47,20 @@ def ReclassifyHost(host, record):
         if path.parent.parent / 'DesktopSchedule.json' != pathlib.Path(candidate['schedule']['path']):
             raise ValueError('historical retry roster has the wrong schedule owner')
         life = json.loads(ReadRegular(path))
+        if candidate.get('classification') == 'non_exit_startup_observation':
+            if (life.get('unexpected_native_exit') is not False or life.get('exit_observed') is not True
+                    or life.get('forced_stop') is not True or life.get('native_exit_code') is not None):
+                raise ValueError('historical observation does not prove a planned owned cleanup rather than an unexpected exit')
+            validated.append(dict(original=original, cohort=drops[pin]['cohort'],
+                kind='non_exit_startup_observation', proof=dict(lifetime=candidate['lifetime'], schedule=candidate['schedule'])))
+            continue
+        for item in (candidate['report'], candidate['event']):
+            if Record(item['path']) != item:
+                raise ValueError('historical WER binding changed')
         counts = collections.Counter()
         for sibling in path.parent.parent.glob('*/Lifetime.json'):
             other = json.loads(ReadRegular(sibling))
-            if other.get('failure') and other.get('attached') is None:
+            if other.get('failure'):
                 counts[JobKey(path.parent.parent, other)] += 1
         prior_roots, prior_events = host.wer_roots, host.event_files
         try:
@@ -72,13 +84,27 @@ def ReclassifyHost(host, record):
         target_index = next(i for i, name in enumerate(host.rungs) if host.policy[name] == target)
         effective = host.policy[host.rungs[max(current_index, target_index)]]
         incident |= effective == host.policy['serial']
-    if effective != host.policy['serial']:
-        effective = host.policy['reduced']
+    decisions = []
+    start = next(i for i, name in enumerate(host.rungs) if host.policy[name] == effective)
+    selected = None
+    for name in host.rungs[start:]:
+        workers = json.loads(ReadRegular(host.policy[name]['path']))['desktop_workers']
+        decision = (dict(admitted=False, reason='fresh measured memory and budget are required', workers=workers)
+            if budget is None or free_memory_bytes is None else ProjectMemory(free_memory_bytes, workers, budget))
+        decisions.append(dict(decision, host=host.policy[name]))
+        if decision['admitted']:
+            selected = host.policy[name]
+            break
+    if selected is None:
+        raise ValueError('historical reclassification has no memory admitted target')
+    effective = selected
     receipt = dict(schema_version=3, kind='historical_host_reclassification', selected=effective,
         previous=host.fallback['selected'], incident_needs_repair=incident, reclassification_receipt=record,
         at=datetime.datetime.now(datetime.timezone.utc).isoformat(), reclassified_drops=validated,
         repair_receipt=record if not incident else None, history=[host.fallback],
         return_to_five='withheld until native recovery evidence exists',
-        automatic_promotion='bounded to three after repair receipt and 12 clean batches')
+        memory_admission=decisions,
+        observation_floor=time.time(),
+        automatic_promotion='one rung per 12 clean batches through seven subject to measured memory')
     CommitHost(host, receipt)
     return receipt
