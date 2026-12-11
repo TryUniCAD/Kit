@@ -113,3 +113,7 @@ Canaries retain fresh-process and measured-memory admission through seven worker
 Failed configuration receives a refusal record instead of stopping all passing work. An unchanged failed canary is not rerun automatically.
 The core and follow-up are separate immutable staged bundles. A pre-existing Stop.json from the core drain is accepted by the follow-up at the same natural boundary.
 Neither stage is armed by its creation. Native regression canaries and rollback remain mandatory.
+
+### Routine capture for new cohorts
+
+The combined guard derives a content-addressed `document_reopen` host when preparing a new research cohort. The selected desktop host remains the source for fresh canaries and seed acceptance. The routine worker holds the oracle only during its claimed batch. See [routine capture and evidence](../../../../Documentation/Changes/Research/Verification/SolidWorksRoutineCohorts.md).

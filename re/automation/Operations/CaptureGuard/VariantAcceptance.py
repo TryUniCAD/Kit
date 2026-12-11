@@ -8,6 +8,8 @@ class VariantAcceptance:
 
     def observe(self, report):
         for case in report['cases']:
+            if case.get('verification_mode', 'fresh_process') != 'fresh_process':
+                continue
             identity = hashlib.sha256(json.dumps(case['case'], sort_keys=True, separators=(',', ':')).encode()).hexdigest()
             key = report['source'] + ':' + identity
             observation = dict(source=report['source'], variant=case['case']['recipe'], rejected='native_rejection' in case, reason=case.get('native_rejection'), report=report['report'], job=report['job'])

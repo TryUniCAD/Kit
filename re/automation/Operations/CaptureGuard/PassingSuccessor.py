@@ -54,6 +54,8 @@ def SelectBases(bases, entries, source, *, repair_canaries=()):
             report = ReadObject(run, report_pin)
             reports.add(report_pin)
             for case in report["cases"]:
+                if case.get("verification_mode", "fresh_process") != "fresh_process":
+                    continue
                 canonical = json.dumps(
                     case["case"], sort_keys=True, separators=(",", ":")
                 )

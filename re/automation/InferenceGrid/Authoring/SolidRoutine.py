@@ -53,7 +53,12 @@ def OwnSolidRoutine(Directory, SourceRoot, HostPath, Revision):
         finally:
             (Queue / "stop").touch(exist_ok=True)
             try:
-                if Owner.wait(timeout=45) != 0:
+                status = Owner.wait(timeout=45)
+                if status == 73:
+                    from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import OracleWaitEnd
+
+                    raise OracleWaitEnd("routine capture deferred because the oracle is occupied")
+                if status != 0:
                     raise RuntimeError(f"routine owner cleanup failed; inspect {Queue}")
             finally:
                 Owner.close()

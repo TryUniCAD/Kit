@@ -6,9 +6,10 @@ def PatchAutoGuard(raw, expected_sha256):
         raise ValueError('combined guard differs from reviewed source')
     source=raw.decode('utf-8').replace('\r\n','\n')
     changes=[
-        ('from ParallelHost import ParallelHost\n','from ParallelHost import ParallelHost\nfrom AutoGate import AutoGate\nfrom CaptureAdmission import Publish, Snapshot\n'),
+        ('from ParallelHost import ParallelHost\n','from ParallelHost import ParallelHost, RoutineHost\nfrom AutoGate import AutoGate\nfrom CaptureAdmission import Publish, Snapshot\n'),
         ("state.update(deployment.get('restore_state',{}))\n","state.update(deployment.get('restore_state',{}))\nauto_gate=AutoGate(guard,deployment,host_policy)\nstate['variant_acceptance']=str(auto_gate.path)\nstate['held_variants']=auto_gate.held_variants(pin)\n"),
         ('    bases,selection_receipt=SelectBases(bases,entries,pin)\n',
+         "    selected_host,host_receipt=RoutineHost(guard,host_receipt)\n"
          "    repair_canaries={variant for receipt in auto_gate.acceptance.record['canaries'] if receipt['accepted'] and receipt['source']==pin for variant in receipt['variants']}\n"
          "    bases,selection_receipt=SelectBases(bases,entries,pin,repair_canaries=repair_canaries)\n"
          "    bases=[sample for sample in bases if auto_gate.eligible(sample['case']['recipe'],pin)]\n"
