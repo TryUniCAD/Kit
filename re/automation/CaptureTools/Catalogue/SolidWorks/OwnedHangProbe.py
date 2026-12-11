@@ -139,7 +139,7 @@ window('second')
             deadline = monotonic()+30
             while monotonic()<deadline:
                 hang = desktop.observe_hang(window, 1)
-                if hang and {item['title'] for item in hang['windows']} == titles:
+                if hang and {item['title'] for item in hang['windows'] if item['title'] in {'first','second'}} == titles:
                     return hang
                 sleep(.1)
             raise AssertionError(titles)

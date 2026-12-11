@@ -107,14 +107,15 @@ class CatalogueDesktop:
             self.hung.pop(pid,None)
 
     def sibling_hangs(self,pid,since,until):
-        blockers=[]
+        blockers={}
         with self.hang_lock:
             for span in self.hang_spans:
                 overlap=min(until,span['last'])-max(since,span['hung_from'])
-                if span['pid']!=pid and overlap>=30:
-                    blockers.append({'pid':span['pid'],'created':span['created'],'handle':span['handle'],
-                        'hung_from':span['hung_from'],'hung_until':span['last'],'overlap_seconds':overlap})
-        return blockers
+                owner=(span['pid'],span['created'])
+                if span['pid']!=pid and overlap>=30 and overlap>blockers.get(owner,{}).get('overlap_seconds',0):
+                    blockers[owner]={'pid':span['pid'],'created':span['created'],'handle':span['handle'],
+                        'hung_from':span['hung_from'],'hung_until':span['last'],'overlap_seconds':overlap}
+        return list(blockers.values())
 
     def launch(self):
         from EncoderRoundTrip.DesktopProcess import DesktopProcess
