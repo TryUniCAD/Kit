@@ -1,5 +1,16 @@
 # Research automation implementation steps
 
+## A08-RotAttachDiagnostics
+
+Task `A08-RotAttachDiagnostics` is In Progress, owned by the research diagnostic agent.
+The parent owns project item `PVTI_lADOFJcHKs4BtfoKzhQSl_w` and links [delivery PR #578](https://github.com/TryUniCAD/Kit/pull/578).
+Scope: passive retained-worker attachment diagnostics and evidence-based Run11 investigation, stacked on PR #577.
+Dependencies: owned-process admission, existing source pins, and the coordinating launcher/oracle owner.
+Exit: process checks, current-head CI and actual configured approval, followed by separately authorized successor deployment evidence.
+Five process checks passed without starting CAD. The historical registration failure's underlying cause remains unproven.
+The [procedure](../../../re/automation/Operations/CaptureGuard/RotAttachment.md) records measured memory, timing, diagnostic bounds and missing evidence.
+Live capture, sealed cohorts, ledger, source pins and worker ceiling remain unchanged.
+
 ## B13-SW-PARALLEL-SEVEN-20261210
 
 Owner: Stephen316 / operational implementation agent on `codex/future-seven-capture-20261210`.
