@@ -8,4 +8,4 @@ Use the cooperative `CaptureAdmission.json` handshake instead: only native claim
 is held while existing sessions and decoder pools continue. A source pin without
 that handshake cannot acquire the behavior from a guard-only update. Preserve its
 immutable checkout and wait for a natural drain before deployment.
-See the [gate change](../../Changes/Research/CaptureVariantAcceptanceGate.md).
+See the [gate change](../../../../Changes/Research/Operations/CaptureVariantAcceptanceGate.md).

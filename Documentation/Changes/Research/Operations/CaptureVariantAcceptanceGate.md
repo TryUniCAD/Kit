@@ -11,7 +11,7 @@ runner and record acceptance on an exact fix-bearing source pin. Failed or inter
 verification cannot silently re-enable a variant. Host fallback and original resource,
 progress, custody and publication controls remain in the transformed guard.
 
-See the [configuration and stopped-guard deployment draft](../../../re/automation/Operations/CaptureGuard/README.md).
+See the [configuration and stopped-guard deployment draft](../../../../re/automation/Operations/CaptureGuard/README.md).
 Existing immutable source pins without the cooperative supervisor handshake must
 drain naturally before deployment. No live guard or cohort was changed by this PR.
 Offline process/filesystem verification is recorded in the PR; native canary execution,

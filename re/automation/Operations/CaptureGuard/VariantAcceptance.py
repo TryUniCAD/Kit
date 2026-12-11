@@ -37,7 +37,7 @@ class VariantAcceptance:
     def eligible(self, variant, source):
         exclusion = self.record['exclusions'].get(variant)
         if exclusion is None:
-            counts = self.table().get(variant, {})
+            counts = self.table(source).get(variant, {})
             return counts.get('accepted', 0) >= 3 and counts.get('accepted', 0) > counts.get('rejected', 0)
         return any(row['accepted'] and row['source'] == source and variant in row['variants'] for row in self.record['canaries'])
 

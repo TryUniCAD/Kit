@@ -3,8 +3,9 @@ import json
 import pathlib
 import subprocess
 import sys
+import sqlite3
 
-from CaptureAdmission import Publish, Reports, Snapshot
+from CaptureAdmission import Publish, Reports, Snapshot, Token
 from VariantAcceptance import VariantAcceptance
 
 
@@ -51,7 +52,44 @@ class AutoGate:
         rejected = sum(not self.eligible(variant, entry['source_pin']) for variant in variants)
         return bool(variants) and rejected * 2 > len(variants)
 
-    def boundary(self, entries, native_running, admission_ready=True):
+    def held_jobs(self, entry, snapshot):
+        run=pathlib.Path(entry['run'])
+        plan=json.loads((run/'AuthoringPlan.json').read_bytes())
+        submissions=json.loads((run/'AuthoringSubmissions.json').read_bytes())['submissions']
+        variants={}
+        for row in submissions:
+            for identity in row['capture']:
+                variants.setdefault(identity,set()).update(plan['samples'][sample]['case']['recipe'] for sample in row['samples'])
+        connection=sqlite3.connect((run/'Store/ledger.sqlite3').as_uri()+'?mode=ro',uri=True,timeout=3)
+        try:
+            definitions=dict(connection.execute("SELECT id,definition FROM jobs WHERE kind='capture.catalogue.solidworks.batch'"))
+        finally:
+            connection.close()
+        held={}
+        for identity in snapshot['pending']:
+            recipes=variants.get(identity)
+            if not recipes:
+                raise ValueError('pending capture batch lacks a complete sealed variant roster')
+            rejected=sorted(recipe for recipe in recipes if not self.eligible(recipe,entry['source_pin']))
+            if rejected:
+                held[identity]=dict(definition_hash=hashlib.sha256(definitions[identity].encode()).hexdigest(),
+                    variants=rejected,source=entry['source_pin'],reason='batch contains a source bound ineligible variant')
+        if held:
+            receipt=dict(kind='variant_batch_holds',source=entry['source_pin'],token=Token(snapshot),held_jobs=held)
+            raw=json.dumps(receipt,sort_keys=True,indent=2).encode()
+            directory=run/'CaptureVariantHolds';directory.mkdir(exist_ok=True)
+            path=directory/(hashlib.sha256(raw).hexdigest()+'.json')
+            if path.exists():
+                if path.read_bytes()!=raw:raise ValueError('held variant receipt changed')
+            else:
+                with path.open('xb') as output:output.write(raw)
+        return held
+
+    def held_variants(self, source=None):
+        return [dict(variant=variant,**proof) for variant,proof in sorted(self.acceptance.record['exclusions'].items())
+            if source is None or not self.eligible(variant,source)]
+
+    def boundary(self, entries, native_running, admission_ready=True, *, free_memory_bytes=None, budget=None):
         managed = [entry for entry in entries if self.managed(entry)]
         snapshots = {entry['name']: Snapshot(entry['run']) for entry in managed}
         for entry in managed:
@@ -59,28 +97,47 @@ class AutoGate:
                 self.acceptance.observe(report)
         self.save()
         due = [row for row in self.canaries if row['id'] not in self.canary_states]
-        switching = [entry for entry in managed if not entry.get('superseded') and self.dominated(entry, snapshots[entry['name']])]
-        held = bool(due or switching or any(value.get('status') == 'running' for value in self.canary_states.values()))
+        canary_ready=admission_ready
+        if due and self.host_policy is not None:
+            path,selected=self.host_policy.select(free_memory_bytes=free_memory_bytes,budget=budget)
+            canary_ready=canary_ready and path is not None and json.loads(path.read_bytes()).get('desktop_workers',1)>=3
+            if not canary_ready and (not self.events or self.events[-1].get('kind')!='canary_deferred_for_memory_or_serial_probation'):
+                self.events.append(dict(kind='canary_deferred_for_memory_or_serial_probation',id=due[0]['id'],decision=self.host_policy.last_admission))
+                self.save()
+        runnable_due=due if canary_ready else []
+        holds={entry['name']:self.held_jobs(entry,snapshots[entry['name']]) for entry in managed}
+        switching = [entry for entry in managed if not entry.get('superseded') and snapshots[entry['name']]['pending']
+            and len(holds[entry['name']])==len(snapshots[entry['name']]['pending'])]
+        held = bool(runnable_due or switching or any(value.get('status') == 'running' for value in self.canary_states.values()))
         for entry in managed:
             status = 'superseded' if entry.get('superseded') else 'verification' if held else 'capture'
-            Publish(entry['run'], status, snapshots[entry['name']], 'native verification or variant acceptance boundary')
+            Publish(entry['run'], status, snapshots[entry['name']], 'native verification or variant acceptance boundary',holds[entry['name']])
         if native_running or any(row['open_attempts'] for row in snapshots.values()):
             return False
         if switching:
             for entry in switching:
-                entry.update(superseded=True, settled=True, superseded_reason='queued cases majority excluded by recorded native acceptance', historical_resume='sealed source/config/ledger retained; explicit admission required')
-                Publish(entry['run'], 'superseded', snapshots[entry['name']], entry['superseded_reason'])
+                entry.update(superseded=True, settled=True, superseded_reason='all remaining queued batches contain held variants; passing work may refill separately', historical_resume='sealed source/config/ledger retained; source bound fix canary required')
+                Publish(entry['run'], 'superseded', snapshots[entry['name']], entry['superseded_reason'],holds[entry['name']])
                 self.events.append(dict(kind='superseded', cohort=entry['name'], source=entry['source_pin']))
             self.save()
             return True
-        if due and admission_ready:
-            self.run_canary(due[0])
+        if runnable_due:
+            try:
+                self.run_canary(runnable_due[0],free_memory_bytes=free_memory_bytes,budget=budget)
+            except (OSError,ValueError) as error:
+                configuration=runnable_due[0]
+                self.canary_states[configuration['id']]=dict(status='refused',accepted=False,source=configuration['source_pin'],reason=str(error))
+                self.save()
         return False
 
-    def run_canary(self, configuration):
+    def run_canary(self, configuration, *, free_memory_bytes=None, budget=None):
         configuration = dict(configuration)
         if self.host_policy is not None:
-            path, selected = self.host_policy.select()
+            path, selected = self.host_policy.select(free_memory_bytes=free_memory_bytes,budget=budget)
+            if path is None:
+                self.events.append(dict(kind='canary_memory_refusal',id=configuration['id'],decision=self.host_policy.last_admission))
+                self.save()
+                return
             configuration.update(host=str(path), host_sha256=selected['sha256'])
         identity = configuration['id']
         if not configuration['fix_pins'] or any(subprocess.run(['git', '-C', configuration['source_root'], 'merge-base', '--is-ancestor', fix, configuration['source_pin']], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode for fix in configuration['fix_pins']):

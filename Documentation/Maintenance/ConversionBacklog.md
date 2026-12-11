@@ -4,6 +4,7 @@
 The research diagnostic agent owns passive attach observations and Run11 evidence in [PR #578](https://github.com/TryUniCAD/Kit/pull/578), stacked on PR #577.
 Five process checks passed without CAD. Native root cause, deployment, current-head CI and configured approval remain open.
 This diagnostic work does not change the production support snapshot or qualify higher worker counts.
+
 ## B13-CAPTURE-AUTOGATE-20261210
 
 Stephen316 / delegated Codex owns the capture acceptance gate in [PR #572](https://github.com/TryUniCAD/Kit/pull/572) on `t3/guard-auto-gate`, stacked on PR #570.
@@ -966,3 +967,5 @@ Project 1 items `PVTI_lADOFJcHKs4BtfoKzhQZjP8` and `PVTI_lADOFJcHKs4BtfoKzhQZjRo
 See the [owning register](../Reference/Research/AutomationSteps.md#a08-knownsignaturerecovery) for dependencies and exit conditions.
 The copied live fallback reclassification yields the highest memory-admitted rung while preserving original history.
 No deployment, native repair acceptance or production support change is claimed.
+
+Mixed-cohort follow-up: [B13-MixedVariantAdmission](../Reference/Research/AutomationSteps.md#b13-mixedvariantadmission) keeps queued failing variants held while passing work continues. The core bundle is preserved; native deployment remains separate.

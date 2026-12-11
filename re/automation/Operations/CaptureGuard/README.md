@@ -99,3 +99,17 @@ only the measured source pin. Three new cases with majority rejection revoke it.
 8. Verify advancing shared-read status, exact adopted identities, sealed hashes,
    admission tokens, decoder progress, canary receipts and successor selection.
    This is future operating evidence; the offline smoke does not establish CAD acceptance.
+
+## Combined core integration and mixed cohorts
+
+PatchAutoGuard transforms the already custody- and memory-patched core guard, retaining the pass-only successor selector.
+The controller consults CaptureAdmission inside its claim transaction. Held native jobs bind immutable definition hashes and a completed-report token.
+Passing-only batches and decoder pools continue. A batch that mixes held and passing cases is held as a whole; sealed definitions are never rewritten.
+When no eligible native batch remains, the cohort supersedes only at a zero-open-attempt and zero-native boundary, retaining hold receipts.
+Future cohorts refill with passing variants. The status exposes held_variants with source, counts and reason.
+Historical acceptance does not qualify a different pin. Excluded recipes return only through clean fix-bearing source-bound canaries.
+An accepted exact-source canary can enable the existing successor selector for that repaired variant; new majority rejection revokes it.
+Canaries retain fresh-process and measured-memory admission through seven workers. A canary requiring three or more workers defers during serial probation without holding passing capture.
+Failed configuration receives a refusal record instead of stopping all passing work. An unchanged failed canary is not rerun automatically.
+The core and follow-up are separate immutable staged bundles. A pre-existing Stop.json from the core drain is accepted by the follow-up at the same natural boundary.
+Neither stage is armed by its creation. Native regression canaries and rollback remain mandatory.

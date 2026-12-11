@@ -7,10 +7,13 @@ import sqlite3
 def Snapshot(run):
     run = pathlib.Path(run).resolve()
     database = run / 'Store/ledger.sqlite3'
-    with sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=.2) as connection:
+    connection=sqlite3.connect(database.as_uri() + '?mode=ro', uri=True, timeout=3)
+    try:
         completed = connection.execute("SELECT id,result,definition FROM jobs WHERE kind='capture.catalogue.solidworks.batch' AND state='completed' ORDER BY id").fetchall()
         pending = connection.execute("SELECT id FROM jobs WHERE kind='capture.catalogue.solidworks.batch' AND state IN ('queued','running','waiting_application') ORDER BY id").fetchall()
         opened = connection.execute('SELECT COUNT(*) FROM attempts WHERE ended IS NULL').fetchone()[0]
+    finally:
+        connection.close()
     return dict(completed=completed, pending=[row[0] for row in pending], open_attempts=opened)
 
 
@@ -31,10 +34,10 @@ def Admission(run):
         return 'boundary'
 
 
-def Publish(run, status, snapshot, reason):
+def Publish(run, status, snapshot, reason, held_jobs=None):
     path = pathlib.Path(run) / 'CaptureAdmission.json'
     temporary = path.with_suffix('.next.json')
-    temporary.write_text(json.dumps(dict(schema_version=1, status=status, token=Token(snapshot), reason=reason), indent=2))
+    temporary.write_text(json.dumps(dict(schema_version=1, status=status, token=Token(snapshot), reason=reason, held_jobs=held_jobs or {}), indent=2))
     temporary.replace(path)
 
 

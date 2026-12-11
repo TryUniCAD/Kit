@@ -31,6 +31,7 @@ Current-head review, CI, and merge-queue acceptance remain separate publication 
 The parent B13 pilot and production conversion acceptance remain unfinished.
 
 See [seven-worker admission](../../Changes/Research/Operations/SevenWorkerAdmission.md).
+
 ## B13-CAPTURE-AUTOGATE-20261210
 
 Owner: Stephen316 / delegated Codex implementation on `t3/guard-auto-gate`. Status: checking.
@@ -44,7 +45,7 @@ The subprocess/filesystem smoke passed admission, decoder continuity, batch toke
 zero-open-attempt/zero-native switching, canary acceptance/revocation and tamper refusal.
 Exit: current-head process checks, configured approval and CI evidence, with live deployment and
 native canary acceptance recorded separately. No live guard, native process or cohort was modified.
-See the [change](../../Changes/Research/CaptureVariantAcceptanceGate.md) and
+See the [change](../../Changes/Research/Operations/CaptureVariantAcceptanceGate.md) and
 [stopped-guard deployment draft](../../../re/automation/Operations/CaptureGuard/README.md).
 The parent B13 pilot, CAD acceptance and production support boundary remain unfinished.
 
@@ -72,11 +73,13 @@ Publication still requires current-revision CI, configured approval and separate
 The parent B13 pilot and production conversion acceptance remain unfinished.
 
 See [axis evidence](../../../re/solidworks/authoring/RevolveAxisSelection.md), [axis change](../../Changes/Research/Operations/RevolveAxisSelection.md) and [host policy](../../Changes/Research/Operations/CaptureHostFallbackLadder.md).
+
 ## A08a-StaleLeaseDiagnostics
 
 Owner: Codex research sub-agent. Scope: passive renewal timing and delayed-loop stack samples for two historical stale-lease incidents. Dependencies: existing A03 ownership and lease fencing and A08a supervision. Delivery: [PR #580](https://github.com/TryUniCAD/Kit/pull/580). Exit: process-boundary diagnostics, current-head CI and configured review; historical blocking cause remains unproven. No live capture or pinned source was changed. Related SQLite contention work remains separate in [PR #561](https://github.com/TryUniCAD/Kit/pull/561).
 
 The [change entry](../../Changes/Research/Supervisor/Runtime/PassiveLeaseTiming.md) describes the diagnostic limits. Initial project lookup failed because the GraphQL query was rejected. The corrected lookup located the organization project; diagnostic card `PVTI_lADOFJcHKs4BtfoKzhQUaoQ` was set to In Progress and its live status was verified.
+
 ## A08-WrittenEditRoundTrip
 
 Task `A08-WrittenEditRoundTrip` is active, owned by the Codex implementation child on `codex/written-edit-roundtrip-sol`.
@@ -2010,6 +2013,7 @@ Exit: content-addressed completed-store process checks, unchanged memory/custody
 Three local shared-suite process cases passed. Live selection across the guard's source-pinned cohorts found P02 45/45 accepted and thin revolve 0/24.
 The persisted global Run11 startup-failure ceiling explains Run12's three workers; memory alone admitted five.
 No capture, guard, sealed cohort, pinned checkout, ledger or native process was modified. Live deployment, higher-rung recovery, successor acceptance and conversion qualification remain unproven.
+
 ### A08-KnownSignatureRecovery
 
 Owner: implementation worker with programme coordination. Project 1 item `PVTI_lADOFJcHKs4BtfoKzhQZjP8` is verified In Progress.
@@ -2027,3 +2031,12 @@ Dependencies: exact dependency heads, local full relevant suites, reviewed custo
 Delivery: local integration branch only; no GitHub merge or main push.
 Exit: exact candidate pin, pass and fail counts, conflict dispositions and private bundle manifest.
 Native thin-revolve and written-edit recapture remain unproven until an authorized canary runs.
+
+### B13-MixedVariantAdmission
+
+Owner: implementation worker with programme coordination; source task B13-CAPTURE-AUTOGATE-20261210 remains In Progress under PR #572.
+Scope: local core-plus-572 integration, immutable per-batch variant holds, exact-source passing evidence, visible held variants and serial-probation-safe repair canaries.
+Dependencies: core candidate 89b9313db, PR #572 head c313e03561abf739243c9af50a446c69d8df1bdc, source-bound native repair evidence and reviewed boundary installation.
+Delivery: local branch codex/combined-variant-gate-followup-20261211 and a separate unarmed bundle; the ready core remains unchanged.
+Exit: full relevant local suite, native regression controls and independently measured deployment; no native success is claimed from process fixtures.
+See [mixed admission](../../Changes/Research/Operations/MixedVariantAdmission.md).

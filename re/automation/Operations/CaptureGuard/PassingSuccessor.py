@@ -40,7 +40,7 @@ def CompletedRows(run):
         time.sleep(0.1)
 
 
-def SelectBases(bases, entries, source):
+def SelectBases(bases, entries, source, *, repair_canaries=()):
     observations = {}
     reports = set()
     for entry in entries:
@@ -75,6 +75,10 @@ def SelectBases(bases, entries, source):
             and counts["rejected"] == 0
             and recipe not in ("P05", "revolve-thin", "revolve-cut", "cut-revolve")
         )
+    for recipe in repair_canaries:
+        if recipe=='P05':
+            continue
+        table.setdefault(recipe,dict(accepted=0,rejected=0)).update(eligible=True,source_bound_repair_canary=True)
     selected = [
         sample
         for sample in bases
