@@ -934,3 +934,11 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+### A08-KnownSignatureRecovery and A08-CombinedCandidate
+
+The implementation worker owns the separate startup-recovery PR and local combined candidate.
+Project 1 items `PVTI_lADOFJcHKs4BtfoKzhQZjP8` and `PVTI_lADOFJcHKs4BtfoKzhQZjRo` are verified In Progress.
+See the [owning register](../Reference/Research/AutomationSteps.md#a08-knownsignaturerecovery) for dependencies and exit conditions.
+The copied live fallback reclassification yields the highest memory-admitted rung while preserving original history.
+No deployment, native repair acceptance or production support change is claimed.
