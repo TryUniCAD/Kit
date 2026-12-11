@@ -349,3 +349,10 @@ These limits are intentional for A08a:
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
+
+## Capture guard startup recovery
+
+The operational host ladder can classify an exact WER-bound startup retry without lowering its ceiling.
+Historical reclassification preserves original fallback bytes and limits the effective cap to three.
+New serial incidents require a repair receipt and twelve clean batches before one rise.
+See [the operator procedure](../../../re/automation/Operations/CaptureGuard/KnownStartupRecovery.md) and [the change record](../../Changes/Research/Supervisor/Runtime/KnownStartupRecovery.md).
