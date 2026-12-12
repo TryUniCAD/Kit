@@ -1,0 +1,140 @@
+# Install known startup recovery at the December capture boundary
+
+## Purpose
+
+Install the startup recovery from [PR #582](https://github.com/TryUniCAD/Kit/pull/582) on the December capture guard.
+This procedure is for the Windows capture owner after an independent review.
+It requires the [discovery default](DiscoveryResearchDefault.md) from [PR #586](https://github.com/TryUniCAD/Kit/pull/586).
+
+The guard changes its active policy and state directory in one atomic replacement.
+The recovery payload contains reviewed modules, a backup guard, and the append-only recovery state.
+Discovery still uses batch-owned document reopen. Qualification and holdout still use fresh processes.
+A batch-owned discovery cohort does not supply probation evidence for an advertised fresh worker rung.
+
+## Before you start
+
+Use the approved checkout and the existing Python environment at D:/Cg27A/Environment.
+Keep the pinned stage source clean.
+Know how to drain and restart the December guard as the runtime owner.
+Keep the existing owner stop sentinel in place during the procedure.
+
+## Activate and verify
+
+1. Open PowerShell in the approved checkout.
+2. Run the preflight commands. Expect the recovery to report installed false and the discovery default to report installed true.
+
+```powershell
+$python = 'D:/Cg27A/Environment/Scripts/python.exe'
+$boundary = 're/automation/Operations/CaptureGuard/Boundary'
+$installer = (Resolve-Path "$boundary/KnownRecoveryDefault.py").Path
+$research = (Resolve-Path "$boundary/ResearchDefault.py").Path
+& $python -B $installer verify
+& $python -B $research verify
+```
+
+3. Request an admission-only drain using the existing owner procedure. Wait for the guard to settle naturally.
+4. Activate under the owner stop sentinel. Keep the sentinel in place until verification succeeds.
+
+```powershell
+& $python -B $installer activate
+& $python -B $installer verify
+& $python -B $research verify
+```
+
+The installer holds both boundary mutexes through the change.
+The stage helper checks the settled status, sealed cohort hashes, open attempts and native process ownership.
+The installer measures free physical memory at that boundary.
+It refuses activation if the recovered policy admits no rung with the six GiB reserve.
+Activation publishes the payload first. The atomic guard replacement makes the payload active.
+A repeated activation reports the same installed guard.
+The installer does not remove the sentinel or launch capture.
+
+Both verifiers must report installed true and the recovery guard digest in the table below.
+Then restart capture. Rename Stop.json to an archived name; do not delete it. Start `RunGuardRestored.py` detached through `Win32_Process.Create`, as in README.Combined.txt step 6. Confirm that Status.json reports running with a live guard pid, that `KnownStartupRecovery/State/ParallelHostProgress.json` appears, and that `GuardCombined.stderr.log` gains no traceback. A drain without this refill step leaves capture idle.
+Read Status.json and the State pointer files only through a share-safe open that allows read, write and delete sharing. A plain read can block the guard's atomic replacement.
+Inspect the active pointer at D:/Cg27A/RuntimeGuard/KnownStartupRecovery/State/ParallelHostFallback.json.
+The guard records host observation errors in Status.json as `host_observe_error` and keeps its last committed host pointer instead of stopping.
+The recovery journal contains a byte-exact archive of the Run13 predecessor, including the Run11 history.
+Run13 has an exact WER-bound single successful retry. Run11 has evidence of planned cleanup.
+The recovered ceiling removes both historical drops. Each fresh cohort selection still applies the current measured memory limit.
+After a new qualifying drop, the policy requires twelve fresh clean batches per rise and enough measured memory.
+See the [startup recovery policy](../../../Reference/Research/ResearchSupervisor.md#capture-guard-startup-recovery) for the recovery and evidence rules.
+
+## Restore
+
+Use the same owner drain and both boundary mutexes. The checkpoint must be settled. After a crash or reboot, reseal it first, with an archived copy and a receipt.
+Restore replaces the guard with the exact discovery-default predecessor. It rebuilds that predecessor from the reviewed backup and does not read the recovery payload or stage evidence, so it still works when those are missing or damaged.
+The old policy, fallback pointer and routine host already have their original bytes.
+The new directory stays on disk as recovery evidence. The restored guard reads the original fallback pointer.
+A repeated restore verifies the same predecessor.
+
+```powershell
+& $python -B $installer restore
+& $python -B $installer verify-restored
+& $python -B $research verify
+```
+
+Expect installed false from the recovery verifier and installed true from the discovery verifier.
+Before a full boundary release, restore the recovery layer first.
+Then follow the [discovery-default restore procedure](DiscoveryResearchDefault.md) and the full release's own custody checks.
+
+## If the procedure fails
+
+Keep the owner stop sentinel in place after any refusal during the drained window.
+Record the error and the outputs of both verify commands.
+If activation stopped after payload publication, repeat activation in the same drained window.
+The guard remains on its predecessor until the final replacement succeeds.
+If the retained recovery has observed batches, a later activation requires a new review.
+If bytes differ from the expected digest, preserve the files for review and stop.
+Do not start a guard from a checkpoint whose status is other than settled.
+
+## Reviewed pins
+
+All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/CeilingRecoveryStage/CombinedPin-c545150cf.
+
+| Item                                                         | Expected revision or digest                                      |
+| ------------------------------------------------------------ | ---------------------------------------------------------------- |
+| Stage Source git HEAD                                        | c545150cf6c8a7cf98080f2e6f8b39481c708893                         |
+| Runtime GuardCombined.py before activation and after restore | f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985 |
+| Runtime GuardCombined.py after activation                    | 6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d |
+| Runtime CombinedDeployment.json                              | 524cf5d19887b0a952446246e148b4d8939963a96ffa6352c758393c8eb11d46 |
+| Runtime ParallelHost.py                                      | d97f9de4c650c1c67003c751a2451852647d2b436127aeddff4a61a033d32671 |
+| Runtime ParallelHostFallback.json                            | e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af |
+| Runtime discovery host                                       | 43a317b4a8396d9ac7b432d25a20066d2e20d9992e8b769c5913549bd6dd8b91 |
+| HostFresh.json                                               | b82b2ba2b9a1853da3c7823d1c8af9d6320b99a3c54de35b5f5896460308b168 |
+| HostParallel3.json                                           | 468ce3cf6df5bd67f51cf74cd84bfba41c87b747adae67e154dc100f52cbba50 |
+| HostParallel5.json                                           | a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405 |
+| HostParallel7.json                                           | a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1 |
+| Stage BundleOps.py                                           | 7ab4857fab931ec588e713d2a7c2a3ec0ee761a949b0dcef4ca0c03574559a8e |
+| Stage CopyStatus.ps1                                         | 00475377db9d761bfb1c212fd547e10e24683a1cf33fe57af128bf9f2ad2aa34 |
+| Stage Manifest.json                                          | cce9a3f644c8e62d1179923bb44877e4b6e0d5d5b61b950a56c8510d4a13aa43 |
+| Stage Old/GuardCombined.py                                   | f86b76044eace02da72f0ab2f968d264c07d6e19a22b311ae15edcc9e21fc78c |
+| Stage Reclassification.json                                  | 6d3bb0dec8703fb586f882ca6e5c4730c9767cf109838da79929c28f0f038187 |
+| Stage Files/ParallelHost.py and active copy                  | bf85e6609bcad7f72d2efa150b2c5188b432fb816746c497758655cbe0a0450e |
+| Stage Files/HostJournal.py and active copy                   | 2a5de0045face01737a0440517c054b464f74a7650d580dd827b8c68e4d37b2e |
+| Stage Files/HostRecovery.py and active copy                  | cd11f971f661655c9dfe9c98818b3b5c435c21da9996d06408b7231c769c2a54 |
+| Stage Files/HostReclassify.py and active copy                | 16242d7156ebf702fb1e36ec1ed9db72a49b5716413154efe65b5bcb97d30122 |
+| Stage Files/KnownWer.py and active copy                      | 8b97a644cf9e581afe362d5d7dc44a92e55b98d796d1f742d0848c00ea1fd449 |
+| Stage Files/WerEvents.ps1 and active copy                    | 195538264f163c8d87fadfed4c80689719bb6844324917b2d7082d3e3ff1f061 |
+| Runtime, stage and active MemoryAdmission.py                 | 4b3e7aab586a53267a09a33e4ca9c602d7054781f7ccb6622d27d6792fb8fd99 |
+
+The pinned manifest also binds the full retained Run11, Run13 and WER file rosters and their digests.
+The stop sentinel and sealed cohort hashes are checked against the manifest and settled checkpoint at every write boundary.
+Recovery state digests depend on the observation time and measurements.
+Each pointer must match its archive, and each archived predecessor must match the history back to Run13.
+
+## Offline evidence
+
+The [replay receipt](../../../../re/automation/Operations/CaptureGuard/Boundary/PreparationEvidence/KnownRecoveryDefaultReceipt.json) records the copied evidence and measured selection.
+The replay verifies repeated activation and restore and rejects drift before replacement.
+It admitted three fresh workers from 9,820,200,960 free bytes and preserved the six GiB reserve.
+It calls the real cohort builder in prepare-only mode with the copied selection.
+The 29-scenario filesystem recovery probe also passed against the pinned stage module bytes.
+The result is process evidence. Live custody, activation, and native capture are operator work.
+
+Run the replay with an unused receipt path.
+
+```powershell
+$replay = (Resolve-Path "$boundary/ReplayKnownRecoveryDefault.py").Path
+& $python -B $replay --receipt "$env:TEMP/KnownRecoveryDefaultReceipt.json"
+```

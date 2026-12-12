@@ -1,5 +1,28 @@
 # Conversion completion backlog
 
+`A08-RotAttachDiagnostics` is In Progress under the [automation register](../Reference/Research/AutomationSteps.md#a08-rotattachdiagnostics).
+The research diagnostic agent owns passive attach observations and Run11 evidence in [PR #578](https://github.com/TryUniCAD/Kit/pull/578), stacked on PR #577.
+Five process checks passed without CAD. Native root cause, deployment, current-head CI and configured approval remain open.
+This diagnostic work does not change the production support snapshot or qualify higher worker counts.
+
+## B13-CAPTURE-AUTOGATE-20261210
+
+Stephen316 / delegated Codex owns the capture acceptance gate in [PR #572](https://github.com/TryUniCAD/Kit/pull/572) on `t3/guard-auto-gate`, stacked on PR #570.
+The [owning register](../Reference/Research/AutomationSteps.md#b13-capture-autogate-20261210)
+records scope, dependencies, project item and process evidence. PR #571's repair stays separate.
+The candidate requires a future handshake-compatible source pin and natural draining of older
+immutable cohorts. No runtime deployment or native canary acceptance is claimed.
+Current-head CI, configured approval and operational verification remain open; the production snapshot is unchanged.
+
+## B13-REVOLVE-AXIS-20261210
+
+Stephen316 / Codex owns this active incident repair in [PR #570](https://github.com/TryUniCAD/Kit/pull/570).
+The [owning register](../Reference/Research/AutomationSteps.md#b13-revolve-axis-20261210) records dependencies, operational evidence and unfinished exits.
+Scope covers explicit typed revolution axis selection, the five-to-three host fallback and a non-cut successor cohort.
+Local compilation and process checks pass. Native cut repair acceptance and configured current-head approval remain pending.
+The research capture handover does not change the production support snapshot or complete the two-week B13 pilot.
+Active diagnostic subtask [A08a-StaleLeaseDiagnostics](../Reference/Research/AutomationSteps.md#a08a-staleleasediagnostics) adds passive lease timing. Historical blocking attribution and the B13 pilot acceptance remain unfinished.
+
 `A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
 The production conversion boundary is unchanged.
@@ -36,6 +59,8 @@ Record a child claim there before starting overlapping work.
 Existing separate PRs retain their own delivery boundaries.
 
 ## Status and ownership rules
+
+Task `A08-ReaderClaimRecovery` is a bounded active research infrastructure repair owned by the Codex implementation worker on `t3/reader-claim-recovery`, delivered in [PR #575](https://github.com/TryUniCAD/Kit/pull/575). The [owning register](../Reference/Research/AutomationSteps.md#status-and-ownership) records dependencies, project synchronization and exit conditions. Local process gates passed at implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7`; current-head configured review remains pending. It repairs queued claim isolation only; no conversion milestone or native acceptance boundary changes.
 
 | Status    | Meaning                                                                                      |
 | --------- | -------------------------------------------------------------------------------------------- |
@@ -934,3 +959,15 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+### A08-KnownSignatureRecovery and A08-CombinedCandidate
+
+The implementation worker owns the separate startup-recovery PR and local combined candidate.
+Project 1 items `PVTI_lADOFJcHKs4BtfoKzhQZjP8` and `PVTI_lADOFJcHKs4BtfoKzhQZjRo` are verified In Progress.
+See the [owning register](../Reference/Research/AutomationSteps.md#a08-knownsignaturerecovery) for dependencies and exit conditions.
+The copied fallback reclassification preserves the original Run13 and Run11 history.
+The [scoped installer follow-up](../Reference/Research/AutomationSteps.md#a08-knownrecoverydefault) composes recovery with the installed discovery default.
+Its process replay records the highest memory-admitted fresh rung.
+No deployment, native repair acceptance or production support change is claimed.
+
+Mixed-cohort follow-up: [B13-MixedVariantAdmission](../Reference/Research/AutomationSteps.md#b13-mixedvariantadmission) keeps queued failing variants held while passing work continues. The core bundle is preserved; native deployment remains separate.
